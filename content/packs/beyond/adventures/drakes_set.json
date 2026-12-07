@@ -1,0 +1,2013 @@
+{
+ "schema_version": 1,
+ "adventures": [
+  {
+   "id": "beyond:adv_burning_aeries",
+   "name": "The Burning Aeries",
+   "difficulty": 6,
+   "region": "The Drake Clans",
+   "description": "Climb the fire mountains where the Drake Clans nest. Riders, hoarders and a mother of broods stand between you and the oldest wyrm on the summit.",
+   "any_champion": true,
+   "champions": [
+    "base:champ_veyra",
+    "base:champ_orla",
+    "base:champ_kael",
+    "base:champ_ysolde",
+    "base:champ_tamsin",
+    "base:champ_corvin",
+    "base:champ_nerra",
+    "base:champ_kaito",
+    "base:champ_varek",
+    "base:champ_gorm",
+    "base:champ_sorvane",
+    "base:champ_specimen_v",
+    "base:champ_grask",
+    "base:champ_velzhar",
+    "base:champ_hessa",
+    "base:champ_mirela",
+    "base:champ_lio",
+    "base:champ_rhoswen",
+    "base:champ_tova",
+    "base:champ_skarn",
+    "base:champ_oren",
+    "base:champ_brisa",
+    "base:champ_idris",
+    "base:champ_sefa",
+    "base:champ_hollis",
+    "base:champ_vesna",
+    "base:champ_caius",
+    "base:champ_tibbet",
+    "base:champ_garrow",
+    "base:champ_ilse",
+    "base:champ_kettu",
+    "base:champ_aldous",
+    "base:champ_mordaunt",
+    "base:champ_corra",
+    "base:champ_liesl",
+    "base:champ_maren",
+    "base:champ_anselm",
+    "base:champ_oswin",
+    "base:champ_rosalind",
+    "base:champ_hesper"
+   ],
+   "start": {
+    "nexus": 20,
+    "gold": 0,
+    "nodes": [
+     "boon0"
+    ]
+   },
+   "healer_amount": 8,
+   "foes": "region",
+   "prices": {
+    "card_base": 10,
+    "card_per_mana": 3,
+    "power_common": 30,
+    "power_rare": 45,
+    "power_epic": 60,
+    "removal": 25
+   },
+   "power_weights": {
+    "common": 5,
+    "rare": 3,
+    "epic": 2,
+    "legendary": 1
+   },
+   "pools": {
+    "cards": [
+     "beyond:forge_apprentice",
+     "beyond:scalecoat_drake",
+     "beyond:anvil_drake",
+     "beyond:armoured_wyrm",
+     "beyond:wyrmfang_spear",
+     "beyond:hammer_and_scale",
+     "beyond:bellows_hand",
+     "beyond:scale_buckler",
+     "beyond:gilded_drakeling",
+     "beyond:hoard_sentry",
+     "beyond:gold_rush",
+     "beyond:treasure_drake",
+     "beyond:coin_snatcher",
+     "beyond:clan_merchant",
+     "beyond:coinscale_drake",
+     "beyond:fledgling_rider",
+     "beyond:clan_lancer",
+     "beyond:shield_rider",
+     "beyond:veteran_skyrider",
+     "beyond:saddled_drake",
+     "beyond:saddle_up",
+     "beyond:sky_squire",
+     "beyond:ashwing_broodling",
+     "beyond:playful_whelp",
+     "beyond:nursery_drake",
+     "beyond:mimic_hatchling",
+     "beyond:imprinted_youngling",
+     "beyond:big_sister_drake",
+     "beyond:follow_the_leader",
+     "beyond:village_kid",
+     "beyond:eldest_brother",
+     "beyond:clan_whelp",
+     "beyond:clan_skirmisher",
+     "beyond:clan_drake",
+     "beyond:scarred_warwing",
+     "beyond:warhorn_of_the_clans",
+     "beyond:call_the_clans",
+     "beyond:clan_runner",
+     "beyond:war_drum_drake",
+     "beyond:gust_drakeling",
+     "beyond:cloud_courier",
+     "beyond:talon_diver",
+     "beyond:stormwing",
+     "beyond:sky_lift",
+     "beyond:fly_home",
+     "beyond:wind_pup",
+     "beyond:following_wind",
+     "beyond:cinder_drakeling",
+     "beyond:ridge_drake",
+     "beyond:cliff_drake",
+     "beyond:old_bone_drake",
+     "beyond:ash_wyrm",
+     "beyond:wake_the_ancients",
+     "beyond:ridge_whelp",
+     "beyond:burning_ascent",
+     "beyond:clutch_drakeling",
+     "beyond:brood_guard",
+     "beyond:nest_warden",
+     "beyond:clutch_of_eggs",
+     "beyond:warm_the_clutch",
+     "beyond:brood_matriarch",
+     "beyond:egg_gatherer",
+     "beyond:ember_nursemaid",
+     "beyond:brittle_hatchling",
+     "beyond:shedding_drake",
+     "beyond:husk_drake",
+     "beyond:moult_elder",
+     "beyond:great_shedder",
+     "beyond:shed_the_skin",
+     "beyond:carrion_whelp",
+     "beyond:cast_off_husk",
+     "beyond:ember_acolyte",
+     "beyond:smoke_drake",
+     "beyond:firebreath_drake",
+     "beyond:pyre_drake",
+     "beyond:kindle_the_flame",
+     "beyond:searing_gust",
+     "beyond:spark_drake",
+     "beyond:ember_drake",
+     "base:shieldbearer",
+     "base:duelist",
+     "base:skirmisher",
+     "base:moth",
+     "base:ranger",
+     "base:horror",
+     "base:leech",
+     "base:brute",
+     "base:troll",
+     "base:mourner",
+     "base:scribe",
+     "base:colossus",
+     "base:spark",
+     "base:bolt",
+     "base:ward",
+     "base:chill",
+     "base:siphon",
+     "base:warcry",
+     "base:study",
+     "base:iron_edge",
+     "base:oath_plate",
+     "base:fang",
+     "base:charm",
+     "base:satchel",
+     "base:smith",
+     "base:shrine",
+     "base:war_drum",
+     "base:glacier_cairn",
+     "base:memory_thief",
+     "base:blood_tithe",
+     "base:sanguine_rite",
+     "base:shardwright",
+     "base:riposte",
+     "base:forgemaster",
+     "base:hush",
+     "base:homeward",
+     "base:grave_call",
+     "base:abyss_lurker",
+     "base:temple_guard",
+     "base:ram_charger",
+     "base:star_novice",
+     "base:rime_lance",
+     "base:snowbound_seer",
+     "base:gear_sprite",
+     "base:static_burst",
+     "base:lantern_keeper",
+     "base:bone_wisp",
+     "base:reef_runner",
+     "base:broadside",
+     "base:sky_monk",
+     "base:palm_strike",
+     "base:ash_guard",
+     "base:prideful_strike",
+     "base:marsh_imp",
+     "base:dominion_recruiter",
+     "base:legion_muster",
+     "base:lab_drone",
+     "base:gene_splice",
+     "base:steppe_hound",
+     "base:scarred_veteran",
+     "base:rift_fragment",
+     "base:rift_touch",
+     "base:oathstone_golem",
+     "base:reedback_colossus",
+     "base:tavern_brawler",
+     "base:undying_squire",
+     "base:lantern_ghost",
+     "base:mourning_knight",
+     "base:tinker_apprentice",
+     "base:tidepool_mimic",
+     "base:reed_stalker",
+     "base:banner_squire",
+     "base:hearth_smith",
+     "base:ash_scrounger",
+     "base:watchful_sentry",
+     "base:echo_scribe",
+     "base:seers_glance",
+     "base:wild_conjuring",
+     "base:haggle",
+     "base:letters_home",
+     "base:clear_the_clutter",
+     "base:apprentice_smith",
+     "base:quench",
+     "base:hearthsteel_hammer",
+     "base:omen_reader",
+     "base:glimpse",
+     "base:star_chart",
+     "base:twin_bolt",
+     "base:chant_of_echoes",
+     "base:echo_novice",
+     "base:greyhollow_sentinel",
+     "base:night_watch",
+     "base:last_watch_bell",
+     "base:drill_sergeant",
+     "base:forward_march",
+     "base:junk_rat",
+     "base:rummage",
+     "base:rubble_golem",
+     "base:mask_carver",
+     "base:spirit_call",
+     "base:thornwild_elk",
+     "base:wild_stampede",
+     "base:hearth_guard",
+     "base:warm_meal",
+     "base:stand_together",
+     "base:village_lookout",
+     "base:unbroken_promise",
+     "base:margin_scribbler",
+     "base:blot_out",
+     "base:ink_wraith",
+     "base:lost_chapter",
+     "base:hush_warden",
+     "base:kindling_acolyte",
+     "base:second_dawn",
+     "base:pyre_offering",
+     "base:ember_pilgrim",
+     "base:flicker_moth",
+     "base:waymarker_stone",
+     "base:masons_apprentice",
+     "base:scaffold_crew",
+     "base:foundation_rite",
+     "base:beacon_spire",
+     "base:burn_the_notes",
+     "base:ashreader",
+     "base:kindled_script",
+     "base:cinder_hound",
+     "base:feed_the_flame",
+     "base:glint_dart",
+     "base:lens_adept",
+     "base:glassblower",
+     "base:shatterlight",
+     "base:facet_ward",
+     "base:burrow_scout",
+     "base:whistle_up",
+     "base:burrow_warren",
+     "base:thicket_elder",
+     "base:swarming_bite",
+     "base:summit_horn",
+     "base:cairn_oath",
+     "base:sentinels_ward",
+     "base:pass_collapse",
+     "base:watchfire_cairn",
+     "base:matins_novice",
+     "base:sunrise_charge",
+     "base:bellrope_acolyte",
+     "base:long_shadow",
+     "base:sunrise_vigil",
+     "base:shellback_hermit",
+     "base:deep_rains",
+     "base:stonebloom",
+     "base:barrowback_titan",
+     "base:quake_stride",
+     "base:cairn_echo",
+     "base:roll_call",
+     "base:ferry_fare",
+     "base:greyward_pilgrim",
+     "base:duskmarrow_collector",
+     "base:ledger_of_years",
+     "base:last_coin",
+     "base:fog_lamb",
+     "base:fog_lullaby",
+     "base:moor_hound",
+     "base:shepherds_crook",
+     "base:herd_the_nightmares",
+     "base:pawn_ticket",
+     "base:keepsake_peddler",
+     "base:heap_of_heirlooms",
+     "base:rainy_day_fund",
+     "base:magpie_fence",
+     "base:interest_due",
+     "base:loose_thread",
+     "base:pattern_apprentice",
+     "base:dream_weft",
+     "base:tapestry_golem",
+     "base:fray_the_edges",
+     "base:poultice",
+     "base:spring_warden",
+     "base:bathhouse_orderly",
+     "base:scalding_draught",
+     "base:tidewell_rite",
+     "base:turning_tide",
+     "base:dockside_recruiter",
+     "base:tide_pilot",
+     "base:salt_cache",
+     "base:homecoming_feast",
+     "base:tidecell_novice",
+     "base:drowned_choir",
+     "base:sunken_toll",
+     "base:barnacled_abbot",
+     "base:low_tide_prayer",
+     "base:hold_the_note",
+     "base:duet_busker",
+     "base:minor_fall",
+     "base:major_lift",
+     "base:key_change",
+     "base:open_the_lamp",
+     "base:catch_the_bolt",
+     "base:storm_kite",
+     "base:copper_rod",
+     "base:lamp_warden",
+     "base:veincut_initiate",
+     "base:pit_cur",
+     "base:scabmail_knight",
+     "base:bloodsworn_duelist",
+     "base:blood_pledge_squire",
+     "base:gloomsworn_reaver",
+     "base:lash_matron",
+     "base:marrow_drinker",
+     "base:sandpit_veteran",
+     "base:crimson_hemomancer",
+     "base:last_stand_berserker",
+     "base:red_tide_warlord",
+     "base:scarlet_paragon",
+     "base:open_vein",
+     "base:red_oath",
+     "base:bleed_them_dry",
+     "base:blood_price",
+     "base:crimson_frenzy",
+     "base:bleeding_ring",
+     "base:thorned_gauntlet",
+     "base:bloodmad_thrall",
+     "base:grudgeholder",
+     "base:gorebull",
+     "base:wound_for_wound",
+     "base:sworn_second",
+     "base:shieldwall_recruit",
+     "base:dominion_drummer",
+     "base:pikeline_lancer",
+     "base:honor_guard",
+     "base:duel_marshal",
+     "base:banner_captain",
+     "base:legion_quartermaster",
+     "base:twin_blade_adept",
+     "base:dominion_centurion",
+     "base:oathkeeper_knight",
+     "base:legion_tribune",
+     "base:grand_marshal",
+     "base:hold_the_line",
+     "base:gauntlet_thrown",
+     "base:veterans_honor",
+     "base:iron_discipline",
+     "base:sound_the_charge",
+     "base:drill_yard",
+     "base:legion_standard",
+     "base:shield_brother",
+     "base:line_captain",
+     "base:volunteers",
+     "base:siege_ballista",
+     "base:rimeling",
+     "base:hailstone_slinger",
+     "base:rime_totem",
+     "base:frostfang_wolf",
+     "base:rime_stalker",
+     "base:cairn_keeper",
+     "base:glacier_ox",
+     "base:hoarfrost_bulwark",
+     "base:moraine_druid",
+     "base:avalanche_ram",
+     "base:rimebound_watcher",
+     "base:barrow_giant",
+     "base:glacier_matriarch",
+     "base:frozen_grasp",
+     "base:shield_of_rime",
+     "base:hibernate",
+     "base:longest_night",
+     "base:rimefall",
+     "base:hollow_of_winter",
+     "base:glacier_shield",
+     "base:rime_idol",
+     "base:blizzard_phantom",
+     "base:shardhide_mammoth",
+     "base:oath_of_the_pass",
+     "base:brass_mite",
+     "base:formula_student",
+     "base:brass_turret",
+     "base:junkyard_tinkerer",
+     "base:vat_homunculus",
+     "base:scrapheap_construct",
+     "base:arc_lancer",
+     "base:piston_brawler",
+     "base:lexicon_automaton",
+     "base:prototype_seven",
+     "base:clockwork_colossus",
+     "base:tune_up",
+     "base:chain_spark",
+     "base:strip_for_parts",
+     "base:experimental_serum",
+     "base:index_the_archive",
+     "base:grand_calculation",
+     "base:grand_orrery",
+     "base:tinkers_harness",
+     "base:clockwork_footman",
+     "base:gyro_scout",
+     "base:pressure_cannon",
+     "base:ward_matrix",
+     "base:spark_whelp",
+     "base:kiln_guard",
+     "base:hammerhand_courier",
+     "base:molten_charger",
+     "base:lantern_warden",
+     "base:kilnmother",
+     "base:cinder_scholar",
+     "base:furnace_golem",
+     "base:tempered_duelist",
+     "base:steelsworn_breaker",
+     "base:slag_colossus",
+     "base:eternal_flamekeeper",
+     "base:temper",
+     "base:bank_the_coals",
+     "base:kindle_the_vault",
+     "base:masterwork",
+     "base:molten_spill",
+     "base:hammerfall",
+     "base:undying_forge",
+     "base:emberbrand",
+     "base:ashen_votary",
+     "base:cinderfist_raider",
+     "base:anvilback_guardian",
+     "base:flare_up",
+     "base:cinder_spirit",
+     "base:bog_lantern",
+     "base:witherroot_crawler",
+     "base:rot_hound",
+     "base:fen_haunt",
+     "base:nightmare_foal",
+     "base:gibbet_lantern",
+     "base:marrow_witch",
+     "base:blight_leech",
+     "base:gloomcaller",
+     "base:swamp_broodmother",
+     "base:barrow_wight",
+     "base:mourning_bride",
+     "base:drowned_king",
+     "base:bitter_offering",
+     "base:night_terrors",
+     "base:black_bile",
+     "base:rot_and_ruin",
+     "base:bone_choir",
+     "base:charnel_pit",
+     "base:gravebinders_chain",
+     "base:spectral_hound",
+     "base:rotfly_swarm",
+     "base:mire_lurker",
+     "base:wisp_caller",
+     "base:gull_thief",
+     "base:pearl_diver",
+     "base:bilge_rat",
+     "base:brine_swimmer",
+     "base:abyssal_diver",
+     "base:harbor_bruiser",
+     "base:riptide_smuggler",
+     "base:wavebreaker_corsair",
+     "base:tidal_wrangler",
+     "base:barnacle_brute",
+     "base:storm_corsair_captain",
+     "base:trench_leviathan",
+     "base:salvage_the_wreck",
+     "base:harbor_fog",
+     "base:wash_overboard",
+     "base:raid_the_hold",
+     "base:tidal_surge",
+     "base:smugglers_cove",
+     "base:grappling_hook",
+     "base:deckhand_cutthroat",
+     "base:masked_privateer",
+     "base:star_touched_acolyte",
+     "base:ascetic_pilgrim",
+     "base:mirror_sprite",
+     "base:dawnbell_disciple",
+     "base:celestial_cartographer",
+     "base:constellation_seer",
+     "base:mirror_twin",
+     "base:mirrorblade_monk",
+     "base:astral_guardian",
+     "base:starfall_herald",
+     "base:last_astrologer",
+     "base:guiding_star",
+     "base:read_the_heavens",
+     "base:starlance",
+     "base:mirror_image",
+     "base:starlit_veil",
+     "base:meteor_shower",
+     "base:mirror_pool",
+     "base:starforged_circlet",
+     "base:night_owl",
+     "base:cloudstep_monk",
+     "base:heavenly_judgment",
+     "base:moonwell_statue",
+     "base:bramble_shrew",
+     "base:dew_sprite",
+     "base:mossback_toad",
+     "base:herbwife",
+     "base:hedgerow_archer",
+     "base:briar_guardian",
+     "base:root_warden",
+     "base:stonewright",
+     "base:greatantler_stag",
+     "base:warren_matriarch",
+     "base:glenwood_guardian",
+     "base:oakheart_ancient",
+     "base:hearthgreen_elder",
+     "base:overgrowth",
+     "base:shared_supper",
+     "base:bramble_snare",
+     "base:raise_the_hall",
+     "base:wild_hunt",
+     "base:wildflower_meadow",
+     "base:antler_mask",
+     "base:thornback_boar",
+     "base:gnarlwood_sentinel",
+     "base:old_scarecrow",
+     "base:harvest_festival",
+     "base:hedge_wisp",
+     "base:light_fingers",
+     "base:cutpurse",
+     "base:alley_fence",
+     "base:sleight_of_hand",
+     "base:rooftop_lookout",
+     "base:grand_heist",
+     "base:glinting_cut",
+     "base:storm_of_edges",
+     "base:blade_initiate",
+     "base:edge_warden",
+     "base:echo_duelist",
+     "base:veil_squire",
+     "base:stoke",
+     "base:bellows_hand",
+     "base:slagbreaker",
+     "base:let_it_roar",
+     "base:anvil_oath",
+     "base:cinder_ram",
+     "base:seedling_sprite",
+     "base:rot_whisper",
+     "base:verdant_rite",
+     "base:blight_tender",
+     "base:spring_cleansing",
+     "base:heartwood_giant",
+     "base:road_crier",
+     "base:gate_trumpeter",
+     "base:heralds_summons",
+     "base:saga_singer",
+     "base:chronicle_warden",
+     "base:heir_of_the_fallen",
+     "base:last_standard",
+     "base:war_drummer",
+     "base:howling_vanguard",
+     "base:votive_acolyte",
+     "base:ashen_sworn",
+     "base:hope_torchbearer",
+     "base:rally_captain",
+     "base:starlit_witness",
+     "base:dawn_choir",
+     "base:mirror_dancer",
+     "base:phantom_lancer",
+     "base:fading_double",
+     "base:pocket_sage",
+     "base:bookwyrm",
+     "base:tide_warden",
+     "base:riptide_colossus",
+     "base:grieving_blade",
+     "base:vengeful_ironclad",
+     "base:charging_boar",
+     "base:avalanche_rider",
+     "base:bramble_hog",
+     "base:thornback_brute",
+     "base:briar_coat",
+     "base:carrion_crow",
+     "base:bone_picker",
+     "base:smoke_reader",
+     "base:star_chart_sibyl",
+     "base:runeblade_novice",
+     "base:glyph_knight",
+     "base:bitter_contender",
+     "base:feud_hound",
+     "base:sworn_challenger",
+     "base:arena_champion",
+     "base:call_out",
+     "base:blood_feud",
+     "base:burrow_tick",
+     "base:brood_warden",
+     "base:skittering_matron",
+     "base:hive_tyrant",
+     "base:lay_eggs",
+     "base:hatching_swarm",
+     "base:oathsworn_page",
+     "base:order_veteran",
+     "base:knight_errant",
+     "base:banner_of_oaths",
+     "base:oath_renewed",
+     "base:raw_levy",
+     "base:drill_yard_sergeant",
+     "base:levy_captain",
+     "base:garrison_commander",
+     "base:muster_horn",
+     "base:call_to_colours"
+    ],
+    "powers": [
+     "base:power_vanguard",
+     "base:power_tempered_steel",
+     "base:power_red_harvest",
+     "base:power_ember",
+     "base:power_deep_roots",
+     "base:power_kindling",
+     "base:power_quick_study",
+     "base:power_war_banner",
+     "base:power_mana_well",
+     "base:power_hearthfire",
+     "base:power_sharpened_spears",
+     "base:power_padded_gambeson",
+     "base:power_loose_sparks",
+     "base:power_first_blood",
+     "base:power_watchful_eye",
+     "base:power_spare_whetstone",
+     "base:power_cold_snap",
+     "base:power_scarred_resolve",
+     "base:power_winding_key",
+     "base:power_call_to_arms",
+     "base:power_grave_whispers",
+     "base:power_leaking_satchel",
+     "base:power_light_pockets",
+     "base:power_map_of_the_road",
+     "base:power_rallying_horn",
+     "base:power_twin_fangs",
+     "base:power_living_bulwark",
+     "base:power_arcane_reserve",
+     "base:power_smiths_tithe",
+     "base:power_hoarfrost_veil",
+     "base:power_bloodletter",
+     "base:power_gearwound_heart",
+     "base:power_muster_drums",
+     "base:power_second_wind",
+     "base:power_ink_drinker",
+     "base:power_rummage_sale",
+     "base:power_lantern_of_plenty",
+     "base:power_heralds_banner",
+     "base:power_deep_pockets",
+     "base:power_storm_of_blades",
+     "base:power_unbreaking_oath",
+     "base:power_echoing_verse",
+     "base:power_masterwork_kit",
+     "base:power_white_silence",
+     "base:power_covenant_of_scars",
+     "base:power_hastened_hours",
+     "base:power_endless_column",
+     "base:power_restless_dead",
+     "base:power_unwritten_end",
+     "base:power_cartographers_luck",
+     "base:power_overflowing_well",
+     "base:power_crown_of_conquest",
+     "base:power_everwinter",
+     "base:power_phoenix_ember",
+     "base:power_library_of_ages",
+     "base:power_titans_stride",
+     "base:power_star_well"
+    ],
+    "relics": [
+     "base:relic_whetstone",
+     "base:relic_ember_coal",
+     "base:relic_sturdy_boots",
+     "base:relic_old_tome",
+     "base:relic_war_horn",
+     "base:relic_anvil_heart",
+     "base:relic_hourglass",
+     "base:relic_star_shard",
+     "base:relic_rime_pin",
+     "base:relic_glacier_shard",
+     "base:relic_winters_hold",
+     "base:relic_scar_salve",
+     "base:relic_bramble_clasp",
+     "base:relic_martyrs_brand",
+     "base:relic_chalk_circle",
+     "base:relic_inkwell_of_sparks",
+     "base:relic_crown_of_echoes",
+     "base:relic_leather_strap",
+     "base:relic_bellows",
+     "base:relic_starforged_anvil",
+     "base:relic_masons_level",
+     "base:relic_cracked_sundial",
+     "base:relic_ashen_hourglass",
+     "base:relic_rally_whistle",
+     "base:relic_warren_lantern",
+     "base:relic_drowned_bell",
+     "base:relic_grave_lily",
+     "base:relic_mourning_veil",
+     "base:relic_emberheart_reliquary",
+     "base:relic_motheaten_page",
+     "base:relic_silent_quill",
+     "base:relic_unbound_index",
+     "base:relic_tinkers_pouch",
+     "base:relic_scrap_sack",
+     "base:relic_tinderbox",
+     "base:relic_feather_charm",
+     "base:relic_mist_cloak_clasp",
+     "base:relic_skyroad_map",
+     "base:relic_stoneroot_heart",
+     "base:relic_thiefs_glove",
+     "base:relic_borrowed_purse",
+     "base:relic_phantom_quiver",
+     "base:relic_oathstone_ring",
+     "base:relic_banked_coals",
+     "base:relic_splitting_maul",
+     "base:relic_gardeners_shears",
+     "base:relic_rotting_censer",
+     "base:relic_heralds_horn",
+     "base:relic_saga_medallion",
+     "base:relic_briar_bracer",
+     "base:relic_grief_token",
+     "base:relic_omen_candle",
+     "base:relic_scavengers_sack",
+     "base:relic_duelists_tally",
+     "base:relic_brood_jar",
+     "base:relic_order_charter",
+     "base:relic_recruiting_drum"
+    ]
+   },
+   "unlock": {
+    "adventures_won": 4
+   },
+   "xp": {
+    "per_win": 90,
+    "completion": 800
+   },
+   "rewards": {
+    "win": {
+     "fragments": 45,
+     "gemstones": 105,
+     "stardust": 175,
+     "star_crystals": 1
+    },
+    "loss": {
+     "fragments": 5,
+     "gemstones": 18
+    }
+   },
+   "art": {
+    "motif": "flame",
+    "hue": 18
+   },
+   "nodes": [
+    {
+     "id": "boon0",
+     "type": "power",
+     "name": "Starting Boon",
+     "description": "Every journey starts with a gift: choose one of three powers.",
+     "reward": {
+      "choose": "power"
+     },
+     "x": 0,
+     "y": 1,
+     "next": [
+      "a1",
+      "a2"
+     ]
+    },
+    {
+     "id": "a1",
+     "type": "encounter",
+     "name": "Nesting Cliffs",
+     "description": "Every ledge has a nest, and every nest has teeth.",
+     "enemy": {
+      "cards": [
+       "beyond:anvil_drake",
+       "beyond:anvil_drake",
+       "beyond:armoured_wyrm",
+       "beyond:armoured_wyrm",
+       "beyond:bellows_hand",
+       "beyond:bellows_hand",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:forge_apprentice",
+       "beyond:forge_apprentice",
+       "beyond:hammer_and_scale",
+       "beyond:hammer_and_scale",
+       "beyond:scale_buckler",
+       "beyond:scale_buckler",
+       "beyond:scalecoat_drake",
+       "beyond:scalecoat_drake",
+       "beyond:wyrmfang_spear",
+       "beyond:wyrmfang_spear"
+      ],
+      "nexus": 8,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 10,
+      "choose": "card"
+     },
+     "x": 1,
+     "y": 0,
+     "next": [
+      "ally0"
+     ]
+    },
+    {
+     "id": "a2",
+     "type": "encounter",
+     "name": "Rider Camp",
+     "description": "Lances and saddles by the fire.",
+     "enemy": {
+      "cards": [
+       "beyond:ashwing_broodling",
+       "beyond:ashwing_broodling",
+       "beyond:clan_lancer",
+       "beyond:clan_lancer",
+       "beyond:fledgling_rider",
+       "beyond:fledgling_rider",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:saddle_up",
+       "beyond:saddle_up",
+       "beyond:saddled_drake",
+       "beyond:saddled_drake",
+       "beyond:veteran_skyrider",
+       "beyond:veteran_skyrider"
+      ],
+      "nexus": 8,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 10,
+      "choose": "card"
+     },
+     "x": 1,
+     "y": 2,
+     "next": [
+      "ally0"
+     ]
+    },
+    {
+     "id": "ally0",
+     "type": "champion",
+     "name": "Sworn Ally",
+     "description": "A champion joins you after your first battle. Their two support cards arrive with an item each.",
+     "reward": {
+      "choose": "champion",
+      "support_items": 1
+     },
+     "x": 2,
+     "y": 1,
+     "next": [
+      "p0_0",
+      "p0_1"
+     ]
+    },
+    {
+     "id": "p0_0",
+     "type": "encounter",
+     "name": "Ash Slopes",
+     "description": "Something moves under the ash.",
+     "enemy": {
+      "cards": [
+       "beyond:big_sister_drake",
+       "beyond:big_sister_drake",
+       "beyond:eldest_brother",
+       "beyond:eldest_brother",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:imprinted_youngling",
+       "beyond:imprinted_youngling",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:nursery_drake",
+       "beyond:nursery_drake",
+       "beyond:playful_whelp",
+       "beyond:playful_whelp",
+       "beyond:village_kid",
+       "beyond:village_kid"
+      ],
+      "nexus": 11,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 20,
+      "choose": "card"
+     },
+     "x": 3,
+     "y": 0,
+     "next": [
+      "p1_0",
+      "p1_1"
+     ]
+    },
+    {
+     "id": "p0_1",
+     "type": "encounter",
+     "name": "Hatching Grounds",
+     "description": "The eggs are warm, and so are the guards.",
+     "enemy": {
+      "cards": [
+       "beyond:cloud_courier",
+       "beyond:cloud_courier",
+       "beyond:doll_parade",
+       "beyond:doll_parade",
+       "beyond:empty_treasury",
+       "beyond:empty_treasury",
+       "beyond:fly_home",
+       "beyond:fly_home",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:following_wind",
+       "beyond:following_wind",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:stormwing",
+       "beyond:stormwing",
+       "beyond:talon_diver",
+       "beyond:talon_diver",
+       "beyond:wind_pup",
+       "beyond:wind_pup"
+      ],
+      "nexus": 11,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 20,
+      "choose": "item"
+     },
+     "x": 3,
+     "y": 2,
+     "next": [
+      "p1_2"
+     ]
+    },
+    {
+     "id": "p1_0",
+     "type": "shop",
+     "name": "Clan Market",
+     "shop": {
+      "cards": 4,
+      "powers": 1
+     },
+     "x": 4,
+     "y": 0,
+     "next": [
+      "p2_0",
+      "p2_1"
+     ]
+    },
+    {
+     "id": "p1_1",
+     "type": "event",
+     "name": "Duelist's Circle",
+     "description": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+     "event": {
+      "text": "A ring of torches and a fighter who has never lost. Beat them and their patron pays well.",
+      "art": "event",
+      "options": [
+       {
+        "label": "Step into the ring (a battle for a rare power)",
+        "fight": {
+         "name": "The Undefeated",
+         "enemy": {
+          "deck": "base:deck_sennet",
+          "nexus": 10,
+          "powers": [
+           "base:power_thick_hide"
+          ],
+          "personality": "midrange"
+         },
+         "reward": {
+          "gold": 20,
+          "choose": "power",
+          "min_rarity": "rare"
+         }
+        }
+       },
+       {
+        "label": "Walk on",
+        "reward": {}
+       }
+      ]
+     },
+     "x": 4,
+     "y": 1,
+     "next": [
+      "p2_0"
+     ]
+    },
+    {
+     "id": "p1_2",
+     "type": "item",
+     "name": "Scale Smith",
+     "description": "Choose an item for one of your champion cards.",
+     "reward": {
+      "choose": "item",
+      "target": "champion"
+     },
+     "x": 4,
+     "y": 2,
+     "next": [
+      "p2_1"
+     ]
+    },
+    {
+     "id": "p2_0",
+     "type": "encounter",
+     "name": "Bone Gully",
+     "description": "Old drakes come here to shed.",
+     "enemy": {
+      "cards": [
+       "beyond:brood_guard",
+       "beyond:brood_guard",
+       "beyond:clutch_drakeling",
+       "beyond:clutch_drakeling",
+       "beyond:egg_gatherer",
+       "beyond:egg_gatherer",
+       "beyond:ember_nursemaid",
+       "beyond:ember_nursemaid",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:nest_warden",
+       "beyond:nest_warden",
+       "beyond:warm_the_clutch",
+       "beyond:warm_the_clutch"
+      ],
+      "nexus": 11,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 20,
+      "choose": "card"
+     },
+     "x": 5,
+     "y": 0,
+     "next": [
+      "p3_boss"
+     ]
+    },
+    {
+     "id": "p2_1",
+     "type": "elite",
+     "name": "The Wing of Lancers",
+     "description": "Elite: a whole flight of riders in formation.",
+     "enemy": {
+      "cards": [
+       "beyond:anvil_drake",
+       "beyond:anvil_drake",
+       "beyond:armoured_wyrm",
+       "beyond:armoured_wyrm",
+       "beyond:bellows_hand",
+       "beyond:bellows_hand",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:forge_apprentice",
+       "beyond:forge_apprentice",
+       "beyond:hammer_and_scale",
+       "beyond:hammer_and_scale",
+       "beyond:scale_buckler",
+       "beyond:scale_buckler",
+       "beyond:scalecoat_drake",
+       "beyond:scalecoat_drake",
+       "beyond:wyrmfang_spear",
+       "beyond:wyrmfang_spear"
+      ],
+      "nexus": 12,
+      "personality": "midrange",
+      "powers": [
+       "base:elite_shield_wall"
+      ]
+     },
+     "reward": {
+      "gold": 25,
+      "choose": "power"
+     },
+     "x": 5,
+     "y": 2,
+     "next": [
+      "p3_boss"
+     ]
+    },
+    {
+     "id": "p3_boss",
+     "type": "boss",
+     "name": "Rangva of the Clans",
+     "description": "Mid-boss: the clan chief rallies every drake on the mountain. Beat it for a champion item and a power.",
+     "enemy": {
+      "cards": [
+       "beyond:clan_drake",
+       "beyond:clan_drake",
+       "beyond:clan_runner",
+       "beyond:clan_runner",
+       "beyond:clan_whelp",
+       "beyond:clan_whelp",
+       "beyond:empty_treasury",
+       "beyond:empty_treasury",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:rangva",
+       "beyond:rangva",
+       "beyond:scarred_warwing",
+       "beyond:scarred_warwing",
+       "beyond:war_drum_drake",
+       "beyond:war_drum_drake",
+       "beyond:warhorn_of_the_clans",
+       "beyond:warhorn_of_the_clans"
+      ],
+      "nexus": 14,
+      "powers": [
+       "base:boss_legion_prefect"
+      ],
+      "personality": "boss"
+     },
+     "reward": {
+      "gold": 30,
+      "choose": "item",
+      "target": "champion",
+      "then": {
+       "choose": "power"
+      }
+     },
+     "x": 6,
+     "y": 1,
+     "next": [
+      "p4_0",
+      "p4_1"
+     ]
+    },
+    {
+     "id": "p4_0",
+     "type": "healer",
+     "name": "Hot Spring",
+     "heal": 12,
+     "x": 7,
+     "y": 0,
+     "next": [
+      "p5_0"
+     ]
+    },
+    {
+     "id": "p4_1",
+     "type": "shop",
+     "name": "Scale Trader",
+     "shop": {
+      "cards": 3,
+      "powers": 2
+     },
+     "x": 7,
+     "y": 2,
+     "next": [
+      "p5_1"
+     ]
+    },
+    {
+     "id": "p5_0",
+     "type": "encounter",
+     "name": "Scale Forge",
+     "description": "Smiths who work in dragon scale.",
+     "enemy": {
+      "cards": [
+       "beyond:ashwing_broodling",
+       "beyond:ashwing_broodling",
+       "beyond:clan_lancer",
+       "beyond:clan_lancer",
+       "beyond:fledgling_rider",
+       "beyond:fledgling_rider",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:saddle_up",
+       "beyond:saddle_up",
+       "beyond:saddled_drake",
+       "beyond:saddled_drake",
+       "beyond:veteran_skyrider",
+       "beyond:veteran_skyrider"
+      ],
+      "nexus": 11,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 20,
+      "choose": "card"
+     },
+     "x": 8,
+     "y": 0,
+     "next": [
+      "p6_0",
+      "p6_1"
+     ]
+    },
+    {
+     "id": "p5_1",
+     "type": "encounter",
+     "name": "Windy Ledge",
+     "description": "One step wrong and you fly, briefly.",
+     "enemy": {
+      "cards": [
+       "beyond:big_sister_drake",
+       "beyond:big_sister_drake",
+       "beyond:eldest_brother",
+       "beyond:eldest_brother",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:imprinted_youngling",
+       "beyond:imprinted_youngling",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:nursery_drake",
+       "beyond:nursery_drake",
+       "beyond:playful_whelp",
+       "beyond:playful_whelp",
+       "beyond:village_kid",
+       "beyond:village_kid"
+      ],
+      "nexus": 11,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 20,
+      "choose": "card"
+     },
+     "x": 8,
+     "y": 2,
+     "next": [
+      "wf_trader",
+      "p6_1"
+     ]
+    },
+    {
+     "id": "p6_0",
+     "type": "power",
+     "name": "Fire Altar",
+     "reward": {
+      "choose": "power"
+     },
+     "x": 9,
+     "y": 0,
+     "next": [
+      "p7_0"
+     ]
+    },
+    {
+     "id": "p6_1",
+     "type": "treasure",
+     "name": "Dropped Hoard",
+     "x": 9,
+     "y": 1,
+     "next": [
+      "p7_0",
+      "p7_1"
+     ]
+    },
+    {
+     "id": "wf_trader",
+     "type": "trader",
+     "name": "The Ember Keeper",
+     "trader": "base:trader_ember_keeper",
+     "description": "She keeps a coal that never dies. For a price she will set one aside for you.",
+     "x": 9,
+     "y": 2,
+     "next": [
+      "p7_1",
+      "p7_0"
+     ]
+    },
+    {
+     "id": "p7_0",
+     "type": "encounter",
+     "name": "Smoke Caves",
+     "description": "Hot breath in the dark.",
+     "enemy": {
+      "cards": [
+       "beyond:cloud_courier",
+       "beyond:cloud_courier",
+       "beyond:doll_parade",
+       "beyond:doll_parade",
+       "beyond:empty_treasury",
+       "beyond:empty_treasury",
+       "beyond:fly_home",
+       "beyond:fly_home",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:following_wind",
+       "beyond:following_wind",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:stormwing",
+       "beyond:stormwing",
+       "beyond:talon_diver",
+       "beyond:talon_diver",
+       "beyond:wind_pup",
+       "beyond:wind_pup"
+      ],
+      "nexus": 11,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 20,
+      "choose": "item"
+     },
+     "x": 10,
+     "y": 0,
+     "next": [
+      "p8_boss"
+     ]
+    },
+    {
+     "id": "p7_1",
+     "type": "elite",
+     "name": "The Hoard Guard",
+     "description": "Elite: they would die for one more coin.",
+     "enemy": {
+      "cards": [
+       "beyond:brood_guard",
+       "beyond:brood_guard",
+       "beyond:clutch_drakeling",
+       "beyond:clutch_drakeling",
+       "beyond:egg_gatherer",
+       "beyond:egg_gatherer",
+       "beyond:ember_nursemaid",
+       "beyond:ember_nursemaid",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:nest_warden",
+       "beyond:nest_warden",
+       "beyond:warm_the_clutch",
+       "beyond:warm_the_clutch"
+      ],
+      "nexus": 12,
+      "personality": "midrange",
+      "powers": [
+       "base:elite_bloodthirst"
+      ]
+     },
+     "reward": {
+      "gold": 25,
+      "choose": "power"
+     },
+     "x": 10,
+     "y": 2,
+     "next": [
+      "p8_boss"
+     ]
+    },
+    {
+     "id": "p8_boss",
+     "type": "boss",
+     "name": "Glimmerscale",
+     "description": "Mid-boss: a hoard dragon who pays her allies in gold. Beat it for a champion item and a power.",
+     "enemy": {
+      "cards": [
+       "beyond:clan_merchant",
+       "beyond:clan_merchant",
+       "beyond:coin_snatcher",
+       "beyond:coin_snatcher",
+       "beyond:coin_snatcher",
+       "beyond:coinscale_drake",
+       "beyond:coinscale_drake",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:gilded_drakeling",
+       "beyond:gilded_drakeling",
+       "beyond:glimmerscale",
+       "beyond:glimmerscale",
+       "beyond:gold_rush",
+       "beyond:gold_rush",
+       "beyond:treasure_drake"
+      ],
+      "nexus": 15,
+      "powers": [
+       "base:boss_pass_warden"
+      ],
+      "personality": "boss"
+     },
+     "reward": {
+      "gold": 30,
+      "choose": "item",
+      "target": "champion",
+      "then": {
+       "choose": "power"
+      }
+     },
+     "x": 11,
+     "y": 1,
+     "next": [
+      "p9_0",
+      "p9_1"
+     ]
+    },
+    {
+     "id": "p9_0",
+     "type": "healer",
+     "name": "Ember Shrine",
+     "heal": 12,
+     "x": 12,
+     "y": 0,
+     "next": [
+      "p10_0",
+      "p10_1"
+     ]
+    },
+    {
+     "id": "p9_1",
+     "type": "power",
+     "name": "Wyrm Shrine",
+     "reward": {
+      "choose": "power"
+     },
+     "x": 12,
+     "y": 2,
+     "next": [
+      "p10_1",
+      "p10_0"
+     ]
+    },
+    {
+     "id": "p10_0",
+     "type": "encounter",
+     "name": "Lava Bridge",
+     "description": "The bridge is hot. So are the guards.",
+     "enemy": {
+      "cards": [
+       "beyond:anvil_drake",
+       "beyond:anvil_drake",
+       "beyond:armoured_wyrm",
+       "beyond:armoured_wyrm",
+       "beyond:bellows_hand",
+       "beyond:bellows_hand",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:forge_apprentice",
+       "beyond:forge_apprentice",
+       "beyond:hammer_and_scale",
+       "beyond:hammer_and_scale",
+       "beyond:scale_buckler",
+       "beyond:scale_buckler",
+       "beyond:scalecoat_drake",
+       "beyond:scalecoat_drake",
+       "beyond:wyrmfang_spear",
+       "beyond:wyrmfang_spear"
+      ],
+      "nexus": 12,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 20,
+      "choose": "card"
+     },
+     "x": 13,
+     "y": 0,
+     "next": [
+      "p11_0",
+      "p11_1"
+     ]
+    },
+    {
+     "id": "p10_1",
+     "type": "encounter",
+     "name": "Nesting Cliffs II",
+     "description": "Every ledge has a nest, and every nest has teeth.",
+     "enemy": {
+      "cards": [
+       "beyond:ashwing_broodling",
+       "beyond:ashwing_broodling",
+       "beyond:clan_lancer",
+       "beyond:clan_lancer",
+       "beyond:fledgling_rider",
+       "beyond:fledgling_rider",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:saddle_up",
+       "beyond:saddle_up",
+       "beyond:saddled_drake",
+       "beyond:saddled_drake",
+       "beyond:veteran_skyrider",
+       "beyond:veteran_skyrider"
+      ],
+      "nexus": 12,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 20,
+      "choose": "card"
+     },
+     "x": 13,
+     "y": 2,
+     "next": [
+      "p11_2"
+     ]
+    },
+    {
+     "id": "p11_0",
+     "type": "relic",
+     "name": "Clan Treasury",
+     "x": 14,
+     "y": 0,
+     "next": [
+      "p12_boss"
+     ]
+    },
+    {
+     "id": "p11_1",
+     "type": "upgrade",
+     "name": "Riding School",
+     "description": "Upgrade a card in your deck.",
+     "x": 14,
+     "y": 1,
+     "next": [
+      "p12_boss"
+     ]
+    },
+    {
+     "id": "p11_2",
+     "type": "event",
+     "name": "The Gambler's Cup",
+     "description": "Three cups, one coin, and a grin that has cheated better travellers than you.",
+     "event": {
+      "text": "Three cups, one coin, and a grin that has cheated better travellers than you.",
+      "art": "event",
+      "options": [
+       {
+        "label": "Bet 30 gold",
+        "cost": {
+         "gold": 30
+        },
+        "outcomes": [
+         {
+          "weight": 45,
+          "label": "win 80 gold",
+          "text": "The coin was under your cup!",
+          "reward": {
+           "gold": 80
+          }
+         },
+         {
+          "weight": 40,
+          "label": "get 10 back",
+          "text": "Close. He tosses you a few coins for your trouble.",
+          "reward": {
+           "gold": 10
+          }
+         },
+         {
+          "weight": 15,
+          "label": "a relic instead",
+          "text": "He pays in trinkets instead of coin.",
+          "reward": {
+           "choose": "relic",
+           "count": 2
+          }
+         }
+        ]
+       },
+       {
+        "label": "Walk on",
+        "reward": {}
+       }
+      ]
+     },
+     "x": 14,
+     "y": 2,
+     "next": [
+      "p12_boss"
+     ]
+    },
+    {
+     "id": "p12_boss",
+     "type": "boss",
+     "name": "Vyrrith the Shedding",
+     "description": "Mid-boss: each time you kill her, something bigger crawls out. Beat it for a champion item and a power.",
+     "enemy": {
+      "cards": [
+       "beyond:carrion_whelp",
+       "beyond:carrion_whelp",
+       "beyond:cast_off_husk",
+       "beyond:cast_off_husk",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:great_shedder",
+       "beyond:great_shedder",
+       "beyond:husk_drake",
+       "beyond:husk_drake",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:moult_elder",
+       "beyond:moult_elder",
+       "beyond:shedding_drake",
+       "beyond:shedding_drake",
+       "beyond:vyrrith",
+       "beyond:vyrrith"
+      ],
+      "nexus": 16,
+      "powers": [
+       "base:boss_ash_ferryman"
+      ],
+      "personality": "boss"
+     },
+     "reward": {
+      "gold": 30,
+      "choose": "item",
+      "target": "champion",
+      "then": {
+       "choose": "power"
+      }
+     },
+     "x": 15,
+     "y": 1,
+     "next": [
+      "p13_0",
+      "p13_1"
+     ]
+    },
+    {
+     "id": "p13_0",
+     "type": "healer",
+     "name": "Rider's Rest",
+     "heal": 12,
+     "x": 16,
+     "y": 0,
+     "next": [
+      "p14_0",
+      "p14_1"
+     ]
+    },
+    {
+     "id": "p13_1",
+     "type": "treasure",
+     "name": "Abandoned Nest",
+     "x": 16,
+     "y": 2,
+     "next": [
+      "p14_1",
+      "p14_0"
+     ]
+    },
+    {
+     "id": "p14_0",
+     "type": "encounter",
+     "name": "Rider Camp II",
+     "description": "Lances and saddles by the fire.",
+     "enemy": {
+      "cards": [
+       "beyond:big_sister_drake",
+       "beyond:big_sister_drake",
+       "beyond:eldest_brother",
+       "beyond:eldest_brother",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:imprinted_youngling",
+       "beyond:imprinted_youngling",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:nursery_drake",
+       "beyond:nursery_drake",
+       "beyond:playful_whelp",
+       "beyond:playful_whelp",
+       "beyond:village_kid",
+       "beyond:village_kid"
+      ],
+      "nexus": 12,
+      "personality": "midrange",
+      "powers": []
+     },
+     "reward": {
+      "gold": 20,
+      "choose": "card"
+     },
+     "x": 17,
+     "y": 0,
+     "next": [
+      "p15_0",
+      "p15_1"
+     ]
+    },
+    {
+     "id": "p14_1",
+     "type": "elite",
+     "name": "The Brood Keepers",
+     "description": "Elite: they defend the clutch to the last egg.",
+     "enemy": {
+      "cards": [
+       "beyond:cloud_courier",
+       "beyond:cloud_courier",
+       "beyond:doll_parade",
+       "beyond:doll_parade",
+       "beyond:empty_treasury",
+       "beyond:empty_treasury",
+       "beyond:fly_home",
+       "beyond:fly_home",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:following_wind",
+       "beyond:following_wind",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:stormwing",
+       "beyond:stormwing",
+       "beyond:talon_diver",
+       "beyond:talon_diver",
+       "beyond:wind_pup",
+       "beyond:wind_pup"
+      ],
+      "nexus": 13,
+      "personality": "midrange",
+      "powers": [
+       "base:elite_undertow"
+      ]
+     },
+     "reward": {
+      "gold": 25,
+      "choose": "relic"
+     },
+     "x": 17,
+     "y": 2,
+     "next": [
+      "p15_2"
+     ]
+    },
+    {
+     "id": "p15_0",
+     "type": "removal",
+     "name": "Lava Pit",
+     "description": "Remove cards you no longer want from your deck.",
+     "x": 18,
+     "y": 0,
+     "next": [
+      "p16_0",
+      "p16_1",
+      "hidden_trail"
+     ]
+    },
+    {
+     "id": "p15_1",
+     "type": "power",
+     "name": "Forgotten Shrine",
+     "reward": {
+      "choose": "power"
+     },
+     "x": 18,
+     "y": 1,
+     "next": [
+      "p16_0",
+      "hidden_trail"
+     ]
+    },
+    {
+     "id": "p15_2",
+     "type": "gold",
+     "name": "Gold Seam",
+     "reward": {
+      "gold": 35
+     },
+     "x": 18,
+     "y": 2,
+     "next": [
+      "p16_1",
+      "hidden_trail"
+     ]
+    },
+    {
+     "id": "p16_0",
+     "type": "healer",
+     "name": "Campfire",
+     "heal": 12,
+     "x": 19,
+     "y": 0,
+     "next": [
+      "final"
+     ]
+    },
+    {
+     "id": "p16_1",
+     "type": "event",
+     "name": "The Hanged Key",
+     "description": "A brass key hangs from a dead lantern. Somewhere on this road there is a lock it fits.",
+     "event": {
+      "text": "A brass key hangs from a dead lantern. Somewhere on this road there is a lock it fits.",
+      "art": "event",
+      "options": [
+       {
+        "label": "Take the key (a locked vault may open later)",
+        "flags": [
+         "brass_key"
+        ],
+        "text": "The key is warm in your hand.",
+        "reward": {
+         "gold": 5
+        }
+       },
+       {
+        "label": "Melt it down (15 gold)",
+        "reward": {
+         "gold": 15
+        }
+       }
+      ]
+     },
+     "x": 19,
+     "y": 2,
+     "next": [
+      "final"
+     ]
+    },
+    {
+     "id": "final",
+     "type": "boss",
+     "name": "Thorvaxis the Mountain",
+     "description": "Boss: the oldest wyrm sleeps on the summit, and the summit is him.",
+     "enemy": {
+      "cards": [
+       "beyond:ash_wyrm",
+       "beyond:ash_wyrm",
+       "beyond:burning_ascent",
+       "beyond:burning_ascent",
+       "beyond:cinder_drakeling",
+       "beyond:cinder_drakeling",
+       "beyond:cliff_drake",
+       "beyond:cliff_drake",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:old_bone_drake",
+       "beyond:old_bone_drake",
+       "beyond:ridge_drake",
+       "beyond:ridge_drake",
+       "beyond:ridge_whelp",
+       "beyond:ridge_whelp",
+       "beyond:thorvaxis",
+       "beyond:thorvaxis",
+       "beyond:wake_the_ancients"
+      ],
+      "nexus": 19,
+      "powers": [
+       "beyond:boss_wyrmfire"
+      ],
+      "personality": "boss"
+     },
+     "reward": {
+      "gold": 60,
+      "choose": "relic"
+     },
+     "x": 20,
+     "y": 1,
+     "next": []
+    },
+    {
+     "id": "hidden_trail",
+     "type": "elite",
+     "name": "Hidden Trail",
+     "x": 19,
+     "y": 3,
+     "next": [
+      "hidden_boss"
+     ],
+     "secret": {
+      "elites": 2
+     },
+     "enemy": {
+      "cards": [
+       "beyond:cloud_courier",
+       "beyond:cloud_courier",
+       "beyond:doll_parade",
+       "beyond:doll_parade",
+       "beyond:empty_treasury",
+       "beyond:empty_treasury",
+       "beyond:fly_home",
+       "beyond:fly_home",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:following_wind",
+       "beyond:following_wind",
+       "beyond:mimic_hatchling",
+       "beyond:mimic_hatchling",
+       "beyond:stormwing",
+       "beyond:stormwing",
+       "beyond:talon_diver",
+       "beyond:talon_diver",
+       "beyond:wind_pup",
+       "beyond:wind_pup"
+      ],
+      "nexus": 15,
+      "personality": "midrange",
+      "powers": [
+       "base:elite_undertow",
+       "base:secret_trail_warden"
+      ]
+     },
+     "reward": {
+      "gold": 40,
+      "choose": "power",
+      "min_rarity": "epic"
+     },
+     "description": "A hidden path: it appeared because you met its condition. Its guard is tough; the boss behind it is tougher."
+    },
+    {
+     "id": "hidden_boss",
+     "type": "boss",
+     "name": "Ysra's Firestorm",
+     "x": 20,
+     "y": 3,
+     "next": [],
+     "secret": {
+      "elites": 2,
+      "visited": [
+       "hidden_trail"
+      ]
+     },
+     "secret_boss": true,
+     "enemy": {
+      "cards": [
+       "beyond:ember_acolyte",
+       "beyond:ember_acolyte",
+       "beyond:ember_drake",
+       "beyond:ember_drake",
+       "beyond:firebreath_drake",
+       "beyond:firebreath_drake",
+       "beyond:follow_the_leader",
+       "beyond:follow_the_leader",
+       "beyond:kindle_the_flame",
+       "beyond:kindle_the_flame",
+       "beyond:searing_gust",
+       "beyond:searing_gust",
+       "beyond:spark_drake",
+       "beyond:spark_drake",
+       "beyond:ysra",
+       "beyond:ysra"
+      ],
+      "nexus": 21,
+      "powers": [
+       "base:secret_ember_court"
+      ],
+      "personality": "boss"
+     },
+     "reward": {
+      "gold": 110,
+      "choose": "relic",
+      "min_rarity": "epic",
+      "then": {
+       "choose": "power",
+       "min_rarity": "legendary"
+      }
+     },
+     "description": "Secret boss: the clans' greatest rider waits above the clouds with her flame-drake. Beat it for an epic relic and a legendary power."
+    }
+   ]
+  }
+ ]
+}

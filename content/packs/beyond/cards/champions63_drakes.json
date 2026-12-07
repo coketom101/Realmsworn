@@ -1,0 +1,6514 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "beyond:vashka",
+      "name": "Broodmother Vashka",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "beyond:eggbound"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay a Drake Egg. Level up: 3 Drake Eggs have hatched.",
+      "level_up": {
+        "counter": "eggs_hatched",
+        "at_least": 3,
+        "into": "beyond:vashka_2"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:vashka_2",
+      "name": "Vashka, Mother of the Aerie",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:eggbound"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The brood fills the sky"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "drake"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Lay a Drake Egg. Round End: If you have 6 drakes, you win. Level up: 8 Drake Eggs have hatched.",
+      "level_up": {
+        "counter": "eggs_hatched",
+        "at_least": 8,
+        "into": "beyond:vashka_3"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:vashka_3",
+      "name": "Vashka, Queen of a Thousand Wings",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:eggbound",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The brood fills the sky"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "drake"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Lay a Drake Egg and advance your landmarks 1. Round End: If you have 6 drakes, you win.",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:drake_egg",
+      "name": "Drake Egg",
+      "type": "landmark",
+      "cost": 1,
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ember_whelp"
+            },
+            {
+              "op": "add_counter",
+              "counter": "eggs_hatched",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Summon an Ember Whelp.",
+      "token": true,
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ember_whelp",
+      "name": "Ember Whelp",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "subtypes": [
+        "drake"
+      ],
+      "token": true,
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clutch_drakeling",
+      "name": "Clutch Drakeling",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:eggbound"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:brood_guard",
+      "name": "Brood Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:eggbound",
+        "tough"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:nest_warden",
+      "name": "Nest Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "beyond:eggbound"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your landmarks 1.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clutch_of_eggs",
+      "name": "Clutch of Eggs",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:drake_egg",
+          "count": 2
+        }
+      ],
+      "text": "Lay 2 Drake Eggs.",
+      "rarity": "common",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:warm_the_clutch",
+      "name": "Warm the Clutch",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Advance your landmarks 1. Draw 1.",
+      "rarity": "common",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:brood_matriarch",
+      "name": "Brood Matriarch",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "beyond:eggbound"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay a Drake Egg. Round Start: Advance your landmarks 1.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:aerie_hearth",
+      "name": "Aerie Hearth",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When an allied countdown ends, grant your drakes +1|+1.",
+      "rarity": "epic",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hatching_song",
+      "name": "Hatching Song",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Advance your landmarks 2. Grant your drakes +1|+1.",
+      "champion_spell_of": "beyond:vashka",
+      "rarity": "epic",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:egg_gatherer",
+      "name": "Egg Gatherer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay a Drake Egg.",
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_vashka",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ember_nursemaid",
+      "name": "Ember Nursemaid",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an allied countdown ends, draw 1 (once a round).",
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_vashka",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:brooding_ground",
+      "name": "Brooding Ground",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:drake_egg"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Lay a Drake Egg. Grant your drakes +1|+1.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_vashka",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hatchling_rush",
+      "name": "Hatchling Rush",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round",
+          "with_subtype": "drake"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "quick_attack",
+          "duration": "round",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Grant your drakes +1|+0 and Quick Attack this round.",
+      "rarity": "common",
+      "support_of": "beyond:champ_vashka",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clutch_sentinel",
+      "name": "Clutch Sentinel",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay a Drake Egg.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_vashka",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hungry_whelpling",
+      "name": "Hungry Whelpling",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Advance your landmarks 1.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_vashka",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hot_coals",
+      "name": "Hot Coals",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Advance your landmarks 2. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_vashka",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:mother_of_flames",
+      "name": "Mother of Flames",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay 2 Drake Eggs.",
+      "rarity": "epic",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_vashka",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:kestrel",
+      "name": "Kestrel Ashwing",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "beyond:mount",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you mount an ally, draw 1 (once a round). Level up: You've mounted 3 times.",
+      "level_up": {
+        "counter": "grafts",
+        "at_least": 3,
+        "into": "beyond:kestrel_2"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:kestrel_2",
+      "name": "Kestrel, Sky Lancer",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:mount",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you mount an ally, grant it Quick Attack and draw 1 (once a round). Level up: You've mounted 7 times.",
+      "level_up": {
+        "counter": "grafts",
+        "at_least": 7,
+        "into": "beyond:kestrel_3"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:kestrel_3",
+      "name": "Kestrel, Wing-Marshal",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:mount",
+        "quick_attack",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:mount"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you mount an ally, grant it Quick Attack and +2|+1. When a mounted ally strikes the enemy Nexus, draw 1 (once a round).",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:fledgling_rider",
+      "name": "Fledgling Rider",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:mount",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_lancer",
+      "name": "Clan Lancer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:mount",
+        "challenger"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:shield_rider",
+      "name": "Shield Rider",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "beyond:mount",
+        "tough"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:veteran_skyrider",
+      "name": "Veteran Skyrider",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:mount",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "rare",
+      "subtypes": [
+        "rider"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:saddled_drake",
+      "name": "Saddled Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:fledgling_rider"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Fledgling Rider in hand.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:saddle_up",
+      "name": "Saddle Up",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:fledgling_rider"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 1
+        }
+      ],
+      "text": "Create a Fledgling Rider in hand. It costs 1 less.",
+      "rarity": "common",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:riders_charge",
+      "name": "Riders' Charge",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "round",
+          "with_subtype": "drake"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "quick_attack",
+          "duration": "round",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Grant your drakes +2|+1 and Quick Attack this round.",
+      "rarity": "rare",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:wing_and_saddle",
+      "name": "Wing and Saddle",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:fledgling_rider"
+        },
+        {
+          "op": "buff",
+          "target": "strongest_ally",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Summon a Fledgling Rider. Grant your strongest ally +2|+2.",
+      "champion_spell_of": "beyond:kestrel",
+      "rarity": "epic",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:sky_squire",
+      "name": "Sky Squire",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "beyond:mount",
+        "scout"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_kestrel",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:harness_maker",
+      "name": "Harness Maker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you mount an ally, grant it +1|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "beyond:champ_kestrel",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:drake_saddle",
+      "name": "Drake Saddle",
+      "type": "equipment",
+      "cost": 2,
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:fledgling_rider"
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Create a Fledgling Rider in hand.",
+      "rarity": "common",
+      "support_of": "beyond:champ_kestrel",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:rider_ambush",
+      "name": "Rider Ambush",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:fledgling_rider"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Summon a Fledgling Rider. Grant your allies +1|+0 this round.",
+      "rarity": "common",
+      "support_of": "beyond:champ_kestrel",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:wind_rider",
+      "name": "Wind Rider",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:mount",
+        "elusive"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_kestrel",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ashwing_broodling",
+      "name": "Ashwing Broodling",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:clan_lancer"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Clan Lancer in hand.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_kestrel",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:rising_thermals",
+      "name": "Rising Thermals",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +1|+1 and Elusive this round.",
+      "rarity": "common",
+      "support_of": "beyond:champ_kestrel",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:elder_rider",
+      "name": "Elder Rider",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:mount",
+        "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "epic",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_kestrel",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:thorvaxis",
+      "name": "Thorvaxis",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "champion": true,
+      "keywords": [
+        "beyond:wyrmcall",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other drakes +1|+1. Level up: Wyrmcall has gone off 6 times.",
+      "level_up": {
+        "counter": "wyrmcalls",
+        "at_least": 6,
+        "into": "beyond:thorvaxis_2"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:thorvaxis_2",
+      "name": "Thorvaxis, the Wakened Wyrm",
+      "type": "unit",
+      "cost": 7,
+      "power": 8,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:wyrmcall",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Grant your other drakes +2|+0 this round. Round Start: The costliest unit in your hand costs 1 less. Level up: Wyrmcall has gone off 12 times.",
+      "level_up": {
+        "counter": "wyrmcalls",
+        "at_least": 12,
+        "into": "beyond:thorvaxis_3"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:thorvaxis_3",
+      "name": "Thorvaxis, the Mountain That Flies",
+      "type": "unit",
+      "cost": 7,
+      "power": 10,
+      "health": 10,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:wyrmcall",
+        "overwhelm",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 3,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "attacking_allies",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Grant other attackers +3|+0 and Overwhelm this round. Round Start: The costliest unit in your hand costs 2 less.",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:cinder_drakeling",
+      "name": "Cinder Drakeling",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:wyrmcall"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ridge_drake",
+      "name": "Ridge Drake",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:wyrmcall"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:cliff_drake",
+      "name": "Cliff Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:wyrmcall"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a drake.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:old_bone_drake",
+      "name": "Old Bone Drake",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:wyrmcall",
+        "overwhelm"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ash_wyrm",
+      "name": "Ash Wyrm",
+      "type": "unit",
+      "cost": 8,
+      "power": 9,
+      "health": 8,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 3 to the strongest enemy.",
+      "rarity": "epic",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:wake_the_ancients",
+      "name": "Wake the Ancients",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "reduce_cost",
+          "cards": "costliest_hand_unit",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "The costliest unit in your hand costs 2 less. Draw 1.",
+      "rarity": "common",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:aerie_feast",
+      "name": "Aerie Feast",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "subtype": "drake"
+        }
+      ],
+      "text": "Gain 1 mana gem. Draw a drake.",
+      "rarity": "rare",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:wyrm_hollow",
+      "name": "Wyrm Hollow",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: The costliest unit in your hand costs 1 less.",
+      "rarity": "epic",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:elders_roar",
+      "name": "Elder's Roar",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "costliest_hand_unit",
+          "amount": 2
+        }
+      ],
+      "text": "Grant your drakes +2|+2. The costliest unit in your hand costs 2 less.",
+      "champion_spell_of": "beyond:thorvaxis",
+      "rarity": "epic",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ridge_whelp",
+      "name": "Ridge Whelp",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "beyond:wyrmcall"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_thorvaxis",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:mountain_shaker",
+      "name": "Mountain Shaker",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 2 to all enemies.",
+      "rarity": "epic",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_thorvaxis",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:burning_ascent",
+      "name": "Burning Ascent",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Gain 1 mana gem. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_thorvaxis",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:wyrm_keeper",
+      "name": "Wyrm Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "text": "When you summon a unit costing 6 or more, grant it +2|+2.",
+      "rarity": "rare",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_thorvaxis",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:skyfall_drake",
+      "name": "Skyfall Drake",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "beyond:wyrmcall",
+        "overwhelm"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_thorvaxis",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:elder_scale",
+      "name": "Elder Scale",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 3,
+          "health": 3,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +3|+3 this round.",
+      "rarity": "common",
+      "support_of": "beyond:champ_thorvaxis",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ancient_awakening",
+      "name": "Ancient Awakening",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Gain 1 mana gem. Draw 2.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_thorvaxis",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:primeval_drake",
+      "name": "Primeval Drake",
+      "type": "unit",
+      "cost": 9,
+      "power": 10,
+      "health": 10,
+      "keywords": [
+        "overwhelm",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other drakes +2|+2.",
+      "rarity": "epic",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_thorvaxis",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:rangva",
+      "name": "Rangva Scalebreaker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "beyond:clanbond"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "drakes_summoned",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another drake, grant it +1|+0. Level up: You've summoned 5 other drakes.",
+      "level_up": {
+        "counter": "drakes_summoned",
+        "at_least": 5,
+        "into": "beyond:rangva_2"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:rangva_2",
+      "name": "Rangva, Breaker of Chiefs",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:clanbond",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "drakes_summoned",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another drake, grant it +1|+1. Round Start: Grant your drakes +1|+0. Level up: You've summoned 12 other drakes.",
+      "level_up": {
+        "counter": "drakes_summoned",
+        "at_least": 12,
+        "into": "beyond:rangva_3"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:rangva_3",
+      "name": "Rangva, Chief of All Clans",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:clanbond",
+        "quick_attack",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another drake, grant it +2|+1 and grant your other drakes +1|+0. Round Start: Grant your drakes +1|+0.",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_whelp",
+      "name": "Clan Whelp",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:clanbond"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_skirmisher",
+      "name": "Clan Skirmisher",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:clanbond",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_drake",
+      "name": "Clan Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:clanbond"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:scarred_warwing",
+      "name": "Scarred Warwing",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:clanbond",
+        "tough"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:warhorn_of_the_clans",
+      "name": "Warhorn of the Clans",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "round",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Grant your drakes +2|+1 this round.",
+      "rarity": "common",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:call_the_clans",
+      "name": "Call the Clans",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:clan_whelp",
+          "count": 2
+        }
+      ],
+      "text": "Summon 2 Clan Whelps.",
+      "rarity": "rare",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_elder",
+      "name": "Clan Elder",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:clanbond"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other drakes +1|+1.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clanhold",
+      "name": "Clanhold",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon a drake, grant it +0|+1 and +1|+0.",
+      "rarity": "epic",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:blood_of_the_clans",
+      "name": "Blood of the Clans",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:clan_whelp"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Summon a Clan Whelp. Grant your drakes +1|+1.",
+      "champion_spell_of": "beyond:rangva",
+      "rarity": "epic",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_runner",
+      "name": "Clan Runner",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "scout"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_rangva",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:war_drum_drake",
+      "name": "War-Drum Drake",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another drake, grant it +1|+0.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_rangva",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:rallying_roar",
+      "name": "Rallying Roar",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round",
+          "with_subtype": "drake"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant your drakes +1|+1 this round. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_rangva",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_banner",
+      "name": "Clan Banner",
+      "type": "equipment",
+      "cost": 2,
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Grant your other drakes +1|+0.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_rangva",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:shieldscale_drake",
+      "name": "Shieldscale Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "beyond:clanbond",
+        "tough"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_rangva",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:fanged_charger",
+      "name": "Fanged Charger",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 3,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "sub": [
+                  {
+                    "subtype_count": "drake"
+                  },
+                  1
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Grant me +1|+0 this round for each other drake you have.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_rangva",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_reunion",
+      "name": "Clan Reunion",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:clan_runner",
+          "count": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Summon 2 Clan Runners. Grant your drakes +1|+1.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_rangva",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:the_great_moot",
+      "name": "The Great Moot",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:clanbond",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other drakes +2|+2.",
+      "rarity": "epic",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_rangva",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:glimmerscale",
+      "name": "Glimmerscale",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "keywords": [
+        "beyond:glint"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create 2 Hoard Coins in hand. Level up: You've spent 4 Hoard Coins.",
+      "level_up": {
+        "counter": "coins_spent",
+        "at_least": 4,
+        "into": "beyond:glimmerscale_2"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:glimmerscale_2",
+      "name": "Glimmerscale, Hoard-Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:glint",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Hoard Coin in hand. Level up: You've spent 10 Hoard Coins.",
+      "level_up": {
+        "counter": "coins_spent",
+        "at_least": 10,
+        "into": "beyond:glimmerscale_3"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:glimmerscale_3",
+      "name": "Glimmerscale, the Golden Wyrm",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:glint",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": {
+                "subtype_count": "hoard",
+                "in": "hand"
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Hoard Coin in hand. When I attack: Grant other attackers +1|+0 this round for each Hoard Coin in your hand.",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hoard_coin",
+      "name": "Hoard Coin",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "refill_mana",
+          "amount": 1
+        },
+        {
+          "op": "gain_gold",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "coins_spent",
+          "amount": 1
+        }
+      ],
+      "text": "Refill 1 mana. If you win this battle, gain 1 gold.",
+      "subtypes": [
+        "hoard"
+      ],
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:coin_snatcher",
+      "name": "Coin Snatcher",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Hoard Coin in hand.",
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:gilded_drakeling",
+      "name": "Gilded Drakeling",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:glint"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hoard_sentry",
+      "name": "Hoard Sentry",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "beyond:glint"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Hoard Coin in hand.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:count_the_hoard",
+      "name": "Count the Hoard",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": {
+            "add": [
+              1,
+              {
+                "div": [
+                  {
+                    "subtype_count": "hoard",
+                    "in": "hand"
+                  },
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Draw 1, and 1 more for each 3 Hoard Coins in your hand.",
+      "rarity": "common",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:gold_rush",
+      "name": "Gold Rush",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:hoard_coin",
+          "count": 2
+        }
+      ],
+      "text": "Create 2 Hoard Coins in hand.",
+      "rarity": "common",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:treasure_drake",
+      "name": "Treasure Drake",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "beyond:glint",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create 2 Hoard Coins in hand.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:vault_of_glimmer",
+      "name": "Vault of Glimmer",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hoard"
+            }
+          ]
+        }
+      ],
+      "text": "When played: Create a Hoard Coin in hand. When you spend a Hoard Coin, grant your drakes +1|+0.",
+      "rarity": "epic",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:glittering_breath",
+      "name": "Glittering Breath",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:hoard_coin",
+          "count": 2
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "subtype_count": "hoard",
+            "in": "hand"
+          },
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Create 2 Hoard Coins in hand. Grant an ally +1|+0 this round for each Hoard Coin in your hand.",
+      "champion_spell_of": "beyond:glimmerscale",
+      "rarity": "epic",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:gold_hungry_whelp",
+      "name": "Gold-Hungry Whelp",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:glint"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_glimmerscale",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_merchant",
+      "name": "Clan Merchant",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Hoard Coin in hand.",
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_glimmerscale",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:golden_scales",
+      "name": "Golden Scales",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round",
+          "with_subtype": "drake"
+        },
+        {
+          "op": "create",
+          "card": "beyond:hoard_coin"
+        }
+      ],
+      "text": "Grant your drakes +1|+1 this round. Create a Hoard Coin in hand.",
+      "rarity": "common",
+      "support_of": "beyond:champ_glimmerscale",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:big_spender",
+      "name": "Big Spender",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "create",
+          "card": "beyond:hoard_coin"
+        }
+      ],
+      "text": "Draw 2. Create a Hoard Coin in hand.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_glimmerscale",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:coinscale_drake",
+      "name": "Coinscale Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:glint",
+        "elusive"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_glimmerscale",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hoard_vault",
+      "name": "Hoard Vault",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "hoard",
+                "in": "hand"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If you have 3 or more Hoard Coins in hand, grant your drakes +1|+1.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_glimmerscale",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:jewelled_drake",
+      "name": "Jewelled Drake",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:glint"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Create a Hoard Coin in hand.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_glimmerscale",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ancient_hoardwyrm",
+      "name": "Ancient Hoardwyrm",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "beyond:glint",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create 3 Hoard Coins in hand.",
+      "rarity": "epic",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_glimmerscale",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ysra",
+      "name": "Ysra Flamecaller",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "beyond:breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "beyond:breath",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your strongest other ally Breath. Level up: Breath has gone off 5 times.",
+      "level_up": {
+        "counter": "breaths",
+        "at_least": 5,
+        "into": "beyond:ysra_2"
+      },
+      "subtypes": [
+        "rider"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ysra_2",
+      "name": "Ysra, Voice of Fire",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:breath",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your strongest ally Breath. Level up: Breath has gone off 12 times.",
+      "level_up": {
+        "counter": "breaths",
+        "at_least": 12,
+        "into": "beyond:ysra_3"
+      },
+      "subtypes": [
+        "rider"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ysra_3",
+      "name": "Ysra, the Firestorm",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:breath",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:breath",
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:breath"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your drakes Breath. When an ally with Breath attacks, deal 1 to the enemy Nexus.",
+      "subtypes": [
+        "rider"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ember_acolyte",
+      "name": "Ember Acolyte",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:smoke_drake",
+      "name": "Smoke Drake",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:breath"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:firebreath_drake",
+      "name": "Firebreath Drake",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:breath"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:pyre_drake",
+      "name": "Pyre Drake",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "beyond:breath",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 2 to the strongest enemy.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:kindle_the_flame",
+      "name": "Kindle the Flame",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "beyond:breath",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Breath and +1|+0.",
+      "rarity": "common",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:searing_gust",
+      "name": "Searing Gust",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 2 to all enemies.",
+      "rarity": "rare",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ash_choked_sky",
+      "name": "Ash-Choked Sky",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "create",
+          "card": "beyond:kindle_the_flame"
+        }
+      ],
+      "text": "Deal 1 to all enemies. Create a Kindle the Flame in hand.",
+      "rarity": "rare",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:flamecallers_rite",
+      "name": "Flamecaller's Rite",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "beyond:breath",
+          "duration": "permanent",
+          "with_subtype": "drake"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Grant your drakes Breath and +1|+0.",
+      "champion_spell_of": "beyond:ysra",
+      "rarity": "epic",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:cinder_page",
+      "name": "Cinder Page",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Deal 1 to all enemies.",
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_ysra",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:spark_drake",
+      "name": "Spark Drake",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Deal 1 to the weakest enemy.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_ysra",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:lick_of_flame",
+      "name": "Lick of Flame",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "targets": [
+        "enemy_unit",
+        "ally_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "chosen2",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Deal 2 to an enemy. Grant an ally +1|+0 this round.",
+      "rarity": "common",
+      "support_of": "beyond:champ_ysra",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ember_drake",
+      "name": "Ember Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:breath"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_ysra",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:flamecaller_novice",
+      "name": "Flamecaller Novice",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:breath"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally with Breath attacks, grant it +0|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_ysra",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:scorchwing",
+      "name": "Scorchwing",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "beyond:breath",
+        "elusive"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_ysra",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:firestorm",
+      "name": "Firestorm",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to all enemies.",
+      "rarity": "epic",
+      "support_of": "beyond:champ_ysra",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:elder_flamecaller",
+      "name": "Elder Flamecaller",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "beyond:breath",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your strongest drake Breath this round.",
+      "rarity": "rare",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_ysra",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:tavi",
+      "name": "Tavi Skyclaw",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "champion": true,
+      "keywords": [
+        "beyond:wingborne",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally strikes the enemy Nexus, grant me +1|+0. Level up: Wingborne has gone off 4 times.",
+      "level_up": {
+        "counter": "wingborne",
+        "at_least": 4,
+        "into": "beyond:tavi_2"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:tavi_2",
+      "name": "Tavi, Wind-Raider",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:wingborne",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:wingborne"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon an ally with Wingborne, grant it +1|+0. Level up: Wingborne has gone off 10 times.",
+      "level_up": {
+        "counter": "wingborne",
+        "at_least": 10,
+        "into": "beyond:tavi_3"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:tavi_3",
+      "name": "Tavi, Queen of the High Winds",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:wingborne",
+        "elusive",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:wingborne"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:wingborne"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you summon an ally with Wingborne, grant it +1|+1 and Quick Attack. When an ally with Wingborne strikes the enemy Nexus, draw 1 (once a round).",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:gust_drakeling",
+      "name": "Gust Drakeling",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:wingborne",
+        "elusive"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:cloud_courier",
+      "name": "Cloud Courier",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:wingborne",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:talon_diver",
+      "name": "Talon Diver",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:wingborne",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:stormwing",
+      "name": "Stormwing",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "beyond:wingborne",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other allies +1|+0 this round.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:sky_lift",
+      "name": "Sky Lift",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +1|+0 and Elusive this round.",
+      "rarity": "common",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:fly_home",
+      "name": "Fly Home",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "recall",
+          "target": "chosen"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 2
+        }
+      ],
+      "text": "Return an ally to hand. It costs 2 less.",
+      "rarity": "common",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:eyrie_perch",
+      "name": "Eyrie Perch",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an ally strikes the enemy Nexus, draw 1 (once a round).",
+      "rarity": "epic",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:skyclaw_dive",
+      "name": "Skyclaw Dive",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 0,
+          "duration": "round",
+          "with_keyword": "elusive"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant your Elusive allies +2|+0 this round. Draw 1.",
+      "champion_spell_of": "beyond:tavi",
+      "rarity": "epic",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:wind_pup",
+      "name": "Wind Pup",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_tavi",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:cliff_lookout",
+      "name": "Cliff Lookout",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally strikes the enemy Nexus, grant it +1|+0.",
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_tavi",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:following_wind",
+      "name": "Following Wind",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "round",
+          "with_keyword": "elusive"
+        }
+      ],
+      "text": "Grant your Elusive allies +2|+1 this round.",
+      "rarity": "common",
+      "support_of": "beyond:champ_tavi",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:feather_drake",
+      "name": "Feather Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "beyond:wingborne",
+        "elusive"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_tavi",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:sky_mail_rider",
+      "name": "Sky Mail Rider",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Draw 1.",
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_tavi",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:dive_bomb",
+      "name": "Dive Bomb",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "targets": [
+        "enemy_unit",
+        "ally_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen2",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Deal 2 to an enemy. Grant an ally Elusive this round.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_tavi",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:squall_drake",
+      "name": "Squall Drake",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:wingborne",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "elusive"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other Elusive allies +1|+1.",
+      "rarity": "epic",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_tavi",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:high_wind",
+      "name": "High Wind",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "elusive",
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant your allies Elusive this round. Draw 1.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_tavi",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:durga",
+      "name": "Durga Scale-Smith",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "beyond:scaled"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally, grant it +1|+1. Level up: You've equipped allies 3 times.",
+      "level_up": {
+        "counter": "allies_equipped",
+        "at_least": 3,
+        "into": "beyond:durga_2"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:durga_2",
+      "name": "Durga, Master of Scales",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:scaled"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally, grant it +1|+1. Round Start: Create a Drakescale Mail in hand. Level up: You've equipped allies 8 times.",
+      "level_up": {
+        "counter": "allies_equipped",
+        "at_least": 8,
+        "into": "beyond:durga_3"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:durga_3",
+      "name": "Durga, Forge-Queen of the Clans",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:scaled",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally, grant it +2|+2 and Overwhelm. Round Start: Create a Drakescale Mail in hand.",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:drakescale_mail",
+      "name": "Drakescale Mail",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "text": "",
+      "token": true,
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:forge_apprentice",
+      "name": "Forge Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Drakescale Mail in hand.",
+      "rarity": "common",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:scalecoat_drake",
+      "name": "Scalecoat Drake",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "beyond:scaled"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:anvil_drake",
+      "name": "Anvil Drake",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "beyond:scaled",
+        "tough"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:armoured_wyrm",
+      "name": "Armoured Wyrm",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "beyond:scaled"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Drakescale Mail in hand.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:wyrmfang_spear",
+      "name": "Wyrmfang Spear",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "text": "",
+      "rarity": "common",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hammer_and_scale",
+      "name": "Hammer and Scale",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_equipped_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an equipped ally +2|+2 this round. Draw 1.",
+      "rarity": "common",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:scale_forge",
+      "name": "Scale Forge",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your equipped allies +1|+0.",
+      "rarity": "epic",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:scale_smiths_masterwork",
+      "name": "Scale-Smith's Masterwork",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:drakescale_mail"
+        },
+        {
+          "op": "buff",
+          "target": "all_equipped_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Create a Drakescale Mail in hand. Grant your equipped allies +2|+2.",
+      "champion_spell_of": "beyond:durga",
+      "rarity": "epic",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:bellows_hand",
+      "name": "Forge Bellower",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "beyond:scaled"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "beyond:champ_durga",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:scale_buckler",
+      "name": "Scale Buckler",
+      "type": "equipment",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "text": "",
+      "rarity": "common",
+      "support_of": "beyond:champ_durga",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hissing_quench",
+      "name": "Hissing Quench",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_equipped_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "create",
+          "card": "beyond:drakescale_mail"
+        }
+      ],
+      "text": "Grant your equipped allies +2|+2 this round. Create a Drakescale Mail in hand.",
+      "rarity": "common",
+      "support_of": "beyond:champ_durga",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:smithy_drake",
+      "name": "Smithy Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you equip an ally, grant me +1|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_durga",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:chainmail_drake",
+      "name": "Chainmail Drake",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "beyond:scaled",
+        "challenger"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_durga",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:molten_temper",
+      "name": "Molten Temper",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_equipped_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_equipped_allies",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant your equipped allies +1|+1 and Overwhelm.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_durga",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:master_armourer",
+      "name": "Master Armourer",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create 2 Drakescale Mails in hand.",
+      "rarity": "rare",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "beyond:champ_durga",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:dragonplate",
+      "name": "Dragonplate",
+      "type": "equipment",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "overwhelm"
+      ],
+      "text": "",
+      "rarity": "epic",
+      "support_of": "beyond:champ_durga",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:pip_and_cinder",
+      "name": "Pip and Cinder",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "beyond:imprint"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant me +1|+1. Level up: Imprint has gone off 3 times.",
+      "level_up": {
+        "counter": "imprints",
+        "at_least": 3,
+        "into": "beyond:pip_and_cinder_2"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:pip_and_cinder_2",
+      "name": "Pip and Cinder, Fast Friends",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:imprint"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:imprint"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant me and your Imprint allies +1|+1. Level up: Imprint has gone off 7 times.",
+      "level_up": {
+        "counter": "imprints",
+        "at_least": 7,
+        "into": "beyond:pip_and_cinder_3"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:pip_and_cinder_3",
+      "name": "Pip and Cinder, All Grown Up",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:imprint",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant your drakes +1|+1.",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:playful_whelp",
+      "name": "Playful Whelp",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your strongest ally +1|+0.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:nursery_drake",
+      "name": "Nursery Drake",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant me +1|+0.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:mimic_hatchling",
+      "name": "Mimic Hatchling",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:imprint"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:imprinted_youngling",
+      "name": "Imprinted Youngling",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:imprint"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant me +1|+1.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:big_sister_drake",
+      "name": "Big Sister Drake",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other drakes +1|+1.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:follow_the_leader",
+      "name": "Follow the Leader",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "mirror_strongest",
+          "target": "chosen",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "An allied drake copies the Power, Health and keywords of your strongest other drake.",
+      "rarity": "rare",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:flying_lesson",
+      "name": "Flying Lesson",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "quick_attack",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +2|+1 and Quick Attack this round.",
+      "rarity": "common",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hatchery_playground",
+      "name": "Hatchery Playground",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant your weakest ally +1|+1.",
+      "rarity": "epic",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:pips_promise",
+      "name": "Pip's Promise",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:mimic_hatchling"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Summon a Mimic Hatchling. Grant your drakes +1|+1.",
+      "champion_spell_of": "beyond:pip_and_cinder",
+      "rarity": "epic",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:village_kid",
+      "name": "Village Kid",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest ally +1|+1.",
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "support_of": "beyond:champ_pip_and_cinder",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:bedtime_story",
+      "name": "Bedtime Story",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant your drakes +0|+2. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_pip_and_cinder",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:copycat_drake",
+      "name": "Copycat Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:imprint",
+        "elusive"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_pip_and_cinder",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:proud_parent",
+      "name": "Proud Parent",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant your other drakes +1|+0.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_pip_and_cinder",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:game_of_chase",
+      "name": "Game of Chase",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round. Draw 1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_pip_and_cinder",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:toy_sword",
+      "name": "Toy Sword",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Grant the equipped ally +0|+1.",
+      "rarity": "common",
+      "support_of": "beyond:champ_pip_and_cinder",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hatchling_pack",
+      "name": "Hatchling Pack",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:mimic_hatchling",
+          "count": 2
+        }
+      ],
+      "text": "Summon 2 Mimic Hatchlings.",
+      "rarity": "epic",
+      "support_of": "beyond:champ_pip_and_cinder",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:eldest_brother",
+      "name": "Eldest Brother",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest drake +2|+2.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_pip_and_cinder",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:vyrrith",
+      "name": "Vyrrith",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "beyond:molt"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When an allied drake dies, grant your strongest ally +1|+1. Level up: Molt has gone off 3 times.",
+      "level_up": {
+        "counter": "molts",
+        "at_least": 3,
+        "into": "beyond:vyrrith_2"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:vyrrith_2",
+      "name": "Vyrrith, Twice-Shed",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:molt"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When an allied drake dies, grant your drakes +1|+0. Level up: Molt has gone off 8 times.",
+      "level_up": {
+        "counter": "molts",
+        "at_least": 8,
+        "into": "beyond:vyrrith_3"
+      },
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:vyrrith_3",
+      "name": "Vyrrith, the Endless Molt",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "beyond:molt",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When an allied drake dies, grant your other drakes +1|+1.",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:brittle_hatchling",
+      "name": "Brittle Hatchling",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "beyond:molt"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:shedding_drake",
+      "name": "Shedding Drake",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:molt"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:husk_drake",
+      "name": "Husk Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "beyond:molt",
+        "challenger"
+      ],
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:moult_elder",
+      "name": "Moult Elder",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "beyond:molt"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:great_shedder",
+      "name": "Great Shedder",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other drakes +1|+1.",
+      "rarity": "epic",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:shed_the_skin",
+      "name": "Shed the Skin",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Kill an ally. Draw 2.",
+      "rarity": "common",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:skin_and_bone",
+      "name": "Skin and Bone",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "recruit",
+          "max_cost": 3,
+          "subtype": "drake"
+        },
+        {
+          "op": "buff",
+          "target": "summoned",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Summon a drake costing 3 or less from your deck. Grant it +1|+1.",
+      "rarity": "rare",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:molting_grounds",
+      "name": "Molting Grounds",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an allied drake dies, draw 1 (once a round).",
+      "rarity": "epic",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:the_long_molt",
+      "name": "The Long Molt",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "recruit",
+          "max_cost": 3,
+          "subtype": "drake"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Summon a drake costing 3 or less from your deck. Grant your drakes +2|+1.",
+      "champion_spell_of": "beyond:vyrrith",
+      "rarity": "epic",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:carrion_whelp",
+      "name": "Carrion Whelp",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Grant your strongest ally +1|+0.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_vyrrith",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:molting_season",
+      "name": "Molting Season",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        },
+        {
+          "op": "summon",
+          "card": "beyond:brittle_hatchling"
+        }
+      ],
+      "text": "Grant your drakes +1|+0. Summon a Brittle Hatchling.",
+      "rarity": "common",
+      "support_of": "beyond:champ_vyrrith",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:dying_ember_drake",
+      "name": "Dying Ember Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Deal 2 to the strongest enemy.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_vyrrith",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:cast_off_husk",
+      "name": "Cast-Off Husk",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Draw 1.",
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_vyrrith",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:deep_sleeper",
+      "name": "Deep Sleeper",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:molt",
+        "tough"
+      ],
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_vyrrith",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:offering_to_flame",
+      "name": "Offering to Flame",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": 3
+        }
+      ],
+      "text": "Kill an ally. Deal 3 to an enemy.",
+      "rarity": "rare",
+      "support_of": "beyond:champ_vyrrith",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:renewed_wyrm",
+      "name": "Renewed Wyrm",
+      "type": "unit",
+      "cost": 8,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other drakes +2|+2.",
+      "rarity": "epic",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_vyrrith",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:skinshifter",
+      "name": "Skinshifter",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "beyond:molt"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other drakes +1|+0.",
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "beyond:champ_vyrrith",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clutch_guardian",
+      "name": "Clutch Guardian",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "beyond:eggbound"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay a Drake Egg.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:ember_clutch",
+      "name": "Ember Clutch",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "beyond:drake_egg"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Lay a Drake Egg. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:wandering_skyrider",
+      "name": "Wandering Skyrider",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:mount",
+        "elusive"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "rider"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:heel_and_spur",
+      "name": "Heel and Spur",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "quick_attack",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +1|+1 and Quick Attack this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:highland_drake",
+      "name": "Highland Drake",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "beyond:wyrmcall",
+        "overwhelm"
+      ],
+      "reward_pool": true,
+      "rarity": "rare",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:call_of_the_peaks",
+      "name": "Call of the Peaks",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "reduce_cost",
+          "cards": "costliest_hand_unit",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "subtype": "drake"
+        }
+      ],
+      "text": "The costliest unit in your hand costs 2 less. Draw a drake.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "horns",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_hunter",
+      "name": "Clan Hunter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:clanbond"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clanfire_feast",
+      "name": "Clanfire Feast",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "drake"
+        }
+      ],
+      "text": "Grant your drakes +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:hoard_pup",
+      "name": "Hoard Pup",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:glint"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Hoard Coin in hand.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:dragons_tithe",
+      "name": "Dragon's Tithe",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "create",
+          "card": "beyond:hoard_coin",
+          "count": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Create 2 Hoard Coins in hand. Draw 1.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "art": {
+        "motif": "crown",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:smokewing_drake",
+      "name": "Smokewing Drake",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "beyond:breath"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:breath_of_embers",
+      "name": "Breath of Embers",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to all enemies. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:gale_skimmer",
+      "name": "Gale Skimmer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "beyond:wingborne",
+        "elusive"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:wind_shear",
+      "name": "Wind Shear",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "targets": [
+        "enemy_unit",
+        "ally_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen2",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Deal 2 to an enemy. Grant an ally Elusive this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "claw",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:scale_gauntlet",
+      "name": "Scale Gauntlet",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "text": "",
+      "general": true,
+      "rarity": "common",
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clan_armourer",
+      "name": "Clan Armourer",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Drakescale Mail in hand.",
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:clutch_mate",
+      "name": "Clutch-Mate",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "beyond:imprint"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:grow_up_fast",
+      "name": "Grow Up Fast",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +2|+2.",
+      "reward_pool": true,
+      "rarity": "common",
+      "art": {
+        "motif": "flame",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:moulting_wyrmling",
+      "name": "Moulting Wyrmling",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "beyond:molt"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "subtypes": [
+        "drake"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    },
+    {
+      "id": "beyond:old_scales_fall",
+      "name": "Old Scales Fall",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "recruit",
+          "max_cost": 4,
+          "subtype": "drake"
+        }
+      ],
+      "text": "Kill an ally. Summon a drake costing 4 or less from your deck.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "art": {
+        "motif": "skull",
+        "hue": 12
+      }
+    }
+  ]
+}

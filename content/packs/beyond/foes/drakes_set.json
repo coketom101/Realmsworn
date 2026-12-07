@@ -1,0 +1,242 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "beyond:foe_wild_whelps",
+   "name": "Wild Whelps",
+   "archetype": "horde",
+   "style": "Drake Clans: whelps, riders and fire from the sky",
+   "description": "A nest of young drakes, all teeth and appetite.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_wild_whelps"
+   ],
+   "cards": [
+    "beyond:village_kid",
+    "beyond:village_kid",
+    "beyond:village_kid",
+    "beyond:nursery_drake",
+    "beyond:nursery_drake",
+    "beyond:nursery_drake",
+    "beyond:scale_buckler",
+    "beyond:scale_buckler",
+    "beyond:scale_buckler",
+    "beyond:scalecoat_drake",
+    "beyond:scalecoat_drake",
+    "beyond:scalecoat_drake",
+    "beyond:shedding_drake",
+    "beyond:shedding_drake",
+    "beyond:shedding_drake",
+    "beyond:war_drum_drake",
+    "beyond:war_drum_drake",
+    "beyond:war_drum_drake",
+    "beyond:husk_drake",
+    "beyond:husk_drake",
+    "beyond:husk_drake",
+    "beyond:skyclaw_dive",
+    "beyond:anvil_drake",
+    "beyond:flamecallers_rite"
+   ],
+   "regions": [
+    "The Drake Clans"
+   ]
+  },
+  {
+   "id": "beyond:foe_flame_riders",
+   "name": "Flame Riders",
+   "archetype": "horde",
+   "style": "Drake Clans: whelps, riders and fire from the sky",
+   "description": "Clan raiders who ride low and burn what they pass.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_flame_riders"
+   ],
+   "cards": [
+    "beyond:clutch_drakeling",
+    "beyond:clutch_drakeling",
+    "beyond:clutch_drakeling",
+    "beyond:ridge_whelp",
+    "beyond:ridge_whelp",
+    "beyond:ridge_whelp",
+    "beyond:village_kid",
+    "beyond:village_kid",
+    "beyond:village_kid",
+    "beyond:fly_home",
+    "beyond:fly_home",
+    "beyond:fly_home",
+    "beyond:nursery_drake",
+    "beyond:nursery_drake",
+    "beyond:nursery_drake",
+    "beyond:wyrmfang_spear",
+    "beyond:wyrmfang_spear",
+    "beyond:wyrmfang_spear",
+    "base:wildflower_meadow",
+    "beyond:glittering_breath",
+    "beyond:glittering_breath",
+    "beyond:glittering_breath",
+    "beyond:elder_rider",
+    "beyond:moult_elder"
+   ],
+   "regions": [
+    "The Drake Clans"
+   ]
+  },
+  {
+   "id": "beyond:foe_egg_hoarders",
+   "name": "The Egg Hoarders",
+   "archetype": "horde",
+   "style": "Drake Clans: whelps, riders and fire from the sky",
+   "description": "A whole clan guarding its clutch, and in no mood for guests.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_egg_hoarders"
+   ],
+   "cards": [
+    "beyond:warm_the_clutch",
+    "beyond:warm_the_clutch",
+    "beyond:warm_the_clutch",
+    "beyond:fly_home",
+    "beyond:fly_home",
+    "beyond:fly_home",
+    "beyond:scale_buckler",
+    "beyond:scale_buckler",
+    "beyond:scale_buckler",
+    "beyond:scalecoat_drake",
+    "beyond:scalecoat_drake",
+    "beyond:scalecoat_drake",
+    "beyond:spark_drake",
+    "beyond:spark_drake",
+    "beyond:spark_drake",
+    "beyond:war_drum_drake",
+    "beyond:war_drum_drake",
+    "beyond:war_drum_drake",
+    "beyond:saddled_drake",
+    "beyond:saddled_drake",
+    "beyond:saddled_drake",
+    "beyond:elder_rider",
+    "beyond:mother_of_flames",
+    "beyond:ash_wyrm"
+   ],
+   "regions": [
+    "The Drake Clans"
+   ]
+  },
+  {
+   "id": "beyond:foe_sky_raiders",
+   "name": "Sky Raiders",
+   "archetype": "horde",
+   "style": "Drake Clans: whelps, riders and fire from the sky",
+   "description": "Elite. They strike from above before you see them.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_sky_raiders",
+    "beyond:foe_egg_hoarders"
+   ],
+   "cards": [
+    "beyond:bellows_hand",
+    "beyond:bellows_hand",
+    "beyond:bellows_hand",
+    "beyond:carrion_whelp",
+    "beyond:carrion_whelp",
+    "beyond:carrion_whelp",
+    "beyond:forge_apprentice",
+    "beyond:forge_apprentice",
+    "beyond:forge_apprentice",
+    "beyond:follow_the_leader",
+    "beyond:follow_the_leader",
+    "beyond:follow_the_leader",
+    "beyond:nursery_drake",
+    "beyond:nursery_drake",
+    "beyond:nursery_drake",
+    "beyond:ember_drake",
+    "beyond:ember_drake",
+    "beyond:ember_drake",
+    "beyond:skyclaw_dive",
+    "beyond:skyclaw_dive",
+    "beyond:skyclaw_dive",
+    "beyond:brood_matriarch",
+    "beyond:elder_rider",
+    "beyond:mother_of_flames"
+   ],
+   "regions": [
+    "The Drake Clans"
+   ]
+  },
+  {
+   "id": "beyond:foe_the_ash_wyrm",
+   "name": "The Ash Wyrm",
+   "archetype": "horde",
+   "style": "Drake Clans: whelps, riders and fire from the sky",
+   "description": "Elite. An old drake grown huge on mountain fire.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "beyond:foe_the_ash_wyrm",
+    "beyond:foe_egg_hoarders"
+   ],
+   "cards": [
+    "beyond:forge_apprentice",
+    "beyond:forge_apprentice",
+    "beyond:forge_apprentice",
+    "beyond:village_kid",
+    "beyond:village_kid",
+    "beyond:village_kid",
+    "beyond:warm_the_clutch",
+    "beyond:warm_the_clutch",
+    "beyond:warm_the_clutch",
+    "beyond:skyclaw_dive",
+    "beyond:skyclaw_dive",
+    "beyond:skyclaw_dive",
+    "beyond:dragonplate",
+    "beyond:dragonplate",
+    "beyond:master_armourer",
+    "beyond:master_armourer",
+    "beyond:elder_rider",
+    "beyond:elder_rider",
+    "beyond:moult_elder",
+    "beyond:moult_elder",
+    "beyond:old_bone_drake",
+    "beyond:old_bone_drake",
+    "base:trench_behemoth",
+    "base:trench_behemoth"
+   ],
+   "regions": [
+    "The Drake Clans"
+   ]
+  }
+ ]
+}

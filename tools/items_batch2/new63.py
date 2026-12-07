@@ -12,7 +12,7 @@ def items():
         folder = FOLDERS.get(pack, "content/packs/" + pack)
         for d in rows:
             d = dict(d)
-            cid = d.pop("champion_id")
+            cid = d.pop("champion_id", None)
             slug, name, rarity, slots, text, look, arch = (d.pop(k) for k in ("slug", "name", "rarity", "slots", "text", "look", "arch"))
-            out.setdefault(folder, []).append(item(pack, slug, name, rarity, slots, text, look, arch, champions=[cid], **d))
+            out.setdefault(folder, []).append(item(pack, slug, name, rarity, slots, text, look, arch, champions=[cid] if cid else None, **d))
     return out

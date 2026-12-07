@@ -44,7 +44,7 @@
       "id": "astra_rev:relic_cracked_hourglass",
       "name": "Cracked Hourglass",
       "rarity": "epic",
-      "text": "Vaeth only. Round Start: Grant your allies with Doom +1|+1.",
+      "text": "Vaeth only. Round Start: Grant your allies with Doom Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -55,7 +55,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "astra_rev:doom"
+              "with_keyword": "astra_rev:doom",
+              "everywhere": true
             }
           ]
         }

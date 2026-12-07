@@ -370,7 +370,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your allies with Feral +0|+1, then deal 1 to them.",
+      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your allies with Feral Everywhere +0|+1, then deal 1 to them.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -391,7 +391,8 @@
               "power": 0,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "beyond:feral"
+              "with_keyword": "beyond:feral",
+              "everywhere": true
             },
             {
               "op": "damage",
@@ -432,7 +433,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Feral +1|+2, then deal 1 to them.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Feral Everywhere +1|+2, then deal 1 to them.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -453,7 +454,8 @@
               "power": 1,
               "health": 2,
               "duration": "permanent",
-              "with_keyword": "beyond:feral"
+              "with_keyword": "beyond:feral",
+              "everywhere": true
             },
             {
               "op": "damage",

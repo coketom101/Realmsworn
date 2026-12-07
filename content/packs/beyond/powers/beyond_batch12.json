@@ -305,7 +305,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Round Start: Your allies with Fuse get +2|+0, so they blow up bigger.",
+      "text": "Round Start: Your allies with Fuse get +2|+0 Everywhere, so they blow up bigger.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -316,7 +316,8 @@
               "power": 2,
               "health": 0,
               "duration": "permanent",
-              "with_keyword": "beyond:fuse"
+              "with_keyword": "beyond:fuse",
+              "everywhere": true
             }
           ]
         }

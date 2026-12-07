@@ -3896,6 +3896,17 @@ func _card_info(id):
 func _with_power_fantasy(info, p):
 	if info.get("type", "") != "unit" or game == null:
 		return info
+	# Everywhere buffs: the card in hand shows the keywords they give and the Everywhere mark.
+	var ew = game.everywhere_bonus(p, info["id"])
+	if ew["count"] > 0:
+		var ids = info.get("keyword_ids", []).duplicate()
+		for kw in ew["keywords"] + ew["stacks"].keys():
+			if not ids.has(kw):
+				ids.append(kw)
+		info["keywords"] = _kw_names(ids)
+		if db.keywords.has("everywhere"):
+			ids.append("everywhere")
+		info["keyword_ids"] = ids
 	var shown = game.shown_stats(p, info["id"])
 	if shown[0] != info["power"] or shown[1] != info["health"]:
 		info["base_power"] = info.get("base_power", info["power"])
@@ -4191,6 +4202,9 @@ func _tile_info(info, side, u = null, lane = false):
 		if u.has("mask_of") and side == ME:
 			info["keyword_ids"] = info.get("keyword_ids", []) + ["mask"]
 			info["subtitle"] = "Mask"
+		# Everywhere: a unit that took an Everywhere buff when it was summoned wears the mark (its hover explains it).
+		if int(u.get("everywhere", 0)) > 0 and db.keywords.has("everywhere"):
+			info["keyword_ids"] = info.get("keyword_ids", []) + ["everywhere"]
 	return info
 
 # ---------- dragging units into the lane ----------

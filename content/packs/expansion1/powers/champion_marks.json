@@ -1265,7 +1265,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: If you played 3 or more different cards this game, grant your champions +1|+1.",
+   "text": "Round End: If you played 3 or more different cards this game, grant your champions Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1275,7 +1275,8 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1297,7 +1298,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: If you have Iterated 4 or more times, grant your champions +1|+1.",
+   "text": "Round Start: If you have Iterated 4 or more times, grant your champions Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1307,7 +1308,8 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1421,7 +1423,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: If you Rebuked 2 or more times, grant your champions Spellshield.",
+   "text": "Round Start: If you Rebuked 2 or more times, grant your champions Everywhere Spellshield.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1430,7 +1432,8 @@
        "op": "grant_keyword",
        "target": "ally_champions",
        "keyword": "spellshield",
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1452,7 +1455,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: If you have 8 or more mana gems, grant your champions +1|+1.",
+   "text": "Round End: If you have 8 or more mana gems, grant your champions Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1462,7 +1465,8 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1484,7 +1488,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: If you fed Bramble this battle, grant your champions +1|+1.",
+   "text": "Round End: If you fed Bramble this battle, grant your champions Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1494,7 +1498,8 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1536,7 +1541,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: If you advanced the Rite 4 or more times, grant your champions +1|+1.",
+   "text": "Round End: If you advanced the Rite 4 or more times, grant your champions Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1546,7 +1551,8 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1568,7 +1574,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: If you have 4 or more Ink, grant your champions +1|+1.",
+   "text": "Round End: If you have 4 or more Ink, grant your champions Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1578,7 +1584,8 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1600,7 +1607,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: If your Nexus has Swelled 5 or more in total, grant your champions +1|+1.",
+   "text": "Round End: If your Nexus has Swelled 5 or more in total, grant your champions Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1610,7 +1617,8 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1632,7 +1640,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: If 3 or more units washed up, grant your champions +1|+1.",
+   "text": "Round End: If 3 or more units washed up, grant your champions Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1642,7 +1650,8 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -2405,7 +2414,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant your Oathbound allies +1|+1.",
+   "text": "Round Start: Grant your Oathbound allies Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2416,7 +2425,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "oathbound"
+       "with_keyword": "oathbound",
+       "everywhere": true
       }
      ]
     }
@@ -2628,7 +2638,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Summon a Yard Recruit. Grant your Drill allies +1|+1.",
+   "text": "Round Start: Summon a Yard Recruit. Grant your Drill allies Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2643,7 +2653,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "expansion1:drill"
+       "with_keyword": "expansion1:drill",
+       "everywhere": true
       }
      ]
     }
@@ -2836,7 +2847,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Reduce the cost of your hand's spells by 1 and grant your champions +1|+0.",
+   "text": "Round Start: Reduce the cost of your hand's spells by 1 and grant your champions Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2851,7 +2862,8 @@
        "target": "ally_champions",
        "power": 1,
        "health": 0,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     }
@@ -3097,7 +3109,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: Grant your Celestial allies +2|+2.",
+   "text": "Round End: Grant your Celestial allies Everywhere +2|+2.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -3108,7 +3120,8 @@
        "power": 2,
        "health": 2,
        "duration": "permanent",
-       "with_subtype": "celestial"
+       "with_subtype": "celestial",
+       "everywhere": true
       }
      ]
     }

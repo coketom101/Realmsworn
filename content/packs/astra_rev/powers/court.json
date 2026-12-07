@@ -529,7 +529,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Doom ticks every round: Round Start: On odd rounds, your allies with Doom get +1|+0.",
+      "text": "Doom ticks every round: Round Start: On odd rounds, your allies with Doom get +1|+0 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -540,7 +540,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_keyword": "astra_rev:doom"
+              "with_keyword": "astra_rev:doom",
+              "everywhere": true
             }
           ],
           "conditions": [

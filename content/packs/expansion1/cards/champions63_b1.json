@@ -606,12 +606,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "scout"
+              "with_keyword": "scout",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other Scouts +1|+1.",
+      "text": "When summoned: Grant your other Scouts Everywhere +1|+1.",
       "rarity": "rare",
       "region": "Crimson Reach",
       "subtypes": [
@@ -6636,10 +6637,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_keyword": "expansion1:drill"
+          "with_keyword": "expansion1:drill",
+          "everywhere": true
         }
       ],
-      "text": "Grant your Drill allies +1|+1.",
+      "text": "Grant your Drill allies Everywhere +1|+1.",
       "rarity": "common",
       "region": "Iron Dominion",
       "support_of": "expansion1:champ_hask",

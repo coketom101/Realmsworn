@@ -114,12 +114,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "drone"
+       "with_subtype": "drone",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Drones +1|+1.",
+   "text": "When summoned: Grant your Drones Everywhere +1|+1.",
    "rarity": "common",
    "region": "The Starfall",
    "subtypes": [
@@ -449,14 +450,15 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "drone"
+     "with_subtype": "drone",
+     "everywhere": true
     },
     {
      "op": "draw",
      "amount": 1
     }
    ],
-   "text": "Grant your Drones +1|+1. Draw 1.",
+   "text": "Grant your Drones Everywhere +1|+1. Draw 1.",
    "rarity": "rare",
    "region": "The Starfall",
    "reward_pool": true,
@@ -993,14 +995,15 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "yokai"
+     "with_subtype": "yokai",
+     "everywhere": true
     },
     {
      "op": "draw",
      "amount": 1
     }
    ],
-   "text": "Grant your Yokai +1|+1. Draw 1.",
+   "text": "Grant your Yokai Everywhere +1|+1. Draw 1.",
    "rarity": "common",
    "region": "The Moonward Isles",
    "reward_pool": true,
@@ -1024,12 +1027,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "samurai"
+       "with_subtype": "samurai",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round Start: Grant your Samurai +1|+0.",
+   "text": "Round Start: Grant your Samurai Everywhere +1|+0.",
    "rarity": "rare",
    "region": "The Moonward Isles",
    "reward_pool": true,
@@ -1116,12 +1120,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "mecha"
+       "with_subtype": "mecha",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Mechas +1|+1.",
+   "text": "When summoned: Grant your Mechas Everywhere +1|+1.",
    "rarity": "common",
    "region": "Hikari Academy",
    "subtypes": [
@@ -1338,12 +1343,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "student"
+       "with_subtype": "student",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Students +1|+1.",
+   "text": "When summoned: Grant your Students Everywhere +1|+1.",
    "rarity": "epic",
    "region": "Hikari Academy",
    "subtypes": [
@@ -1745,12 +1751,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "lawman"
+       "with_subtype": "lawman",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Lawmen +1|+0.",
+   "text": "When summoned: Grant your Lawmen Everywhere +1|+0.",
    "rarity": "common",
    "region": "The Ashfall Frontier",
    "subtypes": [
@@ -2522,12 +2529,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "phantom"
+       "with_subtype": "phantom",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Phantoms +1|+0.",
+   "text": "When summoned: Grant your Phantoms Everywhere +1|+0.",
    "rarity": "common",
    "region": "The Gaslit Veil",
    "subtypes": [
@@ -2810,12 +2818,13 @@
        "power": 2,
        "health": 2,
        "duration": "permanent",
-       "with_subtype": "sentinel"
+       "with_subtype": "sentinel",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Sentinels +2|+2.",
+   "text": "When summoned: Grant your Sentinels Everywhere +2|+2.",
    "rarity": "epic",
    "region": "The Gilded Necropolis",
    "subtypes": [
@@ -2877,12 +2886,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "mummy"
+       "with_subtype": "mummy",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Mummies +1|+1.",
+   "text": "When summoned: Grant your Mummies Everywhere +1|+1.",
    "rarity": "rare",
    "region": "The Gilded Necropolis",
    "subtypes": [

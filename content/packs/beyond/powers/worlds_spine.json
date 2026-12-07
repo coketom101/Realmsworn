@@ -7,7 +7,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your Dormant allies +0|+1.",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your Dormant allies Everywhere +0|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -28,7 +28,8 @@
        "power": 0,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:dormant"
+       "with_keyword": "beyond:dormant",
+       "everywhere": true
       }
      ]
     }
@@ -63,7 +64,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Dormant allies +1|+1.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Dormant allies Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -84,7 +85,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:dormant"
+       "with_keyword": "beyond:dormant",
+       "everywhere": true
       }
      ]
     }
@@ -435,7 +437,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Summon a Stone Shard and grant your Stone Shards +1|+0.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Summon a Stone Shard and grant your Stone Shards Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -460,7 +462,8 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "elemental"
+       "with_subtype": "elemental",
+       "everywhere": true
       }
      ]
     }
@@ -549,7 +552,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your Titans +0|+1.",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your Titans Everywhere +0|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -570,7 +573,8 @@
        "power": 0,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ]
     }
@@ -605,7 +609,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Titans +1|+1.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Titans Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -626,7 +630,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ]
     }
@@ -686,7 +691,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Round Start: If you have 3 or more Titans, summon a Spine Titan, then grant your Titans +2|+2 and Overwhelm.",
+   "text": "Round Start: If you have 3 or more Titans, summon a Spine Titan, then grant your Titans Everywhere +2|+2 and Overwhelm.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -701,14 +706,16 @@
        "power": 2,
        "health": 2,
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       },
       {
        "op": "grant_keyword",
        "target": "all_allies",
        "keyword": "overwhelm",
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1472,7 +1479,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your allies with Growth Spurt +0|+1.",
+   "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your allies with Growth Spurt Everywhere +0|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1493,7 +1500,8 @@
        "power": 0,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:growth_spurt"
+       "with_keyword": "beyond:growth_spurt",
+       "everywhere": true
       }
      ]
     }
@@ -1528,7 +1536,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Growth Spurt +1|+1.",
+   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Growth Spurt Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1549,7 +1557,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:growth_spurt"
+       "with_keyword": "beyond:growth_spurt",
+       "everywhere": true
       }
      ]
     }
@@ -1788,7 +1797,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Round End: If you've counted 12 or more Parts, summon a Stone Colossus, then grant every Titan +3|+3 and Tough.",
+   "text": "Round End: If you've counted 12 or more Parts, summon a Stone Colossus, then grant every Titan Everywhere +3|+3 and Tough.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1803,14 +1812,16 @@
        "power": 3,
        "health": 3,
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       },
       {
        "op": "grant_keyword",
        "target": "all_allies",
        "keyword": "tough",
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1946,7 +1957,7 @@
     "base:syn_giants",
     "base:syn_empower"
    ],
-   "text": "Round Start: If you have 2 or more Titans, grant them +1|+1.",
+   "text": "Round Start: If you have 2 or more Titans, grant them Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1957,7 +1968,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "titan"
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ],
      "conditions": [

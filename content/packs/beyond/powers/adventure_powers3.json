@@ -2482,7 +2482,7 @@
     "base:syn_giants",
     "base:syn_engine"
    ],
-   "text": "Round Start: Refill 1 mana, gain 1 spell mana and grant your champions +1|+1.",
+   "text": "Round Start: Refill 1 mana, gain 1 spell mana and grant your champions Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2500,7 +2500,8 @@
        "target": "ally_champions",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     }

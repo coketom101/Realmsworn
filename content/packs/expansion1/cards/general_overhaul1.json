@@ -286,12 +286,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "knight"
+       "with_subtype": "knight",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Knights +1|+1.",
+   "text": "When summoned: Grant your other Knights Everywhere +1|+1.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "subtypes": [
@@ -349,14 +350,15 @@
      "power": 1,
      "health": 1,
      "duration": "permanent",
-     "with_subtype": "soldier"
+     "with_subtype": "soldier",
+     "everywhere": true
     },
     {
      "op": "draw",
      "amount": 1
     }
    ],
-   "text": "Grant your Soldiers +1|+1. Draw 1.",
+   "text": "Grant your Soldiers Everywhere +1|+1. Draw 1.",
    "rarity": "common",
    "region": "Iron Dominion",
    "reward_pool": true,
@@ -534,12 +536,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "construct"
+       "with_subtype": "construct",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Constructs +1|+0.",
+   "text": "When summoned: Grant your other Constructs Everywhere +1|+0.",
    "rarity": "common",
    "region": "Gearhaven",
    "subtypes": [
@@ -1274,12 +1277,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "blade"
+       "with_subtype": "blade",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Blades +1|+0.",
+   "text": "When summoned: Grant your other Blades Everywhere +1|+0.",
    "rarity": "common",
    "region": "Starweald",
    "subtypes": [

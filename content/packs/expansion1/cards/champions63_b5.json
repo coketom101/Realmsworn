@@ -1278,12 +1278,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "celestial"
+              "with_subtype": "celestial",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Grant your other Celestial allies +1|+1.",
+      "text": "When summoned: Grant your other Celestial allies Everywhere +1|+1.",
       "rarity": "rare",
       "region": "Starweald",
       "subtypes": [
@@ -1785,10 +1786,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_keyword": "expansion1:rebuke"
+          "with_keyword": "expansion1:rebuke",
+          "everywhere": true
         }
       ],
-      "text": "Deal 3 to an enemy. Grant your allies with Rebuke +1|+1.",
+      "text": "Deal 3 to an enemy. Grant your allies with Rebuke Everywhere +1|+1.",
       "rarity": "rare",
       "region": "Starweald",
       "support_of": "expansion1:champ_teodric",
@@ -2345,10 +2347,11 @@
           "target": "all_allies",
           "keyword": "spellshield",
           "duration": "permanent",
-          "with_keyword": "expansion1:rebuke"
+          "with_keyword": "expansion1:rebuke",
+          "everywhere": true
         }
       ],
-      "text": "Deal 4 to an enemy. Grant your allies with Rebuke Spellshield.",
+      "text": "Deal 4 to an enemy. Grant your allies with Rebuke Everywhere Spellshield.",
       "rarity": "rare",
       "region": "Starweald",
       "support_of": "expansion1:champ_teodric",

@@ -3405,3 +3405,23 @@ powers that have keywords on them". Like the associated cards a card game shows 
   Full card view: its RELATED CARDS now include cards its items make.
 - Check with tools/ref_peek_shot.gd (scene=, options=, pick=, touch phone; scene=battle_inspect). Tests
   tests/suites/ref_peek.gd.
+
+
+## Everywhere buffs (2026-12-07, thread "Add Everywhere buffs across the game")
+Thomas asked for an Everywhere buff keyword and for the places that fit it to use it.
+- Engine: `buff`, `grant_keyword` and `add_stacks` take `"everywhere": true` (and `"scope": "adventure"` to keep it for
+  the whole adventure). The buff lands on the matching units on the board at once and on every matching unit card of
+  yours wherever it is: hand, deck, created or summoned later, recalled and replayed. Who it reaches: your units, your
+  champions, a subtype or keyword group, or one card and its copies. Equal buffs merge, counter `everywhere_buffs`.
+  EFFECT_ENGINE.md "Everywhere", CONTENT_SCHEMA.md "Everywhere buffs".
+- Look: keyword Everywhere (tooltip, icon art/keywords/base--everywhere.png, $0.02 low), shown in card text and as a
+  mark on hand cards and board units that carry one; hand cards show the bigger stats and the keywords given (the AI
+  reads the same numbers through Combat.shown_stats). Studio: the rule builder offers the two new fields.
+- Content: tools/everywhere_pass.py turned 297 player effects into Everywhere effects: 169 cards, 7 treasures, 35 star
+  powers, 23 Champion Marks, 28 relics, 27 card items, 8 adventure powers, across base, Expansion 1, Worlds Beyond and
+  the three Astralab packs. Change list: docs/balance/everywhere_2026-12-07.md. Rule: permanent buffs/keywords/stacks
+  for your champions or a subtype/keyword group, fired once or once a round (spells, When played/summoned, Game Start,
+  Round Start/End, level-ups, Countdowns, Last Breath); treasures also for plain "your allies". Enemy powers and
+  enemy-only cards are untouched (buffs only, enemies not stronger).
+- Tests: tests/suites/everywhere.gd (engine, filters, merge, adventure scope, clone, hand display), tests/test_everywhere_pass.py.
+

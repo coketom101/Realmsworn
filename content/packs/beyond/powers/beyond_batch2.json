@@ -178,7 +178,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Round Start: Deal 1 to every infested enemy and grant your Broodling allies +1|+1.",
+      "text": "Round Start: Deal 1 to every infested enemy and grant your Broodling allies Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -195,7 +195,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "broodling"
+              "with_subtype": "broodling",
+              "everywhere": true
             }
           ]
         }

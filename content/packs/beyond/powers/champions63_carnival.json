@@ -999,7 +999,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Mirthmaker carries The Golden Key (+1|+1, SpellShield). Round Start: Grant all allies +1|+0 this round for each enemy Toy (up to 3). Grant your Toys +1|+1.",
+      "text": "Mirthmaker carries The Golden Key (+1|+1, SpellShield). Round Start: Grant all allies +1|+0 this round for each enemy Toy (up to 3). Grant your Toys Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1025,7 +1025,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "toy"
+              "with_subtype": "toy",
+              "everywhere": true
             }
           ]
         }
@@ -1319,7 +1320,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "Game Start: Add 2 freed beasts toward my level-up. Round Start: Advance your cages by 1 and grant your beasts +1|+0.",
+      "text": "Game Start: Add 2 freed beasts toward my level-up. Round Start: Advance your cages by 1 and grant your beasts Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1345,7 +1346,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "beast"
+              "with_subtype": "beast",
+              "everywhere": true
             }
           ]
         }

@@ -240,3 +240,15 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 - Effect fields `with_subtype`, `without_subtype` (targeted ops), `fleeting` (create), `subtype` (draw, Recruit,
   Conjure); value `{"subtype_count": id, "in": ...}`; hand selector `hand_subtype:<id>`.
 - Keywords `siege` (spells may aim at the enemy Nexus) and `fleeting` (leaves the hand at Round End).
+
+## Everywhere buffs (2026-12-07)
+- Effect fields `everywhere` (bool) and `scope` ("game" or "adventure") on `buff`, `grant_keyword` and `add_stacks`:
+  the buff also reaches matching unit cards in hand, in the deck and summoned or created later (EFFECT_ENGINE.md
+  "Everywhere"). Write it in card text after the group it reaches: "Grant your Drakes Everywhere +1|+1", "Your
+  allies with Doom get +1|+0 Everywhere".
+- `tools/everywhere_pass.py` converts player effects that fit (permanent buffs, keywords or stacks for your champions
+  or a subtype/keyword group, fired by a spell, When played/summoned, Game Start, Round Start/End, a level-up, a
+  Countdown or Last Breath). Enemy powers and enemy-only cards stay board-only. star_rewrite.py, champion_marks.py,
+  signature_relics.py and make_items_batch2.py convert their own output the same way; re-run the pass after any other
+  script that rewrites cards, powers, relics or items (`--check` is in tests, `--report` lists every entry).
+

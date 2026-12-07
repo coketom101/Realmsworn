@@ -280,12 +280,14 @@ func _sound(v):
 	_slider(v, "sfx_volume", "Effects volume", "summon")
 	_slider(v, "music_volume", "Music volume")
 	_hint(v, "The master volume turns everything up or down together. You can also mute from the battle screen's sound button.")
+	_choices(v, "Sound effects", "sound_style", SettingsModel.CHOICES["sound_style"])
+	_hint(v, "New: recorded-quality sound effects for cards, keywords, regions and champions. Classic: the game's earlier sounds.")
 	UITheme.caption(ui._add_label(v, "CREDITS", 13))
 	var music_row = HBoxContainer.new()
 	music_row.add_theme_constant_override("separation", 8)
 	v.add_child(music_row)
 	var tracks = ui.music_lib.credits().size() if ui.music_lib != null else 0
-	ui._add_label(music_row, ("%d music tracks and the sound effects are all free to use (see Credits)." % tracks) if tracks > 0
+	ui._add_label(music_row, ("%d music tracks, made for the game or free to use (see Credits)." % tracks) if tracks > 0
 		else "No music files found, so the game plays its own generated music.", 12, UITheme.DIM)
 	ui._add_button(music_row, "Credits", menus.show_credits)
 

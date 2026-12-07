@@ -2921,3 +2921,25 @@ Thomas: "changing the layout of adventure node and star powers fit a constellati
   (AdventureFeel.enemy_art), and a map smaller than its panel sits in the middle (MapPan.lead()).
   AdventureScreens.map_direction "up" turns the road to climb from the bottom (preview only so far, scenario map_up).
 - Tests tests/suites/map_constellation_layout.gd; screenshot scenarios map_progress, map_up.
+
+
+## ElevenLabs music and sound effects (2026-12-07)
+
+Thomas bought an ElevenLabs Creator plan (131,000 credits a month) and asked for at least three music tracks per
+region, combat music in each region's own style that is never the same twice in a row, and new sound effects
+everywhere.
+- Tools: tools/audio/elevenlabs_gen.py (ELEVENLABS_API_KEY; skips existing files, refuses prompts that name other
+  works, logs every charge to /mnt/project-files/audio/spend_log.csv), tools/audio/music_jobs.py and sfx_jobs.py (the
+  briefs), tools/audio/import_elevenlabs.py (Ogg, loudness, music list, sound list). Raw mp3s in
+  /mnt/project-files/audio/elevenlabs/raw/.
+- Music: 97 tracks (content/base/music/ai_music.json, assets/music/ai/): 22 places (9 regions, 10 Worlds Beyond
+  sets, 3 Astralab packs) x map, battle I, battle II, boss, plus core tracks. MusicLibrary: region_slots "boss" (boss
+  and final boss battles play the region's boss track), battles take turns, "replaces" retires the 35 CC0 region
+  tracks (phones leave them out: stage_project.drop_replaced_music). Smaller Expansion 1 homelands borrow their
+  parent region's music; The Titanfall Steppe borrows The Worldspine's.
+- Sound effects: 596 files for 594 names (assets/sfx/ai/ai_sfx.json): every Sound name, 234 keywords, 31 region
+  accents, 228 champion arrival stings. Sound.files_for plays them first; setting "sound_style" (Settings > Sound)
+  switches back to the classic sounds.
+- Credits: about 115,800 of 131,000 used (test batch 1,438; music about 104,700; sound effects about 9,700).
+- Prices measured: sound effects about 11.4 credits a second, music about 13.6 a second (820 a minute).
+- Tests: tests/suites/ai_audio.gd, region_music.gd, run_tests music tests, tests/test_content.py music checks.

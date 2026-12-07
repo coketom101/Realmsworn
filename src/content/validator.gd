@@ -757,8 +757,9 @@ func _music(m):
 	_ids_list(m.get("regions", []), "regions")
 	_ids_list(m.get("adventures", []), "adventures")
 	for use in _ids_list(m.get("region_slots", []), "region_slots"):
-		if not use in ["map", "battle"]:
-			_err("unknown region slot %s (map or battle)" % use)
+		if not use in ["map", "battle", "boss"]:
+			_err("unknown region slot %s (map, battle or boss)" % use)
+	_ids_list(m.get("replaces", []), "replaces")
 	if m.has("loop") and typeof(m["loop"]) != TYPE_BOOL:
 		_err("loop must be true or false")
 	if m.has("loop_offset") and (not typeof(m["loop_offset"]) in [TYPE_INT, TYPE_FLOAT] or float(m["loop_offset"]) < 0.0 or float(m["loop_offset"]) > 3600.0):
@@ -769,7 +770,7 @@ func _music(m):
 	if m.has("volume_db") and (not typeof(m["volume_db"]) in [TYPE_INT, TYPE_FLOAT] or abs(float(m["volume_db"])) > 24.0):
 		_err("volume_db must be -24 to 24")
 	for key in m:
-		if not key in ["id", "name", "author", "license", "source_url", "file", "slots", "regions", "adventures", "region_slots", "loop", "loop_offset", "start", "loop_end", "volume_db", "notes"]:
+		if not key in ["id", "name", "author", "license", "source_url", "file", "slots", "regions", "adventures", "region_slots", "replaces", "loop", "loop_offset", "start", "loop_end", "volume_db", "notes"]:
 			_err("unknown field " + str(key))
 
 # An encounter, map node or adventure slot picks music by track id or by slot name ("boss" uses the boss pool).

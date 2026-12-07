@@ -284,9 +284,13 @@ def test_music_files_are_listed_imported_and_small():
     for f in on_disk:
         assert (folder / (f + ".import")).is_file(), f"{f} needs its .import file so it is exported with the game"
     total = sum(p.stat().st_size for p in folder.rglob("*.ogg"))
-    # 45 MB since the region music batch (2026-12-05); phones get mono 32 kbps copies (tools/android/stage_project.py).
-    assert total < 45 * 1024 * 1024, f"music is {total / 1e6:.1f} MB; keep the repo small (re-encode at a lower quality)"
-    assert len(music) >= 28 and all(m["license"] == "CC0" for m in music)
+    # 45 MB since the region music batch (2026-12-05); 110 MB since the ElevenLabs music (2026-12-07: 97 tracks, about
+    # 56 MB). Phones get mono 32 kbps copies without the replaced CC0 tracks (tools/android/stage_project.py).
+    assert total < 110 * 1024 * 1024, f"music is {total / 1e6:.1f} MB; keep the repo small (re-encode at a lower quality)"
+    made = [m for m in music if m["id"].startswith("base:music_ai_")]
+    assert all(m["license"] == "CC0" for m in music if m not in made), "found music is CC0"
+    assert all("ElevenLabs" in m["author"] and "ElevenLabs" in m["license"] for m in made), "made music says how it was made"
+    assert len(music) - len(made) >= 28
     for slot in MUSIC_SLOTS:
         assert any(slot in m.get("slots", []) for m in music), f"slot {slot} has a track"
     stingers = [m for m in music if set(m.get("slots", [])) & {"victory", "defeat"}]

@@ -7,9 +7,13 @@ extends RefCounted
 #   "slots": pools the track joins (Vocab.MUSIC_SLOTS: menu, map, battle, boss, final_boss, victory, defeat, shop, healer)
 #   "regions": adventure regions whose map plays it (matched to the adventure's "region", ignoring case)
 #   "adventures": adventure ids whose map plays it
-#   "region_slots": where a regional track plays in its region: "map" (the default) and/or "battle". A region's
-#       battle tracks play every normal battle there (bosses keep the boss pools); outside an adventure the
-#       battle's region is the enemy champion's (main._battle_region), so Worlds Beyond sets get their own music.
+#   "region_slots": where a regional track plays in its region: "map" (the default), "battle" and/or "boss". A
+#       region's battle tracks play every normal battle there, taking turns so two battles in a row never play
+#       the same one; its boss tracks play its boss and final boss battles (else the boss pools); outside an
+#       adventure the battle's region is the enemy champion's (main._battle_region), so Worlds Beyond sets get
+#       their own music.
+#   "replaces": track ids this track supersedes (the ElevenLabs music of 2026-12-07 replaces the CC0 region
+#       tracks): a replaced track never plays and phones leave its file out (tools/android/stage_project.py).
 #   "loop" (default true; stingers set false), "loop_offset" (seconds: an intro plays once, the loop restarts there),
 #   "start" / "loop_end" (seconds: silence at either end that never plays, tools/music/loop_points.py),
 #   "volume_db" (a per-track adjustment).
@@ -23,9 +27,19 @@ const ONE_SHOT = ["victory", "defeat"]
 
 var db
 var _cursor = {}   # pool key -> how many picks so far (pools rotate, so each visit plays the next track)
+var retired = {}   # track id -> true for tracks another track "replaces"
 
 func _init(card_db):
 	db = card_db
+	for id in db.music:
+		var r = db.music[id].get("replaces", [])
+		if typeof(r) == TYPE_ARRAY:
+			for old in r:
+				retired[str(old)] = true
+
+# A track that can play: known and not replaced by another.
+func live(id) -> bool:
+	return db.music.has(id) and not retired.has(id)
 
 func has_music():
 	return not db.music.is_empty()
@@ -37,7 +51,7 @@ func track(id) -> Dictionary:
 func pool(slot) -> Array:
 	var out = []
 	for id in db.music:
-		if db.music[id].get("slots", []).has(slot):
+		if live(id) and db.music[id].get("slots", []).has(slot):
 			out.append(id)
 	return out
 
@@ -47,6 +61,8 @@ func regional(adv, tag = "", use = "map") -> Array:
 	var out = []
 	var aid = adv.get("id", "")
 	for id in db.music:
+		if not live(id):
+			continue
 		if aid != "" and db.music[id].get("adventures", []).has(aid) and region_uses(id).has(use):
 			out.append(id)
 	if not out.is_empty():
@@ -57,7 +73,7 @@ func regional(adv, tag = "", use = "map") -> Array:
 	if tag == "":
 		return out
 	for id in db.music:
-		if not region_uses(id).has(use):
+		if not live(id) or not region_uses(id).has(use):
 			continue
 		for r in db.music[id].get("regions", []):
 			if str(r).strip_edges().to_lower() == tag:
@@ -65,14 +81,14 @@ func regional(adv, tag = "", use = "map") -> Array:
 				break
 	return out
 
-# Where a regional track plays in its region ("map", "battle").
+# Where a regional track plays in its region ("map", "battle", "boss").
 func region_uses(id) -> Array:
 	var uses = track(id).get("region_slots", ["map"])
 	return uses if typeof(uses) == TYPE_ARRAY else ["map"]
 
 # The next track of a list. Each call moves on, so call it once per visit.
 func pick(ids, key) -> String:
-	var known = ids.filter(func(id): return db.music.has(id))
+	var known = ids.filter(func(id): return live(id))
 	if known.is_empty():
 		return ""
 	var n = int(_cursor.get(key, 0))
@@ -119,11 +135,13 @@ func track_for(ctx) -> String:
 		var hit = pick(regional(adv, str(am.get("region", ""))), "region|" + aid)
 		if hit != "":
 			return hit
-	if slot == "battle":
+	if slot in ["battle", "boss", "final_boss"]:
+		# battles and bosses play their region's own music (bosses: its "boss" tracks), in turns
+		var use = "battle" if slot == "battle" else "boss"
 		var tag = str(am.get("region", ""))
 		if tag == "" and str(adv.get("region", "")) == "":
 			tag = str(ctx.get("region", ""))
-		var hit = pick(regional(adv, tag, "battle"), "region_battle|%s|%s" % [aid, tag])
+		var hit = pick(regional(adv, tag, use), "region_%s|%s|%s" % [use, aid, tag])
 		if hit != "":
 			return hit
 	return pick(pool(slot), slot)
@@ -174,6 +192,8 @@ func credits() -> Array:
 	var out = []
 	var seen = {}
 	for id in db.music:
+		if not live(id):
+			continue
 		var t = db.music[id]
 		var key = "%s|%s" % [t.get("source_url", ""), t.get("name", "")]
 		if seen.has(key):

@@ -1,0 +1,1535 @@
+{
+  "schema_version": 1,
+  "music": [
+    {
+      "id": "base:music_ai_main_theme",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/main_theme.ogg",
+      "name": "Main Theme",
+      "slots": [
+        "menu"
+      ],
+      "loop_end": 89.0
+    },
+    {
+      "id": "base:music_ai_crimson_reach_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/crimson_reach_map.ogg",
+      "name": "Crimson Reach: Exploring",
+      "regions": [
+        "Crimson Reach",
+        "Varrow Marches"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_crimson_reach_battle",
+        "base:music_crimson_reach_map"
+      ],
+      "loop_end": 73.93
+    },
+    {
+      "id": "base:music_ai_crimson_reach_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/crimson_reach_battle_a.ogg",
+      "name": "Crimson Reach: Battle I",
+      "regions": [
+        "Crimson Reach",
+        "Varrow Marches"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 76.53
+    },
+    {
+      "id": "base:music_ai_crimson_reach_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/crimson_reach_battle_b.ogg",
+      "name": "Crimson Reach: Battle II",
+      "regions": [
+        "Crimson Reach",
+        "Varrow Marches"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 79.83
+    },
+    {
+      "id": "base:music_ai_crimson_reach_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/crimson_reach_boss.ogg",
+      "name": "Crimson Reach: Boss",
+      "regions": [
+        "Crimson Reach",
+        "Varrow Marches"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 88.26
+    },
+    {
+      "id": "base:music_ai_iron_dominion_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/iron_dominion_map.ogg",
+      "name": "Iron Dominion: Exploring",
+      "regions": [
+        "Iron Dominion",
+        "Greywall"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_ai_iron_dominion_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/iron_dominion_battle_a.ogg",
+      "name": "Iron Dominion: Battle I",
+      "regions": [
+        "Iron Dominion",
+        "Greywall"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 79.99
+    },
+    {
+      "id": "base:music_ai_iron_dominion_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/iron_dominion_battle_b.ogg",
+      "name": "Iron Dominion: Battle II",
+      "regions": [
+        "Iron Dominion",
+        "Greywall"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "start": 0.24,
+      "loop_end": 78.75
+    },
+    {
+      "id": "base:music_ai_iron_dominion_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/iron_dominion_boss.ogg",
+      "name": "Iron Dominion: Boss",
+      "regions": [
+        "Iron Dominion",
+        "Greywall"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 89.98
+    },
+    {
+      "id": "base:music_ai_frostmere_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/frostmere_map.ogg",
+      "name": "Frostmere: Exploring",
+      "regions": [
+        "Frostmere"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_frostmere_battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_frostmere_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/frostmere_battle_a.ogg",
+      "name": "Frostmere: Battle I",
+      "regions": [
+        "Frostmere"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_frostmere_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/frostmere_battle_b.ogg",
+      "name": "Frostmere: Battle II",
+      "regions": [
+        "Frostmere"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.69
+    },
+    {
+      "id": "base:music_ai_frostmere_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/frostmere_boss.ogg",
+      "name": "Frostmere: Boss",
+      "regions": [
+        "Frostmere"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 89.5
+    },
+    {
+      "id": "base:music_ai_gearhaven_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/gearhaven_map.ogg",
+      "name": "Gearhaven: Exploring",
+      "regions": [
+        "Gearhaven"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_gearhaven_battle",
+        "base:music_gearhaven_map"
+      ],
+      "loop_end": 73.98
+    },
+    {
+      "id": "base:music_ai_gearhaven_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/gearhaven_battle_a.ogg",
+      "name": "Gearhaven: Battle I",
+      "regions": [
+        "Gearhaven"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 79.67
+    },
+    {
+      "id": "base:music_ai_gearhaven_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/gearhaven_battle_b.ogg",
+      "name": "Gearhaven: Battle II",
+      "regions": [
+        "Gearhaven"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_gearhaven_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/gearhaven_boss.ogg",
+      "name": "Gearhaven: Boss",
+      "regions": [
+        "Gearhaven"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 88.91
+    },
+    {
+      "id": "base:music_ai_cinderholt_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/cinderholt_map.ogg",
+      "name": "Cinderholt: Exploring",
+      "regions": [
+        "Cinderholt",
+        "Cinderforge"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_cinderholt_battle",
+        "base:music_cinderholt_map"
+      ],
+      "loop_end": 72.97
+    },
+    {
+      "id": "base:music_ai_cinderholt_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/cinderholt_battle_a.ogg",
+      "name": "Cinderholt: Battle I",
+      "regions": [
+        "Cinderholt",
+        "Cinderforge"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_cinderholt_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/cinderholt_battle_b.ogg",
+      "name": "Cinderholt: Battle II",
+      "regions": [
+        "Cinderholt",
+        "Cinderforge"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "start": 0.8,
+      "loop_end": 78.5
+    },
+    {
+      "id": "base:music_ai_cinderholt_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/cinderholt_boss.ogg",
+      "name": "Cinderholt: Boss",
+      "regions": [
+        "Cinderholt",
+        "Cinderforge"
+      ],
+      "region_slots": [
+        "boss"
+      ]
+    },
+    {
+      "id": "base:music_ai_hollowfen_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/hollowfen_map.ogg",
+      "name": "Hollowfen: Exploring",
+      "regions": [
+        "Hollowfen",
+        "Gallowmere",
+        "Mirelight Fens"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_hollowfen_battle",
+        "base:music_hollowfen_map"
+      ],
+      "loop_end": 74.55
+    },
+    {
+      "id": "base:music_ai_hollowfen_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/hollowfen_battle_a.ogg",
+      "name": "Hollowfen: Battle I",
+      "regions": [
+        "Hollowfen",
+        "Gallowmere",
+        "Mirelight Fens"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_hollowfen_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/hollowfen_battle_b.ogg",
+      "name": "Hollowfen: Battle II",
+      "regions": [
+        "Hollowfen",
+        "Gallowmere",
+        "Mirelight Fens"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 79.86
+    },
+    {
+      "id": "base:music_ai_hollowfen_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/hollowfen_boss.ogg",
+      "name": "Hollowfen: Boss",
+      "regions": [
+        "Hollowfen",
+        "Gallowmere",
+        "Mirelight Fens"
+      ],
+      "region_slots": [
+        "boss"
+      ]
+    },
+    {
+      "id": "base:music_ai_saltspire_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/saltspire_map.ogg",
+      "name": "Saltspire: Exploring",
+      "regions": [
+        "Saltspire"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_saltspire_battle",
+        "base:music_saltspire_map"
+      ],
+      "loop_end": 64.51
+    },
+    {
+      "id": "base:music_ai_saltspire_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/saltspire_battle_a.ogg",
+      "name": "Saltspire: Battle I",
+      "regions": [
+        "Saltspire"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 80.04
+    },
+    {
+      "id": "base:music_ai_saltspire_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/saltspire_battle_b.ogg",
+      "name": "Saltspire: Battle II",
+      "regions": [
+        "Saltspire"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "start": 0.55,
+      "loop_end": 79.65
+    },
+    {
+      "id": "base:music_ai_saltspire_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/saltspire_boss.ogg",
+      "name": "Saltspire: Boss",
+      "regions": [
+        "Saltspire"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 88.57
+    },
+    {
+      "id": "base:music_ai_starweald_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/starweald_map.ogg",
+      "name": "Starweald: Exploring",
+      "regions": [
+        "Starweald",
+        "Veilspire"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_starweald_battle",
+        "base:music_starweald_map"
+      ],
+      "loop_end": 74.1
+    },
+    {
+      "id": "base:music_ai_starweald_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/starweald_battle_a.ogg",
+      "name": "Starweald: Battle I",
+      "regions": [
+        "Starweald",
+        "Veilspire"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "start": 0.17,
+      "loop_end": 79.17
+    },
+    {
+      "id": "base:music_ai_starweald_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/starweald_battle_b.ogg",
+      "name": "Starweald: Battle II",
+      "regions": [
+        "Starweald",
+        "Veilspire"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 79.4
+    },
+    {
+      "id": "base:music_ai_starweald_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/starweald_boss.ogg",
+      "name": "Starweald: Boss",
+      "regions": [
+        "Starweald",
+        "Veilspire"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 86.46
+    },
+    {
+      "id": "base:music_ai_thornwild_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/thornwild_map.ogg",
+      "name": "Thornwild: Exploring",
+      "regions": [
+        "Thornwild",
+        "Oakhallow",
+        "Thornhollow"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_thornwild_battle",
+        "base:music_thornwild_map"
+      ],
+      "loop_end": 73.87
+    },
+    {
+      "id": "base:music_ai_thornwild_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/thornwild_battle_a.ogg",
+      "name": "Thornwild: Battle I",
+      "regions": [
+        "Thornwild",
+        "Oakhallow",
+        "Thornhollow"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_thornwild_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/thornwild_battle_b.ogg",
+      "name": "Thornwild: Battle II",
+      "regions": [
+        "Thornwild",
+        "Oakhallow",
+        "Thornhollow"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.9
+    },
+    {
+      "id": "base:music_ai_thornwild_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/thornwild_boss.ogg",
+      "name": "Thornwild: Boss",
+      "regions": [
+        "Thornwild",
+        "Oakhallow",
+        "Thornhollow"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 88.85
+    },
+    {
+      "id": "base:music_ai_the_starfall_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_starfall_map.ogg",
+      "name": "The Starfall: Exploring",
+      "regions": [
+        "The Starfall"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_starfall_battle",
+        "base:music_starfall_map"
+      ],
+      "start": 0.27,
+      "loop_end": 73.83
+    },
+    {
+      "id": "base:music_ai_the_starfall_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_starfall_battle_a.ogg",
+      "name": "The Starfall: Battle I",
+      "regions": [
+        "The Starfall"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "start": 0.54,
+      "loop_end": 78.33
+    },
+    {
+      "id": "base:music_ai_the_starfall_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_starfall_battle_b.ogg",
+      "name": "The Starfall: Battle II",
+      "regions": [
+        "The Starfall"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_the_starfall_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_starfall_boss.ogg",
+      "name": "The Starfall: Boss",
+      "regions": [
+        "The Starfall"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 90.14
+    },
+    {
+      "id": "base:music_ai_the_moonward_isles_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_moonward_isles_map.ogg",
+      "name": "The Moonward Isles: Exploring",
+      "regions": [
+        "The Moonward Isles"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_moonward_battle",
+        "base:music_moonward_map"
+      ]
+    },
+    {
+      "id": "base:music_ai_the_moonward_isles_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_moonward_isles_battle_a.ogg",
+      "name": "The Moonward Isles: Battle I",
+      "regions": [
+        "The Moonward Isles"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.97
+    },
+    {
+      "id": "base:music_ai_the_moonward_isles_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_moonward_isles_battle_b.ogg",
+      "name": "The Moonward Isles: Battle II",
+      "regions": [
+        "The Moonward Isles"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 79.57
+    },
+    {
+      "id": "base:music_ai_the_moonward_isles_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_moonward_isles_boss.ogg",
+      "name": "The Moonward Isles: Boss",
+      "regions": [
+        "The Moonward Isles"
+      ],
+      "region_slots": [
+        "boss"
+      ]
+    },
+    {
+      "id": "base:music_ai_hikari_academy_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/hikari_academy_map.ogg",
+      "name": "Hikari Academy: Exploring",
+      "regions": [
+        "Hikari Academy"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_hikari_battle",
+        "base:music_hikari_map"
+      ],
+      "start": 0.34,
+      "loop_end": 71.79
+    },
+    {
+      "id": "base:music_ai_hikari_academy_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/hikari_academy_battle_a.ogg",
+      "name": "Hikari Academy: Battle I",
+      "regions": [
+        "Hikari Academy"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.68
+    },
+    {
+      "id": "base:music_ai_hikari_academy_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/hikari_academy_battle_b.ogg",
+      "name": "Hikari Academy: Battle II",
+      "regions": [
+        "Hikari Academy"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.59
+    },
+    {
+      "id": "base:music_ai_hikari_academy_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/hikari_academy_boss.ogg",
+      "name": "Hikari Academy: Boss",
+      "regions": [
+        "Hikari Academy"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 89.2
+    },
+    {
+      "id": "base:music_ai_the_ashfall_frontier_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_ashfall_frontier_map.ogg",
+      "name": "The Ashfall Frontier: Exploring",
+      "regions": [
+        "The Ashfall Frontier"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_ashfall_battle",
+        "base:music_ashfall_map"
+      ],
+      "start": 0.4,
+      "loop_end": 71.05
+    },
+    {
+      "id": "base:music_ai_the_ashfall_frontier_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_ashfall_frontier_battle_a.ogg",
+      "name": "The Ashfall Frontier: Battle I",
+      "regions": [
+        "The Ashfall Frontier"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 79.77
+    },
+    {
+      "id": "base:music_ai_the_ashfall_frontier_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_ashfall_frontier_battle_b.ogg",
+      "name": "The Ashfall Frontier: Battle II",
+      "regions": [
+        "The Ashfall Frontier"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 79.46
+    },
+    {
+      "id": "base:music_ai_the_ashfall_frontier_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_ashfall_frontier_boss.ogg",
+      "name": "The Ashfall Frontier: Boss",
+      "regions": [
+        "The Ashfall Frontier"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "start": 0.33,
+      "loop_end": 89.0
+    },
+    {
+      "id": "base:music_ai_the_gaslit_veil_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_gaslit_veil_map.ogg",
+      "name": "The Gaslit Veil: Exploring",
+      "regions": [
+        "The Gaslit Veil"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_gaslit_battle",
+        "base:music_gaslit_map"
+      ],
+      "loop_end": 74.25
+    },
+    {
+      "id": "base:music_ai_the_gaslit_veil_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_gaslit_veil_battle_a.ogg",
+      "name": "The Gaslit Veil: Battle I",
+      "regions": [
+        "The Gaslit Veil"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 77.24
+    },
+    {
+      "id": "base:music_ai_the_gaslit_veil_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_gaslit_veil_battle_b.ogg",
+      "name": "The Gaslit Veil: Battle II",
+      "regions": [
+        "The Gaslit Veil"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_the_gaslit_veil_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_gaslit_veil_boss.ogg",
+      "name": "The Gaslit Veil: Boss",
+      "regions": [
+        "The Gaslit Veil"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "start": 0.1,
+      "loop_end": 89.2
+    },
+    {
+      "id": "base:music_ai_the_gilded_necropolis_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_gilded_necropolis_map.ogg",
+      "name": "The Gilded Necropolis: Exploring",
+      "regions": [
+        "The Gilded Necropolis"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_necropolis_battle",
+        "base:music_necropolis_map"
+      ],
+      "start": 0.18,
+      "loop_end": 74.24
+    },
+    {
+      "id": "base:music_ai_the_gilded_necropolis_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_gilded_necropolis_battle_a.ogg",
+      "name": "The Gilded Necropolis: Battle I",
+      "regions": [
+        "The Gilded Necropolis"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.06
+    },
+    {
+      "id": "base:music_ai_the_gilded_necropolis_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_gilded_necropolis_battle_b.ogg",
+      "name": "The Gilded Necropolis: Battle II",
+      "regions": [
+        "The Gilded Necropolis"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_the_gilded_necropolis_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_gilded_necropolis_boss.ogg",
+      "name": "The Gilded Necropolis: Boss",
+      "regions": [
+        "The Gilded Necropolis"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 89.62
+    },
+    {
+      "id": "base:music_ai_the_drake_clans_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_drake_clans_map.ogg",
+      "name": "The Drake Clans: Exploring",
+      "regions": [
+        "The Drake Clans"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_drake_clans_battle",
+        "base:music_drake_clans_map"
+      ],
+      "start": 0.78,
+      "loop_end": 71.63
+    },
+    {
+      "id": "base:music_ai_the_drake_clans_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_drake_clans_battle_a.ogg",
+      "name": "The Drake Clans: Battle I",
+      "regions": [
+        "The Drake Clans"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_the_drake_clans_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_drake_clans_battle_b.ogg",
+      "name": "The Drake Clans: Battle II",
+      "regions": [
+        "The Drake Clans"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.28
+    },
+    {
+      "id": "base:music_ai_the_drake_clans_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_drake_clans_boss.ogg",
+      "name": "The Drake Clans: Boss",
+      "regions": [
+        "The Drake Clans"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 89.75
+    },
+    {
+      "id": "base:music_ai_the_hollow_carnival_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_hollow_carnival_map.ogg",
+      "name": "The Hollow Carnival: Exploring",
+      "regions": [
+        "The Hollow Carnival"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_carnival_battle",
+        "base:music_carnival_map"
+      ]
+    },
+    {
+      "id": "base:music_ai_the_hollow_carnival_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_hollow_carnival_battle_a.ogg",
+      "name": "The Hollow Carnival: Battle I",
+      "regions": [
+        "The Hollow Carnival"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 77.83
+    },
+    {
+      "id": "base:music_ai_the_hollow_carnival_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_hollow_carnival_battle_b.ogg",
+      "name": "The Hollow Carnival: Battle II",
+      "regions": [
+        "The Hollow Carnival"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.26
+    },
+    {
+      "id": "base:music_ai_the_hollow_carnival_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_hollow_carnival_boss.ogg",
+      "name": "The Hollow Carnival: Boss",
+      "regions": [
+        "The Hollow Carnival"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 89.76
+    },
+    {
+      "id": "base:music_ai_neon_verge_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/neon_verge_map.ogg",
+      "name": "Neon Verge: Exploring",
+      "regions": [
+        "Neon Verge"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_neon_battle",
+        "base:music_neon_map"
+      ]
+    },
+    {
+      "id": "base:music_ai_neon_verge_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/neon_verge_battle_a.ogg",
+      "name": "Neon Verge: Battle I",
+      "regions": [
+        "Neon Verge"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_neon_verge_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/neon_verge_battle_b.ogg",
+      "name": "Neon Verge: Battle II",
+      "regions": [
+        "Neon Verge"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.07
+    },
+    {
+      "id": "base:music_ai_neon_verge_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/neon_verge_boss.ogg",
+      "name": "Neon Verge: Boss",
+      "regions": [
+        "Neon Verge"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 88.95
+    },
+    {
+      "id": "base:music_ai_the_worldspine_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_worldspine_map.ogg",
+      "name": "The Worldspine: Exploring",
+      "regions": [
+        "The Worldspine",
+        "The Titanfall Steppe"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "replaces": [
+        "base:music_spine_battle",
+        "base:music_spine_map"
+      ],
+      "loop_end": 73.49
+    },
+    {
+      "id": "base:music_ai_the_worldspine_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_worldspine_battle_a.ogg",
+      "name": "The Worldspine: Battle I",
+      "regions": [
+        "The Worldspine",
+        "The Titanfall Steppe"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "start": 0.45,
+      "loop_end": 77.93
+    },
+    {
+      "id": "base:music_ai_the_worldspine_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_worldspine_battle_b.ogg",
+      "name": "The Worldspine: Battle II",
+      "regions": [
+        "The Worldspine",
+        "The Titanfall Steppe"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "start": 0.16,
+      "loop_end": 78.91
+    },
+    {
+      "id": "base:music_ai_the_worldspine_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/the_worldspine_boss.ogg",
+      "name": "The Worldspine: Boss",
+      "regions": [
+        "The Worldspine",
+        "The Titanfall Steppe"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 89.59
+    },
+    {
+      "id": "base:music_ai_reign_of_torment_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/reign_of_torment_map.ogg",
+      "name": "Reign of Torment: Exploring",
+      "regions": [
+        "Reign of Torment"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_ai_reign_of_torment_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/reign_of_torment_battle_a.ogg",
+      "name": "Reign of Torment: Battle I",
+      "regions": [
+        "Reign of Torment"
+      ],
+      "region_slots": [
+        "battle"
+      ]
+    },
+    {
+      "id": "base:music_ai_reign_of_torment_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/reign_of_torment_battle_b.ogg",
+      "name": "Reign of Torment: Battle II",
+      "regions": [
+        "Reign of Torment"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "start": 0.12,
+      "loop_end": 79.34
+    },
+    {
+      "id": "base:music_ai_reign_of_torment_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/reign_of_torment_boss.ogg",
+      "name": "Reign of Torment: Boss",
+      "regions": [
+        "Reign of Torment"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 90.04
+    },
+    {
+      "id": "base:music_ai_eternal_light_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/eternal_light_map.ogg",
+      "name": "Order of the Eternal Light: Exploring",
+      "regions": [
+        "Order of the Eternal Light"
+      ],
+      "region_slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_ai_eternal_light_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/eternal_light_battle_a.ogg",
+      "name": "Order of the Eternal Light: Battle I",
+      "regions": [
+        "Order of the Eternal Light"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.48
+    },
+    {
+      "id": "base:music_ai_eternal_light_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/eternal_light_battle_b.ogg",
+      "name": "Order of the Eternal Light: Battle II",
+      "regions": [
+        "Order of the Eternal Light"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "loop_end": 78.23
+    },
+    {
+      "id": "base:music_ai_eternal_light_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/eternal_light_boss.ogg",
+      "name": "Order of the Eternal Light: Boss",
+      "regions": [
+        "Order of the Eternal Light"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "loop_end": 89.2
+    },
+    {
+      "id": "base:music_ai_final_revelation_map",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/final_revelation_map.ogg",
+      "name": "The Final Revelation: Exploring",
+      "regions": [
+        "The Final Revelation"
+      ],
+      "region_slots": [
+        "map"
+      ],
+      "start": 0.34,
+      "loop_end": 73.35
+    },
+    {
+      "id": "base:music_ai_final_revelation_battle_a",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/final_revelation_battle_a.ogg",
+      "name": "The Final Revelation: Battle I",
+      "regions": [
+        "The Final Revelation"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "start": 0.17,
+      "loop_end": 77.18
+    },
+    {
+      "id": "base:music_ai_final_revelation_battle_b",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/final_revelation_battle_b.ogg",
+      "name": "The Final Revelation: Battle II",
+      "regions": [
+        "The Final Revelation"
+      ],
+      "region_slots": [
+        "battle"
+      ],
+      "start": 0.65,
+      "loop_end": 75.63
+    },
+    {
+      "id": "base:music_ai_final_revelation_boss",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/final_revelation_boss.ogg",
+      "name": "The Final Revelation: Boss",
+      "regions": [
+        "The Final Revelation"
+      ],
+      "region_slots": [
+        "boss"
+      ],
+      "start": 0.38,
+      "loop_end": 86.46
+    },
+    {
+      "id": "base:music_ai_menu_alt",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/menu_alt.ogg",
+      "name": "Main Theme (Journey)",
+      "slots": [
+        "menu"
+      ]
+    },
+    {
+      "id": "base:music_ai_final_boss_1",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/final_boss_1.ogg",
+      "name": "Final Boss I",
+      "slots": [
+        "final_boss"
+      ],
+      "loop_end": 89.41
+    },
+    {
+      "id": "base:music_ai_final_boss_2",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/final_boss_2.ogg",
+      "name": "Final Boss II",
+      "slots": [
+        "final_boss"
+      ]
+    },
+    {
+      "id": "base:music_ai_shop",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/shop.ogg",
+      "name": "Merchant",
+      "slots": [
+        "shop"
+      ]
+    },
+    {
+      "id": "base:music_ai_healer",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/healer.ogg",
+      "name": "Sanctuary",
+      "slots": [
+        "healer"
+      ],
+      "start": 0.2,
+      "loop_end": 59.69
+    },
+    {
+      "id": "base:music_ai_event",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/event.ogg",
+      "name": "A Secret on the Road",
+      "slots": [
+        "map"
+      ]
+    },
+    {
+      "id": "base:music_ai_victory",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/victory.ogg",
+      "name": "Victory",
+      "slots": [
+        "victory"
+      ],
+      "loop": false
+    },
+    {
+      "id": "base:music_ai_defeat",
+      "author": "Made for Realmsworn with ElevenLabs",
+      "license": "ElevenLabs",
+      "source_url": "https://elevenlabs.io",
+      "file": "ai/defeat.ogg",
+      "name": "Defeat",
+      "slots": [
+        "defeat"
+      ],
+      "loop": false
+    }
+  ]
+}

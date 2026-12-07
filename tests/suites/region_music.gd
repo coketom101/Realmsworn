@@ -23,18 +23,24 @@ func test_every_region_has_map_music():
 func test_every_region_battle_plays_its_own_music():
 	var lib = MusicLibrary.new(db)
 	var adv = {"id": "t:reach", "region": "Crimson Reach"}
-	for i in range(3):
-		check(lib.track_for({"slot": "battle", "adventure": adv}) == "base:music_crimson_reach_battle", "every battle in the Reach plays its battle track (%d)" % i)
-	check(not lib.regional(adv, "", "map").has("base:music_crimson_reach_battle"), "battle tracks stay off the map")
+	var reach = lib.regional({"region": "Crimson Reach"}, "", "battle")
+	var last = ""
+	for i in range(4):
+		var t = lib.track_for({"slot": "battle", "adventure": adv})
+		check(reach.has(t), "every battle in the Reach plays one of its battle tracks (%d: %s)" % [i, t])
+		check(t != last or reach.size() < 2, "two battles in a row never play the same track (%d)" % i)
+		last = t
+	for id in reach:
+		check(not lib.regional(adv, "", "map").has(id), "battle tracks stay off the map: " + id)
 	for region in BASE_REGIONS + BEYOND_SETS + ["The Rift", "Ashfall Keep"]:
 		var t = lib.track_for({"slot": "battle", "adventure": {"id": "t:" + region, "region": region}})
 		check(lib.regional({"region": region}, "", "battle").has(t), "%s battles play %s's own battle music (%s)" % [region, region, t])
 		check(lib.stream(t) != null, "%s loads" % t)
 	var boss = lib.track_for({"slot": "boss", "adventure": adv})
-	check(lib.pool("boss").has(boss), "bosses keep the boss music")
+	check(lib.regional({"region": "Crimson Reach"}, "", "boss").has(boss) or lib.pool("boss").has(boss), "bosses play the Reach's boss music or the boss pool: " + boss)
 	# Outside an adventure the battle's own region decides; an adventure's region wins over it.
-	check(lib.track_for({"slot": "battle", "region": "Hikari Academy"}) == "base:music_hikari_battle", "a Play local battle against a Hikari champion plays Hikari music")
-	check(lib.track_for({"slot": "battle", "adventure": {"id": "t:reach2", "region": "Crimson Reach"}, "region": "The Starfall"}) == "base:music_crimson_reach_battle", "the adventure's region wins over the champion's")
+	check(lib.regional({"region": "Hikari Academy"}, "", "battle").has(lib.track_for({"slot": "battle", "region": "Hikari Academy"})), "a Play local battle against a Hikari champion plays Hikari music")
+	check(reach.has(lib.track_for({"slot": "battle", "adventure": {"id": "t:reach2", "region": "Crimson Reach"}, "region": "The Starfall"})), "the adventure's region wins over the champion's")
 	check(lib.pool("battle").has(lib.track_for({"slot": "battle", "region": "Nowhere"})), "a battle with no region uses the battle pool")
 	completed = true
 
@@ -48,6 +54,9 @@ func test_region_slots_are_checked():
 	var v = Validator.new(db)
 	var good = {"id": "t:m", "name": "x", "author": "y", "license": "CC0", "file": "music/x.ogg", "regions": ["Hollowfen"], "region_slots": ["map", "battle"]}
 	check(v.validate("music", good, {}).is_empty(), "map and battle are region slots: " + str(v.validate("music", good, {})))
+	good["region_slots"] = ["boss"]
+	good["replaces"] = ["base:music_x"]
+	check(v.validate("music", good, {}).is_empty(), "boss is a region slot and replaces a list: " + str(v.validate("music", good, {})))
 	var bad = good.duplicate()
 	bad["region_slots"] = ["lobby"]
 	check(not v.validate("music", bad, {}).is_empty(), "an unknown region slot is refused")

@@ -5512,7 +5512,7 @@ func test_music_library_picks_tracks():
 	check(MusicLibrary.battle_slot(frost, {"type": "elite", "next": []}) == "battle", "elites use battle music")
 	check(not lib.loops("base:music_stinger_victory") and lib.loops("base:music_menu_main"), "stingers play once, the rest loop")
 	var credits = lib.credits()
-	check(credits.size() == db.music.size() and credits.all(func(c): return c["name"] != "" and c["author"] != "" and c["license"] == "CC0" and c["source_url"].begins_with("https://")),
+	check(credits.size() == db.music.size() - lib.retired.size() and credits.all(func(c): return c["name"] != "" and c["author"] != "" and c["license"] != "" and c["source_url"].begins_with("https://")),
 		"every track is credited with its author, licence and source")
 	completed = true
 
@@ -5589,7 +5589,8 @@ func test_music_follows_the_screens():
 	ui.run.state["combat"] = {"seed": 3, "history": []}
 	ui.start_run_battle()
 	ui.update_music()
-	check(ui.music.current_track == "base:music_battle_final_boss", "the last boss gets the final boss music")
+	var region_bosses = ui.music_lib.regional(ui.run.adventure(), "", "boss")   # since 2026-12-07 bosses play their region's boss music
+	check(ui.music.current_track == "base:music_battle_final_boss" or region_bosses.has(ui.music.current_track), "the last boss gets the final boss music: " + str(ui.music.current_track))
 	ui.profile["settings"]["muted"] = true
 	ui.apply_settings()
 	check(ui.music.volume == 0, "Sound off mutes the music")
@@ -5661,6 +5662,7 @@ func test_sound_effect_files():
 	var first = snd.stream_for("draw")
 	var second = snd.stream_for("draw")
 	check(first is AudioStreamOggVorbis and second != first and snd.stream_for("draw") != second, "a sound with several files plays them in turn")
+	snd.classic = true   # the ElevenLabs sounds (2026-12-07) come first; classic keeps the CC0 files and generated clips
 	check(snd.stream_for("victory") is AudioStreamWAV, "victory keeps its generated chime (used when there is no music)")
 	check(snd.stream_for("no_such_sound") == null, "unknown sounds are silent")
 	snd._files = {}

@@ -24,3 +24,11 @@ Processing (tools/sfx/build_sfx.py): mono 44.1 kHz, leading silence trimmed, cut
 Every keyword's own sound, each region's and Worlds Beyond set's card-play accent, every champion's play and
 level-up sting (src/ui/sound_synth.gd from assets/sfx/sound_map.json, written by tools/sfx/sound_map.py), and the
 interface and moment sounds in src/ui/sound.gd are synthesised by the game itself from sine waves and noise.
+
+## Sound effects made for Realmsworn (2026-12-07)
+
+The files in `ai/` (listed in `ai/ai_sfx.json`) were made for this game with ElevenLabs (text to sound v3) on
+Thomas's paid plan, from original briefs in `tools/audio/sfx_jobs.py`: every core game sound, every keyword, every
+region and set's card accent and every champion's arrival sting. ElevenLabs sound effects are royalty free for games
+on a paid plan and need no credit line. They play first; Settings > Sound > Sound effects "Classic" plays the CC0
+files above and the made-in-code sounds instead, and any name without a made file keeps its earlier sound.

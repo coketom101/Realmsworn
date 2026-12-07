@@ -1053,7 +1053,7 @@
       "name": "Vosk the Overclocker",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 4,
       "health": 4,
       "champion": true,
       "abilities": [

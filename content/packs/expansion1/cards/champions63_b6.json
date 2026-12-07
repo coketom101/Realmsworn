@@ -1447,7 +1447,7 @@
       "name": "Spore",
       "type": "unit",
       "cost": 1,
-      "power": 1,
+      "power": 2,
       "health": 2,
       "rarity": "common",
       "region": "Thornwild",
@@ -1485,7 +1485,7 @@
       "name": "Mycelium Crawler",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 2,
       "keywords": [
         "expansion1:sporeburst"
@@ -1505,7 +1505,7 @@
       "name": "Toadstool Guard",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "keywords": [
         "expansion1:sporeburst"

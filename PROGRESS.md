@@ -2792,6 +2792,12 @@ come with an item, items on every copy), which merged while the release was prep
   support card away from Ignatia).
 - The design's Grenna of the World-Root is Rowanne in the game (ids stay `champ_grenna`, `grenna_2`...), because The
   Worldspine already has Grenna Splitstone.
+- Sims (tools/champion_matchups.gd games=4, starting deck vs the 40 base champions): Wrack 92%, Fen 87, Pell 83,
+  Selka 75, Rowanne 71, Ambrel 64, Marisol 62, Sabeth 58, Mordecai 48, Ilvane 40, Teodric 36. Two were buffed, nothing
+  nerfed: Vosk 12% -> 43% (4|4, level-ups at 3/8 Overclocks, Spark Jockey 3|2, Turbine Knight and Piston Titan in the
+  deck instead of Emergency Valve and Full Throttle, which stunned the whole board), Morel 26% -> 42% (3|3 and +1|+1 per
+  ally death, level-ups at 5/12 Spores, Spores 2|2, stronger Puffball/Crawler/Guard, Shelf Fungus Knight in the deck
+  instead of Decompose). Batch 3 art: 425 pictures, $9.71.
 
 ## The Drake Clans: a seventh Worlds Beyond set (2026-12-07, thread "Build the Drake Clans champions")
 - Ten dragon-rider champions (designs 44-53) in the beyond pack, region "The Drake Clans", kits in

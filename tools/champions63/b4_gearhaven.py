@@ -280,7 +280,7 @@ ch = B.champion("vosk", "Vosk the Overclocker", "Overclocker", GH, "the Boiler Y
                 "Vosk opens every valve and ties down every safety lever. His machines run twice as hard as anyone "
                 "else's, right up until they don't.",
                 "aggro", ["growth", "removal"], "intermediate", ["assault", "empower"], "inventor", "flame")
-B.form("vosk", "Vosk the Overclocker", 3, 3, 4, [],
+B.form("vosk", "Vosk the Overclocker", 3, 4, 4, [],
        "When I attack: Overclock me (double my Power this round; I get Redline). Level up: Overclock 3 times.",
        [ab("on_attack", oc("self"))],
        "a wild-haired engineer in a scorched apron, steam pouring from a gauntlet on his arm",
@@ -331,9 +331,9 @@ B.spell("overcharge", "Overcharge", 3, "fast", "Overclock an ally. It gets Quick
         oc() + [grant("chosen", "quick_attack", "round")], "rare", "lightning crackling over a robot's fists",
         target="ally_unit", support=True)
 ch.deck = {X + "vosk": 2, X + "overdrive": 2, X + "overclock_lever": 2, X + "spark_jockey": 2, X + "boiler_brute": 2,
-           X + "turbine_knight": 2, X + "pressure_gauge": 2, X + "full_throttle": 2, X + "steam_runner": 2,
+           X + "turbine_knight": 2, X + "pressure_gauge": 2, X + "piston_titan": 2, X + "steam_runner": 2,
            X + "coolant_flask": 2}
-ch.reward_cards = [X + "piston_titan", X + "meltdown", X + "emergency_valve"]
+ch.reward_cards = [X + "full_throttle", X + "meltdown", X + "emergency_valve"]
 ch.stars = {
     1: S("Loose Valves", "Game Start: Add 2 Overclocks toward my level-up. Create a Redline Lever in hand.",
          gs(ctr("overclocks", 2), create(X + "overclock_lever"))),

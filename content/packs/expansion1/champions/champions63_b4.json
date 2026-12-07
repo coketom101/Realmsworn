@@ -291,10 +291,10 @@
           "level": 5,
           "reward": {
             "cards": [
-              "expansion1:piston_titan"
+              "expansion1:full_throttle"
             ]
           },
-          "text": "Add a Piston Titan to the starting deck"
+          "text": "Add a Full Throttle to the starting deck"
         },
         {
           "level": 7,
@@ -371,7 +371,7 @@
         "base:syn_empower"
       ],
       "reward_cards": [
-        "expansion1:piston_titan",
+        "expansion1:full_throttle",
         "expansion1:meltdown",
         "expansion1:emergency_valve"
       ]

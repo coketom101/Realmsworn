@@ -290,13 +290,13 @@ B.form("morel_3", "Morel, the Rotwood", 5, 5, 6, [SB],
        "When you summon a Spore: Grant it +2|+2. Round End: Summon a Spore.",
        [ab("ally_summoned", perm("event_unit", 2, 2), cond=IS_SPORE), re_(summon(SPORE), ctr("spores"))],
        "the old woman sitting on a throne of giant glowing mushrooms in a rotting forest")
-B.unit("spore", "Spore", 1, 1, 2, [], "", [], "common", "a little round glowing spore with tiny legs", token=True,
+B.unit("spore", "Spore", 1, 2, 2, [], "", [], "common", "a little round glowing spore with tiny legs", token=True,
        subtypes=["vermin"])
 B.unit("puffball", "Puffball", 1, 1, 2, [SB], "", [], "common", "a round white puffball mushroom with a grumpy face",
        subtypes=["treant"])
-B.unit("mycelium_crawler", "Mycelium Crawler", 2, 2, 2, [SB], "", [], "common",
+B.unit("mycelium_crawler", "Mycelium Crawler", 2, 3, 2, [SB], "", [], "common",
        "a creeping beetle covered in white fungal threads", subtypes=["vermin"])
-B.unit("toadstool_guard", "Toadstool Guard", 3, 2, 4, [SB], "", [], "common",
+B.unit("toadstool_guard", "Toadstool Guard", 3, 3, 4, [SB], "", [], "common",
        "a guard with a red spotted toadstool for a shield", subtypes=["treant"])
 B.unit("rot_feeder", "Rot Feeder", 2, 2, 3, [], "When another ally dies: Grant me +1|+1.",
        [ab("ally_dies", perm("self", 1, 1), cond=OTHER)], "common", "a beetle the size of a dog chewing rotten wood",
@@ -326,9 +326,9 @@ B.spell("rot_and_return", "Rot and Return", 4, "fast", "Deal 3 to an enemy. Summ
         [dmg("chosen", 3), summon(SPORE, 2), ctr("spores", 2)], "rare",
         "mushrooms erupting under a monster's feet", target="enemy_unit", support=True)
 ch.deck = {X + "morel": 2, X + "morels_blessing": 2, X + "puffball": 2, X + "mycelium_crawler": 2,
-           X + "toadstool_guard": 2, X + "rot_feeder": 2, X + "spore_cloud": 2, X + "decompose": 2,
+           X + "toadstool_guard": 2, X + "rot_feeder": 2, X + "spore_cloud": 2, X + "shelf_fungus_knight": 2,
            X + "gloom_cap": 2, X + "rich_compost": 2}
-ch.reward_cards = [X + "great_fungus", X + "bloom_of_rot", X + "shelf_fungus_knight"]
+ch.reward_cards = [X + "great_fungus", X + "bloom_of_rot", X + "decompose"]
 ch.stars = {
     1: S("Damp Earth", "Game Start: Add 2 Spores toward my level-up. Create a Spore Cloud in hand.",
          gs(ctr("spores", 2), create(X + "spore_cloud"))),

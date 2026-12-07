@@ -193,6 +193,51 @@ def test_art_pack_ships_with_the_release():
     assert 'MANIFEST = "res://art_pack.json"' in game
 
 
+def test_split_music_keeps_core_in_the_apk(tmp_path):
+    """Phone music pack (2026-12-07): the staged Android preset excludes every music folder but core."""
+    import shutil
+    proj = tmp_path / "proj"
+    _write(str(proj / "project.godot"), "config_version=5\n")
+    shutil.copy(os.path.join(ROOT, "export_presets.cfg"), str(proj / "export_presets.cfg"))
+    for folder in ["core", "ai", "regions"]:
+        _write(str(proj / "assets" / "music" / folder / ("%s.ogg" % folder)), folder)
+    _write(str(proj / "assets" / "music" / "CREDITS.md"), "credits")
+    os.makedirs(str(proj / "assets" / "music" / "empty"))
+    stage = tmp_path / "stage"
+    stage_project.stage(str(stage), str(proj))
+    assert stage_project.split_music(str(stage)) == ["ai", "regions"]
+    cfg = configparser.ConfigParser(strict=False, interpolation=None)
+    cfg.read(str(stage / "export_presets.cfg"))
+    for section in cfg.sections():
+        name = cfg.get(section, "name", fallback="").strip('"')
+        if name == "Android":
+            excluded = cfg.get(section, "exclude_filter")
+            assert "assets/music/ai/*" in excluded and "assets/music/regions/*" in excluded
+            assert "music/core" not in excluded, "the core tracks stay, so the game is never silent"
+            assert "tests/*" in excluded, "the old filters stay"
+        elif name:
+            assert "assets/music" not in cfg.get(section, "exclude_filter", fallback=""), name
+    first = stage_project.music_id(str(proj), str(stage))
+    assert first == stage_project.music_id(str(proj), str(stage)), "the same music gets the same id"
+    _write(str(proj / "assets" / "music" / "core" / "core.ogg"), "new core")
+    assert stage_project.music_id(str(proj), str(stage)) == first, "core tracks are in the APK, so they don't count"
+    _write(str(proj / "assets" / "music" / "ai" / "ai.ogg"), "new ai")
+    assert stage_project.music_id(str(proj), str(stage)) != first, "a changed track changes the id"
+
+
+def test_music_pack_ships_with_the_release():
+    text = open(os.path.join(ROOT, ".github", "workflows", "release.yml")).read()
+    assert "realmsworn-${{ inputs.version }}-phone-music.pck" in text
+    ci = open(os.path.join(ROOT, ".github", "workflows", "build-android.yml")).read()
+    assert "phone-music.pck" in ci
+    build = open(os.path.join(ROOT, "tools", "android", "build_apk.sh")).read()
+    assert "realmsworn-$VERSION-phone-music.pck" in build and "--split-music" in build
+    assert "make_art_pack.gd\" -- \"$MPCK\" core res://assets/music" in build
+    game = open(os.path.join(ROOT, "src", "content", "music_pack.gd")).read()
+    assert 'MANIFEST = "res://music_pack.json"' in game
+    assert os.path.isdir(os.path.join(ROOT, "assets", "music", "core")), "the core tracks the APK keeps"
+
+
 def test_android_preset_can_install_updates():
     """The in-game updater (src/update/) hands a downloaded APK to Android's installer: that needs the
     REQUEST_INSTALL_PACKAGES permission (Godot has no checkbox for it, so it is a custom permission)."""

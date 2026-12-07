@@ -238,14 +238,14 @@ func show_menu():
 				sub_item.name = "Menu_" + kid["key"]
 				sub_item.add_theme_font_size_override("font_size", 17)
 				sub_item.custom_minimum_size.y = 28
-	# One notice at a time under the list (more would run off a phone screen): a card art download in progress, else
-	# a new version (it brings its own art), else the card art offer.
-	var art_busy = ui.art_download != null and (ui.art_download.busy or ui.art_download.installing)
+	# One notice at a time under the list (more would run off a phone screen): a card art or music download in
+	# progress, else a new version (it brings its own art and music), else the card art offer, else the music offer.
+	var art_busy = pack_busy("art") or pack_busy("music")
 	_update_sig = update_signature()
 	if wants_update_offer() and not art_busy:
 		_update_offer(page)
-	elif wants_art_offer():
-		_art_offer(page)
+	elif pack_offer_kind() != "":
+		_pack_offer(page, pack_offer_kind())
 	if saved != null:
 		var ab = ui._add_button(page, "Abandon this run", ui.ask_abandon_run)
 		ab.name = "AbandonRun"
@@ -355,13 +355,13 @@ func _phone_home(page, left, col, go, tile_go, saved):
 	cr.flat = true
 	cr.add_theme_font_size_override("font_size", UITheme.fs(13))
 	cr.add_theme_color_override("font_color", UITheme.FAINT)
-	# one notice at a time, as on the PC home: art download in progress, else a new version, else the card art offer
-	var art_busy = ui.art_download != null and (ui.art_download.busy or ui.art_download.installing)
+	# one notice at a time, as on the PC home: a download in progress, else a new version, else card art, else music
+	var art_busy = pack_busy("art") or pack_busy("music")
 	_update_sig = update_signature()
 	if wants_update_offer() and not art_busy:
 		_update_offer(page)
-	elif wants_art_offer():
-		_art_offer(page)
+	elif pack_offer_kind() != "":
+		_pack_offer(page, pack_offer_kind())
 	var fan = page.get_node_or_null("CardFan")
 	if fan != null:
 		# the notices sit above the pill row: the fan floats higher, so they never cover a card
@@ -2856,28 +2856,67 @@ func _tutorial_offer(page):
 	UITheme.primary(ui._add_button(row, "Start tutorial", ui.start_guided_tutorial)).name = "StartTutorial"
 	ui._add_button(row, "Skip", ui.skip_guided_tutorial).name = "SkipTutorialOffer"
 
-# ---------- phone card art (src/content/art_pack.gd) ----------
-# Phones download the card pictures separately; until they are in, the main menu offers them (top right).
-func wants_art_offer() -> bool:
-	var downloading = ui.art_download != null and (ui.art_download.busy or ui.art_download.installing)
-	return downloading or (ui.ArtPack.status() in ["missing", "outdated"] and not ui.art_offer_hidden)
+# ---------- phone downloads: card art (src/content/art_pack.gd) and music (src/content/music_pack.gd) ----------
+# Phones download the card pictures and most of the music separately; until they are in, the main menu offers them
+# in the notice column, one at a time: a download in progress first, then the card art, then the music.
+const PACK_WORDS = {
+	"art": {"node": "Art", "title": "CARD ART", "new_title": "NEW CARD ART", "filter": "Card art",
+		"offer": "Card pictures are a separate download (%s) so the app stays small. Until then cards show drawn art.",
+		"newer": "This version has new card pictures (%s). Your current ones stay until you update."},
+	"music": {"node": "Music", "title": "MUSIC", "new_title": "NEW MUSIC", "filter": "Music",
+		"offer": "The full soundtrack, with music for every region and boss, is a separate download (%s) so the app stays small. Until then a few core tracks play.",
+		"newer": "This version has new music (%s). Your current music plays until you update."},
+}
 
-func _art_offer(parent):
+func _pack(kind):
+	return ui.MusicPack if kind == "music" else ui.ArtPack
+
+func _pack_download(kind):
+	return ui.music_download if kind == "music" else ui.art_download
+
+func pack_busy(kind) -> bool:
+	var dl = _pack_download(kind)
+	return dl != null and (dl.busy or dl.installing)
+
+func _pack_wanted(kind) -> bool:
+	var hidden = ui.music_offer_hidden if kind == "music" else ui.art_offer_hidden
+	return pack_busy(kind) or (_pack(kind).status() in ["missing", "outdated"] and not hidden)
+
+func wants_art_offer() -> bool:
+	return _pack_wanted("art")
+
+func wants_music_offer() -> bool:
+	return _pack_wanted("music")
+
+# Which download the home screen offers now ("art", "music" or "").
+func pack_offer_kind() -> String:
+	for kind in ["art", "music"]:
+		if pack_busy(kind):
+			return kind
+	for kind in ["art", "music"]:
+		if _pack_wanted(kind):
+			return kind
+	return ""
+
+func _pack_offer(parent, kind):
+	var w = PACK_WORDS[kind]
+	var pack = _pack(kind)
+	var nm = w["node"]
 	var panel = PanelContainer.new()
-	panel.name = "ArtOffer"
+	panel.name = nm + "Offer"
 	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
 	_corner(parent).add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
-	var outdated = ui.ArtPack.status() == "outdated"
-	UITheme.heading(ui._add_label(v, "NEW CARD ART" if outdated else "CARD ART", 14), 14, UITheme.GOLD, 3, 700)
-	var dl = ui.art_download
+	var outdated = pack.status() == "outdated"
+	UITheme.heading(ui._add_label(v, w["new_title"] if outdated else w["title"], 14), 14, UITheme.GOLD, 3, 700)
+	var dl = _pack_download(kind)
 	if dl != null and (dl.busy or dl.installing):
 		var text = ui._add_label(v, dl.status_text(), 14)
-		text.name = "ArtStatus"
+		text.name = nm + "Status"
 		var bar = ProgressBar.new()
-		bar.name = "ArtProgress"
+		bar.name = nm + "Progress"
 		bar.custom_minimum_size = Vector2(0, 14)
 		bar.show_percentage = false
 		bar.max_value = 1.0
@@ -2886,7 +2925,7 @@ func _art_offer(parent):
 		var cancel = ui._add_button(v, "Cancel", func():
 			dl.cancel()
 			show_menu())
-		cancel.name = "ArtCancel"
+		cancel.name = nm + "Cancel"
 		cancel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		var timer = Timer.new()
 		timer.wait_time = 0.25
@@ -2896,34 +2935,42 @@ func _art_offer(parent):
 			bar.value = dl.progress())
 		panel.add_child(timer)
 		return
-	ui._add_label(v, ("This version has new card pictures (%s). Your current ones stay until you update." if outdated else
-		"Card pictures are a separate download (%s) so the app stays small. Until then cards show drawn art.") % ui.ArtPack.size_text(), 14)
+	ui._add_label(v, (w["newer"] if outdated else w["offer"]) % pack.size_text(), 14)
 	if dl != null and dl.last_error != "":
-		ui._add_label(v, dl.last_error, 13, Color(1.0, 0.6, 0.55)).name = "ArtError"
+		ui._add_label(v, dl.last_error, 13, Color(1.0, 0.6, 0.55)).name = nm + "Error"
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	v.add_child(row)
-	UITheme.primary(ui._add_button(row, "Download (%s)" % ui.ArtPack.size_text(), func():
-		ui.start_art_download()
-		show_menu())).name = "ArtDownload"
-	ui._add_button(row, "Install from file", _pick_art_file).name = "ArtFromFile"
+	UITheme.primary(ui._add_button(row, "Download (%s)" % pack.size_text(), func():
+		if kind == "music":
+			ui.start_music_download()
+		else:
+			ui.start_art_download()
+		show_menu())).name = nm + "Download"
+	ui._add_button(row, "Install from file", _pick_pack_file.bind(kind)).name = nm + "FromFile"
 	ui._add_button(row, "Later", func():
-		ui.art_offer_hidden = true
-		show_menu()).name = "ArtLater"
+		if kind == "music":
+			ui.music_offer_hidden = true
+		else:
+			ui.art_offer_hidden = true
+		show_menu()).name = nm + "Later"
 
 # Offline install: the .pck from the release page, picked with the system file picker.
-func _pick_art_file():
+func _pick_pack_file(kind):
 	var dialog = FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
-	dialog.filters = PackedStringArray(["*.pck ; Card art"])
-	dialog.title = "Choose %s" % ui.ArtPack.file_name()
+	dialog.filters = PackedStringArray(["*.pck ; " + PACK_WORDS[kind]["filter"]])
+	dialog.title = "Choose %s" % _pack(kind).file_name()
 	if OS.has_feature("android"):
 		dialog.use_native_dialog = true   # the system file picker; it hands back a content:// path FileAccess can read
 	dialog.size = Vector2i(900, 600)
 	dialog.file_selected.connect(func(path):
 		dialog.queue_free()
-		ui.install_art_file(path))
+		if kind == "music":
+			ui.install_music_file(path)
+		else:
+			ui.install_art_file(path))
 	dialog.canceled.connect(func(): dialog.queue_free())
 	ui.add_child(dialog)
 	dialog.popup_centered()

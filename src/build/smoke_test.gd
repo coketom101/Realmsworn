@@ -80,9 +80,13 @@ func _check_art(db):
 				break
 	check("pack art loads", pack_tex != null)
 
-# Music tracks and sound effects are imported .ogg files inside the PCK.
+# Music tracks and sound effects are imported .ogg files inside the PCK. A phone build without its music pack
+# (src/content/music_pack.gd) has only the core tracks: those must load and cover the menu.
 func _check_audio(main):
 	var ids = main.db.music.keys() if main.db != null else []
+	if main.music_lib != null and main.MusicPack.status() == "missing":
+		ids = ids.filter(func(id): return main.music_lib.available(id))
+		check("core music", main.music_lib.track_for({"slot": "menu"}) != "", "phone music pack not installed; %d core tracks" % ids.size())
 	var loaded = 0
 	for id in ids:
 		if main.music_lib != null and main.music_lib.stream(id) != null:

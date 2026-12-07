@@ -1,10 +1,12 @@
 extends SceneTree
 # Packs the phone card art into its own resource pack (tools/android/build_apk.sh runs it on the imported stage).
-#   godot --headless --path <stage dir> -s <this file> -- <out.pck> [kind,kind to leave out]
+#   godot --headless --path <stage dir> -s <this file> -- <out.pck> [kind,kind to leave out] [root folder]
 # Every imported picture under res://art/<kind>/ goes in as its .import file plus the texture Godot made for it in
 # res://.godot/imported/, which is all the game needs to load res://art/<kind>/<name> after
 # ProjectSettings.load_resource_pack (src/content/art_pack.gd). Kinds left out (keyword icons by default) stay in the
 # APK. Prints ART_PACK_PICTURES=<n>; exits 1 when nothing was packed or a texture is missing.
+# The phone music pack (2026-12-07, src/content/music_pack.gd) is made the same way from another root:
+#   -- <out.pck> core res://assets/music   (every imported track under assets/music/<folder>/ except core)
 # The packed .import file holds only its [remap] section (2.1): that is all Godot reads to load a picture in an
 # exported game, and the import settings below it were 0.75 kB a picture (6 MB of an 8,301-picture pack).
 const SLIM_DIR = "res://.godot/art_pack_imports"
@@ -29,6 +31,7 @@ func _init():
 		return
 	var out = str(args[0])
 	var keep = (str(args[1]) if args.size() > 1 else "keywords").split(",", false)
+	var root = str(args[2]) if args.size() > 2 else "res://art"
 	var pck = PCKPacker.new()
 	if pck.pck_start(out) != OK:
 		printerr("cannot write " + out)
@@ -37,12 +40,12 @@ func _init():
 	var n = 0
 	var bad = 0
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SLIM_DIR))
-	var kinds = Array(DirAccess.get_directories_at("res://art"))
+	var kinds = Array(DirAccess.get_directories_at(root))
 	kinds.sort()
 	for kind in kinds:
 		if keep.has(kind):
 			continue
-		var dir = "res://art".path_join(kind)
+		var dir = root.path_join(kind)
 		var files = Array(DirAccess.get_files_at(dir))
 		files.sort()
 		for f in files:

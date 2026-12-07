@@ -14,6 +14,8 @@ The game runs on Android phones and tablets (Android 7.0 or newer, 64-bit ARM, w
    menu shows a CARD ART panel. Tap **Download** (about 40 MB, from the same GitHub release page; the only time the
    game uses the internet), or download `realmsworn-<version>-phone-art.pck` from the release page yourself and tap
    **Install from file**. Until then cards show drawn art; everything else works the same.
+   The full soundtrack (from the release after 2.3) is a download too: after the card art the menu shows a MUSIC panel (about 40 MB,
+   `realmsworn-<version>-phone-music.pck`). Until then the game plays its core tracks (one for each moment).
 4. Open "Realmsworn" from the app drawer (called "Path of Champions" before 0.35; the package id com.pathofchampions.offline and the signing key stay the same, so a new build installs over the old one and keeps your saves).
 
 Updating: from the first version with in-game updates, the main menu says when a new version is out (Settings >
@@ -80,6 +82,19 @@ anything loads art. After an update with new art the old pack keeps working and 
 ("NEW CARD ART"). "Later" hides the panel until the next start. The APK asks for the INTERNET permission for this
 download only. `ART=inside` builds the old single APK (release.yml's scripts do that automatically for refs older
 than this change). The CI "Android build" artifact holds both files; release.yml publishes both, with SHA256SUMS.
+
+## Music pack (2026-12-07)
+The ElevenLabs music took the APK to about 93 MB, so the music is split the same way (default `MUSIC=split`):
+assets/music/core stays in the APK (one track for every moment: menu, map, battle, boss, final boss, victory, defeat,
+shop, healer; about 4 MB on a phone) and every other music folder goes in `realmsworn-<version>-phone-music.pck`
+(MUSIC_PCK to put it elsewhere), made by tools/android/make_art_pack.gd with the music root
+(`-- <out.pck> core res://assets/music`). The APK carries `res://music_pack.json` (`music_id` hashes the packed
+tracks' source files and the phone encoding, stage_project.py music_id). src/content/music_pack.gd installs and
+mounts it like the art (shared code in src/content/phone_pack.gd; `user://realmsworn-music-<id>.pck`,
+`user://music_pack.json`), before the music library is made. Without it MusicLibrary.available() leaves out every
+base track whose file is not in the build, so every pool and region falls back to the core tracks. The menu offers
+it after the card art (MUSIC panel, one notice at a time); main.music_download is an ArtDownload with
+`pack = MusicPack`. `MUSIC=inside` keeps all the music in the APK. release.yml and the CI artifact carry the file.
 
 ## Signing
 build_apk.sh exports a release APK (APK_MODE=debug for a debuggable one) signed with the committed key

@@ -1,8 +1,9 @@
 name: Release
 
-# Publishes a GitHub Release (tag v<version>) with the Windows zip, the Android APK and the phone card art pack
-# (realmsworn-<version>-phone-art.pck, which the APK downloads from this release's page) as downloads, so the game can
-# be fetched straight from a phone or PC browser at github.com/<owner>/<repo>/releases.
+# Publishes a GitHub Release (tag v<version>) with the Windows zip, the Android APK, the phone card art pack
+# (realmsworn-<version>-phone-art.pck) and the phone music pack (realmsworn-<version>-phone-music.pck), which the APK
+# downloads from this release's page, as downloads, so the game can be fetched straight from a phone or PC browser at
+# github.com/<owner>/<repo>/releases.
 # Run it from Actions > Release > Run workflow (or `gh api -X POST .../actions/workflows/release.yml/dispatches`):
 #   version  the version to publish, e.g. 0.31 (must match main.gd VERSION at that ref; notes come from
 #            docs/releases/<version>.md)
@@ -144,6 +145,7 @@ jobs:
           path: |
             build/realmsworn-${{ inputs.version }}-android.apk
             build/realmsworn-${{ inputs.version }}-phone-art.pck
+            build/realmsworn-${{ inputs.version }}-phone-music.pck
           if-no-files-found: error
           retention-days: 3
 

@@ -3194,3 +3194,18 @@ card effects and plays went by too fast to follow at 1x.
   after; a unit whose ability sends a bolt glows as its source. The card shown big in the middle carries a plate
   saying who played it ("YOU CAST", "ENEMY CASTS", "ENEMY PLAYS"; BattleFx._caption).
 - Tests: tests/suites/run_abandon_readability.gd. Frames: tools/anim_frames.gd -- <dir> full juice.
+
+## Phone music as a separate download (2026-12-07, thread "Move music into a phone download")
+Thomas's APK was 92.7 MB at 2.2, mostly the ElevenLabs music (about 43 MB on a phone). The music now ships like the
+card art: assets/music/core stays in the APK (one track for every moment, about 4 MB), every other music folder goes in
+realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC=split, stage_project.py
+--split-music and music_id, make_art_pack.gd with the music root), and the APK carries res://music_pack.json.
+- In game: src/content/music_pack.gd (status, SHA-256 checked install, mount at start-up before the music library),
+  with the code it shares with the art pack moved to src/content/phone_pack.gd (ArtPack's API is unchanged).
+  MusicLibrary.available() leaves out base tracks whose files are not in the build, so every pool, region and stop
+  falls back to the core tracks until the pack is in; installing it makes main ask for music again.
+- Main menu: a MUSIC panel (MusicOffer: Download / Install from file / Later, progress and Cancel) after the card art
+  panel, one notice at a time; src/ui/art_download.gd downloads either pack (`pack` = ArtPack or MusicPack).
+- Releases: release.yml and the CI "android-apk" artifact carry the music .pck; SHA256SUMS covers it.
+- Tests: tests/suites/music_pack.gd (fallback, install, outdated pack, menu order, core covers every slot),
+  tests/test_android.py (preset exclude, music_id, release files).

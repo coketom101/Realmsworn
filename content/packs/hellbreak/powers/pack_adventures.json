@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "hellbreak:boss_ledger_of_souls",
+      "name": "The Ledger of Souls",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Give every enemy 1 Debt. At half health: Allies get +2|+2. Heal 4 Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

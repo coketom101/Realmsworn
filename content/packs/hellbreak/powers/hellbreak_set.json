@@ -1,0 +1,387 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "hellbreak:power_night_shift",
+   "name": "Night Shift",
+   "rarity": "common",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "Round Start: Grant your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_neon_rain",
+   "name": "Neon Rain",
+   "rarity": "common",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_evasion"
+   ],
+   "text": "Round Start: Grant your weakest ally Elusive this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "elusive",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_back_alley_deal",
+   "name": "Back-Alley Deal",
+   "rarity": "common",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment"
+   ],
+   "text": "Game Start: Conjure a Hellforged Arm.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "conjure",
+       "card_type": "equipment",
+       "subtype": "arm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_quick_draw_holster",
+   "name": "Shoulder Holster",
+   "rarity": "common",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment"
+   ],
+   "text": "When you equip an ally, grant it +0|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_stylish_finish",
+   "name": "Stylish Finish",
+   "rarity": "rare",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When an ally kills a unit, gain 1 Flair and grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "flair",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_crack_in_the_road",
+   "name": "Crack in the Road",
+   "rarity": "rare",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "Round Start: Deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_pawned_weapons",
+   "name": "Pawned Weapons",
+   "rarity": "rare",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment"
+   ],
+   "text": "Your Arms in hand cost 1 less at Round Start.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand_subtype:arm",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "arm",
+     "at_least": 2
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_boomerang_blades",
+   "name": "Boomerang Blades",
+   "rarity": "rare",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment"
+   ],
+   "text": "When an ally throws its equipment, draw 1.",
+   "abilities": [
+    {
+     "trigger": "ally_throws",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_red_smoke",
+   "name": "Red Smoke",
+   "rarity": "rare",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_thievery"
+   ],
+   "text": "When you borrow a unit, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "you_steal",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_compound_debt",
+   "name": "Debt Spiral",
+   "rarity": "rare",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "When an enemy with Debt dies, give the strongest enemy 1 Debt.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_enemy",
+       "keyword": "hellbreak:debt",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_stacks",
+       "keyword": "hellbreak:debt",
+       "value": 1
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_demon_blood_drip",
+   "name": "Demon Blood Drip",
+   "rarity": "epic",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "Round Start: Give your strongest ally 1 Infused.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_ally",
+       "keyword": "hellbreak:infused",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_open_season",
+   "name": "Open Season",
+   "rarity": "epic",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "Round Start: Make the strongest enemy Quarry. When a Quarry dies, grant your allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "hellbreak:quarry",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "hellbreak:quarry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hellbreak:power_hellbreak_unleashed",
+   "name": "The Hellbreak Unleashed",
+   "rarity": "legendary",
+   "archetype": "hellbreak",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment"
+   ],
+   "text": "Round Start: Conjure a Hellforged Arm and equip your strongest ally with the costliest Arm in your hand for free.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "conjure",
+       "card_type": "equipment",
+       "subtype": "arm"
+      },
+      {
+       "op": "equip_from_hand",
+       "target": "strongest_ally",
+       "subtype": "arm"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

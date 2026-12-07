@@ -3346,6 +3346,62 @@ data .pck 169 MB zipped, power pictures 142 MB, items 48, relics 40, exe 38).
   (the 35 retired CC0 region tracks, 23 MB, still ship on PC; phones leave them out).
 - Tests: tests/test_pc_art.py, tests/suites/updater.gd test_apply_drops_old_jpg_art_replaced_by_webp.
 
+## Girlfriend mode (2026-12-07, thread "Add a joke Girlfriend mode setting")
+Thomas asked for a playful "Girlfriend mode" as one box to tick (Settings > Gameplay, setting `girlfriend_mode`, off by default). Rules in src/progression/girlfriend_mode.gd; with it off nothing changes.
+- Comfy rules: AdventureRun.run_rule adds RUN_BONUS while `state["girlfriend"]` is set (shops -50%, battle gold +100%, healers +50%); Progression.apply_run doubles champion XP. main keeps the run's flag in step with the setting (wherever it sets offer_style), so switching mid-run takes effect at once.
+- Heart Shield: each adventure battle freezes `state.combat["girlfriend"]` at start (like enemy_strength); encounter_config gives the player side `heart_shield: 1`, and Combat.damage_nexus leaves the Nexus at 1 the first time it would fall to 0 (fx `heart_shield`, player key `heart_shield_used`). Old saves and sims have no shield.
+- Posy (src/ui/cheerleader.gd): an original cheerleader drawn in code under your name plate in battles against the AI. She lives on main, not the page, and poll() reads the battle: cheers kills, Nexus hits, level-ups and the Heart Shield, pops beaten enemies into hearts, and after 14 s on your move (or a tap) suggests what the normal AI would play on your side.
+- Look: UITheme.sweetheart turns the "playable" glow pink (standard palette only); board_look and the Nexus orb use the cosmetics board_sweetheart / nexus_heart (HudWidgets "heart" shape, draw_heart); TableSurface rims show the theme colour; battle and elite music become the map's tune (bosses keep theirs).
+- Rewards: "Pick for me ♥" on reward screens picks the rarest choice (GirlfriendMode.auto_pick).
+- Achievements (content/base/quests/girlfriend_mode.json): Saved by Love, You Pick Babe, Good Listener, Date Night (unlocks the Sweetheart table for good), Hopeless Romantic (unlocks the Heartlight Nexus). Stats recorded through Goals.record_event in main._record_battle_goals and AdventureScreens.pick_for_me; gf_adventures_won comes from Goals.run_stats.
+- Tests: tests/suites/girlfriend_mode.gd. Screens: tools/girlfriend_shot.gd -- battle|hint|reward|settings_gameplay.
+- Posy's animations (Thomas: "give her couple of animations"): idle sway, breathing and blinks; cheer (hop, pom-poms thrown up, wink, floating hearts); think for hints (head tilt, one pom-pom waving, a gold "!"); sad when you are hurt or lose (droop, closed eyes, a tear); Heart Shield rings; a twirl when you win; her mouth moves while she talks. All off with Reduce motion. Record a clip with tools/posy_frames.gd -- <dir>.
+
+
+## The Hellbreak pack (2026-12-07, thread "Build an original demon-hunter weapon pack")
+Thomas asked for a demon-hunter region in its own pack with its own weapon card type. Everything is original: no names,
+looks, weapons, familiars, lines or systems from any existing game (agreed boundary; only broad playstyles).
+- Pack `content/packs/hellbreak` (region "The Hellbreak"), built on the champions63 framework: hunters in
+  tools/champions63/hellbreak.py, demon villains in hellbreak_villains.py, set rows (adventure, foes, relics, powers,
+  Arm items, lore, region pictures) in hellbreak_set_extras.py (`--content`, `--lore`), looks in hellbreak_looks_extras.py.
+- Card type: Hellforged Arms = equipment with pack subtype `arm` (Hellforged: Forge 1 when the wielder kills).
+- Hunters: Sol Gallagher (kills conjure Arms), Ambrose Holt (Hour counter -> Severance), Teo Brannick (Rigs, Hot Swap,
+  Flair execute), Bridget Kane (guns, launcher), Rhea Brandt (throws Arms: Stun + Pinned).
+- Villains (playable and the pack adventure's bosses): Vaultmaw (Debt -> Souls, wins at 20 Souls at 6 stars),
+  Cressida Lune (Infused), Harrow Crane (Quarry -> trophies), Velvetine (Bewitched: borrows enemies until Round End),
+  Gorrow, the Last Train (Carriage: grafts into the strongest ally).
+- Engine: Combat.note_throw (trigger ally_throws), value {"stat": "equipped", "of": target}. Tests
+  tests/suites/hellbreak_engine.gd, hellbreak_pack.gd.
+- Adventure hellbreak:adv_midnight_on_the_break (difficulty 7): mid-bosses Gorrow, Velvetine, Harrow; final boss Vaultmaw;
+  secret boss Cressida.
+- Own ElevenLabs music (map, two battles, boss) and sound effects; art $11.03 (ledger art/openai_run/hellbreak_ledger.jsonl).
+- New-pack hooks touched: card_curve ID_RE/STACKS/KEYWORDS, foe_power_looks pack list, pack_adventures place_art,
+  journey_stories packs(), make_art_list (themed "card_theme"/"object_cards"), sound_map THEMES, region_icons, music_jobs.
+- Equipment items may not carry `subtypes` (the Godot loader takes them on unit/champion items only): the Arm items use
+  a deck rule ({"deck": "arm", "at_least": 3}) instead.
+## Related cards and keywords beside powers, relics, items, Marks and stars (2026-12-07, thread "Show previews of cards that powers create")
+Thomas: "with powers is there a way to see the card if it says create a x card in hand", then "same for any of the
+powers that have keywords on them". Like the associated cards a card game shows beside a card.
+- src/ui/card_refs.gd (pure, tested): CardRefs.cards(db, what) lists the cards a power, star power (prestige tiers
+  too), relic (ranked too), item, Mark, constellation node, treasure or card creates, summons, transforms into or
+  otherwise names in its effect data (never the text); conditions/requires/synergy fields are skipped, a Mark or star
+  node is followed into its power, a card's items count. CardRefs.keywords lists the keywords its effects grant or
+  name (keyword params, an item's own keywords), then keywords and rules words its text names (CardText.glossary,
+  no timing words), at most 4.
+- src/ui/ref_peek.gd (main.ref_peek): a panel beside whatever the pointer is on with those cards (full card faces,
+  190x266 for one or two) and keyword boxes with icons. Sources: meta "ref_source" (an id or entry), "power_id"
+  (enemy power rows), "zoom_card" (deck rows, treasure tiles), else a CardWidget (a power drawn as a card shows cards
+  and keywords; a real card shows the cards it makes, not on battle screens). With a mouse the panel lets the pointer
+  through and goes when it leaves; on touch a long-press opens it (TouchInput.ref_peek) and it stays until the next
+  touch outside it, so its cards can be tapped open in the full card view.
+- Tagged: reward medallions and power/relic reward cards, shop wares, trader power trades, the run panel's powers,
+  relics and set bonuses, run viewer tiles, stop preview enemy powers, the battle's enemy effect chip, relic picker,
+  inventory and slots, constellation stars (bonus stars too), Marks, Codex rules, deck rows, treasure tiles. New
+  screens that list a power/relic/item: set meta "ref_source" on the row (mouse_filter not IGNORE).
+- Battle hover panel: the hovered card's related cards (main.related_cards: own effects + its items, two at most).
+  Full card view: its RELATED CARDS now include cards its items make.
+- Check with tools/ref_peek_shot.gd (scene=, options=, pick=, touch phone; scene=battle_inspect). Tests
+  tests/suites/ref_peek.gd.
 ## Hinako Sorano, the Girl Who Became the Sky (2026-12-07, thread "Build an ascending goddess transformation champion")
 Thomas asked for a transforming champion "like Goku but not Goku": an original schoolgirl who rises into an eternal
 goddess, her hair turning weightless and ethereal (a silver-grey braid at Thomas's pick, never spiky or gold), a broken goddess form that stacks

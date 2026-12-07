@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "hellbreak:starter_sol",
+      "name": "Grinning Hunter (starter)",
+      "champion": "hellbreak:sol",
+      "format": "starter",
+      "cards": {
+        "hellbreak:sol": 2,
+        "hellbreak:hell_of_a_show": 2,
+        "hellbreak:grin_machete": 2,
+        "hellbreak:chainbreaker_crowbar": 2,
+        "hellbreak:back_alley_hunter": 2,
+        "hellbreak:hunter_for_hire": 2,
+        "hellbreak:dazzle_em": 2,
+        "hellbreak:night_shift_hunter": 2,
+        "hellbreak:wisecrack_bouncer": 2,
+        "hellbreak:pawnshop_keeper": 2
+      }
+    },
+    {
+      "id": "hellbreak:starter_ambrose",
+      "name": "Hourglass Blade (starter)",
+      "champion": "hellbreak:ambrose",
+      "format": "starter",
+      "cards": {
+        "hellbreak:ambrose": 2,
+        "hellbreak:counting_the_seconds": 2,
+        "hellbreak:ink_moth_swarm": 2,
+        "hellbreak:chainbound_hound": 2,
+        "hellbreak:patient_duelist": 2,
+        "hellbreak:read_the_clockwork": 2,
+        "hellbreak:measured_cut": 2,
+        "hellbreak:bell_iron_sentinel": 2,
+        "hellbreak:grave_moth": 2,
+        "hellbreak:plan_ahead": 2
+      }
+    },
+    {
+      "id": "hellbreak:starter_teo",
+      "name": "Rig-Arm Kid (starter)",
+      "champion": "hellbreak:teo",
+      "format": "starter",
+      "cards": {
+        "hellbreak:teo": 2,
+        "hellbreak:wraith_grip": 2,
+        "hellbreak:hook_rig": 2,
+        "hellbreak:spark_rig": 2,
+        "hellbreak:ward_rig": 2,
+        "hellbreak:hot_swap": 2,
+        "hellbreak:garage_tinkerer": 2,
+        "hellbreak:scrap_brawler": 2,
+        "hellbreak:parts_runner": 2,
+        "hellbreak:drill_rig": 2
+      }
+    },
+    {
+      "id": "hellbreak:starter_bridget",
+      "name": "Gunsmith (starter)",
+      "champion": "hellbreak:bridget",
+      "format": "starter",
+      "cards": {
+        "hellbreak:bridget": 2,
+        "hellbreak:lock_and_load": 2,
+        "hellbreak:twinbore_pistols": 2,
+        "hellbreak:scattergun": 2,
+        "hellbreak:rattle_gun": 2,
+        "hellbreak:rooftop_spotter": 2,
+        "hellbreak:shell_caster": 2,
+        "hellbreak:covering_fire": 2,
+        "hellbreak:range_officer": 2,
+        "hellbreak:snub_revolver": 2
+      }
+    },
+    {
+      "id": "hellbreak:starter_rhea",
+      "name": "Storm Thrower (starter)",
+      "champion": "hellbreak:rhea",
+      "format": "starter",
+      "cards": {
+        "hellbreak:rhea": 2,
+        "hellbreak:bolt_from_the_blue": 2,
+        "hellbreak:stormbrand": 2,
+        "hellbreak:thunder_knives": 2,
+        "hellbreak:chain_javelin": 2,
+        "hellbreak:lightning_toss": 2,
+        "hellbreak:storm_runner": 2,
+        "hellbreak:dock_bruiser": 2,
+        "hellbreak:blade_busker": 2,
+        "hellbreak:live_wire": 2
+      }
+    }
+  ]
+}

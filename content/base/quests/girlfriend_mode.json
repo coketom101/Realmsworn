@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "quests": [
+    {
+      "id": "base:q_gf_saved",
+      "name": "Saved by Love",
+      "text": "Girlfriend mode: let the Heart Shield save your Nexus from 0.",
+      "period": "achievement",
+      "stat": "gf_saves",
+      "target": 1,
+      "reward": {"legend_xp": 50, "wild_fragments": 5},
+      "order": 300
+    },
+    {
+      "id": "base:q_gf_choose",
+      "name": "You Pick, Babe",
+      "text": "Girlfriend mode: let Posy pick 10 rewards for you.",
+      "period": "achievement",
+      "stat": "gf_auto_picks",
+      "target": 10,
+      "reward": {"legend_xp": 75, "wild_fragments": 5},
+      "order": 301
+    },
+    {
+      "id": "base:q_gf_listener",
+      "name": "Good Listener",
+      "text": "Girlfriend mode: do what Posy suggests 5 times.",
+      "period": "achievement",
+      "stat": "gf_hints_taken",
+      "target": 5,
+      "reward": {"legend_xp": 75, "wild_fragments": 5},
+      "order": 302
+    },
+    {
+      "id": "base:q_gf_date",
+      "name": "Date Night",
+      "text": "Win an adventure in Girlfriend mode. Unlocks the Sweetheart table.",
+      "period": "achievement",
+      "stat": "gf_adventures_won",
+      "target": 1,
+      "reward": {"legend_xp": 100, "wild_fragments": 10},
+      "order": 303
+    },
+    {
+      "id": "base:q_gf_hearts",
+      "name": "Hopeless Romantic",
+      "text": "Girlfriend mode: pop 100 enemy units into hearts. Unlocks the Heartlight Nexus.",
+      "period": "achievement",
+      "stat": "gf_hearts",
+      "target": 100,
+      "reward": {"legend_xp": 150, "wild_fragments": 10},
+      "order": 304
+    }
+  ]
+}

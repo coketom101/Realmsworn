@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "journeys": [
+    {
+      "id": "hellbreak:journey_sol",
+      "name": "The Journey of Sol Gallagher",
+      "champion": "hellbreak:champ_sol",
+      "story": [
+        {
+          "name": "Overdue",
+          "intro": "Sol is three months behind on rent, and the only paying job is a nest of demons in {adventure}.",
+          "outro": "The nest is gone and the rent is paid. The landlord asked Sol never to bring a demon's head into the diner again."
+        },
+        {
+          "name": "Show-Off",
+          "intro": "A rival crew is telling the city they're the best hunters in town. Sol heads to {adventure} to prove them wrong.",
+          "outro": "They were good. Sol was better, and he made sure the whole street heard about it."
+        },
+        {
+          "name": "Hand-Me-Downs",
+          "intro": "Every weapon Sol carries came from a demon he beat. Something in {adventure} wants them all back.",
+          "outro": "It wanted its weapons back. Sol gave them back, one swing at a time."
+        },
+        {
+          "name": "Bloom",
+          "intro": "The cracks under the city are glowing, and Sol can feel something burning inside him. It all leads to {adventure}.",
+          "outro": "Sol let the fire out for the first time and came back grinning. 'Should've done that years ago.'"
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:journey_ambrose",
+      "name": "The Journey of Ambrose Holt",
+      "champion": "hellbreak:champ_ambrose",
+      "story": [
+        {
+          "name": "Punctual",
+          "intro": "A demon has been breaking into {adventure} at exactly the same minute every night.",
+          "outro": "Ambrose was waiting one minute early. The demon was not."
+        },
+        {
+          "name": "The Familiar",
+          "intro": "One of Ambrose's bound familiars has slipped its chain and run to {adventure}.",
+          "outro": "The hound came back on its own. Ambrose pretends he wasn't worried."
+        },
+        {
+          "name": "Rival",
+          "intro": "Sol Gallagher took a job in {adventure} that Ambrose had planned for a month.",
+          "outro": "They finished it together, badly. Ambrose has added Sol to the list of things he plans around."
+        },
+        {
+          "name": "Midnight",
+          "intro": "Every clock in the city is stopping at midnight. Ambrose follows the silence to {adventure}.",
+          "outro": "The clocks started again at one minute past. Nobody in the city knows why. Ambrose does."
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:journey_teo",
+      "name": "The Journey of Teo Brannick",
+      "champion": "hellbreak:champ_teo",
+      "story": [
+        {
+          "name": "Spare Parts",
+          "intro": "Someone stole Teo's best Rigs, and the trail leads straight into {adventure}.",
+          "outro": "Teo got his Rigs back and a few of the thief's too. Fair's fair."
+        },
+        {
+          "name": "Overheat",
+          "intro": "Teo's arm keeps overheating whenever demons are near. The hottest place in town is {adventure}.",
+          "outro": "The arm runs hot because something inside it is waking up. Teo isn't scared. He says."
+        },
+        {
+          "name": "Apprentice",
+          "intro": "A kid with a broken robot leg asks Teo to teach him to fight in {adventure}.",
+          "outro": "The kid has a better leg now and a very loud teacher."
+        },
+        {
+          "name": "Four Hands",
+          "intro": "The thing in Teo's arm wants out. He takes it to {adventure} where nobody can get hurt.",
+          "outro": "It came out. It had four arms. It still listens to Teo, mostly."
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:journey_bridget",
+      "name": "The Journey of Bridget Kane",
+      "champion": "hellbreak:champ_bridget",
+      "story": [
+        {
+          "name": "Bad Batch",
+          "intro": "Someone is selling fake demon-killing rounds in {adventure}, and hunters are dying.",
+          "outro": "Bridget found the forger and had a long talk with him about quality control."
+        },
+        {
+          "name": "Test Fire",
+          "intro": "Bridget's new launcher needs testing on something big. There's something big in {adventure}.",
+          "outro": "The launcher works. The something big does not."
+        },
+        {
+          "name": "Human",
+          "intro": "A demon in {adventure} says no human could ever stand against it.",
+          "outro": "Bridget stood against it. Then it didn't stand at all."
+        },
+        {
+          "name": "Pact",
+          "intro": "To save the city, Bridget makes a deal she swore she'd never make, and takes it to {adventure}.",
+          "outro": "She wore the demon's skull home as a helmet. The deal is still hers to keep."
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:journey_rhea",
+      "name": "The Journey of Rhea Brandt",
+      "champion": "hellbreak:champ_rhea",
+      "story": [
+        {
+          "name": "Lost Property",
+          "intro": "Rhea threw her greatsword at a demon in {adventure} and, for once, it didn't come back.",
+          "outro": "It was stuck in a wall. So was the demon."
+        },
+        {
+          "name": "Storm Warning",
+          "intro": "A storm demon is pulling lightning down on {adventure}, and Rhea takes it personally.",
+          "outro": "There's only room for one storm in this city. Rhea is still here."
+        },
+        {
+          "name": "Bet",
+          "intro": "Sol bets Rhea she can't clear {adventure} without picking up a weapon twice.",
+          "outro": "She threw everything once and caught it all. Sol owes her dinner for a month."
+        },
+        {
+          "name": "Shades Off",
+          "intro": "Something in {adventure} is strong enough that Rhea takes her sunglasses off.",
+          "outro": "The lightning came when she looked at it. Rhea put her shades back on and walked home in the rain."
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:journey_vaultmaw",
+      "name": "The Journey of Vaultmaw",
+      "champion": "hellbreak:champ_vaultmaw",
+      "story": [
+        {
+          "name": "Collections",
+          "intro": "Somebody in {adventure} has been late on a payment for three hundred years.",
+          "outro": "They paid. Vaultmaw added the interest anyway."
+        },
+        {
+          "name": "Hostile Takeover",
+          "intro": "A rival demon is buying up souls in {adventure} at a discount. Vaultmaw does not allow discounts.",
+          "outro": "The rival's soul now sits in the ledger, filed under 'bad investments'."
+        },
+        {
+          "name": "Audit",
+          "intro": "The hunters are counting how many souls Vaultmaw really holds. He goes to {adventure} to make sure the books balance.",
+          "outro": "The books balance. They always balance. The hunters just don't like the answer."
+        },
+        {
+          "name": "Paid in Full",
+          "intro": "Vaultmaw means to call in every debt in the city at once, starting in {adventure}.",
+          "outro": "The ledger is closed. For one quiet night, nobody in the Hellbreak owes anyone anything."
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:journey_cressida",
+      "name": "The Journey of Cressida Lune",
+      "champion": "hellbreak:champ_cressida",
+      "story": [
+        {
+          "name": "Fresh Samples",
+          "intro": "The lab is running low on demon blood. Cressida goes down to {adventure} to collect her own.",
+          "outro": "Twelve fresh samples, all labelled in her neat handwriting. One of them is still screaming."
+        },
+        {
+          "name": "Peer Review",
+          "intro": "A rival lab in {adventure} claims its serum is better than hers.",
+          "outro": "Cressida reviewed their work in person. The rival lab is closed."
+        },
+        {
+          "name": "Side Effects",
+          "intro": "Something Cressida made has escaped and is loose in {adventure}.",
+          "outro": "She brought it home. It's sleeping now, and much bigger than before."
+        },
+        {
+          "name": "The Perfect Subject",
+          "intro": "Cressida runs out of volunteers, so she tests the serum on herself in {adventure}.",
+          "outro": "The results are perfect. She writes them down with three hands."
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:journey_harrow",
+      "name": "The Journey of Harrow Crane",
+      "champion": "hellbreak:champ_harrow",
+      "story": [
+        {
+          "name": "One More Job",
+          "intro": "Harrow's old crew asks him for one last hunt in {adventure}. He says yes. He always says yes.",
+          "outro": "The job is done. The crew doesn't ask why he kept the antlers."
+        },
+        {
+          "name": "Old Prey",
+          "intro": "The demon that scarred Harrow's eye thirty years ago has come back to {adventure}.",
+          "outro": "Harrow finally mounted its head on the lodge wall. It looks smaller than he remembered."
+        },
+        {
+          "name": "The Forest Calls",
+          "intro": "The roots under the city are pulling Harrow toward {adventure}, and he lets them.",
+          "outro": "He came back with green eyes and bark on his hands. He says he feels younger."
+        },
+        {
+          "name": "Wild Hunt",
+          "intro": "The antlers have grown all the way in. Harrow leads the hunt through {adventure} one more time.",
+          "outro": "The city heard the horn all night. In the morning, the hunters were the ones hiding."
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:journey_velvetine",
+      "name": "The Journey of Velvetine",
+      "champion": "hellbreak:champ_velvetine",
+      "story": [
+        {
+          "name": "Opening Night",
+          "intro": "Velvetine is opening a new club in {adventure}, and the locals haven't been invited yet.",
+          "outro": "Everyone came. Nobody remembers leaving."
+        },
+        {
+          "name": "Hecklers",
+          "intro": "A gang of demons in {adventure} has been talking over Velvetine's songs.",
+          "outro": "They're quiet now. They're also her new waiters."
+        },
+        {
+          "name": "Lost Moth",
+          "intro": "One of Velvetine's moths flew off to {adventure} and didn't come back.",
+          "outro": "She found it, and two hundred more. The club is very full."
+        },
+        {
+          "name": "Last Dance",
+          "intro": "Velvetine plans one song loud enough for the whole Hellbreak to hear, starting in {adventure}.",
+          "outro": "The whole city danced until morning. Then the smoke cleared, and the moths went home."
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:journey_gorrow",
+      "name": "The Journey of Gorrow",
+      "champion": "hellbreak:champ_gorrow",
+      "story": [
+        {
+          "name": "Last Departure",
+          "intro": "The last train leaves for {adventure} at midnight. Gorrow is the last train.",
+          "outro": "Every passenger arrived. None of them got off."
+        },
+        {
+          "name": "New Line",
+          "intro": "Gorrow is digging a new tunnel straight through {adventure}.",
+          "outro": "The tunnel is finished. The city has one less street and one more station."
+        },
+        {
+          "name": "Rush Hour",
+          "intro": "There are more carriages to swallow in {adventure} than anywhere else in the city.",
+          "outro": "Gorrow is longer than it has ever been. It still isn't long enough."
+        },
+        {
+          "name": "End of the Line",
+          "intro": "Gorrow's tracks all lead to {adventure}, where the oldest station waits.",
+          "outro": "The station is gone. Somewhere under the river, a headlight is still glowing."
+        }
+      ]
+    }
+  ]
+}

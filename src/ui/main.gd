@@ -21,6 +21,9 @@ const CardWeight = preload("res://src/ui/card_weight.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const CardZoom = preload("res://src/ui/card_zoom.gd")
+const RefPeek = preload("res://src/ui/ref_peek.gd")
+const CardForms = preload("res://src/content/card_forms.gd")
+const CardRefs = preload("res://src/ui/card_refs.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
 const BoardHistory = preload("res://src/ui/board_history.gd")
 const DeckViewer = preload("res://src/ui/deck_viewer.gd")
@@ -58,6 +61,8 @@ const HandPeek = preload("res://src/ui/hand_peek.gd")
 const DeckStack = preload("res://src/ui/deck_stack.gd")
 const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
+const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
+const Cheerleader = preload("res://src/ui/cheerleader.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
@@ -183,6 +188,7 @@ var art_offer_hidden = false   # "Later" on the main menu's card art panel (unti
 var music_download = null   # ArtDownload for the phone music (src/content/music_pack.gd), made on first use
 var music_offer_hidden = false   # "Later" on the main menu's music panel (until the next start)
 var card_zoom = null     # the full card view when open (card_zoom.gd; right-click or hold-and-let-go on any card)
+var ref_peek = null      # the cards and keywords a hovered power, relic, item or Mark names (ref_peek.gd)
 var run_viewer = null    # everything in the run with pictures (run_viewer.gd; VIEW ALL in the run panel)
 var updater = null       # UpdateService (src/update/update_service.gd): in-game updates, only in the real game
 var update_offer_hidden = false   # "Later" on the main menu's update panel (until the next start)
@@ -207,6 +213,9 @@ func _ready():
 	touch_input = TouchInput.new()
 	touch_input.card_view_at = zoom_at
 	add_child(touch_input)
+	ref_peek = RefPeek.new(self)
+	add_child(ref_peek)
+	touch_input.ref_peek = ref_peek.long_press
 	sound = Sound.new()
 	add_child(sound)
 	music = MusicPlayer.new()
@@ -405,6 +414,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		return
 	run = AdventureRun.new(db)
 	run.offer_style = power_offer_style()
+	run.set_girlfriend(girlfriend_on())
 	if db.champions.has(who):
 		var extras = _run_extras(second, curses)
 		if int(prestige) > 0:
@@ -504,6 +514,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 		built["opts"]["curses"] = extras["curses"]
 	run = AdventureRun.new(db)
 	run.offer_style = power_offer_style()
+	run.set_girlfriend(girlfriend_on())
 	if db.champions.has(who):
 		# Constellation trials play at a set level and star count; "relics": false leaves the relic slots empty.
 		var relics = progression.equipped_relics(who) if db.modes[mode_id].get("relics", true) else []
@@ -533,6 +544,7 @@ func resume_adventure():
 		return
 	run = AdventureRun.new(db, saved)
 	run.offer_style = power_offer_style()
+	run.set_girlfriend(girlfriend_on())
 	show_run()
 
 # Ids a saved run needs that the loaded content does not have (for example from a disabled pack).
@@ -584,6 +596,7 @@ var _arrived = ""   # the run status (and stop) whose arrival sound has played
 func show_run():
 	message = ""
 	run.offer_style = power_offer_style()
+	run.set_girlfriend(girlfriend_on())
 	screen = "adventure"
 	_arrival_sound()
 	match run.state["status"]:
@@ -642,6 +655,8 @@ func start_run_battle():
 		run.state["combat"]["power_fantasy"] = power_fantasy()
 	if not run.state["combat"].has("enemy_strength"):
 		run.state["combat"]["enemy_strength"] = enemy_strength()
+	if not run.state["combat"].has("girlfriend"):   # Girlfriend mode's Heart Shield, frozen the same way
+		run.state["combat"]["girlfriend"] = girlfriend_on()
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
 	if not run.state["combat"].has("rules"):
 		run.state["combat"]["rules"] = 1 if not run.state["combat"].get("history", []).is_empty() else Combat.RULES
@@ -897,7 +912,25 @@ func cosmetics() -> Variant:
 func board_look() -> Dictionary:
 	if not ai_enabled or cosmetics() == null:
 		return {}
+	if girlfriend_on():   # Girlfriend mode lays the Sweetheart table (unlocked for good by "Date Night")
+		return cosmetics().items.get("board_sweetheart", {}).get("look", cosmetics().look("board"))
 	return cosmetics().look("board")
+
+# Girlfriend mode (Settings > Gameplay; src/progression/girlfriend_mode.gd): cosy rules, Posy and the pink look.
+func girlfriend_on() -> bool:
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "girlfriend_mode"))
+
+# Posy lives on main, beside the page, so battle redraws do not reset her (src/ui/cheerleader.gd).
+var cheerleader = null
+func _sync_cheerleader():
+	UITheme.sweetheart = girlfriend_on()
+	if girlfriend_on() and cheerleader == null:
+		cheerleader = Cheerleader.new(self)
+		add_child(cheerleader)
+	elif not girlfriend_on() and cheerleader != null:
+		cheerleader.queue_free()
+		remove_child(cheerleader)
+		cheerleader = null
 
 # Puts the card back you wear on every card back (CardWidget.back_style).
 func apply_cosmetics():
@@ -920,6 +953,7 @@ func apply_settings():
 	var settings = SettingsModel.migrate(profile.get("settings", {}))
 	if run != null:
 		run.offer_style = power_offer_style()
+		run.set_girlfriend(girlfriend_on())
 	if progression != null:
 		progression.sync_relic_rules()   # the economy setting picks the relic upgrade rules
 		progression.sync_prestige_rules()   # and the prestige tier rules
@@ -958,6 +992,7 @@ func apply_settings():
 	_apply_window(settings)
 	apply_edges()
 	apply_cosmetics()
+	_sync_cheerleader()
 
 var _window_size_applied = "-"   # the window size last applied ("-": none yet)
 var edge_margins = [14, 14, 14, 14]   # the screen's margins now: left, top, right, bottom (tests read them)
@@ -1166,6 +1201,8 @@ func open_card_zoom(info, action = {}) -> Variant:
 		return null
 	close_card_zoom()
 	_hide_inspect()
+	if ref_peek != null:
+		ref_peek.hide_peek()
 	var layer = CanvasLayer.new()
 	layer.name = "CardZoomLayer"
 	layer.layer = 100
@@ -1649,6 +1686,9 @@ func _record_battle_goals():
 	var adv = run.state.get("adventure", "") if run != null else ""
 	var mode = run.state.get("mode_id", "") if run != null else ""
 	goals.record_battle(game.players[ME]["counters"], game.winner == ME, champ, adv, mode, local_now())
+	if girlfriend_on() and ai_enabled:   # Girlfriend mode's silly achievements
+		var taken = cheerleader.hints_taken if cheerleader != null else 0
+		goals.record_event(GirlfriendMode.battle_stats(game, ME, taken), local_now(), champ, adv, mode)
 
 func _record_match():
 	if history == null:
@@ -2026,6 +2066,8 @@ func _music_moment() -> Dictionary:
 			var node = run.current_node()
 			ctx["node"] = node
 			ctx["slot"] = MusicLibrary.battle_slot(adv, node)
+			if girlfriend_on():   # softer music: the map's tune for battles (bosses keep theirs)
+				ctx["slot"] = GirlfriendMode.soft_slot(ctx["slot"])
 		else:
 			ctx["encounter"] = battle_config
 		if str(adv.get("region", "")) == "":
@@ -2450,6 +2492,7 @@ func _effect_chip(bar) -> Variant:
 	chip.mouse_entered.connect(_on_inspect.bind(text))
 	chip.pressed.connect(_on_inspect.bind(text))
 	chip.name = "EffectChip"
+	chip.set_meta("ref_source", battle_effect)   # the cards and keywords it names beside it (ref_peek.gd)
 	bar.add_child(chip)
 	return chip
 
@@ -2590,6 +2633,8 @@ func _nexus_orb(side):
 	var orb = HudWidgets.nexus(pl["nexus"], pl["max_nexus"], side == FOE)
 	if side == ME and ai_enabled:   # your Nexus style (Cosmetics); hotseat keeps the two classic colours
 		var nl = cosmetics().look("nexus") if cosmetics() != null else {}
+		if girlfriend_on() and cosmetics() != null:   # Girlfriend mode: the Heartlight Nexus
+			nl = cosmetics().items.get("nexus_heart", {}).get("look", nl)
 		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
 		orb.shape = str(nl.get("shape", "planet"))
 	nexus_widgets[side] = orb
@@ -3241,6 +3286,22 @@ func _show_inspect(text, w, info = {}):
 	var item_list = ItemIcons.group(info.get("items", []), db.items)
 	for e in item_list:
 		col.add_child(_item_box(e))
+	# Cards it (or one of its items) creates, summons or transforms into, small, so the hover shows what it makes.
+	var rel = related_cards(info)
+	if not rel.is_empty():
+		var flow = HFlowContainer.new()
+		flow.name = "InspectRelated"
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 8)
+		flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_child(flow)
+		for rid in rel.slice(0, INSPECT_RELATED_MAX):
+			var rw = CardWidget.new()
+			rw.custom_minimum_size = INSPECT_RELATED
+			rw.size = INSPECT_RELATED
+			rw.setup(_card_info(rid), "none", false)
+			rw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			flow.add_child(rw)
 	# The keyword and item boxes already explain these, so the details leave them out.
 	var parts = []
 	for para in text.split("\n\n"):
@@ -3285,6 +3346,23 @@ func _show_inspect(text, w, info = {}):
 	inspect_panel.position = Vector2(clamp(x, 0, _content_w() - width), y)
 	inspect_panel.visible = true
 	_fit_inspect.call_deferred(row)
+
+const INSPECT_RELATED = Vector2(132, 185)   # a card the hovered card makes, in the hover panel
+const INSPECT_RELATED_MAX = 2   # the panel must stay inside the window under the card's keyword boxes
+
+# The cards a card's info makes: from its own effects (not its forms) and from the items it wears (card_refs.gd).
+func related_cards(info) -> Array:
+	var id = CardForms.plain_id(db, str(info.get("id", "")))
+	if info.get("back", false) or not db.cards.has(id):
+		return []
+	var forms = CardForms.chain(db, id).map(func(f): return f["id"])
+	var out = CardRefs.cards(db, id, forms)
+	for e in info.get("items", []):
+		var iid = str(e.get("id", "")) if typeof(e) == TYPE_DICTIONARY else str(e)
+		for rid in CardRefs.cards(db, iid, forms):
+			if not out.has(rid):
+				out.append(rid)
+	return out
 
 # A hand card that lifts and grows when hovered (not the opening hand's small lift).
 func _lifts_in_hand(w) -> bool:
@@ -3341,6 +3419,7 @@ func start_guided_tutorial():
 		return
 	run = AdventureRun.new(db)
 	run.offer_style = power_offer_style()
+	run.set_girlfriend(girlfriend_on())
 	run.start(guide["adventure"].duplicate(true), guide["champion"], int(guide.get("seed", 1)))
 	run.state["guided"] = str(guide.get("id", "guided"))
 	save_run()

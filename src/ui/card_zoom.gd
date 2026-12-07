@@ -14,6 +14,7 @@ const CardForms = preload("res://src/content/card_forms.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
+const CardRefs = preload("res://src/ui/card_refs.gd")
 
 const BASE = Vector2(1280, 800)
 const SINGLE_CARD = Vector2(420, 588)
@@ -386,7 +387,13 @@ func _fill_details():
 	if flavor != "":
 		var f_l = _label(details, "“%s”" % flavor, 13, UITheme.DIM)
 		f_l.name = "Flavor"
-	var rel = related(db, id, forms.map(func(f): return f["id"]))
+	var form_ids = forms.map(func(f): return f["id"])
+	var rel = related(db, id, form_ids)
+	# cards the items it wears make (an item that summons a Spiderling shows the Spiderling)
+	for e in live.get("items", []):
+		for rid in CardRefs.cards(db, str(e.get("id", "")) if typeof(e) == TYPE_DICTIONARY else str(e), form_ids + [id]):
+			if not rel.has(rid) and rel.size() < MAX_RELATED:
+				rel.append(rid)
 	if not rel.is_empty():
 		var cap = _label(details, "RELATED CARDS", 12, UITheme.GOLD_DIM)
 		UITheme.caption(cap)

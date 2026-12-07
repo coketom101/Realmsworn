@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "hellbreak:hellforged",
+      "name": "Hellforged",
+      "text": "When my wielder kills a unit, Forge me 1.",
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "embers"
+    },
+    {
+      "id": "hellbreak:flourish",
+      "name": "Flourish",
+      "text": "When I kill a unit, gain 1 Flair.",
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.5,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "hellbreak:pinned",
+      "name": "Pinned",
+      "text": "Round Start: I take 1 damage and I'm Stunned, then I lose Pinned.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 1
+            },
+            {
+              "op": "stun",
+              "target": "self"
+            },
+            {
+              "op": "remove_keyword",
+              "target": "self",
+              "keyword": "hellbreak:pinned"
+            }
+          ]
+        }
+      ],
+      "harmful": true,
+      "ai_value": -1.0,
+      "board_fx": "chains"
+    },
+    {
+      "id": "hellbreak:homing",
+      "name": "Homing",
+      "text": "When I'm thrown, I fly back to my wielder.",
+      "ai_value": 0.4,
+      "board_fx": "wind",
+      "return_on_throw": true
+    },
+    {
+      "id": "hellbreak:foretold",
+      "name": "Foretold",
+      "text": "When summoned: Foresee 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.5,
+      "board_fx": "runes"
+    },
+    {
+      "id": "hellbreak:sharpshot",
+      "name": "Sharpshot",
+      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "reticle"
+    },
+    {
+      "id": "hellbreak:hotblood",
+      "name": "Hotblood",
+      "text": "When I survive damage, grant me +1|+0 and gain 1 Flair.",
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "heat"
+    }
+  ]
+}

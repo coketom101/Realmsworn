@@ -16,6 +16,7 @@ const Synergies = preload("res://src/content/synergies.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
+const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -245,11 +246,20 @@ func curse_run(key):
 const POWER_RUN_KEYS = ["price_percent", "heal_percent", "reward_options", "gold_percent"]
 func run_rule(key):
 	var n = curse_run(key)
+	if state.get("girlfriend", false):   # Girlfriend mode: half-price shops, double gold, bigger heals
+		n += int(GirlfriendMode.RUN_BONUS.get(key, 0))
 	for pw in state.get("powers", []):
 		var r = db.powers.get(pw, {}).get("run", {})
 		if typeof(r) == TYPE_DICTIONARY:
 			n += int(r.get(key, 0))
 	return n
+
+# Girlfriend mode (the setting, kept in step by main): its run rules and double XP follow state["girlfriend"].
+func set_girlfriend(on):
+	if on:
+		state["girlfriend"] = true
+	else:
+		state.erase("girlfriend")
 
 func curse_price_factor() -> float:
 	return max(0.1, 1.0 + run_rule("price_percent") / 100.0)
@@ -831,6 +841,7 @@ func encounter_config():
 		"node_effect": effect, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),
+			"heart_shield": GirlfriendMode.HEART_SHIELDS if cmb.get("girlfriend", false) else 0,
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
 

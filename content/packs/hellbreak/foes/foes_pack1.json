@@ -1,0 +1,242 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "hellbreak:foe_crack_crawlers",
+   "name": "Crack Crawlers",
+   "archetype": "horde",
+   "style": "The Hellbreak: demons out of the cracks, debt collectors and things from the subway",
+   "description": "They come up through the asphalt after midnight.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "hellbreak:foe_crack_crawlers"
+   ],
+   "cards": [
+    "hellbreak:parts_runner",
+    "hellbreak:parts_runner",
+    "hellbreak:parts_runner",
+    "hellbreak:read_the_clockwork",
+    "hellbreak:read_the_clockwork",
+    "hellbreak:read_the_clockwork",
+    "hellbreak:back_alley_hunter",
+    "hellbreak:back_alley_hunter",
+    "hellbreak:back_alley_hunter",
+    "hellbreak:bloodwork_lab",
+    "hellbreak:bloodwork_lab",
+    "hellbreak:bloodwork_lab",
+    "hellbreak:rooftop_spotter",
+    "hellbreak:rooftop_spotter",
+    "hellbreak:rooftop_spotter",
+    "hellbreak:storm_runner",
+    "hellbreak:storm_runner",
+    "hellbreak:storm_runner",
+    "hellbreak:debt_collector",
+    "hellbreak:debt_collector",
+    "hellbreak:debt_collector",
+    "hellbreak:lock_and_load",
+    "hellbreak:stormbrand",
+    "hellbreak:tolling_warden"
+   ],
+   "regions": [
+    "The Hellbreak"
+   ]
+  },
+  {
+   "id": "hellbreak:foe_debt_runners",
+   "name": "Debt Runners",
+   "archetype": "horde",
+   "style": "The Hellbreak: demons out of the cracks, debt collectors and things from the subway",
+   "description": "The boss wants his money. They want your soul.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "hellbreak:foe_debt_runners"
+   ],
+   "cards": [
+    "hellbreak:track_worker",
+    "hellbreak:track_worker",
+    "hellbreak:track_worker",
+    "hellbreak:twinbore_pistols",
+    "hellbreak:twinbore_pistols",
+    "hellbreak:twinbore_pistols",
+    "hellbreak:third_rail",
+    "hellbreak:third_rail",
+    "hellbreak:third_rail",
+    "hellbreak:dock_bruiser",
+    "hellbreak:dock_bruiser",
+    "hellbreak:dock_bruiser",
+    "hellbreak:hunter_for_hire",
+    "hellbreak:hunter_for_hire",
+    "hellbreak:hunter_for_hire",
+    "hellbreak:lock_and_load",
+    "hellbreak:lock_and_load",
+    "hellbreak:lock_and_load",
+    "hellbreak:wax_bouncer",
+    "hellbreak:wax_bouncer",
+    "hellbreak:wax_bouncer",
+    "hellbreak:night_shift_hunter",
+    "hellbreak:antler_brute",
+    "hellbreak:rig_crew_boss"
+   ],
+   "regions": [
+    "The Hellbreak"
+   ]
+  },
+  {
+   "id": "hellbreak:foe_subway_swarm",
+   "name": "The Subway Swarm",
+   "archetype": "horde",
+   "style": "The Hellbreak: demons out of the cracks, debt collectors and things from the subway",
+   "description": "The last carriage is full, and still they come.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "hellbreak:foe_subway_swarm"
+   ],
+   "cards": [
+    "hellbreak:track_worker",
+    "hellbreak:track_worker",
+    "hellbreak:track_worker",
+    "hellbreak:drill_rig",
+    "hellbreak:drill_rig",
+    "hellbreak:drill_rig",
+    "hellbreak:foreclosure",
+    "hellbreak:foreclosure",
+    "hellbreak:foreclosure",
+    "hellbreak:park_ranger",
+    "hellbreak:park_ranger",
+    "hellbreak:park_ranger",
+    "hellbreak:range_officer",
+    "hellbreak:range_officer",
+    "hellbreak:range_officer",
+    "hellbreak:chainbound_hound",
+    "hellbreak:chainbound_hound",
+    "hellbreak:chainbound_hound",
+    "hellbreak:containment_breach",
+    "hellbreak:containment_breach",
+    "hellbreak:containment_breach",
+    "hellbreak:rig_crew_boss",
+    "hellbreak:sleeper_car",
+    "hellbreak:vault_guardian"
+   ],
+   "regions": [
+    "The Hellbreak"
+   ]
+  },
+  {
+   "id": "hellbreak:foe_lab_escapees",
+   "name": "The Lab Escapees",
+   "archetype": "horde",
+   "style": "The Hellbreak: demons out of the cracks, debt collectors and things from the subway",
+   "description": "Elite. Numbered tags, glowing veins, no more patience.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "hellbreak:foe_lab_escapees",
+    "hellbreak:foe_subway_swarm"
+   ],
+   "cards": [
+    "hellbreak:read_the_clockwork",
+    "hellbreak:read_the_clockwork",
+    "hellbreak:read_the_clockwork",
+    "hellbreak:thunder_knives",
+    "hellbreak:thunder_knives",
+    "hellbreak:thunder_knives",
+    "hellbreak:chain_javelin",
+    "hellbreak:chain_javelin",
+    "hellbreak:chain_javelin",
+    "hellbreak:drill_rig",
+    "hellbreak:drill_rig",
+    "hellbreak:drill_rig",
+    "hellbreak:storm_runner",
+    "hellbreak:storm_runner",
+    "hellbreak:storm_runner",
+    "hellbreak:hell_of_a_show",
+    "hellbreak:hell_of_a_show",
+    "hellbreak:hell_of_a_show",
+    "hellbreak:thorn_stalker",
+    "hellbreak:thorn_stalker",
+    "hellbreak:rig_crew_boss",
+    "hellbreak:sleeper_car",
+    "hellbreak:sleeper_car",
+    "hellbreak:vault_guardian"
+   ],
+   "regions": [
+    "The Hellbreak"
+   ]
+  },
+  {
+   "id": "hellbreak:foe_red_smoke_choir",
+   "name": "The Red Smoke Choir",
+   "archetype": "horde",
+   "style": "The Hellbreak: demons out of the cracks, debt collectors and things from the subway",
+   "description": "Elite. One song, and you'll dance for them.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "hellbreak:foe_red_smoke_choir",
+    "hellbreak:foe_subway_swarm"
+   ],
+   "cards": [
+    "hellbreak:read_the_clockwork",
+    "hellbreak:read_the_clockwork",
+    "hellbreak:read_the_clockwork",
+    "hellbreak:range_officer",
+    "hellbreak:range_officer",
+    "hellbreak:range_officer",
+    "hellbreak:lock_and_load",
+    "hellbreak:lock_and_load",
+    "hellbreak:lock_and_load",
+    "hellbreak:stormbrand",
+    "hellbreak:stormbrand",
+    "hellbreak:stormbrand",
+    "hellbreak:freight_car",
+    "hellbreak:freight_car",
+    "hellbreak:tolling_warden",
+    "hellbreak:tolling_warden",
+    "hellbreak:veteran_sniper",
+    "hellbreak:veteran_sniper",
+    "hellbreak:bell_iron_sentinel",
+    "hellbreak:bell_iron_sentinel",
+    "hellbreak:rig_crew_boss",
+    "hellbreak:rig_crew_boss",
+    "hellbreak:vault_guardian",
+    "hellbreak:vault_guardian"
+   ],
+   "regions": [
+    "The Hellbreak"
+   ]
+  }
+ ]
+}

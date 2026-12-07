@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "hellbreak:item_dented_lighter",
+      "name": "Dented Lighter",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "equipment",
+      "text": "Flourish.",
+      "keywords": [
+        "hellbreak:flourish"
+      ],
+      "champions": [
+        "hellbreak:champ_sol"
+      ]
+    },
+    {
+      "id": "hellbreak:item_cracked_monocle",
+      "name": "Cracked Monocle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "Foretold.",
+      "keywords": [
+        "hellbreak:foretold"
+      ],
+      "champions": [
+        "hellbreak:champ_ambrose"
+      ]
+    },
+    {
+      "id": "hellbreak:item_quick_coupler",
+      "name": "Quick Coupler",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "equipment",
+      "text": "Hotblood.",
+      "keywords": [
+        "hellbreak:hotblood"
+      ],
+      "champions": [
+        "hellbreak:champ_teo"
+      ]
+    },
+    {
+      "id": "hellbreak:item_tracer_round",
+      "name": "Tracer Round",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "Sharpshot.",
+      "keywords": [
+        "hellbreak:sharpshot"
+      ],
+      "champions": [
+        "hellbreak:champ_bridget"
+      ]
+    },
+    {
+      "id": "hellbreak:item_static_ring",
+      "name": "Static Ring",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "equipment",
+      "text": "Homing.",
+      "keywords": [
+        "hellbreak:homing"
+      ],
+      "champions": [
+        "hellbreak:champ_rhea"
+      ]
+    },
+    {
+      "id": "hellbreak:item_gold_pocket_watch",
+      "name": "Debtor's Pocket Watch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Give the strongest enemy 1 Debt.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "hellbreak:champ_vaultmaw"
+      ]
+    },
+    {
+      "id": "hellbreak:item_steel_syringe",
+      "name": "Steel Syringe",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "Infused.",
+      "keywords": [
+        "hellbreak:infused"
+      ],
+      "champions": [
+        "hellbreak:champ_cressida"
+      ]
+    },
+    {
+      "id": "hellbreak:item_bone_whistle",
+      "name": "Bone Whistle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Make the weakest enemy Quarry.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "hellbreak:quarry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "hellbreak:champ_harrow"
+      ]
+    },
+    {
+      "id": "hellbreak:item_velvet_glove",
+      "name": "Velvet Glove",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Summon a Velvet Moth.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "hellbreak:champ_velvetine"
+      ]
+    },
+    {
+      "id": "hellbreak:item_rail_spike",
+      "name": "Rail Spike",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "Carriage.",
+      "keywords": [
+        "hellbreak:carriage"
+      ],
+      "champions": [
+        "hellbreak:champ_gorrow"
+      ]
+    },
+    {
+      "id": "hellbreak:item_hellfire_edge",
+      "name": "Hellfire Edge",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "subtype",
+      "text": "When equipped: Deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "arm",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:item_quick_release",
+      "name": "Quick-Release Clip",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "subtype",
+      "text": "+1|+1.",
+      "power": 1,
+      "health": 1,
+      "requires": [
+        {
+          "deck": "arm",
+          "at_least": 3
+        }
+      ]
+    },
+    {
+      "id": "hellbreak:item_engraved_grip",
+      "name": "Engraved Grip",
+      "rarity": "rare",
+      "applies_to": [
+        "equipment"
+      ],
+      "archetype": "subtype",
+      "text": "When equipped: Gain 1 Flair.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "flair",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "requires": [
+        {
+          "deck": "arm",
+          "at_least": 3
+        }
+      ]
+    }
+  ]
+}

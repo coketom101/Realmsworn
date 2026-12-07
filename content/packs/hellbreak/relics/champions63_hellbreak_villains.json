@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "hellbreak:relic_bottomless_coin_purse",
+      "name": "Bottomless Coin Purse",
+      "rarity": "epic",
+      "text": "Vaultmaw only. When an enemy with Debt dies, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "hellbreak:debt",
+              "value": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "hellbreak:champ_vaultmaw"
+    },
+    {
+      "id": "hellbreak:relic_unmarked_blood_bag",
+      "name": "Unmarked Blood Bag",
+      "rarity": "epic",
+      "text": "Cressida only. Round Start: Give your weakest ally 1 Infused.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "infusions",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "hellbreak:champ_cressida"
+    },
+    {
+      "id": "hellbreak:relic_antler_charm",
+      "name": "Antler Charm",
+      "rarity": "epic",
+      "text": "Harrow only. When a Quarry dies, heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:quarry"
+            }
+          ]
+        }
+      ],
+      "champion": "hellbreak:champ_harrow"
+    },
+    {
+      "id": "hellbreak:relic_cracked_gramophone",
+      "name": "Cracked Gramophone",
+      "rarity": "epic",
+      "text": "Velvetine only. When you borrow a unit, summon a Velvet Moth.",
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
+            }
+          ]
+        }
+      ],
+      "champion": "hellbreak:champ_velvetine"
+    },
+    {
+      "id": "hellbreak:relic_punched_ticket",
+      "name": "Punched Ticket",
+      "rarity": "epic",
+      "text": "Gorrow only. Game Start: Create a Rush Hour in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "hellbreak:rush_hour"
+            }
+          ]
+        }
+      ],
+      "champion": "hellbreak:champ_gorrow"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ const RewardReveal = preload("res://src/ui/reward_reveal.gd")
 const RewardFeel = preload("res://src/ui/reward_feel.gd")
 const SceneBackdrop = preload("res://src/ui/scene_backdrop.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
+const GirlfriendModeScript = preload("res://src/progression/girlfriend_mode.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
@@ -396,12 +397,14 @@ func _build_sidebar(side):
 		var p = db().ability_source(id)
 		var copies = s["powers"].count(id)
 		var l = ui._add_label(side, "%s%s  -  %s" % [p["name"], "" if copies < 2 else " x%d" % copies, p["text"]], 12)
+		_refs(l, id)
 		l.add_theme_color_override("font_color", {"rare": Color("#8fc0ff"), "epic": Color("#d0a0ff"), "legendary": UITheme.GOLD_BRIGHT}.get(p.get("rarity", "common"), UITheme.TEXT))
 	# Relic set bonuses that the run's relics turn on (src/content/relic_sets.gd).
 	for pw in RelicSets.bonus_powers(db(), s.get("relics", [])):
 		var sp = db().powers[pw]
 		var sl = ui._add_label(side, "Set bonus: %s  -  %s" % [sp["name"], sp["text"]], 12)
 		sl.name = "SetBonus_" + pw.replace(":", "_")
+		_refs(sl, pw)
 		sl.add_theme_color_override("font_color", UITheme.GOLD)
 	side.add_child(UITheme.SectionTitle.new("Deck", str(s["deck"].size())))
 	var rows = VBoxContainer.new()
@@ -512,6 +515,12 @@ func _detail(text):
 
 func _hover(control, text):
 	control.mouse_entered.connect(_detail.bind(text))
+
+# Hovering (or a long-press on) `control` shows the cards and keywords `id` names beside it (ref_peek.gd).
+func _refs(control, id):
+	control.set_meta("ref_source", id)
+	if control.mouse_filter == Control.MOUSE_FILTER_IGNORE:
+		control.mouse_filter = Control.MOUSE_FILTER_PASS
 
 # ---------- map ----------
 func show_map():
@@ -942,6 +951,11 @@ func show_reward():
 	if not rb.disabled:
 		UITheme.primary(rb)
 	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
+	if ui.girlfriend_on() and not offer["options"].is_empty():   # Girlfriend mode: Posy picks for you
+		var pick = ui._add_button(skip_row, "Pick for me ♥", pick_for_me)
+		pick.name = "PickForMe"
+		pick.custom_minimum_size.x = 180
+		pick.tooltip_text = "Let Posy choose. She likes the rarest one."
 	var below = Control.new()
 	below.name = "RewardBelow"
 	below.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -995,6 +1009,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 			var m = RewardFeel.PowerMedallion.new().setup(power_info(id), reward_rarity(offer["kind"], id), box)
 			m.name = "Medallion%d" % i
 			m.pressed.connect(_on_reward.bind(i))
+			m.set_meta("ref_source", id)
 			row.add_child(m)
 			_hover(m, power_face(id))
 			faces.append(m)
@@ -1109,6 +1124,18 @@ func reward_rarity(kind, id):
 			return "legendary"
 	var src = db().ability_source(id)
 	return src.get("rarity", "common") if src != null else "common"
+
+# Girlfriend mode's "Pick for me": the rarest choice, ties settled by the run's seed and stop (GirlfriendMode.auto_pick).
+func pick_for_me():
+	var offer = run().state["offer"]
+	var rarities = offer["options"].map(func(o): return reward_rarity(offer["kind"], o))
+	var i = GirlfriendModeScript.auto_pick(rarities, "%s:%s:%d" % [run().state.get("seed", 0), run().state.get("node", ""), int(run().state.get("rerolls", 0))])
+	if i < 0:
+		return
+	if ui.goals != null:
+		ui.goals.record_event({"gf_auto_picks": 1}, ui.local_now())
+	ui.message = GirlfriendModeScript.line("pick", int(run().state.get("stats", {}).get("wins", 0)))
+	_on_reward(i)
 
 func _on_reroll():
 	var ok = run().reroll()
@@ -2094,6 +2121,7 @@ func _trader_choice(main, sv):
 		for pw in run().state["powers"]:
 			var why = w.why_cannot_use(trader_pick, -1, pw)
 			var b = ui._add_button(flow, db().powers[pw]["name"], _on_trade_power.bind(pw))
+			b.set_meta("ref_source", pw)
 			b.disabled = why != ""
 			_hover(b, db().powers[pw].get("text", "") + ("" if why == "" else "\n\n" + why))
 		return

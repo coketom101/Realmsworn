@@ -10,6 +10,7 @@ var edge_down = false          # the centre line is below this band (the enemy's
 
 const FOE_RIM = Color("#3f9fd6")
 const OWN_RIM = Color("#dcae52")
+const UITheme = preload("res://src/ui/ui_theme.gd")
 
 func setup(tint_value, fill_value, is_back, centre_below):
 	tint = tint_value
@@ -32,7 +33,7 @@ func _draw():
 	var box = StyleBoxFlat.new()
 	box.bg_color = Color(fill.lerp(Color("#0a1434"), 0.5), 0.62)
 	# astralab rims the enemy's row in sky blue and yours in gold (the board look's colour shows through a little)
-	var rim = tint.lerp(FOE_RIM if edge_down else OWN_RIM, 0.92)
+	var rim = tint.lerp(FOE_RIM if edge_down else OWN_RIM, 0.25 if UITheme.sweetheart else 0.92)   # Girlfriend mode: the pink shows
 	box.border_color = Color(rim, 0.85)
 	box.set_border_width_all(1)
 	box.set_corner_radius_all(8)

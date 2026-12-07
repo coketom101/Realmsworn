@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_ambrel_1",
+      "name": "First Acquisitions",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ambrel",
+      "text": "Game Start: Add 2 different cards toward my level-up. Conjure a card that costs 2 or less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "different_cards",
+              "amount": 2
+            },
+            {
+              "op": "conjure",
+              "max_cost": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ambrel_2",
+      "name": "Museum Pass",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ambrel",
+      "text": "Game Start: Gain 1 mana gem and conjure a spell that costs 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ambrel_3",
+      "name": "Founding Donors",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ambrel",
+      "text": "Game Start: Add 4 different cards toward my level-up. Conjure 2 cards that cost 2 or less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "different_cards",
+              "amount": 4
+            },
+            {
+              "op": "conjure",
+              "max_cost": 2
+            },
+            {
+              "op": "conjure",
+              "max_cost": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ambrel_4",
+      "name": "Hall of Curiosities",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ambrel",
+      "text": "When you play a card: If you have played 6 or more different cards, grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "different_cards"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ambrel_5",
+      "name": "Patrons of the Museum",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ambrel",
+      "text": "Ambrel carries Curator's Lens (+1|+1, SpellShield). When you summon an ally with Exhibit, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:exhibit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ambrel_6",
+      "name": "One of Everything",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ambrel",
+      "text": "When you play a card: If you have played 10 different cards, you win.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "One of Everything"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "different_cards"
+              },
+              "op": ">=",
+              "right": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pell_1",
+      "name": "Spare Parts",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pell",
+      "text": "Game Start: Add 2 Iterations toward my level-up. Iterate.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "iterations",
+              "amount": 2
+            },
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pell_2",
+      "name": "Tool Belt",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pell",
+      "text": "Game Start: Gain 1 mana gem. Your Prototypes in hand and deck get +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 0,
+              "health": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pell_3",
+      "name": "Production Line",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pell",
+      "text": "Game Start: Add 3 Iterations toward my level-up. Iterate twice.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "iterations",
+              "amount": 3
+            },
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pell_4",
+      "name": "Rapid Prototyping",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pell",
+      "text": "When you play a Prototype, Iterate once more.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:prototype"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pell_5",
+      "name": "Field Upgrades",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pell",
+      "text": "Pell carries Pell's Goggles (+1|+2, Tough). When you summon a Prototype ally, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:prototype"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pell_6",
+      "name": "Version Infinity",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pell",
+      "text": "Round Start: Iterate twice. Grant your Prototype allies Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_keyword": "expansion1:prototype"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vosk_1",
+      "name": "Loose Valves",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vosk",
+      "text": "Game Start: Add 2 Overclocks toward my level-up. Create a Redline Lever in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "overclocks",
+              "amount": 2
+            },
+            {
+              "op": "create",
+              "card": "expansion1:overclock_lever"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vosk_2",
+      "name": "Oiled Gears",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vosk",
+      "text": "Game Start: Gain 1 mana gem and create a Coolant Flask in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:coolant_flask"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vosk_3",
+      "name": "Tied-Down Safety",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vosk",
+      "text": "Game Start: Add 3 Overclocks toward my level-up. Create 2 Redline Levers in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "overclocks",
+              "amount": 3
+            },
+            {
+              "op": "create",
+              "card": "expansion1:overclock_lever",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vosk_4",
+      "name": "Burn It Hot",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vosk",
+      "text": "Round End: Grant your allies with Redline +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:redline"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vosk_5",
+      "name": "Hot Streak",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vosk",
+      "text": "Vosk carries Overclock Gauntlet (+2|+0, Quick Attack). When an ally kills a unit, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_vosk_6",
+      "name": "Everything in the Red",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_vosk",
+      "text": "Round Start: Grant all allies Quick Attack. When an ally attacks, grant it +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

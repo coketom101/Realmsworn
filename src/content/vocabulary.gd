@@ -66,7 +66,8 @@ const RARITIES = ["common", "rare", "epic", "legendary"]
 const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "allies_equipped", "countdowns_completed", "spells_cast", "allies_died", "nexus_strikes", "enemies_died",
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
 	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "spells_cast_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
-	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage", "recurs", "equipment_passed"]
+	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage", "recurs", "equipment_passed",
+	"different_cards", "gems_gained", "rings", "swells", "swelled", "iterations", "washed_up"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
@@ -121,7 +122,7 @@ const OPS = {
 	"create": {"params": {"card": "card", "count": "value", "fleeting": "bool"}, "required": ["card"], "text": "Create {count} {card} in hand"},
 	"shuffle_into_deck": {"params": {"card": "card", "count": "value", "side": "side", "within": "value"}, "required": ["card"], "text": "Shuffle {count} {card} into {side} deck (among the top {within})"},
 	"revive": {"params": {"count": "value", "ephemeral": "bool", "keep": "bool"}, "required": [], "text": "Revive your {count} most recently dead allies"},
-	"mill": {"params": {"amount": "value", "side": "side"}, "required": ["amount"], "text": "Discard the top {amount} cards of {side} deck"},
+	"mill": {"params": {"amount": "value", "side": "side", "wash_up": "bool"}, "required": ["amount"], "text": "Discard the top {amount} cards of {side} deck"},
 	"keyword_rule": {"params": {"keyword": "rule_keyword", "rule": "string", "amount": "value", "on": "rule_side"}, "required": ["keyword", "rule", "amount"], "text": "{on}: {keyword} {rule} +{amount} for the rest of the battle"},
 	"rally": {"params": {}, "required": [], "text": "Rally"},
 	"share_keywords": {"params": {"target": "target", "with_subtype": "subtype", "with_keyword": "keyword"}, "required": ["target"], "text": "{target} share their keywords: each gets every keyword any of them has"},
@@ -149,7 +150,9 @@ const OPS = {
 	"forge": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Forge {target} by {amount}"},
 	"copy_spell": {"params": {}, "required": [], "text": "Cast a copy of that spell"},
 	"saga": {"params": {}, "required": [], "text": "Sing your Saga: cast the last spell you cast this round again, free"},
-	"copy_to_hand": {"params": {"count": "value", "amount": "value"}, "required": [], "text": "Create {count} copy of that card in your hand, costing {amount} less"},
+	"copy_to_hand": {"params": {"count": "value", "amount": "value", "fleeting": "bool"}, "required": [], "text": "Create {count} copy of that card in your hand, costing {amount} less"},
+	"swell": {"params": {"amount": "value"}, "required": ["amount"], "text": "Raise your Nexus and its maximum by {amount}"},
+	"iterate": {"params": {"keyword": "keyword", "power": "value", "health": "value"}, "required": ["keyword"], "text": "Grant every unit with {keyword} in your hand and deck +{power}|+{health}"},
 	"foresee": {"params": {"amount": "value"}, "required": ["amount"], "text": "Foresee {amount} (look at the top cards of your deck and put one on top)"},
 	"add_stacks": {"params": {"target": "target", "keyword": "keyword", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword"}, "required": ["target", "keyword", "amount"], "text": "Give {target} {amount} {keyword}"},
 	"spend_stacks": {"params": {"target": "target", "keyword": "keyword", "effects": "effects", "always": "bool"}, "required": ["target", "keyword", "effects"], "text": "Spend all {keyword} on {target}, then (N = the number spent): {effects}"},

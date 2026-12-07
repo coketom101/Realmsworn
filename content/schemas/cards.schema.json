@@ -540,7 +540,9 @@
             "share_keywords",
             "mirror_strongest",
             "unequip",
-            "saga"
+            "saga",
+            "swell",
+            "iterate"
           ]
         },
         "target": {
@@ -895,6 +897,9 @@
           "pattern": "^[a-z][a-z0-9_]*$"
         },
         "fleeting": {
+          "type": "boolean"
+        },
+        "wash_up": {
           "type": "boolean"
         },
         "rule": {

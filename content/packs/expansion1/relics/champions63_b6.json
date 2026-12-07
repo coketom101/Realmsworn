@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_amber_seed",
+      "name": "Amber Seed",
+      "rarity": "epic",
+      "text": "Rowanne only. When you play a card that costs 6 or more, gain 1 mana gem.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_grenna"
+    },
+    {
+      "id": "expansion1:relic_brambles_collar",
+      "name": "Bramble's Collar",
+      "rarity": "epic",
+      "text": "Fen only. When you summon an ally with Companion, grant it Tough.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:companion"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_fen"
+    },
+    {
+      "id": "expansion1:relic_spore_lantern",
+      "name": "Spore Lantern",
+      "rarity": "epic",
+      "text": "Morel only. When an ally with Sporeburst is summoned, summon a Spore.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spore"
+            },
+            {
+              "op": "add_counter",
+              "counter": "spores",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:sporeburst"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_morel"
+    }
+  ]
+}

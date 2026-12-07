@@ -1261,6 +1261,407 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_ambrel",
+   "name": "Mark of the Curator",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If you played 3 or more different cards this game, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "different_cards"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_pell",
+   "name": "Mark of the Tinker",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you have Iterated 4 or more times, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "iterations"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_vosk",
+   "name": "Mark of the Overclocker",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally attacks: If you have Overclocked 3 or more times, grant it +1|+1 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "overclocks"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ilvane",
+   "name": "Mark of the Tempest",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast your 3rd spell each round, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "spells_cast_round"
+       },
+       "op": "==",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_selka",
+   "name": "Mark of the Starwright",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Celestial, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "celestial"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_teodric",
+   "name": "Mark of the Mirror Gate",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you Rebuked 2 or more times, grant your champions Spellshield.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "ally_champions",
+       "keyword": "spellshield",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "rebukes"
+       },
+       "op": ">=",
+       "right": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_grenna",
+   "name": "Mark of the World-Root",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If you have 8 or more mana gems, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "gems"
+       },
+       "op": ">=",
+       "right": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_fen",
+   "name": "Mark of the Hedge",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If you fed Bramble this battle, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "bramble_fed"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_morel",
+   "name": "Mark of the Rotwood",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally dies, grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_sabeth",
+   "name": "Mark of Nine Candles",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If you advanced the Rite 4 or more times, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "rite"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_mordecai",
+   "name": "Mark of the Clerk",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If you have 4 or more Ink, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "ink"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_marisol",
+   "name": "Mark of the Tidewarden",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If your Nexus has Swelled 5 or more in total, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "swelled"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_wrack",
+   "name": "Mark of the Drowned Captain",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If 3 or more units washed up, grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "washed_up"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_wynn_6",
    "name": "Mark of the House Edge",
    "rarity": "legendary",
@@ -2559,6 +2960,362 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ambrel_6",
+   "name": "Mark of the Grand Collection",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When summoned: Your Exhibit allies get +1|+1 for every 4 different cards you have played.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": {
+        "div": [
+         {
+          "counter": "different_cards"
+         },
+         4
+        ]
+       },
+       "health": {
+        "div": [
+         {
+          "counter": "different_cards"
+         },
+         4
+        ]
+       },
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "expansion1:exhibit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_pell_6",
+   "name": "Mark of the Final Model",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Your Prototypes in hand and deck get +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "iterate",
+       "keyword": "expansion1:prototype",
+       "power": 1,
+       "health": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_vosk_6",
+   "name": "Mark of the Boiler Yards",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your strongest ally +2|+0 and Redline.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "expansion1:redline",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ilvane_6",
+   "name": "Mark of the Thunder Spire",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast your 4th spell each round, deal 2 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "spells_cast_round"
+       },
+       "op": "==",
+       "right": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_selka_6",
+   "name": "Mark of the Star Loom",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Grant your Celestial allies +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "celestial"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_teodric_6",
+   "name": "Mark of the Silver Hand",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When the enemy casts a spell, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "spell"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_grenna_6",
+   "name": "Mark of the Last Ring",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When summoned: Your allies get +1|+1 for each Ring.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": {
+        "counter": "rings"
+       },
+       "health": {
+        "counter": "rings"
+       },
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_fen_6",
+   "name": "Mark of the Badger",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Feed Bramble.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "expansion1:companion"
+      },
+      {
+       "op": "add_counter",
+       "counter": "bramble_growth",
+       "amount": 1,
+       "scope": "adventure"
+      },
+      {
+       "op": "add_counter",
+       "counter": "bramble_fed",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_morel_6",
+   "name": "Mark of the Fairy Ring",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Summon 2 Spores.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "expansion1:spore",
+       "count": 2
+      },
+      {
+       "op": "add_counter",
+       "counter": "spores",
+       "amount": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_sabeth_6",
+   "name": "Mark of the Drowned Chapel",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Advance your landmarks 1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "rite",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_mordecai_6",
+   "name": "Mark of Oblivion",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: The enemy discards the top card of their deck.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "mill",
+       "amount": 1,
+       "side": "enemy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_marisol_6",
+   "name": "Mark of the Highwater",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a unit, heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_wrack_6",
+   "name": "Mark of the Bell-Ringer",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon an Ephemeral ally, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "ephemeral"
       }
      ]
     }

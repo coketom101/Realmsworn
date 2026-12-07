@@ -1215,6 +1215,357 @@
           "outro": "Hulda filled it in one battle. The bell they cast from it rings over the Slag Pits now."
         }
       ]
+    },
+    {
+      "id": "expansion1:journey_ambrel",
+      "name": "The Journey of Curator Ambrel Quist",
+      "champion": "expansion1:champ_ambrel",
+      "story": [
+        {
+          "name": "The Missing Exhibit",
+          "intro": "A clockwork bird has gone missing from Ambrel's museum, and it was seen in {adventure}.",
+          "outro": "The bird had built a nest of stolen gears. Ambrel put the whole nest on display."
+        },
+        {
+          "name": "The Forger",
+          "intro": "Someone in {adventure} is selling fake curios with Ambrel's seal on them.",
+          "outro": "The fakes were very good. She bought one of each for the museum anyway."
+        },
+        {
+          "name": "The Rival Curator",
+          "intro": "A rival museum in {adventure} claims to own one of everything.",
+          "outro": "It owned two of most things. Ambrel pointed this out, politely, in front of everyone."
+        },
+        {
+          "name": "The Last Wonder",
+          "intro": "The one wonder Ambrel has never seen is kept in {adventure}.",
+          "outro": "She found it, labelled it and gave it its own room. The list is shorter by one."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_pell",
+      "name": "The Journey of Pell Ratchet",
+      "champion": "expansion1:champ_pell",
+      "story": [
+        {
+          "name": "The Stolen Blueprints",
+          "intro": "Pell's newest blueprints were stolen and sold in {adventure}.",
+          "outro": "The buyer could not read them. Pell could barely read them either, but he got them back."
+        },
+        {
+          "name": "The Runaway Robot",
+          "intro": "One of Pell's robots walked out of the workshop and ended up in {adventure}.",
+          "outro": "It was looking for him to show him an improvement. It was a good improvement."
+        },
+        {
+          "name": "The Inventors' Fair",
+          "intro": "Every tinker in Gearhaven is showing a machine at the fair in {adventure}.",
+          "outro": "Pell's machine fell apart on stage. Then it put itself back together, better. He won."
+        },
+        {
+          "name": "The Last Model",
+          "intro": "Pell has drawn a robot so big that only {adventure} has room to build it.",
+          "outro": "He finished it, and for once he did not want to build a better one. For a week."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_vosk",
+      "name": "The Journey of Vosk the Overclocker",
+      "champion": "expansion1:champ_vosk",
+      "story": [
+        {
+          "name": "The Boiler Race",
+          "intro": "The fastest steam engines in Gearhaven race through {adventure} once a year.",
+          "outro": "Vosk's engine crossed the line in two pieces, both of them ahead of everyone else."
+        },
+        {
+          "name": "The Safety Inspector",
+          "intro": "An inspector in {adventure} wants to seal every valve Vosk has ever opened.",
+          "outro": "Vosk showed him what the valves were for. The inspector now works for Vosk."
+        },
+        {
+          "name": "The Frozen Engine",
+          "intro": "An engine in {adventure} has not run for a hundred years.",
+          "outro": "Vosk got it running in an afternoon. Getting it to stop took the rest of the week."
+        },
+        {
+          "name": "Past the Red Line",
+          "intro": "There is a gauge in {adventure} that no one has ever pushed past the red.",
+          "outro": "Vosk pushed it. The needle broke off. He keeps it on a chain round his neck."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_ilvane",
+      "name": "The Journey of Ilvane Stormvigil",
+      "champion": "expansion1:champ_ilvane",
+      "story": [
+        {
+          "name": "The Quiet Sky",
+          "intro": "No storm has broken over {adventure} for a year, and the crops are dying.",
+          "outro": "Ilvane called one. It rained for a week, and the farmers named a well after her."
+        },
+        {
+          "name": "The Stolen Thunder",
+          "intro": "A thief in {adventure} has caught a storm in a bottle.",
+          "outro": "Ilvane opened the bottle. The thief has not stopped running."
+        },
+        {
+          "name": "Six Storms",
+          "intro": "The old record of six storms at once was set in {adventure}.",
+          "outro": "Ilvane matched it on her first try, then sat down because she was very tired."
+        },
+        {
+          "name": "The Seventh Storm",
+          "intro": "The seventh storm can only be called from the highest peak of {adventure}.",
+          "outro": "She called it. The whole Starweald lit up, and for a moment it was brighter than day."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_selka",
+      "name": "The Journey of Selka Starwright",
+      "champion": "expansion1:champ_selka",
+      "story": [
+        {
+          "name": "The Lost Star Beast",
+          "intro": "One of Selka's star beasts wandered down into {adventure} and cannot find the sky.",
+          "outro": "She sang it a road of starlight. It went home, but it still visits."
+        },
+        {
+          "name": "The Dark Night",
+          "intro": "Clouds have covered {adventure} for a month, and Selka cannot see her stars.",
+          "outro": "She wove a beast out of a single lantern. It was small, but it was enough."
+        },
+        {
+          "name": "The Star Thief",
+          "intro": "Someone in {adventure} is stealing stars from the sky to sell.",
+          "outro": "Selka put every star back. The thief now has a beast of his own, and it follows him everywhere."
+        },
+        {
+          "name": "The Great Constellation",
+          "intro": "Once a hundred years, every star lines up over {adventure}.",
+          "outro": "Selka wove the whole sky into one beast that night. It still walks the Starweald."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_teodric",
+      "name": "The Journey of Brother Teodric of the Mirror Gate",
+      "champion": "expansion1:champ_teodric",
+      "story": [
+        {
+          "name": "The Cracked Mirror",
+          "intro": "The oldest mirror of the Gate cracked, and the pieces were carried off to {adventure}.",
+          "outro": "Teodric found every piece. The mirror is whole again, and a little wiser."
+        },
+        {
+          "name": "The Spell-Thrower",
+          "intro": "A wizard in {adventure} has sworn to break the Mirror Gate.",
+          "outro": "Every spell came back to him. He left as Teodric's newest student."
+        },
+        {
+          "name": "The Silent Monk",
+          "intro": "A monk in {adventure} has stopped speaking after seeing something in a mirror.",
+          "outro": "Teodric looked in the same mirror and laughed. The monk laughed too, at last."
+        },
+        {
+          "name": "The Gate Opens",
+          "intro": "Once in a lifetime, the Mirror Gate opens onto {adventure}.",
+          "outro": "Teodric stepped through and handed back every spell ever cast at the monastery. It took all night."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_grenna",
+      "name": "The Journey of Rowanne of the World-Root",
+      "champion": "expansion1:champ_grenna",
+      "story": [
+        {
+          "name": "The Rotten Root",
+          "intro": "One root of the World-Root has rotted, and the rot runs through {adventure}.",
+          "outro": "Rowanne cut it away and planted a seed. The root grew back in a single night."
+        },
+        {
+          "name": "The Woodcutters",
+          "intro": "Woodcutters in {adventure} have started cutting the oldest trees.",
+          "outro": "Rowanne asked them to stop. The trees asked less politely."
+        },
+        {
+          "name": "The Dry Year",
+          "intro": "No rain has fallen over {adventure} all year, and the forest is thirsty.",
+          "outro": "Rowanne sent the roots deeper. They found a river under the mountains."
+        },
+        {
+          "name": "The Last Ring",
+          "intro": "The World-Root's last ring will grow in {adventure}, they say, at the end of the world.",
+          "outro": "Rowanne found the place and planted a sapling there. The world can wait a while longer."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_fen",
+      "name": "The Journey of Fen Barrowby and Bramble",
+      "champion": "expansion1:champ_fen",
+      "story": [
+        {
+          "name": "The Lost Badger",
+          "intro": "Bramble chased a fox into {adventure} and has not come back.",
+          "outro": "Fen found him asleep in the fox's den. The fox was asleep on top of him."
+        },
+        {
+          "name": "The Honey Thieves",
+          "intro": "Someone in {adventure} is stealing honey from the hedge hives.",
+          "outro": "It was Bramble. Fen paid the beekeepers back, one jar at a time."
+        },
+        {
+          "name": "The Badger Fair",
+          "intro": "The biggest badger in the Thornwild is chosen at the fair in {adventure}.",
+          "outro": "Bramble won. He ate the prize ribbon on the way home."
+        },
+        {
+          "name": "The Great Hedge",
+          "intro": "The Great Hedge that guards the Thornwild has a gap in {adventure}.",
+          "outro": "Fen planted it shut. Bramble dug a small tunnel under it, just for the two of them."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_morel",
+      "name": "The Journey of Mother Morel",
+      "champion": "expansion1:champ_morel",
+      "story": [
+        {
+          "name": "The Clean Forest",
+          "intro": "Someone in {adventure} is burning every mushroom in the forest.",
+          "outro": "Mother Morel grew them back faster. The burner gave up and became a mushroom farmer."
+        },
+        {
+          "name": "The Hungry Village",
+          "intro": "A village in {adventure} has nothing left to eat this winter.",
+          "outro": "Morel left a basket of mushrooms on every doorstep. They were the good kind, mostly."
+        },
+        {
+          "name": "The Fungus King",
+          "intro": "A fungus in {adventure} has grown so big it calls itself a king.",
+          "outro": "Morel had a quiet word with it. It is a fungus duke now, and much happier."
+        },
+        {
+          "name": "The Great Rot",
+          "intro": "The oldest dead tree in the Thornwild has fallen in {adventure}.",
+          "outro": "Morel sat with it all night. By morning it was a whole forest of mushrooms."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_sabeth",
+      "name": "The Journey of Sabeth Nine-Candles",
+      "champion": "expansion1:champ_sabeth",
+      "story": [
+        {
+          "name": "The Stolen Candle",
+          "intro": "One of Sabeth's nine candles was stolen and carried to {adventure}.",
+          "outro": "The thief could not light it. Nobody can, except Sabeth."
+        },
+        {
+          "name": "The Village Priest",
+          "intro": "A priest in {adventure} is preaching against the Drowned Chapel.",
+          "outro": "Sabeth went to hear him. Afterwards he lit a candle of his own."
+        },
+        {
+          "name": "The Rising Water",
+          "intro": "The water in {adventure} is rising, and it smells of the Chapel.",
+          "outro": "Sabeth sang to it. The water went back to the marsh, for now."
+        },
+        {
+          "name": "The Ninth Candle",
+          "intro": "The ninth candle can only be lit in {adventure}.",
+          "outro": "Sabeth lit it. Something was undone. Nobody is sure what, but everyone sleeps better."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_mordecai",
+      "name": "The Journey of Mordecai Inkwell",
+      "champion": "expansion1:champ_mordecai",
+      "story": [
+        {
+          "name": "The Missing Page",
+          "intro": "A page has been torn from the Ledger of Oblivion and hidden in {adventure}.",
+          "outro": "Mordecai found it. The name on it was his own, so he crossed it out twice to be sure."
+        },
+        {
+          "name": "The Clerk's Error",
+          "intro": "Someone in {adventure} was struck from the ledger by mistake.",
+          "outro": "Mordecai wrote them back in, very neatly. They never knew they had been gone."
+        },
+        {
+          "name": "The Unwritten",
+          "intro": "A creature in {adventure} has no name, so it can't be struck out.",
+          "outro": "Mordecai gave it a name. Then he crossed it out."
+        },
+        {
+          "name": "The Last Entry",
+          "intro": "The last empty line of the ledger can only be written in {adventure}.",
+          "outro": "Mordecai wrote a single word on it. Nobody knows what it was. That's rather the point."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_marisol",
+      "name": "The Journey of Marisol Tidewarden",
+      "champion": "expansion1:champ_marisol",
+      "story": [
+        {
+          "name": "The Crack in the Wall",
+          "intro": "The Highwater Wall has cracked, and the crack runs all the way to {adventure}.",
+          "outro": "Marisol mended it with salt and coral. It is stronger there now than anywhere else."
+        },
+        {
+          "name": "The Drowned Bells",
+          "intro": "Church bells are ringing under the sea off {adventure}.",
+          "outro": "Marisol dived down. A drowned town was asking for help, and she gave it."
+        },
+        {
+          "name": "The Storm Surge",
+          "intro": "A storm surge is coming for {adventure}, taller than any wall.",
+          "outro": "Marisol stood on the wall and lifted her trident. The surge stopped and bowed."
+        },
+        {
+          "name": "The Highest Tide",
+          "intro": "Once in a lifetime, the tide rises higher than the Highwater Wall at {adventure}.",
+          "outro": "Marisol rose with it, and the wall rose with her. Saltspire has never been drier."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_wrack",
+      "name": "The Journey of Captain Wrack of the Drowned Bell",
+      "champion": "expansion1:champ_wrack",
+      "story": [
+        {
+          "name": "The Bell Thief",
+          "intro": "Someone in {adventure} has stolen the clapper of the Drowned Bell.",
+          "outro": "Wrack got it back. The thief now rings the bell every evening, and seems quite happy about it."
+        },
+        {
+          "name": "The Lost Crew",
+          "intro": "Wrack's old crew washed ashore in {adventure}, still loyal after a hundred years.",
+          "outro": "He welcomed them aboard. The ship is crowded now, but nobody minds."
+        },
+        {
+          "name": "The Rival Captain",
+          "intro": "A living captain in {adventure} claims the Drowned Bell's waters.",
+          "outro": "Wrack rang the bell once. The living captain sailed home very fast."
+        },
+        {
+          "name": "The Bell Tolls",
+          "intro": "The Drowned Bell will ring a last time over {adventure}, they say.",
+          "outro": "Wrack rang it. Every wreck in the sea rose for a moment, and then sank back to sleep."
+        }
+      ]
     }
   ]
 }

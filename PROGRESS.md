@@ -2771,6 +2771,28 @@ come with an item, items on every copy), which merged while the release was prep
     with its bearer's Power; quenches make Forge hotter), Smelter Hulda (Smelt, spells that kill create Ingots).
 - kit_audit: your own Frostbitten/Stunned targets and source_has_status count as a lockdown plan.
 
+## The 63 new champions, batch 3: the last 13 regional champions (2026-12-07, thread "Build the 31 regional champions")
+- Thirteen Expansion 1 champions from tools/champions63/b4_gearhaven.py, b5_starweald.py, b6_thornwild.py and
+  b7_hollowfen_saltspire.py, with the same full kit as batches 1 and 2. All nine base regions now have 10 champions.
+  - Gearhaven: Curator Ambrel Quist (Exhibit, different cards played; WIN at 12, 6-star at 10), Pell Ratchet (Prototype
+    units Iterate: every Prototype in hand and deck grows), Vosk the Overclocker (Redline, double Power this round,
+    Stunned next Round Start unless it kills).
+  - Starweald: Ilvane Stormvigil (Storm spells repeat once per other spell this round, up to 3; WIN at 7 spells in a
+    round), Selka Starwright (Constellate, Celestials make each other cheaper; 6-star summons a copy of each),
+    Brother Teodric (Rebuke, a Fleeting copy of each enemy spell, once a round per Rebuke unit).
+  - Thornwild: Rowanne of the World-Root (Rings, gems past 10; WIN at 5 Rings), Fen Barrowby and Bramble (Companion:
+    feeding Bramble is kept for the whole adventure in the adventure counter bramble_growth), Mother Morel
+    (Sporeburst, units split into Spores).
+  - Hollowfen: Sabeth Nine-Candles (Rite, the Rite of Unmaking landmark: Countdown 12, you win when it completes),
+    Mordecai Inkwell (Redact, Ink from spells; Expunge mills the enemy deck once per Ink).
+  - Saltspire: Marisol Tidewarden (Swell, overhealing raises the Nexus; WIN when it has Swelled 20 in total, not a
+    flat 40 Nexus, because Power Fantasy and level rewards already start some players above 40), Captain Wrack
+    (Flotsam, steady mill; milled units wash up on your side as Ephemeral copies).
+- tools/champions63/build.py now also refuses an id used by two batches (b7 had reused b3's `footnote`, which took a
+  support card away from Ignatia).
+- The design's Grenna of the World-Root is Rowanne in the game (ids stay `champ_grenna`, `grenna_2`...), because The
+  Worldspine already has Grenna Splitstone.
+
 ## The Drake Clans: a seventh Worlds Beyond set (2026-12-07, thread "Build the Drake Clans champions")
 - Ten dragon-rider champions (designs 44-53) in the beyond pack, region "The Drake Clans", kits in
   tools/champions63/drakes.py (same framework as batch 1; eight support cards each, two in the starting deck):

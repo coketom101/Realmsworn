@@ -1,0 +1,2959 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:sabeth",
+      "name": "Sabeth Nine-Candles",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:rite_of_unmaking"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Place the Rite of Unmaking (Countdown 12: you win). Level up: Advance the Rite 6 times.",
+      "level_up": {
+        "counter": "rite",
+        "at_least": 6,
+        "into": "expansion1:sabeth_2"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:sabeth_2",
+      "name": "Sabeth, Seventh Candle",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:rite_of_unmaking"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Place the Rite of Unmaking. Round Start: Advance your landmarks 1. Level up: Advance the Rite 12 times.",
+      "level_up": {
+        "counter": "rite",
+        "at_least": 12,
+        "into": "expansion1:sabeth_3"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:sabeth_3",
+      "name": "Sabeth, the Ninth Candle",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:rite_of_unmaking"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Place the Rite of Unmaking. Round Start: Advance your landmarks 2 and grant all allies +1|+1.",
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:rite_of_unmaking",
+      "name": "Rite of Unmaking",
+      "type": "landmark",
+      "cost": 5,
+      "countdown": 12,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Rite of Unmaking is complete"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 12: You win the game.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:lesser_rite",
+      "name": "Lesser Rite",
+      "type": "landmark",
+      "cost": 4,
+      "countdown": 7,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Lesser Rite is complete"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 7: You win the game.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:candle_acolyte",
+      "name": "Candle Acolyte",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "acolyte"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:chanting_witch",
+      "name": "Chanting Witch",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:black_candle",
+      "name": "Black Candle",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "rite",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Advance your landmarks 1. Draw 1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:circle_of_salt",
+      "name": "Circle of Salt",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 3,
+          "duration": "permanent"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "rite",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +0|+3. Advance your landmarks 1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:bog_hag",
+      "name": "Bog Hag",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "expansion1:rite",
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:ninefold_chant",
+      "name": "Ninefold Chant",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "rite",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Advance your landmarks 2. Grant all allies +1|+1.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:grand_coven",
+      "name": "Grand Coven",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your landmarks 2.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:the_unmaking_hour",
+      "name": "The Unmaking Hour",
+      "type": "spell",
+      "cost": 7,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 4
+        },
+        {
+          "op": "add_counter",
+          "counter": "rite",
+          "amount": 4
+        }
+      ],
+      "text": "Advance your landmarks 4.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:light_the_candles",
+      "name": "Light the Candles",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "rite",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Advance your landmarks 2. Draw 1.",
+      "champion_spell_of": "expansion1:sabeth",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:bog_lantern",
+      "name": "Bog Lantern",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "wraith"
+      ],
+      "support_of": "expansion1:champ_sabeth",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:whispered_verse",
+      "name": "Whispered Verse",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "rite",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Advance your landmarks 1. Grant an ally +1|+1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_sabeth",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:chapel_warden",
+      "name": "Chapel Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me Tough.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "wraith"
+      ],
+      "support_of": "expansion1:champ_sabeth",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:drowned_bell",
+      "name": "Drowned Bell",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "rite",
+          "amount": 1
+        }
+      ],
+      "text": "Stun an enemy. Advance your landmarks 1.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_sabeth",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:mordecai",
+      "name": "Mordecai Inkwell",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:redact"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:expunge"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create an Expunge in hand. Level up: Add 8 Ink.",
+      "level_up": {
+        "counter": "ink_written",
+        "at_least": 8,
+        "into": "expansion1:mordecai_2"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:mordecai_2",
+      "name": "Mordecai, Keeper of the Ledger",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:redact"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:expunge"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:expunge"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "ink"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create an Expunge. Round End: If you have 5 or more Ink, create an Expunge. Level up: Add 20 Ink.",
+      "level_up": {
+        "counter": "ink_written",
+        "at_least": 20,
+        "into": "expansion1:mordecai_3"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:mordecai_3",
+      "name": "Mordecai, the Oblivion Clerk",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:redact",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_written",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:expunge"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Add 1 more Ink. Round Start: Create an Expunge.",
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:expunge",
+      "name": "Expunge",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "mill",
+          "amount": {
+            "counter": "ink"
+          },
+          "side": "enemy"
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink",
+          "amount": {
+            "mul": [
+              {
+                "counter": "ink"
+              },
+              -1
+            ]
+          }
+        }
+      ],
+      "text": "The enemy discards the top cards of their deck, one for each Ink you have. Lose all Ink.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:ink_familiar",
+      "name": "Ink Familiar",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:redact"
+      ],
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:archive_clerk",
+      "name": "Archive Clerk",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "expansion1:redact"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:blot",
+      "name": "Blot",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink_written",
+          "amount": 1
+        }
+      ],
+      "text": "Draw 1. Add 1 Ink.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:strike_through",
+      "name": "Strike Through",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to an enemy.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:marginalia",
+      "name": "Marginalia",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "ink",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink_written",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Add 2 Ink. Grant an ally +1|+1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:erasure",
+      "name": "Erasure",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen",
+          "max_power": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink_written",
+          "amount": 1
+        }
+      ],
+      "text": "Kill an enemy with 3 or less Power. Add 1 Ink.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:oblivion_ledger",
+      "name": "Oblivion Ledger",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "mill",
+          "amount": 6,
+          "side": "enemy"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "The enemy discards the top 6 cards of their deck. Draw 2.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:ink_leviathan",
+      "name": "Ink Leviathan",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "expansion1:redact",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_written",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Add 3 Ink.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:redaction",
+      "name": "Redaction",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "add_counter",
+          "counter": "ink",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink_written",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Add 2 Ink. Draw 1.",
+      "champion_spell_of": "expansion1:mordecai",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:quill_imp",
+      "name": "Quill Imp",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:redact"
+      ],
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_mordecai",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:ink_footnote",
+      "name": "Inked Footnote",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink_written",
+          "amount": 1
+        }
+      ],
+      "text": "Draw 1. Add 1 Ink.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_mordecai",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:ledger_keeper",
+      "name": "Ledger Keeper",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "expansion1:redact"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_written",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Add 2 Ink.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_mordecai",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:struck_from_record",
+      "name": "Struck from the Record",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink_written",
+          "amount": 2
+        }
+      ],
+      "text": "Kill an enemy. Add 2 Ink.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_mordecai",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:marisol",
+      "name": "Marisol Tidewarden",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "expansion1:swell"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Highwater has risen"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "swelled"
+              },
+              "op": ">=",
+              "right": 20
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Heal your Nexus 2. If your Nexus has Swelled 20 in total, you win. Level up: Swell 4 times.",
+      "level_up": {
+        "counter": "swells",
+        "at_least": 4,
+        "into": "expansion1:marisol_2"
+      },
+      "subtypes": [
+        "deepkin"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:marisol_2",
+      "name": "Marisol, Rising Tide",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:swell"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Highwater has risen"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "swelled"
+              },
+              "op": ">=",
+              "right": 20
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Heal your Nexus 3. If your Nexus has Swelled 20 in total, you win. Level up: Swell 10 times.",
+      "level_up": {
+        "counter": "swells",
+        "at_least": 10,
+        "into": "expansion1:marisol_3"
+      },
+      "subtypes": [
+        "deepkin"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:marisol_3",
+      "name": "Marisol, the Highwater",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:swell",
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Highwater has risen"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "swelled"
+              },
+              "op": ">=",
+              "right": 20
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Heal your Nexus 4 and grant all allies +0|+1. If your Nexus has Swelled 20 in total, you win.",
+      "subtypes": [
+        "deepkin"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:tide_pool",
+      "name": "Tide Pool",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Heal your Nexus 3. Grant an ally +1|+1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:shell_priestess",
+      "name": "Shell Priestess",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Heal your Nexus 1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "deepkin"
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:salt_warden",
+      "name": "Salt Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "lifesteal"
+      ],
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:high_tide",
+      "name": "High Tide",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 5
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Heal your Nexus 5. Draw 1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:coral_guardian",
+      "name": "Coral Guardian",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "expansion1:swell"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your Nexus 3.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "deepkin"
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:sea_spray",
+      "name": "Sea Spray",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "lifesteal",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Lifesteal and +1|+1 this round.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:tidal_surge",
+      "name": "Tidal Surge",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 8
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Heal your Nexus 8. Grant all allies +1|+1.",
+      "rarity": "epic",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:leviathan_mother",
+      "name": "Leviathan Mother",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "expansion1:swell",
+        "lifesteal"
+      ],
+      "rarity": "epic",
+      "region": "Saltspire",
+      "subtypes": [
+        "deepkin"
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:highwater_hymn",
+      "name": "Highwater Hymn",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Heal your Nexus 3. Grant an ally +0|+2.",
+      "champion_spell_of": "expansion1:marisol",
+      "rarity": "epic",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:harbour_nurse",
+      "name": "Harbour Nurse",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your Nexus 2.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "deepkin"
+      ],
+      "support_of": "expansion1:champ_marisol",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:rising_water",
+      "name": "Rising Water",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:swell"
+      ],
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        },
+        {
+          "op": "swell",
+          "amount": 1
+        }
+      ],
+      "text": "Heal your Nexus 2. Raise it and its maximum by 1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_marisol",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:wall_keeper",
+      "name": "Wall Keeper",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 7,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Heal your Nexus 2.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_marisol",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:spring_tide",
+      "name": "Spring Tide",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:swell"
+      ],
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 5
+        },
+        {
+          "op": "swell",
+          "amount": 2
+        }
+      ],
+      "text": "Heal your Nexus 5. Raise it and its maximum by 2.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_marisol",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:wrack",
+      "name": "Captain Wrack",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:flotsam"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: The enemy discards 1 more card from the top of their deck (units wash up). Level up: 4 units wash up.",
+      "level_up": {
+        "counter": "washed_up",
+        "at_least": 4,
+        "into": "expansion1:wrack_2"
+      },
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:wrack_2",
+      "name": "Wrack, Bell-Ringer",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:flotsam"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 2,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: The enemy discards 2 more cards from the top of their deck (units wash up). Level up: 10 units wash up.",
+      "level_up": {
+        "counter": "washed_up",
+        "at_least": 10,
+        "into": "expansion1:wrack_3"
+      },
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:wrack_3",
+      "name": "Wrack, the Drowned Bell",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:flotsam",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 3,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "ephemeral"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: The enemy discards 3 more cards from the top of their deck (units wash up) and your Ephemeral allies get +1|+1.",
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:drowned_deckhand",
+      "name": "Drowned Deckhand",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:flotsam"
+      ],
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:bell_ringer",
+      "name": "Bell Ringer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 2,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: The enemy discards the top 2 cards of their deck (units wash up).",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:salvage",
+      "name": "Salvage",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "mill",
+          "amount": 1,
+          "side": "enemy",
+          "wash_up": true
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "The enemy discards the top card of their deck (units wash up). Draw 1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:undertow",
+      "name": "Undertow",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "mill",
+          "amount": 2,
+          "side": "enemy",
+          "wash_up": true
+        }
+      ],
+      "text": "Deal 2 to an enemy. The enemy discards the top 2 cards of their deck (units wash up).",
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:wreck_diver",
+      "name": "Wreck Diver",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: The enemy discards the top card of their deck.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:tidal_haul",
+      "name": "Tidal Haul",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "mill",
+          "amount": 4,
+          "side": "enemy",
+          "wash_up": true
+        }
+      ],
+      "text": "The enemy discards the top 4 cards of their deck (units wash up).",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:ghost_ship",
+      "name": "Ghost Ship",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "expansion1:flotsam"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 3,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: The enemy discards the top 3 cards of their deck (units wash up).",
+      "rarity": "epic",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:deep_trawl",
+      "name": "Deep Trawl",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "mill",
+          "amount": 6,
+          "side": "enemy",
+          "wash_up": true
+        }
+      ],
+      "text": "The enemy discards the top 6 cards of their deck (units wash up).",
+      "rarity": "epic",
+      "region": "Saltspire",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:toll_the_bell",
+      "name": "Toll the Drowned Bell",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "mill",
+          "amount": 2,
+          "side": "enemy",
+          "wash_up": true
+        }
+      ],
+      "text": "The enemy discards the top 2 cards of their deck (units wash up).",
+      "champion_spell_of": "expansion1:wrack",
+      "rarity": "epic",
+      "region": "Saltspire",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:barnacle_brute",
+      "name": "Barnacle Brute",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:flotsam"
+      ],
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_wrack",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:flotsam_and_jetsam",
+      "name": "Flotsam and Jetsam",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "mill",
+          "amount": 1,
+          "side": "enemy",
+          "wash_up": true
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "ephemeral"
+        }
+      ],
+      "text": "The enemy discards the top card of their deck (units wash up). Grant your Ephemeral allies +1|+1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_wrack",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:sea_hag",
+      "name": "Sea Hag",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: The enemy discards the top card of their deck (units wash up).",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_wrack",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:davy_s_locker",
+      "name": "The Drowned Locker",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "mill",
+          "amount": 2,
+          "side": "enemy",
+          "wash_up": true
+        }
+      ],
+      "text": "Kill an enemy. The enemy discards the top 2 cards of their deck (units wash up).",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_wrack",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:hollow_crone",
+      "name": "Hollow Crone",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your landmarks 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:fen_fog",
+      "name": "Fen Fog",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an enemy -2|-0 this round. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:clerk_of_records",
+      "name": "Clerk of Records",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: The enemy discards the top card of their deck.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:redline_edit",
+      "name": "Red Pen",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an enemy -1|-0 this round. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:tide_caller",
+      "name": "Tide Caller",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your Nexus 3.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "deepkin"
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:sea_foam",
+      "name": "Sea Foam",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        }
+      ],
+      "text": "Heal an ally 3, grant it +1|+1 and heal your Nexus 2.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:beachcomber",
+      "name": "Beachcomber",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1 if you have another ally.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:shipwreck",
+      "name": "Shipwreck",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 3 to an enemy and 1 to all other enemies.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "region": "Saltspire",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:wisp_lighter",
+      "name": "Wisp-Lighter",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "expansion1:rite",
+        "elusive"
+      ],
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "wraith"
+      ],
+      "support_of": "expansion1:champ_sabeth",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:salt_and_ash",
+      "name": "Salt and Ash",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "rite",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Advance your landmarks 1. Grant an ally +0|+2.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_sabeth",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:drowned_choir",
+      "name": "Drowned Choir",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Advance your landmarks 1.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "wraith"
+      ],
+      "support_of": "expansion1:champ_sabeth",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:midnight_vigil",
+      "name": "Midnight Vigil",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:rite"
+      ],
+      "effects": [
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "rite",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Advance your landmarks 2. Grant all allies +0|+2.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_sabeth",
+      "art": {
+        "motif": "lantern",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:blotted_scribe",
+      "name": "Blotted Scribe",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:redact"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_mordecai",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:crossed_out",
+      "name": "Crossed Out",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -3,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink_written",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an enemy -3|-0 this round. Add 1 Ink. Draw 1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_mordecai",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:oblivion_scrivener",
+      "name": "Oblivion Scrivener",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "expansion1:redact"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+1.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_mordecai",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:lost_volume",
+      "name": "Lost Volume",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink",
+          "amount": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "ink_written",
+          "amount": 2
+        }
+      ],
+      "text": "Draw 2. Add 2 Ink.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_mordecai",
+      "art": {
+        "motif": "eye",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:tide_maiden",
+      "name": "Tide Maiden",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:swell"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your Nexus 2.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "deepkin"
+      ],
+      "support_of": "expansion1:champ_marisol",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:salt_wind",
+      "name": "Salt Wind",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        }
+      ],
+      "text": "Grant an ally +1|+2. Heal your Nexus 2.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_marisol",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:reef_colossus",
+      "name": "Reef Colossus",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 8,
+      "keywords": [
+        "expansion1:swell",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your Nexus 4.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "subtypes": [
+        "deepkin"
+      ],
+      "support_of": "expansion1:champ_marisol",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:king_tide",
+      "name": "King Tide",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:swell"
+      ],
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 6
+        },
+        {
+          "op": "swell",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Heal your Nexus 6. Raise it and its maximum by 3. Draw 1.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_marisol",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:drowned_bosun",
+      "name": "Drowned Bosun",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: The enemy discards the top card of their deck (units wash up).",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_wrack",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:message_in_a_bottle",
+      "name": "Message in a Bottle",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "mill",
+          "amount": 1,
+          "side": "enemy"
+        }
+      ],
+      "text": "Draw 1. The enemy discards the top card of their deck.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_wrack",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:kraken_spawn",
+      "name": "Kraken Spawn",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "expansion1:flotsam"
+      ],
+      "rarity": "rare",
+      "region": "Saltspire",
+      "subtypes": [
+        "deepkin"
+      ],
+      "support_of": "expansion1:champ_wrack",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:all_hands_lost",
+      "name": "All Hands Lost",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "mill",
+          "amount": 3,
+          "side": "enemy",
+          "wash_up": true
+        }
+      ],
+      "text": "Deal 2 to all enemies. The enemy discards the top 3 cards of their deck (units wash up).",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_wrack",
+      "art": {
+        "motif": "skull",
+        "hue": 190
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:storm",
+      "name": "Storm",
+      "text": "I'm cast again once for each other spell you cast this round (up to 3 times).",
+      "ai_value": 0.8,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "expansion1:constellate",
+      "name": "Constellate",
+      "text": "When played: The Celestials in your hand cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:celestial",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "halo"
+    },
+    {
+      "id": "expansion1:rebuke",
+      "name": "Rebuke",
+      "text": "When the enemy casts a spell: Create a Fleeting copy of it in hand.",
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "copy_to_hand",
+              "fleeting": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "rebukes",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "ward"
+    }
+  ]
+}

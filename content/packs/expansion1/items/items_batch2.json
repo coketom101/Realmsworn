@@ -2159,6 +2159,361 @@
       "champions": [
         "expansion1:champ_hulda"
       ]
+    },
+    {
+      "id": "expansion1:item_gilded_placard",
+      "name": "Gilded Placard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Conjure a card that costs 2 or less.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "max_cost": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ambrel"
+      ]
+    },
+    {
+      "id": "expansion1:item_spare_cog",
+      "name": "Spare Cog",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Iterate (your Prototypes get +1|+1).",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_pell"
+      ]
+    },
+    {
+      "id": "expansion1:item_safety_lever",
+      "name": "Tied Safety Lever",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When I attack: Grant me +2|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_vosk"
+      ]
+    },
+    {
+      "id": "expansion1:item_storm_glass",
+      "name": "Storm Glass",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Create a Storm Spark in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:storm_spark"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ilvane"
+      ]
+    },
+    {
+      "id": "expansion1:item_star_thread_spool",
+      "name": "Star Thread Spool",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: The Celestials in your hand cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:celestial",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_selka"
+      ]
+    },
+    {
+      "id": "expansion1:item_mirror_shard",
+      "name": "Mirror Shard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "When summoned: Grant me Spellshield.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_teodric"
+      ]
+    },
+    {
+      "id": "expansion1:item_root_knot",
+      "name": "Root Knot",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Refill 1 mana.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_grenna"
+      ]
+    },
+    {
+      "id": "expansion1:item_badger_bell",
+      "name": "Badger Bell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Feed Bramble (your Companions get +1|+1, kept for the adventure).",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:companion"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_growth",
+              "amount": 1,
+              "scope": "adventure"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_fed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_fen"
+      ]
+    },
+    {
+      "id": "expansion1:item_spore_pouch",
+      "name": "Spore Pouch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When I die: Summon a Spore.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spore"
+            },
+            {
+              "op": "add_counter",
+              "counter": "spores",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_morel"
+      ]
+    },
+    {
+      "id": "expansion1:item_black_wax_seal",
+      "name": "Black Wax Seal",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Advance your landmarks 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_sabeth"
+      ]
+    },
+    {
+      "id": "expansion1:item_ink_stained_cuffs",
+      "name": "Ink-Stained Cuffs",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Add 2 Ink.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_written",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_mordecai"
+      ]
+    },
+    {
+      "id": "expansion1:item_sea_glass_charm",
+      "name": "Sea Glass Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "When summoned: Heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_marisol"
+      ]
+    },
+    {
+      "id": "expansion1:item_drowned_doubloon",
+      "name": "Drowned Doubloon",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: The enemy discards the top card of their deck (units wash up).",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_wrack"
+      ]
     }
   ]
 }

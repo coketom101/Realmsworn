@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:rite",
+      "name": "Rite",
+      "text": "When played: Advance your landmarks 1.",
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "rite",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.8,
+      "board_fx": "runes"
+    },
+    {
+      "id": "expansion1:redact",
+      "name": "Redact",
+      "text": "When you cast a spell: Add 1 Ink.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_written",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "shadow"
+    },
+    {
+      "id": "expansion1:swell",
+      "name": "Swell",
+      "text": "When your Nexus is healed past full: Raise your Nexus and its maximum by the extra.",
+      "abilities": [
+        {
+          "trigger": "nexus_overheals",
+          "effects": [
+            {
+              "op": "swell",
+              "amount": {
+                "event_amount": true
+              }
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "tide"
+    },
+    {
+      "id": "expansion1:flotsam",
+      "name": "Flotsam",
+      "text": "Round Start: The enemy discards the top card of their deck. A unit washes up on your side as an Ephemeral copy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 1,
+              "side": "enemy",
+              "wash_up": true
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "tide"
+    }
+  ]
+}

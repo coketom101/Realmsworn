@@ -1,0 +1,2443 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:grenna",
+      "name": "Rowanne of the World-Root",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "expansion1:rings"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the World-Root has grown its last ring"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rings"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the World-Root has grown its last ring"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rings"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 mana gem. With 5 Rings, you win. Level up: Gain 3 mana gems.",
+      "level_up": {
+        "counter": "gems_gained",
+        "at_least": 3,
+        "into": "expansion1:grenna_2"
+      },
+      "subtypes": [
+        "treant"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:grenna_2",
+      "name": "Rowanne, Root-Mother",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:rings"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the World-Root has grown its last ring"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rings"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the World-Root has grown its last ring"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rings"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Gain 1 mana gem. With 5 Rings, you win. Level up: Have 2 Rings.",
+      "level_up": {
+        "counter": "rings",
+        "at_least": 2,
+        "into": "expansion1:grenna_3"
+      },
+      "subtypes": [
+        "treant"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:grenna_3",
+      "name": "Rowanne, the World-Root",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:rings",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 7
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the World-Root has grown its last ring"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rings"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the World-Root has grown its last ring"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "rings"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Gain 2 mana gems. When you play a card that costs 7 or more: Gain 1 mana gem. With 5 Rings, you win.",
+      "subtypes": [
+        "treant"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:root_tender",
+      "name": "Root Tender",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 mana gem.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:seedling_druid",
+      "name": "Seedling Druid",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Refill 1 mana.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:world_root_shoot",
+      "name": "World-Root Shoot",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Gain 1 mana gem. Draw 1.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:ancient_oak",
+      "name": "Ancient Oak",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 mana gem.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:bark_wall",
+      "name": "Bark Wall",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 3,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+3.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:ringwood_ent",
+      "name": "Ringwood Ent",
+      "type": "unit",
+      "cost": 8,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "mul": [
+                  {
+                    "counter": "rings"
+                  },
+                  2
+                ]
+              },
+              "health": {
+                "mul": [
+                  {
+                    "counter": "rings"
+                  },
+                  2
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me +2|+2 for each Ring.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:heartwood_titan",
+      "name": "Heartwood Titan",
+      "type": "unit",
+      "cost": 10,
+      "power": 10,
+      "health": 10,
+      "keywords": [
+        "overwhelm",
+        "regeneration"
+      ],
+      "rarity": "epic",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:grove_awakening",
+      "name": "Grove Awakening",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 2
+        },
+        {
+          "op": "refill_mana",
+          "amount": 2
+        }
+      ],
+      "text": "Gain 2 mana gems. Refill 2 mana.",
+      "rarity": "epic",
+      "region": "Thornwild",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:root_song",
+      "name": "Root Song",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Gain 1 mana gem. Grant an ally +2|+2.",
+      "champion_spell_of": "expansion1:grenna",
+      "rarity": "epic",
+      "region": "Thornwild",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:sprout",
+      "name": "Sprout",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1 if you have 8 or more mana gems.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "support_of": "expansion1:champ_grenna",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:thorn_ring_druid",
+      "name": "Thorn-Ring Druid",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Refill 2 mana.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "support_of": "expansion1:champ_grenna",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:deep_roots",
+      "name": "Deep Roots",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Gain 1 mana gem. Grant all allies +0|+2.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_grenna",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:moss_giant",
+      "name": "Moss Giant",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 mana gem.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "giant"
+      ],
+      "support_of": "expansion1:champ_grenna",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:fen",
+      "name": "Fen Barrowby",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:bramble"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon Bramble. Level up: Feed Bramble 3 times.",
+      "level_up": {
+        "counter": "bramble_fed",
+        "at_least": 3,
+        "into": "expansion1:fen_2"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:fen_2",
+      "name": "Fen, Hedge-Warden",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:bramble"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:companion"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_growth",
+              "amount": 1,
+              "scope": "adventure"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_fed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon Bramble. Round End: Feed Bramble (your Companions get +1|+1, kept for the adventure). Level up: Feed Bramble 7 times.",
+      "level_up": {
+        "counter": "bramble_fed",
+        "at_least": 7,
+        "into": "expansion1:fen_3"
+      },
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:fen_3",
+      "name": "Fen and Bramble, Wardens of the Hedge",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:bramble"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_keyword": "expansion1:companion"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_growth",
+              "amount": 2,
+              "scope": "adventure"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_fed",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_keyword": "expansion1:companion"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon Bramble. Round End: Feed Bramble twice. Your Companions have Overwhelm.",
+      "subtypes": [
+        "hunter"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:bramble",
+      "name": "Bramble",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:companion",
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:badger_treat",
+      "name": "Badger Treat",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:companion"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:companion"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_growth",
+          "amount": 1,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_fed",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Feed Bramble (your Companions get +1|+1, kept for the adventure). Draw 1.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:hedge_hare",
+      "name": "Hedge Hare",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:companion"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_growth",
+              "amount": 1,
+              "scope": "adventure"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_fed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Feed Bramble.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:honeycomb",
+      "name": "Honeycomb",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "keywords": [
+        "expansion1:companion"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "with_keyword": "expansion1:companion"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_growth",
+          "amount": 2,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_fed",
+          "amount": 2
+        }
+      ],
+      "text": "Feed Bramble twice.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:village_dog",
+      "name": "Village Dog",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:companion"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant an ally with Companion +1|+1.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:thicket_guard",
+      "name": "Thicket Guard",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:hedge_path",
+      "name": "Hedge Path",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +1|+1. Draw 1.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:old_brock",
+      "name": "Old Brock",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:companion"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:companion"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_growth",
+              "amount": 1,
+              "scope": "adventure"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_fed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Feed Bramble.",
+      "rarity": "epic",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:feast_of_acorns",
+      "name": "Feast of Acorns",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:companion"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 3,
+          "health": 3,
+          "duration": "permanent",
+          "with_keyword": "expansion1:companion"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_growth",
+          "amount": 3,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_fed",
+          "amount": 3
+        }
+      ],
+      "text": "Feed Bramble 3 times.",
+      "rarity": "epic",
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:fens_satchel",
+      "name": "Fen's Satchel",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:companion"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_growth",
+          "amount": 1,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_fed",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Feed Bramble. Draw 1. Grant an ally +0|+2.",
+      "champion_spell_of": "expansion1:fen",
+      "rarity": "epic",
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:burrow_kit",
+      "name": "Burrow Kit",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:companion"
+      ],
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_fen",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:acorn_cache",
+      "name": "Acorn Cache",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:companion"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:companion"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_growth",
+          "amount": 1,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_fed",
+          "amount": 1
+        },
+        {
+          "op": "refill_mana",
+          "amount": 1
+        }
+      ],
+      "text": "Feed Bramble. Refill 1 mana.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_fen",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:hedge_warden",
+      "name": "Hedge Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:companion"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_growth",
+              "amount": 1,
+              "scope": "adventure"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_fed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Feed Bramble.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "expansion1:champ_fen",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:protect_the_den",
+      "name": "Protect the Den",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "tough",
+          "duration": "permanent",
+          "with_keyword": "expansion1:companion"
+        }
+      ],
+      "text": "Grant all allies +0|+2. Grant your Companions Tough.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_fen",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:morel",
+      "name": "Mother Morel",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "expansion1:sporeburst"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When another ally dies: Grant me +1|+0. Level up: 6 Spores.",
+      "level_up": {
+        "counter": "spores",
+        "at_least": 6,
+        "into": "expansion1:morel_2"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:morel_2",
+      "name": "Morel, Mother of Spores",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:sporeburst"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:spore"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon a Spore: Grant it +1|+1. Level up: 14 Spores.",
+      "level_up": {
+        "counter": "spores",
+        "at_least": 14,
+        "into": "expansion1:morel_3"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:morel_3",
+      "name": "Morel, the Rotwood",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:sporeburst"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:spore"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spore"
+            },
+            {
+              "op": "add_counter",
+              "counter": "spores",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you summon a Spore: Grant it +2|+2. Round End: Summon a Spore.",
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:spore",
+      "name": "Spore",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "vermin"
+      ],
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:puffball",
+      "name": "Puffball",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "expansion1:sporeburst"
+      ],
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:mycelium_crawler",
+      "name": "Mycelium Crawler",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:sporeburst"
+      ],
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "vermin"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:toadstool_guard",
+      "name": "Toadstool Guard",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "expansion1:sporeburst"
+      ],
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:rot_feeder",
+      "name": "Rot Feeder",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When another ally dies: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "vermin"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:spore_cloud",
+      "name": "Spore Cloud",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:spore",
+          "count": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "spores",
+          "amount": 2
+        }
+      ],
+      "text": "Summon 2 Spores.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:decompose",
+      "name": "Decompose",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:spore",
+          "count": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "spores",
+          "amount": 2
+        }
+      ],
+      "text": "Kill an ally. Draw 2 and summon 2 Spores.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:great_fungus",
+      "name": "Great Fungus",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "expansion1:sporeburst"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spore",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "spores",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon 2 Spores.",
+      "rarity": "epic",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:bloom_of_rot",
+      "name": "Bloom of Rot",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:sporeburst",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies Sporeburst and +1|+1.",
+      "rarity": "epic",
+      "region": "Thornwild",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:morels_blessing",
+      "name": "Morel's Blessing",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:sporeburst",
+          "duration": "permanent"
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:spore"
+        },
+        {
+          "op": "add_counter",
+          "counter": "spores",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally Sporeburst. Summon a Spore.",
+      "champion_spell_of": "expansion1:morel",
+      "rarity": "epic",
+      "region": "Thornwild",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:gloom_cap",
+      "name": "Gloom Cap",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "expansion1:sporeburst"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spore"
+            },
+            {
+              "op": "add_counter",
+              "counter": "spores",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Spore.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "support_of": "expansion1:champ_morel",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:rich_compost",
+      "name": "Rich Compost",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:sporeburst",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+1 and Sporeburst.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_morel",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:shelf_fungus_knight",
+      "name": "Shelf Fungus Knight",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "expansion1:sporeburst",
+        "tough"
+      ],
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "expansion1:champ_morel",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:rot_and_return",
+      "name": "Rot and Return",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:spore",
+          "count": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "spores",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 3 to an enemy. Summon 2 Spores.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_morel",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:acorn_sprite",
+      "name": "Acorn Sprite",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Refill 1 mana.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:overgrowth",
+      "name": "Overgrowth",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Gain 1 mana gem. Grant an ally +2|+2.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "region": "Thornwild",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:hedgehog_scout",
+      "name": "Hedgehog Scout",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:call_of_the_wild",
+      "name": "Call of the Wild",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "beast"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+2. Draw 1 if you have a Beast.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Thornwild",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:fungal_shambler",
+      "name": "Fungal Shambler",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spore"
+            }
+          ]
+        }
+      ],
+      "text": "When I die: Summon a Spore.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:creeping_mould",
+      "name": "Creeping Mould",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:spore"
+        }
+      ],
+      "text": "Grant an enemy -2|-0 this round. Summon a Spore.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Thornwild",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:bark_skin_elder",
+      "name": "Bark-Skin Elder",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": "<=",
+              "right": 6
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 mana gem if you have 6 or less.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "support_of": "expansion1:champ_grenna",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:rings_of_age",
+      "name": "Rings of Age",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "counter": "rings"
+          },
+          "health": {
+            "counter": "rings"
+          },
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +1|+1 for each Ring. Draw 1.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_grenna",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:forest_colossus",
+      "name": "Forest Colossus",
+      "type": "unit",
+      "cost": 9,
+      "power": 9,
+      "health": 9,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Gain 1 mana gem.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "support_of": "expansion1:champ_grenna",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:seasons_turn",
+      "name": "Season's Turn",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "gain_gem",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Gain 2 mana gems. Draw 2.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_grenna",
+      "art": {
+        "motif": "sun",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:berry_picker",
+      "name": "Berry Picker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:companion"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_growth",
+              "amount": 1,
+              "scope": "adventure"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bramble_fed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Feed Bramble.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "expansion1:champ_fen",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:good_boy",
+      "name": "Good Boy",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "keywords": [
+        "expansion1:companion"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "round",
+          "with_keyword": "expansion1:companion"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:companion"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_growth",
+          "amount": 1,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_fed",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally with Companion +2|+2 this round. Feed Bramble.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_fen",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:wild_sow",
+      "name": "Wild Sow",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:companion"
+      ],
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_fen",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:hedge_feast",
+      "name": "Hedge Feast",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:companion"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "with_keyword": "expansion1:companion"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_growth",
+          "amount": 2,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "bramble_fed",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Feed Bramble twice. Grant all allies +1|+1.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_fen",
+      "art": {
+        "motif": "claw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:spore_mother",
+      "name": "Spore Mother",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:sporeburst"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "vermin"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your Spores +1|+1.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "support_of": "expansion1:champ_morel",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:spore_burst",
+      "name": "Spore Burst",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:spore"
+        },
+        {
+          "op": "add_counter",
+          "counter": "spores",
+          "amount": 1
+        }
+      ],
+      "text": "Kill an ally. Draw 2 and summon a Spore.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_morel",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:rotwood_hulk",
+      "name": "Rotwood Hulk",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "expansion1:sporeburst",
+        "overwhelm"
+      ],
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "support_of": "expansion1:champ_morel",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:mycelial_web",
+      "name": "Mycelial Web",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:spore",
+          "count": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "spores",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent",
+          "with_subtype": "vermin"
+        }
+      ],
+      "text": "Summon 3 Spores. Grant them +1|+0.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_morel",
+      "art": {
+        "motif": "maw",
+        "hue": 105
+      }
+    }
+  ]
+}

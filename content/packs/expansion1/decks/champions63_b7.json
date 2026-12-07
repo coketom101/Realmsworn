@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_sabeth",
+      "name": "Nine-Candles (starter)",
+      "champion": "expansion1:sabeth",
+      "format": "starter",
+      "cards": {
+        "expansion1:sabeth": 2,
+        "expansion1:light_the_candles": 2,
+        "expansion1:candle_acolyte": 2,
+        "expansion1:chanting_witch": 2,
+        "expansion1:black_candle": 2,
+        "expansion1:circle_of_salt": 2,
+        "expansion1:bog_hag": 2,
+        "expansion1:ninefold_chant": 2,
+        "expansion1:bog_lantern": 2,
+        "expansion1:whispered_verse": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_mordecai",
+      "name": "Oblivion Clerk (starter)",
+      "champion": "expansion1:mordecai",
+      "format": "starter",
+      "cards": {
+        "expansion1:mordecai": 2,
+        "expansion1:redaction": 2,
+        "expansion1:ink_familiar": 2,
+        "expansion1:archive_clerk": 2,
+        "expansion1:blot": 2,
+        "expansion1:strike_through": 2,
+        "expansion1:marginalia": 2,
+        "expansion1:erasure": 2,
+        "expansion1:quill_imp": 2,
+        "expansion1:ink_footnote": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_marisol",
+      "name": "Tidewarden (starter)",
+      "champion": "expansion1:marisol",
+      "format": "starter",
+      "cards": {
+        "expansion1:marisol": 2,
+        "expansion1:highwater_hymn": 2,
+        "expansion1:tide_pool": 2,
+        "expansion1:shell_priestess": 2,
+        "expansion1:salt_warden": 2,
+        "expansion1:high_tide": 2,
+        "expansion1:coral_guardian": 2,
+        "expansion1:sea_spray": 2,
+        "expansion1:harbour_nurse": 2,
+        "expansion1:rising_water": 2
+      }
+    },
+    {
+      "id": "expansion1:starter_wrack",
+      "name": "Captain (starter)",
+      "champion": "expansion1:wrack",
+      "format": "starter",
+      "cards": {
+        "expansion1:wrack": 2,
+        "expansion1:toll_the_bell": 2,
+        "expansion1:drowned_deckhand": 2,
+        "expansion1:bell_ringer": 2,
+        "expansion1:salvage": 2,
+        "expansion1:undertow": 2,
+        "expansion1:wreck_diver": 2,
+        "expansion1:tidal_haul": 2,
+        "expansion1:barnacle_brute": 2,
+        "expansion1:flotsam_and_jetsam": 2
+      }
+    }
+  ]
+}

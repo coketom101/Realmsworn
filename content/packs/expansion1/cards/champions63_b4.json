@@ -1,0 +1,2284 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:ambrel",
+      "name": "Curator Ambrel Quist",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:exhibit"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "max_cost": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Conjure a card that costs 2 or less. Level up: Play 6 different cards.",
+      "level_up": {
+        "counter": "different_cards",
+        "at_least": 6,
+        "into": "expansion1:ambrel_2"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:ambrel_2",
+      "name": "Ambrel, Keeper of Wonders",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:exhibit"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "max_cost": 3
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "Ambrel's collection is complete"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "different_cards"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Conjure a card that costs 3 or less. When you play a card: If you have played 12 different cards, you win. Level up: Play 9 different cards.",
+      "level_up": {
+        "counter": "different_cards",
+        "at_least": 9,
+        "into": "expansion1:ambrel_3"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:ambrel_3",
+      "name": "Ambrel, the Grand Collection",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:exhibit"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "max_cost": 3
+            },
+            {
+              "op": "conjure",
+              "max_cost": 3
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "Ambrel's collection is complete"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "different_cards"
+              },
+              "op": ">=",
+              "right": 12
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Conjure 2 cards that cost 3 or less. When you play a card: If you have played 12 different cards, you win.",
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:curio_seeker",
+      "name": "Curio Seeker",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "max_cost": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a card that costs 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:clockwork_docent",
+      "name": "Clockwork Docent",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:exhibit"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:catalogue",
+      "name": "Catalogue",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "conjure",
+          "card_type": "spell",
+          "max_cost": 2
+        }
+      ],
+      "text": "Conjure a spell that costs 2 or less.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:gallery_guard",
+      "name": "Gallery Guard",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "different_cards"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1 if you have played 4 or more different cards.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:travelling_exhibit",
+      "name": "Travelling Exhibit",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "conjure",
+          "max_cost": 3
+        },
+        {
+          "op": "conjure",
+          "max_cost": 3
+        }
+      ],
+      "text": "Conjure 2 cards that cost 3 or less.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:museum_automaton",
+      "name": "Museum Automaton",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:exhibit"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "max_cost": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a unit that costs 3 or less.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:curator_golem",
+      "name": "Curator Golem",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "expansion1:exhibit"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 2.",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:grand_exhibition",
+      "name": "Grand Exhibition",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "conjure",
+          "max_cost": 4
+        },
+        {
+          "op": "conjure",
+          "max_cost": 4
+        },
+        {
+          "op": "conjure",
+          "max_cost": 4
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Conjure 3 cards that cost 4 or less. Draw 1.",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:acquisition",
+      "name": "Acquisition",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "conjure",
+          "max_cost": 2
+        },
+        {
+          "op": "conjure",
+          "max_cost": 2
+        }
+      ],
+      "text": "Conjure 2 cards that cost 2 or less.",
+      "champion_spell_of": "expansion1:ambrel",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:velvet_rope_usher",
+      "name": "Velvet Rope Usher",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a spell that costs 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_ambrel",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:appraisal",
+      "name": "Appraisal",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "conjure",
+          "max_cost": 2
+        }
+      ],
+      "text": "Draw 1. Conjure a card that costs 2 or less.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ambrel",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:restorer",
+      "name": "Restorer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:exhibit"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "max_cost": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a card that costs 2 or less.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_ambrel",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:private_collection",
+      "name": "Private Collection",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "conjure",
+          "max_cost": 3
+        },
+        {
+          "op": "conjure",
+          "max_cost": 3
+        },
+        {
+          "op": "conjure",
+          "max_cost": 3
+        }
+      ],
+      "text": "Conjure 3 cards that cost 3 or less.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ambrel",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:pell",
+      "name": "Pell Ratchet",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "expansion1:prototype"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:prototype"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When you play another Prototype: Grant me +1|+1. Level up: Iterate 5 times.",
+      "level_up": {
+        "counter": "iterations",
+        "at_least": 5,
+        "into": "expansion1:pell_2"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:pell_2",
+      "name": "Pell, Model Two",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:prototype"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:prototype"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When you play another Prototype: Grant me +1|+1 and Iterate again. Level up: Iterate 12 times.",
+      "level_up": {
+        "counter": "iterations",
+        "at_least": 12,
+        "into": "expansion1:pell_3"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:pell_3",
+      "name": "Pell, the Final Model",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:prototype",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:prototype"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:prototype"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "text": "When you play another Prototype: Iterate twice and grant your Prototype allies +1|+1.",
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:sprocket_mk1",
+      "name": "Sprocket Mk I",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:prototype"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:gear_hound",
+      "name": "Gear Hound",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:prototype"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:steam_walker",
+      "name": "Steam Walker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:prototype"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:iron_tinker",
+      "name": "Iron Tinker",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Iterate (your Prototypes get +1|+1).",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:blueprint",
+      "name": "Blueprint",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Iterate (your Prototypes get +1|+1). Draw 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:test_run",
+      "name": "Test Run",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        }
+      ],
+      "text": "Grant an ally +2|+1. Iterate.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:titan_prototype",
+      "name": "Titan Prototype",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "expansion1:prototype",
+        "overwhelm"
+      ],
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:grand_unveiling",
+      "name": "Grand Unveiling",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        },
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        },
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Iterate 3 times. Draw 2.",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:pells_workbench",
+      "name": "Pell's Workbench",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        },
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Iterate twice. Draw 1.",
+      "champion_spell_of": "expansion1:pell",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:cog_squire",
+      "name": "Cog Squire",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "expansion1:prototype"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_pell",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:scrap_collector",
+      "name": "Scrap Collector",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "iterate",
+              "keyword": "expansion1:prototype",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Iterate.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_pell",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:overhaul",
+      "name": "Overhaul",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        }
+      ],
+      "text": "Grant an ally +2|+2. Iterate.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_pell",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:heavy_prototype",
+      "name": "Heavy Prototype",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "expansion1:prototype",
+        "tough"
+      ],
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_pell",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:vosk",
+      "name": "Vosk the Overclocker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "stat": "power",
+                "of": "self"
+              },
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "expansion1:redline",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "overclocks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Overclock me (double my Power this round; I get Redline). Level up: Overclock 4 times.",
+      "level_up": {
+        "counter": "overclocks",
+        "at_least": 4,
+        "into": "expansion1:vosk_2"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:vosk_2",
+      "name": "Vosk, Full Pressure",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "stat": "power",
+                "of": "self"
+              },
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "expansion1:redline",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "overclocks",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Overclock me and grant the other attackers +1|+0 this round. Level up: Overclock 10 times.",
+      "level_up": {
+        "counter": "overclocks",
+        "at_least": 10,
+        "into": "expansion1:vosk_3"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:vosk_3",
+      "name": "Vosk, Meltdown",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "quick_attack",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "expansion1:redline",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "overclocks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When an ally attacks: Overclock it.",
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:overclock_lever",
+      "name": "Redline Lever",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:redline"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "stat": "power",
+            "of": "chosen"
+          },
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:redline",
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "overclocks",
+          "amount": 1
+        }
+      ],
+      "text": "Double an ally's Power this round. It gets Redline.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:spark_jockey",
+      "name": "Spark Jockey",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "stat": "power",
+                "of": "self"
+              },
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "expansion1:redline",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "overclocks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Overclock me.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:boiler_brute",
+      "name": "Boiler Brute",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I kill a unit: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:emergency_valve",
+      "name": "Emergency Valve",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "remove_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:redline"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "round"
+        }
+      ],
+      "text": "Remove Redline from all allies. Grant them +0|+2 this round.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:pressure_gauge",
+      "name": "Pressure Gauge",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally kills a unit: Grant it +1|+0.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:full_throttle",
+      "name": "Full Throttle",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:redline"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:redline",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant all allies +2|+0 this round and Redline.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:piston_titan",
+      "name": "Piston Titan",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "stat": "power",
+                "of": "self"
+              },
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "expansion1:redline",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "overclocks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Overclock me.",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:meltdown",
+      "name": "Meltdown",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "keywords": [
+        "expansion1:redline"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "stat": "power",
+            "of": "chosen"
+          },
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:redline",
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "overclocks",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": {
+            "stat": "power",
+            "of": "chosen"
+          }
+        }
+      ],
+      "text": "Overclock an ally, then it deals damage equal to its Power to an enemy.",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:overdrive",
+      "name": "Overdrive",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "stat": "power",
+            "of": "chosen"
+          },
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:redline",
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "overclocks",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Overclock an ally. Draw 1.",
+      "champion_spell_of": "expansion1:vosk",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:steam_runner",
+      "name": "Steam Runner",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I kill a unit: Draw 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_vosk",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:coolant_flask",
+      "name": "Coolant Flask",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "remove_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:redline"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Remove Redline from an ally. Grant it +1|+1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_vosk",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:turbine_knight",
+      "name": "Turbine Knight",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "stat": "power",
+                "of": "self"
+              },
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "expansion1:redline",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "overclocks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Overclock me.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "expansion1:champ_vosk",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:overcharge",
+      "name": "Overcharge",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "stat": "power",
+            "of": "chosen"
+          },
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:redline",
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "overclocks",
+          "amount": 1
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "quick_attack",
+          "duration": "round"
+        }
+      ],
+      "text": "Overclock an ally. It gets Quick Attack this round.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_vosk",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:brass_tour_guide",
+      "name": "Brass Tour Guide",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "max_cost": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a card that costs 2 or less.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:curiosity",
+      "name": "Curiosity",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "conjure",
+          "card_type": "spell",
+          "max_cost": 1
+        }
+      ],
+      "text": "Draw 1. Conjure a spell that costs 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:windup_trooper",
+      "name": "Wind-Up Trooper",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "construct"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me +1|+0 if you have another Construct.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:tune_up",
+      "name": "Tune-Up",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+2.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:boiler_imp",
+      "name": "Boiler Imp",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:steam_blast",
+      "name": "Steam Blast",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Deal 3 to an enemy. Grant an ally +1|+0 this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:night_watchman",
+      "name": "Night Watchman",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:exhibit"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "max_cost": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Conjure a unit that costs 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_ambrel",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:replica",
+      "name": "Replica",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "div": [
+              {
+                "counter": "different_cards"
+              },
+              3
+            ]
+          },
+          "health": {
+            "div": [
+              {
+                "counter": "different_cards"
+              },
+              3
+            ]
+          },
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+1 for every 3 different cards you have played.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ambrel",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:antiquarian",
+      "name": "Antiquarian",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1. Conjure a spell that costs 3 or less.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_ambrel",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:hall_of_wonders",
+      "name": "Hall of Wonders",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "conjure",
+          "max_cost": 3
+        },
+        {
+          "op": "conjure",
+          "max_cost": 3
+        }
+      ],
+      "text": "Grant all allies +1|+1. Conjure 2 cards that cost 3 or less.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ambrel",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:ratchet_drone",
+      "name": "Ratchet Drone",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "expansion1:prototype",
+        "elusive"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_pell",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:schematics",
+      "name": "Schematics",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        }
+      ],
+      "text": "Iterate (your Prototypes get +1|+1).",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_pell",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:workshop_apprentice",
+      "name": "Workshop Apprentice",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:prototype"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_pell",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:field_test",
+      "name": "Field Test",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:sprocket_mk1"
+        },
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        },
+        {
+          "op": "iterate",
+          "keyword": "expansion1:prototype",
+          "power": 1,
+          "health": 1
+        }
+      ],
+      "text": "Summon a Sprocket Mk I. Iterate twice.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_pell",
+      "art": {
+        "motif": "anvil",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:gauge_tinker",
+      "name": "Gauge Tinker",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an ally kills a unit: Draw 1 (once a round).",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_vosk",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:redline_racer",
+      "name": "Redline Racer",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "quick_attack",
+        "overwhelm"
+      ],
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_vosk",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:blowout",
+      "name": "Blowout",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 0,
+          "duration": "permanent",
+          "with_keyword": "expansion1:redline"
+        }
+      ],
+      "text": "Deal 2 to all enemies. Grant your allies with Redline +2|+0.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_vosk",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:furnace_heart",
+      "name": "Furnace Heart",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "remove_keyword",
+              "target": "all_allies",
+              "keyword": "expansion1:redline"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Remove Redline from all allies.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_vosk",
+      "art": {
+        "motif": "flame",
+        "hue": 45
+      }
+    }
+  ]
+}

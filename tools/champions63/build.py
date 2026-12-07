@@ -57,6 +57,7 @@ def problems(outs):
     block = filters[filters.find("const THEMES"):]
     themes = set(re.findall(r'^\t\["([a-z_]+)"', block[:block.find("\n]")], re.M))
     out = []
+    mine = {}
     for path, data in outs.items():
         for v in data.values():
             for e in v if isinstance(v, list) else []:
@@ -64,6 +65,11 @@ def problems(outs):
                     continue
                 if e.get("id") in seen:
                     out.append("%s: id already used in %s" % (e["id"], os.path.relpath(seen[e["id"]], CONTENT)))
+                elif isinstance(e.get("id"), str) and e["id"] in mine and mine[e["id"]] != path:
+                    out.append("%s: id used by two batches (%s and %s)" % (e["id"], os.path.relpath(mine[e["id"]], CONTENT),
+                                                                         os.path.relpath(path, CONTENT)))
+                if isinstance(e.get("id"), str):
+                    mine.setdefault(e["id"], path)
                 for t in e.get("themes", []):
                     if t not in themes:
                         out.append("%s: unknown theme %s (champion_filters.gd THEMES)" % (e.get("id"), t))

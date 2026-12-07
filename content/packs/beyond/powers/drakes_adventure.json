@@ -1,0 +1,39 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "beyond:boss_wyrmfire",
+   "name": "Wyrmfire",
+   "rarity": "legendary",
+   "text": "Boss power. Round Start: Summon a Clan Whelp. At half health: Deal 2 to all enemies. Allies get +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:clan_whelp"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -292,6 +292,18 @@
    "lore": "A market town behind a grey stone wall, where a company can be raised from a crowd before the bell stops ringing.",
    "unit": [],
    "spell": []
+  },
+  "The Drake Clans": {
+   "lore": "Fire mountains where the Drake Clans nest, ride and squabble over gold. Every child gets an egg; every egg, sooner or later, gets a rider.",
+   "unit": [
+    "Raised on fire and mountain wind.",
+    "The clans count wealth in eggs, then gold, then friends.",
+    "Every scale tells a story, usually about a fight."
+   ],
+   "spell": [
+    "The clans settle arguments from the air.",
+    "Breathe in. Breathe out. Mind the fire."
+   ]
   }
  },
  "neutral": {

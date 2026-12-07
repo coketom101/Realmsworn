@@ -106,6 +106,24 @@
         "The Gilded Necropolis"
       ],
       "text": "Statues, sphinxes and colossi that guard the tombs."
+    },
+    {
+      "id": "rider",
+      "name": "Rider",
+      "plural": "Riders",
+      "regions": [
+        "The Drake Clans"
+      ],
+      "text": "Drake riders of the Clans, who fly to war in the saddle."
+    },
+    {
+      "id": "hoard",
+      "name": "Hoard",
+      "plural": "Hoards",
+      "regions": [
+        "The Drake Clans"
+      ],
+      "text": "Coins, cups and crowns from a dragon's hoard."
     }
   ]
 }

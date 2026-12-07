@@ -2526,6 +2526,7 @@ func _build_right(box):
 	var holder = CenterContainer.new()
 	box.add_child(holder)
 	var ring = PassRing.new()
+	pass_ring_widget = ring
 	ring.setup(p[0], p[1] != null and game.error == "", p[2], game.round_num)
 	if p[1] != null:
 		ring.pressed.connect(func(): sfx("dial"))
@@ -3189,7 +3190,9 @@ func _tutorial_panel():
 			sound.play("level_up")
 	var panel = PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.97), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
-	panel.position = Vector2(4, 40)
+	panel.name = "CoachPanel"
+	# astralab's coach sits over the left end of the enemy's row, clear of the Nexus orbs and plates
+	panel.position = Vector2(LEFT_W + 6, 40)
 	panel.custom_minimum_size = Vector2(330, 0)
 	panel.z_index = 10
 	var overlay = Control.new()
@@ -3232,6 +3235,13 @@ func _tutorial_panel():
 		return
 	var tip = _add_label(v, str(tutorial.current().get("text", "")), 14)
 	tip.custom_minimum_size.x = 306
+	var aim = coach_target(Tutorial.point_of(tutorial.current()))
+	if aim != null:
+		var ring = CoachRing.new()
+		ring.name = "CoachPoint"
+		ring.target = aim
+		ring.calm = effects_level() == "off" or UITheme.reduced_motion
+		overlay.add_child(ring)
 	var foot = HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 8)
 	v.add_child(foot)
@@ -3248,6 +3258,65 @@ func _tutorial_panel():
 		var sk = _bar_button(foot, "Skip tutorial", skip_guided_tutorial)
 		sk.name = "SkipTutorial"
 		sk.tooltip_text = "End the guided adventure. You can play it again from Tutorial on the main menu."
+
+var pass_ring_widget = null
+
+# The table part a tutorial step points at (Tutorial.point_of), or null.
+func coach_target(point) -> Variant:
+	var t = null
+	match point:
+		"mana":
+			t = mana_widgets[ME]
+		"ring":
+			t = pass_ring_widget
+		"hand":
+			var cards = hand_widgets.filter(func(w): return is_instance_valid(w))
+			return cards if not cards.is_empty() else null
+		"token":
+			t = token_widgets[ME]
+		"board":
+			t = board_rows[ME]
+		"enemy_nexus":
+			t = nexus_widgets[FOE]
+	return t if is_instance_valid(t) else null
+
+# A soft gold ring that breathes around what the coach is talking about (it follows its target's place).
+class CoachRing extends Control:
+	var target = null
+	var calm = false
+	var t = 0.0
+	func _ready():
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		z_index = 9
+	func _process(delta):
+		t += delta
+		var r = Rect2()
+		for n in (target if target is Array else [target]):
+			if is_instance_valid(n) and n.is_visible_in_tree():
+				r = n.get_global_rect() if r.size == Vector2.ZERO else r.merge(n.get_global_rect())
+		visible = r.size != Vector2.ZERO
+		if not visible:
+			return
+		r = r.grow(8)
+		global_position = r.position
+		size = r.size
+		queue_redraw()
+	func _draw():
+		var pulse = 0.0 if calm else 0.5 + 0.5 * sin(t * TAU / 1.4)
+		var rect = Rect2(Vector2.ZERO, size)
+		var gold = Color("#f3d48a")
+		if abs(size.x - size.y) < size.x * 0.2:
+			# a round target (the turn ring, a Nexus orb): circles
+			var c = size / 2.0
+			var rad = min(size.x, size.y) / 2.0
+			for i in range(4):
+				draw_arc(c, rad + 2 + i * 3 + pulse * 3, 0, TAU, 64, Color(gold, 0.12 * (1.0 - i / 4.0) * (0.6 + 0.4 * pulse)), 3.0, true)
+			draw_arc(c, rad, 0, TAU, 64, Color(gold, 0.75 + 0.25 * pulse), 2.0, true)
+			return
+		for i in range(4):
+			var g = rect.grow(2 + i * 3 + pulse * 3)
+			draw_rect(g, Color(gold, 0.12 * (1.0 - i / 4.0) * (0.6 + 0.4 * pulse)), false, 3.0)
+		draw_rect(rect, Color(gold, 0.75 + 0.25 * pulse), false, 2.0)
 
 # The VS intro (Realmsworn 2.0, src/ui/vs_intro.gd): two halves, a gold seam and the VS diamond, about five
 # seconds (a click hurries it).

@@ -710,6 +710,18 @@
    "text": "The ice keeps what it swallows."
   },
   {
+   "id": "expansion1:mark_odran",
+   "name": "Mark of the Spirit-Walker",
+   "champion": "expansion1:champ_odran",
+   "power": "expansion1:power_mark_odran",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The spirits choose him, and he chooses them back."
+  },
+  {
    "id": "expansion1:mark_wynn_6",
    "name": "Mark of the House Edge",
    "champion": "expansion1:champ_wynn",
@@ -1416,6 +1428,18 @@
     "gemstones": 150
    },
    "text": "Under the glacier, everything waits."
+  },
+  {
+   "id": "expansion1:mark_odran_6",
+   "name": "Mark of the Unleashed",
+   "champion": "expansion1:champ_odran",
+   "power": "expansion1:power_mark_odran_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When a spirit walks free, the whole north hears it."
   }
  ]
 }

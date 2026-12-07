@@ -905,6 +905,9 @@
         "fleeting": {
           "type": "boolean"
         },
+        "tokens": {
+          "type": "boolean"
+        },
         "wash_up": {
           "type": "boolean"
         },

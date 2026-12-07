@@ -108,7 +108,7 @@ const OPS = {
 	"buff": {"params": {"target": "target", "max_power": "value", "power": "value", "health": "value", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter", "everywhere": "bool", "scope": "scope"}, "required": ["target"], "text": "Grant {target} +{power}|+{health} {duration}"},
 	"set_stats": {"params": {"target": "target", "power": "value", "health": "value"}, "required": ["target"], "text": "Set {target} to {power}|{health}"},
 	"grant_keyword": {"params": {"target": "target", "max_power": "value", "keyword": "keyword", "duration": "duration", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "everywhere": "bool", "scope": "scope"}, "required": ["target", "keyword"], "text": "Grant {target} {keyword} {duration}"},
-	"remove_keyword": {"params": {"target": "target", "keyword": "keyword"}, "required": ["target", "keyword"], "text": "Remove {keyword} from {target}"},
+	"remove_keyword": {"params": {"target": "target", "keyword": "keyword", "with_keyword": "keyword", "without_keyword": "keyword"}, "required": ["target", "keyword"], "text": "Remove {keyword} from {target}"},
 	"frostbite": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Frostbite {target}"},
 	"stun": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Stun {target}"},
 	"kill": {"params": {"target": "target", "max_power": "value", "with_subtype": "subtype", "without_subtype": "subtype"}, "required": ["target"], "text": "Kill {target}"},
@@ -183,7 +183,7 @@ const OPS = {
 	"throw_equipment": {"params": {"thrower": "target", "target": "target", "bonus": "value", "into": "unequip_into", "keep": "bool", "then": "effects"}, "required": [], "text": "{thrower} throws its equipment at {target} for its Power + {bonus}, then: {then}"},
 	"equip_from_hand": {"params": {"target": "target", "pick": "pick", "subtype": "string"}, "required": [], "text": "Equip {target} with an equipment card from your hand ({pick}) for free"},
 	"pass_equipment": {"params": {"target": "target", "power": "value", "health": "value"}, "required": [], "text": "The equipment of the ally that died passes to {target}, which gets +{power}|+{health}"},
-	"conjure": {"params": {"card_type": "card_type", "subtype": "subtype", "max_cost": "value"}, "required": [], "text": "Conjure (choose 1 of 3 {subtype} {card_type} cards to create in hand)"},
+	"conjure": {"params": {"card_type": "card_type", "subtype": "subtype", "max_cost": "value", "tokens": "bool"}, "required": [], "text": "Conjure (choose 1 of 3 {subtype} {card_type} cards to create in hand)"},
 }
 
 const CONDITIONS = {

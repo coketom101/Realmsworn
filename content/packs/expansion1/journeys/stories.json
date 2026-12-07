@@ -1593,6 +1593,33 @@
           "outro": "Hrimgard woke. The army is still there, under the ice, and will be for a very long time."
         }
       ]
+    },
+    {
+      "id": "expansion1:journey_odran",
+      "name": "The Journey of Odran Rimeborn",
+      "champion": "expansion1:champ_odran",
+      "story": [
+        {
+          "name": "The Silent Boar",
+          "intro": "The boar spirit has stopped answering Odran's drum somewhere in {adventure}.",
+          "outro": "Odran found it caught in an old iron trap. He broke the trap and the boar has not stopped talking since."
+        },
+        {
+          "name": "The Wolf Moot",
+          "intro": "The wolves of the north are gathering in {adventure}, and nobody knows why.",
+          "outro": "They were waiting for Odran. They wanted someone to howl with."
+        },
+        {
+          "name": "The Elk's Grave",
+          "intro": "Hunters in {adventure} have dug up the bones of the first elk.",
+          "outro": "Odran asked them to put the bones back. The elk asked more firmly, and they did."
+        },
+        {
+          "name": "Four Winds",
+          "intro": "All four spirits want to go to {adventure} at once, and Odran has only one body.",
+          "outro": "He let them all in. It was crowded, but they won."
+        }
+      ]
     }
   ]
 }

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Game Start: Count 1 toward my level-up. When you summon an ally with Quickdraw, grant it +1|+0.",
+      "text": "Game Start: Count 2 toward my level-up. When you summon an ally with Quickdraw, grant it +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "shots",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -26,8 +26,13 @@
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -64,42 +69,33 @@
     },
     {
       "id": "beyond:star_mae_3",
-      "name": "Fan the Hammer III",
+      "name": "Covering Fire",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Game Start: Count 2 toward my level-up. When you summon an ally with Quickdraw, grant it +1|+1 and deal 1 to the weakest enemy.",
+      "text": "When you summon an ally with Quick Attack, deal 1 to the strongest enemy.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "shots",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
-            {
               "op": "damage",
-              "target": "weakest_enemy",
+              "target": "strongest_enemy",
               "amount": 1
             }
           ],
           "conditions": [
             {
               "type": "event_unit_has_keyword",
-              "keyword": "beyond:quickdraw"
+              "keyword": "quick_attack"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -221,7 +217,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "Game Start: Count 1 toward my level-up. When an ally with Overwhelm attacks, grant it +1|+0 this round.",
+      "text": "Game Start: Count 2 toward my level-up. When an ally with Overwhelm attacks, grant it +2|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -229,7 +225,7 @@
             {
               "op": "add_counter",
               "counter": "stampedes",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -239,8 +235,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 0,
+              "power": 2,
+              "health": 1,
               "duration": "round"
             }
           ],
@@ -278,31 +274,18 @@
     },
     {
       "id": "beyond:star_wren_3",
-      "name": "Mustang III",
+      "name": "Trample Trail",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "Game Start: Count 2 toward my level-up. When an ally with Overwhelm attacks, grant it +2|+1 this round.",
+      "text": "When an ally with Overwhelm strikes the enemy Nexus, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_strikes_nexus",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "stampedes",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 1,
-              "duration": "round"
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -310,7 +293,10 @@
               "type": "event_unit_has_keyword",
               "keyword": "overwhelm"
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -396,7 +382,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Give the strongest enemy 1 Venom.",
+      "text": "Game Start: Count 3 toward my level-up. Round Start: Give the strongest enemy 2 Venom.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -404,7 +390,7 @@
             {
               "op": "add_counter",
               "counter": "envenomed",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -415,12 +401,12 @@
               "op": "add_stacks",
               "target": "strongest_enemy",
               "keyword": "beyond:venom",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "add_counter",
               "counter": "envenomed",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -461,45 +447,33 @@
     },
     {
       "id": "beyond:star_odessa_3",
-      "name": "Snakebite III",
+      "name": "Bad Blood",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "Game Start: Count 3 toward my level-up. Round Start: Give the strongest enemy 2 Venom.",
+      "text": "When an enemy with Venom dies, heal your Nexus 2 and grant your Beast allies +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "envenomed",
-              "amount": 3
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "add_stacks",
-              "target": "strongest_enemy",
-              "keyword": "beyond:venom",
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 2
             },
             {
-              "op": "add_counter",
-              "counter": "envenomed",
-              "amount": 2
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "beast"
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:venom"
             }
           ]
         }
@@ -611,7 +585,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: The costliest unit in your hand costs 1 less.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: The costliest unit in your hand costs 1 less and gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -619,7 +593,7 @@
             {
               "op": "add_counter",
               "counter": "track",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -630,6 +604,12 @@
               "op": "reduce_cost",
               "cards": "costliest_hand_unit",
               "amount": 1
+            },
+            {
+              "op": "buff_hand",
+              "cards": "costliest_hand_unit",
+              "power": 1,
+              "health": 1
             }
           ]
         }
@@ -660,37 +640,41 @@
     },
     {
       "id": "beyond:star_hosea_3",
-      "name": "Lay Track III",
+      "name": "Steam Whistle",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: The costliest unit in your hand costs 1 less and gets +1|+1.",
+      "text": "When you play a unit that costs 5 or more, draw 1 and refill 1 mana (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "card_played",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "track",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "reduce_cost",
-              "cards": "costliest_hand_unit",
+              "op": "draw",
               "amount": 1
             },
             {
-              "op": "buff_hand",
-              "cards": "costliest_hand_unit",
-              "power": 1,
-              "health": 1
+              "op": "refill_mana",
+              "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },

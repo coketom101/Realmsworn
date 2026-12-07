@@ -5,7 +5,15 @@ const Effects = preload("res://src/engine/effects.gd")
 const Progression = preload("res://src/progression/progression.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 
-const DONE_PACKS = ["base"]
+# tools/star_rewrite.py writes the finished champions here
+const DONE_FILE = "res://tests/star_unique_done.json"
+
+func _done() -> Array:
+	var f = FileAccess.open(DONE_FILE, FileAccess.READ)
+	if f == null:
+		return []
+	var data = JSON.parse_string(f.get_as_text())
+	return data.get("champions", []) if data is Dictionary else []
 
 func bundled_db():
 	return runner.bundled_db()
@@ -26,9 +34,10 @@ func _pack(id):
 func test_three_stars_stand_beside_the_one_star():
 	var d = bundled_db()
 	var prog = Progression.new(d, SaveSystem.new().new_profile("tunique"))
+	var done = _done()
 	var seen = 0
 	for champ in d.champions.values():
-		if not DONE_PACKS.has(_pack(champ["id"])):
+		if not done.has(champ["id"]):
 			continue
 		var con = null
 		for c in d.constellations.values():
@@ -49,19 +58,22 @@ func test_three_stars_stand_beside_the_one_star():
 		var b = prog.start_bonuses(champ["id"], {"level": 1, "stars": 3, "bonus_nodes": false})
 		check(b["powers"].has(s1) and b["powers"].has(s3), "%s: 3 stars give both the 1-star and the 3-star" % champ["id"])
 		check(not d.powers[s3]["name"].ends_with(" III"), "%s: the 3-star is not a bigger 1-star (%s)" % [champ["id"], d.powers[s3]["name"]])
-	check(seen >= 40, "every finished champion checked (%d)" % seen)
+	check(seen == done.size() and seen >= 67, "every finished champion checked (%d)" % seen)
 	completed = true
 
 func test_signature_items_have_a_rule():
 	var d = bundled_db()
+	var sigs = {}
+	for cid in _done():
+		sigs["%s:sig_%s" % [_pack(cid), str(cid).split(":")[1].replace("champ_", "")]] = true
 	var seen = 0
 	for it in d.items.values():
-		if it.get("archetype", "") != "star_signature" or str(it["id"]).contains("^") or not DONE_PACKS.has(_pack(it["id"])):
+		if it.get("archetype", "") != "star_signature" or not sigs.has(it["id"]):
 			continue
 		seen += 1
 		check(not it.get("abilities", []).is_empty(), "%s has a rule of its own" % it["id"])
 		check(str(it.get("text", "")).contains(":"), "%s says its rule: %s" % [it["id"], it.get("text", "")])
-	check(seen >= 40, "every finished signature item checked (%d)" % seen)
+	check(seen == sigs.size() and seen >= 67, "every finished signature item checked (%d)" % seen)
 	completed = true
 
 func test_night_terrors_hurts_stunned_enemies():
@@ -104,4 +116,30 @@ func test_signature_item_rule_runs_on_the_champion():
 	check(card != "", "the item fits Rhoswen")
 	var abilities = d.cards[card].get("abilities", [])
 	check(abilities.any(func(a): return a.get("trigger", "") == "on_block"), "the champion card carries the item's rule")
+	completed = true
+
+func test_tidal_pull_hits_small_enemies():
+	var d = bundled_db()
+	var g = _game(d, ["beyond:star_velorrun_3"])
+	var small = g.summon(1, "base:recruit")
+	small["health"] = 9
+	small["power"] = 2
+	var big = g.summon(1, "base:recruit")
+	big["health"] = 9
+	big["power"] = 5
+	g._end_round()
+	check(small["damage"] == 2, "Vel-Orrun's 3-star: 2 to an enemy with 2 Power at Round End (%d)" % small["damage"])
+	check(big["damage"] == 0, "a bigger enemy is left alone (%d)" % big["damage"])
+	completed = true
+
+func test_hall_monitor_gives_detention():
+	var d = bundled_db()
+	var g = _game(d, ["beyond:star_ayame_3"])
+	var small = g.summon(1, "base:recruit")
+	small["power"] = 1
+	var big = g.summon(1, "base:recruit")
+	big["power"] = 4
+	g._end_round()
+	check(g.has_kw(small, "beyond:detention") or small.get("stunned", false), "Ayame's 3-star: a 1-Power enemy gets Detention at Round End")
+	check(not g.has_kw(big, "beyond:detention") and not big.get("stunned", false), "a bigger enemy does not")
 	completed = true

@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Horn Call III",
+          "name": "3 Stars: Gallop Onward",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "expansion1:star_dagny_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Price on Their Heads III",
+          "name": "3 Stars: Open Hunt",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "expansion1:star_quenna_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Tinker's Kit III",
+          "name": "3 Stars: Spring-Loaded",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "expansion1:star_juniper_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

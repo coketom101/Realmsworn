@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Old Grudge III",
+          "name": "3 Stars: Grudge Settled",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "expansion1:star_dain_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Clutch III",
+          "name": "3 Stars: Brood Frenzy",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "expansion1:star_vessa_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -537,7 +535,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Sworn Squire III",
+          "name": "3 Stars: Oath Kept",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -553,8 +551,7 @@
             "powers": [
               "expansion1:star_hallam_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -783,7 +780,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: First Levy III",
+          "name": "3 Stars: Veterans of the Levy",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -799,8 +796,7 @@
             "powers": [
               "expansion1:star_ebba_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Fan the Hammer III",
+          "name": "3 Stars: Covering Fire",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_mae_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Mustang III",
+          "name": "3 Stars: Trample Trail",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "beyond:star_wren_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -536,7 +534,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Snakebite III",
+          "name": "3 Stars: Bad Blood",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -552,8 +550,7 @@
             "powers": [
               "beyond:star_odessa_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -781,7 +778,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Lay Track III",
+          "name": "3 Stars: Steam Whistle",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -797,8 +794,7 @@
             "powers": [
               "beyond:star_hosea_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

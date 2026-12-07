@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Game Start: Count 1 toward my level-up. When you summon a Mummy ally, Tithe.",
+      "text": "Game Start: Count 2 toward my level-up. When you summon an ally, Tithe.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "tithed",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -26,12 +26,6 @@
               "op": "tax",
               "cards": "random_hand_card",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_subtype",
-              "subtype": "mummy"
             }
           ]
         }
@@ -62,29 +56,39 @@
     },
     {
       "id": "beyond:star_teremun_3",
-      "name": "Royal Levy III",
+      "name": "Royal Audit",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Game Start: Count 2 toward my level-up. When you summon an ally, Tithe.",
+      "text": "Round End: If the enemy holds 5 or more cards, drain 2 from the enemy Nexus and Tithe.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "tithed",
+              "op": "drain",
+              "target": "enemy_nexus",
               "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
+            },
             {
               "op": "tax",
               "cards": "random_hand_card",
               "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "tithed",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_hand"
+              },
+              "op": ">=",
+              "right": 5
             }
           ]
         }
@@ -172,7 +176,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Game Start: Count 1 toward my level-up. When an ally refuses to die, grant it +2|+1.",
+      "text": "Game Start: Count 2 toward my level-up. When an ally refuses to die, grant it +2|+3 and Tough.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -180,7 +184,7 @@
             {
               "op": "add_counter",
               "counter": "refused_death",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -191,7 +195,13 @@
               "op": "buff",
               "target": "event_unit",
               "power": 2,
-              "health": 1,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
               "duration": "permanent"
             }
           ]
@@ -223,37 +233,19 @@
     },
     {
       "id": "beyond:star_nefrekka_3",
-      "name": "Embalming Rite III",
+      "name": "Defiant Curse",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Game Start: Count 2 toward my level-up. When an ally refuses to die, grant it +2|+3 and Tough.",
+      "text": "When an ally refuses to die, deal 2 to the enemy Nexus.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "refused_death",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "ally_refuses_death",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 3,
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "event_unit",
-              "keyword": "tough",
-              "duration": "permanent"
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
             }
           ]
         }
@@ -352,7 +344,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Game Start: Count 1 toward my level-up. When a Sacred Scarab dies, grant your strongest ally +1|+0.",
+      "text": "Game Start: Count 2 toward my level-up. When a Sacred Scarab dies, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -360,7 +352,7 @@
             {
               "op": "add_counter",
               "counter": "scarabs_reborn",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -371,7 +363,7 @@
               "op": "buff",
               "target": "strongest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -409,30 +401,26 @@
     },
     {
       "id": "beyond:star_takharu_3",
-      "name": "Beetle Rites III",
+      "name": "Shell Plating",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Game Start: Count 2 toward my level-up. When a Sacred Scarab dies, grant your strongest ally +1|+1.",
+      "text": "When you summon a Sacred Scarab, grant it Tough and +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "scarabs_reborn",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_dies",
-          "effects": [
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            },
             {
               "op": "buff",
-              "target": "strongest_ally",
+              "target": "event_unit",
               "power": 1,
-              "health": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ],

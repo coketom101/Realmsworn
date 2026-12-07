@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Game Start: Create a Change of Tempo in hand and count 1 Beat toward my level-up. When you play a card On the Beat, grant your champions +1|+0 this round.",
+      "text": "Game Start: Create a Change of Tempo in hand and count 2 Beats toward my level-up. When you play a card On the Beat, grant your champions +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -19,7 +19,7 @@
             {
               "op": "add_counter",
               "counter": "beats",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -30,7 +30,7 @@
               "op": "buff",
               "target": "ally_champions",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round"
             }
           ]
@@ -62,37 +62,23 @@
     },
     {
       "id": "expansion1:star_kesh_3",
-      "name": "Opening Beat III",
+      "name": "Downbeat",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Game Start: Create a Change of Tempo in hand and count 2 Beats toward my level-up. When you play a card On the Beat, grant your champions +1|+1 this round.",
+      "text": "Drumroll: Draw 2.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "drumroll",
           "effects": [
             {
-              "op": "create",
-              "card": "expansion1:change_of_tempo"
-            },
-            {
-              "op": "add_counter",
-              "counter": "beats",
+              "op": "draw",
               "amount": 2
             }
-          ]
-        },
-        {
-          "trigger": "on_beat",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 1,
-              "duration": "round"
-            }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -164,11 +150,14 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_almer",
-      "text": "Game Start: Create a Turn of the Year in hand and count 1 turn toward my level-up. When the Wheel turns, grant your strongest ally +1|+1.",
+      "text": "Game Start: Start the Wheel, create a Turn of the Year in hand and count 2 turns toward my level-up. When the Wheel turns, grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "season"
+            },
             {
               "op": "create",
               "card": "expansion1:turn_of_the_year"
@@ -176,7 +165,7 @@
             {
               "op": "add_counter",
               "counter": "seasons_turned",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -186,8 +175,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -219,38 +208,24 @@
     },
     {
       "id": "expansion1:star_almer_3",
-      "name": "Almanac III",
+      "name": "Kind Weather",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_almer",
-      "text": "Game Start: Start the Wheel, create a Turn of the Year in hand and count 2 turns toward my level-up. When the Wheel turns, grant your strongest ally +2|+2.",
+      "text": "When the Wheel turns, heal your Nexus 2 and your allies 1.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "season"
-            },
-            {
-              "op": "create",
-              "card": "expansion1:turn_of_the_year"
-            },
-            {
-              "op": "add_counter",
-              "counter": "seasons_turned",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "season_turns",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
             }
           ]
         }

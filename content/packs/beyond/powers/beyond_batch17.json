@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hekau",
-      "text": "Game Start: Count 1 toward my level-up. When you Foresee, grant your strongest ally +1|+0.",
+      "text": "Game Start: Count 2 toward my level-up. When you Foresee, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "foresees",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -26,7 +26,7 @@
               "op": "buff",
               "target": "strongest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -58,31 +58,22 @@
     },
     {
       "id": "beyond:star_hekau_3",
-      "name": "Ask Again III",
+      "name": "Riddle Ward",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hekau",
-      "text": "Game Start: Count 2 toward my level-up. When you Foresee, grant your strongest ally +1|+1.",
+      "text": "When you Foresee, grant your Sentinel allies +0|+2.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "foresees",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "foreseen",
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "sentinel"
             }
           ]
         }
@@ -174,7 +165,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Give your strongest other ally 1 Sandglass.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Give your strongest other ally 2 Sandglass.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -182,7 +173,7 @@
             {
               "op": "add_counter",
               "counter": "hours",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -193,7 +184,7 @@
               "op": "add_stacks",
               "target": "strongest_other_ally",
               "keyword": "beyond:sandglass",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -234,40 +225,22 @@
     },
     {
       "id": "beyond:star_ourin_3",
-      "name": "Turn the Glass III",
+      "name": "Hourglass Gift",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Give your strongest other ally 2 Sandglass.",
+      "text": "Round End: Grant your allies with Sandglass +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "hours",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "add_stacks",
-              "target": "strongest_other_ally",
-              "keyword": "beyond:sandglass",
-              "amount": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 2
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:sandglass"
             }
           ]
         }
@@ -378,7 +351,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest ally Pounce.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest and strongest allies Pounce.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -386,7 +359,7 @@
             {
               "op": "add_counter",
               "counter": "pounces",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -396,6 +369,12 @@
             {
               "op": "grant_keyword",
               "target": "weakest_ally",
+              "keyword": "beyond:pounce",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
               "keyword": "beyond:pounce",
               "duration": "permanent"
             }
@@ -428,36 +407,29 @@
     },
     {
       "id": "beyond:star_abaket_3",
-      "name": "Temple Cats III",
+      "name": "Prowling Pride",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest ally and a random ally Pounce.",
+      "text": "Round Start: Your Beast allies get +1|+0 and Quick Attack this round.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "pounces",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "beyond:pounce",
-              "duration": "permanent"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "beast"
             },
             {
               "op": "grant_keyword",
-              "target": "random_ally",
-              "keyword": "beyond:pounce",
-              "duration": "permanent"
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "round",
+              "with_subtype": "beast"
             }
           ]
         }

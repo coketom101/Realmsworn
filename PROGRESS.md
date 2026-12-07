@@ -3310,4 +3310,14 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   Liesl's), Corvin 2 (enemy deaths grow your weakest ally, was Gorm's text).
 - Tests: tests/suites/star_unique.gd (standalone nodes, item rules, Night Terrors, Mountain Quake, item rule on the
   card); old tests that expected the 3-star to replace the 1-star now accept both shapes.
+
+## Unique 3-stars and signature item rules, Expansion 1 and Worlds Beyond (2026-12-07, same thread, step 4 part 2)
+- tools/star_unique_exp1.py (27 champions, e.g. Nim's Lesson Learned: an enemy's keywords pass to your strongest ally;
+  Gilda's Shop Window outfits an epic item each round) and tools/star_unique_beyond.py (60 champions, e.g. Vel-Orrun's
+  Tidal Pull, Ayame's Hall Monitor, Tomoe's Open Challenge duels, Silas's Quick Reload, Oxx's Gorged).
+- Where the old "III" text (now on the 1-star) was one template shared by several champions, `reword1` / `fix={1: ...}`
+  gives it words of its own with the same abilities (Abaket, Aisling, Chiyo, Mereku, Morwen, Ottilie, Ada).
+- tools/star_rewrite.py now writes tests/star_unique_done.json (every champion with a standalone 3-star); the Godot suite
+  tests/suites/star_unique.gd reads it instead of a pack list, because the 2.1 champions share the expansion1/beyond
+  packs. Uniqueness baseline 1,140 -> 387 pairs.
 - Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.

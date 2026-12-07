@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mereku",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest ally Canopic.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest ally Canopic. Then grant a random ally Canopic too.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "jars",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,6 +25,12 @@
             {
               "op": "grant_keyword",
               "target": "weakest_ally",
+              "keyword": "beyond:canopic",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "random_ally",
               "keyword": "beyond:canopic",
               "duration": "permanent"
             }
@@ -57,36 +63,32 @@
     },
     {
       "id": "beyond:star_mereku_3",
-      "name": "Embalmer's Kit III",
+      "name": "Organ Offering",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mereku",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest ally and a random ally Canopic.",
+      "text": "When an ally with Canopic dies, heal your Nexus 2 and grant your strongest ally +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "jars",
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "beyond:canopic",
-              "duration": "permanent"
             },
             {
-              "op": "grant_keyword",
-              "target": "random_ally",
-              "keyword": "beyond:canopic",
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:canopic"
             }
           ]
         }
@@ -181,7 +183,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ashenti",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: The strongest enemy gets -1|-0.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: The strongest enemy gets -2|-0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -189,7 +191,7 @@
             {
               "op": "add_counter",
               "counter": "shrouded",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -199,7 +201,7 @@
             {
               "op": "buff",
               "target": "strongest_enemy",
-              "power": -1,
+              "power": -2,
               "health": 0,
               "duration": "permanent"
             },
@@ -247,31 +249,21 @@
     },
     {
       "id": "beyond:star_ashenti_3",
-      "name": "Linen Wrap III",
+      "name": "Wrapped Tight",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ashenti",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: The strongest enemy gets -2|-0.",
+      "text": "When you summon a Mummy ally, all enemies get -1|-0 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "shrouded",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "ally_summoned",
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_enemy",
-              "power": -2,
+              "target": "all_enemies",
+              "power": -1,
               "health": 0,
-              "duration": "permanent"
+              "duration": "round"
             },
             {
               "op": "add_counter",
@@ -281,12 +273,11 @@
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
+              "type": "event_card_subtype",
+              "subtype": "mummy"
+            },
+            {
+              "type": "event_is_other"
             }
           ]
         }
@@ -386,7 +377,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nebkhet",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest other ally Monument.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest other ally Monument and +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -394,7 +385,7 @@
             {
               "op": "add_counter",
               "counter": "monuments",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -405,6 +396,13 @@
               "op": "grant_keyword",
               "target": "weakest_other_ally",
               "keyword": "beyond:monument",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -436,37 +434,20 @@
     },
     {
       "id": "beyond:star_nebkhet_3",
-      "name": "Foundation Stone III",
+      "name": "Restoration",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nebkhet",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest other ally Monument and +1|+1.",
+      "text": "Round End: Heal your allies with Monument fully.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "monuments",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "weakest_other_ally",
-              "keyword": "beyond:monument",
-              "duration": "permanent"
-            },
-            {
-              "op": "buff",
-              "target": "weakest_other_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 99,
+              "with_keyword": "beyond:monument"
             }
           ]
         }
@@ -576,7 +557,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_saphiri",
-      "text": "Game Start: Count 1 toward my level-up. When you cast a spell, grant your weakest ally +1|+0.",
+      "text": "Game Start: Count 2 toward my level-up. When you cast a spell, grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -584,7 +565,7 @@
             {
               "op": "add_counter",
               "counter": "spells_cast",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -595,7 +576,7 @@
               "op": "buff",
               "target": "weakest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -627,31 +608,29 @@
     },
     {
       "id": "beyond:star_saphiri_3",
-      "name": "Dawn Hymn III",
+      "name": "Morning Light",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_saphiri",
-      "text": "Game Start: Count 2 toward my level-up. When you cast a spell, grant your weakest ally +1|+1.",
+      "text": "When you cast your first spell in a round, heal your allies 2.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "spells_cast",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "spell_cast",
           "effects": [
             {
-              "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 1
             }
           ]
         }

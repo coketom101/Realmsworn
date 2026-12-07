@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Game Start: Count 1 toward my level-up. When you summon an Ephemeral ally, grant it Lifesteal.",
+      "text": "Game Start: Count 2 toward my level-up. Your Ephemeral allies arrive with Lifesteal and +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "thralls",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -26,6 +26,13 @@
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "lifesteal",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ],
@@ -63,43 +70,27 @@
     },
     {
       "id": "beyond:star_morwen_3",
-      "name": "Nightborn Court III",
+      "name": "Blood Tithe",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Game Start: Count 2 toward my level-up. When you summon an Ephemeral ally, grant it Lifesteal and +1|+0.",
+      "text": "When an ally with Lifesteal strikes the enemy Nexus, grant it +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_strikes_nexus",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "thralls",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "grant_keyword",
-              "target": "event_unit",
-              "keyword": "lifesteal",
-              "duration": "permanent"
-            },
             {
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
           "conditions": [
             {
               "type": "event_unit_has_keyword",
-              "keyword": "ephemeral"
+              "keyword": "lifesteal"
             }
           ]
         }
@@ -202,7 +193,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Count 1 toward my level-up. When you summon an Ephemeral ally, grant it +2|+1.",
+      "text": "Game Start: Count 2 toward my level-up. Each Ephemeral ally you summon gets +3|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -210,7 +201,7 @@
             {
               "op": "add_counter",
               "counter": "ghosts",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -220,8 +211,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -259,37 +250,33 @@
     },
     {
       "id": "beyond:star_ottilie_3",
-      "name": "Table Rapping III",
+      "name": "Restless Spirits",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Count 2 toward my level-up. When you summon an Ephemeral ally, grant it +3|+2.",
+      "text": "When an Ephemeral ally dies, deal 1 to the strongest enemy.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "ghosts",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 3,
-              "health": 2,
-              "duration": "permanent"
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
             }
           ],
           "conditions": [
             {
               "type": "event_unit_has_keyword",
               "keyword": "ephemeral"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -418,7 +405,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Game Start: Add 1 Spare Part. When you summon a Patchwork Horror, grant it +1|+1.",
+      "text": "Game Start: Add 2 Spare Parts. When you summon a Patchwork Horror, grant it +3|+3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -426,7 +413,7 @@
             {
               "op": "add_counter",
               "counter": "spare_parts",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -436,8 +423,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -475,37 +462,22 @@
     },
     {
       "id": "beyond:star_pike_3",
-      "name": "Grave Robbing III",
+      "name": "Fresh Parts",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Game Start: Add 2 Spare Parts. When you summon a Patchwork Horror, grant it +3|+3.",
+      "text": "When an enemy dies, grant your Construct allies +1|+0.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "spare_parts",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
+          "trigger": "enemy_dies",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 3,
-              "health": 3,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_is",
-              "card": "beyond:patchwork_horror"
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "construct"
             }
           ]
         }

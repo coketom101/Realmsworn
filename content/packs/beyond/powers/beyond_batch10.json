@@ -7,71 +7,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_koharu",
-      "text": "Game Start: Count 1 toward my level-up. When you play your third card in a round, grant your allies +1|+0 this round.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "momentum",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "card_played",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "counter": "cards_played_round"
-              },
-              "op": "==",
-              "right": 3
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_koharu_2",
-      "name": "Quick Pass",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_koharu",
-      "text": "Game Start: Gain 1 mana gem and create a Quick Pass in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "beyond:quick_pass"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_koharu_3",
-      "name": "Warm-Up Lap III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_koharu",
       "text": "Game Start: Count 2 toward my level-up. From your third card each round, every card you play grants your allies +1|+0 this round.",
       "abilities": [
         {
@@ -103,6 +38,58 @@
               },
               "op": ">=",
               "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_koharu_2",
+      "name": "Quick Pass",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_koharu",
+      "text": "Game Start: Gain 1 mana gem and create a Quick Pass in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:quick_pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_koharu_3",
+      "name": "Second Wind",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_koharu",
+      "text": "When you play your second card in a round, draw 1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 2
             }
           ]
         }
@@ -225,7 +212,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takumi",
-      "text": "Game Start: Count 1 toward my level-up. When you equip an ally, grant it +1|+1.",
+      "text": "Game Start: Count 2 toward my level-up. When you equip an ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -233,7 +220,7 @@
             {
               "op": "add_counter",
               "counter": "sorties",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -243,8 +230,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -276,31 +263,27 @@
     },
     {
       "id": "beyond:star_takumi_3",
-      "name": "Hangar Access III",
+      "name": "Pit Crew",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takumi",
-      "text": "Game Start: Count 2 toward my level-up. When you equip an ally, grant it +2|+2.",
+      "text": "Round End: Heal your equipped allies fully. Grant your Mecha allies +0|+2.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "sorties",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "ally_equipped",
-          "effects": [
+              "op": "heal",
+              "target": "all_equipped_allies",
+              "amount": 99
+            },
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 2,
+              "target": "all_allies",
+              "power": 0,
               "health": 2,
-              "duration": "permanent"
+              "duration": "permanent",
+              "with_subtype": "mecha"
             }
           ]
         }
@@ -387,7 +370,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "Game Start: Count 1 toward my level-up. When an ally with Rewind dies, the newest card in your hand costs 1 less.",
+      "text": "Game Start: Count 2 toward my level-up. When an ally with Rewind dies, the newest card in your hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -395,7 +378,7 @@
             {
               "op": "add_counter",
               "counter": "rewinds",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -405,7 +388,7 @@
             {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -442,29 +425,19 @@
     },
     {
       "id": "beyond:star_tokiko_3",
-      "name": "Second Chance III",
+      "name": "Rewind Shock",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "Game Start: Count 2 toward my level-up. When an ally with Rewind dies, the newest card in your hand costs 2 less.",
+      "text": "When an ally with Rewind dies, deal 1 to all enemies.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "rewinds",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "ally_dies",
           "effects": [
             {
-              "op": "reduce_cost",
-              "cards": "newest_hand_card",
-              "amount": 2
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
           ],
           "conditions": [

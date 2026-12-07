@@ -6,56 +6,12 @@
    "astra_rev:sig_vaeth"
   ],
   [
-   "astra_elight:sig_aldwin",
-   "beyond:sig_hanae"
-  ],
-  [
-   "astra_elight:sig_aldwin",
-   "beyond:sig_nebkhet"
-  ],
-  [
-   "astra_elight:sig_aldwin",
-   "beyond:sig_quorra"
-  ],
-  [
    "astra_elight:sig_benedikt",
    "astra_rev:sig_orvanne"
   ],
   [
    "astra_elight:sig_benedikt",
-   "beyond:sig_ezra"
-  ],
-  [
-   "astra_elight:sig_benedikt",
-   "beyond:sig_mereku"
-  ],
-  [
-   "astra_elight:sig_benedikt",
-   "beyond:sig_pike"
-  ],
-  [
-   "astra_elight:sig_benedikt",
-   "beyond:sig_tomoe"
-  ],
-  [
-   "astra_elight:sig_benedikt",
    "expansion1:sig_aldric"
-  ],
-  [
-   "astra_elight:sig_benedikt",
-   "expansion1:sig_brannoc"
-  ],
-  [
-   "astra_elight:sig_benedikt",
-   "expansion1:sig_dorrit"
-  ],
-  [
-   "astra_elight:sig_benedikt",
-   "expansion1:sig_ebba"
-  ],
-  [
-   "astra_elight:sig_benedikt",
-   "expansion1:sig_sola"
   ],
   [
    "astra_elight:sig_celestine",
@@ -71,30 +27,6 @@
   ],
   [
    "astra_elight:sig_celestine",
-   "beyond:sig_ashenti"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_aunee"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_ayame"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_ixa"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_kessa"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_linnet"
-  ],
-  [
-   "astra_elight:sig_celestine",
    "beyond:sig_lumen"
   ],
   [
@@ -103,47 +35,7 @@
   ],
   [
    "astra_elight:sig_celestine",
-   "beyond:sig_morwen"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "astra_elight:sig_celestine",
    "beyond:sig_nyx"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_reiko"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_rin"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_teremun"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "beyond:sig_vrell"
   ],
   [
    "astra_elight:sig_celestine",
@@ -167,27 +59,11 @@
   ],
   [
    "astra_elight:sig_celestine",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "astra_elight:sig_celestine",
    "expansion1:sig_sigrun"
   ],
   [
    "astra_elight:sig_celestine",
    "expansion1:sig_tharald"
-  ],
-  [
-   "astra_elight:sig_celestine",
-   "expansion1:sig_twins"
   ],
   [
    "astra_elight:sig_elight_aurelian",
@@ -206,68 +82,12 @@
    "astra_torment:sig_torment_king"
   ],
   [
-   "astra_elight:sig_elight_aurelian",
-   "beyond:sig_haru"
-  ],
-  [
-   "astra_elight:sig_elight_aurelian",
-   "beyond:sig_hettie"
-  ],
-  [
-   "astra_elight:sig_elight_aurelian",
-   "beyond:sig_lucan"
-  ],
-  [
-   "astra_elight:sig_elight_aurelian",
-   "beyond:sig_odessa"
-  ],
-  [
-   "astra_elight:sig_elight_aurelian",
-   "expansion1:sig_wynn"
-  ],
-  [
    "astra_elight:sig_halvard",
    "astra_torment:sig_brask"
   ],
   [
    "astra_elight:sig_halvard",
    "astra_torment:sig_casimir"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_ada"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_hayato"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_hisoka"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_hoshi"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_koharu"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_kuroha"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_mae"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_nell"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_ourin"
   ],
   [
    "astra_elight:sig_halvard",
@@ -279,43 +99,11 @@
   ],
   [
    "astra_elight:sig_halvard",
-   "beyond:sig_silas"
-  ],
-  [
-   "astra_elight:sig_halvard",
    "beyond:sig_tavi"
   ],
   [
    "astra_elight:sig_halvard",
-   "beyond:sig_thale"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "beyond:sig_wren"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "astra_elight:sig_halvard",
    "expansion1:sig_hask"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "astra_elight:sig_halvard",
-   "expansion1:sig_tessaly"
   ],
   [
    "astra_elight:sig_lumen",
@@ -332,26 +120,6 @@
   [
    "astra_elight:sig_mirabel",
    "astra_torment:sig_torment_king"
-  ],
-  [
-   "astra_elight:sig_mirabel",
-   "beyond:sig_haru"
-  ],
-  [
-   "astra_elight:sig_mirabel",
-   "beyond:sig_hettie"
-  ],
-  [
-   "astra_elight:sig_mirabel",
-   "beyond:sig_lucan"
-  ],
-  [
-   "astra_elight:sig_mirabel",
-   "beyond:sig_odessa"
-  ],
-  [
-   "astra_elight:sig_mirabel",
-   "expansion1:sig_wynn"
   ],
   [
    "astra_elight:sig_odile",
@@ -383,19 +151,7 @@
   ],
   [
    "astra_elight:sig_odile",
-   "beyond:sig_hosea"
-  ],
-  [
-   "astra_elight:sig_odile",
-   "beyond:sig_kaiden"
-  ],
-  [
-   "astra_elight:sig_odile",
    "beyond:sig_kethra"
-  ],
-  [
-   "astra_elight:sig_odile",
-   "beyond:sig_takumi"
   ],
   [
    "astra_elight:sig_odile",
@@ -404,10 +160,6 @@
   [
    "astra_elight:sig_odile",
    "beyond:sig_vellka"
-  ],
-  [
-   "astra_elight:sig_odile",
-   "beyond:sig_velorrun"
   ],
   [
    "astra_elight:sig_odile",
@@ -427,43 +179,7 @@
   ],
   [
    "astra_elight:sig_seraphine",
-   "beyond:sig_abaket"
-  ],
-  [
-   "astra_elight:sig_seraphine",
-   "beyond:sig_aisling"
-  ],
-  [
-   "astra_elight:sig_seraphine",
-   "beyond:sig_chiyo"
-  ],
-  [
-   "astra_elight:sig_seraphine",
-   "beyond:sig_kyo"
-  ],
-  [
-   "astra_elight:sig_seraphine",
    "beyond:sig_sev"
-  ],
-  [
-   "astra_elight:sig_seraphine",
-   "beyond:sig_sumi"
-  ],
-  [
-   "astra_elight:sig_seraphine",
-   "beyond:sig_ulshen"
-  ],
-  [
-   "astra_elight:sig_seraphine",
-   "expansion1:sig_juniper"
-  ],
-  [
-   "astra_elight:sig_seraphine",
-   "expansion1:sig_sabine"
-  ],
-  [
-   "astra_elight:sig_seraphine",
-   "expansion1:sig_seren"
   ],
   [
    "astra_elight:star_celestine_1",
@@ -502,28 +218,8 @@
    "astra_elight:star_ysmeine_3"
   ],
   [
-   "astra_rev:sig_azrakel",
-   "expansion1:sig_agathe"
-  ],
-  [
-   "astra_rev:sig_azrakel",
-   "expansion1:sig_dain"
-  ],
-  [
-   "astra_rev:sig_azrakel",
-   "expansion1:sig_severine"
-  ],
-  [
    "astra_rev:sig_ilyth",
    "astra_torment:sig_ysgarde"
-  ],
-  [
-   "astra_rev:sig_ilyth",
-   "beyond:sig_edmund"
-  ],
-  [
-   "astra_rev:sig_ilyth",
-   "beyond:sig_kenzo"
   ],
   [
    "astra_rev:sig_ilyth",
@@ -563,19 +259,7 @@
   ],
   [
    "astra_rev:sig_kethra",
-   "beyond:sig_hosea"
-  ],
-  [
-   "astra_rev:sig_kethra",
-   "beyond:sig_kaiden"
-  ],
-  [
-   "astra_rev:sig_kethra",
    "beyond:sig_kethra"
-  ],
-  [
-   "astra_rev:sig_kethra",
-   "beyond:sig_takumi"
   ],
   [
    "astra_rev:sig_kethra",
@@ -584,10 +268,6 @@
   [
    "astra_rev:sig_kethra",
    "beyond:sig_vellka"
-  ],
-  [
-   "astra_rev:sig_kethra",
-   "beyond:sig_velorrun"
   ],
   [
    "astra_rev:sig_kethra",
@@ -623,19 +303,7 @@
   ],
   [
    "astra_rev:sig_morvath",
-   "beyond:sig_hosea"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "beyond:sig_kaiden"
-  ],
-  [
-   "astra_rev:sig_morvath",
    "beyond:sig_kethra"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "beyond:sig_takumi"
   ],
   [
    "astra_rev:sig_morvath",
@@ -644,10 +312,6 @@
   [
    "astra_rev:sig_morvath",
    "beyond:sig_vellka"
-  ],
-  [
-   "astra_rev:sig_morvath",
-   "beyond:sig_velorrun"
   ],
   [
    "astra_rev:sig_morvath",
@@ -663,10 +327,6 @@
   ],
   [
    "astra_rev:sig_null",
-   "beyond:sig_hekau"
-  ],
-  [
-   "astra_rev:sig_null",
    "expansion1:sig_isveig"
   ],
   [
@@ -675,39 +335,7 @@
   ],
   [
    "astra_rev:sig_orvanne",
-   "beyond:sig_ezra"
-  ],
-  [
-   "astra_rev:sig_orvanne",
-   "beyond:sig_mereku"
-  ],
-  [
-   "astra_rev:sig_orvanne",
-   "beyond:sig_pike"
-  ],
-  [
-   "astra_rev:sig_orvanne",
-   "beyond:sig_tomoe"
-  ],
-  [
-   "astra_rev:sig_orvanne",
    "expansion1:sig_aldric"
-  ],
-  [
-   "astra_rev:sig_orvanne",
-   "expansion1:sig_brannoc"
-  ],
-  [
-   "astra_rev:sig_orvanne",
-   "expansion1:sig_dorrit"
-  ],
-  [
-   "astra_rev:sig_orvanne",
-   "expansion1:sig_ebba"
-  ],
-  [
-   "astra_rev:sig_orvanne",
-   "expansion1:sig_sola"
   ],
   [
    "astra_rev:sig_rev_eternus",
@@ -716,26 +344,6 @@
   [
    "astra_rev:sig_rev_eternus",
    "astra_torment:sig_torment_king"
-  ],
-  [
-   "astra_rev:sig_rev_eternus",
-   "beyond:sig_haru"
-  ],
-  [
-   "astra_rev:sig_rev_eternus",
-   "beyond:sig_hettie"
-  ],
-  [
-   "astra_rev:sig_rev_eternus",
-   "beyond:sig_lucan"
-  ],
-  [
-   "astra_rev:sig_rev_eternus",
-   "beyond:sig_odessa"
-  ],
-  [
-   "astra_rev:sig_rev_eternus",
-   "expansion1:sig_wynn"
   ],
   [
    "astra_rev:sig_thessilune",
@@ -747,30 +355,6 @@
   ],
   [
    "astra_rev:sig_thessilune",
-   "beyond:sig_ashenti"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_aunee"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_ayame"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_ixa"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_kessa"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_linnet"
-  ],
-  [
-   "astra_rev:sig_thessilune",
    "beyond:sig_lumen"
   ],
   [
@@ -779,47 +363,7 @@
   ],
   [
    "astra_rev:sig_thessilune",
-   "beyond:sig_morwen"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "astra_rev:sig_thessilune",
    "beyond:sig_nyx"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_reiko"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_rin"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_teremun"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "beyond:sig_vrell"
   ],
   [
    "astra_rev:sig_thessilune",
@@ -843,27 +387,11 @@
   ],
   [
    "astra_rev:sig_thessilune",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "astra_rev:sig_thessilune",
    "expansion1:sig_sigrun"
   ],
   [
    "astra_rev:sig_thessilune",
    "expansion1:sig_tharald"
-  ],
-  [
-   "astra_rev:sig_thessilune",
-   "expansion1:sig_twins"
   ],
   [
    "astra_rev:sig_unburdened",
@@ -871,30 +399,6 @@
   ],
   [
    "astra_rev:sig_unburdened",
-   "beyond:sig_ashenti"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_aunee"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_ayame"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_ixa"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_kessa"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_linnet"
-  ],
-  [
-   "astra_rev:sig_unburdened",
    "beyond:sig_lumen"
   ],
   [
@@ -903,47 +407,7 @@
   ],
   [
    "astra_rev:sig_unburdened",
-   "beyond:sig_morwen"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "astra_rev:sig_unburdened",
    "beyond:sig_nyx"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_reiko"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_rin"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_teremun"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "beyond:sig_vrell"
   ],
   [
    "astra_rev:sig_unburdened",
@@ -967,39 +431,11 @@
   ],
   [
    "astra_rev:sig_unburdened",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "astra_rev:sig_unburdened",
    "expansion1:sig_sigrun"
   ],
   [
    "astra_rev:sig_unburdened",
    "expansion1:sig_tharald"
-  ],
-  [
-   "astra_rev:sig_unburdened",
-   "expansion1:sig_twins"
-  ],
-  [
-   "astra_rev:sig_vaeth",
-   "beyond:sig_hanae"
-  ],
-  [
-   "astra_rev:sig_vaeth",
-   "beyond:sig_nebkhet"
-  ],
-  [
-   "astra_rev:sig_vaeth",
-   "beyond:sig_quorra"
   ],
   [
    "astra_rev:star_azrakel_1",
@@ -1027,42 +463,6 @@
   ],
   [
    "astra_torment:sig_brask",
-   "beyond:sig_ada"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_hayato"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_hisoka"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_hoshi"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_koharu"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_kuroha"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_mae"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_nell"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_ourin"
-  ],
-  [
-   "astra_torment:sig_brask",
    "beyond:sig_ozzie"
   ],
   [
@@ -1071,79 +471,11 @@
   ],
   [
    "astra_torment:sig_brask",
-   "beyond:sig_silas"
-  ],
-  [
-   "astra_torment:sig_brask",
    "beyond:sig_tavi"
   ],
   [
    "astra_torment:sig_brask",
-   "beyond:sig_thale"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "beyond:sig_wren"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "astra_torment:sig_brask",
    "expansion1:sig_hask"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "astra_torment:sig_brask",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_ada"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_hayato"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_hisoka"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_hoshi"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_koharu"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_kuroha"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_mae"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_nell"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_ourin"
   ],
   [
    "astra_torment:sig_casimir",
@@ -1155,43 +487,11 @@
   ],
   [
    "astra_torment:sig_casimir",
-   "beyond:sig_silas"
-  ],
-  [
-   "astra_torment:sig_casimir",
    "beyond:sig_tavi"
   ],
   [
    "astra_torment:sig_casimir",
-   "beyond:sig_thale"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "beyond:sig_wren"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "astra_torment:sig_casimir",
    "expansion1:sig_hask"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "astra_torment:sig_casimir",
-   "expansion1:sig_tessaly"
   ],
   [
    "astra_torment:sig_dreadmaw",
@@ -1211,30 +511,6 @@
   ],
   [
    "astra_torment:sig_grizelda",
-   "beyond:sig_ashenti"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_aunee"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_ayame"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_ixa"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_kessa"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_linnet"
-  ],
-  [
-   "astra_torment:sig_grizelda",
    "beyond:sig_lumen"
   ],
   [
@@ -1243,47 +519,7 @@
   ],
   [
    "astra_torment:sig_grizelda",
-   "beyond:sig_morwen"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "astra_torment:sig_grizelda",
    "beyond:sig_nyx"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_reiko"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_rin"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_teremun"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "beyond:sig_vrell"
   ],
   [
    "astra_torment:sig_grizelda",
@@ -1307,18 +543,6 @@
   ],
   [
    "astra_torment:sig_grizelda",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "astra_torment:sig_grizelda",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "astra_torment:sig_grizelda",
    "expansion1:sig_sigrun"
   ],
   [
@@ -1326,92 +550,12 @@
    "expansion1:sig_tharald"
   ],
   [
-   "astra_torment:sig_grizelda",
-   "expansion1:sig_twins"
-  ],
-  [
    "astra_torment:sig_seratha",
    "astra_torment:sig_torment_king"
   ],
   [
-   "astra_torment:sig_seratha",
-   "beyond:sig_haru"
-  ],
-  [
-   "astra_torment:sig_seratha",
-   "beyond:sig_hettie"
-  ],
-  [
-   "astra_torment:sig_seratha",
-   "beyond:sig_lucan"
-  ],
-  [
-   "astra_torment:sig_seratha",
-   "beyond:sig_odessa"
-  ],
-  [
-   "astra_torment:sig_seratha",
-   "expansion1:sig_wynn"
-  ],
-  [
-   "astra_torment:sig_sorrowyn",
-   "beyond:sig_abaket"
-  ],
-  [
-   "astra_torment:sig_sorrowyn",
-   "beyond:sig_aisling"
-  ],
-  [
-   "astra_torment:sig_sorrowyn",
-   "beyond:sig_chiyo"
-  ],
-  [
-   "astra_torment:sig_sorrowyn",
-   "beyond:sig_kyo"
-  ],
-  [
    "astra_torment:sig_sorrowyn",
    "beyond:sig_sev"
-  ],
-  [
-   "astra_torment:sig_sorrowyn",
-   "beyond:sig_sumi"
-  ],
-  [
-   "astra_torment:sig_sorrowyn",
-   "beyond:sig_ulshen"
-  ],
-  [
-   "astra_torment:sig_sorrowyn",
-   "expansion1:sig_juniper"
-  ],
-  [
-   "astra_torment:sig_sorrowyn",
-   "expansion1:sig_sabine"
-  ],
-  [
-   "astra_torment:sig_sorrowyn",
-   "expansion1:sig_seren"
-  ],
-  [
-   "astra_torment:sig_torment_king",
-   "beyond:sig_haru"
-  ],
-  [
-   "astra_torment:sig_torment_king",
-   "beyond:sig_hettie"
-  ],
-  [
-   "astra_torment:sig_torment_king",
-   "beyond:sig_lucan"
-  ],
-  [
-   "astra_torment:sig_torment_king",
-   "beyond:sig_odessa"
-  ],
-  [
-   "astra_torment:sig_torment_king",
-   "expansion1:sig_wynn"
   ],
   [
    "astra_torment:sig_vexis",
@@ -1431,19 +575,7 @@
   ],
   [
    "astra_torment:sig_vexis",
-   "beyond:sig_hosea"
-  ],
-  [
-   "astra_torment:sig_vexis",
-   "beyond:sig_kaiden"
-  ],
-  [
-   "astra_torment:sig_vexis",
    "beyond:sig_kethra"
-  ],
-  [
-   "astra_torment:sig_vexis",
-   "beyond:sig_takumi"
   ],
   [
    "astra_torment:sig_vexis",
@@ -1452,10 +584,6 @@
   [
    "astra_torment:sig_vexis",
    "beyond:sig_vellka"
-  ],
-  [
-   "astra_torment:sig_vexis",
-   "beyond:sig_velorrun"
   ],
   [
    "astra_torment:sig_vexis",
@@ -1468,14 +596,6 @@
   [
    "astra_torment:sig_vexis",
    "expansion1:sig_pell"
-  ],
-  [
-   "astra_torment:sig_ysgarde",
-   "beyond:sig_edmund"
-  ],
-  [
-   "astra_torment:sig_ysgarde",
-   "beyond:sig_kenzo"
   ],
   [
    "astra_torment:sig_ysgarde",
@@ -1554,490 +674,6 @@
    "base:star_veyra_6"
   ],
   [
-   "beyond:sig_abaket",
-   "beyond:sig_aisling"
-  ],
-  [
-   "beyond:sig_abaket",
-   "beyond:sig_chiyo"
-  ],
-  [
-   "beyond:sig_abaket",
-   "beyond:sig_kyo"
-  ],
-  [
-   "beyond:sig_abaket",
-   "beyond:sig_sev"
-  ],
-  [
-   "beyond:sig_abaket",
-   "beyond:sig_sumi"
-  ],
-  [
-   "beyond:sig_abaket",
-   "beyond:sig_ulshen"
-  ],
-  [
-   "beyond:sig_abaket",
-   "expansion1:sig_juniper"
-  ],
-  [
-   "beyond:sig_abaket",
-   "expansion1:sig_sabine"
-  ],
-  [
-   "beyond:sig_abaket",
-   "expansion1:sig_seren"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_hayato"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_hisoka"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_hoshi"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_koharu"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_kuroha"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_mae"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_nell"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_ourin"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_rangva"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_silas"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_tavi"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_ada",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_ada",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_ada",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_ada",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_ada",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_ada",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_ada",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_aisling",
-   "beyond:sig_chiyo"
-  ],
-  [
-   "beyond:sig_aisling",
-   "beyond:sig_kyo"
-  ],
-  [
-   "beyond:sig_aisling",
-   "beyond:sig_sev"
-  ],
-  [
-   "beyond:sig_aisling",
-   "beyond:sig_sumi"
-  ],
-  [
-   "beyond:sig_aisling",
-   "beyond:sig_ulshen"
-  ],
-  [
-   "beyond:sig_aisling",
-   "expansion1:sig_juniper"
-  ],
-  [
-   "beyond:sig_aisling",
-   "expansion1:sig_sabine"
-  ],
-  [
-   "beyond:sig_aisling",
-   "expansion1:sig_seren"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_aunee"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_ayame"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_ixa"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_kessa"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_linnet"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_lumen"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_mirthmaker"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_morwen"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_nyx"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_ashenti",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_ayame"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_ixa"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_kessa"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_linnet"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_lumen"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_mirthmaker"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_morwen"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_nyx"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_aunee",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_aunee",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_ixa"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_kessa"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_linnet"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_lumen"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_mirthmaker"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_morwen"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_nyx"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_ayame",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_ayame",
-   "expansion1:sig_twins"
-  ],
-  [
    "beyond:sig_barnaby",
    "beyond:sig_glimmerscale"
   ],
@@ -2051,19 +687,7 @@
   ],
   [
    "beyond:sig_barnaby",
-   "beyond:sig_hosea"
-  ],
-  [
-   "beyond:sig_barnaby",
-   "beyond:sig_kaiden"
-  ],
-  [
-   "beyond:sig_barnaby",
    "beyond:sig_kethra"
-  ],
-  [
-   "beyond:sig_barnaby",
-   "beyond:sig_takumi"
   ],
   [
    "beyond:sig_barnaby",
@@ -2072,10 +696,6 @@
   [
    "beyond:sig_barnaby",
    "beyond:sig_vellka"
-  ],
-  [
-   "beyond:sig_barnaby",
-   "beyond:sig_velorrun"
   ],
   [
    "beyond:sig_barnaby",
@@ -2090,68 +710,8 @@
    "expansion1:sig_pell"
   ],
   [
-   "beyond:sig_brunhar",
-   "beyond:sig_grady"
-  ],
-  [
-   "beyond:sig_chiyo",
-   "beyond:sig_kyo"
-  ],
-  [
-   "beyond:sig_chiyo",
-   "beyond:sig_sev"
-  ],
-  [
-   "beyond:sig_chiyo",
-   "beyond:sig_sumi"
-  ],
-  [
-   "beyond:sig_chiyo",
-   "beyond:sig_ulshen"
-  ],
-  [
-   "beyond:sig_chiyo",
-   "expansion1:sig_juniper"
-  ],
-  [
-   "beyond:sig_chiyo",
-   "expansion1:sig_sabine"
-  ],
-  [
-   "beyond:sig_chiyo",
-   "expansion1:sig_seren"
-  ],
-  [
-   "beyond:sig_corvo",
-   "expansion1:sig_corisande"
-  ],
-  [
    "beyond:sig_corvo",
    "expansion1:sig_fen"
-  ],
-  [
-   "beyond:sig_corvo",
-   "expansion1:sig_hallam"
-  ],
-  [
-   "beyond:sig_daigo",
-   "beyond:sig_kestrel"
-  ],
-  [
-   "beyond:sig_daigo",
-   "beyond:sig_ysra"
-  ],
-  [
-   "beyond:sig_daigo",
-   "expansion1:sig_gilda"
-  ],
-  [
-   "beyond:sig_daigo",
-   "expansion1:sig_ruska"
-  ],
-  [
-   "beyond:sig_daigo",
-   "expansion1:sig_vessa"
   ],
   [
    "beyond:sig_durga",
@@ -2166,54 +726,6 @@
    "expansion1:sig_hulda"
   ],
   [
-   "beyond:sig_edmund",
-   "beyond:sig_kenzo"
-  ],
-  [
-   "beyond:sig_edmund",
-   "beyond:sig_vyrrith"
-  ],
-  [
-   "beyond:sig_edmund",
-   "expansion1:sig_morel"
-  ],
-  [
-   "beyond:sig_edmund",
-   "expansion1:sig_ulla"
-  ],
-  [
-   "beyond:sig_ezra",
-   "beyond:sig_mereku"
-  ],
-  [
-   "beyond:sig_ezra",
-   "beyond:sig_pike"
-  ],
-  [
-   "beyond:sig_ezra",
-   "beyond:sig_tomoe"
-  ],
-  [
-   "beyond:sig_ezra",
-   "expansion1:sig_aldric"
-  ],
-  [
-   "beyond:sig_ezra",
-   "expansion1:sig_brannoc"
-  ],
-  [
-   "beyond:sig_ezra",
-   "expansion1:sig_dorrit"
-  ],
-  [
-   "beyond:sig_ezra",
-   "expansion1:sig_ebba"
-  ],
-  [
-   "beyond:sig_ezra",
-   "expansion1:sig_sola"
-  ],
-  [
    "beyond:sig_glimmerscale",
    "beyond:sig_grenna"
   ],
@@ -2223,19 +735,7 @@
   ],
   [
    "beyond:sig_glimmerscale",
-   "beyond:sig_hosea"
-  ],
-  [
-   "beyond:sig_glimmerscale",
-   "beyond:sig_kaiden"
-  ],
-  [
-   "beyond:sig_glimmerscale",
    "beyond:sig_kethra"
-  ],
-  [
-   "beyond:sig_glimmerscale",
-   "beyond:sig_takumi"
   ],
   [
    "beyond:sig_glimmerscale",
@@ -2244,10 +744,6 @@
   [
    "beyond:sig_glimmerscale",
    "beyond:sig_vellka"
-  ],
-  [
-   "beyond:sig_glimmerscale",
-   "beyond:sig_velorrun"
   ],
   [
    "beyond:sig_glimmerscale",
@@ -2267,19 +763,7 @@
   ],
   [
    "beyond:sig_grenna",
-   "beyond:sig_hosea"
-  ],
-  [
-   "beyond:sig_grenna",
-   "beyond:sig_kaiden"
-  ],
-  [
-   "beyond:sig_grenna",
    "beyond:sig_kethra"
-  ],
-  [
-   "beyond:sig_grenna",
-   "beyond:sig_takumi"
   ],
   [
    "beyond:sig_grenna",
@@ -2288,10 +772,6 @@
   [
    "beyond:sig_grenna",
    "beyond:sig_vellka"
-  ],
-  [
-   "beyond:sig_grenna",
-   "beyond:sig_velorrun"
   ],
   [
    "beyond:sig_grenna",
@@ -2307,19 +787,7 @@
   ],
   [
    "beyond:sig_halden",
-   "beyond:sig_hosea"
-  ],
-  [
-   "beyond:sig_halden",
-   "beyond:sig_kaiden"
-  ],
-  [
-   "beyond:sig_halden",
    "beyond:sig_kethra"
-  ],
-  [
-   "beyond:sig_halden",
-   "beyond:sig_takumi"
   ],
   [
    "beyond:sig_halden",
@@ -2328,10 +796,6 @@
   [
    "beyond:sig_halden",
    "beyond:sig_vellka"
-  ],
-  [
-   "beyond:sig_halden",
-   "beyond:sig_velorrun"
   ],
   [
    "beyond:sig_halden",
@@ -2344,430 +808,6 @@
   [
    "beyond:sig_halden",
    "expansion1:sig_pell"
-  ],
-  [
-   "beyond:sig_hanae",
-   "beyond:sig_nebkhet"
-  ],
-  [
-   "beyond:sig_hanae",
-   "beyond:sig_quorra"
-  ],
-  [
-   "beyond:sig_haru",
-   "beyond:sig_hettie"
-  ],
-  [
-   "beyond:sig_haru",
-   "beyond:sig_lucan"
-  ],
-  [
-   "beyond:sig_haru",
-   "beyond:sig_odessa"
-  ],
-  [
-   "beyond:sig_haru",
-   "expansion1:sig_wynn"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_hisoka"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_hoshi"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_koharu"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_kuroha"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_mae"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_nell"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_ourin"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_rangva"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_silas"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_tavi"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_hayato",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_hayato",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_hayato",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_hayato",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_hayato",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_hayato",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_hayato",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_hekau",
-   "expansion1:sig_isveig"
-  ],
-  [
-   "beyond:sig_hekau",
-   "expansion1:sig_livia"
-  ],
-  [
-   "beyond:sig_hettie",
-   "beyond:sig_lucan"
-  ],
-  [
-   "beyond:sig_hettie",
-   "beyond:sig_odessa"
-  ],
-  [
-   "beyond:sig_hettie",
-   "expansion1:sig_wynn"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_hoshi"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_koharu"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_kuroha"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_mae"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_nell"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_ourin"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_rangva"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_silas"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_tavi"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_hisoka",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_hosea",
-   "beyond:sig_kaiden"
-  ],
-  [
-   "beyond:sig_hosea",
-   "beyond:sig_kethra"
-  ],
-  [
-   "beyond:sig_hosea",
-   "beyond:sig_takumi"
-  ],
-  [
-   "beyond:sig_hosea",
-   "beyond:sig_vashka"
-  ],
-  [
-   "beyond:sig_hosea",
-   "beyond:sig_vellka"
-  ],
-  [
-   "beyond:sig_hosea",
-   "beyond:sig_velorrun"
-  ],
-  [
-   "beyond:sig_hosea",
-   "expansion1:sig_hadda"
-  ],
-  [
-   "beyond:sig_hosea",
-   "expansion1:sig_ottavia"
-  ],
-  [
-   "beyond:sig_hosea",
-   "expansion1:sig_pell"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_koharu"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_kuroha"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_mae"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_nell"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_ourin"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_rangva"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_silas"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_tavi"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_hoshi",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_kessa"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_linnet"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_lumen"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_mirthmaker"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_morwen"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_nyx"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_ixa",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_ixa",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_jed",
-   "beyond:sig_nnel"
-  ],
-  [
-   "beyond:sig_jed",
-   "beyond:sig_seskra"
-  ],
-  [
-   "beyond:sig_jed",
-   "beyond:sig_takharu"
-  ],
-  [
-   "beyond:sig_jed",
-   "beyond:sig_tiko"
-  ],
-  [
-   "beyond:sig_jed",
-   "expansion1:sig_almer"
-  ],
-  [
-   "beyond:sig_jed",
-   "expansion1:sig_wenna"
   ],
   [
    "beyond:sig_juno",
@@ -2778,180 +818,20 @@
    "expansion1:sig_vosk"
   ],
   [
-   "beyond:sig_kaiden",
-   "beyond:sig_kethra"
-  ],
-  [
-   "beyond:sig_kaiden",
-   "beyond:sig_takumi"
-  ],
-  [
-   "beyond:sig_kaiden",
-   "beyond:sig_vashka"
-  ],
-  [
-   "beyond:sig_kaiden",
-   "beyond:sig_vellka"
-  ],
-  [
-   "beyond:sig_kaiden",
-   "beyond:sig_velorrun"
-  ],
-  [
-   "beyond:sig_kaiden",
-   "expansion1:sig_hadda"
-  ],
-  [
-   "beyond:sig_kaiden",
-   "expansion1:sig_ottavia"
-  ],
-  [
-   "beyond:sig_kaiden",
-   "expansion1:sig_pell"
-  ],
-  [
-   "beyond:sig_kenzo",
-   "beyond:sig_vyrrith"
-  ],
-  [
-   "beyond:sig_kenzo",
-   "expansion1:sig_morel"
-  ],
-  [
-   "beyond:sig_kenzo",
-   "expansion1:sig_ulla"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_linnet"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_lumen"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_mirthmaker"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_morwen"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_nyx"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_kessa",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_kessa",
-   "expansion1:sig_twins"
-  ],
-  [
    "beyond:sig_kestrel",
    "beyond:sig_ysra"
-  ],
-  [
-   "beyond:sig_kestrel",
-   "expansion1:sig_gilda"
   ],
   [
    "beyond:sig_kestrel",
    "expansion1:sig_ruska"
   ],
   [
-   "beyond:sig_kestrel",
-   "expansion1:sig_vessa"
-  ],
-  [
-   "beyond:sig_kethra",
-   "beyond:sig_takumi"
-  ],
-  [
    "beyond:sig_kethra",
    "beyond:sig_vashka"
   ],
   [
    "beyond:sig_kethra",
    "beyond:sig_vellka"
-  ],
-  [
-   "beyond:sig_kethra",
-   "beyond:sig_velorrun"
   ],
   [
    "beyond:sig_kethra",
@@ -2966,304 +846,12 @@
    "expansion1:sig_pell"
   ],
   [
-   "beyond:sig_koharu",
-   "beyond:sig_kuroha"
-  ],
-  [
-   "beyond:sig_koharu",
-   "beyond:sig_mae"
-  ],
-  [
-   "beyond:sig_koharu",
-   "beyond:sig_nell"
-  ],
-  [
-   "beyond:sig_koharu",
-   "beyond:sig_ourin"
-  ],
-  [
-   "beyond:sig_koharu",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "beyond:sig_koharu",
-   "beyond:sig_rangva"
-  ],
-  [
-   "beyond:sig_koharu",
-   "beyond:sig_silas"
-  ],
-  [
-   "beyond:sig_koharu",
-   "beyond:sig_tavi"
-  ],
-  [
-   "beyond:sig_koharu",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_koharu",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_koharu",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_koharu",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_koharu",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_koharu",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_koharu",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_koharu",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "beyond:sig_mae"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "beyond:sig_nell"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "beyond:sig_ourin"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "beyond:sig_rangva"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "beyond:sig_silas"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "beyond:sig_tavi"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_kuroha",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_kyo",
-   "beyond:sig_sev"
-  ],
-  [
-   "beyond:sig_kyo",
-   "beyond:sig_sumi"
-  ],
-  [
-   "beyond:sig_kyo",
-   "beyond:sig_ulshen"
-  ],
-  [
-   "beyond:sig_kyo",
-   "expansion1:sig_juniper"
-  ],
-  [
-   "beyond:sig_kyo",
-   "expansion1:sig_sabine"
-  ],
-  [
-   "beyond:sig_kyo",
-   "expansion1:sig_seren"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_lumen"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_mirthmaker"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_morwen"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_nyx"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_linnet",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_linnet",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_lucan",
-   "beyond:sig_odessa"
-  ],
-  [
-   "beyond:sig_lucan",
-   "expansion1:sig_wynn"
-  ],
-  [
    "beyond:sig_lumen",
    "beyond:sig_mirthmaker"
   ],
   [
    "beyond:sig_lumen",
-   "beyond:sig_morwen"
-  ],
-  [
-   "beyond:sig_lumen",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "beyond:sig_lumen",
    "beyond:sig_nyx"
-  ],
-  [
-   "beyond:sig_lumen",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_lumen",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_lumen",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_lumen",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_lumen",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_lumen",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_lumen",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_lumen",
-   "beyond:sig_vrell"
   ],
   [
    "beyond:sig_lumen",
@@ -3287,119 +875,11 @@
   ],
   [
    "beyond:sig_lumen",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_lumen",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_lumen",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_lumen",
    "expansion1:sig_sigrun"
   ],
   [
    "beyond:sig_lumen",
    "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_lumen",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_mae",
-   "beyond:sig_nell"
-  ],
-  [
-   "beyond:sig_mae",
-   "beyond:sig_ourin"
-  ],
-  [
-   "beyond:sig_mae",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "beyond:sig_mae",
-   "beyond:sig_rangva"
-  ],
-  [
-   "beyond:sig_mae",
-   "beyond:sig_silas"
-  ],
-  [
-   "beyond:sig_mae",
-   "beyond:sig_tavi"
-  ],
-  [
-   "beyond:sig_mae",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_mae",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_mae",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_mae",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_mae",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_mae",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_mae",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_mae",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_mereku",
-   "beyond:sig_pike"
-  ],
-  [
-   "beyond:sig_mereku",
-   "beyond:sig_tomoe"
-  ],
-  [
-   "beyond:sig_mereku",
-   "expansion1:sig_aldric"
-  ],
-  [
-   "beyond:sig_mereku",
-   "expansion1:sig_brannoc"
-  ],
-  [
-   "beyond:sig_mereku",
-   "expansion1:sig_dorrit"
-  ],
-  [
-   "beyond:sig_mereku",
-   "expansion1:sig_ebba"
-  ],
-  [
-   "beyond:sig_mereku",
-   "expansion1:sig_sola"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "beyond:sig_morwen"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "beyond:sig_nefrekka"
   ],
   [
    "beyond:sig_mirthmaker",
@@ -3407,38 +887,6 @@
   ],
   [
    "beyond:sig_mirthmaker",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_mirthmaker",
    "expansion1:sig_ambrel"
   ],
   [
@@ -3459,299 +907,11 @@
   ],
   [
    "beyond:sig_mirthmaker",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_mirthmaker",
    "expansion1:sig_sigrun"
   ],
   [
    "beyond:sig_mirthmaker",
    "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_mirthmaker",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_morwen",
-   "beyond:sig_nefrekka"
-  ],
-  [
-   "beyond:sig_morwen",
-   "beyond:sig_nyx"
-  ],
-  [
-   "beyond:sig_morwen",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_morwen",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_morwen",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_morwen",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_morwen",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_morwen",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_morwen",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_morwen",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_morwen",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_nebkhet",
-   "beyond:sig_quorra"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "beyond:sig_nyx"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_nefrekka",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_nell",
-   "beyond:sig_ourin"
-  ],
-  [
-   "beyond:sig_nell",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "beyond:sig_nell",
-   "beyond:sig_rangva"
-  ],
-  [
-   "beyond:sig_nell",
-   "beyond:sig_silas"
-  ],
-  [
-   "beyond:sig_nell",
-   "beyond:sig_tavi"
-  ],
-  [
-   "beyond:sig_nell",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_nell",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_nell",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_nell",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_nell",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_nell",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_nell",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_nell",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_nnel",
-   "beyond:sig_seskra"
-  ],
-  [
-   "beyond:sig_nnel",
-   "beyond:sig_takharu"
-  ],
-  [
-   "beyond:sig_nnel",
-   "beyond:sig_tiko"
-  ],
-  [
-   "beyond:sig_nnel",
-   "expansion1:sig_almer"
-  ],
-  [
-   "beyond:sig_nnel",
-   "expansion1:sig_wenna"
-  ],
-  [
-   "beyond:sig_nyx",
-   "beyond:sig_ottilie"
-  ],
-  [
-   "beyond:sig_nyx",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_nyx",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_nyx",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_nyx",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_nyx",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_nyx",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_nyx",
-   "beyond:sig_vrell"
   ],
   [
    "beyond:sig_nyx",
@@ -3775,31 +935,11 @@
   ],
   [
    "beyond:sig_nyx",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_nyx",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_nyx",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_nyx",
    "expansion1:sig_sigrun"
   ],
   [
    "beyond:sig_nyx",
    "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_nyx",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_odessa",
-   "expansion1:sig_wynn"
   ],
   [
    "beyond:sig_ommu",
@@ -3810,140 +950,12 @@
    "expansion1:sig_grenna"
   ],
   [
-   "beyond:sig_ottilie",
-   "beyond:sig_reiko"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_ottilie",
-   "expansion1:sig_twins"
-  ],
-  [
    "beyond:sig_otto",
    "expansion1:sig_grenna"
   ],
   [
-   "beyond:sig_ourin",
-   "beyond:sig_ozzie"
-  ],
-  [
-   "beyond:sig_ourin",
-   "beyond:sig_rangva"
-  ],
-  [
-   "beyond:sig_ourin",
-   "beyond:sig_silas"
-  ],
-  [
-   "beyond:sig_ourin",
-   "beyond:sig_tavi"
-  ],
-  [
-   "beyond:sig_ourin",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_ourin",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_ourin",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_ourin",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_ourin",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_ourin",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_ourin",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_ourin",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_oxx",
-   "expansion1:sig_marisol"
-  ],
-  [
    "beyond:sig_ozzie",
    "beyond:sig_rangva"
-  ],
-  [
-   "beyond:sig_ozzie",
-   "beyond:sig_silas"
   ],
   [
    "beyond:sig_ozzie",
@@ -3951,59 +963,7 @@
   ],
   [
    "beyond:sig_ozzie",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_ozzie",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_ozzie",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_ozzie",
    "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_ozzie",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_ozzie",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_ozzie",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_ozzie",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_pike",
-   "beyond:sig_tomoe"
-  ],
-  [
-   "beyond:sig_pike",
-   "expansion1:sig_aldric"
-  ],
-  [
-   "beyond:sig_pike",
-   "expansion1:sig_brannoc"
-  ],
-  [
-   "beyond:sig_pike",
-   "expansion1:sig_dorrit"
-  ],
-  [
-   "beyond:sig_pike",
-   "expansion1:sig_ebba"
-  ],
-  [
-   "beyond:sig_pike",
-   "expansion1:sig_sola"
   ],
   [
    "beyond:sig_pip_and_cinder",
@@ -4015,615 +975,15 @@
   ],
   [
    "beyond:sig_rangva",
-   "beyond:sig_silas"
-  ],
-  [
-   "beyond:sig_rangva",
    "beyond:sig_tavi"
   ],
   [
    "beyond:sig_rangva",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_rangva",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_rangva",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_rangva",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_rangva",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_rangva",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_rangva",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_rangva",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_reiko",
-   "beyond:sig_rin"
-  ],
-  [
-   "beyond:sig_reiko",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_reiko",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_reiko",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_reiko",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_reiko",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_reiko",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_rin",
-   "beyond:sig_saphiri"
-  ],
-  [
-   "beyond:sig_rin",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_rin",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_rin",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_rin",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_rin",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "beyond:sig_teremun"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_saphiri",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_seskra",
-   "beyond:sig_takharu"
-  ],
-  [
-   "beyond:sig_seskra",
-   "beyond:sig_tiko"
-  ],
-  [
-   "beyond:sig_seskra",
-   "expansion1:sig_almer"
-  ],
-  [
-   "beyond:sig_seskra",
-   "expansion1:sig_wenna"
-  ],
-  [
-   "beyond:sig_sev",
-   "beyond:sig_sumi"
-  ],
-  [
-   "beyond:sig_sev",
-   "beyond:sig_ulshen"
-  ],
-  [
-   "beyond:sig_sev",
-   "expansion1:sig_juniper"
-  ],
-  [
-   "beyond:sig_sev",
-   "expansion1:sig_sabine"
-  ],
-  [
-   "beyond:sig_sev",
-   "expansion1:sig_seren"
-  ],
-  [
-   "beyond:sig_silas",
-   "beyond:sig_tavi"
-  ],
-  [
-   "beyond:sig_silas",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_silas",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_silas",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_silas",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_silas",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_silas",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_silas",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_silas",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_sumi",
-   "beyond:sig_ulshen"
-  ],
-  [
-   "beyond:sig_sumi",
-   "expansion1:sig_juniper"
-  ],
-  [
-   "beyond:sig_sumi",
-   "expansion1:sig_sabine"
-  ],
-  [
-   "beyond:sig_sumi",
-   "expansion1:sig_seren"
-  ],
-  [
-   "beyond:sig_takharu",
-   "beyond:sig_tiko"
-  ],
-  [
-   "beyond:sig_takharu",
-   "expansion1:sig_almer"
-  ],
-  [
-   "beyond:sig_takharu",
-   "expansion1:sig_wenna"
-  ],
-  [
-   "beyond:sig_takumi",
-   "beyond:sig_vashka"
-  ],
-  [
-   "beyond:sig_takumi",
-   "beyond:sig_vellka"
-  ],
-  [
-   "beyond:sig_takumi",
-   "beyond:sig_velorrun"
-  ],
-  [
-   "beyond:sig_takumi",
-   "expansion1:sig_hadda"
-  ],
-  [
-   "beyond:sig_takumi",
-   "expansion1:sig_ottavia"
-  ],
-  [
-   "beyond:sig_takumi",
-   "expansion1:sig_pell"
-  ],
-  [
-   "beyond:sig_tavi",
-   "beyond:sig_thale"
-  ],
-  [
-   "beyond:sig_tavi",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_tavi",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_tavi",
    "expansion1:sig_hask"
   ],
   [
    "beyond:sig_tavi",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_tavi",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_tavi",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_tavi",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_teremun",
-   "beyond:sig_tokiko"
-  ],
-  [
-   "beyond:sig_teremun",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_teremun",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_teremun",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_thale",
-   "beyond:sig_wren"
-  ],
-  [
-   "beyond:sig_thale",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_thale",
    "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_thale",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_thale",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_thale",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_thale",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_tiko",
-   "expansion1:sig_almer"
-  ],
-  [
-   "beyond:sig_tiko",
-   "expansion1:sig_wenna"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "beyond:sig_tsubaki"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_tokiko",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_tomoe",
-   "expansion1:sig_aldric"
-  ],
-  [
-   "beyond:sig_tomoe",
-   "expansion1:sig_brannoc"
-  ],
-  [
-   "beyond:sig_tomoe",
-   "expansion1:sig_dorrit"
-  ],
-  [
-   "beyond:sig_tomoe",
-   "expansion1:sig_ebba"
-  ],
-  [
-   "beyond:sig_tomoe",
-   "expansion1:sig_sola"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "beyond:sig_vrell"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_tsubaki",
-   "expansion1:sig_twins"
-  ],
-  [
-   "beyond:sig_ulshen",
-   "expansion1:sig_juniper"
-  ],
-  [
-   "beyond:sig_ulshen",
-   "expansion1:sig_sabine"
-  ],
-  [
-   "beyond:sig_ulshen",
-   "expansion1:sig_seren"
   ],
   [
    "beyond:sig_uvvu",
@@ -4635,10 +995,6 @@
   ],
   [
    "beyond:sig_vashka",
-   "beyond:sig_velorrun"
-  ],
-  [
-   "beyond:sig_vashka",
    "expansion1:sig_hadda"
   ],
   [
@@ -4651,10 +1007,6 @@
   ],
   [
    "beyond:sig_vellka",
-   "beyond:sig_velorrun"
-  ],
-  [
-   "beyond:sig_vellka",
    "expansion1:sig_hadda"
   ],
   [
@@ -4663,67 +1015,11 @@
   ],
   [
    "beyond:sig_vellka",
-   "expansion1:sig_pell"
-  ],
-  [
-   "beyond:sig_velorrun",
-   "expansion1:sig_hadda"
-  ],
-  [
-   "beyond:sig_velorrun",
-   "expansion1:sig_ottavia"
-  ],
-  [
-   "beyond:sig_velorrun",
    "expansion1:sig_pell"
   ],
   [
    "beyond:sig_vesper",
    "expansion1:sig_vosk"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_ambrel"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_brynja"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_ignatia"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_ilvane"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_mordecai"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "beyond:sig_vrell",
-   "expansion1:sig_twins"
   ],
   [
    "beyond:sig_vyrrith",
@@ -4734,40 +1030,8 @@
    "expansion1:sig_ulla"
   ],
   [
-   "beyond:sig_wren",
-   "expansion1:sig_dagny"
-  ],
-  [
-   "beyond:sig_wren",
-   "expansion1:sig_hask"
-  ],
-  [
-   "beyond:sig_wren",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "beyond:sig_wren",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "beyond:sig_wren",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "beyond:sig_wren",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "beyond:sig_ysra",
-   "expansion1:sig_gilda"
-  ],
-  [
    "beyond:sig_ysra",
    "expansion1:sig_ruska"
-  ],
-  [
-   "beyond:sig_ysra",
-   "expansion1:sig_vessa"
   ],
   [
    "beyond:sig_zell",
@@ -4778,10 +1042,6 @@
    "expansion1:sig_teodric"
   ],
   [
-   "beyond:star_ashenti_1",
-   "beyond:star_ashenti_3"
-  ],
-  [
    "beyond:star_brunhar_1",
    "beyond:star_brunhar_3"
   ],
@@ -4790,48 +1050,12 @@
    "beyond:star_corvo_3"
   ],
   [
-   "beyond:star_daigo_1",
-   "beyond:star_daigo_3"
-  ],
-  [
-   "beyond:star_edmund_1",
-   "beyond:star_edmund_3"
-  ],
-  [
-   "beyond:star_ezra_1",
-   "beyond:star_ezra_3"
-  ],
-  [
-   "beyond:star_grimwald_1",
-   "beyond:star_grimwald_3"
-  ],
-  [
    "beyond:star_gutterlamp_1",
    "beyond:star_gutterlamp_3"
   ],
   [
    "beyond:star_halden_1",
    "beyond:star_halden_3"
-  ],
-  [
-   "beyond:star_hanae_1",
-   "beyond:star_hanae_3"
-  ],
-  [
-   "beyond:star_haru_1",
-   "beyond:star_haru_3"
-  ],
-  [
-   "beyond:star_hekau_1",
-   "beyond:star_hekau_3"
-  ],
-  [
-   "beyond:star_hettie_1",
-   "beyond:star_hettie_3"
-  ],
-  [
-   "beyond:star_hisoka_1",
-   "beyond:star_hisoka_3"
   ],
   [
    "beyond:star_hrafa_1",
@@ -4846,80 +1070,24 @@
    "beyond:star_ines_3"
   ],
   [
-   "beyond:star_ixa_1",
-   "beyond:star_ixa_3"
-  ],
-  [
-   "beyond:star_kenzo_1",
-   "beyond:star_kenzo_3"
-  ],
-  [
-   "beyond:star_kessa_1",
-   "beyond:star_kessa_3"
-  ],
-  [
-   "beyond:star_kessa_1",
-   "beyond:star_ottilie_1"
-  ],
-  [
-   "beyond:star_kessa_1",
-   "beyond:star_ottilie_3"
-  ],
-  [
-   "beyond:star_kessa_3",
-   "beyond:star_ottilie_1"
-  ],
-  [
-   "beyond:star_kessa_3",
-   "beyond:star_ottilie_3"
-  ],
-  [
    "beyond:star_kethra_1",
    "beyond:star_kethra_3"
-  ],
-  [
-   "beyond:star_kuroha_1",
-   "beyond:star_kuroha_3"
-  ],
-  [
-   "beyond:star_kyo_1",
-   "beyond:star_uvvu_1"
-  ],
-  [
-   "beyond:star_kyo_1",
-   "beyond:star_uvvu_3"
   ],
   [
    "beyond:star_lumen_1",
    "beyond:star_lumen_3"
   ],
   [
-   "beyond:star_nnel_1",
-   "beyond:star_nnel_3"
-  ],
-  [
    "beyond:star_nyx_1",
    "beyond:star_nyx_3"
-  ],
-  [
-   "beyond:star_odessa_1",
-   "beyond:star_odessa_3"
   ],
   [
    "beyond:star_ommu_1",
    "beyond:star_ommu_3"
   ],
   [
-   "beyond:star_ottilie_1",
-   "beyond:star_ottilie_3"
-  ],
-  [
    "beyond:star_otto_1",
    "beyond:star_otto_3"
-  ],
-  [
-   "beyond:star_ourin_1",
-   "beyond:star_ourin_3"
   ],
   [
    "beyond:star_ozzie_1",
@@ -4930,30 +1098,6 @@
    "beyond:star_ragna_3"
   ],
   [
-   "beyond:star_reiko_1",
-   "beyond:star_reiko_3"
-  ],
-  [
-   "beyond:star_saphiri_1",
-   "beyond:star_saphiri_3"
-  ],
-  [
-   "beyond:star_silas_1",
-   "beyond:star_silas_3"
-  ],
-  [
-   "beyond:star_sumi_1",
-   "beyond:star_sumi_3"
-  ],
-  [
-   "beyond:star_takharu_1",
-   "beyond:star_takharu_3"
-  ],
-  [
-   "beyond:star_takumi_1",
-   "beyond:star_takumi_3"
-  ],
-  [
    "beyond:star_tiko_1",
    "beyond:star_tiko_3"
   ],
@@ -4962,64 +1106,12 @@
    "beyond:star_tilda_3"
   ],
   [
-   "beyond:star_tokiko_1",
-   "beyond:star_tokiko_3"
-  ],
-  [
-   "beyond:star_tomoe_1",
-   "beyond:star_tomoe_3"
-  ],
-  [
-   "beyond:star_tsubaki_1",
-   "beyond:star_tsubaki_3"
-  ],
-  [
-   "beyond:star_ulshen_1",
-   "beyond:star_ulshen_3"
-  ],
-  [
    "beyond:star_uvvu_1",
    "beyond:star_uvvu_3"
   ],
   [
    "beyond:star_vellka_1",
    "beyond:star_vellka_3"
-  ],
-  [
-   "beyond:star_velorrun_1",
-   "beyond:star_velorrun_3"
-  ],
-  [
-   "beyond:star_wren_1",
-   "beyond:star_wren_3"
-  ],
-  [
-   "expansion1:sig_agathe",
-   "expansion1:sig_dain"
-  ],
-  [
-   "expansion1:sig_agathe",
-   "expansion1:sig_severine"
-  ],
-  [
-   "expansion1:sig_aldric",
-   "expansion1:sig_brannoc"
-  ],
-  [
-   "expansion1:sig_aldric",
-   "expansion1:sig_dorrit"
-  ],
-  [
-   "expansion1:sig_aldric",
-   "expansion1:sig_ebba"
-  ],
-  [
-   "expansion1:sig_aldric",
-   "expansion1:sig_sola"
-  ],
-  [
-   "expansion1:sig_almer",
-   "expansion1:sig_wenna"
   ],
   [
    "expansion1:sig_ambrel",
@@ -5039,39 +1131,11 @@
   ],
   [
    "expansion1:sig_ambrel",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "expansion1:sig_ambrel",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "expansion1:sig_ambrel",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "expansion1:sig_ambrel",
    "expansion1:sig_sigrun"
   ],
   [
    "expansion1:sig_ambrel",
    "expansion1:sig_tharald"
-  ],
-  [
-   "expansion1:sig_ambrel",
-   "expansion1:sig_twins"
-  ],
-  [
-   "expansion1:sig_brannoc",
-   "expansion1:sig_dorrit"
-  ],
-  [
-   "expansion1:sig_brannoc",
-   "expansion1:sig_ebba"
-  ],
-  [
-   "expansion1:sig_brannoc",
-   "expansion1:sig_sola"
   ],
   [
    "expansion1:sig_brynja",
@@ -5087,75 +1151,11 @@
   ],
   [
    "expansion1:sig_brynja",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "expansion1:sig_brynja",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "expansion1:sig_brynja",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "expansion1:sig_brynja",
    "expansion1:sig_sigrun"
   ],
   [
    "expansion1:sig_brynja",
    "expansion1:sig_tharald"
-  ],
-  [
-   "expansion1:sig_brynja",
-   "expansion1:sig_twins"
-  ],
-  [
-   "expansion1:sig_corisande",
-   "expansion1:sig_fen"
-  ],
-  [
-   "expansion1:sig_corisande",
-   "expansion1:sig_hallam"
-  ],
-  [
-   "expansion1:sig_dagny",
-   "expansion1:sig_hask"
-  ],
-  [
-   "expansion1:sig_dagny",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "expansion1:sig_dagny",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "expansion1:sig_dagny",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "expansion1:sig_dagny",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "expansion1:sig_dain",
-   "expansion1:sig_severine"
-  ],
-  [
-   "expansion1:sig_dorrit",
-   "expansion1:sig_ebba"
-  ],
-  [
-   "expansion1:sig_dorrit",
-   "expansion1:sig_sola"
-  ],
-  [
-   "expansion1:sig_ebba",
-   "expansion1:sig_sola"
-  ],
-  [
-   "expansion1:sig_fen",
-   "expansion1:sig_hallam"
   ],
   [
    "expansion1:sig_garn",
@@ -5166,36 +1166,12 @@
    "expansion1:sig_hulda"
   ],
   [
-   "expansion1:sig_gilda",
-   "expansion1:sig_ruska"
-  ],
-  [
-   "expansion1:sig_gilda",
-   "expansion1:sig_vessa"
-  ],
-  [
    "expansion1:sig_hadda",
    "expansion1:sig_ottavia"
   ],
   [
    "expansion1:sig_hadda",
    "expansion1:sig_pell"
-  ],
-  [
-   "expansion1:sig_hask",
-   "expansion1:sig_kesh"
-  ],
-  [
-   "expansion1:sig_hask",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "expansion1:sig_hask",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "expansion1:sig_hask",
-   "expansion1:sig_tessaly"
   ],
   [
    "expansion1:sig_hrodna",
@@ -5211,27 +1187,11 @@
   ],
   [
    "expansion1:sig_ignatia",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "expansion1:sig_ignatia",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "expansion1:sig_ignatia",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "expansion1:sig_ignatia",
    "expansion1:sig_sigrun"
   ],
   [
    "expansion1:sig_ignatia",
    "expansion1:sig_tharald"
-  ],
-  [
-   "expansion1:sig_ignatia",
-   "expansion1:sig_twins"
   ],
   [
    "expansion1:sig_ilvane",
@@ -5239,187 +1199,43 @@
   ],
   [
    "expansion1:sig_ilvane",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "expansion1:sig_ilvane",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "expansion1:sig_ilvane",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "expansion1:sig_ilvane",
    "expansion1:sig_sigrun"
   ],
   [
    "expansion1:sig_ilvane",
    "expansion1:sig_tharald"
-  ],
-  [
-   "expansion1:sig_ilvane",
-   "expansion1:sig_twins"
   ],
   [
    "expansion1:sig_isveig",
    "expansion1:sig_livia"
   ],
   [
-   "expansion1:sig_juniper",
-   "expansion1:sig_sabine"
-  ],
-  [
-   "expansion1:sig_juniper",
-   "expansion1:sig_seren"
-  ],
-  [
-   "expansion1:sig_kesh",
-   "expansion1:sig_quenna"
-  ],
-  [
-   "expansion1:sig_kesh",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "expansion1:sig_kesh",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "expansion1:sig_mordecai",
-   "expansion1:sig_oriel"
-  ],
-  [
-   "expansion1:sig_mordecai",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "expansion1:sig_mordecai",
-   "expansion1:sig_peregrine"
-  ],
-  [
    "expansion1:sig_mordecai",
    "expansion1:sig_sigrun"
   ],
   [
    "expansion1:sig_mordecai",
    "expansion1:sig_tharald"
-  ],
-  [
-   "expansion1:sig_mordecai",
-   "expansion1:sig_twins"
   ],
   [
    "expansion1:sig_morel",
    "expansion1:sig_ulla"
   ],
   [
-   "expansion1:sig_oriel",
-   "expansion1:sig_orrin"
-  ],
-  [
-   "expansion1:sig_oriel",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "expansion1:sig_oriel",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "expansion1:sig_oriel",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "expansion1:sig_oriel",
-   "expansion1:sig_twins"
-  ],
-  [
-   "expansion1:sig_orrin",
-   "expansion1:sig_peregrine"
-  ],
-  [
-   "expansion1:sig_orrin",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "expansion1:sig_orrin",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "expansion1:sig_orrin",
-   "expansion1:sig_twins"
-  ],
-  [
    "expansion1:sig_ottavia",
    "expansion1:sig_pell"
-  ],
-  [
-   "expansion1:sig_peregrine",
-   "expansion1:sig_sigrun"
-  ],
-  [
-   "expansion1:sig_peregrine",
-   "expansion1:sig_tharald"
-  ],
-  [
-   "expansion1:sig_peregrine",
-   "expansion1:sig_twins"
-  ],
-  [
-   "expansion1:sig_quenna",
-   "expansion1:sig_tansy"
-  ],
-  [
-   "expansion1:sig_quenna",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "expansion1:sig_ruska",
-   "expansion1:sig_vessa"
   ],
   [
    "expansion1:sig_sabeth",
    "expansion1:sig_teodric"
   ],
   [
-   "expansion1:sig_sabine",
-   "expansion1:sig_seren"
-  ],
-  [
    "expansion1:sig_sigrun",
    "expansion1:sig_tharald"
   ],
   [
-   "expansion1:sig_sigrun",
-   "expansion1:sig_twins"
-  ],
-  [
-   "expansion1:sig_tansy",
-   "expansion1:sig_tessaly"
-  ],
-  [
-   "expansion1:sig_tharald",
-   "expansion1:sig_twins"
-  ],
-  [
    "expansion1:star_aldric_1",
    "expansion1:star_aldric_3"
-  ],
-  [
-   "expansion1:star_brannoc_1",
-   "expansion1:star_brannoc_3"
-  ],
-  [
-   "expansion1:star_corisande_1",
-   "expansion1:star_corisande_3"
-  ],
-  [
-   "expansion1:star_dagny_1",
-   "expansion1:star_dagny_3"
-  ],
-  [
-   "expansion1:star_hallam_1",
-   "expansion1:star_hallam_3"
   ],
   [
    "expansion1:star_hask_1",
@@ -5446,14 +1262,6 @@
    "expansion1:star_ruska_3"
   ],
   [
-   "expansion1:star_seren_1",
-   "expansion1:star_seren_3"
-  ],
-  [
-   "expansion1:star_twins_1",
-   "expansion1:star_twins_3"
-  ],
-  [
    "expansion1:star_ulfra_1",
    "expansion1:star_ulfra_3"
   ],
@@ -5466,10 +1274,6 @@
    "expansion1:star_vexa_3"
   ],
   [
-   "expansion1:star_tessaly_1",
-   "expansion1:star_tessaly_3"
-  ],
-  [
    "astra_torment:star_malachar_1",
    "astra_torment:star_malachar_3"
   ],
@@ -5478,46 +1282,6 @@
    "expansion1:star_corisande_2"
   ],
   [
-   "beyond:star_abaket_3",
-   "beyond:star_aisling_3"
-  ],
-  [
-   "beyond:star_abaket_3",
-   "beyond:star_brakka_3"
-  ],
-  [
-   "beyond:star_abaket_3",
-   "beyond:star_chiyo_3"
-  ],
-  [
-   "beyond:star_abaket_3",
-   "beyond:star_mereku_3"
-  ],
-  [
-   "beyond:star_abaket_3",
-   "beyond:star_warden_3"
-  ],
-  [
-   "beyond:star_aisling_3",
-   "beyond:star_brakka_3"
-  ],
-  [
-   "beyond:star_aisling_3",
-   "beyond:star_chiyo_3"
-  ],
-  [
-   "beyond:star_aisling_3",
-   "beyond:star_mereku_3"
-  ],
-  [
-   "beyond:star_aisling_3",
-   "beyond:star_warden_3"
-  ],
-  [
-   "beyond:star_ashenti_1",
-   "beyond:star_kyo_1"
-  ],
-  [
    "beyond:star_ashenti_1",
    "beyond:star_uvvu_1"
   ],
@@ -5526,44 +1290,8 @@
    "beyond:star_uvvu_3"
   ],
   [
-   "beyond:star_ashenti_3",
-   "beyond:star_kyo_1"
-  ],
-  [
-   "beyond:star_ashenti_3",
-   "beyond:star_uvvu_1"
-  ],
-  [
-   "beyond:star_ashenti_3",
-   "beyond:star_uvvu_3"
-  ],
-  [
-   "beyond:star_brakka_3",
-   "beyond:star_chiyo_3"
-  ],
-  [
-   "beyond:star_brakka_3",
-   "beyond:star_mereku_3"
-  ],
-  [
    "beyond:star_brakka_3",
    "beyond:star_warden_3"
-  ],
-  [
-   "beyond:star_chiyo_3",
-   "beyond:star_mereku_3"
-  ],
-  [
-   "beyond:star_chiyo_3",
-   "beyond:star_warden_3"
-  ],
-  [
-   "beyond:star_mereku_3",
-   "beyond:star_warden_3"
-  ],
-  [
-   "beyond:star_nefrekka_1",
-   "beyond:star_nefrekka_3"
   ],
   [
    "beyond:star_odessa_2",
@@ -5590,36 +1318,8 @@
    "beyond:star_nyx_3"
   ],
   [
-   "expansion1:star_kesh_1",
-   "expansion1:star_kesh_3"
-  ],
-  [
-   "astra_elight:star_aldwin_1",
-   "beyond:star_thale_1"
-  ],
-  [
-   "expansion1:star_juniper_1",
-   "expansion1:star_juniper_3"
-  ],
-  [
-   "astra_rev:star_morvath_1",
-   "beyond:star_abaket_1"
-  ],
-  [
-   "astra_rev:star_morvath_1",
-   "beyond:star_aisling_1"
-  ],
-  [
    "astra_rev:star_morvath_1",
    "beyond:star_brakka_1"
-  ],
-  [
-   "astra_rev:star_morvath_1",
-   "beyond:star_chiyo_1"
-  ],
-  [
-   "astra_rev:star_morvath_1",
-   "beyond:star_mereku_1"
   ],
   [
    "astra_rev:star_morvath_1",
@@ -5630,59 +1330,7 @@
    "expansion1:star_ambrel_2"
   ],
   [
-   "beyond:star_abaket_1",
-   "beyond:star_aisling_1"
-  ],
-  [
-   "beyond:star_abaket_1",
-   "beyond:star_brakka_1"
-  ],
-  [
-   "beyond:star_abaket_1",
-   "beyond:star_chiyo_1"
-  ],
-  [
-   "beyond:star_abaket_1",
-   "beyond:star_mereku_1"
-  ],
-  [
-   "beyond:star_abaket_1",
-   "beyond:star_warden_1"
-  ],
-  [
-   "beyond:star_aisling_1",
-   "beyond:star_brakka_1"
-  ],
-  [
-   "beyond:star_aisling_1",
-   "beyond:star_chiyo_1"
-  ],
-  [
-   "beyond:star_aisling_1",
-   "beyond:star_mereku_1"
-  ],
-  [
-   "beyond:star_aisling_1",
-   "beyond:star_warden_1"
-  ],
-  [
    "beyond:star_brakka_1",
-   "beyond:star_chiyo_1"
-  ],
-  [
-   "beyond:star_brakka_1",
-   "beyond:star_mereku_1"
-  ],
-  [
-   "beyond:star_brakka_1",
-   "beyond:star_warden_1"
-  ],
-  [
-   "beyond:star_chiyo_1",
-   "beyond:star_mereku_1"
-  ],
-  [
-   "beyond:star_chiyo_1",
    "beyond:star_warden_1"
   ],
   [
@@ -5690,28 +1338,8 @@
    "beyond:star_durga_3"
   ],
   [
-   "beyond:star_mereku_1",
-   "beyond:star_warden_1"
-  ],
-  [
-   "expansion1:star_dorrit_1",
-   "expansion1:star_dorrit_3"
-  ],
-  [
-   "expansion1:star_dain_1",
-   "expansion1:star_dain_3"
-  ],
-  [
-   "expansion1:star_sabine_1",
-   "expansion1:star_sabine_3"
-  ],
-  [
    "astra_torment:star_dreadmaw_1",
    "astra_torment:star_dreadmaw_3"
-  ],
-  [
-   "beyond:star_jed_1",
-   "beyond:star_jed_3"
   ],
   [
    "beyond:star_vashka_1",
@@ -5731,31 +1359,15 @@
   ],
   [
    "beyond:star_kyo_1",
-   "beyond:star_kyo_3"
-  ],
-  [
-   "beyond:star_kyo_3",
    "beyond:star_uvvu_1"
   ],
   [
-   "beyond:star_kyo_3",
+   "beyond:star_kyo_1",
    "beyond:star_uvvu_3"
   ],
   [
    "beyond:star_ysra_1",
    "beyond:star_ysra_3"
-  ],
-  [
-   "beyond:star_ayame_1",
-   "beyond:star_odessa_1"
-  ],
-  [
-   "beyond:star_ayame_1",
-   "beyond:star_odessa_3"
-  ],
-  [
-   "beyond:star_grady_1",
-   "beyond:star_nebkhet_1"
   ],
   [
    "beyond:star_mirthmaker_1",
@@ -5764,14 +1376,6 @@
   [
    "beyond:star_tavi_1",
    "beyond:star_tavi_3"
-  ],
-  [
-   "expansion1:star_oriel_1",
-   "expansion1:star_oriel_3"
-  ],
-  [
-   "expansion1:star_sola_1",
-   "expansion1:star_sola_3"
   ],
   [
    "astra_elight:star_aldwin_2",
@@ -5826,18 +1430,6 @@
    "expansion1:star_corisande_2"
   ],
   [
-   "beyond:star_abaket_3",
-   "beyond:star_kaz_3"
-  ],
-  [
-   "beyond:star_ada_3",
-   "beyond:star_gaurok_1"
-  ],
-  [
-   "beyond:star_aisling_3",
-   "beyond:star_kaz_3"
-  ],
-  [
    "beyond:star_ashenti_2",
    "expansion1:star_corisande_2"
   ],
@@ -5870,10 +1462,6 @@
    "beyond:star_calliope_3"
   ],
   [
-   "beyond:star_chiyo_3",
-   "beyond:star_kaz_3"
-  ],
-  [
    "beyond:star_grimwald_2",
    "expansion1:star_corisande_2"
   ],
@@ -5883,31 +1471,11 @@
   ],
   [
    "beyond:star_kaz_3",
-   "beyond:star_mereku_3"
-  ],
-  [
-   "beyond:star_kaz_3",
    "beyond:star_warden_3"
-  ],
-  [
-   "beyond:star_kessa_1",
-   "beyond:star_morwen_3"
-  ],
-  [
-   "beyond:star_kessa_3",
-   "beyond:star_morwen_3"
   ],
   [
    "beyond:star_kethra_2",
    "expansion1:star_corisande_2"
-  ],
-  [
-   "beyond:star_morwen_3",
-   "beyond:star_ottilie_1"
-  ],
-  [
-   "beyond:star_morwen_3",
-   "beyond:star_ottilie_3"
   ],
   [
    "beyond:star_nebkhet_2",

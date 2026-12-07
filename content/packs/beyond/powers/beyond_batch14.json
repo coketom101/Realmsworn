@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Game Start: Count 1 toward my level-up. Round End: Give the enemy a Cursed Doll.",
+      "text": "Game Start: Count 2 toward my level-up. Round End: Give the enemy two Cursed Dolls.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "curses",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,13 +25,13 @@
             {
               "op": "summon",
               "card": "beyond:cursed_doll",
-              "count": 1,
+              "count": 2,
               "side": "enemy"
             },
             {
               "op": "add_counter",
               "counter": "dolls_gifted",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -62,37 +62,45 @@
     },
     {
       "id": "beyond:star_linnet_3",
-      "name": "Dollmaker III",
+      "name": "Snipped Strings",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Game Start: Count 2 toward my level-up. Round End: Give the enemy two Cursed Dolls.",
+      "text": "When a Cursed enemy dies, heal your Nexus 2. Draw 1 the first time each round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "curses",
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:cursed"
             }
           ]
         },
         {
-          "trigger": "round_end",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:cursed_doll",
-              "count": 2,
-              "side": "enemy"
-            },
-            {
-              "op": "add_counter",
-              "counter": "dolls_gifted",
-              "amount": 2
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:cursed"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -186,7 +194,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest other ally Clue.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest and weakest other allies Clue.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -194,7 +202,7 @@
             {
               "op": "add_counter",
               "counter": "clues",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -204,6 +212,12 @@
             {
               "op": "grant_keyword",
               "target": "strongest_other_ally",
+              "keyword": "beyond:clue",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
               "keyword": "beyond:clue",
               "duration": "permanent"
             }
@@ -236,36 +250,27 @@
     },
     {
       "id": "beyond:star_thale_3",
-      "name": "Hunch III",
+      "name": "Following Leads",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest and weakest other allies Clue.",
+      "text": "When an ally with Clue attacks, grant it +1|+1 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_attacks",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "clues",
-              "amount": 2
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "grant_keyword",
-              "target": "strongest_other_ally",
-              "keyword": "beyond:clue",
-              "duration": "permanent"
-            },
-            {
-              "op": "grant_keyword",
-              "target": "weakest_other_ally",
-              "keyword": "beyond:clue",
-              "duration": "permanent"
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:clue"
             }
           ]
         }
@@ -370,7 +375,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your allies with Feral +0|+1, then deal 1 to them.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Feral +1|+2, then deal 1 to them.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -378,7 +383,7 @@
             {
               "op": "add_counter",
               "counter": "frenzy",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -388,8 +393,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 0,
-              "health": 1,
+              "power": 1,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "beyond:feral"
             },
@@ -428,38 +433,25 @@
     },
     {
       "id": "beyond:star_edmund_3",
-      "name": "Full Moon III",
+      "name": "Thick Hide",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Feral +1|+2, then deal 1 to them.",
+      "text": "When an ally with Feral survives damage, heal your Nexus 2.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "ally_survives_damage",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "frenzy",
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 2
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+          ],
+          "conditions": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 2,
-              "duration": "permanent",
-              "with_keyword": "beyond:feral"
-            },
-            {
-              "op": "damage",
-              "target": "all_allies",
-              "amount": 1,
-              "with_keyword": "beyond:feral"
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:feral"
             }
           ]
         }

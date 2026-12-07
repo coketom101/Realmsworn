@@ -4837,6 +4837,12 @@ func fx_demo_step(n):
 			else:
 				game.apply({"type": "play", "player": FOE, "index": 0})
 				_refresh()
+		24:
+			# drawing a champion: the deck gives as the card leaves, a gold flare as it lands in the hand
+			game.players[ME]["deck"].push_front("base:kael")
+			game.draw_card(ME)
+			game._resolve_events()
+			_refresh()
 		19:
 			# "fx_combat" with a huge first attacker: its blocker is overkilled and thrown off the table
 			var att = game.players[ME]["board"][0]

@@ -52,8 +52,8 @@ func _initialize():
 		last = 110
 	if args.size() > 2 and args[2] == "weight":
 		# card weight: a 1-mana, a 5-mana and a 9-mana unit land, then the enemy's 8-mana unit (card_weight.gd)
-		triggers = {12: 20, 50: 21, 100: 22, 175: 23}
-		last = 300
+		triggers = {12: 20, 50: 21, 100: 22, 175: 23, 290: 24}
+		last = 350
 	DirAccess.make_dir_recursive_absolute(out)
 	ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://shot_profiles"

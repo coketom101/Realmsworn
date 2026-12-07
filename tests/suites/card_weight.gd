@@ -106,3 +106,75 @@ func test_landing_plays():
 	layer.queue_free()
 	row.queue_free()
 	completed = true
+
+# Drawing a champion or a legendary card flares gold as it lands in the hand; every other draw stays quiet.
+func test_draw_flare_kinds():
+	var BattleFx = load("res://src/ui/battle_fx.gd")
+	check(BattleFx.draw_flare_kind({"kind": "champion", "cost": 3}) == "champion", "a champion flares")
+	check(BattleFx.draw_flare_kind({"kind": "unit", "rarity": "legendary"}) == "legendary", "a legendary card flares")
+	check(BattleFx.draw_flare_kind({"kind": "unit", "rarity": "epic"}) == "", "an epic card draws quietly")
+	check(BattleFx.draw_flare_kind({"kind": "spell"}) == "", "a plain spell draws quietly")
+	check(BattleFx.draw_flare_kind(null) == "", "no info, no flare")
+	# outside the tree the flare does nothing (no tweens, no stray nodes)
+	var layer = Control.new()
+	var w = load("res://src/ui/card_widget.gd").new()
+	w.info = {"kind": "champion", "name": "x", "cost": 3}
+	BattleFx._draw_flare(layer, w, 0.5)
+	check(layer.get_child_count() == 0, "no flare is built outside the tree")
+	w.free()
+	layer.free()
+	completed = true
+
+# A colossal enemy card is held up in the middle longer than a small one before it lands.
+func test_big_enemy_reveal_hangs():
+	var BattleFx = load("res://src/ui/battle_fx.gd")
+	var before = {"units": {}, "nexus": [20, 20], "round": 1, "token": [true, false]}
+	var events = [{"t": "play", "p": 1, "card": "base:troll", "type": "unit"}]
+	var small = BattleFx.plan(before, _after(2, false, 1), events, "full")
+	var big = BattleFx.plan(before, _after(8, false, 1), events, "full")
+	var r_small = small.filter(func(s): return s["anim"] == "reveal")
+	var r_big = big.filter(func(s): return s["anim"] == "reveal")
+	check(r_small.size() == 1 and r_small[0]["weight"] == 0, "a 2-mana enemy reveal is light")
+	check(r_big.size() == 1 and r_big[0]["weight"] == 3, "an 8-mana enemy reveal is colossal")
+	var land_small = small.filter(func(s): return s["anim"] == "summon")[0]["at"]
+	var land_big = big.filter(func(s): return s["anim"] == "summon")[0]["at"]
+	check(is_equal_approx(land_small, BattleFx.REVEAL_LEAD), "a small one lands after the usual lead")
+	check(land_big > land_small + 0.3, "a colossal one is held longer before it lands")
+	check(BattleFx.duration(big) >= BattleFx.reveal_lead(3) + BattleFx.REVEAL_FLY, "the move waits for the longer hold")
+	completed = true
+
+# Picking a card up off the hand leaves a greyed place where it was; letting go takes it away.
+class StubHost:
+	var preview = {}
+	var game = null
+	var target_widgets = {}
+	func drag_plan(_i):
+		return {"targeted": false, "valid": Callable()}
+	func _hide_inspect():
+		pass
+	func hand_top():
+		return 500.0
+	func check_restored_hover():
+		pass
+
+func test_drag_leaves_a_gap():
+	var AimLayer = load("res://src/ui/aim_layer.gd")
+	var hand = Control.new()
+	var w = load("res://src/ui/card_widget.gd").new()
+	w.info = {"kind": "unit", "name": "x", "cost": 2}
+	w.size = Vector2(100, 140)
+	w.position = Vector2(40, 10)
+	hand.add_child(w)
+	var aim = AimLayer.new()
+	aim.host = StubHost.new()
+	aim.press(0, w, Vector2(90, 600))
+	aim.motion(Vector2(90, 560))
+	var gap = hand.get_node_or_null("HandGap")
+	check(aim.dragging and gap != null, "a gap is left in the hand")
+	check(gap != null and gap.position == Vector2(40, 10) and gap.size == w.size, "where the card was, as big as it")
+	check(gap != null and gap.get_index() < w.get_index(), "behind the cards")
+	aim.release(Vector2(90, 600))   # back over the hand: the card goes back
+	check(not is_instance_valid(aim._gap) or aim._gap == null, "letting go takes the gap away")
+	aim.free()
+	hand.free()
+	completed = true

@@ -95,6 +95,7 @@ func motion(pos):
 				_drag_shadow.size = drag_w.size
 				_drag_shadow.height = 1.0
 				drag_w.add_child(_drag_shadow)
+			_leave_gap()
 	if dragging and not drag_targeted:
 		drag_w.global_position = pos - grab
 		# the card swings with the motion like a held card with weight: it leans the way it is pulled
@@ -109,6 +110,7 @@ func release(pos):
 		return {}
 	dragging = false
 	_drop_shadow()
+	_drop_gap()
 	var act = {}
 	if drag_targeted:
 		var uid = _target_at(pos)
@@ -147,6 +149,41 @@ func _drop_shadow():
 
 func over_board(pos):
 	return host != null and pos.y < host.hand_top()
+
+# astralab leaves a greyed place in the hand where the picked-up card was, so you see where it goes back to.
+var _gap = null
+
+func _leave_gap():
+	_drop_gap()
+	var parent = drag_w.get_parent()
+	if parent == null:
+		return
+	_gap = HandGap.new()
+	_gap.name = "HandGap"
+	_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_gap.size = drag_w.size
+	_gap.pivot_offset = drag_w.size / 2
+	_gap.position = drag_w.lift_home if drag_w.lift_home != null else drag_w.position
+	_gap.rotation_degrees = drag_w.lift_rot if "lift_rot" in drag_w else 0.0
+	parent.add_child(_gap)
+	parent.move_child(_gap, drag_w.get_index())
+	if is_inside_tree() and not UITheme.reduced_motion:
+		_gap.modulate.a = 0.0
+		_gap.create_tween().tween_property(_gap, "modulate:a", 1.0, 0.12)
+
+func _drop_gap():
+	if is_instance_valid(_gap):
+		_gap.queue_free()
+	_gap = null
+
+class HandGap extends Control:
+	func _draw():
+		var box = StyleBoxFlat.new()
+		box.bg_color = Color(0.55, 0.6, 0.72, 0.1)
+		box.border_color = Color(0.75, 0.8, 0.92, 0.35)
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(int(max(6.0, size.x * 0.07)))
+		draw_style_box(box, Rect2(Vector2.ZERO, size))
 
 func _put_back():
 	if not is_instance_valid(drag_w):

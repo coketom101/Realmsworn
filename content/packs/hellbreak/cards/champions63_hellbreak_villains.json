@@ -1433,6 +1433,11 @@
               "target": "strongest_enemy",
               "keyword": "hellbreak:quarry",
               "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ],
           "conditions": [
@@ -1447,7 +1452,7 @@
           ]
         }
       ],
-      "text": "When summoned: Make the strongest enemy Quarry. Level up: You have 2 Trophies.",
+      "text": "When summoned: Make the strongest enemy Quarry and deal 2 to it. Level up: You have 2 Trophies.",
       "level_up": {
         "counter": "trophies",
         "at_least": 2,
@@ -1768,6 +1773,11 @@
               "target": "weakest_enemy",
               "keyword": "hellbreak:quarry",
               "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -1782,7 +1792,7 @@
           ]
         }
       ],
-      "text": "Round Start: Make the weakest enemy Quarry.",
+      "text": "Round Start: Make the weakest enemy Quarry and deal 1 to it.",
       "rarity": "common",
       "region": "The Hellbreak",
       "art": {

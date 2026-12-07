@@ -359,8 +359,8 @@ ch = B.champion("teo", "Teo Brannick", "Rig-Arm Kid", HB, "a borrowed garage und
                 "has started to burn.",
                 "tempo", ["equipment", "removal"], "intermediate", ["equipment", "removal"], "hunter", "gear")
 B.form("teo", "Teo Brannick", 3, 3, 4, [HT],
-       "When I'm equipped, gain 1 Flair. Level up: You've swapped equipment 2 times.",
-       [ab("on_equip", flair())],
+       "When I'm equipped, gain 2 Flair. Level up: You've swapped equipment 2 times.",
+       [ab("on_equip", flair(2))],
        "a lean young mechanic with messy black hair and one dark-blue streak, a navy work jacket with reflective "
        "stripes, a sleek silver robotic arm with glowing cyan seams",
        level_up=lu("equip_swaps", 2, "teo_2"))
@@ -375,11 +375,11 @@ B.form("teo_3", "Teo, Four-Armed Fury", 3, 7, 7, [HT, "quick_attack"],
        "your Flair.",
        [ab("on_equip", flair()), ab("on_equip", draw(1), per_round=1), ab("on_attack", op("execute", amount=FLAIR))],
        "a four-armed horned demon youth of black bone and violet flame, each hand gripping a different tool-weapon")
-B.equipment("hook_rig", "Hook Rig", 1, 1, 0, [HF], "When equipped: Stun the weakest enemy.",
+B.equipment("hook_rig", "Hook Rig", 1, 1, 1, [HF], "When equipped: Stun the weakest enemy.",
             [ab("on_equip", stun("weakest_enemy"), cond=HAS_ENEMY)], "common",
             "a robotic arm attachment ending in a grappling hook on a steel cable", subtypes=RIG)
-B.equipment("spark_rig", "Spark Rig", 2, 2, 0, [HF], "When equipped: Deal 2 to the strongest enemy.",
-            [ab("on_equip", dmg("strongest_enemy", 2), cond=HAS_ENEMY)], "common",
+B.equipment("spark_rig", "Spark Rig", 2, 2, 0, [HF], "When equipped: Deal 3 to the strongest enemy.",
+            [ab("on_equip", dmg("strongest_enemy", 3), cond=HAS_ENEMY)], "common",
             "a robotic arm attachment with twin electrodes crackling with violet sparks", subtypes=RIG)
 B.equipment("ward_rig", "Ward Rig", 1, 0, 2, [HF], "When equipped: Grant my wielder Barrier this round.",
             [ab("on_equip", grant("self", "barrier", "round"))], "common",

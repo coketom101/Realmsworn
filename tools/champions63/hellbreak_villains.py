@@ -315,8 +315,8 @@ ch = B.champion("harrow", "Harrow Crane", "The Hunter Who Turned", HB, "a burnt-
                 "he hunts any more.",
                 "midrange", ["removal", "growth"], "intermediate", ["assault", "removal"], "fiend", "horns")
 B.form("harrow", "Harrow Crane", 4, 5, 5, ["challenger"],
-       "When summoned: Make the strongest enemy Quarry. Level up: You have 2 Trophies.",
-       [ab("on_summon", grant("strongest_enemy", QR), cond=HAS_ENEMY)],
+       "When summoned: Make the strongest enemy Quarry and deal 2 to it. Level up: You have 2 Trophies.",
+       [ab("on_summon", grant("strongest_enemy", QR), dmg("strongest_enemy", 2), cond=HAS_ENEMY)],
        "a weathered old hunter with a grey beard and long grey hair, a long brown oilskin coat, a revolver and a "
        "wood-axe, a scar across one eye",
        level_up=lu("trophies", 2, "harrow_2"))
@@ -346,8 +346,8 @@ B.spell("old_snare", "Old Snare", 1, "burst", "Make an enemy Quarry and Stun it.
 B.unit("taxidermist", "Taxidermist", 3, 2, 4, [], "When a Quarry dies, draw 1 (once a round).",
        [ab("enemy_dies", draw(1), cond=QUARRY_DIES, per_round=1)], "common",
        "a hunched demon stitching a stuffed demon head onto a plaque", subtypes=FIEND)
-B.landmark("trap_line", "Trap Line", 2, "Round Start: Make the weakest enemy Quarry.",
-           [rs(grant("weakest_enemy", QR), cond=HAS_ENEMY)], "common",
+B.landmark("trap_line", "Trap Line", 2, "Round Start: Make the weakest enemy Quarry and deal 1 to it.",
+           [rs(grant("weakest_enemy", QR), dmg("weakest_enemy", 1), cond=HAS_ENEMY)], "common",
            "a line of rusted bear traps across a park path at night")
 B.unit("thorn_stalker", "Thorn Stalker", 4, 4, 4, ["challenger"], "When a Quarry dies, grant me +2|+0.",
        [ab("enemy_dies", perm("self", 2, 0), cond=QUARRY_DIES)], "rare",

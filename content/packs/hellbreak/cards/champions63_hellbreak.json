@@ -1297,12 +1297,12 @@
             {
               "op": "add_counter",
               "counter": "flair",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
       ],
-      "text": "When I'm equipped, gain 1 Flair. Level up: You've swapped equipment 2 times.",
+      "text": "When I'm equipped, gain 2 Flair. Level up: You've swapped equipment 2 times.",
       "level_up": {
         "counter": "equip_swaps",
         "at_least": 2,
@@ -1436,7 +1436,7 @@
       "type": "equipment",
       "cost": 1,
       "power": 1,
-      "health": 0,
+      "health": 1,
       "keywords": [
         "hellbreak:hellforged"
       ],
@@ -1490,7 +1490,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -1505,7 +1505,7 @@
           ]
         }
       ],
-      "text": "When equipped: Deal 2 to the strongest enemy.",
+      "text": "When equipped: Deal 3 to the strongest enemy.",
       "subtypes": [
         "arm",
         "rig"

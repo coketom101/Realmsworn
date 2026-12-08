@@ -553,6 +553,9 @@ static func option_box(b, title, detail = "", detail_color = GOLD):
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color", "font_disabled_color"]:
 		b.add_theme_color_override(c, Color(0, 0, 0, 0))
 	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if str(b.tooltip_text) == "":
+		b.tooltip_text = b.text   # the words show in the labels below (trimmed when narrow); the whole line on hover
 	b.custom_minimum_size.y = 58 if detail != "" else 44
 	var m = MarginContainer.new()
 	m.name = "OptionText"

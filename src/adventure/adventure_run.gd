@@ -1211,6 +1211,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		state["status"] = "lost"
 		_log("Defeated at " + current_node().get("name", "a battle"))
 		return true
+	var gold_before = int(state["gold"])
 	state["stats"]["damage_taken"] += max(0, state["nexus"] - nexus_left)
 	# Flawless: won without the Nexus ending lower than it started (secret conditions and scores count these).
 	if nexus_left >= int(state["nexus"]):
@@ -1284,6 +1285,11 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	if not event_fight and legendary_relic_stop(current_node()):
 		reward = _with_tail(reward, {"choose": "relic", "min_rarity": "legendary", "count": LEGENDARY_OFFER})
 	_grant(reward)
+	# PoC's reward page says "You also receive +N gold": everything this win paid (stop reward, bounties, trials,
+	# flawless, curses, powers), kept on the first choice it offers
+	var won_gold = int(state["gold"]) - gold_before
+	if won_gold > 0 and typeof(state.get("offer")) == TYPE_DICTIONARY and not state["offer"].is_empty():
+		state["offer"]["gold_won"] = won_gold
 	return true
 
 # ---------- legendary relics (overhaul Phase 2, Thomas 2026-12-06) ----------

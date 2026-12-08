@@ -69,6 +69,7 @@ NOUNS = {
     "spurts": ("Growth Spurt", "Growth Spurts"), "parts": ("Part", "Parts"), "thistlings_called": ("Thistling called", "Thistlings called"),
 }
 COUNT_RE = re.compile(r"\b([Cc])ount (\d+) toward my level-up")
+NAMED_COUNT_RE = re.compile(r"\b([Cc])ount (\d+ [A-Za-z' -]+? toward my level-up)")
 
 
 def head_counter(star):
@@ -83,6 +84,11 @@ def head_counter(star):
 
 def name_head(star):
     """"Count 2 toward my level-up" -> "Add 2 Roars toward my level-up" (the counter the head start raises)."""
+    named = NAMED_COUNT_RE.search(star.text)
+    if named and not COUNT_RE.search(star.text):  # "count 2 equips toward ..." already names it: say "add"
+        verb = "Add" if named.group(1) == "C" else "add"
+        star.text = star.text[:named.start()] + verb + " " + named.group(2) + star.text[named.end():]
+        return star
     m = COUNT_RE.search(star.text)
     counter = head_counter(star)
     if not m or not counter:
@@ -132,6 +138,13 @@ ENGINES = {
     "astra_elight:champ_elight_aurelian": {3: E(
         "When you draw a card, grant a random ally Judgement.",
         A("card_drawn", kw("random_ally", JUDGEMENT), cond=ALLY_UP))},
+    "base:champ_orla": {1: E(
+        "When you equip an ally, grant it +2|+1, and +1|+1 more if it's a Smith.",
+        A("ally_equipped", buff("event_unit", 2, 1)),
+        A("ally_equipped", buff("event_unit", 1, 1, with_subtype="smith")))},
+    "astra_elight:champ_benedikt": {1: E(
+        "Every ally you equip is blessed at the forge: +2|+2 and Reliquary.",
+        A("ally_equipped", buff("event_unit", 2, 2), kw("event_unit", "astra_elight:reliquary")))},
     "astra_elight:champ_celestine": {1: E(
         "Round Start: Grant the costliest unit in your hand +1|+1. When you summon an ally that costs 5 or more, "
         "Anoint once more.",
@@ -384,8 +397,17 @@ ENGINES = {
         A("ally_equipped", buff("event_unit", 2, 2)),
         A("card_created", op("reduce_cost", cards="newest_hand_card", amount=1), cond=card_is("beyond:training_frame")))},
     "beyond:champ_tavi": {1: E(
-        "When an ally strikes the enemy Nexus, grant it +1|+1 and the units in your hand +1|+0.",
+        "Each Nexus strike lifts the clan: the striker gets +1|+1 and your units in hand +1|+0.",
         A("ally_strikes_nexus", buff("event_unit", 1, 1), op("buff_hand", cards="hand_units", power=1, health=0)))},
+    "beyond:champ_vyrrith": {1: E(
+        "Drakes you summon shed their skin: +2|+2 and Molt.",
+        A("ally_summoned", buff("event_unit", 2, 2), kw("event_unit", "beyond:molt"), cond=card_sub("drake")))},
+    "beyond:champ_saphiri": {1: E(
+        "Each spell you cast warms your weakest ally: +1|+1 and Solar.",
+        A("spell_cast", buff("weakest_ally", 1, 1), kw("weakest_ally", "beyond:solar"), cond=ALLY_UP))},
+    "beyond:champ_sumi": {1: E(
+        "Each spell you cast feeds the brush: your Inked allies get +1|+1.",
+        A("spell_cast", buff("all_allies", 1, 1, with_keyword="beyond:inked")))},
     "beyond:champ_thale": {3: E(
         "When an ally with Clue attacks, the strongest enemy becomes Vulnerable this round and your attacker gets +1|+1.",
         A("ally_attacks", tkw("strongest_enemy", "vulnerable"), temp("event_unit", 1, 1), cond=[has_kw(CLUE), ENEMY_UP]))},
@@ -403,7 +425,7 @@ ENGINES = {
         "Round End: Grant your allies with Fireproof +1|+1, then deal 1 to every enemy without Fireproof.",
         RE(buff("all_allies", 1, 1, with_keyword=FIREPROOF), dmg("all_enemies", 1, without_keyword=FIREPROOF)))},
     "expansion1:champ_ebba": {1: E(
-        "When you summon an ally, grant it +1|+1. An ally that costs 2 or less also gets Warcry.",
+        "Every ally you summon joins the levy with +1|+1; one that costs 2 or less also gets Warcry.",
         A("ally_summoned", buff("event_unit", 1, 1)),
         A("ally_summoned", kw("event_unit", "warcry"), cond=cmp(stat("cost", "event_unit"), "<=", 2)))},
     "expansion1:champ_grenna": {3: E(
@@ -423,7 +445,7 @@ ENGINES = {
     "expansion1:champ_hrodna": {1: E(
         "When an ally kills an enemy, grant it +1|+1, or +2|+2 if it's a Gladiator.",
         A("ally_kills", buff("event_unit", 1, 1)),
-        A("ally_kills", buff("event_unit", 1, 1), cond=card_sub("gladiator")))},
+        A("ally_kills", buff("event_unit", 1, 1, with_subtype="gladiator")))},
     "expansion1:champ_ulfra": {1: E(
         "Round Start: Grant your strongest ally +1|+1 and Mighty.",
         RS(buff("strongest_ally", 1, 1), kw("strongest_ally", MIGHTY), cond=ALLY_UP))},
@@ -444,6 +466,48 @@ ENGINES = {
 }
 
 
+# ------------------------------------------------------------------------------------------- step 3: other stars, items
+# Stars past the openers and signature card item rules that read like another champion's (tools/uniqueness_check.py):
+# each keeps what it did and gains a twist of its own.
+FIXES = {
+    "expansion1:champ_quenna": {4: E(
+        "Vulnerable enemies take 1 more damage from everything. Each one that dies pays you 1 adventure gold.",
+        A("game_start", op("keyword_rule", keyword="vulnerable", rule="damage", amount=1, on="enemies")),
+        A("enemy_dies", op("gain_gold", amount=1), cond=has_kw("vulnerable")))},
+    "expansion1:champ_mordecai": {4: E(
+        "When you cast a spell, add 1 more Ink, or 2 if it costs 3 or more.",
+        A("spell_cast", ctr("ink", 1), ctr("ink_written", 1)),
+        A("spell_cast", ctr("ink", 1), ctr("ink_written", 1), cond=cmp({"event_cost": True}, ">=", 3)))},
+}
+
+ATTACK = "on_attack"
+# champion id -> (rule text, abilities): replaces the signature item's rule (the stats and keywords stay).
+SIG_RULES = {
+    "expansion1:champ_tharald": (
+        "When I attack: Grant your Rimeborn allies +1|+1 this round and Frostbite the strongest enemy.",
+        [A(ATTACK, temp("all_allies", 1, 1, with_subtype="rimeborn")),
+         A(ATTACK, op("frostbite", target="strongest_enemy"), cond=ENEMY_UP)]),
+    "expansion1:champ_hulda": (
+        "When I kill a unit: Grant your Smith allies +1|+1 and Forge me 1.",
+        [A("on_kill", buff("all_allies", 1, 1, with_subtype="smith"), op("forge", target="self", amount=1))]),
+    "beyond:champ_daigo": (
+        "When I attack: Grant all attacking allies +1|+1 this round and 1 Drumbeat each.",
+        [A(ATTACK, temp("attacking_allies", 1, 1), stacks("attacking_allies", "beyond:drumbeat", 1))]),
+    "beyond:champ_ozzie": (
+        "When I attack: Grant your Drone allies +1|+0 and Quick Attack this round.",
+        [A(ATTACK, temp("all_allies", 1, 0, with_subtype="drone"), tkw("all_allies", "quick_attack", with_subtype="drone"))]),
+    "expansion1:champ_vessa": (
+        "When I attack: Summon two Broodlings.",
+        [A(ATTACK, op("summon", card="base:broodling", count=2))]),
+    "expansion1:champ_morel": (
+        "When I attack: Summon a Spore and heal me 2.",
+        [A(ATTACK, op("summon", card="expansion1:spore"), heal("self", 2))]),
+    "expansion1:champ_brannoc": (
+        "When I attack: Grant me 2 Sunder and 1 Ember.",
+        [A(ATTACK, stacks("self", "sunder", 2), stacks("self", "ember", 1))]),
+}
+
+
 def apply(designs):
     """designs: {champion id: Champ} from tools/star_rewrite.designs(); changes their 1-stars and 3-stars in place."""
     for cid, c in designs.items():
@@ -456,7 +520,12 @@ def apply(designs):
                 c.stars[1] = S(old.name, (sentence + " " + eng.text).strip(), *(head + eng.abilities))
             else:
                 c.stars[n] = S(old.name, eng.text, *eng.abilities)
+        for n, eng in FIXES.get(cid, {}).items():
+            c.stars[n] = S(c.stars[n].name, eng.text, *eng.abilities)
+        if cid in SIG_RULES:
+            c.item_rule, abilities = SIG_RULES[cid]
+            c.item_abilities = list(abilities)
         if 1 in c.stars:
             name_head(c.stars[1])
-    unknown = sorted(set(ENGINES) - set(designs))
+    unknown = sorted((set(ENGINES) | set(FIXES) | set(SIG_RULES)) - set(designs))
     assert not unknown, "star_openers: no star design for " + ", ".join(unknown)

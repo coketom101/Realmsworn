@@ -41,7 +41,7 @@
     "base:syn_thievery",
     "base:syn_evasion"
    ],
-   "text": "When you summon an ally with Elusive, grant it Pickpocket.",
+   "text": "Elusive allies you summon learn the trade: Pickpocket and +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -50,6 +50,24 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "pickpocket",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "elusive"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
        "duration": "permanent"
       }
      ],
@@ -200,7 +218,7 @@
     "base:syn_death",
     "base:syn_empower"
    ],
-   "text": "When an enemy dies, grant your weakest ally Grudge.",
+   "text": "Every enemy that dies leaves a Grudge behind: your weakest ally takes it and +1|+0.",
    "abilities": [
     {
      "trigger": "enemy_dies",
@@ -209,6 +227,28 @@
        "op": "grant_keyword",
        "target": "weakest_ally",
        "keyword": "grudge",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
        "duration": "permanent"
       }
      ],
@@ -343,7 +383,7 @@
     "base:syn_spells",
     "base:syn_empower"
    ],
-   "text": "When you cast a spell, grant your weakest ally Spellbound.",
+   "text": "When you cast a spell, bind it to your weakest ally: Spellbound and +0|+1.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -353,6 +393,28 @@
        "target": "weakest_ally",
        "keyword": "spellbound",
        "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -440,7 +502,7 @@
     "base:syn_bulwark",
     "base:syn_lockdown"
    ],
-   "text": "When you summon an ally with 4 or more Health, grant it Undertow.",
+   "text": "Allies you summon with 4 or more Health ride the riptide: Undertow and +0|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -449,6 +511,29 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "undertow",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "health",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
        "duration": "permanent"
       }
      ],
@@ -1607,7 +1692,7 @@
     "base:syn_assault",
     "base:syn_swarm"
    ],
-   "text": "When you summon an ally, grant it Oathbound and Warcry.",
+   "text": "Every ally you summon swears to the crown: Oathbound, Warcry and +0|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1622,6 +1707,18 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "warcry",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
        "duration": "permanent"
       }
      ]

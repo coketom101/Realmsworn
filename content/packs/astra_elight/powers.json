@@ -6,7 +6,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Game Start: Count 4 cards drawn toward my level-up. When an ally with Judgement attacks, heal your Nexus 2 and grant it +1|+0 this round.",
+      "text": "Game Start: Add 4 cards drawn toward my level-up. When an ally with Judgement attacks, heal your Nexus 2 and grant it +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",

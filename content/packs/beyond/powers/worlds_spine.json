@@ -2108,7 +2108,7 @@
     "base:syn_assault",
     "base:syn_swarm"
    ],
-   "text": "When you summon an ally with Roar, grant your allies +0|+1.",
+   "text": "When you summon an ally with Roar, the drums answer: your allies get +0|+1 and the Roarer +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2118,6 +2118,24 @@
        "target": "all_allies",
        "power": 0,
        "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:roar"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
        "duration": "permanent"
       }
      ],

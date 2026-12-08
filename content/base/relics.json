@@ -632,7 +632,7 @@
       "id": "base:relic_watch_lantern",
       "name": "Watch Lantern",
       "rarity": "epic",
-      "text": "Rhoswen only. When an ally blocks, grant it +1|+2.",
+      "text": "Rhoswen only. When an ally blocks, grant it +1|+2 and your other allies +0|+1.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -642,6 +642,18 @@
               "target": "event_unit",
               "power": 1,
               "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -1153,7 +1165,7 @@
       "name": "Cracked Sundial",
       "rarity": "rare",
       "archetype": "landmarks",
-      "text": "Round Start: Advance your landmarks 1.",
+      "text": "Round Start: Advance your landmarks 1. When a countdown of yours ends, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1162,6 +1174,28 @@
               "op": "advance_countdown",
               "target": "all_ally_landmarks",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

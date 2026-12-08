@@ -166,7 +166,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Game Start: Create a Read the Field in hand and count 2 Insight toward my level-up. When one of your Gambits comes true, grant your champions +2|+2.",
+      "text": "Game Start: Create a Read the Field in hand and add 2 Insight toward my level-up. When one of your Gambits comes true, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",

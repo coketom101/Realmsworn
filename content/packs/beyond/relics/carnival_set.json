@@ -425,7 +425,7 @@
    "rarity": "epic",
    "archetype": "swarm",
    "universal": true,
-   "text": "Round Start: If you have 4 or more allies, grant all allies +1|+0 this round.",
+   "text": "Round Start: With 4 or more allies the show begins: all allies get +1|+0 this round and your weakest +1|+1 for good.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -436,6 +436,28 @@
        "power": 1,
        "health": 0,
        "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ],
      "conditions": [

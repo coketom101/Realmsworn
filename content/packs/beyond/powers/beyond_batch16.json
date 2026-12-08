@@ -558,7 +558,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_saphiri",
-      "text": "Game Start: Add 2 spells toward my level-up. When you cast a spell, grant your weakest ally +1|+1.",
+      "text": "Game Start: Add 2 spells toward my level-up. Each spell you cast warms your weakest ally: +1|+1 and Solar.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -579,6 +579,22 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:solar",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

@@ -378,13 +378,8 @@
               "target": "event_unit",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_subtype",
-              "subtype": "gladiator"
+              "duration": "permanent",
+              "with_subtype": "gladiator"
             }
           ]
         }

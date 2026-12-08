@@ -144,7 +144,7 @@
       "id": "base:relic_scavengers_sack",
       "name": "Scavenger's Sack",
       "rarity": "common",
-      "text": "When an enemy dies, grant your weakest ally +2|+2.",
+      "text": "When an enemy dies, grant your weakest ally +2|+2 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -155,6 +155,16 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }

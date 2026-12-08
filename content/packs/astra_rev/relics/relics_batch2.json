@@ -175,7 +175,7 @@
       "rarity": "rare",
       "archetype": "giants",
       "universal": true,
-      "text": "Round Start: Reduce the cost of the costliest unit in your hand by 1.",
+      "text": "Round Start: Breathe in: the costliest unit in your hand costs 1 less and gets +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -184,6 +184,17 @@
               "op": "reduce_cost",
               "cards": "costliest_hand_unit",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "costliest_hand_unit",
+              "power": 1,
+              "health": 1
             }
           ]
         }
@@ -220,7 +231,7 @@
       "rarity": "rare",
       "archetype": "entropy",
       "universal": true,
-      "text": "Round End: Deal 1 to all enemies without Endure.",
+      "text": "Round End: Deal 1 to all enemies without Endure and 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -230,6 +241,16 @@
               "target": "all_enemies",
               "amount": 1,
               "without_keyword": "astra_rev:endure"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
             }
           ]
         }
@@ -326,7 +347,7 @@
       "rarity": "epic",
       "archetype": "gestate",
       "universal": true,
-      "text": "When you play a unit, grant the units still in your hand +1|+1.",
+      "text": "When you play a unit, grant the units still in your hand +1|+1, or +2|+2 when it costs 6 or more.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -342,6 +363,31 @@
             {
               "type": "event_card_type",
               "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 6
             }
           ]
         }

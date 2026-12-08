@@ -167,7 +167,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_vesna",
-      "text": "Game Start: Count 2 discards toward my level-up and create a Burn the Notes. When you discard a card, deal 1 to the weakest enemy and the enemy Nexus.",
+      "text": "Game Start: Add 2 discards toward my level-up and create a Burn the Notes. When you discard a card, deal 1 to the weakest enemy and the enemy Nexus.",
       "abilities": [
         {
           "trigger": "game_start",

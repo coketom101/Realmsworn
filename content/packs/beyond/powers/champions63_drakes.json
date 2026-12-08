@@ -1193,7 +1193,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "Game Start: Add 2 Wingbornes toward my level-up. When an ally strikes the enemy Nexus, grant it +1|+1 and the units in your hand +1|+0.",
+      "text": "Game Start: Add 2 Wingbornes toward my level-up. Each Nexus strike lifts the clan: the striker gets +1|+1 and your units in hand +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1733,7 +1733,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Add 2 Molts toward my level-up. When you summon a drake, grant it +2|+2.",
+      "text": "Game Start: Add 2 Molts toward my level-up. Drakes you summon shed their skin: +2|+2 and Molt.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1753,6 +1753,12 @@
               "target": "event_unit",
               "power": 2,
               "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "beyond:molt",
               "duration": "permanent"
             }
           ],

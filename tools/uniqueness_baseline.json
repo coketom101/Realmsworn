@@ -1,41 +1,9 @@
 {
- "note": "Repeats waiting for their rewrite (tools/uniqueness_check.py). Only ever shrink this.",
+ "note": "Repeats waiting for their rewrite (tools/uniqueness_check.py). Only ever shrink this. Since uniqueness step 3 (2026-12-08) only 2-star pairs are left: every 2-star opens with 'Gain 1 mana gem' by design, and tests/test_uniqueness.py refuses any other pair here.",
  "pairs": [
-  [
-   "base:mark_orla",
-   "beyond:star_durga_6"
-  ],
-  [
-   "base:relic_cracked_sundial",
-   "beyond:star_vashka_4"
-  ],
-  [
-   "base:relic_crown_of_twin_echoes",
-   "base:star_lio_6"
-  ],
-  [
-   "base:relic_salvo_cartridge",
-   "beyond:star_ysra_4"
-  ],
   [
    "base:star_tamsin_2",
    "expansion1:star_ilvane_2"
-  ],
-  [
-   "base:star_veyra_2",
-   "base:star_veyra_2"
-  ],
-  [
-   "base:star_veyra_4",
-   "base:star_veyra_4"
-  ],
-  [
-   "base:star_veyra_5",
-   "base:star_veyra_5"
-  ],
-  [
-   "base:star_veyra_6",
-   "base:star_veyra_6"
   ],
   [
    "astra_rev:star_morvath_2",
@@ -50,16 +18,8 @@
    "expansion1:star_vessa_2"
   ],
   [
-   "beyond:star_ada_4",
-   "expansion1:star_quenna_4"
-  ],
-  [
    "base:star_mirela_2",
    "expansion1:star_ambrel_2"
-  ],
-  [
-   "base:relic_bellows_heart",
-   "expansion1:star_brannoc_4"
   ],
   [
    "astra_elight:star_aldwin_2",
@@ -94,10 +54,6 @@
    "expansion1:star_vessa_2"
   ],
   [
-   "base:relic_plague_bell",
-   "base:star_velzhar_4"
-  ],
-  [
    "base:star_rhoswen_2",
    "expansion1:star_corisande_2"
   ],
@@ -116,10 +72,6 @@
   [
    "beyond:star_ashenti_2",
    "expansion1:star_corisande_2"
-  ],
-  [
-   "beyond:star_brunhar_1",
-   "beyond:star_halden_1"
   ],
   [
    "beyond:star_brunhar_2",
@@ -208,6 +160,26 @@
   [
    "expansion1:star_corisande_2",
    "expansion1:star_twins_2"
+  ],
+  [
+   "astra_torment:star_hollowmaw_2",
+   "astra_torment:star_malachar_2"
+  ],
+  [
+   "beyond:star_mae_2",
+   "beyond:star_nnel_2"
+  ],
+  [
+   "expansion1:star_brynja_2",
+   "hellbreak:star_velvetine_2"
+  ],
+  [
+   "expansion1:star_sigrun_2",
+   "expansion1:star_teodric_2"
+  ],
+  [
+   "expansion1:star_thyra_2",
+   "hellbreak:star_velvetine_2"
   ]
  ]
 }

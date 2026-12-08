@@ -261,7 +261,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "When you cast a spell, add 1 more Ink.",
+      "text": "When you cast a spell, add 1 more Ink, or 2 if it costs 3 or more.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -275,6 +275,31 @@
               "op": "add_counter",
               "counter": "ink_written",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ink",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "ink_written",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }

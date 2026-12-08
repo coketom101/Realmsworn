@@ -98,7 +98,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "Game Start: Count 3 enemy cards played toward my level-up. When your opponent plays a card, grant your strongest ally +1|+0.",
+      "text": "Game Start: Add 3 enemy cards played toward my level-up. When your opponent plays a card, grant your strongest ally +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",

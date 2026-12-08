@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dain",
-      "text": "Game Start: Create a Call Out in hand and count 2 Rivals toward my level-up. When a Rival is defeated, grant your champions +2|+2.",
+      "text": "Game Start: Create a Call Out in hand and add 2 Rivals toward my level-up. When a Rival is defeated, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -114,7 +114,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vessa",
-      "text": "Game Start: Count 2 Broodlings toward my level-up and create a Lay Eggs in hand. When you summon an ally other than a Broodling, grant it Brood 1 and +0|+1.",
+      "text": "Game Start: Add 2 Broodlings toward my level-up and create a Lay Eggs in hand. When you summon an ally other than a Broodling, grant it Brood 1 and +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -347,7 +347,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Game Start: Create a Muster Horn in hand and count 2 recruits toward my level-up. When you summon an ally, grant it +1|+1. An ally that costs 2 or less also gets Warcry.",
+      "text": "Game Start: Create a Muster Horn in hand and add 2 recruits toward my level-up. Every ally you summon joins the levy with +1|+1; one that costs 2 or less also gets Warcry.",
       "abilities": [
         {
           "trigger": "game_start",

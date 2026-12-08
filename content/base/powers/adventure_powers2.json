@@ -922,7 +922,7 @@
       "rarity": "rare",
       "archetype": "pickpocket",
       "universal": true,
-      "text": "When an ally strikes the enemy Nexus, Filch 1 (steal the top card of the enemy deck).",
+      "text": "When an ally strikes the enemy Nexus, it Filches 1 (the top card of the enemy deck) and gets +1|+0.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -931,6 +931,18 @@
               "op": "steal_card",
               "from": "deck",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -986,7 +998,7 @@
       "rarity": "rare",
       "archetype": "equipment",
       "universal": true,
-      "text": "When you equip an ally, Forge it 2.",
+      "text": "When you equip an ally, quench it: Forge it 2 and heal it 3.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -995,6 +1007,16 @@
               "op": "forge",
               "target": "event_unit",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "event_unit",
+              "amount": 3
             }
           ]
         }
@@ -2644,7 +2666,7 @@
       "rarity": "rare",
       "archetype": "spellbound",
       "universal": true,
-      "text": "When you cast a spell, grant your strongest ally Spellbound.",
+      "text": "When you cast a spell, grant your strongest ally Spellbound. A spell that costs 3 or more also gives it +1|+1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2654,6 +2676,36 @@
               "target": "strongest_ally",
               "keyword": "spellbound",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -2752,7 +2804,7 @@
       "rarity": "epic",
       "archetype": "ascendant",
       "universal": true,
-      "text": "When your champion levels up, grant all allies Ascendant.",
+      "text": "When your champion levels up, grant all allies Ascendant and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -2762,6 +2814,16 @@
               "target": "all_allies",
               "keyword": "ascendant",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }

@@ -3838,8 +3838,30 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "When summoned: Turn the weakest enemy with 1 or less Power into a Wind-up Toy.",
+      "text": "When summoned: Wind the key: the weakest enemy gets -1|-0, then becomes a Wind-up Toy if it has 1 or less Power.",
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
         {
           "trigger": "on_summon",
           "effects": [

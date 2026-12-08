@@ -282,7 +282,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Game Start: Create a random Pact in hand and count 1 Oath toward my level-up. Round Start: If you owe a Debt, gain 1 spell mana and grant your champions +1|+1 this round.",
+      "text": "Game Start: Create a random Pact in hand and add 1 Oath toward my level-up. Round Start: If you owe a Debt, gain 1 spell mana and grant your champions +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",

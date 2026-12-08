@@ -164,7 +164,7 @@
       ],
       "champion": "expansion1:champ_brannoc",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I attack: Grant me 2 Sunder.",
+      "text": "+1|+1 and Tough. When I attack: Grant me 2 Sunder and 1 Ember.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -179,6 +179,12 @@
               "target": "self",
               "keyword": "sunder",
               "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "ember",
+              "amount": 1
             }
           ]
         }
@@ -662,7 +668,7 @@
       ],
       "champion": "expansion1:champ_hulda",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm. When I kill a unit: Grant your Smith allies +1|+1.",
+      "text": "+2|+1 and Overwhelm. When I kill a unit: Grant your Smith allies +1|+1 and Forge me 1.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -679,6 +685,11 @@
               "health": 1,
               "duration": "permanent",
               "with_subtype": "smith"
+            },
+            {
+              "op": "forge",
+              "target": "self",
+              "amount": 1
             }
           ]
         }
@@ -936,7 +947,7 @@
       ],
       "champion": "expansion1:champ_morel",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When I attack: Summon a Spore.",
+      "text": "+1|+2 and Regeneration. When I attack: Summon a Spore and heal me 2.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -949,6 +960,11 @@
             {
               "op": "summon",
               "card": "expansion1:spore"
+            },
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 2
             }
           ]
         }
@@ -1571,7 +1587,7 @@
       ],
       "champion": "expansion1:champ_tharald",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Grant your Rimeborn allies +1|+1 this round.",
+      "text": "+1|+1 and SpellShield. When I attack: Grant your Rimeborn allies +1|+1 this round and Frostbite the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1588,6 +1604,25 @@
               "health": 1,
               "duration": "round",
               "with_subtype": "rimeborn"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1735,7 +1770,7 @@
       ],
       "champion": "expansion1:champ_vessa",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. When I attack: Summon a Broodling.",
+      "text": "+1|+1 and Overwhelm. When I attack: Summon two Broodlings.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1747,7 +1782,8 @@
           "effects": [
             {
               "op": "summon",
-              "card": "base:broodling"
+              "card": "base:broodling",
+              "count": 2
             }
           ]
         }

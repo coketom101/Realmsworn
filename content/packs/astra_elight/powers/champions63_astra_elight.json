@@ -227,7 +227,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Add 2 passes toward my level-up. When you equip an ally, grant it +2|+2.",
+      "text": "Game Start: Add 2 passes toward my level-up. Every ally you equip is blessed at the forge: +2|+2 and Reliquary.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -247,6 +247,12 @@
               "target": "event_unit",
               "power": 2,
               "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:reliquary",
               "duration": "permanent"
             }
           ]

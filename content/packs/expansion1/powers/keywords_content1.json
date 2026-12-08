@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tansy",
-      "text": "Game Start: Steal the top 2 cards of the enemy deck and count 2 stolen cards toward my level-up. When you steal a card, grant your champions +1|+1.",
+      "text": "Game Start: Steal the top 2 cards of the enemy deck and add 2 stolen cards toward my level-up. When you steal a card, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -104,7 +104,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_seren",
-      "text": "Game Start: Create a Glinting Cut in hand and count 4 Spectral Blades toward my level-up. Your Spectral Blades have +1|+1.",
+      "text": "Game Start: Create a Glinting Cut in hand and add 4 Spectral Blades toward my level-up. Your Spectral Blades have +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -200,7 +200,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brannoc",
-      "text": "Game Start: Count 4 keyword stacks toward my level-up. Round Start: Grant your strongest ally 2 Ember.",
+      "text": "Game Start: Add 4 keyword stacks toward my level-up. Round Start: Grant your strongest ally 2 Ember.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -292,7 +292,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_oriel",
-      "text": "Game Start: Count 4 keyword stacks toward my level-up. When you summon an ally, grant it 1 Bloom and +0|+1.",
+      "text": "Game Start: Add 4 keyword stacks toward my level-up. When you summon an ally, grant it 1 Bloom and +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",

@@ -333,7 +333,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Game Start: Count 3 cards created toward my level-up and Conjure a spell that costs 2 or less. When you create a card, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 3 cards created toward my level-up and Conjure a spell that costs 2 or less. When you create a card, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",

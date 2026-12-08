@@ -2578,7 +2578,7 @@
     "base:syn_evasion",
     "base:syn_assault"
    ],
-   "text": "When an ally strikes the enemy Nexus, grant your other allies +1|+0 this round.",
+   "text": "When an ally strikes the enemy Nexus, it gets +0|+1 for good and your other allies +1|+0 this round.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -2589,6 +2589,18 @@
        "power": 1,
        "health": 0,
        "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }

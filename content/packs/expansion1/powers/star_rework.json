@@ -1009,7 +1009,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_quenna",
-      "text": "Marked (Vulnerable) enemies take 1 more damage from everything.",
+      "text": "Vulnerable enemies take 1 more damage from everything. Each one that dies pays you 1 adventure gold.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1020,6 +1020,21 @@
               "rule": "damage",
               "amount": 1,
               "on": "enemies"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "vulnerable"
             }
           ]
         }

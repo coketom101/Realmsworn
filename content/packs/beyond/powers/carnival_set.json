@@ -97,7 +97,7 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "When you summon an ally with 5 or more Health, grant it +1|+0.",
+   "text": "When you summon an ally with 5 or more Health, it rings the bell: +1|+0, and 1 damage to the strongest enemy.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -119,6 +119,35 @@
        },
        "op": ">=",
        "right": 5
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "health",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

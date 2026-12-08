@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 from relic_designs import astra, base, beyond, exp1, upgrades  # noqa: E402
 import uniqueness_pass  # noqa: E402
-UNIQUE_TEXT = {k: w["text"] for k, w in uniqueness_pass.REWRITES.items()}
+UNIQUE_TEXT = uniqueness_pass.final_texts()
 
 FRAGMENT = "relics_batch2.json"
 MAX_TEXT = 120

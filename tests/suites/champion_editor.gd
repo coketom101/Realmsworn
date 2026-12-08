@@ -169,7 +169,7 @@ func test_validator_checks_champion_fields():
 		["forms", ["base:bolt"], "must be a unit"],
 		["unlock", {"wins": 3}, "unknown unlock rule"],
 		["unlock", {"champion_level": {ch: 5}}, "unlock needs an unknown champion"],
-		["level_rewards", [{"level": 1, "reward": {"max_nexus": 1}}], "level must be 2 to 50"],
+		["level_rewards", [{"level": 0, "reward": {"max_nexus": 1}}], "level must be 1 to 50"],
 		["level_rewards", [{"level": 4, "reward": {"gold_rain": 1}}], "unknown effect"],
 		["level_rewards", [{"level": 4, "reward": {"cards": ["base:nope"]}}], "unknown card"]]
 	for c in cases:

@@ -367,6 +367,11 @@ UNIQUE = {
             buff("all_allies", 0, 1, with_keyword=X + "thaw"))),
         "When summoned: Frostbite every enemy with 3 or less Power.",
         A("on_summon", frost("all_enemies", max_power=3))),
+    X + "champ_celandine": U(
+        S("Bells in the Pack", "When a Chime rings: Grant the units in your hand +1|+1.",
+          A("chime_rung", op("buff_hand", cards="hand_units", power=1, health=1))),
+        "When I attack: Ring a Chime.",
+        A("on_attack", op("ring", count=1))),
     # ------------------------------------------------------------------ Hikari Academy addition (after 2.1)
     B + "champ_hinako": U(
         S("Shrine of Small Prayers", "When an ally dies: Grant Hinako Everywhere +1|+1, and 1 Devotion if she is on "

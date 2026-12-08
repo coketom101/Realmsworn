@@ -1595,6 +1595,33 @@
       ]
     },
     {
+      "id": "expansion1:journey_celandine",
+      "name": "The Journey of Celandine Galefair",
+      "champion": "expansion1:champ_celandine",
+      "story": [
+        {
+          "name": "The Silent Stair",
+          "intro": "The wind has stopped on the stair to {adventure}, and the chimes hang still.",
+          "outro": "Celandine found the wind sulking in a cave. She sang to it until it came out again."
+        },
+        {
+          "name": "A Chime for Every Pilgrim",
+          "intro": "Pilgrims lost in {adventure} have no chime to guide them home.",
+          "outro": "Celandine hung one chime for each of them. They followed the sound back, one by one."
+        },
+        {
+          "name": "Cracked Glass",
+          "intro": "Someone in {adventure} is smashing the starglass chimes.",
+          "outro": "It was a child who hated the noise. Celandine taught her to make chimes that sing softly."
+        },
+        {
+          "name": "The Whole Mountain Sings",
+          "intro": "Celandine wants every chime in {adventure} to ring at once.",
+          "outro": "They did. People heard it in the valley, and nobody there has forgotten it."
+        }
+      ]
+    },
+    {
       "id": "expansion1:journey_odran",
       "name": "The Journey of Odran Rimeborn",
       "champion": "expansion1:champ_odran",

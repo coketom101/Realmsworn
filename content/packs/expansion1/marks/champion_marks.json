@@ -710,6 +710,18 @@
    "text": "The ice keeps what it swallows."
   },
   {
+   "id": "expansion1:mark_celandine",
+   "name": "Mark of the Chime-Keeper",
+   "champion": "expansion1:champ_celandine",
+   "power": "expansion1:power_mark_celandine",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every pilgrim on the stair gets a chime. Every chime gets a pilgrim."
+  },
+  {
    "id": "expansion1:mark_odran",
    "name": "Mark of the Spirit-Walker",
    "champion": "expansion1:champ_odran",
@@ -1428,6 +1440,18 @@
     "gemstones": 150
    },
    "text": "Under the glacier, everything waits."
+  },
+  {
+   "id": "expansion1:mark_celandine_6",
+   "name": "Mark of the High Wind",
+   "champion": "expansion1:champ_celandine",
+   "power": "expansion1:power_mark_celandine_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When the whole mountain sings, nobody stands still."
   },
   {
    "id": "expansion1:mark_odran_6",

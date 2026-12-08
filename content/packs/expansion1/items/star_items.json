@@ -201,6 +201,33 @@
       ]
     },
     {
+      "id": "expansion1:sig_celandine",
+      "name": "Starglass Pendant",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_celandine",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Elusive. When summoned: Ring a Chime. When I attack: Ring a Chime.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "ring",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_corisande",
       "name": "Reader's Monocle",
       "rarity": "legendary",

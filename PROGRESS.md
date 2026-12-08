@@ -3533,3 +3533,24 @@ turtle, bear or phoenix), in Frostmere, Expansion 1. Built on the champions63 fr
 - Engine: conjure `tokens: true` (only with a subtype), remove_keyword takes with_keyword/without_keyword. New pack
   subtype expansion1:spirit_call (Batch.pack_subtypes). Tests tests/suites/odran_spirits.gd.
 - Sim (champion_matchups games=4 vs the 40 base champions): 86%.
+## Celandine Galefair, the Chime-Keeper (2026-12-07, Thomas: a chime deck)
+- Expansion 1, Starweald (mountain monastery: a patient build-up deck; wind chimes, not bells, because Saint Odile in
+  Eternal Light is the bell champion). Kit in tools/champions63/celandine.py (tag celandine; run
+  tools/champions63/run_chain.sh). Original character; only the "collect chimes to scale" playstyle is borrowed.
+- Engine: card field `chime` (Combat.ring_chime: a Chime rings when drawn, its effects run for the drawer, counters
+  chimes_rung / chimes_rung_round, trigger chime_rung, then a replacement draw only while a non-Chime card is left,
+  so a deck of Chimes never decks you; opening hands send Chimes to the bottom), `chime_pull` (a drawn Chime pulls
+  that many more Chimes from random places in the deck and rings them), op `ring` {count, all} (from the deck, no
+  replacement draw), shuffle_into_deck `together` (one stack; not used by Celandine: Thomas wanted Chimes scattered).
+- Her engine is a level-1 reward power (expansion1:power_wind_through_the_chimes): every summoned ally shuffles
+  1 + (Power + Health) / 6 Chimes, doubled after 8 have rung. Level rewards may now start at level 1 (validator.gd,
+  validate_content.py): use level 1 only for a champion's own always-on engine. core.py Champion.innate holds such
+  powers. Play local and champion_matchups have no level rewards, so she plays there without it: sim her with
+  balance_sweep.py (adventures).
+- Forms: 8 rung -> Wind-Singer (rings 1 on summon and Round Start), 20 rung -> Voice of the High Wind (rings 2,
+  every Chime deals 1 to the enemy Nexus). Keyword Resonant (+1|+0 per Chime). Stars push generation (1/3-star extra
+  Chime per summon, 3-star doubles at 5, 6-star triples) and blessings (4-star two blessings, 5-star team +1|+0).
+- AI: shuffle of own Chimes scores 0.7 each, op ring 1.2 per Chime in deck. card_curve values a Chime shuffle 1.0 and
+  a ring 2.0 each. Tests tests/suites/chimes.gd. Art 37 pictures $0.85 (ledger
+  /mnt/project-files/art/openai_run/celandine_ledger.jsonl), sheet /mnt/project-files/art/new_champions/celandine_galefair.jpg;
+  ElevenLabs champion + Resonant sounds (33 credits).

@@ -7,6 +7,7 @@ extends RefCounted
 #   play(layer, rect, recipe, at, mul, reverse)   draws it over a card (global rect); reverse: the keyword is lost
 #   duration()                          how long one runs at 1x (tweens follow the animation and battle speed)
 const DATA_PATH = "res://assets/keyword_anims.json"
+const Painted = preload("res://src/ui/vfx/painted_fx.gd")   # a painted piece under each sigil (vfx.json keyword_shapes)
 const DURATION = 0.62
 static var speed = 1.0     # BattleFx.speed
 static var flashes = true  # BattleFx.flashes: off keeps the pieces but drops the bright glow
@@ -74,6 +75,7 @@ static func _local(layer, global_pos) -> Vector2:
 static func play(layer, rect, r, at, mul = 1.0, reverse = false, follow = null) -> Variant:
 	if not is_instance_valid(layer) or rect.size == Vector2.ZERO or r.is_empty():
 		return null
+	Painted.keyword_underlay(layer, rect.get_center(), r, max(0.0, at), rect.size.x * clamp(mul, 0.5, 2.0), reverse)
 	var s = make(r, rect.size * clamp(mul, 0.5, 2.0), reverse)
 	s.position = _local(layer, rect.get_center()) - s.size / 2
 	s.follow = follow

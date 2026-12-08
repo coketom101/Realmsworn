@@ -3761,3 +3761,9 @@ Thomas asked for a sweep of why pages take long to load. `tools/screen_sweep.gd`
 - Remembered once instead of per entry: `CardText.glossary` (per keyword table and text), `Marks.ids/own_mark` (sorted once per content), `Goals.achievements` (every group in one pass), `Goals.claimable` (until the profile's bytes or the content change: home visits), `Goals.bought_stars` within a batch, `CardDB.content_card_ids` (while the card table keeps its size), `CardLibrary.filtered` per filter set, UITheme chevron/switch/check icons (drawn pixel by pixel in script).
 - Guard: tests/suites/screen_speed.gd, and the CI job "Screen open times" (tests.yml, not a required check) runs the sweep on PC and phone after a warm-up pass and fails when any screen takes over SCREEN_FAIL_MS (1800 ms, about three times today's slowest).
 - Still slow-ish on first use only: Studio (~0.55 s) and Cards (~0.5 s) first visits are mostly compiling their scripts; Codex first visit after a content change rebuilds and saves its index (~0.95 s once).
+## Painted battle effects (2026-12-08)
+- Thomas approved painted VFX (budget up to $35, $3.36 used): 79 AI-painted effect elements (impacts, slashes, shatters, auras, a 16-frame explosion plus shadow, lightning and healing sheets, boss sigils and smoke, phase cracks, novas, region signatures for all 31 regions/sets, keyword pieces), 1.9 MB as WebP.
+- src/ui/vfx/painted_fx.gd + shaders (painted add/mix in 2D and 3D, shockwave, dissolve); effects are data in assets/vfx/vfx.json.
+- Wired into battles (hits, deaths that burn away, Nexus hits and heals, level-ups, clashes, buffs, Frostbite, ability bolts, casts and champions with their region's signature, boss phases, the finishing blow), boss/elite VS entrances, reward reveals and every keyword sigil.
+- Settings > Display > Painted battle effects (Automatic/Full/Light/Off; Automatic is Light on phones).
+- Tests: tests/suites/painted_fx.gd, tests/test_vfx_art.py.

@@ -6,6 +6,7 @@ extends RefCounted
 # plan() is pure data (tested); hold() lays a card back over each face at once so nothing shows early; play() runs
 # the plan (call it only inside the scene tree).
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 
 const RARITY_COLORS = {"common": Color(0.85, 0.88, 0.95), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const START = 0.18     # seconds before the first card turns
@@ -81,6 +82,8 @@ static func play(widgets, steps, sound = Callable()):
 			w.add_child(b)
 			if sound.is_valid() and s["rarity"] in ["epic", "legendary"]:
 				t.tween_callback(sound.bind("reward"))
+			if Painted.has_effect("reveal_" + str(s["rarity"])):
+				t.tween_callback(func(): Painted.play(w, "reveal_" + str(s["rarity"]), w.get_global_rect().get_center(), 0.0, {"scale": clamp(w.size.x / 220.0, 0.6, 1.4)}))
 			t.tween_property(b, "modulate:a", 1.0, 0.05)
 			t.tween_property(b, "t", 1.0, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			t.tween_callback(b.queue_free)

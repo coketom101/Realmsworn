@@ -1,0 +1,501 @@
+extends RefCounted
+# Painted battle effects: AI-painted elements (a burst, a slash, smoke, a rune circle...) brought to life by shaders
+# (painted.gdshaderinc: frame crossfades, noise warp, erode with a burning rim, tint, glow), plus bent-air shock rings
+# (shockwave.gdshader), cards that burn away when they die (dissolve.gdshader on a CanvasGroup) and glowing trails.
+#
+#   data: assets/vfx/vfx.json (elements + effects made of layers; documented in its "_doc"), pictures in
+#     assets/vfx/elements/<id>.webp, painted on black (prompts and shrinking: tools/art/vfx_art.py). An element whose
+#     picture is missing draws a code-made stand-in (BUILTINS), so every effect works before and without its painting.
+#   plan side (pure data, tested): layers(name, seed, quality) resolves an effect's layers with their random parts.
+#   play side: play(layer, name, global_pos, at, opts) on the 2D board (a Control layer), play_3d(parent, name,
+#     position, at, opts) on a 3D board (camera-facing quads with the same shaders' spatial copies). Both are no-ops
+#     outside the scene tree (tests) and when quality is "off".
+# Quality (settings "painted_fx", main.apply_settings): full, light (no shock rings or dissolves, half the scattered
+# copies: phones) or off. BattleFx.play keeps speed and flashes in step with the battle animations.
+
+const LIB_PATH = "res://assets/vfx/vfx.json"
+const ELEMENT_DIR = "res://assets/vfx/elements/"
+const ADD_SHADER = preload("res://src/ui/vfx/painted_add.gdshader")
+const MIX_SHADER = preload("res://src/ui/vfx/painted_mix.gdshader")
+const ADD_SHADER_3D = preload("res://src/ui/vfx/painted_add_3d.gdshader")
+const MIX_SHADER_3D = preload("res://src/ui/vfx/painted_mix_3d.gdshader")
+const SHOCK_SHADER = preload("res://src/ui/vfx/shockwave.gdshader")
+const DISSOLVE_SHADER = preload("res://src/ui/vfx/dissolve.gdshader")
+const BUILTINS = ["soft", "ring", "streak", "streak_v", "spark", "shard", "smoke"]
+const BLENDS = ["add", "paint", "smoke"]
+const QUALITIES = ["full", "light", "off"]
+const LAYER_KEYS = ["el", "blend", "tint", "size", "s0", "s1", "rot", "spin", "life", "delay", "in", "erode", "warp",
+	"glow", "count", "spread", "drift", "y", "radial", "frames", "frame_count", "edge"]
+
+static var quality = "full"
+static var speed = 1.0
+static var flashes = true      # off: no shock rings and dimmer light (the photosensitive setting)
+static var _lib = {}
+static var _tex = {}           # element id -> Texture2D (painted or built in)
+
+# ---------- data ----------
+
+static func library() -> Dictionary:
+	if _lib.is_empty():
+		var f = FileAccess.open(LIB_PATH, FileAccess.READ)
+		if f != null:
+			var data = JSON.parse_string(f.get_as_text())
+			if typeof(data) == TYPE_DICTIONARY:
+				_lib = data
+	return _lib
+
+static func has_effect(name) -> bool:
+	return library().get("effects", {}).has(name)
+
+static func effect_names() -> Array:
+	var out = library().get("effects", {}).keys()
+	out.sort()
+	return out
+
+static func element_path(id) -> String:
+	return ELEMENT_DIR + str(id) + ".webp"
+
+# Is the element's painting in the game (else its stand-in draws)?
+static func painted(id) -> bool:
+	return not BUILTINS.has(id) and ResourceLoader.exists(element_path(id))
+
+# Sheet layout of an element: [columns, rows, frame count].
+static func sheet_of(id) -> Array:
+	if not painted(id):
+		return [1, 1, 1]
+	var e = library().get("elements", {}).get(id, {})
+	var fr = e.get("frames", [1, 1])
+	return [int(fr[0]), int(fr[1]), int(e.get("frame_count", int(fr[0]) * int(fr[1])))]
+
+# The effect's layers with every random part settled (rot "rand", scatter offsets), one entry per drawn copy.
+# Same name + seed + quality gives the same list. Plain data: the tests and the 3D board can read it.
+static func layers(name, seed_value = 0, q = "") -> Array:
+	q = quality if q == "" else q
+	if q == "off" or not has_effect(name):
+		return []
+	var rng = RandomNumberGenerator.new()
+	rng.seed = hash([name, seed_value])
+	var out = []
+	for spec in library()["effects"][name].get("layers", []):
+		var n = max(1, int(spec.get("count", 1)))
+		if q == "light" and n > 1:
+			n = int(ceil(n / 2.0))
+		for i in range(n):
+			var l = spec.duplicate(true)
+			var rot = spec.get("rot", 0)
+			l["rot"] = rng.randf_range(0.0, 360.0) if str(rot) == "rand" else float(rot)
+			var spread = float(spec.get("spread", 0.0))
+			var off = Vector2.ZERO
+			if n > 1 or spread > 0.0:
+				off = Vector2(rng.randf_range(-spread, spread), rng.randf_range(-spread * 0.5, spread * 0.5))
+			l["offset"] = [off.x, off.y + float(spec.get("y", 0.0))]
+			l["delay"] = float(spec.get("delay", 0.0)) + (i * 0.05 if n > 1 else 0.0)
+			l["life"] = float(spec.get("life", 0.4))
+			l["sheet"] = sheet_of(str(spec.get("el", "soft")))
+			l["seed"] = rng.randf_range(0.0, 50.0)
+			out.append(l)
+	return out
+
+# How long the effect runs, in seconds at speed 1.
+static func duration(name, q = "") -> float:
+	var end = 0.0
+	for l in layers(name, 0, q):
+		end = max(end, float(l["delay"]) + float(l["life"]))
+	var sh = shock_of(name, q)
+	if not sh.is_empty():
+		end = max(end, float(sh.get("life", 0.5)))
+	return end
+
+static func shock_of(name, q = "") -> Dictionary:
+	q = quality if q == "" else q
+	if q != "full" or not flashes or not has_effect(name):
+		return {}
+	return library()["effects"][name].get("shock", {})
+
+# Problems in the library (tests): unknown blend or element, layer keys that do nothing, bad numbers.
+static func check() -> Array:
+	var bad = []
+	var lib = library()
+	var elements = lib.get("elements", {})
+	for id in elements:
+		if not BUILTINS.has(elements[id].get("fallback", "")):
+			bad.append("element %s: fallback must be one of %s" % [id, BUILTINS])
+	for name in lib.get("effects", {}):
+		for spec in lib["effects"][name].get("layers", []):
+			var el = str(spec.get("el", ""))
+			if not BUILTINS.has(el) and not elements.has(el):
+				bad.append("%s: unknown element %s" % [name, el])
+			if not BLENDS.has(spec.get("blend", "add")):
+				bad.append("%s: unknown blend %s" % [name, spec.get("blend")])
+			for k in spec:
+				if not LAYER_KEYS.has(k):
+					bad.append("%s: unknown layer key %s" % [name, k])
+			if float(spec.get("life", 0.4)) <= 0.0 or float(spec.get("size", 100)) <= 0.0:
+				bad.append("%s: life and size must be above 0" % name)
+	return bad
+
+# ---------- pictures ----------
+
+static func texture(id) -> Texture2D:
+	id = str(id)
+	if _tex.has(id) and is_instance_valid(_tex[id]):
+		return _tex[id]
+	var t = null
+	if painted(id):
+		t = load(element_path(id))
+	if t == null:
+		var fb = id if BUILTINS.has(id) else str(library().get("elements", {}).get(id, {}).get("fallback", "soft"))
+		t = _builtin(fb)
+	_tex[id] = t
+	return t
+
+# Code-made stand-ins, white light on black (the shaders tint them).
+static func _builtin(kind) -> Texture2D:
+	var n = 128
+	var img = Image.create(n, n, false, Image.FORMAT_RGBA8)
+	var rng = RandomNumberGenerator.new()
+	rng.seed = hash(kind)
+	var blobs = []
+	for i in range(14):
+		blobs.append([Vector2(rng.randf_range(0.25, 0.75), rng.randf_range(0.25, 0.75)), rng.randf_range(0.08, 0.2)])
+	for y in range(n):
+		for x in range(n):
+			var p = Vector2((x + 0.5) / n, (y + 0.5) / n)
+			var d = p.distance_to(Vector2(0.5, 0.5)) * 2.0
+			var v = 0.0
+			match kind:
+				"soft":
+					v = pow(clamp(1.0 - d, 0.0, 1.0), 2.2)
+				"ring":
+					v = clamp(1.0 - abs(d - 0.8) / 0.08, 0.0, 1.0) + 0.15 * clamp(1.0 - abs(d - 0.62) / 0.04, 0.0, 1.0)
+				"streak":
+					v = pow(clamp(1.0 - abs(p.y - 0.5) * 9.0, 0.0, 1.0), 1.5) * pow(sin(p.x * PI), 0.7)
+				"streak_v":
+					v = pow(clamp(1.0 - abs(p.x - 0.5) * 6.0, 0.0, 1.0), 1.5) * pow(sin(p.y * PI), 0.5)
+				"spark":
+					var q = (p - Vector2(0.5, 0.5)).abs() * 2.0
+					v = clamp(1.0 - q.x * 9.0 - q.y, 0.0, 1.0) + clamp(1.0 - q.y * 9.0 - q.x, 0.0, 1.0) + pow(clamp(1.0 - d, 0.0, 1.0), 6.0)
+				"shard":
+					# a scatter of small bright splinters
+					for b in blobs:
+						var q = (p - b[0]).rotated(b[1] * 20.0)
+						v += clamp(1.0 - abs(q.x) / (b[1] * 0.35) - abs(q.y) / (b[1] * 0.08), 0.0, 1.0)
+				"smoke":
+					for b in blobs:
+						v += pow(clamp(1.0 - p.distance_to(b[0]) / b[1], 0.0, 1.0), 1.5) * 0.45
+					v *= clamp(1.0 - d, 0.0, 1.0)
+			v = clamp(v, 0.0, 1.0)
+			img.set_pixel(x, y, Color(v, v, v, 1.0))
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+# ---------- 2D board ----------
+
+static func _tween(node) -> Tween:
+	var t = node.create_tween()
+	t.set_speed_scale(clamp(speed, 0.25, 8.0))
+	return t
+
+static func material_for(l, three_d = false) -> ShaderMaterial:
+	var blend = str(l.get("blend", "add"))
+	var m = ShaderMaterial.new()
+	if three_d:
+		m.shader = ADD_SHADER_3D if blend == "add" else MIX_SHADER_3D
+	else:
+		m.shader = ADD_SHADER if blend == "add" else MIX_SHADER
+	var el = str(l.get("el", "soft"))
+	m.set_shader_parameter("tex", texture(el))
+	var sh = l.get("sheet", sheet_of(el))
+	m.set_shader_parameter("frames", Vector2(sh[0], sh[1]))
+	m.set_shader_parameter("frame_count", float(sh[2]))
+	var tint = l.get("tint", [1.0, 1.0, 1.0])
+	m.set_shader_parameter("tint", Color(tint[0], tint[1], tint[2], tint[3] if tint.size() > 3 else 1.0))
+	var glow = float(l.get("glow", 1.0))
+	if not flashes and blend == "add":
+		glow *= 0.55
+	m.set_shader_parameter("glow", glow)
+	m.set_shader_parameter("warp", float(l.get("warp", 0.0)))
+	m.set_shader_parameter("mode", 1.0 if blend == "smoke" else 0.0)
+	m.set_shader_parameter("seed", float(l.get("seed", 0.0)))
+	m.set_shader_parameter("radial", float(l.get("radial", 0)))
+	m.set_shader_parameter("edge", float(l.get("edge", 0.1)))
+	m.set_shader_parameter("edge_colour", Color(tint[0], tint[1], tint[2]).lightened(0.3))
+	var er = l.get("erode", [0.0, 0.0])
+	m.set_shader_parameter("erode", float(er[0]))
+	m.set_shader_parameter("fade", 0.0)
+	m.set_shader_parameter("flow", 0.0)      # every tweened uniform needs a value first, or the tween can't find it
+	m.set_shader_parameter("frame", 0.0)
+	return m
+
+# Runs one layer's life on `node` (a Sprite2D or MeshInstance3D) and its material. size_of(scale) -> node scale.
+static func _animate(node, m, l, at, base_scale, base_pos, move):
+	var life = float(l["life"])
+	var s0 = float(l.get("s0", 1.0))
+	var s1 = float(l.get("s1", 1.0))
+	var fin = clamp(float(l.get("in", 0.1)), 0.01, 0.9) * life
+	var er = l.get("erode", [0.0, 0.0])
+	var sh = l.get("sheet", [1, 1, 1])
+	var t = _tween(node)
+	t.tween_interval(at + float(l["delay"]))
+	t.tween_callback(func(): node.visible = true)
+	t.set_parallel(true)
+	t.tween_method(func(v): node.scale = base_scale * v, s0, s1, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(m, "shader_parameter/fade", 1.0, fin)
+	t.tween_property(m, "shader_parameter/flow", 1.0, life)
+	if float(er[1]) > float(er[0]):
+		t.tween_property(m, "shader_parameter/erode", float(er[1]), life - fin).set_delay(fin).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	else:
+		t.tween_property(m, "shader_parameter/fade", 0.0, life * 0.4).set_delay(life * 0.6)
+	if int(sh[2]) > 1:
+		t.tween_property(m, "shader_parameter/frame", float(sh[2]) - 1.0, life)
+	var spin = float(l.get("spin", 0.0))
+	if spin != 0.0:
+		move.call(t, "spin", spin, life)
+	var drift = l.get("drift", [0, 0])
+	if drift[0] != 0 or drift[1] != 0:
+		move.call(t, "drift", Vector2(drift[0], drift[1]), life)
+	t.chain().tween_callback(node.queue_free)
+	return t
+
+# Plays an effect centred on global_pos (a point on the 2D board) after `at` seconds. opts: scale (size multiplier),
+# tint ([r,g,b] mixed into every layer), seed, rotation (degrees added to every layer). Returns the nodes made.
+static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
+	if layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
+		return []
+	var made = []
+	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
+	var mul = float(opts.get("scale", 1.0))
+	for l in layers(name, int(opts.get("seed", 0))):
+		if opts.has("tint"):
+			var tt = opts["tint"]
+			var c = l.get("tint", [1, 1, 1])
+			l["tint"] = [lerp(float(c[0]), float(tt[0]), 0.6), lerp(float(c[1]), float(tt[1]), 0.6), lerp(float(c[2]), float(tt[2]), 0.6)] + ([c[3]] if c.size() > 3 else [])
+		made.append(_spawn(layer, origin, l, at, mul, float(opts.get("rotation", 0.0))))
+	var sh = shock_of(name)
+	if not sh.is_empty():
+		made.append(shock(layer, global_pos, at, float(sh.get("size", 400)) * mul, float(sh.get("strength", 0.02)), float(sh.get("life", 0.5))))
+	return made
+
+# One settled layer (see layers()) as a sprite on the 2D layer, at origin (layer-local), running its life.
+static func _spawn(layer, origin, l, at, mul, extra_rot = 0.0) -> Sprite2D:
+	var s = Sprite2D.new()
+	var m = material_for(l)
+	s.texture = texture(l.get("el", "soft"))
+	s.material = m
+	s.centered = true
+	s.visible = false
+	s.z_index = 5
+	var off = Vector2(l["offset"][0], l["offset"][1]) * mul
+	s.position = origin + off
+	s.rotation_degrees = float(l["rot"]) + extra_rot
+	layer.add_child(s)
+	# a sheet's texture holds every frame and the shader shows one cell over the whole sprite, so the sprite is
+	# sized to one cell: `size` pixels wide, as tall as the cell's shape
+	var tw = float(max(1, s.texture.get_width()))
+	var th = float(max(1, s.texture.get_height()))
+	var cell_aspect = (th / float(l["sheet"][1])) / (tw / float(l["sheet"][0]))
+	var px = float(l.get("size", 100)) * mul
+	var base = Vector2(px / tw, px * cell_aspect / th)
+	var start_rot = s.rotation_degrees
+	var start_pos = s.position
+	var move = func(t, what, v, life):
+		if what == "spin":
+			t.tween_property(s, "rotation_degrees", start_rot + v, life)
+		else:
+			t.tween_property(s, "position", start_pos + v * mul, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_animate(s, m, l, at, base, start_pos, move)
+	return s
+
+# ---------- keyword pieces and region signatures ----------
+
+# How a keyword's code animation moves (keyword_sigils.gd motions) shapes its painted piece's life.
+const MOTION_LIFE = {
+	"rise": {"drift": [0, -50]}, "fountain": {"drift": [0, -60]}, "pillar": {"drift": [0, -40]},
+	"rain": {"drift": [0, 40]}, "drip": {"drift": [0, 30]},
+	"implode": {"s0": 1.3, "s1": 0.5}, "orbit": {"spin": 120}, "spiral": {"spin": 200}, "halo": {"spin": 60},
+	"ring": {"s0": 0.4, "s1": 1.25}, "burst": {"s0": 0.4, "s1": 1.2}, "bloom": {"s0": 0.3, "s1": 1.1},
+	"sweep": {"drift": [40, 0]}, "wave": {"drift": [30, -10]}, "zigzag": {"spin": -80}, "swarm": {"spin": 40},
+	"pulse": {"s0": 0.8, "s1": 1.05}, "cross": {"spin": 45},
+}
+
+# The painted piece for a keyword recipe's shape (vfx.json "keyword_shapes"), or "" for none.
+static func keyword_element(recipe) -> String:
+	return str(library().get("keyword_shapes", {}).get(str(recipe.get("shape", "")), ""))
+
+# A keyword's painted piece under its code animation: the shape picks the painting, the recipe's colours tint it and
+# its motion moves it, so every keyword keeps its own look. reverse (a keyword lost) shrinks it inward.
+static func keyword_underlay(layer, global_pos, recipe, at, card_w = 120.0, reverse = false) -> Variant:
+	var el = keyword_element(recipe)
+	if el == "" or quality == "off" or layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
+		return null
+	var col = recipe.get("col", [1.0, 1.0, 1.0])
+	var l = {"el": el, "blend": "add", "tint": [col[0], col[1], col[2]], "size": card_w * 1.6, "s0": 0.5, "s1": 1.1,
+		"life": 0.62, "in": 0.15, "erode": [0.0, 1.0], "glow": 1.1, "warp": 0.04, "radial": 1}
+	l.merge(MOTION_LIFE.get(str(recipe.get("motion", "")), {}), true)
+	if reverse:
+		var a = float(l["s0"])
+		l["s0"] = l["s1"]
+		l["s1"] = a
+	var rng = RandomNumberGenerator.new()
+	rng.seed = hash([el, recipe.get("motion", ""), col])
+	l["rot"] = rng.randf_range(0.0, 360.0)
+	l["offset"] = [0.0, 0.0]
+	l["delay"] = 0.0
+	l["sheet"] = sheet_of(el)
+	l["seed"] = rng.randf_range(0.0, 50.0)
+	if quality == "light":
+		l["size"] = float(l["size"]) * 0.85
+	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
+	return _spawn(layer, origin, l, at, 1.0)
+
+# A region's signature (vfx.json "regions": element + colour): a card of that region showing off. "" if none.
+static func region_signature(region) -> Dictionary:
+	return library().get("regions", {}).get(str(region), {})
+
+static func signature(layer, region, global_pos, at, size = 260.0) -> Variant:
+	var sig = region_signature(region)
+	if sig.is_empty() or quality == "off" or layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
+		return null
+	var c = Color(str(sig.get("colour", "#ffffff")))
+	var l = {"el": str(sig["element"]), "blend": "add", "tint": [c.r, c.g, c.b], "size": size, "s0": 0.55, "s1": 1.1,
+		"spin": float(sig.get("spin", 25)), "life": 0.95, "in": 0.15, "erode": [0.0, 1.0], "glow": 1.2, "warp": 0.05,
+		"radial": 1, "rot": 0.0, "offset": [0.0, 0.0], "delay": 0.0, "sheet": sheet_of(str(sig["element"])), "seed": 3.0}
+	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
+	return _spawn(layer, origin, l, at, 1.0)
+
+# A ring of bent air spreading from global_pos (full quality and flashes on only).
+static func shock(layer, global_pos, at, size = 400.0, strength = 0.02, life = 0.5, light = Color(1.0, 0.85, 0.6)) -> Variant:
+	if layer == null or not layer.is_inside_tree() or quality != "full" or not flashes:
+		return null
+	var r = ColorRect.new()
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.size = Vector2(size, size)
+	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
+	r.position = origin - r.size / 2
+	var m = ShaderMaterial.new()
+	m.shader = SHOCK_SHADER
+	m.set_shader_parameter("strength", strength)
+	m.set_shader_parameter("light", light)
+	m.set_shader_parameter("radius", 0.0)
+	m.set_shader_parameter("fade", 0.0)
+	r.material = m
+	r.visible = false
+	layer.add_child(r)
+	var t = _tween(r)
+	t.tween_interval(at)
+	t.tween_callback(func(): r.visible = true)
+	t.set_parallel(true)
+	t.tween_property(m, "shader_parameter/radius", 0.46, life).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_property(m, "shader_parameter/fade", 1.0, life * 0.1)
+	t.tween_property(m, "shader_parameter/fade", 0.0, life * 0.6).set_delay(life * 0.4)
+	t.chain().tween_callback(r.queue_free)
+	return r
+
+# A dying card burns away: `ghost` (a Control already on the effects layer) is moved into a CanvasGroup whose shader
+# eats it with noise from the edges in, leaving a glowing rim. Its own tweens (falling, fading) carry on as before.
+static func dissolve(ghost, at, dur = 0.5, rim = Color(1.0, 0.55, 0.2)) -> Variant:
+	if quality != "full" or ghost == null or not is_instance_valid(ghost) or not ghost.is_inside_tree():
+		return null
+	var parent = ghost.get_parent()
+	var g = CanvasGroup.new()
+	g.fit_margin = 24.0
+	var m = ShaderMaterial.new()
+	m.shader = DISSOLVE_SHADER
+	m.set_shader_parameter("edge_colour", rim)
+	m.set_shader_parameter("seed", float(ghost.get_instance_id() % 97))
+	m.set_shader_parameter("erode", 0.0)
+	g.material = m
+	parent.add_child(g)
+	parent.move_child(g, ghost.get_index())
+	ghost.reparent(g, false)
+	var t = _tween(g)
+	t.tween_interval(at)
+	t.tween_callback(func():
+		if is_instance_valid(ghost) and ghost.is_inside_tree():
+			var vp = ghost.get_viewport_rect().size
+			var gr = ghost.get_global_rect()
+			m.set_shader_parameter("box", Vector4(gr.position.x / vp.x, gr.position.y / vp.y, gr.size.x / vp.x, gr.size.y / vp.y)))
+	t.tween_property(m, "shader_parameter/erode", 1.0, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	# the group goes when its card has gone (the card's own tween frees it)
+	ghost.tree_exited.connect(func():
+		if is_instance_valid(g):
+			g.queue_free())
+	return g
+
+# A glowing trail from `from` to `to` (global points) that draws itself and burns out: an attacker's charge, a bolt.
+static func trail(layer, from, to, at, colour = Color(1.0, 0.8, 0.45), width = 22.0, life = 0.32) -> Variant:
+	if layer == null or not layer.is_inside_tree() or quality == "off":
+		return null
+	var origin = layer.get_global_rect().position if layer is Control else Vector2.ZERO
+	var line = Line2D.new()
+	line.texture = texture("streak")
+	line.texture_mode = Line2D.LINE_TEXTURE_STRETCH
+	line.width = width
+	line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	line.end_cap_mode = Line2D.LINE_CAP_ROUND
+	var g = Gradient.new()
+	g.set_color(0, Color(colour, 0.0))
+	g.set_color(1, Color(colour.lightened(0.4), 1.0))
+	line.gradient = g
+	var cm = CanvasItemMaterial.new()
+	cm.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	line.material = cm
+	var a = from - origin
+	var b = to - origin
+	line.points = PackedVector2Array([a, a])
+	line.visible = false
+	line.z_index = 4
+	layer.add_child(line)
+	var t = _tween(line)
+	t.tween_interval(at)
+	t.tween_callback(func(): line.visible = true)
+	t.tween_method(func(k):
+		var steps = 10
+		var pts = PackedVector2Array()
+		for i in range(steps + 1):
+			var f = float(i) / steps * k
+			# a slight arc, so the trail reads as motion rather than a ruled line
+			var bend = (b - a).orthogonal().normalized() * sin(f * PI) * 14.0
+			pts.append(a.lerp(b, f) + bend)
+		line.points = pts, 0.0, 1.0, life * 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(line, "modulate:a", 0.0, life * 0.55)
+	t.tween_callback(line.queue_free)
+	return line
+
+# ---------- 3D board ----------
+
+# The same effect on a 3D board: one camera-facing quad per layer under `parent` (a Node3D), at `pos` (local to it).
+# opts: unit (metres per effect pixel, default 0.01), plus play()'s scale/tint/seed. Returns the nodes made.
+static func play_3d(parent, name, pos, at = 0.0, opts = {}) -> Array:
+	if parent == null or not is_instance_valid(parent) or not parent.is_inside_tree():
+		return []
+	var made = []
+	var unit = float(opts.get("unit", 0.01))
+	var mul = float(opts.get("scale", 1.0))
+	for l in layers(name, int(opts.get("seed", 0))):
+		var q = QuadMesh.new()
+		var sh = l["sheet"]
+		var tx = texture(l.get("el", "soft"))
+		var aspect = (float(tx.get_height()) / float(sh[1])) / (float(tx.get_width()) / float(sh[0]))
+		q.size = Vector2(1.0, aspect)
+		var mi = MeshInstance3D.new()
+		mi.mesh = q
+		var m = material_for(l, true)
+		mi.material_override = m
+		mi.visible = false
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var off = Vector3(l["offset"][0], -l["offset"][1], 0.0) * unit * mul
+		mi.position = pos + off
+		mi.rotation.z = deg_to_rad(float(l["rot"]))
+		parent.add_child(mi)
+		var base = Vector3.ONE * float(l.get("size", 100)) * unit * mul
+		var start_pos = mi.position
+		var start_rot = mi.rotation.z
+		var move = func(t, what, v, life):
+			if what == "spin":
+				t.tween_property(mi, "rotation:z", start_rot - deg_to_rad(v), life)
+			else:
+				t.tween_property(mi, "position", start_pos + Vector3(v.x, -v.y, 0.0) * unit * mul, life)
+		_animate(mi, m, l, at, base, start_pos, move)
+		made.append(mi)
+	return made

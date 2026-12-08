@@ -255,6 +255,12 @@ static func condition(c, cond, ctx):
 			# 63 new champions batch 2 (Augury): the top card of your deck is a unit / spell / ...
 			var deck = c.players[p]["deck"]
 			return deck.size() > 0 and c.card(deck[0])["type"] == str(cond.get("card_type", ""))
+		"played_from_edge":
+			# Edgeplay (Dace): the card just played came from the leftmost or rightmost place in hand.
+			return bool(c.players[ctx["player"]].get("edge_play", false))
+		"surged":
+			# Surge (Ivo): its extra Surge cost was paid when the card was played.
+			return bool(c.players[ctx["player"]].get("surged", false))
 		"holds_regalia":
 			# The Regalia (Aurenne): side own (default) or enemy holds the crown right now.
 			return c.regalia == (1 - p if str(cond.get("side", "own")) == "enemy" else p)
@@ -482,6 +488,9 @@ static func hand_indices(c, which, p):
 			return all.filter(func(i): return c.card(hand[i]).get("champion", false))
 		"random_hand_card":
 			return [] if hand.is_empty() else [c.rng.next_int(hand.size())]
+		"hand_edges":
+			# Edgeplay (Dace): the leftmost and rightmost cards in hand.
+			return [] if hand.is_empty() else ([0] if hand.size() == 1 else [0, hand.size() - 1])
 	# "hand_subtype:<id>": the cards in your hand of that subtype (content/base/subtypes.json).
 	if str(which).begins_with("hand_subtype:"):
 		var sub = str(which).get_slice(":", 1)
@@ -1052,8 +1061,26 @@ static func run(c, effect, ctx, depth = 0):
 			c.ripen(p, max(1, amount))
 		"coalesce":
 			# Coalesce (Hettle): each target merges with two other copies of itself on your board (Combat.coalesce).
+			# copies: how many other copies it takes in (Kindred: 1); keyword: the short id it loses (default coalesce).
 			for t in targets(c, effect.get("target", "self"), ctx):
-				c.coalesce(c.find_unit(t))
+				c.coalesce(c.find_unit(t), max(1, value(c, effect.get("copies", 2), ctx)), str(effect.get("keyword", "coalesce")))
+		"fuse":
+			# Partners (Orsolya and Imre): your ally whose card is one of `host` takes in your ally whose card is `partner`.
+			c.fuse(p, effect.get("host", []), str(effect.get("partner", "")))
+		"harmonize":
+			# Harmonize (Aurick): followers whose costs add up to `total` (cheapest first) become one `card`.
+			c.harmonize(p, value(c, effect.get("total", 0), ctx), str(effect.get("card", "")))
+		"amalgam":
+			# Amalgam (Ondine): the last `count` followers in your graveyard come back as one `card` with all their
+			# Power, Health and printed keywords.
+			c.amalgam(p, max(1, value(c, effect.get("count", 2), ctx)), str(effect.get("card", "")))
+		"bide":
+			# Bide (Wilmot): `card` waits `rounds` Round Starts, then its effects happen for free (units are summoned).
+			c.bide(p, str(effect.get("card", "")), max(1, value(c, effect.get("rounds", 1), ctx)))
+		"spillover":
+			# Spillover (Ivo): a random non-champion card under `below` cost leaves your deck and is played for free.
+			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				c.spillover(p, value(c, effect.get("below", 99), ctx))
 		"reprise":
 			# Reprise (Pascal): a spell you cast this battle returns as a Fleeting copy costing amount less (count copies).
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):

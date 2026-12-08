@@ -1655,6 +1655,24 @@ func _score_op(c, p, e, target, depth, source):
 			return max(0.3, rv)
 		"coalesce":
 			return 2.0
+		"fuse":
+			return 3.0
+		"harmonize":
+			# Worth it when the followers it uses are cheap next to what it makes.
+			var hsum = 0
+			for uid in c.board_ids(p):
+				var hu = c.find_unit(uid)
+				if not c.is_champion(hu):
+					hsum += int(c.card(hu["card"]).get("cost", 0))
+			if hsum < int(e.get("total", 0)) or not c.db.cards.has(str(e.get("card", ""))):
+				return -1.0
+			return max(0.5, float(c.card(str(e["card"])).get("cost", 0)) - float(e.get("total", 0)) + 2.0)
+		"amalgam":
+			return 0.0 if c.players[p]["dead"].size() < 2 else 3.0 * float(w["board"])
+		"bide":
+			return 0.6 * float(c.card(str(e.get("card", ""))).get("cost", 0)) if c.db.cards.has(str(e.get("card", ""))) else 0.0
+		"spillover":
+			return 2.0 if not c.players[p]["deck"].is_empty() else 0.0
 		"reprise":
 			if c.players[p].get("spent_spells", []).is_empty() or c.players[p]["hand"].size() >= 9:
 				return -1.0

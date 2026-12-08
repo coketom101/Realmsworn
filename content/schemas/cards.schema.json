@@ -132,7 +132,9 @@
             "event_card_region",
             "source_has_status",
             "top_card_type",
-            "holds_regalia"
+            "holds_regalia",
+            "played_from_edge",
+            "surged"
           ]
         },
         "keyword": {
@@ -556,6 +558,11 @@
             "ripen",
             "coalesce",
             "reprise",
+            "fuse",
+            "harmonize",
+            "amalgam",
+            "bide",
+            "spillover",
             "unequip",
             "saga",
             "swell",
@@ -721,6 +728,7 @@
                 "hand_spells",
                 "hand_champions",
                 "random_hand_card",
+                "hand_edges",
                 "newest_hand_card",
                 "costliest_hand_card",
                 "costliest_hand_unit"
@@ -902,6 +910,27 @@
         },
         "keep": {
           "type": "boolean"
+        },
+        "copies": {
+          "$ref": "#/$defs/value"
+        },
+        "total": {
+          "$ref": "#/$defs/value"
+        },
+        "rounds": {
+          "$ref": "#/$defs/value"
+        },
+        "below": {
+          "$ref": "#/$defs/value"
+        },
+        "host": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "partner": {
+          "$ref": "#/$defs/id"
         },
         "until": {
           "enum": [

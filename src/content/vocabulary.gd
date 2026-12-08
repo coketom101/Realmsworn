@@ -72,7 +72,7 @@ const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "a
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
 	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "spells_cast_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
 	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "chimes_rung", "chimes_rung_round", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage", "recurs", "equipment_passed",
-	"different_cards", "gems_gained", "rings", "swells", "swelled", "iterations", "washed_up", "countdowns_round", "bombs_planted", "discord_kills", "regalia_claims", "regalia_rounds", "ripens", "coalesced", "reprises"]
+	"different_cards", "gems_gained", "rings", "swells", "swelled", "iterations", "washed_up", "countdowns_round", "bombs_planted", "discord_kills", "regalia_claims", "regalia_rounds", "ripens", "fused", "harmonized", "amalgams", "bided", "spillovers", "surges", "terrains", "edge_plays", "crewed", "terrain_rounds", "coda_cast", "coalesced", "reprises"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
@@ -87,7 +87,7 @@ const KEYWORD_RULES = {"impact": ["damage"], "corrupted": ["damage"], "wither": 
 # Which cards in your hand an effect changes (param kind "hand").
 const HAND_CARDS = {
 	"hand": "the cards in your hand", "hand_units": "the units in your hand", "hand_spells": "the spells in your hand",
-	"hand_champions": "the champions in your hand", "random_hand_card": "a random card in your hand",
+	"hand_champions": "the champions in your hand", "random_hand_card": "a random card in your hand", "hand_edges": "the leftmost and rightmost cards in your hand",
 	"newest_hand_card": "the newest card in your hand", "costliest_hand_card": "the costliest card in your hand",
 	"costliest_hand_unit": "the costliest unit in your hand",
 }
@@ -127,7 +127,12 @@ const OPS = {
 	"distort": {"params": {"of": "string", "item": "item", "onto": "string", "into": "target", "count": "value", "ephemeral": "bool"}, "required": ["item"], "text": "Create a Distorted copy ({item}) of {of}"},
 	"regalia": {"params": {}, "required": [], "text": "Claim the Regalia (its holder draws 1 more at Round Start; striking the holder's Nexus takes it)"},
 	"ripen": {"params": {"amount": "value"}, "required": [], "text": "Ripen {amount}: your stacks, countdowns and champion level counters each go up"},
-	"coalesce": {"params": {"target": "target"}, "required": [], "text": "{target} Coalesces with two other copies of itself on your board"},
+	"coalesce": {"params": {"target": "target", "copies": "value", "keyword": "string"}, "required": [], "text": "{target} Coalesces with {copies} other copies of itself on your board"},
+	"fuse": {"params": {"host": "card_list", "partner": "card"}, "required": ["host", "partner"], "text": "Your {host} takes in your {partner}"},
+	"harmonize": {"params": {"total": "value", "card": "board_card"}, "required": ["total", "card"], "text": "Harmonize {total}: followers whose costs add up to {total} become {card}"},
+	"amalgam": {"params": {"count": "value", "card": "unit_card"}, "required": ["card"], "text": "Your last {count} dead followers return as one {card}"},
+	"bide": {"params": {"card": "card", "rounds": "value"}, "required": ["card", "rounds"], "text": "In {rounds} rounds, {card} happens for free"},
+	"spillover": {"params": {"below": "value", "count": "value"}, "required": ["below"], "text": "Play a random card from your deck that costs less than {below} for free"},
 	"reprise": {"params": {"amount": "value", "count": "value", "pick": "string"}, "required": [], "text": "Reprise {count}: a spell you cast this battle returns as a Fleeting copy costing {amount} less"},
 	"copy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Plant a copy of {target} on your side, with the same countdown left"},
 	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool", "subtype": "subtype"}, "required": ["amount"], "text": "Draw {amount}"},
@@ -222,6 +227,8 @@ const CONDITIONS = {
 	"source_has_status": {"params": {"status": "string"}, "required": ["status"], "text": "I am {status}"},
 	"top_card_type": {"params": {"card_type": "card_type"}, "required": ["card_type"], "text": "the top card of your deck is a {card_type}"},
 	"holds_regalia": {"params": {"side": "side"}, "required": [], "text": "{side} holds the Regalia"},
+	"played_from_edge": {"params": {}, "required": [], "text": "it was played from the edge of your hand"},
+	"surged": {"params": {}, "required": [], "text": "its Surge was paid"},
 	"took_path": {"params": {"path": "string"}, "required": ["path"], "text": "your champion took the {path} path"},
 	"chance": {"params": {"percent": "percent"}, "required": ["percent"], "text": "{percent}% chance"},
 	"not": {"params": {"condition": "condition"}, "required": ["condition"], "text": "NOT ({condition})"},

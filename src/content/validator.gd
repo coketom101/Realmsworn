@@ -1563,6 +1563,12 @@ func _param(kind, v, extra, depth):
 				_err("unknown keyword " + str(v))
 		"card":
 			_card_ref(v, extra)
+		"card_list":
+			if typeof(v) != TYPE_ARRAY or v.is_empty():
+				_err("needs a list of cards")
+			else:
+				for one in v:
+					_card_ref(one, extra)
 		"unit_card":
 			_card_ref(v, extra, true)
 		"board_card":

@@ -536,7 +536,15 @@ func can_afford(p, c):
 	var pool = players[p]["mana"]
 	if c["type"] in SPELL_MANA_TYPES:
 		pool += players[p]["spell_mana"]
-	return pool >= c["cost"]
+	return pool >= play_cost(p, c)
+
+# What a card costs to play now: Shoulder N (card field "shoulder", Hilde) makes it 1 cheaper per ally on your board,
+# up to N.
+func play_cost(p, c):
+	var cost = int(c["cost"])
+	if c.has("shoulder"):
+		cost -= min(int(c["shoulder"]), players[p]["board"].size())
+	return max(0, cost)
 
 func target_spec(c):
 	if c["type"] == "equipment":
@@ -810,7 +818,7 @@ func _mulligan(p, indices):
 
 func _pay(p, c):
 	var pl = players[p]
-	var cost = c["cost"]
+	var cost = play_cost(p, c)
 	if c["type"] in SPELL_MANA_TYPES:
 		var from_bank = min(cost, pl["spell_mana"])
 		pl["spell_mana"] -= from_bank
@@ -846,6 +854,17 @@ func _play(p, index, target, targets = [], replace = -1):
 			players[p]["landmarks"].erase(l)
 			_log("%s is obliterated" % card(l["card"])["name"])
 	_pay(p, c)
+	# Edgeplay (Dace): was it the leftmost or rightmost card in hand? Surge (Ivo): pay the extra cost if there is mana.
+	players[p]["edge_play"] = index == 0 or index == players[p]["hand"].size() - 1
+	if players[p]["edge_play"]:
+		_count(p, "edge_plays", 1)
+	players[p]["surged"] = false
+	if c.has("surge"):
+		var extra = {"type": c["type"], "cost": int(c["surge"])}
+		if can_afford(p, extra):
+			_pay(p, extra)
+			players[p]["surged"] = true
+			_count(p, "surges", 1)
 	players[p]["hand"].remove_at(index)
 	_cadence(p, c)
 	# Hand changes end here: a unit keeps its stat changes (see summon) but not Fleeting; other cards go back to plain.
@@ -1543,6 +1562,13 @@ func _return_equipment(p, equip_id, equipped_round):
 func place_landmark(p, card_id) -> Variant:
 	if not has_room(p):
 		return null
+	# Terrain (Raskol): one Terrain at a time on the whole table; a new one levels every other.
+	if card(card_id).get("subtypes", []).has("terrain"):
+		for side in range(2):
+			for old in players[side]["landmarks"].duplicate():
+				if card(old["card"]).get("subtypes", []).has("terrain"):
+					destroy_landmark(old)
+		_count(p, "terrains", 1)
 	var l = {"uid": next_uid, "owner": p, "card": card_id, "countdown": card(card_id).get("countdown", -1)}
 	next_uid += 1
 	players[p]["landmarks"].append(l)
@@ -2613,7 +2639,7 @@ func ripen(p, amount = 1):
 # others (oldest first): it gets their Power and Health, they are obliterated, it loses Coalesce and gains Coalesced.
 # A card with "coalesce_into" becomes that card instead (the stats still add up). Counter coalesced, trigger
 # ally_coalesces (event_unit: the merged unit).
-func coalesce(u) -> bool:
+func coalesce(u, copies = 2, short = "coalesce") -> bool:
 	if u == null or is_champion(u) or find_unit(u["uid"]) == null:
 		return false
 	var base = db.base_of(db.strip_mods(u["card"]))
@@ -2621,21 +2647,160 @@ func coalesce(u) -> bool:
 	for o in players[u["owner"]]["board"]:
 		if o["uid"] != u["uid"] and not is_champion(o) and db.base_of(db.strip_mods(o["card"])) == base and health_of(o) > 0:
 			kin.append(o)
-	if kin.size() < 2:
+	if kin.size() < copies:
 		return false
 	var p = u["owner"]
-	for o in kin.slice(0, 2):
+	for o in kin.slice(0, copies):
 		u["power"] += max(0, power_of(o))
 		u["health"] += max(1, health_of(o))
 		obliterate(o)
 	var into = str(card(u["card"]).get("coalesce_into", ""))
 	if into != "" and db.materialize(into):
 		transform(u, into)
-	u["keywords"].erase(_pack_kw(u, "coalesce"))
+	u["keywords"].erase(_pack_kw(u, short))
 	_count(p, "coalesced", 1)
-	fx.append({"t": "keyword", "uid": u["uid"], "kw": "coalesce"})
+	fx.append({"t": "keyword", "uid": u["uid"], "kw": short})
 	_log("%s coalesces" % card(u["card"])["name"])
 	_broadcast(p, "ally_coalesces", {"event_unit": u["uid"]})
+	return true
+
+# Partners (Orsolya and Imre): the ally whose base card is in `keep` takes in the ally whose base card is `absorb`
+# (its Power and Health; it is obliterated). Counter fused.
+func fuse(p, keep, absorb) -> bool:
+	var host = null
+	var part = null
+	for o in players[p]["board"]:
+		var base = db.base_of(db.strip_mods(o["card"]))
+		if host == null and keep.has(base):
+			host = o
+		elif part == null and base == absorb:
+			part = o
+	if host == null or part == null:
+		return false
+	host["power"] += max(0, power_of(part))
+	host["health"] += max(1, health_of(part))
+	obliterate(part)
+	_count(p, "fused", 1)
+	fx.append({"t": "keyword", "uid": host["uid"], "kw": "fuse"})
+	_log("%s and %s become one" % [card(host["card"])["name"], card(absorb)["name"]])
+	return true
+
+# Harmonize (Aurick): your followers, cheapest first, until their costs add up to `total`; they are obliterated and
+# `card` is summoned in their place. Nothing happens if all of them together fall short. Counter harmonized.
+func harmonize(p, total, card_id) -> bool:
+	var pool = players[p]["board"].filter(func(o): return not is_champion(o))
+	pool.sort_custom(func(a, b): return int(card(a["card"]).get("cost", 0)) < int(card(b["card"]).get("cost", 0)))
+	var picked = []
+	var sum = 0
+	for o in pool:
+		if sum >= total:
+			break
+		picked.append(o)
+		sum += int(card(o["card"]).get("cost", 0))
+	if sum < total or picked.is_empty() or not db.cards.has(card_id):
+		return false
+	for o in picked:
+		obliterate(o)
+	summon(p, card_id)
+	_count(p, "harmonized", 1)
+	return true
+
+# Amalgam (Ondine): the newest `count` followers in your graveyard leave it and come back as one `card` carrying
+# their Power, Health and printed keywords on top of its own. Counter amalgams.
+func amalgam(p, count, card_id) -> bool:
+	var dead = players[p]["dead"]
+	var parts = []
+	for i in range(dead.size() - 1, -1, -1):
+		var id = str(dead[i])
+		var cd = card(db.strip_mods(id))
+		if cd.get("type", "") == "unit" and not cd.get("champion", false):
+			parts.append(i)
+		if parts.size() >= count:
+			break
+	if parts.size() < count or not db.cards.has(card_id) or not has_room(p):
+		return false
+	var p_sum = 0
+	var h_sum = 0
+	var kws = []
+	for i in parts:
+		var cd = card(db.strip_mods(str(dead[i])))
+		p_sum += int(cd.get("power", 0))
+		h_sum += int(cd.get("health", 0))
+		for kw in cd.get("keywords", []):
+			if not kws.has(kw) and not is_stacking(kw):
+				kws.append(kw)
+	for i in parts:   # highest index first, so the others keep their place
+		dead.remove_at(i)
+	var u = summon(p, card_id)
+	if u == null:
+		return false
+	u["power"] += p_sum
+	u["health"] += h_sum
+	for kw in kws:
+		if not u["keywords"].has(kw):
+			u["keywords"].append(kw)
+	_count(p, "amalgams", 1)
+	return true
+
+# Bide (Wilmot): a card waits a number of Round Starts in players[p].biding, then its effects happen for free
+# (a unit is summoned, a landmark placed). Counter bided when it goes off.
+func bide(p, card_id, rounds):
+	if not db.cards.has(card_id):
+		return
+	if not players[p].has("biding"):
+		players[p]["biding"] = []
+	players[p]["biding"].append({"card": card_id, "rounds": rounds})
+
+func _tick_bide(p):
+	var list = players[p].get("biding", [])
+	if list.is_empty():
+		return
+	var ready = []
+	for b in list:
+		b["rounds"] -= 1
+		if b["rounds"] <= 0:
+			ready.append(b)
+	for b in ready:
+		list.erase(b)
+		_count(p, "bided", 1)
+		_log("P%d: %s goes off" % [p, card(b["card"])["name"]])
+		_free_play(p, str(b["card"]))
+
+# Plays a card for free with no target: units are summoned, landmarks placed, spells' effects run (Bide, Spillover).
+func _free_play(p, id):
+	var cd = card(id)
+	match cd.get("type", ""):
+		"unit":
+			summon(p, id)
+		"landmark":
+			place_landmark(p, id)
+		"spell":
+			fx.append({"t": "cast", "p": p, "card": id, "target": -1})
+			Effects.run_list(self, cd.get("effects", []), {"player": p, "source": -1, "spell": true})
+			_count(p, "spells_cast", 1)
+		_:
+			create_in_hand(p, id)
+
+# Spillover (Ivo): a random non-champion card in your deck that costs less than `below` leaves it and is played for
+# free (spells that need a target go to your hand instead). Counter spillovers.
+func spillover(p, below) -> bool:
+	var deck = players[p]["deck"]
+	var options = []
+	for i in range(deck.size()):
+		var cd = card(db.strip_mods(str(deck[i])))
+		if not cd.get("champion", false) and int(cd.get("cost", 0)) < below:
+			options.append(i)
+	if options.is_empty():
+		return false
+	var i = options[rng.next_int(options.size())]
+	var id = str(deck[i])
+	deck.remove_at(i)
+	_count(p, "spillovers", 1)
+	var cd = card(db.strip_mods(id))
+	if cd.get("type", "") == "spell" and needs_target(cd):
+		create_in_hand(p, id)
+	else:
+		_free_play(p, id)
 	return true
 
 # The full id of a keyword on u whose id ends in ":<short>" or is <short> (pack keywords carry their pack prefix).
@@ -3288,6 +3453,9 @@ func _start_round():
 			draw_card(p)
 			_count(p, "regalia_rounds", 1)
 		_grow_hand(p)
+	# Bide (Wilmot): waiting cards count down and go off.
+	for p in range(2):
+		_tick_bide(p)
 	# Corrupted units take 1 damage at Round Start (after healing, so Regeneration does not undo it).
 	for p in range(2):
 		for u in players[p]["board"].duplicate():

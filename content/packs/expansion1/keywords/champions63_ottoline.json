@@ -4,7 +4,7 @@
     {
       "id": "expansion1:armed",
       "name": "Armed",
-      "text": "When you draw me, I plant myself on your board if there is room.",
+      "text": "When you draw me, I plant myself if there is room. When I'm planted, your other landmark closest to going off ticks down 1.",
       "ai_value": 0.8,
       "board_fx": "gilded",
       "plant_when_drawn": true

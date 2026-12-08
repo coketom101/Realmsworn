@@ -410,6 +410,10 @@ played, it is drawn from the deck. Level-10 treasures (TreasureLevels) carry an 
   without room). Targets: `chosen` with card target `ally_countdown` / `ally_landmark`.
 - A Chain (a bomb going off advances `all_ally_landmarks` 1) is finite: every bomb that ends is destroyed, and each
   draw takes a card out of the deck. Tests: tests/suites/ottoline_bombs.gd.
+- Target `soonest_ally_landmark` (2026-12-08, Thomas): your other landmark closest to going off (lowest countdown above
+  0; ties: the oldest; never the source itself). Every Ottoline charge has `on_summon` advance_countdown on it, so a
+  bomb that is planted (drawn, played from hand or made) ticks the next one down 1, and a new bomb can set off the one
+  before it.
 
 ## Discord and Distorted copies (Annis Blackmere, Expansion 1, 2026-12-08)
 - Op `discord {amount?, fighter?, rally?}` (Sow Discord): the fighter (default `strongest_enemy`) makes a free attack

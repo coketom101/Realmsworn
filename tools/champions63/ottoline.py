@@ -38,7 +38,8 @@ def gem(n=1):
 # when one goes off it hits the enemy and you draw, so the next Bomb plants itself. Her second form ticks every other
 # landmark when one goes off (a chain), her final form adds Blast (+1 Bomb damage) with every explosion.
 # =====================================================================================================================
-B.keyword("armed", "Armed", "When you draw me, I plant myself on your board if there is room.", None,
+B.keyword("armed", "Armed", "When you draw me, I plant myself if there is room. When I'm planted, your other landmark closest "
+          "to going off ticks down 1.", None,
           glyph="a round brass bomb with a little clock face and a lit spark on top", look="gilded", ai_value=0.8)
 B.keywords[-1]["plant_when_drawn"] = True
 AR = X + "armed"
@@ -53,6 +54,7 @@ def tick(n=1):
     return op("advance_countdown", target="all_ally_landmarks", amount=n)
 
 
+SOONEST = op("advance_countdown", target="soonest_ally_landmark", amount=1)
 DRAWC = op("draw", amount=1, subtype="charge")   # draw the first charge in your deck (none left: nothing)
 
 
@@ -70,7 +72,10 @@ def stash(card, n, within):
 
 def bomb(key, name, cost, countdown, text, effects, rarity, look, support=False, token=False, general=False):
     """An Armed countdown landmark: `effects` run when its countdown ends (it goes off)."""
-    cid = B.landmark(key, name, cost, text, [ab("on_countdown", *effects)], rarity, look, countdown=countdown,
+    # Planted (drawn, played from hand or made): your other landmark closest to going off ticks down 1 (Thomas,
+    # 2026-12-08), so a fresh bomb can set off the one before it.
+    cid = B.landmark(key, name, cost, text, [ab("on_summon", SOONEST), ab("on_countdown", *effects)], rarity, look,
+                     countdown=countdown,
                      kw=[AR], support=support, token=token, subtypes=["charge"])
     if general:
         B.cards[-1]["reward_pool"] = True

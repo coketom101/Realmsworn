@@ -54,7 +54,7 @@ const TARGETS = {
 	"summoned": "the unit just summoned", "all_ally_masks": "your Masks",
 	"strongest_enemy_follower": "the strongest enemy follower", "weakest_enemy_follower": "the weakest enemy follower",
 	"random_enemy_follower": "a random enemy follower", "weakest_ally_follower": "your weakest follower",
-	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks",
+	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks", "soonest_ally_landmark": "your landmark closest to going off",
 	"neighbours": "the allies beside me", "event_neighbours": "the units beside that unit", "leftmost_ally": "your leftmost ally",
 	"rightmost_ally": "your rightmost ally", "centre_ally": "your ally in the middle", "chosen_neighbours": "the units beside the chosen one",
 	"frostbitten_allies": "each Frostbitten ally", "stunned_allies": "each Stunned ally",

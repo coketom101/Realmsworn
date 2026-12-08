@@ -72,6 +72,8 @@ var drawer_mode = false     # the page being shown keeps its run panel in the dr
 var drawer_open = false     # the drawer is open (kept from page to page)
 const DRAWER_TOP = 68       # the drawer starts under the title bar
 var stop_preview = null     # the map's open stop preview (AdventureFeel.stop_preview)
+var reward_pick = -1        # the reward choice tapped once (PoC: tap to choose, then SELECT; a second tap takes it too)
+var reward_select = null    # the SELECT button
 var bar_pills = true        # the title bar shows the run's numbers (the map shows them at its bottom left instead)
 var detail_scroll
 const PHONE_ITEM_TEXT_W = 200
@@ -1112,6 +1114,7 @@ func _walk_token_to(id) -> bool:
 # ---------- reward choice ----------
 func show_reward():
 	var offer = run().state["offer"]
+	reward_pick = -1
 	var parts = _layout("Reward", true)
 	var main = parts[0]
 	var is_card = offer["kind"] in ["card", "loot"]
@@ -1178,13 +1181,22 @@ func show_reward():
 	skip_row.add_theme_constant_override("separation", 16)
 	main.add_child(skip_row)
 	var left = int(run().state.get("rerolls", 0))
-	var rb = ui._add_button(skip_row, "Reroll (%d left)" % left, _on_reroll)
-	rb.custom_minimum_size.x = 180
+	# PoC's foot (2026-12-08): SELECT takes the chosen one, REROLLS n beside it, Skip smaller
+	var sel = UITheme.primary(ui._add_button(skip_row, "SELECT", take_selected_reward))
+	sel.name = "RewardSelect"
+	sel.custom_minimum_size = Vector2(220, 56 if UITheme.phone_pages else 48)
+	sel.disabled = true
+	sel.tooltip_text = "Tap a choice, then Select (or tap it again)"
+	sel.visible = not run().state.has("guided")
+	reward_select = sel
+	var rb = ui._add_button(skip_row, "REROLLS %d" % left, _on_reroll)
+	rb.name = "RewardReroll"
+	rb.custom_minimum_size.x = 160
 	rb.disabled = run().why_cannot_reroll() != ""
 	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
-	if not rb.disabled:
-		UITheme.primary(rb)
-	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
+	var sk = ui._add_button(skip_row, "Skip", _on_reward.bind(-1))
+	sk.custom_minimum_size.x = 120
+	sk.flat = true
 	if ui.girlfriend_on() and not offer["options"].is_empty():   # Girlfriend mode: Posy picks for you
 		var pick = ui._add_button(skip_row, "Pick for me ♥", pick_for_me)
 		pick.name = "PickForMe"
@@ -1242,7 +1254,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 			var id = offer["options"][i]
 			var m = RewardFeel.PowerMedallion.new().setup(power_info(id), reward_rarity(offer["kind"], id), box)
 			m.name = "Medallion%d" % i
-			m.pressed.connect(_on_reward.bind(i))
+			m.pressed.connect(_press_reward.bind(i))
 			m.set_meta("ref_source", id)
 			row.add_child(m)
 			_hover(m, power_face(id))
@@ -1255,10 +1267,10 @@ func _build_reward_row(parent, offer, scale, wrap):
 			faces.append(_upgrade_offer(row, id, i, Callable(), (UPGRADE_CARD * scale).round(), true, icon, card))
 			continue
 		if offer["kind"] == "item":
-			faces.append(_item_offer(row, id["item"], id["card"], _on_reward.bind(i), card, "playable", icon))
+			faces.append(_item_offer(row, id["item"], id["card"], _press_reward.bind(i), card, "playable", icon))
 			continue
 		if offer["kind"] == "champion":
-			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i), offer.get("support_items", {}).get(id, []), scale))
+			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale))
 			continue
 		var unit_item = run().offer_unit_item(id) if is_card and run() != null else ""
 		var info = ui._card_info(arrival(id, unit_item)) if is_card else power_info(id)
@@ -1269,14 +1281,52 @@ func _build_reward_row(parent, offer, scale, wrap):
 		var note = arrival_note(id, unit_item) if is_card else ""
 		if note != "":
 			detail = "%s\n\n%s" % [note, detail]
-		var b = ui._card_widget(row, info, "playable", card, false, _on_reward.bind(i), detail)
+		var holder = row
+		if unit_item != "" and db().items.has(unit_item):
+			# PoC (2026-12-08): the item a unit arrives with sits under its card, picture and words
+			holder = VBoxContainer.new()
+			holder.name = "RewardChoice%d" % i
+			holder.add_theme_constant_override("separation", 6)
+			row.add_child(holder)
+		var b = ui._card_widget(holder, info, "playable", card, false, _press_reward.bind(i), detail)
 		_hover(b, detail)
+		if holder != row:
+			_item_line(holder, unit_item, card.x, scale)
 		if fits != "":
 			_synergy_badge(b, scale)
 		faces.append(b)
 	_reward_faces = faces
 	_settle_labels(row)
 	return row
+
+# Under a reward card: the item it arrives with as a small picture, its name in its rarity's colour and its words.
+func _item_line(parent, item_id, width, scale):
+	var it = db().items[item_id]
+	var line = HBoxContainer.new()
+	line.name = "RewardItem"
+	line.add_theme_constant_override("separation", 6)
+	line.custom_minimum_size.x = width
+	line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	line.set_meta("ref_source", item_id)
+	parent.add_child(line)
+	item_icon(line, item_id, int(round(36 * clamp(scale, 0.7, 1.0))))
+	var words = VBoxContainer.new()
+	words.add_theme_constant_override("separation", 0)
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(words)
+	var nm = ui._add_label(words, str(it["name"]).to_upper(), 12)
+	UITheme.heading(nm, 12, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 1, 800)
+	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.custom_minimum_size.x = max(60.0, width - 44.0)
+	line.tooltip_text = "%s: %s" % [it["name"], it.get("text", "")]
+	if UITheme.phone_pages:
+		return   # phones: the name only (hold it for the words); the card keeps its height
+	var tx = ui._add_label(words, str(it.get("text", "")), 11, UITheme.DIM)
+	tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tx.max_lines_visible = 2
+	tx.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	tx.custom_minimum_size.x = max(60.0, width - 44.0)
 
 # An offered card as it will join the deck: a unit's own reward item (`extra`), the items its copies in the deck
 # already wear (items go on every copy) and bonus-star items (Discovery Star) on gained cards.
@@ -1760,6 +1810,29 @@ func power_face(id):
 	var p = db().ability_source(id)
 	var sets = RelicSets.describe(db(), id) if db().relics.has(RelicSets.RelicRanks.base_of(id)) else ""
 	return "%s\n%s power\n\n%s%s" % [p["name"], p.get("rarity", "common").capitalize(), p["text"], ("\n\n" + sets) if sets != "" else ""]
+
+# A tap on a reward choice: the first chooses it (the others dim, SELECT lights), a second tap on it takes it. The
+# guided adventure takes it at once (its coach says "tap a reward").
+func _press_reward(i):
+	if run().state.has("guided") or i == reward_pick:
+		_on_reward(i)
+		return
+	reward_pick = i
+	ui.sfx("click")
+	for j in range(_reward_faces.size()):
+		var f = _reward_faces[j]
+		if is_instance_valid(f):
+			f.modulate = Color.WHITE if j == i else Color(0.55, 0.57, 0.68)
+	for j in range(last_support_panels.size()):
+		var sp = last_support_panels[j]
+		if is_instance_valid(sp):
+			sp.modulate = Color.WHITE if j == i else Color(0.55, 0.57, 0.68)
+	if is_instance_valid(reward_select):
+		reward_select.disabled = false
+
+func take_selected_reward():
+	if reward_pick >= 0:
+		_on_reward(reward_pick)
 
 func _on_reward(i):
 	if i >= 0:

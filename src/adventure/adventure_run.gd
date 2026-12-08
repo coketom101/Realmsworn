@@ -1000,7 +1000,7 @@ func is_midboss(n):
 # easy to go through a Nightmare with any champion"): higher Nexus per stop type (NEXUS_MULT), more growth per thing
 # held, and enemy strength from powers held (THREAT) in every adventure, a harder one (NIGHTMARE_THREAT) in
 # Nightmares. Battles that started before it (saved mid-battle) keep version 1: state combat "enemy_tuning".
-const ENEMY_TUNING = 3
+const ENEMY_TUNING = 4
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the
@@ -1026,6 +1026,11 @@ const NIGHTMARE_THREAT_V2 = {"start": 1.0, "per": 3.0, "max": 1.5, "stats": 1.0,
 # Nightmare runs in the sims (target about 14 of 20). Now the top is enemy stats x1.7, effects x1.5, 2 extra gems:
 # Nightmare Ashen Road about 72% (tools/balance_sweep.py). Still grows faster than THREAT.
 const NIGHTMARE_THREAT = {"start": 2.0, "per": 5.0, "max": 1.2, "stats": 0.58, "effects": 0.42, "gems": 2}
+# Version 4 (feel pass, 2026-12-08, docs/balance/feel_pass_2026-12-08.md): no new constants. After the star rewrite,
+# Everywhere buffs and champion buffs, max-star champions won the Nightmare Crown of Ash 79% and Nightmare Ashen Road
+# 76% of runs (Gauntlet 50%, Hollowfen 62%), so those two adventures raise their enemies from version 4 on through
+# "enemy_scaling_from" {"4": ...} in their content (Crown 62%, Ashen 68%). Keep enemy effect numbers ("effects")
+# under the next rounding step: at 1.75x a printed 2 becomes 4 and Crown fell from 72% to 33% in one step.
 
 func enemy_scaling():
 	var tuning = enemy_tuning()

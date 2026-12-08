@@ -29,8 +29,8 @@ func _powers(run, count):
 func test_new_battles_use_version_3():
 	var run = _run("base:adv_ashen_road")
 	_battle_at(run, "encounter")
-	check(run.enemy_tuning() == 3 and AdventureRun.ENEMY_TUNING == 3, "a new battle uses enemy rules version 3")
-	check(run.state["combat"]["enemy_tuning"] == 3, "and is marked with it")
+	check(run.enemy_tuning() == AdventureRun.ENEMY_TUNING and AdventureRun.ENEMY_TUNING >= 3, "a new battle uses enemy rules version 3 or later")
+	check(run.state["combat"]["enemy_tuning"] == AdventureRun.ENEMY_TUNING, "and is marked with it")
 	_powers(run, 5)
 	check(is_equal_approx(run.enemy_scaling_percent(), 5.0 * AdventureRun.ENEMY_SCALING["per_power"]), "normal adventure: Nexus grows %d%% per power" % AdventureRun.ENEMY_SCALING["per_power"])
 	check(AdventureRun.ENEMY_SCALING["per_power"] > AdventureRun.ENEMY_SCALING_V2["per_power"], "faster than version 2")

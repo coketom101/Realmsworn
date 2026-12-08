@@ -6,7 +6,7 @@ extends SceneTree
 #   xvfb-run -a godot --path . --audio-driver Dummy -s tools/perf_report.gd -- ...   (draws frames: adds draw calls)
 # Headless runs time the CPU only (no drawing). "phone" lays the game out at 1778x800 with touch input. To act like a
 # weak phone, pin the run to one core: taskset -c 0 godot ...
-# Sections: startup, menus, lists, battle, adventure, audio, memory (all by default).
+# Sections: startup, menus, flow (the adventure start pages), lists, battle, adventure, audio, memory (all by default).
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -149,6 +149,29 @@ func _run():
 			["menu: codex cards again", func():
 				ui.menus.show_codex()
 				ui.menus.codex_screen.set_kind("cards")]]
+		for sh in shots:
+			await opened(sh[0], sh[1])
+	if want("flow"):
+		# the pages Thomas walks to start an adventure (Play -> champion -> setup tabs -> picker), and the champion page
+		var champ = ui.db.champions.keys()[3]
+		var setup = ui.menus.adventure_setup()
+		var shots = [["flow: home", func(): ui.show_menu()],
+			["flow: by champion list", func(): ui.menus.show_champion_first()],
+			["flow: setup opens (relics)", func(): setup.open_champion(champ)],
+			["flow: setup stars tab", func(): setup.set_tab("stars")],
+			["flow: setup mark tab", func(): setup.set_tab("marks")],
+			["flow: setup stars tab again", func(): setup.set_tab("stars")],
+			["flow: setup mark tab again", func(): setup.set_tab("marks")],
+			["flow: setup deck tab", func(): setup.set_tab("deck")],
+			["flow: setup gameplan tab", func(): setup.set_tab("gameplan")],
+			["flow: setup relics tab", func(): setup.set_tab("relics")],
+			["flow: picker", func(): setup.open_picker()],
+			["flow: setup again", func(): setup.show()],
+			["flow: champion page", func(): ui.menus.show_champions(champ)],
+			["flow: cosmetics", func(): ui.menus.show_cosmetics()],
+			["flow: pets", func(): ui.menus.show_pets()],
+			["flow: treasures", func(): ui.menus.show_treasures()],
+			["flow: quests", func(): ui.menus.show_quests()]]
 		for sh in shots:
 			await opened(sh[0], sh[1])
 	if want("leaks"):

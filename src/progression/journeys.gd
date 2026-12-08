@@ -112,7 +112,8 @@ func _adventure_for(champ_id, leg, used) -> String:
 		var d = int(a.get("difficulty", 1))
 		if d < lo or d > hi or bool(a.get("nightmare", false)) != bool(leg.get("nightmare", false)):
 			continue
-		if db.champions.has(champ_id) and not db.adventure_champions(a).has(champ_id):
+		# (adventure_champions sorts every champion for an any_champion adventure: too slow for every leg of every champion)
+		if db.champions.has(champ_id) and not a.get("any_champion", false) and not a.get("champions", []).has(champ_id):
 			continue
 		var key = [0 if str(a.get("region", "")) == region else 1, d, id]
 		if best == "" or key < best_key:

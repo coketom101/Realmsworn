@@ -27,7 +27,40 @@ var filters_open = false  # phone layout: the filter chips are shown
 func _init(main_ui):
 	ui = main_ui
 
+# Building the Codex's reverse index takes about a second on a PC (more on a phone), so the home menu starts it on
+# a worker thread a few seconds after it opens (prewarm); the first visit then only picks it up.
+var _warm_task = -1
+var _warm_db = null
+var _warm_codex = null
+
+func prewarm():
+	if _warm_task != -1 or (codex != null and _db_seen == ui.db) or ui.db == null:
+		return
+	var d = ui.db
+	_warm_db = d
+	_warm_task = WorkerThreadPool.add_task(func(): _warm_codex = Codex.new(d), false, "codex index")
+
+func _take_warm():
+	if _warm_task == -1:
+		return
+	WorkerThreadPool.wait_for_task_completion(_warm_task)
+	_warm_task = -1
+	if _warm_db == ui.db and _warm_codex != null:
+		codex = _warm_codex
+		_db_seen = ui.db
+		_add_pack_names()
+	_warm_codex = null
+	_warm_db = null
+
+func _add_pack_names():
+	if ui.packs != null:
+		for s in ui.packs.pack_ids():
+			var info = ui.packs.manifest(s)
+			if typeof(info) == TYPE_DICTIONARY and str(info.get("name", "")) != "":
+				codex.pack_names[s] = str(info["name"])
+
 func model():
+	_take_warm()
 	if codex == null or _db_seen != ui.db:
 		codex = Codex.new(ui.db)
 		_db_seen = ui.db

@@ -88,6 +88,8 @@ func build(mode_id, now, random_seed):
 		"boss_rush": kind == "boss_rush", "region": "Uncharted", "enemy_nexus": int(m.get("enemy_nexus", 0))}
 	if kind == "endless":
 		opts["name"] = m["name"]
+	if m.get("quick", false):   # quick runs: six stops (MapGenerator._quick_layout)
+		opts["quick"] = true
 	if kind == "draft":
 		opts["picks"] = int(m.get("picks", 20))
 		opts["champion_copies"] = int(m.get("champion_copies", 3))
@@ -106,6 +108,9 @@ func build(mode_id, now, random_seed):
 	var player = _pick(rng, m.get("player_power_pool", []), int(m.get("player_powers", 0)))
 	if not player.is_empty():
 		adv["start"]["powers"] = adv["start"].get("powers", []) + player
+	# A mode can pay its own rewards ({"win": {...}, "loss": {...}}, read by Progression.apply_run).
+	if typeof(m.get("rewards")) == TYPE_DICTIONARY:
+		adv["rewards"] = m["rewards"].duplicate(true)
 	# Rules that every run of this mode has, then the twists the seed picked.
 	_apply_rules(adv, m)
 	var twists = []

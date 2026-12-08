@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/sig_steam_gears.webp-f8f4b2367d2229b1b9d4abc1
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.8
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

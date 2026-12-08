@@ -84,7 +84,7 @@ func count(kind) -> int:
 		"relics":
 			return db.relics.keys().filter(func(id): return not str(id).contains("+")).size()
 		"powers":
-			return db.powers.values().filter(func(p): return not p.get("token", false)).size()
+			return db.powers.keys().filter(func(id): return not db.powers[id].get("token", false) and not str(id).contains("^")).size()
 	return entries(kind).size()
 
 # filters: {text, sets: [], regions: [], rarities: []}; every word of the text must appear somewhere.

@@ -97,7 +97,7 @@
       "id": "astra_torment:relic_collar_of_bad_dreams",
       "name": "Collar of Bad Dreams",
       "rarity": "epic",
-      "text": "Dreadmaw only. Round Start: Grant your champions +1|+0 and your strongest ally Terror this round.",
+      "text": "Dreadmaw only. Round Start: Grant your champions Everywhere +1|+0 and your strongest ally Terror this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -107,7 +107,8 @@
               "target": "ally_champions",
               "power": 1,
               "health": 0,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             },
             {
               "op": "grant_keyword",

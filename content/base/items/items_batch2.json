@@ -151,7 +151,7 @@
         "unit"
       ],
       "archetype": "death",
-      "text": "Last Breath: Grant your champions +1|+0 and heal your Nexus 2.",
+      "text": "Last Breath: Grant your champions Everywhere +1|+0 and heal your Nexus 2.",
       "keywords": [
         "last_breath"
       ],
@@ -164,7 +164,8 @@
               "target": "ally_champions",
               "power": 1,
               "health": 0,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             },
             {
               "op": "heal",
@@ -336,7 +337,7 @@
         "unit"
       ],
       "archetype": "death",
-      "text": "Last Breath: Add 1 Assimilated and grant your champions +1|+1.",
+      "text": "Last Breath: Add 1 Assimilated and grant your champions Everywhere +1|+1.",
       "keywords": [
         "last_breath"
       ],
@@ -354,7 +355,8 @@
               "target": "ally_champions",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }
@@ -3824,7 +3826,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Grant your other Soldiers +1|+0.",
+      "text": "When summoned: Grant your other Soldiers Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3835,7 +3837,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "soldier"
+              "with_subtype": "soldier",
+              "everywhere": true
             }
           ]
         }
@@ -4226,7 +4229,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Deal 1 to me and grant your Bloodsworn +1|+0.",
+      "text": "When summoned: Deal 1 to me and grant your Bloodsworn Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -4242,7 +4245,8 @@
               "power": 1,
               "health": 0,
               "duration": "permanent",
-              "with_subtype": "bloodsworn"
+              "with_subtype": "bloodsworn",
+              "everywhere": true
             }
           ]
         }
@@ -4377,7 +4381,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "Round Start: Grant your Treants +0|+1.",
+      "text": "Round Start: Grant your Treants Everywhere +0|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -4388,7 +4392,8 @@
               "power": 0,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "treant"
+              "with_subtype": "treant",
+              "everywhere": true
             }
           ]
         }
@@ -4519,7 +4524,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "+2|+2. When summoned: Grant your other Giants +1|+1.",
+      "text": "+2|+2. When summoned: Grant your other Giants Everywhere +1|+1.",
       "power": 2,
       "health": 2,
       "abilities": [
@@ -4532,7 +4537,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "giant"
+              "with_subtype": "giant",
+              "everywhere": true
             }
           ]
         }
@@ -4566,10 +4572,7 @@
               "subtype": "celestial",
               "max_cost": 4
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "subtypes": [
@@ -4590,7 +4593,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Heal your Acolytes 2 and grant them +0|+1.",
+      "text": "When summoned: Heal your Acolytes 2 and grant them Everywhere +0|+1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -4607,7 +4610,8 @@
               "power": 0,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "acolyte"
+              "with_subtype": "acolyte",
+              "everywhere": true
             }
           ]
         }
@@ -4630,7 +4634,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "Round End: If I didn't attack this round, grant your Monks +1|+1.",
+      "text": "Round End: If I didn't attack this round, grant your Monks Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -4641,7 +4645,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "monk"
+              "with_subtype": "monk",
+              "everywhere": true
             }
           ],
           "conditions": [

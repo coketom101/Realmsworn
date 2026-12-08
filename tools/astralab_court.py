@@ -1102,15 +1102,15 @@ DOOM = keyword(R, "doom", "Doom", "When summoned, I get +1|+0 for every 2 rounds
 HOUR = ab("round_start", [counter("doom_hour", 1)], conditions=[{"type": "round_at_least", "value": 6}])
 LATE = [{"type": "round_at_least", "value": 5}]
 VAETH_CARDS = [
-    art(unit("sand_seer", "Sand Seer", 1, 1, 3, "When summoned: If it is round 5 or later, draw 1.",
-             abilities=[ab("on_summon", [draw(1)], conditions=LATE)]), "moon", 225),
+    art(unit("sand_seer", "Sand Seer", 1, 1, 3, "When summoned: Draw 1.",
+             abilities=[ab("on_summon", [draw(1)])]), "moon", 225),
     art(unit("hourwatch_sentinel", "Hourwatch Sentinel", 2, 1, 4, "", kw=[DOOM]), "moon", 220),
-    art(spell("long_night", "The Long Night", 2, "fast", "Stun an enemy unit. If it is round 5 or later, draw 1.",
-              [stun("chosen"), when(draw(1), LATE)], "enemy_unit"), "moon", 230),
+    art(spell("long_night", "The Long Night", 2, "fast", "Stun an enemy unit and draw 1.",
+              [stun("chosen"), draw(1)], "enemy_unit"), "moon", 230),
     art(unit("patient_doomsayer", "Patient Doomsayer", 4, 2, 6, "", kw=[DOOM, "tough"]), "moon", 225),
-    art(landmark("dusk_bell", "Dusk Bell", 2, "Round Start: Heal your Nexus 1. From round 6, also deal 1 to all enemies.",
+    art(landmark("dusk_bell", "Dusk Bell", 2, "Round Start: Heal your Nexus 1 and deal 1 to all enemies.",
                  [ab("round_start", [heal("own_nexus", 1)]),
-                  ab("round_start", [dmg("all_enemies", 1)], conditions=[{"type": "round_at_least", "value": 6}])]), "moon", 220),
+                  ab("round_start", [dmg("all_enemies", 1)])]), "moon", 220),
     art(unit("endtimes_titan", "Endtimes Titan", 7, 4, 8, "", kw=[DOOM, "overwhelm"]), "moon", 230),
     art(spell("final_toll", "The Final Toll", 7, "slow", "Deal damage equal to the round number to the enemy Nexus.",
               [dmg("enemy_nexus", {"round": True})]), "moon", 225),

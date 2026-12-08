@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_ottoline_1",
+      "name": "Packed Satchel",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottoline",
+      "text": "Game Start: Shuffle 3 random charges from Ottoline's arsenal into the top 10 cards of your deck and count 1 countdown toward Ottoline's level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": 3,
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "card": "expansion1:clockwork_charge",
+                        "within": 10
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "card": "expansion1:shrapnel_charge",
+                        "within": 10
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "card": "expansion1:flash_charge",
+                        "within": 10
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "card": "expansion1:frost_charge",
+                        "within": 10
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "card": "expansion1:smoke_charge",
+                        "within": 10
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "card": "expansion1:firework_rocket",
+                        "within": 10
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "card": "expansion1:sticky_charge",
+                        "within": 10
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "card": "expansion1:mining_charge",
+                        "within": 10
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "card": "expansion1:confetti_charge",
+                        "within": 10
+                      }
+                    ],
+                    [
+                      {
+                        "op": "shuffle_into_deck",
+                        "card": "expansion1:mortar_shell",
+                        "within": 10
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "countdowns_completed",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottoline_2",
+      "name": "Spare Springs",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottoline",
+      "text": "Game Start: Gain 1 mana gem and create a Short Wick in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:short_wick"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottoline_3",
+      "name": "Morning Delivery",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottoline",
+      "text": "Round Start: Plant a Shrapnel Charge.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:shrapnel_charge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottoline_4",
+      "name": "No Duds",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottoline",
+      "text": "Game Start: Add 1 Blast. When you draw an Armed card with no room on your board, it goes off at once.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "bombs_go_off_when_jammed",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "blast",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottoline_5",
+      "name": "Demolition Crew",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottoline",
+      "text": "Ottoline carries Sapper's Goggles (+1|+1, Tough). When one of your countdowns ends: Grant all allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ottoline_6",
+      "name": "The Last Tick",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ottoline",
+      "text": "Game Start: Add 2 Blast. The first time 3 of your countdowns end in one round, all your other landmarks' countdowns end too.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "blast",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "last_tick",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "last_tick"
+                  },
+                  -1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "last_tick",
+              "amount": 1
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 99
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "countdowns_round"
+              },
+              "op": ">=",
+              "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "last_tick"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

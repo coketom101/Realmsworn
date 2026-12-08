@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tessaly",
-      "text": "Game Start: Create a Netmender in hand and count 1 Knot toward my level-up. When you play a Knot, refill 1 mana and grant your allies +1|+0 this round.",
+      "text": "Game Start: Create a Netmender in hand and count 1 Knot toward my level-up. When you play a Knot, refill 1 mana and grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -34,8 +34,8 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
-              "duration": "round"
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -66,39 +66,19 @@
     },
     {
       "id": "expansion1:star_tessaly_3",
-      "name": "Spare Rope III",
+      "name": "Bosun's Call",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tessaly",
-      "text": "Game Start: Create a Netmender in hand and count 1 Knot toward my level-up. When you play a Knot, refill 1 mana and grant your allies +1|+1.",
+      "text": "When you play a Knot, deal 1 to all enemies.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:netmender"
-            },
-            {
-              "op": "add_counter",
-              "counter": "knots_played",
-              "amount": 1
-            }
-          ]
-        },
         {
           "trigger": "knot_played",
           "effects": [
             {
-              "op": "refill_mana",
+              "op": "damage",
+              "target": "all_enemies",
               "amount": 1
-            },
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
             }
           ]
         }
@@ -178,7 +158,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabine",
-      "text": "Game Start: Create a Courtier of Smoke in hand and add 1 Ruse. When one of your Masks shatters, grant the real unit +1|+1.",
+      "text": "Game Start: Create a Courtier of Smoke in hand and add 2 Ruses. When one of your Masks shatters, grant the real unit +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -190,7 +170,7 @@
             {
               "op": "add_counter",
               "counter": "ruses",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -200,8 +180,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -233,35 +213,29 @@
     },
     {
       "id": "expansion1:star_sabine_3",
-      "name": "Guest List III",
+      "name": "Smoke and Daggers",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabine",
-      "text": "Game Start: Create a Courtier of Smoke in hand and add 2 Ruses. When one of your Masks shatters, grant the real unit +2|+2.",
+      "text": "When one of your Masks shatters, deal 1 to the strongest enemy.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:courtier_of_smoke"
-            },
-            {
-              "op": "add_counter",
-              "counter": "ruses",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "mask_shatters",
           "effects": [
             {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 2,
-              "duration": "permanent"
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

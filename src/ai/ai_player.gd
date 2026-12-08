@@ -1062,6 +1062,8 @@ func _score_landmark_effect(c, p, e, target):
 		var mine = l["owner"] == p
 		if e["op"] == "destroy_landmark":
 			total += -(3.0 + _landmark_value(c, l)) if mine else 2.0 + _landmark_value(c, l)
+		elif e["op"] == "copy_landmark":
+			total += (1.5 + _landmark_value(c, l)) if c.has_room(p) else 0.0
 		elif l["countdown"] > 0:
 			total += 2.5 if mine else -2.5
 	return total * (float(_w["landmark"]) if total > 0 else 1.0) if total != 0.0 else -1.0
@@ -1235,6 +1237,10 @@ func _score_op(c, p, e, target, depth, source):
 				return amt * 0.5 if spec != "chosen" and spec != "self" else -1.0
 			var total = 0.0
 			for h in hits:
+				# spare_allies (Hailfall): own units take none of it; a survival payoff is still worth a little.
+				if e.get("spare_allies", false) and h["u"]["owner"] == p:
+					total += 0.5 * h["share"]
+					continue
 				total += h["share"] * _damage_delta(c, p, h["u"], amt, spec == "chosen")
 			return total + (0.4 * amt if op == "drain" else 0.0)
 		"kill", "obliterate":
@@ -1304,7 +1310,7 @@ func _score_op(c, p, e, target, depth, source):
 			var n = _amount(c, p, e, target)
 			if e.get("side", "enemy") == "enemy":
 				var left = c.players[1 - p]["deck"].size()
-				n = min(n, left)
+				n = min(n, max(0, left - Effects.value(c, e.get("leave", 0), {"player": p, "source": -1})))
 				var mv = 0.5 * n + (3.0 if left <= n + 3 else 0.0)
 				# A deck that will run dry before the game is likely over (from both damage clocks) loses the enemy
 				# the game; its own cards that read the enemy deck (deck-out wins) make every card count.
@@ -1334,7 +1340,7 @@ func _score_op(c, p, e, target, depth, source):
 			return 0.5
 		"add_counter":
 			return (1.5 if _goal_counter(c, p, e.get("counter", "")) else 0.4) * max(1, _amount(c, p, e, target))
-		"advance_countdown", "destroy_landmark":
+		"advance_countdown", "destroy_landmark", "copy_landmark":
 			return _score_landmark_effect(c, p, e, target)
 		"heal":
 			var spec2 = e.get("target", "chosen")
@@ -1567,6 +1573,10 @@ func _score_op(c, p, e, target, depth, source):
 			return -1.0
 		"shuffle_into_deck":
 			if e.get("side", "own") != "enemy":
+				# Chimes ring for you when drawn (a blessing, and the draw is replaced), so each one is worth more.
+				var own_id = str(e.get("card", ""))
+				if c.db.cards.has(own_id) and c.card(own_id).get("chime", false):
+					return 0.7 * max(1, _amount(c, p, e, target, "count"))
 				return 0.3
 			var planted = 0.8
 			# Fortunes (hex cards): their effect goes off for you when the enemy draws them, sooner from near the top.
@@ -1575,6 +1585,14 @@ func _score_op(c, p, e, target, depth, source):
 				var soon = 1.0 if int(e.get("within", 99)) <= 3 else 0.6
 				planted += soon * 0.25 * max(0.0, _score_list(c, p, c.card(hex_id).get("effects", []), -1))
 			return planted * max(1, _amount(c, p, e, target, "count"))
+		"ring":
+			# Rings Chimes from your own deck now: each is a blessing (scored as about one small buff).
+			var chimes = 0
+			for d in c.players[p]["deck"]:
+				if c.card(d).get("chime", false):
+					chimes += 1
+			var rung = chimes if e.get("all", false) else min(chimes, max(1, _amount(c, p, e, target, "count")))
+			return 1.2 * rung
 		"reduce_cost", "buff_hand", "give_item":
 			var n2 = Effects.hand_indices_preview(c, e.get("cards", "hand"), p)
 			if op == "reduce_cost":

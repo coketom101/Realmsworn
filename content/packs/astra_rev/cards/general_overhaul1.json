@@ -138,12 +138,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "voidborn"
+       "with_subtype": "voidborn",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Voidborn +1|+1.",
+   "text": "When summoned: Grant your other Voidborn Everywhere +1|+1.",
    "rarity": "rare",
    "region": "The Final Revelation",
    "subtypes": [

@@ -311,7 +311,15 @@ REWRITES = {
     "base:item_quickstone": W(
         "Countdown -1.", "Countdown -1. When my countdown ends, draw 1. Once a round.",
         abilities=[A("on_countdown", draw(1), once=1)]),
+    "astra_rev:relic_second_genesis": W(
+        "Round Start: Grant the units in your hand +1|+1.",
+        "When you play a unit, grant the units still in your hand +1|+1.",
+        abilities=[A("card_played", hand_buff("hand_units", 1, 1), c=card_type("unit"))]),
 }
+
+# Adventure powers (direction 2 of Thomas's power directions): their rewrites live in tools/power_rewrites.py.
+from power_rewrites import POWER_REWRITES  # noqa: E402
+REWRITES.update(POWER_REWRITES)
 
 
 def fix_entry(e):
@@ -321,7 +329,11 @@ def fix_entry(e):
         return False
     e["text"] = w["text"]
     for k, v in w["fields"].items():
-        if v is None:
+        if k == "trigger_swap":  # same effects, another trigger (powers moved off "Round Start")
+            for a in e.get("abilities", []):
+                if a.get("trigger") == v[0]:
+                    a["trigger"] = v[1]
+        elif v is None:
             e.pop(k, None)
         else:
             e[k] = v
@@ -339,7 +351,7 @@ def fix_entries(entries):
 def _files():
     out = []
     for pack in [os.path.join(ROOT, "content", "base")] + sorted(glob.glob(os.path.join(ROOT, "content", "packs", "*"))):
-        for kind in ("relics", "items"):
+        for kind in ("relics", "items", "powers"):
             if os.path.exists(os.path.join(pack, kind + ".json")):
                 out.append((kind, os.path.join(pack, kind + ".json")))
             out += [(kind, f) for f in sorted(glob.glob(os.path.join(pack, kind, "*.json")))]

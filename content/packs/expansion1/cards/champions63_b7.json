@@ -1819,12 +1819,13 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "ephemeral"
+              "with_keyword": "ephemeral",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Round Start: The enemy discards 3 more cards from the top of their deck (units wash up) and your Ephemeral allies get +1|+1.",
+      "text": "Round Start: The enemy discards 3 more cards from the top of their deck (units wash up) and your Ephemeral allies get +1|+1 Everywhere.",
       "subtypes": [
         "pirate"
       ],
@@ -2110,10 +2111,11 @@
           "power": 1,
           "health": 1,
           "duration": "permanent",
-          "with_keyword": "ephemeral"
+          "with_keyword": "ephemeral",
+          "everywhere": true
         }
       ],
-      "text": "The enemy discards the top card of their deck (units wash up). Grant your Ephemeral allies +1|+1.",
+      "text": "The enemy discards the top card of their deck (units wash up). Grant your Ephemeral allies Everywhere +1|+1.",
       "rarity": "common",
       "region": "Saltspire",
       "support_of": "expansion1:champ_wrack",

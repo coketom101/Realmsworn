@@ -191,10 +191,25 @@
    "synergies": [
     "base:syn_lockdown"
    ],
-   "text": "When you summon a Rimeborn, Frostbite the strongest enemy.",
+   "text": "When a Rimeborn ally attacks or blocks, Frostbite the strongest enemy.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "rimeborn"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_blocks",
      "effects": [
       {
        "op": "frostbite",
@@ -576,7 +591,7 @@
     "base:syn_discard",
     "base:syn_giants"
    ],
-   "text": "Round Start: If your deck has 15 or fewer cards, grant your Deepkin +1|+1.",
+   "text": "Round Start: If your deck has 15 or fewer cards, grant your Deepkin Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -587,7 +602,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "deepkin"
+       "with_subtype": "deepkin",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -1274,16 +1290,27 @@
     "base:syn_assault",
     "base:syn_empower"
    ],
-   "text": "Round Start: Grant your strongest ally Double Attack this round.",
+   "text": "When an ally with 5 or more Power attacks, grant it Double Attack this round.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "strongest_ally",
+       "target": "event_unit",
        "keyword": "double_attack",
        "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
       }
      ]
     }
@@ -1345,7 +1372,7 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "When you summon a champion, grant it SpellShield.",
+   "text": "When you summon a champion, grant it SpellShield and Barrier.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1354,6 +1381,12 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "spellshield",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "barrier",
        "duration": "permanent"
       }
      ],
@@ -1458,30 +1491,16 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "When you summon an ally with more Health than Power, grant it Formidable.",
+   "text": "When an ally survives damage, grant it Formidable.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_survives_damage",
      "effects": [
       {
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "formidable",
        "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "stat": "health",
-        "of": "event_unit"
-       },
-       "op": ">",
-       "right": {
-        "stat": "power",
-        "of": "event_unit"
-       }
       }
      ]
     }
@@ -2011,10 +2030,11 @@
    "synergies": [
     "base:syn_engine"
    ],
-   "text": "Shop prices are 10% lower.",
+   "text": "Shop prices are 10% lower and battles pay 10% more gold.",
    "abilities": [],
    "run": {
-    "price_percent": -10
+    "price_percent": -10,
+    "gold_percent": 10
    },
    "stack": 2
   },
@@ -2312,7 +2332,7 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "When an enemy dies, gain 1 gold (paid if you win).",
+   "text": "When an enemy follower dies, gain 1 gold; a champion, 3 gold (paid if you win).",
    "abilities": [
     {
      "trigger": "enemy_dies",
@@ -2320,6 +2340,28 @@
       {
        "op": "gain_gold",
        "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_card_is_champion"
+       }
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "gain_gold",
+       "amount": 3
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is_champion"
       }
      ]
     }
@@ -2418,16 +2460,23 @@
     "base:syn_lockdown",
     "base:syn_empower"
    ],
-   "text": "When you Frostbite an enemy, grant your weakest ally +1|+1. (Needs Rime Breath.)",
+   "text": "When you Frostbite an enemy, grant all allies +0|+1 and your weakest ally +1|+0. (Needs Rime Breath.)",
    "abilities": [
     {
      "trigger": "enemy_frostbitten",
      "effects": [
       {
        "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
        "target": "weakest_ally",
        "power": 1,
-       "health": 1,
+       "health": 0,
        "duration": "permanent"
       }
      ]
@@ -2596,8 +2645,19 @@
     "base:syn_healing",
     "base:syn_bulwark"
    ],
-   "text": "When your Nexus first falls to half health, heal it 15 and Stun all enemies.",
+   "text": "The first blow that would destroy your Nexus leaves it at 1. At half health, heal it 15 and Stun all enemies (once).",
    "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "shield",
+       "amount": 1
+      }
+     ]
+    },
     {
      "trigger": "nexus_half",
      "effects": [
@@ -2687,7 +2747,7 @@
     "base:syn_spells",
     "base:syn_engine"
    ],
-   "text": "When you cast a spell, create a copy of it in hand that costs 1 less. Once per round.",
+   "text": "When you cast a spell, create a free copy of it in hand. Once per round.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -2695,7 +2755,9 @@
       {
        "op": "copy_to_hand",
        "count": 1,
-       "amount": 1
+       "amount": {
+        "event_cost": true
+       }
       }
      ],
      "restriction": {
@@ -2715,8 +2777,19 @@
     "base:syn_giants",
     "base:syn_spells"
    ],
-   "text": "Round Start: Refill 2 mana and gain 1 spell mana.",
+   "text": "Your spells deal double damage and drain double. Round Start: Refill 2 mana and gain 1 spell mana.",
    "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "spells",
+       "rule": "double",
+       "amount": 1
+      }
+     ]
+    },
     {
      "trigger": "round_start",
      "effects": [
@@ -2743,8 +2816,19 @@
     "base:syn_swarm",
     "base:syn_empower"
    ],
-   "text": "Round Start: Summon a Legion Soldier and grant your allies +1|+0 this round.",
+   "text": "Round buffs and keywords on allies stay for good. Round Start: Summon a Legion Soldier and grant allies +1|+0.",
    "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "buffs",
+       "rule": "stay",
+       "amount": 1
+      }
+     ]
+    },
     {
      "trigger": "round_start",
      "effects": [
@@ -2901,7 +2985,7 @@
    "synergies": [
     "base:syn_giants"
    ],
-   "text": "Round Start: Units in your hand cost 1 less.",
+   "text": "Round Start: Units in your hand cost 1 less. Your allies that cost 6+ arrive with Titanic and Overwhelm.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2910,6 +2994,34 @@
        "op": "reduce_cost",
        "cards": "hand_units",
        "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "titanic",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 6
       }
      ]
     }
@@ -2961,7 +3073,7 @@
     "base:syn_empower",
     "base:syn_bulwark"
    ],
-   "text": "When you summon a champion, grant all allies +2|+2 and Barrier this round.",
+   "text": "When you summon a champion, grant all allies Everywhere +2|+2 and Barrier this round.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2971,7 +3083,8 @@
        "target": "all_allies",
        "power": 2,
        "health": 2,
-       "duration": "permanent"
+       "duration": "permanent",
+       "everywhere": true
       },
       {
        "op": "grant_keyword",
@@ -2999,7 +3112,7 @@
     "base:syn_engine",
     "base:syn_spells"
    ],
-   "text": "Round Start: Draw 1. The newest card in your hand costs 2 less.",
+   "text": "Round Start: Draw 1. The newest card in hand costs 2 less. The first card you play each round returns as a copy.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -3012,6 +3125,24 @@
        "op": "reduce_cost",
        "cards": "newest_hand_card",
        "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "copy_to_hand"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "cards_played_round"
+       },
+       "op": "==",
+       "right": 1
       }
      ]
     }
@@ -3028,7 +3159,7 @@
     "base:syn_bulwark",
     "base:syn_assault"
    ],
-   "text": "When an ally survives damage, grant it +2|+2.",
+   "text": "When an ally survives damage, grant it +0|+2, then double its Power.",
    "abilities": [
     {
      "trigger": "ally_survives_damage",
@@ -3036,8 +3167,18 @@
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 2,
+       "power": 0,
        "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "health": 0,
        "duration": "permanent"
       }
      ]

@@ -56,7 +56,7 @@
       "id": "expansion1:relic_coalheart_locket",
       "name": "Coal-Heart Locket",
       "rarity": "epic",
-      "text": "Brannoc only. Round Start: Give your champions 2 Ember and 1 Sunder.",
+      "text": "Brannoc only. Round Start: Give your champions Everywhere 2 Ember and 1 Sunder.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -65,13 +65,15 @@
               "op": "add_stacks",
               "target": "ally_champions",
               "keyword": "ember",
-              "amount": 2
+              "amount": 2,
+              "everywhere": true
             },
             {
               "op": "add_stacks",
               "target": "ally_champions",
               "keyword": "sunder",
-              "amount": 1
+              "amount": 1,
+              "everywhere": true
             }
           ]
         }

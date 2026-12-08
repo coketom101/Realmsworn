@@ -400,7 +400,7 @@ static func _extreme(c, ids, highest):
 const SCALED_OPS = ["damage", "heal", "drain", "forge"]
 const TARGETED_OPS = ["damage", "heal", "drain", "buff", "grant_keyword", "remove_keyword", "frostbite", "stun", "kill",
 	"advance_countdown", "destroy_landmark", "silence", "recall", "transform", "create_copy", "obliterate", "set_stats", "forge",
-	"add_stacks", "cleanse", "steal_unit", "capture", "duel", "swap_stats", "unequip"]
+	"add_stacks", "cleanse", "steal_unit", "capture", "duel", "swap_stats", "unequip", "copy_landmark"]
 
 # Hand positions an effect changes. Picks of one card are deterministic apart from the random one.
 static func hand_indices(c, which, p):
@@ -460,6 +460,9 @@ static func run(c, effect, ctx, depth = 0):
 	# keyword rules spells.damage / gloom.spell_damage: your spells hit harder
 	if ctx.get("spell", false) and effect["op"] in ["damage", "drain"] and amount > 0:
 		amount += c.spell_bonus(p)
+		# spells.double: your spells' damage and drain count twice (once however many copies of the rule).
+		if int(c.players[p].get("kw_rules", c.NO_RULES)["allies"].get("spells.double", 0)) > 0:
+			amount *= 2
 	match effect["op"]:
 		"draw":
 			# side "enemy": the opponent draws. card: draw that card from the deck (if there is one).
@@ -509,15 +512,33 @@ static func run(c, effect, ctx, depth = 0):
 			# fleeting: the copies arrive Fleeting (they leave the hand at Round End if not played).
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				c.create_in_hand(p, effect["card"], effect.get("fleeting", false))
+		"ring":
+			# Ring Chimes straight from your deck (the top-most first; no replacement draw). all: every Chime there.
+			var deck = c.players[p]["deck"]
+			var left = 9999 if effect.get("all", false) else value(c, effect.get("count", 1), ctx)
+			while left > 0:
+				var at = -1
+				for i in range(deck.size()):
+					if c.card(deck[i]).get("chime", false):
+						at = i
+						break
+				if at == -1:
+					break
+				c.ring_chime(p, deck.pop_at(at))
+				left -= 1
 		"shuffle_into_deck":
 			# side "enemy": into the opponent's deck (Hexes and other curse cards). within N: among the top N cards.
 			var into_side = 1 - p if effect.get("side", "own") == "enemy" else p
+			# together: the copies go in as one stack at one place (Celandine's Chimes: draw one, the rest ring too).
+			var spot = -1
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				var deck = c.players[into_side]["deck"]
 				var span = deck.size() + 1
 				if effect.has("within"):
 					span = clamp(value(c, effect["within"], ctx), 1, deck.size() + 1)
-				deck.insert(c.rng.next_int(span), effect["card"])
+				if spot == -1 or not effect.get("together", false):
+					spot = c.rng.next_int(span)
+				deck.insert(spot, effect["card"])
 				if into_side != p:
 					c.fx.append({"t": "cards", "how": "shuffle", "p": into_side, "card": effect["card"]})   # UI only
 		"rally":
@@ -560,15 +581,26 @@ static func run(c, effect, ctx, depth = 0):
 		"keyword_rule":
 			# Twists how a keyword works for this side (Combat.KEYWORD_RULES): on "allies" (your units, default) or
 			# "enemies" (units of the other side), for the rest of the battle.
+			# nexus.shield: the next blow that would take your Nexus to 0 leaves it at 1 instead (per amount; the
+			# same shield as Girlfriend mode's Heart Shield, Combat.damage_nexus).
+			if "%s.%s" % [effect["keyword"], effect["rule"]] == "nexus.shield":
+				var side = 1 - p if effect.get("on", "allies") == "enemies" else p
+				c.players[side]["heart_shield"] = int(c.players[side].get("heart_shield", 0)) + max(1, amount)
+				return
 			c.add_keyword_rule(p, "%s.%s" % [effect["keyword"], effect["rule"]], amount, effect.get("on", "allies"))
 		"mill":
 			# Removes cards from the top of a deck. An empty deck loses at its next draw.
+			# bottom: true buries cards from the bottom of the deck instead (Bury); leave: never takes the deck below that.
 			var side = 1 - p if effect.get("side", "enemy") == "enemy" else p
+			var bottom = effect.get("bottom", false)
+			var leave = max(0, value(c, effect.get("leave", 0), ctx))
 			for i in range(amount):
-				if c.players[side]["deck"].is_empty():
+				if c.players[side]["deck"].size() <= leave or c.players[side]["deck"].is_empty():
 					break
-				var milled = c.players[side]["deck"].pop_front()
-				c.fx.append({"t": "cards", "how": "mill", "p": side, "card": c.db.strip_mods(milled)})   # UI only
+				var milled = c.players[side]["deck"].pop_back() if bottom else c.players[side]["deck"].pop_front()
+				c.fx.append({"t": "cards", "how": "bury" if bottom else "mill", "p": side, "card": c.db.strip_mods(milled)})   # UI only
+				if bottom:
+					c._count(p, "cards_buried", 1)
 				# wash_up (Flotsam): a milled unit washes up on your side as an Ephemeral copy (counter washed_up).
 				if effect.get("wash_up", false) and c.db.materialize(milled) and c.card(milled)["type"] == "unit":
 					if c.summon_copy(p, milled, true, "") != null:
@@ -878,7 +910,7 @@ static func run(c, effect, ctx, depth = 0):
 			# Rolls a rarity and blesses an ally (count allies) with its stats and keywords. luck: extra Luck for this roll.
 			ItemRarity.use_talisman(c, p, max(1, value(c, effect.get("count", 1), ctx)), value(c, effect.get("luck", 0), ctx))
 		"conjure":
-			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1)
+			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1, effect.get("tokens", false))
 		_:
 			if TARGETED_OPS.has(effect["op"]):
 				var list = targets(c, effect["target"], ctx)
@@ -908,8 +940,55 @@ static func run(c, effect, ctx, depth = 0):
 					# count_as: a counter that goes up by one for each target the effect reached.
 					if effect.has("count_as"):
 						c._count(p, effect["count_as"], 1)
+				# everywhere: the buff also reaches matching unit cards in hand, in the deck and summoned later.
+				if effect.get("everywhere", false) and c.EVERYWHERE_OPS.has(effect["op"]):
+					_record_everywhere(c, effect, ctx, list, amount)
 			else:
 				c.fail("Unknown effect: " + str(effect["op"]))
+
+# Everywhere (Combat.add_everywhere): which cards the entry reaches comes from the target and the effect's filters.
+# all_allies: every unit of yours; ally_champions: your champions; all_ally_followers-style targets are not used;
+# a single unit (self, event_unit, chosen, summoned...): that unit's card and every copy of it.
+const EVERYWHERE_GROUPS = {"all_allies": {}, "other_allies": {}, "ally_champions": {"champion": true}}
+
+static func _record_everywhere(c, effect, ctx, list, amount):
+	var p = ctx["player"]
+	var op = effect["op"]
+	if op == "buff" and effect.get("duration", "round") != "permanent":
+		return
+	if op == "grant_keyword" and effect.get("duration", "permanent") != "permanent":
+		return
+	var tgt = str(effect.get("target", ""))
+	var only = {}
+	if EVERYWHERE_GROUPS.has(tgt):
+		only = EVERYWHERE_GROUPS[tgt].duplicate()
+	else:
+		var first = null
+		for t in list:
+			first = c.find_unit(t) if typeof(t) == TYPE_INT else null
+			if first != null:
+				break
+		if first == null or first["owner"] != p:
+			return
+		only["card"] = c.db.base_of(c.db.strip_mods(first["card"]))
+	for k in ["with_subtype", "without_subtype", "with_keyword", "without_keyword"]:
+		if effect.has(k):
+			only[k] = effect[k]
+	var entry = {"only": only, "power": 0, "health": 0}
+	match op:
+		"buff":
+			entry["power"] = c.effect_amount(p, value(c, effect.get("power", 0), ctx), ctx)
+			entry["health"] = c.effect_amount(p, value(c, effect.get("health", 0), ctx), ctx)
+		"grant_keyword":
+			entry["keyword"] = str(effect["keyword"])
+			if c.is_stacking(entry["keyword"]):
+				entry["stacks"] = max(1, value(c, effect.get("amount", 1), ctx))
+		"add_stacks":
+			if amount <= 0:
+				return
+			entry["keyword"] = str(effect["keyword"])
+			entry["stacks"] = amount
+	c.add_everywhere(p, entry, str(effect.get("scope", "game")))
 
 # The units an effect's target names that pass its with_subtype / with_keyword filters (share_keywords, mirror_strongest).
 static func _filtered_units(c, effect, ctx):
@@ -960,6 +1039,14 @@ static func _on_target(c, effect, t, ctx, amount):
 	if effect["op"] == "destroy_landmark":
 		c.destroy_landmark(c.find_landmark(t))
 		return
+	if effect["op"] == "copy_landmark":
+		# Plant a copy of that landmark on your side, with the same countdown left (Blueprint Copy).
+		var src = c.find_landmark(t)
+		if src != null:
+			var nl = c.place_landmark(p, src["card"])
+			if nl != null and int(src["countdown"]) > 0:
+				nl["countdown"] = src["countdown"]
+		return
 	var u = c.find_unit(t)
 	if u == null:
 		return
@@ -968,7 +1055,11 @@ static func _on_target(c, effect, t, ctx, amount):
 		c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "dst": u["uid"], "amount": amount, "kind": ZAP_KINDS.get(effect["op"], "hurt")})
 	match effect["op"]:
 		"damage":
-			c.damage_unit(u, amount, true)
+			# spare_allies (Thyra's Hailfall): your own units take none of it but still count as surviving damage.
+			if effect.get("spare_allies", false) and u["owner"] == p:
+				c.spared_hit(u)
+			else:
+				c.damage_unit(u, amount, true)
 		"heal":
 			var healed = min(u["damage"], max(0, amount))
 			u["damage"] -= healed
@@ -978,8 +1069,13 @@ static func _on_target(c, effect, t, ctx, amount):
 			c.heal_nexus(p, c.damage_unit(u, amount, true))
 		"buff":
 			var suffix = "" if effect.get("duration", "round") == "permanent" else "_temp"
-			u["power" + suffix] += c.effect_amount(p, value(c, effect.get("power", 0), ctx), ctx)
-			u["health" + suffix] += c.effect_amount(p, value(c, effect.get("health", 0), ctx), ctx)
+			var pw = value(c, effect.get("power", 0), ctx)
+			var hp = value(c, effect.get("health", 0), ctx)
+			# buffs.stay: round buffs (no stat lowered) on this side's units stay for good.
+			if suffix != "" and pw >= 0 and hp >= 0 and c.kw_bonus(u, "buffs.stay") > 0:
+				suffix = ""
+			u["power" + suffix] += c.effect_amount(p, pw, ctx)
+			u["health" + suffix] += c.effect_amount(p, hp, ctx)
 		"set_stats":
 			if effect.has("power"):
 				u["power"] = value(c, effect["power"], ctx)
@@ -990,6 +1086,10 @@ static func _on_target(c, effect, t, ctx, amount):
 				u["damage"] = 0
 		"grant_keyword":
 			var list = "keywords" if effect.get("duration", "permanent") == "permanent" else "keywords_temp"
+			# buffs.stay: keywords given for a round (not harmful ones) stay for good.
+			if list == "keywords_temp" and c.kw_bonus(u, "buffs.stay") > 0 \
+					and not c.db.keywords.get(effect["keyword"], {}).get("harmful", false):
+				list = "keywords"
 			# A permanent grant of a stacking keyword adds stacks (amount, default 1).
 			if list == "keywords" and c.is_stacking(effect["keyword"]):
 				c.add_stacks(u, effect["keyword"], max(1, value(c, effect.get("amount", 1), ctx)))

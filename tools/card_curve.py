@@ -100,6 +100,7 @@ STACKS = {"bloom": 2.0, "wither": 2.0, "ember": 0.8, "brood": 1.5, "sunder": 0.8
           # (the host takes 1 each Round End)
           "debt": 1.5, "infused": 1.8}
 STACK_DEFAULT = 1.0
+MELT = 1.3                   # per Thaw melted on your Sleepers (Thyra): a giant wakes a round sooner
 KEYWORD_DEFAULT = 1.0
 
 # How often a trigger fires over a typical battle (on_summon = once).
@@ -133,7 +134,7 @@ OWN = {"self", "own_nexus", "chosen_ally", "all_allies", "other_allies", "weakes
 FLAT = {
     "frostbite": 2.5, "stun": 3.0, "silence": 3.0, "recall": 3.0, "kill": 6.0, "capture": 5.0,
     "steal_unit": 8.0, "rally": 3.0, "gain_gem": 3.0, "conjure": 2.5, "copy_spell": 3.0, "saga": 3.0, "copy_to_hand": 2.5, "iterate": 3.0,
-    "create_copy": 4.0, "destroy_landmark": 3.0, "cleanse": 1.0, "duel": 3.0, "graft": 3.0,
+    "create_copy": 4.0, "destroy_landmark": 3.0, "copy_landmark": 3.0, "cleanse": 1.0, "duel": 3.0, "graft": 3.0,
     "outfit": 2.0, "talisman": 2.0, "reflect": 3.0, "knot": 2.0, "masquerade": 2.0, "gambit": 2.0,
     "transform": 3.0, "win_game": 3.0, "gain_power": 3.0, "shuffle_into_deck": 1.0, "set_stats": 3.0,
      "din": 0.5, "lose_power": 0.0, "discard": 0.0,
@@ -279,6 +280,8 @@ class Scorer:
             notes.add("unrated op " + op)
         if op == "damage":
             a = self.amount(e.get("amount", 0), notes)
+            if e.get("spare_allies") and t == "all_units":
+                t = "all_enemies"     # Hailfall: your own units are spared (and count as surviving it)
             if t in OWN:
                 return 0.0           # self-damage is a cost the card's other text pays for
             if t == "enemy_nexus":
@@ -322,6 +325,10 @@ class Scorer:
         if op == "choose_random":
             opts = [self.effects(o, notes, depth) for o in e.get("options", []) if isinstance(o, list)]
             return (sum(opts) / len(opts) if opts else 0.0) * cond
+        if op == "add_stacks" and e.get("keyword", "").split(":")[-1] == "thaw":
+            # Thaw (Thyra): Melt (removing Thaw from your Sleepers) wakes giants sooner; adding Thaw is a delay.
+            a = self.amount(e.get("amount", 1), notes)
+            return (MELT * -a if a < 0 else -0.5 * a) * cond
         if op == "add_stacks":
             k = e.get("keyword", "").split(":")[-1]
             return STACKS.get(k, STACK_DEFAULT) * self.amount(e.get("amount", 1), notes) * self.target_mult(t) * cond
@@ -341,6 +348,12 @@ class Scorer:
         if op == "shuffle_into_deck" and e.get("side") == "enemy" and str(e.get("card", "")).startswith("beyond:fortune_"):
             sub = self.db.cards[e["card"]]
             return max(1.2, 0.8 * self.effects(sub.get("effects", []), notes, depth + 1)) * self.amount(e.get("count", 1), notes) * cond
+        # Celandine's Chimes (card field chime): each one rings later for a random blessing and replaces its own draw;
+        # op ring rings them now (a blessing is worth about a +1|+1 on a good ally, give or take).
+        if op == "shuffle_into_deck" and e.get("side", "own") != "enemy" and self.db.cards.get(e.get("card"), {}).get("chime"):
+            return 1.0 * self.amount(e.get("count", 1), notes) * cond
+        if op == "ring":
+            return 2.0 * (4 if e.get("all") else self.amount(e.get("count", 1), notes)) * cond
         if op == "shuffle_into_deck" and e.get("side") == "enemy":
             return 1.2 * self.amount(e.get("count", 1), notes) * cond     # a Hex: 2 to their Nexus, some time later
         if op == "steal_unit" and e.get("until"):
@@ -385,6 +398,8 @@ class Scorer:
 
     def keyword(self, k, c, notes, depth):
         short = k.split(":")[-1]
+        if short == "thaw":
+            return 0.0        # a Sleeper's Thaw is the wait before it wakes; the wake (transform) is scored itself
         if short in ("immobile", "cant_block") and c.get("power", 0) <= 0:
             return 0.0        # a unit with no Power loses nothing by not attacking
         if short in STACKS or self.db.keywords.get(k, {}).get("stacking"):

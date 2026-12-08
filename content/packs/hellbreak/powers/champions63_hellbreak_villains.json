@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_vaultmaw",
-      "text": "Game Start: Gain 1 Soul. Round Start: Give the strongest enemy 1 Debt.",
+      "text": "Game Start: Gain 2 Souls. Round Start: Give every enemy 1 Debt.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "souls",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -24,7 +24,7 @@
           "effects": [
             {
               "op": "add_stacks",
-              "target": "strongest_enemy",
+              "target": "all_enemies",
               "keyword": "hellbreak:debt",
               "amount": 1
             }
@@ -67,40 +67,21 @@
     },
     {
       "id": "hellbreak:star_vaultmaw_3",
-      "name": "Standing Order",
+      "name": "Compound Interest",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_vaultmaw",
-      "text": "Game Start: Gain 2 Souls. Round Start: Give every enemy 1 Debt.",
+      "text": "Round End: Every enemy that owes Debt owes 1 more.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "souls",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "add_stacks",
               "target": "all_enemies",
               "keyword": "hellbreak:debt",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
+              "amount": 1,
+              "with_keyword": "hellbreak:debt"
             }
           ]
         }
@@ -201,7 +182,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_cressida",
-      "text": "Game Start: Add 1 Infusion toward my level-up. When you summon a unit that costs 3 or more, give it 1 Infused.",
+      "text": "Game Start: Add 3 Infusions toward my level-up. When you summon an ally, give it 1 Infused.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -209,7 +190,7 @@
             {
               "op": "add_counter",
               "counter": "infusions",
-              "amount": 1
+              "amount": 3
             }
           ]
         },
@@ -226,17 +207,6 @@
               "op": "add_counter",
               "counter": "infusions",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "stat": "cost",
-                "of": "event_unit"
-              },
-              "op": ">=",
-              "right": 3
             }
           ]
         }
@@ -267,35 +237,21 @@
     },
     {
       "id": "hellbreak:star_cressida_3",
-      "name": "Mass Trial",
+      "name": "Booster Shot",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_cressida",
-      "text": "Game Start: Add 3 Infusions toward my level-up. When you summon an ally, give it 1 Infused.",
+      "text": "Round Start: Your Infused allies take another dose: 1 more Infused each.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "infusions",
-              "amount": 3
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "add_stacks",
-              "target": "event_unit",
+              "target": "all_allies",
               "keyword": "hellbreak:infused",
-              "amount": 1
-            },
-            {
-              "op": "add_counter",
-              "counter": "infusions",
-              "amount": 1
+              "amount": 1,
+              "with_keyword": "hellbreak:infused"
             }
           ]
         }
@@ -385,7 +341,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_harrow",
-      "text": "Game Start: Gain 1 Trophy. When a Quarry dies, grant your strongest ally +1|+0.",
+      "text": "Game Start: Gain 2 Trophies. When a Quarry dies, grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -393,7 +349,7 @@
             {
               "op": "add_counter",
               "counter": "trophies",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -402,7 +358,7 @@
           "effects": [
             {
               "op": "buff",
-              "target": "strongest_ally",
+              "target": "all_allies",
               "power": 1,
               "health": 0,
               "duration": "permanent"
@@ -442,30 +398,24 @@
     },
     {
       "id": "hellbreak:star_harrow_3",
-      "name": "Forty Years",
+      "name": "Blood Trail",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_harrow",
-      "text": "Game Start: Gain 2 Trophies. When a Quarry dies, grant your allies +1|+0.",
+      "text": "When a Quarry dies, gain 1 Trophy and the strongest enemy becomes the next Quarry.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "trophies",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 0,
+              "op": "add_counter",
+              "counter": "trophies",
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "hellbreak:quarry",
               "duration": "permanent"
             }
           ],
@@ -473,6 +423,14 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "hellbreak:quarry"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -577,7 +535,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_velvetine",
-      "text": "Game Start: Add 1 borrow toward my level-up. When you borrow a unit, grant it +1|+1.",
+      "text": "Game Start: Add 2 borrows toward my level-up. When you borrow a unit, grant it +1|+1 and summon a Velvet Moth.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -585,7 +543,7 @@
             {
               "op": "add_counter",
               "counter": "units_borrowed",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -598,6 +556,10 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_moth"
             }
           ]
         }
@@ -628,35 +590,26 @@
     },
     {
       "id": "hellbreak:star_velvetine_3",
-      "name": "Packed Dance Floor",
+      "name": "Stage Presence",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_velvetine",
-      "text": "Game Start: Add 2 borrows toward my level-up. When you borrow a unit, grant it +1|+1 and summon a Velvet Moth.",
+      "text": "When you borrow a unit, it takes the stage with Quick Attack and Elusive this round.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "units_borrowed",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "you_steal",
           "effects": [
             {
-              "op": "buff",
+              "op": "grant_keyword",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "keyword": "quick_attack",
+              "duration": "round"
             },
             {
-              "op": "summon",
-              "card": "hellbreak:velvet_moth"
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "elusive",
+              "duration": "round"
             }
           ]
         }
@@ -756,7 +709,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_gorrow",
-      "text": "Game Start: Add 1 Graft toward my level-up. When you Graft, grant your strongest ally +0|+1.",
+      "text": "Game Start: Add 2 Grafts toward my level-up. When you Graft, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -764,7 +717,7 @@
             {
               "op": "add_counter",
               "counter": "grafts",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -774,7 +727,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -807,33 +760,28 @@
     },
     {
       "id": "hellbreak:star_gorrow_3",
-      "name": "Express Service",
+      "name": "Coupling Crew",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_gorrow",
-      "text": "Game Start: Add 2 Grafts toward my level-up. When you Graft, grant your strongest ally +1|+1.",
+      "text": "When you Graft, heal your strongest ally fully and draw 1 (once a round).",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "grafts",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "ally_grafted",
           "effects": [
             {
-              "op": "buff",
+              "op": "heal",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "amount": 99
+            },
+            {
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },

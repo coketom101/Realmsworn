@@ -698,6 +698,54 @@
    "text": "The sea gives back what it takes, to him."
   },
   {
+   "id": "expansion1:mark_thyra",
+   "name": "Mark of the Tomb-Singer",
+   "champion": "expansion1:champ_thyra",
+   "power": "expansion1:power_mark_thyra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The ice keeps what it swallows."
+  },
+  {
+   "id": "expansion1:mark_celandine",
+   "name": "Mark of the Chime-Keeper",
+   "champion": "expansion1:champ_celandine",
+   "power": "expansion1:power_mark_celandine",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every pilgrim on the stair gets a chime. Every chime gets a pilgrim."
+  },
+  {
+   "id": "expansion1:mark_odran",
+   "name": "Mark of the Spirit-Walker",
+   "champion": "expansion1:champ_odran",
+   "power": "expansion1:power_mark_odran",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The spirits choose him, and he chooses them back."
+  },
+  {
+   "id": "expansion1:mark_ottoline",
+   "name": "Mark of the Clocksapper",
+   "champion": "expansion1:champ_ottoline",
+   "power": "expansion1:power_mark_ottoline",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Everything ends on time."
+  },
+  {
    "id": "expansion1:mark_wynn_6",
    "name": "Mark of the House Edge",
    "champion": "expansion1:champ_wynn",
@@ -1392,6 +1440,54 @@
     "gemstones": 150
    },
    "text": "Every bell rings for the drowned."
+  },
+  {
+   "id": "expansion1:mark_thyra_6",
+   "name": "Mark of the Deep Ice",
+   "champion": "expansion1:champ_thyra",
+   "power": "expansion1:power_mark_thyra_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Under the glacier, everything waits."
+  },
+  {
+   "id": "expansion1:mark_celandine_6",
+   "name": "Mark of the High Wind",
+   "champion": "expansion1:champ_celandine",
+   "power": "expansion1:power_mark_celandine_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When the whole mountain sings, nobody stands still."
+  },
+  {
+   "id": "expansion1:mark_odran_6",
+   "name": "Mark of the Unleashed",
+   "champion": "expansion1:champ_odran",
+   "power": "expansion1:power_mark_odran_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "When a spirit walks free, the whole north hears it."
+  },
+  {
+   "id": "expansion1:mark_ottoline_6",
+   "name": "Mark of the Grand Detonator",
+   "champion": "expansion1:champ_ottoline",
+   "power": "expansion1:power_mark_ottoline_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Tick, tick, tick."
   }
  ]
 }

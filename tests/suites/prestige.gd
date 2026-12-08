@@ -49,13 +49,14 @@ func test_numbers_that_help_grow_and_harmful_ones_stay():
 	var rs = _ops(p1["abilities"], "round_start")
 	var dmg = rs.filter(func(e): return e["op"] == "damage")
 	var buffs = rs.filter(func(e): return e["op"] == "buff")
+	var gold = int(Prestige.DEFAULT_RULES["scale"][3])
 	check(not dmg.is_empty() and dmg.all(func(e): return int(e["amount"]) == 1), "damage to your own allies is never raised: " + str(dmg))
-	check(not buffs.is_empty() and buffs.all(func(e): return int(e["power"]) == 4), "a buff on your allies grows x4 at Gold: " + str(buffs))
+	check(not buffs.is_empty() and buffs.all(func(e): return int(e["power"]) == gold), "a buff on your allies grows with the Gold scale: " + str(buffs))
 	check(dmg.size() == 1 and buffs.size() == 2, "Gold triggers go off twice (the repeat leaves out the self-damage)")
 	var p6 = d.ability_source("base:star_veyra_6^1")
 	var hit = _ops(p6["abilities"], "round_end").filter(func(e): return e["op"] == "damage")[0]
 	check(typeof(hit["amount"]) == TYPE_DICTIONARY and hit["amount"].has("mul") and int(hit["amount"]["mul"][1]) == 2, "a counted hit on the enemy Nexus doubles at Bronze: " + str(hit))
-	check(p1["text"].contains("1 -> 4") and p1["text"].contains("Gold: goes off twice"), "the text shows the new numbers: " + p1["text"])
+	check(p1["text"].contains("1 -> %d" % gold) and p1["text"].contains("Gold: goes off twice"), "the text shows the new numbers: " + p1["text"])
 	check(not p1.has("universal") and int(p1["weight"]) == 0, "a tier version is never offered by itself")
 	completed = true
 
@@ -220,11 +221,11 @@ func test_prestige_adventures_raise_the_enemy():
 	check(n1 != null and n2 != null and n1["id"] == n2["id"], "same first battle")
 	var a = plain.encounter_config()
 	var b = hard.encounter_config()
-	check(int(b["enemy"]["nexus"]) == int(round(float(a["enemy"]["nexus"]) * 3.0)), "Gold enemy Nexus x3: %d -> %d" % [a["enemy"]["nexus"], b["enemy"]["nexus"]])
+	check(int(b["enemy"]["nexus"]) == int(round(float(a["enemy"]["nexus"]) * AdventureRun.PRESTIGE_ENEMY["nexus"][3])), "Gold enemy Nexus by its multiplier: %d -> %d" % [a["enemy"]["nexus"], b["enemy"]["nexus"]])
 	var pm = b["enemy"].get("power_mult", {})
 	var base_pm = a["enemy"].get("power_mult", {"unit_stats": 1.0, "effects": 1.0})
-	check(is_equal_approx(float(pm.get("unit_stats", 0)), float(base_pm["unit_stats"]) * 2.4), "Gold enemy stats x2.4: " + str(pm))
-	check(is_equal_approx(float(pm.get("effects", 0)), float(base_pm["effects"]) * 2.0), "Gold enemy effects x2")
+	check(is_equal_approx(float(pm.get("unit_stats", 0)), float(base_pm["unit_stats"]) * AdventureRun.PRESTIGE_ENEMY["stats"][3]), "Gold enemy stats: " + str(pm))
+	check(is_equal_approx(float(pm.get("effects", 0)), float(base_pm["effects"]) * AdventureRun.PRESTIGE_ENEMY["effects"][3]), "Gold enemy effects")
 	check(int(b["enemy"].get("gems", 1)) >= int(a["enemy"].get("gems", 1)) + 3, "Gold enemy starts with 3 more mana gems")
 	var extra = hard.prestige_enemy_powers(n2)
 	var want = int(AdventureRun.PRESTIGE_ENEMY[str(n2["type"]) + "_powers"][3])
@@ -348,4 +349,49 @@ func test_repeats_never_hurt_your_own_side_again():
 			if e["op"] == "buff":
 				buffs += 1
 	check(hits == 1 and buffs == 3, "allies are hit once and buffed three times: %d hits, %d buffs" % [hits, buffs])
+	completed = true
+
+# Badges on the adventure title bar and the battle name plates: the run's prestige difficulty (else the champion's
+# tier) beside Back with the tier named in the adventure line, YOU shows the champion's tier, ENEMY the difficulty.
+func test_title_bar_and_name_plates_show_prestige():
+	var ui = make_ui(63)
+	ui.saves.save("prestige_bar", ui.saves.new_profile("prestige_bar"))
+	ui.use_profile("prestige_bar")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.menus.chosen_curses = []
+	ui.menus.duo_on = false
+	ui.start_adventure(ADV, VEYRA)
+	ui.show_run()
+	check(_named(ui.screen_root, "TitlePrestige") == null, "a Normal champion's run shows no badge")
+	var row = HBoxContainer.new()
+	ui.run.state["status"] = "combat"
+	ui._plate_prestige(row, 0)
+	ui._plate_prestige(row, 1)
+	check(row.get_child_count() == 0, "and no plate badges")
+	ui.run.state["status"] = "map"
+	ui.abandon_run()
+	ui.profile["prestige"] = {VEYRA: {"tier": 3, "lit": []}}
+	ui.start_adventure(ADV, VEYRA, -1, "", [], 2)
+	check(ui.run != null and ui.run.prestige_tier() == 2, "a Gold champion starts a Silver prestige run")
+	ui.show_run()
+	var bar = _named(ui.screen_root, "TitleBar")
+	var badge = _named(bar, "TitlePrestige") if bar != null else null
+	check(badge != null and badge.tier == 2, "the title bar shows the run's Silver difficulty")
+	check(badge != null and badge.tooltip_text.contains("Silver prestige adventure") and badge.tooltip_text.contains("Gold"), "its tooltip names both tiers: " + (badge.tooltip_text if badge != null else ""))
+	var caption_ok = false
+	for l in bar.find_children("*", "Label", true, false):
+		if l.text.contains("SILVER PRESTIGE"):
+			caption_ok = true
+	check(caption_ok, "the adventure line says SILVER PRESTIGE")
+	ui.run.state["status"] = "combat"
+	ui._plate_prestige(row, 0)
+	ui._plate_prestige(row, 1)
+	var you = row.get_node_or_null("PlatePrestige0")
+	var foe = row.get_node_or_null("PlatePrestige1")
+	check(you != null and you.tier == 3, "YOU wears the champion's Gold badge")
+	check(foe != null and foe.tier == 2 and not foe.has_crest(), "ENEMY shows the Silver difficulty without a crest")
+	row.free()
+	ui.run.state["status"] = "map"
+	ui.abandon_run()
+	ui.free()
 	completed = true

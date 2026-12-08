@@ -170,7 +170,7 @@ func validate(kind, entry, extra = {}) -> Array:
 # ai_value (how much the AI likes one, per stack; negative for curses), stat_per_stack ({power, health}),
 # board_fx (the look a unit with it shows on the board, src/ui/keyword_fx.gd); abilities_before {rules, abilities}:
 # the abilities it had before that rules version (Combat.keyword_abilities replays older battles with them).
-const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count", "board_fx", "image", "hand_growth", "abilities_before", "recur", "return_on_throw"]
+const KEYWORD_KEYS = ["id", "name", "text", "abilities", "stacking", "harmful", "ai_value", "stat_per_stack", "stat_from_count", "board_fx", "image", "hand_growth", "abilities_before", "recur", "return_on_throw", "loss_counter", "plant_when_drawn"]
 
 func _is_keyword(kw, extra):
 	return keyword_ids.has(kw) or db.keywords.has(kw) or extra.get("keywords", {}).has(kw)
@@ -883,8 +883,9 @@ func _champion(c, extra):
 			_err("each level reward needs a level and a reward")
 			continue
 		var w = "level %s reward" % str(r.get("level", "?"))
-		if not _int_range(r.get("level", 0), 2, 50):
-			_err(w + ": level must be 2 to 50")
+		# Level 1 is the champion's own engine, held from the start (Celandine's Chimes); others start at 2.
+		if not _int_range(r.get("level", 0), 1, 50):
+			_err(w + ": level must be 1 to 50")
 		_star_effect(r["reward"], w, extra)
 
 func _is_power(id, extra):

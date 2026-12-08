@@ -3245,6 +3245,9 @@ realmsworn-<version>-phone-music.pck beside it (tools/android/build_apk.sh MUSIC
 - Part 3, the look: star/bonus star rings by tier, portrait ring, tier pips, PRESTIGE button + PrestigeConfirm on the
   constellation page, region-crest badges recoloured per tier (src/ui/prestige_look.gd, prestige_badge.gd), tier
   frames on champion choice portraits; tools/prestige_shot.gd. Tests in tests/suites/prestige.gd (16 now).
+- Badges (follow-up PR): the adventure title bar shows the run's prestige difficulty (else the champion's tier) beside
+  Back and names it first in the adventure line; battle name plates show YOU (champion tier) and ENEMY (difficulty,
+  no crest). PrestigeBadge.for_run, AdventureScreens._title_prestige, main._plate_prestige; prestige_shot map/battle.
 ## Treasures you carry and levels to 10 (2026-12-07, thread "Redesign treasure rewards like relics")
 Thomas: treasures (boss loot cards) should be collected like relics, more of them in region/set and playstyle
 categories, one carried per adventure, and both treasures and relics level up to 10, "silly powerful". Nothing nerfed.
@@ -3310,6 +3313,40 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   Liesl's), Corvin 2 (enemy deaths grow your weakest ally, was Gorm's text).
 - Tests: tests/suites/star_unique.gd (standalone nodes, item rules, Night Terrors, Mountain Quake, item rule on the
   card); old tests that expected the 3-star to replace the 1-star now accept both shapes.
+
+## Unique 3-stars and signature item rules, Expansion 1, Worlds Beyond, Astralab and the 2.1 champions (2026-12-07, same thread, step 4 part 2)
+- tools/star_unique_exp1.py (27 champions, e.g. Nim's Lesson Learned: an enemy's keywords pass to your strongest ally;
+  Gilda's Shop Window outfits an epic item each round) and tools/star_unique_beyond.py (60 champions, e.g. Vel-Orrun's
+  Tidal Pull, Ayame's Hall Monitor, Tomoe's Open Challenge duels, Silas's Quick Reload, Oxx's Gorged).
+- Where the old "III" text (now on the 1-star) was one template shared by several champions, `reword1` / `fix={1: ...}`
+  gives it words of its own with the same abilities (Abaket, Aisling, Chiyo, Mereku, Morwen, Ottilie, Ada).
+- tools/star_rewrite.py now writes tests/star_unique_done.json (every champion with a standalone 3-star); the Godot suite
+  tests/suites/star_unique.gd reads it instead of a pack list, because the 2.1 champions share the expansion1/beyond
+  packs.
+- tools/star_unique_astra.py: the 18 Astralab champions (game only, no .astrapack export), e.g. Malachar's Iron Grip
+  (their second card each round Stuns their strongest unit), Grizelda's Hex Harvest, Thessilune's Mirror Strike.
+- tools/star_unique_new63.py: the 63 champions added in 2.1 (Expansion 1 regional, Drake Clans, Hollow Carnival, new
+  Astralab court), e.g. Hulda's Melt Down, Ragna's Rockslide, Benedikt's Mace Rack (equip: refill 1 mana, draw 1).
+- tools/star_unique_worlds2.py: Neon Verge and The Worldspine (20), e.g. Hrafa's Thunderhead (Footfall attacks hit all
+  enemies for 1), Lumen's Crowd Surge (third card a round: 2 Hype to all allies); `reword1` cleared the templated 1-stars shared with older champions.
+- Uniqueness baseline 1,140 -> 52 pairs; star_audit, kit_audit and card_wording clean for all 228 champions.
+- tools/star_unique_hellbreak.py: the 10 Hellbreak champions, e.g. Vaultmaw's Compound Interest (Debt grows at Round
+  End), Rhea's Thunder Front (Round End Pin on the strongest enemy), Velvetine's Stage Presence, Gorrow's Coupling Crew.
+- Next: the Frostmere pair Thyra and Odran once their PRs are in main.
+
+## No round-only powers, items keep no once-a-round caps (2026-12-07, uniqueness thread)
+- Thomas: no player power, relic, star, Mark or item works only on some rounds, and once-a-round limits stay only on
+  card draw. tools/uncap_pass.py now also removes round-number gates written as a compare on the round ("in round 4",
+  "rounds 3 and 5", "on even rounds", `any` of those; `is_round_gate`) and covers card items. 16 base adventure powers
+  (Late Bloom, Legion Muster, Fog Cloak, Royal Summons...), Rival's Mark, Apocalypse Scroll and Vaeth's Mark now work
+  every Round Start from round 1; texts in TEXT_FIXES. Vaeth's stars lost their odd/even and "from round 5" gates in
+  star_rewrite_astra.py / star_unique_astra.py. Four items lost their caps (Star Atlas, Hangar Key, Fire-Eater's
+  Torch, Slag Gauntlet; also in their sources). Kept: 126 draw caps and 23 caps on effects that would fire
+  themselves again (uncap_pass.LOOP). Round-number scaling ("+1|+0 for every 3 rounds") is not a gate and stays.
+  Vaeth's support cards Sand Seer, Dusk Bell and The Long Night lost theirs too (astralab_court.py + GATED_CARDS). Left on
+  purpose: Vaeth's own level-up clock (counts rounds from 6) and three imported Revelation cards (Revelation Scribe,
+  Hourless Monk, the Doom keyword), which are built around the round number. Tests tests/suites/no_round_gates.gd.
+
 - Next: Expansion 1, Worlds Beyond, Astralab, the 63 new champions and Neon Verge/Worldspine, one PR each.
 
 
@@ -3323,6 +3360,23 @@ Thomas: "each of the star powers unique to the champion and very powerful", with
   the Champion's Echo card.
 - tests/test_every_picture.py now fails when any listed picture is missing, so new content brings its pictures.
 - Not pictures by design: Gilda's Outfit/Hone ladder items share one picture per ladder; cosmetics are drawn in code.
+## Thyra Glasswinter, the ice witch (2026-12-07, thread "Build an original ice-witch champion")
+Thomas asked for a champion in the playstyle of Frostbite control, cheap frozen giants, a colossus and a deck attack that
+wins (inspired by a LoR champion; every card, number, name and picture is our own, no flat copy of any card effect).
+- Expansion 1, Frostmere, tools/champions63/b8_thyra.py (the usual champions63 kit: 3 forms, champion spell Glacier
+  Hymn, 20-card deck, 8 support cards, 2 general cards, stars, signature item, relic Meltwater Phial, both Marks,
+  Sleeper's Cradle item, Journey story). Build with tools/champions63/run_chain.sh.
+- Sleepers: units with Immobile and the stacking pack keyword Thaw (1 melts each Round Start); at the last one they
+  transform into a giant (Glacier Sleeper 2 mana -> 8|8). Melt removes Thaw (Thyra: on every Frostbite). Melted Thaw is
+  Meltwater. Thyra levels when 2 Sleepers wake and raises Hrimgard (Thaw 6) on the board; Hrimgard wakes as a 12|12
+  Overwhelm that buries 1 card from the bottom of the enemy deck per Meltwater, never below 3, and 1 more each Round
+  Start. That levels Thyra to her final form; with both on the board, Round End with 3 or fewer enemy deck cards wins.
+- Thomas's additions (20:57): Rimehide (pack keyword: When I survive damage, +2|+2) on Thyra's forms, her units and the
+  awake giants; Hailfall and Shardstorm deal 1 to all units with op damage `spare_allies` (your own units take none of
+  it but still count as surviving damage, Combat.spared_hit), so they feed Rimehide. Star powers unchanged.
+- Engine: trigger on_stacks_gone, keyword loss_counter, mill bottom/leave (EFFECT_ENGINE.md "Thyra"); card_curve values
+  Melt at 1.3 per Thaw and printed Thaw at 0. Art: 44 OpenAI pictures ($1.05, logged), sheet
+  /mnt/project-files/art/new_champions/thyra_glasswinter.jpg.
 
 
 
@@ -3379,6 +3433,156 @@ looks, weapons, familiars, lines or systems from any existing game (agreed bound
   journey_stories packs(), make_art_list (themed "card_theme"/"object_cards"), sound_map THEMES, region_icons, music_jobs.
 - Equipment items may not carry `subtypes` (the Godot loader takes them on unit/champion items only): the Arm items use
   a deck rule ({"deck": "arm", "at_least": 3}) instead.
+## Related cards and keywords beside powers, relics, items, Marks and stars (2026-12-07, thread "Show previews of cards that powers create")
+Thomas: "with powers is there a way to see the card if it says create a x card in hand", then "same for any of the
+powers that have keywords on them". Like the associated cards a card game shows beside a card.
+- src/ui/card_refs.gd (pure, tested): CardRefs.cards(db, what) lists the cards a power, star power (prestige tiers
+  too), relic (ranked too), item, Mark, constellation node, treasure or card creates, summons, transforms into or
+  otherwise names in its effect data (never the text); conditions/requires/synergy fields are skipped, a Mark or star
+  node is followed into its power, a card's items count. CardRefs.keywords lists the keywords its effects grant or
+  name (keyword params, an item's own keywords), then keywords and rules words its text names (CardText.glossary,
+  no timing words), at most 4.
+- src/ui/ref_peek.gd (main.ref_peek): a panel beside whatever the pointer is on with those cards (full card faces,
+  190x266 for one or two) and keyword boxes with icons. Sources: meta "ref_source" (an id or entry), "power_id"
+  (enemy power rows), "zoom_card" (deck rows, treasure tiles), else a CardWidget (a power drawn as a card shows cards
+  and keywords; a real card shows the cards it makes, not on battle screens). With a mouse the panel lets the pointer
+  through and goes when it leaves; on touch a long-press opens it (TouchInput.ref_peek) and it stays until the next
+  touch outside it, so its cards can be tapped open in the full card view.
+- Tagged: reward medallions and power/relic reward cards, shop wares, trader power trades, the run panel's powers,
+  relics and set bonuses, run viewer tiles, stop preview enemy powers, the battle's enemy effect chip, relic picker,
+  inventory and slots, constellation stars (bonus stars too), Marks, Codex rules, deck rows, treasure tiles. New
+  screens that list a power/relic/item: set meta "ref_source" on the row (mouse_filter not IGNORE).
+- Battle hover panel: the hovered card's related cards (main.related_cards: own effects + its items, two at most).
+  Full card view: its RELATED CARDS now include cards its items make.
+- Check with tools/ref_peek_shot.gd (scene=, options=, pick=, touch phone; scene=battle_inspect). Tests
+  tests/suites/ref_peek.gd.
+## Hinako Sorano, the Girl Who Became the Sky (2026-12-07, thread "Build an ascending goddess transformation champion")
+Thomas asked for a transforming champion "like Goku but not Goku": an original schoolgirl who rises into an eternal
+goddess, her hair turning weightless and ethereal (a silver-grey braid at Thomas's pick, never spiky or gold), a broken goddess form that stacks
+keywords every round, a deck built around her and her as the only win condition. She is a Hikari Academy champion in
+Worlds Beyond (tools/champions63/hinako.py, pack beyond, tag "hinako"; art looks tools/champions63/hinako_looks_extras.py).
+- Five forms, each reached by either of two Trials (level_paths that share the next form): survive damage twice or block
+  once; kill a unit or strike the enemy Nexus; receive 3 Devotions or cast 2 spells; be on the board at a Round End or
+  strike with 12+ Power. Godspark (her keyword) heals her fully on every rise; she keeps every buff and keyword.
+- Goddess of the Open Sky (12|12): Round Start 3 Divine Gifts (a random keyword, +2|+2 when she has it, stacking
+  keywords get 2 stacks); Round End 1 Worship; 3 Worship wins. 6-star Eternal Sky: 2 more Gifts and 1 more Worship.
+- Devotions (pack subtype "devotion"): every card that buffs her adds 1 Devotion while she is on the board. Her 8
+  support cards each buff her a different way (heal, Power on attack, SpellShield + Tough, Trial steps, revive in her
+  highest form, draw her, shared keywords, Round End growth).
+- New champion field `unit_items` (AdventureRun.roll_unit_item): units picked up in her runs arrive with a Devotee's
+  Charm (When summoned: Grant Hinako +1|+1, counts as a Devotion).
+- Tests: tests/suites/hinako_ascent.gd. Sim (tools/champion_matchups.gd games=4, no stars): 74% vs the 40 base
+  champions (41% before the Trials were made quicker and she got Tough). Art: 37 OpenAI pictures plus 8 repaints of her forms, $1.17.
+
+
+
+## Everywhere buffs (2026-12-07, thread "Add Everywhere buffs across the game")
+Thomas asked for an Everywhere buff keyword and for the places that fit it to use it.
+- Engine: `buff`, `grant_keyword` and `add_stacks` take `"everywhere": true` (and `"scope": "adventure"` to keep it for
+  the whole adventure). The buff lands on the matching units on the board at once and on every matching unit card of
+  yours wherever it is: hand, deck, created or summoned later, recalled and replayed. Who it reaches: your units, your
+  champions, a subtype or keyword group, or one card and its copies. Equal buffs merge, counter `everywhere_buffs`.
+  EFFECT_ENGINE.md "Everywhere", CONTENT_SCHEMA.md "Everywhere buffs".
+- Look: keyword Everywhere (tooltip, icon art/keywords/base--everywhere.png, $0.02 low), shown in card text and as a
+  mark on hand cards and board units that carry one; hand cards show the bigger stats and the keywords given (the AI
+  reads the same numbers through Combat.shown_stats). Studio: the rule builder offers the two new fields.
+- Content: tools/everywhere_pass.py turned 297 player effects into Everywhere effects: 169 cards, 7 treasures, 35 star
+  powers, 23 Champion Marks, 28 relics, 27 card items, 8 adventure powers, across base, Expansion 1, Worlds Beyond and
+  the three Astralab packs. Change list: docs/balance/everywhere_2026-12-07.md. Rule: permanent buffs/keywords/stacks
+  for your champions or a subtype/keyword group, fired once or once a round (spells, When played/summoned, Game Start,
+  Round Start/End, level-ups, Countdowns, Last Breath); treasures also for plain "your allies". Enemy powers and
+  enemy-only cards are untouched (buffs only, enemies not stronger).
+- Sims: the 64 most-affected champions on Nightmare Ashen Road (level 30, every star, 8 runs) went from 56.2% to 60.5%
+  wins; none lost more than noise. Enemies unchanged.
+- Tests: tests/suites/everywhere.gd (engine, filters, merge, adventure scope, clone, hand display), tests/test_everywhere_pass.py.
+
+
+## Adventure powers made unique (2026-12-07, uniqueness thread, Thomas tapped "All 7 power directions")
+- Powers join the uniqueness check (tools/uniqueness_check.py reads every offered power).
+- Repeat clean-up: tools/power_rewrites.py (POWER_REWRITES, 175 entries; uniqueness_pass.py applies them, each guarded
+  by its old text) rewrites near-twin powers into their own ideas and trims Round Start openers down to engines
+  (16 powers moved to other triggers).
+- Rule-breaking legendaries: plain-number legendaries now bend a rule: new keyword rules `buffs.stay` (round buffs to
+  your allies last; Thousand Banners), `spells.double` (spell damage doubled; Mana Wellspring), `nexus.shield` (Heart
+  Shield points; Undying Ember), `nexus.tough` (your Nexus takes n less from each hit; Eternal Light); others echo a
+  trigger (Sun God Ascendant: Round Start twice, Final Form Festival, Clockmaker's Heart, Wheel of Ages, Showstopper,
+  Thieves' Guildmark, Eternal Dynasty), copy the first card each round (Infinite Library), revive the first ally that
+  dies (Gravekeeper's Lantern; uncap_pass LOOP ally_dies -> revive), or change the run (Vein of Plenty +50% gold).
+  Round Start now goes through `_broadcast`, so echo works on it.
+- II versions: a universal power you already hold can be offered again as "<name> II" (the prestige tier-1 build,
+  AdventureRun.POWER_II_*), instead of plain duplicate copies.
+- Batch 4 (tools/powers_batch4.py -> content/base/powers/adventure_powers4.json, icons art/powers, looks
+  tools/art/power_looks4.json): 29 standing-rule powers (Everywhere rules for a keyword, subtype or cost band) and 20
+  random powers (choose_random / chance). 49 low-quality icons.
+- Shatterglass and Infinite Reflections lost the dead "Reflections have 1 Power" line (Reflections are Immobile since
+  PR 199); Shatterglass grants your allies +1|+1 when one shatters so it no longer reads like Dorrit's relic.
+- Thyra Glasswinter got a standalone 3-star (Tomb of Glass) and a rule on her signature item (star_unique_new63.py).
+- Tests: tests/suites/power_rewrites.gd, power_rule_breakers.gd, power_ii_versions.gd, powers_batch4.gd.
+
+## Odran Rimeborn, the Spirit-Walker (2026-12-07, thread "Build an original spirit-stance champion")
+Thomas asked for a spirit-stance champion of our own (playstyle only: own name, spirits, cards and numbers; no tiger,
+turtle, bear or phoenix), in Frostmere, Expansion 1. Built on the champions63 framework: tools/champions63/odran.py.
+- Spirit Calls: "Call a Spirit" (conjure subtype spirit_call, `tokens: true`) offers 3 of 4 free Burst Fleeting Calls:
+  Boar (+2|+0, Overwhelm), Wolf (+1|+1, Quick Attack), Elk (+0|+2, Regeneration), Owl (+0|+1, draw 1, Stun the
+  strongest enemy). Odran (keyword Spirit-Walker) takes that Spirit keyword and drops the other three (his last form
+  keeps them all). Spirit keywords: Boar (on attack +2|+0 and Overwhelm), Wolf (on attack: attackers +1|+0), Elk
+  (Round Start Barrier), Owl (Round End Foresee 1); other cards hand them to any ally.
+- Bond (counters odran_bond_<spirit>): a Call with 3 Bond Unleashes that Spirit's beast once (Old Tusk, Greyfang,
+  Whitehorn, Hushwing). Level ups: 3 different Spirits taken (odran_kinship), then 1 Unleashed (odran_unleashed).
+  Form 2 gets a random keyword per Call (choose_random); the last form deals 1 to all enemies and grows per Call.
+- Engine: conjure `tokens: true` (only with a subtype), remove_keyword takes with_keyword/without_keyword. New pack
+  subtype expansion1:spirit_call (Batch.pack_subtypes). Tests tests/suites/odran_spirits.gd.
+- Sim (champion_matchups games=4 vs the 40 base champions): 86%.
+## Celandine Galefair, the Chime-Keeper (2026-12-07, Thomas: a chime deck)
+- Expansion 1, Starweald (mountain monastery: a patient build-up deck; wind chimes, not bells, because Saint Odile in
+  Eternal Light is the bell champion). Kit in tools/champions63/celandine.py (tag celandine; run
+  tools/champions63/run_chain.sh). Original character; only the "collect chimes to scale" playstyle is borrowed.
+- Engine: card field `chime` (Combat.ring_chime: a Chime rings when drawn, its effects run for the drawer, counters
+  chimes_rung / chimes_rung_round, trigger chime_rung, then a replacement draw only while a non-Chime card is left,
+  so a deck of Chimes never decks you; opening hands send Chimes to the bottom), `chime_pull` (a drawn Chime pulls
+  that many more Chimes from random places in the deck and rings them), op `ring` {count, all} (from the deck, no
+  replacement draw), shuffle_into_deck `together` (one stack; not used by Celandine: Thomas wanted Chimes scattered).
+- Her engine is a level-1 reward power (expansion1:power_wind_through_the_chimes): every summoned ally shuffles
+  1 + (Power + Health) / 6 Chimes, doubled after 8 have rung. Level rewards may now start at level 1 (validator.gd,
+  validate_content.py): use level 1 only for a champion's own always-on engine. core.py Champion.innate holds such
+  powers. Play local and champion_matchups have no level rewards, so she plays there without it: sim her with
+  balance_sweep.py (adventures).
+- Forms: 8 rung -> Wind-Singer (rings 1 on summon and Round Start), 20 rung -> Voice of the High Wind (rings 2,
+  every Chime deals 1 to the enemy Nexus). Keyword Resonant (+1|+0 per Chime). Stars push generation (1/3-star extra
+  Chime per summon, 3-star doubles at 5, 6-star triples) and blessings (4-star two blessings, 5-star team +1|+0).
+- AI: shuffle of own Chimes scores 0.7 each, op ring 1.2 per Chime in deck. card_curve values a Chime shuffle 1.0 and
+  a ring 2.0 each. Tests tests/suites/chimes.gd. Art 37 pictures $0.85 (ledger
+  /mnt/project-files/art/openai_run/celandine_ledger.jsonl), sheet /mnt/project-files/art/new_champions/celandine_galefair.jpg;
+  ElevenLabs champion + Resonant sounds (33 credits).
+
+
+## Prestige re-tune on the unique stars (2026-12-07, thread "Add champion prestige tiers")
+- Gold tier numbers grow x5 (was x4) so Gold is a real step over Silver; Silver and Gold prestige enemies are a
+  little stronger (AdventureRun.PRESTIGE_ENEMY). Sims and numbers: docs/designs/champion_prestige.md
+  "Re-tune on the unique stars".
+
+
+## Ottoline Tickwell, the Clocksapper (Expansion 1, Gearhaven, 2026-12-07)
+Thomas asked for a champion whose charges count down on the board, go off for damage, force a draw, and plant the next
+charge when one is drawn, so a deck full of them chains explosions; then "make her an explosives expert" with many
+kinds of charge. Original character and words (no time mage, no "Time Bomb" card name).
+- Kit: tools/champions63/ottoline.py (Batch tag "ottoline"; run tools/champions63/run_chain.sh). Forms: Ottoline
+  (shuffles 2 Clockwork Charges near the top; level at 4 countdowns), Chain-Wright (a countdown ending advances your
+  landmarks 1: real chain reactions; level at 10), the Grand Detonator (also adds 1 Blast per countdown).
+- Charges (subtype `charge`, keyword expansion1:armed): Clockwork, Shrapnel, Flash, Twin-Cog, Thunder Keg, Frost,
+  Smoke, Firework Rocket, Sticky, Mining, Confetti, Mortar Shell, plus support Echo Charge/Rigged Crate and the
+  general Pocket Charge. Most "draw a charge" (draw subtype charge) when they go off: a plain draw on every charge
+  decked her out (26% win rate in the matchup sim); drawing only charges keeps the chain and never empties the deck.
+  Blast (counter) adds +1 to charge damage. Grab Bag and the 1-star shuffle random charges from the arsenal.
+- Engine (EFFECT_ENGINE.md "Armed bombs"): keyword field plant_when_drawn, counter bombs_go_off_when_jammed (4-star
+  No Duds), counters countdowns_round/bombs_planted, op copy_landmark, ally_countdown_completes carries event_card.
+  core.py: a Champion with alone3 = True keeps a standalone 3-star (no "replaces").
+- Stars: Packed Satchel, Spare Springs, Morning Delivery (standalone 3-star: plants a Shrapnel Charge each Round
+  Start), No Duds, Demolition Crew (+ Sapper's Goggles), The Last Tick (3 countdowns in a round set off the rest).
+- Sims: tools/champion_matchups.gd games=4: 89% vs the 40 base champions (74% before Detonate became untargeted; Pell 89, Wrack 92). Tests tests/suites/ottoline_bombs.gd.
+- Art 48 pictures $1.58 (ledger /mnt/project-files/art/openai_run/ottoline_ledger.jsonl). OpenAI's filter refused
+  four bomb prompts; at Thomas's request they got new scenes without bombs. New charge looks should show what the
+  charge does, not the charge itself.
 ## Pets (2026-12-07, thread "Add animated pets to the game")
 Thomas asked for about ten animated pets like Posy, a penguin and an otter among them, then Harry the hamster; cute, in the game's look, and each with a small bonus (he picked "Small bonus each" over cosmetic only). All drawn in code, no art spend.
 - Eleven original pets in src/ui/pet_art.gd (pure drawing, 100 x 100 space, three-tone shading, rim light, big glinting eyes, blushes, a glow on the ground): Pebble the penguin, Ripple the otter, Fen the fox kit, Mochi the bunny, Bramble the hedgehog, Hoot the owl, Clank the clockwork pup, Bloop the jelly slime, Wisp the star sprite, Cinder the dragon hatchling, Harry the hamster. Moods: idle (breathing, blinks and each pet's own trick: belly slide, pebble toss, smoke puff, head turn, curl and roll, ear flick, twirl, steam, tail swish, big bounce, hamster wheel), happy, sad, sleep, pet (hearts). Reduce motion freezes them.

@@ -282,62 +282,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Game Start: Create a Pact of Blades in hand and count 1 Oath toward my level-up. Round Start: If you owe a Debt, grant your champions +1|+0 this round.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:pact_of_blades"
-            },
-            {
-              "op": "add_counter",
-              "counter": "oaths_kept",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "add": [
-                  {
-                    "counter": "owes_blood"
-                  },
-                  {
-                    "counter": "owes_hunger"
-                  },
-                  {
-                    "counter": "owes_stone"
-                  }
-                ]
-              },
-              "op": ">=",
-              "right": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_severine_3",
-      "name": "Signed in Red III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_severine",
       "text": "Game Start: Create a random Pact in hand and count 1 Oath toward my level-up. Round Start: If you owe a Debt, gain 1 spell mana and grant your champions +1|+1 this round.",
       "abilities": [
         {
@@ -412,6 +356,52 @@
       ]
     },
     {
+      "id": "expansion1:star_severine_3",
+      "name": "Usury",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_severine",
+      "text": "Round End: Grant your strongest ally +1|+1 for each Debt you owe.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": {
+                "add": [
+                  {
+                    "counter": "owes_blood"
+                  },
+                  {
+                    "counter": "owes_hunger"
+                  },
+                  {
+                    "counter": "owes_stone"
+                  }
+                ]
+              },
+              "health": {
+                "add": [
+                  {
+                    "counter": "owes_blood"
+                  },
+                  {
+                    "counter": "owes_hunger"
+                  },
+                  {
+                    "counter": "owes_stone"
+                  }
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:star_severine_6",
       "name": "All Debts Due",
       "rarity": "legendary",
@@ -461,66 +451,6 @@
     {
       "id": "expansion1:star_nim_1",
       "name": "First Lesson",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_nim",
-      "text": "Game Start: Nim learns Tough. When an enemy dies, grant your champions +1|+0 this round.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "lessons",
-              "amount": 1,
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "learned_tough",
-                    "scope": "adventure"
-                  },
-                  "op": "<=",
-                  "right": 0
-                }
-              ]
-            },
-            {
-              "op": "add_counter",
-              "counter": "learned_tough",
-              "amount": 1,
-              "scope": "adventure",
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "counter": "learned_tough",
-                    "scope": "adventure"
-                  },
-                  "op": "<=",
-                  "right": 0
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "trigger": "enemy_dies",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "ally_champions",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_nim_3",
-      "name": "First Lesson III",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_nim",
@@ -639,6 +569,25 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_nim_3",
+      "name": "Lesson Learned",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_nim",
+      "text": "When an enemy dies, your strongest ally takes its keywords.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "inherit",
+              "target": "strongest_ally"
             }
           ]
         }
@@ -835,42 +784,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Game Start: Create a Grafting Knife in hand and add 1 Graft. When you Graft, grant the receiver +1|+0.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "create",
-              "card": "expansion1:grafting_knife"
-            },
-            {
-              "op": "add_counter",
-              "counter": "grafts",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "ally_grafted",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_sola_3",
-      "name": "Grafter's Kit III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_sola",
       "text": "Game Start: Create a Grafting Knife in hand and add 2 Grafts. When you Graft, grant the receiver +1|+1.",
       "abilities": [
         {
@@ -896,6 +809,26 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sola_3",
+      "name": "Living Graft",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sola",
+      "text": "Round End: Graft your weakest follower into your strongest other ally.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "graft",
+              "target": "weakest_ally_follower",
+              "into": "strongest_other_ally"
             }
           ]
         }

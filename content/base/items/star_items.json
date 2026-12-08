@@ -915,7 +915,7 @@
       ],
       "champion": "base:champ_sorvane",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. Round Start: Grant your Soldiers +1|+1.",
+      "text": "+1|+1 and Overwhelm. Round Start: Grant your Soldiers Everywhere +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -931,7 +931,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "soldier"
+              "with_subtype": "soldier",
+              "everywhere": true
             }
           ]
         }

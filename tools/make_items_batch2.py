@@ -18,6 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import uniqueness_pass  # noqa: E402
+import everywhere_pass  # noqa: E402  (Everywhere buffs stay converted: tools/everywhere_pass.py)
 # pack module -> content folder
 PACKS = {"base": "content/base"}
 for mod, folder in (("expansion1", "content/packs/expansion1"), ("astra", None), ("beyond", "content/packs/beyond"),
@@ -41,6 +42,8 @@ def build():
     # near-copies of other items, relics, Marks or stars get their rewrite (tools/uniqueness_pass.py)
     for its in by_folder.values():
         uniqueness_pass.fix_entries(its)
+        for it in its:
+            everywhere_pass.convert(it, "items")
     return by_folder, looks
 
 

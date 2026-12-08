@@ -10,11 +10,31 @@
       ],
       "champion": "beyond:champ_abaket",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I kill a unit: Grant me Elusive and +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "elusive",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -26,11 +46,34 @@
       ],
       "champion": "beyond:champ_ada",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I attack: The strongest enemy becomes Vulnerable this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -42,11 +85,25 @@
       ],
       "champion": "beyond:champ_aisling",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I attack: All enemies get -1|-0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -58,11 +115,35 @@
       ],
       "champion": "beyond:champ_ashenti",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I block: The strongest enemy gets -2|-0 for good.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -74,11 +155,25 @@
       ],
       "champion": "beyond:champ_aunee",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I strike the enemy Nexus: Grant your strongest ally +2|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -90,11 +185,23 @@
       ],
       "champion": "beyond:champ_ayame",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When summoned: Stun every enemy with 2 Power or less.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies",
+              "max_power": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -106,11 +213,26 @@
       ],
       "champion": "beyond:champ_barnaby",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I block: Grant your Beast allies +1|+1.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
       ]
     },
     {
@@ -122,10 +244,30 @@
       ],
       "champion": "beyond:champ_brakka",
       "archetype": "star_signature",
-      "text": "+2|+0 and Regeneration.",
+      "text": "+2|+0 and Regeneration. When I survive damage: Grant me Overclock and +1|+0.",
       "power": 2,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "beyond:overclock",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -137,10 +279,30 @@
       ],
       "champion": "beyond:champ_brunhar",
       "archetype": "star_signature",
-      "text": "+2|+0 and Overwhelm.",
+      "text": "+2|+0 and Overwhelm. When I attack: Grant me Overwhelm and +2|+0 this round.",
       "power": 2,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "overwhelm",
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -152,10 +314,42 @@
       ],
       "champion": "beyond:champ_calliope",
       "archetype": "star_signature",
-      "text": "+0|+2 and Barrier.",
+      "text": "+0|+2 and Barrier. When I attack: Put the weakest enemy to Sleep.",
       "health": 2,
       "keywords": [
         "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:asleep",
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -167,11 +361,26 @@
       ],
       "champion": "beyond:champ_chiyo",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I strike: Grant your Yokai allies +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "yokai"
+            }
+          ]
+        }
       ]
     },
     {
@@ -183,11 +392,24 @@
       ],
       "champion": "beyond:champ_corvo",
       "archetype": "star_signature",
-      "text": "+1|+1 and Challenger.",
+      "text": "+1|+1 and Challenger. When summoned: Summon 2 Balloons.",
       "power": 1,
       "health": 1,
       "keywords": [
         "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "balloon"
+            },
+            {
+              "op": "balloon"
+            }
+          ]
+        }
       ]
     },
     {
@@ -199,11 +421,25 @@
       ],
       "champion": "beyond:champ_daigo",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm.",
+      "text": "+1|+1 and Overwhelm. When I attack: Grant all attacking allies +1|+1 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -215,11 +451,22 @@
       ],
       "champion": "beyond:champ_durga",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm.",
+      "text": "+2|+1 and Overwhelm. When I attack: Create a Drakescale Mail in hand.",
       "power": 2,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:drakescale_mail"
+            }
+          ]
+        }
       ]
     },
     {
@@ -231,11 +478,25 @@
       ],
       "champion": "beyond:champ_edmund",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration.",
+      "text": "+1|+2 and Regeneration. When I block: Grant your allies +0|+1.",
       "power": 1,
       "health": 2,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -247,11 +508,26 @@
       ],
       "champion": "beyond:champ_ezra",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When I kill a unit: Grant your Lawman allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "lawman"
+            }
+          ]
+        }
       ]
     },
     {
@@ -263,11 +539,26 @@
       ],
       "champion": "beyond:champ_gaurok",
       "archetype": "star_signature",
-      "text": "+2|+2 and Quick Attack.",
+      "text": "+2|+2 and Quick Attack. When I attack: Grant your Elemental allies +1|+1 this round.",
       "power": 2,
       "health": 2,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round",
+              "with_subtype": "elemental"
+            }
+          ]
+        }
       ]
     },
     {
@@ -279,11 +570,22 @@
       ],
       "champion": "beyond:champ_glimmerscale",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I strike the enemy Nexus: Create a Hoard Coin in hand.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        }
       ]
     },
     {
@@ -295,10 +597,22 @@
       ],
       "champion": "beyond:champ_grady",
       "archetype": "star_signature",
-      "text": "+2|+0 and Overwhelm.",
+      "text": "+2|+0 and Overwhelm. When I attack: Deal 1 to all enemies.",
       "power": 2,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -310,11 +624,22 @@
       ],
       "champion": "beyond:champ_grenna",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I block: Summon a Stone Shard.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:stone_shard"
+            }
+          ]
+        }
       ]
     },
     {
@@ -326,10 +651,21 @@
       ],
       "champion": "beyond:champ_grimwald",
       "archetype": "star_signature",
-      "text": "+0|+3 and Tough.",
+      "text": "+0|+3 and Tough. When I block: Stun the unit I block.",
       "health": 3,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "event_unit"
+            }
+          ]
+        }
       ]
     },
     {
@@ -341,11 +677,24 @@
       ],
       "champion": "beyond:champ_gutterlamp",
       "archetype": "star_signature",
-      "text": "+2|+1 and Impact.",
+      "text": "+2|+1 and Impact. When I attack: Grant me 1 Swallow.",
       "power": 2,
       "health": 1,
       "keywords": [
         "impact"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:swallow",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -357,11 +706,26 @@
       ],
       "champion": "beyond:champ_halden",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When summoned: Grant your Construct allies Everywhere Patch.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:patch",
+              "duration": "permanent",
+              "with_subtype": "construct",
+              "everywhere": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -373,10 +737,34 @@
       ],
       "champion": "beyond:champ_hanae",
       "archetype": "star_signature",
-      "text": "+0|+2 and Tough.",
+      "text": "+0|+2 and Tough. Round End: If you didn't attack this round, grant me +2|+2.",
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "attacks_round"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        }
       ]
     },
     {
@@ -388,11 +776,25 @@
       ],
       "champion": "beyond:champ_haru",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When summoned: Grant your allies +0|+2.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -404,11 +806,24 @@
       ],
       "champion": "beyond:champ_hayato",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I block: Grant me Barrier.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -420,11 +835,29 @@
       ],
       "champion": "beyond:champ_hekau",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield.",
+      "text": "+1|+2 and SpellShield. When I attack: Foresee 1 and draw 1 (once a round).",
       "power": 1,
       "health": 2,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
       ]
     },
     {
@@ -436,11 +869,54 @@
       ],
       "champion": "beyond:champ_hettie",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When I strike: Heal your allies 1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:sig_hinako",
+      "name": "Shrine Hair Cord",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "beyond:champ_hinako",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Tough. When I rise: Draw 1. When I strike: Grant your other allies +1|+1.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "without_keyword": "beyond:godspark"
+            }
+          ]
+        }
       ]
     },
     {
@@ -452,11 +928,37 @@
       ],
       "champion": "beyond:champ_hisoka",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: Gust the weakest enemy back to hand.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "recall",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "gusted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -468,11 +970,23 @@
       ],
       "champion": "beyond:champ_hosea",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When summoned: The costliest unit in your hand costs 2 less.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_unit",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -484,11 +998,25 @@
       ],
       "champion": "beyond:champ_hoshi",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I kill a unit: Grant your allies +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -500,11 +1028,32 @@
       ],
       "champion": "beyond:champ_hrafa",
       "archetype": "star_signature",
-      "text": "+2|+1 and Quick Attack.",
+      "text": "+2|+1 and Quick Attack. When I attack: Stun the weakest enemy.",
       "power": 2,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -516,10 +1065,23 @@
       ],
       "champion": "beyond:champ_ines",
       "archetype": "star_signature",
-      "text": "+0|+2 and Regeneration.",
+      "text": "+0|+2 and Regeneration. When I attack: The costliest unit in your hand gets +2|+2.",
       "health": 2,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "costliest_hand_unit",
+              "power": 2,
+              "health": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -531,11 +1093,23 @@
       ],
       "champion": "beyond:champ_ixa",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Advance your landmarks 1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -547,11 +1121,22 @@
       ],
       "champion": "beyond:champ_jed",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration.",
+      "text": "+1|+1 and Regeneration. When I strike the enemy Nexus: Create a Gold Nugget in hand.",
       "power": 1,
       "health": 1,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        }
       ]
     },
     {
@@ -563,10 +1148,44 @@
       ],
       "champion": "beyond:champ_juno",
       "archetype": "star_signature",
-      "text": "+2|+0 and Quick Attack.",
+      "text": "+2|+0 and Quick Attack. When I attack: Hack the weakest enemy.",
       "power": 2,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "cant_block",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "beyond:hacked",
+              "duration": "round"
+            },
+            {
+              "op": "add_counter",
+              "counter": "hacks",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -578,11 +1197,33 @@
       ],
       "champion": "beyond:champ_kaiden",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I attack: Deal 2 to the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -594,10 +1235,24 @@
       ],
       "champion": "beyond:champ_kaz",
       "archetype": "star_signature",
-      "text": "+1|+0 and Quick Attack.",
+      "text": "+1|+0 and Quick Attack. When I strike the enemy Nexus: Draw 1 (once a round).",
       "power": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
       ]
     },
     {
@@ -609,11 +1264,32 @@
       ],
       "champion": "beyond:champ_kenzo",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration.",
+      "text": "+1|+2 and Regeneration. When I survive damage: Grant me +1|+1 and your weakest ally +1|+0.",
       "power": 1,
       "health": 2,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -625,11 +1301,25 @@
       ],
       "champion": "beyond:champ_kessa",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Grant your Ephemeral allies Quick Attack this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "round",
+              "with_keyword": "ephemeral"
+            }
+          ]
+        }
       ]
     },
     {
@@ -641,11 +1331,22 @@
       ],
       "champion": "beyond:champ_kestrel",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm.",
+      "text": "+1|+1 and Overwhelm. When I attack: Summon a Fledgling Rider.",
       "power": 1,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:fledgling_rider"
+            }
+          ]
+        }
       ]
     },
     {
@@ -657,11 +1358,26 @@
       ],
       "champion": "beyond:champ_kethra",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I attack: Grant your Titan allies +1|+1 this round.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round",
+              "with_subtype": "titan"
+            }
+          ]
+        }
       ]
     },
     {
@@ -673,11 +1389,22 @@
       ],
       "champion": "beyond:champ_koharu",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: Refill 2 mana.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -689,11 +1416,24 @@
       ],
       "champion": "beyond:champ_kuroha",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When summoned: The units in your hand get +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -705,11 +1445,35 @@
       ],
       "champion": "beyond:champ_kyo",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I attack: The strongest enemy gets -2|-0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -721,11 +1485,23 @@
       ],
       "champion": "beyond:champ_linnet",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I survive damage: Deal 2 to the enemy Nexus.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -737,11 +1513,37 @@
       ],
       "champion": "beyond:champ_lucan",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When I attack: Silence the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "silence",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "sanctified",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -753,11 +1555,24 @@
       ],
       "champion": "beyond:champ_lumen",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Give me 2 Hype.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "beyond:hype",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -769,11 +1584,33 @@
       ],
       "champion": "beyond:champ_mae",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I attack: Deal 2 to the weakest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -785,11 +1622,27 @@
       ],
       "champion": "beyond:champ_mereku",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When summoned: Grant your Mummy allies Everywhere +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "mummy",
+              "everywhere": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -801,11 +1654,22 @@
       ],
       "champion": "beyond:champ_mirthmaker",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I kill a unit: Create a Wind-up Toy in hand.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:windup_toy"
+            }
+          ]
+        }
       ]
     },
     {
@@ -817,11 +1681,30 @@
       ],
       "champion": "beyond:champ_morwen",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I strike: Heal your Nexus 2 and grant me +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -833,11 +1716,21 @@
       ],
       "champion": "beyond:champ_moxie",
       "archetype": "star_signature",
-      "text": "+1|+2 and Scout.",
+      "text": "+1|+2 and Scout. When I attack: Summon a Balloon.",
       "power": 1,
       "health": 2,
       "keywords": [
         "scout"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "balloon"
+            }
+          ]
+        }
       ]
     },
     {
@@ -849,10 +1742,33 @@
       ],
       "champion": "beyond:champ_nebkhet",
       "archetype": "star_signature",
-      "text": "+0|+2 and Tough.",
+      "text": "+0|+2 and Tough. When summoned: Grant your weakest other ally Monument.",
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "beyond:monument",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -864,11 +1780,34 @@
       ],
       "champion": "beyond:champ_nefrekka",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When summoned: Grant your strongest other ally Deathless.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "deathless",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -880,11 +1819,26 @@
       ],
       "champion": "beyond:champ_nell",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I kill a unit: Grant your Beast allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
       ]
     },
     {
@@ -896,11 +1850,114 @@
       ],
       "champion": "beyond:champ_nnel",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration.",
+      "text": "+1|+1 and Regeneration. When I survive damage: I mutate.",
       "power": 1,
       "health": 1,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "add_counter",
+                    "counter": "mutations",
+                    "amount": 1
+                  }
+                ]
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -912,11 +1969,24 @@
       ],
       "champion": "beyond:champ_nyx",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: My fellow allies sync up and gain Sync.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "beyond:sync",
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -928,11 +1998,28 @@
       ],
       "champion": "beyond:champ_odessa",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal.",
+      "text": "+1|+1 and Lifesteal. When I kill a unit: Heal me fully and heal your Nexus 2.",
       "power": 1,
       "health": 1,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 99
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -944,10 +2031,24 @@
       ],
       "champion": "beyond:champ_ommu",
       "archetype": "star_signature",
-      "text": "+0|+3 and Regeneration.",
+      "text": "+0|+3 and Regeneration. When I attack: Grant me +3|+3 this round.",
       "health": 3,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 3,
+              "health": 3,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -959,11 +2060,26 @@
       ],
       "champion": "beyond:champ_ottilie",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Grant your Ephemeral allies +2|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "ephemeral"
+            }
+          ]
+        }
       ]
     },
     {
@@ -975,10 +2091,29 @@
       ],
       "champion": "beyond:champ_otto",
       "archetype": "star_signature",
-      "text": "+0|+3 and Regeneration.",
+      "text": "+0|+3 and Regeneration. When I survive damage: Add 1 lift and grant me +1|+2.",
       "health": 3,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "lifts",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -990,11 +2125,22 @@
       ],
       "champion": "beyond:champ_ourin",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I strike: Refill 1 mana.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1006,11 +2152,27 @@
       ],
       "champion": "beyond:champ_oxx",
       "archetype": "star_signature",
-      "text": "+1|+2 and Lifesteal.",
+      "text": "+1|+2 and Lifesteal. When I attack: Grant me +1|+0 this round for each unspent mana.",
       "power": 1,
       "health": 2,
       "keywords": [
         "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "count": "mana"
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1022,11 +2184,26 @@
       ],
       "champion": "beyond:champ_ozzie",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I attack: Grant your Drone allies +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "drone"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1038,11 +2215,30 @@
       ],
       "champion": "beyond:champ_pike",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When I strike: Add 1 Spare Part and grant me +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1054,11 +2250,27 @@
       ],
       "champion": "beyond:champ_pip_and_cinder",
       "archetype": "star_signature",
-      "text": "+1|+2 and Quick Attack.",
+      "text": "+1|+2 and Quick Attack. When summoned: Grant your drakes Everywhere +1|+1.",
       "power": 1,
       "health": 2,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake",
+              "everywhere": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1070,10 +2282,37 @@
       ],
       "champion": "beyond:champ_quorra",
       "archetype": "star_signature",
-      "text": "+0|+2 and Tough.",
+      "text": "+0|+2 and Tough. When I attack: Capture the weakest enemy follower.",
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "weakest_enemy_follower",
+              "holder": "self"
+            },
+            {
+              "op": "add_counter",
+              "counter": "units_captured",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1085,11 +2324,22 @@
       ],
       "champion": "beyond:champ_ragna",
       "archetype": "star_signature",
-      "text": "+1|+2 and Challenger.",
+      "text": "+1|+2 and Challenger. When I kill a unit: Create a Boulder in hand.",
       "power": 1,
       "health": 2,
       "keywords": [
         "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:boulder"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1101,11 +2351,22 @@
       ],
       "champion": "beyond:champ_rangva",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When summoned: Summon a Clan Whelp.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:clan_whelp"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1117,11 +2378,25 @@
       ],
       "champion": "beyond:champ_reiko",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When summoned: Grant your other allies +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1133,11 +2408,31 @@
       ],
       "champion": "beyond:champ_rin",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I strike the enemy Nexus: Grant your weakest ally Elusive and +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "elusive",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1149,11 +2444,28 @@
       ],
       "champion": "beyond:champ_saphiri",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When summoned: Heal your Nexus 3 and your allies 1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1165,11 +2477,23 @@
       ],
       "champion": "beyond:champ_seskra",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration.",
+      "text": "+1|+1 and Regeneration. When I attack: Heal your allies 2.",
       "power": 1,
       "health": 1,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -1181,11 +2505,39 @@
       ],
       "champion": "beyond:champ_sev",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I attack: Give the strongest enemy Virus.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "beyond:virus",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "infections",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1197,11 +2549,38 @@
       ],
       "champion": "beyond:champ_silas",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I attack: Deal 1 to a random enemy, twice.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1213,11 +2592,26 @@
       ],
       "champion": "beyond:champ_sumi",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I attack: Your Inked allies get +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "beyond:inked"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1229,11 +2623,22 @@
       ],
       "champion": "beyond:champ_takharu",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration.",
+      "text": "+1|+1 and Regeneration. When I attack: Summon a Sacred Scarab.",
       "power": 1,
       "health": 1,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:sacred_scarab"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1245,11 +2650,25 @@
       ],
       "champion": "beyond:champ_takumi",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I attack: Grant me +3|+0 this round.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 3,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1261,11 +2680,23 @@
       ],
       "champion": "beyond:champ_tavi",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: The units in your hand cost 1 less.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_units",
+              "amount": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1277,11 +2708,33 @@
       ],
       "champion": "beyond:champ_teremun",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Tithe twice.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            },
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "tithed",
+              "amount": 2
+            }
+          ]
+        }
       ]
     },
     {
@@ -1293,11 +2746,30 @@
       ],
       "champion": "beyond:champ_thale",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I kill a unit: Add 1 Clue and draw 1 (once a round).",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "clues",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
       ]
     },
     {
@@ -1309,11 +2781,26 @@
       ],
       "champion": "beyond:champ_thorvaxis",
       "archetype": "star_signature",
-      "text": "+2|+2 and Tough.",
+      "text": "+2|+2 and Tough. When I attack: Grant your drakes +2|+0 this round.",
       "power": 2,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "drake"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1325,11 +2812,27 @@
       ],
       "champion": "beyond:champ_tiko",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration.",
+      "text": "+1|+1 and Regeneration. When summoned: Grant your Titan allies Everywhere +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "titan",
+              "everywhere": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1341,10 +2844,26 @@
       ],
       "champion": "beyond:champ_tilda",
       "archetype": "star_signature",
-      "text": "+1|+0 and Elusive.",
+      "text": "+1|+0 and Elusive. When summoned: Grant your Scouts Everywhere +1|+1.",
       "power": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "scout",
+              "everywhere": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1356,11 +2875,30 @@
       ],
       "champion": "beyond:champ_tokiko",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I survive damage: Heal me fully and grant me +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 99
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1372,11 +2910,33 @@
       ],
       "champion": "beyond:champ_tomoe",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough.",
+      "text": "+1|+1 and Tough. When summoned: I duel the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "duel",
+              "target": "strongest_enemy",
+              "fighter": "self"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1388,11 +2948,38 @@
       ],
       "champion": "beyond:champ_tsubaki",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When I attack: Deal 1 to the strongest and the weakest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1404,11 +2991,37 @@
       ],
       "champion": "beyond:champ_ulshen",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
+      "text": "+1|+1 and Elusive. When I attack: Create a copy of the strongest enemy in hand.",
       "power": 1,
       "health": 1,
       "keywords": [
         "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "create_copy",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "studied",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1420,11 +3033,23 @@
       ],
       "champion": "beyond:champ_uvvu",
       "archetype": "star_signature",
-      "text": "+2|+1 and Tough.",
+      "text": "+2|+1 and Tough. When I kill a unit: Heal your Nexus 3.",
       "power": 2,
       "health": 1,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
       ]
     },
     {
@@ -1436,11 +3061,22 @@
       ],
       "champion": "beyond:champ_vashka",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When summoned: Lay a Drake Egg.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1452,11 +3088,26 @@
       ],
       "champion": "beyond:champ_vellka",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I block: Grant your Titan allies +0|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "titan"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1468,11 +3119,65 @@
       ],
       "champion": "beyond:champ_velorrun",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
+      "text": "+1|+2 and Tough. When I attack: Crush the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
         "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crushed",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "strongest_enemy"
+                  },
+                  "op": "<=",
+                  "right": 0
+                }
+              ],
+              "effects": [
+                {
+                  "op": "kill",
+                  "target": "strongest_enemy"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "collapsed",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1484,10 +3189,21 @@
       ],
       "champion": "beyond:champ_vesper",
       "archetype": "star_signature",
-      "text": "+2|+0 and Quick Attack.",
+      "text": "+2|+0 and Quick Attack. When I attack: Create a Thrown Knife in hand.",
       "power": 2,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:thrown_knife"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1499,11 +3215,27 @@
       ],
       "champion": "beyond:champ_vrell",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield.",
+      "text": "+1|+1 and SpellShield. When summoned: Grant your Drone allies Everywhere +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drone",
+              "everywhere": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -1515,11 +3247,25 @@
       ],
       "champion": "beyond:champ_vyrrith",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration.",
+      "text": "+1|+2 and Regeneration. When I survive damage: Grant me +2|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
         "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1531,11 +3277,33 @@
       ],
       "champion": "beyond:champ_warden",
       "archetype": "star_signature",
-      "text": "+1|+2 and Challenger.",
+      "text": "+1|+2 and Challenger. When I block: Deal 2 to the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
         "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1547,11 +3315,26 @@
       ],
       "champion": "beyond:champ_wren",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack.",
+      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: Grant your Beast allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
         "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ]
+        }
       ]
     },
     {
@@ -1563,11 +3346,33 @@
       ],
       "champion": "beyond:champ_ysra",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm.",
+      "text": "+1|+1 and Overwhelm. When I strike: Deal 2 to the weakest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
         "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
       ]
     },
     {
@@ -1579,10 +3384,46 @@
       ],
       "champion": "beyond:champ_zell",
       "archetype": "star_signature",
-      "text": "+0|+2 and SpellShield.",
+      "text": "+0|+2 and SpellShield. When I attack: Plant a random Fortune among the top 3 cards of the enemy deck.",
       "health": 2,
       "keywords": [
         "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_falling_tent",
+                    "within": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_empty_chair",
+                    "within": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "shuffle_into_deck",
+                    "side": "enemy",
+                    "card": "beyond:fortune_cracked_mirror",
+                    "within": 3
+                  }
+                ]
+              ]
+            }
+          ]
+        }
       ]
     }
   ]

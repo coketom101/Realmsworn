@@ -962,6 +962,18 @@
    "text": "Every fall leaves something behind."
   },
   {
+   "id": "beyond:mark_hinako",
+   "name": "Mark of the Shrine Steps",
+   "champion": "beyond:champ_hinako",
+   "power": "beyond:power_mark_hinako",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "A hundred strikes before class, every day, for nobody."
+  },
+  {
    "id": "beyond:mark_juno",
    "name": "Mark of the Ghostwire",
    "champion": "beyond:champ_juno",
@@ -2160,6 +2172,18 @@
     "gemstones": 150
    },
    "text": "What climbs out is always bigger."
+  },
+  {
+   "id": "beyond:mark_hinako_6",
+   "name": "Mark of the Open Sky",
+   "champion": "beyond:champ_hinako",
+   "power": "beyond:power_mark_hinako_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The sky leaned down, and she reached up."
   },
   {
    "id": "beyond:mark_juno_6",

@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Keening III",
+          "name": "3 Stars: Mourning Bell",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_aisling_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -292,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Vespers III",
+          "name": "3 Stars: Holy Ground",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -308,8 +307,7 @@
             "powers": [
               "beyond:star_lucan_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -537,7 +535,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Murder of Crows III",
+          "name": "3 Stars: Crow's Cover",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -553,8 +551,7 @@
             "powers": [
               "beyond:star_nell_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -783,7 +780,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Night Watch III",
+          "name": "3 Stars: Long Watch",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -799,8 +796,7 @@
             "powers": [
               "beyond:star_grimwald_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

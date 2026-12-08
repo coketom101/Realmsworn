@@ -1,7 +1,7 @@
 extends SceneTree
 # Dev tool: screens of the champion prestige look (rings on stars, tier pips, Prestige button and confirm, the
 # region-crest badge on the champion page and the champion choice).
-# xvfb-run -a godot --path . --audio-driver Dummy -s tools/prestige_shot.gd -- <stars|confirm|champion|choice> <out.png> [tier=N] [lit=N] [phone] [w h]
+# xvfb-run -a godot --path . --audio-driver Dummy -s tools/prestige_shot.gd -- <stars|confirm|champion|choice|map|battle> <out.png> [tier=N] [lit=N] [wait=N] [phone] [w h]
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const CHAMP = "base:champ_veyra"
 var ui
@@ -12,6 +12,7 @@ var tier = 2
 var lit = 3
 var view = Vector2i(1280, 800)
 var phone = false
+var wait = 0   # extra frames before the picture (battle: past the VS intro)
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -24,6 +25,8 @@ func _initialize():
 			tier = int(a.substr(5))
 		elif a.begins_with("lit="):
 			lit = int(a.substr(4))
+		elif a.begins_with("wait="):
+			wait = int(a.substr(5))
 		elif a == "phone":
 			phone = true
 		else:
@@ -56,9 +59,9 @@ func _process(_delta):
 	frames += 1
 	if frames == 3:
 		_setup()
-	if frames == 16:
+	if frames == 16 + wait:
 		load("res://src/ui/card_widget.gd").finish_art()
-	if frames == 22:
+	if frames == 22 + wait:
 		root.get_texture().get_image().save_png(out)
 		quit()
 	return false
@@ -97,3 +100,21 @@ func _setup():
 		"choice":
 			ui.menus.champion_query = "Crimson"
 			ui.menus.show_adventure_champions("base:adv_ashen_road")
+		"map", "battle":   # a prestige run at the champion's tier: title bar badge, then the battle name plates
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_adventure("base:adv_ashen_road", CHAMP, 7, "", [], tier)
+			if scenario == "battle":
+				for i in range(6):
+					var fight = ""
+					for id in ui.run.available_nodes():
+						if str(ui.run.node(id).get("type", "")) in ["encounter", "elite", "boss"]:
+							fight = id
+					if fight != "":
+						ui.adventure_ui._on_node(fight)
+						break
+					ui.adventure_ui._on_node(ui.run.available_nodes()[0])
+					if ui.run.state["status"] == "reward":
+						ui.adventure_ui._on_reward(0)
+					ui.show_run()
+			else:
+				ui.show_run()

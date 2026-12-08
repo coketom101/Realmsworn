@@ -21,6 +21,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import everywhere_pass  # noqa: E402  (Everywhere buffs stay converted: tools/everywhere_pass.py)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STYLES = ["aggro", "swarm", "giants", "spells", "control", "defence", "gear", "schemes"]
 
@@ -759,7 +762,7 @@ def build():
     looks = {}     # look file name -> (prefix, region, theme, style, object_theme, {short id: subject})
     for pack, region, hue, cards in GROUPS:
         for d in cards:
-            files[pack].append(_card(pack, region, hue, d))
+            files[pack].append(everywhere_pass.convert(_card(pack, region, hue, d), "cards"))
             if pack == "base":
                 name = "treasures_base"
                 src = None

@@ -1791,6 +1791,7 @@ func _mark_slot(body, id, m, slot):
 			UITheme.heading(ui._add_label(body, "SHARED MARKS YOU OWN", 13), 13, UITheme.GOLD_DIM, 1, 700)
 		var row = HBoxContainer.new()
 		row.name = "Mark_" + mid.replace(":", "_")
+		row.set_meta("ref_source", mid)
 		row.add_theme_constant_override("separation", 16)
 		body.add_child(row)
 		var own = not m.is_shared(mid)
@@ -2189,6 +2190,7 @@ func _relic_tab(body, id):
 		var r = db().ability_source(prog().ranked_relic(rid))
 		var line = HBoxContainer.new()
 		line.name = "Inventory_" + rid.replace(":", "_")
+		line.set_meta("ref_source", prog().ranked_relic(rid))   # hover: the cards and keywords it names (ref_peek.gd)
 		line.add_theme_constant_override("separation", 10)
 		body.add_child(line)
 		_relic_icon(line, rid, 44)
@@ -2231,6 +2233,7 @@ func _relic_face(parent, rid, faded = false):
 	var r = db().ability_source(prog().ranked_relic(rid))
 	var row = HBoxContainer.new()
 	row.name = "RelicFace"
+	row.set_meta("ref_source", prog().ranked_relic(rid))
 	row.add_theme_constant_override("separation", 10)
 	parent.add_child(row)
 	_relic_icon(row, rid, 64, faded)
@@ -2288,6 +2291,7 @@ func _relic_tile(flow, id, slot, rid, current, detail, tiles):
 	var r = db().ability_source(prog().ranked_relic(rid))
 	var b = Button.new()
 	b.name = "RelicChoice_" + rid.replace(":", "_")
+	b.set_meta("ref_source", prog().ranked_relic(rid))
 	b.custom_minimum_size = Vector2(104, 128)
 	b.tooltip_text = "%s (%s)\n%s" % [r["name"], str(r.get("rarity", "common")).capitalize(), r["text"]]
 	flow.add_child(b)
@@ -3399,6 +3403,7 @@ func show_constellation(champ_id, back_to = null):
 		var parts = n["name"].split(": ", true, 1)
 		b.setup("star" if star else "bonus", states[n["id"]], parts[0], parts[1] if parts.size() > 1 else "", chart.STAR_R if star else chart.BONUS_R)
 		b.name = "Star_" + str(n["id"])
+		b.set_meta("ref_source", n)   # its power's (or bonus star's) cards and keywords beside it (ref_peek.gd)
 		b.picture = star_picture(n)
 		b.selected = n["id"] == chosen
 		b.pressed.connect(_on_star.bind(champ_id, const_id, n["id"]))

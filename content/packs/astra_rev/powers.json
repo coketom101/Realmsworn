@@ -6,7 +6,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Game Start: Awakening 6. Round Start: Awakening 2.",
+      "text": "Game Start: Awakening 12. Round Start: Awakening 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -16,7 +16,7 @@
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "amount": 6
+              "amount": 12
             }
           ]
         },
@@ -28,7 +28,7 @@
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "amount": 2
+              "amount": 4
             }
           ]
         }
@@ -59,33 +59,21 @@
     },
     {
       "id": "astra_rev:star_eternus_3",
-      "name": "Revelation Dawns III",
+      "name": "Prophecy Read",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Game Start: Awakening 12. Round Start: Awakening 4.",
+      "text": "When you cast a spell, Awakening 1.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "spell_cast",
           "effects": [
             {
               "op": "reduce_cost",
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "amount": 12
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "reduce_cost",
-              "card": "astra_rev:rev_eternus",
-              "cards": "hand",
-              "deck": true,
-              "amount": 4
+              "amount": 1
             }
           ]
         }

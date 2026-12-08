@@ -19,7 +19,7 @@ Approved design (Claude Doc): https://claude.ai/artifact/9x9xsMgfi3MEZ7QftSwnAa
 | --- | --- | --- | --- | --- |
 | Bronze | x2 | once | as printed | 2-star: +1 mana gem |
 | Silver | x3 | twice | as printed | 2-star: +1 spell mana each Round Start |
-| Gold | x4 | twice | +1 unit | 4-star: Game Start draw the champion, it costs 1 less |
+| Gold | x5 (was x4) | twice | +1 unit | 4-star: Game Start draw the champion, it costs 1 less |
 | Diamond | x6 | three times | +1 unit | 6-star: Game Start summon the champion levelled once |
 
 - Applies to main star powers, bonus star powers, items (star items, Blessing, Discovery, Legend, signature) and
@@ -60,5 +60,29 @@ Approved design (Claude Doc): https://claude.ai/artifact/9x9xsMgfi3MEZ7QftSwnAa
   +1|+0") is never rewritten; a line lists what grows instead.
 - Screens: tools/prestige_shot.gd <stars|confirm|champion|choice> <out.png> tier=N lit=N [phone 2400 1080].
 
-## Still to build
-- Badges on the adventure title bar and the battle name plate.
+## Badges in runs (built)
+- Adventure title bar: a badge beside Back in the run's prestige difficulty (else the champion's tier), and the
+  adventure line starts with "<TIER> PRESTIGE". Battle name plates: YOU wears the champion's tier, ENEMY the run's
+  difficulty (drawn shield, no crest). Screens: `tools/prestige_shot.gd -- map|battle <out.png> tier=N wait=400`.
+
+## Tier sims and tuning (2026-12-07, after 2.3, current stars)
+26 champions from every pack (base, Expansion 1, Worlds Beyond, Astralab) x 2 runs, Nightmare Crown, level 30,
+every star, Story, enemy weaker (`python tools/balance_sweep.py base:adv_nightmare_crown 2 level=30 stars power=story
+enemy=weaker only=<list> prestige=N`, or `champ_tier=N adv_tier=M`). 52 runs per line, so about +-7 points of noise.
+- Before tuning: Normal 85%, Bronze 58%, Silver 75%, Gold 46%, Diamond 52%; fresh Bronze (Normal stars in a Bronze
+  adventure) 21%, fresh Diamond (Gold stars in Diamond) 33%.
+- Tuned PRESTIGE_ENEMY: Silver Nexus x2.0 -> x2.3, stats x1.8 -> x2.0, effects x1.6 -> x1.75; Gold Nexus x3.0 -> x2.7,
+  stats x2.4 -> x2.2, effects x2.0 -> x1.9. After: Silver 67%, Gold 62%. Bronze and Diamond left as they were.
+- Re-check after the star uniqueness rewrite (step 4) lands, since tier versions are built from the stars.
+
+## Re-tune on the unique stars (2026-12-07, after star step 4, PR 218)
+Same 26-champion sweep (list in the PR), now 4 runs each = 104 runs per line (about +-5 points).
+- Before: own tier Normal 87%, Bronze 70%, Silver 67%, Gold 60%, Diamond 58%; fresh (one tier below in the tier's
+  adventure) Bronze 22%, Silver 36%, Gold 53%, Diamond 30%.
+- Fresh Gold at 53% showed the Gold stars barely beat the Silver ones (same "twice", x4 vs x3). Gold numbers now
+  grow x5 (a buff, never a nerf), and the enemies follow: Silver Nexus x2.3 -> x2.5, effects x1.75 -> x1.8; Gold Nexus
+  x2.7 -> x3.0, stats x2.2 -> x2.35, effects x1.9 -> x2.0. Bronze and Diamond unchanged.
+- After: own Silver 64%, Gold 61% (Bronze 70%, Diamond 58% unchanged); fresh Silver 34%, Gold 39%, Diamond 37%.
+  Fresh Bronze stays 22%: raising Bronze enemies would make the first prestige step harsher, so it is left.
+- Thyra Glasswinter, Odran Rimeborn and Hinako Sorano get their unique stars in a later PR; their tier versions
+  follow on their own (built on demand).

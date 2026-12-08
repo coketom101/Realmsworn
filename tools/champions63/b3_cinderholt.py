@@ -632,8 +632,8 @@ ch.mark6 = ("Mark of the Crucible", "Everything melts in the end.",
             "Round End: Deal 1 to all enemies for each equipped ally, up to 3.",
             [re_(dmg("all_enemies", {"min": [N("equipped_allies"), 3]}), cond=cmp(N("equipped_allies"), ">=", 1))])
 ch.item = dict(slug="slag_gauntlet", name="Slag Gauntlet", rarity="rare", slots=["unit"],
-               text="+1|+0. When an enemy dies: Grant me +1|+1 (once a round).", look="a heavy gauntlet crusted with cooled slag",
-               arch="removal", power=1, abilities=[ab("enemy_dies", perm("self", 1, 1), per_round=1)])
+               text="+1|+0. When an enemy dies, the slag hardens: grant me +1|+1.", look="a heavy gauntlet crusted with cooled slag",
+               arch="removal", power=1, abilities=[ab("enemy_dies", perm("self", 1, 1))])
 ch.level_items = [(X + "hot_shrapnel", "base:item_insight_rune", "Your Hot Shrapnels start with Insight Rune"),
                   (X + "slag_pit_worker", "base:item_padded_vest", "Your Slag Pit Workers start with Padded Vest (+0|+3)"),
                   (X + "slag_spray", "base:item_thrift_rune", "Your Slag Sprays start with Thrift Rune (cost 1 less)"),

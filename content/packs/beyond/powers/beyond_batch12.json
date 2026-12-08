@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ezra",
-      "text": "Game Start: Count 1 toward my level-up. When you capture an enemy, deal 1 to the enemy Nexus.",
+      "text": "Game Start: Count 2 toward my level-up. When you capture an enemy, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "units_captured",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,7 +25,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -56,29 +56,37 @@
     },
     {
       "id": "beyond:star_ezra_3",
-      "name": "Warrant III",
+      "name": "Chain Gang",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ezra",
-      "text": "Game Start: Count 2 toward my level-up. When you capture an enemy, deal 2 to the enemy Nexus.",
+      "text": "Round End: Grant your Lawman allies Everywhere +1|+1 for every enemy you have captured (up to 3).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "units_captured",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "you_capture",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 2
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "min": [
+                  {
+                    "counter": "units_captured"
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "counter": "units_captured"
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent",
+              "with_subtype": "lawman",
+              "everywhere": true
             }
           ]
         }
@@ -193,70 +201,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest other ally Fuse 1.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "blasts",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "add_stacks",
-              "target": "weakest_other_ally",
-              "keyword": "beyond:fuse",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 2
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_grady_2",
-      "name": "Powder Monkey",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_grady",
-      "text": "Game Start: Gain 1 mana gem and create a Powder Monkey in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "beyond:powder_monkey"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "beyond:star_grady_3",
-      "name": "Short Fuse III",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "beyond:champ_grady",
       "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your weakest other ally Fuse 1 and +2|+0.",
       "abilities": [
         {
@@ -300,12 +244,61 @@
       ]
     },
     {
+      "id": "beyond:star_grady_2",
+      "name": "Powder Monkey",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_grady",
+      "text": "Game Start: Gain 1 mana gem and create a Powder Monkey in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "beyond:powder_monkey"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:star_grady_3",
+      "name": "Chain Reaction",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "beyond:champ_grady",
+      "text": "When an ally with Fuse dies, deal 2 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:fuse"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "beyond:star_grady_4",
       "name": "Extra Powder",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Round Start: Your allies with Fuse get +2|+0, so they blow up bigger.",
+      "text": "Round Start: Your allies with Fuse get +2|+0 Everywhere, so they blow up bigger.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -316,7 +309,8 @@
               "power": 2,
               "health": 0,
               "duration": "permanent",
-              "with_keyword": "beyond:fuse"
+              "with_keyword": "beyond:fuse",
+              "everywhere": true
             }
           ]
         }
@@ -402,7 +396,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_jed",
-      "text": "Game Start: Count 1 toward my level-up. When you play a Gold Nugget, grant your weakest ally +1|+1.",
+      "text": "Game Start: Count 2 toward my level-up. When you play a Gold Nugget, grant your weakest ally +1|+1 and your strongest +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -410,7 +404,7 @@
             {
               "op": "add_counter",
               "counter": "nuggets",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -422,6 +416,13 @@
               "target": "weakest_ally",
               "power": 1,
               "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ],
@@ -459,38 +460,22 @@
     },
     {
       "id": "beyond:star_jed_3",
-      "name": "Claim Staked III",
+      "name": "Assay Office",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_jed",
-      "text": "Game Start: Count 2 toward my level-up. When you play a Gold Nugget, grant your weakest ally +1|+1 and your strongest +1|+0.",
+      "text": "When you play a Gold Nugget, gain 1 adventure gold and refill 1 mana.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "nuggets",
-              "amount": 2
-            }
-          ]
-        },
         {
           "trigger": "card_played",
           "effects": [
             {
-              "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "gain_gold",
+              "amount": 1
             },
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "op": "refill_mana",
+              "amount": 1
             }
           ],
           "conditions": [

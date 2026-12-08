@@ -1,0 +1,2052 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:power_keen_edges",
+   "name": "Keen Edges",
+   "rarity": "epic",
+   "archetype": "assault",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_bulwark"
+   ],
+   "text": "Your units have Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_vanguard_drill",
+   "name": "Vanguard Drill",
+   "rarity": "rare",
+   "archetype": "swarm",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_assault"
+   ],
+   "text": "Your allies that cost 2 or less arrive with Quick Attack.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "quick_attack",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_overrun_doctrine",
+   "name": "Overrun Doctrine",
+   "rarity": "rare",
+   "archetype": "giants",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_assault"
+   ],
+   "text": "Your Overwhelm units have Everywhere +2|+0.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "overwhelm"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "overwhelm",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "overwhelm",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_mist_mantle",
+   "name": "Mist Mantle",
+   "rarity": "rare",
+   "archetype": "evasion",
+   "universal": true,
+   "synergies": [
+    "base:syn_evasion"
+   ],
+   "text": "Your Elusive units have Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "elusive"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "elusive",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "elusive",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_stone_skin",
+   "name": "Stone Skin",
+   "rarity": "rare",
+   "archetype": "bulwark",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "Your Tough units have Everywhere +0|+2.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "tough"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "tough",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "tough",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_duelists_code",
+   "name": "Duelist's Code",
+   "rarity": "rare",
+   "archetype": "assault",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_removal"
+   ],
+   "text": "Your Challenger units have Everywhere +2|+0.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "challenger"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "challenger",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "challenger",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_crimson_thirst",
+   "name": "Crimson Thirst",
+   "rarity": "rare",
+   "archetype": "healing",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing",
+    "base:syn_assault"
+   ],
+   "text": "Your Lifesteal units have Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "lifesteal"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "lifesteal",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "lifesteal",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_dread_banner",
+   "name": "Dread Banner",
+   "rarity": "rare",
+   "archetype": "assault",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "Your Fearsome units have Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "fearsome"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "fearsome",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "fearsome",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_evergreen_law",
+   "name": "Evergreen Law",
+   "rarity": "rare",
+   "archetype": "healing",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing",
+    "base:syn_bulwark"
+   ],
+   "text": "Your Regeneration units have Everywhere +0|+3.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 3,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "regeneration"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "regeneration",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "regeneration",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_runic_lattice",
+   "name": "Runic Lattice",
+   "rarity": "rare",
+   "archetype": "spells",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells",
+    "base:syn_evasion"
+   ],
+   "text": "Your SpellShield units have Everywhere +2|+0.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "spellshield"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "spellshield",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "spellshield",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_first_blood_drill",
+   "name": "First-Blood Drill",
+   "rarity": "rare",
+   "archetype": "assault",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "Your Quick Attack units have Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "quick_attack"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "quick_attack",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "quick_attack",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_pathfinders_law",
+   "name": "Pathfinder's Law",
+   "rarity": "common",
+   "archetype": "assault",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_swarm"
+   ],
+   "text": "Your Scout units have Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "scout"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "scout",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "scout",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_royal_bodyguard",
+   "name": "Royal Bodyguard",
+   "rarity": "epic",
+   "archetype": "bulwark",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_empower"
+   ],
+   "text": "Your champions have Everywhere Tough.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "ally_champions",
+       "keyword": "tough",
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_iron_tide",
+   "name": "Iron Tide",
+   "rarity": "epic",
+   "archetype": "assault",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_giants"
+   ],
+   "text": "Your Overwhelm units also have Everywhere Quick Attack.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "quick_attack",
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "overwhelm"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "overwhelm",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "overwhelm",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_shadow_feast",
+   "name": "Shadow Feast",
+   "rarity": "epic",
+   "archetype": "evasion",
+   "universal": true,
+   "synergies": [
+    "base:syn_evasion",
+    "base:syn_healing"
+   ],
+   "text": "Your Elusive units also have Everywhere Lifesteal.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "lifesteal",
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "elusive"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "elusive",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "elusive",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_living_bastion",
+   "name": "Living Bastion",
+   "rarity": "epic",
+   "archetype": "bulwark",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_healing"
+   ],
+   "text": "Your Tough units also have Everywhere Regeneration.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "regeneration",
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "tough"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "tough",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "tough",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_hunters_creed",
+   "name": "Hunter's Creed",
+   "rarity": "epic",
+   "archetype": "assault",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault",
+    "base:syn_removal"
+   ],
+   "text": "Your Challenger units also have Everywhere Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "overwhelm",
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "challenger"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "challenger",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "challenger",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_terror_charge",
+   "name": "Terror Charge",
+   "rarity": "epic",
+   "archetype": "assault",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "Your Fearsome units also have Everywhere Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "overwhelm",
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "fearsome"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "fearsome",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "fearsome",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_glass_winter",
+   "name": "Glass Winter",
+   "rarity": "epic",
+   "archetype": "frostbite",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown",
+    "base:syn_removal"
+   ],
+   "text": "Frostbitten enemies shatter and die when dealt any damage.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "frostbite",
+       "rule": "shatter",
+       "amount": 1,
+       "on": "enemies"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "frostbite",
+     "at_least": 2
+    }
+   ],
+   "synergy": {
+    "deck": "frostbite",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_heavy_air",
+   "name": "Heavy Air",
+   "rarity": "epic",
+   "archetype": "lockdown",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown",
+    "base:syn_removal"
+   ],
+   "text": "Enemy units arrive with -1|-1.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": -1,
+       "health": -1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_marked_prey",
+   "name": "Marked Prey",
+   "rarity": "rare",
+   "archetype": "removal",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_assault"
+   ],
+   "text": "Enemy units arrive Vulnerable.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "vulnerable",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_rime_toll",
+   "name": "Rime Toll",
+   "rarity": "epic",
+   "archetype": "frostbite",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown"
+   ],
+   "text": "Enemy units that cost 4 or more arrive Frostbitten.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "event_unit"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      },
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_small_wonders",
+   "name": "Small Wonders",
+   "rarity": "rare",
+   "archetype": "swarm",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "Your allies that cost 1 arrive with +2|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_chosen_ones",
+   "name": "Chosen Ones",
+   "rarity": "epic",
+   "archetype": "empower",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "Your champions have Everywhere +2|+2.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_underdog_spirit",
+   "name": "Underdog Spirit",
+   "rarity": "rare",
+   "archetype": "swarm",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm",
+    "base:syn_empower"
+   ],
+   "text": "Your allies with 1 or less Power arrive with +2|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_titans_footing",
+   "name": "Titan's Footing",
+   "rarity": "epic",
+   "archetype": "giants",
+   "universal": true,
+   "synergies": [
+    "base:syn_giants",
+    "base:syn_bulwark"
+   ],
+   "text": "Your allies that cost 5 or more arrive with Tough and +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_aegis_and_anvil",
+   "name": "Aegis and Anvil",
+   "rarity": "epic",
+   "archetype": "bulwark",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "Your Barrier units also have Everywhere Tough.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "tough",
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "barrier"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "barrier",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "barrier",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_shepherds_law",
+   "name": "Shepherd's Law",
+   "rarity": "rare",
+   "archetype": "bulwark",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark",
+    "base:syn_swarm"
+   ],
+   "text": "Your Support units have Everywhere +1|+2.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "support"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "support",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "support",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_final_words",
+   "name": "Final Words",
+   "rarity": "rare",
+   "archetype": "death",
+   "universal": true,
+   "synergies": [
+    "base:syn_death"
+   ],
+   "text": "Your Last Breath units have Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true,
+       "with_keyword": "last_breath"
+      }
+     ]
+    }
+   ],
+   "requires": [
+    {
+     "deck": "last_breath",
+     "at_least": 3
+    }
+   ],
+   "synergy": {
+    "deck": "last_breath",
+    "at_least": 5,
+    "times": 2
+   }
+  },
+  {
+   "id": "base:power_wild_gift",
+   "name": "Wild Gift",
+   "rarity": "rare",
+   "archetype": "empower",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "When you summon an ally, grant it Tough, Elusive, Challenger, Quick Attack or Lifesteal at random.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "tough",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "elusive",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "challenger",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "quick_attack",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "lifesteal",
+          "duration": "permanent"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_dice_of_war",
+   "name": "Dice of War",
+   "rarity": "rare",
+   "archetype": "assault",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When an ally attacks, it gets +3|+0, Overwhelm or Barrier this round, at random.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "buff",
+          "target": "event_unit",
+          "power": 3,
+          "health": 0,
+          "duration": "round"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "overwhelm",
+          "duration": "round"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "barrier",
+          "duration": "round"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_lucky_star",
+   "name": "Lucky Star",
+   "rarity": "common",
+   "archetype": "empower",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "Round End: Grant a random ally +2|+0, +0|+2 or +1|+1, at random.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "buff",
+          "target": "random_ally",
+          "power": 2,
+          "health": 0,
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "buff",
+          "target": "random_ally",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "buff",
+          "target": "random_ally",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+         }
+        ]
+       ]
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_gamblers_coin",
+   "name": "Gambler's Coin",
+   "rarity": "rare",
+   "archetype": "spells",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells",
+    "base:syn_healing"
+   ],
+   "text": "When you cast a spell, flip a coin: deal 3 to a random enemy, or heal your Nexus 3.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 3
+         }
+        ],
+        [
+         {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_fickle_tailor",
+   "name": "Fickle Tailor",
+   "rarity": "epic",
+   "archetype": "equipment",
+   "universal": true,
+   "synergies": [
+    "base:syn_equipment",
+    "base:syn_empower"
+   ],
+   "text": "When you summon a follower, outfit it with a common, rare or epic item, at random.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "outfit",
+          "target": "event_unit",
+          "rarity": "common"
+         }
+        ],
+        [
+         {
+          "op": "outfit",
+          "target": "event_unit",
+          "rarity": "rare"
+         }
+        ],
+        [
+         {
+          "op": "outfit",
+          "target": "event_unit",
+          "rarity": "epic"
+         }
+        ]
+       ]
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_wheel_of_whims",
+   "name": "Wheel of Whims",
+   "rarity": "epic",
+   "archetype": "engine",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "Round End, one at random: draw 1, gain 1 spell mana, or grant your allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "draw",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "op": "gain_spell_mana",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_chaos_wake",
+   "name": "Chaos Wake",
+   "rarity": "rare",
+   "archetype": "death",
+   "universal": true,
+   "synergies": [
+    "base:syn_death",
+    "base:syn_removal"
+   ],
+   "text": "When an ally dies, deal 2 to a random enemy or grant a random ally +2|+2, at random.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "op": "buff",
+          "target": "random_ally",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_twin_blessing",
+   "name": "Twin Blessing",
+   "rarity": "epic",
+   "archetype": "empower",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "When you summon a champion, grant it two of Tough, Overwhelm, Lifesteal and Elusive, at random.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "tough",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "lifesteal",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "elusive",
+          "duration": "permanent"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "tough",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "lifesteal",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "elusive",
+          "duration": "permanent"
+         }
+        ]
+       ]
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_roulette_volley",
+   "name": "Roulette Volley",
+   "rarity": "epic",
+   "archetype": "removal",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_lockdown"
+   ],
+   "text": "When an ally strikes the enemy Nexus, deal 2 to, Frostbite or Stun a random enemy, at random.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "damage",
+          "target": "random_enemy",
+          "amount": 2
+         }
+        ],
+        [
+         {
+          "op": "frostbite",
+          "target": "random_enemy"
+         }
+        ],
+        [
+         {
+          "op": "stun",
+          "target": "random_enemy"
+         }
+        ]
+       ]
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_strange_tonic",
+   "name": "Strange Tonic",
+   "rarity": "common",
+   "archetype": "healing",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing"
+   ],
+   "text": "When you heal an ally, grant it +1|+0 or +0|+2, at random.",
+   "abilities": [
+    {
+     "trigger": "you_heal",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "buff",
+          "target": "event_unit",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "buff",
+          "target": "event_unit",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_fortune_cards",
+   "name": "Fortune Cards",
+   "rarity": "rare",
+   "archetype": "engine",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "When you draw a card, 1 in 4 chance it costs 1 less.",
+   "abilities": [
+    {
+     "trigger": "card_drawn",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "chance",
+       "percent": 25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_storm_omen",
+   "name": "Storm Omen",
+   "rarity": "rare",
+   "archetype": "lockdown",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown"
+   ],
+   "text": "When your opponent plays a unit, 1 in 2 chance to Frostbite it.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "event_unit"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      },
+      {
+       "type": "chance",
+       "percent": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_jesters_luck",
+   "name": "Jester's Luck",
+   "rarity": "common",
+   "archetype": "empower",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower",
+    "base:syn_swarm"
+   ],
+   "text": "When you summon an ally, 1 in 3 chance to grant it +2|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "chance",
+       "percent": 33
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_spoils_of_chance",
+   "name": "Spoils of Chance",
+   "rarity": "rare",
+   "archetype": "removal",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal",
+    "base:syn_empower"
+   ],
+   "text": "When an enemy dies, 1 in 2 chance to grant your strongest ally +2|+2.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "chance",
+       "percent": 50
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_shifting_sands",
+   "name": "Shifting Sands",
+   "rarity": "epic",
+   "archetype": "lockdown",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown",
+    "base:syn_removal"
+   ],
+   "text": "Round End: Swap the Power and Health of a random enemy.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "swap_stats",
+       "target": "random_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_pandoras_crate",
+   "name": "Pandora's Crate",
+   "rarity": "epic",
+   "archetype": "empower",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "When you summon a champion, grant all allies Quick Attack, Lifesteal, Tough or Elusive, at random.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "quick_attack",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "lifesteal",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "tough",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "elusive",
+          "duration": "permanent"
+         }
+        ]
+       ]
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_all_or_nothing",
+   "name": "All or Nothing",
+   "rarity": "legendary",
+   "archetype": "assault",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "When an ally attacks, flip a coin: double its Power this round, or grant it Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "buff",
+          "target": "event_unit",
+          "power": {
+           "stat": "power",
+           "of": "event_unit"
+          },
+          "health": 0,
+          "duration": "round"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "barrier",
+          "duration": "round"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "boss_offer": true
+  },
+  {
+   "id": "base:power_threads_of_fate",
+   "name": "Threads of Fate",
+   "rarity": "rare",
+   "archetype": "bulwark",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "When an ally blocks, it gets Tough, Barrier or +0|+3 this round, at random.",
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "tough",
+          "duration": "round"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "event_unit",
+          "keyword": "barrier",
+          "duration": "round"
+         }
+        ],
+        [
+         {
+          "op": "buff",
+          "target": "event_unit",
+          "power": 0,
+          "health": 3,
+          "duration": "round"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_wild_surge",
+   "name": "Wild Surge",
+   "rarity": "epic",
+   "archetype": "spells",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells",
+    "base:syn_empower"
+   ],
+   "text": "When you cast a spell, a random ally gains Elusive, Overwhelm, Lifesteal or Quick Attack, at random.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "random_ally",
+          "keyword": "elusive",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "random_ally",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "random_ally",
+          "keyword": "lifesteal",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "random_ally",
+          "keyword": "quick_attack",
+          "duration": "permanent"
+         }
+        ]
+       ]
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:power_mirror_coin",
+   "name": "Mirror Coin",
+   "rarity": "epic",
+   "archetype": "swarm",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "When you summon a follower, 1 in 4 chance to summon an Ephemeral copy of it. Once per round.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "summon_copy",
+       "ephemeral": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "chance",
+       "percent": 25
+      },
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  }
+ ]
+}

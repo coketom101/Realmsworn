@@ -326,16 +326,22 @@
       "rarity": "epic",
       "archetype": "gestate",
       "universal": true,
-      "text": "Round Start: Grant the units in your hand +1|+1.",
+      "text": "When you play a unit, grant the units still in your hand +1|+1.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_played",
           "effects": [
             {
               "op": "buff_hand",
               "cards": "hand_units",
               "power": 1,
               "health": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
             }
           ]
         }
@@ -438,7 +444,7 @@
       "rarity": "epic",
       "archetype": "doom",
       "universal": true,
-      "text": "Round Start: If it is round 5 or later, deal 2 to all enemies.",
+      "text": "Round Start: The prophecy burns every enemy for 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -447,16 +453,6 @@
               "op": "damage",
               "target": "all_enemies",
               "amount": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": ">=",
-              "right": 5
             }
           ]
         }

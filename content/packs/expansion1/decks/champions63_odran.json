@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_odran",
+      "name": "Spirit-Walker (starter)",
+      "champion": "expansion1:odran",
+      "format": "starter",
+      "cards": {
+        "expansion1:odran": 2,
+        "expansion1:spirit_drum": 2,
+        "expansion1:pelt_trader": 2,
+        "expansion1:totem_carver": 2,
+        "expansion1:spirit_echo": 2,
+        "expansion1:tusk_charge": 2,
+        "expansion1:elk_ward": 2,
+        "expansion1:grey_runner": 2,
+        "expansion1:drum_keeper": 2,
+        "expansion1:snow_feast": 2
+      }
+    }
+  ]
+}

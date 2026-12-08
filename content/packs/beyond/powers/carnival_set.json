@@ -10,10 +10,10 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "Round Start: Your middle ally gets +1|+1 this round.",
+   "text": "When an ally attacks, your middle ally gets +1|+1 this round.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "buff",
@@ -64,15 +64,25 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "Round Start: Deal 1 to the strongest enemy.",
+   "text": "When you play a card that costs 1 or less, deal 1 to a random enemy.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "card_played",
      "effects": [
       {
        "op": "damage",
-       "target": "strongest_enemy",
+       "target": "random_enemy",
        "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "event_cost": true
+       },
+       "op": "<=",
+       "right": 1
       }
      ]
     }
@@ -123,7 +133,7 @@
    "synergies": [
     "base:syn_giants"
    ],
-   "text": "When you summon an ally with 5 or more Power, grant it +0|+2.",
+   "text": "When you summon an ally with 2 or less Power, grant it +0|+3.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -132,7 +142,7 @@
        "op": "buff",
        "target": "event_unit",
        "power": 0,
-       "health": 2,
+       "health": 3,
        "duration": "permanent"
       }
      ],
@@ -143,8 +153,8 @@
         "stat": "power",
         "of": "event_unit"
        },
-       "op": ">=",
-       "right": 5
+       "op": "<=",
+       "right": 2
       }
      ]
     }
@@ -190,10 +200,10 @@
    "synergies": [
     "base:syn_spells"
    ],
-   "text": "Round Start: Plant a random Fortune in the enemy deck.",
+   "text": "Round End: Plant a random Fortune in the enemy deck.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "choose_random",
@@ -290,15 +300,15 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "Round Start: Grant your strongest ally +0|+2.",
+   "text": "Round End: Grant your strongest ally +1|+2.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "buff",
        "target": "strongest_ally",
-       "power": 0,
+       "power": 1,
        "health": 2,
        "duration": "permanent"
       }
@@ -426,11 +436,16 @@
    "synergies": [
     "base:syn_spells"
    ],
-   "text": "When you cast a spell, grant your strongest ally +1|+0.",
+   "text": "When you cast a spell, deal 1 to the strongest enemy and grant your strongest ally +1|+0.",
    "abilities": [
     {
      "trigger": "spell_cast",
      "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      },
       {
        "op": "buff",
        "target": "strongest_ally",
@@ -473,10 +488,10 @@
    "synergies": [
     "base:syn_empower"
    ],
-   "text": "Round End: Grant all allies +0|+1.",
+   "text": "When you summon an ally, grant all allies +0|+1.",
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "buff",
@@ -498,8 +513,18 @@
    "synergies": [
     "base:syn_empower"
    ],
-   "text": "When one of your Balloons pops, grant all allies +1|+1.",
+   "text": "Your Balloon-pop effects go off twice. When one of your Balloons pops, grant all allies +1|+1.",
    "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "echo",
+       "trigger": "balloon_pops",
+       "amount": 1
+      }
+     ]
+    },
     {
      "trigger": "balloon_pops",
      "effects": [

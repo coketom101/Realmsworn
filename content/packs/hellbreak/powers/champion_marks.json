@@ -517,7 +517,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: Grant your Elusive allies +1|+0.",
+   "text": "Round End: Grant your Elusive allies Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -528,7 +528,8 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_keyword": "elusive"
+       "with_keyword": "elusive",
+       "everywhere": true
       }
      ]
     }

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_isveig",
-      "text": "Game Start: Add 2 Frost. Round Start: Frostbite the weakest enemy.",
+      "text": "Game Start: Add 4 Frost. Round Start: Frostbite the weakest enemy and give it 1 Rime.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "frost",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -25,6 +25,12 @@
             {
               "op": "frostbite",
               "target": "weakest_enemy"
+            },
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "expansion1:rime",
+              "amount": 1
             }
           ]
         }
@@ -55,32 +61,18 @@
     },
     {
       "id": "expansion1:star_isveig_3",
-      "name": "Hard Frost",
+      "name": "Rime Bite",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_isveig",
-      "text": "Game Start: Add 4 Frost. Round Start: Frostbite the weakest enemy and give it 1 Rime.",
+      "text": "When you Frostbite an enemy, give it 1 Rime.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_frostbitten",
           "effects": [
-            {
-              "op": "add_counter",
-              "counter": "frost",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "frostbite",
-              "target": "weakest_enemy"
-            },
             {
               "op": "add_stacks",
-              "target": "weakest_enemy",
+              "target": "event_unit",
               "keyword": "expansion1:rime",
               "amount": 1
             }
@@ -179,7 +171,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brynja",
-      "text": "Game Start: Add 1 Saga sung toward my level-up and create a Verse of Frost in hand.",
+      "text": "Game Start: Add 2 Sagas sung toward my level-up and create a Verse of Frost in hand. When you cast a spell, grant your weakest ally +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -187,11 +179,23 @@
             {
               "op": "add_counter",
               "counter": "sagas",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create",
               "card": "expansion1:verse_of_frost"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -222,35 +226,30 @@
     },
     {
       "id": "expansion1:star_brynja_3",
-      "name": "Full Voice",
+      "name": "Saga's End",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brynja",
-      "text": "Game Start: Add 2 Sagas sung toward my level-up and create a Verse of Frost in hand. When you cast a spell, grant your weakest ally +1|+0.",
+      "text": "Round End: If you cast a spell this round, grant your Rimeborn allies Everywhere +1|+1.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "sagas",
-              "amount": 2
-            },
-            {
-              "op": "create",
-              "card": "expansion1:verse_of_frost"
-            }
-          ]
-        },
-        {
-          "trigger": "spell_cast",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_ally",
+              "target": "all_allies",
               "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "rimeborn",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "spells_cast_round",
+              "value": 1
             }
           ]
         }
@@ -341,7 +340,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tharald",
-      "text": "Game Start: Create a Rune of Iron and a Rune of Star in hand.",
+      "text": "Game Start: Create a Rune of Iron, a Rune of Star and a Rune of Wolf in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -353,6 +352,10 @@
             {
               "op": "create",
               "card": "expansion1:rune_of_star"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:rune_of_wolf"
             }
           ]
         }
@@ -383,28 +386,50 @@
     },
     {
       "id": "expansion1:star_tharald_3",
-      "name": "Master Carver",
+      "name": "Rune Echo",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tharald",
-      "text": "Game Start: Create a Rune of Iron, a Rune of Star and a Rune of Wolf in hand.",
+      "text": "When you cast a Rune, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "spell_cast",
           "effects": [
             {
-              "op": "create",
-              "card": "expansion1:rune_of_iron"
-            },
-            {
-              "op": "create",
-              "card": "expansion1:rune_of_star"
-            },
-            {
-              "op": "create",
-              "card": "expansion1:rune_of_wolf"
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:rune_of_iron"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:rune_of_star"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:rune_of_wolf"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:rune_of_ash"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:rune_of_ice"
+                }
+              ]
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -527,7 +552,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Game Start: Add 2 Slumbers. Round Start: Grant your weakest ally +0|+1.",
+      "text": "Game Start: Add 4 Slumbers. Round Start: Grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -535,7 +560,7 @@
             {
               "op": "add_counter",
               "counter": "slumbers",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -545,7 +570,7 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 0,
+              "power": 1,
               "health": 1,
               "duration": "permanent"
             }
@@ -578,31 +603,27 @@
     },
     {
       "id": "expansion1:star_ulla_3",
-      "name": "Long Dreams",
+      "name": "Bear Hug",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Game Start: Add 4 Slumbers. Round Start: Grant your weakest ally +1|+1.",
+      "text": "When an ally with Slumber blocks, grant it +3|+0 this round.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "slumbers",
-              "amount": 4
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "ally_blocks",
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "target": "event_unit",
+              "power": 3,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:slumber"
             }
           ]
         }
@@ -614,7 +635,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Round Start: Grant your allies with Slumber +1|+1.",
+      "text": "Round Start: Grant your allies with Slumber Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -625,7 +646,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "expansion1:slumber"
+              "with_keyword": "expansion1:slumber",
+              "everywhere": true
             }
           ]
         }
@@ -705,7 +727,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "Game Start: Add 2 Auguries. Round Start: Foresee 1 more.",
+      "text": "Game Start: Add 4 Auguries. Round Start: Foresee 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -713,7 +735,7 @@
             {
               "op": "add_counter",
               "counter": "auguries",
-              "amount": 2
+              "amount": 4
             }
           ]
         },
@@ -722,7 +744,7 @@
           "effects": [
             {
               "op": "foresee",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -753,30 +775,23 @@
     },
     {
       "id": "expansion1:star_sigrun_3",
-      "name": "Long Sight",
+      "name": "Omen of Plenty",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "Game Start: Add 4 Auguries. Round Start: Foresee 3.",
+      "text": "When you Foresee, draw 1 (once a round).",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "foreseen",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "auguries",
-              "amount": 4
+              "op": "draw",
+              "amount": 1
             }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "foresee",
-              "amount": 3
-            }
-          ]
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },

@@ -115,7 +115,7 @@ func setup(config):
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "paths": [],
-			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")),
+			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")), "everywhere": [],
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0)))})
 	sandbox = config.get("sandbox", false)
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
@@ -169,6 +169,8 @@ func _persist(src):
 	for key in ["counters", "uses", "legacy", "outfit"]:
 		if typeof(out.get(key)) != TYPE_DICTIONARY:
 			out[key] = {}
+	if out.has("everywhere") and typeof(out["everywhere"]) != TYPE_ARRAY:
+		out.erase("everywhere")
 	return out
 
 # ---------- queries ----------
@@ -282,11 +284,20 @@ func add_stacks(u, kw, n):
 		u["stacks"] = {}
 	if n > 0:
 		n += kw_bonus(u, str(kw) + ".stacks")   # keyword rule: more stacks each time some are added
-	var v = max(0, int(u["stacks"].get(kw, 0)) + n)
+	var before = int(u["stacks"].get(kw, 0))
+	var v = max(0, before + n)
 	if v == 0:
 		u["stacks"].erase(kw)
 	else:
 		u["stacks"][kw] = v
+	if v < before:
+		# keywords.json "loss_counter": every stack lost counts for the unit's owner (Thaw melting adds Meltwater).
+		var kd = db.keywords.get(kw)
+		if kd != null and kd.get("loss_counter", "") != "":
+			_count(u["owner"], str(kd["loss_counter"]), before - v)
+		# The unit's last stack of a keyword is gone (a Sleeper's last Thaw melts and it wakes).
+		if v == 0:
+			_queue_unit(u, "on_stacks_gone", {"keyword": kw})
 	if n > 0:
 		_count(u["owner"], "stacks_added", n)
 		_broadcast(u["owner"], "ally_gains_stacks", {"event_unit": u["uid"]})
@@ -337,6 +348,16 @@ func _card_keywords(u, c, keep_stacks = false):
 func honed(u, r):
 	_count(u["owner"], "hones", 1)
 	_broadcast(u["owner"], "ally_honed", {"event_unit": u["uid"], "rarity": r})
+
+# A Chime rings (drawn, or taken from the deck by op ring): its effects run for p, counters chimes_rung and
+# chimes_rung_round, trigger chime_rung (event_card = the Chime).
+func ring_chime(p, id):
+	_count(p, "chimes_rung", 1)
+	_count(p, "chimes_rung_round", 1)
+	_log("P%d: a Chime rings" % p)
+	fx.append({"t": "cards", "how": "chime", "p": p, "card": id})   # UI only
+	Effects.run_list(self, card(id).get("effects", []), {"player": p, "source": -1, "event_card": id}, 1)
+	_broadcast(p, "chime_rung", {"event_card": id})
 
 # A Talisman (ItemRarity.use_talisman) landed on a unit with rarity r (0 common .. 3 legendary).
 func talisman_landed(p, u, r):
@@ -1314,6 +1335,7 @@ func summon(p, card_id) -> Variant:
 		"keywords_temp": [], "keywords_equip": [], "equip": "", "equip_round": 0, "rival": -1,
 		"frozen": false, "stunned": false, "doomed": false, "kills": 0, "silenced": false, "forge": 0}
 	_card_keywords(u, c)
+	_apply_everywhere(p, u)
 	next_uid += 1
 	players[p]["board"].append(u)
 	# Legacy: copies start with the stats this card kept from earlier battles of the adventure.
@@ -1460,6 +1482,16 @@ func unequip(u, into = "hand", taker = -1) -> bool:
 			_log("%s's %s goes back to hand" % [card(u["card"])["name"], card(gear)["name"]])
 	return true
 
+# Armed: the card prints a keyword whose definition has "plant_when_drawn": true and is a landmark.
+func _armed(id) -> bool:
+	var c = card(id)
+	if c.get("type", "") != "landmark":
+		return false
+	for kw in c.get("keywords", []):
+		if db.keywords.get(kw, {}).get("plant_when_drawn", false):
+			return true
+	return false
+
 # Recur: a follower with a keyword whose definition has "recur": true (astra_rev:recur). Champions never recur.
 func _recurs(u) -> bool:
 	if card(u["card"]).get("champion", false):
@@ -1517,8 +1549,9 @@ func advance_countdown(l, amount):
 	var p = l["owner"]
 	_log("P%d: %s finished its countdown" % [p, card(l["card"])["name"]])
 	_count(p, "countdowns_completed", 1)
+	_count(p, "countdowns_round", 1)
 	_queue_landmark(l, "on_countdown", {})
-	_broadcast(p, "ally_countdown_completes", {})
+	_broadcast(p, "ally_countdown_completes", {"event_card": l["card"]})
 	destroy_landmark(l)
 
 func destroy_landmark(l):
@@ -1563,6 +1596,28 @@ func draw_card(p, quiet = false, wanted = ""):
 		Effects.run_list(self, card(id).get("effects", []), {"player": p, "source": -1, "event_card": id}, 1)
 		draw_card(p, quiet, wanted)
 		return
+	# Chimes (card field "chime", Celandine's deck) ring the moment they are drawn: their effects run for the drawer,
+	# then the drawer draws again (only while a card that is not a Chime is left, so a deck of Chimes never decks
+	# you). Opening hands put them at the bottom.
+	if card(id).get("chime", false):
+		if quiet:
+			pl["deck"].append(id)
+			if pl["deck"].any(func(x): return not card(x).get("chime", false)):
+				draw_card(p, quiet, wanted)
+			return
+		ring_chime(p, id)
+		# chime_pull N: a drawn Chime pulls N more Chimes from anywhere in the deck, and they ring too (they pull none).
+		for i in range(int(card(id).get("chime_pull", 0))):
+			var others = []
+			for j in range(pl["deck"].size()):
+				if card(pl["deck"][j]).get("chime", false):
+					others.append(j)
+			if others.is_empty():
+				break
+			ring_chime(p, pl["deck"].pop_at(others[rng.next_int(others.size())]))
+		if pl["deck"].any(func(x): return not card(x).get("chime", false)):
+			draw_card(p, quiet)   # a wanted Chime was this one; the replacement is the top card
+		return
 	# Hex cards (card field "hex") planted by the opponent go off when drawn: their effects run for the player who
 	# planted them (the opponent of the drawer), then the drawer draws again. Opening hands put them at the bottom.
 	if card(id).get("hex", false):
@@ -1577,6 +1632,26 @@ func draw_card(p, quiet = false, wanted = ""):
 		_broadcast(1 - p, "hex_bursts", {"event_card": id})
 		draw_card(p, quiet, wanted)
 		return
+	# Armed (a keyword whose definition has "plant_when_drawn", expansion1:armed): a landmark that plants itself on the
+	# board the moment it is drawn. With no room it goes to hand, unless the counter "bombs_go_off_when_jammed" is set:
+	# then it goes off at once (its When my countdown ends effects run and it counts as a countdown that ended).
+	if not quiet and _armed(id):
+		if has_room(p):
+			var al = place_landmark(p, id)
+			_count(p, "bombs_planted", 1)
+			fx.append({"t": "keyword", "uid": al["uid"], "kw": "armed"})   # UI only
+			_log("P%d: %s is drawn and plants itself" % [p, card(id)["name"]])
+			_broadcast(p, "card_drawn", {"event_card": id})
+			_broadcast(1 - p, "enemy_draws", {})
+			return
+		if int(pl["counters"].get("bombs_go_off_when_jammed", 0)) > 0:
+			_log("P%d: no room for %s; it goes off at once" % [p, card(id)["name"]])
+			_count(p, "countdowns_completed", 1)
+			_count(p, "countdowns_round", 1)
+			_queue_abilities(id, "on_countdown", {}, p, -1, "jam%d" % next_uid)
+			next_uid += 1
+			_broadcast(p, "ally_countdown_completes", {"event_card": id})
+			return
 	# Recur: a follower that went back to the top of the deck on death comes straight back into play when drawn.
 	if not quiet and pl.get("recurring", []).has(id) and has_room(p):
 		pl["recurring"].erase(id)
@@ -1735,11 +1810,12 @@ func foresee(p, amount):
 		_ask(p, "top", deck.slice(0, n))
 
 # Conjure: choose one of three different cards (optionally of a type, subtype or at most a cost) to create.
-func conjure(p, card_type, subtype, max_cost):
+func conjure(p, card_type, subtype, max_cost, tokens = false):
 	var pool = []
 	for id in db.content_card_ids():
 		var c = card(id)
-		if c.get("token", false) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false) or c.get("loot", false):
+		# tokens: true lets a subtype's tokens in (Odran's Spirit Calls); only with a subtype, never for a plain Conjure
+		if (c.get("token", false) and not (tokens and subtype != "")) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false) or c.get("loot", false):
 			continue
 		if card_type != "" and c["type"] != card_type:
 			continue
@@ -2424,7 +2500,21 @@ func damage_unit(u, amount, noncombat):
 		_broadcast(p, "ally_survives_damage", info)
 	return dealt
 
+# A hit that does no damage but counts as surviving damage (op damage with spare_allies on your own units).
+func spared_hit(u):
+	if u == null or u["doomed"] or health_of(u) <= 0:
+		return
+	var p = u["owner"]
+	_count(p, "allies_survived_damage", 1)
+	var info = {"event_unit": u["uid"], "noncombat": true}
+	_queue_unit(u, "on_survive_damage", info)
+	_broadcast(p, "ally_survives_damage", info)
+
 func damage_nexus(p, amount):
+	# Keyword rule nexus.tough (standing-rule powers): every hit on this Nexus is that much smaller.
+	var guard = int(players[p].get("kw_rules", NO_RULES)["allies"].get("nexus.tough", 0))
+	if guard > 0 and amount > 0:
+		amount = max(0, amount - guard)
 	var dealt = min(max(0, amount), players[p]["nexus"])
 	# Girlfriend mode's Heart Shield (config side "heart_shield", src/progression/girlfriend_mode.gd): the first
 	# blow that would take this Nexus to 0 leaves it at 1 instead, once per shield.
@@ -2825,11 +2915,106 @@ func effect_amount(p, n, ctx = {}):
 	var mult = s["effects"] * (s["power_effects"] if ctx.get("power", "") != "" else 1.0)
 	return PowerFantasy.scale(n, mult)
 
-# The Power and Health a unit card in this side's hand would be summoned with (for the hand display).
+# The Power and Health a unit card in this side's hand would be summoned with (for the hand display and the AI),
+# Everywhere buffs included.
 func shown_stats(p, card_id):
 	var c = card(card_id)
 	var mult = stat_mult(p, db.strip_mods(card_id))
-	return [max(0, PowerFantasy.scale(int(c.get("power", 0)), mult)), max(1, PowerFantasy.scale(int(c.get("health", 0)), mult))]
+	var ew = everywhere_bonus(p, card_id)
+	return [max(0, PowerFantasy.scale(int(c.get("power", 0)), mult) + ew["power"]),
+		max(1, PowerFantasy.scale(int(c.get("health", 0)), mult) + ew["health"])]
+
+# ---------- Everywhere ----------
+# An Everywhere buff (buff / grant_keyword / add_stacks with "everywhere": true) reaches the matching units on your
+# board now and every matching unit card of yours wherever it is: in hand, in the deck, created or summoned later.
+# Cards in hand and deck are not rewritten: each entry is kept in players[p]["everywhere"] (this battle) or
+# persist["everywhere"] (scope "adventure": the rest of the adventure) and added when the unit is summoned.
+# Entry: {power, health, keyword, stacks, only: {with_subtype, without_subtype, with_keyword, without_keyword,
+# champion (true: champions only, false: followers only), card (a base card id: that card's copies)}}.
+const EVERYWHERE_OPS = ["buff", "grant_keyword", "add_stacks"]
+const EVERYWHERE_MAX = 64   # entries kept per side and scope; equal filters are merged, so this is rarely reached
+
+func everywhere_list(p) -> Array:
+	return players[p].get("everywhere", []) + players[p]["persist"].get("everywhere", [])
+
+# Records an Everywhere entry. Entries with the same filter and keyword add up, so repeated buffs stay one entry.
+func add_everywhere(p, entry, scope = "game"):
+	var store
+	if scope == "adventure":
+		if typeof(players[p]["persist"].get("everywhere")) != TYPE_ARRAY:
+			players[p]["persist"]["everywhere"] = []
+		store = players[p]["persist"]["everywhere"]
+	else:
+		if not players[p].has("everywhere"):
+			players[p]["everywhere"] = []
+		store = players[p]["everywhere"]
+	for e in store:
+		if e.get("only", {}) == entry.get("only", {}) and str(e.get("keyword", "")) == str(entry.get("keyword", "")):
+			e["power"] = int(e.get("power", 0)) + int(entry.get("power", 0))
+			e["health"] = int(e.get("health", 0)) + int(entry.get("health", 0))
+			e["stacks"] = int(e.get("stacks", 0)) + int(entry.get("stacks", 0))
+			_count(p, "everywhere_buffs", 1)
+			return
+	if store.size() < EVERYWHERE_MAX:
+		store.append(entry)
+		_count(p, "everywhere_buffs", 1)
+
+# Whether an Everywhere entry reaches a unit card. extra_kw: keywords the card already gains from earlier entries.
+func everywhere_fits(entry, card_id, extra_kw = []) -> bool:
+	if not db.cards.has(card_id) and not db.materialize(card_id):
+		return false
+	var c = card(card_id)
+	if c.get("type", "") != "unit":
+		return false
+	var only = entry.get("only", {})
+	if only.has("card") and db.base_of(db.strip_mods(card_id)) != str(only["card"]):
+		return false
+	if only.has("champion") and bool(c.get("champion", false)) != bool(only["champion"]):
+		return false
+	var subs = c.get("subtypes", [])
+	if only.has("with_subtype") and not subs.has(only["with_subtype"]):
+		return false
+	if only.has("without_subtype") and subs.has(only["without_subtype"]):
+		return false
+	var kws = c.get("keywords", []) + extra_kw + c.get("stacks", {}).keys()
+	if only.has("with_keyword") and not kws.has(only["with_keyword"]):
+		return false
+	if only.has("without_keyword") and kws.has(only["without_keyword"]):
+		return false
+	return true
+
+# What this side's Everywhere buffs give a unit card: {power, health, keywords: [], stacks: {kw: n}, count}.
+func everywhere_bonus(p, card_id) -> Dictionary:
+	var out = {"power": 0, "health": 0, "keywords": [], "stacks": {}, "count": 0}
+	if p < 0 or p >= players.size():
+		return out
+	for e in everywhere_list(p):
+		if not everywhere_fits(e, card_id, out["keywords"]):
+			continue
+		out["count"] += 1
+		out["power"] += int(e.get("power", 0))
+		out["health"] += int(e.get("health", 0))
+		var kw = str(e.get("keyword", ""))
+		if kw != "":
+			if is_stacking(kw):
+				out["stacks"][kw] = int(out["stacks"].get(kw, 0)) + max(1, int(e.get("stacks", 1)))
+			elif not out["keywords"].has(kw):
+				out["keywords"].append(kw)
+	return out
+
+# A unit entering the board takes its side's Everywhere buffs (Combat.summon).
+func _apply_everywhere(p, u):
+	var ew = everywhere_bonus(p, u["card"])
+	if ew["count"] == 0:
+		return
+	u["power"] = max(0, u["power"] + ew["power"])
+	u["health"] = max(1, u["health"] + ew["health"])
+	for kw in ew["keywords"]:
+		if not u["keywords"].has(kw):
+			u["keywords"].append(kw)
+	for kw in ew["stacks"]:
+		u["stacks"][kw] = int(u["stacks"].get(kw, 0)) + int(ew["stacks"][kw])
+	u["everywhere"] = ew["count"]
 
 # A side's Nexus without the Power Fantasy multiplier (what an adventure keeps after the battle).
 func base_nexus(p):
@@ -2957,7 +3142,7 @@ func _start_round():
 		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
-		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round"]:
+		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round", "chimes_rung_round", "countdowns_round"]:
 			pl["counters"].erase(key)
 		pl.erase("saga")
 		pl["song_last"] = pl.get("song", [])
@@ -2994,11 +3179,7 @@ func _start_round():
 	_call_treasure()
 	_round_starting = true
 	for p in [attacker, 1 - attacker]:
-		for u in players[p]["board"]:
-			_queue_unit(u, "round_start", {})
-		for l in players[p]["landmarks"]:
-			_queue_landmark(l, "round_start", {})
-		_fire_powers(p, "round_start", {})
+		_broadcast(p, "round_start", {})   # units, landmarks, powers (and op echo "round_start")
 	_resolve_events()
 	_round_starting = false
 	# Countdowns tick after Round Start abilities.

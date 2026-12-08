@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Load 1 on your strongest other ally.",
+      "text": "Game Start: Count 3 toward my level-up. Round Start: Load 2 on your strongest other ally.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "shots_fired",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -26,7 +26,7 @@
               "op": "add_stacks",
               "target": "strongest_other_ally",
               "keyword": "beyond:rounds",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -67,40 +67,20 @@
     },
     {
       "id": "beyond:star_silas_3",
-      "name": "Bandolier III",
+      "name": "Quick Reload",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Game Start: Count 3 toward my level-up. Round Start: Load 2 on your strongest other ally.",
+      "text": "When an ally kills a unit, Load 2 on it.",
       "abilities": [
         {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "shots_fired",
-              "amount": 3
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
+          "trigger": "ally_kills",
           "effects": [
             {
               "op": "add_stacks",
-              "target": "strongest_other_ally",
+              "target": "event_unit",
               "keyword": "beyond:rounds",
               "amount": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 2
             }
           ]
         }
@@ -181,7 +161,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: Grant your strongest ally Challenger this round.",
+      "text": "Game Start: Count 2 toward my level-up. Round Start: Your strongest ally becomes a Challenger with +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -189,7 +169,7 @@
             {
               "op": "add_counter",
               "counter": "bounties",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -200,6 +180,13 @@
               "op": "grant_keyword",
               "target": "strongest_ally",
               "keyword": "challenger",
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
               "duration": "round"
             }
           ]
@@ -231,39 +218,47 @@
     },
     {
       "id": "beyond:star_ada_3",
-      "name": "Manhunt III",
+      "name": "Collect the Reward",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest ally Challenger and +1|+0 this round.",
+      "text": "When a Vulnerable enemy dies, grant your champions +1|+1. Draw 1 the first time each round.",
       "abilities": [
         {
-          "trigger": "game_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "bounties",
-              "amount": 2
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "vulnerable"
             }
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "strongest_ally",
-              "keyword": "challenger",
-              "duration": "round"
-            },
-            {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 0,
-              "duration": "round"
+              "op": "draw",
+              "amount": 1
             }
-          ]
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "vulnerable"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -358,7 +353,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "Game Start: Count 2 toward my level-up. When you cast a Tonic, grant your strongest ally +1|+0.",
+      "text": "Game Start: Count 3 toward my level-up. When you cast a Tonic, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -366,7 +361,7 @@
             {
               "op": "add_counter",
               "counter": "tonics",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -377,7 +372,7 @@
               "op": "buff",
               "target": "strongest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -415,31 +410,24 @@
     },
     {
       "id": "beyond:star_hettie_3",
-      "name": "House Special III",
+      "name": "Tonic Tab",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "Game Start: Count 3 toward my level-up. When you cast a Tonic, grant your strongest ally +1|+1.",
+      "text": "When you cast a Tonic, heal your Nexus 2 and your weakest ally 2.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "tonics",
-              "amount": 3
-            }
-          ]
-        },
         {
           "trigger": "spell_cast",
           "effects": [
             {
-              "op": "buff",
-              "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "weakest_ally",
+              "amount": 2
             }
           ],
           "conditions": [

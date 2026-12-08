@@ -12,7 +12,7 @@ All: id, name, type, cost. Optional: text, token, subtypes (0.12; up to 4 lowerc
 | equipment | power, health (0+) | keywords, abilities |
 | landmark | - | abilities, countdown (1+) |
 
-Any card may also have `reward_pool: true` (joins every adventure's default card pool, rewards and shops, while its pack is on; packs' general cards use it) or `support_of: <champion id>` (that champion's own card: in card pools only while the champion is the run's main, second or support champion, and with adventure setting `champion_card_chance` (percent, default 50) one card of each offer is one of them). Adventures can opt out with `open_card_pool: false`. Champions can list `reward_cards` (card ids, usually the cards cut from their starting deck by tools/smaller_decks.py): they join the card pool while that champion is in the run and count as its own cards for `champion_card_chance`.
+Any card may also have `reward_pool: true` (joins every adventure's default card pool, rewards and shops, while its pack is on; packs' general cards use it) or `support_of: <champion id>` (that champion's own card: in card pools only while the champion is the run's main, second or support champion, and with adventure setting `champion_card_chance` (percent, default 50) one card of each offer is one of them). Adventures can opt out with `open_card_pool: false`. Champions can list `reward_cards` (card ids, usually the cards cut from their starting deck by tools/smaller_decks.py): they join the card pool while that champion is in the run and count as its own cards for `champion_card_chance`. Champions can also list `unit_items` (card item ids): every unit picked up in that champion's runs (card rewards, boss loot, shops) arrives with one of these items instead of a random item of its rarity (AdventureRun.roll_unit_item; Hinako Sorano's Devotee's Charm).
 
 Spell targets: any_unit, ally_unit, enemy_unit, any_landmark, ally_landmark, enemy_landmark, ally_countdown.
 Level-up counters: self_kills, ally_kills, allies_survived_damage, allies_equipped, countdowns_completed, spells_cast, allies_died, nexus_strikes, enemies_died, cards_drawn, cards_discarded, cards_created, cards_tossed, forges, foresees, blocks (0.15), grafts, attacks, attacks_round, spells_cast_round (rules 3), gold_gained (expansion 1), hones, talismans, talismans_drawn (expansion 1 batch 4), or any custom counter name (lowercase letter first, then a-z, 0-9, _; up to 40 characters) that add_counter raises. A levelled form may level up again.
@@ -38,7 +38,7 @@ Item lists elsewhere are {card, item} pairs: champion level_rewards reward.items
     - `archetype`: a tag for reports and filters (same tags as relics and items).
     - Powers batch 3 (2026-12-06): `synergies`: [synergy bucket ids] (content/base/synergies.json); the offer weight is x2 when one is a bucket of the run's champions, x3 when one is a champion's main bucket. `boss_offer: true`: x4 on the reward of a boss fight (or a Nightmare elite), x0.15 on every other offer (game-breaking legendaries). `after_elite` / `after_boss`: like `after_win`, paid only for those wins. `run`: `{price_percent, heal_percent, reward_options, gold_percent}` adds to the run's rules (shop prices, healer healing, choices per reward, reward gold) per copy, on top of curses (AdventureRun.run_rule). A power with only these may have no abilities.
 - encounters.json: id, name, description, seed, player/enemy {deck, nexus, powers, personality}. The UI picks a new seed and ignores `seed`.
-- keywords.json: id, name, text; optional abilities (every unit with the keyword runs them), stacking (a count per unit), harmful (Cleanse removes it), ai_value (AI worth per keyword or stack), stat_per_stack {power, health}, board_fx (the look units with it show on the battle board, one of the looks in src/ui/keyword_fx.gd LOOKS, e.g. "mist", "gilded", "bubble", "halo"; base keywords have theirs in KeywordFx.STYLES); abilities_before `{"rules": n, "abilities": [...]}` (the abilities a changed keyword had before rules version n, so older saved battles replay the same; tools/keyword_buffs.py writes them).
+- keywords.json: id, name, text; optional abilities (every unit with the keyword runs them), stacking (a count per unit), harmful (Cleanse removes it), ai_value (AI worth per keyword or stack), stat_per_stack {power, health}, board_fx (the look units with it show on the battle board, one of the looks in src/ui/keyword_fx.gd LOOKS, e.g. "mist", "gilded", "bubble", "halo"; base keywords have theirs in KeywordFx.STYLES); loss_counter (a counter name: every stack of the keyword a unit loses adds 1 to its owner's counter, e.g. Thaw -> meltwater); abilities_before `{"rules": n, "abilities": [...]}` (the abilities a changed keyword had before rules version n, so older saved battles replay the same; tools/keyword_buffs.py writes them).
 - pack.json: manifest (not read by the game yet).
 - adventures.json: see below.
 
@@ -240,3 +240,15 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 - Effect fields `with_subtype`, `without_subtype` (targeted ops), `fleeting` (create), `subtype` (draw, Recruit,
   Conjure); value `{"subtype_count": id, "in": ...}`; hand selector `hand_subtype:<id>`.
 - Keywords `siege` (spells may aim at the enemy Nexus) and `fleeting` (leaves the hand at Round End).
+
+## Everywhere buffs (2026-12-07)
+- Effect fields `everywhere` (bool) and `scope` ("game" or "adventure") on `buff`, `grant_keyword` and `add_stacks`:
+  the buff also reaches matching unit cards in hand, in the deck and summoned or created later (EFFECT_ENGINE.md
+  "Everywhere"). Write it in card text after the group it reaches: "Grant your Drakes Everywhere +1|+1", "Your
+  allies with Doom get +1|+0 Everywhere".
+- `tools/everywhere_pass.py` converts player effects that fit (permanent buffs, keywords or stacks for your champions
+  or a subtype/keyword group, fired by a spell, When played/summoned, Game Start, Round Start/End, a level-up, a
+  Countdown or Last Breath). Enemy powers and enemy-only cards stay board-only. star_rewrite.py, champion_marks.py,
+  signature_relics.py and make_items_batch2.py convert their own output the same way; re-run the pass after any other
+  script that rewrites cards, powers, relics or items (`--check` is in tests, `--report` lists every entry).
+

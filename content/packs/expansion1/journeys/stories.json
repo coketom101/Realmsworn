@@ -1566,6 +1566,114 @@
           "outro": "Wrack rang it. Every wreck in the sea rose for a moment, and then sank back to sleep."
         }
       ]
+    },
+    {
+      "id": "expansion1:journey_thyra",
+      "name": "The Journey of Thyra Glasswinter",
+      "champion": "expansion1:champ_thyra",
+      "story": [
+        {
+          "name": "The Cracked Glacier",
+          "intro": "A glacier in {adventure} has cracked, and something inside it is singing back.",
+          "outro": "It was a giant child, asleep for a thousand years. Thyra sang it back to sleep, very gently."
+        },
+        {
+          "name": "The Ice Thieves",
+          "intro": "Miners in {adventure} are cutting the old ice and selling the giants inside.",
+          "outro": "Thyra woke one of them. The miners have found other work."
+        },
+        {
+          "name": "The Warm Wind",
+          "intro": "A warm wind blows over {adventure}, and the sleeping giants are waking too soon.",
+          "outro": "Thyra stopped the wind with a single long note. The giants turned over and slept on."
+        },
+        {
+          "name": "The Last Burial",
+          "intro": "An army marches on {adventure} to break the Hollow Glacier for good.",
+          "outro": "Hrimgard woke. The army is still there, under the ice, and will be for a very long time."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_celandine",
+      "name": "The Journey of Celandine Galefair",
+      "champion": "expansion1:champ_celandine",
+      "story": [
+        {
+          "name": "The Silent Stair",
+          "intro": "The wind has stopped on the stair to {adventure}, and the chimes hang still.",
+          "outro": "Celandine found the wind sulking in a cave. She sang to it until it came out again."
+        },
+        {
+          "name": "A Chime for Every Pilgrim",
+          "intro": "Pilgrims lost in {adventure} have no chime to guide them home.",
+          "outro": "Celandine hung one chime for each of them. They followed the sound back, one by one."
+        },
+        {
+          "name": "Cracked Glass",
+          "intro": "Someone in {adventure} is smashing the starglass chimes.",
+          "outro": "It was a child who hated the noise. Celandine taught her to make chimes that sing softly."
+        },
+        {
+          "name": "The Whole Mountain Sings",
+          "intro": "Celandine wants every chime in {adventure} to ring at once.",
+          "outro": "They did. People heard it in the valley, and nobody there has forgotten it."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_odran",
+      "name": "The Journey of Odran Rimeborn",
+      "champion": "expansion1:champ_odran",
+      "story": [
+        {
+          "name": "The Silent Boar",
+          "intro": "The boar spirit has stopped answering Odran's drum somewhere in {adventure}.",
+          "outro": "Odran found it caught in an old iron trap. He broke the trap and the boar has not stopped talking since."
+        },
+        {
+          "name": "The Wolf Moot",
+          "intro": "The wolves of the north are gathering in {adventure}, and nobody knows why.",
+          "outro": "They were waiting for Odran. They wanted someone to howl with."
+        },
+        {
+          "name": "The Elk's Grave",
+          "intro": "Hunters in {adventure} have dug up the bones of the first elk.",
+          "outro": "Odran asked them to put the bones back. The elk asked more firmly, and they did."
+        },
+        {
+          "name": "Four Winds",
+          "intro": "All four spirits want to go to {adventure} at once, and Odran has only one body.",
+          "outro": "He let them all in. It was crowded, but they won."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_ottoline",
+      "name": "The Journey of Ottoline Tickwell",
+      "champion": "expansion1:champ_ottoline",
+      "story": [
+        {
+          "name": "The Stuck Clock",
+          "intro": "The great clock of {adventure} has stopped, and nobody can find the jammed cog.",
+          "outro": "Ottoline found it with a very small bomb. The clock is running again, a little faster than before."
+        },
+        {
+          "name": "The Rubble Road",
+          "intro": "A rockfall has closed the only road through {adventure}.",
+          "outro": "Ottoline cleared it in one afternoon and nine neat bangs. The road is wider now."
+        },
+        {
+          "name": "The Rival Sapper",
+          "intro": "A rival tinker in {adventure} says his bombs go off louder than Ottoline's.",
+          "outro": "They do. Hers go off on time. He has gone home to work on that."
+        },
+        {
+          "name": "The Last Tick",
+          "intro": "An iron fortress blocks the way through {adventure}, and its walls have never fallen.",
+          "outro": "Ottoline planted one charge, then another, then all of them. The walls fell in perfect order."
+        }
+      ]
     }
   ]
 }

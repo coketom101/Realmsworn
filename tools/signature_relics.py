@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import champion_marks as cm  # noqa: E402
 import kits  # noqa: E402
 import uncap_pass  # noqa: E402
+import everywhere_pass  # noqa: E402  (Everywhere buffs stay converted: tools/everywhere_pass.py)
 
 ROOT = cm.ROOT
 PREFIX = re.compile(r"^(.+? only\.)\s*")
@@ -57,7 +58,7 @@ def wanted(relic, champ, k):
     probe = {"id": out["id"], "text": out["text"], "abilities": out["abilities"]}
     uncap_pass.process(probe, "relics")
     out["abilities"] = probe["abilities"]
-    return out
+    return everywhere_pass.convert(out, "relics")
 
 
 def run(apply):

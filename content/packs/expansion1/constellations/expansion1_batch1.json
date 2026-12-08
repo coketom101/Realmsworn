@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Lucky Start III",
+          "name": "3 Stars: Riding the Odds",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "expansion1:star_wynn_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -291,7 +290,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Twin Bond III",
+          "name": "3 Stars: Twin Vigil",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -307,8 +306,7 @@
             "powers": [
               "expansion1:star_twins_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -540,7 +538,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Open Door III",
+          "name": "3 Stars: Inked Wards",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -556,8 +554,7 @@
             "powers": [
               "expansion1:star_orrin_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

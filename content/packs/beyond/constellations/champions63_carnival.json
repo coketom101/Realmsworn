@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Tangled Strings",
+          "name": "3 Stars: Big Top",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "beyond:star_moxie_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -292,7 +291,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Second Night",
+          "name": "3 Stars: Curtain Call",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -308,8 +307,7 @@
             "powers": [
               "beyond:star_corvo_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -538,7 +536,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Marked Deck",
+          "name": "3 Stars: Reading the Cards",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -554,8 +552,7 @@
             "powers": [
               "beyond:star_zell_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -783,7 +780,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Heavier Weights",
+          "name": "3 Stars: Spotter",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -799,8 +796,7 @@
             "powers": [
               "beyond:star_otto_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1028,7 +1024,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Bandolier",
+          "name": "3 Stars: Knife Trick",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1044,8 +1040,7 @@
             "powers": [
               "beyond:star_vesper_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1273,7 +1268,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: A Drawer of Keys",
+          "name": "3 Stars: Wind-Up",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1289,8 +1284,7 @@
             "powers": [
               "beyond:star_mirthmaker_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1518,7 +1512,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Steady Hands",
+          "name": "3 Stars: Safety Net",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1534,8 +1528,7 @@
             "powers": [
               "beyond:star_tilda_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -1763,7 +1756,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Hungry Beasts",
+          "name": "3 Stars: Feeding Time",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -1779,8 +1772,7 @@
             "powers": [
               "beyond:star_barnaby_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -2012,7 +2004,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Second Verse",
+          "name": "3 Stars: Sweet Dreams",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2028,8 +2020,7 @@
             "powers": [
               "beyond:star_calliope_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",
@@ -2257,7 +2248,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Bellows",
+          "name": "3 Stars: Fire Eater",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -2273,8 +2264,7 @@
             "powers": [
               "beyond:star_gutterlamp_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

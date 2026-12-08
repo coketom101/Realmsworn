@@ -2237,10 +2237,11 @@
           "power": 2,
           "health": 0,
           "duration": "permanent",
-          "with_keyword": "expansion1:redline"
+          "with_keyword": "expansion1:redline",
+          "everywhere": true
         }
       ],
-      "text": "Deal 2 to all enemies. Grant your allies with Redline +2|+0.",
+      "text": "Deal 2 to all enemies. Grant your allies with Redline Everywhere +2|+0.",
       "rarity": "rare",
       "region": "Gearhaven",
       "support_of": "expansion1:champ_vosk",

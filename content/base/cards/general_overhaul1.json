@@ -89,12 +89,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "bloodsworn"
+       "with_subtype": "bloodsworn",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Bloodsworn +1|+1.",
+   "text": "When summoned: Grant your other Bloodsworn Everywhere +1|+1.",
    "rarity": "rare",
    "region": "Crimson Reach",
    "subtypes": [
@@ -159,12 +160,13 @@
        "target": "other_allies",
        "keyword": "challenger",
        "duration": "permanent",
-       "with_subtype": "gladiator"
+       "with_subtype": "gladiator",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Gladiators Challenger.",
+   "text": "When summoned: Grant your other Gladiators Everywhere Challenger.",
    "rarity": "epic",
    "region": "Crimson Reach",
    "subtypes": [
@@ -401,12 +403,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "soldier"
+       "with_subtype": "soldier",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Soldiers +1|+0.",
+   "text": "When summoned: Grant your other Soldiers Everywhere +1|+0.",
    "rarity": "common",
    "region": "Iron Dominion",
    "subtypes": [
@@ -506,7 +509,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "knight"
+       "with_subtype": "knight",
+       "everywhere": true
       },
       {
        "op": "buff",
@@ -514,12 +518,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "soldier"
+       "with_subtype": "soldier",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Knights and Soldiers +1|+1.",
+   "text": "When summoned: Grant your other Knights and Soldiers Everywhere +1|+1.",
    "rarity": "epic",
    "region": "Iron Dominion",
    "subtypes": [
@@ -705,12 +710,13 @@
        "power": 2,
        "health": 2,
        "duration": "permanent",
-       "with_subtype": "giant"
+       "with_subtype": "giant",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Giants +2|+2.",
+   "text": "When summoned: Grant your other Giants Everywhere +2|+2.",
    "rarity": "rare",
    "region": "Frostmere",
    "subtypes": [
@@ -883,12 +889,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "giant"
+       "with_subtype": "giant",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round Start: Grant your Giants +1|+1.",
+   "text": "Round Start: Grant your Giants Everywhere +1|+1.",
    "rarity": "rare",
    "region": "Frostmere",
    "reward_pool": true,
@@ -1093,19 +1100,21 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "construct"
+       "with_subtype": "construct",
+       "everywhere": true
       },
       {
        "op": "grant_keyword",
        "target": "other_allies",
        "keyword": "tough",
        "duration": "permanent",
-       "with_subtype": "construct"
+       "with_subtype": "construct",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Constructs +1|+1 and Tough.",
+   "text": "When summoned: Grant your other Constructs Everywhere +1|+1 and Tough.",
    "rarity": "epic",
    "region": "Gearhaven",
    "subtypes": [
@@ -1188,12 +1197,13 @@
        "power": 1,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "construct"
+       "with_subtype": "construct",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round End: Grant your Constructs +1|+0.",
+   "text": "Round End: Grant your Constructs Everywhere +1|+0.",
    "rarity": "common",
    "region": "Gearhaven",
    "reward_pool": true,
@@ -1222,12 +1232,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "drake"
+       "with_subtype": "drake",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Drakes +1|+1.",
+   "text": "When summoned: Grant your other Drakes Everywhere +1|+1.",
    "rarity": "common",
    "region": "Cinderholt",
    "subtypes": [
@@ -1399,12 +1410,13 @@
        "power": 2,
        "health": 0,
        "duration": "permanent",
-       "with_subtype": "drake"
+       "with_subtype": "drake",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 3 to the strongest enemy. Grant your other Drakes +2|+0.",
+   "text": "When summoned: Deal 3 to the strongest enemy. Grant your other Drakes Everywhere +2|+0.",
    "rarity": "epic",
    "region": "Cinderholt",
    "subtypes": [
@@ -2177,12 +2189,13 @@
        "power": 1,
        "health": 2,
        "duration": "permanent",
-       "with_subtype": "monk"
+       "with_subtype": "monk",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Monks +1|+2.",
+   "text": "When summoned: Grant your other Monks Everywhere +1|+2.",
    "rarity": "rare",
    "region": "Starweald",
    "subtypes": [
@@ -2337,12 +2350,13 @@
        "power": 2,
        "health": 2,
        "duration": "permanent",
-       "with_subtype": "celestial"
+       "with_subtype": "celestial",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Countdown 3: Draw 3. Grant your Celestials +2|+2.",
+   "text": "Countdown 3: Draw 3. Grant your Celestials Everywhere +2|+2.",
    "rarity": "rare",
    "region": "Starweald",
    "reward_pool": true,
@@ -2500,12 +2514,13 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "beast"
+       "with_subtype": "beast",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Beasts +1|+1.",
+   "text": "When summoned: Grant your other Beasts Everywhere +1|+1.",
    "rarity": "rare",
    "region": "Thornwild",
    "subtypes": [
@@ -2573,10 +2588,11 @@
      "power": 1,
      "health": 0,
      "duration": "permanent",
-     "with_subtype": "thistling"
+     "with_subtype": "thistling",
+     "everywhere": true
     }
    ],
-   "text": "Summon three Thistlings. Grant your Thistlings +1|+0.",
+   "text": "Summon three Thistlings. Grant your Thistlings Everywhere +1|+0.",
    "rarity": "common",
    "region": "Thornwild",
    "reward_pool": true,

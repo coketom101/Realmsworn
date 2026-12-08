@@ -147,9 +147,9 @@ xa("hall_of_mirrors", "Gallery of Glass", "rare", "reflect", ["removal"],
    [ab("reflection_shatters", [dmg("enemy_nexus", 1)])],
    "a corridor of tall gilded mirrors reflecting into infinity", requires=[deck("reflect", 2)])
 xa("shatterglass", "Shatterglass", "epic", "reflect", ["removal", "empower"],
-   "Round Start: Your strongest ally casts a Reflection onto the enemy's board. Your Reflections have 1 Power.",
-   [ab("game_start", [op("add_counter", counter="small_reflections", amount=1)]),
-    ab("round_start", [op("reflect", target="strongest_ally")])],
+   "Round Start: Your strongest ally casts a Reflection onto the enemy's board. When one shatters, grant your allies +1|+1.",
+   [ab("round_start", [op("reflect", target="strongest_ally")]),
+    ab("reflection_shatters", [perm("all_allies", 1, 1)])],
    "a hand mirror cracked into a star pattern, shards floating free", requires=[deck("reflect", 2)])
 xa("wyrm_bell", "Wyrm-Waking Bell", "rare", "din", ["bulwark", "engine"],
    "When the Wyrm wakes on your opponent, grant your allies +2|+2.",
@@ -243,9 +243,8 @@ xa("grand_masquerade", "Grand Masquerade", "legendary", "masquerade", ["evasion"
    [ab("ally_summoned", [op("masquerade", target="event_unit", count=1)], [not_(is_champ())])],
    "a ballroom full of floating masks circling a single golden mask")
 xa("infinite_reflections", "Infinite Reflections", "legendary", "reflect", ["removal", "empower"],
-   "When you summon an ally, it casts a Reflection onto the enemy's board. Your Reflections have 1 Power.",
-   [ab("game_start", [op("add_counter", counter="small_reflections", amount=1)]),
-    ab("ally_summoned", [op("reflect", target="event_unit")])],
+   "When you summon an ally, it casts a Reflection onto the enemy's board.",
+   [ab("ally_summoned", [op("reflect", target="event_unit")])],
    "two great mirrors facing each other with an endless tunnel of light between them")
 xa("wheel_of_ages", "Wheel of Ages", "legendary", "season", ["swarm", "empower"],
    "Game Start: Start the Wheel of seasons. When it turns, grant your allies +2|+2.",

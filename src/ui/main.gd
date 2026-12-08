@@ -21,6 +21,9 @@ const CardWeight = preload("res://src/ui/card_weight.gd")
 const Starfield = preload("res://src/ui/starfield.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const CardZoom = preload("res://src/ui/card_zoom.gd")
+const RefPeek = preload("res://src/ui/ref_peek.gd")
+const CardForms = preload("res://src/content/card_forms.gd")
+const CardRefs = preload("res://src/ui/card_refs.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
 const BoardHistory = preload("res://src/ui/board_history.gd")
 const DeckViewer = preload("res://src/ui/deck_viewer.gd")
@@ -81,6 +84,7 @@ const MusicPack = preload("res://src/content/music_pack.gd")
 const ArtDownload = preload("res://src/ui/art_download.gd")
 const Updater = preload("res://src/update/updater.gd")
 const UpdateService = preload("res://src/update/update_service.gd")
+const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -187,6 +191,7 @@ var art_offer_hidden = false   # "Later" on the main menu's card art panel (unti
 var music_download = null   # ArtDownload for the phone music (src/content/music_pack.gd), made on first use
 var music_offer_hidden = false   # "Later" on the main menu's music panel (until the next start)
 var card_zoom = null     # the full card view when open (card_zoom.gd; right-click or hold-and-let-go on any card)
+var ref_peek = null      # the cards and keywords a hovered power, relic, item or Mark names (ref_peek.gd)
 var run_viewer = null    # everything in the run with pictures (run_viewer.gd; VIEW ALL in the run panel)
 var updater = null       # UpdateService (src/update/update_service.gd): in-game updates, only in the real game
 var update_offer_hidden = false   # "Later" on the main menu's update panel (until the next start)
@@ -211,6 +216,9 @@ func _ready():
 	touch_input = TouchInput.new()
 	touch_input.card_view_at = zoom_at
 	add_child(touch_input)
+	ref_peek = RefPeek.new(self)
+	add_child(ref_peek)
+	touch_input.ref_peek = ref_peek.long_press
 	sound = Sound.new()
 	add_child(sound)
 	music = MusicPlayer.new()
@@ -1224,6 +1232,8 @@ func open_card_zoom(info, action = {}) -> Variant:
 		return null
 	close_card_zoom()
 	_hide_inspect()
+	if ref_peek != null:
+		ref_peek.hide_peek()
 	var layer = CanvasLayer.new()
 	layer.name = "CardZoomLayer"
 	layer.layer = 100
@@ -2513,6 +2523,7 @@ func _effect_chip(bar) -> Variant:
 	chip.mouse_entered.connect(_on_inspect.bind(text))
 	chip.pressed.connect(_on_inspect.bind(text))
 	chip.name = "EffectChip"
+	chip.set_meta("ref_source", battle_effect)   # the cards and keywords it names beside it (ref_peek.gd)
 	bar.add_child(chip)
 	return chip
 
@@ -2628,6 +2639,7 @@ func _side_plate(box, side):
 	var name = _add_label(row, "ENEMY" if side == FOE else "YOU", 13)
 	UITheme.heading(name, 13, UITheme.GOLD if pl["attack_token"] else UITheme.TEXT, 3, 700)
 	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_plate_prestige(row, side)
 	if pl["attack_token"] and game.phase != "over":   # the attack token, by the Nexus of the side that holds it
 		var tok = _add_label(row, "\u2694 ATTACK", 10)
 		UITheme.heading(tok, 10, UITheme.GOLD_BRIGHT, 2, 700)
@@ -2647,6 +2659,26 @@ func _side_plate(box, side):
 		tag.content_margin_right = 7
 		passed.add_theme_stylebox_override("normal", tag)
 		passed.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+# Prestige on the name plates of an adventure battle (src/ui/prestige_badge.gd): YOU shows the champion's tier (or the
+# run's prestige difficulty), ENEMY shows that difficulty only. Nothing outside runs or below Bronze.
+func _plate_prestige(row, side):
+	if run == null or run.state.get("status", "") != "combat" or watching:
+		return
+	var cid = str(run.state.get("champion_id", ""))
+	var champ_tier = progression.prestige_tier(cid) if db.champions.has(cid) else 0
+	var badge = null
+	if side == ME:
+		var t = champ_tier if champ_tier > 0 else run.prestige_tier()
+		if t > 0:
+			badge = PrestigeBadge.make(t, str(db.champions.get(cid, {}).get("region", "")), 22.0)
+			badge.tooltip_text = "%s prestige" % PrestigeBadge.PrestigeLook.Prestige.tier_name(t)
+	elif run.prestige_tier() > 0:
+		badge = PrestigeBadge.for_run(run.prestige_tier(), 0, "", 22.0)
+	if badge != null:
+		badge.name = "PlatePrestige%d" % side
+		badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(badge)
 
 func _nexus_orb(side):
 	var pl = game.players[side]
@@ -3306,6 +3338,22 @@ func _show_inspect(text, w, info = {}):
 	var item_list = ItemIcons.group(info.get("items", []), db.items)
 	for e in item_list:
 		col.add_child(_item_box(e))
+	# Cards it (or one of its items) creates, summons or transforms into, small, so the hover shows what it makes.
+	var rel = related_cards(info)
+	if not rel.is_empty():
+		var flow = HFlowContainer.new()
+		flow.name = "InspectRelated"
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 8)
+		flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_child(flow)
+		for rid in rel.slice(0, INSPECT_RELATED_MAX):
+			var rw = CardWidget.new()
+			rw.custom_minimum_size = INSPECT_RELATED
+			rw.size = INSPECT_RELATED
+			rw.setup(_card_info(rid), "none", false)
+			rw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			flow.add_child(rw)
 	# The keyword and item boxes already explain these, so the details leave them out.
 	var parts = []
 	for para in text.split("\n\n"):
@@ -3350,6 +3398,23 @@ func _show_inspect(text, w, info = {}):
 	inspect_panel.position = Vector2(clamp(x, 0, _content_w() - width), y)
 	inspect_panel.visible = true
 	_fit_inspect.call_deferred(row)
+
+const INSPECT_RELATED = Vector2(132, 185)   # a card the hovered card makes, in the hover panel
+const INSPECT_RELATED_MAX = 2   # the panel must stay inside the window under the card's keyword boxes
+
+# The cards a card's info makes: from its own effects (not its forms) and from the items it wears (card_refs.gd).
+func related_cards(info) -> Array:
+	var id = CardForms.plain_id(db, str(info.get("id", "")))
+	if info.get("back", false) or not db.cards.has(id):
+		return []
+	var forms = CardForms.chain(db, id).map(func(f): return f["id"])
+	var out = CardRefs.cards(db, id, forms)
+	for e in info.get("items", []):
+		var iid = str(e.get("id", "")) if typeof(e) == TYPE_DICTIONARY else str(e)
+		for rid in CardRefs.cards(db, iid, forms):
+			if not out.has(rid):
+				out.append(rid)
+	return out
 
 # A hand card that lifts and grows when hovered (not the opening hand's small lift).
 func _lifts_in_hand(w) -> bool:
@@ -3861,6 +3926,17 @@ func _card_info(id):
 func _with_power_fantasy(info, p):
 	if info.get("type", "") != "unit" or game == null:
 		return info
+	# Everywhere buffs: the card in hand shows the keywords they give and the Everywhere mark.
+	var ew = game.everywhere_bonus(p, info["id"])
+	if ew["count"] > 0:
+		var ids = info.get("keyword_ids", []).duplicate()
+		for kw in ew["keywords"] + ew["stacks"].keys():
+			if not ids.has(kw):
+				ids.append(kw)
+		info["keywords"] = _kw_names(ids)
+		if db.keywords.has("everywhere"):
+			ids.append("everywhere")
+		info["keyword_ids"] = ids
 	var shown = game.shown_stats(p, info["id"])
 	if shown[0] != info["power"] or shown[1] != info["health"]:
 		info["base_power"] = info.get("base_power", info["power"])
@@ -4156,6 +4232,9 @@ func _tile_info(info, side, u = null, lane = false):
 		if u.has("mask_of") and side == ME:
 			info["keyword_ids"] = info.get("keyword_ids", []) + ["mask"]
 			info["subtitle"] = "Mask"
+		# Everywhere: a unit that took an Everywhere buff when it was summoned wears the mark (its hover explains it).
+		if int(u.get("everywhere", 0)) > 0 and db.keywords.has("everywhere"):
+			info["keyword_ids"] = info.get("keyword_ids", []) + ["everywhere"]
 	return info
 
 # ---------- dragging units into the lane ----------

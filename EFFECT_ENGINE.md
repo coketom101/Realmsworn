@@ -43,7 +43,7 @@ Six-star rework: frostbitten_enemies, stunned_enemies (each enemy with that stat
 - Forge (0.15): forge {target, amount}: the unit's equipment gets +amount|+0 (it stays with that equipment while equipped); a unit with no equipment gets +amount|+0 itself.
 - Spell copies (0.15): copy_spell, used on a spell_cast trigger: casts the same spell again on the same target. A copy is not a cast (no spell_cast, no spells_cast count) and can't copy itself, so copies never chain.
 - Copies in hand (expansion batch 2): copy_to_hand {count?, amount?}, used on a trigger with an event card (spell_cast, card_played, card_discarded, ...): creates copies of that card in your hand, with its items but without its hand changes; amount makes the copies cost that much less. on_kill carries the killed unit's card as its event card (Worlds Beyond's Seal keyword: on_kill -> copy_to_hand).
-- Choices (0.15): foresee {amount} looks at the top cards of your deck and lets you put one on top; conjure {card_type?, subtype?, max_cost?} offers 3 different collectible cards (no champions, tokens or levelled forms) and creates the one you pick. See "Choices" below.
+- Choices (0.15): foresee {amount} looks at the top cards of your deck and lets you put one on top; conjure {card_type?, subtype?, max_cost?} offers 3 different collectible cards (no champions, tokens or levelled forms) and creates the one you pick; with a subtype, `tokens: true` lets that subtype's tokens in (Odran's Spirit Calls, `expansion1:spirit_call`). remove_keyword takes with_keyword/without_keyword filters like grant_keyword. See "Choices" below.
 - 0.23: draw {amount, side "enemy" (your opponent draws), card (draw that card from your deck, nothing if there is none)}; reduce_cost {card (only that card), deck true (copies still in your deck change too, for this battle)}; gain_power {power_id, unique} gives your side a power or relic for the rest of the battle; lose_power {power_id?} removes one copy (default: the power whose ability is running).
 - Counters: add_counter {counter, amount, scope game|adventure}. A champion's level_up may name any counter (built-in or custom, e.g. "ascension"), so custom resources like Rage or Pride can drive level-ups.
 
@@ -168,8 +168,24 @@ A pack keyword can carry abilities. Every unit with that keyword runs them like 
 More than `max_effect_steps` (500) chained triggers stops resolution and sets `error`. Expressions and nesting are depth-limited (8).
 Unknown ops, targets, conditions or expressions set `error` instead of crashing. The schema and validator reject them before play.
 
-## Not yet
-"Everywhere" effects. (Cost changes for cards in the deck arrived in 0.23 for named cards.)
+## Everywhere (2026-12-07)
+`buff`, `grant_keyword` and `add_stacks` take `"everywhere": true`: the effect reaches the matching units on your board
+now (as before) and every matching unit card of yours wherever it is: in hand, in the deck, created or summoned
+later, recalled and played again. Only permanent effects are kept (a `buff` needs `"duration": "permanent"`).
+- Who it reaches comes from the target and the effect's filters: `all_allies` / `other_allies` (every unit of yours),
+  `ally_champions` (your champions), or a single unit (`self`, `event_unit`, `chosen`, ...: that card and every copy
+  of it), narrowed by `with_subtype`, `without_subtype`, `with_keyword`, `without_keyword` (cards in hand and deck are
+  matched by their printed subtypes and keywords).
+- `"scope": "adventure"` keeps it for the rest of the adventure (persist `everywhere`, carried by AdventureRun like
+  the other persist parts); the default keeps it for this battle.
+- Cards in hand and deck are never rewritten. Each buff is an entry in `players[p]["everywhere"]` (or
+  persist `everywhere`), entries with the same filter and keyword add up (Combat.add_everywhere, at most 64), and
+  Combat.summon adds them when a unit enters the board (Combat._apply_everywhere, after Power Fantasy scaling; the
+  unit keeps `everywhere` = how many it took). Combat.everywhere_bonus(p, card) is what a card gets;
+  Combat.shown_stats includes it, so the hand display and the AI see the bigger stats.
+- Counter `everywhere_buffs` (each Everywhere buff given). Keyword `everywhere` (content/base/keywords.json) is the
+  word cards use in their text and the mark that hand cards and board units carrying a buff show; no unit prints it.
+- Content: `tools/everywhere_pass.py` turned ~290 player effects into Everywhere effects (see CONTENT_SCHEMA.md).
 
 ## Graft (expansion 1, Sola)
 Op `graft {target, into}`: fuses one of your units into another. `target` is the donor (default `chosen`); `into` is the receiver (default `strongest_other_ally`). The donor is obliterated (no Last Breath, no death triggers; its equipment goes back to hand). The receiver keeps the donor's current Power and Health (damage taken off) as a permanent buff, and its keywords and stacks for good, except Ephemeral and equipment keywords. With no receiver nothing happens. Each graft adds 1 to the built-in counter `grafts` and fires `ally_grafted` (event_unit = the receiver).
@@ -240,6 +256,7 @@ Words added for the fifteen court champions of the Torment, Eternal Light and Re
 - Healing a Nexus past full counts `nexus_overhealed` and fires `nexus_overheals` with the extra as `event_amount`.
 - `you_heal` carries the healing done as `event_amount` (event unit -1 when it was your Nexus).
 - Hex cards (card field `"hex": true`) planted in the enemy deck go off when drawn: their effects run for the planter (the drawer's opponent; `enemy_nexus` is the drawer's Nexus), counter `hexes_burst`, trigger `hex_bursts` for the planter, and the drawer draws again. Opening hands put them at the bottom.
+- Chimes (card field `"chime": true`, Celandine Galefair, Expansion 1) ring the moment you draw them: their effects run for the drawer (Combat.ring_chime: counters `chimes_rung` and `chimes_rung_round`, trigger `chime_rung` with event_card = the Chime), then the drawer draws again, but only while a card that is not a Chime is left in the deck (a deck of Chimes never decks you). Opening hands put them at the bottom. Card field `chime_pull: N` (Celandine's Chime has 1): a drawn Chime also pulls N more Chimes from random places in the deck and rings them (pulled ones pull nothing). Chimes are shuffled in one by one at random places; Chimes that end up next to each other ring together, because each replacement draw is the next card. `shuffle_into_deck` also takes `together: true` (every copy goes in as one stack at one place). Op `ring` {count?, all?} takes Chimes from your own deck (top-most first) and rings them without a replacement draw. Tests: tests/suites/chimes.gd.
 - `execute` {amount, per_kill}: kills each enemy with `amount` Health or less (counter `executions`), then runs `per_kill` once per executed unit (event_unit).
 - A Barrier that breaks fires `on_barrier_break` on the unit and `ally_barrier_breaks` for its side (counter `barriers_broken`).
 - `swap_stats` (Invert): Power and Health trade places (damage healed, this round's buffs folded in; a 0-Power unit dies). Counter `inverts`, trigger `you_invert`.
@@ -276,7 +293,7 @@ the other side's "enemies" rule. Rules (vocabulary.gd KEYWORD_RULES): impact.dam
 gloom.power / threshold / spell_damage, tough.amount, fury.power / health, lifesteal.extra, regeneration.grow,
 overwhelm.extra, vulnerable.damage, frostbite.damage, stun.damage, ephemeral.power, barrier.power,
 `<any stacking keyword>.stacks` (each time stacks are added, n more), and spells.damage (your spells' damage and
-drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule to KEYWORD_RULES and read kw_bonus.
+drain; spells run with ctx "spell"), spells.double (your spell damage x2 after spells.damage), buffs.stay (your allies' round buffs and non-harmful round keywords become permanent), nexus.shield (adds n Heart Shield to the Nexus, players[p].heart_shield) and nexus.tough (the Nexus takes n less from every hit, Combat.damage_nexus). New engine-run keyword twists: add the rule to KEYWORD_RULES and read kw_bonus.
 
 ## Star power words (overhaul Phase 2, 2026-12-06, tools/star_rewrite.py)
 - Keyword rules `frostbite.shatter` (a Frostbitten unit that is dealt any damage dies; Combat.damage_unit) and
@@ -328,6 +345,17 @@ drain; spells run with ctx "spell"). New engine-run keyword twists: add the rule
   - Op `mill` takes `wash_up: true`: each milled unit is summoned on your side as an Ephemeral copy (Flotsam).
     Counter `washed_up`. card_curve values it at 1.6 per card; `side` defaults to "enemy" in the engine, but write it
     out, because card_curve reads a mill without `side: enemy` as milling yourself.
+- Thyra (2026-12-07, tools/champions63/b8_thyra.py, tests/suites/thyra_thaw.gd):
+  - Trigger `on_stacks_gone` (ctx `keyword`): a unit's last stack of a keyword is gone (Combat.add_stacks). A Sleeper's
+    wake ability uses it with the condition `{"stacks": "expansion1:thaw"} <= 0`, so losing another keyword's last stack
+    never wakes it, then transforms itself into its giant.
+  - keywords.json `loss_counter`: every stack of that keyword a unit loses adds to its owner's counter (Thaw ->
+    `meltwater`). Melt = `add_stacks` with a negative amount on `all_allies` `with_keyword` Thaw.
+  - Op `mill` takes `bottom: true` (Bury: cards leave from the bottom of the deck, fx "cards" how "bury", counter
+    `cards_buried`) and `leave` (a value: never takes the deck below that many cards; the AI counts only what goes).
+  - Op `damage` takes `spare_allies: true`: units of the caster's own side take none of it but still count as surviving
+    damage (Combat.spared_hit: on_survive_damage, ally_survives_damage, counter allies_survived_damage). Tough and
+    Barrier do not stop that.
   - Storm needs no op: a Storm spell's effects are followed by `repeat {times: min(spells_cast_round, 3)}` of the
     same effects (the spell's own cast is counted after its effects, so spells_cast_round is the other spells).
 
@@ -369,3 +397,16 @@ played, it is drawn from the deck. Level-10 treasures (TreasureLevels) carry an 
 - `on_equip` and `ally_equipped` now carry `event_card` = the equipment, so `event_card_subtype` can tell guns from
   blades. Value `{"stat": "equipped", "of": target}` is 1 when that unit carries equipment, else 0.
   Tests: tests/suites/hellbreak_engine.gd.
+
+## Armed bombs (Ottoline Tickwell, Expansion 1, 2026-12-07)
+- Keyword field `"plant_when_drawn": true` (expansion1:armed): a **landmark** card with that keyword plants itself on
+  its owner's board the moment it is drawn (not in the opening hand or a mulligan), if there is room. It still counts
+  as a draw (`card_drawn`, `enemy_draws`) and adds counter `bombs_planted`. With no room it goes to hand as usual,
+  unless the player's counter `bombs_go_off_when_jammed` is above 0: then it goes off at once (its own `on_countdown`
+  abilities run, counters `countdowns_completed` and `countdowns_round` rise, `ally_countdown_completes` fires).
+- `ally_countdown_completes` now carries `event_card` (the landmark that finished). Counter `countdowns_round` is
+  how many of your countdowns ended this round (reset at Round Start).
+- Op `copy_landmark {target}`: plant a copy of that landmark on your side with the same countdown left (no copy
+  without room). Targets: `chosen` with card target `ally_countdown` / `ally_landmark`.
+- A Chain (a bomb going off advances `all_ally_landmarks` 1) is finite: every bomb that ends is destroyed, and each
+  draw takes a card out of the deck. Tests: tests/suites/ottoline_bombs.gd.

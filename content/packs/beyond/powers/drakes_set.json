@@ -38,10 +38,10 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "When you summon a Rider, grant it +1|+1.",
+   "text": "When a Rider ally attacks, grant it +1|+1.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "buff",
@@ -247,7 +247,7 @@
    "synergies": [
     "base:syn_equipment"
    ],
-   "text": "When an allied Drake dies, create a Drakescale Mail in hand.",
+   "text": "When an allied Drake dies, create a Drakescale Mail in hand and grant your strongest Drake +1|+1.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -255,6 +255,25 @@
       {
        "op": "create",
        "card": "beyond:drakescale_mail"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drake"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "drake"
       }
      ],
      "conditions": [
@@ -318,17 +337,18 @@
    "synergies": [
     "base:syn_death"
    ],
-   "text": "When an allied Drake dies, grant your strongest ally +1|+1.",
+   "text": "When an allied Drake dies, grant your Drakes +1|+1.",
    "abilities": [
     {
      "trigger": "ally_dies",
      "effects": [
       {
        "op": "buff",
-       "target": "strongest_ally",
+       "target": "all_allies",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "with_subtype": "drake"
       }
      ],
      "conditions": [
@@ -429,10 +449,10 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "When you summon a Drake, grant it +0|+2.",
+   "text": "When an allied Drake survives damage, grant it +0|+2.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_survives_damage",
      "effects": [
       {
        "op": "buff",
@@ -465,10 +485,10 @@
    "synergies": [
     "base:syn_empower"
    ],
-   "text": "Round End: Grant your Drakes +1|+1.",
+   "text": "When a Drake attacks, grant your Drakes Everywhere +1|+1.",
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "buff",
@@ -476,7 +496,14 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "drake"
+       "with_subtype": "drake",
+       "everywhere": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drake"
       }
      ]
     }

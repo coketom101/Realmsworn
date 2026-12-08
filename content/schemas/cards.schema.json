@@ -92,7 +92,8 @@
         "mask",
         "fleeting",
         "siege",
-        "rampage"
+        "rampage",
+        "everywhere"
       ]
     },
     "condition": {
@@ -482,6 +483,7 @@
             "shatter_gem",
             "advance_countdown",
             "destroy_landmark",
+            "copy_landmark",
             "remove_keyword",
             "silence",
             "recall",
@@ -492,6 +494,7 @@
             "revive",
             "add_counter",
             "shuffle_into_deck",
+            "ring",
             "gain_spell_mana",
             "repeat",
             "sequence",
@@ -634,11 +637,13 @@
               "enum": [
                 "spells",
                 "frostbite",
-                "stun"
+                "stun",
+                "buffs",
+                "nexus"
               ]
             }
           ],
-          "description": "A keyword; keyword_rule also takes spells, frostbite and stun (vocabulary.gd KEYWORD_RULES)."
+          "description": "A keyword; keyword_rule also takes spells, frostbite, stun, buffs and nexus (vocabulary.gd KEYWORD_RULES)."
         },
         "card": {
           "$ref": "#/$defs/id"
@@ -891,6 +896,10 @@
         "within": {
           "$ref": "#/$defs/value"
         },
+        "together": {
+          "type": "boolean",
+          "description": "shuffle_into_deck: every copy goes in as one stack at one place"
+        },
         "with_subtype": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
@@ -902,7 +911,22 @@
         "fleeting": {
           "type": "boolean"
         },
+        "tokens": {
+          "type": "boolean"
+        },
         "wash_up": {
+          "type": "boolean"
+        },
+        "bottom": {
+          "type": "boolean"
+        },
+        "spare_allies": {
+          "type": "boolean"
+        },
+        "leave": {
+          "$ref": "#/$defs/value"
+        },
+        "everywhere": {
           "type": "boolean"
         },
         "rule": {
@@ -951,6 +975,7 @@
                   "kill",
                   "advance_countdown",
                   "destroy_landmark",
+                  "copy_landmark",
                   "remove_keyword",
                   "silence",
                   "recall",
@@ -1215,6 +1240,7 @@
             "ally_gains_stacks",
             "ally_grafted",
             "ally_recurs",
+            "on_stacks_gone",
             "on_struck",
             "ally_honed",
             "talisman_rolled",
@@ -1231,6 +1257,7 @@
             "season_turns",
             "enemy_discards",
             "hex_bursts",
+            "chime_rung",
             "balloon_pops",
             "on_barrier_break",
             "ally_barrier_breaks",
@@ -1596,6 +1623,15 @@
         },
         "hex": {
           "type": "boolean"
+        },
+        "chime_pull": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "A drawn Chime pulls this many more Chimes from anywhere in the deck, and they ring too"
+        },
+        "chime": {
+          "type": "boolean",
+          "description": "A Chime (Celandine): rings the moment it is drawn (its effects run for the drawer, counters chimes_rung/chimes_rung_round, trigger chime_rung), then the drawer draws again; op ring takes Chimes from the deck"
         },
         "balloon": {
           "type": "boolean",

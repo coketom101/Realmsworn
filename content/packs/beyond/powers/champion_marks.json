@@ -2276,6 +2276,34 @@
    ]
   },
   {
+   "id": "beyond:power_mark_hinako",
+   "name": "Mark of the Shrine Steps",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a Devotion: Grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "devotion"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "beyond:power_mark_juno",
    "name": "Mark of the Ghostwire",
    "rarity": "epic",
@@ -2443,7 +2471,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: Heal your Constructs 2 and grant them +0|+1.",
+   "text": "Round End: Heal your Constructs 2 and grant them Everywhere +0|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -2460,7 +2488,8 @@
        "power": 0,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "construct"
+       "with_subtype": "construct",
+       "everywhere": true
       }
      ]
     }
@@ -4307,7 +4336,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Silence the strongest enemy follower and grant your allies with Sanctify +1|+1.",
+   "text": "Round Start: Silence the strongest enemy follower and grant your allies with Sanctify Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -4322,7 +4351,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "beyond:sanctify"
+       "with_keyword": "beyond:sanctify",
+       "everywhere": true
       }
      ]
     }
@@ -4455,7 +4485,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant your allies with Monument +2|+2.",
+   "text": "Round Start: Grant your allies with Monument Everywhere +2|+2.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -4466,7 +4496,8 @@
        "power": 2,
        "health": 2,
        "duration": "permanent",
-       "with_keyword": "beyond:monument"
+       "with_keyword": "beyond:monument",
+       "everywhere": true
       }
      ]
     }
@@ -5143,7 +5174,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant your Elusive allies +1|+1.",
+   "text": "Round Start: Grant your Elusive allies Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -5154,7 +5185,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_keyword": "elusive"
+       "with_keyword": "elusive",
+       "everywhere": true
       }
      ]
     }
@@ -5233,6 +5265,38 @@
       {
        "type": "event_card_subtype",
        "subtype": "drake"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beyond:power_mark_hinako_6",
+   "name": "Mark of the Open Sky",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When Hinako rises: Draw 1 and grant her +2|+2.",
+   "abilities": [
+    {
+     "trigger": "champion_levels_up",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:godspark"
       }
      ]
     }
@@ -5464,7 +5528,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Summon a Courier Bot Mk I and grant your Constructs +1|+1.",
+   "text": "Round Start: Summon a Courier Bot Mk I and grant your Constructs Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -5479,7 +5543,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "construct"
+       "with_subtype": "construct",
+       "everywhere": true
       }
      ]
     }
@@ -5568,7 +5633,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Deal 1 to all enemies and grant your allies with Sentry +0|+2.",
+   "text": "Round Start: Deal 1 to all enemies and grant your allies with Sentry Everywhere +0|+2.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -5584,7 +5649,8 @@
        "power": 0,
        "health": 2,
        "duration": "permanent",
-       "with_keyword": "beyond:sentry"
+       "with_keyword": "beyond:sentry",
+       "everywhere": true
       }
      ]
     }
@@ -5751,7 +5817,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: Grant your allies with Engulf +2|+2.",
+   "text": "Round End: Grant your allies with Engulf Everywhere +2|+2.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -5762,7 +5828,8 @@
        "power": 2,
        "health": 2,
        "duration": "permanent",
-       "with_keyword": "beyond:engulf"
+       "with_keyword": "beyond:engulf",
+       "everywhere": true
       }
      ]
     }

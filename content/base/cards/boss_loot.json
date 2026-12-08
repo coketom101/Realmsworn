@@ -292,12 +292,13 @@
               "op": "add_stacks",
               "target": "other_allies",
               "keyword": "ember",
-              "amount": 1
+              "amount": 1,
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Give my other allies Ember 1.",
+      "text": "When summoned: Give my other allies Everywhere Ember 1.",
       "rarity": "legendary",
       "region": "Cinderholt",
       "loot": true,
@@ -327,10 +328,11 @@
           "op": "add_stacks",
           "target": "all_allies",
           "keyword": "ember",
-          "amount": 1
+          "amount": 1,
+          "everywhere": true
         }
       ],
-      "text": "Forge your allies 2, then give them Ember 1.",
+      "text": "Forge your allies 2, then give them Everywhere Ember 1.",
       "rarity": "legendary",
       "region": "Cinderholt",
       "loot": true,

@@ -1657,6 +1657,17 @@
    "len": 0.35,
    "gain": 0.4
   },
+  "beyond:godspark": {
+   "v": "glass",
+   "root": 83,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "beyond:growth_spurt": {
    "v": "pluck",
    "root": 72,
@@ -2618,6 +2629,17 @@
    "len": 0.6,
    "gain": 0.4
   },
+  "everywhere": {
+   "v": "glass",
+   "root": 76,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "evolve": {
    "v": "pluck",
    "root": 56,
@@ -2639,6 +2661,17 @@
     10
    ],
    "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:armed": {
+   "v": "bell",
+   "root": 82,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
    "len": 0.45,
    "gain": 0.4
   },
@@ -2677,6 +2710,17 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:boar_spirit": {
+   "v": "dark",
+   "root": 48,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
   "expansion1:companion": {
    "v": "wood",
    "root": 86,
@@ -2709,6 +2753,18 @@
    ],
    "gap": 0.09,
    "len": 0.35,
+   "gain": 0.4
+  },
+  "expansion1:elk_spirit": {
+   "v": "dark",
+   "root": 44,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
    "gain": 0.4
   },
   "expansion1:exhibit": {
@@ -2787,6 +2843,16 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:owl_spirit": {
+   "v": "dark",
+   "root": 48,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
   "expansion1:prototype": {
    "v": "bubble",
    "root": 58,
@@ -2844,6 +2910,17 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:resonant": {
+   "v": "bell",
+   "root": 69,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "expansion1:rime": {
    "v": "ice",
    "root": 70,
@@ -2851,6 +2928,17 @@
     0
    ],
    "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:rimehide": {
+   "v": "glass",
+   "root": 75,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.06,
    "len": 0.45,
    "gain": 0.4
   },
@@ -2937,6 +3025,18 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:spirit_walker": {
+   "v": "dark",
+   "root": 46,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
   "expansion1:sporeburst": {
    "v": "bell",
    "root": 70,
@@ -2970,6 +3070,29 @@
    ],
    "gap": 0.09,
    "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:thaw": {
+   "v": "pluck",
+   "root": 83,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:wolf_spirit": {
+   "v": "dark",
+   "root": 57,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.6,
    "gain": 0.4
   },
   "fated": {
@@ -4470,6 +4593,15 @@
     17
    ]
   },
+  "beyond:hinako": {
+   "theme": "hikari academy",
+   "notes": [
+    2,
+    12,
+    14,
+    19
+   ]
+  },
   "beyond:hisoka": {
    "theme": "the moonward isles",
    "notes": [
@@ -5181,6 +5313,15 @@
     20
    ]
   },
+  "expansion1:celandine": {
+   "theme": "starweald",
+   "notes": [
+    0,
+    9,
+    11,
+    18
+   ]
+  },
   "expansion1:corisande": {
    "theme": "iron dominion",
    "notes": [
@@ -5397,6 +5538,15 @@
     17
    ]
   },
+  "expansion1:odran": {
+   "theme": "frostmere",
+   "notes": [
+    0,
+    10,
+    19,
+    17
+   ]
+  },
   "expansion1:oriel": {
    "theme": "thornhollow",
    "notes": [
@@ -5422,6 +5572,15 @@
     7,
     10,
     22
+   ]
+  },
+  "expansion1:ottoline": {
+   "theme": "gearhaven",
+   "notes": [
+    0,
+    9,
+    12,
+    17
    ]
   },
   "expansion1:pell": {
@@ -5557,6 +5716,15 @@
     3,
     22,
     27
+   ]
+  },
+  "expansion1:thyra": {
+   "theme": "frostmere",
+   "notes": [
+    0,
+    0,
+    5,
+    12
    ]
   },
   "expansion1:corwen": {
@@ -5932,6 +6100,10 @@
   "beyond:hekau_3": "beyond:hekau",
   "beyond:hettie_2": "beyond:hettie",
   "beyond:hettie_3": "beyond:hettie",
+  "beyond:hinako_2": "beyond:hinako",
+  "beyond:hinako_3": "beyond:hinako",
+  "beyond:hinako_4": "beyond:hinako",
+  "beyond:hinako_5": "beyond:hinako",
   "beyond:hisoka_2": "beyond:hisoka",
   "beyond:hisoka_3": "beyond:hisoka",
   "beyond:hosea_2": "beyond:hosea",
@@ -6090,6 +6262,8 @@
   "expansion1:brynja_3": "expansion1:brynja",
   "expansion1:caldera_2": "expansion1:caldera",
   "expansion1:caldera_3": "expansion1:caldera",
+  "expansion1:celandine_2": "expansion1:celandine",
+  "expansion1:celandine_3": "expansion1:celandine",
   "expansion1:corisande_2": "expansion1:corisande",
   "expansion1:corisande_3": "expansion1:corisande",
   "expansion1:corwen_2": "expansion1:corwen",
@@ -6140,12 +6314,16 @@
   "expansion1:morel_3": "expansion1:morel",
   "expansion1:nim_2": "expansion1:nim",
   "expansion1:nim_3": "expansion1:nim",
+  "expansion1:odran_2": "expansion1:odran",
+  "expansion1:odran_3": "expansion1:odran",
   "expansion1:oriel_2": "expansion1:oriel",
   "expansion1:oriel_3": "expansion1:oriel",
   "expansion1:orrin_2": "expansion1:orrin",
   "expansion1:orrin_3": "expansion1:orrin",
   "expansion1:ottavia_2": "expansion1:ottavia",
   "expansion1:ottavia_3": "expansion1:ottavia",
+  "expansion1:ottoline_2": "expansion1:ottoline",
+  "expansion1:ottoline_3": "expansion1:ottoline",
   "expansion1:pell_2": "expansion1:pell",
   "expansion1:pell_3": "expansion1:pell",
   "expansion1:peregrine_2": "expansion1:peregrine",
@@ -6176,6 +6354,8 @@
   "expansion1:tessaly_3": "expansion1:tessaly",
   "expansion1:tharald_2": "expansion1:tharald",
   "expansion1:tharald_3": "expansion1:tharald",
+  "expansion1:thyra_2": "expansion1:thyra",
+  "expansion1:thyra_3": "expansion1:thyra",
   "expansion1:ulfra_2": "expansion1:ulfra",
   "expansion1:ulfra_3": "expansion1:ulfra",
   "expansion1:ulla_2": "expansion1:ulla",

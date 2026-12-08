@@ -5,7 +5,7 @@ from jsonschema import Draft202012Validator
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "content/schemas/cards.schema.json").read_text(encoding="utf-8"))
 DECK_SIZE = 30
-LANDMARK_OPS = {"advance_countdown", "destroy_landmark"}
+LANDMARK_OPS = {"advance_countdown", "destroy_landmark", "copy_landmark"}
 LANDMARK_GROUPS = {"all_ally_landmarks", "all_enemy_landmarks"}
 UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy", "event_unit", "own_nexus", "enemy_nexus",
                "all_units", "other_allies", "random_ally", "strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy",
@@ -249,8 +249,8 @@ STAR_PERKS = {"card_options": 3, "power_options": 3, "item_options": 3, "support
 
 def check_level_reward(e, where, cards, power_ids, relic_ids):
     errs = []
-    if not 2 <= int(e.get("level", 0)) <= 50:
-        errs.append(f"{where}: level reward needs a level from 2 to 50")
+    if not 1 <= int(e.get("level", 0)) <= 50:     # level 1: a champion's own engine power held from the start
+        errs.append(f"{where}: level reward needs a level from 1 to 50")
     r = e.get("reward", {})
     errs += [f"{where}: unknown level reward {k}" for k in r if k not in LEVEL_REWARD_KEYS]
     errs += [f"{where}: unknown card {x}" for x in r.get("cards", []) if x not in cards]

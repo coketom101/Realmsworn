@@ -1216,7 +1216,7 @@
         "champion"
       ],
       "archetype": "subtype",
-      "text": "Round End: Grant your Treants +1|+1.",
+      "text": "Round End: Grant your Treants Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1227,7 +1227,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "treant"
+              "with_subtype": "treant",
+              "everywhere": true
             }
           ]
         }
@@ -1530,7 +1531,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Grant your other Blades Quick Attack.",
+      "text": "When summoned: Grant your other Blades Everywhere Quick Attack.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1540,7 +1541,8 @@
               "target": "other_allies",
               "keyword": "quick_attack",
               "duration": "permanent",
-              "with_subtype": "blade"
+              "with_subtype": "blade",
+              "everywhere": true
             }
           ]
         }
@@ -2145,7 +2147,7 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "+1|+0. When an enemy dies: Grant me +1|+1 (once a round).",
+      "text": "+1|+0. When an enemy dies, the slag hardens: grant me +1|+1.",
       "power": 1,
       "abilities": [
         {
@@ -2158,10 +2160,7 @@
               "health": 1,
               "duration": "permanent"
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ],
       "champions": [
@@ -2539,6 +2538,110 @@
       ],
       "champions": [
         "expansion1:champ_wrack"
+      ]
+    },
+    {
+      "id": "expansion1:item_sleepers_cradle",
+      "name": "Sleeper's Cradle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "+0|+2. When summoned: Melt 1.",
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_thyra"
+      ]
+    },
+    {
+      "id": "expansion1:item_starglass_chime_charm",
+      "name": "Starglass Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Shuffle 2 Chimes into your deck.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:chime",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_celandine"
+      ]
+    },
+    {
+      "id": "expansion1:item_bone_charm",
+      "name": "Bone Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Call a Spirit.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "spirit_call",
+              "tokens": true
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_odran"
+      ]
+    },
+    {
+      "id": "expansion1:item_charge_satchel",
+      "name": "Charge Satchel",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "+1|+0. When summoned: Shuffle a Clockwork Charge into the top 4 cards of your deck.",
+      "power": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:clockwork_charge",
+              "within": 4
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ottoline"
       ]
     }
   ]

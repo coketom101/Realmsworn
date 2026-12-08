@@ -5,7 +5,7 @@
       "id": "expansion1:relic_wax_sealed_contract",
       "name": "Wax-Sealed Contract",
       "rarity": "epic",
-      "text": "Severine only. Round Start: Grant your champions +1|+1 for each Debt you owe.",
+      "text": "Severine only. Round Start: Grant your champions Everywhere +1|+1 for each Debt you owe.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -39,7 +39,8 @@
                   }
                 ]
               },
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ],
           "conditions": [

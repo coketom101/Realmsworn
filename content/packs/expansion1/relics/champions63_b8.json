@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_meltwater_phial",
+      "name": "Meltwater Phial",
+      "rarity": "epic",
+      "text": "Thyra only. Game Start: Create a Glacier Sleeper in hand. Round End: Melt 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:glacier_sleeper"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -1,
+              "with_keyword": "expansion1:thaw"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_thyra"
+    }
+  ]
+}

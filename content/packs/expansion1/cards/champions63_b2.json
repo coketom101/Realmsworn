@@ -4421,10 +4421,11 @@
               "type": "top_card_type",
               "card_type": "unit"
             }
-          ]
+          ],
+          "everywhere": true
         }
       ],
-      "text": "Foresee 3. If the top card is a unit, grant your champions +1|+1.",
+      "text": "Foresee 3. If the top card is a unit, grant your champions Everywhere +1|+1.",
       "rarity": "common",
       "region": "Frostmere",
       "support_of": "expansion1:champ_sigrun",

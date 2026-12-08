@@ -9,21 +9,21 @@
       "universal": true,
       "champion": "base:champ_veyra",
       "weight": 3,
-      "text": "Round Start: Deal 1 to your weakest ally, then grant it +2|+2.",
+      "text": "Round End: Deal 1 to your strongest ally, then grant it +3|+3.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "damage",
-              "target": "weakest_ally",
+              "target": "strongest_ally",
               "amount": 1
             },
             {
               "op": "buff",
-              "target": "weakest_ally",
-              "power": 2,
-              "health": 2,
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -48,7 +48,7 @@
       "universal": true,
       "champion": "base:champ_orla",
       "weight": 3,
-      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +0|+2.",
+      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, Forge it 1 and grant it Tough.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -63,10 +63,14 @@
           "trigger": "ally_equipped",
           "effects": [
             {
-              "op": "buff",
+              "op": "forge",
               "target": "event_unit",
-              "power": 0,
-              "health": 2,
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
               "duration": "permanent"
             }
           ]
@@ -148,7 +152,7 @@
       "universal": true,
       "champion": "base:champ_tamsin",
       "weight": 3,
-      "text": "Game Start and Round Start in round 3: Create a Spark in hand.",
+      "text": "Game Start and Round Start: Create a Spark in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -165,16 +169,6 @@
             {
               "op": "create",
               "card": "base:spark"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": "==",
-              "right": 3
             }
           ]
         }
@@ -373,7 +367,7 @@
       "universal": true,
       "champion": "base:champ_sorvane",
       "weight": 3,
-      "text": "Round Start in round 2: Summon 2 Legion Soldiers.",
+      "text": "Round Start: Summon 2 Legion Soldiers.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -382,16 +376,6 @@
               "op": "summon",
               "card": "base:legion_soldier",
               "count": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": "==",
-              "right": 2
             }
           ]
         }
@@ -405,37 +389,23 @@
       "universal": true,
       "champion": "base:champ_specimen_v",
       "weight": 3,
-      "text": "Round Start in rounds 2 and 4: Summon a Lab Drone.",
+      "text": "Game Start and Round End: Summon a Lab Drone.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "game_start",
           "effects": [
             {
               "op": "summon",
               "card": "base:lab_drone"
             }
-          ],
-          "conditions": [
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
             {
-              "type": "any",
-              "conditions": [
-                {
-                  "type": "compare",
-                  "left": {
-                    "round": true
-                  },
-                  "op": "==",
-                  "right": 2
-                },
-                {
-                  "type": "compare",
-                  "left": {
-                    "round": true
-                  },
-                  "op": "==",
-                  "right": 4
-                }
-              ]
+              "op": "summon",
+              "card": "base:lab_drone"
             }
           ]
         }
@@ -449,7 +419,7 @@
       "universal": true,
       "champion": "base:champ_grask",
       "weight": 3,
-      "text": "Game Start: Add 1 Rage. When an ally survives damage, grant it +2|+0 this round.",
+      "text": "Game Start: Add 1 Rage. When an ally survives damage, add 1 Rage and grant it +2|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -464,6 +434,11 @@
         {
           "trigger": "ally_survives_damage",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            },
             {
               "op": "buff",
               "target": "event_unit",
@@ -483,16 +458,30 @@
       "universal": true,
       "champion": "base:champ_velzhar",
       "weight": 3,
-      "text": "Round Start: Corrupt a random enemy.",
+      "text": "When your opponent plays a unit, Corrupt it.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "enemy_plays",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "random_enemy",
+              "target": "event_unit",
               "keyword": "corrupted",
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -506,7 +495,7 @@
       "universal": true,
       "champion": "base:champ_hessa",
       "weight": 3,
-      "text": "When you summon an ally, Forge it 2.",
+      "text": "When you summon an ally, Forge it 2 and your strongest ally 1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -515,6 +504,11 @@
               "op": "forge",
               "target": "event_unit",
               "amount": 2
+            },
+            {
+              "op": "forge",
+              "target": "strongest_ally",
+              "amount": 1
             }
           ]
         }
@@ -528,7 +522,7 @@
       "universal": true,
       "champion": "base:champ_mirela",
       "weight": 3,
-      "text": "When you Foresee, grant your weakest ally +2|+0.",
+      "text": "When you Foresee, grant your weakest ally +2|+0 and the units in your hand +1|+0.",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -539,6 +533,12 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            },
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
             }
           ]
         }
@@ -552,7 +552,7 @@
       "universal": true,
       "champion": "base:champ_lio",
       "weight": 3,
-      "text": "Game Start: Create 2 Sparks in hand.",
+      "text": "Game Start: Create 2 Sparks in hand. When you cast a Spark, grant your weakest ally +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -561,6 +561,24 @@
               "op": "create",
               "card": "base:spark",
               "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:spark"
             }
           ]
         }
@@ -574,11 +592,16 @@
       "universal": true,
       "champion": "base:champ_rhoswen",
       "weight": 3,
-      "text": "When an ally blocks, grant it +0|+3 this round.",
+      "text": "When an ally blocks, heal your Nexus 2 and grant the blocker +0|+3 this round.",
       "abilities": [
         {
           "trigger": "ally_blocks",
           "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
             {
               "op": "buff",
               "target": "event_unit",
@@ -735,14 +758,14 @@
       "universal": true,
       "champion": "base:champ_idris",
       "weight": 3,
-      "text": "Game Start: The enemy discards the top 3 cards of their deck.",
+      "text": "Game Start: The enemy discards 4 cards from the top of their deck.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "mill",
-              "amount": 3,
+              "amount": 4,
               "side": "enemy"
             }
           ]
@@ -889,7 +912,7 @@
       "universal": true,
       "champion": "base:champ_tibbet",
       "weight": 3,
-      "text": "Round Start in round 2: Summon a Thistling and add 1 Thistling called.",
+      "text": "Round Start: Summon a Thistling and add 1 Thistling called.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -902,16 +925,6 @@
               "op": "add_counter",
               "counter": "thistlings_called",
               "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": "==",
-              "right": 2
             }
           ]
         }
@@ -1006,24 +1019,18 @@
       "universal": true,
       "champion": "base:champ_kettu",
       "weight": 3,
-      "text": "Round Start in round 3: Gain 1 mana gem.",
+      "text": "Round End: Gain 1 mana gem and 1 spell mana.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ],
-          "conditions": [
+            },
             {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": "==",
-              "right": 3
+              "op": "gain_spell_mana",
+              "amount": 1
             }
           ]
         }
@@ -1108,7 +1115,7 @@
       "universal": true,
       "champion": "base:champ_corra",
       "weight": 3,
-      "text": "Game Start: Add 1 Hoard. Round Start in round 2: Draw 1.",
+      "text": "Game Start: Add 1 Hoard. Round Start: Draw 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1127,16 +1134,6 @@
               "op": "draw",
               "amount": 1
             }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "round": true
-              },
-              "op": "==",
-              "right": 2
-            }
           ]
         }
       ]
@@ -1149,11 +1146,16 @@
       "universal": true,
       "champion": "base:champ_liesl",
       "weight": 3,
-      "text": "Game Start: Conjure a spell that costs 2 or less (choose 1 of 3 to create in hand).",
+      "text": "Game Start: Conjure a unit and a spell that cost 2 or less (choose 1 of 3 each).",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "max_cost": 2
+            },
             {
               "op": "conjure",
               "card_type": "spell",

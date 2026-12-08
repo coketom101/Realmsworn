@@ -27,7 +27,7 @@ const KEYS = ["normal", "bronze", "silver", "gold", "diamond"]
 const NAMES = ["Normal", "Bronze", "Silver", "Gold", "Diamond"]
 
 const DEFAULT_RULES = {
-	"scale": [1.0, 2.0, 3.0, 4.0, 6.0],
+	"scale": [1.0, 2.0, 3.0, 5.0, 6.0],
 	"fires": [1, 1, 2, 2, 3],
 	"extra_copies": [0, 0, 0, 1, 1],
 	# star and bonus star prices at each tier: the node's normal price times this (rounded up)
@@ -169,6 +169,10 @@ static func build_power(power, tier, rules, slot = 0, champ_card = "", level_for
 	p["weight"] = 0
 	p["prestige"] = int(tier)
 	p["name"] = "%s (%s)" % [power.get("name", power["id"]), tier_name(tier)]
+	# Adventure powers only reach tier 1, as their escalating "II" version (AdventureRun.power_ii).
+	if power.get("universal", false) and tier == 1:
+		p["name"] = "%s II" % power.get("name", power["id"])
+		p["power_ii"] = true
 	p["text"] = _tier_text(power.get("text", ""), changes, _fires_for(power.get("abilities", []), tier, rules), tier, _repeats_self_harm(power.get("abilities", []))) + extras["text"]
 	return p
 

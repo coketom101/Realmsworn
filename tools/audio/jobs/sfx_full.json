@@ -1621,6 +1621,15 @@
    "note": "keyword beyond:glint"
   },
   {
+   "id": "kw_beyond_godspark",
+   "kind": "sfx",
+   "sound": "kw:beyond:godspark",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Godspark: a bright glassy magical chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword beyond:godspark"
+  },
+  {
    "id": "kw_beyond_growth_spurt",
    "kind": "sfx",
    "sound": "kw:beyond:growth_spurt",
@@ -2386,6 +2395,15 @@
    "note": "keyword ephemeral"
   },
   {
+   "id": "kw_everywhere",
+   "kind": "sfx",
+   "sound": "kw:everywhere",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Everywhere: a bright glassy magical chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword everywhere"
+  },
+  {
    "id": "kw_evolve",
    "kind": "sfx",
    "sound": "kw:evolve",
@@ -2431,6 +2449,15 @@
    "note": "keyword expansion1:bloodrush"
   },
   {
+   "id": "kw_expansion1_boar_spirit",
+   "kind": "sfx",
+   "sound": "kw:expansion1:boar_spirit",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Boar Spirit: a dark ghostly swirl, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:boar_spirit"
+  },
+  {
    "id": "kw_expansion1_companion",
    "kind": "sfx",
    "sound": "kw:expansion1:companion",
@@ -2456,6 +2483,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Drill: a rallying drum hit, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:drill"
+  },
+  {
+   "id": "kw_expansion1_elk_spirit",
+   "kind": "sfx",
+   "sound": "kw:expansion1:elk_spirit",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Elk Spirit: a dark ghostly swirl, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:elk_spirit"
   },
   {
    "id": "kw_expansion1_exhibit",
@@ -2521,6 +2557,15 @@
    "note": "keyword expansion1:mighty"
   },
   {
+   "id": "kw_expansion1_owl_spirit",
+   "kind": "sfx",
+   "sound": "kw:expansion1:owl_spirit",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Owl Spirit: a dark ghostly swirl, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:owl_spirit"
+  },
+  {
    "id": "kw_expansion1_prototype",
    "kind": "sfx",
    "sound": "kw:expansion1:prototype",
@@ -2566,6 +2611,15 @@
    "note": "keyword expansion1:redline"
   },
   {
+   "id": "kw_expansion1_resonant",
+   "kind": "sfx",
+   "sound": "kw:expansion1:resonant",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Resonant: a ringing bell tone, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:resonant"
+  },
+  {
    "id": "kw_expansion1_rime",
    "kind": "sfx",
    "sound": "kw:expansion1:rime",
@@ -2573,6 +2627,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Rime: a crackle of frost, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:rime"
+  },
+  {
+   "id": "kw_expansion1_rimehide",
+   "kind": "sfx",
+   "sound": "kw:expansion1:rimehide",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Rimehide: a bright glassy magical chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:rimehide"
   },
   {
    "id": "kw_expansion1_rings",
@@ -2638,6 +2701,15 @@
    "note": "keyword expansion1:spectacle"
   },
   {
+   "id": "kw_expansion1_spirit_walker",
+   "kind": "sfx",
+   "sound": "kw:expansion1:spirit_walker",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Spirit-Walker: a dark ghostly swirl, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:spirit_walker"
+  },
+  {
    "id": "kw_expansion1_sporeburst",
    "kind": "sfx",
    "sound": "kw:expansion1:sporeburst",
@@ -2663,6 +2735,24 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Swell: a plucked string with nature magic, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:swell"
+  },
+  {
+   "id": "kw_expansion1_thaw",
+   "kind": "sfx",
+   "sound": "kw:expansion1:thaw",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Thaw: a plucked string with nature magic, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:thaw"
+  },
+  {
+   "id": "kw_expansion1_wolf_spirit",
+   "kind": "sfx",
+   "sound": "kw:expansion1:wolf_spirit",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Wolf Spirit: a dark ghostly swirl, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:wolf_spirit"
   },
   {
    "id": "kw_fated",
@@ -4303,6 +4393,15 @@
    "note": "champion beyond:hettie"
   },
   {
+   "id": "champ_beyond_hinako",
+   "kind": "sfx",
+   "sound": "champ:beyond:hinako",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Hinako Sorano. Character: A quiet first-year who trains alone on the old shrine steps behind the school, a hundred palm strikes before every class. Sound palette: a sparkly anime-style magic chime, a school bell and a bright synth swish. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion beyond:hinako"
+  },
+  {
    "id": "champ_beyond_hisoka",
    "kind": "sfx",
    "sound": "champ:beyond:hisoka",
@@ -5014,6 +5113,15 @@
    "note": "champion expansion1:caldera"
   },
   {
+   "id": "champ_expansion1_celandine",
+   "kind": "sfx",
+   "sound": "champ:expansion1:celandine",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Celandine Galefair. Character: Celandine hangs starglass wind chimes along the cliff stairs of the Starweald, one for every pilgrim who climbs them. Sound palette: celestial harp shimmer, starlight chimes and a soft choir. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:celandine"
+  },
+  {
    "id": "champ_expansion1_corisande",
    "kind": "sfx",
    "sound": "champ:expansion1:corisande",
@@ -5239,6 +5347,15 @@
    "note": "champion expansion1:nim"
   },
   {
+   "id": "champ_expansion1_odran",
+   "kind": "sfx",
+   "sound": "champ:expansion1:odran",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Odran Rimeborn. Character: Odran left his village as a boy and came back a man who talks to animals that are not there. Sound palette: icy crystalline chimes, cracking ice and cold wind. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:odran"
+  },
+  {
    "id": "champ_expansion1_oriel",
    "kind": "sfx",
    "sound": "champ:expansion1:oriel",
@@ -5399,6 +5516,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Tharald Runecarver. Character: Tharald carves the five runes of the north into anything that will hold still. Sound palette: icy crystalline chimes, cracking ice and cold wind. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:tharald"
+  },
+  {
+   "id": "champ_expansion1_thyra",
+   "kind": "sfx",
+   "sound": "champ:expansion1:thyra",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Thyra Glasswinter. Character: Thyra sings to the giants asleep inside the glaciers, and the ice listens. Sound palette: icy crystalline chimes, cracking ice and cold wind. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:thyra"
   },
   {
    "id": "champ_expansion1_ulfra",

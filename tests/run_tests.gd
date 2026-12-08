@@ -5722,11 +5722,11 @@ func test_astralab_star_powers_run():
 	var filler = []
 	for i in range(30):
 		filler.append("base:recruit")
-	gm.setup({"player": {"cards": filler, "powers": ["astra_elight:star_aurelian_3", "astra_rev:relic_sealbreaker_key", "astra_rev:star_eternus_1"]},
+	gm.setup({"player": {"cards": filler, "powers": ["astra_elight:star_aurelian_1", "astra_rev:relic_sealbreaker_key", "astra_rev:star_eternus_1"]},
 		"enemy": {"cards": filler}, "sandbox": true})
 	gm.apply({"type": "mulligan", "player": 0, "indices": []})
 	gm.apply({"type": "mulligan", "player": 1, "indices": []})
-	check(int(gm.players[0]["counters"].get("cards_drawn", 0)) >= 4, "Dawn Vow III counts 4 cards drawn toward the level-up")
+	check(int(gm.players[0]["counters"].get("cards_drawn", 0)) >= 4, "Dawn Vow (the old III numbers, now on the 1-star) counts 4 cards drawn toward the level-up")
 	gm.players[0]["hand"].append("astra_rev:rev_eternus")
 	Effects.run(gm, {"op": "reduce_cost", "card": "astra_rev:rev_eternus", "cards": "hand", "deck": true, "amount": 0}, {"player": 0, "source": -1})
 	check(gm.card(gm.players[0]["hand"].back())["cost"] == 100, "Eternus added after Game Start keeps its base cost")
@@ -7396,13 +7396,14 @@ func test_powers2_after_win_and_stacked_combat_copies():
 	run.finish_combat(0, run.state["nexus"])
 	check(run.state["gold"] == gold + 10 + 16, "two Coin Purses: +8 gold each after a win (plus the node's 10)")
 	# Two copies of a power fire twice (each copy keeps its own use limits).
-	var one = make_game(["base:power_leaking_satchel"])
-	var two = make_game(["base:power_leaking_satchel", "base:power_leaking_satchel"])
-	var d1 = one.players[1]["deck"].size()
-	var d2 = two.players[1]["deck"].size()
+	var one = make_game(["base:power_sundial_of_ruin"])
+	var two = make_game(["base:power_sundial_of_ruin", "base:power_sundial_of_ruin"])
+	var n1 = one.players[1]["nexus"]
+	var n2 = two.players[1]["nexus"]
 	end_round(one)
 	end_round(two)
-	check(d1 - one.players[1]["deck"].size() + 1 == d2 - two.players[1]["deck"].size(), "a stacked power fires once per copy")
+	var lost1 = n1 - one.players[1]["nexus"]
+	check(lost1 > 0 and n2 - two.players[1]["nexus"] == 2 * lost1, "a stacked power fires once per copy")
 	completed = true
 
 func test_powers2_every_power_plays_a_battle():

@@ -144,7 +144,8 @@
               "op": "distort",
               "of": "all_enemies",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ],
           "conditions": [

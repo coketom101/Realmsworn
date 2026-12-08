@@ -612,6 +612,9 @@ static func run(c, effect, ctx, depth = 0):
 								var nu = c.summon(p, copy)
 								if nu != null:
 									nu["copied_from"] = from[ci]
+									# ephemeral (Thomas, 2026-12-08): the copy is a passing shade, not a board slot
+									if effect.get("ephemeral", false) and not c.has_kw(nu, "ephemeral"):
+										nu["keywords"].append("ephemeral")
 					"self", "unit":
 						# self: the unit with this ability becomes the copy; unit: each of your units named by `into`
 						# (a target spec such as chosen or weakest_ally_follower). The new copy acts as if just

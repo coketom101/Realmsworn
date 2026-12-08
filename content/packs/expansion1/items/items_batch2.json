@@ -1611,7 +1611,8 @@
               "op": "distort",
               "of": "weakest_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ],
           "conditions": [

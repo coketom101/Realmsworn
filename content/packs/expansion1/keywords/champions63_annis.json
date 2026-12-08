@@ -4,7 +4,7 @@
     {
       "id": "expansion1:distorted",
       "name": "Distorted",
-      "text": "A Distorted copy is an enemy unit's card with +2|+2 and a random keyword (Overwhelm, Quick Attack, Tough, Challenger, Lifesteal, Regeneration or Fearsome). When it comes into play, it attacks the enemy it was copied from, striking first. Only followers are copied, and copies never copy.",
+      "text": "A Distorted copy is an enemy unit's card with +2|+2 and a random keyword (Overwhelm, Quick Attack, Tough, Challenger, Lifesteal, Regeneration or Fearsome). When it comes into play, it attacks the enemy it was copied from, striking first. Summoned copies are Ephemeral and fade after they strike; a unit that turns into a copy stays. Only followers are copied, and copies never copy.",
       "ai_value": 0.6,
       "board_fx": "runes"
     }

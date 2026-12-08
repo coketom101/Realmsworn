@@ -116,6 +116,14 @@ func test_distorted_copy_lands_on_the_board_and_attacks_its_original():
 	check(gm.find_unit(orig["uid"]) == null, "the copy attacked and killed its original")
 	check(ctr(gm, "annis_distorted") == 1, "Distorted copy counted for Annis")
 	check(str(gm.error) == "", "no engine errors: %s" % gm.error)
+	# ephemeral: the copy strikes, then fades at once (Thomas: copies take no board space)
+	var gm2 = game(bdb())
+	var orig2 = foe(gm2, 0, 20)
+	Effects.run_list(gm2, [{"op": "distort", "item": X + "item_distorted", "onto": "board", "ephemeral": true}], {"player": 0, "source": -1})
+	gm2._resolve_events()
+	gm2._check_deaths()
+	check(gm2.health_of(orig2) < 20, "the Ephemeral copy struck its original (%d)" % gm2.health_of(orig2))
+	check(gm2.players[0]["board"].is_empty(), "and faded: the board is empty")
 	completed = true
 
 func test_your_followers_turn_into_copies_but_champions_never_do():
@@ -156,21 +164,23 @@ func test_annis_copies_her_target_and_every_attacking_enemy():
 	check(play(gm, X + "annis"), "play Annis")
 	gm._resolve_events()
 	check(gm.players[0]["hand"].is_empty(), "no copies in hand")
-	check(distorted_on_board(gm).size() == 1, "she summons a Distorted copy of the strongest enemy")
+	check(ctr(gm, "annis_distorted") == 1, "she summons a Distorted copy of the strongest enemy")
 	check(gm.health_of(big) < 20, "which attacks it")
+	gm._check_deaths()
+	check(distorted_on_board(gm).is_empty(), "then the Ephemeral copy fades: no board slot taken (%d)" % distorted_on_board(gm).size())
+	check(gm.players[0]["board"].size() == 1, "only Annis stays")
 	# an enemy that attacks you is copied
-	var before = distorted_on_board(gm).size()
 	var big_hp = gm.health_of(big)
 	var att = foe(gm, 1, 30)   # same card as `big`: the copy must still find the attacker itself
 	gm.players[1]["attack_token"] = true
 	gm.priority = 1
 	check(gm.apply({"type": "attack", "player": 1, "attackers": [{"attacker": att["uid"]}]}), "the enemy attacks: %s" % gm.error)
 	gm._resolve_events()
-	var copies = distorted_on_board(gm)
-	check(copies.size() == before + 1, "a copy of the attacker (%d -> %d)" % [before, copies.size()])
+	check(ctr(gm, "annis_distorted") == 2, "a copy of the attacker (%d)" % ctr(gm, "annis_distorted"))
 	check(gm.health_of(att) < 30, "the copy attacked the attacker (%d)" % gm.health_of(att))
 	check(gm.health_of(big) == big_hp, "not the other enemy with the same card (%d)" % gm.health_of(big))
-	check(ctr(gm, "annis_distorted") >= 2, "both count for her level-up (%d)" % ctr(gm, "annis_distorted"))
+	gm._check_deaths()
+	check(distorted_on_board(gm).is_empty(), "and faded too")
 	check(str(gm.error) == "", "no engine errors: %s" % gm.error)
 	completed = true
 

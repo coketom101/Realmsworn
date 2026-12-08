@@ -3716,3 +3716,5 @@ copy) and attack the enemy they copy, and enemies should not fight each other. H
 - Engine: distort onto `unit` with `into`, Combat.queue_summon_effects, trigger enemy_attacks (vocabulary, schema,
   rule_fit). Tests tests/suites/annis_discord.gd (board copy, follower and self turns, champions never turn, attacker
   copies, Changeling Tide). card_curve scores distort by count and placement.
+- 09:33 Thomas: summoned copies are Ephemeral and fade right after they strike (no board slot); followers that turn
+  into copies stay. distort param `ephemeral`, the Distorted item ends with a kill on an Ephemeral copy.

@@ -13,7 +13,7 @@
       "weight": 0,
       "power": 2,
       "health": 2,
-      "text": "+2|+2. When summoned: I get a random keyword and attack the enemy I was copied from.",
+      "text": "+2|+2. When summoned: I get a random keyword and attack the enemy I was copied from. If I'm Ephemeral, I then fade.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -125,6 +125,16 @@
                   },
                   "op": ">=",
                   "right": 1
+                }
+              ]
+            },
+            {
+              "op": "kill",
+              "target": "self",
+              "conditions": [
+                {
+                  "type": "event_unit_has_keyword",
+                  "keyword": "ephemeral"
                 }
               ]
             }

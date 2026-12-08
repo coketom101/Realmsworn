@@ -39,6 +39,8 @@ def distort(of="strongest_enemy", onto="board", n=1, into=None):
     kw = {"of": of, "item": DIST}
     if onto != "hand":
         kw["onto"] = onto
+    if onto == "board":
+        kw["ephemeral"] = True   # Thomas (09:33): summoned copies strike and fade; turned followers stay
     if into:
         kw["into"] = into
     if n != 1:
@@ -62,7 +64,8 @@ def twist(target):
 DISTORTED_KW = B.keyword("distorted", "Distorted",
                          "A Distorted copy is an enemy unit's card with +2|+2 and a random keyword (Overwhelm, Quick "
                          "Attack, Tough, Challenger, Lifesteal, Regeneration or Fearsome). When it comes into play, it "
-                         "attacks the enemy it was copied from, striking first. Only followers are copied, and copies never copy.",
+                         "attacks the enemy it was copied from, striking first. Summoned copies are Ephemeral and fade after they strike; a "
+                         "unit that turns into a copy stays. Only followers are copied, and copies never copy.",
                          glyph="a warped reflection of a horned face rippling in a dark pool", look="runes",
                          ai_value=0.6)
 DISTORTED_ALLIES = "all_allies"
@@ -79,10 +82,12 @@ FIGHT = op("duel", target="copied_enemy", fighter="self")
 B.items.append({
     "id": DIST, "name": "Distorted", "rarity": "epic", "applies_to": ["unit", "champion"], "archetype": "engine",
     "weight": 0, "power": 2, "health": 2,
-    "text": "+2|+2. When summoned: I get a random keyword and attack the enemy I was copied from.",
+    "text": "+2|+2. When summoned: I get a random keyword and attack the enemy I was copied from. If I'm Ephemeral, I then fade.",
     "abilities": [ab("on_summon", twist("self"), grant("self", DISTORTED_KW), ctr("annis_distorted"),
                      when(perm("self", 2, 2), on_board("annis_3")), FIGHT,
-                     when(FIGHT, cmp(C("annis_mirror_law"), ">=", 1)))],
+                     when(FIGHT, cmp(C("annis_mirror_law"), ">=", 1)),
+                     # an Ephemeral (summoned) copy fades once it has struck, so it never holds a board slot
+                     when(op("kill", target="self"), cond("event_unit_has_keyword", keyword="ephemeral")))],
 })
 
 # =====================================================================================================================

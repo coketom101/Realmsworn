@@ -20,7 +20,8 @@
               "op": "distort",
               "of": "strongest_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ]
         },
@@ -31,7 +32,8 @@
               "op": "distort",
               "of": "event_unit",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ]
         }
@@ -71,7 +73,8 @@
               "op": "distort",
               "of": "strongest_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ]
         },
@@ -82,7 +85,8 @@
               "op": "distort",
               "of": "event_unit",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ]
         },
@@ -93,7 +97,8 @@
               "op": "distort",
               "of": "strongest_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ],
           "conditions": [
@@ -144,7 +149,8 @@
               "op": "distort",
               "of": "strongest_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ]
         },
@@ -155,7 +161,8 @@
               "op": "distort",
               "of": "event_unit",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ]
         },
@@ -166,7 +173,8 @@
               "op": "distort",
               "of": "strongest_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ],
           "conditions": [
@@ -343,7 +351,8 @@
           "op": "distort",
           "of": "chosen",
           "item": "expansion1:item_distorted",
-          "onto": "board"
+          "onto": "board",
+          "ephemeral": true
         }
       ],
       "text": "Summon a Distorted copy of an enemy.",
@@ -372,7 +381,8 @@
               "op": "distort",
               "of": "strongest_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ]
         }
@@ -399,7 +409,8 @@
           "op": "distort",
           "of": "all_enemies",
           "item": "expansion1:item_distorted",
-          "onto": "board"
+          "onto": "board",
+          "ephemeral": true
         }
       ],
       "text": "Summon a Distorted copy of every enemy.",
@@ -423,7 +434,8 @@
               "op": "distort",
               "of": "random_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ],
           "conditions": [
@@ -494,7 +506,8 @@
           "op": "distort",
           "of": "strongest_enemy_follower",
           "item": "expansion1:item_distorted",
-          "onto": "board"
+          "onto": "board",
+          "ephemeral": true
         },
         {
           "op": "buff",
@@ -530,7 +543,8 @@
               "op": "distort",
               "of": "weakest_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ],
           "conditions": [
@@ -729,7 +743,8 @@
               "op": "distort",
               "of": "strongest_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ]
         }
@@ -794,7 +809,8 @@
               "op": "distort",
               "of": "weakest_enemy_follower",
               "item": "expansion1:item_distorted",
-              "onto": "board"
+              "onto": "board",
+              "ephemeral": true
             }
           ]
         }
@@ -823,6 +839,7 @@
           "of": "strongest_enemy_follower",
           "item": "expansion1:item_distorted",
           "onto": "board",
+          "ephemeral": true,
           "count": 2
         }
       ],
@@ -889,7 +906,8 @@
           "op": "distort",
           "of": "chosen",
           "item": "expansion1:item_distorted",
-          "onto": "board"
+          "onto": "board",
+          "ephemeral": true
         }
       ],
       "text": "Summon a Distorted copy of an enemy.",

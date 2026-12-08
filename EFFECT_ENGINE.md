@@ -423,13 +423,14 @@ played, it is drawn from the deck. Level-10 treasures (TreasureLevels) carry an 
   default). Counter `discord_double` (4-star Mirror Law) makes the fighter strike twice before the strike back. A
   kill counts `discord_kills` (a LEVEL_COUNTER) and fires trigger `discord_kill` with event_card set to the dead
   unit's card and event_unit set to the unit that killed it.
-- Op `distort {item, of?, onto?, into?, count?}`: a copy of an enemy unit's card wearing `item` (Annis's
+- Op `distort {item, of?, onto?, into?, count?, ephemeral?}`: a copy of an enemy unit's card wearing `item` (Annis's
   `expansion1:item_distorted`: +2|+2, a random keyword, and it attacks its original at once when it comes into play).
   `of` is a target spec (default `strongest_enemy`, `event_unit` for "the enemy that attacked") or `event_card`.
   `onto` is `hand` (the default), `board` (summoned), `self` (the unit with this ability turns into the copy) or
   `unit` (each of your units named by `into`, a target spec such as `chosen` or `weakest_ally_follower`, turns into
   it). Your champions never turn into copies. A unit that turns runs its When summoned effects again (the item's
-  attack included; Combat.queue_summon_effects). The copy unit remembers the uid it copied in `copied_from`. Champions are never copied, and a copy's own
+  attack included; Combat.queue_summon_effects). The copy unit remembers the uid it copied in `copied_from`. `ephemeral: true` (board only) gives the summoned copy
+  Ephemeral; Annis's Distorted item then kills an Ephemeral copy right after its attack, so it never holds a slot. Champions are never copied, and a copy's own
   distort effects (When summoned, Last Breath) do nothing, so copies never chain (Annis mirror matches end).
 - Target `copied_enemy`: the enemy in `copied_from` while it lives, else the strongest enemy whose base card is the
   same as this unit's card (CardDB.base_of). The Distorted item runs `duel {target: copied_enemy, fighter: self}`.

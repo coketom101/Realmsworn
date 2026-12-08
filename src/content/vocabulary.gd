@@ -121,7 +121,7 @@ const OPS = {
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
 	"destroy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Destroy {target}"},
 	"discord": {"params": {"amount": "value", "fighter": "target", "rally": "bool"}, "required": [], "text": "Sow Discord {amount}: the strongest enemy strikes another random enemy, which strikes back"},
-	"distort": {"params": {"of": "string", "item": "item", "onto": "string", "into": "target", "count": "value"}, "required": ["item"], "text": "Create a Distorted copy ({item}) of {of}"},
+	"distort": {"params": {"of": "string", "item": "item", "onto": "string", "into": "target", "count": "value", "ephemeral": "bool"}, "required": ["item"], "text": "Create a Distorted copy ({item}) of {of}"},
 	"copy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Plant a copy of {target} on your side, with the same countdown left"},
 	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool", "subtype": "subtype"}, "required": ["amount"], "text": "Draw {amount}"},
 	"summon": {"params": {"card": "board_card", "count": "value", "side": "summon_side"}, "required": ["card"], "text": "Summon {count} {card} {side}"},

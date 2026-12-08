@@ -26,6 +26,11 @@ static func data() -> Dictionary:
 			var parsed = JSON.parse_string(f.get_as_text())
 			if typeof(parsed) == TYPE_DICTIONARY:
 				_data = parsed
+				# each look knows whose it is, so PaintedFx can find that keyword's or effect's own painting
+				for k in _data.get("keywords", {}):
+					_data["keywords"][k]["id"] = k
+				for k in _data.get("effects", {}):
+					_data["effects"][k]["fx"] = k
 		if _data.is_empty():
 			_data = {"keywords": {}, "effects": {}, "effect_of": {}}
 	return _data

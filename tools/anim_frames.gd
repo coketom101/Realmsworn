@@ -29,7 +29,7 @@ func _initialize():
 		# branching level-ups: Corvin flips to the Ferryman, then Kael's path choice and his flip
 		scenario = "fx_level_up"
 		triggers = {12: 4, 90: 5, 110: 6}
-		last = 200
+		last = 270
 	if args.size() > 2 and args[2] == "juice":
 		# the bigger moments: buff, keyword and Frostbite bolts, a combo, then a double kill and the finishing blow
 		scenario = "fx_juice"

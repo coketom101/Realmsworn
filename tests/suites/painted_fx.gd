@@ -40,9 +40,12 @@ func test_painted_elements_have_prompts_and_fit():
 		for f in dir.get_files():
 			if f.ends_with(".webp"):
 				var id = f.get_basename()
-				check(Painted.library()["elements"].has(id), "%s is listed in vfx.json" % id)
+				var generated = id.begins_with("lvl_") or id.begins_with("kwp_") or id.begins_with("fxp_")
+				check(generated or Painted.library()["elements"].has(id), "%s is listed in vfx.json" % id)
 				total += FileAccess.get_file_as_bytes("res://assets/vfx/elements/" + f).size()
-	check(total < 8 * 1024 * 1024, "painted elements stay small for the phone build (%d KB)" % (total / 1024))
+				var imp = FileAccess.get_file_as_string("res://assets/vfx/elements/" + f + ".import")
+				check(imp.contains("compress/mode=1"), "%s is imported lossy (small in the APK)" % id)
+	check(total < 16 * 1024 * 1024, "painted elements stay small for the phone build (%d KB)" % (total / 1024))
 	completed = true
 
 func test_play_outside_the_tree_is_a_no_op():
@@ -85,4 +88,54 @@ func test_every_region_and_keyword_shape_has_a_painting():
 		shapes[str(load("res://src/ui/keyword_sigils.gd").data()["keywords"][id].get("shape", ""))] = true
 	for sh in shapes:
 		check(Painted.keyword_element({"shape": sh}) != "", "keyword shape %s has a painted piece (vfx.json keyword_shapes)" % sh)
+	completed = true
+
+# Batch 3 (2026-12-08, Thomas chose "all of it"): every champion levels up with its own painting, every keyword and
+# card-effect kind has its own painted sigil, every region's dear spells their own moving sheet, and effects can
+# throw code particles.
+func test_every_champion_has_its_own_level_up_painting():
+	var missing = []
+	for cid in db.champions:
+		var root = db.champion_root(str(db.champions[cid].get("card", "")))
+		if Painted.champion_element(root) == "":
+			missing.append(cid)
+	check(missing.is_empty(), "champions with no level-up painting (tools/art/vfx_art.py lvl_): %s" % [missing])
+	check(Painted.champion_element("") == "" and Painted.champion_element("base:no_such_card") == "", "no painting, no burst")
+	var layer = Control.new()
+	check(Painted.champion_burst(layer, "base:veyra", Vector2.ZERO, 0.0) == null, "nothing outside the scene tree")
+	layer.free()
+	var steps = BattleFx.plan({"units": {7: {"side": 0, "card": "base:veyra", "health": 3, "power": 2, "slot": 0, "max": 3, "kw": [], "status": [], "cost": 3, "champ": true, "root": "base:veyra"}}, "nexus": [20, 20], "round": 2},
+		{"units": {7: {"side": 0, "card": "base:veyra_2", "health": 4, "power": 3, "slot": 0, "max": 4, "kw": [], "status": [], "cost": 3, "champ": true, "root": "base:veyra"}}, "nexus": [20, 20], "round": 2},
+		[{"t": "level_up", "uid": 7, "p": 0, "card": "base:veyra_2", "from": "base:veyra"}], "full")
+	var lv = steps.filter(func(st): return st["anim"] == "level_up")
+	check(lv.size() == 1 and lv[0].get("root", "") == "base:veyra", "the level-up step names its champion")
+	completed = true
+
+func test_every_keyword_and_effect_has_its_own_painting():
+	const Sigils = preload("res://src/ui/keyword_sigils.gd")
+	var missing = []
+	for id in Sigils.data().get("keywords", {}):
+		var r = Sigils.recipe(id)
+		if not Painted.keyword_element(r).begins_with("kwp_"):
+			missing.append(id)
+	for kind in Sigils.data().get("effects", {}):
+		if not Painted.keyword_element(Sigils.data()["effects"][kind]).begins_with("fxp_"):
+			missing.append("effect " + kind)
+	check(missing.is_empty(), "keywords/effects with no own painting: %s" % [missing])
+	check(Painted.keyword_element(Sigils.derived("studio:new_word")) in Painted.library()["keyword_shapes"].values(), "a studio keyword uses its shape's piece")
+	completed = true
+
+func test_regions_have_spell_sheets_and_particles_follow_quality():
+	var regions = JSON.parse_string(FileAccess.get_file_as_string("res://assets/region_icons/regions.json"))["regions"]
+	for r in regions:
+		var el = str(Painted.region_signature(r).get("spell", ""))
+		check(el != "" and Painted.library()["elements"].has(el) and Painted.library()["elements"][el].get("frames", [1, 1])[0] == 4, "%s has a spell sheet" % r)
+	var full = Painted.layers("victory", 1, "full").filter(func(l): return l.has("particles"))
+	var light = Painted.layers("victory", 1, "light").filter(func(l): return l.has("particles"))
+	check(full.size() == 1 and light.size() == 1 and int(light[0]["particles"]) < int(full[0]["particles"]), "light quality throws fewer particles")
+	for name in ["summon_heavy", "mana_refill", "shield", "death_shadow", "death_burn", "pierce", "shatter"]:
+		check(Painted.has_effect(name), "the %s effect exists" % name)
+	var layer = Control.new()
+	check(Painted.region_spell(layer, "Frostmere", Vector2.ZERO, 0.0) == null, "nothing outside the tree")
+	layer.free()
 	completed = true

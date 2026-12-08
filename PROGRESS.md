@@ -3793,3 +3793,11 @@ Thomas asked for a sweep of why pages take long to load. `tools/screen_sweep.gd`
 - Wired into battles (hits, deaths that burn away, Nexus hits and heals, level-ups, clashes, buffs, Frostbite, ability bolts, casts and champions with their region's signature, boss phases, the finishing blow), boss/elite VS entrances, reward reveals and every keyword sigil.
 - Settings > Display > Painted battle effects (Automatic/Full/Light/Off; Automatic is Light on phones).
 - Tests: tests/suites/painted_fx.gd, tests/test_vfx_art.py.
+
+## Painted battle effects batch 3 (2026-12-08, Thomas chose "all of it", about $28)
+- 575 more paintings ($25.43 at medium quality, none redone; painted-effects total $28.79): a level-up emblem for every one of the 244 champions (lvl_<card>, its star emblem motif in its region's colour), a sigil for every one of the 267 keywords (kwp_<id>, its icon symbol in its colours) and the 22 card-effect kinds (fxp_<kind>), and 42 moving 4x4 sheets (slashes, crushes, crits, three deaths, Nexus crack and heal, two level-ups, boss rise and phase, elite flare, 16 spell families, buff/debuff, shield, stun, summon portal, mana refill, victory, defeat, flawless, legendary reveal, chest).
+- Wired in: the champion's own emblem rises as its level-up light settles (BattleFx snapshot "root" = CardDB.champion_root), keyword and effect sigils use their own painting (KeywordSigils recipes carry "id"/"fx"), dear spells play their region's spell sheet (vfx.json regions[].spell), heavy units (weight 3+) open a summon portal, Barrier/SpellShield flash a shield, enemies die in shadow, the round's mana refill glows, and the big effects gained the new sheets.
+- Free particles: a vfx.json layer with "particles": N throws N small pieces (CPUParticles2D, or CPUParticles3D on a 3D board; speed, gravity, angle; light quality halves them).
+- Sharper big moments: 17 big elements (vfx_art.SHARP) ship at 1024 px.
+- Phone size: every element is now imported as lossy WebP (was lossless, several times bigger in the APK); all 654 pictures are about 12 MB.
+- Clip: /mnt/project-files/animations/painted_fx_batch3_1x.mp4. Tests: tests/suites/painted_fx.gd (12 tests), tests/test_vfx_art.py (5).

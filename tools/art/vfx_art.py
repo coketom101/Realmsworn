@@ -5,6 +5,7 @@
     python tools/art/openai_batch.py --csv /tmp/vfx.csv --out /mnt/project-files/art/vfx/generated \
         --ledger /mnt/project-files/art/openai_run/vfx_ledger.jsonl --quality high --cap 35 --tag vfx
     python tools/art/vfx_art.py --shrink /mnt/project-files/art/vfx/generated   # -> assets/vfx/elements/<id>.webp
+    godot --headless --path . --import                                   # (the .import files are lossy WebP)
     python tools/art/vfx_art.py --check                                  # every painted element has a prompt
 
 Every element is painted as light (or matter) on a pure black background: the game adds glowing ones onto the
@@ -100,6 +101,49 @@ ELEMENTS = {
     "spark_shower": ("1024x1024", "A dense shower of tiny bright golden sparks bursting outward in all directions with short motion streaks."),
     "aura_rising": ("1024x1536", "A soft rising aura of golden light flames flowing upward from the bottom, translucent, with floating motes."),
     "aura_falling": ("1024x1536", "Dark violet wisps and shadowy tendrils drifting downward from the top, a faint purple glow, oppressive."),
+    # ---- big moments, batch 3 (2026-12-08, Thomas chose "all of it"): moving 4x4 sheets
+    "slash_sheet": ("1024x1024", SHEET + " The effect: a bright silver-white sword slash arc that whips across from lower left to upper right, flares brightest in the middle frames with a spray of sparks, then thins into a fading trail of light."),
+    "crush_sheet": ("1024x1024", SHEET + " The effect: a heavy blunt impact that starts as a white flash, throws a ring of dust and jagged light cracks outward, then settles into drifting dust and a few embers."),
+    "pierce_sheet": ("1024x1024", SHEET + " The effect: a narrow spear of golden light punching straight through the centre, a cone of sparks bursting out the far side, then a fading ring."),
+    "shatter_sheet": ("1024x1024", SHEET + " The effect: a glowing crystal orb that cracks with light, bursts into flying glass shards in the middle frames, and leaves glittering dust that falls away."),
+    "crit_sheet": ("1024x1024", SHEET + " The effect: a brilliant star-shaped critical hit flash of white and gold, long sharp rays snapping outward, a shock ring, then sparks fading."),
+    "death_soul_sheet": ("1024x1024", SHEET + " The effect: pale blue-white soul light lifting out of a fading glow, rising upward as a wisp with small motes and dissolving away near the top."),
+    "death_burn_sheet": ("1024x1024", SHEET + " The effect: a body of light catching fire from its edges, burning away into orange embers and grey ash that drift upward and vanish."),
+    "death_shadow_sheet": ("1024x1024", SHEET + " The effect: a shape of dark violet shadow collapsing inward into a small black point, a thin purple ring snapping outward, then black smoke curling away."),
+    "nexus_crack_sheet": ("1024x1024", SHEET + " The effect: a heavy blow landing on a glowing crystal surface: a bright flash, branching light cracks racing outward, chips of crystal flying, then the cracks dimming."),
+    "nexus_heal_sheet": ("1024x1024", SHEET + " The effect: warm green and gold light pouring into a centre, a soft bloom of healing petals opening, rising sparkles, then a gentle glow fading."),
+    "levelup_rise_sheet": ("1024x1024", SHEET + " The effect: a column of golden light erupting upward from the bottom, spiralling ribbons of light winding up it, a crown-shaped flare at the top, then golden motes drifting down."),
+    "levelup_crown_sheet": ("1024x1024", SHEET + " The effect: a ring of radiant golden runes assembling around a centre, flashing into a blazing star burst, then fading into a soft halo and sparkles."),
+    "boss_rise_sheet": ("1024x1024", SHEET + " The effect: dark crimson smoke gathering and swirling, a glowing red eye-shaped rift tearing open in its centre with lightning, then the smoke surging outward."),
+    "boss_phase_sheet": ("1024x1024", SHEET + " The effect: molten red cracks spreading from a centre, a ring of black and crimson fire exploding outward, then cinders and dark smoke drifting."),
+    "elite_flare_sheet": ("1024x1024", SHEET + " The effect: a sharp violet and silver flare that flashes open into a spiked star, crackling with small arcs, then contracts and fades."),
+    "spell_fire_sheet": ("1024x1024", SHEET + " The effect: a spinning ring of fire that tightens into a bright orange fireball and bursts into a wave of flame and embers."),
+    "spell_frost_sheet": ("1024x1024", SHEET + " The effect: frost crystals growing outward in a snowflake pattern, freezing into a bright ice star, then shattering into glittering snow."),
+    "spell_holy_sheet": ("1024x1024", SHEET + " The effect: a beam of holy white-gold light opening from above, a radiant cross-shaped flare, then soft feathers of light drifting down."),
+    "spell_nature_sheet": ("1024x1024", SHEET + " The effect: glowing green vines and leaves spiralling out from a centre, a flower of light blooming open, then leaves scattering on the wind."),
+    "spell_water_sheet": ("1024x1024", SHEET + " The effect: a sphere of glowing sea-green water swelling, bursting into a crown splash with flying droplets, then ripples fading."),
+    "spell_wind_sheet": ("1024x1024", SHEET + " The effect: pale wind currents curling into a small whirlwind, spinning faster with streaks of light, then blowing apart into wisps."),
+    "spell_earth_sheet": ("1024x1024", SHEET + " The effect: the ground of light cracking, chunks of dark stone bursting upward with glowing orange edges, then dust settling."),
+    "spell_arcane_sheet": ("1024x1024", SHEET + " The effect: violet and ice-blue arcane runes spinning into a circle, collapsing into a brilliant star, then a burst of glittering motes."),
+    "spell_blood_sheet": ("1024x1024", SHEET + " The effect: crimson mist curling into a spiral of dark red droplets that tighten into a glowing red core and burst into a ring of red light."),
+    "spell_poison_sheet": ("1024x1024", SHEET + " The effect: a bubbling green toxic cloud swelling, bursting bubbles of glowing venom, then sickly green vapour drifting away."),
+    "spell_time_sheet": ("1024x1024", SHEET + " The effect: a glowing clockwork dial of golden light with turning hands, rings of numerals-like marks spinning around it, then dissolving into sand-like motes."),
+    "spell_star_sheet": ("1024x1024", SHEET + " The effect: tiny stars gathering into a swirling violet nebula, flaring into a bright starburst, then scattering into glittering stardust."),
+    "spell_void_sheet": ("1024x1024", SHEET + " The effect: a black hole of violet void energy opening, pulling streaks of light inward, then snapping shut with a thin purple ring."),
+    "spell_tech_sheet": ("1024x1024", SHEET + " The effect: glowing cyan and magenta circuit lines and hexagons assembling into a bright data burst, glitching, then breaking into pixel-like fragments."),
+    "spell_sand_sheet": ("1024x1024", SHEET + " The effect: golden sand swirling into a whirl with glowing glyph-like marks inside, flaring with sunlight, then pouring away."),
+    "spell_bone_sheet": ("1024x1024", SHEET + " The effect: pale green ghostly fire rising with drifting bone-white motes, flaring into a spectral ring, then thinning into mist."),
+    "buff_rise_sheet": ("1024x1024", SHEET + " The effect: golden empowering light rising in streaks from below, gathering into a bright surge with upward arrows of light, then motes floating away."),
+    "debuff_sink_sheet": ("1024x1024", SHEET + " The effect: dark violet drips and shadow wisps falling from above, pooling into a dim purple ring, then fading."),
+    "shield_sheet": ("1024x1024", SHEET + " The effect: a round dome of protective golden light flashing into being with a hexagon shimmer, pulsing once brightly, then fading."),
+    "stun_sheet": ("1024x1024", SHEET + " The effect: a ring of small yellow stars and sparks spinning around a centre, a crackling flash, then the stars slowing and fading."),
+    "summon_portal_sheet": ("1024x1024", SHEET + " The effect: a magic summoning circle of turquoise light drawing itself, a column of light bursting up from it, then the circle fading."),
+    "mana_refill_sheet": ("1024x1024", SHEET + " The effect: blue mana light spiralling into a glowing gem shape, flashing bright, then soft blue sparkles fading."),
+    "victory_sheet": ("1024x1024", SHEET + " The effect: a golden sunburst opening with long rays, a ring of glittering confetti-like sparks bursting out, then golden motes drifting."),
+    "defeat_sheet": ("1024x1024", SHEET + " The effect: a dim red glow flickering out, cracks of fading light, grey ash and cold embers falling and drifting down."),
+    "flawless_sheet": ("1024x1024", SHEET + " The effect: a perfect diamond of white-gold light forming, flashing into a brilliant four-pointed star with rainbow glints, then sparkles."),
+    "reveal_legend_sheet": ("1024x1024", SHEET + " The effect: an orange and gold radiant flare unfolding like opening wings of light, a blazing burst, then floating golden embers."),
+    "chest_sheet": ("1024x1024", SHEET + " The effect: a burst of golden light fanning upward as if a lid opens, coins and gems of light flying out, then glitter falling."),
     # ---- keyword pieces (recoloured and combined with the code keyword animations)
     "kw_leaves": ("1024x1024", "A scatter of several glowing leaves tumbling in different directions, soft green and gold light."),
     "kw_runes": ("1024x1024", "A loose ring of separate small glowing invented rune symbols floating in the air, bright golden lines, no circle joining them."),
@@ -116,6 +160,123 @@ ELEMENTS = {
     "kw_chains": ("1024x1024", "A ring of glowing spectral chains made of light links circling a centre, pale silver-blue."),
     "kw_hearts_glow": ("1024x1024", "A soft burst of warm pink and gold light with small glowing heart-shaped motes floating upward."),
 }
+
+
+# ---- generated sets (2026-12-08): one painting per champion level-up, keyword and card-effect kind. Their ids are
+# found by name in the game (PaintedFx.champion_element / keyword_element), so they are not listed in vfx.json.
+#   lvl_<champion card id>   (":" -> "--")  the champion's emblem motif (tools/art star motifs) in its region's colour
+#   kwp_<keyword id>                         the keyword's icon symbol (keyword_icons GLYPHS / PACK_GLYPHS) as a sigil
+#   fxp_<effect kind>                        one per card-effect look (assets/keyword_anims.json "effects")
+GEN_SIZE = {"lvl_": 384, "kwp_": 256, "fxp_": 256}
+EFFECT_SYMBOLS = {
+    "damage": "a jagged starburst of searing sparks", "drain": "drops of crimson life energy flowing inward to a point",
+    "heal": "a softly glowing heart with rising motes", "buff": "a rising diamond of strength with upward rays",
+    "grant_keyword": "a spinning circle of small runes", "draw": "a fan of glowing card shapes rising like a fountain",
+    "create": "a card shape blooming open from a seed of light", "summon": "a small summoning ring with a cube of light rising from it",
+    "kill": "a sharp fang-like crossed strike", "recall": "a swirl of light pulled back inward",
+    "frostbite": "falling frost shards", "stun": "small stars orbiting in a ring",
+    "add_stacks": "orbiting small diamonds of power", "add_counter": "a halo of tally-mark runes",
+    "debuff": "dripping wisps of weakening shadow", "steal_card": "a card shape pulled into a violet vortex",
+    "tax": "falling golden coins", "obliterate": "a wisp collapsing into a void point",
+    "transform": "a swarm of shifting stars changing shape", "revive": "a pillar of light with a rising feather",
+    "gain_mana": "a spiralling blue mana gem", "other": "a pulsing rune of light",
+}
+
+
+def safe_id(id_):
+    return str(id_).replace(":", "--")
+
+
+def colour_word(rgb):
+    import colorsys
+    r, g, b = [float(x) for x in rgb[:3]]
+    h, l, sat = colorsys.rgb_to_hls(r, g, b)
+    if sat < 0.25 or max(r, g, b) - min(r, g, b) < 0.15:
+        return "silver-white"
+    names = [(15, "crimson"), (35, "ember orange"), (52, "amber gold"), (70, "golden yellow"), (100, "lime green"),
+             (150, "emerald green"), (180, "sea-green teal"), (205, "sky blue"), (235, "sapphire blue"),
+             (265, "indigo"), (290, "violet"), (320, "magenta"), (345, "rose pink"), (361, "crimson")]
+    deg = h * 360.0
+    for top, name in names:
+        if deg < top:
+            return name
+    return "white"
+
+
+def _hex(c):
+    c = c.lstrip("#")
+    return [int(c[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+
+
+def champions():
+    """[(champion card id, region, motif)] for every bundled champion, by card id."""
+    import glob
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import make_art_list as mal
+    out = {}
+    files = set(glob.glob(os.path.join(ROOT, "content", "**", "champions.json"), recursive=True))
+    files |= set(glob.glob(os.path.join(ROOT, "content", "**", "champions", "*.json"), recursive=True))
+    for f in sorted(files):
+        with open(f, encoding="utf-8") as fh:
+            for c in json.load(fh).get("champions", []):
+                key = c["id"].split(":", 1)[1].split("champ_", 1)[-1]
+                key = mal.MARK_KEYS.get(key, key)
+                motif = mal.STAR_MOTIFS.get(key, "")
+                if motif:
+                    out[c["card"]] = (c.get("region", ""), motif)
+    return [(k, v[0], v[1]) for k, v in sorted(out.items())]
+
+
+def generated():
+    """id -> (size, prompt) for every generated painting."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import keyword_icons as KI
+    import pack_keyword_icons as PKI
+    out = {}
+    with open(os.path.join(ROOT, "assets", "region_icons", "regions.json"), encoding="utf-8") as f:
+        regions = json.load(f)["regions"]
+    for card, region, motif in champions():
+        col = colour_word(_hex(regions.get(region, {}).get("colour", "#e0c070")))
+        out["lvl_" + safe_id(card)] = ("1024x1024",
+            "A champion's ascension burst: a large radiant emblem of %s glowing at the centre, formed of bright %s "
+            "and gold magical light, a ring of energy and light rays exploding outward around it, rising sparks, "
+            "triumphant." % (motif, col))
+    with open(os.path.join(ROOT, "assets", "keyword_anims.json"), encoding="utf-8") as f:
+        anims = json.load(f)
+    for kid, r in sorted(anims["keywords"].items()):
+        glyph = PKI.PACK_GLYPHS.get(kid) if ":" in kid else KI.GLYPHS.get(kid)
+        if not glyph:
+            continue
+        out["kwp_" + safe_id(kid)] = ("1024x1024",
+            "A glowing magical sigil made of light in the shape of %s, drawn with bright %s energy lines and a soft "
+            "bloom, small sparks and motes of %s light drifting around it, seen flat-on, like a spell emblem flaring "
+            "in the air." % (glyph, colour_word(r["col"]), colour_word(r.get("col2", r["col"]))))
+    for kind, r in sorted(anims["effects"].items()):
+        out["fxp_" + kind] = ("1024x1024",
+            "A burst of magic showing %s, made of bright %s light with a soft bloom and small %s sparks, seen "
+            "flat-on." % (EFFECT_SYMBOLS.get(kind, "a pulsing rune of light"), colour_word(r["col"]),
+                          colour_word(r.get("col2", r["col"]))))
+    return out
+
+
+def all_prompts():
+    out = dict(ELEMENTS)
+    out.update(generated())
+    return out
+
+
+def gen_size(el):
+    for pre, n in GEN_SIZE.items():
+        if el.startswith(pre):
+            return n
+    return 0
+
+
+# Big moments shipped sharper (1024 px instead of 512): they fill much of the screen.
+SHARP = {"boss_sigil", "boss_smoke_wall", "phase_cracks", "dark_corona", "victory_rays", "defeat_ash", "light_wings",
+         "holy_nova", "reveal_halo", "light_pillar", "rune_circle", "treasure_burst", "cosmic_burst", "portal_ring",
+         "arcane_vortex", "fire_pillar", "shadow_nova"}
 
 
 def library():
@@ -138,8 +299,8 @@ def write_csv(path, ids=None):
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["category", "id", "size", "prompt", "negative", "file"])
         w.writeheader()
-        for el, (size, what) in ELEMENTS.items():
-            if ids and el not in ids:
+        for el, (size, what) in all_prompts().items():
+            if ids and el not in ids and not any(el.startswith(i) for i in ids if i.endswith('_')):
                 continue
             w.writerow({"category": "vfx", "id": el, "size": size, "prompt": what + " " + STYLE,
                         "negative": NEGATIVE, "file": "vfx/%s.jpg" % el})
@@ -150,15 +311,15 @@ def shrink(src_dir, ids=None):
     from PIL import Image, ImageOps
     os.makedirs(OUT, exist_ok=True)
     lib = library().get("elements", {})
-    for el in ELEMENTS:
-        if ids and el not in ids:
+    for el in all_prompts():
+        if ids and el not in ids and not any(el.startswith(i) for i in ids if i.endswith("_")):
             continue
         src = os.path.join(src_dir, "vfx", el + ".jpg")
         if not os.path.exists(src):
             continue
         img = Image.open(src).convert("RGB")
         cols = int(lib.get(el, {}).get("frames", [1, 1])[0])
-        longest = 1024 if cols > 1 else 512
+        longest = gen_size(el) or (1024 if cols > 1 or el in SHARP else 512)
         scale = longest / float(max(img.size))
         if scale < 1.0:
             img = img.resize((round(img.size[0] * scale), round(img.size[1] * scale)), Image.LANCZOS)
@@ -173,8 +334,33 @@ def shrink(src_dir, ids=None):
         mask = mask.filter(ImageFilter.GaussianBlur(m))
         img = Image.composite(img, Image.new("RGB", img.size, (0, 0, 0)), mask) if cols == 1 else img
         out = os.path.join(OUT, el + ".webp")
-        img.save(out, "WEBP", quality=85, method=6)
+        img.save(out, "WEBP", quality=85 if not gen_size(el) else 80, method=6)
         print("%s %dx%d %d KB" % (el, img.size[0], img.size[1], os.path.getsize(out) // 1024))
+
+
+IMPORT_TEXT = ('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\n'
+               'compress/mode=1\ncompress/lossy_quality=0.8\nmipmaps/generate=false\n')
+
+
+def lossy_imports():
+    """Every element is imported as a lossy texture (WebP inside, about the size of the file; Godot's default
+    lossless import made them several times bigger in the APK). Run `godot --headless --path . --import` after."""
+    n = 0
+    for f in sorted(os.listdir(OUT)):
+        if not f.endswith(".webp"):
+            continue
+        p = os.path.join(OUT, f + ".import")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as fh:
+                text = fh.read()
+            new = text.replace("compress/mode=0", "compress/mode=1").replace("compress/lossy_quality=0.7", "compress/lossy_quality=0.8")
+        else:
+            text, new = "", IMPORT_TEXT
+        if new != text:
+            with open(p, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(new)
+            n += 1
+    print("%d import files made lossy" % n)
 
 
 def main(argv=None):
@@ -194,6 +380,7 @@ def main(argv=None):
         write_csv(args.csv, ids)
     if args.shrink:
         shrink(args.shrink, ids)
+        lossy_imports()
     return 0
 
 

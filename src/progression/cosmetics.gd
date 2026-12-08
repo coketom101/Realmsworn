@@ -2,7 +2,8 @@ extends RefCounted
 # Cosmetics (no UI, tested): card backs, board themes and Nexus styles that achievements unlock.
 # The list is assets/cosmetics/cosmetics.json ({"cosmetics": [...]}); every look is drawn in code (CardWidget
 # back_style, main._board_zone, HudWidgets nexus shape), so no picture files are needed.
-# An entry: id, slot (card_back, board, nexus, pet), name, text, unlock and look. A pet's look is {kind, perk}: kind is
+# An entry: id, slot (card_back, board, nexus, pet), name, text, unlock, look and optionally starts_worn (what the
+# slot wears until you choose: "No pet", so no pet follows you until you pick one). A pet's look is {kind, perk}: kind is
 # how src/ui/pet_art.gd draws it ("" for No pet) and perk the power it brings into adventures (src/progression/pets.gd). unlock is one of
 #   {"default": true}                    always owned
 #   {"achievement": "<quest id>"}         owned once that achievement is done (claimed or not)
@@ -82,6 +83,9 @@ func in_slot(slot) -> Array:
 	return order.filter(func(id): return items[id]["slot"] == slot)
 
 func default_of(slot) -> String:
+	for id in in_slot(slot):
+		if items[id].get("starts_worn", false):
+			return id
 	for id in in_slot(slot):
 		if items[id].get("unlock", {}).get("default", false):
 			return id

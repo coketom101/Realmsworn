@@ -147,6 +147,6 @@
     {"id": "pet_zephyr", "slot": "pet", "name": "Zephyr", "text": "A feathered sky serpent that knows every road and every merchant.", "tier": "legendary", "unlock": {"treats": 150}, "look": {"kind": "zephyr", "perk": "base:pet_zephyr"}},
     {"id": "pet_nyx", "slot": "pet", "name": "Nyx", "text": "A kitten-shaped hole in the night, full of stars. Enemies feel small near it.", "tier": "legendary", "unlock": {"treats": 150}, "look": {"kind": "nyx", "perk": "base:pet_nyx"}},
     {"id": "pet_glimmer", "slot": "pet", "name": "Glimmer", "text": "A unicorn foal with a crystal horn. Its magic doubles every spell you cast.", "tier": "legendary", "unlock": {"treats": 150}, "look": {"kind": "glimmer", "perk": "base:pet_glimmer"}},
-    {"id": "pet_none", "slot": "pet", "name": "No pet", "text": "Play without a pet (and without a pet's perk).", "unlock": {"default": true}, "look": {"kind": ""}}
+    {"id": "pet_none", "slot": "pet", "name": "No pet", "text": "Play without a pet (and without a pet's perk).", "unlock": {"default": true}, "starts_worn": true, "look": {"kind": ""}}
   ]
 }

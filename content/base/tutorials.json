@@ -3,8 +3,8 @@
   "lessons": [
     {
       "id": "summoning",
-      "name": "Summoning",
-      "description": "Mana, playing units and passing.",
+      "name": "Mana and summoning",
+      "description": "The table, mana, playing units and passing.",
       "battle": {
         "player": {
           "cards": [
@@ -73,36 +73,43 @@
       },
       "steps": [
         {
-          "text": "Welcome! Each round both players gain a mana gem, up to 10. Your gems are the blue diamonds on the right; filled ones are mana you can spend now.",
-          "wait": "continue"
+          "text": "Welcome to the table! Your Nexus is the gold orb on the left and the enemy's is the green one above it: bring theirs to 0 to win. Your mana is the row beside the round ring, under it: one gem in round 1, one more each round, up to 10.",
+          "wait": "continue",
+          "point": "mana"
         },
         {
-          "text": "The number in the top-left corner of a card is its mana cost. Cards you can afford glow green. Click Ashen Recruit to summon it to your board.",
-          "wait": "play_unit"
+          "text": "The blue number on a card is its mana cost, and cards you can afford glow green. Drag Ashen Recruit up onto your board, or click it, to summon it.",
+          "wait": "play_unit",
+          "touch": "The blue number on a card is its mana cost, and cards you can afford glow green. Drag Ashen Recruit up onto your board, or tap it and press PLAY.",
+          "point": "hand"
         },
         {
-          "text": "Units stay on the board until they die. When you have nothing more to do, press the ring on the right to pass. When both players pass in a row, the round ends.",
-          "wait": "pass"
+          "text": "Your unit stays on the board until it dies. When you are done, press PASS on the round ring. When both players pass one after the other, the round ends.",
+          "wait": "pass",
+          "point": "ring"
         },
         {
-          "text": "Each new round brings one more mana gem and a new card. Wait for round 2.",
+          "text": "A new round: both players draw a card, gain a mana gem and get their mana back. Wait for round 2.",
           "wait": "round",
+          "point": "ring",
           "value": 2
         },
         {
-          "text": "Two mana now: summon another unit.",
-          "wait": "play_unit"
+          "text": "Two mana now: summon another unit, such as Gate Shieldbearer.",
+          "wait": "play_unit",
+          "point": "hand"
         },
         {
-          "text": "That's summoning. Unspent mana (up to 3) is saved as spell mana, shown as purple circles, for spells only.",
-          "wait": "continue"
+          "text": "Unspent mana is not wasted: up to 3 is kept as spell mana (the purple dots), for spells only. That's summoning!",
+          "wait": "continue",
+          "point": "mana"
         }
       ]
     },
     {
       "id": "attacking",
       "name": "Attacking",
-      "description": "The attack token, attacking and damaging the enemy Nexus.",
+      "description": "The attack token, attacking and hitting the enemy Nexus.",
       "battle": {
         "player": {
           "cards": [
@@ -173,28 +180,33 @@
       },
       "steps": [
         {
-          "text": "The sword token beside YOU means you may attack this round. The players take turns holding it: you in odd rounds, the enemy in even ones.",
-          "wait": "continue"
+          "text": "See the sword beside your mana, and YOU ATTACK under your Nexus? You hold the attack token this round, so you may attack. The token goes back and forth: you in odd rounds, the enemy in even rounds.",
+          "wait": "continue",
+          "point": "token"
         },
         {
-          "text": "Click your units to pick attackers (or press Select all), then press the ring to ATTACK.",
-          "wait": "attack"
+          "text": "Click your units to send them into the lane (or press Select all), then press ATTACK on the round ring. Dragging a unit up into the lane works too.",
+          "wait": "attack",
+          "touch": "Tap your units to send them into the lane (or press Select all), then press ATTACK on the round ring. Dragging a unit up into the lane works too.",
+          "point": "board"
         },
         {
-          "text": "The enemy may block with its units. Whatever is not blocked strikes the enemy Nexus. Pass to let the fight happen.",
+          "text": "The enemy may block. Every attacker that is not blocked strikes the enemy Nexus for its Power.",
           "wait": "nexus_damage",
+          "point": "enemy_nexus",
           "skip_at_round": 3
         },
         {
-          "text": "Bring the enemy Nexus to 0 to win. Keep attacking each time you hold the token.",
-          "wait": "win"
+          "text": "Bring the enemy Nexus to 0 to win. Attack in every round you hold the token.",
+          "wait": "win",
+          "point": ""
         }
       ]
     },
     {
       "id": "blocking",
       "name": "Blocking",
-      "description": "Defending your Nexus and how combat damage works.",
+      "description": "Defending your Nexus, and how units deal damage.",
       "battle": {
         "player": {
           "cards": [
@@ -269,18 +281,22 @@
       },
       "steps": [
         {
-          "text": "In round 2 the enemy holds the attack token. Pass round 1 to let it come.",
+          "text": "In round 2 the enemy holds the attack token. Press PASS to end round 1 and let it come.",
           "wait": "round",
+          "point": "ring",
           "value": 2
         },
         {
-          "text": "When the enemy attacks, click one of your units, then the attacker it should stop, then press the ring to BLOCK. Units deal their Power (orange) as damage and die when damage reaches their Health (red).",
+          "text": "When the enemy attacks, click one of your units, then the attacker it should stop, then press BLOCK on the ring. A unit deals its Power (orange) as damage and dies when the damage on it reaches its Health (red).",
           "wait": "block",
+          "touch": "When the enemy attacks, tap one of your units, then the attacker it should stop, then press BLOCK on the ring. A unit deals its Power (orange) as damage and dies when the damage on it reaches its Health (red).",
+          "point": "board",
           "skip_at_round": 4
         },
         {
-          "text": "A blocked attacker can't hurt your Nexus. Tough units take 1 less damage from each strike. Now win the game!",
-          "wait": "win"
+          "text": "A blocked attacker can't touch your Nexus. Gate Shieldbearer is Tough: it takes 1 less damage from each hit. Now win the game!",
+          "wait": "win",
+          "point": ""
         }
       ]
     },
@@ -360,27 +376,142 @@
       "steps": [
         {
           "text": "Spells have a speed. Burst spells happen at once and you keep your turn. Fast spells can be answered and work during combat. Slow spells only outside combat.",
-          "wait": "continue"
+          "wait": "continue",
+          "point": "hand"
         },
         {
-          "text": "Click Spark, then click an enemy unit to deal 1 to it. Blue borders show valid targets.",
-          "wait": "play_spell"
+          "text": "Drag Spark onto an enemy unit to deal 1 to it, or click Spark and then the enemy. Valid targets light up.",
+          "wait": "play_spell",
+          "touch": "Drag Spark onto an enemy unit to deal 1 to it, or tap Spark, press PLAY, then tap the enemy. Valid targets light up.",
+          "point": "hand"
         },
         {
-          "text": "Now remove an enemy with Cinder Bolt (deal 3). A unit dies when its damage reaches its Health.",
+          "text": "Now remove an enemy with Cinder Bolt (deal 3). A unit dies when the damage on it reaches its Health.",
           "wait": "kill",
+          "point": "enemy_board",
           "skip_at_round": 3
         },
         {
           "text": "Spells are your answers. Win the game with what you have left.",
-          "wait": "win"
+          "wait": "win",
+          "point": ""
+        }
+      ]
+    },
+    {
+      "id": "keywords",
+      "name": "Keywords",
+      "description": "Reading keyword icons: Elusive, Challenger, Tough, Quick Attack.",
+      "battle": {
+        "player": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:moth",
+            "base:moth",
+            "base:moth",
+            "base:moth",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:shieldbearer",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger",
+            "base:ranger"
+          ],
+          "no_shuffle": true,
+          "hand": [
+            "base:moth",
+            "base:ward",
+            "base:recruit"
+          ],
+          "board": [
+            "base:duelist",
+            "base:shieldbearer"
+          ],
+          "gems": 3,
+          "nexus": 20
+        },
+        "enemy": {
+          "cards": [
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:recruit",
+            "base:skirmisher",
+            "base:skirmisher",
+            "base:skirmisher",
+            "base:skirmisher",
+            "base:skirmisher",
+            "base:skirmisher",
+            "base:skirmisher",
+            "base:skirmisher"
+          ],
+          "no_shuffle": true,
+          "hand": [
+            "base:recruit"
+          ],
+          "board": [
+            "base:skirmisher",
+            "base:recruit"
+          ],
+          "nexus": 10,
+          "personality": "defensive",
+          "ai_level": "easy"
+        },
+        "auto_keep": true
+      },
+      "steps": [
+        {
+          "text": "Keywords are the small icons on a card. Hover over any card to read what its keywords do. Thorn Duelist is a Challenger and Gate Shieldbearer is Tough.",
+          "wait": "continue",
+          "touch": "Keywords are the small icons on a card. Hold a finger on any card to read what its keywords do. Thorn Duelist is a Challenger and Gate Shieldbearer is Tough.",
+          "point": "board"
+        },
+        {
+          "text": "Summon Lantern Moth. It is Elusive: only Elusive units can block it, so it almost always reaches the enemy Nexus.",
+          "wait": "play_unit",
+          "point": "hand"
+        },
+        {
+          "text": "Attack! A Challenger picks its own blocker: click Thorn Duelist, then an enemy unit, then press ATTACK on the ring.",
+          "wait": "attack",
+          "touch": "Attack! A Challenger picks its own blocker: tap Thorn Duelist, then an enemy unit, then press ATTACK on the ring.",
+          "point": "board",
+          "skip_at_round": 3
+        },
+        {
+          "text": "The Moth flies past the blockers. Watch Dusk Skirmisher too: Quick Attack strikes before the unit it fights.",
+          "wait": "nexus_damage",
+          "point": "enemy_nexus",
+          "skip_at_round": 4
+        },
+        {
+          "text": "Every keyword has a picture of its own, and the Codex on the main menu explains them all. Win the game!",
+          "wait": "win",
+          "point": ""
         }
       ]
     },
     {
       "id": "champions",
       "name": "Champions",
-      "description": "Champions grow stronger when their level-up condition is met.",
+      "description": "Champions level up when their condition is met.",
       "battle": {
         "player": {
           "cards": [
@@ -451,24 +582,28 @@
       },
       "steps": [
         {
-          "text": "Champions have a crown and a level-up condition. Hover Brisa to read hers: Bond grows each time you cast a spell on an ally.",
-          "wait": "continue"
+          "text": "Champions are the heroes of your deck. Hover over Brisa to read how she levels up: she counts Bond each time you cast a spell on an ally.",
+          "wait": "continue",
+          "touch": "Champions are the heroes of your deck. Hold a finger on Brisa to read how she levels up: she counts Bond each time you cast a spell on an ally.",
+          "point": "board"
         },
         {
           "text": "Cast your spells on Brisa or another ally. At 4 Bond she levels up.",
           "wait": "level_up",
+          "point": "hand",
           "skip_at_round": 5
         },
         {
-          "text": "A levelled champion has new stats and a stronger ability. In adventures your champion grows with stars, relics and items too. Finish the battle!",
-          "wait": "win"
+          "text": "A levelled champion turns over to new stats and a stronger ability. In adventures your champion also grows with stars, relics and items. Finish the battle!",
+          "wait": "win",
+          "point": ""
         }
       ]
     },
     {
       "id": "first_battle",
       "name": "Your first battle",
-      "description": "A full battle against an easy bot, with everything together.",
+      "description": "A whole battle against an easy enemy, everything together.",
       "battle": {
         "player": {
           "deck": "base:starter_veyra",
@@ -483,13 +618,15 @@
       },
       "steps": [
         {
-          "text": "Everything together now, with a starter deck. Start by keeping or swapping cards from your opening hand: click cards to swap, then press KEEP.",
+          "text": "Everything together now, with a starter deck. It begins with your opening hand: click any card you want to swap, then press KEEP (or SWAP) on the ring.",
           "wait": "round",
-          "value": 1
+          "touch": "Everything together now, with a starter deck. It begins with your opening hand: tap any card you want to swap, then press KEEP (or SWAP) on the ring.",
+          "point": "ring"
         },
         {
-          "text": "Summon, attack on your rounds, block on theirs, and use spells when they help. Hover any card for details. Good luck!",
-          "wait": "win"
+          "text": "Summon, attack when you hold the token, block when the enemy attacks, and use spells when they help. The gear at the top left holds the battle menu. Good luck!",
+          "wait": "win",
+          "point": ""
         }
       ]
     }
@@ -497,7 +634,7 @@
   "guided": {
     "id": "first_path",
     "name": "The Proving Path",
-    "description": "A short guided adventure that teaches the map, rewards, shops and healers along with battles: mana, attacking, blocking, keywords, spells and level-ups.",
+    "description": "A short guided adventure: your first battles (mana, attacking, blocking, keywords, spells, level-ups) and the map, rewards, a shop or healer, and your first relic.",
     "champion": "base:champ_kael",
     "seed": 4242,
     "adventure": {
@@ -506,7 +643,7 @@
       "difficulty": 0,
       "foes": false,
       "region": "Crimson Reach",
-      "description": "A guided first adventure: three battles, a reward after each, a power, and a fork between a shop and a healer.",
+      "description": "A guided first adventure: three battles, a reward after each, a power, a fork between a shop and a healer, and a relic to keep.",
       "any_champion": true,
       "champions": [],
       "start": {
@@ -559,6 +696,11 @@
           "base:power_kindling",
           "base:power_quick_study",
           "base:power_war_banner"
+        ],
+        "relics_tutorial": [
+          "base:relic_heros_ration",
+          "base:relic_ironbrow_band",
+          "base:relic_gate_lantern"
         ]
       },
       "universal_powers": false,
@@ -675,7 +817,7 @@
           "x": 3,
           "y": 1,
           "next": [
-            "g5"
+            "g4r"
           ],
           "description": "The drill squad attacks with keyword units. Learn to block and to read keywords.",
           "enemy": {
@@ -714,10 +856,26 @@
           }
         },
         {
+          "id": "g4r",
+          "type": "relic",
+          "name": "Old Armoury",
+          "x": 4,
+          "y": 1,
+          "next": [
+            "g5"
+          ],
+          "description": "A relic waits here. Relics are yours to keep after the adventure.",
+          "reward": {
+            "choose": "relic",
+            "pool": "relics_tutorial",
+            "count": 3
+          }
+        },
+        {
           "id": "g5",
           "type": "boss",
           "name": "The Drillmaster",
-          "x": 4,
+          "x": 5,
           "y": 1,
           "next": [],
           "description": "Boss: the yard's master. Her allies grow tougher every round.",
@@ -757,108 +915,226 @@
       ]
     },
     "tips": {
-      "map:start": "This is the adventure map. Stops are linked from left to right, and the glowing ones are open. Hover over a stop (long-press on a phone) to see what waits there. Your first stop is a battle: choose Training Yard.",
-      "map:g1": "Well fought! Next comes a power stop. Powers change the rules in your favour for the whole adventure. Choose Mentor's Gift.",
-      "map:g2": "The road forks. The Quartermaster sells cards and powers for the gold you won. The Field Medic heals your Nexus. Both roads lead to the next battle, so choose what you need most.",
-      "map:g3a": "Your Nexus health carries over from battle to battle, so watch it. Next: Shieldwall Drill, a battle about blocking and keywords.",
-      "map:g3b": "Your Nexus health carries over from battle to battle, so watch it. Next: Shieldwall Drill, a battle about blocking and keywords.",
-      "map:g4": "Only the boss is left. Bosses have more Nexus health and powers of their own. Beat the Drillmaster to finish the adventure.",
-      "map": "Choose a glowing stop to move on.",
-      "reward:g1": "Rewards! After a battle you pick one of three cards to add to your deck. Hover over each one to read it, then click the one you want. Your deck grows as the adventure goes on.",
-      "reward:g2": "Choose a power. It works in every battle for the rest of this adventure. The run panel on the right lists the powers you hold.",
-      "reward:g4": "Another card. Think about what your deck needs: cheap units hold the line early, spells deal with big threats.",
-      "reward": "Choose one of the offers.",
-      "shop": "In a shop you spend gold on cards and powers, or pay to remove a weak card from your deck. Gold comes from battles. Press Leave when you are done.",
-      "healer": "The Field Medic restores Nexus health. Heal up, then the road goes on.",
-      "defeated": "You lost this battle, but a revive lets you try it again from the same Nexus health. Use it to retry.",
-      "won": "You finished the guided adventure! Real adventures work the same way, with more stops: elite battles, events, support champions, items and relics. Choose one from Adventure on the main menu.",
-      "lost": "This run is over. You can play the guided adventure again any time from Tutorial on the main menu."
+      "map:start": {
+        "text": "This is the adventure map. Your champion walks the road from left to right, and the glowing stops are open. Hover over a stop to see what waits there. Your first stop is a battle: click Training Yard.",
+        "touch": "This is the adventure map. Your champion walks the road from left to right, and the glowing stops are open. Hold a finger on a stop to see what waits there. Your first stop is a battle: tap Training Yard.",
+        "point": "stop:g1"
+      },
+      "map:g1": {
+        "text": "Well fought! Next is a power stop. Powers bend the rules in your favour for the rest of this adventure. Choose Mentor's Gift.",
+        "point": "stop:g2"
+      },
+      "map:g2": {
+        "text": "The road forks. The Quartermaster sells cards and powers for the gold you won; the Field Medic heals your Nexus. Both roads lead on, so choose what you need most.",
+        "point": "stop:g3a|g3b"
+      },
+      "map:g3a": {
+        "text": "Your Nexus health carries over from battle to battle, so keep an eye on it (top of the page). Next: Shieldwall Drill, a battle about blocking and keywords.",
+        "point": "stop:g4"
+      },
+      "map:g3b": {
+        "text": "Your Nexus health carries over from battle to battle, so keep an eye on it (top of the page). Next: Shieldwall Drill, a battle about blocking and keywords.",
+        "point": "stop:g4"
+      },
+      "map:g4": {
+        "text": "Next, the Old Armoury: a relic stop. Relics are treasures you keep after the adventure ends.",
+        "point": "stop:g4r"
+      },
+      "map:g4r": {
+        "text": "Only the boss is left. Bosses have more Nexus health and a power of their own. Beat the Drillmaster to finish the adventure.",
+        "point": "stop:g5"
+      },
+      "map": {
+        "text": "Choose a glowing stop to move on."
+      },
+      "reward:g1": {
+        "text": "Rewards! After a battle you choose one of three cards, and two copies join your deck. Hover over each to read it, then click the one you want.",
+        "touch": "Rewards! After a battle you choose one of three cards, and two copies join your deck. Hold a finger on each to read it, then tap the one you want.",
+        "point": "RewardRow"
+      },
+      "reward:g2": {
+        "text": "Choose a power. It works in every battle for the rest of this adventure; the panel beside the choices lists the powers you hold.",
+        "point": "RewardRow"
+      },
+      "reward:g4": {
+        "text": "Another card. Think about what your deck needs: cheap units hold the line early, spells deal with big threats.",
+        "point": "RewardRow"
+      },
+      "reward:g4r": {
+        "text": "Choose a relic. Unlike powers, a relic is yours to keep: when you finish this adventure it joins your collection, and before each adventure you equip up to three on your champion.",
+        "point": "RewardRow"
+      },
+      "reward": {
+        "text": "Choose one of the offers.",
+        "point": "RewardRow"
+      },
+      "shop": {
+        "text": "In a shop you spend gold on cards, powers and items, or pay to remove a weak card from your deck. Gold comes from battles. Press Leave shop when you are done.",
+        "point": "LeaveShop"
+      },
+      "healer": {
+        "text": "The Field Medic restores Nexus health. Rest, then the road goes on.",
+        "point": "HealButton"
+      },
+      "defeated": {
+        "text": "You lost this battle, but a revive lets you try it again. Use it to retry."
+      },
+      "won": {
+        "text": "You finished the guided adventure, and the relic you chose is yours to keep! Next: the Adventure page, where every real adventure starts.",
+        "point": "GuideTour"
+      },
+      "lost": {
+        "text": "This run is over. You can play the guided adventure again any time from Tutorial on the main menu, or from Settings."
+      }
     },
     "battles": {
       "g1": [
         {
-          "text": "Your first battle! It starts with the mulligan: click any starting cards you want to swap for new ones, then press the button on the round ring. Keeping them all is fine too.",
+          "text": "Your first battle starts with your opening hand. Click any card you want to swap for a new one, then press KEEP on the round ring. Keeping them all is fine too.",
           "wait": "round",
-          "value": 1
+          "touch": "Your first battle starts with your opening hand. Tap any card you want to swap for a new one, then press KEEP on the round ring. Keeping them all is fine too.",
+          "point": "ring"
         },
         {
-          "text": "Mana: you gain a mana gem every round, up to 10, and your mana refills each round. A card's cost is the number in its top-left corner, and cards you can afford glow green. Up to 3 unspent mana is saved as spell mana, for spells only.",
-          "wait": "continue"
+          "text": "Mana: you gain a gem every round, up to 10, and it fills up again each round. The blue number on a card is its cost; cards you can afford glow green. Up to 3 unspent mana is kept as spell mana.",
+          "wait": "continue",
+          "point": "mana"
         },
         {
-          "text": "Drag a glowing unit from your hand onto the board, or click it, to summon it.",
+          "text": "Drag a glowing unit up onto your board, or click it, to summon it.",
           "wait": "play_unit",
+          "touch": "Drag a glowing unit up onto your board, or tap it and press PLAY, to summon it.",
+          "point": "hand",
           "skip_at_round": 4
         },
         {
-          "text": "When you are done, press Pass on the round ring to hand the move to your opponent. When both players pass in a row, the round ends.",
+          "text": "When you are done, press PASS on the round ring. When both players pass one after the other, the round ends.",
           "wait": "pass",
+          "point": "ring",
           "skip_at_round": 4
         },
         {
-          "text": "Each round one side holds the attack token: the moon beside your mana glows gold with a sword when it is yours, and then you may attack. Wait for a round where it is yours.",
-          "wait": "round",
-          "value": 2
+          "text": "The attack token: in rounds when the sword beside your mana lights up and YOU ATTACK shows under your Nexus, you may attack. It goes back and forth between you and the enemy.",
+          "wait": "continue",
+          "point": "token"
         },
         {
-          "text": "Attack! Drag your units up into the lane, or click them and press Attack on the ring. Units the enemy does not block strike the enemy Nexus.",
+          "text": "Attack! Click your units (or Select all), then press ATTACK on the ring. Dragging a unit up into the lane works too.",
           "wait": "attack",
+          "touch": "Attack! Tap your units (or Select all), then press ATTACK on the ring. Dragging a unit up into the lane works too.",
+          "point": "board",
           "skip_at_round": 7
         },
         {
-          "text": "Every hit on the enemy Nexus counts. Bring it to 0 to win.",
+          "text": "Attackers that are not blocked strike the enemy Nexus. Bring it to 0 to win.",
           "wait": "nexus_damage",
+          "point": "enemy_nexus",
           "skip_at_round": 8
         },
         {
           "text": "Keep going: summon units, attack whenever you hold the token, and finish the enemy Nexus.",
-          "wait": "win"
+          "wait": "win",
+          "point": ""
         }
       ],
       "g4": [
         {
-          "text": "Keywords are the small icons on a card. Hover over any card (long-press on a phone) to read what each keyword does. Kael has Challenger: when he attacks, he picks which enemy unit must block him.",
-          "wait": "continue"
+          "text": "Keywords are the small icons on a card. Hover over any card to read them. Kael is a Challenger: when he attacks, click him and then an enemy to choose who must block him.",
+          "wait": "continue",
+          "touch": "Keywords are the small icons on a card. Hold a finger on any card to read them. Kael is a Challenger: when he attacks, tap him and then an enemy to choose who must block him.",
+          "point": "hand"
         },
         {
-          "text": "Watch these enemy keywords. Elusive units can only be blocked by Elusive units. Fearsome units can't be blocked by units with less than 3 Power. Quick Attack strikes before the blocker does.",
-          "wait": "continue"
+          "text": "Watch the enemy's keywords. Elusive units can only be blocked by Elusive units. Fearsome units can't be blocked by units with less than 3 Power. Quick Attack strikes before the unit it fights.",
+          "wait": "continue",
+          "point": "enemy_board"
         },
         {
-          "text": "This squad attacks a lot. When the enemy attacks, click your unit, then the attacker it should block, and press the ring to confirm. A blocked attacker can't hit your Nexus.",
+          "text": "This squad attacks a lot. When the enemy attacks, click your unit, then the attacker it should block, and press BLOCK on the ring. A blocked attacker can't hit your Nexus.",
           "wait": "block",
+          "touch": "This squad attacks a lot. When the enemy attacks, tap your unit, then the attacker it should block, and press BLOCK on the ring. A blocked attacker can't hit your Nexus.",
+          "point": "board",
           "skip_at_round": 7
         },
         {
-          "text": "Units hit each other at the same time. A unit dies when the damage it takes reaches its Health. Destroy an enemy unit, in a block or an attack.",
+          "text": "Units in a fight hit each other at the same time, and a unit dies when the damage on it reaches its Health. Destroy an enemy unit, in a block or an attack.",
           "wait": "kill",
+          "point": "enemy_board",
           "skip_at_round": 8
         },
         {
           "text": "Good. Win the drill: block what would hurt you and strike back when you hold the token.",
-          "wait": "win"
+          "wait": "win",
+          "point": ""
         }
       ],
       "g5": [
         {
-          "text": "A boss! Bosses have more Nexus health and powers of their own. The purple chip at the top shows this boss's effect (hover over it to read it): the Drillmaster's allies grow tougher every round.",
-          "wait": "continue"
+          "text": "A boss! Bosses have more Nexus health and a power of their own: the ENEMY EFFECT chip at the top right (hover over it to read it). The Drillmaster's units grow tougher every round.",
+          "wait": "continue",
+          "point": "enemy_nexus",
+          "touch": "A boss! Bosses have more Nexus health and a power of their own: the ENEMY EFFECT chip at the top right (hold a finger on it to read it). The Drillmaster's units grow tougher every round."
         },
         {
-          "text": "Spells: Burst spells happen at once, Fast spells can be answered by the enemy, and Slow spells can't be cast in combat. Cast a spell, such as Cinder Bolt on an enemy unit.",
+          "text": "Spells: Burst spells happen at once, Fast spells can be answered, and Slow spells can't be cast in combat. Cast one, such as Cinder Bolt on an enemy unit.",
           "wait": "play_spell",
+          "point": "hand",
           "skip_at_round": 8
         },
         {
-          "text": "Champions level up. Kael levels up once he has made 2 kills: he grows stronger and you choose a path for him. Hover over Kael to see his progress.",
+          "text": "Champions level up. Kael levels up after 2 kills: he grows stronger and you choose a path for him. Hover over Kael to see his progress.",
           "wait": "level_up",
+          "touch": "Champions level up. Kael levels up after 2 kills: he grows stronger and you choose a path for him. Hold a finger on Kael to see his progress.",
+          "point": "board",
           "skip_at_round": 10
         },
         {
           "text": "Beat the Drillmaster to finish the adventure.",
-          "wait": "win"
+          "wait": "win",
+          "point": ""
+        }
+      ]
+    },
+    "keep_relics": true
+  },
+  "tours": [
+    {
+      "id": "adventure_setup",
+      "name": "The Adventure page",
+      "screen": "adventure_setup",
+      "description": "Where every adventure starts: champion, Journey, relics, stars and Mark.",
+      "steps": [
+        {
+          "text": "This is the Adventure page, where every adventure starts. On the left: the champion you play and the adventure you set out on. Choose another champion on the Champion tab.",
+          "tab": "champion",
+          "target": "SetupChampion"
+        },
+        {
+          "text": "Each champion has a Journey: a road of adventures from easy to hard, with a story. Its next leg is chosen for you here; you can also pick any adventure you have opened.",
+          "tab": "adventure",
+          "target": "SetupBody"
+        },
+        {
+          "text": "Relics: equip up to three on a champion, plus a fourth slot for its own signature relic. Their powers work in every battle of the adventure. You win relics from relic stops, bosses and the Weekly Cache.",
+          "tab": "relics",
+          "target": "RelicSlots"
+        },
+        {
+          "text": "Stars: each champion has six star powers that change how it plays, and bonus stars. Unlock them with that champion's fragments and star crystals (bonus stars take gemstones), which adventures pay out. Stars are yours for good.",
+          "tab": "stars",
+          "target": "SetupBody"
+        },
+        {
+          "text": "Mark: every champion has a Mark of its own. Buy it once with stardust and gemstones; from 3 stars it is bound, and its power joins you in every adventure.",
+          "tab": "marks",
+          "target": "SetupBody"
+        },
+        {
+          "text": "Deck shows the starting deck and Plan explains how the champion wins. Every adventure also gives your champion XP: levels (up to 50) add Nexus health, rerolls, revives and more. Press EMBARK when you are ready. Have fun!",
+          "tab": "champion",
+          "target": "Embark"
         }
       ]
     }
-  }
+  ]
 }

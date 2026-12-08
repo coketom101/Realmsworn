@@ -144,7 +144,7 @@ Decks, powers, encounters, keywords and manifests have no formal schema yet. `te
 - Settings: `effects` (full, reduced, off), `muted` (bool); `enemy_pace` also sets the replay speed.
 
 ## 0.25
-- tutorials.json (base content): {"lessons": [{id, name, description, battle: an encounter config (plus `auto_keep`: skip both mulligans), steps: [{text, wait}]}]}. `wait` is one of continue, play_unit, play_spell, attack, block, pass, round, nexus_damage, kill, level_up, win; a step may set `skip_at_round`.
+- tutorials.json (base content): {"lessons": [{id, name, description, battle: an encounter config (plus `auto_keep`: skip both mulligans), steps: [{text, touch?, wait, point?}]}], "guided": {id, name, champion, seed, keep_relics?, adventure (inline), tips: {"<status>:<stop>": {text, touch?, point?}}, battles: {stop: steps}}, "tours": [{id, name, screen, description, steps: [{text, touch?, tab?, target}]}]}. `wait` is one of continue, play_unit, play_spell, attack, block, pass, round, nexus_damage, kill, level_up, win; a step may set `skip_at_round`. `touch` is the wording for touch screens; `point` (battle) is mana, ring, hand, token, board, enemy_board, enemy_nexus or ""; a tip's `point` is "stop:<id>|<id>" or a control name; a tour step's `target` is a control name on its page.
 - Deck codes: "POCDECK1." + base64 of JSON {"name", "cards": {card id: copies}}. Imported codes are untrusted: unknown cards are dropped and copies capped at 3.
 
 ## 0.24

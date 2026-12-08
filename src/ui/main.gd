@@ -40,6 +40,7 @@ const Sound = preload("res://src/ui/sound.gd")
 const MusicPlayer = preload("res://src/ui/music_player.gd")
 const MusicLibrary = preload("res://src/content/music_library.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
+const PageTour = preload("res://src/ui/page_tour.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
@@ -162,6 +163,7 @@ var _backdrop_queued = false
 var log_seen = 0         # battle log lines already turned into sounds
 var over_sounded = false
 var tutorial = null      # Tutorial in progress (set by start_config when the battle is a lesson)
+var page_tour = null     # PageTour (src/ui/page_tour.gd): a menu page's tour; page_tours() makes it
 var intro = {}           # {names, decks}: a "vs" splash shown once when a local battle starts
 var history = null       # MatchHistory of the current profile
 var run_history = null   # RunHistory of the current profile (finished and abandoned adventure runs)
@@ -731,10 +733,16 @@ func _on_battle_done():
 func _apply_run_result():
 	if run.state.get("applied", false):
 		return
-	if run.state.has("guided"):   # the guided adventure only marks itself done: no XP, relics or quests
+	if run.state.has("guided"):   # the guided adventure only marks itself done: no XP or quests
 		if run.state["status"] == "won":
 			if not profile.has("tutorials"):
 				profile["tutorials"] = {}
+			# the first win keeps the relic chosen at its relic stop (tutorials.json "keep_relics"): your first relic
+			if not profile["tutorials"].has(run.state["guided"]) and Tutorial.guided().get("keep_relics", false):
+				for r in run.state.get("relics_found", []):
+					if db.relics.has(r):
+						progression.grant_relic(r)
+						run.state["tutorial_relics"] = run.state.get("tutorial_relics", []) + [r]
 			profile["tutorials"][run.state["guided"]] = true
 		run.state["result"] = {}
 		run.state["applied"] = true
@@ -3639,6 +3647,26 @@ func skip_guided_tutorial():
 	saves.save(PROFILE, profile)
 	show_menu()
 
+# The guided adventure's end: close the finished run and show the Adventure page with its tour.
+func guided_to_tour():
+	if run != null and run.state.has("guided"):
+		end_run()
+	page_tours().start("adventure_setup", true)
+
+func page_tours():
+	if page_tour == null:
+		page_tour = PageTour.new(self)
+	return page_tour
+
+# Settings > Gameplay "Tutorial": forget what the tutorial has shown, so a new-player start comes again (the main
+# menu's offer, the page tours). Lessons and the guided adventure stay playable from the Tutorial page.
+func reset_tutorial():
+	profile.erase("tutorials")
+	profile.erase("tutorial_prompted")
+	if page_tour != null:
+		page_tour.active = false
+	save_profile()
+
 func start_tutorial(id):
 	var lesson = Tutorial.find(id)
 	if lesson == null:
@@ -3674,6 +3702,8 @@ func _tutorial_panel():
 	panel.name = "CoachPanel"
 	# astralab's coach sits over the left end of the enemy's row, clear of the Nexus orbs and plates
 	panel.position = Vector2(LEFT_W + 6, 40)
+	if game.phase == "mulligan" and screen_root.size.y > 0:
+		panel.position.y = screen_root.size.y * 0.65   # the opening hand fills the middle: the coach waits below it
 	panel.custom_minimum_size = Vector2(330, 0)
 	panel.z_index = 10
 	var overlay = Control.new()
@@ -3714,7 +3744,8 @@ func _tutorial_panel():
 		UITheme.primary(_bar_button(row2, "Try again", start_tutorial.bind(tutorial.lesson["id"])))
 		_bar_button(row2, "Lessons", menus.show_tutorials)
 		return
-	var tip = _add_label(v, str(tutorial.current().get("text", "")), 14)
+	var tip = _add_label(v, Tutorial.text_of(tutorial.current(), UITheme.touch), 14)
+	tip.name = "CoachText"
 	tip.custom_minimum_size.x = 306
 	var aim = coach_target(Tutorial.point_of(tutorial.current()))
 	if aim != null:
@@ -3728,6 +3759,7 @@ func _tutorial_panel():
 	v.add_child(foot)
 	if tutorial.current().get("wait", "") == "continue":
 		var b = _bar_button(foot, "Continue", on_tutorial_continue)
+		b.name = "CoachContinue"
 		UITheme.primary(b)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	else:
@@ -3757,47 +3789,14 @@ func coach_target(point) -> Variant:
 			t = token_widgets[ME]
 		"board":
 			t = board_rows[ME]
+		"enemy_board":
+			t = board_rows[FOE]
 		"enemy_nexus":
 			t = nexus_widgets[FOE]
 	return t if is_instance_valid(t) else null
 
-# A soft gold ring that breathes around what the coach is talking about (it follows its target's place).
-class CoachRing extends Control:
-	var target = null
-	var calm = false
-	var t = 0.0
-	func _ready():
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		z_index = 9
-	func _process(delta):
-		t += delta
-		var r = Rect2()
-		for n in (target if target is Array else [target]):
-			if is_instance_valid(n) and n.is_visible_in_tree():
-				r = n.get_global_rect() if r.size == Vector2.ZERO else r.merge(n.get_global_rect())
-		visible = r.size != Vector2.ZERO
-		if not visible:
-			return
-		r = r.grow(8)
-		global_position = r.position
-		size = r.size
-		queue_redraw()
-	func _draw():
-		var pulse = 0.0 if calm else 0.5 + 0.5 * sin(t * TAU / 1.4)
-		var rect = Rect2(Vector2.ZERO, size)
-		var gold = Color("#f3d48a")
-		if abs(size.x - size.y) < size.x * 0.2:
-			# a round target (the turn ring, a Nexus orb): circles
-			var c = size / 2.0
-			var rad = min(size.x, size.y) / 2.0
-			for i in range(4):
-				draw_arc(c, rad + 2 + i * 3 + pulse * 3, 0, TAU, 64, Color(gold, 0.12 * (1.0 - i / 4.0) * (0.6 + 0.4 * pulse)), 3.0, true)
-			draw_arc(c, rad, 0, TAU, 64, Color(gold, 0.75 + 0.25 * pulse), 2.0, true)
-			return
-		for i in range(4):
-			var g = rect.grow(2 + i * 3 + pulse * 3)
-			draw_rect(g, Color(gold, 0.12 * (1.0 - i / 4.0) * (0.6 + 0.4 * pulse)), false, 3.0)
-		draw_rect(rect, Color(gold, 0.75 + 0.25 * pulse), false, 2.0)
+# The coach's ring around what it is talking about (src/ui/coach_ring.gd).
+const CoachRing = preload("res://src/ui/coach_ring.gd")
 
 # The VS intro (Realmsworn 2.0, src/ui/vs_intro.gd): two halves, a gold seam and the VS diamond, about five
 # seconds (a click hurries it).

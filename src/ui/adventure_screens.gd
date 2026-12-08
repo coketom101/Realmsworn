@@ -246,11 +246,13 @@ func toggle_drawer():
 			t.text = "HIDE DECK" if drawer_open else ("DECK" if UITheme.phone else "DECK & POWERS")
 	ui.sfx("cloth")
 
-# The guided adventure's coach: a tip for this screen at the top of the run panel, and a way out.
+# The guided adventure's coach: a tip for this screen at the top of the run panel, a gold ring around what the tip
+# talks about (a map stop, the reward row, Leave shop...), and a way out. Its last screen opens the Adventure page tour.
 func _guide_box(side):
 	if not run().state.has("guided"):
 		return
-	var tip = Tutorial.guided_tip(Tutorial.guided(), run().state["status"], run().state.get("node", ""))
+	var entry = Tutorial.guided_entry(Tutorial.guided(), run().state["status"], run().state.get("node", ""))
+	var tip = Tutorial.text_of(entry, UITheme.touch)
 	if tip == "":
 		return
 	var box = PanelContainer.new()
@@ -272,6 +274,28 @@ func _guide_box(side):
 	if UITheme.phone_pages:
 		gl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		gl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if run().state["status"] == "won":
+		# under the box, not in it: a wide button in the box made its words wrap later than they were drawn
+		var tour = UITheme.primary(ui._add_button(side, "SHOW ME THE ADVENTURE PAGE", ui.guided_to_tour))
+		tour.name = "GuideTour"
+		tour.tooltip_text = "A short tour of the page where every adventure starts."
+	var point = str(entry.get("point", ""))
+	if point != "":
+		var old = ui.screen_root.get_node_or_null("GuideLayer")
+		if old != null:   # the last page's ring (freed at the end of the frame) would push this one's name to @...
+			ui.screen_root.remove_child(old)
+			old.queue_free()
+		var layer = Control.new()   # a plain layer: screen_root is a MarginContainer and would size the ring itself
+		layer.name = "GuideLayer"
+		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.z_index = 30
+		ui.screen_root.add_child(layer)
+		var ring = ui.CoachRing.new()
+		ring.name = "GuidePoint"
+		ring.names = Array(point.trim_prefix("stop:").split("|")).map(func(x): return "Stop_" + x) if point.begins_with("stop:") else [point]
+		ring.search_root = ui.screen_root
+		ring.calm = ui.effects_level() == "off" or UITheme.reduced_motion
+		layer.add_child(ring)
 	if not run().is_over():
 		var skip = ui._add_button(head, "Skip tutorial", ui.skip_guided_tutorial)
 		skip.name = "SkipTutorial"
@@ -633,6 +657,7 @@ func show_map():
 		if n["id"] == run().state.get("position", "") and not open.has(n["id"]):
 			state = "current"
 		var b = NodeButton.new()
+		b.name = "Stop_" + str(n["id"]).validate_node_name()
 		var label = ("SECRET " + node_label(n).to_upper()) if n.has("secret") else node_label(n)
 		b.setup(NODE_GLYPHS.get(n["type"], "battle"), state, label, n.get("name", ""),
 			30.0 if n["type"] == "boss" or n.has("secret") else 24.0)
@@ -1945,7 +1970,9 @@ func show_healer():
 	var main = parts[0]
 	var amount = run().heal_amount()
 	var box = _scene(main, run().current_node().get("name", "Healer"), "Rest here to restore up to %d Nexus health." % amount, "equipment", scene_id(run().current_node()), true)
-	UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount, _on_heal)).custom_minimum_size = Vector2(260, 46)
+	var rest = UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount, _on_heal))
+	rest.name = "HealButton"
+	rest.custom_minimum_size = Vector2(260, 46)
 	ui.render_count += 1
 
 # ---------- card removal ----------

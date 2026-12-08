@@ -168,6 +168,7 @@ func _slider(v, key, label, test_sound = ""):
 # ---------- tabs ----------
 func _gameplay(v):
 	var st = settings()
+	_tutorial_section(v)
 	UITheme.caption(ui._add_label(v, "GIRLFRIEND MODE ♥", 13))
 	_toggle(v, "girlfriend_mode", "Girlfriend mode", "A cosy way to play. Posy cheers you on in battle and gives hints when you are stuck (tap her any time). Your Nexus survives one killing blow per adventure battle, shops are half price, battles pay double gold, healers heal more, runs pay double XP, playable cards glow pink, beaten enemies pop into hearts and battles play softer music. Silly achievements included.").name = "GirlfriendMode"
 	UITheme.caption(ui._add_label(v, "POWER FANTASY", 13))
@@ -239,6 +240,33 @@ func _gameplay(v):
 		cb.toggled.connect(func(on): menus.set_setting(opt[0], on))
 		row.add_child(cb)
 		_hint(row, opt[2])
+
+# Play the tutorial again: the guided first adventure, the lessons, the Adventure page tour, or a fresh start.
+func _tutorial_section(v):
+	UITheme.caption(ui._add_label(v, "TUTORIAL", 13))
+	_hint(v, "Play the guided first adventure again, pick a single lesson (mana, attacking, blocking, spells, keywords, champions), or take the Adventure page tour. Start over shows the first-time offer and the tours again.")
+	var row = HFlowContainer.new()
+	row.name = "TutorialButtons"
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 8)
+	v.add_child(row)
+	var guided = UITheme.primary(ui._add_button(row, "Guided adventure", ui.start_guided_tutorial))
+	guided.name = "ReplayGuided"
+	guided.tooltip_text = "A short first adventure with a guide: battles, the map, rewards and your first relic."
+	ui._add_button(row, "Lessons", menus.show_tutorials).name = "ReplayLessons"
+	var tour = ui._add_button(row, "Adventure page tour", func(): ui.page_tours().start("adventure_setup", true))
+	tour.name = "ReplayTour"
+	var reset = ui._add_button(row, "Start over", _on_reset_tutorial)
+	reset.name = "ResetTutorial"
+	reset.tooltip_text = "Forget which lessons and tours you have seen."
+	for b in row.get_children():
+		b.custom_minimum_size = Vector2(0, 44 if UITheme.touch else 36)
+
+func _on_reset_tutorial():
+	ui.reset_tutorial()
+	ui.message = "The tutorial will greet you again on the main menu."
+	show()
+	ui.message = ""
 
 func _display(v):
 	UITheme.caption(ui._add_label(v, "LAYOUT", 13))

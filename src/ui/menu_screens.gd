@@ -435,7 +435,7 @@ func menu_plan() -> Array:
 				{"key": "sandbox", "title": "SANDBOX", "tip": "Battle lab with every testing tool, and a separate profile with everything unlocked"},
 				{"key": "packs", "title": "PACKS", "tip": "Install, enable, order and back up content packs"}]},
 		{"key": "tutorial", "title": "TUTORIAL", "caption": "" if lessons_done == 0 or lessons_done >= lesson_ids.size() else "%d of %d lessons done" % [lessons_done, lesson_ids.size()],
-			"tip": "A guided first adventure, and short lessons: summoning, attacking, blocking, spells, champions and a first battle"},
+			"tip": "A guided first adventure, short lessons (mana, attacking, blocking, spells, keywords, champions, a first battle) and a tour of the Adventure page"},
 		{"key": "settings", "title": "SETTINGS", "tip": "Reward profile, display, sound and battle options"},
 		{"key": "exit", "title": "EXIT", "tip": "Close the game (your progress and your run are saved as you play)"}]
 	return plan
@@ -2996,7 +2996,7 @@ func _tutorial_offer(page):
 	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
 	UITheme.heading(ui._add_label(v, "NEW HERE?", 14), 14, UITheme.GOLD, 3, 700)
-	ui._add_label(v, "Take the guided tutorial: a short first adventure that teaches battles, the map and rewards.", 14)
+	ui._add_label(v, "Take the guided tutorial: a short first adventure that teaches battles, the map, rewards and relics, then a tour of the Adventure page.", 14)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	v.add_child(row)
@@ -3303,7 +3303,7 @@ func refresh_update_box():
 func show_tutorials():
 	ui.screen = "tutorials"
 	var page = _header("Tutorial")
-	ui._add_label(page, "Short lessons with a guide at your side. Each one is a small battle; the tips move on as you play.", 14, UITheme.DIM)
+	ui._add_label(page, "A guide at your side: a first adventure, short lessons (each one a small battle; the tips move on as you play) and page tours. Settings > Gameplay has them too.", 14, UITheme.DIM)
 	var done = ui.profile.get("tutorials", {})
 	var all = ui.Tutorial.lessons()
 	var g = ui.Tutorial.guided()
@@ -3323,7 +3323,7 @@ func show_tutorials():
 		UITheme.heading(ui._add_label(gcol, str(g.get("name", "")).to_upper(), 22), 22, UITheme.GOLD, 3, 700)
 		ui._add_label(gcol, str(g.get("description", "")), 13, UITheme.DIM)
 		var champ = ui.db.champions.get(g.get("champion", ""), {})
-		ui._add_label(gcol, ("You play %s. " % champ["name"] if champ.has("name") else "") + ("Done" if done.has(g["id"]) else "About 10 minutes. No progress is lost or won."), 12, UITheme.GOOD if done.has(g["id"]) else UITheme.FAINT)
+		ui._add_label(gcol, ("You play %s. " % champ["name"] if champ.has("name") else "") + ("Done" if done.has(g["id"]) else "About 15 minutes. Finish it once to keep your first relic."), 12, UITheme.GOOD if done.has(g["id"]) else UITheme.FAINT)
 		var gb = ui._add_button(grow, "Again" if done.has(g["id"]) else "Start", ui.start_guided_tutorial)
 		gb.name = "StartGuided"
 		if not done.has(g["id"]):
@@ -3335,16 +3335,16 @@ func show_tutorials():
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 14)
-	if UITheme.phone_pages:
-		# Phone layout: the lessons scroll under the guided adventure (three rows do not fit a 600 px page).
-		var ls = ScrollContainer.new()
-		ls.name = "LessonScroll"
-		ls.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		ls.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		page.add_child(ls)
-		ls.add_child(grid)
-	else:
-		page.add_child(grid)
+	# the lessons and the page tours scroll under the guided adventure (seven lessons do not fit a page)
+	var ls = ScrollContainer.new()
+	ls.name = "LessonScroll"
+	ls.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	ls.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(ls)
+	var lcol = VBoxContainer.new()
+	lcol.add_theme_constant_override("separation", 14)
+	ls.add_child(lcol)
+	lcol.add_child(grid)
 	for i in range(all.size()):
 		var l = all[i]
 		var panel = PanelContainer.new()
@@ -3366,10 +3366,35 @@ func show_tutorials():
 		if done.has(l["id"]):
 			ui._add_label(col, "Done", 12, UITheme.GOOD)
 		var go = ui._add_button(row, "Play" if not done.has(l["id"]) else "Again", ui.start_tutorial.bind(l["id"]))
+		go.name = "Lesson_" + str(l["id"])
 		if not done.has(l["id"]):
 			UITheme.primary(go)
 		go.custom_minimum_size = Vector2(100, 40)
 		go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var tours = ui.Tutorial.tours()
+	if not tours.is_empty():
+		UITheme.caption(ui._add_label(lcol, "PAGE TOURS", 12))
+		for tr in tours:
+			var tp = PanelContainer.new()
+			tp.name = "TourPanel_" + str(tr["id"])
+			tp.custom_minimum_size = Vector2(600, 80)
+			tp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			lcol.add_child(tp)
+			var trow = HBoxContainer.new()
+			trow.add_theme_constant_override("separation", 14)
+			tp.add_child(trow)
+			var tcol = VBoxContainer.new()
+			tcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			trow.add_child(tcol)
+			UITheme.heading(ui._add_label(tcol, str(tr.get("name", "")).to_upper(), 17), 17, UITheme.GOLD, 2, 700)
+			ui._add_label(tcol, str(tr.get("description", "")), 13, UITheme.DIM)
+			var seen = done.has(ui.Tutorial.tour_key(tr["id"]))
+			var tb = ui._add_button(trow, "Again" if seen else "Show me", func(): ui.page_tours().start(tr["id"], true))
+			tb.name = "Tour_" + str(tr["id"])
+			if not seen:
+				UITheme.primary(tb)
+			tb.custom_minimum_size = Vector2(110, 40)
+			tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ui.render_count += 1
 
 # ---------- constellation ----------

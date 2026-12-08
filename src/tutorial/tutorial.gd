@@ -3,6 +3,8 @@ extends RefCounted
 # Each step shows a tip and waits for something to happen in the battle; it is checked after every move.
 # Wait kinds: continue (a button), play_unit, play_spell, attack, block, pass, round (value), nexus_damage,
 # kill, level_up, win. "skip_at_round" moves on anyway once that round is reached (the bot may not cooperate).
+# A step's "text" is written for mouse play; "touch" (optional) says the same for fingers (text_of picks one).
+# "tours" are short walks over a menu page (main.PageTour): steps of {text, touch?, tab?, target (a control name)}.
 
 const PATH = "res://content/base/tutorials.json"
 const WAITS = ["continue", "play_unit", "play_spell", "attack", "block", "pass", "round", "nexus_damage", "kill", "level_up", "win"]
@@ -22,6 +24,40 @@ static func _data() -> Dictionary:
 static func lessons():
 	return _data().get("lessons", [])
 
+# The words a step (or a guided tip) shows: its "touch" text on a touch screen when it has one, else its "text".
+static func text_of(s, touch = false) -> String:
+	if typeof(s) != TYPE_DICTIONARY:
+		return str(s)
+	if touch and str(s.get("touch", "")) != "":
+		return str(s["touch"])
+	return str(s.get("text", ""))
+
+# ---------- page tours ----------
+static func tours() -> Array:
+	var t = _data().get("tours", [])
+	return t if typeof(t) == TYPE_ARRAY else []
+
+static func tour(id) -> Variant:
+	for t in tours():
+		if t.get("id", "") == id:
+			return t
+	return null
+
+# The key a finished (or skipped) tour is remembered by in profile["tutorials"].
+static func tour_key(id) -> String:
+	return "tour:" + str(id)
+
+static func check_tour(t):
+	var out = []
+	if t.get("steps", []).is_empty():
+		out.append("tour %s has no steps" % t.get("id", "?"))
+	for s in t.get("steps", []):
+		if str(s.get("text", "")) == "":
+			out.append("tour %s: a step has no text" % t.get("id", "?"))
+		if str(s.get("target", "")) == "":
+			out.append("tour %s: a step points at nothing" % t.get("id", "?"))
+	return out
+
 # ---------- the guided adventure ----------
 # tutorials.json "guided": a short adventure (its map inline, played as a generated run) with a coach.
 # "tips" are keyed "<run status>:<last stop finished>" (":start" before the first stop), falling back to the
@@ -30,10 +66,18 @@ static func guided() -> Dictionary:
 	var g = _data().get("guided", {})
 	return g if typeof(g) == TYPE_DICTIONARY else {}
 
-static func guided_tip(g, status, position) -> String:
+static func guided_tip(g, status, position, touch = false) -> String:
+	return text_of(guided_entry(g, status, position), touch)
+
+# The tip for a screen of the guided adventure: {text, touch?, point?}. "point" names what the coach rings:
+# "stop:<id>" (stops joined by "|") for map stops, else a control's name (RewardRow, LeaveShop...).
+static func guided_entry(g, status, position) -> Dictionary:
 	var tips = g.get("tips", {})
 	var key = "%s:%s" % [status, position if str(position) != "" else "start"]
-	return str(tips.get(key, tips.get(status, "")))
+	var t = tips.get(key, tips.get(status, ""))
+	if typeof(t) == TYPE_DICTIONARY:
+		return t
+	return {"text": str(t)} if str(t) != "" else {}
 
 # The lesson for a battle stop of the guided adventure, or null when the stop has no steps.
 static func guided_lesson(g, node_id) -> Variant:
@@ -65,10 +109,20 @@ static func check_guided(g, db):
 				out.append("%s: unknown card %s" % [n["id"], id])
 		if str(foe.get("effect", "none")) != "none" and db.ability_source(foe["effect"]) == null:
 			out.append("%s: unknown effect %s" % [n["id"], foe["effect"]])
-	for kind in ["cards", "powers"]:
-		for id in adv.get("pools", {}).get(kind, []):
-			if (kind == "cards" and not db.cards.has(id)) or (kind == "powers" and not db.powers.has(id)):
+	for kind in adv.get("pools", {}):
+		for id in adv["pools"][kind]:
+			var known = db.cards.has(id) if kind.begins_with("cards") else (db.powers.has(id) if kind.begins_with("powers") else db.relics.has(id))
+			if not known:
 				out.append("pool %s: unknown %s" % [kind, id])
+	for key in g.get("tips", {}):
+		var tip = g["tips"][key]
+		if text_of(tip) == "":
+			out.append("tip %s has no text" % key)
+		var point = str(tip.get("point", "")) if typeof(tip) == TYPE_DICTIONARY else ""
+		if point.begins_with("stop:"):
+			for sid in point.trim_prefix("stop:").split("|"):
+				if not ids.has(sid):
+					out.append("tip %s points at unknown stop %s" % [key, sid])
 	for id in g.get("battles", {}):
 		if not ids.has(id):
 			out.append("steps for unknown stop " + id)
@@ -106,6 +160,8 @@ static func check(l, db):
 			out.append("unknown wait " + str(s.get("wait", "")))
 		if str(s.get("text", "")) == "":
 			out.append("a step has no text")
+		if s.has("point") and not POINTS.has(str(s["point"])):
+			out.append("unknown point " + str(s["point"]))
 	return out
 
 func _init(l):
@@ -113,7 +169,7 @@ func _init(l):
 
 # What a step's coach points at on the table (astralab's tutorial rings the thing it teaches): a step may name it
 # with "point" (one of POINTS, or "" for nothing); otherwise its wait and words decide.
-const POINTS = ["mana", "ring", "hand", "token", "board", "enemy_nexus", ""]
+const POINTS = ["mana", "ring", "hand", "token", "board", "enemy_board", "enemy_nexus", ""]
 static func point_of(s) -> String:
 	if s.has("point") and POINTS.has(str(s["point"])):
 		return str(s["point"])

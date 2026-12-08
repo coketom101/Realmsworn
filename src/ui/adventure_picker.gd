@@ -13,6 +13,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionArt = preload("res://src/content/region_art.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
+const WinMarks = preload("res://src/progression/win_marks.gd")
 
 const GAP = 14.0
 const ARROW_W = 56.0
@@ -323,6 +324,10 @@ func _adventure_page(area, champ, ids):
 		if RegionIcon.has_icon(adv.get("region", "")):
 			tile.crest = str(adv["region"])
 		var record = "Completed %d time%s" % [done, "" if done == 1 else "s"] if done > 0 else "Not completed yet"
+		tile.seal = WinMarks.seal(ui.profile, champ, aid)   # win marks: this champion's seal on it
+		var champs_won = WinMarks.champions_won(ui.profile, aid)
+		if champs_won > 0:
+			record += "  -  won with %d champion%s" % [champs_won, "" if champs_won == 1 else "s"]
 		var leg = setup.leg_for_adventure(champ, aid)
 		if leg >= 0:
 			record += "  -  counts as Journey leg %d" % (leg + 1)

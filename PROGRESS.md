@@ -3801,3 +3801,7 @@ Thomas asked for a sweep of why pages take long to load. `tools/screen_sweep.gd`
 - Sharper big moments: 17 big elements (vfx_art.SHARP) ship at 1024 px.
 - Phone size: every element is now imported as lossy WebP (was lossless, several times bigger in the APK); all 654 pictures are about 12 MB.
 - Clip: /mnt/project-files/animations/painted_fx_batch3_1x.mp4. Tests: tests/suites/painted_fx.gd (12 tests), tests/test_vfx_art.py (5).
+## Win marks (2026-12-08, Thomas picked them from the "what similar card games do well" research)
+- Rules in src/progression/win_marks.gd (no UI): a won run writes "mark" (seal tier: 1 plain win, 2-5 a win at prestige Bronze..Diamond) and "heat" into the champion's adventure history (Progression.apply_run -> WinMarks.note_win). Old saves' wins read as tier 1. `seal(profile, champ, adv)`, `champion_best` (hardest adventure won; Nightmares above every normal adventure; generated maps left out), `champions_won`, `best_text`.
+- Look: src/ui/win_seal.gd draws a rosette in the tier's colour (crimson with the number for a Nightmare). Champion portraits (menus.prestige_portrait sets ChampionPortrait.win_best/win_text) carry the hardest win's difficulty bottom right and a "Hardest win" line in the tooltip; adventure tiles in the picker (ArtTile.seal) show the chosen champion's seal with WON / WON AT SILVER and "won with N champions".
+- Screenshot scenarios `win_marks`, `win_marks_picker`; tests tests/suites/win_marks.gd.

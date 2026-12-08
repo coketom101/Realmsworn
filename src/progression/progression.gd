@@ -1,6 +1,7 @@
 extends RefCounted
 # Champion levels, XP, unlocks, level rewards and relic loadouts. Works on the profile Dictionary;
 # all numbers come from content (progression.json, champions.json), never from code.
+const WinMarks = preload("res://src/progression/win_marks.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const World = preload("res://src/adventure/world.gd")
@@ -1067,6 +1068,8 @@ func apply_run(run_state):
 		var paid = Journeys.new(db, self).complete(run_state)
 		if not paid.is_empty():
 			result["journey"] = paid
+		if won:   # the champion's win mark on this adventure (src/progression/win_marks.gd)
+			WinMarks.note_win(h, run_state)
 		h["won" if won else "lost"] = int(h.get("won" if won else "lost", 0)) + 1
 		hist[run_state["adventure"]] = h
 		# Duo: the partner champion earns a share of the XP (economy "curses" partner_xp_percent, default 50).

@@ -5579,6 +5579,21 @@ func screenshot_setup(scenario):
 	if scenario.begins_with("guided_") or scenario.begins_with("codex"):   # guided adventure and Codex shots
 		_guided_codex_shot(scenario)
 		return
+	if scenario == "win_marks" or scenario == "win_marks_picker":   # win marks: seals on portraits and adventure tiles
+		saves.delete_run(PROFILE)
+		for w in [["base:champ_veyra", "base:adv_ashen_road", 2], ["base:champ_veyra", "base:adv_frostmere", 0], ["base:champ_veyra", "base:adv_nightmare_hollowfen", 0],
+				["base:champ_orla", "base:adv_crown_of_ash", 3], ["base:champ_kael", "base:adv_ashen_road", 0],
+				["beyond:champ_abaket", "base:adv_crown_of_ash", 1], ["beyond:champ_ada", "base:adv_nightmare_gauntlet", 0], ["expansion1:champ_agathe", "base:adv_frostmere", 4]]:
+			if db.champions.has(w[0]):
+				progression.apply_run({"status": "won", "adventure": w[1], "champion_id": w[0], "xp": 0, "stats": {}, "prestige": w[2]})
+		menus.show_champion_first()
+		if scenario == "win_marks":
+			menus.setup.set_tab("champion")
+		else:
+			menus.setup.open_champion("base:champ_veyra")
+			menus.setup.open_picker()
+			menus.setup.picker.jump("adventures")
+		return
 	if scenario == "trial_map" or scenario == "trial_preview":   # battle trials: the map badge and the stop preview
 		for s in range(300, 380):
 			saves.delete_run(PROFILE)

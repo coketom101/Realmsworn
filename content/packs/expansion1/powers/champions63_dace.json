@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_dace_1",
+      "name": "Marked Deck",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dace",
+      "text": "Game Start: Create a Flick of the Wrist in hand. Dace counts 2 edge plays toward his level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:flick"
+            },
+            {
+              "op": "add_counter",
+              "counter": "edge_plays",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dace_2",
+      "name": "Loaded Sleeve",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dace",
+      "text": "Game Start: Gain 1 mana gem and create a Pit Dealer in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:pit_dealer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dace_3",
+      "name": "Sleight of Hand",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dace",
+      "text": "When you play a card from an edge of your hand: Grant the cards at the edges of your hand +1|+1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_edges",
+              "power": 1,
+              "health": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dace_4",
+      "name": "Every Card an Edge",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dace",
+      "text": "Round Start: The cards at the edges of your hand cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_edges",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dace_5",
+      "name": "Dealer's Cut",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dace",
+      "text": "Dace carries Dealer's Stiletto (+2|+1, Quick Attack). When you play a card from an edge of your hand: Grant your strongest ally +1|+0.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dace_6",
+      "name": "Thousand Knives",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dace",
+      "text": "When you play a card from an edge of your hand: Deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

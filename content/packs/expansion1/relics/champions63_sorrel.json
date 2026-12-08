@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_seed_of_the_black_rose",
+      "name": "Seed of the Black Rose",
+      "rarity": "epic",
+      "text": "Sorrel only. When an ally with Bane kills a unit: Grant your weakest ally Bane.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "expansion1:bane",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:bane"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_sorrel"
+    }
+  ]
+}

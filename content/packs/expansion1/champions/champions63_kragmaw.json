@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_kragmaw",
+      "name": "Kragmaw the Ruinous",
+      "card": "expansion1:kragmaw",
+      "region": "Crimson Reach",
+      "homeland": "the broken causeways of old Karsk",
+      "description": "Kragmaw was a siege beast that outlived its masters, its war and its city. It wanders the Crimson Reach now, and wherever it walks, the small things in its path are simply gone.",
+      "playstyle": "aggro",
+      "themes": [
+        "removal",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "expansion1:starter_kragmaw",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_broken_siege_chain",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:gorge_tyrant",
+        "expansion1:end_of_days"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rubble_gnasher",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Rubble Gnashers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:ruinous_brute"
+            ]
+          },
+          "text": "Add a Ruinous Brute to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:causeway_stalker",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Causeway Stalkers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_broken_siege_chain"
+            ]
+          },
+          "text": "Unlock the Broken Siege Chain relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:herald_of_ruin",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Herald of Ruins start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:kragmaw",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ruinsworn_cultist",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Ruinsworn Cultists start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rubble_crow",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Rubble Crows start with Padded Vest (+0|+3)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_assault"
+      ],
+      "reward_cards": [
+        "expansion1:ruinous_brute",
+        "expansion1:bone_grinder",
+        "expansion1:doom_drums"
+      ]
+    }
+  ]
+}

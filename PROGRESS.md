@@ -3938,3 +3938,18 @@ Thomas approved a feel pass before more content (never nerf the player; raise en
 - Tested end to end against a local HTTP server with the real 2.4 art zip: unchecked folder with 31 missing/damaged pictures (fetched in 3 requests, 4 s), empty folder (whole zip, 2 min including checks), outdated record (6 MB in 2 requests), and a server that ignores Range (falls back to the whole zip). Godot's HTTPRequest keeps the Range header across GitHub's redirect (206 with the right bytes from a real release asset).
 - Release: release.yml publishes the zip (seven files now) and unpacks it into the Store package; Pillow is pinned (pillow==13.0.0) in release.yml and build-windows.yml so pictures stay byte-identical between builds. build-windows.yml checks the real Windows build without the art (keyword icons only) and with the zip unpacked beside it (every picture matches the index, art loads).
 - Tests: tests/suites/pc_art_download.gd, tests/test_pc_art_pack.py.
+## Twenty design-space champions (2026-12-08, thread "Find new champion design space")
+Thomas asked for the most fun mechanics from the design-space check plus every Hearthstone/Yu-Gi-Oh-style concept and
+an Annihilator-style keyword, each champion with a full card set. All are original Expansion 1 champions built on the
+champions63 framework (tools/champions63/<name>.py; shared helpers x20_extras.py): Aurenne (Regalia, Fealty), Mabyn
+(Chronicles, Ripen), Hettle (Coalesce), Kragmaw (Ruin N), Sorrel (Bane), Halja (five Key Shards win), Pascal (Reprise),
+Hilde (Crew, Shoulder), Orsolya and Imre (Partners), Merrit (Kindred), Dace (Edgeplay), Raskol (Terrain), Aurick
+(Harmonize), Ondine (Amalgam), Wilmot (Prelude, Bide), Ivo (Surge, Spill over), Ilyo (Signature Move), Brea (Snares),
+Cyrene (Unweave) and Maelis (Veiled). Each has 3 forms, a champion spell, own cards, 8 support cards, 2 general cards,
+six stars, signature relic and item, two Marks, a champion item, level items, Journey story and lines. Engine words in
+EFFECT_ENGINE.md "Design-space mechanics". Art: OpenAI, ledger /mnt/project-files/art/openai_run/design20_ledger.jsonl
+(Thomas's cap $35).
+Art total $19.05. Sims (tools/champion_matchups.gd games=4 vs the 40 base champions): Orsolya 75%, Hilde 69, Wilmot 69,
+Ivo 64, Hettle 62, Merrit 62, Aurick 61, Aurenne 56, Pascal 54, Ondine 51, Raskol 50, Dace 50, Maelis 48, Mabyn 47,
+Sorrel 46, Kragmaw 45, Cyrene 43, Halja 42, Brea 41, Ilyo 40. The twelve under 40% were buffed only (more stats on
+their cards, cheaper level-ups, Kragmaw costs 5, Sorrel has Quick Attack, the Veiled Figure is 3|3).

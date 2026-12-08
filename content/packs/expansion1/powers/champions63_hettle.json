@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_hettle_1",
+      "name": "Seedling Brood",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hettle",
+      "text": "Game Start: Create a Fungal Twins in hand and count 1 coalesce toward Hettle's level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:fungal_twins"
+            },
+            {
+              "op": "add_counter",
+              "counter": "coalesced",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hettle_2",
+      "name": "Damp Hollow",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hettle",
+      "text": "Game Start: Gain 1 mana gem and create a Bramble Pup in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:bramble_pup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hettle_3",
+      "name": "Mossy Welcome",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hettle",
+      "text": "When an ally coalesces: Summon a Moss Sprout.",
+      "abilities": [
+        {
+          "trigger": "ally_coalesces",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:moss_sprout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hettle_4",
+      "name": "Huddle Close",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hettle",
+      "text": "Round Start: Heal all allies 2 and grant your Coalesce allies Everywhere +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:coalesce",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hettle_5",
+      "name": "One Great Body",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hettle",
+      "text": "Hettle carries Moss-Root Shawl (+1|+2, Regeneration). When an ally coalesces: Grant all allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_coalesces",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hettle_6",
+      "name": "The Green Tide",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hettle",
+      "text": "Round Start: Summon 3 Moss Sprouts.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:moss_sprout",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

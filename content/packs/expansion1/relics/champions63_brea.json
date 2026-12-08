@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_coil_of_witch_vine",
+      "name": "Coil of Witch-Vine",
+      "rarity": "epic",
+      "text": "Brea only. Game Start: Set a Briar Tripwire and a Leech Pit.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "set_snare",
+              "card": "expansion1:bramble_snare"
+            },
+            {
+              "op": "set_snare",
+              "card": "expansion1:leech_pit"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_brea"
+    }
+  ]
+}

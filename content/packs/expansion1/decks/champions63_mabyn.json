@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_mabyn",
+      "name": "Star-Scribe (starter)",
+      "champion": "expansion1:mabyn",
+      "format": "starter",
+      "cards": {
+        "expansion1:mabyn": 2,
+        "expansion1:write_the_ending": 2,
+        "expansion1:tale_of_the_wandering_star": 2,
+        "expansion1:ballad_of_twin_moons": 2,
+        "expansion1:pagewrights_apprentice": 2,
+        "expansion1:ink_seer": 2,
+        "expansion1:turn_the_page": 2,
+        "expansion1:gloaming_scribe": 2,
+        "expansion1:archive_moth": 2,
+        "expansion1:patient_reader": 2
+      }
+    }
+  ]
+}

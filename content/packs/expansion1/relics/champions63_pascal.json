@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_encore_shell",
+      "name": "Encore Shell",
+      "rarity": "epic",
+      "text": "Pascal only. Game Start: Create a Shout for More in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:shout_for_more"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_pascal"
+    }
+  ]
+}

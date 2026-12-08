@@ -1,0 +1,1086 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:raskol",
+      "name": "Raskol Deepfield",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:frozen_tundra"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:glacier_field"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:blizzard_pass"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:hot_springs"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a random Terrain in hand. Level up: Your Terrains have lasted 3 rounds.",
+      "level_up": {
+        "counter": "terrain_rounds",
+        "at_least": 3,
+        "into": "expansion1:raskol_2"
+      },
+      "subtypes": [
+        "giant"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:raskol_2",
+      "name": "Raskol, Shaper of Valleys",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:frozen_tundra"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:glacier_field"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:blizzard_pass"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:hot_springs"
+                  }
+                ]
+              ],
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": "<",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If you have a landmark, grant all allies +1|+0. Otherwise create a random Terrain in hand. Level up: Your Terrains have lasted 7 rounds.",
+      "level_up": {
+        "counter": "terrain_rounds",
+        "at_least": 7,
+        "into": "expansion1:raskol_3"
+      },
+      "subtypes": [
+        "giant"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:raskol_3",
+      "name": "Raskol, the Living Mountain",
+      "type": "unit",
+      "cost": 3,
+      "power": 8,
+      "health": 10,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:frozen_tundra"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:glacier_field"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:blizzard_pass"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:hot_springs"
+                  }
+                ]
+              ],
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": "<",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If you have a landmark, grant all allies +1|+1 and deal 1 to all enemies. Otherwise create a random Terrain in hand.",
+      "subtypes": [
+        "giant"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:frozen_tundra",
+      "name": "Frozen Tundra",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "expansion1:terrain"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "terrain_rounds",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant all allies +0|+1.",
+      "subtypes": [
+        "terrain"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:glacier_field",
+      "name": "Glacier Field",
+      "type": "landmark",
+      "cost": 3,
+      "keywords": [
+        "expansion1:terrain"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "terrain_rounds",
+              "amount": 1
+            },
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Frostbite the strongest enemy.",
+      "subtypes": [
+        "terrain"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:blizzard_pass",
+      "name": "Blizzard Pass",
+      "type": "landmark",
+      "cost": 4,
+      "keywords": [
+        "expansion1:terrain"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "terrain_rounds",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Deal 1 to all enemies.",
+      "subtypes": [
+        "terrain"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hot_springs",
+      "name": "Hot Springs",
+      "type": "landmark",
+      "cost": 3,
+      "keywords": [
+        "expansion1:terrain"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "terrain_rounds",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Heal all allies 2.",
+      "subtypes": [
+        "terrain"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:mammoth_plains",
+      "name": "Mammoth Plains",
+      "type": "landmark",
+      "cost": 5,
+      "keywords": [
+        "expansion1:terrain"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "terrain_rounds",
+              "amount": 1
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:tusked_calf"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Tusked Calf.",
+      "subtypes": [
+        "terrain"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:tusked_calf",
+      "name": "Tusked Calf",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rime_surveyor",
+      "name": "Rime Surveyor",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:frozen_tundra"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:glacier_field"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:blizzard_pass"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:hot_springs"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a random Terrain in hand.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:tundra_strider",
+      "name": "Tundra Strider",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you have a landmark, gain +2|+2.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shift_the_ground",
+      "name": "Shift the Ground",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "create",
+                "card": "expansion1:frozen_tundra"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:glacier_field"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:blizzard_pass"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:hot_springs"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Create a random Terrain in hand. Draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:glacier_warden",
+      "name": "Glacier Warden",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 9,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If you have a landmark, grant all allies +0|+1.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:stamp_the_earth",
+      "name": "Stamp the Earth",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "create",
+                "card": "expansion1:frozen_tundra"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:glacier_field"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:blizzard_pass"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:hot_springs"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Create a random Terrain in hand. It costs 2 less. Grant all allies +0|+2.",
+      "champion_spell_of": "expansion1:raskol",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:pine_ridge",
+      "name": "Pine Ridge",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "expansion1:terrain"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "terrain_rounds",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your strongest ally +1|+1.",
+      "subtypes": [
+        "terrain"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_raskol",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:frozen_lake",
+      "name": "Frozen Lake",
+      "type": "landmark",
+      "cost": 3,
+      "keywords": [
+        "expansion1:terrain"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "terrain_rounds",
+              "amount": 1
+            },
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Frostbite the weakest enemy and draw 1.",
+      "subtypes": [
+        "terrain"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_raskol",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:snow_hare_scout",
+      "name": "Snow Hare Scout",
+      "type": "unit",
+      "cost": 1,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you have a landmark, draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_raskol",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:valley_herder",
+      "name": "Valley Herder",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:tusked_calf"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Tusked Calf.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_raskol",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:lay_of_the_land",
+      "name": "Lay of the Land",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Grant all allies +1|+0 this round. If you have a landmark, draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_raskol",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:avalanche",
+      "name": "Snowslide",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to all enemies.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_raskol",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:stoneback_giant",
+      "name": "Stoneback Giant",
+      "type": "unit",
+      "cost": 6,
+      "power": 8,
+      "health": 10,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:frozen_tundra"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:glacier_field"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:blizzard_pass"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:hot_springs"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a random Terrain in hand.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "support_of": "expansion1:champ_raskol",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ice_cartographer",
+      "name": "Ice Cartographer",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If you have a landmark, grant me +1|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_raskol",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:moor_shepherd",
+      "name": "Moor Shepherd",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:frozen_tundra"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Frozen Tundra in hand.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:mountain_goat",
+      "name": "Mountain Goat",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you have a landmark, gain +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_sorrel",
+      "name": "Nightshade (starter)",
+      "champion": "expansion1:sorrel",
+      "format": "starter",
+      "cards": {
+        "expansion1:sorrel": 2,
+        "expansion1:blackthorn_draught": 2,
+        "expansion1:toxic_toad": 2,
+        "expansion1:envenom": 2,
+        "expansion1:nightshade_kiss": 2,
+        "expansion1:rot_moth": 2,
+        "expansion1:gall_gardener": 2,
+        "expansion1:hemlock_hag": 2,
+        "expansion1:fen_viper": 2,
+        "expansion1:witchweed_gatherer": 2
+      }
+    }
+  ]
+}

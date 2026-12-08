@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_cyrene",
+      "name": "The Last Word (starter)",
+      "champion": "expansion1:cyrene",
+      "format": "starter",
+      "cards": {
+        "expansion1:cyrene": 2,
+        "expansion1:strike_from_the_record": 2,
+        "expansion1:snip_the_thread": 2,
+        "expansion1:gag_order": 2,
+        "expansion1:court_scribe": 2,
+        "expansion1:thread_warden": 2,
+        "expansion1:stilled_tongue": 2,
+        "expansion1:silent_clerk": 2,
+        "expansion1:objection": 2,
+        "expansion1:bailiff": 2
+      }
+    }
+  ]
+}

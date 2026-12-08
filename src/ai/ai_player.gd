@@ -408,6 +408,7 @@ func _sleeper_bonus(c, p, info, now):
 # combat finishes. Returns the copy, or null if the action is not legal.
 func _simulate(c, p, action) -> Variant:
 	var s = _copy(c)
+	s.players[1 - p]["snares"] = []   # the other side's Snares are hidden: the look-ahead must not spring them
 	if not s.apply(action):
 		return null
 	_run_out(s)
@@ -490,6 +491,10 @@ func _hard_main(c, p):
 				if v != null:
 					score = max(score, v - base + 0.25 * entry["h"] - 0.5)
 		options.append({"action": entry["action"], "score": score})
+	if c.can_move(p):
+		var sm = _simulate(c, p, {"type": "move", "player": p})
+		if sm != null:
+			options.append({"action": {"type": "move", "player": p}, "score": evaluate(sm, p) - base})
 	if can_attack:
 		var att = _best_attack(c, p)
 		if att != null:
@@ -729,8 +734,9 @@ func _best_play(c, p) -> Variant:
 	for a in _play_actions(c, p):
 		var info = c.card(c.players[p]["hand"][a["index"]])
 		plays.append({"action": a, "score": _score_action(c, p, info, a)})
+	var mv = _move_option(c, p)
 	if plays.is_empty():
-		return null
+		return mv
 	var planning = difficulty != "easy" and c.phase == "main" and c.stack.is_empty() and c.priority == p
 	if planning:
 		_add_plan(c, p, plays, "score")
@@ -741,7 +747,17 @@ func _best_play(c, p) -> Variant:
 		var rank = e["score"] + e.get("rest", 0.0)
 		if best == null or rank > best["rank"]:
 			best = {"action": e["action"], "score": e["score"], "rank": rank}
+	if mv != null and mv["score"] > 0.0 and mv["score"] >= best["score"]:
+		return mv
 	return best
+
+# The champion's Signature Move (Combat.can_move), scored like a Burst spell's effects: {action, score, rank} or null.
+func _move_option(c, p) -> Variant:
+	if not c.can_move(p):
+		return null
+	var mv = c.move_of(p)
+	var v = _score_list(c, p, mv.get("effects", []), -1, [], c.move_source(p)["uid"]) - 0.25 * float(mv.get("cost", 0))
+	return {"action": {"type": "move", "player": p}, "score": v, "rank": v}
 
 # A play's heuristic score; a replace play pays for the unit or landmark it obliterates.
 func _score_action(c, p, info, a):
@@ -934,6 +950,9 @@ func _score_play(c, p, info, target, targets = []):
 	return v
 
 func _score_play_raw(c, p, info, target, targets = []):
+	# A Snare (Brea) is set face down for a later enemy move: worth a little more than its cost while there is room.
+	if info.has("snare"):
+		return 1.0 + 0.6 * float(info["cost"]) if c.players[p].get("snares", []).size() < c.MAX_SNARES else -1.0
 	match info["type"]:
 		"unit":
 			var v = 1.0 + 0.5 * _card_unit_value(c, p, info["id"]) * float(_w["board"]) + 0.4 * float(info["cost"])
@@ -1643,6 +1662,53 @@ func _score_op(c, p, e, target, depth, source):
 			if str(e.get("onto", "hand")) == "hand" and c.players[p]["hand"].size() >= 9:
 				return -1.0
 			return 1.5 + 0.5 * best_v
+		"regalia":
+			# The crown draws a card every Round Start until the enemy strikes your Nexus.
+			return 0.0 if c.regalia == p else 2.5 * float(w["cards"])
+		"ripen":
+			# Stacks, countdowns and level counters each go up: worth more the more of them you have.
+			var rv = 0.5 * float(c.players[p]["landmarks"].size())
+			for uid in c.board_ids(p):
+				var ru = c.find_unit(uid)
+				rv += 0.5 * float(c.stack_counts(ru).size()) + (1.0 if c.is_champion(ru) else 0.0)
+			return max(0.3, rv)
+		"coalesce":
+			return 2.0
+		"fuse":
+			return 3.0
+		"harmonize":
+			# Worth it when the followers it uses are cheap next to what it makes.
+			var hsum = 0
+			for uid in c.board_ids(p):
+				var hu = c.find_unit(uid)
+				if not c.is_champion(hu):
+					hsum += int(c.card(hu["card"]).get("cost", 0))
+			if hsum < int(e.get("total", 0)) or not c.db.cards.has(str(e.get("card", ""))):
+				return -1.0
+			return max(0.5, float(c.card(str(e["card"])).get("cost", 0)) - float(e.get("total", 0)) + 2.0)
+		"amalgam":
+			return 0.0 if c.players[p]["dead"].size() < 2 else 3.0 * float(w["board"])
+		"bide":
+			return 0.6 * float(c.card(str(e.get("card", ""))).get("cost", 0)) if c.db.cards.has(str(e.get("card", ""))) else 0.0
+		"spillover":
+			return 2.0 if not c.players[p]["deck"].is_empty() else 0.0
+		"unweave":
+			# worth what the newest enemy spell on the stack costs; nothing to cancel is a wasted card
+			for i in range(c.stack.size() - 1, -1, -1):
+				if int(c.stack[i]["player"]) != p:
+					var sc = int(c.card(str(c.stack[i]["card"])).get("cost", 0))
+					return 1.2 * float(sc) if sc <= int(e.get("max_cost", 99)) else -1.0
+			return -1.0
+		"unveil":
+			return 1.5
+		"extra_moves":
+			return 2.0 if not c.move_of(p).is_empty() else 0.5
+		"set_snare":
+			return 1.5 if c.players[p].get("snares", []).size() < c.MAX_SNARES else 0.0
+		"reprise":
+			if c.players[p].get("spent_spells", []).is_empty() or c.players[p]["hand"].size() >= 9:
+				return -1.0
+			return 1.5 * max(1, _amount(c, p, e, target, "count")) * float(w["spells"])
 		"foresee":
 			return 1.0 * float(w["spells"])
 		"copy_spell":

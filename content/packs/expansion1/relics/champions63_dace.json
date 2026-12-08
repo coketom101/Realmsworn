@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_shaved_deck",
+      "name": "Shaved Deck",
+      "rarity": "epic",
+      "text": "Dace only. Game Start: Draw 1, then grant the cards at the edges of your hand +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff_hand",
+              "cards": "hand_edges",
+              "power": 1,
+              "health": 1
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_dace"
+    }
+  ]
+}

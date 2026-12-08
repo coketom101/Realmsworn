@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_hilde_1",
+      "name": "Blueprints",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hilde",
+      "text": "Game Start: Create a Raise the Engines in hand and count 1 crewed engine toward Hilde's level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:raise_the_engines"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crewed",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hilde_2",
+      "name": "Toolbox",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hilde",
+      "text": "Game Start: Gain 1 mana gem and create a Deck Crewman in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:deck_crewman"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hilde_3",
+      "name": "Drilled Crews",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hilde",
+      "text": "When you summon a construct: Take 1 Crew off it and grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hilde_4",
+      "name": "Every Hand Counts",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hilde",
+      "text": "Round Start: Take 1 Crew off your allies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hilde_5",
+      "name": "Siege Train",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hilde",
+      "text": "Hilde carries Gantry Wrench (+2|+2, Tough). When you summon an ally: Grant your constructs +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "construct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_hilde_6",
+      "name": "The Great Siege",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_hilde",
+      "text": "Round Start: Summon a Siege Tower and take all Crew off your allies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:siege_tower"
+            },
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

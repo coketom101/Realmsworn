@@ -18,6 +18,42 @@
         "Gearhaven"
       ],
       "text": "Ottoline's Armed landmarks: they plant themselves when drawn and go off when their countdown ends."
+    },
+    {
+      "id": "keyshard",
+      "name": "Key Shard",
+      "plural": "Key Shards",
+      "regions": [
+        "Frostmere"
+      ],
+      "text": "Halja's five Key Shards: hold all five different ones in hand and you win."
+    },
+    {
+      "id": "chronicle",
+      "name": "Chronicle",
+      "plural": "Chronicles",
+      "regions": [
+        "Starweald"
+      ],
+      "text": "Mabyn's Chronicles: landmarks told in three chapters."
+    },
+    {
+      "id": "terrain",
+      "name": "Terrain",
+      "plural": "Terrains",
+      "regions": [
+        "Frostmere"
+      ],
+      "text": "Raskol's Terrain landmarks: only one Terrain lies on the whole table; a new one buries the old."
+    },
+    {
+      "id": "prelude",
+      "name": "Prelude",
+      "plural": "Preludes",
+      "regions": [
+        "Cinderholt"
+      ],
+      "text": "Wilmot's two-part spells: a Prelude now, its Coda later."
     }
   ]
 }

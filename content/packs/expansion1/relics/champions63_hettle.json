@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_brood_basket",
+      "name": "Brood Basket",
+      "rarity": "epic",
+      "text": "Hettle only. Game Start: Summon a Moss Sprout.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:moss_sprout"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_hettle"
+    }
+  ]
+}

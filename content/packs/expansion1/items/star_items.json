@@ -156,6 +156,63 @@
       ]
     },
     {
+      "id": "expansion1:sig_aurenne",
+      "name": "Red-Stone Circlet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_aurenne",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough. When I strike the enemy Nexus: Claim the Regalia and draw 1.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "regalia"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_aurick",
+      "name": "Fish-Bone Baton",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_aurick",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Elusive. When I attack: Summon a Cabin Tenor.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:cabin_tenor"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_brannoc",
       "name": "Coal Gauntlet",
       "rarity": "legendary",
@@ -185,6 +242,33 @@
               "target": "self",
               "keyword": "ember",
               "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_brea",
+      "name": "Thornwick Snare-Pole",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_brea",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Elusive. When I attack: Set a Briar Tripwire.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "set_snare",
+              "card": "expansion1:bramble_snare"
             }
           ]
         }
@@ -304,6 +388,66 @@
                   "everywhere": true
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_cyrene",
+      "name": "Silver Quill of Judgement",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_cyrene",
+      "archetype": "star_signature",
+      "text": "+2|+2 and SpellShield. When I attack: Silence the strongest enemy.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "silence",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "unwoven",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_dace",
+      "name": "Dealer's Stiletto",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_dace",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Quick Attack. When I attack: The cards at the edges of your hand cost 1 less.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_edges",
+              "amount": 1
             }
           ]
         }
@@ -569,6 +713,64 @@
       ]
     },
     {
+      "id": "expansion1:sig_halja",
+      "name": "Fivefold Chain",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_halja",
+      "archetype": "star_signature",
+      "text": "+1|+3 and Tough. When I attack: Create a random Key Shard.",
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_rime"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_embers"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_stone"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_gales"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_night"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_hallam",
       "name": "Oak Signet",
       "rarity": "legendary",
@@ -623,6 +825,70 @@
             {
               "op": "summon",
               "card": "expansion1:yard_recruit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_hettle",
+      "name": "Moss-Root Shawl",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_hettle",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Regeneration. When I attack: Summon a Moss Sprout.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:moss_sprout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_hilde",
+      "name": "Gantry Wrench",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_hilde",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Tough. When I attack: Take 1 Crew off your allies and grant your constructs +1|+0.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "construct"
             }
           ]
         }
@@ -750,6 +1016,37 @@
       ]
     },
     {
+      "id": "expansion1:sig_ilyo",
+      "name": "Worn Prayer Beads",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_ilyo",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Barrier. When I attack: Grant your monks +1|+1.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "monk"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_isveig",
       "name": "Black Ice Crown",
       "rarity": "legendary",
@@ -781,6 +1078,33 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_ivo",
+      "name": "Brass Boiler Heart",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_ivo",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Overwhelm. When I attack: Spill over 3.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 3
             }
           ]
         }
@@ -848,6 +1172,36 @@
       ]
     },
     {
+      "id": "expansion1:sig_kragmaw",
+      "name": "Maw-Tooth Torc",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_kragmaw",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Quick Attack. When I kill a unit: Grant me +1|+1.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_livia",
       "name": "Ledger of the Mint",
       "rarity": "legendary",
@@ -876,6 +1230,79 @@
       ]
     },
     {
+      "id": "expansion1:sig_mabyn",
+      "name": "Starlit Quill",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_mabyn",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Barrier. When summoned: Ripen.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "barrier"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "ripen",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_maelis",
+      "name": "Fog-Grey Veil",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_maelis",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Elusive. When I attack: Create a random Veiled card in hand.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:hooded_smuggler"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:cloaked_cutthroat"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:fogbound_duelist"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_marisol",
       "name": "Tidewarden's Trident",
       "rarity": "legendary",
@@ -898,6 +1325,33 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_merrit",
+      "name": "Twinwood Crook",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_merrit",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Regeneration. When I attack: Create a Dozing Fawn in hand.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:dozing_fawn"
             }
           ]
         }
@@ -1044,6 +1498,34 @@
       ]
     },
     {
+      "id": "expansion1:sig_ondine",
+      "name": "Brass Stirring Paddle",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_ondine",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Regeneration. When I attack: Amalgam 2.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "amalgam",
+              "count": 2,
+              "card": "expansion1:vat_amalgam"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_oriel",
       "name": "Acorn Locket",
       "rarity": "legendary",
@@ -1105,6 +1587,37 @@
       ]
     },
     {
+      "id": "expansion1:sig_orsolya",
+      "name": "Twin-Forged Hammer",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_orsolya",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Overwhelm. When I attack: Grant your Partners +1|+1.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:partners"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_ottavia",
       "name": "Marshal's Baton",
       "rarity": "legendary",
@@ -1159,6 +1672,33 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_pascal",
+      "name": "Salt-Worn Lute",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_pascal",
+      "archetype": "star_signature",
+      "text": "+1|+2 and SpellShield. When I attack: Reprise your last spell.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last"
             }
           ]
         }
@@ -1255,6 +1795,58 @@
             {
               "op": "gain_gold",
               "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_raskol",
+      "name": "Glacier Maul",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_raskol",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Tough. When I attack: Create a random Terrain in hand.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:frozen_tundra"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:glacier_field"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:blizzard_pass"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:hot_springs"
+                  }
+                ]
+              ]
             }
           ]
         }
@@ -1488,6 +2080,35 @@
               "op": "graft",
               "target": "weakest_ally_follower",
               "into": "self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_sorrel",
+      "name": "Blackthorn Gloves",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_sorrel",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Lifesteal. When I kill a unit: Grant your weakest ally Bane.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "expansion1:bane",
+              "duration": "permanent"
             }
           ]
         }
@@ -1876,6 +2497,34 @@
             {
               "op": "frostbite",
               "target": "strongest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_wilmot",
+      "name": "Smouldering Teacup",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_wilmot",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Tough. When I attack: Bide a Slow Ember for 1 round.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:slow_ember",
+              "rounds": 1
             }
           ]
         }

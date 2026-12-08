@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_hilde",
+      "name": "Hilde Gantry",
+      "card": "expansion1:hilde",
+      "region": "Gearhaven",
+      "homeland": "the gantry yards of Lower Cogsworth",
+      "description": "Hilde builds siege engines too big for one person to work, and she never works alone. Her crews know the drill: every new pair of hands frees a wheel, a winch or a firing arm.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "defence"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_hilde",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_masters_blueprint",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:war_wagon",
+        "expansion1:full_assault"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:deck_crewman",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Deck Crewmans start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:siege_tower"
+            ]
+          },
+          "text": "Add a Siege Tower to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:battering_ram",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Battering Rams start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_masters_blueprint"
+            ]
+          },
+          "text": "Unlock the Master's Blueprint relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:gantry_rigger",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Gantry Riggers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hilde",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:all_hands",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your All Hands!s start with Insight Rune"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:unmanned_ballista",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Unmanned Ballistas start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "expansion1:siege_tower",
+        "expansion1:stonethrower",
+        "expansion1:siege_yard"
+      ]
+    }
+  ]
+}

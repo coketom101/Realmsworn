@@ -1,0 +1,880 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:ivo",
+      "name": "Ivo Brassheart",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "keywords": [
+        "expansion1:surge",
+        "expansion1:spillover"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 4
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 2: When summoned: Spill over 4. Level up: You've Surged 2 times.",
+      "level_up": {
+        "counter": "surges",
+        "at_least": 2,
+        "into": "expansion1:ivo_2"
+      },
+      "subtypes": [
+        "knight"
+      ],
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      },
+      "surge": 2
+    },
+    {
+      "id": "expansion1:ivo_2",
+      "name": "Ivo, Past the Red Line",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:surge",
+        "expansion1:spillover"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 5
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 2: When summoned: Spill over 5. When you play a Surged card: Spill over 3. Level up: You've Surged 4 times.",
+      "level_up": {
+        "counter": "surges",
+        "at_least": 4,
+        "into": "expansion1:ivo_3"
+      },
+      "subtypes": [
+        "knight"
+      ],
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      },
+      "surge": 2
+    },
+    {
+      "id": "expansion1:ivo_3",
+      "name": "Ivo, the Boiling Heart",
+      "type": "unit",
+      "cost": 4,
+      "power": 9,
+      "health": 9,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:surge",
+        "expansion1:spillover",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 6,
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 2: When summoned: Spill over 6 twice. When you play a Surged card: Spill over 4 and grant all allies +1|+0.",
+      "subtypes": [
+        "knight"
+      ],
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      },
+      "surge": 2
+    },
+    {
+      "id": "expansion1:steam_recruit",
+      "name": "Steam Recruit",
+      "type": "unit",
+      "cost": 1,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:surge"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 1: When summoned: Gain +2|+1.",
+      "surge": 1,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:boiler_knight",
+      "name": "Boiler Knight",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "expansion1:surge"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 4
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 2: When summoned: Spill over 4.",
+      "surge": 2,
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:pressure_trooper",
+      "name": "Pressure Trooper",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:surge"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 1: When summoned: Draw 1.",
+      "surge": 1,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:red_line_rush",
+      "name": "Red-Line Rush",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:surge"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "overwhelm",
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round. Surge 2: Make it permanent and grant Overwhelm.",
+      "surge": 2,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:vent_the_boilers",
+      "name": "Vent the Boilers",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:surge",
+        "expansion1:spillover"
+      ],
+      "effects": [
+        {
+          "op": "spillover",
+          "below": 3
+        },
+        {
+          "op": "spillover",
+          "below": 3,
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Spill over 3. Surge 2: Spill over 3 again.",
+      "surge": 2,
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:gauge_check",
+      "name": "Gauge Check",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:surge"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Draw 1. Surge 1: Draw 1 more.",
+      "surge": 1,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:boiler_fort",
+      "name": "Boiler Fort",
+      "type": "landmark",
+      "cost": 4,
+      "keywords": [
+        "expansion1:spillover"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 3
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Spill over 3.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:shield_engineer",
+      "name": "Shield Engineer",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "expansion1:surge",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 1: When summoned: Grant all allies +0|+1.",
+      "surge": 1,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:full_steam",
+      "name": "Full Pressure",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:surge",
+        "expansion1:spillover"
+      ],
+      "effects": [
+        {
+          "op": "spillover",
+          "below": 4
+        },
+        {
+          "op": "create",
+          "card": "expansion1:ivo",
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Spill over 4. Surge 2: Create an Ivo in hand.",
+      "champion_spell_of": "expansion1:ivo",
+      "surge": 2,
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:valve_page",
+      "name": "Valve Page",
+      "type": "unit",
+      "cost": 1,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "expansion1:surge"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 1: When summoned: Gain Quick Attack.",
+      "surge": 1,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_ivo",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:piston_lancer",
+      "name": "Piston Lancer",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "expansion1:surge"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 2: When summoned: Gain +2|+2 and Overwhelm.",
+      "surge": 2,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "expansion1:champ_ivo",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:stoke",
+      "name": "Stoke the Boiler",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "gain_spell_mana",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Gain 1 spell mana. Draw 1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_ivo",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:pressure_release",
+      "name": "Pressure Release",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:surge"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "surged"
+              }
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. Surge 1: Deal 2 to all enemies instead.",
+      "surge": 1,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_ivo",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:steam_works",
+      "name": "Steam Works",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "Round Start: Grant your strongest ally +1|+1. When you play a Surged card: Draw 1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_ivo",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:steam_colossus",
+      "name": "Steam Colossus",
+      "type": "unit",
+      "cost": 6,
+      "power": 8,
+      "health": 9,
+      "keywords": [
+        "expansion1:surge",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 5,
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 2: When summoned: Spill over 5 twice.",
+      "surge": 2,
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_ivo",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:stoker_sergeant",
+      "name": "Stoker Sergeant",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_ivo",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:overflow",
+      "name": "Brimming Over",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:spillover"
+      ],
+      "effects": [
+        {
+          "op": "spillover",
+          "below": 4,
+          "count": 2
+        }
+      ],
+      "text": "Spill over 4 twice.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_ivo",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:brass_squire",
+      "name": "Brass Squire",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:surge"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ],
+      "text": "Surge 1: When summoned: Gain +1|+2.",
+      "surge": 1,
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:spill_the_ranks",
+      "name": "Spill the Ranks",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:spillover"
+      ],
+      "effects": [
+        {
+          "op": "spillover",
+          "below": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Spill over 3. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "gear",
+        "hue": 30
+      }
+    }
+  ]
+}

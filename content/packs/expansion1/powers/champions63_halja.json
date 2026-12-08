@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_halja_1",
+      "name": "The First Shard",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_halja",
+      "text": "Game Start: Draw a Key Shard and count 1 toward Halja's level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            },
+            {
+              "op": "add_counter",
+              "counter": "halja_three",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_halja_2",
+      "name": "Warden's Pack",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_halja",
+      "text": "Game Start: Gain 1 mana gem and create a Shard Seeker in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:shard_seeker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_halja_3",
+      "name": "Echo of the Key",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_halja",
+      "text": "When you cast a Key Shard: Grant all allies +1|+1. Once a round, also draw a Key Shard.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "keyshard"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "keyshard"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_halja_4",
+      "name": "The Lock Turns",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_halja",
+      "text": "The Fivefold Key needs only 4 different Key Shards.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "halja_key_rule",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_halja_5",
+      "name": "Glittering Hoard",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_halja",
+      "text": "Halja carries Fivefold Chain (+1|+3, Tough). Round Start: Grant all allies +1|+0 for each different Key Shard in your hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "hand_distinct": "keyshard"
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_halja_6",
+      "name": "The Door Opens",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_halja",
+      "text": "Three different Key Shards are enough to turn the Fivefold Key. When you draw a Key Shard: Grant all allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "halja_key_rule",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_drawn",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "keyshard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:power_the_fivefold_key",
+      "name": "The Fivefold Key",
+      "rarity": "rare",
+      "text": "When you draw or create a card, and at Round End: If you hold 5 different Key Shards, you win.",
+      "abilities": [
+        {
+          "trigger": "card_drawn",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Fivefold Key turns"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "hand_distinct": "keyshard"
+              },
+              "op": ">=",
+              "right": {
+                "sub": [
+                  5,
+                  {
+                    "min": [
+                      {
+                        "counter": "halja_key_rule"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Fivefold Key turns"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "hand_distinct": "keyshard"
+              },
+              "op": ">=",
+              "right": {
+                "sub": [
+                  5,
+                  {
+                    "min": [
+                      {
+                        "counter": "halja_key_rule"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Fivefold Key turns"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "hand_distinct": "keyshard"
+              },
+              "op": ">=",
+              "right": {
+                "sub": [
+                  5,
+                  {
+                    "min": [
+                      {
+                        "counter": "halja_key_rule"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

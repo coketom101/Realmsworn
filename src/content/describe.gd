@@ -19,6 +19,10 @@ static func value(db, v) -> String:
 		return "[number of %s cards %s]" % [str(v["region_count"]), SUBTYPE_PLACES.get(str(v.get("in", "board")), "allies")]
 	if v.has("round"):
 		return "[round number]"
+	if v.has("countdown"):
+		return "[my countdown]"
+	if v.has("hand_distinct"):
+		return "[different %s in hand]" % _subtype_name(db, v["hand_distinct"])
 	if v.has("stacks"):
 		var kw = _kw_name(db, v["stacks"])
 		return "[%s on %s]" % [kw, Vocab.TARGETS.get(v.get("of", "self"), "?")]

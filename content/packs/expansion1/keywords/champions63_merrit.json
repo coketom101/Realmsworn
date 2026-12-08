@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:kindred",
+      "name": "Kindred",
+      "text": "When summoned: If another copy of me is on your board, we wake as one grown creature with both our Power and Health.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "coalesce",
+              "target": "self",
+              "copies": 1,
+              "keyword": "kindred"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "petals"
+    }
+  ]
+}

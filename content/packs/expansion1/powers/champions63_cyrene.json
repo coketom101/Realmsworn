@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_cyrene_1",
+      "name": "Opening Statement",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cyrene",
+      "text": "Game Start: Create an Unweave in hand. Cyrene counts 1 Unweave toward her level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:unweave_spell"
+            },
+            {
+              "op": "add_counter",
+              "counter": "unwoven",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_cyrene_2",
+      "name": "Court Robes",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cyrene",
+      "text": "Game Start: Gain 1 mana gem and create a Court Scribe in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:court_scribe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_cyrene_3",
+      "name": "Struck Out",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cyrene",
+      "text": "When you cast a spell: Grant your champions +1|+0 and deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_cyrene_4",
+      "name": "Silence in Court",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cyrene",
+      "text": "Round Start: Silence the strongest enemy. It counts as an Unweave.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "silence",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "unwoven",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_cyrene_5",
+      "name": "Precedent",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cyrene",
+      "text": "Cyrene carries Silver Quill of Judgement (+2|+2, SpellShield). When you cast a spell: Grant your other allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_cyrene_6",
+      "name": "The Final Verdict",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cyrene",
+      "text": "Round Start: Unweave and Silence all enemies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "unweave"
+            },
+            {
+              "op": "silence",
+              "target": "all_enemies"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

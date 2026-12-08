@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:partners",
+      "name": "Partners",
+      "text": "When summoned: If my partner is on your board, we become one. The elder takes in the younger's Power and Health.",
+      "ai_value": 0.5,
+      "board_fx": "embers"
+    }
+  ]
+}

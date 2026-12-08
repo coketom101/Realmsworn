@@ -1,0 +1,843 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:orsolya",
+      "name": "Orsolya",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:orsolya",
+                "expansion1:orsolya_2",
+                "expansion1:orsolya_3"
+              ],
+              "partner": "expansion1:imre"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:imre"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Imre. When summoned: Create an Imre in hand. Level up: Partners have joined once.",
+      "level_up": {
+        "counter": "fused",
+        "at_least": 1,
+        "into": "expansion1:orsolya_2"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:orsolya_2",
+      "name": "Orsolya, Twin Flame",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:orsolya",
+                "expansion1:orsolya_2",
+                "expansion1:orsolya_3"
+              ],
+              "partner": "expansion1:imre"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:partners",
+              "everywhere": true
+            },
+            {
+              "op": "create",
+              "card": "expansion1:imre"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Imre. Round Start: Grant your Partners Everywhere +1|+1 and create an Imre in hand. Level up: Partners have joined 3 times.",
+      "level_up": {
+        "counter": "fused",
+        "at_least": 3,
+        "into": "expansion1:orsolya_3"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:orsolya_3",
+      "name": "Orsolya and Imre, One Fire",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:partners",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:orsolya",
+                "expansion1:orsolya_2",
+                "expansion1:orsolya_3"
+              ],
+              "partner": "expansion1:imre"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_keyword": "expansion1:partners",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Imre. Round Start: Grant your Partners Everywhere +2|+2. When I attack: Deal 2 to all enemies.",
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:imre",
+      "name": "Imre, the Bellows Boy",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "expansion1:partners",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:orsolya",
+                "expansion1:orsolya_2",
+                "expansion1:orsolya_3"
+              ],
+              "partner": "expansion1:imre"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Orsolya.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:anvil_twin",
+      "name": "Anvil Twin",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:anvil_twin"
+              ],
+              "partner": "expansion1:hammer_twin"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Hammer Twin.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hammer_twin",
+      "name": "Hammer Twin",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:anvil_twin"
+              ],
+              "partner": "expansion1:hammer_twin"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Anvil Twin.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:cinder_hound",
+      "name": "Grate Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:cinder_hound"
+              ],
+              "partner": "expansion1:ash_pup"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Ash Pup.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ash_pup",
+      "name": "Ash Pup",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:cinder_hound"
+              ],
+              "partner": "expansion1:ash_pup"
+            }
+          ]
+        },
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:cinder_hound"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Grate Hound. Last Breath: Create a Grate Hound in hand.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:side_by_side",
+      "name": "Side by Side",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:partners",
+          "everywhere": true
+        }
+      ],
+      "text": "Grant your Partners Everywhere +2|+1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:call_for_help",
+      "name": "Call for Help",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "create",
+          "card": "expansion1:imre"
+        }
+      ],
+      "text": "Create an Imre in hand.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:shared_forge",
+      "name": "Shared Forge",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:partners",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your Partners Everywhere +1|+1.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:emberdeep_smith",
+      "name": "Emberdeep Smith",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "expansion1:partners",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your Partners Everywhere +1|+0.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:two_hammers_one_anvil",
+      "name": "Two Hammers, One Anvil",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:imre"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:partners",
+          "everywhere": true
+        }
+      ],
+      "text": "Summon an Imre. Grant your Partners Everywhere +1|+1.",
+      "champion_spell_of": "expansion1:orsolya",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:bellows_crone",
+      "name": "Bellows Crone",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "expansion1:partners",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:bellows_crone"
+              ],
+              "partner": "expansion1:coal_runner"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Coal Runner.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_orsolya",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:coal_runner",
+      "name": "Coal Runner",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:bellows_crone"
+              ],
+              "partner": "expansion1:coal_runner"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Bellows Crone.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_orsolya",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:forge_cousin",
+      "name": "Forge Cousin",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:anvil_twin"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create an Anvil Twin in hand.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_orsolya",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:kindle_together",
+      "name": "Kindle Together",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:partners",
+          "everywhere": true
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant your Partners Everywhere +1|+1. Draw 1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_orsolya",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:family_trade",
+      "name": "Family Trade",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:anvil_twin"
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:hammer_twin"
+        }
+      ],
+      "text": "Summon an Anvil Twin and a Hammer Twin.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_orsolya",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:twin_chimneys",
+      "name": "Twin Chimneys",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:ash_pup"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create an Ash Pup in hand.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_orsolya",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:slag_brute",
+      "name": "Slag Brute",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "expansion1:partners",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:slag_brute"
+              ],
+              "partner": "expansion1:slag_whelp"
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:slag_whelp"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Slag Whelp. When summoned: Summon a Slag Whelp.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_orsolya",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:slag_whelp",
+      "name": "Slag Whelp",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:slag_brute"
+              ],
+              "partner": "expansion1:slag_whelp"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Slag Brute.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_orsolya",
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:tin_soldier",
+      "name": "Tin Soldier",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:tin_soldier"
+              ],
+              "partner": "expansion1:tin_drummer"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Toy Drummer.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:tin_drummer",
+      "name": "Toy Drummer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:partners"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fuse",
+              "host": [
+                "expansion1:tin_soldier"
+              ],
+              "partner": "expansion1:tin_drummer"
+            }
+          ]
+        }
+      ],
+      "text": "Partners with Tin Soldier.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 18
+      }
+    }
+  ]
+}

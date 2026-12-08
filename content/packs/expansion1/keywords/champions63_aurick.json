@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:harmonize",
+      "name": "Harmonize",
+      "text": "Harmonize N: Your cheapest followers whose costs add up to N or more leave the board and become one great singer. If they fall short, nothing happens.",
+      "ai_value": 0.0,
+      "board_fx": "tide"
+    }
+  ]
+}

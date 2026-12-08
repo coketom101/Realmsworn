@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_ivo",
+      "name": "The Overpressure Knight (starter)",
+      "champion": "expansion1:ivo",
+      "format": "starter",
+      "cards": {
+        "expansion1:ivo": 2,
+        "expansion1:full_steam": 2,
+        "expansion1:steam_recruit": 2,
+        "expansion1:pressure_trooper": 2,
+        "expansion1:shield_engineer": 2,
+        "expansion1:red_line_rush": 2,
+        "expansion1:gauge_check": 2,
+        "expansion1:valve_page": 2,
+        "expansion1:piston_lancer": 2,
+        "expansion1:stoke": 2
+      }
+    }
+  ]
+}

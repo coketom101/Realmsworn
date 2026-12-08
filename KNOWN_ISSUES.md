@@ -591,3 +591,9 @@
 - A Pillow (libwebp) upgrade changes every picture's bytes, so the next update downloads the whole card art again; Pillow is pinned in the workflows for that reason. A build made outside CI with another Pillow does the same.
 - The first update from a version that shipped its pictures (2.5 and older) hashes the art folder once (a few seconds) before it knows what to fetch. If 2.5 was built with another Pillow than the pinned one, that first update downloads the whole art zip.
 - A full download needs about twice the art's size free on disk for a moment (the zip, then the pictures).
+## Design-space champions (2026-12-08)
+- Signature Move is untargeted on purpose (its effects pick their own targets) and only shows as a top-bar chip; there
+  is no drag-to-target move yet. Snares and Veiled units show their real card to the player who set them only through
+  the unit's subtitle and the battle log; a set Snare has no face-down card picture on the board yet.
+- Surge pays its extra cost automatically whenever the mana is there; there is no way to decline it.
+- Sims of the 20 are in docs/balance (or the PR); champions are only ever buffed.

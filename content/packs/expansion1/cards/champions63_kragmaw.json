@@ -1,0 +1,679 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:kragmaw",
+      "name": "Kragmaw the Ruinous",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "keywords": [
+        "expansion1:ruin",
+        "overwhelm"
+      ],
+      "text": "Level up: Ruin has destroyed 4 enemies.",
+      "level_up": {
+        "counter": "ruined",
+        "at_least": 4,
+        "into": "expansion1:kragmaw_2"
+      },
+      "subtypes": [
+        "giant"
+      ],
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:kragmaw_2",
+      "name": "Kragmaw, the Unmaker",
+      "type": "unit",
+      "cost": 5,
+      "power": 8,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:ruin",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "expansion1:ruin",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give me 1 Ruin. Level up: Ruin has destroyed 9 enemies.",
+      "level_up": {
+        "counter": "ruined",
+        "at_least": 9,
+        "into": "expansion1:kragmaw_3"
+      },
+      "subtypes": [
+        "giant"
+      ],
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      },
+      "stacks": {
+        "expansion1:ruin": 2
+      }
+    },
+    {
+      "id": "expansion1:kragmaw_3",
+      "name": "Kragmaw, World-Ender",
+      "type": "unit",
+      "cost": 5,
+      "power": 10,
+      "health": 10,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:ruin",
+        "overwhelm",
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "expansion1:ruin",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "attacking_allies",
+              "keyword": "expansion1:ruin",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give me 1 Ruin. When I attack: Give other attacking allies 1 Ruin.",
+      "subtypes": [
+        "giant"
+      ],
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      },
+      "stacks": {
+        "expansion1:ruin": 3
+      }
+    },
+    {
+      "id": "expansion1:ruinsworn_cultist",
+      "name": "Ruinsworn Cultist",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "expansion1:ruin",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Give your strongest ally 1 Ruin.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:rubble_gnasher",
+      "name": "Rubble Gnasher",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:ruin"
+      ],
+      "stacks": {
+        "expansion1:ruin": 1
+      },
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:ruinous_brute",
+      "name": "Ruinous Brute",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "expansion1:ruin",
+        "overwhelm"
+      ],
+      "stacks": {
+        "expansion1:ruin": 1
+      },
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:taste_of_ruin",
+      "name": "Taste of Ruin",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:ruin"
+      ],
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "expansion1:ruin",
+          "amount": 1
+        }
+      ],
+      "text": "Give an ally 1 Ruin.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:bone_grinder",
+      "name": "Bone Grinder",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Deal 1 to all enemies.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:crumbling_earth",
+      "name": "Crumbling Earth",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "weakest_enemy_follower"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Kill the weakest enemy follower. Draw 1.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:doom_drums",
+      "name": "Doom Drums",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:ruin",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your allies with Ruin Everywhere +1|+1.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:herald_of_ruin",
+      "name": "Herald of Ruin",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_other_ally",
+              "keyword": "expansion1:ruin",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give your strongest other ally 1 Ruin.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:causeway_stalker",
+      "name": "Causeway Stalker",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy dies: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:call_of_ruin",
+      "name": "Call of Ruin",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "expansion1:ruin",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Give an ally 2 Ruin and +2|+2.",
+      "champion_spell_of": "expansion1:kragmaw",
+      "rarity": "epic",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:rubble_crow",
+      "name": "Rubble Crow",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy dies: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_kragmaw",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:wasteland_raider",
+      "name": "Wasteland Raider",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:ruin",
+        "quick_attack"
+      ],
+      "stacks": {
+        "expansion1:ruin": 1
+      },
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "support_of": "expansion1:champ_kragmaw",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:hollow_out",
+      "name": "Hollow Out",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen",
+          "max_power": 2
+        }
+      ],
+      "text": "Kill an enemy follower with 2 or less Power.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_kragmaw",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:ruinsong",
+      "name": "Ruinsong",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:ruin"
+      ],
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "strongest_ally",
+          "keyword": "expansion1:ruin",
+          "amount": 1
+        },
+        {
+          "op": "grant_keyword",
+          "target": "strongest_ally",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Give your strongest ally 1 Ruin and Overwhelm.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_kragmaw",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:dust_eater",
+      "name": "Dust Eater",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "weakest_enemy_follower"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Kill the weakest enemy follower.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_kragmaw",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:ruined_shrine",
+      "name": "Ruined Shrine",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "weakest_enemy_follower",
+              "max_power": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Kill the weakest enemy follower if it has 1 Power or less.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_kragmaw",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:end_of_days",
+      "name": "End of Days",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:ruin"
+      ],
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:ruin",
+          "amount": 1
+        }
+      ],
+      "text": "Give all allies 1 Ruin.",
+      "rarity": "epic",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_kragmaw",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:gorge_tyrant",
+      "name": "Gorge Tyrant",
+      "type": "unit",
+      "cost": 6,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "expansion1:ruin",
+        "fearsome"
+      ],
+      "stacks": {
+        "expansion1:ruin": 1
+      },
+      "rarity": "epic",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_kragmaw",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:wrecker",
+      "name": "Wrecker",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:ruin"
+      ],
+      "stacks": {
+        "expansion1:ruin": 1
+      },
+      "reward_pool": true,
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:cave_in",
+      "name": "Cave-In",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "weakest_enemy_follower"
+        }
+      ],
+      "text": "Kill the weakest enemy follower.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "skull",
+        "hue": 355
+      }
+    }
+  ]
+}

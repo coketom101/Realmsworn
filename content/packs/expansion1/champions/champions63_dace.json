@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_dace",
+      "name": "Dace Edgewise",
+      "card": "expansion1:dace",
+      "region": "Crimson Reach",
+      "homeland": "the gambling pits of Red Hollow",
+      "description": "Dace deals cards and knives with the same hands and never mixes them up. He always plays from the edge of the fan: the card nobody expects, the blade nobody saw coming.",
+      "playstyle": "tempo",
+      "themes": [
+        "evasion",
+        "engine"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_dace",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_shaved_deck",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:big_spender",
+        "expansion1:shove_the_pot"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:pit_dealer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Pit Dealers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:double_edge"
+            ]
+          },
+          "text": "Add a Double Edge to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:knife_juggler",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Blade Jugglers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_shaved_deck"
+            ]
+          },
+          "text": "Unlock the Shaved Deck relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:cardsharp_brawler",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Cardsharp Brawlers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:dace",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:flick",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Flick of the Wrists start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bottom_deal",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Bottom Deals start with Insight Rune"
+        }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "expansion1:double_edge",
+        "expansion1:dealers_table",
+        "expansion1:red_hollow_ace"
+      ]
+    }
+  ]
+}

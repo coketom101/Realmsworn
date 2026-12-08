@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_brea",
+      "name": "The Trapper of Hollowfen (starter)",
+      "champion": "expansion1:brea",
+      "format": "starter",
+      "cards": {
+        "expansion1:brea": 2,
+        "expansion1:watch_your_step": 2,
+        "expansion1:bramble_snare": 2,
+        "expansion1:leech_pit": 2,
+        "expansion1:hex_tripwire": 2,
+        "expansion1:reed_lurker": 2,
+        "expansion1:trapper_apprentice": 2,
+        "expansion1:bog_hound": 2,
+        "expansion1:marsh_watcher": 2,
+        "expansion1:snare_setter": 2
+      }
+    }
+  ]
+}

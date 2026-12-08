@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_broken_siege_chain",
+      "name": "Broken Siege Chain",
+      "rarity": "epic",
+      "text": "Kragmaw only. Game Start: Give your champion cards 1 Ruin Everywhere.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "expansion1:ruin",
+              "amount": 1,
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_kragmaw"
+    }
+  ]
+}

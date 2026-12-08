@@ -758,6 +758,60 @@
       ]
     },
     {
+      "id": "expansion1:journey_aurenne",
+      "name": "The Journey of Aurenne the Uncrowned",
+      "champion": "expansion1:champ_aurenne",
+      "story": [
+        {
+          "name": "The Crown on the Road",
+          "intro": "The stolen crown was seen in {adventure}, on the head of a bandit chief.",
+          "outro": "Aurenne knocked him off his horse. She did not put the crown on. Not yet."
+        },
+        {
+          "name": "The False Court",
+          "intro": "A lord in {adventure} has crowned himself and built a court of liars.",
+          "outro": "Aurenne walked into his hall alone. His court knelt to her before he could stand."
+        },
+        {
+          "name": "The Kingmakers",
+          "intro": "The old kingmakers meet in {adventure} to choose a new ruler.",
+          "outro": "They argued for a week. Aurenne waited outside. On the eighth day they came out and bowed."
+        },
+        {
+          "name": "The Iron Throne",
+          "intro": "The throne of Varrow stands empty in {adventure}, and every pretender wants it.",
+          "outro": "Aurenne climbed the steps with the crown in her hand. Nobody tried to stop her."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_aurick",
+      "name": "The Journey of Aurick Tonewell",
+      "champion": "expansion1:champ_aurick",
+      "story": [
+        {
+          "name": "The Silent Harbour",
+          "intro": "Nobody in {adventure} has sung for a year.",
+          "outro": "Aurick started a shanty on the dock. By the third verse the whole town had joined."
+        },
+        {
+          "name": "The Rival Choir",
+          "intro": "A rival crew in {adventure} claims the best voices on the coast.",
+          "outro": "They were good. Aurick's crew was louder, and louder wins."
+        },
+        {
+          "name": "Off Key",
+          "intro": "Something under {adventure} hates music.",
+          "outro": "Aurick sang to it anyway. It hated the music less by the end."
+        },
+        {
+          "name": "The Deep Song",
+          "intro": "The oldest thing in the sea lies under {adventure}, waiting for the right tune.",
+          "outro": "Aurick found the tune. It came up singing."
+        }
+      ]
+    },
+    {
       "id": "expansion1:journey_ruska",
       "name": "The Journey of Ruska Redmane",
       "champion": "expansion1:champ_ruska",
@@ -1622,6 +1676,33 @@
       ]
     },
     {
+      "id": "expansion1:journey_brea",
+      "name": "The Journey of Brea Thornwick",
+      "champion": "expansion1:champ_brea",
+      "story": [
+        {
+          "name": "The Lost Patrol",
+          "intro": "A patrol marched into {adventure} and never came out.",
+          "outro": "Brea found them all in her traps, unhurt and very embarrassed. She let them go."
+        },
+        {
+          "name": "The Poacher's Path",
+          "intro": "A poacher is setting cruel traps across {adventure}.",
+          "outro": "Brea set better ones. The poacher stepped in all of them."
+        },
+        {
+          "name": "The Hunt",
+          "intro": "Something big and hungry hunts the paths of {adventure}.",
+          "outro": "Brea let it chase her. She knew exactly where every path ended."
+        },
+        {
+          "name": "The Heart of the Fen",
+          "intro": "The oldest thing in {adventure} wants the marsh for itself.",
+          "outro": "The whole fen was a trap, and Brea had been setting it all her life."
+        }
+      ]
+    },
+    {
       "id": "expansion1:journey_celandine",
       "name": "The Journey of Celandine Galefair",
       "champion": "expansion1:champ_celandine",
@@ -1645,6 +1726,303 @@
           "name": "The Whole Mountain Sings",
           "intro": "Celandine wants every chime in {adventure} to ring at once.",
           "outro": "They did. People heard it in the valley, and nobody there has forgotten it."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_cyrene",
+      "name": "The Journey of Cyrene Stillword",
+      "champion": "expansion1:champ_cyrene",
+      "story": [
+        {
+          "name": "The Loud Mage",
+          "intro": "A mage in {adventure} casts spells in the street to frighten people.",
+          "outro": "Cyrene struck out every one. He is learning to juggle instead."
+        },
+        {
+          "name": "The Forbidden Spell",
+          "intro": "Someone in {adventure} is writing a spell that must never be cast.",
+          "outro": "Cyrene read it once. Then she unwove every word."
+        },
+        {
+          "name": "The Trial",
+          "intro": "A war-witch of {adventure} stands trial for breaking the peace.",
+          "outro": "The witch cast her worst spell in the courtroom. It never happened."
+        },
+        {
+          "name": "The Last Word",
+          "intro": "The oldest spell in the world is waking under {adventure}.",
+          "outro": "Cyrene had the last word. It was \"no\"."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_dace",
+      "name": "The Journey of Dace Edgewise",
+      "champion": "expansion1:champ_dace",
+      "story": [
+        {
+          "name": "The Crooked Game",
+          "intro": "The card tables of {adventure} are rigged.",
+          "outro": "Dace played anyway. By the end, the table was rigged for him."
+        },
+        {
+          "name": "The Duel of Cards",
+          "intro": "A champion knife-thrower in {adventure} has never missed.",
+          "outro": "Neither had Dace. They called it a draw and split the pot."
+        },
+        {
+          "name": "The Stolen Ace",
+          "intro": "Someone in {adventure} stole Dace's lucky card.",
+          "outro": "He got it back from the edge of their own hand. They never felt a thing."
+        },
+        {
+          "name": "The House Always Wins",
+          "intro": "The house in {adventure} has never lost a game.",
+          "outro": "Dace dealt from the edge all night. The house is his now."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_halja",
+      "name": "The Journey of Halja Fivefold",
+      "champion": "expansion1:champ_halja",
+      "story": [
+        {
+          "name": "The Shard in the Ice",
+          "intro": "A Key Shard has turned up frozen in a lake in {adventure}.",
+          "outro": "Halja cut it out of the ice herself. The lake has never frozen since."
+        },
+        {
+          "name": "The Collector",
+          "intro": "A merchant in {adventure} has been buying up strange shards.",
+          "outro": "He had two real ones and forty fakes. Halja paid him for the real ones. Generously."
+        },
+        {
+          "name": "Four of Five",
+          "intro": "Four shards are found, and the fifth is somewhere in {adventure}.",
+          "outro": "Halja found it in the last place she looked. It was in her own pocket. It always is."
+        },
+        {
+          "name": "The Door Under Hrimhall",
+          "intro": "Someone in {adventure} has the whole key and means to use it.",
+          "outro": "Halja took the key back at the very threshold. She did not look through the door. Nearly."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_hettle",
+      "name": "The Journey of Hettle Mossbrood",
+      "champion": "expansion1:champ_hettle",
+      "story": [
+        {
+          "name": "The Lost Sprouts",
+          "intro": "Three of Hettle's moss sprouts wandered off into {adventure}.",
+          "outro": "She found them huddled under a stone. By then they were one sprout, and it was very large."
+        },
+        {
+          "name": "The Dry Season",
+          "intro": "No rain has fallen on {adventure} for a month, and the moss is dying.",
+          "outro": "Hettle sat in the dust and waited. The moss came back around her, and the rain came after it."
+        },
+        {
+          "name": "The Wolf Pack",
+          "intro": "A pack of wolves is hunting Hettle's brood through {adventure}.",
+          "outro": "The wolves found three bramble pups. Then they found one bramble wolf, and ran."
+        },
+        {
+          "name": "The Green Tide",
+          "intro": "The forest of {adventure} has been cut down to the stumps.",
+          "outro": "Hettle walked through it once, slowly. Behind her the whole valley turned green."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_hilde",
+      "name": "The Journey of Hilde Gantry",
+      "champion": "expansion1:champ_hilde",
+      "story": [
+        {
+          "name": "The Stuck Gate",
+          "intro": "The gate of {adventure} has been stuck shut for a hundred years.",
+          "outro": "Hilde brought one ram and forty friends. The gate is open now. So is most of the wall."
+        },
+        {
+          "name": "The Missing Crew",
+          "intro": "Hilde's crew went to {adventure} for parts and never came back.",
+          "outro": "She went after them with a ballista and no crew. She came back with both."
+        },
+        {
+          "name": "The Rival Yard",
+          "intro": "A rival engineer in {adventure} claims his engines need no crew at all.",
+          "outro": "His engines did not need a crew. They did not need to work either, it turned out."
+        },
+        {
+          "name": "The Great Siege",
+          "intro": "An iron fortress in {adventure} has never fallen.",
+          "outro": "Hilde built an engine taller than its walls. It fell by lunchtime."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_ilyo",
+      "name": "The Journey of Master Ilyo Stillwater",
+      "champion": "expansion1:champ_ilyo",
+      "story": [
+        {
+          "name": "The Rude Student",
+          "intro": "A loud young fighter in {adventure} wants to test the old master.",
+          "outro": "Ilyo raised one palm. The fighter is his student now. He sweeps the dojo."
+        },
+        {
+          "name": "The Bandit Pass",
+          "intro": "Bandits hold the mountain pass of {adventure}.",
+          "outro": "Ilyo walked through. Behind him, the bandits sat down to think about their lives."
+        },
+        {
+          "name": "The Rival School",
+          "intro": "A rival dojo in {adventure} teaches a hundred moves.",
+          "outro": "They showed him all hundred. He showed them one."
+        },
+        {
+          "name": "The Still Point",
+          "intro": "At the heart of {adventure} is a storm that never stops.",
+          "outro": "Ilyo stepped into the eye of it and stood still. The storm stopped to watch."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_ivo",
+      "name": "The Journey of Ivo Brassheart",
+      "champion": "expansion1:champ_ivo",
+      "story": [
+        {
+          "name": "The Cold Boiler",
+          "intro": "The great boiler-fort of {adventure} has gone cold.",
+          "outro": "Ivo lit it again and turned it all the way up. It is very warm now."
+        },
+        {
+          "name": "The Siege of Steam",
+          "intro": "An army is camped around {adventure}, waiting for the walls to fall.",
+          "outro": "Ivo opened every valve at once. The army left, damp."
+        },
+        {
+          "name": "Too Much Pressure",
+          "intro": "The engineers of {adventure} say Ivo's armour will burst.",
+          "outro": "It nearly did. Three soldiers came out of the steam instead."
+        },
+        {
+          "name": "The Boiling Heart",
+          "intro": "A heart of molten iron beats under {adventure}.",
+          "outro": "Ivo matched its pressure, beat for beat. Then he went past it."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_kragmaw",
+      "name": "The Journey of Kragmaw the Ruinous",
+      "champion": "expansion1:champ_kragmaw",
+      "story": [
+        {
+          "name": "The Toll Bridge",
+          "intro": "Bandits in {adventure} have built a toll bridge right across Kragmaw's path.",
+          "outro": "Kragmaw did not pay. There is no bridge now, and no bandits either."
+        },
+        {
+          "name": "The Siege That Never Ended",
+          "intro": "An old siege still grinds on in {adventure}, long after its reasons died.",
+          "outro": "Kragmaw remembered the sound of it and came to look. Both armies went home."
+        },
+        {
+          "name": "The Last Wall",
+          "intro": "The last wall of old Karsk still stands in {adventure}.",
+          "outro": "Kragmaw leaned on it, the way it used to lean on walls in the war. Then it walked on."
+        },
+        {
+          "name": "The Red Sky",
+          "intro": "The sky over {adventure} has gone red, and an army waits under it.",
+          "outro": "Kragmaw walked into the army. Where it walked, the army simply was not."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_mabyn",
+      "name": "The Journey of Mabyn Pagewright",
+      "champion": "expansion1:champ_mabyn",
+      "story": [
+        {
+          "name": "The Unfinished Saga",
+          "intro": "A saga about {adventure} stops half way, and the people in it are stuck.",
+          "outro": "Mabyn wrote them a better middle and a much better ending. They thanked her and walked out of the book."
+        },
+        {
+          "name": "The Thief of Pages",
+          "intro": "Somebody in {adventure} is tearing pages out of Mabyn's books.",
+          "outro": "She wrote the thief into a story about a thief who gets caught. It came true by morning."
+        },
+        {
+          "name": "The Falling Sky",
+          "intro": "The stars over {adventure} have started to fall early.",
+          "outro": "Mabyn turned the page faster than they could fall. The sky caught up, and stayed up."
+        },
+        {
+          "name": "The Last Page",
+          "intro": "The final chapter of the Starweald is being written in {adventure}.",
+          "outro": "Mabyn wrote it herself. It ends with everyone home and the lanterns lit."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_maelis",
+      "name": "The Journey of Maelis Fogwater",
+      "champion": "expansion1:champ_maelis",
+      "story": [
+        {
+          "name": "The Wrong Ship",
+          "intro": "The navy of {adventure} has boarded a smuggler's ship.",
+          "outro": "Every sailor on board turned out to be someone else. The navy left in rowing boats."
+        },
+        {
+          "name": "The Masked Ball",
+          "intro": "A pirate lord in {adventure} throws a masked ball to catch Maelis.",
+          "outro": "She came. So did her whole crew. Nobody caught anybody."
+        },
+        {
+          "name": "The Face",
+          "intro": "A spy in {adventure} has sold a picture of Maelis's face.",
+          "outro": "It was a picture of someone else's face. It always is."
+        },
+        {
+          "name": "Out of the Fog",
+          "intro": "A great fleet waits in {adventure} to end the smugglers for good.",
+          "outro": "Maelis sailed into the fog with one ship. She came out with forty."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_merrit",
+      "name": "The Journey of Merrit Kinsworth",
+      "champion": "expansion1:champ_merrit",
+      "story": [
+        {
+          "name": "The Lonely Fawn",
+          "intro": "A fawn in {adventure} lost its twin and will not wake.",
+          "outro": "Merrit found the other one hiding in a stump. They woke up as a stag."
+        },
+        {
+          "name": "The Silent Wood",
+          "intro": "Every creature in {adventure} has fallen into a sleep it cannot leave.",
+          "outro": "Merrit sang them awake two at a time. It took all night."
+        },
+        {
+          "name": "The Poacher",
+          "intro": "Someone in {adventure} is catching young animals in pairs.",
+          "outro": "Merrit opened every cage. The poacher met the grown-ups."
+        },
+        {
+          "name": "The Old Twins",
+          "intro": "Two ancient beasts sleep under {adventure}, apart for a thousand years.",
+          "outro": "Merrit brought them back together. The whole wood woke up to watch."
         }
       ]
     },
@@ -1676,6 +2054,60 @@
       ]
     },
     {
+      "id": "expansion1:journey_ondine",
+      "name": "The Journey of Ondine Vatwright",
+      "champion": "expansion1:champ_ondine",
+      "story": [
+        {
+          "name": "The Broken Army",
+          "intro": "An army of clockwork soldiers lies broken in {adventure}.",
+          "outro": "Ondine took them home in a wheelbarrow. They came back as one very large soldier."
+        },
+        {
+          "name": "The Missing Vat",
+          "intro": "Someone in {adventure} stole Ondine's best vat.",
+          "outro": "She found it. Something had already climbed out of it. They became friends."
+        },
+        {
+          "name": "The Monster Hunter",
+          "intro": "A hunter in {adventure} has come for Ondine's creations.",
+          "outro": "He met the biggest one. He works in the cellar now, mopping."
+        },
+        {
+          "name": "The Great Work",
+          "intro": "Under {adventure} lies the biggest vat ever built.",
+          "outro": "Ondine filled it. The thing that climbed out had seventeen keywords."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_orsolya",
+      "name": "The Journey of Orsolya and Imre",
+      "champion": "expansion1:champ_orsolya",
+      "story": [
+        {
+          "name": "The Cold Forge",
+          "intro": "The great forge of {adventure} has gone cold.",
+          "outro": "Orsolya brought the hammer. Imre brought the bellows. The forge has not been cold since."
+        },
+        {
+          "name": "The Lost Brother",
+          "intro": "Imre wandered into {adventure} chasing a spark and got lost.",
+          "outro": "Orsolya found him by following the smoke. He had built a forge out of rocks."
+        },
+        {
+          "name": "The Rival Smiths",
+          "intro": "Two rival smiths in {adventure} each claim to be the best.",
+          "outro": "The twins beat both of them. Then they hired both of them."
+        },
+        {
+          "name": "One Fire",
+          "intro": "A thing of living ice sleeps under {adventure}.",
+          "outro": "Alone, either twin would have frozen. Together they made a fire it could not put out."
+        }
+      ]
+    },
+    {
       "id": "expansion1:journey_ottoline",
       "name": "The Journey of Ottoline Tickwell",
       "champion": "expansion1:champ_ottoline",
@@ -1699,6 +2131,114 @@
           "name": "The Last Tick",
           "intro": "An iron fortress blocks the way through {adventure}, and its walls have never fallen.",
           "outro": "Ottoline planted one charge, then another, then all of them. The walls fell in perfect order."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_pascal",
+      "name": "The Journey of Pascal Brightbow",
+      "champion": "expansion1:champ_pascal",
+      "story": [
+        {
+          "name": "The Silent Tavern",
+          "intro": "Music has been banned in a tavern in {adventure}.",
+          "outro": "Pascal hummed. Then the barman hummed. By midnight the magistrate was dancing on the table."
+        },
+        {
+          "name": "The Rival Bard",
+          "intro": "A rival bard in {adventure} claims he knows every song in Saltspire.",
+          "outro": "Pascal played him one song. It never ended. The rival is still trying to learn the ending."
+        },
+        {
+          "name": "The Drowned Choir",
+          "intro": "The ghosts of a drowned ship's choir sing every night off {adventure}.",
+          "outro": "Pascal sang the harmony. They finally finished their song, and went quietly to sleep."
+        },
+        {
+          "name": "The Storm Song",
+          "intro": "A storm is bearing down on {adventure}, and the harbour is full of ships.",
+          "outro": "Pascal played louder than the storm. The storm, in the end, sang along."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_raskol",
+      "name": "The Journey of Raskol Deepfield",
+      "champion": "expansion1:champ_raskol",
+      "story": [
+        {
+          "name": "The Wrong Valley",
+          "intro": "The army waiting in {adventure} chose the ground for the battle.",
+          "outro": "Raskol stamped twice. They were standing on a frozen lake."
+        },
+        {
+          "name": "The Thaw",
+          "intro": "Something in {adventure} is melting the old glaciers.",
+          "outro": "Raskol found it and built a new glacier on top of it."
+        },
+        {
+          "name": "The Missing Pass",
+          "intro": "The mountain pass through {adventure} has vanished in a single night.",
+          "outro": "Raskol made a new one. It is a little to the left."
+        },
+        {
+          "name": "The Last Mountain",
+          "intro": "An old power in {adventure} wants to flatten the world.",
+          "outro": "Raskol stood up. It turned out he was the mountain."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_sorrel",
+      "name": "The Journey of Sorrel Blackthorn",
+      "champion": "expansion1:champ_sorrel",
+      "story": [
+        {
+          "name": "The Uninvited Guest",
+          "intro": "A knight from {adventure} came to trample Sorrel's garden.",
+          "outro": "He touched one rose on the way in. He did not make it to the gate."
+        },
+        {
+          "name": "The Antidote",
+          "intro": "A sickness is spreading through {adventure}, and only one plant cures it.",
+          "outro": "Sorrel grows that one too. She said it was the least poisonous thing she owns."
+        },
+        {
+          "name": "The Rival Garden",
+          "intro": "Another witch in {adventure} claims her poisons are deadlier.",
+          "outro": "They traded gifts. Only Sorrel wore gloves."
+        },
+        {
+          "name": "The Black Bloom",
+          "intro": "The great black rose of {adventure} blooms once a century.",
+          "outro": "Sorrel picked it at midnight. Every thorn in the Hollowfen turned to follow her home."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_wilmot",
+      "name": "The Journey of Wilmot Latterday",
+      "champion": "expansion1:champ_wilmot",
+      "story": [
+        {
+          "name": "The Hurried Town",
+          "intro": "Everyone in {adventure} is rushing to beat a coming fire.",
+          "outro": "Wilmot sat down and had tea. The fire went round him."
+        },
+        {
+          "name": "The Unlit Beacon",
+          "intro": "The great beacon of {adventure} will not light.",
+          "outro": "Wilmot lit a fuse a week long. It lit on time, to the minute."
+        },
+        {
+          "name": "The Impatient Rival",
+          "intro": "A young fire-mage in {adventure} says Wilmot is too slow.",
+          "outro": "The young mage burned out by lunch. Wilmot's fuses were still going at supper."
+        },
+        {
+          "name": "The Last Fuse",
+          "intro": "A fuse laid a hundred years ago runs under {adventure}.",
+          "outro": "Wilmot followed it to the end and lit it. He'd always wanted to see what it did."
         }
       ]
     }

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_kragmaw_1",
+      "name": "Hungry Earth",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_kragmaw",
+      "text": "Game Start: Create a Taste of Ruin in hand and count 2 enemies toward Kragmaw's level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:taste_of_ruin"
+            },
+            {
+              "op": "add_counter",
+              "counter": "ruined",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_kragmaw_2",
+      "name": "Broken Chains",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_kragmaw",
+      "text": "Game Start: Gain 1 mana gem and create a Ruinsworn Cultist in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:ruinsworn_cultist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_kragmaw_3",
+      "name": "Ruin Upon Ruin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_kragmaw",
+      "text": "When an ally with Ruin attacks: Give it 1 more Ruin and +2|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "expansion1:ruin",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "expansion1:ruin",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_kragmaw_4",
+      "name": "Spreading Ruin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_kragmaw",
+      "text": "Round Start: Give your allies with Ruin Everywhere 1 more Ruin.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:ruin",
+              "amount": 1,
+              "with_keyword": "expansion1:ruin",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_kragmaw_5",
+      "name": "Feast on Rubble",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_kragmaw",
+      "text": "Kragmaw carries Maw-Tooth Torc (+2|+1, Quick Attack). When an enemy dies: Grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_kragmaw_6",
+      "name": "World-Ender",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_kragmaw",
+      "text": "Round Start: Give all allies 1 Ruin.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:ruin",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

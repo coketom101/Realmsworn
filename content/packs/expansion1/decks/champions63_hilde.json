@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_hilde",
+      "name": "Siege-Mistress (starter)",
+      "champion": "expansion1:hilde",
+      "format": "starter",
+      "cards": {
+        "expansion1:hilde": 2,
+        "expansion1:raise_the_engines": 2,
+        "expansion1:unmanned_ballista": 2,
+        "expansion1:battering_ram": 2,
+        "expansion1:deck_crewman": 2,
+        "expansion1:gantry_rigger": 2,
+        "expansion1:all_hands": 2,
+        "expansion1:oiled_gears": 2,
+        "expansion1:apprentice_wright": 2,
+        "expansion1:shield_crew": 2
+      }
+    }
+  ]
+}

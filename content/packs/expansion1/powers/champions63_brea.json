@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_brea_1",
+      "name": "Old Tricks",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brea",
+      "text": "Game Start: Set a Hex Tripwire. Brea counts 1 sprung Snare toward her level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "set_snare",
+              "card": "expansion1:hex_tripwire"
+            },
+            {
+              "op": "add_counter",
+              "counter": "snares_sprung",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brea_2",
+      "name": "Muddy Boots",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brea",
+      "text": "Game Start: Gain 1 mana gem and create a Trapper's Apprentice in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:trapper_apprentice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brea_3",
+      "name": "Spring-Loaded",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brea",
+      "text": "When a Snare springs: Grant your champions +1|+1 and deal 1 to the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brea_4",
+      "name": "Every Path Covered",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brea",
+      "text": "Round End: Set a Briar Tripwire.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "set_snare",
+              "card": "expansion1:bramble_snare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brea_5",
+      "name": "Know the Ground",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brea",
+      "text": "Brea carries Thornwick Snare-Pole (+2|+2, Elusive). When a Snare springs: Grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_brea_6",
+      "name": "The Whole Fen Bites",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_brea",
+      "text": "When a Snare springs: Set a Mire Sinkhole.",
+      "abilities": [
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "set_snare",
+              "card": "expansion1:mire_sinkhole"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

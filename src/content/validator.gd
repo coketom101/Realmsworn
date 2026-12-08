@@ -1563,6 +1563,12 @@ func _param(kind, v, extra, depth):
 				_err("unknown keyword " + str(v))
 		"card":
 			_card_ref(v, extra)
+		"card_list":
+			if typeof(v) != TYPE_ARRAY or v.is_empty():
+				_err("needs a list of cards")
+			else:
+				for one in v:
+					_card_ref(one, extra)
 		"unit_card":
 			_card_ref(v, extra, true)
 		"board_card":
@@ -1654,7 +1660,7 @@ func _param(kind, v, extra, depth):
 			if not _is_power(v, extra):
 				_err("unknown power or relic " + str(v))
 
-const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod", "subtype_count", "region_count"]
+const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod", "subtype_count", "region_count", "countdown", "hand_distinct"]
 
 func _value(v, depth):
 	if _is_int(v):
@@ -1689,6 +1695,12 @@ func _value(v, depth):
 				_err("region_count needs a region name")
 			if v.has("in") and not v["in"] in ["board", "hand", "deck", "dead"]:
 				_err("region_count in must be board, hand, deck or dead")
+		"countdown":
+			if str(v["countdown"]) != "self":
+				_err("countdown must be self")
+		"hand_distinct":
+			if typeof(v["hand_distinct"]) != TYPE_STRING or not _subtype_name(v["hand_distinct"]):
+				_err("hand_distinct needs a subtype (a lowercase word)")
 		"nexus", "nexus_max":
 			if not v[key] in ["own", "enemy"]:
 				_err("%s must be own or enemy" % key)

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_book_of_struck_spells",
+      "name": "Book of Struck Spells",
+      "rarity": "epic",
+      "text": "Cyrene only. Game Start: Create a Snip the Thread and a Sealed Lips in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:snip_the_thread"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:sealed_lips"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_cyrene"
+    }
+  ]
+}

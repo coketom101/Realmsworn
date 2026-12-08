@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_aurenne",
+      "name": "Uncrowned Queen (starter)",
+      "champion": "expansion1:aurenne",
+      "format": "starter",
+      "cards": {
+        "expansion1:aurenne": 2,
+        "expansion1:seize_the_crown": 2,
+        "expansion1:pretenders_page": 2,
+        "expansion1:iron_courtier": 2,
+        "expansion1:crownguard": 2,
+        "expansion1:usurpers_cut": 2,
+        "expansion1:throne_herald": 2,
+        "expansion1:iron_oath": 2,
+        "expansion1:crown_squire": 2,
+        "expansion1:court_spy": 2
+      }
+    }
+  ]
+}

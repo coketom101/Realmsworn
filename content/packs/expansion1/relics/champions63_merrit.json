@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_pair_of_acorns",
+      "name": "Pair of Acorns",
+      "rarity": "epic",
+      "text": "Merrit only. Game Start: Summon a Dozing Fawn.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:dozing_fawn"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_merrit"
+    }
+  ]
+}

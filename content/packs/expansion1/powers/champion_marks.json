@@ -765,6 +765,80 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_aurenne",
+   "name": "Mark of the Uncrowned",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally strikes the enemy Nexus while you hold the Regalia: Grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "holds_regalia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_aurick",
+   "name": "Mark of the Shanty-Master",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: With 4 or more allies, grant your champions Everywhere +1|+1 and summon a Cabin Tenor.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "allies"
+         },
+         "op": ">=",
+         "right": 4
+        }
+       ],
+       "everywhere": true
+      },
+      {
+       "op": "summon",
+       "card": "expansion1:cabin_tenor",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "allies"
+         },
+         "op": ">=",
+         "right": 4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_ruska",
    "name": "Mark of the Longship",
    "rarity": "epic",
@@ -1759,6 +1833,28 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_brea",
+   "name": "Mark of the Trapper",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Snare springs: Grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "snare_sprung",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_celandine",
    "name": "Mark of the Chime-Keeper",
    "rarity": "epic",
@@ -1774,6 +1870,298 @@
        "target": "ally_champions",
        "power": 0,
        "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_cyrene",
+   "name": "Mark of the Last Word",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Once a round, when you cast a spell: Draw 1 and grant your champions +0|+1.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_dace",
+   "name": "Mark of the Knife-Dealer",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a card from an edge of your hand: Grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "played_from_edge"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_halja",
+   "name": "Mark of the Fivefold Key",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If you hold 3 or more different Key Shards, grant your champions Everywhere +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "hand_distinct": "keyshard"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hettle",
+   "name": "Mark of the Mossmother",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally coalesces: Grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_coalesces",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hilde",
+   "name": "Mark of the Siege-Mistress",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a construct: Grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ilyo",
+   "name": "Mark of the Still Palm",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion uses its Signature Move: Grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "signature_move",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ivo",
+   "name": "Mark of the Overpressure Knight",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a Surged card: Grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "surged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_kragmaw",
+   "name": "Mark of the Ruinous",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an enemy dies while you attack: Grant your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "attackers"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_mabyn",
+   "name": "Mark of the Star-Scribe",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Chronicle of yours ends: Draw 1.",
+   "abilities": [
+    {
+     "trigger": "ally_countdown_completes",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "chronicle"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_maelis",
+   "name": "Mark of the Fog Queen",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally unveils: Grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_unveils",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_merrit",
+   "name": "Mark of the Twinwood",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When Kindred wake: Grant your champions +2|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_coalesces",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 2,
+       "health": 0,
        "duration": "permanent"
       }
      ]
@@ -1809,6 +2197,61 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_ondine",
+   "name": "Mark of the Vat-Mother",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If 2 or more allies have died, grant your champions Everywhere +2|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "dead_allies"
+         },
+         "op": ">=",
+         "right": 2
+        }
+       ],
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_orsolya",
+   "name": "Mark of the Twin Flames",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When Partners join: Grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "partners_join",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_ottoline",
    "name": "Mark of the Clocksapper",
    "rarity": "epic",
@@ -1833,6 +2276,122 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_pascal",
+   "name": "Mark of the Encore",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast a spell for the 3rd time in a round: Grant your champions +2|+2.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "spells_cast_round"
+       },
+       "op": "==",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_raskol",
+   "name": "Mark of the Landshaper",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you play a landmark: Grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "landmark"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_sorrel",
+   "name": "Mark of the Nightshade",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Bane kills a unit: Grant your champions +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "expansion1:bane"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_wilmot",
+   "name": "Mark of the Patient Flame",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Bide a Kindling Whelp for 2 rounds and grant your champions Everywhere +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "bide",
+       "card": "expansion1:ember_whelp",
+       "rounds": 2
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     }
@@ -2662,6 +3221,62 @@
        "health": 1,
        "duration": "permanent",
        "with_keyword": "expansion1:distorted",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_aurenne_6",
+   "name": "Mark of the Red-Stone Crown",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you hold the Regalia, grant your champions Everywhere +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "holds_regalia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_aurick_6",
+   "name": "Mark of the Deep Song",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Summon a Cabin Tenor and grant your deepkin Everywhere +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "expansion1:cabin_tenor"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "deepkin",
        "everywhere": true
       }
      ]
@@ -3593,6 +4208,52 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_brea_6",
+   "name": "Mark of the Hungry Fen",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Set a random Snare and grant your champions Everywhere +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "set_snare",
+          "card": "expansion1:bramble_snare"
+         }
+        ],
+        [
+         {
+          "op": "set_snare",
+          "card": "expansion1:leech_pit"
+         }
+        ],
+        [
+         {
+          "op": "set_snare",
+          "card": "expansion1:hex_tripwire"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_celandine_6",
    "name": "Mark of the High Wind",
    "rarity": "legendary",
@@ -3619,6 +4280,344 @@
        },
        "op": ">=",
        "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_cyrene_6",
+   "name": "Mark of the Silent Court",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Silence the weakest enemy and grant your champions Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "silence",
+       "target": "weakest_enemy"
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_dace_6",
+   "name": "Mark of the Last Card",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant the cards at the edges of your hand +2|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_edges",
+       "power": 2,
+       "health": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_halja_6",
+   "name": "Mark of the Sealed Vault",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Create a random Key Shard.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "create",
+          "card": "expansion1:shard_of_rime"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "expansion1:shard_of_embers"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "expansion1:shard_of_stone"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "expansion1:shard_of_gales"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "expansion1:shard_of_night"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hettle_6",
+   "name": "Mark of the Green Tide",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Summon a Moss Sprout and grant your Coalesce allies Everywhere +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "expansion1:moss_sprout"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_keyword": "expansion1:coalesce",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_hilde_6",
+   "name": "Mark of the Rolling Siege",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your constructs Everywhere +1|+1 and take 1 Crew off your allies.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "construct",
+       "everywhere": true
+      },
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "expansion1:crew",
+       "amount": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ilyo_6",
+   "name": "Mark of the Thousand Palms",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion uses its Signature Move: Grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "signature_move",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ivo_6",
+   "name": "Mark of the Boiling Heart",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Spill over 3 and grant your champions Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "spillover",
+       "below": 3
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_kragmaw_6",
+   "name": "Mark of the World-Ender",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Give your strongest ally 1 Ruin and +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_ally",
+       "keyword": "expansion1:ruin",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_mabyn_6",
+   "name": "Mark of the Starlit Margin",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Ripen. Grant your champions Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "ripen",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_maelis_6",
+   "name": "Mark of the Fog Fleet",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Create a random Veiled card in hand. When an ally unveils: Draw 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "create",
+          "card": "expansion1:hooded_smuggler"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "expansion1:cloaked_cutthroat"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "expansion1:fogbound_duelist"
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "trigger": "ally_unveils",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_merrit_6",
+   "name": "Mark of the Waking Herd",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your Kindred Everywhere +1|+1 and create a Pine Kit in hand.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "expansion1:kindred",
+       "everywhere": true
+      },
+      {
+       "op": "create",
+       "card": "expansion1:pine_kit"
       }
      ]
     }
@@ -3658,6 +4657,67 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_ondine_6",
+   "name": "Mark of the Great Vat",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Amalgam 2 and grant your constructs Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "amalgam",
+       "count": 2,
+       "card": "expansion1:vat_amalgam"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "construct",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_orsolya_6",
+   "name": "Mark of the One Forge",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your Partners Everywhere +1|+1 and your champions +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "expansion1:partners",
+       "everywhere": true
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_ottoline_6",
    "name": "Mark of the Grand Detonator",
    "rarity": "legendary",
@@ -3677,6 +4737,112 @@
        "op": "advance_countdown",
        "target": "all_ally_landmarks",
        "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_pascal_6",
+   "name": "Mark of the Tides' Song",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Reprise your last spell.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reprise",
+       "pick": "last"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_raskol_6",
+   "name": "Mark of the Moving Mountain",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If you have a landmark, grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "landmarks"
+         },
+         "op": ">=",
+         "right": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_sorrel_6",
+   "name": "Mark of the Poison Queen",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your two weakest allies Bane.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "expansion1:bane",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_other_ally",
+       "keyword": "expansion1:bane",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_wilmot_6",
+   "name": "Mark of the Last Fuse",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Bide a Slow Ember for 1 round and grant your champions Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "bide",
+       "card": "expansion1:slow_ember",
+       "rounds": 1
+      },
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     }

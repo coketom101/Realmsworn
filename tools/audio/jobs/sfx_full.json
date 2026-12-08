@@ -2422,6 +2422,24 @@
    "note": "keyword expansion1:allegiance"
   },
   {
+   "id": "kw_expansion1_amalgam",
+   "kind": "sfx",
+   "sound": "kw:expansion1:amalgam",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Amalgam: a dark ghostly swirl, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:amalgam"
+  },
+  {
+   "id": "kw_expansion1_armed",
+   "kind": "sfx",
+   "sound": "kw:expansion1:armed",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Armed: a ringing bell tone, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:armed"
+  },
+  {
    "id": "kw_expansion1_augury",
    "kind": "sfx",
    "sound": "kw:expansion1:augury",
@@ -2429,6 +2447,24 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Augury: a ringing bell tone, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:augury"
+  },
+  {
+   "id": "kw_expansion1_bane",
+   "kind": "sfx",
+   "sound": "kw:expansion1:bane",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Bane: a sharp blade swipe, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:bane"
+  },
+  {
+   "id": "kw_expansion1_bide",
+   "kind": "sfx",
+   "sound": "kw:expansion1:bide",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Bide: a crackling fire burst, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:bide"
   },
   {
    "id": "kw_expansion1_blaze",
@@ -2458,6 +2494,24 @@
    "note": "keyword expansion1:boar_spirit"
   },
   {
+   "id": "kw_expansion1_chronicle",
+   "kind": "sfx",
+   "sound": "kw:expansion1:chronicle",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Chronicle: a ticking wooden clock tock, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:chronicle"
+  },
+  {
+   "id": "kw_expansion1_coalesce",
+   "kind": "sfx",
+   "sound": "kw:expansion1:coalesce",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Coalesce: a plucked string with nature magic, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:coalesce"
+  },
+  {
    "id": "kw_expansion1_companion",
    "kind": "sfx",
    "sound": "kw:expansion1:companion",
@@ -2476,6 +2530,24 @@
    "note": "keyword expansion1:constellate"
   },
   {
+   "id": "kw_expansion1_crew",
+   "kind": "sfx",
+   "sound": "kw:expansion1:crew",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Crew: a metallic armour ring, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:crew"
+  },
+  {
+   "id": "kw_expansion1_distorted",
+   "kind": "sfx",
+   "sound": "kw:expansion1:distorted",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Distorted: a dark ghostly swirl, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:distorted"
+  },
+  {
    "id": "kw_expansion1_drill",
    "kind": "sfx",
    "sound": "kw:expansion1:drill",
@@ -2483,6 +2555,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Drill: a rallying drum hit, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:drill"
+  },
+  {
+   "id": "kw_expansion1_edgeplay",
+   "kind": "sfx",
+   "sound": "kw:expansion1:edgeplay",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Edgeplay: a sharp blade swipe, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:edgeplay"
   },
   {
    "id": "kw_expansion1_elk_spirit",
@@ -2501,6 +2582,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Exhibit: a ringing bell tone, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:exhibit"
+  },
+  {
+   "id": "kw_expansion1_fealty",
+   "kind": "sfx",
+   "sound": "kw:expansion1:fealty",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Fealty: a plucked string with nature magic, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:fealty"
   },
   {
    "id": "kw_expansion1_fireproof",
@@ -2530,6 +2620,24 @@
    "note": "keyword expansion1:flotsam"
   },
   {
+   "id": "kw_expansion1_harmonize",
+   "kind": "sfx",
+   "sound": "kw:expansion1:harmonize",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Harmonize: a bright glassy magical chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:harmonize"
+  },
+  {
+   "id": "kw_expansion1_key_shard",
+   "kind": "sfx",
+   "sound": "kw:expansion1:key_shard",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Key Shard: a crackle of frost, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:key_shard"
+  },
+  {
    "id": "kw_expansion1_kiln",
    "kind": "sfx",
    "sound": "kw:expansion1:kiln",
@@ -2537,6 +2645,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Kiln: a ringing bell tone, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:kiln"
+  },
+  {
+   "id": "kw_expansion1_kindred",
+   "kind": "sfx",
+   "sound": "kw:expansion1:kindred",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Kindred: a plucked string with nature magic, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:kindred"
   },
   {
    "id": "kw_expansion1_levy",
@@ -2564,6 +2681,24 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Owl Spirit: a dark ghostly swirl, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:owl_spirit"
+  },
+  {
+   "id": "kw_expansion1_partners",
+   "kind": "sfx",
+   "sound": "kw:expansion1:partners",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Partners: a bright glassy magical chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:partners"
+  },
+  {
+   "id": "kw_expansion1_prelude",
+   "kind": "sfx",
+   "sound": "kw:expansion1:prelude",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Prelude: a bright glassy magical chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:prelude"
   },
   {
    "id": "kw_expansion1_prototype",
@@ -2611,6 +2746,24 @@
    "note": "keyword expansion1:redline"
   },
   {
+   "id": "kw_expansion1_regalia",
+   "kind": "sfx",
+   "sound": "kw:expansion1:regalia",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Regalia: a ticking wooden clock tock, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:regalia"
+  },
+  {
+   "id": "kw_expansion1_reprise",
+   "kind": "sfx",
+   "sound": "kw:expansion1:reprise",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Reprise: a fast wind whoosh, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:reprise"
+  },
+  {
    "id": "kw_expansion1_resonant",
    "kind": "sfx",
    "sound": "kw:expansion1:resonant",
@@ -2647,6 +2800,15 @@
    "note": "keyword expansion1:rings"
   },
   {
+   "id": "kw_expansion1_ripen",
+   "kind": "sfx",
+   "sound": "kw:expansion1:ripen",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Ripen: a ticking wooden clock tock, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:ripen"
+  },
+  {
    "id": "kw_expansion1_rite",
    "kind": "sfx",
    "sound": "kw:expansion1:rite",
@@ -2654,6 +2816,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Rite: a ringing bell tone, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:rite"
+  },
+  {
+   "id": "kw_expansion1_ruin",
+   "kind": "sfx",
+   "sound": "kw:expansion1:ruin",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Ruin: a ringing bell tone, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:ruin"
   },
   {
    "id": "kw_expansion1_rune",
@@ -2674,6 +2845,24 @@
    "note": "keyword expansion1:saga"
   },
   {
+   "id": "kw_expansion1_shoulder",
+   "kind": "sfx",
+   "sound": "kw:expansion1:shoulder",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Shoulder: a short holy choir swell, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:shoulder"
+  },
+  {
+   "id": "kw_expansion1_signature_move",
+   "kind": "sfx",
+   "sound": "kw:expansion1:signature_move",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Signature Move: a plucked string with nature magic, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:signature_move"
+  },
+  {
    "id": "kw_expansion1_slumber",
    "kind": "sfx",
    "sound": "kw:expansion1:slumber",
@@ -2692,6 +2881,15 @@
    "note": "keyword expansion1:smelt"
   },
   {
+   "id": "kw_expansion1_snare",
+   "kind": "sfx",
+   "sound": "kw:expansion1:snare",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Snare: a sparkling chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:snare"
+  },
+  {
    "id": "kw_expansion1_spectacle",
    "kind": "sfx",
    "sound": "kw:expansion1:spectacle",
@@ -2699,6 +2897,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Spectacle: a plucked string with nature magic, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:spectacle"
+  },
+  {
+   "id": "kw_expansion1_spillover",
+   "kind": "sfx",
+   "sound": "kw:expansion1:spillover",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Spill Over: a plucked string with nature magic, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:spillover"
   },
   {
    "id": "kw_expansion1_spirit_walker",
@@ -2728,6 +2935,15 @@
    "note": "keyword expansion1:storm"
   },
   {
+   "id": "kw_expansion1_surge",
+   "kind": "sfx",
+   "sound": "kw:expansion1:surge",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Surge: a bright glassy magical chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:surge"
+  },
+  {
    "id": "kw_expansion1_swell",
    "kind": "sfx",
    "sound": "kw:expansion1:swell",
@@ -2737,6 +2953,15 @@
    "note": "keyword expansion1:swell"
   },
   {
+   "id": "kw_expansion1_terrain",
+   "kind": "sfx",
+   "sound": "kw:expansion1:terrain",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Terrain: a sparkling chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:terrain"
+  },
+  {
    "id": "kw_expansion1_thaw",
    "kind": "sfx",
    "sound": "kw:expansion1:thaw",
@@ -2744,6 +2969,24 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Short fantasy card game ability sound for a power called Thaw: a plucked string with nature magic, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "keyword expansion1:thaw"
+  },
+  {
+   "id": "kw_expansion1_unweave",
+   "kind": "sfx",
+   "sound": "kw:expansion1:unweave",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Unweave: a bright glassy magical chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:unweave"
+  },
+  {
+   "id": "kw_expansion1_veiled",
+   "kind": "sfx",
+   "sound": "kw:expansion1:veiled",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Veiled: a bright glassy magical chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword expansion1:veiled"
   },
   {
    "id": "kw_expansion1_wolf_spirit",
@@ -5086,6 +5329,33 @@
    "note": "champion expansion1:ambrel"
   },
   {
+   "id": "champ_expansion1_annis",
+   "kind": "sfx",
+   "sound": "champ:expansion1:annis",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Annis Blackmere. Character: Annis keeps a bowl of fen-water that shows people as they could be: crueller, stronger, a little wrong. Sound palette: eerie swamp bubbles, ghostly whispers and dripping water. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:annis"
+  },
+  {
+   "id": "champ_expansion1_aurenne",
+   "kind": "sfx",
+   "sound": "champ:expansion1:aurenne",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Aurenne the Uncrowned. Character: Aurenne was born to a crown that was stolen before she could wear it. Sound palette: a snare roll, a military brass call and clanking iron. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:aurenne"
+  },
+  {
+   "id": "champ_expansion1_aurick",
+   "kind": "sfx",
+   "sound": "champ:expansion1:aurick",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Aurick Tonewell. Character: Aurick leads the loudest crew on the coast. Sound palette: crashing waves, a creaking ship and a sea bell. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:aurick"
+  },
+  {
    "id": "champ_expansion1_brannoc",
    "kind": "sfx",
    "sound": "champ:expansion1:brannoc",
@@ -5093,6 +5363,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Brannoc Emberjaw. Character: Brannoc's jaw was broken by a falling ingot and reset by the smith who dropped it. Sound palette: molten metal pouring and a heavy anvil strike. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:brannoc"
+  },
+  {
+   "id": "champ_expansion1_brea",
+   "kind": "sfx",
+   "sound": "champ:expansion1:brea",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Brea Thornwick. Character: Brea knows every path through the Hollowfen, and every path through the Hollowfen has one of her traps on it. Sound palette: eerie swamp bubbles, ghostly whispers and dripping water. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:brea"
   },
   {
    "id": "champ_expansion1_brynja",
@@ -5138,6 +5417,24 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Corwen and Ilka. Character: The crown of Twinholt could only go to one of the twins, so their mother broke it in half. Sound palette: a snare roll, a military brass call and clanking iron. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:corwen"
+  },
+  {
+   "id": "champ_expansion1_cyrene",
+   "kind": "sfx",
+   "sound": "champ:expansion1:cyrene",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Cyrene Stillword. Character: Cyrene sits on the High Court of the Iron Dominion, where every spell cast in the city must first be written down. Sound palette: a snare roll, a military brass call and clanking iron. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:cyrene"
+  },
+  {
+   "id": "champ_expansion1_dace",
+   "kind": "sfx",
+   "sound": "champ:expansion1:dace",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Dace Edgewise. Character: Dace deals cards and knives with the same hands and never mixes them up. Sound palette: war drums, low brass and a harsh blood-red arena feel. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:dace"
   },
   {
    "id": "champ_expansion1_dagny",
@@ -5221,6 +5518,15 @@
    "note": "champion expansion1:hadda"
   },
   {
+   "id": "champ_expansion1_halja",
+   "kind": "sfx",
+   "sound": "champ:expansion1:halja",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Halja Fivefold. Character: The Fivefold Key opens the door under Hrimhall, and nobody alive knows what is behind it. Sound palette: icy crystalline chimes, cracking ice and cold wind. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:halja"
+  },
+  {
    "id": "champ_expansion1_hallam",
    "kind": "sfx",
    "sound": "champ:expansion1:hallam",
@@ -5237,6 +5543,24 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Sergeant Hask Drummond. Character: Hask has the loudest voice in the Iron Dominion. Sound palette: a snare roll, a military brass call and clanking iron. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:hask"
+  },
+  {
+   "id": "champ_expansion1_hettle",
+   "kind": "sfx",
+   "sound": "champ:expansion1:hettle",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Hettle Mossbrood. Character: Hettle keeps a brood of moss-things that are small, soft and harmless one at a time. Sound palette: rustling leaves, a wooden flute and a creaking old tree. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:hettle"
+  },
+  {
+   "id": "champ_expansion1_hilde",
+   "kind": "sfx",
+   "sound": "champ:expansion1:hilde",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Hilde Gantry. Character: Hilde builds siege engines too big for one person to work, and she never works alone. Sound palette: ticking clockwork, brass gears whirring and a puff of steam. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:hilde"
   },
   {
    "id": "champ_expansion1_hrodna",
@@ -5275,6 +5599,15 @@
    "note": "champion expansion1:ilvane"
   },
   {
+   "id": "champ_expansion1_ilyo",
+   "kind": "sfx",
+   "sound": "champ:expansion1:ilyo",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Master Ilyo Stillwater. Character: Master Ilyo has taught the same move for sixty years. Sound palette: celestial harp shimmer, starlight chimes and a soft choir. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:ilyo"
+  },
+  {
    "id": "champ_expansion1_isveig",
    "kind": "sfx",
    "sound": "champ:expansion1:isveig",
@@ -5282,6 +5615,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Queen Isveig of the Long Winter. Character: Isveig has ruled the far north for longer than the oldest songs. Sound palette: icy crystalline chimes, cracking ice and cold wind. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:isveig"
+  },
+  {
+   "id": "champ_expansion1_ivo",
+   "kind": "sfx",
+   "sound": "champ:expansion1:ivo",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Ivo Brassheart. Character: Ivo's armour runs on a boiler, and Ivo runs it hot. Sound palette: a snare roll, a military brass call and clanking iron. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:ivo"
   },
   {
    "id": "champ_expansion1_juniper",
@@ -5302,6 +5644,15 @@
    "note": "champion expansion1:kesh"
   },
   {
+   "id": "champ_expansion1_kragmaw",
+   "kind": "sfx",
+   "sound": "champ:expansion1:kragmaw",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Kragmaw the Ruinous. Character: Kragmaw was a siege beast that outlived its masters, its war and its city. Sound palette: war drums, low brass and a harsh blood-red arena feel. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:kragmaw"
+  },
+  {
    "id": "champ_expansion1_livia",
    "kind": "sfx",
    "sound": "champ:expansion1:livia",
@@ -5311,6 +5662,24 @@
    "note": "champion expansion1:livia"
   },
   {
+   "id": "champ_expansion1_mabyn",
+   "kind": "sfx",
+   "sound": "champ:expansion1:mabyn",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Mabyn Pagewright. Character: Mabyn copies the stories the stars tell at night into books that never close. Sound palette: celestial harp shimmer, starlight chimes and a soft choir. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:mabyn"
+  },
+  {
+   "id": "champ_expansion1_maelis",
+   "kind": "sfx",
+   "sound": "champ:expansion1:maelis",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Maelis Fogwater. Character: Nobody has seen Maelis's face, and nobody aboard her fleet is who they say they are. Sound palette: crashing waves, a creaking ship and a sea bell. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:maelis"
+  },
+  {
    "id": "champ_expansion1_marisol",
    "kind": "sfx",
    "sound": "champ:expansion1:marisol",
@@ -5318,6 +5687,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Marisol Tidewarden, the Highwater. Character: Marisol keeps the Highwater Wall that holds the sea back from Saltspire. Sound palette: crashing waves, a creaking ship and a sea bell. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:marisol"
+  },
+  {
+   "id": "champ_expansion1_merrit",
+   "kind": "sfx",
+   "sound": "champ:expansion1:merrit",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Merrit Kinsworth. Character: In the Twinwood, nothing grows up alone. Sound palette: rustling leaves, a wooden flute and a creaking old tree. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:merrit"
   },
   {
    "id": "champ_expansion1_mordecai",
@@ -5356,6 +5734,15 @@
    "note": "champion expansion1:odran"
   },
   {
+   "id": "champ_expansion1_ondine",
+   "kind": "sfx",
+   "sound": "champ:expansion1:ondine",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Ondine Vatwright. Character: Ondine never wastes anything, least of all a fallen soldier. Sound palette: ticking clockwork, brass gears whirring and a puff of steam. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:ondine"
+  },
+  {
    "id": "champ_expansion1_oriel",
    "kind": "sfx",
    "sound": "champ:expansion1:oriel",
@@ -5374,6 +5761,15 @@
    "note": "champion expansion1:orrin"
   },
   {
+   "id": "champ_expansion1_orsolya",
+   "kind": "sfx",
+   "sound": "champ:expansion1:orsolya",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Orsolya and Imre. Character: Orsolya works the hammer and her little brother Imre works the bellows. Sound palette: a hammer on an anvil, roaring forge fire and embers. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:orsolya"
+  },
+  {
    "id": "champ_expansion1_ottavia",
    "kind": "sfx",
    "sound": "champ:expansion1:ottavia",
@@ -5381,6 +5777,24 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Marshal Ottavia Linewright. Character: Ottavia has drilled the Ninth Legion for thirty years. Sound palette: a snare roll, a military brass call and clanking iron. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:ottavia"
+  },
+  {
+   "id": "champ_expansion1_ottoline",
+   "kind": "sfx",
+   "sound": "champ:expansion1:ottoline",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Ottoline Tickwell. Character: Ottoline builds bombs the way other Gearhaven tinkers build clocks: small, neat and very punctual. Sound palette: ticking clockwork, brass gears whirring and a puff of steam. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:ottoline"
+  },
+  {
+   "id": "champ_expansion1_pascal",
+   "kind": "sfx",
+   "sound": "champ:expansion1:pascal",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Pascal Brightbow. Character: Pascal plays the harbour taverns every night, and no tune he plays is ever really over. Sound palette: crashing waves, a creaking ship and a sea bell. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:pascal"
   },
   {
    "id": "champ_expansion1_pell",
@@ -5408,6 +5822,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Quenna Halloway. Character: Quenna reads every wanted poster in the harbour twice: once for the reward, once for the spelling. Sound palette: crashing waves, a creaking ship and a sea bell. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:quenna"
+  },
+  {
+   "id": "champ_expansion1_raskol",
+   "kind": "sfx",
+   "sound": "champ:expansion1:raskol",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Raskol Deepfield. Character: Raskol does not fight on the ground he is given. Sound palette: icy crystalline chimes, cracking ice and cold wind. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:raskol"
   },
   {
    "id": "champ_expansion1_ruska",
@@ -5482,6 +5905,15 @@
    "note": "champion expansion1:sola"
   },
   {
+   "id": "champ_expansion1_sorrel",
+   "kind": "sfx",
+   "sound": "champ:expansion1:sorrel",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Sorrel Blackthorn. Character: Sorrel grows the deadliest garden in the Hollowfen and tends it with gloves she never takes off. Sound palette: eerie swamp bubbles, ghostly whispers and dripping water. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:sorrel"
+  },
+  {
    "id": "champ_expansion1_tansy",
    "kind": "sfx",
    "sound": "champ:expansion1:tansy",
@@ -5523,7 +5955,7 @@
    "sound": "champ:expansion1:thyra",
    "seconds": 2.0,
    "model": "eleven_text_to_sound_v3",
-   "prompt": "Signature arrival sting for a fantasy card game champion named Thyra Glasswinter. Character: Thyra sings to the giants asleep inside the glaciers, and the ice listens. Sound palette: icy crystalline chimes, cracking ice and cold wind. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Thyra Glasswinter. Character: Thyra raises tombs of glacier ice and sings to the giants asleep inside them. Sound palette: icy crystalline chimes, cracking ice and cold wind. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:thyra"
   },
   {
@@ -5579,6 +6011,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Wenna Hushfoot. Character: Wenna robs the hoard of an ice wyrm that sleeps under the battlefield. Sound palette: icy crystalline chimes, cracking ice and cold wind. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:wenna"
+  },
+  {
+   "id": "champ_expansion1_wilmot",
+   "kind": "sfx",
+   "sound": "champ:expansion1:wilmot",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Wilmot Latterday. Character: Everyone in Cinderholt is in a hurry except Wilmot. Sound palette: a hammer on an anvil, roaring forge fire and embers. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion expansion1:wilmot"
   },
   {
    "id": "champ_expansion1_wrack",

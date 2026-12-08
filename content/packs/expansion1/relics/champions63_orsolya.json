@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_shared_ember",
+      "name": "Shared Ember",
+      "rarity": "epic",
+      "text": "Orsolya only. Game Start: Summon an Ash Pup.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:ash_pup"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_orsolya"
+    }
+  ]
+}

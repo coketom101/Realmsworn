@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_ondine",
+      "name": "The Vat-Mother (starter)",
+      "champion": "expansion1:ondine",
+      "format": "starter",
+      "cards": {
+        "expansion1:ondine": 2,
+        "expansion1:best_of_both": 2,
+        "expansion1:vat_rat": 2,
+        "expansion1:willing_subject": 2,
+        "expansion1:spare_parts_golem": 2,
+        "expansion1:acid_spitter": 2,
+        "expansion1:into_the_vat": 2,
+        "expansion1:stir_the_vat": 2,
+        "expansion1:stitched_hound": 2,
+        "expansion1:vat_intern": 2
+      }
+    }
+  ]
+}

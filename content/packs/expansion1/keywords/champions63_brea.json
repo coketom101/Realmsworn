@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:snare",
+      "name": "Snare",
+      "text": "Snare: I'm set face down instead of cast. The enemy can't see me. I spring on the first enemy move I'm waiting for. You can have 3 Snares set.",
+      "ai_value": 0.0,
+      "board_fx": "thorns"
+    }
+  ]
+}

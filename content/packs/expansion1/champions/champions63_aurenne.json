@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_aurenne",
+      "name": "Aurenne the Uncrowned",
+      "card": "expansion1:aurenne",
+      "region": "Iron Dominion",
+      "homeland": "the old throne-city of Varrow",
+      "description": "Aurenne was born to a crown that was stolen before she could wear it. She has followed it across the Iron Dominion ever since, and every hand that holds it learns that the rightful queen is coming.",
+      "playstyle": "aggro",
+      "themes": [
+        "growth",
+        "evasion"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_aurenne",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_crown_of_the_uncrowned",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:iron_marshal",
+        "expansion1:royal_charge"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:crownguard",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Crownguards start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:coronation"
+            ]
+          },
+          "text": "Add a Coronation to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:iron_courtier",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Iron Courtiers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_crown_of_the_uncrowned"
+            ]
+          },
+          "text": "Unlock the Crown of the Uncrowned relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:pretenders_page",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Pretender's Pages start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:aurenne",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:usurpers_cut",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Usurper's Cuts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:court_spy",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Court Spys start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "expansion1:coronation",
+        "expansion1:royal_procession",
+        "expansion1:throne_knight"
+      ]
+    }
+  ]
+}

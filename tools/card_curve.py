@@ -90,6 +90,10 @@ KEYWORDS = {
     "echo_of_legend": 1.5, "mantle": 1.5, "warcry": 1.5, "afterimage": 2.5, "brimming": 1.0, "undertow": 1.5,
     "grudge": 1.0, "momentum": 1.5, "martyr": 2.0, "scavenger": 1.5, "omen": 1.2, "spellbound": 1.0,
     "inspire": 2.0, "reflect": 2.0, "infest": 2.0, "bounty": 1.0, "quarry": 1.5, "pinned": 2.0, "masquerade": 3.0, "hushed": 0.0, "clamour": 0.0, "fickle": -1.0,
+    # design-space champions (2026-12-08): Bane kills whatever it strikes; the rest are markers whose cards' own
+    # effects carry the value (Regalia, Fealty, Chronicle, Ripen, Key Shard, Reprise)
+    "bane": 4.5, "coalesce": 1.5, "regalia": 0.0, "fealty": 0.0, "chronicle": 0.0, "ripen": 0.0, "key_shard": 0.0,
+    "reprise": 0.0,
     # markers or drawbacks
     "last_breath": 0.0, "ephemeral": -2.0, "cant_block": -1.0, "vulnerable": -1.0, "immobile": -1.5,
 }
@@ -98,8 +102,11 @@ STACKS = {"bloom": 2.0, "wither": 2.0, "ember": 0.8, "brood": 1.5, "sunder": 0.8
           "infest": 1.5,
           # Hellbreak (2026-12-07): Debt is -1|-0 for good plus a Soul when the debtor dies; Infused is +1|+1 for good
           # (the host takes 1 each Round End)
-          "debt": 1.5, "infused": 1.8}
+          "debt": 1.5, "infused": 1.8,
+          # Ruin (Kragmaw, 2026-12-08): each stack kills the weakest enemy follower on every attack
+          "ruin": 4.0}
 STACK_DEFAULT = 1.0
+CREW_OFF = 0.8               # per Crew taken off your siege engines (Hilde)
 MELT = 1.3                   # per Thaw melted on your Sleepers (Thyra): a giant wakes a round sooner
 KEYWORD_DEFAULT = 1.0
 
@@ -138,11 +145,12 @@ FLAT = {
     "outfit": 2.0, "talisman": 2.0, "reflect": 3.0, "knot": 2.0, "masquerade": 2.0, "gambit": 2.0,
     "transform": 3.0, "win_game": 3.0, "gain_power": 3.0, "shuffle_into_deck": 1.0, "set_stats": 3.0,
      "din": 0.5, "lose_power": 0.0, "discard": 0.0,
+    "regalia": 4.0, "coalesce": 2.0, "reprise": 3.5,
 }
 PER_AMOUNT = {
     "draw": 2.0, "recruit": 4.5, "refill_mana": 1.0, "gain_spell_mana": 1.0, "reduce_cost": 1.0, "foresee": 0.6,
     "advance_countdown": 1.0, "mill": 1.0, "steal_card": 2.0, "toss": 0.2, "gain_gold": 0.5, "hone": 1.5,
-    "forge": 1.5, "volley": 1.5, "swell": 1.0, "discord": 3.5,
+    "forge": 1.5, "volley": 1.5, "swell": 1.0, "discord": 3.5, "ripen": 2.5,
 }
 HARMFUL = {"damage", "kill", "stun", "frostbite", "silence", "capture", "toss"}
 UNRATED_OPS = {"win_game", "gain_power", "gambit", "masquerade", "knot", "din", "set_stats", "talisman", "outfit"}
@@ -253,6 +261,7 @@ class Scorer:
         self.busy = set()          # cards being scored right now (a card that makes itself scores 0 the second time)
         self.guard_hits = 0
         self.ally_chosen = False   # the card being scored targets one of your own units
+        self.snare = False         # a Snare (Brea): its "that unit" is the enemy that sprang it
 
     def amount(self, v, notes):
         if isinstance(v, (int, float)):
@@ -270,6 +279,8 @@ class Scorer:
         t = e.get("target", "")
         if t == "chosen" and self.ally_chosen:
             t = "chosen_ally"
+        if t == "event_unit" and self.snare:
+            t = "chosen"             # a Snare springs on an enemy: "that unit" is the enemy
         if t in OWN | {"chosen_ally"} and op in HARMFUL:
             return 0.0           # killing, stunning or hurting your own unit is a cost the rest of the card pays for
         if t == "all_units" and e.get("without_keyword"):
@@ -330,6 +341,10 @@ class Scorer:
         if op == "choose_random":
             opts = [self.effects(o, notes, depth) for o in e.get("options", []) if isinstance(o, list)]
             return (sum(opts) / len(opts) if opts else 0.0) * cond
+        if op == "add_stacks" and e.get("keyword", "").split(":")[-1] == "crew":
+            # Crew (Hilde, 2026-12-08): taking Crew off frees siege engines to fight (at most 3 counted).
+            a = self.amount(e.get("amount", 1), notes)
+            return (CREW_OFF * min(-a, 3) if a < 0 else -0.5 * a) * cond
         if op == "add_stacks" and e.get("keyword", "").split(":")[-1] == "thaw":
             # Thaw (Thyra): Melt (removing Thaw from your Sleepers) wakes giants sooner; adding Thaw is a delay.
             a = self.amount(e.get("amount", 1), notes)
@@ -403,8 +418,8 @@ class Scorer:
 
     def keyword(self, k, c, notes, depth):
         short = k.split(":")[-1]
-        if short == "thaw":
-            return 0.0        # a Sleeper's Thaw is the wait before it wakes; the wake (transform) is scored itself
+        if short in ("thaw", "crew"):
+            return 0.0        # a Sleeper's Thaw / an engine's Crew is the wait before it acts (Immobile is the cost)
         if short in ("immobile", "cant_block") and c.get("power", 0) <= 0:
             return 0.0        # a unit with no Power loses nothing by not attacking
         if short in STACKS or self.db.keywords.get(k, {}).get("stacking"):
@@ -428,11 +443,14 @@ class Scorer:
         self.busy.add(key)
         hits = self.guard_hits
         outer = self.ally_chosen
+        outer_snare = self.snare
         self.ally_chosen = c.get("target") in ("ally_unit",)
+        self.snare = bool(c.get("snare"))
         try:
             v, notes = self._score(c, depth)
         finally:
             self.ally_chosen = outer
+            self.snare = outer_snare
             self.busy.discard(key)
         # A score that met the recursion guard depends on which card started the chain, so it is only kept when
         # this card started it (2026-12-06: a cached partial score made a foe list's average depend on file order).

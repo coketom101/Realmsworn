@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_aurick",
+      "name": "The Shanty-Master (starter)",
+      "champion": "expansion1:aurick",
+      "format": "starter",
+      "cards": {
+        "expansion1:aurick": 2,
+        "expansion1:call_and_answer": 2,
+        "expansion1:cabin_tenor": 2,
+        "expansion1:bosun_baritone": 2,
+        "expansion1:lantern_alto": 2,
+        "expansion1:sing_together": 2,
+        "expansion1:tuning_fork": 2,
+        "expansion1:old_salt_soloist": 2,
+        "expansion1:deck_hummer": 2,
+        "expansion1:rope_chanter": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_halja",
+      "name": "Halja Fivefold",
+      "card": "expansion1:halja",
+      "region": "Frostmere",
+      "homeland": "the sealed vault under Hrimhall",
+      "description": "The Fivefold Key opens the door under Hrimhall, and nobody alive knows what is behind it. Halja broke the key into five shards to keep it shut. Now she is the only one who can put it back together.",
+      "playstyle": "combo",
+      "themes": [
+        "alt_win",
+        "spells"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_halja",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_broken_key_ring",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:winter_colossus",
+        "expansion1:glittering_squall"
+      ],
+      "level_rewards": [
+        {
+          "level": 1,
+          "reward": {
+            "powers": [
+              "expansion1:power_the_fivefold_key"
+            ]
+          },
+          "text": "When you draw or create a card, and at Round End: If you hold 5 different Key Shards, you win."
+        },
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:shard_seeker",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Shard Seekers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:vault_of_the_key"
+            ]
+          },
+          "text": "Add a Vault of the Key to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rune_warden",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Rune Wardens start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_broken_key_ring"
+            ]
+          },
+          "text": "Unlock the Broken Key Ring relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hrimhall_sentry",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Hrimhall Sentrys start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:halja",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:keepers_hound",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Keeper's Hounds start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rime_scout",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Rime Scouts start with Padded Vest (+0|+3)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "expansion1:vault_of_the_key",
+        "expansion1:vault_breaker",
+        "expansion1:fivefold_ward"
+      ]
+    }
+  ]
+}

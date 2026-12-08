@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:unweave",
+      "name": "Unweave",
+      "text": "Unweave: The newest enemy spell waiting to happen is cancelled. It never happens.",
+      "ai_value": 0.0,
+      "board_fx": "chains"
+    }
+  ]
+}

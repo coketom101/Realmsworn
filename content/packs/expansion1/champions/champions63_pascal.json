@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_pascal",
+      "name": "Pascal Brightbow",
+      "card": "expansion1:pascal",
+      "region": "Saltspire",
+      "homeland": "the harbour taverns of Saltspire",
+      "description": "Pascal plays the harbour taverns every night, and no tune he plays is ever really over. Shout for an encore and he will give you one, and another, and another, until the whole tide is singing it.",
+      "playstyle": "combo",
+      "themes": [
+        "spells",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_pascal",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_encore_shell",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:siren_of_the_spire",
+        "expansion1:rousing_shanty"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:harbour_fiddler",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Harbour Fiddlers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:tidal_refrain"
+            ]
+          },
+          "text": "Add a Tidal Refrain to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:choir_of_gulls",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Choir of Gullss start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_encore_shell"
+            ]
+          },
+          "text": "Unlock the Encore Shell relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:deckhand_drummer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Deckhand Drummers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:pascal",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tavern_tenor",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Tavern Tenors start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:sea_shanty",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Sea Shantys start with Insight Rune"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "expansion1:tidal_refrain",
+        "expansion1:lighthouse_stage",
+        "expansion1:chorus_captain"
+      ]
+    }
+  ]
+}

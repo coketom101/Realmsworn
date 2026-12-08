@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_aurick",
+      "name": "Aurick Tonewell",
+      "card": "expansion1:aurick",
+      "region": "Saltspire",
+      "homeland": "the singing docks of Tonewell Bay",
+      "description": "Aurick leads the loudest crew on the coast. One sailor singing is a sailor; a whole crew singing in tune is something the sea itself comes up to hear, and it has very large teeth.",
+      "playstyle": "combo",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_aurick",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_shell_pitch_pipe",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:tidecaller_diva",
+        "expansion1:full_voice"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:cabin_tenor",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Cabin Tenors start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:grand_crescendo"
+            ]
+          },
+          "text": "Add a Grand Crescendo to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bosun_baritone",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bosun Baritones start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_shell_pitch_pipe"
+            ]
+          },
+          "text": "Unlock the Shell Pitch Pipe relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:lantern_alto",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Lantern Altos start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:aurick",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:sing_together",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sing Togethers start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:old_salt_soloist",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Old Salt Soloists start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_giants"
+      ],
+      "reward_cards": [
+        "expansion1:grand_crescendo",
+        "expansion1:singing_docks",
+        "expansion1:lantern_alto"
+      ]
+    }
+  ]
+}

@@ -44,6 +44,17 @@ static func value(c, v, ctx, depth = 0) -> int:
 		return c.stacks_of(su, v["stacks"])
 	if v.has("spent"):
 		return int(ctx.get("spent", 0))
+	if v.has("countdown"):
+		# Chronicles (Mabyn): the countdown left on the source landmark ("self"), or -1.
+		var lm = c.find_landmark(ctx.get("source", -1))
+		return int(lm["countdown"]) if lm != null else -1
+	if v.has("hand_distinct"):
+		# Key Shards (Halja): how many different cards of a subtype are in your hand.
+		var seen = {}
+		for id in c.players[p]["hand"]:
+			if c.db.materialize(id) and c.card(id).get("subtypes", []).has(str(v["hand_distinct"])):
+				seen[c.db.base_of(c.db.strip_mods(str(id)))] = true
+		return seen.size()
 	if v.has("event_cost"):
 		# The cost of the event card (the card discarded, played, cast or created), hand changes included.
 		var ec = str(_event_card(c, ctx))
@@ -244,6 +255,15 @@ static func condition(c, cond, ctx):
 			# 63 new champions batch 2 (Augury): the top card of your deck is a unit / spell / ...
 			var deck = c.players[p]["deck"]
 			return deck.size() > 0 and c.card(deck[0])["type"] == str(cond.get("card_type", ""))
+		"played_from_edge":
+			# Edgeplay (Dace): the card just played came from the leftmost or rightmost place in hand.
+			return bool(c.players[ctx["player"]].get("edge_play", false))
+		"surged":
+			# Surge (Ivo): its extra Surge cost was paid when the card was played.
+			return bool(c.players[ctx["player"]].get("surged", false))
+		"holds_regalia":
+			# The Regalia (Aurenne): side own (default) or enemy holds the crown right now.
+			return c.regalia == (1 - p if str(cond.get("side", "own")) == "enemy" else p)
 		"took_path":
 			# Branching level-ups: a champion on this side levelled up along that path this battle.
 			return c.players[p].get("paths", []).has(str(cond.get("path", "")))
@@ -468,6 +488,9 @@ static func hand_indices(c, which, p):
 			return all.filter(func(i): return c.card(hand[i]).get("champion", false))
 		"random_hand_card":
 			return [] if hand.is_empty() else [c.rng.next_int(hand.size())]
+		"hand_edges":
+			# Edgeplay (Dace): the leftmost and rightmost cards in hand.
+			return [] if hand.is_empty() else ([0] if hand.size() == 1 else [0, hand.size() - 1])
 	# "hand_subtype:<id>": the cards in your hand of that subtype (content/base/subtypes.json).
 	if str(which).begins_with("hand_subtype:"):
 		var sub = str(which).get_slice(":", 1)
@@ -1030,6 +1053,57 @@ static func run(c, effect, ctx, depth = 0):
 		"talisman":
 			# Rolls a rarity and blesses an ally (count allies) with its stats and keywords. luck: extra Luck for this roll.
 			ItemRarity.use_talisman(c, p, max(1, value(c, effect.get("count", 1), ctx)), value(c, effect.get("luck", 0), ctx))
+		"regalia":
+			# The Regalia (Aurenne): your side claims the crown (Combat.claim_regalia).
+			c.claim_regalia(p)
+		"ripen":
+			# Ripen (Mabyn): stacks, countdowns and champion level counters of yours each go up by amount (default 1).
+			c.ripen(p, max(1, amount))
+		"coalesce":
+			# Coalesce (Hettle): each target merges with two other copies of itself on your board (Combat.coalesce).
+			# copies: how many other copies it takes in (Kindred: 1); keyword: the short id it loses (default coalesce).
+			for t in targets(c, effect.get("target", "self"), ctx):
+				c.coalesce(c.find_unit(t), max(1, value(c, effect.get("copies", 2), ctx)), str(effect.get("keyword", "coalesce")))
+		"fuse":
+			# Partners (Orsolya and Imre): your ally whose card is one of `host` takes in your ally whose card is `partner`.
+			c.fuse(p, effect.get("host", []), str(effect.get("partner", "")))
+		"harmonize":
+			# Harmonize (Aurick): followers whose costs add up to `total` (cheapest first) become one `card`.
+			c.harmonize(p, value(c, effect.get("total", 0), ctx), str(effect.get("card", "")))
+		"amalgam":
+			# Amalgam (Ondine): the last `count` followers in your graveyard come back as one `card` with all their
+			# Power, Health and printed keywords.
+			c.amalgam(p, max(1, value(c, effect.get("count", 2), ctx)), str(effect.get("card", "")))
+		"bide":
+			# Bide (Wilmot): `card` waits `rounds` Round Starts, then its effects happen for free (units are summoned).
+			c.bide(p, str(effect.get("card", "")), max(1, value(c, effect.get("rounds", 1), ctx)))
+		"set_snare":
+			# Snares (Brea): `card` (a spell with a snare field) is set face down for you, at most Combat.MAX_SNARES.
+			if c.db.cards.has(str(effect.get("card", ""))) and c.players[p].get("snares", []).size() < c.MAX_SNARES:
+				c.set_snare(p, str(effect["card"]))
+		"extra_moves":
+			# Signature Move (Ilyo): this side may use its champion's move `amount` more times each round.
+			c.players[p]["extra_moves"] = int(c.players[p].get("extra_moves", 0)) + max(1, amount)
+		"unweave":
+			# Unweave (Cyrene): the newest enemy spell on the stack is cancelled (it never resolves; with max_cost, only
+			# a spell costing that much or less). Counter unwoven.
+			c.unweave(p, value(c, effect["max_cost"], ctx) if effect.has("max_cost") else 99)
+		"unveil":
+			# Veiled (Maelis): the targets turn face up now, for free (Combat.unveil without the mana).
+			for t in targets(c, effect.get("target", "all_allies"), ctx):
+				var vu = c.find_unit(t)
+				if vu != null and vu.has("veiled_card"):
+					c.players[vu["owner"]]["mana"] += int(c.card(str(vu["veiled_card"])).get("veil", {}).get("cost", 0))
+					c.unveil(vu)
+		"spillover":
+			# Spillover (Ivo): a random non-champion card under `below` cost leaves your deck and is played for free.
+			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				c.spillover(p, value(c, effect.get("below", 99), ctx))
+		"reprise":
+			# Reprise (Pascal): a spell you cast this battle returns as a Fleeting copy costing amount less (count copies).
+			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				if not c.reprise(p, str(effect.get("pick", "last")), max(0, amount)):
+					break
 		"conjure":
 			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1, effect.get("tokens", false))
 		_:

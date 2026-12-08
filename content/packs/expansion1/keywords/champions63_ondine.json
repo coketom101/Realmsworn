@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:amalgam",
+      "name": "Amalgam",
+      "text": "Amalgam N: Your last N dead followers climb out of the graveyard as one Vat Amalgam with all their Power, Health and keywords. With fewer than N, nothing happens.",
+      "ai_value": 0.0,
+      "board_fx": "bubble"
+    }
+  ]
+}

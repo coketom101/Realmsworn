@@ -68,6 +68,7 @@ const GAMBIT_CALLS = ["base:call_attack", "base:call_spell", "base:call_unit", "
 var din = -1   # the shared Din meter (Wenna); -1 while the Wyrm has not stirred this battle
 var season = -1   # the Wheel of seasons (Almer): -1 until started, then 0 Spring, 1 Summer, 2 Autumn, 3 Winter
 const SEASONS = ["Spring", "Summer", "Autumn", "Winter"]
+var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
 func _init(card_db, seed_value = 1):
@@ -84,7 +85,7 @@ func kw_buffs_on() -> bool:
 # A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
-	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules"]
+	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -286,6 +287,9 @@ func add_stacks(u, kw, n):
 		n += kw_bonus(u, str(kw) + ".stacks")   # keyword rule: more stacks each time some are added
 	var before = int(u["stacks"].get(kw, 0))
 	var v = max(0, before + n)
+	if v == 0 and before > 0:
+		# Queued while the last stack is still there, so the keyword's own on_stacks_gone ability (Crew) runs too.
+		_queue_unit(u, "on_stacks_gone", {"keyword": kw})
 	if v == 0:
 		u["stacks"].erase(kw)
 	else:
@@ -295,9 +299,7 @@ func add_stacks(u, kw, n):
 		var kd = db.keywords.get(kw)
 		if kd != null and kd.get("loss_counter", "") != "":
 			_count(u["owner"], str(kd["loss_counter"]), before - v)
-		# The unit's last stack of a keyword is gone (a Sleeper's last Thaw melts and it wakes).
-		if v == 0:
-			_queue_unit(u, "on_stacks_gone", {"keyword": kw})
+		# The unit's last stack of a keyword is gone (a Sleeper's last Thaw melts and it wakes): queued above.
 	if n > 0:
 		_count(u["owner"], "stacks_added", n)
 		_broadcast(u["owner"], "ally_gains_stacks", {"event_unit": u["uid"]})
@@ -535,7 +537,15 @@ func can_afford(p, c):
 	var pool = players[p]["mana"]
 	if c["type"] in SPELL_MANA_TYPES:
 		pool += players[p]["spell_mana"]
-	return pool >= c["cost"]
+	return pool >= play_cost(p, c)
+
+# What a card costs to play now: Shoulder N (card field "shoulder", Hilde) makes it 1 cheaper per ally on your board,
+# up to N.
+func play_cost(p, c):
+	var cost = int(c["cost"])
+	if c.has("shoulder"):
+		cost -= min(int(c["shoulder"]), players[p]["board"].size())
+	return max(0, cost)
 
 func target_spec(c):
 	if c["type"] == "equipment":
@@ -658,6 +668,8 @@ func why_not_playable(p, hand_index, replace = -1):
 		return "That equipment was already played this round."
 	if needs_target(c) and (target_options(p, c).is_empty() or not _targets_fillable(p, c)):
 		return "There is no valid target for %s." % c["name"]
+	if c.has("snare") and players[p].get("snares", []).size() >= MAX_SNARES:
+		return "You already have %d Snares set." % MAX_SNARES
 	return ""
 
 # Every way to fill a multi-target card's picks with different targets, in order.
@@ -690,6 +702,51 @@ func needs_replace(p, hand_index):
 		return false
 	var opts = replace_options(p)
 	return not can_play(p, hand_index) and not opts.is_empty() and can_play(p, hand_index, opts[0])
+
+# ---------- Signature Move (Ilyo, 2026-12-08) ----------
+# A champion card with "move": {"name", "cost", "text", "effects"} gives its side one Signature Move each round while
+# that champion is on the board: action {"type": "move", "player": p}. It resolves at once like a Burst spell (you keep
+# priority), costs mana and takes no target (its effects pick their own). Counter moves, trigger signature_move.
+# Op extra_moves gives a side more moves each round.
+func move_source(p) -> Variant:
+	for u in players[p]["board"]:
+		if is_champion(u) and card(u["card"]).has("move"):
+			return u
+	return null
+
+func move_of(p) -> Dictionary:
+	var u = move_source(p)
+	return {} if u == null else card(u["card"])["move"]
+
+# Moves left this round: one, plus players[p].extra_moves (op extra_moves).
+func moves_left(p) -> int:
+	var used = int(players[p].get("moves_used", 0)) if int(players[p].get("moved_round", -1)) == round_num else 0
+	return 1 + int(players[p].get("extra_moves", 0)) - used
+
+func can_move(p):
+	if phase != "main" or p != priority or not choices.is_empty() or not stack.is_empty():
+		return false
+	if moves_left(p) <= 0:
+		return false
+	var mv = move_of(p)
+	return not mv.is_empty() and players[p]["mana"] >= int(mv.get("cost", 0))
+
+func _move(p):
+	if not can_move(p):
+		return false
+	var u = move_source(p)
+	var mv = card(u["card"])["move"]
+	players[p]["mana"] -= int(mv.get("cost", 0))
+	if int(players[p].get("moved_round", -1)) != round_num:
+		players[p]["moved_round"] = round_num
+		players[p]["moves_used"] = 0
+	players[p]["moves_used"] = int(players[p]["moves_used"]) + 1
+	_count(p, "moves", 1)
+	fx.append({"t": "keyword", "uid": u["uid"], "kw": "move"})
+	_log("P%d: %s uses %s" % [p, card(u["card"])["name"], str(mv.get("name", "a Signature Move"))])
+	Effects.run_list(self, mv.get("effects", []), {"player": p, "source": u["uid"]})
+	_broadcast(p, "signature_move", {"event_unit": u["uid"]})
+	return true
 
 func can_attack(p):
 	if not choices.is_empty() or phase != "main" or p != priority or not stack.is_empty() or not players[p]["attack_token"]:
@@ -742,6 +799,8 @@ func legal_actions(p):
 				out.append({"type": "play", "player": p, "index": i, "target": t})
 		else:
 			out.append({"type": "play", "player": p, "index": i})
+	if can_move(p):
+		out.append({"type": "move", "player": p})
 	if phase == "block" and stack.is_empty() and p != attacking_player:
 		out.append({"type": "block", "player": p, "blocks": {}})
 	else:
@@ -773,6 +832,8 @@ func apply(action):
 			ok = _sandbox(p, action)
 		"choose":
 			ok = _choose(p, int(action.get("index", -1)))
+		"move":
+			ok = _move(p)
 	if ok:
 		history.append(action.duplicate(true))
 		_settle()
@@ -809,7 +870,7 @@ func _mulligan(p, indices):
 
 func _pay(p, c):
 	var pl = players[p]
-	var cost = c["cost"]
+	var cost = play_cost(p, c)
 	if c["type"] in SPELL_MANA_TYPES:
 		var from_bank = min(cost, pl["spell_mana"])
 		pl["spell_mana"] -= from_bank
@@ -845,6 +906,17 @@ func _play(p, index, target, targets = [], replace = -1):
 			players[p]["landmarks"].erase(l)
 			_log("%s is obliterated" % card(l["card"])["name"])
 	_pay(p, c)
+	# Edgeplay (Dace): was it the leftmost or rightmost card in hand? Surge (Ivo): pay the extra cost if there is mana.
+	players[p]["edge_play"] = index == 0 or index == players[p]["hand"].size() - 1
+	if players[p]["edge_play"]:
+		_count(p, "edge_plays", 1)
+	players[p]["surged"] = false
+	if c.has("surge"):
+		var extra = {"type": c["type"], "cost": int(c["surge"])}
+		if can_afford(p, extra):
+			_pay(p, extra)
+			players[p]["surged"] = true
+			_count(p, "surges", 1)
 	players[p]["hand"].remove_at(index)
 	_cadence(p, c)
 	# Hand changes end here: a unit keeps its stat changes (see summon) but not Fleeting; other cards go back to plain.
@@ -872,6 +944,10 @@ func _play(p, index, target, targets = [], replace = -1):
 		_note_play(p, id)
 		_resolve_events()
 		priority = 1 - p
+	elif c.has("snare"):
+		set_snare(p, id)
+		_note_play(p, id)
+		_resolve_events()
 	elif c["speed"] in ["burst", "focus"]:
 		_champion_spell(p, c)
 		_cast({"player": p, "card": id, "target": target, "targets": targets})
@@ -949,6 +1025,10 @@ func _cast(item):
 	if many.size() > 1:
 		cast_info["event_targets"] = ctx["targets"].duplicate()   # every pick of a multi-target spell (copy_spell)
 	players[item["player"]]["saga"] = cast_info.duplicate(true)   # Saga: the last spell cast this round
+	# Reprise (Pascal): every spell cast this battle, oldest first (plain card ids); op reprise reads it.
+	if not players[item["player"]].has("spent_spells"):
+		players[item["player"]]["spent_spells"] = []
+	players[item["player"]]["spent_spells"].append(db.base_of(db.strip_mods(str(item["card"]))))
 	_broadcast(item["player"], "spell_cast", cast_info)
 	_resolve_events()
 	_check_winner()
@@ -1253,6 +1333,8 @@ func _strike_attacker(a, defender):
 		if has_kw(att, "impact"):
 			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"))
 		_queue_unit(att, "on_nexus_strike", {})
+		if regalia == defender:
+			claim_regalia(att["owner"])   # striking the holder's Nexus takes the crown
 		_count(att["owner"], "nexus_strikes", 1)
 		_count(att["owner"], "nexus_strikes_round", 1)
 		_broadcast(att["owner"], "ally_strikes_nexus", {"event_unit": att["uid"]})
@@ -1295,6 +1377,7 @@ func _strike(source, target, amount = -1):
 	_lifesteal(source, dealt)
 	_formidable_grows(source)
 	_queue_unit(source, "on_strike", {})
+	_queue_unit(source, "on_strike_unit", {"event_unit": target["uid"], "event_card": target["card"]})   # Bane
 	_queue_unit(target, "on_struck", {"event_unit": source["uid"]})
 	if health_of(target) <= 0:
 		_count(source["owner"], "ally_kills", 1)
@@ -1325,6 +1408,14 @@ func _lifesteal(u, dealt):
 func summon(p, card_id) -> Variant:
 	if not has_room(p):
 		return null
+	# Veiled (Maelis): a card with "veil" {"cost", "as"} comes in face down as its "as" stand-in, holding the real card.
+	var veil = card(db.strip_mods(card_id)).get("veil", {})
+	if typeof(veil) == TYPE_DICTIONARY and db.cards.has(str(veil.get("as", ""))):
+		var fig = summon(p, str(veil["as"]))
+		if fig != null:
+			fig["veiled_card"] = db.strip_mods(card_id)
+			_count(p, "veiled", 1)
+		return fig
 	# Stat changes made in hand become the unit's own stats; the unit uses the plain card.
 	var mods = db.mods_of(card_id)
 	card_id = db.strip_mods(card_id)
@@ -1535,6 +1626,13 @@ func _return_equipment(p, equip_id, equipped_round):
 func place_landmark(p, card_id) -> Variant:
 	if not has_room(p):
 		return null
+	# Terrain (Raskol): one Terrain at a time on the whole table; a new one levels every other.
+	if card(card_id).get("subtypes", []).has("terrain"):
+		for side in range(2):
+			for old in players[side]["landmarks"].duplicate():
+				if card(old["card"]).get("subtypes", []).has("terrain"):
+					destroy_landmark(old)
+		_count(p, "terrains", 1)
 	var l = {"uid": next_uid, "owner": p, "card": card_id, "countdown": card(card_id).get("countdown", -1)}
 	next_uid += 1
 	players[p]["landmarks"].append(l)
@@ -2564,6 +2662,259 @@ func _remove_kw(u, kw):
 	if u.has("stacks"):
 		u["stacks"].erase(kw)
 
+# The Regalia (Aurenne): side p claims the crown. The holder draws 1 more at Round Start; a unit that strikes the
+# holder's Nexus takes it for its side. Counters regalia_claims; triggers regalia_claimed (new holder), regalia_lost.
+func claim_regalia(p):
+	if regalia == p:
+		return
+	var had = regalia
+	regalia = p
+	_count(p, "regalia_claims", 1)
+	fx.append({"t": "regalia", "p": p})   # UI only
+	_log("P%d claims the Regalia" % p)
+	_broadcast(p, "regalia_claimed", {})
+	if had >= 0:
+		_broadcast(had, "regalia_lost", {})
+
+# Ripen (Mabyn): every stacking keyword on your units gets 1 more stack, every countdown of yours advances 1 and each
+# of your champions on the board moves 1 closer to its level-up (its level counter goes up by 1). Counter ripens.
+func ripen(p, amount = 1):
+	var counters = []
+	for u in players[p]["board"].duplicate():
+		for kw in stack_counts(u):
+			if int(u.get("stacks", {}).get(kw, 0)) > 0:
+				add_stacks(u, kw, amount)
+		if is_champion(u):
+			var rule = card(u["card"]).get("level_up", {})
+			var key = str(rule.get("counter", ""))
+			if key != "" and key != "self_kills" and not counters.has(key):
+				counters.append(key)
+			for path in card(u["card"]).get("level_paths", []):
+				var pk = str(path.get("counter", ""))
+				if pk != "" and pk != "self_kills" and not counters.has(pk):
+					counters.append(pk)
+	for key in counters:
+		_count(p, key, amount)
+	for l in players[p]["landmarks"].duplicate():
+		advance_countdown(l, amount)
+	_count(p, "ripens", 1)
+
+# Coalesce (Hettle): when three or more copies of a follower stand on your board, the unit u takes in two of the
+# others (oldest first): it gets their Power and Health, they are obliterated, it loses Coalesce and gains Coalesced.
+# A card with "coalesce_into" becomes that card instead (the stats still add up). Counter coalesced, trigger
+# ally_coalesces (event_unit: the merged unit).
+func coalesce(u, copies = 2, short = "coalesce") -> bool:
+	if u == null or is_champion(u) or find_unit(u["uid"]) == null:
+		return false
+	var base = db.base_of(db.strip_mods(u["card"]))
+	var kin = []
+	for o in players[u["owner"]]["board"]:
+		if o["uid"] != u["uid"] and not is_champion(o) and db.base_of(db.strip_mods(o["card"])) == base and health_of(o) > 0:
+			kin.append(o)
+	if kin.size() < copies:
+		return false
+	var p = u["owner"]
+	for o in kin.slice(0, copies):
+		u["power"] += max(0, power_of(o))
+		u["health"] += max(1, health_of(o))
+		obliterate(o)
+	var into = str(card(u["card"]).get("coalesce_into", ""))
+	if into != "" and db.materialize(into):
+		transform(u, into)
+	u["keywords"].erase(_pack_kw(u, short))
+	_count(p, "coalesced", 1)
+	fx.append({"t": "keyword", "uid": u["uid"], "kw": short})
+	_log("%s coalesces" % card(u["card"])["name"])
+	_broadcast(p, "ally_coalesces", {"event_unit": u["uid"]})
+	return true
+
+# Partners (Orsolya and Imre): the ally whose base card is in `keep` takes in the ally whose base card is `absorb`
+# (its Power and Health; it is obliterated). Counter fused, trigger partners_join (event_unit: the host).
+func fuse(p, keep, absorb) -> bool:
+	var host = null
+	var part = null
+	for o in players[p]["board"]:
+		var base = db.base_of(db.strip_mods(o["card"]))
+		if host == null and keep.has(base):
+			host = o
+		elif part == null and base == absorb:
+			part = o
+	if host == null or part == null:
+		return false
+	host["power"] += max(0, power_of(part))
+	host["health"] += max(1, health_of(part))
+	obliterate(part)
+	_count(p, "fused", 1)
+	fx.append({"t": "keyword", "uid": host["uid"], "kw": "fuse"})
+	_log("%s and %s become one" % [card(host["card"])["name"], card(absorb)["name"]])
+	_broadcast(p, "partners_join", {"event_unit": host["uid"]})
+	return true
+
+# Harmonize (Aurick): your followers, cheapest first, until their costs add up to `total`; they are obliterated and
+# `card` is summoned in their place. Nothing happens if all of them together fall short. Counter harmonized.
+func harmonize(p, total, card_id) -> bool:
+	var pool = players[p]["board"].filter(func(o): return not is_champion(o))
+	pool.sort_custom(func(a, b): return int(card(a["card"]).get("cost", 0)) < int(card(b["card"]).get("cost", 0)))
+	var picked = []
+	var sum = 0
+	for o in pool:
+		if sum >= total:
+			break
+		picked.append(o)
+		sum += int(card(o["card"]).get("cost", 0))
+	if sum < total or picked.is_empty() or not db.cards.has(card_id):
+		return false
+	for o in picked:
+		obliterate(o)
+	summon(p, card_id)
+	_count(p, "harmonized", 1)
+	return true
+
+# Amalgam (Ondine): the newest `count` followers in your graveyard leave it and come back as one `card` carrying
+# their Power, Health and printed keywords on top of its own. Counter amalgams.
+func amalgam(p, count, card_id) -> bool:
+	var dead = players[p]["dead"]
+	var parts = []
+	for i in range(dead.size() - 1, -1, -1):
+		var id = str(dead[i])
+		var cd = card(db.strip_mods(id))
+		if cd.get("type", "") == "unit" and not cd.get("champion", false):
+			parts.append(i)
+		if parts.size() >= count:
+			break
+	if parts.size() < count or not db.cards.has(card_id) or not has_room(p):
+		return false
+	var p_sum = 0
+	var h_sum = 0
+	var kws = []
+	for i in parts:
+		var cd = card(db.strip_mods(str(dead[i])))
+		p_sum += int(cd.get("power", 0))
+		h_sum += int(cd.get("health", 0))
+		for kw in cd.get("keywords", []):
+			if not kws.has(kw) and not is_stacking(kw):
+				kws.append(kw)
+	for i in parts:   # highest index first, so the others keep their place
+		dead.remove_at(i)
+	var u = summon(p, card_id)
+	if u == null:
+		return false
+	u["power"] += p_sum
+	u["health"] += h_sum
+	for kw in kws:
+		if not u["keywords"].has(kw):
+			u["keywords"].append(kw)
+	_count(p, "amalgams", 1)
+	return true
+
+# Bide (Wilmot): a card waits a number of Round Starts in players[p].biding, then its effects happen for free
+# (a unit is summoned, a landmark placed). Counter bided when it goes off.
+func bide(p, card_id, rounds):
+	if not db.cards.has(card_id):
+		return
+	if not players[p].has("biding"):
+		players[p]["biding"] = []
+	players[p]["biding"].append({"card": card_id, "rounds": rounds})
+
+func _tick_bide(p):
+	var list = players[p].get("biding", [])
+	if list.is_empty():
+		return
+	var ready = []
+	for b in list:
+		b["rounds"] -= 1
+		if b["rounds"] <= 0:
+			ready.append(b)
+	for b in ready:
+		list.erase(b)
+		_count(p, "bided", 1)
+		_log("P%d: %s goes off" % [p, card(b["card"])["name"]])
+		_free_play(p, str(b["card"]))
+
+# Plays a card for free with no target: units are summoned, landmarks placed, spells' effects run (Bide, Spillover).
+func _free_play(p, id):
+	var cd = card(id)
+	match cd.get("type", ""):
+		"unit":
+			summon(p, id)
+		"landmark":
+			place_landmark(p, id)
+		"spell":
+			fx.append({"t": "cast", "p": p, "card": id, "target": -1})
+			Effects.run_list(self, cd.get("effects", []), {"player": p, "source": -1, "spell": true})
+			_count(p, "spells_cast", 1)
+		_:
+			create_in_hand(p, id)
+
+# Unweave (Cyrene, 2026-12-08): the newest spell of the other side on the stack (costing max_cost or less) leaves it
+# without resolving. Counter unwoven.
+func unweave(p, max_cost = 99) -> bool:
+	for i in range(stack.size() - 1, -1, -1):
+		var item = stack[i]
+		if int(item["player"]) == p:
+			continue
+		var cd = card(str(item["card"]))
+		if int(cd.get("cost", 0)) > max_cost:
+			return false
+		stack.remove_at(i)
+		_count(p, "unwoven", 1)
+		fx.append({"t": "cards", "how": "fade", "p": 1 - p, "card": db.strip_mods(str(item["card"]))})
+		_log("%s is unwoven" % cd["name"])
+		return true
+	return false
+
+# Spillover (Ivo): a random non-champion card in your deck that costs less than `below` leaves it and is played for
+# free (spells that need a target go to your hand instead). Counter spillovers.
+func spillover(p, below) -> bool:
+	var deck = players[p]["deck"]
+	var options = []
+	for i in range(deck.size()):
+		var cd = card(db.strip_mods(str(deck[i])))
+		if not cd.get("champion", false) and int(cd.get("cost", 0)) < below:
+			options.append(i)
+	if options.is_empty():
+		return false
+	var i = options[rng.next_int(options.size())]
+	var id = str(deck[i])
+	deck.remove_at(i)
+	_count(p, "spillovers", 1)
+	var cd = card(db.strip_mods(id))
+	if cd.get("type", "") == "spell" and needs_target(cd):
+		create_in_hand(p, id)
+	else:
+		_free_play(p, id)
+	return true
+
+# The full id of a keyword on u whose id ends in ":<short>" or is <short> (pack keywords carry their pack prefix).
+func _pack_kw(u, short) -> String:
+	for kw in u["keywords"]:
+		if kw == short or str(kw).ends_with(":" + short):
+			return kw
+	return short
+
+# Reprise (Pascal): a spell you cast this battle comes back to hand as a Fleeting copy that costs `less` less (plus
+# the counter reprise_discount, a star rule). pick: last, costliest or random. Each cast can be Reprised once (the
+# copy's own cast adds a new entry). Counter reprises.
+func reprise(p, pick = "last", less = 0) -> bool:
+	less += int(players[p]["counters"].get("reprise_discount", 0))
+	var spent = players[p].get("spent_spells", [])
+	if spent.is_empty() or players[p]["hand"].size() >= MAX_HAND:
+		return false
+	var i = spent.size() - 1
+	match pick:
+		"costliest":
+			for k in range(spent.size()):
+				if int(card(spent[k]).get("cost", 0)) >= int(card(spent[i]).get("cost", 0)):
+					i = k
+		"random":
+			i = rng.next_int(spent.size())
+	var id = spent[i]
+	spent.remove_at(i)
+	var copy_id = id if less <= 0 else db.with_mods(id, -less)
+	create_in_hand(p, copy_id if copy_id != "" else id, true)
+	_count(p, "reprises", 1)
+	return true
+
 # Op duel: the fighter on side p killed its target (counter duels_won, trigger ally_wins_duel with the winner).
 # Op distort onto self/unit (Annis): a unit that just became a copy acts as if summoned (its own and its items'
 # When summoned effects run).
@@ -2698,8 +3049,46 @@ func _broadcast(p, trigger, info):
 		for l in players[p]["landmarks"]:
 			_queue_landmark(l, trigger, info)
 		_fire_powers(p, trigger, info)
+	if trigger in SNARE_TRIGGERS and not players[p].get("snares", []).is_empty():
+		_spring_snare(p, trigger, info)
 const NO_ECHO = {}
 const MAX_ECHO = 2
+
+# ---------- Snares (Brea, 2026-12-08) ----------
+# A spell with card field "snare" (a trigger of the enemy's: enemy_attacks or enemy_plays; optional "snare_type" unit
+# or spell for enemy_plays) is set face down in players[p].snares instead of being cast (you keep priority). The first
+# set snare that matches the enemy's next such event springs: it leaves the list and its effects run with that
+# event's unit/card (event_unit, event_card). At most MAX_SNARES set. The AI never reads the other side's snares
+# (AIPlayer._simulate clears them in its look-ahead copies). Counters snares_set, snares_sprung; trigger snare_sprung.
+const MAX_SNARES = 3
+const SNARE_TRIGGERS = ["enemy_attacks", "enemy_plays"]
+
+func set_snare(p, id):
+	if not players[p].has("snares"):
+		players[p]["snares"] = []
+	players[p]["snares"].append(db.strip_mods(id))
+	_count(p, "snares_set", 1)
+	_log("P%d sets a Snare" % p)
+
+func _spring_snare(p, trigger, info):
+	var list = players[p].get("snares", [])
+	for i in range(list.size()):
+		var cd = card(str(list[i]))
+		if str(cd.get("snare", "")) != trigger:
+			continue
+		var want = str(cd.get("snare_type", ""))
+		if want != "" and str(card(str(info.get("event_card", ""))).get("type", "")) != want:
+			continue
+		list.remove_at(i)
+		_count(p, "snares_sprung", 1)
+		fx.append({"t": "cast", "p": p, "card": cd["id"], "target": info.get("event_unit", -1)})
+		_log("P%d: Snare sprung: %s" % [p, cd["name"]])
+		var ctx = {"player": p, "source": -1, "spell": true}
+		ctx.merge(info, true)
+		events.append({"ability": {"trigger": trigger, "effects": cd.get("effects", [])}, "ctx": ctx,
+			"key": "snare:%s:%d" % [cd["id"], int(players[p]["counters"].get("snares_sprung", 0))], "adv_key": "snare:" + str(cd["id"])})
+		_broadcast(p, "snare_sprung", {"event_card": cd["id"], "event_unit": info.get("event_unit", -1)})
+		return
 
 # Op echo: from now on this side's `trigger` events go off `amount` more times (for the rest of the battle).
 func add_echo(p, trigger, amount):
@@ -3179,7 +3568,14 @@ func _start_round():
 				if rules >= KW_RULES:
 					u["health"] += 1   # rules 4: it regrows +0|+1 for good
 		draw_card(p)
+		if regalia == p:
+			# The Regalia: whoever holds the crown draws 1 more at Round Start (counter regalia_rounds).
+			draw_card(p)
+			_count(p, "regalia_rounds", 1)
 		_grow_hand(p)
+	# Bide (Wilmot): waiting cards count down and go off.
+	for p in range(2):
+		_tick_bide(p)
 	# Corrupted units take 1 damage at Round Start (after healing, so Regeneration does not undo it).
 	for p in range(2):
 		for u in players[p]["board"].duplicate():
@@ -3222,6 +3618,7 @@ func _end_round():
 			_queue_landmark(l, "round_end", {})
 		_fire_powers(p, "round_end", {})
 	_resolve_events()
+	_unveil_all()
 	return_borrowed()
 	_fade_fleeting()
 	for p in range(2):
@@ -3247,6 +3644,35 @@ func _end_round():
 	_check_winner()
 	if phase != "over":
 		_start_round()
+
+# Veiled (Maelis, 2026-12-08): at Round End each face-down stand-in whose real card's unveil cost ("veil" "cost") you can
+# pay from your unspent mana unveils, oldest first: the mana is spent and it turns into the real card (Combat.transform
+# keeps its damage and buffs), then its "on_unveil" abilities run. Counter unveils, trigger ally_unveils.
+# The real card is in u["veiled_card"]; the AI and the enemy's screen never read it.
+func unveil(u) -> bool:
+	if u == null or not u.has("veiled_card"):
+		return false
+	var p = u["owner"]
+	var real = str(u["veiled_card"])
+	var cost = int(card(real).get("veil", {}).get("cost", 0))
+	if players[p]["mana"] < cost:
+		return false
+	players[p]["mana"] -= cost
+	u.erase("veiled_card")
+	transform(u, real)
+	_count(p, "unveils", 1)
+	fx.append({"t": "keyword", "uid": u["uid"], "kw": "veiled"})
+	_log("%s is unveiled" % card(real)["name"])
+	_queue_unit(u, "on_unveil", {})
+	_broadcast(p, "ally_unveils", {"event_unit": u["uid"]})
+	return true
+
+func _unveil_all():
+	for p in range(2):
+		for u in players[p]["board"].duplicate():
+			if u.has("veiled_card"):
+				unveil(u)
+	_resolve_events()
 
 # Fleeting cards still in hand at Round End leave it (not a discard: no discard triggers). Counter "fleeting_faded".
 func _fade_fleeting():

@@ -439,3 +439,54 @@ played, it is drawn from the deck. Level-10 treasures (TreasureLevels) carry an 
 - Since the 2026-12-08 rework (Thomas: "Not each other") no card of Annis uses `discord`; the op stays in the engine.
 - AI: `_score_op` scores discord (the strongest enemy's Power while there are two enemies) and distort. Tests:
   tests/suites/annis_discord.gd.
+
+## Design-space mechanics (20 Expansion 1 champions, 2026-12-08)
+Broad ideas from other card games rebuilt under our own names and rules (tools/champions63/<champion>.py).
+- Regalia (Aurenne): one crown on the table (`Combat.regalia`, -1 nobody); op `claim_regalia`; the holder draws 1 at
+  Round Start; a Nexus strike steals it. Condition `holds_regalia {side?}`, triggers `regalia_claimed`/`regalia_lost`.
+- Op `ripen {amount}` (Mabyn): your stacks, countdowns and champion level counters each go up by amount.
+- Op `coalesce {target, copies?, keyword?}` (Hettle: 3 copies; Merrit's Kindred: copies 1): the unit takes in that
+  many other copies of itself (Power and Health add up), becomes its card's `coalesce_into` if any; counter
+  `coalesced`, trigger `ally_coalesces`.
+- Op `reprise {pick, count, amount}` (Pascal): a spell you cast this battle (players.spent_spells) returns as a
+  Fleeting copy costing amount less; counter `reprise_discount` adds to the discount.
+- Trigger `on_strike_unit` (Bane, Sorrel): the unit struck an enemy unit (event_unit is the struck unit).
+- Values `{"countdown": ...}` and `{"hand_distinct": subtype}` (Halja's five Key Shards).
+- Op `fuse {host: [card ids], partner}` (Partners, Orsolya and Imre): your ally whose base card is in host takes in
+  the partner's Power and Health; the partner is obliterated. Counter `fused`, trigger `partners_join` (event_unit:
+  the host).
+- Op `harmonize {total, card}` (Aurick): your cheapest followers until their costs reach total are obliterated and
+  `card` is summoned; nothing happens if they fall short. Counter `harmonized`.
+- Op `amalgam {count, card}` (Ondine): the newest `count` followers in your graveyard come back as one `card` with
+  their summed Power and Health and printed (non-stacking) keywords. Counter `amalgams`.
+- Op `bide {card, rounds}` (Wilmot): the card waits that many Round Starts (players.biding), then goes off for free
+  (units summoned, landmarks placed, spell effects run; Combat._free_play). Counter `bided`.
+- Op `spillover {below, count?}` (Ivo): a random non-champion deck card costing less than below is played for free
+  (a spell that needs a target goes to hand). Counter `spillovers`.
+- Card field `surge: N` (Ivo): when played, if you can pay N more, you do and condition `surged` is true for its
+  effects. Counter `surges`. Card field `shoulder: N` (Hilde): costs 1 less per ally on your board, up to N
+  (Combat.play_cost).
+- Edgeplay (Dace): condition `played_from_edge` (the card was the leftmost or rightmost in hand); hand cards
+  `hand_edges`. Counter `edge_plays`.
+- Terrain (Raskol): a landmark with subtype `terrain` buries every other Terrain on both sides when placed. Counter
+  `terrains`.
+- Crew (Hilde): a stacking pack keyword whose `on_stacks_gone` ability removes Immobile. Since 2026-12-08
+  `Combat.add_stacks` queues `on_stacks_gone` before the last stack is erased, so a keyword's own ability runs too.
+- Signature Move (Ilyo): a champion card field `move {name, cost, text, effects}` gives its side the action
+  `{"type": "move", "player": p}` while that champion is on the board: once a round (op `extra_moves {amount}` adds
+  uses), in your main phase with an empty stack, paid in mana, resolved at once (you keep priority), no target.
+  `Combat.can_move/move_of/moves_left`, counter `moves`, trigger `signature_move` (event_unit: the champion). The
+  battle bar shows it as MoveChip. AI: `_move_option` (normal) and a look-ahead option (hard).
+- Snares (Brea): a spell with card field `snare` (`enemy_attacks` or `enemy_plays`, optional `snare_type`
+  unit/spell) is set face down in players.snares when played (no stack, you keep priority; op `set_snare {card}`
+  sets one from an effect; at most `Combat.MAX_SNARES` = 3). The first matching snare springs when the enemy makes
+  that move: its effects run with that event's `event_unit`/`event_card`. Counters `snares_set`, `snares_sprung`,
+  trigger `snare_sprung`. Hidden: `AIPlayer._simulate` clears the other side's snares in its look-ahead copies.
+- Op `unweave {max_cost?}` (Cyrene): the newest spell of the other side on the stack (costing max_cost or less)
+  leaves it without resolving. Counter `unwoven`.
+- Veiled (Maelis): a unit card with field `veil {cost, as}` is summoned as its `as` stand-in (a 2|2 Veiled Figure)
+  holding the real card in `u.veiled_card`. At Round End (before unspent mana becomes spell mana) each one whose
+  unveil cost you can pay from unspent mana turns face up (`Combat.unveil`: transform, keeps damage and buffs), then
+  its `on_unveil` abilities run; trigger `ally_unveils`, counters `veiled`, `unveils`. Op `unveil {target}` turns
+  them up for free. Only the owner's screen names the real card (main._tile_info subtitle).
+- Tests: tests/suites/mechanics_batch1..3.gd, design_space_batch1..2.gd.

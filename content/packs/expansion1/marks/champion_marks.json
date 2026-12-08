@@ -338,6 +338,30 @@
    "text": "She shows you who you could be. You will not like it."
   },
   {
+   "id": "expansion1:mark_aurenne",
+   "name": "Mark of the Uncrowned",
+   "champion": "expansion1:champ_aurenne",
+   "power": "expansion1:power_mark_aurenne",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She has never worn it. She has never stopped chasing it."
+  },
+  {
+   "id": "expansion1:mark_aurick",
+   "name": "Mark of the Shanty-Master",
+   "champion": "expansion1:champ_aurick",
+   "power": "expansion1:power_mark_aurick",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "One voice is a sailor. Twenty is a storm."
+  },
+  {
    "id": "expansion1:mark_ruska",
    "name": "Mark of the Longship",
    "champion": "expansion1:champ_ruska",
@@ -722,6 +746,18 @@
    "text": "The ice keeps what it swallows."
   },
   {
+   "id": "expansion1:mark_brea",
+   "name": "Mark of the Trapper",
+   "champion": "expansion1:champ_brea",
+   "power": "expansion1:power_mark_brea",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Watch where you step. She already has."
+  },
+  {
    "id": "expansion1:mark_celandine",
    "name": "Mark of the Chime-Keeper",
    "champion": "expansion1:champ_celandine",
@@ -732,6 +768,138 @@
     "gemstones": 50
    },
    "text": "Every pilgrim on the stair gets a chime. Every chime gets a pilgrim."
+  },
+  {
+   "id": "expansion1:mark_cyrene",
+   "name": "Mark of the Last Word",
+   "champion": "expansion1:champ_cyrene",
+   "power": "expansion1:power_mark_cyrene",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She reads every spell. Most never happen."
+  },
+  {
+   "id": "expansion1:mark_dace",
+   "name": "Mark of the Knife-Dealer",
+   "champion": "expansion1:champ_dace",
+   "power": "expansion1:power_mark_dace",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Always the outside card. Always."
+  },
+  {
+   "id": "expansion1:mark_halja",
+   "name": "Mark of the Fivefold Key",
+   "champion": "expansion1:champ_halja",
+   "power": "expansion1:power_mark_halja",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Five pieces. One door. Nobody should open it. She might."
+  },
+  {
+   "id": "expansion1:mark_hettle",
+   "name": "Mark of the Mossmother",
+   "champion": "expansion1:champ_hettle",
+   "power": "expansion1:power_mark_hettle",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Three small things, held close, are never small again."
+  },
+  {
+   "id": "expansion1:mark_hilde",
+   "name": "Mark of the Siege-Mistress",
+   "champion": "expansion1:champ_hilde",
+   "power": "expansion1:power_mark_hilde",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nobody works the big engines alone. Not even her."
+  },
+  {
+   "id": "expansion1:mark_ilyo",
+   "name": "Mark of the Still Palm",
+   "champion": "expansion1:champ_ilyo",
+   "power": "expansion1:power_mark_ilyo",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "One move, sixty years."
+  },
+  {
+   "id": "expansion1:mark_ivo",
+   "name": "Mark of the Overpressure Knight",
+   "champion": "expansion1:champ_ivo",
+   "power": "expansion1:power_mark_ivo",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Past the red line is where the fun starts."
+  },
+  {
+   "id": "expansion1:mark_kragmaw",
+   "name": "Mark of the Ruinous",
+   "champion": "expansion1:champ_kragmaw",
+   "power": "expansion1:power_mark_kragmaw",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It does not hate the small things. It just does not see them."
+  },
+  {
+   "id": "expansion1:mark_mabyn",
+   "name": "Mark of the Star-Scribe",
+   "champion": "expansion1:champ_mabyn",
+   "power": "expansion1:power_mark_mabyn",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every story is already written. She only reads it out loud."
+  },
+  {
+   "id": "expansion1:mark_maelis",
+   "name": "Mark of the Fog Queen",
+   "champion": "expansion1:champ_maelis",
+   "power": "expansion1:power_mark_maelis",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nobody aboard is who they say they are."
+  },
+  {
+   "id": "expansion1:mark_merrit",
+   "name": "Mark of the Twinwood",
+   "champion": "expansion1:champ_merrit",
+   "power": "expansion1:power_mark_merrit",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nothing in the Twinwood grows up alone."
   },
   {
    "id": "expansion1:mark_odran",
@@ -746,6 +914,30 @@
    "text": "The spirits choose him, and he chooses them back."
   },
   {
+   "id": "expansion1:mark_ondine",
+   "name": "Mark of the Vat-Mother",
+   "champion": "expansion1:champ_ondine",
+   "power": "expansion1:power_mark_ondine",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "What goes in small comes out tall."
+  },
+  {
+   "id": "expansion1:mark_orsolya",
+   "name": "Mark of the Twin Flames",
+   "champion": "expansion1:champ_orsolya",
+   "power": "expansion1:power_mark_orsolya",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Two sparks, one fire."
+  },
+  {
    "id": "expansion1:mark_ottoline",
    "name": "Mark of the Clocksapper",
    "champion": "expansion1:champ_ottoline",
@@ -756,6 +948,54 @@
     "gemstones": 50
    },
    "text": "Everything ends on time."
+  },
+  {
+   "id": "expansion1:mark_pascal",
+   "name": "Mark of the Encore",
+   "champion": "expansion1:champ_pascal",
+   "power": "expansion1:power_mark_pascal",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "No song is ever really finished. It only waits for the crowd."
+  },
+  {
+   "id": "expansion1:mark_raskol",
+   "name": "Mark of the Landshaper",
+   "champion": "expansion1:champ_raskol",
+   "power": "expansion1:power_mark_raskol",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He does not fight on your ground. He makes his own."
+  },
+  {
+   "id": "expansion1:mark_sorrel",
+   "name": "Mark of the Nightshade",
+   "champion": "expansion1:champ_sorrel",
+   "power": "expansion1:power_mark_sorrel",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Beautiful, patient, and never to be touched."
+  },
+  {
+   "id": "expansion1:mark_wilmot",
+   "name": "Mark of the Patient Flame",
+   "champion": "expansion1:champ_wilmot",
+   "power": "expansion1:power_mark_wilmot",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Never early. Never late."
   },
   {
    "id": "expansion1:mark_wynn_6",
@@ -1092,6 +1332,30 @@
     "gemstones": 150
    },
    "text": "The water remembers every face it has ever shown."
+  },
+  {
+   "id": "expansion1:mark_aurenne_6",
+   "name": "Mark of the Red-Stone Crown",
+   "champion": "expansion1:champ_aurenne",
+   "power": "expansion1:power_mark_aurenne_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The throne is iron so that it outlasts every queen. Except one."
+  },
+  {
+   "id": "expansion1:mark_aurick_6",
+   "name": "Mark of the Deep Song",
+   "champion": "expansion1:champ_aurick",
+   "power": "expansion1:power_mark_aurick_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Sing loud enough and something sings back."
   },
   {
    "id": "expansion1:mark_ruska_6",
@@ -1478,6 +1742,18 @@
    "text": "Under the glacier, everything waits."
   },
   {
+   "id": "expansion1:mark_brea_6",
+   "name": "Mark of the Hungry Fen",
+   "champion": "expansion1:champ_brea",
+   "power": "expansion1:power_mark_brea_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The marsh is patient. So is she."
+  },
+  {
    "id": "expansion1:mark_celandine_6",
    "name": "Mark of the High Wind",
    "champion": "expansion1:champ_celandine",
@@ -1488,6 +1764,138 @@
     "gemstones": 150
    },
    "text": "When the whole mountain sings, nobody stands still."
+  },
+  {
+   "id": "expansion1:mark_cyrene_6",
+   "name": "Mark of the Silent Court",
+   "champion": "expansion1:champ_cyrene",
+   "power": "expansion1:power_mark_cyrene_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "In her court, only one voice is heard."
+  },
+  {
+   "id": "expansion1:mark_dace_6",
+   "name": "Mark of the Last Card",
+   "champion": "expansion1:champ_dace",
+   "power": "expansion1:power_mark_dace_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "He keeps one card up his sleeve. It is a knife."
+  },
+  {
+   "id": "expansion1:mark_halja_6",
+   "name": "Mark of the Sealed Vault",
+   "champion": "expansion1:champ_halja",
+   "power": "expansion1:power_mark_halja_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Behind the door is something very cold and very patient."
+  },
+  {
+   "id": "expansion1:mark_hettle_6",
+   "name": "Mark of the Green Tide",
+   "champion": "expansion1:champ_hettle",
+   "power": "expansion1:power_mark_hettle_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The moss does not hurry. It does not have to."
+  },
+  {
+   "id": "expansion1:mark_hilde_6",
+   "name": "Mark of the Rolling Siege",
+   "champion": "expansion1:champ_hilde",
+   "power": "expansion1:power_mark_hilde_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Walls are only slow engines that forgot how to move."
+  },
+  {
+   "id": "expansion1:mark_ilyo_6",
+   "name": "Mark of the Thousand Palms",
+   "champion": "expansion1:champ_ilyo",
+   "power": "expansion1:power_mark_ilyo_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "He never learned a second move. He never needed one."
+  },
+  {
+   "id": "expansion1:mark_ivo_6",
+   "name": "Mark of the Boiling Heart",
+   "champion": "expansion1:champ_ivo",
+   "power": "expansion1:power_mark_ivo_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The pressure always goes somewhere."
+  },
+  {
+   "id": "expansion1:mark_kragmaw_6",
+   "name": "Mark of the World-Ender",
+   "champion": "expansion1:champ_kragmaw",
+   "power": "expansion1:power_mark_kragmaw_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Cities are only rubble that has not happened yet."
+  },
+  {
+   "id": "expansion1:mark_mabyn_6",
+   "name": "Mark of the Starlit Margin",
+   "champion": "expansion1:champ_mabyn",
+   "power": "expansion1:power_mark_mabyn_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The last page is the one she writes first."
+  },
+  {
+   "id": "expansion1:mark_maelis_6",
+   "name": "Mark of the Fog Fleet",
+   "champion": "expansion1:champ_maelis",
+   "power": "expansion1:power_mark_maelis_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The fog hides a whole navy."
+  },
+  {
+   "id": "expansion1:mark_merrit_6",
+   "name": "Mark of the Waking Herd",
+   "champion": "expansion1:champ_merrit",
+   "power": "expansion1:power_mark_merrit_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Two by two, the forest stands up."
   },
   {
    "id": "expansion1:mark_odran_6",
@@ -1502,6 +1910,30 @@
    "text": "When a spirit walks free, the whole north hears it."
   },
   {
+   "id": "expansion1:mark_ondine_6",
+   "name": "Mark of the Great Vat",
+   "champion": "expansion1:champ_ondine",
+   "power": "expansion1:power_mark_ondine_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nothing is ever really gone in her cellar."
+  },
+  {
+   "id": "expansion1:mark_orsolya_6",
+   "name": "Mark of the One Forge",
+   "champion": "expansion1:champ_orsolya",
+   "power": "expansion1:power_mark_orsolya_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Whatever they make, they make together."
+  },
+  {
    "id": "expansion1:mark_ottoline_6",
    "name": "Mark of the Grand Detonator",
    "champion": "expansion1:champ_ottoline",
@@ -1512,6 +1944,54 @@
     "gemstones": 150
    },
    "text": "Tick, tick, tick."
+  },
+  {
+   "id": "expansion1:mark_pascal_6",
+   "name": "Mark of the Tides' Song",
+   "champion": "expansion1:champ_pascal",
+   "power": "expansion1:power_mark_pascal_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The sea learned his song and sings it back every night."
+  },
+  {
+   "id": "expansion1:mark_raskol_6",
+   "name": "Mark of the Moving Mountain",
+   "champion": "expansion1:champ_raskol",
+   "power": "expansion1:power_mark_raskol_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Mountains are just giants that sat down."
+  },
+  {
+   "id": "expansion1:mark_sorrel_6",
+   "name": "Mark of the Poison Queen",
+   "champion": "expansion1:champ_sorrel",
+   "power": "expansion1:power_mark_sorrel_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Her garden is open to everyone. Once."
+  },
+  {
+   "id": "expansion1:mark_wilmot_6",
+   "name": "Mark of the Last Fuse",
+   "champion": "expansion1:champ_wilmot",
+   "power": "expansion1:power_mark_wilmot_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Everything he lit goes off in the end."
   }
  ]
 }

@@ -1,0 +1,802 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:hilde",
+      "name": "Hilde Gantry",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:unmanned_ballista"
+            },
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon an Unmanned Ballista and take 1 Crew off your allies. Level up: 2 siege engines have been crewed.",
+      "level_up": {
+        "counter": "crewed",
+        "at_least": 2,
+        "into": "expansion1:hilde_2"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:hilde_2",
+      "name": "Hilde, Yard Boss",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "construct",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and Round Start: Take 1 Crew off your allies. Round Start: Grant your constructs Everywhere +1|+1. Level up: 4 siege engines have been crewed.",
+      "level_up": {
+        "counter": "crewed",
+        "at_least": 4,
+        "into": "expansion1:hilde_3"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:hilde_3",
+      "name": "Hilde, Mistress of the Siege",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:unmanned_ballista"
+            },
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "construct",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon an Unmanned Ballista, take 1 Crew off your allies and grant your constructs Everywhere +2|+2.",
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:unmanned_ballista",
+      "name": "Unmanned Ballista",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "immobile",
+        "expansion1:crew"
+      ],
+      "stacks": {
+        "expansion1:crew": 1
+      },
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:siege_tower",
+      "name": "Siege Tower",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "immobile",
+        "expansion1:crew",
+        "tough",
+        "expansion1:shoulder"
+      ],
+      "stacks": {
+        "expansion1:crew": 2
+      },
+      "shoulder": 2,
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:stonethrower",
+      "name": "Stonethrower",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "immobile",
+        "expansion1:crew"
+      ],
+      "stacks": {
+        "expansion1:crew": 2
+      },
+      "abilities": [
+        {
+          "trigger": "on_stacks_gone",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When crewed: Deal 2 to all enemies.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:iron_juggernaut",
+      "name": "Iron Juggernaut",
+      "type": "unit",
+      "cost": 7,
+      "power": 9,
+      "health": 9,
+      "keywords": [
+        "immobile",
+        "expansion1:crew",
+        "overwhelm",
+        "expansion1:shoulder"
+      ],
+      "stacks": {
+        "expansion1:crew": 3
+      },
+      "shoulder": 3,
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:battering_ram",
+      "name": "Battering Ram",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 2,
+      "keywords": [
+        "immobile",
+        "expansion1:crew",
+        "quick_attack"
+      ],
+      "stacks": {
+        "expansion1:crew": 1
+      },
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:deck_crewman",
+      "name": "Deck Crewman",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Take 1 more Crew off your allies.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:gantry_rigger",
+      "name": "Gantry Rigger",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If you have a construct, grant it +1|+0.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:all_hands",
+      "name": "All Hands!",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:crew"
+      ],
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:crew",
+          "amount": -2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "construct",
+          "everywhere": true
+        }
+      ],
+      "text": "Take 2 Crew off your allies. Grant your constructs Everywhere +1|+1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:oiled_gears",
+      "name": "Oiled Gears",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "construct",
+          "everywhere": true
+        }
+      ],
+      "text": "Grant your constructs Everywhere +2|+1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:siege_yard",
+      "name": "Siege Yard",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Take 1 Crew off your allies.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:winch_team",
+      "name": "Winch Team",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:deck_crewman"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Deck Crewman.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:raise_the_engines",
+      "name": "Raise the Engines",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:unmanned_ballista"
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:crew",
+          "amount": -2
+        }
+      ],
+      "text": "Summon an Unmanned Ballista. Take 2 Crew off your allies.",
+      "champion_spell_of": "expansion1:hilde",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:apprentice_wright",
+      "name": "Apprentice Wright",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "construct",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your constructs Everywhere +1|+0.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_hilde",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:shield_crew",
+      "name": "Shield Crew",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_hilde",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:heave",
+      "name": "Heave!",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:crew"
+      ],
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:crew",
+          "amount": -1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Take 1 Crew off your allies. Draw 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_hilde",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:crane_derrick",
+      "name": "Crane Derrick",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "construct"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your strongest construct +1|+1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_hilde",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:trebuchet",
+      "name": "Trebuchet",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "immobile",
+        "expansion1:crew"
+      ],
+      "stacks": {
+        "expansion1:crew": 2
+      },
+      "abilities": [
+        {
+          "trigger": "on_stacks_gone",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When crewed: Deal 3 to the strongest enemy.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_hilde",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:yard_foreman",
+      "name": "Yard Foreman",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:shoulder"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Take 1 Crew off your allies. Draw 1.",
+      "shoulder": 2,
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_hilde",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:full_assault",
+      "name": "Full Assault",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "expansion1:crew",
+          "amount": -9
+        }
+      ],
+      "text": "Grant all allies +1|+1. Take all Crew off your allies.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_hilde",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:war_wagon",
+      "name": "War Wagon",
+      "type": "unit",
+      "cost": 6,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "immobile",
+        "expansion1:crew",
+        "challenger",
+        "expansion1:shoulder"
+      ],
+      "stacks": {
+        "expansion1:crew": 2
+      },
+      "shoulder": 3,
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_hilde",
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:rolling_mantlet",
+      "name": "Rolling Mantlet",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "immobile",
+        "expansion1:crew",
+        "tough"
+      ],
+      "stacks": {
+        "expansion1:crew": 1
+      },
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:hired_hands",
+      "name": "Hired Hands",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:deck_crewman"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Deck Crewman.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 45
+      }
+    }
+  ]
+}

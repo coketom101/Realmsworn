@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_hettle",
+      "name": "Hettle Mossbrood",
+      "card": "expansion1:hettle",
+      "region": "Thornwild",
+      "homeland": "the dripping hollows of the Greenmire",
+      "description": "Hettle keeps a brood of moss-things that are small, soft and harmless one at a time. She never keeps them one at a time. When three of them huddle together, they stop being three.",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "expansion1:starter_hettle",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_brood_basket",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:bog_mother",
+        "expansion1:great_merging"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:moss_sprout",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Moss Sprouts start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:mycelium_web"
+            ]
+          },
+          "text": "Add a Mycelium Web to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bramble_pup",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Bramble Pups start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_brood_basket"
+            ]
+          },
+          "text": "Unlock the Brood Basket relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:spore_puff",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Spore Puffs start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hettle",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:root_burst",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Root Bursts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:lichen_crawler",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Lichen Crawlers start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "expansion1:mycelium_web",
+        "expansion1:copse_elder",
+        "expansion1:overgrown_mound"
+      ]
+    }
+  ]
+}

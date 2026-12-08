@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_map_of_the_long_glacier",
+      "name": "Map of the Long Glacier",
+      "rarity": "epic",
+      "text": "Raskol only. Game Start: Place a Frozen Tundra.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:frozen_tundra"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_raskol"
+    }
+  ]
+}

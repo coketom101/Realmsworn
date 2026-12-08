@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_sorrel_1",
+      "name": "Gloved Hands",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sorrel",
+      "text": "Game Start: Create an Envenom in hand and count 1 Bane kill toward Sorrel's level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:envenom"
+            },
+            {
+              "op": "add_counter",
+              "counter": "bane_kills",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sorrel_2",
+      "name": "Seed Packet",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sorrel",
+      "text": "Game Start: Gain 1 mana gem and create a Toxic Toad in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:toxic_toad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sorrel_3",
+      "name": "Spreading Rot",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sorrel",
+      "text": "When an ally with Bane kills a unit: Grant all allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:bane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sorrel_4",
+      "name": "Thorns First",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sorrel",
+      "text": "Round Start: Grant your allies with Bane Quick Attack this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "round",
+              "with_keyword": "expansion1:bane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sorrel_5",
+      "name": "Garden Welcome",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sorrel",
+      "text": "Sorrel carries Blackthorn Gloves (+1|+2, Lifesteal). When you summon an ally that costs 3 or less: Grant it Bane.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "expansion1:bane",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_sorrel_6",
+      "name": "Queen of the Garden",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_sorrel",
+      "text": "Round Start: Grant all allies Bane.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "expansion1:bane",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

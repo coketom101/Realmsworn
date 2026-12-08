@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_crown_of_the_uncrowned",
+      "name": "Crown of the Uncrowned",
+      "rarity": "epic",
+      "text": "Aurenne only. When you claim the Regalia: Draw 1.",
+      "abilities": [
+        {
+          "trigger": "regalia_claimed",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_aurenne"
+    }
+  ]
+}

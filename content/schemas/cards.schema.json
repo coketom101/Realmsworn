@@ -131,7 +131,10 @@
             "season_is",
             "event_card_region",
             "source_has_status",
-            "top_card_type"
+            "top_card_type",
+            "holds_regalia",
+            "played_from_edge",
+            "surged"
           ]
         },
         "keyword": {
@@ -216,6 +219,12 @@
         },
         "region": {
           "type": "string"
+        },
+        "side": {
+          "enum": [
+            "own",
+            "enemy"
+          ]
         },
         "status": {
           "description": "source_has_status: frostbitten or stunned",
@@ -545,6 +554,19 @@
             "mirror_strongest",
             "discord",
             "distort",
+            "regalia",
+            "ripen",
+            "coalesce",
+            "reprise",
+            "fuse",
+            "harmonize",
+            "amalgam",
+            "bide",
+            "spillover",
+            "unweave",
+            "extra_moves",
+            "set_snare",
+            "unveil",
             "unequip",
             "saga",
             "swell",
@@ -710,6 +732,7 @@
                 "hand_spells",
                 "hand_champions",
                 "random_hand_card",
+                "hand_edges",
                 "newest_hand_card",
                 "costliest_hand_card",
                 "costliest_hand_unit"
@@ -729,7 +752,8 @@
             "cheapest",
             "costliest",
             "random",
-            "unit_and_spell"
+            "unit_and_spell",
+            "last"
           ]
         },
         "max_cost": {
@@ -890,6 +914,27 @@
         },
         "keep": {
           "type": "boolean"
+        },
+        "copies": {
+          "$ref": "#/$defs/value"
+        },
+        "total": {
+          "$ref": "#/$defs/value"
+        },
+        "rounds": {
+          "$ref": "#/$defs/value"
+        },
+        "below": {
+          "$ref": "#/$defs/value"
+        },
+        "host": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "partner": {
+          "$ref": "#/$defs/id"
         },
         "until": {
           "enum": [
@@ -1270,6 +1315,15 @@
             "knot_played",
             "ally_wins_duel",
             "discord_kill",
+            "on_strike_unit",
+            "regalia_claimed",
+            "regalia_lost",
+            "ally_coalesces",
+            "partners_join",
+            "signature_move",
+            "snare_sprung",
+            "on_unveil",
+            "ally_unveils",
             "enemy_attacks",
             "ally_refuses_death",
             "on_beat",
@@ -2042,6 +2096,13 @@
             },
             "region_count": {
               "type": "string"
+            },
+            "countdown": {
+              "const": "self"
+            },
+            "hand_distinct": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
             }
           },
           "additionalProperties": false

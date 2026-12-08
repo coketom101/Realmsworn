@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_merrit",
+      "name": "Merrit Kinsworth",
+      "card": "expansion1:merrit",
+      "region": "Thornwild",
+      "homeland": "the hollow oaks of the Twinwood",
+      "description": "In the Twinwood, nothing grows up alone. Merrit raises the forest's young in pairs, and when two of a kind find each other, they wake into something the old woods remember.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "swarm"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "expansion1:starter_merrit",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_pair_of_acorns",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:antler_matriarch",
+        "expansion1:grown_together"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:dozing_fawn",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Dozing Fawns start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:wake_the_wood"
+            ]
+          },
+          "text": "Add a Wake the Wood to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:nesting_hare",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Nesting Hares start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_pair_of_acorns"
+            ]
+          },
+          "text": "Unlock the Pair of Acorns relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:burrow_badger",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Burrow Badgers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:merrit",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:lullaby_of_kin",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Lullaby of Kins start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:sleepy_owlet",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Sleepy Owlets start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_giants"
+      ],
+      "reward_cards": [
+        "expansion1:wake_the_wood",
+        "expansion1:twin_oaks",
+        "expansion1:mossling_twin"
+      ]
+    }
+  ]
+}

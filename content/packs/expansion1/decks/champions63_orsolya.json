@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_orsolya",
+      "name": "The Twin Flames (starter)",
+      "champion": "expansion1:orsolya",
+      "format": "starter",
+      "cards": {
+        "expansion1:orsolya": 2,
+        "expansion1:two_hammers_one_anvil": 2,
+        "expansion1:imre": 2,
+        "expansion1:anvil_twin": 2,
+        "expansion1:hammer_twin": 2,
+        "expansion1:ash_pup": 2,
+        "expansion1:side_by_side": 2,
+        "expansion1:call_for_help": 2,
+        "expansion1:bellows_crone": 2,
+        "expansion1:coal_runner": 2
+      }
+    }
+  ]
+}

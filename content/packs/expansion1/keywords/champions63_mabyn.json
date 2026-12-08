@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:chronicle",
+      "name": "Chronicle",
+      "text": "A Chronicle is a landmark told in chapters. Chapter I happens when it is played, Chapter II at the next Round Start, and the Final Chapter when its countdown ends.",
+      "ai_value": 0.4,
+      "board_fx": "runes"
+    },
+    {
+      "id": "expansion1:ripen",
+      "name": "Ripen",
+      "text": "Ripen: Your stacking keywords get 1 more stack, your countdowns advance 1, and each of your champions on the board moves 1 step closer to levelling up.",
+      "ai_value": 0.4,
+      "board_fx": "regrowth"
+    }
+  ]
+}

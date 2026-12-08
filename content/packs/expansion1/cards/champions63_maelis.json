@@ -1,0 +1,899 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:maelis",
+      "name": "Maelis Fogwater",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:hooded_smuggler"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Hooded Smuggler in hand. Level up: 2 of your allies have unveiled.",
+      "level_up": {
+        "counter": "unveils",
+        "at_least": 2,
+        "into": "expansion1:maelis_2"
+      },
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:maelis_2",
+      "name": "Maelis, Fog Captain",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:hooded_smuggler"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:cloaked_cutthroat"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:fogbound_duelist"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "ally_unveils",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a random Veiled card in hand. When an ally unveils: Grant it +1|+1. Level up: 4 of your allies have unveiled.",
+      "level_up": {
+        "counter": "unveils",
+        "at_least": 4,
+        "into": "expansion1:maelis_3"
+      },
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:maelis_3",
+      "name": "Maelis, Queen of the Fog Fleet",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "unveil",
+              "target": "all_allies"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_unveils",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Unveil all your Veiled allies for free. When an ally unveils: Grant it +2|+2 and Quick Attack.",
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:veiled_figure",
+      "name": "Veiled Figure",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "text": "Something hides under this hood.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:hooded_smuggler",
+      "name": "Hooded Smuggler",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:veiled"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_unveil",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Veiled 1. When unveiled: Draw 2.",
+      "veil": {
+        "cost": 1,
+        "as": "expansion1:veiled_figure"
+      },
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:cloaked_cutthroat",
+      "name": "Cloaked Cutthroat",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "expansion1:veiled",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_unveil",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Veiled 2. When unveiled: Deal 2 to the weakest enemy.",
+      "veil": {
+        "cost": 2,
+        "as": "expansion1:veiled_figure"
+      },
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:fogbound_duelist",
+      "name": "Fogbound Duelist",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "expansion1:veiled",
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_unveil",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Veiled 2. When unveiled: Gain Barrier.",
+      "veil": {
+        "cost": 2,
+        "as": "expansion1:veiled_figure"
+      },
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:masked_admiral",
+      "name": "Masked Admiral",
+      "type": "unit",
+      "cost": 3,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "expansion1:veiled",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_unveil",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Veiled 4. When unveiled: Grant all allies +1|+1.",
+      "veil": {
+        "cost": 4,
+        "as": "expansion1:veiled_figure"
+      },
+      "rarity": "epic",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:shrouded_kraken",
+      "name": "Shrouded Kraken",
+      "type": "unit",
+      "cost": 3,
+      "power": 10,
+      "health": 10,
+      "keywords": [
+        "expansion1:veiled"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_unveil",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "Veiled 5. When unveiled: Deal 3 to all enemies.",
+      "veil": {
+        "cost": 5,
+        "as": "expansion1:veiled_figure"
+      },
+      "rarity": "epic",
+      "region": "Saltspire",
+      "subtypes": [
+        "deepkin"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:fog_lookout",
+      "name": "Fog Lookout",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_unveils",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an ally unveils: Draw 1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:roll_in_the_fog",
+      "name": "Roll in the Fog",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "create",
+          "card": "expansion1:cloaked_cutthroat"
+        },
+        {
+          "op": "create",
+          "card": "expansion1:fogbound_duelist"
+        }
+      ],
+      "text": "Create a Cloaked Cutthroat and a Fogbound Duelist in hand.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:lift_the_veil",
+      "name": "Lift the Veil",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "unveil",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Unveil an ally for free. Draw 1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:smugglers_cove",
+      "name": "Fogbound Cove",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:hooded_smuggler"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:cloaked_cutthroat"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:fogbound_duelist"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a random Veiled card in hand.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:deck_impostor",
+      "name": "Deck Impostor",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "ally_unveils",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally unveils: Grant me +2|+1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:not_who_you_think",
+      "name": "Not Who You Think",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "create",
+          "card": "expansion1:masked_admiral"
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "newest_hand_card",
+          "amount": 1
+        }
+      ],
+      "text": "Create a Masked Admiral in hand. It costs 1 less.",
+      "champion_spell_of": "expansion1:maelis",
+      "rarity": "epic",
+      "region": "Saltspire",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:grey_cabin_boy",
+      "name": "Grey Cabin Boy",
+      "type": "unit",
+      "cost": 1,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:hooded_smuggler"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Hooded Smuggler in hand.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_maelis",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:silent_harpooner",
+      "name": "Silent Harpooner",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 3,
+      "keywords": [
+        "expansion1:veiled"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_unveil",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "Veiled 2. When unveiled: Deal 3 to the strongest enemy.",
+      "veil": {
+        "cost": 2,
+        "as": "expansion1:veiled_figure"
+      },
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_maelis",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:false_colours",
+      "name": "False Colours",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +1|+1 and Elusive this round.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_maelis",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:fog_bank",
+      "name": "Fog Bank",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "elusive",
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant all allies Elusive this round. Draw 1.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_maelis",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:lantern_signal",
+      "name": "Lantern Signal",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "ally_unveils",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally unveils: Grant your strongest ally +2|+1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_maelis",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:hidden_bosun",
+      "name": "Hidden Bosun",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "expansion1:veiled",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_unveil",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Veiled 3. When unveiled: Grant your other allies +0|+2.",
+      "veil": {
+        "cost": 3,
+        "as": "expansion1:veiled_figure"
+      },
+      "rarity": "rare",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_maelis",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:greywater_spy",
+      "name": "Greywater Spy",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_maelis",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:mist_corsair",
+      "name": "Mist Corsair",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:hooded_smuggler"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:cloaked_cutthroat"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:fogbound_duelist"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a random Veiled card in hand.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_maelis",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:veiled_stranger",
+      "name": "Veiled Stranger",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:veiled"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_unveil",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Veiled 2. When unveiled: Draw 1.",
+      "veil": {
+        "cost": 2,
+        "as": "expansion1:veiled_figure"
+      },
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:drop_the_mask",
+      "name": "Drop the Mask",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "unveil",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Unveil an ally for free. Grant it +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "moon",
+        "hue": 190
+      }
+    }
+  ]
+}

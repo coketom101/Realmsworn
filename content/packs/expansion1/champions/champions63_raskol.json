@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_raskol",
+      "name": "Raskol Deepfield",
+      "card": "expansion1:raskol",
+      "region": "Frostmere",
+      "homeland": "the deep valleys under the Long Glacier",
+      "description": "Raskol does not fight on the ground he is given. He stamps once, and the valley becomes a frozen lake; twice, and it becomes a mountain pass. Armies that came to fight on grass find themselves on ice.",
+      "playstyle": "control",
+      "themes": [
+        "defence",
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_raskol",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_map_of_the_long_glacier",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:stoneback_giant",
+        "expansion1:frozen_lake"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rime_surveyor",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Rime Surveyors start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:blizzard_pass"
+            ]
+          },
+          "text": "Add a Blizzard Pass to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tundra_strider",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Tundra Striders start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_map_of_the_long_glacier"
+            ]
+          },
+          "text": "Unlock the Map of the Long Glacier relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:snow_hare_scout",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Snow Hare Scouts start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:raskol",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:shift_the_ground",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Shift the Grounds start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:valley_herder",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Valley Herders start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_landmarks",
+        "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "expansion1:blizzard_pass",
+        "expansion1:mammoth_plains",
+        "expansion1:glacier_warden"
+      ]
+    }
+  ]
+}

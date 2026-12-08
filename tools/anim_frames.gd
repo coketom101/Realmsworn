@@ -50,6 +50,12 @@ func _initialize():
 		scenario = "fx_juice"
 		triggers = {12: 27, 90: 27}
 		last = 170
+	if args.size() > 2 and args[2] == "keywords":
+		# keyword sigils (keyword_sigils.gd): a unit lands with its keywords and steals a card, another deals damage
+		# as it lands, then a keyword gained, one taken away, three keyword abilities and a taxed hand
+		scenario = "fx_juice"
+		triggers = {12: 28, 90: 29, 170: 30}
+		last = 270
 	if args.size() > 2 and args[2] == "enemy_play":
 		# the enemy plays a unit: shown big in the middle, then it lands in its row
 		triggers = {12: 18}

@@ -33,6 +33,7 @@ const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const Juice = preload("res://src/ui/battle_juice.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const Moments = preload("res://src/ui/keyword_moments.gd")
+const Sigils = preload("res://src/ui/keyword_sigils.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
 const FxTheme = preload("res://src/ui/ui_theme.gd")
 
@@ -249,8 +250,10 @@ static func plan(before, after, events, level):
 			if not piles.has(pk):
 				piles[pk] = {"anim": "pile", "at": max(after_cast, struck if n > 0 else 0.0) + 0.05 + piles.size() * 0.3, "how": str(e["how"]), "side": int(e["p"]), "cards": [], "n": 0}
 			piles[pk]["n"] += 1
-			# the enemy's hand stays hidden: its faded cards and turned champion copies show only the word
-			var hidden = int(e["p"]) == 1 and str(e["how"]) in ["fade", "champion_spell"]
+			if e.has("amount"):
+				piles[pk]["amount"] = int(e["amount"])
+			# the enemy's hand stays hidden: its faded, taxed cards and turned champion copies show only the word
+			var hidden = int(e["p"]) == 1 and str(e["how"]) in ["fade", "champion_spell", "tax"]
 			if piles[pk]["cards"].size() < PILE_SHOWN and not hidden:
 				piles[pk]["cards"].append(str(e.get("card", "")))
 	out.append_array(piles.values())
@@ -522,6 +525,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	Juice.schedule_sounds(steps, layer, more.get("sfx", Callable()))
 	Moments.speed = speed
 	Moments.flashes = flashes
+	Sigils.speed = speed
+	Sigils.flashes = flashes
 	Moments.schedule_sounds(steps, layer, more.get("sfx", Callable()))
 	# first put every survivor back where it was drawn before, so nothing jumps while the dead fade out
 	var settle_at = 0.0
@@ -754,6 +759,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						var found = lookup.call(kw) if lookup.is_valid() else {}
 						var label = str(found.get("name", str(kw).get_slice(":", 1) if ":" in str(kw) else str(kw))).to_upper()
 						Juice.tag(layer, w, label, found.get("icon"), Color(1.0, 0.84, 0.4), at, s.get("punch", false), slot)
+						# and the keyword's own animation (keyword_sigils.gd), one after the other
+						Sigils.play(layer, w.get_global_rect(), Sigils.recipe(kw), at + slot * 0.14, 0.95, false, w)
 						slot += 1
 			"status":
 				var w = widgets.get(s["uid"])
@@ -1095,13 +1102,22 @@ static func _pile(layer, s, decks, center, make_card, at):
 	var side = int(s["side"])
 	var pile = decks[side] if side < decks.size() and decks[side] is Rect2 and decks[side].size != Vector2.ZERO else Rect2()
 	var home = pile.get_center() if pile.size != Vector2.ZERO else center + Vector2(300, 220 if side == 0 else -220)
-	if s["how"] in ["discard", "fade", "champion_spell"]:
+	if s["how"] in ["discard", "fade", "champion_spell", "tax"]:
 		home = center + Vector2(0, 260 if side == 0 else -260)
-	var words = {"discard": "DISCARDED", "mill": "BURNED", "bury": "BURIED IN ICE", "shuffle": "SHUFFLED IN", "fade": "FADED", "champion_spell": "CHAMPION SPELL"}
+	if s["how"] == "steal":
+		# taken from the other side's hand or deck: shown there, then it flies to the thief
+		home = center + Vector2(0, -260 if side == 0 else 260)
+	var words = {"discard": "DISCARDED", "mill": "BURNED", "bury": "BURIED IN ICE", "shuffle": "SHUFFLED IN", "fade": "FADED", "champion_spell": "CHAMPION SPELL",
+		"steal": "STOLEN", "tax": "TAXED +%d" % int(s.get("amount", 1))}
 	var col = {"discard": Color(1.0, 0.6, 0.4), "mill": Color(1.0, 0.5, 0.25), "bury": Color(0.6, 0.85, 1.0), "shuffle": Color(0.8, 0.6, 1.0), "fade": Color(0.7, 0.8, 0.95),
-		"champion_spell": Color(1.0, 0.85, 0.45)}.get(s["how"], Color.WHITE)
+		"champion_spell": Color(1.0, 0.85, 0.45), "steal": Color(0.75, 0.55, 1.0), "tax": Color(1.0, 0.8, 0.3)}.get(s["how"], Color.WHITE)
 	var text = words.get(s["how"], "") + ("" if int(s["n"]) <= 1 else " x%d" % int(s["n"]))
+	if s["how"] == "tax":
+		text = words["tax"] if int(s["n"]) <= 1 else "%d CARDS TAXED +%d" % [int(s["n"]), int(s.get("amount", 1))]
 	Juice.callout(layer, text, home + Vector2(0, -90 if side == 0 else 90), at, col, 26, true, "", 0.5)
+	if s["how"] in ["steal", "tax"]:
+		# the effect's own look over the hand it touches (coins raining on a taxed hand, a thief's swirl)
+		Sigils.play(layer, Rect2(home - Vector2(120, 60), Vector2(240, 120)), Sigils.effect_recipe("steal_card" if s["how"] == "steal" else "tax"), at, 1.0)
 	if not make_card.is_valid():
 		return
 	var k = 0
@@ -1121,7 +1137,21 @@ static func _pile(layer, s, decks, center, make_card, at):
 		var t = _tween(card)
 		t.tween_interval(at + k * 0.08)
 		t.tween_property(card, "modulate:a", 1.0, 0.12)
-		if s["how"] == "shuffle":
+		if s["how"] == "steal":
+			# lifted from the victim's side and carried off to the thief's hand
+			var to = center + spread + Vector2(0, 300 if side == 0 else -300) - card.size / 2
+			t.tween_interval(0.35)
+			t.set_parallel(true)
+			t.chain().tween_property(card, "global_position", to, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+			t.tween_property(card, "rotation_degrees", 12.0 if side == 0 else -12.0, 0.4)
+			t.tween_property(card, "modulate:a", 0.0, 0.15).set_delay(0.3)
+		elif s["how"] == "tax":
+			# a coin-gold flush: the card costs more now
+			t.tween_interval(0.15)
+			t.tween_property(card, "modulate", Color(1.8, 1.5, 0.6, 1.0), 0.1)
+			t.tween_property(card, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.25)
+			t.tween_property(card, "modulate:a", 0.0, 0.25)
+		elif s["how"] == "shuffle":
 			# flies into the deck and is lost among its cards
 			t.tween_interval(0.25)
 			t.set_parallel(true)

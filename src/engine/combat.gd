@@ -2332,6 +2332,7 @@ func steal_card(p, from):
 		_log("P%d: hand full; a stolen card is obliterated" % p)
 		return
 	players[p]["hand"].append(id)
+	fx.append({"t": "cards", "how": "steal", "p": p, "card": db.strip_mods(id)})   # UI only: the card flies to the thief
 	_count(p, "cards_stolen", 1)
 	# Stolen boss loot is yours to keep after the battle (AdventureRun.finish_combat reads persist "loot_stolen").
 	if card(id).get("loot", false):
@@ -2748,6 +2749,10 @@ func _resolve_events():
 		if str(ev["key"]).begins_with("k%d:" % int(ev["ctx"].get("source", -1))):
 			# a keyword's own ability goes off: the battle screen pops the keyword on the unit (fx is UI-only)
 			fx.append({"t": "keyword", "uid": ev["ctx"]["source"], "kw": adv_key.substr(0, adv_key.rfind(":"))})
+		elif str(ev["key"]).substr(0, 1) in ["u", "q", "l"] and ability.get("effects", []).size() > 0:
+			# a card's own ability (When summoned, When I attack...): the battle screen flares the effect's look on it
+			fx.append({"t": "ability", "uid": ev["ctx"]["source"], "op": str(ability["effects"][0].get("op", "")),
+				"trigger": str(ability.get("trigger", ""))})
 		Effects.run_list(self, ability["effects"], ev["ctx"])
 		if rules_at_least(3):
 			_check_winner()   # Rules 3: a Nexus at 0 ends the game now, before the next trigger in the chain

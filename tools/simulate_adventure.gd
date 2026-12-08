@@ -2,6 +2,7 @@ extends SceneTree
 # Balance tool: runs whole adventures with the AI playing both sides.
 # godot --headless --path . -s tools/simulate_adventure.gd -- [runs] [adventure_id] [level=N] [-v]
 # level=N plays each champion with the start bonuses of champion level N (Nexus, gold, revives, rerolls; relic slots stay empty).
+# Without level= a champion gets no level rewards at all; level=1 gives the level-1 ones (what a new player has).
 # "stars" adds every constellation star of the champion's default constellation.
 # prestige=N / champ_tier=N / adv_tier=N: champion prestige tier (needs "stars") and prestige adventure tier.
 # stars=N adds only the main stars 1..N of the active constellation (no bonus stars), to compare star levels (e.g. 5 vs 6).
@@ -160,7 +161,7 @@ func _initialize():
 						if n.get("kind", "") == "star" and int(n.get("star", 0)) <= star_cap:
 							picked.append(n["id"])
 					profile["constellations"][cid] = picked
-			if db.champions.has(deck) and (level > 1 or args.has("stars") or star_cap >= 0):
+			if db.champions.has(deck) and (level > 1 or args.has("level=1") or args.has("stars") or star_cap >= 0):
 				prog.record(deck)["xp"] = prog.total_xp_for_level(deck, level)
 				bonuses = prog.start_bonuses(deck)
 			if mode_id != "" and db.champions.has(deck) and not modes.fixed_progress(mode_id).is_empty():

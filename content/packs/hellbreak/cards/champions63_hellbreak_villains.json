@@ -52,8 +52,8 @@
       "name": "Vaultmaw, Interest Compounding",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 7,
+      "power": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -82,10 +82,10 @@
           ]
         }
       ],
-      "text": "Round End: Give every enemy 1 Debt. Level up: You have 10 Souls.",
+      "text": "Round End: Give every enemy 1 Debt. Level up: You have 8 Souls.",
       "level_up": {
         "counter": "souls",
-        "at_least": 10,
+        "at_least": 8,
         "into": "hellbreak:vaultmaw_3"
       },
       "subtypes": [
@@ -102,8 +102,8 @@
       "name": "Vaultmaw, Lord of the Ledger",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 9,
+      "power": 9,
+      "health": 11,
       "champion": true,
       "token": true,
       "keywords": [
@@ -744,8 +744,8 @@
       "name": "Cressida, Bloodline Director",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -779,10 +779,10 @@
           ]
         }
       ],
-      "text": "Round Start: Give your other allies 1 Infused. Level up: You've Infused 15 times.",
+      "text": "Round Start: Give your other allies 1 Infused. Level up: You've Infused 12 times.",
       "level_up": {
         "counter": "infusions",
-        "at_least": 15,
+        "at_least": 12,
         "into": "hellbreak:cressida_3"
       },
       "subtypes": [
@@ -799,8 +799,8 @@
       "name": "Cressida, the Perfected",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 7,
+      "power": 7,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1472,8 +1472,8 @@
       "name": "Harrow, Antlered",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 7,
+      "power": 9,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1520,10 +1520,10 @@
           ]
         }
       ],
-      "text": "Round Start: Make the strongest enemy Quarry. When a Quarry dies, grant me +1|+1. Level up: You have 5 Trophies.",
+      "text": "Round Start: Make the strongest enemy Quarry. When a Quarry dies, grant me +1|+1. Level up: You have 4 Trophies.",
       "level_up": {
         "counter": "trophies",
-        "at_least": 5,
+        "at_least": 4,
         "into": "hellbreak:harrow_3"
       },
       "subtypes": [
@@ -1540,8 +1540,8 @@
       "name": "Harrow, the Wild Hunt",
       "type": "unit",
       "cost": 4,
-      "power": 9,
-      "health": 9,
+      "power": 11,
+      "health": 11,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2915,8 +2915,8 @@
       "name": "Gorrow, Night Express",
       "type": "unit",
       "cost": 5,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2946,10 +2946,10 @@
           ]
         }
       ],
-      "text": "Round Start: Summon a Rusted Carriage. When you Graft, grant me +1|+1. Level up: You've Grafted 7 times.",
+      "text": "Round Start: Summon a Rusted Carriage. When you Graft, grant me +1|+1. Level up: You've Grafted 5 times.",
       "level_up": {
         "counter": "grafts",
-        "at_least": 7,
+        "at_least": 5,
         "into": "hellbreak:gorrow_3"
       },
       "subtypes": [
@@ -2966,8 +2966,8 @@
       "name": "Gorrow, End of the Line",
       "type": "unit",
       "cost": 5,
-      "power": 9,
-      "health": 11,
+      "power": 10,
+      "health": 12,
       "champion": true,
       "token": true,
       "keywords": [

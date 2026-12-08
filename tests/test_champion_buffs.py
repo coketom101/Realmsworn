@@ -17,7 +17,7 @@ def test_buffs_never_weaken():
     for p in PATCHES:
         path, before, after = p[1], p[2], p[3]
         if isinstance(before, (int, float)) and isinstance(after, (int, float)) and not isinstance(before, bool):
-            if path in ("level_up.at_least", "level_text", "cost"):
+            if path in ("level_up.at_least", "level_text", "cost") or path.endswith(".level") or path.endswith(".at_least"):
                 assert after <= before, p
             elif path in ("power", "health") or path.endswith(".power") or path.endswith(".health") or path.endswith(".amount"):
                 assert after >= before, p

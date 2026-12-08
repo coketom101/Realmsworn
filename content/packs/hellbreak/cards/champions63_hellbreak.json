@@ -7,7 +7,7 @@
       "type": "unit",
       "cost": 3,
       "power": 4,
-      "health": 4,
+      "health": 5,
       "champion": true,
       "keywords": [
         "hellbreak:flourish"
@@ -44,8 +44,8 @@
       "name": "Sol, Brimstone Grin",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 5,
+      "power": 7,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -74,10 +74,10 @@
           ]
         }
       ],
-      "text": "When I kill a unit: Conjure a Hellforged Arm. Round Start: Your Arms in hand cost 1 less. Level up: You have 10 Flair.",
+      "text": "When I kill a unit: Conjure a Hellforged Arm. Round Start: Your Arms in hand cost 1 less. Level up: You have 7 Flair.",
       "level_up": {
         "counter": "flair",
-        "at_least": 10,
+        "at_least": 7,
         "into": "hellbreak:sol_3"
       },
       "subtypes": [
@@ -94,8 +94,8 @@
       "name": "Sol, the Hellbloom",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 7,
+      "power": 9,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -152,7 +152,7 @@
       "type": "equipment",
       "cost": 2,
       "power": 2,
-      "health": 1,
+      "health": 2,
       "keywords": [
         "hellbreak:hellforged",
         "quick_attack"
@@ -217,7 +217,7 @@
       "name": "Chainbreaker Crowbar",
       "type": "equipment",
       "cost": 1,
-      "power": 1,
+      "power": 2,
       "health": 1,
       "keywords": [
         "hellbreak:hellforged",
@@ -650,7 +650,7 @@
       "name": "Ambrose Holt",
       "type": "unit",
       "cost": 4,
-      "power": 3,
+      "power": 4,
       "health": 5,
       "champion": true,
       "keywords": [
@@ -688,8 +688,8 @@
       "name": "Ambrose, Glass Halo",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 6,
+      "power": 7,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -722,7 +722,7 @@
                 "counter": "hour"
               },
               "op": ">=",
-              "right": 10
+              "right": 8
             }
           ]
         },
@@ -737,7 +737,7 @@
           ]
         }
       ],
-      "text": "Round Start: Foresee 1. If you have 10+ Hour, create a Fleeting Severance. When you Foresee, gain 1 Hour. Level up: You have 12 Hour.",
+      "text": "Round Start: Foresee 1. If you have 8+ Hour, create a Fleeting Severance. When you Foresee, gain 1 Hour. Level up: You have 12 Hour.",
       "level_up": {
         "counter": "hour",
         "at_least": 12,
@@ -757,8 +757,8 @@
       "name": "Ambrose, the Last Hour",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 8,
+      "power": 9,
+      "health": 10,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1284,7 +1284,7 @@
       "name": "Teo Brannick",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 4,
       "health": 4,
       "champion": true,
       "keywords": [
@@ -1302,10 +1302,10 @@
           ]
         }
       ],
-      "text": "When I'm equipped, gain 2 Flair. Level up: You've swapped equipment 2 times.",
+      "text": "When I'm equipped, gain 2 Flair. Level up: You've swapped equipment once.",
       "level_up": {
         "counter": "equip_swaps",
-        "at_least": 2,
+        "at_least": 1,
         "into": "hellbreak:teo_2"
       },
       "subtypes": [
@@ -1322,8 +1322,8 @@
       "name": "Teo, Wraith-Arm",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 5,
+      "power": 7,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1357,10 +1357,10 @@
           ]
         }
       ],
-      "text": "When I'm equipped, gain 1 Flair. When I attack: Kill each enemy with Health at most your Flair, up to 3. Level up: You've swapped equipment 5 times.",
+      "text": "When I'm equipped, gain 1 Flair. When I attack: Kill each enemy with Health at most your Flair, up to 3. Level up: You've swapped equipment 3 times.",
       "level_up": {
         "counter": "equip_swaps",
-        "at_least": 5,
+        "at_least": 3,
         "into": "hellbreak:teo_3"
       },
       "subtypes": [
@@ -1377,8 +1377,8 @@
       "name": "Teo, Four-Armed Fury",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 7,
+      "power": 9,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1523,7 +1523,7 @@
       "type": "equipment",
       "cost": 1,
       "power": 0,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "hellbreak:hellforged"
       ],
@@ -1973,7 +1973,7 @@
       "name": "Bridget Kane",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "champion": true,
       "keywords": [
@@ -2022,8 +2022,8 @@
       "name": "Bridget, Fully Loaded",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2082,8 +2082,8 @@
       "name": "Bridget, Hellbound Arsenal",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 8,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2166,7 +2166,7 @@
       "name": "Rattle Gun",
       "type": "equipment",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 1,
       "keywords": [
         "hellbreak:hellforged"
@@ -2217,7 +2217,7 @@
       "type": "equipment",
       "cost": 2,
       "power": 2,
-      "health": 0,
+      "health": 1,
       "keywords": [
         "hellbreak:hellforged"
       ],
@@ -2658,7 +2658,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "champion": true,
       "abilities": [
         {
@@ -2706,8 +2706,8 @@
       "name": "Rhea, Shades Off",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 4,
+      "power": 7,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2745,10 +2745,10 @@
           ]
         }
       ],
-      "text": "Round Start: Throw my equipment at the strongest enemy. It's Stunned and Pinned. Level up: You've thrown 7 times.",
+      "text": "Round Start: Throw my equipment at the strongest enemy. It's Stunned and Pinned. Level up: You've thrown 5 times.",
       "level_up": {
         "counter": "throws",
-        "at_least": 7,
+        "at_least": 5,
         "into": "hellbreak:rhea_3"
       },
       "subtypes": [
@@ -2765,8 +2765,8 @@
       "name": "Rhea, Eye of the Storm",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 5,
+      "power": 9,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [

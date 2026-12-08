@@ -99,7 +99,7 @@ func _profile_tab(page):
 	panel.add_child(v)
 	var on = ui.PROFILE == "sandbox"
 	UITheme.heading(ui._add_label(v, "SANDBOX PROFILE IS ON" if on else "YOUR NORMAL PROFILE IS ON", 20), 20, UITheme.GOLD if on else UITheme.TEXT, 3, 700)
-	ui._add_label(v, "The sandbox profile is a separate save. Every champion and relic is unlocked, all constellation stars are active, currencies are unlimited, any relic combination can be equipped and champion levels can be set directly on the Champions screen. Adventures played here never change your normal progress.", 14)
+	ui._add_label(v, "The sandbox (testing) profile is a separate save. Every champion, relic, Mark and treasure is unlocked, all constellation stars are active, currencies are unlimited and any relic combination can be equipped. On Adventure, its Test tab sets each champion's level, prestige tier, stars (one by one), relic and treasure levels and test items. Adventures played here never change your normal progress.", 14)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	v.add_child(row)

@@ -709,7 +709,7 @@ func show_map():
 			var pet = PetScript.new(ui.pet_kind(), 52.0)
 			pet.name = "MapPet"
 			pet.can_sleep = false
-			pet.position = Vector2(-40, token.size.y - 50)
+			pet.position = Vector2(-58, token.size.y - 50)   # left of the token, clear of the stop under it
 			pet.on_pat = ui.pet_patted
 			pet.on_sound = ui.pet_sound
 			token.add_child(pet)

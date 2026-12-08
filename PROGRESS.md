@@ -3960,3 +3960,10 @@ their cards, cheaper level-ups, Kragmaw costs 5, Sorrel has Quick Attack, the Ve
 - Settings: "board_style" is gone from DEFAULTS, CHOICES and the Display tab; SettingsModel.migrate drops it from old saves (tests/suites/flat_board_only.gd), so a save that chose any 3D look opens on the flat board.
 - What the profiling found before the removal (cloud processor renderer, phone layout 2400x1080, play clip): flat 117-128 ms a frame, tilted + lit 142-145, 3D table 158-166; with nothing moving 103 / 127 / 155 ms. Both 3D views redrew the whole screen every frame and the tilt pass copied the screen every frame, whatever was moving.
 
+## Pet and Posy out of the way in battle (2026-12-08, thread "Add pets and painted pet animations")
+Thomas on his phone (2.5): the pet sat on the enemy deck pile (under Auto pass in the right column), and Posy under the name plate covered your deck pile. He asked for a spot that covers nothing, then "I think right is better for pet".
+- src/ui/free_spot.gd: solids(root) lists what the page draws (non-container controls that are not full-screen layers), find() the lowest square in a region that keeps 6 px from all of them (jumps past blockers; about 0.5 ms on a phone battle).
+- The pet (BattlePet.pick_spot) takes the lowest, rightmost free square of the bottom-right corner (phone 64/56/48 px, PC 84/72/60), falling back to the old spot only when the corner is full; Posy (Cheerleader.pick_spot) the lowest, leftmost one of the bottom-left, with room for her painted head, avoiding the pet. Both look again when the battle page or the hand changes.
+- The map pet stands a little further left of the champion token (clear of the stop).
+- Check: `xvfb-run -a godot --path . --audio-driver Dummy -s tools/pet_place_shot.gd -- combat <out.png> 2400x1080 phone gf` (and 1920x1080, map); tests tests/suites/pet_place.gd.
+

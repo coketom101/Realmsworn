@@ -26,6 +26,8 @@ const CardForms = preload("res://src/content/card_forms.gd")
 const CardRefs = preload("res://src/ui/card_refs.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
 const BoardHistory = preload("res://src/ui/board_history.gd")
+const SeededCards = preload("res://src/content/seeded_cards.gd")
+const PlaystyleCounters = preload("res://src/content/playstyle_counters.gd")
 const DeckViewer = preload("res://src/ui/deck_viewer.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
 const CardText = preload("res://src/ui/card_text.gd")
@@ -2949,11 +2951,44 @@ func _deck_pile(box, side):
 	var facts = _add_label(col, "deck  -  hand %d" % pl["hand"].size(), 11, UITheme.DIM)
 	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
 	row.tooltip_text = "%s deck: %d card(s). Hand: %d. Tap to see your deck and graveyard." % ["Enemy" if side == FOE else "Your", pl["deck"].size(), pl["hand"].size()]
+	# cards that matter while they wait in the deck (Chimes, Charges, Hexes you planted...): how many are left
+	_pile_line(row, col, SeededCards.parts(db, pl["deck"], side == ME), Color(1.0, 0.86, 0.45), "Seeded%d" % side, "In the deck now")
+	# your champions' own numbers (Worship, Releases, Wyrm feasts...): src/content/playstyle_counters.gd. Never the
+	# enemy's: their counters would tell you about cards you cannot see.
+	if side == ME:
+		_pile_line(row, col, PlaystyleCounters.parts(game, side), Color(0.62, 0.82, 1.0), "Tracker%d" % side, "Your champions")
 	row.name = "DeckPile%d" % side
 	row.mouse_filter = Control.MOUSE_FILTER_STOP
 	row.gui_input.connect(func(ev):
 		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
 			toggle_deck_view())
+
+# One small line beside a deck pile: as many parts as fit the left column (PILE_TEXT_W), all of them in the tooltip.
+const PILE_TEXT_W = LEFT_W - 52
+func _pile_line(row, col, parts, colour, label_name, what):
+	if parts.is_empty():
+		return
+	var l = _add_label(col, "", 11, colour)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.name = label_name
+	var size = l.get_theme_font_size("font_size")
+	l.text = fit_parts(parts, l.get_theme_font("font"), size, PILE_TEXT_W * max(1.0, size / 11.0))   # phone letters are bigger, and so is its column
+	row.tooltip_text += "\n%s: %s." % [what, ", ".join(PackedStringArray(parts))]
+
+# The first parts that fit `width` side by side (at least one, cut short with "..." if even that is too long).
+static func fit_parts(parts, font, size, width) -> String:
+	var text = ""
+	for part in parts:
+		var next = part if text == "" else text + "  " + part
+		if font.get_string_size(next, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+			break
+		text = next
+	if text == "" and not parts.is_empty():
+		text = str(parts[0])
+		while text.length() > 4 and font.get_string_size(text + "...", HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+			text = text.substr(0, text.length() - 1)
+		text = text.strip_edges() + "..."
+	return text
 
 func _build_overlays():
 	result_banner = null
@@ -5344,6 +5379,21 @@ func fx_demo_step(n):
 			var kws = ["bloom", "thorns", "grudge"]
 			for i in range(min(3, mine.size())):
 				game.fx.append({"t": "keyword", "uid": mine[i]["uid"], "kw": kws[i]})
+			game._resolve_events()
+			_refresh()
+		31, 32:
+			# "fx_juice" + buffs (buff_fx.gd): your first unit buffs every ally and each one lights up in turn (31),
+			# then an Everywhere buff reaches your hand and two cards are shuffled into your deck (32)
+			var mine = game.players[ME]["board"]
+			if mine.is_empty():
+				return
+			var Fx = load("res://src/engine/effects.gd")
+			fx_before = BattleFx.snapshot(game)
+			if n == 31:
+				Fx.run_list(game, [{"op": "buff", "target": "all_allies", "power": 1, "health": 1}], {"player": ME, "source": mine[0]["uid"]}, 1)
+			else:
+				Fx.run_list(game, [{"op": "buff", "target": "all_allies", "power": 1, "health": 0, "everywhere": true},
+					{"op": "shuffle_into_deck", "card": "base:spark", "count": 2}], {"player": ME, "source": mine[0]["uid"]}, 1)
 			game._resolve_events()
 			_refresh()
 		13:

@@ -86,7 +86,8 @@ func test_cards_leaving_and_joining_decks():
 	pile = _find(steps, "pile", "how", "shuffle")
 	check(pile != null and pile["side"] == 1 and pile["n"] == 2, "two shuffled into the enemy deck")
 	steps = _run(g, [{"op": "shuffle_into_deck", "card": "base:spark"}], ally["uid"], -1)
-	check(_find(steps, "pile") == null, "your own deck: nothing to show")
+	pile = _find(steps, "pile", "how", "shuffle")
+	check(pile != null and pile["side"] == 0 and pile["n"] == 1, "your own deck shows the card going in too (Thomas, 2026-12-08)")
 	check(_find(BattleFx.plan(BattleFx.snapshot(g), BattleFx.snapshot(g), [{"t": "cards", "how": "mill", "p": 1, "card": "base:spark"}], "off"), "pile") == null, "effects off: nothing")
 	completed = true
 

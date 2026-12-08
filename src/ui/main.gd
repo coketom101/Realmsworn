@@ -61,6 +61,7 @@ const Motion = preload("res://src/ui/astral_motion.gd")
 const MULLIGAN_DIM = Color(1, 1, 1, 0.38)
 var mulligan_shown = -1   # battle_serial whose opening hand has risen in (once per battle)
 const BattleFx = preload("res://src/ui/battle_fx.gd")
+const MenuFx = preload("res://src/ui/menu_fx.gd")
 const BattleJuice = preload("res://src/ui/battle_juice.gd")
 const ChampionTracker = preload("res://src/ui/champion_tracker.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
@@ -2239,6 +2240,8 @@ func _fade_in():
 	var root = screen_root
 	BattleFx.shift_page(root, "slide", Vector2(SLIDE_IN, 0))
 	t.parallel().tween_method(func(v): BattleFx.shift_page(root, "slide", Vector2(v, 0)), SLIDE_IN, 0.0, 0.28 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if screen != "combat":
+		MenuFx.page_arrives(self, 0.28)   # a soft band of light crosses the arriving page (menu_fx.gd)
 
 func _add_label(parent, text, font_size = 15, color = TEXT_COLOR):
 	var l = Label.new()
@@ -2344,6 +2347,9 @@ var aim = null          # AimLayer: targeting arrow and drag-to-play
 var hand_widgets = []   # hand index -> CardWidget
 var hand_holder = null
 var target_widgets = {} # uid -> widget for every unit and landmark (arrow snapping, drops)
+var _land_rects = {}     # uid -> where each landmark was drawn before the last redraw (flow_fx.gd)
+var _mulligan_out = []   # [{card, rect}] the opening cards you swapped, for their flight back to the deck
+var enemy_hand_strip = null   # the enemy's fanned card backs (its draws fly there)
 var play_origin = {}    # {"card", "rect"} of the card you just played, so it flies from your hand
 var restored_hover = null  # a hand card lifted by _restore_hover after a rebuild
 var mana_widgets = [null, null]
@@ -2376,6 +2382,12 @@ func _refresh():
 		var w = unit_widgets[uid]
 		if is_instance_valid(w) and w.is_inside_tree():
 			old_rects[uid] = w.get_global_rect()
+	# and each landmark, so one whose countdown runs out still has its last tick shown where it stood (flow_fx.gd)
+	_land_rects = {}
+	for uid in target_widgets:
+		var w = target_widgets[uid]
+		if not unit_widgets.has(uid) and is_instance_valid(w) and w.is_inside_tree():
+			_land_rects[uid] = w.get_global_rect()
 	unit_widgets = {}
 	nexus_widgets = [null, null]
 	hand_widgets = []
@@ -2908,6 +2920,7 @@ func _enemy_hand(box):
 	var strip = Control.new()
 	strip.custom_minimum_size.y = ENEMY_HAND_H + 10
 	strip.clip_contents = true
+	enemy_hand_strip = strip
 	strip.mouse_filter = Control.MOUSE_FILTER_PASS
 	box.add_child(strip)
 	var n = game.players[FOE]["hand"].size()
@@ -4048,8 +4061,14 @@ func _plan_fx(old_rects, stale = null):
 		if is_inside_tree():
 			_restore_hover.call_deferred()
 		return
+	var lands = {}
+	for uid in target_widgets:
+		if not unit_widgets.has(uid):
+			lands[uid] = target_widgets[uid]
 	var more = {"hand": hand_widgets.duplicate(), "mana": mana_widgets.duplicate(), "token": token_widgets.duplicate(), "deck_nodes": deck_piles.duplicate(),
-		"sfx": sfx, "keyword": _fx_keyword, "banner": result_banner, "flawless_reward": _flawless_text()}
+		"sfx": sfx, "keyword": _fx_keyword, "banner": result_banner, "flawless_reward": _flawless_text(),
+		"lands": lands, "land_rects": _land_rects.duplicate(), "mulligan_out": _mulligan_out.duplicate(), "foe_hand_node": enemy_hand_strip}
+	_mulligan_out = []
 	BattleFx.hold(last_fx_plan, unit_widgets, nexus_widgets, more)
 	var layer = Control.new()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -4079,6 +4098,8 @@ func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null, 
 		for n in more.get("deck_nodes", []):
 			decks.append(n.get_global_rect() if is_instance_valid(n) else Rect2())
 		more["deck"] = decks
+		var strip = more.get("foe_hand_node")
+		more["foe_hand"] = strip.get_global_rect() if is_instance_valid(strip) else Rect2()
 		_fx_sides = {}
 		for st in steps:
 			if st.get("anim", "") == "death" and st.has("card"):
@@ -5444,6 +5465,12 @@ func _click_attacking(uid, side):
 			message = "Only a Challenger can pull that enemy into blocking."
 
 func _on_confirm_mulligan():
+	# the swapped cards fly back into the deck as the new ones come in (flow_fx.gd)
+	_mulligan_out = []
+	var hand = game.players[ME]["hand"]
+	for i in mulligan_pick:
+		if i < hand_widgets.size() and i < hand.size() and is_instance_valid(hand_widgets[i]):
+			_mulligan_out.append({"card": hand[i], "rect": hand_widgets[i].get_global_rect()})
 	_do({"type": "mulligan", "player": ME, "indices": mulligan_pick})
 
 func _on_confirm_blocks():
@@ -5644,6 +5671,69 @@ func fx_demo_step(n):
 			game.draw_card(ME)
 			game._resolve_events()
 			_refresh()
+		40, 41, 42, 43, 44, 45, 46, 47, 48:
+			# the animation audit's moments (flow_fx.gd): 40 a landmark lands and ticks, 41 its countdown runs out,
+			# 42 equipment snaps onto your unit, 43 a Forge blow, 44 a transform, 45 the enemy draws two, 46 a new
+			# round (the attack token crosses the table, a new gem), 47 cards burned off the enemy deck and your
+			# discards, 48 your Nexus mends
+			var mine = game.players[ME]["board"]
+			var Fx = load("res://src/engine/effects.gd")
+			fx_before = BattleFx.snapshot(game)
+			match n:
+				40:
+					var l = game.place_landmark(ME, "base:war_drum")
+					if l != null:
+						l["countdown"] = 3
+						_refresh()
+						fx_before = BattleFx.snapshot(game)
+						game.advance_countdown(l, 1)
+				41:
+					for l in game.players[ME]["landmarks"]:
+						game.advance_countdown(l, max(1, int(l["countdown"])))
+						break
+				42:
+					if not mine.is_empty():
+						game.equip(mine[0], "base:fang")
+				43:
+					if not mine.is_empty():
+						Fx.run_list(game, [{"op": "forge", "target": "chosen", "amount": 2}], {"player": ME, "source": mine[0]["uid"], "target": mine[0]["uid"]}, 1)
+				44:
+					if mine.size() > 1:
+						Fx.run_list(game, [{"op": "transform", "target": "chosen", "card": "base:troll"}], {"player": ME, "source": mine[0]["uid"], "target": mine[1]["uid"]}, 1)
+				45:
+					game.draw_card(FOE)
+					game.draw_card(FOE)
+				46:
+					game.round_num += 1
+					var had = game.players[ME]["attack_token"]
+					game.players[ME]["attack_token"] = not had
+					game.players[FOE]["attack_token"] = had
+					game.players[ME]["gems"] = min(10, game.players[ME]["gems"] + 1)
+					game.players[ME]["mana"] = game.players[ME]["gems"]
+				47:
+					Fx.run_list(game, [{"op": "mill", "amount": 2, "side": "enemy"}, {"op": "discard", "amount": 2}], {"player": ME, "source": mine[0]["uid"] if not mine.is_empty() else -1}, 1)
+				48:
+					game.players[ME]["nexus"] = max(1, game.players[ME]["nexus"] - 8)
+					_refresh()
+					fx_before = BattleFx.snapshot(game)
+					game.heal_nexus(ME, 6)
+			game._resolve_events()
+			_refresh()
+		49:
+			# the opening hand: swap two cards, they fly back into the deck and two new ones come in
+			game.phase = "mulligan"
+			for p in range(2):
+				game.players[p]["mulligan_done"] = false
+			while game.players[ME]["hand"].size() < 4:
+				game.players[ME]["hand"].append("base:spark")
+			_refresh()
+			fx_before = BattleFx.snapshot(game)
+			mulligan_pick = [0, 2]
+			if is_inside_tree():
+				# let the opening hand lay itself out first, so the swapped cards leave from where they are shown
+				await get_tree().process_frame
+				await get_tree().process_frame
+			_on_confirm_mulligan()
 		19:
 			# "fx_combat" with a huge first attacker: its blocker is overkilled and thrown off the table
 			var att = game.players[ME]["board"][0]

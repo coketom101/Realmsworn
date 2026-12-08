@@ -2,6 +2,7 @@ extends RefCounted
 # Adventure screens: map, rewards, shop, healer, events and the end of a run.
 # Like the combat screen, these only read the run state and call AdventureRun methods.
 const CardView = preload("res://src/ui/card_view.gd")
+const MenuFx = preload("res://src/ui/menu_fx.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const MapPan = preload("res://src/ui/map_pan.gd")
@@ -946,6 +947,7 @@ func _walk_token_to(id) -> bool:
 	close_stop_preview()
 	ui.sfx("map_move")
 	var token = map_token
+	MenuFx.walk(ui, token, time)
 	var t = token.create_tween()
 	t.tween_method(func(f): token.position = AdventureFeel.walk_point(from, to, f), 0.0, 1.0, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_interval(0.08)
@@ -1935,8 +1937,10 @@ func _on_buy(i):
 	ui.message = why
 	ui.sfx("buy" if why == "" else "deny")
 	if why == "":
+		var spot = _ware_rect(i)
 		run().buy(i)
 		ui.save_run()
+		MenuFx.bought(ui, spot, "BOUGHT")
 	show_shop()
 
 # Buys an upgrade ware's version v (Callable.bind puts the bound shop index last).
@@ -1945,9 +1949,18 @@ func _on_buy_version(v, i):
 	ui.message = why
 	ui.sfx("buy" if why == "" else "deny")
 	if why == "":
+		var spot = _ware_rect(i)
 		run().buy(i, v)
 		ui.save_run()
+		MenuFx.bought(ui, spot, "UPGRADED")
 	show_shop()
+
+# Where ware i is shown now (for the buy effect, before the shop redraws); the page middle when it can't be found.
+func _ware_rect(i) -> Rect2:
+	var w = ui.screen_root.find_child("Ware%d" % i, true, false) if is_instance_valid(ui.screen_root) else null
+	if w is Control and w.is_inside_tree():
+		return w.get_global_rect()
+	return Rect2(ui.get_viewport_rect().size / 2 - Vector2(60, 80), Vector2(120, 160)) if ui.is_inside_tree() else Rect2()
 
 func _on_remove(i):
 	var why = run().why_cannot_remove(i)

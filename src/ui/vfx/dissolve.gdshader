@@ -29,7 +29,8 @@ void fragment() {
 	float centre = 1.0 - length(local - 0.5) * 1.1;
 	float e = n * 0.7 + centre * 0.3;
 	float keep = smoothstep(erode - 0.015, erode + 0.015, e);
-	float rim = (1.0 - smoothstep(erode, erode + edge, e)) * step(0.001, erode);
+	// the glow is a thin band along the burning line: what is already gone stays gone
+	float rim = (1.0 - smoothstep(erode, erode + edge, e)) * smoothstep(erode - edge * 0.6, erode, e) * step(0.001, erode);
 	c.rgb = mix(c.rgb, edge_colour.rgb * 2.2, clamp(rim, 0.0, 1.0));
 	c.a *= max(keep, rim * 0.9);
 	COLOR *= c;

@@ -36,6 +36,7 @@ const Motion = preload("res://src/ui/astral_motion.gd")
 const Moments = preload("res://src/ui/keyword_moments.gd")
 const Sigils = preload("res://src/ui/keyword_sigils.gd")
 const BuffFx = preload("res://src/ui/buff_fx.gd")
+const FlowFx = preload("res://src/ui/flow_fx.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
 const FxTheme = preload("res://src/ui/ui_theme.gd")
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")   # painted layers and shaders over these animations
@@ -100,8 +101,15 @@ static func snapshot(game):
 				"cost": int(data.get("cost", 0)), "champ": bool(data.get("champion", false))}
 			if units[u["uid"]]["champ"] and game.db != null:
 				units[u["uid"]]["root"] = game.db.champion_root(u["card"])   # its own level-up painting (PaintedFx)
+			if str(u.get("equip", "")) != "":
+				units[u["uid"]]["equip"] = str(u["equip"])   # equipment snapping on, Forge blows (flow_fx.gd)
+				units[u["uid"]]["forge"] = int(u.get("forge", 0))
 			i += 1
-	return {"units": units, "nexus": [game.players[0]["nexus"], game.players[1]["nexus"]],
+	var lands = {}
+	for p in range(2):
+		for l in game.players[p]["landmarks"]:
+			lands[l["uid"]] = {"side": p, "card": l["card"], "countdown": int(l.get("countdown", -1))}
+	return {"units": units, "lands": lands, "battle_phase": str(game.phase), "nexus": [game.players[0]["nexus"], game.players[1]["nexus"]],
 		"round": game.round_num, "over": game.phase == "over", "winner": game.winner,
 		"lost": [int(game.players[0].get("nexus_lost", 0)), int(game.players[1].get("nexus_lost", 0))],
 		"phase": [_phase_turned(game, 0), _phase_turned(game, 1)],
@@ -375,6 +383,9 @@ static func plan(before, after, events, level):
 	Moments.extra(before, after, events, full, out, {"gap": gap, "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck})
 	# which units a buff reached, one after another, and cards in hand or deck that changed (buff_fx.gd)
 	BuffFx.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck if n > 0 else 0.0})
+	# the quieter moments: countdown ticks, gear locking on, Forge, transforms, the enemy's draws, the attack token
+	# crossing the table, swapped opening cards going back, new mana gems (flow_fx.gd)
+	FlowFx.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck if n > 0 else 0.0})
 	# Health that comes with a stat buff is not healing: the buff chip says it
 	var grown = {}
 	for st in out:
@@ -505,6 +516,8 @@ static func duration(steps):
 		end = max(end, float(s["at"]) + ((0.22 + cast_hold() + RELEASE if s.get("full", false) else cast_hold() + 0.5) if s["anim"] == "cast" else (float(s.get("hold", 0.9)) + 0.2 if s["anim"] == "focus" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_lead(s.get("weight", 0)) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"]))))))))
 		if s["anim"] == "death" and _collapses(s):
 			end = max(end, float(s["at"]) + Weight.collapse_time(s.get("weight", 0)) + 0.3)   # the dust settling
+		if FlowFx.DURATION.has(s["anim"]):
+			end = max(end, float(s["at"]) + FlowFx.duration_of(s["anim"]))
 	return end
 
 # A death step that plays as a heavy collapse (card_weight.gd) rather than the usual fall.
@@ -561,6 +574,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	Sigils.flashes = flashes
 	BuffFx.speed = speed
 	BuffFx.flashes = flashes
+	FlowFx.speed = speed
+	FlowFx.flashes = flashes
 	Painted.speed = speed
 	Painted.flashes = flashes
 	Moments.schedule_sounds(steps, layer, more.get("sfx", Callable()))
@@ -646,6 +661,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				Moments.play_step(layer, s, widgets, old_rects, orbs, more)
 			"lift", "hand_buff", "everywhere":
 				BuffFx.play_step(layer, s, widgets, orbs, more)
+			"tick", "tick_done", "equip", "forge", "transform", "draw_foe", "token_pass", "mulligan", "gem":
+				FlowFx.play_step(layer, s, widgets, orbs, more, make_card)
 			"focus":
 				var w = widgets.get(s["uid"])
 				if not is_instance_valid(w):
@@ -752,7 +769,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_number(orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (_hurt_colour() if hurt else _heal_colour()), at, NUMBER_FONT.get(nsize, 28), true)
 					_land_nexus(orb, s.get("to", -1), at)
 					if not hurt:
-						Painted.play(layer, "heal", _center_of(orb), at, {"scale": 1.3})
+						Painted.play(layer, "nexus_heal", _center_of(orb), at, {"seed": int(s["amount"])})
+						Juice.ring(layer, _center_of(orb), _heal_colour(), at, 1.4)
 					if hurt:
 						_burst(layer, _center_of(orb), Color(1.0, 0.35, 0.25), at, {"normal": 1.4, "big": 1.9, "huge": 2.6}.get(nsize, 1.4))
 						Painted.play(layer, "nexus_hit", _center_of(orb), at, {"seed": int(s["amount"]), "scale": {"normal": 0.8, "big": 1.0, "huge": 1.3}.get(nsize, 1.0)})
@@ -778,6 +796,9 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					Painted.play(layer, "boss_phase", _center_of(porb), at, {"seed": 77})
 					_quake(layer.get_parent(), 10.0, at + 0.1)
 			"round":
+				if s.get("slide", false):
+					Painted.play(layer, "round_sweep", center if center != Vector2.ZERO else layer.get_viewport_rect().size / 2, at, {"seed": int(s["round"]),
+						"tint": [1.0, 0.85, 0.5] if int(s["side"]) == 0 else ([0.6, 1.0, 0.8] if int(s["side"]) == 1 else [0.7, 0.75, 0.9])})
 				_round_banner(layer, s["round"], s["side"], at, s.get("slide", false), center)
 			"draw":
 				var hand = more.get("hand", [])
@@ -904,6 +925,9 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 							origin_used = true
 							start = origin["rect"]
 						_show_cast(layer, c, s["side"], at, center, start, s.get("full", false))
+						if s.get("full", false):
+							Painted.play(layer, "spell_resolve", center, at + 0.22 + cast_hold(), {"seed": int(s["side"]) * 13 + int(at * 10),
+								"tint": [1.0, 0.6, 0.45] if int(s["side"]) == 1 else [0.75, 0.85, 1.0]})
 						# card weight: a dear spell is shown bigger, the table darkens under it and the big ones shake it
 						var wt = Weight.tier(int(c.info.get("cost", 0)) if "info" in c and typeof(c.info) == TYPE_DICTIONARY else 0)
 						if "info" in c and typeof(c.info) == TYPE_DICTIONARY:
@@ -1246,11 +1270,32 @@ static func _pile(layer, s, decks, center, make_card, at):
 			t.tween_property(card, "scale", Vector2(0.5, 0.5), 0.35)
 			t.tween_property(card, "modulate:a", 0.0, 0.15).set_delay(0.2)
 		else:
-			# shown for a moment, then it burns away
+			# shown for a moment, then it burns away (burned off a deck: it catches fire and crumbles to ash;
+			# discarded: it is tossed aside and goes up in smoke)
+			var gone_at = at + k * 0.08 + 0.45
+			var mid = Rect2(shown, card.size).get_center()
+			var burning = null
+			if s["how"] == "mill":
+				Painted.play(layer, "card_burn", mid, gone_at - 0.05, {"seed": 900 + k, "scale": card.size.x / 110.0})
+				burning = Painted.dissolve(card, gone_at, 0.5, Color(1.0, 0.5, 0.2))
+			elif s["how"] == "discard":
+				Painted.play(layer, "card_discard", mid + Vector2(0, 30), gone_at + 0.15, {"seed": 910 + k})
 			t.tween_interval(0.45)
-			t.tween_property(card, "modulate", Color(2.0, 0.8, 0.4, 1.0), 0.08)
-			t.tween_property(card, "modulate", Color(0.5, 0.2, 0.1, 0.0), 0.3)
-			if flashes:
+			if s["how"] == "discard":
+				t.set_parallel(true)
+				t.tween_property(card, "rotation_degrees", card.rotation_degrees + (24.0 if k % 2 == 0 else -24.0), 0.35)
+				t.tween_property(card, "position:y", card.position.y + 40.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+				t.tween_property(card, "modulate", Color(0.6, 0.55, 0.7, 0.0), 0.35)
+				t.set_parallel(false)
+			elif burning != null:
+				# the dissolve eats the card; fading it too would leave a blown-out box (premultiplied picture, tiny alpha)
+				t.tween_property(card, "modulate", Color(1.5, 0.9, 0.6, 1.0), 0.08)
+				t.tween_property(card, "modulate", Color(1.0, 0.8, 0.65, 1.0), 0.2)
+				t.tween_interval(0.32)
+			else:
+				t.tween_property(card, "modulate", Color(2.0, 0.8, 0.4, 1.0), 0.08)
+				t.tween_property(card, "modulate", Color(0.5, 0.2, 0.1, 0.0), 0.3 if s["how"] != "mill" else 0.5)
+			if flashes and s["how"] != "discard":
 				Juice.shatter(layer, Rect2(shown, card.size), col, at + k * 0.08 + 0.65, 900 + k, 0.6)
 		t.chain().tween_callback(card.queue_free)
 		k += 1

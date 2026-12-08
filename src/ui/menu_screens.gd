@@ -4,6 +4,7 @@ const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 # Main menu, adventure selection, champion collection (levels, rewards, relic loadouts) and single battles.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const MenuFx = preload("res://src/ui/menu_fx.gd")
 const GameInfo = preload("res://src/game_info.gd")
 const Updater = preload("res://src/update/updater.gd")
 const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
@@ -2463,6 +2464,7 @@ func _on_relic_set(id, slot, rid):
 		relic_pick_slot = -1
 		if rid != "":
 			ui.sfx("equip")
+			MenuFx.relic_set(ui, slot)
 	refresh_champion(id)
 
 # The signature slot: holds only this champion's signature relic, fills itself once the relic is owned, and can
@@ -2733,7 +2735,15 @@ func show_quests():
 func _restore_scroll(sc, v):
 	if v <= 0 or not sc.is_inside_tree():
 		return
-	sc.get_tree().process_frame.connect(func(): if is_instance_valid(sc): sc.scroll_vertical = v, CONNECT_ONE_SHOT)
+	# twice: on the first frame the rebuilt details may not be laid out yet, so the scroll range is still too
+	# short and the place is clamped to the top (choosing or levelling a treasure jumped back up, 2026-12-08)
+	var tree = sc.get_tree()
+	await tree.process_frame
+	if is_instance_valid(sc):
+		sc.scroll_vertical = v
+	await tree.process_frame
+	if is_instance_valid(sc) and sc.scroll_vertical < v:
+		sc.scroll_vertical = v
 
 # Unlocked champions, in roster order, for the Champions achievement tab.
 func _achievement_champions():
@@ -3699,6 +3709,7 @@ func _do_prestige(champ_id):
 		ui.saves.save(ui.PROFILE, ui.profile)
 		ui.sfx("star")
 		ui.message = "%s reached %s prestige." % [db().champions[champ_id]["name"], Prestige.tier_name(prog().prestige_tier(champ_id))]
+		MenuFx.prestige(ui, Prestige.tier_name(prog().prestige_tier(champ_id)), PrestigeLook.colour(prog().prestige_tier(champ_id)))
 		star_selected.erase(champ_id)
 	show_constellation(champ_id)
 
@@ -3751,6 +3762,7 @@ func _unlock_star(champ_id, const_id, node_id):
 		ui.sfx("star")
 		ui.message = "Unlocked " + prog().const_node(const_id, node_id)["name"] + "."
 		star_selected.erase(champ_id)   # move on to the next star you can take
+		MenuFx.star_unlocked(ui, node_id)
 	show_constellation(champ_id)
 
 func _on_variant(index, champ_id, pick):

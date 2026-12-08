@@ -1745,6 +1745,36 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_ottoline",
+   "name": "Mark of the Clocksapper",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When one of your countdowns ends: Deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_countdown_completes",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_wynn_6",
    "name": "Mark of the House Edge",
    "rarity": "legendary",
@@ -3508,6 +3538,31 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_ottoline_6",
+   "name": "Mark of the Grand Detonator",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Add 1 Blast and advance your landmarks 1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "blast",
+       "amount": 1
+      },
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
       }
      ]
     }

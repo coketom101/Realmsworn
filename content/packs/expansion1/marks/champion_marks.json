@@ -734,6 +734,18 @@
    "text": "The spirits choose him, and he chooses them back."
   },
   {
+   "id": "expansion1:mark_ottoline",
+   "name": "Mark of the Clocksapper",
+   "champion": "expansion1:champ_ottoline",
+   "power": "expansion1:power_mark_ottoline",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Everything ends on time."
+  },
+  {
    "id": "expansion1:mark_wynn_6",
    "name": "Mark of the House Edge",
    "champion": "expansion1:champ_wynn",
@@ -1464,6 +1476,18 @@
     "gemstones": 150
    },
    "text": "When a spirit walks free, the whole north hears it."
+  },
+  {
+   "id": "expansion1:mark_ottoline_6",
+   "name": "Mark of the Grand Detonator",
+   "champion": "expansion1:champ_ottoline",
+   "power": "expansion1:power_mark_ottoline_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Tick, tick, tick."
   }
  ]
 }

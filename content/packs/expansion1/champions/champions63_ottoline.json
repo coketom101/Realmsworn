@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_ottoline",
+      "name": "Ottoline Tickwell",
+      "card": "expansion1:ottoline",
+      "region": "Gearhaven",
+      "homeland": "the Tick-Tock Quarter",
+      "description": "Ottoline builds bombs the way other Gearhaven tinkers build clocks: small, neat and very punctual. She packs a satchel full of them every morning, and by evening the satchel is empty.",
+      "playstyle": "combo",
+      "themes": [
+        "engine"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_ottoline",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_brass_pocket_watch",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:chief_demolitionist",
+        "expansion1:echo_charge"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:sapper_apprentice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Sapper Apprentices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:grab_bag"
+            ]
+          },
+          "text": "Add a Grab Bag to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:short_wick",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Short Wicks start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_brass_pocket_watch"
+            ]
+          },
+          "text": "Unlock the Brass Pocket Watch relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:blast_warden",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Blast Wardens start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ottoline",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:detonate",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Detonates start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:grab_bag",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Grab Bags start with Thrift Rune (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_landmarks",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "expansion1:grab_bag",
+        "expansion1:thunder_keg",
+        "expansion1:stockpile",
+        "expansion1:blueprint_copy",
+        "expansion1:clocktower_gunner",
+        "expansion1:ticking_workshop",
+        "expansion1:blast_primer",
+        "expansion1:powder_mole",
+        "expansion1:flash_charge",
+        "expansion1:frost_charge",
+        "expansion1:smoke_charge",
+        "expansion1:mining_charge",
+        "expansion1:confetti_charge",
+        "expansion1:mortar_shell"
+      ]
+    }
+  ]
+}

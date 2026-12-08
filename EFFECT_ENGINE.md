@@ -397,3 +397,16 @@ played, it is drawn from the deck. Level-10 treasures (TreasureLevels) carry an 
 - `on_equip` and `ally_equipped` now carry `event_card` = the equipment, so `event_card_subtype` can tell guns from
   blades. Value `{"stat": "equipped", "of": target}` is 1 when that unit carries equipment, else 0.
   Tests: tests/suites/hellbreak_engine.gd.
+
+## Armed bombs (Ottoline Tickwell, Expansion 1, 2026-12-07)
+- Keyword field `"plant_when_drawn": true` (expansion1:armed): a **landmark** card with that keyword plants itself on
+  its owner's board the moment it is drawn (not in the opening hand or a mulligan), if there is room. It still counts
+  as a draw (`card_drawn`, `enemy_draws`) and adds counter `bombs_planted`. With no room it goes to hand as usual,
+  unless the player's counter `bombs_go_off_when_jammed` is above 0: then it goes off at once (its own `on_countdown`
+  abilities run, counters `countdowns_completed` and `countdowns_round` rise, `ally_countdown_completes` fires).
+- `ally_countdown_completes` now carries `event_card` (the landmark that finished). Counter `countdowns_round` is
+  how many of your countdowns ended this round (reset at Round Start).
+- Op `copy_landmark {target}`: plant a copy of that landmark on your side with the same countdown left (no copy
+  without room). Targets: `chosen` with card target `ally_countdown` / `ally_landmark`.
+- A Chain (a bomb going off advances `all_ally_landmarks` 1) is finite: every bomb that ends is destroyed, and each
+  draw takes a card out of the deck. Tests: tests/suites/ottoline_bombs.gd.

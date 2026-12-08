@@ -64,6 +64,9 @@ PACK_SUBTYPES = {
         ("herald", "Herald", "Heralds", ["The Final Revelation"], "Prophets and wardens who announce the end."),
         ("voidborn", "Voidborn", "Voidborn", ["The Final Revelation"], "Stars, larvae and things hatched from the void."),
     ],
+    "expansion1": [
+        ("charge", "Charge", "Charges", ["Gearhaven"], "Ottoline's Armed landmarks: they plant themselves when drawn and go off when their countdown ends."),
+    ],
 }
 
 # ---------------------------------------------------------------------------------------------------------------

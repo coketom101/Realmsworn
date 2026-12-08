@@ -5,7 +5,7 @@ from jsonschema import Draft202012Validator
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "content/schemas/cards.schema.json").read_text(encoding="utf-8"))
 DECK_SIZE = 30
-LANDMARK_OPS = {"advance_countdown", "destroy_landmark"}
+LANDMARK_OPS = {"advance_countdown", "destroy_landmark", "copy_landmark"}
 LANDMARK_GROUPS = {"all_ally_landmarks", "all_enemy_landmarks"}
 UNIT_GROUPS = {"all_allies", "all_enemies", "all_equipped_allies", "random_enemy", "event_unit", "own_nexus", "enemy_nexus",
                "all_units", "other_allies", "random_ally", "strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy",

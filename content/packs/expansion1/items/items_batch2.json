@@ -2617,6 +2617,32 @@
       "champions": [
         "expansion1:champ_odran"
       ]
+    },
+    {
+      "id": "expansion1:item_charge_satchel",
+      "name": "Charge Satchel",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "+1|+0. When summoned: Shuffle a Clockwork Charge into the top 4 cards of your deck.",
+      "power": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:clockwork_charge",
+              "within": 4
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ottoline"
+      ]
     }
   ]
 }

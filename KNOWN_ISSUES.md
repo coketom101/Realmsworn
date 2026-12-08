@@ -579,4 +579,4 @@
 ## Feel pass (2026-12-08)
 - Nightmare win rates are measured with bots at level 30, all stars, no relics, treasures or pets; real max-star players are stronger. The Ninefold Gauntlet (difficulty 9, 50%) is harder than the Crown (10, 62%).
 - Enemy effect numbers round in steps: an `effects` threat above about 0.62 (1.75x at max threat) turns printed 2s into 4s and halves max-star wins (Crown 72% -> 33%).
-- Hellbreak starting decks with the AI win 23-48% against base decks and Celandine 27% (deck strength, not AI); a buff pass would be a player buff, left for Thomas to ask.
+- Hellbreak starting decks and Celandine were weak (deck strength, not AI); buffed in the feel pass (Hallowed Censers from level 1 and more, docs/balance/feel_pass_2026-12-08.md section 4). Harrow is still the lowest at max-star Nightmare (about 4 of 12 runs).

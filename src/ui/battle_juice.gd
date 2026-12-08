@@ -206,7 +206,8 @@ class Streak extends Control:
 		draw_circle(end, 5.0, Color(1, 1, 1, 0.8))
 
 # A spell flying from its card in the middle of the table to its target, bursting where it lands.
-static func bolt(layer, from, to, at, color, flight = BOLT_TIME):
+# spark: a damaging bolt bursts into sparks where it hits (ability damage; the hit's own flash follows it).
+static func bolt(layer, from, to, at, color, flight = BOLT_TIME, spark = false):
 	var b = Bolt.new()
 	b.a = _local(layer, from)
 	b.b = _local(layer, to)
@@ -221,6 +222,8 @@ static func bolt(layer, from, to, at, color, flight = BOLT_TIME):
 	t.tween_property(b, "modulate:a", 0.0, 0.08)
 	t.tween_callback(b.queue_free)
 	ring(layer, to, color, at + flight, 1.1)
+	if spark:
+		clash(layer, to, at + flight, int(to.x * 31.0 + to.y))
 
 # A Volley's Spectral Blade: a sword of light that flies point first from its card into its target in `flight`
 # seconds, leaves a fading wake, and cuts a bright slash where it lands. One self-drawing Control and one ring.
@@ -296,14 +299,22 @@ class Bolt extends Control:
 		return a.lerp(mid, k).lerp(mid.lerp(b, k), k)
 
 	func _draw():
-		for i in range(10, 0, -1):
-			var k = max(0.0, t - i * 0.035)
-			var f = 1.0 - i / 11.0
-			draw_circle(_at(k), 3.0 + 7.0 * f, Color(color, 0.12 + 0.35 * f))
+		# a comet: a tapering streak along the arc behind a bright head, so a quick flight still reads as a line
 		var head = _at(t)
-		draw_circle(head, 13.0, Color(color, 0.35))
-		draw_circle(head, 8.0, Color(color.lightened(0.4), 0.9))
-		draw_circle(head, 4.0, Color(1, 1, 1, 0.95))
+		var tail = 0.3
+		var steps = 14
+		var prev = _at(max(0.0, t - tail))
+		for i in range(1, steps + 1):
+			var p = _at(max(0.0, t - tail + tail * float(i) / steps))
+			var f = float(i) / steps
+			if p.distance_to(prev) > 0.5:
+				draw_line(prev, p, Color(color, 0.16 * f), 6.0 + 18.0 * f, true)
+				draw_line(prev, p, Color(color.lightened(0.35), 0.3 + 0.6 * f), 2.0 + 6.0 * f, true)
+			prev = p
+		draw_circle(head, 20.0, Color(color, 0.2))
+		draw_circle(head, 12.0, Color(color, 0.5))
+		draw_circle(head, 7.5, Color(color.lightened(0.5), 0.95))
+		draw_circle(head, 3.5, Color(1, 1, 1, 1.0))
 
 # A unit about to be affected: a glowing frame that follows the card (through lunges, shakes and the slide to its new
 # place), pulses while it is up, with a small arrow above it pointing down at it (not for a source, which only glows).

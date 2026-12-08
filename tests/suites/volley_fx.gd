@@ -99,8 +99,8 @@ func test_ability_damage_flies_from_its_source():
 	check(_find(steps, "zap", "uid", e1["uid"]) != null and _find(steps, "zap", "uid", e2["uid"]) != null and _find(steps, "zap", "nexus", 1) != null,
 		"to each enemy and the enemy Nexus")
 	var hit = _find(steps, "hit", "uid", e1["uid"])
-	check(is_equal_approx(hit["at"], _find(steps, "zap", "uid", e1["uid"])["at"] + BattleFx.ZAP_FLIGHT), "the hit lands when the bolt arrives")
-	check(is_equal_approx(_find(steps, "nexus_hit", "side", 1)["at"], BattleFx.ZAP_FLIGHT), "so does the Nexus hit")
+	check(is_equal_approx(hit["at"], _find(steps, "zap", "uid", e1["uid"])["at"] + BattleFx.zap_flight()), "the hit lands when the bolt arrives")
+	check(is_equal_approx(_find(steps, "nexus_hit", "side", 1)["at"], _find(steps, "zap", "nexus", 1)["at"] + BattleFx.zap_flight()), "so does the Nexus hit")
 	check(_find_all(BattleFx.plan(before, BattleFx.snapshot(g), g.fx.slice(start), "reduced"), "zap").is_empty(), "reduced: no bolts")
 	# damage to itself flies nowhere
 	before = BattleFx.snapshot(g)

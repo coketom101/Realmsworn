@@ -35,7 +35,7 @@ func test_removal_says_how_the_unit_left():
 		var zap = _find(steps, "zap", "uid", foe["uid"])
 		check(zap != null and zap["src"] == ally["uid"], how + ": a bolt flies from the unit that did it")
 		var death = _find(steps, "death", "uid", foe["uid"])
-		check(death != null and death["at"] >= zap["at"] + BattleFx.ZAP_FLIGHT, how + ": it goes once the bolt lands")
+		check(death != null and death["at"] >= zap["at"] + BattleFx.zap_flight(), how + ": it goes once the bolt lands")
 		if how == "kill":
 			check(not death.has("how") and _find(steps, "callout") != null, "a kill is a death (DOUBLE KILL)")
 		else:

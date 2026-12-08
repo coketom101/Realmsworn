@@ -109,8 +109,8 @@ ch.stars = {
          gs(create(X + "taste_of_ruin"), ctr("ruined", 2))),
     2: S("Broken Chains", "Game Start: Gain 1 mana gem and create a Ruinsworn Cultist in hand.",
          gs(gem(), create(X + "ruinsworn_cultist"))),
-    3: S("Ruin Upon Ruin", "When an ally with Ruin attacks: Grant it +2|+0 this round.",
-         ab("ally_attacks", temp("event_unit", 2, 0), cond=cond("event_unit_has_stacks", keyword=RUIN, value=1))),
+    3: S("Ruin Upon Ruin", "When an ally with Ruin attacks: Give it 1 more Ruin and +2|+0 this round.",
+         ab("ally_attacks", give_ruin("event_unit"), temp("event_unit", 2, 0), cond=cond("event_unit_has_stacks", keyword=RUIN, value=1))),
     4: S("Spreading Ruin", "Round Start: Give your allies with Ruin 1 more Ruin.",
          rs(give_ruin("all_allies", with_keyword=RUIN))),
     5: S("Feast on Rubble", "When an enemy dies: Grant your strongest ally +1|+1.",
@@ -127,7 +127,8 @@ ch.mark3 = ("Mark of the Ruinous", "It does not hate the small things. It just d
             "When an enemy dies while you attack: Grant your champions +1|+0.",
             [ab("enemy_dies", perm("ally_champions", 1, 0), cond=cmp({"count": "attackers"}, ">=", 1))])
 ch.mark6 = ("Mark of the World-Ender", "Cities are only rubble that has not happened yet.",
-            "Round Start: Give your strongest ally 1 Ruin.", [rs(give_ruin("strongest_ally"))])
+            "Round Start: Give your strongest ally 1 Ruin and +1|+1.",
+            [rs(give_ruin("strongest_ally"), perm("strongest_ally", 1, 1))])
 ch.item = dict(slug="rubble_crown", name="Rubble Crown", rarity="rare", slots=["unit"],
                text="When summoned: Give me 1 Ruin.", look="a crude crown of broken masonry bound with red rope",
                arch="removal", abilities=[ab("on_summon", give_ruin("self"))])

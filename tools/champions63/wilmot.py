@@ -68,14 +68,14 @@ B.spell("light_the_fuse", "Long Fuse", 1, "burst", "Bide a Slow Ember for 2 roun
 B.spell("wait_for_it", "Wait for It", 2, "slow", "Bide a Slumbering Golem for 2 rounds.",
         [bide("slumbering_golem", 2)], "rare", "an old man raising one finger, a huge shadow rising behind a hill",
         kw=[BIDE])
-B.unit("fuse_tender", "Fuse Tender", 2, 2, 3, [], "When summoned: Bide an Kindling Whelp for 1 round.",
+B.unit("fuse_tender", "Fuse Tender", 2, 2, 3, [], "When summoned: Bide a Kindling Whelp for 1 round.",
        [ab("on_summon", bide("ember_whelp", 1))], "common",
        "a young apprentice in a soot apron carefully lighting a row of fuses", subtypes=["smith"])
 prelude("spark_overture", "Spark Overture", 1, "burst", "Deal 1 to an enemy. Create its Coda, Spark Finale, in hand.",
         [dmg("chosen", 1)], "spark_finale", "common", "a conductor's baton throwing a single spark", target="enemy_unit")
 coda("spark_finale", "Spark Finale", 2, "fast", "Deal 3 to an enemy.", [dmg("chosen", 3)], "common",
      "a baton coming down and a great burst of sparks exploding", target="enemy_unit")
-prelude("opening_of_ash", "Opening of Ash", 2, "slow", "Summon an Kindling Whelp. Create its Coda, Closing of Ash, "
+prelude("opening_of_ash", "Opening of Ash", 2, "slow", "Summon a Kindling Whelp. Create its Coda, Closing of Ash, "
         "in hand.", [summon(X + "ember_whelp")], "closing_of_ash", "common",
         "the first notes of music turning into curls of ash in the air")
 coda("closing_of_ash", "Closing of Ash", 3, "slow", "Summon 2 Kindling Whelps. Grant all allies +1|+0.",
@@ -95,7 +95,7 @@ B.champion_spell("all_in_good_time", "All in Good Time", 3, "slow",
 B.unit("tea_boy", "Tea Boy", 1, 1, 2, [], "When summoned: Draw 1.",
        [ab("on_summon", draw(1))], "common", "a boy carrying a tray of steaming tea through a smoky workshop",
        support=True, subtypes=["smith"])
-B.spell("slow_burn", "Slow Burn", 1, "burst", "Bide an Kindling Whelp for 1 round. Draw 1.",
+B.spell("slow_burn", "Slow Burn", 1, "burst", "Bide a Kindling Whelp for 1 round. Draw 1.",
         [bide("ember_whelp", 1), draw(1)], "common", "a fuse burning very slowly into a pile of coals",
         support=True, kw=[BIDE])
 prelude("first_movement", "First Movement", 2, "fast", "Grant an ally +2|+0 this round. Create its Coda, Last "
@@ -103,7 +103,7 @@ prelude("first_movement", "First Movement", 2, "fast", "Grant an ally +2|+0 this
         "a fighter stepping forward on the first beat of a drum", target="ally_unit", support=True)
 coda("last_movement", "Last Movement", 2, "fast", "Grant an ally +2|+2.", [perm("chosen", 2, 2)], "common",
      "a fighter striking a final pose as the music ends", target="ally_unit")
-B.unit("cinder_sentry", "Cinder Sentry", 3, 3, 4, ["tough"], "When summoned: Bide an Kindling Whelp for 2 rounds.",
+B.unit("cinder_sentry", "Cinder Sentry", 3, 3, 4, ["tough"], "When summoned: Bide a Kindling Whelp for 2 rounds.",
        [ab("on_summon", bide("ember_whelp", 2))], "common",
        "a guard in blackened armour standing calmly by a burning fuse", support=True, subtypes=["smith"])
 B.landmark("clocktower_of_ash", "Clocktower of Ash", 2, "Round End: Bide a Slow Ember for 3 rounds.",
@@ -129,7 +129,7 @@ ch.stars = {
          gs(bide("slow_ember", 1), ctr("bided", 1))),
     2: S("Tea Break", "Game Start: Gain 1 mana gem and create a Long Fuse in hand.",
          gs(gem(), create(X + "light_the_fuse"))),
-    3: S("Well Worth the Wait", "Round Start: Grant all allies +1|+0 and Bide an Kindling Whelp for 1 round.",
+    3: S("Well Worth the Wait", "Round Start: Grant all allies +1|+0 and Bide a Kindling Whelp for 1 round.",
          rs(perm("all_allies", 1, 0), bide("ember_whelp", 1))),
     4: S("Patience Pays", "Game Start: Bide a Slumbering Golem for 3 rounds.",
          gs(bide("slumbering_golem", 3))),
@@ -142,16 +142,16 @@ ch.alone3 = True
 ch.sig = ("Smouldering Teacup", 2, 2, ["tough"])
 ch.sig_text = "+2|+2 and Tough. When I attack: Bide a Slow Ember for 1 round."
 ch.sig_abilities = [ab("on_attack", bide("slow_ember", 1))]
-ch.relic = ("Coil of Long Fuse", "Game Start: Bide a Patient Inferno for 3 rounds.",
-            [gs(bide("patient_inferno", 3))])
+ch.relic = ("Coil of Long Fuse", "Game Start: Bide a Patient Inferno for 3 rounds and create a Cinder Cadenza in hand.",
+            [gs(bide("patient_inferno", 3), create(X + "grand_finale_of_cinders"))])
 ch.mark3 = ("Mark of the Patient Flame", "Never early. Never late.",
-            "Round Start: Bide an Kindling Whelp for 2 rounds and grant your champions +1|+0.",
+            "Round Start: Bide a Kindling Whelp for 2 rounds and grant your champions +1|+0.",
             [rs(bide("ember_whelp", 2), perm("ally_champions", 1, 0))])
 ch.mark6 = ("Mark of the Last Fuse", "Everything he lit goes off in the end.",
             "Round Start: Bide a Slow Ember for 1 round and grant your champions +1|+1.",
             [rs(bide("slow_ember", 1), perm("ally_champions", 1, 1))])
 ch.item = dict(slug="slow_match", name="Slow Match", rarity="rare", slots=["unit"],
-               text="When summoned: Bide an Kindling Whelp for 1 round.", look="a coil of slow-burning match cord",
+               text="When summoned: Bide a Kindling Whelp for 1 round.", look="a coil of slow-burning match cord",
                arch="engine", abilities=[ab("on_summon", bide("ember_whelp", 1))])
 ch.level_items = level_items(("fuse_tender", "Fuse Tender", VEST), ("hourglass_keeper", "Hourglass Keeper", WHET),
                              ("light_the_fuse", "Long Fuse", INSIGHT), ("spark_overture", "Spark Overture",
@@ -172,7 +172,7 @@ ch.star_motif = "an hourglass with a flame inside"
 ch.relic_look = "a coil of slow-burning fuse cord with a tiny glowing end"
 
 # general reward cards
-B.unit("sleepy_salamander", "Sleepy Salamander", 2, 2, 2, [], "When summoned: Bide an Kindling Whelp for 2 rounds.",
+B.unit("sleepy_salamander", "Sleepy Salamander", 2, 2, 2, [], "When summoned: Bide a Kindling Whelp for 2 rounds.",
        [ab("on_summon", bide("ember_whelp", 2))], "common",
        "a fat orange salamander dozing on a warm rock", general=True, subtypes=["elemental"])
 B.spell("later_then", "Later, Then", 1, "burst", "Bide a Slow Ember for 3 rounds. Draw 1.",

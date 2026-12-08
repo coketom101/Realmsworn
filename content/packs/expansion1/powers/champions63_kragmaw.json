@@ -54,11 +54,17 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kragmaw",
-      "text": "When an ally with Ruin attacks: Grant it +2|+0 this round.",
+      "text": "When an ally with Ruin attacks: Give it 1 more Ruin and +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
           "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "expansion1:ruin",
+              "amount": 1
+            },
             {
               "op": "buff",
               "target": "event_unit",

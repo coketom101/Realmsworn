@@ -118,7 +118,7 @@ ch.sig_abilities = [ab("on_attack", *hush("strongest_enemy"))]
 ch.relic = ("Book of Struck Spells", "Game Start: Create a Snip the Thread and a Sealed Lips in hand.",
             [gs(create(X + "snip_the_thread"), create(X + "sealed_lips"))])
 ch.mark3 = ("Mark of the Last Word", "She reads every spell. Most never happen.",
-            "When you cast a spell: Grant your champions +0|+1 and draw 1.",
+            "Once a round, when you cast a spell: Draw 1 and grant your champions +0|+1.",
             [ab("spell_cast", perm("ally_champions", 0, 1), draw(1), per_round=1)])
 ch.mark6 = ("Mark of the Silent Court", "In her court, only one voice is heard.",
             "Round Start: Silence the weakest enemy and grant your champions +1|+1.",

@@ -122,8 +122,9 @@ ch.sig_text = "+2|+2 and Elusive. When I attack: Summon a Cabin Tenor."
 ch.sig_abilities = [ab("on_attack", summon(X + "cabin_tenor"))]
 ch.relic = ("Shell Pitch Pipe", "Game Start: Summon 2 Cabin Tenors.", [gs(summon(X + "cabin_tenor", 2))])
 ch.mark3 = ("Mark of the Shanty-Master", "One voice is a sailor. Twenty is a storm.",
-            "Round End: If you have 4 or more allies, grant your champions +1|+1.",
-            [re_(when(perm("ally_champions", 1, 1), cmp({"count": "allies"}, ">=", 4)))])
+            "Round End: With 4 or more allies, grant your champions +1|+1 and summon a Cabin Tenor.",
+            [re_(when(perm("ally_champions", 1, 1), cmp({"count": "allies"}, ">=", 4)),
+                 when(summon(X + "cabin_tenor"), cmp({"count": "allies"}, ">=", 4)))])
 ch.mark6 = ("Mark of the Deep Song", "Sing loud enough and something sings back.",
             "Round Start: Summon a Cabin Tenor and grant your deepkin +2|+2.",
             [rs(summon(X + "cabin_tenor"), perm("all_allies", 2, 2, with_subtype="deepkin"))])

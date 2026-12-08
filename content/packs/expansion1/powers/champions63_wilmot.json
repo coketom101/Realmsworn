@@ -55,7 +55,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Round Start: Grant all allies +1|+0 and Bide an Kindling Whelp for 1 round.",
+      "text": "Round Start: Grant all allies +1|+0 and Bide a Kindling Whelp for 1 round.",
       "abilities": [
         {
           "trigger": "round_start",

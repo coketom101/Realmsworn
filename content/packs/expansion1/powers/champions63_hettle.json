@@ -73,11 +73,16 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hettle",
-      "text": "Round Start: Grant your Coalesce allies Everywhere +1|+1.",
+      "text": "Round Start: Heal all allies 2 and grant your Coalesce allies Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            },
             {
               "op": "buff",
               "target": "all_allies",

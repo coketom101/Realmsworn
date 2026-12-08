@@ -281,7 +281,7 @@
           ]
         }
       ],
-      "text": "When summoned: Bide an Kindling Whelp for 1 round.",
+      "text": "When summoned: Bide a Kindling Whelp for 1 round.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -374,7 +374,7 @@
           "card": "expansion1:closing_of_ash"
         }
       ],
-      "text": "Summon an Kindling Whelp. Create its Coda, Closing of Ash, in hand.",
+      "text": "Summon a Kindling Whelp. Create its Coda, Closing of Ash, in hand.",
       "subtypes": [
         "prelude"
       ],
@@ -559,7 +559,7 @@
           "amount": 1
         }
       ],
-      "text": "Bide an Kindling Whelp for 1 round. Draw 1.",
+      "text": "Bide a Kindling Whelp for 1 round. Draw 1.",
       "rarity": "common",
       "region": "Cinderholt",
       "support_of": "expansion1:champ_wilmot",
@@ -658,7 +658,7 @@
           ]
         }
       ],
-      "text": "When summoned: Bide an Kindling Whelp for 2 rounds.",
+      "text": "When summoned: Bide a Kindling Whelp for 2 rounds.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -806,7 +806,7 @@
           ]
         }
       ],
-      "text": "When summoned: Bide an Kindling Whelp for 2 rounds.",
+      "text": "When summoned: Bide a Kindling Whelp for 2 rounds.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Cinderholt",

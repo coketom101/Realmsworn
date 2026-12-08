@@ -797,7 +797,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: If you have 4 or more allies, grant your champions Everywhere +1|+1.",
+   "text": "Round End: With 4 or more allies, grant your champions Everywhere +1|+1 and summon a Cabin Tenor.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -819,6 +819,20 @@
         }
        ],
        "everywhere": true
+      },
+      {
+       "op": "summon",
+       "card": "expansion1:cabin_tenor",
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "allies"
+         },
+         "op": ">=",
+         "right": 4
+        }
+       ]
       }
      ]
     }
@@ -1868,7 +1882,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you cast a spell: Grant your champions +0|+1 and draw 1.",
+   "text": "Once a round, when you cast a spell: Draw 1 and grant your champions +0|+1.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -2361,7 +2375,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Bide an Kindling Whelp for 2 rounds and grant your champions Everywhere +1|+0.",
+   "text": "Round Start: Bide a Kindling Whelp for 2 rounds and grant your champions Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -4482,7 +4496,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Give your strongest ally 1 Ruin.",
+   "text": "Round Start: Give your strongest ally 1 Ruin and +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -4492,6 +4506,13 @@
        "target": "strongest_ally",
        "keyword": "expansion1:ruin",
        "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }

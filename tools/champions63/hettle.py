@@ -2,7 +2,7 @@
 Coalesce follower comes into play, it takes in two other copies (their Power and Health add up, they are obliterated)
 and, if its card names one, becomes a bigger creature (card field coalesce_into). Op coalesce, counter coalesced,
 trigger ally_coalesces. Engine: tests/suites/mechanics_batch1.gd."""
-from champions63.core import Batch, S, ab, op, when, cond, cmp, C, perm, temp, grant, draw, create, summon, ctr
+from champions63.core import Batch, S, ab, op, when, cond, cmp, C, perm, temp, heal, grant, draw, create, summon, ctr
 from champions63.x20_extras import X, gs, rs, re_, gem, lu, level_items, VEST, WHET, INSIGHT, THRIFT
 
 B = Batch("expansion1", "hettle")
@@ -114,8 +114,8 @@ ch.stars = {
          gs(gem(), create(X + "bramble_pup"))),
     3: S("Mossy Welcome", "When an ally coalesces: Summon a Moss Sprout.",
          ab("ally_coalesces", sprouts())),
-    4: S("Huddle Close", "Round Start: Grant your Coalesce allies +1|+1.",
-         rs(perm("all_allies", 1, 1, with_keyword=COALESCE))),
+    4: S("Huddle Close", "Round Start: Heal all allies 2 and grant your Coalesce allies +1|+1.",
+         rs(heal("all_allies", 2), perm("all_allies", 1, 1, with_keyword=COALESCE))),
     5: S("One Great Body", "When an ally coalesces: Grant all allies +1|+0.",
          ab("ally_coalesces", perm("all_allies", 1, 0))),
     6: S("The Green Tide", "Round Start: Summon 3 Moss Sprouts.", rs(sprouts(3))),

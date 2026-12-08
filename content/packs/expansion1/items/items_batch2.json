@@ -3194,7 +3194,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "When summoned: Bide an Kindling Whelp for 1 round.",
+      "text": "When summoned: Bide a Kindling Whelp for 1 round.",
       "abilities": [
         {
           "trigger": "on_summon",

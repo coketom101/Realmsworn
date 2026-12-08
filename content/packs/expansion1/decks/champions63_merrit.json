@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_merrit",
+      "name": "Keeper of the Twinwood (starter)",
+      "champion": "expansion1:merrit",
+      "format": "starter",
+      "cards": {
+        "expansion1:merrit": 2,
+        "expansion1:two_of_a_kind": 2,
+        "expansion1:dozing_fawn": 2,
+        "expansion1:sleepy_owlet": 2,
+        "expansion1:nesting_hare": 2,
+        "expansion1:burrow_badger": 2,
+        "expansion1:lullaby_of_kin": 2,
+        "expansion1:pine_kit": 2,
+        "expansion1:kin_caller": 2,
+        "expansion1:grown_together": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_dace",
+      "name": "The Knife-Dealer (starter)",
+      "champion": "expansion1:dace",
+      "format": "starter",
+      "cards": {
+        "expansion1:dace": 2,
+        "expansion1:from_the_edge": 2,
+        "expansion1:pit_dealer": 2,
+        "expansion1:knife_juggler": 2,
+        "expansion1:cardsharp_brawler": 2,
+        "expansion1:flick": 2,
+        "expansion1:bottom_deal": 2,
+        "expansion1:shill": 2,
+        "expansion1:fan_dancer": 2,
+        "expansion1:palm_a_card": 2
+      }
+    }
+  ]
+}

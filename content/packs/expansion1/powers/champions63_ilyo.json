@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_ilyo_1",
+      "name": "First Lesson",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilyo",
+      "text": "Game Start: Create a Temple Novice in hand. Ilyo counts 1 move toward his level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:temple_novice"
+            },
+            {
+              "op": "add_counter",
+              "counter": "moves",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ilyo_2",
+      "name": "Morning Tea",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilyo",
+      "text": "Game Start: Gain 1 mana gem and create a Centre Yourself in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:centre_yourself"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ilyo_3",
+      "name": "Echoing Palm",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilyo",
+      "text": "When your champion uses its Signature Move: Deal 1 to the weakest enemy and grant your monks +1|+0.",
+      "abilities": [
+        {
+          "trigger": "signature_move",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "monk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ilyo_4",
+      "name": "Two Breaths",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilyo",
+      "text": "Game Start: You may use your Signature Move 1 more time each round.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "extra_moves",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ilyo_5",
+      "name": "Students Follow",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilyo",
+      "text": "Master carries Worn Prayer Beads (+2|+2, Barrier). When your champion uses its Signature Move: Grant your other allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "signature_move",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ilyo_6",
+      "name": "The Endless Form",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ilyo",
+      "text": "When your champion uses its Signature Move: Grant it +2|+2 and Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "signature_move",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

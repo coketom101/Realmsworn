@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_aurick_1",
+      "name": "Warm-Up",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurick",
+      "text": "Game Start: Summon a Bosun Baritone. Aurick counts 1 Harmonize toward his level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:bosun_baritone"
+            },
+            {
+              "op": "add_counter",
+              "counter": "harmonized",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aurick_2",
+      "name": "Sea Legs",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurick",
+      "text": "Game Start: Gain 1 mana gem and create a Lantern Alto in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:lantern_alto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aurick_3",
+      "name": "Perfect Pitch",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurick",
+      "text": "Round Start: If you have 4 or more allies, Harmonize 4 into a Sea Chorus and draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "harmonize",
+              "total": 4,
+              "card": "expansion1:sea_chorus",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "allies"
+                  },
+                  "op": ">=",
+                  "right": 4
+                }
+              ]
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "allies"
+                  },
+                  "op": ">=",
+                  "right": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aurick_4",
+      "name": "Encore from the Deep",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurick",
+      "text": "Round End: Grant your deepkin Everywhere +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "deepkin",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aurick_5",
+      "name": "Crew Spirit",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurick",
+      "text": "Aurick carries Fish-Bone Baton (+2|+2, Elusive). When you summon an ally: Grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aurick_6",
+      "name": "Song of the Leviathan",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurick",
+      "text": "Round Start: Summon 3 Cabin Tenors, then Harmonize 3 into a Leviathan Choir.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:cabin_tenor",
+              "count": 3
+            },
+            {
+              "op": "harmonize",
+              "total": 3,
+              "card": "expansion1:leviathan_choir"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

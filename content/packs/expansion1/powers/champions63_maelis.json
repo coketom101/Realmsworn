@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_maelis_1",
+      "name": "Many Faces",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maelis",
+      "text": "Game Start: Create a Cloaked Cutthroat in hand. Maelis counts 1 unveiling toward her level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:cloaked_cutthroat"
+            },
+            {
+              "op": "add_counter",
+              "counter": "unveils",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_maelis_2",
+      "name": "Sea Fog",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maelis",
+      "text": "Game Start: Gain 1 mana gem and create a Fog Lookout in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:fog_lookout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_maelis_3",
+      "name": "The Reveal",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maelis",
+      "text": "When an ally unveils: Deal 2 to the strongest enemy and grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_unveils",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_maelis_4",
+      "name": "Everyone in Disguise",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maelis",
+      "text": "Round End: Unveil your leftmost ally for free if it is Veiled.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "unveil",
+              "target": "leftmost_ally"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_maelis_5",
+      "name": "Loyal Crew",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maelis",
+      "text": "Maelis carries Fog-Grey Veil (+2|+2, Elusive). When an ally unveils: Grant your other allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_unveils",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_maelis_6",
+      "name": "The Fleet Revealed",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maelis",
+      "text": "Round Start: Summon a Masked Admiral, still Veiled. Your Veiled allies unveil for free at Round End.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:masked_admiral"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "unveil",
+              "target": "all_allies"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

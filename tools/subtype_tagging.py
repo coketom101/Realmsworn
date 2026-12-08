@@ -68,6 +68,8 @@ PACK_SUBTYPES = {
         ("charge", "Charge", "Charges", ["Gearhaven"], "Ottoline's Armed landmarks: they plant themselves when drawn and go off when their countdown ends."),
         ("keyshard", "Key Shard", "Key Shards", ["Frostmere"], "Halja's five Key Shards: hold all five different ones in hand and you win."),
         ("chronicle", "Chronicle", "Chronicles", ["Starweald"], "Mabyn's Chronicles: landmarks told in three chapters."),
+        ("terrain", "Terrain", "Terrains", ["Frostmere"], "Raskol's Terrain landmarks: only one Terrain lies on the whole table; a new one buries the old."),
+        ("prelude", "Prelude", "Preludes", ["Cinderholt"], "Wilmot's two-part spells: a Prelude now, its Coda later."),
     ],
 }
 

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:edgeplay",
+      "name": "Edgeplay",
+      "text": "Edgeplay: My extra effect happens only if I was played from the leftmost or rightmost place in your hand.",
+      "ai_value": 0.3,
+      "board_fx": "twin_streaks"
+    }
+  ]
+}

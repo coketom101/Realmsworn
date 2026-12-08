@@ -1,0 +1,842 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:brea",
+      "name": "Brea Thornwick",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "set_snare",
+              "card": "expansion1:bramble_snare"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Set a Bramble Snare. Level up: 2 of your Snares have sprung.",
+      "level_up": {
+        "counter": "snares_sprung",
+        "at_least": 2,
+        "into": "expansion1:brea_2"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:brea_2",
+      "name": "Brea, Mistress of Snares",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:bramble_snare"
+                  }
+                ],
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:leech_pit"
+                  }
+                ],
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:hex_tripwire"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Set a random Snare. When a Snare springs: Grant me +1|+1. Level up: 5 of your Snares have sprung.",
+      "level_up": {
+        "counter": "snares_sprung",
+        "at_least": 5,
+        "into": "expansion1:brea_3"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:brea_3",
+      "name": "Brea, Heart of the Hollowfen",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:snare",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:bramble_snare"
+                  }
+                ],
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:leech_pit"
+                  }
+                ],
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:hex_tripwire"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:bramble_snare"
+                  }
+                ],
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:leech_pit"
+                  }
+                ],
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:hex_tripwire"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Set 2 random Snares. When a Snare springs: Deal 1 to all enemies.",
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:bramble_snare",
+      "name": "Bramble Snare",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "effects": [
+        {
+          "op": "stun",
+          "target": "event_unit"
+        }
+      ],
+      "text": "Snare: When the enemy attacks, Stun that attacker.",
+      "snare": "enemy_attacks",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:leech_pit",
+      "name": "Leech Pit",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "event_unit",
+          "amount": 3
+        }
+      ],
+      "text": "Snare: When the enemy plays a unit, deal 3 to it.",
+      "snare": "enemy_plays",
+      "snare_type": "unit",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:hex_tripwire",
+      "name": "Hex Tripwire",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "event_unit",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Snare: When the enemy attacks, deal 3 to that attacker and draw 1.",
+      "snare": "enemy_attacks",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:mire_sinkhole",
+      "name": "Mire Sinkhole",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "effects": [
+        {
+          "op": "kill",
+          "target": "event_unit",
+          "max_power": 4
+        }
+      ],
+      "text": "Snare: When the enemy plays a unit with 4 Power or less, kill it.",
+      "snare": "enemy_plays",
+      "snare_type": "unit",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:spell_eater",
+      "name": "Spell-Eater Bog",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Snare: When the enemy plays a spell, draw 2.",
+      "snare": "enemy_plays",
+      "snare_type": "spell",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:reed_lurker",
+      "name": "Reed Lurker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Snare springs: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "wraith"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:trapper_apprentice",
+      "name": "Trapper's Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "set_snare",
+              "card": "expansion1:bramble_snare"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Set a Bramble Snare.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:lay_the_traps",
+      "name": "Lay the Traps",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "effects": [
+        {
+          "op": "set_snare",
+          "card": "expansion1:leech_pit"
+        },
+        {
+          "op": "set_snare",
+          "card": "expansion1:hex_tripwire"
+        }
+      ],
+      "text": "Set a Leech Pit and a Hex Tripwire.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:trappers_hut",
+      "name": "Trapper's Hut",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:bramble_snare"
+                  }
+                ],
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:leech_pit"
+                  }
+                ],
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:hex_tripwire"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Set a random Snare.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:bog_hound",
+      "name": "Bog Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When a Snare springs: Grant me +2|+0 this round.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:watch_your_step",
+      "name": "Watch Your Step",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "effects": [
+        {
+          "op": "set_snare",
+          "card": "expansion1:bramble_snare"
+        },
+        {
+          "op": "set_snare",
+          "card": "expansion1:leech_pit"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Set a Bramble Snare and a Leech Pit. Draw 1.",
+      "champion_spell_of": "expansion1:brea",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:marsh_watcher",
+      "name": "Marsh Watcher",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When a Snare springs: Draw 1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_brea",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:tangling_moss",
+      "name": "Tangling Moss",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "event_unit",
+          "power": -2,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Snare: When the enemy attacks, grant that attacker -2|-0 this round.",
+      "snare": "enemy_attacks",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_brea",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:snare_setter",
+      "name": "Snare-Setter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "set_snare",
+              "card": "expansion1:hex_tripwire"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Set a Hex Tripwire.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_brea",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:sprung",
+      "name": "Sprung!",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 to an enemy. Draw 1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_brea",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:fog_of_hollowfen",
+      "name": "Fog of Hollowfen",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Snare springs: Grant your strongest ally +2|+1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_brea",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:drowned_ranger",
+      "name": "Drowned Ranger",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:bramble_snare"
+                  }
+                ],
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:leech_pit"
+                  }
+                ],
+                [
+                  {
+                    "op": "set_snare",
+                    "card": "expansion1:hex_tripwire"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Set a random Snare.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "wraith"
+      ],
+      "support_of": "expansion1:champ_brea",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:bog_mouth",
+      "name": "Bog Mouth",
+      "type": "spell",
+      "cost": 4,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "effects": [
+        {
+          "op": "kill",
+          "target": "event_unit",
+          "max_power": 5
+        }
+      ],
+      "text": "Snare: When the enemy attacks, kill that attacker if it has 5 Power or less.",
+      "snare": "enemy_attacks",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_brea",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:thornwick_kin",
+      "name": "Thornwick Kin",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Snare springs: Grant all allies +1|+0.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_brea",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:tripwire_bell",
+      "name": "Tripwire Bell",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:snare"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "event_unit",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Snare: When the enemy attacks, deal 1 to that attacker and draw 1.",
+      "snare": "enemy_attacks",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:swamp_poacher",
+      "name": "Swamp Poacher",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "set_snare",
+              "card": "expansion1:tripwire_bell"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Set a Tripwire Bell.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "hunter"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    }
+  ]
+}

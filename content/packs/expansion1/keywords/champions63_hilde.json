@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:crew",
+      "name": "Crew",
+      "text": "Crew N: I'm a siege engine and can't attack or block yet. Each ally you summon after me takes 1 Crew off. With no Crew left, I'm crewed: I lose Immobile and can fight.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "on_stacks_gone",
+          "effects": [
+            {
+              "op": "remove_keyword",
+              "target": "self",
+              "keyword": "immobile"
+            },
+            {
+              "op": "add_counter",
+              "counter": "crewed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "ai_value": -0.3,
+      "board_fx": "gilded"
+    },
+    {
+      "id": "expansion1:shoulder",
+      "name": "Shoulder",
+      "text": "Shoulder N: I cost 1 less for each ally on your board, up to N less. Many hands make light work.",
+      "ai_value": 0.0,
+      "board_fx": "bulwark"
+    }
+  ]
+}

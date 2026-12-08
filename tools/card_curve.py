@@ -106,6 +106,7 @@ STACKS = {"bloom": 2.0, "wither": 2.0, "ember": 0.8, "brood": 1.5, "sunder": 0.8
           # Ruin (Kragmaw, 2026-12-08): each stack kills the weakest enemy follower on every attack
           "ruin": 4.0}
 STACK_DEFAULT = 1.0
+CREW_OFF = 0.8               # per Crew taken off your siege engines (Hilde)
 MELT = 1.3                   # per Thaw melted on your Sleepers (Thyra): a giant wakes a round sooner
 KEYWORD_DEFAULT = 1.0
 
@@ -260,6 +261,7 @@ class Scorer:
         self.busy = set()          # cards being scored right now (a card that makes itself scores 0 the second time)
         self.guard_hits = 0
         self.ally_chosen = False   # the card being scored targets one of your own units
+        self.snare = False         # a Snare (Brea): its "that unit" is the enemy that sprang it
 
     def amount(self, v, notes):
         if isinstance(v, (int, float)):
@@ -277,6 +279,8 @@ class Scorer:
         t = e.get("target", "")
         if t == "chosen" and self.ally_chosen:
             t = "chosen_ally"
+        if t == "event_unit" and self.snare:
+            t = "chosen"             # a Snare springs on an enemy: "that unit" is the enemy
         if t in OWN | {"chosen_ally"} and op in HARMFUL:
             return 0.0           # killing, stunning or hurting your own unit is a cost the rest of the card pays for
         if t == "all_units" and e.get("without_keyword"):
@@ -337,6 +341,10 @@ class Scorer:
         if op == "choose_random":
             opts = [self.effects(o, notes, depth) for o in e.get("options", []) if isinstance(o, list)]
             return (sum(opts) / len(opts) if opts else 0.0) * cond
+        if op == "add_stacks" and e.get("keyword", "").split(":")[-1] == "crew":
+            # Crew (Hilde, 2026-12-08): taking Crew off frees siege engines to fight (at most 3 counted).
+            a = self.amount(e.get("amount", 1), notes)
+            return (CREW_OFF * min(-a, 3) if a < 0 else -0.5 * a) * cond
         if op == "add_stacks" and e.get("keyword", "").split(":")[-1] == "thaw":
             # Thaw (Thyra): Melt (removing Thaw from your Sleepers) wakes giants sooner; adding Thaw is a delay.
             a = self.amount(e.get("amount", 1), notes)
@@ -410,8 +418,8 @@ class Scorer:
 
     def keyword(self, k, c, notes, depth):
         short = k.split(":")[-1]
-        if short == "thaw":
-            return 0.0        # a Sleeper's Thaw is the wait before it wakes; the wake (transform) is scored itself
+        if short in ("thaw", "crew"):
+            return 0.0        # a Sleeper's Thaw / an engine's Crew is the wait before it acts (Immobile is the cost)
         if short in ("immobile", "cant_block") and c.get("power", 0) <= 0:
             return 0.0        # a unit with no Power loses nothing by not attacking
         if short in STACKS or self.db.keywords.get(k, {}).get("stacking"):
@@ -435,11 +443,14 @@ class Scorer:
         self.busy.add(key)
         hits = self.guard_hits
         outer = self.ally_chosen
+        outer_snare = self.snare
         self.ally_chosen = c.get("target") in ("ally_unit",)
+        self.snare = bool(c.get("snare"))
         try:
             v, notes = self._score(c, depth)
         finally:
             self.ally_chosen = outer
+            self.snare = outer_snare
             self.busy.discard(key)
         # A score that met the recursion guard depends on which card started the chain, so it is only kept when
         # this card started it (2026-12-06: a cached partial score made a foe list's average depend on file order).

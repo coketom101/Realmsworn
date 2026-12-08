@@ -1,0 +1,704 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:cyrene",
+      "name": "Cyrene Stillword",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:unweave"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:snip_the_thread"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Snip the Thread in hand. Level up: You've Unwoven or Silenced 3 times.",
+      "level_up": {
+        "counter": "unwoven",
+        "at_least": 3,
+        "into": "expansion1:cyrene_2"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:cyrene_2",
+      "name": "Cyrene, Reader of Spells",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:unweave"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:snip_the_thread",
+              "fleeting": true
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Snip the Thread in hand. When you cast a spell: Deal 1 to the strongest enemy. Level up: You've Unwoven or Silenced 7 times.",
+      "level_up": {
+        "counter": "unwoven",
+        "at_least": 7,
+        "into": "expansion1:cyrene_3"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:cyrene_3",
+      "name": "Cyrene, the Last Word",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:unweave",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:unweave_spell",
+              "fleeting": true
+            },
+            {
+              "op": "silence",
+              "target": "strongest_enemy"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Unweave in hand and Silence the strongest enemy. When you cast a spell: Deal 1 to all enemies.",
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:unweave_spell",
+      "name": "Unweave",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "keywords": [
+        "expansion1:unweave"
+      ],
+      "effects": [
+        {
+          "op": "unweave"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Draw 1.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:snip_the_thread",
+      "name": "Snip the Thread",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:unweave"
+      ],
+      "effects": [
+        {
+          "op": "unweave",
+          "max_cost": 3
+        }
+      ],
+      "text": "Unweave a spell that costs 3 or less.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:gag_order",
+      "name": "Gag Order",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "silence",
+          "target": "chosen"
+        },
+        {
+          "op": "add_counter",
+          "counter": "unwoven",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Silence an enemy. Draw 1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:stilled_tongue",
+      "name": "Stilled Tongue",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "silence",
+          "target": "chosen"
+        },
+        {
+          "op": "add_counter",
+          "counter": "unwoven",
+          "amount": 1
+        },
+        {
+          "op": "stun",
+          "target": "chosen"
+        }
+      ],
+      "text": "Silence and Stun an enemy.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:court_scribe",
+      "name": "Court Scribe",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:snip_the_thread"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Snip the Thread in hand.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:thread_warden",
+      "name": "Thread-Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "silence",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "unwoven",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Silence the strongest enemy.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:hushed_inquisitor",
+      "name": "Hushed Inquisitor",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:hall_of_quiet",
+      "name": "Hall of Quiet",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:snip_the_thread",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Snip the Thread in hand.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:strike_from_the_record",
+      "name": "Strike from the Record",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "keywords": [
+        "expansion1:unweave"
+      ],
+      "effects": [
+        {
+          "op": "unweave"
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "everywhere": true
+        }
+      ],
+      "text": "Grant your champions Everywhere +2|+2.",
+      "champion_spell_of": "expansion1:cyrene",
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:silent_clerk",
+      "name": "Silent Clerk",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +0|+1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_cyrene",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:objection",
+      "name": "Objection",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:unweave"
+      ],
+      "effects": [
+        {
+          "op": "unweave",
+          "max_cost": 4
+        }
+      ],
+      "text": "Unweave a spell that costs 4 or less.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_cyrene",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:sealed_lips",
+      "name": "Sealed Lips",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "silence",
+          "target": "chosen"
+        },
+        {
+          "op": "add_counter",
+          "counter": "unwoven",
+          "amount": 1
+        }
+      ],
+      "text": "Silence an enemy follower.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_cyrene",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:bailiff",
+      "name": "Bailiff",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:sealed_lips"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Sealed Lips in hand.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_cyrene",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:recess",
+      "name": "Recess",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "everywhere": true
+        }
+      ],
+      "text": "Draw 2. Grant your champions Everywhere +1|+1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_cyrene",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:archive_of_struck_spells",
+      "name": "Archive of Struck Spells",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant your strongest ally +1|+1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_cyrene",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:high_justice",
+      "name": "High Justice",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "silence",
+              "target": "all_enemies"
+            },
+            {
+              "op": "add_counter",
+              "counter": "unwoven",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Silence all enemies.",
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "expansion1:champ_cyrene",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:oathbound_witness",
+      "name": "Oathbound Witness",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_cyrene",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:countermand",
+      "name": "Countermand",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:unweave"
+      ],
+      "effects": [
+        {
+          "op": "unweave",
+          "max_cost": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Unweave a spell that costs 2 or less. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:magistrate",
+      "name": "Magistrate",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "silence",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Silence the weakest enemy. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 30
+      }
+    }
+  ]
+}

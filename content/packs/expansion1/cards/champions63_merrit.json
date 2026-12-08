@@ -1,0 +1,774 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:merrit",
+      "name": "Merrit Kinsworth",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:dozing_fawn"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Dozing Fawn in hand. Level up: Kindred have woken twice.",
+      "level_up": {
+        "counter": "coalesced",
+        "at_least": 2,
+        "into": "expansion1:merrit_2"
+      },
+      "subtypes": [
+        "thistling"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:merrit_2",
+      "name": "Merrit, Twinwood Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:dozing_fawn"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_coalesces",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Dozing Fawn in hand. When Kindred wake: Grant them +1|+1. Level up: Kindred have woken 4 times.",
+      "level_up": {
+        "counter": "coalesced",
+        "at_least": 4,
+        "into": "expansion1:merrit_3"
+      },
+      "subtypes": [
+        "thistling"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:merrit_3",
+      "name": "Merrit, Voice of the Kin",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:dozing_fawn",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_coalesces",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create 2 Dozing Fawns in hand. When Kindred wake: Grant them +2|+2 and draw 1.",
+      "subtypes": [
+        "thistling"
+      ],
+      "region": "Thornwild",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:dozing_fawn",
+      "name": "Dozing Fawn",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "expansion1:kindred"
+      ],
+      "coalesce_into": "expansion1:waking_stag",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:waking_stag",
+      "name": "Waking Stag",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "challenger"
+      ],
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:sleepy_owlet",
+      "name": "Sleepy Owlet",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:kindred"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "coalesce_into": "expansion1:great_horned_owl",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:great_horned_owl",
+      "name": "Great Horned Owl",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "elusive"
+      ],
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:nesting_hare",
+      "name": "Nesting Hare",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "expansion1:kindred",
+        "quick_attack"
+      ],
+      "coalesce_into": "expansion1:thunder_hare",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:thunder_hare",
+      "name": "Thunder Hare",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 3,
+      "keywords": [
+        "quick_attack",
+        "overwhelm"
+      ],
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:burrow_badger",
+      "name": "Burrow Badger",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "expansion1:kindred",
+        "tough"
+      ],
+      "coalesce_into": "expansion1:badger_brute",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:badger_brute",
+      "name": "Badger Brute",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 8,
+      "keywords": [
+        "tough",
+        "challenger"
+      ],
+      "rarity": "epic",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:lullaby_of_kin",
+      "name": "Lullaby of Kin",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "create",
+          "card": "expansion1:sleepy_owlet"
+        },
+        {
+          "op": "create",
+          "card": "expansion1:nesting_hare"
+        }
+      ],
+      "text": "Create a Sleepy Owlet and a Nesting Hare in hand.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:wake_the_wood",
+      "name": "Wake the Wood",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:dozing_fawn"
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:nesting_hare"
+        }
+      ],
+      "text": "Summon a Dozing Fawn and a Nesting Hare.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:twin_oaks",
+      "name": "Twin Oaks",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:dozing_fawn"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Dozing Fawn in hand.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:two_of_a_kind",
+      "name": "Two of a Kind",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:dozing_fawn"
+        },
+        {
+          "op": "create",
+          "card": "expansion1:dozing_fawn"
+        }
+      ],
+      "text": "Summon a Dozing Fawn. Create a Dozing Fawn in hand.",
+      "champion_spell_of": "expansion1:merrit",
+      "rarity": "epic",
+      "region": "Thornwild",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:pine_kit",
+      "name": "Pine Kit",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:kindred"
+      ],
+      "coalesce_into": "expansion1:pine_fox",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_merrit",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:pine_fox",
+      "name": "Pine Fox",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "elusive"
+      ],
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:mossling_twin",
+      "name": "Mossling Twin",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:kindred"
+      ],
+      "coalesce_into": "expansion1:moss_elder",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "thistling"
+      ],
+      "support_of": "expansion1:champ_merrit",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:moss_elder",
+      "name": "Moss Elder",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "regeneration"
+      ],
+      "rarity": "epic",
+      "region": "Thornwild",
+      "subtypes": [
+        "treant"
+      ],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:kin_caller",
+      "name": "Kin Caller",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:pine_kit"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Pine Kit in hand.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "thistling"
+      ],
+      "support_of": "expansion1:champ_merrit",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:call_of_the_pair",
+      "name": "Call of the Pair",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "create",
+          "card": "expansion1:pine_kit"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Create a Pine Kit in hand. Draw 1.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_merrit",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:grown_together",
+      "name": "Grown Together",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:kindred"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "with_keyword": "expansion1:kindred",
+          "everywhere": true
+        }
+      ],
+      "text": "Grant your Kindred Everywhere +2|+2.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_merrit",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:den_of_pairs",
+      "name": "Den of Pairs",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:pine_kit"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_coalesces",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Pine Kit in hand. When Kindred wake: Grant them +1|+1.",
+      "rarity": "common",
+      "region": "Thornwild",
+      "support_of": "expansion1:champ_merrit",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:twinwood_ranger",
+      "name": "Twinwood Ranger",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:nesting_hare"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Nesting Hare.",
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "hunter"
+      ],
+      "support_of": "expansion1:champ_merrit",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:antler_matriarch",
+      "name": "Antler Matriarch",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 6,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:dozing_fawn",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon 2 Dozing Fawns.",
+      "rarity": "epic",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_merrit",
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:pond_duckling",
+      "name": "Pond Duckling",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:kindred"
+      ],
+      "coalesce_into": "expansion1:river_swan",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:river_swan",
+      "name": "River Swan",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "elusive"
+      ],
+      "rarity": "rare",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:cub_of_the_hills",
+      "name": "Cub of the Hills",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:kindred"
+      ],
+      "coalesce_into": "expansion1:hill_bear",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    },
+    {
+      "id": "expansion1:hill_bear",
+      "name": "Hill Bear",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "overwhelm"
+      ],
+      "rarity": "epic",
+      "region": "Thornwild",
+      "subtypes": [
+        "beast"
+      ],
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 105
+      }
+    }
+  ]
+}

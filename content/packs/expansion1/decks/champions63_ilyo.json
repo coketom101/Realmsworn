@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_ilyo",
+      "name": "The Still Palm (starter)",
+      "champion": "expansion1:ilyo",
+      "format": "starter",
+      "cards": {
+        "expansion1:ilyo": 2,
+        "expansion1:the_open_palm": 2,
+        "expansion1:temple_novice": 2,
+        "expansion1:still_water_disciple": 2,
+        "expansion1:temple_bell_ringer": 2,
+        "expansion1:centre_yourself": 2,
+        "expansion1:rising_kick": 2,
+        "expansion1:tea_master": 2,
+        "expansion1:form_practice": 2,
+        "expansion1:senior_student": 2
+      }
+    }
+  ]
+}

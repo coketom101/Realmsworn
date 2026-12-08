@@ -278,8 +278,13 @@ def hooks_of(db, entry, follow_tokens=True):
             for v in x:
                 walk(v)
 
-    for key in ("abilities", "effects", "level_up", "level_paths"):
+    for key in ("abilities", "effects", "level_up", "level_paths", "move"):
         walk(entry.get(key))
+    if isinstance(entry.get("move"), dict):
+        # Signature Move (Ilyo): the move button is the plan; cards that answer it or add uses fit.
+        h.triggers.add("signature_move")
+        h.ops.add("extra_moves")
+        h.counters.add("moves")
     for k in entry.get("keywords", []) or []:
         if isinstance(k, str):
             h.keywords.add(k)

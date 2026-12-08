@@ -2567,6 +2567,7 @@ func _top_bar(box):
 	_trial_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)
+	_move_chip(rest)
 	_season_chip(rest)
 	_song_chip(rest)
 	if game.sandbox:
@@ -2650,6 +2651,28 @@ func _gambit_chip(bar) -> Variant:
 	chip.add_theme_color_override("font_color", UITheme.GOLD)
 	chip.tooltip_text = "Your secret calls. Each one that comes true pays at Round End."
 	chip.name = "GambitChip"
+	bar.add_child(chip)
+	return chip
+
+# Your champion's Signature Move (Combat.can_move, Ilyo): a gold chip in the top bar while that champion is on the
+# board; press it to use the move (once a round, it costs mana). Greyed out when it can't be used right now.
+func _move_chip(bar) -> Variant:
+	if game == null or watching:
+		return null
+	var mv = game.move_of(ME)
+	if mv.is_empty():
+		return null
+	var chip = Button.new()
+	chip.name = "MoveChip"
+	chip.text = "MOVE: %s (%d)" % [str(mv.get("name", "Signature Move")).to_upper(), int(mv.get("cost", 0))]
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, game.can_move(ME))
+	chip.add_theme_color_override("font_color", UITheme.GOLD)
+	chip.disabled = not game.can_move(ME)
+	var text = "Signature Move: %s (%d mana, once a round)\n%s" % [mv.get("name", ""), int(mv.get("cost", 0)), str(mv.get("text", ""))]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(func(): _do({"type": "move", "player": ME}))
 	bar.add_child(chip)
 	return chip
 
@@ -4575,6 +4598,9 @@ func _tile_info(info, side, u = null, lane = false):
 		if u.has("mask_of") and side == ME:
 			info["keyword_ids"] = info.get("keyword_ids", []) + ["mask"]
 			info["subtitle"] = "Mask"
+		# Veiled: only its owner sees what the face-down stand-in really is.
+		if u.has("veiled_card") and side == ME and db.cards.has(str(u["veiled_card"])):
+			info["subtitle"] = "Veiled: " + str(db.cards[str(u["veiled_card"])]["name"])
 		# Everywhere: a unit that took an Everywhere buff when it was summoned wears the mark (its hover explains it).
 		if int(u.get("everywhere", 0)) > 0 and db.keywords.has("everywhere"):
 			info["keyword_ids"] = info.get("keyword_ids", []) + ["everywhere"]

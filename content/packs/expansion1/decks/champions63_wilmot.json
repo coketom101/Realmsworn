@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_wilmot",
+      "name": "The Patient Flame (starter)",
+      "champion": "expansion1:wilmot",
+      "format": "starter",
+      "cards": {
+        "expansion1:wilmot": 2,
+        "expansion1:all_in_good_time": 2,
+        "expansion1:light_the_fuse": 2,
+        "expansion1:fuse_tender": 2,
+        "expansion1:spark_overture": 2,
+        "expansion1:opening_of_ash": 2,
+        "expansion1:hourglass_keeper": 2,
+        "expansion1:slow_burn": 2,
+        "expansion1:tea_boy": 2,
+        "expansion1:cinder_sentry": 2
+      }
+    }
+  ]
+}

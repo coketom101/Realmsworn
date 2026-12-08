@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_raskol",
+      "name": "The Landshaper (starter)",
+      "champion": "expansion1:raskol",
+      "format": "starter",
+      "cards": {
+        "expansion1:raskol": 2,
+        "expansion1:stamp_the_earth": 2,
+        "expansion1:frozen_tundra": 2,
+        "expansion1:glacier_field": 2,
+        "expansion1:hot_springs": 2,
+        "expansion1:rime_surveyor": 2,
+        "expansion1:tundra_strider": 2,
+        "expansion1:shift_the_ground": 2,
+        "expansion1:snow_hare_scout": 2,
+        "expansion1:valley_herder": 2
+      }
+    }
+  ]
+}

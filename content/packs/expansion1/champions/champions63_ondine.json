@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_ondine",
+      "name": "Ondine Vatwright",
+      "card": "expansion1:ondine",
+      "region": "Gearhaven",
+      "homeland": "the bubbling cellars under Brassmouth",
+      "description": "Ondine never wastes anything, least of all a fallen soldier. Whatever breaks on her side of the battle goes into the vat, and whatever climbs out of the vat is bigger than everything that went in.",
+      "playstyle": "combo",
+      "themes": [
+        "death",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_ondine",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_bottled_spark",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:chimera_prototype",
+        "expansion1:reanimating_jolt"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:vat_rat",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Vat Rats start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:volatile_reagent"
+            ]
+          },
+          "text": "Add a Volatile Reagent to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:willing_subject",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Willing Subjects start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_bottled_spark"
+            ]
+          },
+          "text": "Unlock the Bottled Spark relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:spare_parts_golem",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Spare-Parts Golems start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ondine",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:into_the_vat",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Into the Vats start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:acid_spitter",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Acid Spitters start with Padded Vest (+0|+3)"
+        }
+      ],
+      "synergies": [
+        "base:syn_death",
+        "base:syn_giants"
+      ],
+      "reward_cards": [
+        "expansion1:volatile_reagent",
+        "expansion1:bubbling_vats",
+        "expansion1:vat_tender"
+      ]
+    }
+  ]
+}

@@ -36,7 +36,7 @@ def engine(key, name, cost, p, h, kw, crew, text, abilities, rarity, look, shoul
 ch = B.champion("hilde", "Hilde Gantry", "Siege-Mistress", GH, "the gantry yards of Lower Cogsworth",
                 "Hilde builds siege engines too big for one person to work, and she never works alone. Her crews "
                 "know the drill: every new pair of hands frees a wheel, a winch or a firing arm.",
-                "midrange", ["growth", "defence"], "intermediate", ["giants", "swarm"], "inventor", "gear")
+                "midrange", ["growth", "defence"], "intermediate", ["swarm", "empower"], "inventor", "gear")
 B.form("hilde", "Hilde Gantry", 3, 2, 4, [],
        "When summoned: Summon an Unmanned Ballista and take 1 Crew off your allies. Level up: 2 siege engines have "
        "been crewed.",
@@ -55,7 +55,7 @@ B.form("hilde_3", "Hilde, Mistress of the Siege", 3, 5, 7, ["tough"],
        "the engineer riding atop a colossal walking siege engine as a whole army of engines rolls behind her")
 
 # siege engines
-engine("unmanned_ballista", "Unmanned Ballista", 3, 4, 3, [], 1, "", [], "common",
+engine("unmanned_ballista", "Unmanned Ballista", 3, 5, 4, [], 1, "", [], "common",
        "a heavy wooden ballista on iron wheels with no crew yet, bolt loaded")
 engine("siege_tower", "Siege Tower", 5, 6, 7, ["tough"], 2, "", [], "rare",
        "a tall iron-plated siege tower on great wheels, ladders folded on its sides", shoulder=2)
@@ -68,13 +68,14 @@ engine("battering_ram", "Battering Ram", 2, 4, 2, ["quick_attack"], 1, "", [], "
        "a roofed battering ram with a bronze ram's head, waiting for its crew")
 
 # own cards
-B.unit("deck_crewman", "Deck Crewman", 1, 1, 2, [], "When summoned: Take 1 more Crew off your allies.",
+B.unit("deck_crewman", "Deck Crewman", 1, 2, 2, [], "When summoned: Take 1 more Crew off your allies.",
        [ab("on_summon", uncrew())], "common", "a young crewman in a cap running with a coil of rope",
        subtypes=["soldier"])
 B.unit("gantry_rigger", "Gantry Rigger", 2, 2, 3, [], "Round Start: If you have a construct, grant it +1|+0.",
        [rs(perm("strongest_ally", 1, 0, with_subtype="construct"))], "common",
        "a rigger hanging from a gantry chain, tightening a giant bolt")
-B.spell("all_hands", "All Hands!", 2, "burst", "Take 2 Crew off your allies.", [uncrew(n=2)], "common",
+B.spell("all_hands", "All Hands!", 2, "burst", "Take 2 Crew off your allies. Grant your constructs +1|+1.",
+        [uncrew(n=2), perm("all_allies", 1, 1, with_subtype="construct")], "common",
         "a whole crew rushing to the wheels and winches of a siege engine at once", kw=[CREW])
 B.spell("oiled_gears", "Oiled Gears", 1, "burst", "Grant your constructs +2|+1.",
         [perm("all_allies", 2, 1, with_subtype="construct")], "common",
@@ -103,7 +104,7 @@ B.landmark("crane_derrick", "Crane Derrick", 2, "Round Start: Grant your stronge
 engine("trebuchet", "Trebuchet", 4, 5, 5, [], 2, "When crewed: Deal 3 to the strongest enemy.",
        [ab("on_stacks_gone", dmg("strongest_enemy", 3))], "rare",
        "a towering trebuchet with a huge counterweight, arm drawn back", support=True)
-B.unit("yard_foreman", "Yard Foreman", 4, 3, 4, [SHOULDER], "When summoned: Take 1 Crew off your allies. Draw 1.",
+B.unit("yard_foreman", "Yard Foreman", 4, 4, 4, [SHOULDER], "When summoned: Take 1 Crew off your allies. Draw 1.",
        [ab("on_summon", uncrew(), draw(1))], "rare", "a foreman with a whistle and a clipboard on a scaffold",
        support=True, shoulder=2)
 B.spell("full_assault", "Full Assault", 4, "slow", "Grant all allies +1|+1. Take all Crew off your allies.",

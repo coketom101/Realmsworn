@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_ivo_1",
+      "name": "Pre-Heated",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ivo",
+      "text": "Game Start: Create a Gauge Check in hand. Ivo counts 1 Surge toward his level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:gauge_check"
+            },
+            {
+              "op": "add_counter",
+              "counter": "surges",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ivo_2",
+      "name": "Coal Ration",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ivo",
+      "text": "Game Start: Gain 1 mana gem and create a Steam Recruit in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:steam_recruit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ivo_3",
+      "name": "Red Line",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ivo",
+      "text": "When you play a Surged card: Grant your strongest ally +2|+1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ivo_4",
+      "name": "Extra Boiler",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ivo",
+      "text": "Round Start: If you have 6 or more mana gems, spill over 4.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 4,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "gems"
+                  },
+                  "op": ">=",
+                  "right": 6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ivo_5",
+      "name": "Steam Escort",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ivo",
+      "text": "Ivo carries Brass Boiler Heart (+2|+2, Overwhelm). When you play a Surged card: Grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ivo_6",
+      "name": "Overpressure",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ivo",
+      "text": "When you play a Surged card: Spill over 5.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 5
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

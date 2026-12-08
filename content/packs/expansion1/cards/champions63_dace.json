@@ -1,0 +1,851 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:dace",
+      "name": "Dace Edgewise",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "quick_attack",
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_edges",
+              "power": 1,
+              "health": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Edgeplay: When summoned: Grant the cards at the edges of your hand +1|+1. Level up: You've played 6 cards from an edge of your hand.",
+      "level_up": {
+        "counter": "edge_plays",
+        "at_least": 6,
+        "into": "expansion1:dace_2"
+      },
+      "subtypes": [
+        "gladiator"
+      ],
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:dace_2",
+      "name": "Dace, Edge Dancer",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "quick_attack",
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a card from an edge of your hand: Deal 1 to the weakest enemy. Level up: You've played 14 cards from an edge of your hand.",
+      "level_up": {
+        "counter": "edge_plays",
+        "at_least": 14,
+        "into": "expansion1:dace_3"
+      },
+      "subtypes": [
+        "gladiator"
+      ],
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:dace_3",
+      "name": "Dace, the Knife's Edge",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "quick_attack",
+        "overwhelm",
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "buff_hand",
+              "cards": "hand_edges",
+              "power": 1,
+              "health": 0
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a card from an edge of your hand: Deal 2 to the weakest enemy and grant the cards at the edges of your hand +1|+0.",
+      "subtypes": [
+        "gladiator"
+      ],
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:pit_dealer",
+      "name": "Pit Dealer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Edgeplay: When played: Draw 1.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:knife_juggler",
+      "name": "Knife Juggler",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "quick_attack",
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Edgeplay: When played: Deal 1 to the weakest enemy.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:cardsharp_brawler",
+      "name": "Cardsharp Brawler",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Edgeplay: When played: Gain +2|+0.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:flick",
+      "name": "Flick",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to an enemy. Edgeplay: Deal 2 more.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:bottom_deal",
+      "name": "Bottom Deal",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "reduce_cost",
+          "cards": "hand_edges",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Draw 1. Edgeplay: The cards at the edges of your hand cost 1 less.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:double_edge",
+      "name": "Double Edge",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "quick_attack",
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+1 this round. Edgeplay: Make it +3|+2 instead and give it Quick Attack.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:dealers_table",
+      "name": "Dealer's Table",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_edges",
+              "power": 1,
+              "health": 0
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant the cards at the edges of your hand +1|+0.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:red_hollow_ace",
+      "name": "Red Hollow Ace",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:knife_juggler"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Edgeplay: When played: Summon a Knife Juggler.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:from_the_edge",
+      "name": "From the Edge",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "create",
+          "card": "expansion1:dace",
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. Edgeplay: Create a Dace in hand if you have none.",
+      "champion_spell_of": "expansion1:dace",
+      "rarity": "epic",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:shill",
+      "name": "Shill",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_edges",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Edgeplay: When played: The cards at the edges of your hand cost 1 less.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "support_of": "expansion1:champ_dace",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:fan_dancer",
+      "name": "Fan Dancer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "elusive",
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Edgeplay: When played: Gain Quick Attack.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "support_of": "expansion1:champ_dace",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:palm_a_card",
+      "name": "Palm a Card",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Draw 1. Edgeplay: Draw 1 more.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_dace",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:cut_the_deck",
+      "name": "Cut the Deck",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. Edgeplay: Deal 2 to it again.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_dace",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:knife_rack",
+      "name": "Knife Rack",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a card from an edge of your hand: Grant your weakest ally +1|+1.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_dace",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:edge_runner",
+      "name": "Edge Runner",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "quick_attack",
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Edgeplay: When played: Gain Elusive.",
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "support_of": "expansion1:champ_dace",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:big_spender",
+      "name": "Big Spender",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Edgeplay: When played: Draw 2.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "bloodsworn"
+      ],
+      "support_of": "expansion1:champ_dace",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:shove_the_pot",
+      "name": "Shove the Pot",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "quick_attack",
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Grant all allies +2|+1. Edgeplay: And Quick Attack.",
+      "rarity": "rare",
+      "region": "Crimson Reach",
+      "support_of": "expansion1:champ_dace",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:street_trickster",
+      "name": "Street Trickster",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Edgeplay: When played: Gain +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "subtypes": [
+        "gladiator"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    },
+    {
+      "id": "expansion1:sharp_deal",
+      "name": "Sharp Deal",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:edgeplay"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+0 this round. Edgeplay: Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Crimson Reach",
+      "art": {
+        "motif": "blade",
+        "hue": 355
+      }
+    }
+  ]
+}

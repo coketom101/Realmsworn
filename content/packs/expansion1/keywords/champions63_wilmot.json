@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:bide",
+      "name": "Bide",
+      "text": "Bide: The card is set on a slow fuse. After the rounds shown, at Round Start, it goes off for free: a unit is summoned, a spell's effects happen.",
+      "ai_value": 0.0,
+      "board_fx": "embers"
+    },
+    {
+      "id": "expansion1:prelude",
+      "name": "Prelude",
+      "text": "Prelude: I do a small thing now and put my Coda in your hand to finish the piece later.",
+      "ai_value": 0.0,
+      "board_fx": "runes"
+    }
+  ]
+}

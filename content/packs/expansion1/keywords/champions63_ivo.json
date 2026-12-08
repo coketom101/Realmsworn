@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:surge",
+      "name": "Surge",
+      "text": "Surge N: When you play me, if you have the mana, you pay N more and my Surge effect happens too.",
+      "ai_value": 0.0,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "expansion1:spillover",
+      "name": "Spill Over",
+      "text": "Spill over N: A random card that costs less than N leaves your deck and is played for free. Champions never spill.",
+      "ai_value": 0.0,
+      "board_fx": "streaks"
+    }
+  ]
+}

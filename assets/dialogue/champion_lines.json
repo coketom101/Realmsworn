@@ -1771,6 +1771,16 @@
     "Kneel. The Uncrowned is crowned."
    ]
   },
+  "expansion1:aurick": {
+   "champion": "expansion1:champ_aurick",
+   "name": "Aurick Tonewell",
+   "play": [
+    "From the top, lads! All together!"
+   ],
+   "level": [
+    "Sing louder. Something's singing back."
+   ]
+  },
   "expansion1:brannoc": {
    "champion": "expansion1:champ_brannoc",
    "name": "Brannoc Emberjaw",
@@ -1779,6 +1789,16 @@
    ],
    "level": [
     "Hammer and jaw, both iron now."
+   ]
+  },
+  "expansion1:brea": {
+   "champion": "expansion1:champ_brea",
+   "name": "Brea Thornwick",
+   "play": [
+    "Mind the path. Mind every path."
+   ],
+   "level": [
+    "The whole fen is waiting for you."
    ]
   },
   "expansion1:brynja": {
@@ -1829,6 +1849,26 @@
    ],
    "level": [
     "Together, we rule."
+   ]
+  },
+  "expansion1:cyrene": {
+   "champion": "expansion1:champ_cyrene",
+   "name": "Cyrene Stillword",
+   "play": [
+    "Your spell has been noted. And struck out."
+   ],
+   "level": [
+    "Silence in my court."
+   ]
+  },
+  "expansion1:dace": {
+   "champion": "expansion1:champ_dace",
+   "name": "Dace Edgewise",
+   "play": [
+    "Always the outside card."
+   ],
+   "level": [
+    "Watch the edges. You won't."
    ]
   },
   "expansion1:dagny": {
@@ -1961,6 +2001,16 @@
     "Three small, one big. That's how moss grows."
    ]
   },
+  "expansion1:hilde": {
+   "champion": "expansion1:champ_hilde",
+   "name": "Hilde Gantry",
+   "play": [
+    "Crew to your stations. This one's a big one."
+   ],
+   "level": [
+    "Every wheel turning. Now we roll."
+   ]
+  },
   "expansion1:hrodna": {
    "champion": "expansion1:champ_hrodna",
    "name": "Hrodna Skullbreaker",
@@ -2001,6 +2051,16 @@
     "The Thunder Spire sings!"
    ]
   },
+  "expansion1:ilyo": {
+   "champion": "expansion1:champ_ilyo",
+   "name": "Master Ilyo Stillwater",
+   "play": [
+    "One move. Watch closely."
+   ],
+   "level": [
+    "Sixty years for one palm. Worth it."
+   ]
+  },
   "expansion1:isveig": {
    "champion": "expansion1:champ_isveig",
    "name": "Queen Isveig of the Long Winter",
@@ -2009,6 +2069,16 @@
    ],
    "level": [
     "The long winter falls."
+   ]
+  },
+  "expansion1:ivo": {
+   "champion": "expansion1:champ_ivo",
+   "name": "Ivo Brassheart",
+   "play": [
+    "Past the red line, and holding!"
+   ],
+   "level": [
+    "Pressure's got to go somewhere!"
    ]
   },
   "expansion1:juniper": {
@@ -2061,6 +2131,16 @@
     "New chapter! Turn the page, quick!"
    ]
   },
+  "expansion1:maelis": {
+   "champion": "expansion1:champ_maelis",
+   "name": "Maelis Fogwater",
+   "play": [
+    "You don't know who's aboard. Nobody does."
+   ],
+   "level": [
+    "Out of the fog, all of us!"
+   ]
+  },
   "expansion1:marisol": {
    "champion": "expansion1:champ_marisol",
    "name": "Marisol Tidewarden",
@@ -2069,6 +2149,16 @@
    ],
    "level": [
     "The sea rises, and I rise with it."
+   ]
+  },
+  "expansion1:merrit": {
+   "champion": "expansion1:champ_merrit",
+   "name": "Merrit Kinsworth",
+   "play": [
+    "Shh. They're still sleeping. Two at a time."
+   ],
+   "level": [
+    "The kin are awake. All of them."
    ]
   },
   "expansion1:mordecai": {
@@ -2111,6 +2201,16 @@
     "Bear, wolf, hawk, all of you. Come!"
    ]
   },
+  "expansion1:ondine": {
+   "champion": "expansion1:champ_ondine",
+   "name": "Ondine Vatwright",
+   "play": [
+    "Nothing goes to waste in my cellar."
+   ],
+   "level": [
+    "Look what climbed out of the vat!"
+   ]
+  },
   "expansion1:oriel": {
    "champion": "expansion1:champ_oriel",
    "name": "Oriel Mossveil",
@@ -2129,6 +2229,16 @@
    ],
    "level": [
     "The door is nearly open."
+   ]
+  },
+  "expansion1:orsolya": {
+   "champion": "expansion1:champ_orsolya",
+   "name": "Orsolya and Imre",
+   "play": [
+    "Imre! Bellows! Now!"
+   ],
+   "level": [
+    "Two hammers, one fire. Stand back."
    ]
   },
   "expansion1:ottavia": {
@@ -2189,6 +2299,16 @@
    ],
    "level": [
     "Payday!"
+   ]
+  },
+  "expansion1:raskol": {
+   "champion": "expansion1:champ_raskol",
+   "name": "Raskol Deepfield",
+   "play": [
+    "Your ground? Not any more."
+   ],
+   "level": [
+    "The mountain stands up."
    ]
   },
   "expansion1:ruska": {
@@ -2389,6 +2509,16 @@
    ],
    "level": [
     "The wyrm stirs. Grab what you can!"
+   ]
+  },
+  "expansion1:wilmot": {
+   "champion": "expansion1:champ_wilmot",
+   "name": "Wilmot Latterday",
+   "play": [
+    "Light the fuse. Pour the tea. Wait."
+   ],
+   "level": [
+    "Right on time. As always."
    ]
   },
   "expansion1:wrack": {

@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_ondine_1",
+      "name": "Spare Bodies",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ondine",
+      "text": "Game Start: Create an Into the Vat in hand. Ondine counts 1 Amalgam toward her level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:into_the_vat"
+            },
+            {
+              "op": "add_counter",
+              "counter": "amalgams",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ondine_2",
+      "name": "Fresh Supplies",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ondine",
+      "text": "Game Start: Gain 1 mana gem and create a Willing Subject in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:willing_subject"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ondine_3",
+      "name": "Better Than New",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ondine",
+      "text": "Round End: Grant your constructs Everywhere +1|+1. If 2 or more allies have died, draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "construct",
+              "everywhere": true
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "dead_allies"
+                  },
+                  "op": ">=",
+                  "right": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ondine_4",
+      "name": "Nothing Wasted",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ondine",
+      "text": "When an ally dies: Amalgam 3.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "amalgam",
+              "count": 3,
+              "card": "expansion1:vat_amalgam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ondine_5",
+      "name": "Reinforced Stitches",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ondine",
+      "text": "Ondine carries Brass Stirring Paddle (+2|+2, Regeneration). When you summon a construct: Grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_ondine_6",
+      "name": "The Great Work",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_ondine",
+      "text": "Round Start: Amalgam 2. Your constructs have Overwhelm and +2|+0.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "amalgam",
+              "count": 2,
+              "card": "expansion1:vat_amalgam"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_subtype": "construct"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "construct"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

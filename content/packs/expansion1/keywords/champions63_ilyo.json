@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:signature_move",
+      "name": "Signature Move",
+      "text": "While I'm on the board, you have my move: once a round, pay its cost to use it at once.",
+      "ai_value": 0.0,
+      "board_fx": "wind"
+    }
+  ]
+}

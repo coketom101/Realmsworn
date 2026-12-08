@@ -1664,6 +1664,30 @@
       ]
     },
     {
+      "id": "expansion1:item_tuned_conch",
+      "name": "Tuned Conch",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Summon a Cabin Tenor.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:cabin_tenor"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_aurick"
+      ]
+    },
+    {
       "id": "expansion1:item_raiders_horn",
       "name": "Raider's Horn",
       "rarity": "rare",
@@ -2643,6 +2667,30 @@
       ]
     },
     {
+      "id": "expansion1:item_hidden_thorn",
+      "name": "Hidden Thorn",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "When summoned: Set a Bramble Snare.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "set_snare",
+              "card": "expansion1:bramble_snare"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_brea"
+      ]
+    },
+    {
       "id": "expansion1:item_starglass_chime_charm",
       "name": "Starglass Charm",
       "rarity": "rare",
@@ -2665,6 +2713,56 @@
       ],
       "champions": [
         "expansion1:champ_celandine"
+      ]
+    },
+    {
+      "id": "expansion1:item_silver_scissors",
+      "name": "Silver Scissors",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Create a Snip the Thread in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:snip_the_thread"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_cyrene"
+      ]
+    },
+    {
+      "id": "expansion1:item_card_sleeve_blade",
+      "name": "Card-Sleeve Blade",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "When summoned: Grant the cards at the edges of your hand +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_edges",
+              "power": 1,
+              "health": 0
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_dace"
       ]
     },
     {
@@ -2714,6 +2812,83 @@
       ],
       "champions": [
         "expansion1:champ_hettle"
+      ]
+    },
+    {
+      "id": "expansion1:item_brass_crew_whistle",
+      "name": "Brass Crew Whistle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Take 1 Crew off your allies.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:crew",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_hilde"
+      ]
+    },
+    {
+      "id": "expansion1:item_dojo_sash",
+      "name": "Dojo Sash",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When your champion uses its Signature Move: Grant me +1|+0.",
+      "abilities": [
+        {
+          "trigger": "signature_move",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ilyo"
+      ]
+    },
+    {
+      "id": "expansion1:item_safety_valve",
+      "name": "Safety Valve",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "Last Breath: Spill over 3.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "spillover",
+              "below": 3
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ivo"
       ]
     },
     {
@@ -2767,6 +2942,59 @@
       ]
     },
     {
+      "id": "expansion1:item_smugglers_hood",
+      "name": "Smuggler's Hood",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "evasion",
+      "text": "When summoned: Create a Hooded Smuggler in hand.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:hooded_smuggler"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_maelis"
+      ]
+    },
+    {
+      "id": "expansion1:item_twin_acorn_charm",
+      "name": "Twin Acorn Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Grant your Kindred Everywhere +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "expansion1:kindred",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_merrit"
+      ]
+    },
+    {
       "id": "expansion1:item_bone_charm",
       "name": "Bone Charm",
       "rarity": "rare",
@@ -2789,6 +3017,60 @@
       ],
       "champions": [
         "expansion1:champ_odran"
+      ]
+    },
+    {
+      "id": "expansion1:item_green_flask",
+      "name": "Green Flask",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "Last Breath: Amalgam 2.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "amalgam",
+              "count": 2,
+              "card": "expansion1:vat_amalgam"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_ondine"
+      ]
+    },
+    {
+      "id": "expansion1:item_matched_tongs",
+      "name": "Matched Tongs",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Grant your Partners Everywhere +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "expansion1:partners",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_orsolya"
       ]
     },
     {
@@ -2842,6 +3124,43 @@
       ]
     },
     {
+      "id": "expansion1:item_surveyors_rod",
+      "name": "Surveyor's Rod",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "landmarks",
+      "text": "When summoned: If you have a landmark, gain +1|+2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_raskol"
+      ]
+    },
+    {
       "id": "expansion1:item_thorn_of_gall_mere",
       "name": "Thorn of Gall Mere",
       "rarity": "rare",
@@ -2865,6 +3184,31 @@
       ],
       "champions": [
         "expansion1:champ_sorrel"
+      ]
+    },
+    {
+      "id": "expansion1:item_slow_match",
+      "name": "Slow Match",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Bide an Ember Whelp for 1 round.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:ember_whelp",
+              "rounds": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_wilmot"
       ]
     }
   ]

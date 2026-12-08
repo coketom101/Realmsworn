@@ -1077,6 +1077,24 @@ static func run(c, effect, ctx, depth = 0):
 		"bide":
 			# Bide (Wilmot): `card` waits `rounds` Round Starts, then its effects happen for free (units are summoned).
 			c.bide(p, str(effect.get("card", "")), max(1, value(c, effect.get("rounds", 1), ctx)))
+		"set_snare":
+			# Snares (Brea): `card` (a spell with a snare field) is set face down for you, at most Combat.MAX_SNARES.
+			if c.db.cards.has(str(effect.get("card", ""))) and c.players[p].get("snares", []).size() < c.MAX_SNARES:
+				c.set_snare(p, str(effect["card"]))
+		"extra_moves":
+			# Signature Move (Ilyo): this side may use its champion's move `amount` more times each round.
+			c.players[p]["extra_moves"] = int(c.players[p].get("extra_moves", 0)) + max(1, amount)
+		"unweave":
+			# Unweave (Cyrene): the newest enemy spell on the stack is cancelled (it never resolves; with max_cost, only
+			# a spell costing that much or less). Counter unwoven.
+			c.unweave(p, value(c, effect["max_cost"], ctx) if effect.has("max_cost") else 99)
+		"unveil":
+			# Veiled (Maelis): the targets turn face up now, for free (Combat.unveil without the mana).
+			for t in targets(c, effect.get("target", "all_allies"), ctx):
+				var vu = c.find_unit(t)
+				if vu != null and vu.has("veiled_card"):
+					c.players[vu["owner"]]["mana"] += int(c.card(str(vu["veiled_card"])).get("veil", {}).get("cost", 0))
+					c.unveil(vu)
 		"spillover":
 			# Spillover (Ivo): a random non-champion card under `below` cost leaves your deck and is played for free.
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):

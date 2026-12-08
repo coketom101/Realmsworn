@@ -1,0 +1,724 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:ondine",
+      "name": "Ondine Vatwright",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:amalgam"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "amalgam",
+              "count": 2,
+              "card": "expansion1:vat_amalgam"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Amalgam 2. Level up: You've made 2 Amalgams.",
+      "level_up": {
+        "counter": "amalgams",
+        "at_least": 2,
+        "into": "expansion1:ondine_2"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:ondine_2",
+      "name": "Ondine, Mistress of the Vat",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:amalgam"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "amalgam",
+              "count": 2,
+              "card": "expansion1:vat_amalgam"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Amalgam 2. Level up: You've made 4 Amalgams.",
+      "level_up": {
+        "counter": "amalgams",
+        "at_least": 4,
+        "into": "expansion1:ondine_3"
+      },
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:ondine_3",
+      "name": "Ondine, the Vat-Mother",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:amalgam",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "amalgam",
+              "count": 2,
+              "card": "expansion1:vat_amalgam"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Amalgam 2, then grant your strongest ally +2|+2.",
+      "subtypes": [
+        "inventor"
+      ],
+      "region": "Gearhaven",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:vat_amalgam",
+      "name": "Vat Amalgam",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 1,
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "token": true,
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:vat_rat",
+      "name": "Vat Rat",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "vermin"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:willing_subject",
+      "name": "Willing Subject",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Draw 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:spare_parts_golem",
+      "name": "Spare-Parts Golem",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:vat_rat"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Summon a Vat Rat.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:acid_spitter",
+      "name": "Acid Spitter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:into_the_vat",
+      "name": "Into the Vat",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:amalgam"
+      ],
+      "effects": [
+        {
+          "op": "amalgam",
+          "count": 3,
+          "card": "expansion1:vat_amalgam"
+        }
+      ],
+      "text": "Amalgam 3.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:volatile_reagent",
+      "name": "Volatile Reagent",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "all_allies",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 to all enemies and 1 to all allies.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:stir_the_vat",
+      "name": "Stir the Vat",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+1. If 2 or more allies have died, draw 1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:bubbling_vats",
+      "name": "Bubbling Vats",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "amalgam",
+              "count": 2,
+              "card": "expansion1:vat_amalgam"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Amalgam 2.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:vat_tender",
+      "name": "Vat Tender",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "dead_allies"
+                  },
+                  "op": ">=",
+                  "right": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If 2 or more allies have died, gain +2|+0.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:best_of_both",
+      "name": "Best of Both",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:vat_rat"
+        },
+        {
+          "op": "amalgam",
+          "count": 2,
+          "card": "expansion1:vat_amalgam"
+        }
+      ],
+      "text": "Summon a Vat Rat. Amalgam 2.",
+      "champion_spell_of": "expansion1:ondine",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:lab_leech",
+      "name": "Lab Leech",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "lifesteal"
+      ],
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "vermin"
+      ],
+      "support_of": "expansion1:champ_ondine",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:stitched_hound",
+      "name": "Stitched Hound",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:vat_rat"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Create a Vat Rat in hand.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_ondine",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:brass_carapace",
+      "name": "Brass Carapace",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "amalgam",
+              "count": 2,
+              "card": "expansion1:vat_amalgam"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Amalgam 2.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_ondine",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:recycle",
+      "name": "Recycle",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Draw 1. If 2 or more allies have died, draw 1 more.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ondine",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:reanimating_jolt",
+      "name": "Reanimating Jolt",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:amalgam"
+      ],
+      "effects": [
+        {
+          "op": "amalgam",
+          "count": 2,
+          "card": "expansion1:vat_amalgam"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Amalgam 2. Grant all allies +1|+0.",
+      "rarity": "rare",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ondine",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:drain_pipes",
+      "name": "Drain Pipes",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally dies: Grant your strongest ally +1|+1.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "support_of": "expansion1:champ_ondine",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:chimera_prototype",
+      "name": "Chimera Prototype",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "amalgam",
+              "count": 2,
+              "card": "expansion1:vat_amalgam"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Amalgam 2.",
+      "rarity": "epic",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_ondine",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:vat_intern",
+      "name": "Vat Intern",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:lab_leech"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Summon a Lab Leech.",
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "inventor"
+      ],
+      "support_of": "expansion1:champ_ondine",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:scrap_heap",
+      "name": "Scrap Heap",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:vat_rat"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Summon a Vat Rat.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    },
+    {
+      "id": "expansion1:salvage_run",
+      "name": "Salvage Run",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:amalgam"
+      ],
+      "effects": [
+        {
+          "op": "amalgam",
+          "count": 2,
+          "card": "expansion1:vat_amalgam"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Amalgam 2. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gearhaven",
+      "art": {
+        "motif": "helix",
+        "hue": 45
+      }
+    }
+  ]
+}

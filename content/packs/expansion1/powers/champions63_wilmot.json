@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_wilmot_1",
+      "name": "Pocket Watch",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wilmot",
+      "text": "Game Start: Bide a Slow Ember for 1 round. Wilmot counts 1 Bide toward his level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:slow_ember",
+              "rounds": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "bided",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wilmot_2",
+      "name": "Tea Break",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wilmot",
+      "text": "Game Start: Gain 1 mana gem and create a Light the Fuse in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:light_the_fuse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wilmot_3",
+      "name": "Well Worth the Wait",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wilmot",
+      "text": "Round Start: Grant all allies +1|+0 and Bide an Ember Whelp for 1 round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "bide",
+              "card": "expansion1:ember_whelp",
+              "rounds": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wilmot_4",
+      "name": "Patience Pays",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wilmot",
+      "text": "Game Start: Bide a Slumbering Golem for 3 rounds.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:slumbering_golem",
+              "rounds": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wilmot_5",
+      "name": "Second Movement",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wilmot",
+      "text": "Wilmot carries Smouldering Teacup (+2|+2, Tough). When you cast a spell: Grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wilmot_6",
+      "name": "All Fuses Lit",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wilmot",
+      "text": "Round Start: Bide a Patient Inferno for 2 rounds.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:patient_inferno",
+              "rounds": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

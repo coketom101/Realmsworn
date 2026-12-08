@@ -1,0 +1,851 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:wilmot",
+      "name": "Wilmot Latterday",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:bide"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:slow_ember",
+              "rounds": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Bide a Slow Ember for 2 rounds. Level up: 3 Bide cards have gone off.",
+      "level_up": {
+        "counter": "bided",
+        "at_least": 3,
+        "into": "expansion1:wilmot_2"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:wilmot_2",
+      "name": "Wilmot, Keeper of Fuses",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:bide"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:slow_ember",
+              "rounds": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Bide a Slow Ember for 1 round. Level up: 7 Bide cards have gone off.",
+      "level_up": {
+        "counter": "bided",
+        "at_least": 7,
+        "into": "expansion1:wilmot_3"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:wilmot_3",
+      "name": "Wilmot, the Patient Flame",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:bide"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:patient_inferno",
+              "rounds": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:slumbering_golem",
+              "rounds": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Bide a Patient Inferno for 1 round. When summoned: Bide a Slumbering Golem for 1 round.",
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:slow_ember",
+      "name": "Slow Ember",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 2 to all enemies.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:patient_inferno",
+      "name": "Patient Inferno",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 3
+        },
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 3 to all enemies and 2 to the enemy Nexus.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:slumbering_golem",
+      "name": "Slumbering Golem",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "overwhelm"
+      ],
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:ember_whelp",
+      "name": "Ember Whelp",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:light_the_fuse",
+      "name": "Light the Fuse",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:bide"
+      ],
+      "effects": [
+        {
+          "op": "bide",
+          "card": "expansion1:slow_ember",
+          "rounds": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Bide a Slow Ember for 2 rounds. Draw 1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:wait_for_it",
+      "name": "Wait for It",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:bide"
+      ],
+      "effects": [
+        {
+          "op": "bide",
+          "card": "expansion1:slumbering_golem",
+          "rounds": 2
+        }
+      ],
+      "text": "Bide a Slumbering Golem for 2 rounds.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:fuse_tender",
+      "name": "Fuse Tender",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:ember_whelp",
+              "rounds": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Bide an Ember Whelp for 1 round.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:spark_overture",
+      "name": "Spark Overture",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:prelude"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "create",
+          "card": "expansion1:spark_finale"
+        }
+      ],
+      "text": "Deal 1 to an enemy. Create its Coda, Spark Finale, in hand.",
+      "subtypes": [
+        "prelude"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:spark_finale",
+      "name": "Spark Finale",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "coda_cast",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 3 to an enemy.",
+      "subtypes": [
+        "prelude"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:opening_of_ash",
+      "name": "Opening of Ash",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:prelude"
+      ],
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:ember_whelp"
+        },
+        {
+          "op": "create",
+          "card": "expansion1:closing_of_ash"
+        }
+      ],
+      "text": "Summon an Ember Whelp. Create its Coda, Closing of Ash, in hand.",
+      "subtypes": [
+        "prelude"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:closing_of_ash",
+      "name": "Closing of Ash",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:ember_whelp",
+          "count": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "coda_cast",
+          "amount": 1
+        }
+      ],
+      "text": "Summon 2 Ember Whelps. Grant all allies +1|+0.",
+      "subtypes": [
+        "prelude"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:hourglass_keeper",
+      "name": "Hourglass Keeper",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:long_furnace",
+      "name": "Long Furnace",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:slow_ember",
+              "rounds": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Bide a Slow Ember for 2 rounds.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:all_in_good_time",
+      "name": "All in Good Time",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:bide"
+      ],
+      "effects": [
+        {
+          "op": "bide",
+          "card": "expansion1:slow_ember",
+          "rounds": 1
+        },
+        {
+          "op": "bide",
+          "card": "expansion1:slumbering_golem",
+          "rounds": 2
+        }
+      ],
+      "text": "Bide a Slow Ember for 1 round and a Slumbering Golem for 2 rounds.",
+      "champion_spell_of": "expansion1:wilmot",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:tea_boy",
+      "name": "Tea Boy",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_wilmot",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:slow_burn",
+      "name": "Slow Burn",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:bide"
+      ],
+      "effects": [
+        {
+          "op": "bide",
+          "card": "expansion1:ember_whelp",
+          "rounds": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Bide an Ember Whelp for 1 round. Draw 1.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_wilmot",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:first_movement",
+      "name": "First Movement",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:prelude"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "create",
+          "card": "expansion1:last_movement"
+        }
+      ],
+      "text": "Grant an ally +2|+0 this round. Create its Coda, Last Movement, in hand.",
+      "subtypes": [
+        "prelude"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_wilmot",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:last_movement",
+      "name": "Last Movement",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_counter",
+          "counter": "coda_cast",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +2|+2.",
+      "subtypes": [
+        "prelude"
+      ],
+      "rarity": "common",
+      "region": "Cinderholt",
+      "token": true,
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:cinder_sentry",
+      "name": "Cinder Sentry",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:ember_whelp",
+              "rounds": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Bide an Ember Whelp for 2 rounds.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_wilmot",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:clocktower_of_ash",
+      "name": "Clocktower of Ash",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:slow_ember",
+              "rounds": 3
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Bide a Slow Ember for 3 rounds.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_wilmot",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:delayed_drake",
+      "name": "Delayed Drake",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:slow_ember",
+              "rounds": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Bide a Slow Ember for 2 rounds.",
+      "rarity": "rare",
+      "region": "Cinderholt",
+      "subtypes": [
+        "drake"
+      ],
+      "support_of": "expansion1:champ_wilmot",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:grand_finale_of_cinders",
+      "name": "Cinder Cadenza",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:bide"
+      ],
+      "effects": [
+        {
+          "op": "bide",
+          "card": "expansion1:patient_inferno",
+          "rounds": 2
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Bide a Patient Inferno for 2 rounds. Draw 2.",
+      "rarity": "epic",
+      "region": "Cinderholt",
+      "support_of": "expansion1:champ_wilmot",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:patient_hermit",
+      "name": "Patient Hermit",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:slumbering_golem",
+              "rounds": 4
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Bide a Slumbering Golem for 4 rounds.",
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_wilmot",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:sleepy_salamander",
+      "name": "Sleepy Salamander",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "bide",
+              "card": "expansion1:ember_whelp",
+              "rounds": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Bide an Ember Whelp for 2 rounds.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    },
+    {
+      "id": "expansion1:later_then",
+      "name": "Later, Then",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:bide"
+      ],
+      "effects": [
+        {
+          "op": "bide",
+          "card": "expansion1:slow_ember",
+          "rounds": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Bide a Slow Ember for 3 rounds. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderholt",
+      "art": {
+        "motif": "lantern",
+        "hue": 18
+      }
+    }
+  ]
+}

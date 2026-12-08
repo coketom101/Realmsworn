@@ -44,6 +44,11 @@ const TRIGGERS = {
 	"on_strike_unit": "When I strike a unit (that unit is the event unit)",
 	"regalia_claimed": "When you claim the Regalia", "regalia_lost": "When your opponent takes the Regalia from you",
 	"ally_coalesces": "When three of your allies Coalesce into one (that unit)",
+	"partners_join": "When two of your Partners become one (that unit)",
+	"signature_move": "When your champion uses its Signature Move (that champion)",
+	"snare_sprung": "When one of your Snares springs",
+	"on_unveil": "When I'm unveiled (turned face up)",
+	"ally_unveils": "When one of your Veiled allies is unveiled (that unit)",
 }
 
 const TARGETS = {
@@ -72,7 +77,7 @@ const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "a
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
 	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "spells_cast_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
 	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "chimes_rung", "chimes_rung_round", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage", "recurs", "equipment_passed",
-	"different_cards", "gems_gained", "rings", "swells", "swelled", "iterations", "washed_up", "countdowns_round", "bombs_planted", "discord_kills", "regalia_claims", "regalia_rounds", "ripens", "fused", "harmonized", "amalgams", "bided", "spillovers", "surges", "terrains", "edge_plays", "crewed", "terrain_rounds", "coda_cast", "coalesced", "reprises"]
+	"different_cards", "gems_gained", "rings", "swells", "swelled", "iterations", "washed_up", "countdowns_round", "bombs_planted", "discord_kills", "regalia_claims", "regalia_rounds", "ripens", "fused", "harmonized", "amalgams", "bided", "spillovers", "surges", "terrains", "edge_plays", "moves", "snares_set", "snares_sprung", "unwoven", "veiled", "unveils", "crewed", "terrain_rounds", "coda_cast", "coalesced", "reprises"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
@@ -133,6 +138,10 @@ const OPS = {
 	"amalgam": {"params": {"count": "value", "card": "unit_card"}, "required": ["card"], "text": "Your last {count} dead followers return as one {card}"},
 	"bide": {"params": {"card": "card", "rounds": "value"}, "required": ["card", "rounds"], "text": "In {rounds} rounds, {card} happens for free"},
 	"spillover": {"params": {"below": "value", "count": "value"}, "required": ["below"], "text": "Play a random card from your deck that costs less than {below} for free"},
+	"set_snare": {"params": {"card": "card"}, "required": ["card"], "text": "Set a {card} Snare face down"},
+	"extra_moves": {"params": {"amount": "value"}, "required": ["amount"], "text": "Use your Signature Move {amount} more time each round"},
+	"unweave": {"params": {"max_cost": "value"}, "required": [], "text": "Cancel the newest enemy spell on the stack (costing up to {max_cost})"},
+	"unveil": {"params": {"target": "target"}, "required": ["target"], "text": "Unveil {target} for free"},
 	"reprise": {"params": {"amount": "value", "count": "value", "pick": "string"}, "required": [], "text": "Reprise {count}: a spell you cast this battle returns as a Fleeting copy costing {amount} less"},
 	"copy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Plant a copy of {target} on your side, with the same countdown left"},
 	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool", "subtype": "subtype"}, "required": ["amount"], "text": "Draw {amount}"},

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:terrain",
+      "name": "Terrain",
+      "text": "Only one Terrain lies on the whole table. When a Terrain is placed, every other Terrain, yours or the enemy's, is buried under it.",
+      "ai_value": 0.0,
+      "board_fx": "stone"
+    }
+  ]
+}

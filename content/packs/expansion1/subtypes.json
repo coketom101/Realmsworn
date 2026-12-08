@@ -36,6 +36,24 @@
         "Starweald"
       ],
       "text": "Mabyn's Chronicles: landmarks told in three chapters."
+    },
+    {
+      "id": "terrain",
+      "name": "Terrain",
+      "plural": "Terrains",
+      "regions": [
+        "Frostmere"
+      ],
+      "text": "Raskol's Terrain landmarks: only one Terrain lies on the whole table; a new one buries the old."
+    },
+    {
+      "id": "prelude",
+      "name": "Prelude",
+      "plural": "Preludes",
+      "regions": [
+        "Cinderholt"
+      ],
+      "text": "Wilmot's two-part spells: a Prelude now, its Coda later."
     }
   ]
 }

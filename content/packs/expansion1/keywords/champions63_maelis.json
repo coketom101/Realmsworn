@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:veiled",
+      "name": "Veiled",
+      "text": "Veiled N: I come in face down as a 2|2 Veiled Figure. At Round End, if you have N unspent mana, you pay it and I turn face up. The enemy never knows what I am until then.",
+      "ai_value": 0.0,
+      "board_fx": "mist"
+    }
+  ]
+}

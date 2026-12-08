@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_maelis",
+      "name": "Maelis Fogwater",
+      "card": "expansion1:maelis",
+      "region": "Saltspire",
+      "homeland": "the smugglers' coves of Greywater",
+      "description": "Nobody has seen Maelis's face, and nobody aboard her fleet is who they say they are. The cabin boy is a duellist, the cook is an admiral, and the fog around her ships hides far worse than either.",
+      "playstyle": "tempo",
+      "themes": [
+        "evasion",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_maelis",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_captains_fog_lantern",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:hidden_bosun",
+        "expansion1:fog_bank"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hooded_smuggler",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Hooded Smugglers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:shrouded_kraken"
+            ]
+          },
+          "text": "Add a Shrouded Kraken to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:cloaked_cutthroat",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Cloaked Cutthroats start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_captains_fog_lantern"
+            ]
+          },
+          "text": "Unlock the Captain's Fog Lantern relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:fogbound_duelist",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Fogbound Duelists start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:maelis",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:fog_lookout",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Fog Lookouts start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:lift_the_veil",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Lift the Veils start with Thrift Rune (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_evasion",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "expansion1:shrouded_kraken",
+        "expansion1:smugglers_cove",
+        "expansion1:deck_impostor"
+      ]
+    }
+  ]
+}

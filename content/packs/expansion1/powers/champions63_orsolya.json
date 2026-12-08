@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_orsolya_1",
+      "name": "Big Sister",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_orsolya",
+      "text": "Game Start: Create an Imre in hand. Orsolya counts 1 join toward her level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:imre"
+            },
+            {
+              "op": "add_counter",
+              "counter": "fused",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_orsolya_2",
+      "name": "Family Anvil",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_orsolya",
+      "text": "Game Start: Gain 1 mana gem and create a Hammer Twin in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:hammer_twin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_orsolya_3",
+      "name": "Kindred Fire",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_orsolya",
+      "text": "When Partners join: Grant that unit +2|+2 and draw 1.",
+      "abilities": [
+        {
+          "trigger": "partners_join",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_orsolya_4",
+      "name": "Never Alone",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_orsolya",
+      "text": "Round Start: If you have 2 or fewer allies, summon a Coal Runner.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:coal_runner",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "allies"
+                  },
+                  "op": "<=",
+                  "right": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_orsolya_5",
+      "name": "Hammer and Tongs",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_orsolya",
+      "text": "Orsolya carries Twin-Forged Hammer (+2|+2, Overwhelm). When you summon an ally with Partners: Grant your Partners +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "expansion1:partners"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:partners"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_orsolya_6",
+      "name": "Fire of Two Hearts",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_orsolya",
+      "text": "When Partners join: Grant that unit Overwhelm and +3|+0, then deal 3 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "partners_join",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

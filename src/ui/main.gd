@@ -5285,20 +5285,24 @@ func fx_demo_step(n):
 			game.players[ME]["mana"] = 10
 			game.priority = ME
 			game.players[FOE]["nexus"] = 20
+			if not fx_before.is_empty():
+				fx_before["nexus"][FOE] = 20   # the demo's Nexus top-up is not damage or healing
 			game.round_num = max(1, game.round_num)   # a Volley before round 1 makes no attack
 			_do({"type": "play", "player": ME, "index": 0})
 			if not game.stack.is_empty() and game.priority == FOE:
 				_do({"type": "pass", "player": FOE})
-		15, 16, 17:
+		15, 16, 17, 27:
 			# "fx_juice" + effects: one of your units recalls an enemy (15), burns three cards off the enemy deck and
-			# makes the enemy discard (16), then seizes an enemy and inverts another (17) (dev demo: runs the effects)
+			# makes the enemy discard (16), then seizes an enemy and inverts another (17) (dev demo: runs the effects);
+			# "fx_juice" + ability: a unit's ability hits the enemy Nexus and an enemy unit (27)
 			var mine = game.players[ME]["board"]
 			var foe = game.players[FOE]["board"]
 			if mine.is_empty() or foe.is_empty():
 				return
 			var lists = {15: [{"op": "recall", "target": "chosen"}],
 				16: [{"op": "mill", "amount": 3, "side": "enemy"}, {"op": "discard", "amount": 1, "side": "enemy"}],
-				17: [{"op": "steal_unit", "target": "chosen"}, {"op": "swap_stats", "target": "all_enemies"}]}
+				17: [{"op": "steal_unit", "target": "chosen"}, {"op": "swap_stats", "target": "all_enemies"}],
+				27: [{"op": "damage", "amount": 3, "target": "enemy_nexus"}, {"op": "damage", "amount": 1, "target": "chosen"}]}
 			load("res://src/engine/effects.gd").run_list(game, lists[n], {"player": ME, "source": mine[0]["uid"], "target": foe[0]["uid"]}, 1)
 			game._resolve_events()
 			_refresh()

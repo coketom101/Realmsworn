@@ -19,7 +19,11 @@ const OVERKILL_BY = 3      # a strike leaving its target this far below 0 Health
 const THROWN_TIME = 0.6    # an overkilled unit spinning off the table
 const ROUND_BANNER = 1.7    # seconds the round banner stays up (astralab's 1.7 s)
 const DRAW_FLIGHT = 0.52   # a drawn card flying from the deck to the hand (astralab's 0.52 s)
-const ZAP_FLIGHT = 0.2      # a bolt of ability damage flying from its source to its target
+const ZAP_FLIGHT = 0.2      # a bolt of ability damage flying from its source to its target (2x and 3x)
+const READ_ZAP_FLIGHT = 0.3 # the same at 1x, slow enough to follow with the eye
+const ZAP_STAGGER = 0.05    # each further bolt in one move leaves this much after the one before (2x and 3x)
+const READ_ZAP_STAGGER = 0.08  # at 1x
+const ZAP_STAGGER_MAX = 0.32   # and all of them have left within this (a board-wide burn stays quick)
 const PILE_SHOWN = 3        # card faces shown when cards are discarded, burned or shuffled in (the count says the rest)
 # What a unit that changes sides or stats says over itself: engine fx "turn" how -> [words, colour]
 const TURN_WORDS = {"seize": ["SEIZED", [1.0, 0.5, 0.85]], "cross": ["CROSSES OVER", [0.75, 0.9, 1.0]],
@@ -49,6 +53,10 @@ const FOCUS_HOLD = 0.75        # and the mark stays this long after it
 
 static func strike_gap() -> float:
 	return READ_STRIKE_GAP if readable else STRIKE_GAP
+
+# How long an ability's bolt flies (zap steps carry it as "flight").
+static func zap_flight() -> float:
+	return READ_ZAP_FLIGHT if readable else ZAP_FLIGHT
 
 static func cast_hold() -> float:
 	return READ_CAST_HOLD if readable else 0.5
@@ -146,6 +154,8 @@ static func plan(before, after, events, level):
 	# hurts and the hit lands when it arrives (full effects; a spell's own bolt already flies to its chosen target)
 	var zaps = []
 	var zap_land = {}      # uid or "nexus0"/"nexus1" -> when the first bolt reaches it
+	var zflight = zap_flight()
+	var zstagger = READ_ZAP_STAGGER if readable else ZAP_STAGGER
 	var cast_targets = {}
 	for e in events:
 		if e.get("t") == "cast" and typeof(e.get("target", -1)) == TYPE_INT:
@@ -161,8 +171,9 @@ static func plan(before, after, events, level):
 			if (typeof(key) == TYPE_INT and src == key) or (src == -1 and cast_targets.has(key)):
 				continue
 			# launched as the strike before it lands (or once the spell has been seen)
-			var launch = (n - 1) * gap + LUNGE_IN if n > 0 else after_cast
-			var z = {"anim": "zap", "at": launch, "src": src, "side": int(e.get("p", 0)), "kind": "curse" if e.get("t") == "wyrm" else str(e.get("kind", "hurt"))}
+			# bolts in one move leave one after another, so two effects of one ability read as two
+			var launch = ((n - 1) * gap + LUNGE_IN if n > 0 else after_cast) + min(zaps.size() * zstagger, ZAP_STAGGER_MAX)
+			var z = {"anim": "zap", "at": launch, "flight": zflight, "src": src, "side": int(e.get("p", 0)), "kind": "curse" if e.get("t") == "wyrm" else str(e.get("kind", "hurt"))}
 			if typeof(key) == TYPE_STRING:
 				z["nexus"] = int(key.substr(5))
 				if e.get("t") == "wyrm":
@@ -171,7 +182,7 @@ static func plan(before, after, events, level):
 				z["uid"] = key
 			zaps.append(z)
 			if not zap_land.has(key):
-				zap_land[key] = launch + ZAP_FLIGHT
+				zap_land[key] = launch + zflight
 			continue
 		if e.get("t") != "strike":
 			continue
@@ -433,7 +444,7 @@ static func focus_steps(steps, struck_by_blows = {}) -> Array:
 		var uid = int(st["uid"])
 		if a == "hit" and struck_by_blows.has(uid):
 			continue   # a combat blow: the attacker's lunge already shows where it lands
-		var lands = float(st["at"]) + (ZAP_FLIGHT if a == "zap" else (Juice.BOLT_TIME if a == "bolt" else 0.0))
+		var lands = float(st["at"]) + (float(st.get("flight", zap_flight())) if a == "zap" else (Juice.BOLT_TIME if a == "bolt" else 0.0))
 		var kind = FOCUS_KINDS[a]
 		if kind == "":
 			kind = str(st.get("kind", "magic"))
@@ -639,7 +650,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var off = {0: 40, 1: -40}.get(int(s.get("side", 0)), 0)
 					from = center + Vector2(0, off)
 				if to != Vector2.ZERO and from.distance_to(to) > 8.0:
-					Juice.bolt(layer, from, to, at, Juice.BOLT_COLOURS.get(s.get("kind", "hurt"), Color.WHITE), ZAP_FLIGHT)
+					Juice.bolt(layer, from, to, at, Juice.BOLT_COLOURS.get(s.get("kind", "hurt"), Color.WHITE), float(s.get("flight", ZAP_FLIGHT)), s.get("kind", "hurt") == "hurt")
 			"hit":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
@@ -675,8 +686,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				if is_instance_valid(orb):
 					var hurt = a == "nexus_hit"
 					_flash(orb, Color(1.9, 0.6, 0.55) if hurt else Color(0.7, 1.6, 0.8), at)
+					# Nexus damage is what wins: its number is never small, and it rises over the planet itself rather
+					# than into the name plate beside it (the board puts the plate right above the enemy's Nexus)
 					var nsize = s.get("size", "normal") if hurt else "normal"
-					_number(orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (_hurt_colour() if hurt else _heal_colour()), at, NUMBER_FONT.get(nsize, 28))
+					if hurt and nsize == "normal":
+						nsize = "big"
+					_number(orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (_hurt_colour() if hurt else _heal_colour()), at, NUMBER_FONT.get(nsize, 28), true)
 					_land_nexus(orb, s.get("to", -1), at)
 					if hurt:
 						_burst(layer, _center_of(orb), Color(1.0, 0.35, 0.25), at, {"normal": 1.4, "big": 1.9, "huge": 2.6}.get(nsize, 1.4))
@@ -815,12 +830,23 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 							Weight.heavy_cast(load("res://src/ui/battle_fx.gd"), layer, c, wt, at, more.get("sfx", Callable()))
 
 # A damage or healing number rising from a widget, when the hit lands.
-static func _number(w, text, color, at, font_size = 28):
+static func _number(w, text, color, at, font_size = 28, on_orb = false):
 	var t = _tween(w)
 	t.tween_interval(at)
 	t.tween_callback(func():
 		var f = HudWidgets.floating(text, color, font_size)
-		f.position = Vector2(w.size.x / 2 - font_size * 0.5, -font_size * 0.3)
+		if on_orb:
+			# a Nexus: from the middle of its planet (the left square of the widget)
+			var r = w.size.y / 2
+			f.position = Vector2(r - f.size.x / 2, r - f.size.y / 2)
+		else:
+			f.position = Vector2(w.size.x / 2 - font_size * 0.5, -font_size * 0.3)
+		# blow after blow (a Volley's blades): each new number steps aside from the ones still rising
+		var rising = 0
+		for c in w.get_children():
+			if "kind" in c and c.kind == "float":
+				rising += 1
+		f.position += Vector2([0.0, 0.45, -0.3][rising % 3] * f.size.x, 0.25 * f.size.y * min(rising, 2))
 		w.add_child(f))
 
 # The held health number changes to its new value as the hit lands, with a pop.

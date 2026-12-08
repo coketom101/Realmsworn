@@ -1,8 +1,9 @@
 extends SceneTree
 # Dev tool: records the battle animations as numbered PNG frames.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley|effects|enemy_play|overkill|weight|reward_take|heavy_death]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley|effects|ability|enemy_play|overkill|weight|reward_take|heavy_death]
 # Sets up the "fx_combat" scenario, then plays a combat, a spell and a summon (main.fx_demo_step), capturing
 # frames in slowed time. frames.txt lists each frame's game-time in ms, for building a GIF at true speed.
+# Extra words after the scenario: speed=2x|3x (battle speed), phone (the phone layout on a 2400x1080 touch screen).
 const SLOW = 0.25
 var ui
 var frames = 0
@@ -14,6 +15,8 @@ var effects = "full"
 var triggers = {12: 1, 70: 2, 120: 3}
 var last = 170
 var scenario = "fx_combat"
+var battle_speed = "1x"
+var phone = false
 
 func _initialize():
 	load("res://src/ui/card_widget.gd").art_budget_usec = 0   # every picture on the first frame
@@ -42,6 +45,11 @@ func _initialize():
 		scenario = "fx_juice"
 		triggers = {12: 15, 60: 16, 120: 17}
 		last = 200
+	if args.size() > 2 and args[2] == "ability":
+		# a unit's ability hits the enemy Nexus and an enemy unit (bolts from the unit), twice
+		scenario = "fx_juice"
+		triggers = {12: 27, 90: 27}
+		last = 170
 	if args.size() > 2 and args[2] == "enemy_play":
 		# the enemy plays a unit: shown big in the middle, then it lands in its row
 		triggers = {12: 18}
@@ -63,17 +71,40 @@ func _initialize():
 		scenario = "reward"
 		triggers = {60: 25}
 		last = 130
+	for a in args:
+		if a.begins_with("speed="):
+			battle_speed = a.substr(6)
+		if a == "phone":
+			phone = true
 	DirAccess.make_dir_recursive_absolute(out)
-	ui = load("res://src/ui/main.gd").new()
+	if phone:
+		var TouchInput = load("res://src/ui/touch_input.gd")
+		TouchInput.force = true
+		TouchInput.force_phone = true
+		var view = Vector2i(2400, 1080)
+		DisplayServer.window_set_size(view)
+		root.size = view
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+		root.content_scale_size = TouchInput.layout_size(view)
+		ui = load("res://src/ui/main.tscn").instantiate()
+	else:
+		ui = load("res://src/ui/main.gd").new()
+		ui.size = Vector2(1280, 800)
 	ui.save_root = "user://shot_profiles"
-	ui.size = Vector2(1280, 800)
 	root.add_child(ui)
 
 func _process(_delta):
 	frames += 1
 	if frames == 2:
 		ui.profile["settings"]["effects"] = effects
+		ui.profile["settings"]["battle_speed"] = battle_speed
 		ui.screenshot_setup(scenario)
+		ui.apply_settings()
+		if phone and ui.game != null:
+			ui.game.sandbox = false   # a normal battle: the phone board
+			ui.show_tools = false
+			ui.fit_canvas()
+			ui._refresh()
 		Engine.time_scale = SLOW
 		t0 = Time.get_ticks_msec()
 	if triggers.has(frames):
@@ -90,5 +121,6 @@ func _process(_delta):
 		f.store_string("\n".join(lines))
 		f.close()
 		ui.profile["settings"]["effects"] = "full"
+		ui.profile["settings"]["battle_speed"] = "1x"
 		quit()
 	return false

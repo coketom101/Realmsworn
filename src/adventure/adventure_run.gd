@@ -1029,7 +1029,8 @@ const NIGHTMARE_THREAT = {"start": 2.0, "per": 5.0, "max": 1.2, "stats": 0.58, "
 # Version 4 (feel pass, 2026-12-08, docs/balance/feel_pass_2026-12-08.md): no new constants. After the star rewrite,
 # Everywhere buffs and champion buffs, max-star champions won the Nightmare Crown of Ash 79% and Nightmare Ashen Road
 # 76% of runs (Gauntlet 50%, Hollowfen 62%), so those two adventures raise their enemies from version 4 on through
-# "enemy_scaling_from" {"4": ...} in their content (Crown 62%, Ashen 68%). Keep enemy effect numbers ("effects")
+# "enemy_scaling_from" {"4": ...} in their content (Crown 62%, Ashen 68%), outside prestige runs ("prestige": false:
+# with it Bronze and Silver own-tier Crown fell from about 65% to 47%). Keep enemy effect numbers ("effects")
 # under the next rounding step: at 1.75x a printed 2 becomes 4 and Crown fell from 72% to 33% in one step.
 
 func enemy_scaling():
@@ -1051,7 +1052,9 @@ func enemy_scaling():
 		var versions = later.keys()
 		versions.sort_custom(func(a, b): return int(a) < int(b))
 		for k in versions:
-			if tuning >= int(k):
+			# "prestige": false keeps a block out of prestige runs, whose own enemy table (PRESTIGE_ENEMY) was tuned
+			# on the numbers before it.
+			if tuning >= int(k) and typeof(later[k]) == TYPE_DICTIONARY and (later[k].get("prestige", true) or prestige_tier() <= 0):
 				_merge_scaling(out, later[k], v2)
 	return out
 

@@ -35,6 +35,12 @@ func test_version_4_raises_the_two_easiest_top_nightmares():
 		# Effect numbers stay under the next rounding step (1.75x turns a printed 2 into 4).
 		check(s_new["effects"] < 1.75, "%s: effect numbers x%.2f stay under 1.75" % [adv, s_new["effects"]])
 		check(now.enemy_extra_gems(now.enemy_power_growth()) == old.enemy_extra_gems(old.enemy_power_growth()), adv + ": no extra mana gem")
+	# Prestige runs keep the numbers their own enemy table was tuned on ("prestige": false).
+	var pr_new = _battle("base:adv_nightmare_crown")
+	var pr_old = _battle("base:adv_nightmare_crown", 3)
+	pr_new.state["prestige"] = 2
+	pr_old.state["prestige"] = 2
+	check(pr_new.enemy_scaling() == pr_old.enemy_scaling(), "a prestige run of the Crown keeps the version 3 numbers")
 	# The other Nightmares are unchanged.
 	var g_new = _battle("base:adv_nightmare_gauntlet")
 	var g_old = _battle("base:adv_nightmare_gauntlet", 3)

@@ -576,3 +576,7 @@
   sandbox` shows the sandbox battle fits its own 800 px canvas, so these are monkey reports, not phone problems.
 - The phone art pack is about 96.5 MB (9,865 pictures): the next art batch needs the next lever in
   tools/android/stage_project.py (powers 160, relics 240, items 224).
+## Feel pass (2026-12-08)
+- Nightmare win rates are measured with bots at level 30, all stars, no relics, treasures or pets; real max-star players are stronger. The Ninefold Gauntlet (difficulty 9, 50%) is harder than the Crown (10, 62%).
+- Enemy effect numbers round in steps: an `effects` threat above about 0.62 (1.75x at max threat) turns printed 2s into 4s and halves max-star wins (Crown 72% -> 33%).
+- Hellbreak starting decks with the AI win 23-48% against base decks and Celandine 27% (deck strength, not AI); a buff pass would be a player buff, left for Thomas to ask.

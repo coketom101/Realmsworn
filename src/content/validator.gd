@@ -1049,7 +1049,14 @@ func _adventure(a, extra):
 			if not str(v).is_valid_int():
 				_err("enemy_scaling_from keys must be enemy rules versions such as \"4\"")
 			else:
-				_check_scaling(later[v], "enemy_scaling_from " + str(v))
+				var block = later[v]
+				if typeof(block) == TYPE_DICTIONARY and block.has("prestige"):
+					# "prestige": false keeps the block out of prestige runs (AdventureRun.enemy_scaling)
+					if typeof(block["prestige"]) != TYPE_BOOL:
+						_err("enemy_scaling_from %s prestige must be true or false" % str(v))
+					block = block.duplicate()
+					block.erase("prestige")
+				_check_scaling(block, "enemy_scaling_from " + str(v))
 	var mut = a.get("mutators", {})
 	if typeof(mut) != TYPE_DICTIONARY:
 		_err("mutators must be an object")

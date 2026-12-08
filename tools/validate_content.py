@@ -601,6 +601,10 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
         later = {}
     scalings += [(f"enemy_scaling_from {t}", b) for t, b in later.items()]
     for label, block in scalings:
+        if label != "enemy_scaling" and "prestige" in block:   # "prestige": false keeps the block out of prestige runs
+            if not isinstance(block["prestige"], bool):
+                errs.append(f"{aid}: {label} prestige must be true or false")
+            block = {k: v for k, v in block.items() if k != "prestige"}
         errs += _scaling_errors(aid, label, block)
     mut = adv.get("mutators", {})
     for key in ("enemy_powers", "player_powers"):

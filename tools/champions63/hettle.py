@@ -90,7 +90,7 @@ B.unit("moss_shelled_toad", "Moss-Shelled Toad", 3, 2, 4, [], "When an ally coal
        [ab("ally_coalesces", perm("self", 2, 2))], "common",
        "a huge toad with a moss garden on its back", support=True, subtypes=["beast"])
 B.spell("spore_bloom", "Spore Bloom", 3, "slow", "Summon 3 Moss Sprouts.", [sprouts(3)], "rare",
-        "a golden cloud of spores drifting through a forest, moss sprouts popping up where it lands", support=True)
+        "giant orange mushrooms bursting open into rings of glowing spores, small moss sprouts popping up around them", support=True)
 B.landmark("rotting_log", "Rotting Log", 2, "Round Start: Grant your Coalesce allies +1|+1.",
            [rs(perm("all_allies", 1, 1, with_keyword=COALESCE))], "common",
            "a huge rotting log covered in moss and tiny mushrooms", support=True)

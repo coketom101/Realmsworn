@@ -61,7 +61,7 @@ B.spell("stir_the_vat", "Stir the Vat", 1, "burst", "Grant an ally +2|+1. If 2 o
         "a long brass paddle stirring a bubbling vat", target="ally_unit")
 B.landmark("bubbling_vats", "Bubbling Vats", 3, "Round End: Amalgam 2.", [re_(amalg(2))], "rare",
            "a cellar full of tall glass vats bubbling with green light")
-B.unit("vat_tender", "Vat Tender", 2, 3, 4, [], "When summoned: If 2 or more allies have died, gain +2|+0.",
+B.unit("vat_tender", "Vat Minder", 2, 3, 4, [], "When summoned: If 2 or more allies have died, gain +2|+0.",
        [ab("on_summon", when(perm("self", 2, 0), DEAD2))], "common",
        "an assistant in thick gloves checking dials on a vat", subtypes=["inventor"])
 B.champion_spell("best_of_both", "Best of Both", 3, "slow", "Summon a Vat Rat. Amalgam 2.",

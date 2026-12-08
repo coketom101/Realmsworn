@@ -23,7 +23,7 @@
           ]
         }
       ],
-      "text": "When summoned: Set a Bramble Snare. Level up: 2 of your Snares have sprung.",
+      "text": "When summoned: Set a Briar Tripwire. Level up: 2 of your Snares have sprung.",
       "level_up": {
         "counter": "snares_sprung",
         "at_least": 2,
@@ -195,7 +195,7 @@
     },
     {
       "id": "expansion1:bramble_snare",
-      "name": "Bramble Snare",
+      "name": "Briar Tripwire",
       "type": "spell",
       "cost": 1,
       "speed": "burst",
@@ -373,7 +373,7 @@
           ]
         }
       ],
-      "text": "When summoned: Set a Bramble Snare.",
+      "text": "When summoned: Set a Briar Tripwire.",
       "rarity": "common",
       "region": "Hollowfen",
       "subtypes": [
@@ -512,7 +512,7 @@
           "amount": 1
         }
       ],
-      "text": "Set a Bramble Snare and a Leech Pit. Draw 1.",
+      "text": "Set a Briar Tripwire and a Leech Pit. Draw 1.",
       "champion_spell_of": "expansion1:brea",
       "rarity": "epic",
       "region": "Hollowfen",

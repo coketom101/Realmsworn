@@ -48,29 +48,29 @@ B.form("orsolya_3", "Orsolya and Imre, One Fire", 3, 7, 7, [PARTNERS, "overwhelm
        "a dark-haired sister and shaven-headed brother back to back inside a spinning sphere of molten glass and fire, iron pipes raised")
 pair_unit("imre", "Imre, the Bellows Boy", 3, 3, 2, ["quick_attack"], FORMS, "imre",
           "Partners with Orsolya.", [], "epic",
-          "a wiry young man with soot on his face pumping a huge leather bellows, sparks swirling", subtypes=["smith"])
+          "a lanky shaven-headed young man with soot on his face carrying a long glowing glass pipe over his shoulder through a busy glass workshop", subtypes=["smith"])
 
 # own cards: more partner pairs
 pair_unit("anvil_twin", "Anvil Twin", 2, 2, 3, [], "anvil_twin", "hammer_twin", "Partners with Hammer Twin.", [],
-          "common", "a stocky smith holding a small anvil like a shield", subtypes=["smith"])
+          "common", "a stocky woman smith with a riveted iron buckler and long tongs, braced in a doorway of sparks", subtypes=["smith"])
 pair_unit("hammer_twin", "Hammer Twin", 2, 3, 2, [], "anvil_twin", "hammer_twin", "Partners with Anvil Twin.", [],
           "common", "a stocky smith swinging a heavy hammer, grinning", subtypes=["smith"])
-pair_unit("cinder_hound", "Cinder Hound", 3, 3, 3, [], "cinder_hound", "ash_pup", "Partners with Ash Pup.", [],
-          "common", "a big hound of glowing coals with ash for fur", subtypes=["elemental"])
+pair_unit("cinder_hound", "Grate Hound", 3, 3, 3, [], "cinder_hound", "ash_pup", "Partners with Ash Pup.", [],
+          "common", "a lean coal-black hound with a glowing iron grate for a ribcage, embers spilling from its jaws", subtypes=["elemental"])
 pair_unit("ash_pup", "Ash Pup", 1, 1, 2, [], "cinder_hound", "ash_pup",
-          "Partners with Cinder Hound. Last Breath: Create a Cinder Hound in hand.",
+          "Partners with Grate Hound. Last Breath: Create a Grate Hound in hand.",
           [ab("on_death", create(X + "cinder_hound"))], "common",
           "a small puppy of smouldering ash with ember eyes", subtypes=["elemental"])
 B.spell("side_by_side", "Side by Side", 2, "burst", "Grant your Partners +2|+1.",
         [perm("all_allies", 2, 1, with_keyword=PARTNERS)], "common",
-        "two smiths' hands both gripping one red-hot sword on an anvil", kw=[PARTNERS])
+        "a woman and a young man back to back shielding a glowing glass furnace from a storm of sparks", kw=[PARTNERS])
 B.spell("call_for_help", "Call for Help", 1, "burst", "Create an Imre in hand.", [create(X + "imre")], "common",
         "a smith leaning out of a forge door shouting for her brother")
 B.landmark("shared_forge", "Shared Forge", 3, "Round Start: Grant your Partners +1|+1.", [rs(GROW)], "rare",
            "a double forge with two anvils facing each other under one chimney")
 B.unit("emberdeep_smith", "Emberdeep Smith", 4, 4, 4, [], "When summoned: Grant your Partners +1|+0.",
        [ab("on_summon", perm("all_allies", 1, 0, with_keyword=PARTNERS))], "rare",
-       "a master smith with a leather apron holding a glowing horseshoe in tongs", subtypes=["smith"])
+       "an old smith with a braided white beard quenching a glowing blade in a water barrel, steam rising", subtypes=["smith"])
 B.champion_spell("two_hammers_one_anvil", "Two Hammers, One Anvil", 3, "slow",
                  "Summon an Imre. Grant your Partners +1|+1.", [summon(X + "imre"), GROW],
                  "two hammers striking one glowing anvil at the same moment in a burst of sparks")
@@ -83,7 +83,7 @@ pair_unit("coal_runner", "Coal Runner", 1, 2, 1, [], "bellows_crone", "coal_runn
           "Partners with Bellows Crone.", [], "common", "a boy running with a basket of glowing coals",
           support=True, subtypes=["smith"])
 B.unit("forge_cousin", "Forge Cousin", 2, 2, 2, [], "When summoned: Create an Anvil Twin in hand.",
-       [ab("on_summon", create(X + "anvil_twin"))], "common", "a cheerful young smith carrying two hammers",
+       [ab("on_summon", create(X + "anvil_twin"))], "common", "a lanky young glassblower with goggles on his forehead blowing a glowing glass bubble on a long pipe",
        support=True, subtypes=["smith"])
 B.spell("kindle_together", "Kindle Together", 1, "burst", "Grant your Partners +1|+1. Draw 1.", [GROW, draw(1)],
         "common", "two people blowing on one small flame until it roars", support=True, kw=[PARTNERS])
@@ -96,7 +96,7 @@ B.landmark("twin_chimneys", "Twin Chimneys", 2, "Round Start: Create an Ash Pup 
 pair_unit("slag_brute", "Slag Brute", 6, 6, 6, ["overwhelm"], "slag_brute", "slag_whelp",
           "Partners with Slag Whelp. When summoned: Summon a Slag Whelp.",
           [ab("on_summon", summon(X + "slag_whelp"))], "epic",
-          "a giant of cooling slag and glowing cracks lifting a smaller one onto its back", support=True,
+          "a hunched beast of black slag with a molten glowing belly, cradling a small slag creature in its huge hands", support=True,
           subtypes=["elemental"])
 pair_unit("slag_whelp", "Slag Whelp", 2, 2, 2, [], "slag_brute", "slag_whelp", "Partners with Slag Brute.", [],
           "common", "a small blob of glowing slag with stubby arms", support=True, subtypes=["elemental"])
@@ -154,7 +154,7 @@ ch.star_motif = "two flames twined into one"
 ch.relic_look = "a single glowing ember held in two cupped hands"
 
 # general reward cards
-pair_unit("tin_soldier", "Tin Soldier", 2, 2, 2, [], "tin_soldier", "tin_drummer", "Partners with Tin Drummer.", [],
+pair_unit("tin_soldier", "Tin Soldier", 2, 2, 2, [], "tin_soldier", "tin_drummer", "Partners with Toy Drummer.", [],
           "common", "a little soldier made of tin with a wooden sword", general=True, subtypes=["construct"])
-pair_unit("tin_drummer", "Tin Drummer", 1, 1, 2, [], "tin_soldier", "tin_drummer", "Partners with Tin Soldier.", [],
+pair_unit("tin_drummer", "Toy Drummer", 1, 1, 2, [], "tin_soldier", "tin_drummer", "Partners with Tin Soldier.", [],
           "common", "a little tin drummer boy with a tiny drum", general=True, subtypes=["construct"])

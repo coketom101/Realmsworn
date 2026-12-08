@@ -51,7 +51,7 @@ B.landmark("poison_garden", "Poison Garden", 3, "Round Start: Grant your weakest
            "a walled garden of black roses and green-glowing mushrooms behind an iron gate")
 B.unit("hemlock_hag", "Hemlock Hag", 4, 5, 5, [BANE], "When summoned: Grant your strongest other ally Bane.",
        [ab("on_summon", bane("strongest_other_ally"))], "rare",
-       "an old hag stirring a cauldron of bubbling green poison")
+       "a hunched old woman in a patchwork shawl grinding hemlock leaves with a stone mortar and pestle on a rotten stump")
 B.unit("rot_moth", "Rot Moth", 2, 4, 2, [], "Last Breath: Grant a random ally Bane.",
        [ab("on_death", bane("random_ally"))], "common", "a big grey moth with poisonous green dust on its wings",
        subtypes=["beast"])

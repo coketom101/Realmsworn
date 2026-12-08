@@ -2361,7 +2361,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Bide an Ember Whelp for 2 rounds and grant your champions Everywhere +1|+0.",
+   "text": "Round Start: Bide an Kindling Whelp for 2 rounds and grant your champions Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "round_start",

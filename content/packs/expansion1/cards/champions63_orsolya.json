@@ -281,7 +281,7 @@
     },
     {
       "id": "expansion1:cinder_hound",
-      "name": "Cinder Hound",
+      "name": "Grate Hound",
       "type": "unit",
       "cost": 3,
       "power": 3,
@@ -347,7 +347,7 @@
           ]
         }
       ],
-      "text": "Partners with Cinder Hound. Last Breath: Create a Cinder Hound in hand.",
+      "text": "Partners with Grate Hound. Last Breath: Create a Grate Hound in hand.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -791,7 +791,7 @@
           ]
         }
       ],
-      "text": "Partners with Tin Drummer.",
+      "text": "Partners with Toy Drummer.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Cinderholt",
@@ -805,7 +805,7 @@
     },
     {
       "id": "expansion1:tin_drummer",
-      "name": "Tin Drummer",
+      "name": "Toy Drummer",
       "type": "unit",
       "cost": 1,
       "power": 1,

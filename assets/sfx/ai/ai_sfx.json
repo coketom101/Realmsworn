@@ -554,8 +554,17 @@
   "champ:expansion1:ambrel": [
    "ai/champ_expansion1_ambrel.ogg"
   ],
+  "champ:expansion1:aurenne": [
+   "ai/champ_expansion1_aurenne.ogg"
+  ],
+  "champ:expansion1:aurick": [
+   "ai/champ_expansion1_aurick.ogg"
+  ],
   "champ:expansion1:brannoc": [
    "ai/champ_expansion1_brannoc.ogg"
+  ],
+  "champ:expansion1:brea": [
+   "ai/champ_expansion1_brea.ogg"
   ],
   "champ:expansion1:brynja": [
    "ai/champ_expansion1_brynja.ogg"
@@ -571,6 +580,12 @@
   ],
   "champ:expansion1:corwen": [
    "ai/champ_expansion1_corwen.ogg"
+  ],
+  "champ:expansion1:cyrene": [
+   "ai/champ_expansion1_cyrene.ogg"
+  ],
+  "champ:expansion1:dace": [
+   "ai/champ_expansion1_dace.ogg"
   ],
   "champ:expansion1:dagny": [
    "ai/champ_expansion1_dagny.ogg"
@@ -599,11 +614,20 @@
   "champ:expansion1:hadda": [
    "ai/champ_expansion1_hadda.ogg"
   ],
+  "champ:expansion1:halja": [
+   "ai/champ_expansion1_halja.ogg"
+  ],
   "champ:expansion1:hallam": [
    "ai/champ_expansion1_hallam.ogg"
   ],
   "champ:expansion1:hask": [
    "ai/champ_expansion1_hask.ogg"
+  ],
+  "champ:expansion1:hettle": [
+   "ai/champ_expansion1_hettle.ogg"
+  ],
+  "champ:expansion1:hilde": [
+   "ai/champ_expansion1_hilde.ogg"
   ],
   "champ:expansion1:hrodna": [
    "ai/champ_expansion1_hrodna.ogg"
@@ -617,8 +641,14 @@
   "champ:expansion1:ilvane": [
    "ai/champ_expansion1_ilvane.ogg"
   ],
+  "champ:expansion1:ilyo": [
+   "ai/champ_expansion1_ilyo.ogg"
+  ],
   "champ:expansion1:isveig": [
    "ai/champ_expansion1_isveig.ogg"
+  ],
+  "champ:expansion1:ivo": [
+   "ai/champ_expansion1_ivo.ogg"
   ],
   "champ:expansion1:juniper": [
    "ai/champ_expansion1_juniper.ogg"
@@ -626,11 +656,23 @@
   "champ:expansion1:kesh": [
    "ai/champ_expansion1_kesh.ogg"
   ],
+  "champ:expansion1:kragmaw": [
+   "ai/champ_expansion1_kragmaw.ogg"
+  ],
   "champ:expansion1:livia": [
    "ai/champ_expansion1_livia.ogg"
   ],
+  "champ:expansion1:mabyn": [
+   "ai/champ_expansion1_mabyn.ogg"
+  ],
+  "champ:expansion1:maelis": [
+   "ai/champ_expansion1_maelis.ogg"
+  ],
   "champ:expansion1:marisol": [
    "ai/champ_expansion1_marisol.ogg"
+  ],
+  "champ:expansion1:merrit": [
+   "ai/champ_expansion1_merrit.ogg"
   ],
   "champ:expansion1:mordecai": [
    "ai/champ_expansion1_mordecai.ogg"
@@ -641,14 +683,23 @@
   "champ:expansion1:nim": [
    "ai/champ_expansion1_nim.ogg"
   ],
+  "champ:expansion1:ondine": [
+   "ai/champ_expansion1_ondine.ogg"
+  ],
   "champ:expansion1:oriel": [
    "ai/champ_expansion1_oriel.ogg"
   ],
   "champ:expansion1:orrin": [
    "ai/champ_expansion1_orrin.ogg"
   ],
+  "champ:expansion1:orsolya": [
+   "ai/champ_expansion1_orsolya.ogg"
+  ],
   "champ:expansion1:ottavia": [
    "ai/champ_expansion1_ottavia.ogg"
+  ],
+  "champ:expansion1:pascal": [
+   "ai/champ_expansion1_pascal.ogg"
   ],
   "champ:expansion1:pell": [
    "ai/champ_expansion1_pell.ogg"
@@ -658,6 +709,9 @@
   ],
   "champ:expansion1:quenna": [
    "ai/champ_expansion1_quenna.ogg"
+  ],
+  "champ:expansion1:raskol": [
+   "ai/champ_expansion1_raskol.ogg"
   ],
   "champ:expansion1:ruska": [
    "ai/champ_expansion1_ruska.ogg"
@@ -682,6 +736,9 @@
   ],
   "champ:expansion1:sola": [
    "ai/champ_expansion1_sola.ogg"
+  ],
+  "champ:expansion1:sorrel": [
+   "ai/champ_expansion1_sorrel.ogg"
   ],
   "champ:expansion1:tansy": [
    "ai/champ_expansion1_tansy.ogg"
@@ -712,6 +769,9 @@
   ],
   "champ:expansion1:wenna": [
    "ai/champ_expansion1_wenna.ogg"
+  ],
+  "champ:expansion1:wilmot": [
+   "ai/champ_expansion1_wilmot.ogg"
   ],
   "champ:expansion1:wrack": [
    "ai/champ_expansion1_wrack.ogg"
@@ -1340,8 +1400,17 @@
   "kw:expansion1:allegiance": [
    "ai/kw_expansion1_allegiance.ogg"
   ],
+  "kw:expansion1:amalgam": [
+   "ai/kw_expansion1_amalgam.ogg"
+  ],
   "kw:expansion1:augury": [
    "ai/kw_expansion1_augury.ogg"
+  ],
+  "kw:expansion1:bane": [
+   "ai/kw_expansion1_bane.ogg"
+  ],
+  "kw:expansion1:bide": [
+   "ai/kw_expansion1_bide.ogg"
   ],
   "kw:expansion1:blaze": [
    "ai/kw_expansion1_blaze.ogg"
@@ -1349,17 +1418,32 @@
   "kw:expansion1:bloodrush": [
    "ai/kw_expansion1_bloodrush.ogg"
   ],
+  "kw:expansion1:chronicle": [
+   "ai/kw_expansion1_chronicle.ogg"
+  ],
+  "kw:expansion1:coalesce": [
+   "ai/kw_expansion1_coalesce.ogg"
+  ],
   "kw:expansion1:companion": [
    "ai/kw_expansion1_companion.ogg"
   ],
   "kw:expansion1:constellate": [
    "ai/kw_expansion1_constellate.ogg"
   ],
+  "kw:expansion1:crew": [
+   "ai/kw_expansion1_crew.ogg"
+  ],
   "kw:expansion1:drill": [
    "ai/kw_expansion1_drill.ogg"
   ],
+  "kw:expansion1:edgeplay": [
+   "ai/kw_expansion1_edgeplay.ogg"
+  ],
   "kw:expansion1:exhibit": [
    "ai/kw_expansion1_exhibit.ogg"
+  ],
+  "kw:expansion1:fealty": [
+   "ai/kw_expansion1_fealty.ogg"
   ],
   "kw:expansion1:fireproof": [
    "ai/kw_expansion1_fireproof.ogg"
@@ -1370,14 +1454,29 @@
   "kw:expansion1:flotsam": [
    "ai/kw_expansion1_flotsam.ogg"
   ],
+  "kw:expansion1:harmonize": [
+   "ai/kw_expansion1_harmonize.ogg"
+  ],
+  "kw:expansion1:key_shard": [
+   "ai/kw_expansion1_key_shard.ogg"
+  ],
   "kw:expansion1:kiln": [
    "ai/kw_expansion1_kiln.ogg"
+  ],
+  "kw:expansion1:kindred": [
+   "ai/kw_expansion1_kindred.ogg"
   ],
   "kw:expansion1:levy": [
    "ai/kw_expansion1_levy.ogg"
   ],
   "kw:expansion1:mighty": [
    "ai/kw_expansion1_mighty.ogg"
+  ],
+  "kw:expansion1:partners": [
+   "ai/kw_expansion1_partners.ogg"
+  ],
+  "kw:expansion1:prelude": [
+   "ai/kw_expansion1_prelude.ogg"
   ],
   "kw:expansion1:prototype": [
    "ai/kw_expansion1_prototype.ogg"
@@ -1394,6 +1493,12 @@
   "kw:expansion1:redline": [
    "ai/kw_expansion1_redline.ogg"
   ],
+  "kw:expansion1:regalia": [
+   "ai/kw_expansion1_regalia.ogg"
+  ],
+  "kw:expansion1:reprise": [
+   "ai/kw_expansion1_reprise.ogg"
+  ],
   "kw:expansion1:resonant": [
    "ai/kw_expansion1_resonant.ogg"
   ],
@@ -1403,8 +1508,14 @@
   "kw:expansion1:rings": [
    "ai/kw_expansion1_rings.ogg"
   ],
+  "kw:expansion1:ripen": [
+   "ai/kw_expansion1_ripen.ogg"
+  ],
   "kw:expansion1:rite": [
    "ai/kw_expansion1_rite.ogg"
+  ],
+  "kw:expansion1:ruin": [
+   "ai/kw_expansion1_ruin.ogg"
   ],
   "kw:expansion1:rune": [
    "ai/kw_expansion1_rune.ogg"
@@ -1412,14 +1523,26 @@
   "kw:expansion1:saga": [
    "ai/kw_expansion1_saga.ogg"
   ],
+  "kw:expansion1:shoulder": [
+   "ai/kw_expansion1_shoulder.ogg"
+  ],
+  "kw:expansion1:signature_move": [
+   "ai/kw_expansion1_signature_move.ogg"
+  ],
   "kw:expansion1:slumber": [
    "ai/kw_expansion1_slumber.ogg"
   ],
   "kw:expansion1:smelt": [
    "ai/kw_expansion1_smelt.ogg"
   ],
+  "kw:expansion1:snare": [
+   "ai/kw_expansion1_snare.ogg"
+  ],
   "kw:expansion1:spectacle": [
    "ai/kw_expansion1_spectacle.ogg"
+  ],
+  "kw:expansion1:spillover": [
+   "ai/kw_expansion1_spillover.ogg"
   ],
   "kw:expansion1:sporeburst": [
    "ai/kw_expansion1_sporeburst.ogg"
@@ -1427,8 +1550,20 @@
   "kw:expansion1:storm": [
    "ai/kw_expansion1_storm.ogg"
   ],
+  "kw:expansion1:surge": [
+   "ai/kw_expansion1_surge.ogg"
+  ],
   "kw:expansion1:swell": [
    "ai/kw_expansion1_swell.ogg"
+  ],
+  "kw:expansion1:terrain": [
+   "ai/kw_expansion1_terrain.ogg"
+  ],
+  "kw:expansion1:unweave": [
+   "ai/kw_expansion1_unweave.ogg"
+  ],
+  "kw:expansion1:veiled": [
+   "ai/kw_expansion1_veiled.ogg"
   ],
   "kw:fated": [
    "ai/kw_fated.ogg"

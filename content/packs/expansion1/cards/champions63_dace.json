@@ -177,7 +177,7 @@
     },
     {
       "id": "expansion1:knife_juggler",
-      "name": "Knife Juggler",
+      "name": "Blade Juggler",
       "type": "unit",
       "cost": 2,
       "power": 2,
@@ -256,7 +256,7 @@
     },
     {
       "id": "expansion1:flick",
-      "name": "Flick",
+      "name": "Flick of the Wrist",
       "type": "spell",
       "cost": 1,
       "speed": "burst",
@@ -424,7 +424,7 @@
           ]
         }
       ],
-      "text": "Edgeplay: When played: Summon a Knife Juggler.",
+      "text": "Edgeplay: When played: Summon a Blade Juggler.",
       "rarity": "rare",
       "region": "Crimson Reach",
       "subtypes": [
@@ -621,7 +621,7 @@
     },
     {
       "id": "expansion1:knife_rack",
-      "name": "Knife Rack",
+      "name": "Dagger Case",
       "type": "landmark",
       "cost": 1,
       "abilities": [
@@ -695,7 +695,7 @@
     },
     {
       "id": "expansion1:big_spender",
-      "name": "Big Spender",
+      "name": "Bottomless Purse",
       "type": "unit",
       "cost": 5,
       "power": 5,

@@ -32,7 +32,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Game Start: Gain 1 mana gem and create a Light the Fuse in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Long Fuse in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -55,7 +55,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Round Start: Grant all allies +1|+0 and Bide an Ember Whelp for 1 round.",
+      "text": "Round Start: Grant all allies +1|+0 and Bide an Kindling Whelp for 1 round.",
       "abilities": [
         {
           "trigger": "round_start",

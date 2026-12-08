@@ -473,7 +473,7 @@
     },
     {
       "id": "expansion1:full_steam",
-      "name": "Full Steam",
+      "name": "Full Pressure",
       "type": "spell",
       "cost": 3,
       "speed": "slow",
@@ -597,7 +597,7 @@
     },
     {
       "id": "expansion1:stoke",
-      "name": "Stoke",
+      "name": "Stoke the Boiler",
       "type": "spell",
       "cost": 1,
       "speed": "burst",
@@ -783,7 +783,7 @@
     },
     {
       "id": "expansion1:overflow",
-      "name": "Overflow",
+      "name": "Brimming Over",
       "type": "spell",
       "cost": 4,
       "speed": "slow",

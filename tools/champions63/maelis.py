@@ -68,14 +68,14 @@ veiled("shrouded_kraken", "Shrouded Kraken", 3, 5, 10, 10, [], "When unveiled: D
 
 # own cards
 B.unit("fog_lookout", "Fog Lookout", 1, 2, 3, [], "When an ally unveils: Draw 1.", [ab(UNVEILS, draw(1), per_round=1)],
-       "common", "a lookout in the crow's nest peering into grey fog with a spyglass", subtypes=["pirate"])
+       "common", "a barefoot ship's boy hanging from the rigging, a hand cupped to his ear, listening into the fog", subtypes=["pirate"])
 B.spell("roll_in_the_fog", "Roll in the Fog", 2, "slow", "Create a Cloaked Cutthroat and a Fogbound Duelist in hand.",
         [create(X + "cloaked_cutthroat"), create(X + "fogbound_duelist")], "common",
         "thick fog rolling over a harbour at night, ships vanishing into it")
 B.spell("lift_the_veil", "Lift the Veil", 2, "fast", "Unveil an ally for free. Draw 1.",
         [op("unveil", target="chosen"), draw(1)], "common", "a gloved hand pulling a grey veil from a face",
         target="ally_unit")
-B.landmark("smugglers_cove", "Smugglers' Cove", 3, "Round Start: Create a random Veiled card in hand.",
+B.landmark("smugglers_cove", "Fogbound Cove", 3, "Round Start: Create a random Veiled card in hand.",
            [rs(random_veiled())], "rare", "a hidden cove under cliffs with lanterns glowing in caves")
 B.unit("deck_impostor", "Deck Impostor", 3, 4, 4, [], "When an ally unveils: Grant me +2|+1.",
        [ab(UNVEILS, perm("self", 2, 1))], "common", "a sailor whose false beard is slipping off",
@@ -97,7 +97,7 @@ B.spell("false_colours", "False Colours", 1, "burst", "Grant an ally +1|+1 and E
         "a ship running up a fake flag in the fog", target="ally_unit", support=True)
 B.spell("fog_bank", "Fog Bank", 3, "slow", "Grant all allies Elusive this round. Draw 1.",
         [grant("all_allies", "elusive", "round"), draw(1)], "rare",
-        "a wall of fog swallowing a whole fleet", support=True)
+        "a grey fog bank creeping into a quiet harbour at night, only ship lanterns showing through", support=True)
 B.landmark("lantern_signal", "Lantern Signal", 1, "When an ally unveils: Grant your strongest ally +2|+1.",
            [ab(UNVEILS, perm("strongest_ally", 2, 1))], "common",
            "a hooded lantern flashing a secret signal across dark water", support=True)

@@ -59,7 +59,7 @@ kin("nesting_hare", "Nesting Hare", 2, 2, 1, ["quick_attack"], "thunder_hare", "
 grown("thunder_hare", "Thunder Hare", 4, 5, 3, ["quick_attack", "overwhelm"], "", [], "rare",
       "a giant hare bounding through the trees, its feet striking sparks")
 kin("burrow_badger", "Burrow Badger", 3, 2, 4, ["tough"], "badger_brute", "", [], "common",
-    "a sleepy badger poking its striped head out of a burrow")
+    "a badger in a little leather helmet digging a tunnel with its claws, dirt flying, seen from inside the tunnel")
 grown("badger_brute", "Badger Brute", 6, 5, 8, ["tough", "challenger"], "", [], "epic",
       "a badger the size of a bear standing on its hind legs, claws like scythes")
 B.spell("lullaby_of_kin", "Lullaby of Kin", 2, "slow", "Create a Sleepy Owlet and a Nesting Hare in hand.",

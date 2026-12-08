@@ -78,7 +78,7 @@ B.landmark("boiler_fort", "Boiler Fort", 4, "Round Start: Spill over 3.", [rs(sp
 surge_unit("shield_engineer", "Shield Engineer", 3, 4, 6, ["tough"], 1, "Surge 1: When summoned, grant all allies "
            "+0|+1.", [ab("on_summon", perm("all_allies", 0, 1), cond=SURGED)], "common",
            "an engineer bolting a steel plate onto a comrade's shield", subtypes=["soldier"])
-B.champion_spell("full_steam", "Full Steam", 3, "slow", "Spill over 4. Surge 2: Create an Ivo in hand.",
+B.champion_spell("full_steam", "Full Pressure", 3, "slow", "Spill over 4. Surge 2: Create an Ivo in hand.",
                  [spill(4), when(create(X + "ivo"), SURGED)],
                  "a brass knight bursting out of a cloud of steam at a charge", kw=[SURGE, SPILL], surge=2)
 
@@ -89,12 +89,12 @@ surge_unit("valve_page", "Valve Page", 1, 4, 3, [], 1, "Surge 1: When summoned, 
 surge_unit("piston_lancer", "Piston Lancer", 3, 5, 5, [], 2, "Surge 2: When summoned, gain +2|+2 and Overwhelm.",
            [ab("on_summon", perm("self", 2, 2), grant("self", "overwhelm"), cond=SURGED)], "common",
            "a lancer with a piston-driven lance, steam shooting out behind", support=True, subtypes=["knight"])
-B.spell("stoke", "Stoke", 1, "burst", "Gain 1 spell mana. Draw 1.", [op("gain_spell_mana", amount=1), draw(1)],
+B.spell("stoke", "Stoke the Boiler", 1, "burst", "Gain 1 spell mana. Draw 1.", [op("gain_spell_mana", amount=1), draw(1)],
         "common", "a shovel of coal thrown into a roaring boiler", support=True)
 B.spell("pressure_release", "Pressure Release", 2, "fast", "Deal 2 to an enemy. Surge 1: Deal 2 to all enemies "
         "instead.", [when(dmg("chosen", 2), NOT(SURGED)),
                      when(dmg("all_enemies", 2), SURGED)], "common",
-        "a jet of scalding steam blasting from a pipe", target="enemy_unit", support=True, kw=[SURGE], surge=1)
+        "a brass valve wheel spinning open on a huge boiler, a white plume of steam bursting up into the sky", target="enemy_unit", support=True, kw=[SURGE], surge=1)
 B.landmark("steam_works", "Steam Works", 2, "Round Start: Grant your strongest ally +1|+1. When you play a "
            "Surged card: Draw 1.", [rs(perm("strongest_ally", 1, 1)), ab("card_played", draw(1), cond=SURGED, per_round=1)], "common",
            "a busy factory of brass boilers and spinning flywheels", support=True)
@@ -104,7 +104,7 @@ surge_unit("steam_colossus", "Steam Colossus", 6, 8, 9, ["tough"], 2, "Surge 2: 
 B.unit("stoker_sergeant", "Stoker Sergeant", 2, 4, 5, [], "When summoned: Draw 1.",
        [ab("on_summon", draw(1))], "common", "a sergeant with a coal shovel shouting orders", support=True,
        subtypes=["soldier"])
-B.spell("overflow", "Overflow", 4, "slow", "Spill over 4 twice.", [spill(4, 2)], "rare",
+B.spell("overflow", "Brimming Over", 4, "slow", "Spill over 4 twice.", [spill(4, 2)], "rare",
         "a giant brass vat overflowing with molten metal into moulds shaped like soldiers", support=True, kw=[SPILL])
 
 ch.deck = {X + "ivo": 2, X + "full_steam": 2, X + "steam_recruit": 2, X + "pressure_trooper": 2,

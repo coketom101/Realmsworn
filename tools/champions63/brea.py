@@ -35,7 +35,7 @@ ch = B.champion("brea", "Brea Thornwick", "The Trapper of Hollowfen", HF, "the d
                 "traps on it. Visitors are welcome. They just have to watch where they step.",
                 "control", ["removal", "engine"], "expert", ["lockdown", "removal"], "witch", "claw")
 B.form("brea", "Brea Thornwick", 3, 4, 4, [SNARE],
-       "When summoned: Set a Bramble Snare. Level up: 2 of your Snares have sprung.",
+       "When summoned: Set a Briar Tripwire. Level up: 2 of your Snares have sprung.",
        [ab("on_summon", set_("bramble_snare"))],
        "a wiry young woman in a mossy hooded cloak crouching in the reeds, a coil of thorny vine in her hands",
        level_up=lu("snares_sprung", 2, "brea_2"))
@@ -50,7 +50,7 @@ B.form("brea_3", "Brea, Heart of the Hollowfen", 3, 7, 7, [SNARE, "elusive"],
        "the trapper standing in a drowned forest where every root and vine is a waiting trap, glowing eyes in the mist")
 
 # snares
-snare("bramble_snare", "Bramble Snare", 1, "enemy_attacks", "Snare: When the enemy attacks, Stun that attacker.",
+snare("bramble_snare", "Briar Tripwire", 1, "enemy_attacks", "Snare: When the enemy attacks, Stun that attacker.",
       [op("stun", target="event_unit")], "common", "a loop of thorny bramble snapping shut around a charging leg")
 snare("leech_pit", "Leech Pit", 2, "enemy_plays", "Snare: When the enemy plays a unit, deal 3 to it.",
       [dmg("event_unit", 3)], "common", "a muddy pit full of fat glowing leeches under a thin crust of moss",
@@ -68,7 +68,7 @@ snare("spell_eater", "Spell-Eater Bog", 2, "enemy_plays", "Snare: When the enemy
 B.unit("reed_lurker", "Reed Lurker", 2, 3, 4, [], "When a Snare springs: Grant me +1|+1.",
        [ab(SPRUNG, perm("self", 1, 1))], "common", "a frog-faced bog creature peering from the reeds",
        subtypes=["wraith"])
-B.unit("trapper_apprentice", "Trapper's Apprentice", 1, 2, 3, [], "When summoned: Set a Bramble Snare.",
+B.unit("trapper_apprentice", "Trapper's Apprentice", 1, 2, 3, [], "When summoned: Set a Briar Tripwire.",
        [ab("on_summon", set_("bramble_snare"))], "common", "a muddy boy setting a little snare of grass and twigs",
        subtypes=["witch"])
 B.spell("lay_the_traps", "Lay the Traps", 2, "slow", "Set a Leech Pit and a Hex Tripwire.",
@@ -80,7 +80,7 @@ B.unit("bog_hound", "Bog Hound", 3, 4, 4, ["quick_attack"], "When a Snare spring
        [ab(SPRUNG, temp("self", 2, 0))], "common", "a lean black hound with glowing green eyes stalking through fog",
        subtypes=["beast"])
 B.champion_spell("watch_your_step", "Watch Your Step", 2, "burst",
-                 "Set a Bramble Snare and a Leech Pit. Draw 1.", [set_("bramble_snare"), set_("leech_pit"), draw(1)],
+                 "Set a Briar Tripwire and a Leech Pit. Draw 1.", [set_("bramble_snare"), set_("leech_pit"), draw(1)],
                  "a trapper's grin in the dark as a foot comes down on a hidden vine", kw=[SNARE])
 
 # support cards (8)
@@ -97,7 +97,7 @@ B.spell("sprung", "Sprung!", 2, "fast", "Deal 2 to an enemy. Draw 1.",
         [dmg("chosen", 2), draw(1)], "common", "a vine snapping up from the mud to catch an ankle",
         target="enemy_unit", support=True)
 B.landmark("fog_of_hollowfen", "Fog of Hollowfen", 1, "When a Snare springs: Grant your strongest ally +2|+1.",
-           [ab(SPRUNG, perm("strongest_ally", 2, 1))], "common", "thick green fog rolling over dark water",
+           [ab(SPRUNG, perm("strongest_ally", 2, 1))], "common", "pale lanterns floating in thick violet mist among drowned trees, small hidden traps glinting in the reeds",
            support=True)
 B.unit("drowned_ranger", "Drowned Ranger", 4, 5, 5, ["elusive"], "When summoned: Set a random Snare.",
        [ab("on_summon", random_snare())], "rare", "a pale ranger with river weed in her hair, a bow of black wood",
@@ -121,15 +121,15 @@ ch.stars = {
          gs(gem(), create(X + "trapper_apprentice"))),
     3: S("Spring-Loaded", "When a Snare springs: Grant your champions +1|+1 and deal 1 to the weakest enemy.",
          ab(SPRUNG, perm("ally_champions", 1, 1), dmg("weakest_enemy", 1))),
-    4: S("Every Path Covered", "Round End: Set a Bramble Snare.", re_(set_("bramble_snare"))),
+    4: S("Every Path Covered", "Round End: Set a Briar Tripwire.", re_(set_("bramble_snare"))),
     5: S("Know the Ground", "When a Snare springs: Grant all allies +0|+1.", ab(SPRUNG, perm("all_allies", 0, 1))),
     6: S("The Whole Fen Bites", "When a Snare springs: Set a Mire Sinkhole.", ab(SPRUNG, set_("mire_sinkhole"))),
 }
 ch.alone3 = True
 ch.sig = ("Thornwick Snare-Pole", 2, 2, ["elusive"])
-ch.sig_text = "+2|+2 and Elusive. When I attack: Set a Bramble Snare."
+ch.sig_text = "+2|+2 and Elusive. When I attack: Set a Briar Tripwire."
 ch.sig_abilities = [ab("on_attack", set_("bramble_snare"))]
-ch.relic = ("Coil of Witch-Vine", "Game Start: Set a Bramble Snare and a Leech Pit.",
+ch.relic = ("Coil of Witch-Vine", "Game Start: Set a Briar Tripwire and a Leech Pit.",
             [gs(set_("bramble_snare"), set_("leech_pit"))])
 ch.mark3 = ("Mark of the Trapper", "Watch where you step. She already has.",
             "When a Snare springs: Grant your champions +1|+0.", [ab(SPRUNG, perm("ally_champions", 1, 0))])
@@ -137,10 +137,10 @@ ch.mark6 = ("Mark of the Hungry Fen", "The marsh is patient. So is she.",
             "Round Start: Set a random Snare and grant your champions +1|+0.",
             [rs(random_snare(), perm("ally_champions", 1, 0))])
 ch.item = dict(slug="hidden_thorn", name="Hidden Thorn", rarity="rare", slots=["unit"],
-               text="When summoned: Set a Bramble Snare.", look="a single black thorn hidden in a tuft of moss",
+               text="When summoned: Set a Briar Tripwire.", look="a single black thorn hidden in a tuft of moss",
                arch="lockdown", abilities=[ab("on_summon", set_("bramble_snare"))])
 ch.level_items = level_items(("reed_lurker", "Reed Lurker", VEST), ("trapper_apprentice", "Trapper's Apprentice", VEST),
-                             ("bog_hound", "Bog Hound", WHET), ("bramble_snare", "Bramble Snare", THRIFT),
+                             ("bog_hound", "Bog Hound", WHET), ("bramble_snare", "Briar Tripwire", THRIFT),
                              ("hex_tripwire", "Hex Tripwire", INSIGHT))
 ch.story = [("The Lost Patrol", "A patrol marched into {adventure} and never came out.",
              "Brea found them all in her traps, unhurt and very embarrassed. She let them go."),

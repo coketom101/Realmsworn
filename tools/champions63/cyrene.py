@@ -74,7 +74,7 @@ B.unit("silent_clerk", "Silent Clerk", 1, 2, 2, [], "When you cast a spell: Gran
        [ab("spell_cast", perm("self", 0, 1))], "common", "a clerk with a finger to her lips stamping a document",
        support=True, subtypes=["mage"])
 B.spell("objection", "Objection", 2, "burst", "Unweave a spell that costs 4 or less.", [unweave(4)], "common",
-        "a judge's gavel coming down hard, a spell shattering in the air", support=True, kw=[UNWEAVE])
+        "a silver quill drawing a glowing line through a spell's floating runes, the runes cracking apart", support=True, kw=[UNWEAVE])
 B.spell("sealed_lips", "Sealed Lips", 1, "burst", "Silence an enemy follower.",
         hush("chosen"), "common", "a wax seal stamped over a scroll", target="enemy_unit", support=True)
 B.unit("bailiff", "Bailiff", 3, 3, 5, [], "When summoned: Create a Sealed Lips in hand.",

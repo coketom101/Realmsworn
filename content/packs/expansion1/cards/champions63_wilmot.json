@@ -194,7 +194,7 @@
     },
     {
       "id": "expansion1:ember_whelp",
-      "name": "Ember Whelp",
+      "name": "Kindling Whelp",
       "type": "unit",
       "cost": 2,
       "power": 3,
@@ -212,7 +212,7 @@
     },
     {
       "id": "expansion1:light_the_fuse",
-      "name": "Light the Fuse",
+      "name": "Long Fuse",
       "type": "spell",
       "cost": 1,
       "speed": "burst",
@@ -281,7 +281,7 @@
           ]
         }
       ],
-      "text": "When summoned: Bide an Ember Whelp for 1 round.",
+      "text": "When summoned: Bide an Kindling Whelp for 1 round.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -374,7 +374,7 @@
           "card": "expansion1:closing_of_ash"
         }
       ],
-      "text": "Summon an Ember Whelp. Create its Coda, Closing of Ash, in hand.",
+      "text": "Summon an Kindling Whelp. Create its Coda, Closing of Ash, in hand.",
       "subtypes": [
         "prelude"
       ],
@@ -410,7 +410,7 @@
           "amount": 1
         }
       ],
-      "text": "Summon 2 Ember Whelps. Grant all allies +1|+0.",
+      "text": "Summon 2 Kindling Whelps. Grant all allies +1|+0.",
       "subtypes": [
         "prelude"
       ],
@@ -559,7 +559,7 @@
           "amount": 1
         }
       ],
-      "text": "Bide an Ember Whelp for 1 round. Draw 1.",
+      "text": "Bide an Kindling Whelp for 1 round. Draw 1.",
       "rarity": "common",
       "region": "Cinderholt",
       "support_of": "expansion1:champ_wilmot",
@@ -658,7 +658,7 @@
           ]
         }
       ],
-      "text": "When summoned: Bide an Ember Whelp for 2 rounds.",
+      "text": "When summoned: Bide an Kindling Whelp for 2 rounds.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -758,7 +758,7 @@
     },
     {
       "id": "expansion1:patient_hermit",
-      "name": "Patient Hermit",
+      "name": "Lava Hermit",
       "type": "unit",
       "cost": 2,
       "power": 1,
@@ -806,7 +806,7 @@
           ]
         }
       ],
-      "text": "When summoned: Bide an Ember Whelp for 2 rounds.",
+      "text": "When summoned: Bide an Kindling Whelp for 2 rounds.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Cinderholt",

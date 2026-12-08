@@ -72,7 +72,7 @@ B.spell("shift_the_ground", "Shift the Ground", 2, "slow", "Create a random Terr
         [random_terrain(), draw(1)], "common", "the ground heaving up into a ridge of ice and stone")
 B.unit("glacier_warden", "Glacier Warden", 5, 6, 9, ["tough"], "Round Start: If you have a landmark, grant all "
        "allies +0|+1.", [rs(when(perm("all_allies", 0, 1), HAS_LAND))], "rare",
-       "a giant in armour of blue ice standing guard over a glacier", subtypes=["giant"])
+       "a broad-faced frost giant in a heavy sealskin coat leaning on an ice pick, guarding a crack in a glacier", subtypes=["giant"])
 B.champion_spell("stamp_the_earth", "Stamp the Earth", 3, "slow",
                  "Create a random Terrain in hand. It costs 2 less. Grant all allies +0|+2.",
                  [random_terrain(), op("reduce_cost", cards="newest_hand_card", amount=2), perm("all_allies", 0, 2)],
@@ -85,7 +85,7 @@ terrain("frozen_lake", "Frozen Lake", 3, "Frostbite the weakest enemy and draw 1
         [op("frostbite", target="weakest_enemy"), draw(1)], "rare",
         "a huge frozen lake, smooth as glass, with things moving beneath the ice", support=True)
 B.unit("snow_hare_scout", "Snow Hare Scout", 1, 3, 4, [], "When summoned: If you have a landmark, draw 1.",
-       [ab("on_summon", when(draw(1), HAS_LAND))], "common", "a white hare sitting up on a snowdrift, ears high",
+       [ab("on_summon", when(draw(1), HAS_LAND))], "common", "a brown-and-white hare mid-leap across a frozen river, a tiny red scarf fluttering",
        support=True, subtypes=["beast"])
 B.unit("valley_herder", "Valley Herder", 3, 4, 6, [], "When summoned: Summon a Tusked Calf.",
        [ab("on_summon", summon(X + "tusked_calf"))], "common",
@@ -93,7 +93,7 @@ B.unit("valley_herder", "Valley Herder", 3, 4, 6, [], "When summoned: Summon a T
 B.spell("lay_of_the_land", "Lay of the Land", 1, "burst", "Grant all allies +1|+0 this round. If you have a "
         "landmark, draw 1.", [temp("all_allies", 1, 0), when(draw(1), HAS_LAND)], "common",
         "a scout pointing out a hidden path across a glacier map", support=True)
-B.spell("avalanche", "Avalanche", 5, "slow", "Deal 3 to all enemies.", [dmg("all_enemies", 3)], "rare",
+B.spell("avalanche", "Snowslide", 5, "slow", "Deal 3 to all enemies.", [dmg("all_enemies", 3)], "rare",
         "a wall of snow thundering down a mountainside", support=True)
 B.unit("stoneback_giant", "Stoneback Giant", 6, 8, 10, ["tough"], "When summoned: Create a random Terrain in hand.",
        [ab("on_summon", random_terrain())], "epic", "a giant with a mountain ridge grown along his spine",

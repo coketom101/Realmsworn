@@ -888,7 +888,7 @@
     },
     {
       "id": "expansion1:avalanche",
-      "name": "Avalanche",
+      "name": "Snowslide",
       "type": "spell",
       "cost": 5,
       "speed": "slow",

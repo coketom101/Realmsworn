@@ -58,7 +58,7 @@ B.unit("temple_bell_ringer", "Temple Bell Ringer", 2, 4, 3, [], "When summoned: 
        "a monk swinging a log to ring a huge bronze temple bell", subtypes=["monk"])
 B.spell("centre_yourself", "Centre Yourself", 2, "burst", "Grant your champions +1|+1. Draw 1.",
         [perm("ally_champions", 1, 1), draw(1)], "common",
-        "an old monk sitting cross-legged on a mountain peak above the clouds, glowing faintly")
+        "a young monk balancing a cup of tea on his head on a narrow stone bridge over a waterfall")
 B.spell("rising_kick", "Rising Kick", 2, "fast", "Deal 3 to an enemy. Grant your strongest ally +1|+0 this round.",
         [dmg("chosen", 3), temp("strongest_ally", 1, 0)], "common",
         "a monk's foot rising in a perfect arc, a trail of starlight behind it", target="enemy_unit")
@@ -154,7 +154,7 @@ ch.star_motif = "an open palm inside a ring of stars"
 ch.relic_look = "a smooth old wooden walking stick wrapped in a grey cloth"
 
 # general reward cards
-B.unit("dojo_sparring_partner", "Sparring Partner", 2, 2, 3, [], "When summoned: Grant your champions +1|+0.",
+B.unit("dojo_sparring_partner", "Dojo Sparring Mate", 2, 2, 3, [], "When summoned: Grant your champions +1|+0.",
        [ab("on_summon", perm("ally_champions", 1, 0))], "common",
        "a young fighter in padded gloves bowing before a sparring match", general=True, subtypes=["monk"])
 B.spell("moment_of_stillness", "Moment of Stillness", 1, "burst", "Grant an ally +1|+2 this round. Draw 1.",

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dace",
-      "text": "Game Start: Create a Flick in hand. Dace counts 2 edge plays toward his level-up.",
+      "text": "Game Start: Create a Flick of the Wrist in hand. Dace counts 2 edge plays toward his level-up.",
       "abilities": [
         {
           "trigger": "game_start",

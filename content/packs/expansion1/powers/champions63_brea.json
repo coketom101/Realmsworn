@@ -81,7 +81,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brea",
-      "text": "Round End: Set a Bramble Snare.",
+      "text": "Round End: Set a Briar Tripwire.",
       "abilities": [
         {
           "trigger": "round_end",

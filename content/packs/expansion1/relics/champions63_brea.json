@@ -5,7 +5,7 @@
       "id": "expansion1:relic_coil_of_witch_vine",
       "name": "Coil of Witch-Vine",
       "rarity": "epic",
-      "text": "Brea only. Game Start: Set a Bramble Snare and a Leech Pit.",
+      "text": "Brea only. Game Start: Set a Briar Tripwire and a Leech Pit.",
       "abilities": [
         {
           "trigger": "game_start",

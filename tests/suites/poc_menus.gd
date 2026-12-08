@@ -25,8 +25,8 @@ func test_every_adventure_has_a_place_on_a_map():
 		if WorldMaps.place_of(aid, adv)["place"] == WorldMaps.OTHER:
 			lost.append(aid)
 	check(lost.is_empty(), "every bundled adventure has a pin (add its region to assets/maps/world_maps.json): %s" % [lost])
-	var g = WorldMaps.group({"a": {"region": "Frostmere"}, "b": {"region": "Nowhere"}}, ["a", "b"])
-	check(g.get("frostmere", []) == ["a"] and g.get(WorldMaps.OTHER, []) == ["b"], "an unknown region goes under More adventures")
+	var grouped = WorldMaps.group({"a": {"region": "Frostmere"}, "b": {"region": "Nowhere"}}, ["a", "b"])
+	check(grouped.get("frostmere", []) == ["a"] and grouped.get(WorldMaps.OTHER, []) == ["b"], "an unknown region goes under More adventures")
 	check(WorldMaps.progress(["a", "b"], {"a": 2}) == [1, 2], "progress counts adventures won at least once")
 	ui.free()
 	completed = true

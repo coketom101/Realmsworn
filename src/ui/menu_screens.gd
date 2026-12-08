@@ -211,7 +211,7 @@ func show_menu():
 	# the top row: the wordmark, then the pills
 	var top = HBoxContainer.new()
 	top.name = "HomeTop"
-	top.add_theme_constant_override("separation", 22 if phone else 30)
+	top.add_theme_constant_override("separation", 20)
 	page.add_child(top)
 	top.anchor_right = 1.0
 	top.offset_left = left
@@ -235,6 +235,7 @@ func show_menu():
 	UITheme.heading(mark, 12, UITheme.FAINT, 4, 600)
 	mark.autowrap_mode = TextServer.AUTOWRAP_OFF
 	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	mark.visible = menu_group == ""   # a group's five pills need the room
 	# the big picture panel
 	var hero = HomeParts.Hero.new()
 	hero.name = "HomeHero"
@@ -283,19 +284,18 @@ func _home_rail(page, rail_w, go, tiles):
 	rail.name = "HomeRail"
 	page.add_child(rail)
 	rail.anchor_bottom = 1.0
-	rail.offset_left = -40   # over the left edge margin too
+	rail.offset_left = 0
 	rail.offset_right = rail_w
-	rail.offset_top = -40   # over the screen's edge margin, so the strip runs from edge to edge
-	rail.offset_bottom = 40
+	rail.offset_top = 0
+	rail.offset_bottom = 0
 	var col = VBoxContainer.new()
 	col.name = "HomeRailList"
 	col.add_theme_constant_override("separation", 0)
 	rail.add_child(col)
 	col.anchor_right = 1.0
 	col.anchor_bottom = 1.0
-	col.offset_left = 40
-	col.offset_top = 40 + (2 if phone else 14)
-	col.offset_bottom = -40 - (2 if phone else 10)
+	col.offset_top = 2 if phone else 14
+	col.offset_bottom = -(2 if phone else 10)
 	var h = 62 if phone else 70
 	var ready = ui.goals.claimable_count() if ui.goals != null else 0
 	var entries = [
@@ -1665,8 +1665,6 @@ func _champion_detail(box, id):
 			_journey_tab(body, id)
 		"marks":
 			_marks_tab(body, id)
-		"record":
-			_record_tab(body, id)
 		"relics":
 			_relic_tab(body, id)
 		"looks":

@@ -181,8 +181,8 @@ static func pill(row, text, callback, chosen = false, tip = "") -> Button:
 		var on = chosen or st != "normal"
 		var box = UITheme.glow_box(Color(0.10, 0.08, 0.03, 0.92) if chosen else Color(0.03, 0.05, 0.15, 0.80), Color(UITheme.GOLD, 0.95 if on else 0.45),
 			Color(UITheme.GOLD, 0.25 if on else 0.0), 1, h / 2, 6 if on else 0)
-		box.content_margin_left = 20
-		box.content_margin_right = 20
+		box.content_margin_left = 14 if UITheme.phone_pages else 16
+		box.content_margin_right = box.content_margin_left
 		b.add_theme_stylebox_override(st, box)
 	b.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT if chosen else UITheme.TEXT)
 	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)

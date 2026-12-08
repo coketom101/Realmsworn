@@ -1320,7 +1320,11 @@ func _item_line(parent, item_id, width, scale):
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nm.custom_minimum_size.x = max(60.0, width - 44.0)
 	line.tooltip_text = "%s: %s" % [it["name"], it.get("text", "")]
+	nm.tooltip_text = line.tooltip_text
 	if UITheme.phone_pages:
+		nm.clip_text = false
+		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two short lines read better than a cut name
+		nm.max_lines_visible = 2
 		return   # phones: the name only (hold it for the words); the card keeps its height
 	var tx = ui._add_label(words, str(it.get("text", "")), 11, UITheme.DIM)
 	tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

@@ -3718,3 +3718,5 @@ copy) and attack the enemy they copy, and enemies should not fight each other. H
   copies, Changeling Tide). card_curve scores distort by count and placement.
 - 09:33 Thomas: summoned copies are Ephemeral and fade right after they strike (no board slot); followers that turn
   into copies stay. distort param `ephemeral`, the Distorted item ends with a kill on an Ephemeral copy.
+  A fading copy grants your strongest other ally +2|+2 (Nightmare Ashen Road max stars fell 8/8 -> 4/8 without it;
+  with it 10/12, Ashen Road lv5 7/8, battles 86% vs 40 base).

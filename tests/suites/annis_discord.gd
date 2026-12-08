@@ -169,6 +169,8 @@ func test_annis_copies_her_target_and_every_attacking_enemy():
 	gm._check_deaths()
 	check(distorted_on_board(gm).is_empty(), "then the Ephemeral copy fades: no board slot taken (%d)" % distorted_on_board(gm).size())
 	check(gm.players[0]["board"].size() == 1, "only Annis stays")
+	var annis = gm.players[0]["board"][0]
+	check(int(annis["power"]) >= int(gm.card(annis["card"])["power"]) + 2, "the fading copy gave Annis +2|+2 (%d)" % int(annis["power"]))
 	# an enemy that attacks you is copied
 	var big_hp = gm.health_of(big)
 	var att = foe(gm, 1, 30)   # same card as `big`: the copy must still find the attacker itself

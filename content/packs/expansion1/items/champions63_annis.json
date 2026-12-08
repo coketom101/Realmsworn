@@ -13,7 +13,7 @@
       "weight": 0,
       "power": 2,
       "health": 2,
-      "text": "+2|+2. When summoned: I get a random keyword and attack the enemy I was copied from. If I'm Ephemeral, I then fade.",
+      "text": "+2|+2. When summoned: Get a random keyword, attack my original. If Ephemeral, fade: strongest other ally gets +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -125,6 +125,19 @@
                   },
                   "op": ">=",
                   "right": 1
+                }
+              ]
+            },
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "event_unit_has_keyword",
+                  "keyword": "ephemeral"
                 }
               ]
             },

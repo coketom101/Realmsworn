@@ -77,17 +77,19 @@ def to_distorted(eff):
 
 
 FIGHT = op("duel", target="copied_enemy", fighter="self")
+FADES = cond("event_unit_has_keyword", keyword="ephemeral")   # a summoned copy: it fades after its attack
 # The item every Distorted copy wears (handed out by op distort only; weight 0 = never offered). A unit that becomes a
 # copy (distort onto self/unit) runs its When summoned effects too, so every copy gets its keyword and its fight.
 B.items.append({
     "id": DIST, "name": "Distorted", "rarity": "epic", "applies_to": ["unit", "champion"], "archetype": "engine",
     "weight": 0, "power": 2, "health": 2,
-    "text": "+2|+2. When summoned: I get a random keyword and attack the enemy I was copied from. If I'm Ephemeral, I then fade.",
+    "text": "+2|+2. When summoned: Get a random keyword, attack my original. If Ephemeral, fade: strongest other ally gets +2|+2.",
     "abilities": [ab("on_summon", twist("self"), grant("self", DISTORTED_KW), ctr("annis_distorted"),
                      when(perm("self", 2, 2), on_board("annis_3")), FIGHT,
                      when(FIGHT, cmp(C("annis_mirror_law"), ">=", 1)),
                      # an Ephemeral (summoned) copy fades once it has struck, so it never holds a board slot
-                     when(op("kill", target="self"), cond("event_unit_has_keyword", keyword="ephemeral")))],
+                     when(perm("strongest_other_ally", 2, 2), FADES),
+                     when(op("kill", target="self"), FADES))],
 })
 
 # =====================================================================================================================

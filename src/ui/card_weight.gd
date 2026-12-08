@@ -183,6 +183,11 @@ static func land(fx, layer, w, side, t, at, start = Rect2(), neighbours = [], ch
 		w.scale = Vector2.ONE * sc
 		w.rotation_degrees = rot
 		shadow.height = hgt
+		if from_hand:
+			# how far the card has turned from standing in your hand to lying on the table (the tilted 3D table
+			# shows it turning: Board3D.flight_turn); it lies flat halfway down the drop
+			var turn = smoothstep(0.0, RISE + hang + drop * 0.5, sec)
+			w.set_meta("hand_flight", [turn, Engine.get_process_frames()])
 	apply.call(0.0)
 	var tw = fx._tween(w)
 	tw.tween_interval(at)
@@ -196,6 +201,8 @@ static func land(fx, layer, w, side, t, at, start = Rect2(), neighbours = [], ch
 		if not is_instance_valid(w):
 			return
 		w.z_index = 0
+		if w.has_meta("hand_flight"):
+			w.remove_meta("hand_flight")
 		if is_instance_valid(layer):
 			_impact(fx, layer, w, side, t, neighbours, champion))
 	var sq = float(p["squash"])

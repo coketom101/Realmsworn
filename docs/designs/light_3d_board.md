@@ -49,6 +49,19 @@ Cost, same machine (board3d_play_clip.gd perf, a hover, a drag-play and a fight,
 The processor renderer pays for every pixel of the full-screen 3D view and the screen copy, which a phone GPU does far
 faster; still, it is the dearest choice and has not been timed on a real phone.
 
+Upright hand (later the same day): the hand gets its own view over the tilt, and a played unit turns to the table's
+angle as it flies. Same tool, same machine (another run, so the flat numbers moved too):
+
+| | Frame time | vs flat | Video memory |
+|---|---|---|---|
+| Phone flat | 127 ms | | 155 MB |
+| Phone tilted 3D, upright hand | 165 ms | +30% | 190 MB (+36) |
+| PC flat | 113 ms | | 156 MB |
+| PC tilted 3D, upright hand (hand 4x MSAA, board 2x) | 172 ms | +52% | 288 MB (+132) |
+
+The board view now renders only while a unit is lifted, which pays for most of the second view on phones; on PC the
+second full-screen view's MSAA buffers cost about 50 MB more video memory than before.
+
 ## Next steps once Thomas picks
 - B: tune strength, add the lamp to card pictures (sheen), make it the default if he likes it.
 - A: test drags/aim arrows and every panel at the table edges on PC and phone (tools/drag_check.gd, touch_check.gd with board_style tilted), copy only the table box, a "camera angle" slider.

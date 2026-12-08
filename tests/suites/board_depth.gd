@@ -93,3 +93,21 @@ func test_layers_over_the_battle_stay_in_front_of_the_tilt():
 	BoardDepth._lift_front(ui, false)
 	check(veil.z_index == 50, "and goes back when the board is flat again")
 	completed = true
+
+func test_the_upright_hand_meets_the_tilted_table_where_it_shows():
+	var r = Rect2(100, 50, 800, 500)
+	var mid = r.position + r.size * Vector2(0.5, 0.6)
+	check(BoardDepth.shown_point(r, mid).distance_to(BoardDepth.screen_point(r, mid)) < 0.5, "on the table: where the camera shows it")
+	var hand = Vector2(500, r.end.y + r.size.y * 0.3)
+	check(BoardDepth.shown_point(r, hand) == hand, "in your hand, below the tilt: where it is")
+	var side = Vector2(40, 300)
+	check(BoardDepth.shown_point(r, side) == side, "beside the table: where it is")
+	var B3 = load("res://src/ui/board3d.gd")
+	var w = Control.new()
+	check(B3.flight_turn(w) == -1.0, "a unit not played from your hand is not turning")
+	w.set_meta("hand_flight", [0.4, Engine.get_process_frames()])
+	check(is_equal_approx(B3.flight_turn(w), 0.4), "a unit flying from your hand reports how far it has turned")
+	w.set_meta("hand_flight", [1.0, Engine.get_process_frames() - B3.FLIGHT_STALE - 5])
+	check(B3.flight_turn(w) == -1.0, "a report left behind by a tween that has gone no longer counts")
+	w.free()
+	completed = true

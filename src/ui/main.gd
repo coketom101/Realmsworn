@@ -3943,6 +3943,7 @@ func _plan_fx(old_rects, stale = null):
 	var layer = Control.new()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.z_index = 15
+	layer.set_meta("battle_fx_layer", true)   # the tilted 3D table draws its parts over your hand in front (Board3D)
 	screen_root.add_child(layer)
 	_run_fx.call_deferred(last_fx_plan, layer, unit_widgets.duplicate(), old_rects, nexus_widgets.duplicate(), play_origin, stale, more)
 	play_origin = {}

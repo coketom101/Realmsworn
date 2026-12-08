@@ -3744,6 +3744,18 @@ Three prototypes, all built on the real battle screen; flat 2D stays the default
   cheerleader) are moved in front of the tilt (_lift_front), the aim layer stays under it. Phones draw the 3D view
   at 70% resolution with 1.5x faces. Checks: tools/anim_frames.gd <dir> full <demo> wide|phone board=table_3d (every
   demo looked at), tools/board3d_play_clip.gd (real hover, drag-play, attack; perf), tools/drag_check.gd board=table_3d.
+- Upright hand (Thomas: hand cards "not tilted", but a played unit becomes tilted with the table): a second view of the
+  same 3D world, the hand view (Board3D.HAND_VIEW_Z 57, over the tilt pass, under the layers in front at 60), draws
+  your hand, so the tilt never bends or cuts it; the lean towards the pointer is gone. A card dragged over the table
+  stays upright under your finger (BoardDepth.screen_point of its flat spot, a little smaller further up). A unit
+  played from your hand flies in the hand view and leans back as CardWeight.land reports (meta "hand_flight" =
+  [turn, frame], Board3D.flight_turn): Board3D._table_pose fits the lean and scale to the card's footprint where the
+  tilt shows it (BoardDepth.shown_point, which eases out like the pass), so by the drop it lies at the table's angle,
+  and the board view (under the tilt) takes it at the impact. Units on the board are as before. Animations in the
+  fx layer (meta battle_fx_layer) over your hand are lifted over the hand view while they are there
+  (Board3D._lift_hand_fx, HAND_FX_Z 58). The board view only renders while it has a card, and uses 2x MSAA on PC.
+  Clips: /mnt/project-files/screenshots/board-3d/upright_hand_play_pc.mp4, upright_hand_play_phone.mp4,
+  upright_hand_before_after.jpg.
 
 ## Annis rework: copies on the board (2026-12-08)
 Thomas: Annis did not play as intended. Her copies must go on the board (or turn one of your followers into the

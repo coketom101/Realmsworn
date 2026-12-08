@@ -10,8 +10,9 @@ extends RefCounted
 #           and clicks are mapped back through the same camera, so the board plays as before. The hand, the
 #           side columns and every panel stay flat, like a hand held in front of the table.
 #   tilted_lit  both.
-#   table_3d    both, with real 3D cards (concept C, src/ui/board3d.gd): the hand always, and board units while an
-#               animation lifts them (landings, lunges, level-up flips).
+#   table_3d    both, with real 3D cards (concept C, src/ui/board3d.gd): the hand always (upright, over the tilt),
+#               and board units while an animation lifts them (landings, lunges, level-up flips); a unit you play
+#               turns from upright to the table's angle as it flies.
 # Concept C (3D cards in motion) is a separate look prototype: tools/board3d_demo.gd.
 # Nothing here changes a rule or a layout: every unit, row and lane keeps its place in the flat layout.
 
@@ -166,7 +167,7 @@ static func _lift_front(host, on):
 	if is_instance_valid(host.screen_root):
 		all.append_array(host.screen_root.get_children())
 	for c in all:
-		if not (c is CanvasItem) or c == host.aim or str(c.name).begins_with("BoardTilt"):
+		if not (c is CanvasItem) or c == host.aim or str(c.name).begins_with("BoardTilt") or str(c.name).begins_with("Board3D"):
 			continue
 		if on and c.z_index >= 40 and c.z_index < Tilt.FRONT_Z and not c.has_meta("tilt_z"):
 			c.set_meta("tilt_z", c.z_index)
@@ -250,6 +251,20 @@ static func screen_point(region: Rect2, p: Vector2) -> Vector2:
 	var uv = (p - region.position) / region.size
 	return region.position + apply3(camera(), uv) * region.size
 
+# Where a flat-table point shows once the tilt pass has drawn it: through the camera on the table, eased back to
+# the plain screen near its sides, its far edge and through the band below it, as the pass does (BAND, Tilt.BELOW).
+# The upright 3D hand (Board3D) puts cards it draws over the tilt here, so they meet the tilted table where it shows.
+const BAND = 0.05
+static func shown_point(region: Rect2, p: Vector2) -> Vector2:
+	if region.size.x <= 0.0 or region.size.y <= 0.0:
+		return p
+	var uv = (p - region.position) / region.size
+	var ws = 1.0 - smoothstep(0.0, BAND, min(uv.x, 1.0 - uv.x))
+	var wt = 1.0 - smoothstep(0.0, BAND * 0.5, uv.y)
+	var wb = smoothstep(1.0, 1.0 + Tilt.BELOW, uv.y)
+	var w = clamp(max(max(ws, wt), wb), 0.0, 1.0)
+	return (region.position + apply3(camera(), uv) * region.size).lerp(p, w)
+
 # ---------- concept A: the tilt pass ----------
 class Tilt extends ColorRect:
 	var BD = load("res://src/ui/board_depth.gd")
@@ -272,7 +287,7 @@ uniform vec4 rect_uv = vec4(0.0, 0.0, 1.0, 1.0);   // the table's box in SCREEN_
 uniform mat3 uncam;                                // screen (0..1 in the box) -> flat table (0..1)
 uniform float lamp = 0.0;
 uniform vec2 box_px = vec2(800.0, 500.0);
-uniform vec2 band = vec2(0.05, 0.12);              // x: the sides' and far edge's blend (box widths), y: below
+uniform vec2 band = vec2(0.05, 0.12);              // x: the sides' and far edge's blend (box widths), y: below (BAND, BELOW)
 uniform vec4 fog_colour : source_color = vec4(0.015, 0.025, 0.07, 1.0);
 uniform vec4 lamp_colour : source_color = vec4(1.0, 0.85, 0.6, 1.0);
 uniform vec4 rim_colour : source_color = vec4(0.95, 0.78, 0.42, 1.0);

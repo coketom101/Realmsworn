@@ -131,7 +131,8 @@
             "season_is",
             "event_card_region",
             "source_has_status",
-            "top_card_type"
+            "top_card_type",
+            "holds_regalia"
           ]
         },
         "keyword": {
@@ -216,6 +217,12 @@
         },
         "region": {
           "type": "string"
+        },
+        "side": {
+          "enum": [
+            "own",
+            "enemy"
+          ]
         },
         "status": {
           "description": "source_has_status: frostbitten or stunned",
@@ -545,6 +552,10 @@
             "mirror_strongest",
             "discord",
             "distort",
+            "regalia",
+            "ripen",
+            "coalesce",
+            "reprise",
             "unequip",
             "saga",
             "swell",
@@ -729,7 +740,8 @@
             "cheapest",
             "costliest",
             "random",
-            "unit_and_spell"
+            "unit_and_spell",
+            "last"
           ]
         },
         "max_cost": {
@@ -1270,6 +1282,10 @@
             "knot_played",
             "ally_wins_duel",
             "discord_kill",
+            "on_strike_unit",
+            "regalia_claimed",
+            "regalia_lost",
+            "ally_coalesces",
             "enemy_attacks",
             "ally_refuses_death",
             "on_beat",
@@ -2042,6 +2058,13 @@
             },
             "region_count": {
               "type": "string"
+            },
+            "countdown": {
+              "const": "self"
+            },
+            "hand_distinct": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
             }
           },
           "additionalProperties": false

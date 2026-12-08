@@ -68,6 +68,7 @@ const GAMBIT_CALLS = ["base:call_attack", "base:call_spell", "base:call_unit", "
 var din = -1   # the shared Din meter (Wenna); -1 while the Wyrm has not stirred this battle
 var season = -1   # the Wheel of seasons (Almer): -1 until started, then 0 Spring, 1 Summer, 2 Autumn, 3 Winter
 const SEASONS = ["Spring", "Summer", "Autumn", "Winter"]
+var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
 func _init(card_db, seed_value = 1):
@@ -84,7 +85,7 @@ func kw_buffs_on() -> bool:
 # A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
-	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules"]
+	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -949,6 +950,10 @@ func _cast(item):
 	if many.size() > 1:
 		cast_info["event_targets"] = ctx["targets"].duplicate()   # every pick of a multi-target spell (copy_spell)
 	players[item["player"]]["saga"] = cast_info.duplicate(true)   # Saga: the last spell cast this round
+	# Reprise (Ottavio): every spell cast this battle, oldest first (plain card ids); op reprise reads it.
+	if not players[item["player"]].has("spent_spells"):
+		players[item["player"]]["spent_spells"] = []
+	players[item["player"]]["spent_spells"].append(db.base_of(db.strip_mods(str(item["card"]))))
 	_broadcast(item["player"], "spell_cast", cast_info)
 	_resolve_events()
 	_check_winner()
@@ -1253,6 +1258,8 @@ func _strike_attacker(a, defender):
 		if has_kw(att, "impact"):
 			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"))
 		_queue_unit(att, "on_nexus_strike", {})
+		if regalia == defender:
+			claim_regalia(att["owner"])   # striking the holder's Nexus takes the crown
 		_count(att["owner"], "nexus_strikes", 1)
 		_count(att["owner"], "nexus_strikes_round", 1)
 		_broadcast(att["owner"], "ally_strikes_nexus", {"event_unit": att["uid"]})
@@ -1295,6 +1302,7 @@ func _strike(source, target, amount = -1):
 	_lifesteal(source, dealt)
 	_formidable_grows(source)
 	_queue_unit(source, "on_strike", {})
+	_queue_unit(source, "on_strike_unit", {"event_unit": target["uid"], "event_card": target["card"]})   # Bane
 	_queue_unit(target, "on_struck", {"event_unit": source["uid"]})
 	if health_of(target) <= 0:
 		_count(source["owner"], "ally_kills", 1)
@@ -2564,6 +2572,100 @@ func _remove_kw(u, kw):
 	if u.has("stacks"):
 		u["stacks"].erase(kw)
 
+# The Regalia (Aurenne): side p claims the crown. The holder draws 1 more at Round Start; a unit that strikes the
+# holder's Nexus takes it for its side. Counters regalia_claims; triggers regalia_claimed (new holder), regalia_lost.
+func claim_regalia(p):
+	if regalia == p:
+		return
+	var had = regalia
+	regalia = p
+	_count(p, "regalia_claims", 1)
+	fx.append({"t": "regalia", "p": p})   # UI only
+	_log("P%d claims the Regalia" % p)
+	_broadcast(p, "regalia_claimed", {})
+	if had >= 0:
+		_broadcast(had, "regalia_lost", {})
+
+# Ripen (Mabyn): every stacking keyword on your units gets 1 more stack, every countdown of yours advances 1 and each
+# of your champions on the board moves 1 closer to its level-up (its level counter goes up by 1). Counter ripens.
+func ripen(p, amount = 1):
+	var counters = []
+	for u in players[p]["board"].duplicate():
+		for kw in stack_counts(u):
+			if int(u.get("stacks", {}).get(kw, 0)) > 0:
+				add_stacks(u, kw, amount)
+		if is_champion(u):
+			var rule = card(u["card"]).get("level_up", {})
+			var key = str(rule.get("counter", ""))
+			if key != "" and key != "self_kills" and not counters.has(key):
+				counters.append(key)
+			for path in card(u["card"]).get("level_paths", []):
+				var pk = str(path.get("counter", ""))
+				if pk != "" and pk != "self_kills" and not counters.has(pk):
+					counters.append(pk)
+	for key in counters:
+		_count(p, key, amount)
+	for l in players[p]["landmarks"].duplicate():
+		advance_countdown(l, amount)
+	_count(p, "ripens", 1)
+
+# Coalesce (Hettle): when three or more copies of a follower stand on your board, the unit u takes in two of the
+# others (oldest first): it gets their Power and Health, they are obliterated, it loses Coalesce and gains Coalesced.
+# A card with "coalesce_into" becomes that card instead (the stats still add up). Counter coalesced, trigger
+# ally_coalesces (event_unit: the merged unit).
+func coalesce(u) -> bool:
+	if u == null or is_champion(u) or find_unit(u["uid"]) == null:
+		return false
+	var base = db.base_of(db.strip_mods(u["card"]))
+	var kin = []
+	for o in players[u["owner"]]["board"]:
+		if o["uid"] != u["uid"] and not is_champion(o) and db.base_of(db.strip_mods(o["card"])) == base and health_of(o) > 0:
+			kin.append(o)
+	if kin.size() < 2:
+		return false
+	var p = u["owner"]
+	for o in kin.slice(0, 2):
+		u["power"] += max(0, power_of(o))
+		u["health"] += max(1, health_of(o))
+		obliterate(o)
+	var into = str(card(u["card"]).get("coalesce_into", ""))
+	if into != "" and db.materialize(into):
+		transform(u, into)
+	u["keywords"].erase(_pack_kw(u, "coalesce"))
+	_count(p, "coalesced", 1)
+	fx.append({"t": "keyword", "uid": u["uid"], "kw": "coalesce"})
+	_log("%s coalesces" % card(u["card"])["name"])
+	_broadcast(p, "ally_coalesces", {"event_unit": u["uid"]})
+	return true
+
+# The full id of a keyword on u whose id ends in ":<short>" or is <short> (pack keywords carry their pack prefix).
+func _pack_kw(u, short) -> String:
+	for kw in u["keywords"]:
+		if kw == short or str(kw).ends_with(":" + short):
+			return kw
+	return short
+
+# Reprise (Ottavio): a spell you cast this battle comes back to hand as a Fleeting copy that costs `less` less.
+# pick: last, costliest or random. Each cast can be Reprised once (the copy's own cast adds a new entry). Counter reprises.
+func reprise(p, pick = "last", less = 0) -> bool:
+	var spent = players[p].get("spent_spells", [])
+	if spent.is_empty() or players[p]["hand"].size() >= MAX_HAND:
+		return false
+	var i = spent.size() - 1
+	match pick:
+		"costliest":
+			for k in range(spent.size()):
+				if int(card(spent[k]).get("cost", 0)) >= int(card(spent[i]).get("cost", 0)):
+					i = k
+		"random":
+			i = rng.next_int(spent.size())
+	var id = spent[i]
+	spent.remove_at(i)
+	var copy_id = id if less <= 0 else db.with_mods(id, -less)
+	create_in_hand(p, copy_id if copy_id != "" else id, true)
+	_count(p, "reprises", 1)
+	return true
+
 # Op duel: the fighter on side p killed its target (counter duels_won, trigger ally_wins_duel with the winner).
 # Op distort onto self/unit (Annis): a unit that just became a copy acts as if summoned (its own and its items'
 # When summoned effects run).
@@ -3179,6 +3281,10 @@ func _start_round():
 				if rules >= KW_RULES:
 					u["health"] += 1   # rules 4: it regrows +0|+1 for good
 		draw_card(p)
+		if regalia == p:
+			# The Regalia: whoever holds the crown draws 1 more at Round Start (counter regalia_rounds).
+			draw_card(p)
+			_count(p, "regalia_rounds", 1)
 		_grow_hand(p)
 	# Corrupted units take 1 damage at Round Start (after healing, so Regeneration does not undo it).
 	for p in range(2):

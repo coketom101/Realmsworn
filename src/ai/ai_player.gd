@@ -1643,6 +1643,22 @@ func _score_op(c, p, e, target, depth, source):
 			if str(e.get("onto", "hand")) == "hand" and c.players[p]["hand"].size() >= 9:
 				return -1.0
 			return 1.5 + 0.5 * best_v
+		"regalia":
+			# The crown draws a card every Round Start until the enemy strikes your Nexus.
+			return 0.0 if c.regalia == p else 2.5 * float(w["cards"])
+		"ripen":
+			# Stacks, countdowns and level counters each go up: worth more the more of them you have.
+			var rv = 0.5 * float(c.players[p]["landmarks"].size())
+			for uid in c.board_ids(p):
+				var ru = c.find_unit(uid)
+				rv += 0.5 * float(c.stack_counts(ru).size()) + (1.0 if c.is_champion(ru) else 0.0)
+			return max(0.3, rv)
+		"coalesce":
+			return 2.0
+		"reprise":
+			if c.players[p].get("spent_spells", []).is_empty() or c.players[p]["hand"].size() >= 9:
+				return -1.0
+			return 1.5 * max(1, _amount(c, p, e, target, "count")) * float(w["spells"])
 		"foresee":
 			return 1.0 * float(w["spells"])
 		"copy_spell":

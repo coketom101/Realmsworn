@@ -44,6 +44,17 @@ static func value(c, v, ctx, depth = 0) -> int:
 		return c.stacks_of(su, v["stacks"])
 	if v.has("spent"):
 		return int(ctx.get("spent", 0))
+	if v.has("countdown"):
+		# Chronicles (Mabyn): the countdown left on the source landmark ("self"), or -1.
+		var lm = c.find_landmark(ctx.get("source", -1))
+		return int(lm["countdown"]) if lm != null else -1
+	if v.has("hand_distinct"):
+		# Key Shards (Halja): how many different cards of a subtype are in your hand.
+		var seen = {}
+		for id in c.players[p]["hand"]:
+			if c.db.materialize(id) and c.card(id).get("subtypes", []).has(str(v["hand_distinct"])):
+				seen[c.db.base_of(c.db.strip_mods(str(id)))] = true
+		return seen.size()
 	if v.has("event_cost"):
 		# The cost of the event card (the card discarded, played, cast or created), hand changes included.
 		var ec = str(_event_card(c, ctx))
@@ -244,6 +255,9 @@ static func condition(c, cond, ctx):
 			# 63 new champions batch 2 (Augury): the top card of your deck is a unit / spell / ...
 			var deck = c.players[p]["deck"]
 			return deck.size() > 0 and c.card(deck[0])["type"] == str(cond.get("card_type", ""))
+		"holds_regalia":
+			# The Regalia (Aurenne): side own (default) or enemy holds the crown right now.
+			return c.regalia == (1 - p if str(cond.get("side", "own")) == "enemy" else p)
 		"took_path":
 			# Branching level-ups: a champion on this side levelled up along that path this battle.
 			return c.players[p].get("paths", []).has(str(cond.get("path", "")))
@@ -1030,6 +1044,21 @@ static func run(c, effect, ctx, depth = 0):
 		"talisman":
 			# Rolls a rarity and blesses an ally (count allies) with its stats and keywords. luck: extra Luck for this roll.
 			ItemRarity.use_talisman(c, p, max(1, value(c, effect.get("count", 1), ctx)), value(c, effect.get("luck", 0), ctx))
+		"regalia":
+			# The Regalia (Aurenne): your side claims the crown (Combat.claim_regalia).
+			c.claim_regalia(p)
+		"ripen":
+			# Ripen (Mabyn): stacks, countdowns and champion level counters of yours each go up by amount (default 1).
+			c.ripen(p, max(1, amount))
+		"coalesce":
+			# Coalesce (Hettle): each target merges with two other copies of itself on your board (Combat.coalesce).
+			for t in targets(c, effect.get("target", "self"), ctx):
+				c.coalesce(c.find_unit(t))
+		"reprise":
+			# Reprise (Ottavio): a spell you cast this battle returns as a Fleeting copy costing amount less (count copies).
+			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				if not c.reprise(p, str(effect.get("pick", "last")), max(0, amount)):
+					break
 		"conjure":
 			c.conjure(p, effect.get("card_type", ""), effect.get("subtype", ""), value(c, effect["max_cost"], ctx) if effect.has("max_cost") else -1, effect.get("tokens", false))
 		_:

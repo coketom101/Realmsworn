@@ -10,8 +10,20 @@ How to run
    Click "More info", then "Run anyway". This only happens the first time.
 
 Updating: the game offers new versions itself (main menu, or Settings > Updates). To update by hand, unzip the
-new version into a new, empty folder and delete the old one: unzipping over an old folder leaves its old pictures,
-which the game would still show. Your saves are kept elsewhere (see below).
+new version into a new, empty folder and delete the old one, then let the game fetch the card art again (or move
+the old "art" folder across: the game checks it and downloads only the pictures that changed). Your saves are kept
+elsewhere (see below).
+
+Card art: the card, relic, power and adventure pictures are a separate download
+(realmsworn-@VERSION@-pc-art.zip on the release page, about 0.9 GB) so the game itself stays small. The main menu
+offers it (CARD ART > Download) and puts the pictures in the "art" folder here. Without internet, unzip that file
+into this folder (it adds to "art"), or use "Install from file". Until then cards show drawn art. After an in-game
+update only the new or changed pictures download, usually a few MB.
+
+Music and sounds: the full soundtrack and the keyword, region and champion sounds are a separate download
+(realmsworn-@VERSION@-pc-audio.pck on the release page) so this zip stays smaller. The main menu offers it
+(MUSIC & SOUNDS > Download); without internet, save that file into this folder and start the game, or use
+"Install from file". Until then a few core tracks and simpler sounds play. Updates fetch newer audio by themselves.
 
 Needs Windows 10 or 11 (64-bit) and a graphics card with Vulkan, or Direct3D 12. If the window stays black
 or closes at once, run it with the OpenGL renderer instead: open the folder, type cmd in the address bar,
@@ -23,8 +35,9 @@ What is in the folder
   Realmsworn.console.exe        the same game with a console window that shows errors (send these if
                                 something goes wrong)
   Realmsworn.pck                game data: rules, cards, champions, adventures, bundled packs
-  art\                          card, relic, power, item and adventure pictures. You can add or replace
-                                pictures here (see art\README.txt), then use Settings > Art > Reload art.
+  art\                          keyword icons, and the card, relic, power, item and adventure pictures
+                                once the card art is in. You can add pictures of your own here (see
+                                art\README.txt), then use Settings > Art > Reload art.
 
 Where your data goes
   Saves, settings, your own content packs and studio exports are kept in
@@ -39,4 +52,4 @@ Quick self-check
   From a command prompt in the game folder run
     Realmsworn.console.exe --headless -- --smoke-test
   It loads all content, saves a test profile, plays one bot battle and ends with
-  "SMOKE RESULT: 13 passed, 0 failed". Send the output if any line says FAIL.
+  "SMOKE RESULT: <n> passed, 0 failed". Send the output if any line says FAIL.

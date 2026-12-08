@@ -11,6 +11,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
+const PcArt = preload("res://src/content/pc_art.gd")
 
 const ARG = "--smoke-test"
 const TEMP = "user://smoke_test"
@@ -61,6 +62,20 @@ func _check_art(db):
 	if ArtPack.status() == "missing":
 		check("art pictures", ArtFolder.keyword_icon("barrier") != "", "phone art pack not installed; keyword icons only")
 		return
+	# A Windows zip build (src/content/pc_art.gd) ships only the keyword icons and an index of the card art download.
+	if PcArt.split():
+		var want = PcArt.index_files()
+		check("pc art index", want.size() > 300 and want.size() == int(PcArt.manifest().get("count", -1)),
+			"%d pictures in the index of %s" % [want.size(), PcArt.file_name()])
+		var status = PcArt.status()
+		if status == "missing":
+			check("art pictures", ArtFolder.keyword_icon("barrier") != "", "PC art not installed; keyword icons only")
+			return
+		# pictures beside the game (the download unzipped there): every one must match the index byte for byte,
+		# or updates would fetch them again
+		var have = PcArt.scan(PcArt.target_dir(), want)
+		check("pc art matches", have.size() == want.size(), "PC art %s, %d of %d pictures match the index in %s" % [
+			status, have.size(), want.size(), PcArt.target_dir()])
 	var counts = ArtFolder.count()
 	var total = 0
 	for k in counts:
@@ -84,9 +99,11 @@ func _check_art(db):
 # (src/content/music_pack.gd) has only the core tracks: those must load and cover the menu.
 func _check_audio(main):
 	var ids = main.db.music.keys() if main.db != null else []
+	if main.music_lib != null:   # tracks another track replaces never play (the Windows build leaves them out)
+		ids = ids.filter(func(id): return not main.music_lib.retired.has(id))
 	if main.music_lib != null and main.MusicPack.status() == "missing":
 		ids = ids.filter(func(id): return main.music_lib.available(id))
-		check("core music", main.music_lib.track_for({"slot": "menu"}) != "", "phone music pack not installed; %d core tracks" % ids.size())
+		check("core music", main.music_lib.track_for({"slot": "menu"}) != "", "music pack not installed; %d core tracks" % ids.size())
 	var loaded = 0
 	for id in ids:
 		if main.music_lib != null and main.music_lib.stream(id) != null:
@@ -95,6 +112,16 @@ func _check_audio(main):
 	var files = main.sound.files_for("click") if main.sound != null else []
 	var sfx = main.sound.stream_for("click") if main.sound != null else null
 	check("sound effects load", files.size() > 0 and sfx is AudioStreamOggVorbis, "%d files for click" % files.size())
+	# The PC build (tools/windows/pc_audio.py) keeps the keyword/region/champion sounds in its music pack: they must
+	# be missing without it (so the zip really is smaller) and load with it.
+	if main.MusicPack.split() and main.MusicPack.sounds() and main.sound != null:
+		var status = main.MusicPack.status()
+		var named = []
+		for f in main.sound.ai_files_for("kw:deep") + main.sound.ai_files_for("theme:frostmere"):
+			named.append(ResourceLoader.exists("res://assets/sfx/" + str(f)))
+		var want_here = status == "ready"
+		check("pack sounds", named.size() > 0 and named.all(func(x): return x == want_here),
+			"music pack %s, %d of %d keyword/region sounds here" % [status, named.count(true), named.size()])
 
 func _check_saves(main):
 	var path = ProjectSettings.globalize_path(main.save_root)

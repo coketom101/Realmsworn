@@ -8,8 +8,8 @@ version (Microsoft Store and direct download) and the Android version.
 ## The short version
 
 Realmsworn does not collect, store, send or share any personal information. The game plays fully offline. The
-only time it goes online is to look for a newer version of the game, or to download one (or its card pictures)
-when you ask it to, and all of that comes from GitHub, where the game is published.
+only time it goes online is to look for a newer version of the game, or to download one (or its card pictures,
+music and sounds) when you ask it to, and all of that comes from GitHub, where the game is published.
 
 ## What goes over the internet, and when
 
@@ -23,6 +23,14 @@ when you ask it to, and all of that comes from GitHub, where the game is publish
   Android's own installer, which asks you to confirm.
 - **Card pictures on Android.** Only when you choose Download, the Android version fetches its card picture pack from
   the same release page.
+- **Music and sounds.** The Android version and the Windows download fetch their music (and, on Windows, the
+  keyword, region and champion sounds) from the same release page when you choose Download. On Windows it is
+  also fetched without asking right after you updated the game, when the update brings newer music or you had the
+  music before, so an update does not leave the game quieter.
+- **Card art on Windows.** The Windows download fetches its card pictures from the same release page when you
+  choose Download. After an update the game compares the pictures you have with the new version's list and fetches
+  only the changed ones (parts of the same file), without asking. Nothing about you or your pictures is sent: the
+  requests name only the file and which bytes of it.
 
 As with visiting any website, GitHub sees your device's internet address when these requests reach it, under
 GitHub's own privacy statement. Realmsworn receives nothing from these requests and runs no server of its own.

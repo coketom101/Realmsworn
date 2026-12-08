@@ -7,6 +7,8 @@ extends SceneTree
 # APK. Prints ART_PACK_PICTURES=<n>; exits 1 when nothing was packed or a texture is missing.
 # The phone music pack (2026-12-07, src/content/music_pack.gd) is made the same way from another root:
 #   -- <out.pck> core res://assets/music   (every imported track under assets/music/<folder>/ except core)
+# The PC music and sounds pack (2026-12-08, tools/windows/pc_audio.py) names its files in a list instead:
+#   -- <out.pck> list=<file>   (one res:// path per line, e.g. res://assets/sfx/ai/kw_deep.ogg)
 # The packed .import file holds only its [remap] section (2.1): that is all Godot reads to load a picture in an
 # exported game, and the import settings below it were 0.75 kB a picture (6 MB of an 8,301-picture pack).
 const SLIM_DIR = "res://.godot/art_pack_imports"
@@ -40,42 +42,50 @@ func _init():
 	var n = 0
 	var bad = 0
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SLIM_DIR))
-	var kinds = Array(DirAccess.get_directories_at(root))
-	kinds.sort()
-	for kind in kinds:
-		if keep.has(kind):
+	var entries = []   # .import files to pack
+	if keep.size() == 1 and keep[0].begins_with("list="):
+		for line in FileAccess.get_file_as_string(keep[0].substr(5)).split("\n"):
+			if line.strip_edges() != "":
+				entries.append(line.strip_edges() + ".import")
+	else:
+		var kinds = Array(DirAccess.get_directories_at(root))
+		kinds.sort()
+		for kind in kinds:
+			if keep.has(kind):
+				continue
+			var dir = root.path_join(kind)
+			var files = Array(DirAccess.get_files_at(dir))
+			files.sort()
+			for f in files:
+				if f.ends_with(".import"):
+					entries.append(dir.path_join(f))
+	for imp in entries:
+		var cfg = ConfigFile.new()
+		if cfg.load(imp) != OK:
+			printerr("not imported: %s" % imp)
+			bad += 1
 			continue
-		var dir = root.path_join(kind)
-		var files = Array(DirAccess.get_files_at(dir))
-		files.sort()
-		for f in files:
-			if not f.ends_with(".import"):
-				continue
-			var cfg = ConfigFile.new()
-			if cfg.load(dir.path_join(f)) != OK:
-				bad += 1
-				continue
-			var targets = []
-			for key in cfg.get_section_keys("remap") if cfg.has_section("remap") else []:
-				if str(key).begins_with("path"):
-					targets.append(str(cfg.get_value("remap", key)))
-			if targets.is_empty() or targets.any(func(t): return not FileAccess.file_exists(t)):
-				printerr("not imported: %s/%s" % [dir, f])
-				bad += 1
-				continue
-			# PCKPacker reads its files at flush(), so the slim copies stay on disk until then.
-			var slim = SLIM_DIR.path_join("%d.import" % n)
-			var fh = FileAccess.open(slim, FileAccess.WRITE)
-			if fh == null:
-				printerr("cannot write " + slim)
-				bad += 1
-				continue
-			fh.store_string(slim_import(FileAccess.get_file_as_string(dir.path_join(f))))
-			fh.close()
-			pck.add_file(dir.path_join(f), ProjectSettings.globalize_path(slim))
-			for t in targets:
-				pck.add_file(t, ProjectSettings.globalize_path(t))
-			n += 1
+		var targets = []
+		for key in cfg.get_section_keys("remap") if cfg.has_section("remap") else []:
+			if str(key).begins_with("path"):
+				targets.append(str(cfg.get_value("remap", key)))
+		if targets.is_empty() or targets.any(func(t): return not FileAccess.file_exists(t)):
+			printerr("not imported: %s" % imp)
+			bad += 1
+			continue
+		# PCKPacker reads its files at flush(), so the slim copies stay on disk until then.
+		var slim = SLIM_DIR.path_join("%d.import" % n)
+		var fh = FileAccess.open(slim, FileAccess.WRITE)
+		if fh == null:
+			printerr("cannot write " + slim)
+			bad += 1
+			continue
+		fh.store_string(slim_import(FileAccess.get_file_as_string(imp)))
+		fh.close()
+		pck.add_file(imp, ProjectSettings.globalize_path(slim))
+		for t in targets:
+			pck.add_file(t, ProjectSettings.globalize_path(t))
+		n += 1
 	pck.flush()
 	print("ART_PACK_PICTURES=%d" % n)
 	if bad > 0:

@@ -38,6 +38,7 @@ const SFX_DIR = "res://assets/sfx"
 # Keyword, region, set and champion sounds are recipes (sound_map.gd, played by sound_synth.gd): names "kw:<id>",
 # "theme:<region>", "champ:<card>", "champ_up:<card>".
 const SoundMap = preload("res://src/ui/sound_map.gd")
+const MusicPack = preload("res://src/content/music_pack.gd")   # the PC pack holds the keyword/region/champion sounds
 const Synth = preload("res://src/ui/sound_synth.gd")
 const MADE_CACHE_MAX = 160  # made sounds kept at once (a long session meets many champions and keywords)
 # A minor - F - C - G, as frequencies of the three notes in each chord (an octave below middle C and up).
@@ -55,6 +56,7 @@ var _ai_files = null        # name -> [file names] from ai/ai_sfx.json: the Elev
 var classic = false         # settings "sound_style" classic: skip the AI sounds (the CC0 files and made-in-code
                             # sounds are always the fallback for a name without AI files)
 var _streams = {}           # file name -> AudioStream
+var _streams_mounts = 0     # MusicPack.mounts when _streams was last checked (files missing before may be here now)
 var _turn = {}              # name -> how many times it played (picks the next file)
 var _players = []
 var _next_player = 0
@@ -153,6 +155,11 @@ func stream_for(name) -> Variant:
 		var n = int(_turn.get(name, 0))
 		_turn[name] = n + 1
 		var f = files[n % files.size()]
+		if _streams_mounts != MusicPack.mounts:
+			_streams_mounts = MusicPack.mounts
+			for k in _streams.keys():
+				if _streams[k] == null:
+					_streams.erase(k)
 		if not _streams.has(f):
 			var path = "%s/%s" % [SFX_DIR, f]
 			_streams[f] = load(path) if ResourceLoader.exists(path) else null

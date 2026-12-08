@@ -1708,6 +1708,8 @@ func change_hand_card(p, index, cost, power, health):
 	var id = db.with_mods(hand[index], cost, power, health)
 	if id != "":
 		hand[index] = id
+		if cost != 0 or power != 0 or health != 0:
+			fx.append({"t": "hand", "p": p, "index": index, "cost": cost, "power": power, "health": health})   # UI only
 
 # Changes the cost of cards still in the deck (only copies of `only`, or all when it is ""), for this battle.
 func change_deck_cards(p, only, cost):
@@ -2604,6 +2606,7 @@ func _check_deaths():
 					# Recur (astra_rev, Orvanne): the follower goes back on top of its owner's deck instead of the
 					# graveyard, marked so that drawing it summons it (draw_card).
 					players[p]["deck"].insert(0, u["card"])
+					fx.append({"t": "cards", "how": "recur", "p": p, "card": db.strip_mods(u["card"])})   # UI only
 					if not players[p].has("recurring"):
 						players[p]["recurring"] = []
 					players[p]["recurring"].append(u["card"])
@@ -2956,6 +2959,9 @@ func everywhere_list(p) -> Array:
 
 # Records an Everywhere entry. Entries with the same filter and keyword add up, so repeated buffs stay one entry.
 func add_everywhere(p, entry, scope = "game"):
+	# UI only: the cards in hand and the deck light up with the buff (battle_fx.gd)
+	fx.append({"t": "everywhere", "p": p, "power": int(entry.get("power", 0)), "health": int(entry.get("health", 0)),
+		"keyword": str(entry.get("keyword", "")), "only": entry.get("only", {})})
 	var store
 	if scope == "adventure":
 		if typeof(players[p]["persist"].get("everywhere")) != TYPE_ARRAY:

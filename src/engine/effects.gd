@@ -659,8 +659,7 @@ static func run(c, effect, ctx, depth = 0):
 				if spot == -1 or not effect.get("together", false):
 					spot = c.rng.next_int(span)
 				deck.insert(spot, effect["card"])
-				if into_side != p:
-					c.fx.append({"t": "cards", "how": "shuffle", "p": into_side, "card": effect["card"]})   # UI only
+				c.fx.append({"t": "cards", "how": "shuffle", "p": into_side, "card": effect["card"]})   # UI only: it flies into the deck
 		"rally":
 			c.players[p]["attack_token"] = true
 		"share_keywords":
@@ -1129,6 +1128,7 @@ static func _passes(c, effect, u):
 	return true
 
 # Effects on a unit that fly from their source as a bolt of this colour (BattleFx "zap"; damage and drain are "hurt").
+const LIFT_OPS = {"buff": true, "grant_keyword": true, "heal": true, "add_stacks": true, "set_stats": true}
 const ZAP_KINDS = {"kill": "hurt", "recall": "magic", "obliterate": "curse", "transform": "magic", "swap_stats": "curse",
 	"steal_unit": "curse", "capture": "curse", "stun": "stun", "frostbite": "frost", "silence": "curse", "unequip": "curse"}
 
@@ -1175,6 +1175,10 @@ static func _on_target(c, effect, t, ctx, amount):
 	if (effect["op"] in ["damage", "drain"] and amount > 0) or ZAP_KINDS.has(effect["op"]):
 		# UI only (battle_fx.gd): a bolt flies from the source to the unit it hurts, removes, seizes or changes
 		c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "dst": u["uid"], "amount": amount, "kind": ZAP_KINDS.get(effect["op"], "hurt")})
+	elif LIFT_OPS.has(effect["op"]):
+		# UI only (battle_fx.gd): which units a buff, keyword, heal or stacks reached, in order, and from what
+		# (a unit, or the card that rang/was cast: a Chime, a Talisman), so each one lights up in turn
+		c.fx.append({"t": "lift", "p": p, "src": ctx.get("source", -1), "dst": u["uid"], "op": effect["op"], "card": str(ctx.get("event_card", ""))})
 	match effect["op"]:
 		"damage":
 			# spare_allies (Thyra's Hailfall): your own units take none of it but still count as surviving damage.

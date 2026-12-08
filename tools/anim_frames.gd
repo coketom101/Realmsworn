@@ -56,6 +56,11 @@ func _initialize():
 		scenario = "fx_juice"
 		triggers = {12: 28, 90: 29, 170: 30}
 		last = 270
+	if args.size() > 2 and args[2] == "buffs":
+		# buffs you can follow (buff_fx.gd): every ally lit up in turn, then an Everywhere buff and a deck shuffle
+		scenario = "fx_juice"
+		triggers = {12: 31, 100: 32}
+		last = 230
 	if args.size() > 2 and args[2] == "enemy_play":
 		# the enemy plays a unit: shown big in the middle, then it lands in its row
 		triggers = {12: 18}

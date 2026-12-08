@@ -35,6 +35,7 @@ const Juice = preload("res://src/ui/battle_juice.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const Moments = preload("res://src/ui/keyword_moments.gd")
 const Sigils = preload("res://src/ui/keyword_sigils.gd")
+const BuffFx = preload("res://src/ui/buff_fx.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
 const FxTheme = preload("res://src/ui/ui_theme.gd")
 
@@ -245,7 +246,10 @@ static func plan(before, after, events, level):
 			out.append({"anim": "tag", "at": zap_land.get(uid, after_cast) + 0.05, "uid": uid, "text": "TRANSFORMED", "colour": [0.7, 0.85, 1.0]})
 	# cards discarded, burned off the top of a deck or shuffled into the enemy's: a few card faces at that deck
 	var piles = {}
-	for e in events:
+	for e0 in events:
+		var e = e0
+		if e.get("t") == "champion_call" and str(e.get("how", "")) == "shuffle":
+			e = {"t": "cards", "how": "call", "p": int(e.get("p", 0)), "card": str(e.get("card", ""))}   # the champion shuffled in
 		if e.get("t") == "cards":
 			var pk = "%s:%d" % [e["how"], int(e["p"])]
 			if not piles.has(pk):
@@ -353,6 +357,8 @@ static func plan(before, after, events, level):
 	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck, "strikes": n})
 	# keywords doing their job: Barrier bursting, Overwhelm punching through, Lifesteal draining... (keyword_moments.gd)
 	Moments.extra(before, after, events, full, out, {"gap": gap, "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck})
+	# which units a buff reached, one after another, and cards in hand or deck that changed (buff_fx.gd)
+	BuffFx.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck if n > 0 else 0.0})
 	# Health that comes with a stat buff is not healing: the buff chip says it
 	var grown = {}
 	for st in out:
@@ -528,6 +534,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	Moments.flashes = flashes
 	Sigils.speed = speed
 	Sigils.flashes = flashes
+	BuffFx.speed = speed
+	BuffFx.flashes = flashes
 	Moments.schedule_sounds(steps, layer, more.get("sfx", Callable()))
 	# first put every survivor back where it was drawn before, so nothing jumps while the dead fade out
 	var settle_at = 0.0
@@ -604,6 +612,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 		match a:
 			"kw":
 				Moments.play_step(layer, s, widgets, old_rects, orbs, more)
+			"lift", "hand_buff", "everywhere":
+				BuffFx.play_step(layer, s, widgets, orbs, more)
 			"focus":
 				var w = widgets.get(s["uid"])
 				if not is_instance_valid(w):
@@ -1109,13 +1119,21 @@ static func _pile(layer, s, decks, center, make_card, at):
 		# taken from the other side's hand or deck: shown there, then it flies to the thief
 		home = center + Vector2(0, -260 if side == 0 else 260)
 	var words = {"discard": "DISCARDED", "mill": "BURNED", "bury": "BURIED IN ICE", "shuffle": "SHUFFLED IN", "fade": "FADED", "champion_spell": "CHAMPION SPELL",
-		"steal": "STOLEN", "tax": "TAXED +%d" % int(s.get("amount", 1))}
+		"steal": "STOLEN", "tax": "TAXED +%d" % int(s.get("amount", 1)), "recur": "BACK ON TOP", "call": "SHUFFLED IN", "chime": "CHIME RINGS"}
 	var col = {"discard": Color(1.0, 0.6, 0.4), "mill": Color(1.0, 0.5, 0.25), "bury": Color(0.6, 0.85, 1.0), "shuffle": Color(0.8, 0.6, 1.0), "fade": Color(0.7, 0.8, 0.95),
-		"champion_spell": Color(1.0, 0.85, 0.45), "steal": Color(0.75, 0.55, 1.0), "tax": Color(1.0, 0.8, 0.3)}.get(s["how"], Color.WHITE)
+		"champion_spell": Color(1.0, 0.85, 0.45), "steal": Color(0.75, 0.55, 1.0), "tax": Color(1.0, 0.8, 0.3), "recur": Color(0.7, 0.95, 0.8),
+		"call": Color(1.0, 0.85, 0.45), "chime": Color(1.0, 0.9, 0.55)}.get(s["how"], Color.WHITE)
 	var text = words.get(s["how"], "") + ("" if int(s["n"]) <= 1 else " x%d" % int(s["n"]))
 	if s["how"] == "tax":
 		text = words["tax"] if int(s["n"]) <= 1 else "%d CARDS TAXED +%d" % [int(s["n"]), int(s.get("amount", 1))]
-	Juice.callout(layer, text, home + Vector2(0, -90 if side == 0 else 90), at, col, 26, true, "", 0.5)
+	# the words where the cards show: over the middle for cards going in, else by the pile but never past the edge
+	var word_at = home + Vector2(0, -90 if side == 0 else 90)
+	if s["how"] in ["shuffle", "recur", "call"]:
+		word_at = center + Vector2(0, -130 if side == 0 else 130)
+	var wide = layer.get_viewport_rect().size.x if layer.is_inside_tree() else 0.0
+	if wide > 400:
+		word_at.x = clamp(word_at.x, 190.0, wide - 190.0)
+	Juice.callout(layer, text, word_at, at, col, 26, true, "", 0.5)
 	if s["how"] in ["steal", "tax"]:
 		# the effect's own look over the hand it touches (coins raining on a taxed hand, a thief's swirl)
 		Sigils.play(layer, Rect2(home - Vector2(120, 60), Vector2(240, 120)), Sigils.effect_recipe("steal_card" if s["how"] == "steal" else "tax"), at, 1.0)
@@ -1131,7 +1149,7 @@ static func _pile(layer, s, decks, center, make_card, at):
 		card.pivot_offset = card.size / 2
 		var spread = Vector2((k - (s["cards"].size() - 1) / 2.0) * 70.0, 0)
 		var shown = home + spread - card.size / 2 + Vector2(0, -40 if side == 0 else 40)
-		var start = shown if s["how"] != "shuffle" else center + spread - card.size / 2
+		var start = shown if not (s["how"] in ["shuffle", "recur", "call"]) else center + spread - card.size / 2
 		card.global_position = start
 		card.modulate.a = 0.0
 		card.rotation_degrees = (k - 1) * 6.0
@@ -1152,7 +1170,7 @@ static func _pile(layer, s, decks, center, make_card, at):
 			t.tween_property(card, "modulate", Color(1.8, 1.5, 0.6, 1.0), 0.1)
 			t.tween_property(card, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.25)
 			t.tween_property(card, "modulate:a", 0.0, 0.25)
-		elif s["how"] == "shuffle":
+		elif s["how"] in ["shuffle", "recur", "call"]:
 			# flies into the deck and is lost among its cards
 			t.tween_interval(0.25)
 			t.set_parallel(true)

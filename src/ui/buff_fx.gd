@@ -71,6 +71,12 @@ static func extra(before, after, events, full, out, timing):
 	for st in out:
 		if st.get("anim") in ["buff", "debuff", "keyword", "heal"] and when.has(st.get("uid", -1)):
 			st["at"] = max(float(st["at"]), when[st["uid"]])
+		# a stat change wears the colours of the card that gave it (Juice.stat_burst)
+		if st.get("anim") in ["buff", "debuff"] and first.has(st.get("uid", -1)):
+			var e = first[st["uid"]]
+			st["from_card"] = str(e.get("card", ""))
+			if typeof(e.get("src", -1)) == TYPE_INT and int(e.get("src", -1)) >= 0:
+				st["from_uid"] = int(e["src"])
 	# cards in hand that changed (yours only: the enemy's hand stays hidden), one chip per card
 	var hand = {}
 	for e in events:

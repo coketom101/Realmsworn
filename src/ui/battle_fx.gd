@@ -834,11 +834,16 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				if is_instance_valid(w):
 					var col = Color(1.0, 0.84, 0.3) if a == "buff" else Color(0.8, 0.5, 1.0)
 					# the new numbers come after the light and sit above it (Juice.stat_burst), not under it
-					Juice.stat_burst(layer, w, int(s.get("power", 0)), int(s.get("health", 0)), at + 0.18, a == "buff")
+					var region = _stat_region(s, w, widgets, more)
+					Juice.stat_burst(layer, w, int(s.get("power", 0)), int(s.get("health", 0)), at + 0.18, a == "buff", region)
 					if s.get("rise", false):
 						Juice.rise(w, col, at, a == "buff")
 						if a == "buff":
-							Painted.play(layer, "buff", _center_of(w), at, {"seed": int(s["uid"]), "scale": 0.75})
+							# the buff's light takes the colours of the region that gave it, like its plate
+							var look = {"seed": int(s["uid"]), "scale": 0.75}
+							if region != "":
+								look["tint"] = Juice.RegionIcon.colour(region).lightened(0.35)
+							Painted.play(layer, "buff", _center_of(w), at, look)
 					else:
 						_flash(w, Color(1.5, 1.35, 0.8) if a == "buff" else Color(1.2, 0.9, 1.5), at)
 			"keyword":
@@ -941,6 +946,23 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 								"tint": [1.0, 0.6, 0.4] if s["side"] == 1 else [0.6, 0.75, 1.0]})
 
 # A damage or healing number rising from a widget, when the hit lands.
+# The region whose colours a stat change wears: the unit that gave it, else the card that did (more.region_of),
+# else the unit's own.
+static func _stat_region(s, w, widgets, more) -> String:
+	var lookup = more.get("region_of", Callable())
+	var ids = [str(s.get("from_card", ""))]
+	var sw = widgets.get(s.get("from_uid", -1))
+	if is_instance_valid(sw) and "info" in sw:
+		ids.push_front(str(sw.info.get("id", "")))
+	if "info" in w:
+		ids.append(str(w.info.get("id", "")))
+	for id in ids:
+		if id != "" and lookup.is_valid():
+			var r = str(lookup.call(id))
+			if r != "":
+				return r
+	return ""
+
 static func _number(w, text, color, at, font_size = 28, on_orb = false):
 	var t = _tween(w)
 	t.tween_interval(at)

@@ -4078,6 +4078,13 @@ func _plan_fx(old_rects, stale = null):
 	_run_fx.call_deferred(last_fx_plan, layer, unit_widgets.duplicate(), old_rects, nexus_widgets.duplicate(), play_origin, stale, more)
 	play_origin = {}
 
+func _region_of_card(id) -> String:
+	if game == null or str(id) == "":
+		return ""
+	var cards = game.db.cards
+	var c = cards.get(str(id), cards.get(db.base_of(str(id)), {}))
+	return str(c.get("region", "")) if typeof(c) == TYPE_DICTIONARY else ""
+
 func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null, more = {}):
 	if not is_instance_valid(layer):
 		if is_instance_valid(stale):
@@ -4100,6 +4107,7 @@ func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null, 
 		more["deck"] = decks
 		var strip = more.get("foe_hand_node")
 		more["foe_hand"] = strip.get_global_rect() if is_instance_valid(strip) else Rect2()
+		more["region_of"] = func(id): return _region_of_card(id)
 		_fx_sides = {}
 		for st in steps:
 			if st.get("anim", "") == "death" and st.has("card"):
@@ -5624,11 +5632,17 @@ func fx_demo_step(n):
 				return
 			var Fx = load("res://src/engine/effects.gd")
 			fx_before = BattleFx.snapshot(game)
+			# the buffs come from a regional card, so their plates wear its region (Juice.stat_burst)
+			var from = ""
+			for id in db.cards:
+				if str(db.cards[id].get("region", "")) == ("Starweald" if n == 31 else "Crimson Reach") and str(db.cards[id].get("type", "")) == "spell":
+					from = id
+					break
 			if n == 31:
-				Fx.run_list(game, [{"op": "buff", "target": "all_allies", "power": 1, "health": 1}], {"player": ME, "source": mine[0]["uid"]}, 1)
+				Fx.run_list(game, [{"op": "buff", "target": "all_allies", "power": 1, "health": 1}], {"player": ME, "source": -1, "event_card": from}, 1)
 			else:
 				Fx.run_list(game, [{"op": "buff", "target": "all_allies", "power": 1, "health": 0, "everywhere": true},
-					{"op": "shuffle_into_deck", "card": "base:spark", "count": 2}], {"player": ME, "source": mine[0]["uid"]}, 1)
+					{"op": "shuffle_into_deck", "card": "base:spark", "count": 2}], {"player": ME, "source": -1, "event_card": from}, 1)
 			game._resolve_events()
 			_refresh()
 		13:

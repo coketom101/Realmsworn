@@ -79,6 +79,7 @@ var buff_pop = Vector2.ZERO:   # 0..1 swell and green glow of the Power (x) and 
 	set(v):
 		buff_pop = v
 		queue_redraw()
+var buff_tint = Color(0.5, 1.0, 0.55)   # the glow's colour: the region of what gave the buff (battle_juice)
 var lift_home = null   # hand cards: where the card rests; hovering raises it, straight and in front
 var lift_by = 16.0      # hand cards: how far hovering raises it
 var small_lift = false  # the opening hand: a small lift and a slight grow instead of the hand's 1.45x
@@ -526,14 +527,14 @@ func _draw_tile():
 		var buffed_p = int(info["power"]) > int(info.get("base_power", info["power"]))
 		var pr = r * (1.0 + 0.4 * buff_pop.x)
 		if buff_pop.x > 0.0:
-			draw_circle(pc, pr * 1.5, Color(UITheme.good(), 0.35 * buff_pop.x))
+			draw_circle(pc, pr * 1.5, Color(buff_tint, 0.4 * buff_pop.x))
 		_power_badge(pc, pr)
 		_center_text(str(info["power"]), pc, int(round(pr * 1.25)), UITheme.good() if buffed_p else Color.WHITE, true)
 	if info.has("health"):
 		var hc = Vector2(size.x - r - 1.0, stat_y)
 		var hr = r * (1.0 + 0.45 * max(stat_pop, buff_pop.y))
 		if buff_pop.y > 0.0:
-			draw_circle(hc, hr * 1.5, Color(UITheme.good(), 0.35 * buff_pop.y))
+			draw_circle(hc, hr * 1.5, Color(buff_tint, 0.4 * buff_pop.y))
 		_health_badge(hc, hr)
 		var col = Color.WHITE
 		if info.get("damaged", false):

@@ -425,7 +425,8 @@ func test_support_offer_panel_shows_armed_cards_and_hover():
 		widget.mouse_entered.emit()
 		check(ui.inspect_text.contains(run.db.items[pair[1]]["name"]), "hover names the item: " + ui.inspect_text)
 		check(is_instance_valid(ui.inspect_panel) and ui.inspect_panel.visible, "hover shows the big preview")
-		# Clicking a support card picks that champion.
+		# Tapping a support card chooses that champion; a second tap (or SELECT) takes it.
+		widget.pressed.emit()
 		widget.pressed.emit()
 		check(run.state["supports"] == [offer["options"][0]] and run.state["deck"].has(pair[0] + "@" + pair[1]), "clicking a card in the panel picks its champion")
 	ui.abandon_run()

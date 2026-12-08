@@ -55,7 +55,7 @@ func test_portraits_and_adventure_tiles_show_them():
 	ui.use_profile("marks_test")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.progression.apply_run(_won("base:adv_ashen_road", {"prestige": 1}))
-	ui.menus.show_champion_first()
+	ui.menus.adventure_setup().open_home()
 	ui.menus.setup.set_tab("champion")
 	var pick = _named(ui.screen_root, "SetupPick_" + CHAMP.replace(":", "_"))
 	check(pick != null and pick.win_best.get("adventure", "") == "base:adv_ashen_road", "the champion's portrait carries its seal")

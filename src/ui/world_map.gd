@@ -1,0 +1,513 @@
+extends RefCounted
+# The Adventures page (Thomas, 2026-12-08: PoC's flow for PC and phone): a painted world map with a pin per place
+# (src/content/world_maps.gd), the current champion at the bottom left (Champion page, Swap), the Journey and Game
+# modes tiles on the left, and a side panel on the right when a pin is tapped: that place's adventures, the chosen
+# one's picture and details, curses, and START. It replaces the old "Get ready" page as the way into a normal
+# adventure; relics, stars, Marks and looks are set on the champion page. "More options" still opens the old page
+# (duo partner, testing profile) on the same choice.
+const UITheme = preload("res://src/ui/ui_theme.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
+const ArtTile = preload("res://src/ui/art_tile.gd")
+const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
+const Journeys = preload("res://src/progression/journeys.gd")
+const RunExtras = preload("res://src/adventure/run_extras.gd")
+const Prestige = preload("res://src/progression/prestige.gd")
+const WorldMaps = preload("res://src/content/world_maps.gd")
+const WorldMapView = preload("res://src/ui/world_map_view.gd")
+const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
+
+var menus
+var ui
+var champ = ""
+var map_id = ""
+var place_id = ""      # the side panel's place ("" = closed; WorldMaps.OTHER = adventures no pin lists)
+var adventure = ""     # the chosen adventure
+var journey = -1       # the chosen Journey leg (its adventure is `adventure`)
+var prestige = 0
+var back_to = null     # where Back goes (null: the home menu)
+var view = null        # WorldMapView (tests read it)
+var panel_scroll = null
+
+const SIDE_W = 230.0
+
+func _init(menu_screens):
+	menus = menu_screens
+	ui = menus.ui
+
+func db():
+	return ui.db
+
+func prog():
+	return ui.progression
+
+# Opens the page on a champion (default: the one played last) with its next Journey leg chosen.
+func open(champ_id = "", back = null):
+	back_to = back
+	champ = champ_id if champ_id != "" else menus.adventure_setup().last_champion()
+	if champ == "" or not db().champions.has(champ):
+		menus.show_roster(func(id): open(id, back), back if back != null else menus.show_menu)
+		return
+	ui.profile["last_champion"] = champ
+	prestige = 0
+	_choose_next_leg()
+	show()
+
+func _choose_next_leg():
+	var next = menus.adventure_setup().next_leg(champ)
+	adventure = str(next.get("adventure", ""))
+	journey = int(next.get("index", -1))
+	place_id = ""
+	if adventure != "" and db().adventures.has(adventure):
+		map_id = WorldMaps.map_for(adventure, db().adventures[adventure])
+
+# Every adventure this champion can go on (normal first, then Nightmares).
+func adventure_ids() -> Array:
+	var ids = AdventurePicker.new(menus.adventure_setup()).adventure_ids(champ)
+	return ids[0] + ids[1]
+
+func groups() -> Dictionary:
+	return WorldMaps.group(db().adventures, adventure_ids())
+
+func maps_shown() -> Array:
+	return WorldMaps.maps_with(db().adventures, adventure_ids())
+
+func show():
+	if not db().champions.has(champ) or prog().why_locked(champ) != "":
+		open("", back_to)
+		return
+	var shown = maps_shown()
+	if not shown.has(map_id):
+		map_id = shown[0] if not shown.is_empty() else ""
+	var keep = panel_scroll.scroll_vertical if ui.screen == "world_map" and is_instance_valid(panel_scroll) else 0
+	ui.screen = "world_map"
+	menus.selected_champion = champ
+	var page = menus._header("Adventures", true, back)
+	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_theme_constant_override("separation", 0)
+	_map_tabs(page.get_node("TitleBar").get_child(0), shown)
+	var area = Control.new()
+	area.name = "WorldMapArea"
+	area.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	area.clip_contents = true
+	page.add_child(area)
+	var g = groups()
+	var m = WorldMaps.map_of(map_id)
+	view = WorldMapView.new().setup(ArtFolder.find("maps", str(m.get("art", ""))))
+	view.name = "WorldMapView"
+	view.set_anchors_preset(Control.PRESET_FULL_RECT)
+	view.inset_left = SIDE_W + 16.0
+	area.add_child(view)
+	var leg_adv = _leg_adventure()
+	for p in m.get("places", []):
+		if not g.has(p["id"]):
+			continue
+		var ids = g[p["id"]]
+		var pr = WorldMaps.progress(ids, ui.profile["adventures"]["completed"])
+		var open_ids = ids.filter(func(a): return prog().why_adventure_locked(a) == "")
+		var region = str(p.get("regions", [""])[0]) if not p.get("regions", []).is_empty() else ""
+		var pin = WorldMapView.Pin.new().setup_pin(p["name"], region, "%d/%d" % pr, open_ids.is_empty())
+		pin.name = "Pin_" + p["id"]
+		pin.chosen = p["id"] == place_id
+		pin.glow = leg_adv != "" and ids.has(leg_adv)
+		pin.pressed.connect(open_place.bind(p["id"]))
+		view.add_pin(pin, Vector2(float(p["x"]), float(p["y"])))
+	_side(area, g)
+	_champion_chip(area)
+	if place_id != "":
+		_panel(area, g)
+		menus._restore_scroll(panel_scroll, keep)
+	ui.render_count += 1
+
+func back():
+	if back_to != null:
+		back_to.call()
+	else:
+		menus.show_menu()
+
+# The maps along the title bar (Regions, Worlds Beyond, Astralab), only those with adventures for this champion.
+func _map_tabs(bar, shown):
+	if shown.size() < 2:
+		return
+	var row = HBoxContainer.new()
+	row.name = "WorldMapTabs"
+	row.add_theme_constant_override("separation", 6)
+	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.add_child(row)
+	for mid in shown:
+		var b = UITheme.tab(ui._add_button(row, str(WorldMaps.map_of(mid).get("name", mid)), set_map.bind(mid)), mid == map_id)
+		b.name = "MapTab_" + mid
+		b.custom_minimum_size = Vector2(0, 48 if UITheme.phone_pages else 38)
+		b.set_meta("chip", true)
+
+func set_map(mid):
+	if mid == map_id:
+		return
+	map_id = mid
+	place_id = ""
+	ui.sfx("click")
+	show()
+
+# ---------- the left side: Journey, Game modes, adventures with no pin ----------
+func _side(area, g):
+	var col = VBoxContainer.new()
+	col.name = "WorldMapSide"
+	col.position = Vector2(12, 12)
+	col.custom_minimum_size.x = SIDE_W
+	col.add_theme_constant_override("separation", 10)
+	area.add_child(col)
+	var tile_h = 104.0 if UITheme.phone_pages else 116.0
+	var j = Journeys.new(db(), prog())
+	var legs = j.legs(champ)
+	if not legs.is_empty():
+		var done = legs.filter(func(l): return l["done"]).size()
+		var next = menus.adventure_setup().next_leg(champ)
+		var t = ArtTile.new()
+		t.name = "JourneyTile"
+		t.custom_minimum_size = Vector2(SIDE_W, tile_h)
+		t.tag = "%d/%d" % [done, legs.size()]
+		t.selected = journey >= 0
+		var line = ("Next: " + str(next["name"])) if not next.is_empty() else "Every leg done"
+		var pic = AdventurePicker.new(menus.adventure_setup()).leg_picture(champ, next if not next.is_empty() else legs[legs.size() - 1])
+		t.setup("JOURNEY", [line], pic)
+		t.tooltip_text = str(j.template_for(champ).get("name", "Journey")) + "\n" + line
+		if next.is_empty():
+			t.disabled = true
+		else:
+			t.pressed.connect(choose_leg.bind(int(next["index"])))
+		col.add_child(t)
+	var modes = ArtTile.new()
+	modes.name = "ModesTile"
+	modes.custom_minimum_size = Vector2(SIDE_W, tile_h * 0.8)
+	modes.setup("GAME MODES", ["Endless, drafts, daily runs"], ArtFolder.find("backgrounds", "rift_below"))
+	modes.pressed.connect(menus.show_modes)
+	col.add_child(modes)
+	if g.has(WorldMaps.OTHER):
+		var other = ArtTile.new()
+		other.name = "OtherTile"
+		other.custom_minimum_size = Vector2(SIDE_W, tile_h * 0.8)
+		other.selected = place_id == WorldMaps.OTHER
+		other.setup("MORE ADVENTURES", ["%d more" % g[WorldMaps.OTHER].size()], ArtFolder.find("backgrounds", "menu"))
+		other.pressed.connect(open_place.bind(WorldMaps.OTHER))
+		col.add_child(other)
+
+# ---------- the champion at the bottom left ----------
+func _champion_chip(area):
+	var c = db().champions[champ]
+	var chip = PanelContainer.new()
+	chip.name = "ChampionChip"
+	chip.add_theme_stylebox_override("panel", UITheme.glass(false, 12))
+	chip.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	chip.anchor_top = 1.0
+	chip.anchor_bottom = 1.0
+	chip.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	chip.offset_left = 12
+	chip.offset_bottom = -12
+	chip.offset_top = -12
+	area.add_child(chip)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	chip.add_child(row)
+	var por = ChampionPortrait.new().setup("", db().art_file(c["card"]), prog().level(champ), 0, false).with_region(str(c.get("region", "")))
+	por.name = "ChipPortrait"
+	por.custom_minimum_size = Vector2(60, 82) if UITheme.phone_pages else Vector2(66, 90)
+	por.set_meta("zoom_card", c["card"])
+	por.tooltip_text = "%s: champion page" % c["name"]
+	menus.prestige_portrait(por, champ)
+	por.pressed.connect(open_champion_page)
+	row.add_child(por)
+	var info = VBoxContainer.new()
+	info.add_theme_constant_override("separation", 2)
+	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(info)
+	var n = ui._add_label(info, str(c["name"]), 15, UITheme.GOLD_BRIGHT)
+	UITheme.heading(n, 15, UITheme.GOLD_BRIGHT, 1, 700)
+	n.custom_minimum_size.x = 150
+	n.clip_text = true
+	n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	ui._add_label(info, "LEVEL %d" % prog().level(champ), 12, UITheme.TEXT)
+	var stars = menus.StarRow.for_champion(prog(), champ)
+	stars.custom_minimum_size = Vector2(110, 16)
+	info.add_child(stars)
+	var btns = HBoxContainer.new()
+	btns.add_theme_constant_override("separation", 6)
+	info.add_child(btns)
+	var page_b = ui._add_button(btns, "Champion", open_champion_page)
+	page_b.name = "ChipChampionPage"
+	page_b.set_meta("chip", true)
+	page_b.tooltip_text = "Relics, stars, Marks, deck and looks"
+	var swap = ui._add_button(btns, "Swap", swap_champion)
+	swap.name = "ChipSwap"
+	swap.set_meta("chip", true)
+
+func open_champion_page():
+	menus.champion_back = show
+	menus.champion_tab = "gameplan"
+	menus.show_champions(champ)
+
+func swap_champion():
+	menus.show_roster(func(id):
+		champ = id
+		ui.profile["last_champion"] = id
+		prestige = 0
+		_choose_next_leg()
+		show(), show)
+
+# ---------- choosing ----------
+func open_place(pid):
+	place_id = pid
+	var ids = groups().get(pid, [])
+	if not ids.has(adventure):
+		var playable = ids.filter(func(a): return prog().why_adventure_locked(a) == "")
+		adventure = playable[0] if not playable.is_empty() else (ids[0] if not ids.is_empty() else "")
+		journey = menus.adventure_setup().leg_for_adventure(champ, adventure) if adventure != "" else -1
+	ui.sfx("click")
+	show()
+
+func choose_adventure(aid):
+	adventure = aid
+	journey = menus.adventure_setup().leg_for_adventure(champ, aid)
+	ui.sfx("click")
+	show()
+
+func choose_leg(index):
+	var leg = Journeys.new(db(), prog()).leg(champ, index)
+	if leg.is_empty():
+		return
+	adventure = str(leg["adventure"])
+	journey = int(index)
+	if db().adventures.has(adventure):
+		var at = WorldMaps.place_of(adventure, db().adventures[adventure])
+		place_id = at["place"]
+		if at["map"] != "":
+			map_id = at["map"]
+	ui.sfx("click")
+	show()
+
+func close_panel():
+	place_id = ""
+	show()
+
+func _leg_adventure() -> String:
+	var next = menus.adventure_setup().next_leg(champ)
+	return str(next.get("adventure", ""))
+
+# ---------- the side panel ----------
+func panel_width() -> float:
+	return 440.0 if UITheme.phone_pages else 430.0
+
+func _panel(area, g):
+	var ids = g.get(place_id, [])
+	var panel = PanelContainer.new()
+	panel.name = "WorldMapPanel"
+	var sb = UITheme.glass(false, 0)
+	sb.bg_color = Color(0.03, 0.045, 0.11, 0.96)
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+	panel.anchor_left = 1.0
+	panel.offset_left = -panel_width()
+	panel.offset_right = 0
+	panel.offset_top = 0
+	panel.offset_bottom = 0
+	area.add_child(panel)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	panel.add_child(col)
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	col.add_child(head)
+	var p = WorldMaps.place(map_id, place_id)
+	var region = str(p.get("regions", [""])[0]) if not p.get("regions", []).is_empty() else ""
+	if region != "" and RegionIcon.has_icon(region):
+		head.add_child(RegionIcon.make(region, 30))
+	var t = ui._add_label(head, str(p.get("name", "More adventures")).to_upper(), 20, UITheme.GOLD)
+	UITheme.heading(t, 20, UITheme.GOLD, 2, 700)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.clip_text = true
+	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var x = ui._add_button(head, "X", close_panel)
+	x.name = "ClosePanel"
+	x.set_meta("chip", true)
+	x.tooltip_text = "Close"
+	x.custom_minimum_size = Vector2(48, 44)
+	x.size_flags_horizontal = Control.SIZE_SHRINK_END
+	var scroll = ScrollContainer.new()
+	scroll.name = "PanelScroll"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	col.add_child(scroll)
+	panel_scroll = scroll
+	var body = VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 8)
+	scroll.add_child(body)
+	if ids.size() > 1:
+		for aid in ids:
+			_adventure_row(body, aid)
+	if db().adventures.has(adventure) and ids.has(adventure):
+		_details(body, adventure)
+	var foot = HBoxContainer.new()
+	foot.add_theme_constant_override("separation", 8)
+	col.add_child(foot)
+	var more = ui._add_button(foot, "More options", more_options)
+	more.name = "MoreOptions"
+	more.tooltip_text = "Duo partner and the testing profile"
+	var why = why_not_start()
+	var go = UITheme.primary(ui._add_button(foot, "START", start))
+	go.name = "StartAdventure"
+	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	go.custom_minimum_size.y = 56 if UITheme.phone_pages else 50
+	go.disabled = why != ""
+	go.tooltip_text = why if why != "" else "Set out with this champion"
+
+func _adventure_row(body, aid):
+	var adv = db().adventures[aid]
+	var why = prog().why_adventure_locked(aid)
+	var done = int(ui.profile["adventures"]["completed"].get(aid, 0))
+	var b = Button.new()
+	b.name = "AdvRow_" + aid.replace(":", "_")
+	var diff = int(adv.get("difficulty", 1))
+	var mark = "  ✓" if done > 0 else ""
+	b.text = "%s%s   %s" % [str(adv["name"]), mark, ("NIGHTMARE %d" % diff) if adv.get("nightmare", false) else "★".repeat(min(diff, 10))]
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.tooltip_text = str(adv.get("description", "")) if why == "" else "Locked: " + why
+	b.disabled = why != ""
+	b.set_meta("chip", true)
+	UITheme.chip(b, aid == adventure)
+	b.add_theme_font_override("font", UITheme.symbols())
+	b.pressed.connect(choose_adventure.bind(aid))
+	body.add_child(b)
+
+func _details(body, aid):
+	var adv = db().adventures[aid]
+	var tile = ArtTile.new()
+	tile.name = "PanelPicture"
+	tile.custom_minimum_size = Vector2(panel_width() - 40.0, 150 if UITheme.phone_pages else 170)
+	var diff = int(adv.get("difficulty", 1))
+	tile.stars = diff
+	tile.star_total = max(3, diff)
+	if adv.get("nightmare", false):
+		tile.tag = "NIGHTMARE"
+		tile.tag_color = Color(1.0, 0.45, 0.5)
+	tile.setup(str(adv["name"]).to_upper(), [], ArtFolder.find("adventures", aid))
+	tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(tile)
+	var lines = []
+	var locked = prog().why_adventure_locked(aid)
+	if locked != "":
+		lines.append(["Locked: " + locked, UITheme.bad()])
+	if journey >= 0:
+		var leg = Journeys.new(db(), prog()).leg(champ, journey)
+		if not leg.is_empty():
+			lines.append(["JOURNEY LEG %d: %s" % [journey + 1, str(leg["name"]).to_upper()], UITheme.GOLD_BRIGHT])
+			lines.append([str(leg.get("intro", "")), UITheme.TEXT])
+			lines.append(["First clear: " + menus._journey_reward_text(leg["reward"]), UITheme.GOLD])
+	lines.append([str(adv.get("description", "")), UITheme.DIM])
+	var done = int(ui.profile["adventures"]["completed"].get(aid, 0))
+	lines.append([("Completed %d time%s" % [done, "" if done == 1 else "s"]) if done > 0 else "Not completed yet", UITheme.TEXT])
+	var stars = prog().stars(champ)
+	var want = clamp(int(ceil(diff * 0.6)), 0, 6)
+	if not adv.get("nightmare", false) and want > 0:
+		lines.append(["Suggested: %d star%s (you have %d)" % [want, "" if want == 1 else "s", stars], UITheme.GOOD if stars >= want else UITheme.DIM])
+	for l in lines:
+		if str(l[0]) == "":
+			continue
+		var lab = ui._add_label(body, str(l[0]), 13, l[1])
+		lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_prestige_row(body)
+	_curses(body)
+
+# Prestige adventure tiers, once the champion has prestiged.
+func _prestige_row(body):
+	var top = prog().prestige_tier(champ)
+	if top <= 0:
+		return
+	var row = HFlowContainer.new()
+	row.name = "PanelPrestige"
+	row.add_theme_constant_override("h_separation", 6)
+	body.add_child(row)
+	for t in range(top + 1):
+		var b = UITheme.chip(ui._add_button(row, Prestige.tier_name(t), set_prestige.bind(t)), clamp(prestige, 0, top) == t)
+		b.name = "PanelPrestige_%d" % t
+		b.set_meta("chip", true)
+
+func set_prestige(t):
+	prestige = int(t)
+	show()
+
+func curses() -> Array:
+	var won = int(ui.profile.get("adventures", {}).get("won", 0))
+	menus.chosen_curses = RunExtras.valid_curses(db(), menus.chosen_curses, won)
+	return menus.chosen_curses
+
+func _curses(body):
+	if db().curses.is_empty():
+		return
+	var cs = curses()
+	var won = int(ui.profile.get("adventures", {}).get("won", 0))
+	var heat = RunExtras.heat(db(), cs)
+	var pct = RunExtras.reward_percent(heat, prog().economy().get("curses", {}))
+	var title = ui._add_label(body, ("CURSES  -  heat %d, +%d%% rewards" % [heat, pct]) if heat > 0 else "CURSES  -  optional, harder runs pay more", 12, UITheme.GOLD_DIM)
+	title.name = "PanelCursesTitle"
+	var flow = HFlowContainer.new()
+	flow.name = "PanelCurses"
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	body.add_child(flow)
+	for cid in RunExtras.curse_ids(db()):
+		var c = db().curses[cid]
+		var on = cs.has(cid)
+		var why = "" if on else RunExtras.why_not_curse(db(), cid, cs, won)
+		var b = Button.new()
+		b.name = "PanelCurse_" + cid.replace(":", "_")
+		b.text = str(c["name"])
+		b.tooltip_text = "%s\nHeat %d.%s" % [c.get("text", ""), int(c.get("heat", 1)), ("\n" + why) if why != "" else ""]
+		b.disabled = why != ""
+		b.set_meta("chip", true)
+		UITheme.chip(b, on)
+		b.pressed.connect(toggle_curse.bind(cid))
+		flow.add_child(b)
+
+func toggle_curse(cid):
+	var cs = curses()
+	if cs.has(cid):
+		cs.erase(cid)
+	elif RunExtras.why_not_curse(db(), cid, cs, int(ui.profile.get("adventures", {}).get("won", 0))) == "":
+		cs.append(cid)
+	menus.chosen_curses = cs
+	ui.sfx("click")
+	show()
+
+# ---------- setting out ----------
+func plan() -> Dictionary:
+	return {"adventure": adventure, "mode": "", "champion": champ, "second": "", "curses": curses().duplicate(),
+		"journey": journey, "from": "world_map", "prestige": clamp(prestige, 0, prog().prestige_tier(champ))}
+
+func why_not_start() -> String:
+	if not db().adventures.has(adventure):
+		return "Choose an adventure."
+	if prog().why_adventure_locked(adventure) != "":
+		return prog().why_adventure_locked(adventure)
+	var s = menus.adventure_setup()
+	s.plan = plan()
+	return s.why_not_embark()
+
+func start():
+	var why = why_not_start()
+	if why != "":
+		ui.message = why
+		ui.sfx("deny")
+		show()
+		return
+	var s = menus.adventure_setup()
+	s.plan = plan()
+	s.embark()
+
+func more_options():
+	var s = menus.adventure_setup()
+	s.open(adventure, "", champ, "", curses(), "world_map", "options")
+	s.plan["journey"] = journey
+	s.plan["prestige"] = clamp(prestige, 0, prog().prestige_tier(champ))
+	s.show()

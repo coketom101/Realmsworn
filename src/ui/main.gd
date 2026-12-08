@@ -6139,6 +6139,12 @@ func screenshot_setup(scenario):
 		"map_up":   # the map running from the bottom to the top
 			adventure_ui.map_direction = "up"
 			screenshot_setup("map")
+		"map_popup":
+			# PoC's flow: a non-battle stop's small TRAVEL card over the map
+			screenshot_setup("map")
+			var first = run.available_nodes()
+			if not first.is_empty() and is_inside_tree():
+				get_tree().create_timer(0.3).timeout.connect(adventure_ui.open_stop_popup.bind(first[0]))
 		"map_preview", "map_drawer":
 			# the map with a battle's preview open, or with the run panel's drawer open
 			screenshot_setup("map")
@@ -6256,6 +6262,38 @@ func screenshot_setup(scenario):
 			progression.grant_relic("base:relic_old_tome")
 			progression.equip_relic("base:champ_veyra", 0, "base:relic_crimson_vial")
 			progression.equip_relic("base:champ_veyra", 1, "base:relic_old_tome")
+			menus.show_champions("base:champ_veyra")
+		"champion_list":
+			menus.show_champions()
+		"champion_relics", "champion_prestige", "champion_stars":
+			# the champion page with prestige, a signature relic and a carried treasure (Thomas, 2026-12-08)
+			var vid = "base:champ_veyra"
+			progression.add_xp(vid, 25000)
+			profile["prestige"] = {vid: {"tier": 2, "lit": 3}}
+			var loot = progression.all_treasures()
+			if not loot.is_empty():
+				progression.add_to_treasury(loot[0])
+				progression.choose_treasure(vid, loot[0])
+			menus.champion_tab = "gameplan" if scenario == "champion_prestige" else "relics"
+			if scenario == "champion_stars":
+				menus.show_constellation(vid, menus.show_champions.bind(vid))
+			else:
+				menus.show_champions(vid)
+		"home_fresh", "home_collection":   # the PoC-style home with no saved run, and with Collection open
+			saves.delete_run(PROFILE)
+			menus.menu_group = "collection" if scenario == "home_collection" else ""
+			menus.show_menu()
+		"world_map", "world_map_panel", "world_map_beyond":
+			progression.add_xp("base:champ_veyra", 2500)
+			profile["last_champion"] = "base:champ_veyra"
+			menus.world_map().open("base:champ_veyra")
+			if scenario == "world_map_panel":
+				menus.world_map().open_place("crimson_reach")
+			elif scenario == "world_map_beyond":
+				menus.world_map().set_map("beyond_realms")
+		"champion_deck", "champion_looks", "champion_marks":
+			progression.add_xp("base:champ_veyra", 2500)
+			menus.champion_tab = scenario.trim_prefix("champion_")
 			menus.show_champions("base:champ_veyra")
 		"champion_gameplan":
 			progression.add_xp("base:champ_veyra", 2500)

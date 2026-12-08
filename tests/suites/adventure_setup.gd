@@ -198,16 +198,17 @@ func test_journey_legs_from_the_adventure_flow():
 	check(go != null and not go.disabled, "the champion page has an Adventure button")
 	if go != null:
 		go.pressed.emit()
-	check(ui.screen == "adventure_setup" and ui.menus.setup.plan["from"] == "champion_page", "it opens the setup page champion first")
-	ui.menus.setup.back()
-	check(ui.screen == "champions", "and Back returns to the champion page")
+	var wm = ui.menus.world_map()
+	check(ui.screen == "world_map" and wm.champ == CHAMP and wm.journey == 0, "it opens the Adventures map on the champion with its next leg chosen (%s)" % ui.screen)
+	wm.back()
+	check(ui.screen == "champion", "and Back returns to the champion page (%s)" % ui.screen)
 	var ready = _named(ui.screen_root, "JourneyGetReady0")
-	check(ready != null, "the champion page's Journey legs open the setup page too")
+	check(ready != null, "the champion page's Journey legs open the map too")
 	if ready != null:
 		ready.pressed.emit()
-	check(ui.screen == "adventure_setup" and int(ui.menus.setup.plan["journey"]) == 0, "with that leg chosen")
-	ui.menus.setup.embark()
-	check(ui.run != null and ui.run.state.get("journey", {}).get("leg", -1) == 0, "and EMBARK sets out on it")
+	check(ui.screen == "world_map" and wm.journey == 0 and wm.place_id != "" and _named(ui.screen_root, "StartAdventure") != null, "with that leg chosen and its side panel open")
+	wm.start()
+	check(ui.run != null and ui.run.state.get("journey", {}).get("leg", -1) == 0, "and START sets out on it")
 	ui.abandon_run()
 	ui.menus.champion_tab = "gameplan"
 	completed = true
@@ -255,5 +256,5 @@ func test_a_finished_run_starts_a_new_adventure_or_plays_again():
 	check(fresh != null and fresh.text == "Start a new adventure", "Start a new adventure")
 	if fresh != null:
 		fresh.pressed.emit()
-	check(ui.run == null and ui.screen == "adventure_setup" and ui.menus.setup.tab == "champion" and ui.saves.load_run(ui.PROFILE) == null, "goes to the one-screen adventure page on its Champion tab, not the main menu (%s)" % ui.screen)
+	check(ui.run == null and ui.screen == "world_map" and ui.saves.load_run(ui.PROFILE) == null, "goes to the Adventures map, not the main menu (%s)" % ui.screen)
 	completed = true

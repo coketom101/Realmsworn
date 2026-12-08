@@ -307,7 +307,9 @@ func set_tab(t):
 	show()
 
 func back():
-	if plan.get("from", "") == "home":
+	if plan.get("from", "") == "world_map":
+		menus.world_map().show()
+	elif plan.get("from", "") == "home":
 		menus.show_menu()
 	elif plan.get("from", "") == "journeys":
 		show_champion_first()
@@ -988,7 +990,7 @@ func _looks_tab(body, champ):
 			if cos.is_owned(id):
 				b.pressed.connect(set_look.bind(champ, slot, id))
 		if slot == "pet":
-			var more = ui._add_button(flow, "Adopt pets (%d more)" % locked if locked > 0 else "Open Pets", func(): menus.show_pets(show))
+			var more = ui._add_button(flow, "Adopt pets (%d more)" % locked if locked > 0 else "Open Pets", func(): menus.show_pets(menus.refresh_champion.bind(champ)))
 			more.name = "LooksOpenPets"
 			more.custom_minimum_size = LOOK_TILE * Vector2(1, 0.5)
 			more.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -1077,12 +1079,12 @@ func set_look(champ, slot, id):
 	elif not cos.equip_for(champ, id):
 		ui.message = cos.unlock_text(id)
 		ui.sfx("deny")
-		show()
+		menus.refresh_champion(champ)
 		return
 	ui.save_profile()
 	ui.apply_cosmetics()
 	ui.sfx("click")
-	show()
+	menus.refresh_champion(champ)
 
 # ---------- one screen: the Options tab (curses and a duo partner) ----------
 func _options_tab(body):

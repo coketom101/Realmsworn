@@ -61,20 +61,22 @@ func test_the_phone_home_screen():
 	check(UITheme.phone and UITheme.phone_pages, "the phone layout is on")
 	check(TouchInput.min_button_h == SettingsModel.PHONE_BUTTON_H, "buttons are finger sized")
 	ui.menus.show_menu()
-	var pills = _last(ui, "PhonePills")
-	check(pills != null, "the phone home has its row of pills")
-	if pills != null:
-		var names = pills.get_children().map(func(b): return str(b.name))
-		for key in ["collection", "battles", "create", "tutorial", "settings", "exit"]:
-			check(names.has("Menu_" + key), "the pill row holds " + key)
+	# one home for PC and phone since 2026-12-08 (PoC layout): a rail of icon buttons, pills along the top
+	var rail = _last(ui, "HomeRail")
+	check(rail != null, "the phone home has its rail")
+	if rail != null:
+		for n in ["Menu_home", "Menu_play", "HomeTileChampions", "HomeTileQuests", "Menu_collection", "Menu_battles", "Menu_create", "Menu_settings", "Menu_exit"]:
+			check(rail.find_child(n, true, false) is Button, "the rail holds " + n)
+	var pills = _last(ui, "HomePills")
+	check(pills != null and pills.find_child("Menu_tutorial", true, false) != null, "Tutorial is a pill on Home")
 	ui.menus.toggle_menu_group("collection")
-	pills = _last(ui, "PhonePills")
+	pills = _last(ui, "HomePills")
 	var names2 = pills.get_children().map(func(b): return str(b.name)) if pills != null else []
-	check(names2.has("Menu_cards") and names2.has("Menu_codex") and names2.has("Menu_cache"), "a group opens in the row")
+	check(names2.has("Menu_cards") and names2.has("Menu_codex") and names2.has("Menu_cache"), "a group opens in the pills")
 	ui.menus.toggle_menu_group("collection")
 	_reset(ui)
 	ui.menus.show_menu()
-	check(_page(ui) != null and _page(ui).find_child("PhonePills", true, false) == null, "the PC home has no pills")
+	check(_page(ui) != null and _page(ui).find_child("HomeRail", true, false) != null, "the PC home has the same rail")
 	check(UITheme.fs(25) == 25 and TouchInput.min_button_h == TouchInput.MIN_BUTTON_H, "and the PC sizes are back")
 	ui.free()
 	completed = true

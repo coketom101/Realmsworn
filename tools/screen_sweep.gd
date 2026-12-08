@@ -82,7 +82,6 @@ func _run():
 	steps.append(["home", func(): ui.show_menu()])
 	steps.append(["home: collection group", func(): M.toggle_menu_group("collection")])
 	steps.append(["adventures", func(): M.show_adventures()])
-	steps.append(["adventures: by champion", func(): M.show_journey_champions()])
 	steps.append(["adventure champions", func(): M.show_adventure_champions(adv)])
 	steps.append(["modes", func(): M.show_modes()])
 	steps.append(["champions", func(): M.show_champions()])
@@ -92,7 +91,7 @@ func _run():
 	steps.append(["constellation", func(): M.show_constellation(champ)])
 	steps.append(["constellation again", func(): M.show_constellation(ids[3])])
 	steps.append(["setup page", func(): M.adventure_setup().open_champion(champ)])
-	for t in ["stars", "marks", "deck", "gameplan", "relics"]:
+	for t in ["champion", "adventure", "options", "relics"]:
 		steps.append(["setup tab " + t, func(): M.adventure_setup().set_tab(t)])
 	steps.append(["setup: adventure picker", func(): M.adventure_setup().open_picker()])
 	steps.append(["quests", func(): M.show_quests()])

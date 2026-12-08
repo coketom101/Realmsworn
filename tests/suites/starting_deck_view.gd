@@ -12,12 +12,11 @@ func _find(node, name) -> Variant:
 			return f
 	return null
 
-func test_setup_page_shows_the_starting_deck():
+func test_champion_page_shows_the_starting_deck():
+	# the setup page's Deck tab went in the PoC pass (2026-12-08): the champion page is the one place for it
 	var ui = make_ui(5)
-	var setup = ui.menus.adventure_setup()
-	setup.open_champion(CHAMP)
-	check(_find(ui.screen_root, "SetupTab_deck") != null, "the setup page has a Deck tab")
-	setup.set_tab("deck")
+	ui.menus.champion_tab = "deck"
+	ui.menus.show_champions(CHAMP)
 	var flow = _find(ui.screen_root, "StartingDeck")
 	check(flow != null, "it shows the starting deck")
 	var c = ui.db.champions[CHAMP]

@@ -2,22 +2,13 @@ extends "res://tests/suite.gd"
 # Screens in the astralab.win look: title bars, adventure picture tiles, the run panel's deck rows and the shop counter.
 const SaveSystem = preload("res://src/save/save_system.gd")
 
-func test_adventure_tiles():
+func test_adventure_list_is_the_world_map():
+	# the picture-tile list went in the PoC pass (2026-12-08): adventures are places on the painted world map
 	var ui = runner.make_adventure_ui()
 	ui.menus.show_adventures()
-	check(ui.screen_root.find_child("TitleBar", true, false) != null, "the screen has a title bar")
-	var first = ui.screen_root.find_child("Adventure_base_adv_ashen_road", true, false)
-	check(first != null and not first.disabled and first.locked_reason == "", "the first adventure is an open tile")
-	check(first != null and first.title == "THE ASHEN ROAD" and first.stars >= 1, "it shows its name and difficulty")
-	var locked = []
-	for id in ui.db.adventures:
-		var t = ui.screen_root.find_child("Adventure_" + id.replace(":", "_"), true, false)
-		if t != null and t.locked_reason != "":
-			locked.append(t)
-	check(not locked.is_empty() and locked.all(func(t): return t.disabled), "locked adventures are dimmed tiles that cannot be pressed")
-	if first != null:
-		first.pressed.emit()
-	check(ui.screen == "adventure_champions", "pressing a tile goes on to the champions")
+	check(ui.screen == "world_map", "the adventure list opens the world map (%s)" % ui.screen)
+	var pins = ui.screen_root.find_children("Pin_*", "", true, false)
+	check(not pins.is_empty(), "with its places (%d)" % pins.size())
 	completed = true
 
 func test_run_panel_and_shop_counter():

@@ -112,7 +112,7 @@ func _stars(body, champ):
 	for n in range(7):
 		_chip(row, "%d STAR%s" % [n, "" if n == 1 else "S"], false, set_stars.bind(champ, n, bonus), "TestStars_%d" % n)
 	_chip(row, "BONUS STARS %s" % ("ON" if bonus else "OFF"), bonus, set_stars.bind(champ, count, not bonus), "TestBonus")
-	_note(body, "Tap a star to switch just that one on or off. Change the constellation variant on the Stars tab.")
+	_note(body, "Tap a star to switch just that one on or off. Change the constellation variant on the champion page's Constellation.")
 	var nodes = db().constellations[const_id]["nodes"].duplicate()
 	nodes.sort_custom(func(a, b): return [0 if a["kind"] == "star" else 1, int(a.get("star", 9)), str(a["id"])] < [0 if b["kind"] == "star" else 1, int(b.get("star", 9)), str(b["id"])])
 	var each = _flow(body, "TestStarEach")

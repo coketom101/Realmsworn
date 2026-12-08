@@ -44,14 +44,14 @@ func test_picking_a_champion_opens_the_setup_page():
 	var footer = _named(ui.screen_root, "SetupFooter")
 	var body = _named(ui.screen_root, "SetupBody")
 	check(embark != null and footer != null and _inside(embark, footer) and not _inside(embark, body), "EMBARK sits under the page, outside the scroll list")
-	for t in ["relics", "stars", "marks", "gameplan"]:
-		check(_named(ui.screen_root, "SetupTab_" + t) != null, "a %s tab" % t)
+	for t in ["relics", "options"]:
+		check(_named(ui.screen_root, "SetupTab_" + t) != null, "a %s section" % t)
 	var pick = _named(ui.screen_root, "ChooseAdventure")
 	check(pick != null and _inside(pick, footer), "CHOOSE ADVENTURE sits in the footer beside EMBARK")
 	check(_named(ui.screen_root, "RelicSlot0") != null and _named(ui.screen_root, "SignatureSlot") != null, "the relic slots are the champion page's")
-	for t in ["stars", "marks", "gameplan"]:
+	for t in ["options", "relics"]:
 		ui.menus.setup.set_tab(t)
-		check(ui.screen == "adventure_setup" and _named(ui.screen_root, "Embark") != null, "the %s tab draws on the setup page" % t)
+		check(ui.screen == "adventure_setup" and _named(ui.screen_root, "Embark") != null, "the %s section draws on the setup page" % t)
 	completed = true
 
 func test_relics_change_on_the_setup_page_and_the_run_takes_them():
@@ -84,46 +84,21 @@ func test_relics_change_on_the_setup_page_and_the_run_takes_them():
 	ui.progression.equip_relic(CHAMP, 0, "")
 	completed = true
 
-func test_stars_and_variants_change_on_the_setup_page():
+func test_the_champion_page_row_opens_the_champion_page_and_comes_back():
+	# PoC (2026-12-08): stars, Marks, looks, deck and plan live on the champion page only; this page links to it
 	var ui = _setup_ui(43)
-	for k in ["wild_fragments", "gemstones"]:
-		ui.progression.add_currency(k, 5000)
-	for k in ["star_crystals", "nova_crystals", "fragments"]:
-		ui.progression.add_currency(ui.progression.currency_key(CHAMP, k), 50)
-	ui.menus.adventure_setup().open(ADV, "", CHAMP, "", [], "champions", "stars")
-	var cid = ui.progression.active_constellation(CHAMP)
-	var open = ""
-	for n in ui.db.constellations[cid]["nodes"]:
-		if ui.progression.why_cannot_unlock(cid, n["id"]) == "":
-			open = n["id"]
-			break
-	check(_named(ui.screen_root, "Star_s1") != null, "every star is a row with its text")
-	if open != "":
-		var b = _named(ui.screen_root, "Unlock_" + open)
-		check(b != null, "an open star has an Unlock button")
-		if b != null:
-			b.pressed.emit()
-		check(ui.progression.node_unlocked(cid, open) and ui.screen == "adventure_setup", "Unlock buys the star and stays here")
-	# the star map opens from here and its Back comes back
-	ui.menus.setup.open_constellation()
-	check(ui.screen == "constellation", "the star map opens")
-	var back = ui.screen_root.find_children("*", "Button", true, false).filter(func(x): return x.has_meta("back"))
-	check(not back.is_empty(), "the star map has a Back")
+	for t in ["stars", "marks", "looks", "deck", "gameplan"]:
+		check(_named(ui.screen_root, "SetupTab_" + t) == null, "no %s tab here any more" % t)
+	var b = _named(ui.screen_root, "SetupChampionPage")
+	check(b != null, "a Champion page row")
+	if b != null:
+		b.pressed.emit()
+	check(ui.screen == "champion" and ui.menus.selected_champion == CHAMP, "it opens this champion's page (%s)" % ui.screen)
+	var back = ui.screen_root.find_children("*", "Button", true, false).filter(func(x): return x.has_meta("back") and not x.is_queued_for_deletion())
+	check(not back.is_empty(), "the champion page has a Back")
 	if not back.is_empty():
-		back[-1].pressed.emit()   # the newest screen's (the old one is freed at the end of the frame)
-	check(ui.screen == "adventure_setup", "and Back returns to the setup page (%s)" % ui.screen)
-	# variants switch here when a champion has more than one
-	for champ in ui.db.champions:
-		var ids = ui.progression.constellations_for(champ)
-		if ids.size() > 1:
-			ui.menus.adventure_setup().open(ADV, "", champ, "", [], "champions", "stars")
-			var other = ids[1] if ui.progression.active_constellation(champ) == ids[0] else ids[0]
-			var vb = _named(ui.screen_root, "Variant_" + other.replace(":", "_"))
-			check(vb != null, "variant buttons for " + champ)
-			if vb != null:
-				vb.pressed.emit()
-			check(ui.progression.active_constellation(champ) == other, "a variant button switches the constellation")
-			break
+		back[-1].pressed.emit()
+	check(ui.screen == "adventure_setup" and ui.menus.setup.champion() == CHAMP, "and Back returns to the setup page (%s)" % ui.screen)
 	completed = true
 
 func test_journey_legs_from_the_adventure_flow():
@@ -156,11 +131,9 @@ func test_journey_legs_from_the_adventure_flow():
 	ui.menus.setup.embark()
 	check(ui.run != null and ui.run.state.get("journey", {}).get("leg", -1) == 0, "EMBARK starts the Journey leg")
 	ui.abandon_run()
-	# champion first: the BY CHAMPION tab of the adventure list
+	# PoC (2026-12-08): the old adventure list is gone; it lands on the painted world map
 	ui.menus.show_adventures()
-	check(_named(ui.screen_root, "JourneysTab") != null, "the adventure list has a By champion tab")
-	ui.menus.adventure_setup().show_champion_first()   # the champion grid (Adventure on the home menu opens the one-screen page now)
-	check(ui.screen == "journey_champions" and ui.menus.setup.journey_flow != null and ui.menus.setup.journey_flow.get_child_count() > 0, "it lists champions")
+	check(ui.screen == "world_map", "the adventure list is the world map now (%s)" % ui.screen)
 	ui.menus.setup.open_champion(CHAMP)
 	check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "relics", "a champion opens on its relics (set up the champion first)")
 	check(ui.menus.setup.plan["adventure"] == first["adventure"] and int(ui.menus.setup.plan["journey"]) == 0, "with its next Journey leg chosen")
@@ -190,7 +163,7 @@ func test_journey_legs_from_the_adventure_flow():
 	ui.menus.setup.picker.back()
 	check(ui.screen == "adventure_setup", "the picture choice's Back returns to the setup page")
 	ui.menus.setup.back()
-	check(ui.screen == "journey_champions", "Back returns to the champion list")
+	check(ui.screen == "world_map", "Back returns to the world map (%s)" % ui.screen)
 	# the Champions section sets out through the same page
 	ui.menus.champion_tab = "journey"
 	ui.menus.show_champions(CHAMP)

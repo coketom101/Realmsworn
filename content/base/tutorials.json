@@ -1102,10 +1102,10 @@
       "id": "adventure_setup",
       "name": "The Adventure page",
       "screen": "adventure_setup",
-      "description": "Where every adventure starts: champion, Journey, relics, stars and Mark.",
+      "description": "Where every adventure starts: champion, Journey, relics and options.",
       "steps": [
         {
-          "text": "This is the Adventure page, where every adventure starts. On the left: the champion you play and the adventure you set out on. Choose another champion on the Champion tab.",
+          "text": "This is the Adventure page, where every adventure starts. On the left: the champion you play and the adventure you set out on. Choose another champion in the Champion section.",
           "tab": "champion",
           "target": "SetupChampion"
         },
@@ -1120,17 +1120,12 @@
           "target": "RelicSlots"
         },
         {
-          "text": "Stars: each champion has six star powers that change how it plays, and bonus stars. Unlock them with that champion's fragments and star crystals (bonus stars take gemstones), which adventures pay out. Stars are yours for good.",
-          "tab": "stars",
-          "target": "SetupBody"
+          "text": "Stars, Marks, looks and the starting deck are on the champion's own page: tap Champion page under the list. Its Back brings you here again.",
+          "tab": "relics",
+          "target": "SetupChampionPage"
         },
         {
-          "text": "Mark: every champion has a Mark of its own. Buy it once with stardust and gemstones; from 3 stars it is bound, and its power joins you in every adventure.",
-          "tab": "marks",
-          "target": "SetupBody"
-        },
-        {
-          "text": "Deck shows the starting deck and Plan explains how the champion wins. Every adventure also gives your champion XP: levels (up to 50) add Nexus health, rerolls, revives and more. Press EMBARK when you are ready. Have fun!",
+          "text": "Every adventure gives your champion XP: levels (up to 50) add Nexus health, rerolls, revives and more. Press EMBARK when you are ready. Have fun!",
           "tab": "champion",
           "target": "Embark"
         }

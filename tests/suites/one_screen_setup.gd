@@ -44,7 +44,7 @@ func test_adventure_opens_one_screen_on_the_last_champion():
 	var setup = ui.menus.setup
 	check(ui.screen == "adventure_setup" and setup.tab == "champion", "Adventure opens the one-screen page on its Champion tab (%s, %s)" % [ui.screen, setup.tab])
 	check(setup.champion() == CHAMP, "on the champion played last")
-	for t in ["champion", "adventure", "relics", "stars", "marks", "looks", "deck", "gameplan", "options"]:
+	for t in ["champion", "adventure", "relics", "options"]:
 		check(_named(ui.screen_root, "SetupTab_" + t) != null, "a %s tab" % t)
 	check(_named(ui.screen_root, "SetupChampions") != null and setup.pick_flow != null and setup.pick_flow.get_child_count() > 0, "the Champion tab lists champions")
 	check(_named(ui.screen_root, "SetupPick_" + CHAMP.replace(":", "_")) != null, "with the chosen one among them")

@@ -9194,6 +9194,20 @@
           "effects": 0.45,
           "gems": 2
         }
+      },
+      "enemy_scaling_from": {
+        "4": {
+          "prestige": false,
+          "nexus": {
+            "encounter": 1.9,
+            "elite": 2.0,
+            "boss": 2.1
+          },
+          "threat": {
+            "stats": 0.75,
+            "effects": 0.5
+          }
+        }
       }
     },
     {
@@ -11219,6 +11233,20 @@
           "stats": 0.9,
           "effects": 0.45,
           "gems": 2
+        }
+      },
+      "enemy_scaling_from": {
+        "4": {
+          "prestige": false,
+          "nexus": {
+            "encounter": 2.2,
+            "elite": 2.3,
+            "boss": 2.5
+          },
+          "threat": {
+            "stats": 1.15,
+            "effects": 0.6
+          }
         }
       }
     }

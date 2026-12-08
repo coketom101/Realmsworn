@@ -26,7 +26,7 @@
       ],
       "level_rewards": [
         {
-          "level": 3,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -68,7 +68,7 @@
           "text": "Unlock the Bottomless Coin Purse relic"
         },
         {
-          "level": 11,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -114,6 +114,52 @@
             ]
           },
           "text": "Your Vault Guardians start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:call_in_the_debt",
+                "item": "base:item_echo_rune"
+              }
+            ]
+          },
+          "text": "Your Call in the Debts start with Echo Rune (the spell happens twice)"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "cards": [
+              "hellbreak:coin_eyed_clerk",
+              "hellbreak:coin_eyed_clerk"
+            ]
+          },
+          "text": "Add 2 Coin-Eyed Clerks to the starting deck"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:coin_eyed_clerk",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:debt_collector",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:loan_shark_imp",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:vault_guardian",
+                "item": "base:item_hallowed_censer"
+              }
+            ]
+          },
+          "text": "Your followers start with Hallowed Censer (+1|+1 and Hallowed)"
         }
       ],
       "synergies": [
@@ -149,7 +195,7 @@
       ],
       "level_rewards": [
         {
-          "level": 3,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -191,7 +237,7 @@
           "text": "Unlock the Unmarked Blood Bag relic"
         },
         {
-          "level": 11,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -237,6 +283,40 @@
             ]
           },
           "text": "Your Failed Experiments start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "cards": [
+              "hellbreak:failed_experiment",
+              "hellbreak:failed_experiment"
+            ]
+          },
+          "text": "Add 2 Failed Experiments to the starting deck"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:failed_experiment",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:lab_orderly",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:night_nurse",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:test_subject",
+                "item": "base:item_hallowed_censer"
+              }
+            ]
+          },
+          "text": "Your followers start with Hallowed Censer (+1|+1 and Hallowed)"
         }
       ],
       "synergies": [
@@ -272,7 +352,7 @@
       ],
       "level_rewards": [
         {
-          "level": 3,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -314,7 +394,7 @@
           "text": "Unlock the Antler Charm relic"
         },
         {
-          "level": 11,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -360,6 +440,52 @@
             ]
           },
           "text": "Your Thorn Stalkers start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:call_the_hunt",
+                "item": "base:item_echo_rune"
+              }
+            ]
+          },
+          "text": "Your Call the Hunts start with Echo Rune (the spell happens twice)"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "cards": [
+              "hellbreak:park_ranger",
+              "hellbreak:park_ranger"
+            ]
+          },
+          "text": "Add 2 Fallen Rangers to the starting deck"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:bloodhound",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:park_ranger",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:taxidermist",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:thorn_stalker",
+                "item": "base:item_hallowed_censer"
+              }
+            ]
+          },
+          "text": "Your followers start with Hallowed Censer (+1|+1 and Hallowed)"
         }
       ],
       "synergies": [

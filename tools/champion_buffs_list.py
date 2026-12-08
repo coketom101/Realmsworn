@@ -471,3 +471,143 @@ text("expansion1:teodric", "When you cast a spell: Grant me +0|+1.", "When you c
 val("base:rhoswen_2", "level_paths.0.at_least", 7, 5)
 text("base:rhoswen_2", "Level up: 7 ally blocks", "Level up: 5 ally blocks")
 text("expansion1:tessaly", "Level up: play 1 Knots.", "Level up: play 1 Knot.")
+
+# ---- feel pass (2026-12-08, Thomas: "yes please" to buffing the Hellbreak champions and Celandine). Whole adventures,
+# 12 runs Nightmare Ashen Road at max stars / 10 runs Ashen Road at level 1 (roster ~65% / ~63%): Sol 2/12 4/10,
+# Ambrose 4 3, Bridget 5 8, Rhea 5 4, Harrow 6 5, Teo 7 5 (second level-up in 6% of fresh battles), Vaultmaw 8 4,
+# Cressida 10 3, Celandine 12 4 (slow to level fresh), Gorrow 10 6. Velvetine (11, 8) needs nothing.
+# Most of their deck cards also fill the Hellbreak adventure's enemy lists, so those stay as they are: the buffs go on
+# levelled forms, free cards, level-up targets and level rewards (the level-3 item now comes at level 1).
+def early_item(champ, before=3, index=0):
+    val(champ, "level_rewards.%d.level" % index, before, 1)
+
+
+# Sol Gallagher: sturdier at every form, the second level-up sooner, his own Arms hit harder.
+stats('hellbreak:sol', (4, 4), (4, 5))
+stats('hellbreak:sol_2', (5, 5), (7, 7))
+stats('hellbreak:sol_3', (7, 7), (9, 9))
+level('hellbreak:sol_2', 10, 7)
+stats('hellbreak:chainbreaker_crowbar', (1, 1), (2, 1))
+stats('hellbreak:grin_machete', (2, 1), (2, 2))
+early_item('hellbreak:champ_sol')
+
+# Ambrose Holt: a body that can hold the line while the Hour builds, and Severance from 8+ Hour once levelled.
+stats('hellbreak:ambrose', (3, 5), (4, 5))
+stats('hellbreak:ambrose_2', (5, 6), (7, 8))
+stats('hellbreak:ambrose_3', (7, 8), (9, 10))
+val('hellbreak:ambrose_2', "abilities.1.conditions.0.right", 10, 8)
+text('hellbreak:ambrose_2', "If you have 10+ Hour", "If you have 8+ Hour")
+early_item('hellbreak:champ_ambrose')
+
+# Bridget Kane: bigger forms and guns.
+stats('hellbreak:bridget', (2, 4), (3, 4))
+stats('hellbreak:bridget_2', (4, 5), (6, 7))
+stats('hellbreak:bridget_3', (6, 6), (8, 8))
+stats('hellbreak:scattergun', (2, 0), (2, 1))
+stats('hellbreak:rattle_gun', (2, 1), (3, 1))
+
+# Rhea Brandt: a 3|3 that dies to anything; the second level-up two throws sooner.
+stats('hellbreak:rhea', (3, 3), (3, 4))
+stats('hellbreak:rhea_2', (5, 4), (7, 6))
+stats('hellbreak:rhea_3', (7, 5), (9, 7))
+level('hellbreak:rhea_2', 7, 5)
+early_item('hellbreak:champ_rhea')
+
+# Harrow Crane (his first form is a Hellbreak enemy too): bigger levelled forms, second level-up one Trophy sooner.
+stats('hellbreak:harrow_2', (7, 7), (9, 9))
+stats('hellbreak:harrow_3', (9, 9), (11, 11))
+level('hellbreak:harrow_2', 5, 4)
+early_item('hellbreak:champ_harrow')
+
+# Teo Brannick: levelled in half his fresh battles and almost never twice.
+stats('hellbreak:teo', (3, 4), (4, 4))
+stats('hellbreak:teo_2', (5, 5), (7, 7))
+stats('hellbreak:teo_3', (7, 7), (9, 9))
+val('hellbreak:teo', "level_up.at_least", 2, 1)
+text('hellbreak:teo', "swapped equipment 2 times", "swapped equipment once")
+level('hellbreak:teo_2', 5, 3)
+stats('hellbreak:ward_rig', (0, 2), (0, 3))
+early_item('hellbreak:champ_teo')
+
+# Vaultmaw (his first form is a Hellbreak enemy too).
+stats('hellbreak:vaultmaw_2', (5, 7), (7, 9))
+stats('hellbreak:vaultmaw_3', (7, 9), (9, 11))
+level('hellbreak:vaultmaw_2', 10, 8)
+early_item('hellbreak:champ_vaultmaw')
+
+# Cressida Lune (her first form is a Hellbreak enemy too): weak at level 1.
+stats('hellbreak:cressida_2', (4, 5), (5, 6))
+stats('hellbreak:cressida_3', (6, 7), (7, 8))
+level('hellbreak:cressida_2', 15, 12)
+early_item('hellbreak:champ_cressida')
+
+# Celandine Galefair: fine at max stars, slow to level at level 1 (first level-up in 59% of battles, second 22%).
+stats('expansion1:celandine', (2, 4), (3, 4))
+stats('expansion1:celandine_2', (4, 6), (5, 6))
+stats('expansion1:celandine_3', (6, 8), (7, 9))
+level('expansion1:celandine', 8, 6)
+level('expansion1:celandine_2', 20, 14)
+early_item('expansion1:champ_celandine', 3, 1)
+
+# Gorrow (his first form is a Hellbreak enemy too): second level-up in 35% of fresh battles.
+stats('hellbreak:gorrow_2', (6, 8), (7, 9))
+stats('hellbreak:gorrow_3', (9, 11), (10, 12))
+level('hellbreak:gorrow_2', 7, 5)
+
+# ---- feel pass, second round: the stats above moved level-ups more than wins (12 runs: 80 -> 82 Nightmare wins of 132,
+# fresh 54 -> 54 of 110). Each fresh-weak champion now gets its level-11 Padded Vest at level 1, and each Nightmare-weak
+# one a level-16 Echo Rune on the spell that drives its plan (level rewards only reach the player's own deck).
+for _champ, _i in (("hellbreak:champ_sol", 4), ("hellbreak:champ_ambrose", 4), ("hellbreak:champ_rhea", 4),
+                   ("hellbreak:champ_harrow", 4), ("hellbreak:champ_teo", 4), ("hellbreak:champ_vaultmaw", 4),
+                   ("hellbreak:champ_cressida", 4), ("expansion1:champ_celandine", 5)):
+    val(_champ, "level_rewards.%d.level" % _i, 11, 1)
+
+
+def echo(champ, spell, name):
+    add(champ, "level_rewards", {"level": 16, "reward": {"items": [{"card": spell, "item": "base:item_echo_rune"}]},
+                                 "text": "Your %s start with Echo Rune (the spell happens twice)" % name})
+
+
+echo("hellbreak:champ_sol", "hellbreak:hell_of_a_show", "Hell of a Shows")
+echo("hellbreak:champ_ambrose", "hellbreak:measured_cut", "Measured Cuts")
+echo("hellbreak:champ_bridget", "hellbreak:lock_and_load", "Lock and Loads")
+echo("hellbreak:champ_rhea", "hellbreak:bolt_from_the_blue", "Bolts from the Blue")
+echo("hellbreak:champ_harrow", "hellbreak:call_the_hunt", "Call the Hunts")
+echo("hellbreak:champ_teo", "hellbreak:wraith_grip", "Wraith Grips")
+echo("hellbreak:champ_vaultmaw", "hellbreak:call_in_the_debt", "Call in the Debts")
+
+# ---- feel pass, third round: turn-by-turn Nightmare battles showed the reason. These decks open with equipment and
+# spells that need an ally (Arms, guns, Rigs, Infused, Debt), so the board stays at one or two units while the hand
+# fills up, the enemy goes wide and the Nexus bleeds from battle to battle. Two more of each champion's own sturdy
+# units from level 1 (a 22-card deck) give the early board the bodies its plan needs.
+for _champ, _card, _name in (
+        ("hellbreak:champ_sol", "hellbreak:wisecrack_bouncer", "Wisecrack Bouncers"),
+        ("hellbreak:champ_teo", "hellbreak:scrap_brawler", "Scrap Brawlers"),
+        ("hellbreak:champ_bridget", "hellbreak:range_officer", "Range Officers"),
+        ("hellbreak:champ_rhea", "hellbreak:dock_bruiser", "Dock Bruisers"),
+        ("hellbreak:champ_ambrose", "hellbreak:chainbound_hound", "Chainbound Hounds"),
+        ("hellbreak:champ_harrow", "hellbreak:park_ranger", "Fallen Rangers"),
+        ("hellbreak:champ_vaultmaw", "hellbreak:coin_eyed_clerk", "Coin-Eyed Clerks"),
+        ("hellbreak:champ_cressida", "hellbreak:failed_experiment", "Failed Experiments"),
+        ("expansion1:champ_celandine", "expansion1:stair_pilgrim", "Stair Pilgrims")):
+    level_reward(_champ, 1, [_card] * 2, "Add 2 %s to the starting deck" % _name)
+
+# ---- feel pass, fourth round: their decks rank low on the card power curve (starter deck ratio Rhea 0.86, Vaultmaw and
+# Celandine 1.07, Ambrose 1.12, Bridget 1.15, Sol 1.16, Cressida 1.17; roster median 1.22) and on Nightmare boards their
+# small followers die the round they land. The cards themselves also fill the Hellbreak adventure's enemy lists (whose
+# average is capped by card_curve.ENEMY_DECK_MAX), so the buff reaches only the player's own copies: from level 1 every
+# follower in these starting decks carries a Hallowed Censer (+1|+1 and Hallowed).
+def censers(champ, cards):
+    add(champ, "level_rewards", {"level": 1, "reward": {"items": [{"card": c, "item": "base:item_hallowed_censer"} for c in cards]},
+                                 "text": "Your followers start with Hallowed Censer (+1|+1 and Hallowed)"})
+
+
+censers('hellbreak:champ_rhea', ['hellbreak:blade_busker', 'hellbreak:dock_bruiser', 'hellbreak:storm_runner'])
+censers('hellbreak:champ_sol', ['hellbreak:back_alley_hunter', 'hellbreak:hunter_for_hire', 'hellbreak:night_shift_hunter', 'hellbreak:pawnshop_keeper', 'hellbreak:wisecrack_bouncer'])
+censers('hellbreak:champ_bridget', ['hellbreak:range_officer', 'hellbreak:rooftop_spotter', 'hellbreak:shell_caster'])
+censers('hellbreak:champ_ambrose', ['hellbreak:bell_iron_sentinel', 'hellbreak:chainbound_hound', 'hellbreak:grave_moth', 'hellbreak:ink_moth_swarm', 'hellbreak:patient_duelist'])
+censers('hellbreak:champ_teo', ['hellbreak:garage_tinkerer', 'hellbreak:parts_runner', 'hellbreak:scrap_brawler'])
+censers('hellbreak:champ_vaultmaw', ['hellbreak:coin_eyed_clerk', 'hellbreak:debt_collector', 'hellbreak:loan_shark_imp', 'hellbreak:vault_guardian'])
+censers('hellbreak:champ_harrow', ['hellbreak:bloodhound', 'hellbreak:park_ranger', 'hellbreak:taxidermist', 'hellbreak:thorn_stalker'])
+censers('hellbreak:champ_cressida', ['hellbreak:failed_experiment', 'hellbreak:lab_orderly', 'hellbreak:night_nurse', 'hellbreak:test_subject'])
+censers('expansion1:champ_celandine', ['expansion1:chime_hanger', 'expansion1:choir_novice', 'expansion1:glassblower', 'expansion1:glasswind_sentinel', 'expansion1:stair_pilgrim'])

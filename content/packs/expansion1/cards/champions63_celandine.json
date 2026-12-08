@@ -6,7 +6,7 @@
       "name": "Celandine Galefair",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "champion": true,
       "keywords": [
@@ -26,10 +26,10 @@
           ]
         }
       ],
-      "text": "When a Chime rings: I get +1|+1. Level up: 8 Chimes have rung.",
+      "text": "When a Chime rings: I get +1|+1. Level up: 6 Chimes have rung.",
       "level_up": {
         "counter": "chimes_rung",
-        "at_least": 8,
+        "at_least": 6,
         "into": "expansion1:celandine_2"
       },
       "subtypes": [
@@ -46,7 +46,7 @@
       "name": "Celandine, Wind-Singer",
       "type": "unit",
       "cost": 3,
-      "power": 4,
+      "power": 5,
       "health": 6,
       "champion": true,
       "token": true,
@@ -85,10 +85,10 @@
           ]
         }
       ],
-      "text": "When summoned: Ring a Chime. Round Start: Ring a Chime. When a Chime rings: I get +1|+1. Level up: 20 Chimes have rung.",
+      "text": "When summoned: Ring a Chime. Round Start: Ring a Chime. When a Chime rings: I get +1|+1. Level up: 14 Chimes have rung.",
       "level_up": {
         "counter": "chimes_rung",
-        "at_least": 20,
+        "at_least": 14,
         "into": "expansion1:celandine_3"
       },
       "subtypes": [
@@ -105,8 +105,8 @@
       "name": "Celandine, Voice of the High Wind",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [

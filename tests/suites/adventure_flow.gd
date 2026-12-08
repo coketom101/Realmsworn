@@ -437,7 +437,6 @@ func test_nightmare_enemy_stats_grow_with_powers():
 	# Enemy strength grows with powers held: AdventureRun.THREAT in every adventure, NIGHTMARE_THREAT in Nightmares
 	# (enemy rules version 2; version 1 had it in the Nightmares only, from their own stats_from_powers).
 	var T = AdventureRun.THREAT
-	var N = AdventureRun.NIGHTMARE_THREAT
 	var plain = _run(81)
 	plain.state["powers"] = []
 	for i in range(int(T["start"])):
@@ -448,6 +447,9 @@ func test_nightmare_enemy_stats_grow_with_powers():
 	check(plain.enemy_power_growth() > 0.0 and plain.enemy_power_growth() <= T["max"], "a normal adventure grows too")
 	var NM = "base:adv_nightmare_ashen_road"
 	var run = _run(82, NM)
+	# NIGHTMARE_THREAT, with the adventure's own enemy_scaling_from changes (enemy rules version 4)
+	var N = run.enemy_scaling()["stats_from_powers"]
+	check(N["start"] == AdventureRun.NIGHTMARE_THREAT["start"] and N["stats"] >= AdventureRun.NIGHTMARE_THREAT["stats"], "the Nightmare threat starts from NIGHTMARE_THREAT")
 	run.state["powers"] = []
 	check(run.enemy_power_growth() == 0.0, "no powers: no growth")
 	run.state["powers"] = ["base:x0", "base:x1", "base:x2", "base:x3", "base:x4", "base:x5", "base:x6"]   # 7 powers

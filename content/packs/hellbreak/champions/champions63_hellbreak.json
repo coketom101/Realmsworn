@@ -26,7 +26,7 @@
       ],
       "level_rewards": [
         {
-          "level": 3,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -68,7 +68,7 @@
           "text": "Unlock the Lucky Bottle Cap relic"
         },
         {
-          "level": 11,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -114,6 +114,56 @@
             ]
           },
           "text": "Your Wisecrack Bouncers start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:hell_of_a_show",
+                "item": "base:item_echo_rune"
+              }
+            ]
+          },
+          "text": "Your Hell of a Shows start with Echo Rune (the spell happens twice)"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "cards": [
+              "hellbreak:wisecrack_bouncer",
+              "hellbreak:wisecrack_bouncer"
+            ]
+          },
+          "text": "Add 2 Wisecrack Bouncers to the starting deck"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:back_alley_hunter",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:hunter_for_hire",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:night_shift_hunter",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:pawnshop_keeper",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:wisecrack_bouncer",
+                "item": "base:item_hallowed_censer"
+              }
+            ]
+          },
+          "text": "Your followers start with Hallowed Censer (+1|+1 and Hallowed)"
         }
       ],
       "synergies": [
@@ -151,7 +201,7 @@
       ],
       "level_rewards": [
         {
-          "level": 3,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -193,7 +243,7 @@
           "text": "Unlock the Silver Hourglass relic"
         },
         {
-          "level": 11,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -239,6 +289,56 @@
             ]
           },
           "text": "Your Bell-Iron Sentinels start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:measured_cut",
+                "item": "base:item_echo_rune"
+              }
+            ]
+          },
+          "text": "Your Measured Cuts start with Echo Rune (the spell happens twice)"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "cards": [
+              "hellbreak:chainbound_hound",
+              "hellbreak:chainbound_hound"
+            ]
+          },
+          "text": "Add 2 Chainbound Hounds to the starting deck"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:bell_iron_sentinel",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:chainbound_hound",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:grave_moth",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:ink_moth_swarm",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:patient_duelist",
+                "item": "base:item_hallowed_censer"
+              }
+            ]
+          },
+          "text": "Your followers start with Hallowed Censer (+1|+1 and Hallowed)"
         }
       ],
       "synergies": [
@@ -274,7 +374,7 @@
       ],
       "level_rewards": [
         {
-          "level": 3,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -316,7 +416,7 @@
           "text": "Unlock the Grease-Stained Toolbelt relic"
         },
         {
-          "level": 11,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -362,6 +462,48 @@
             ]
           },
           "text": "Your Parts Runners start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:wraith_grip",
+                "item": "base:item_echo_rune"
+              }
+            ]
+          },
+          "text": "Your Wraith Grips start with Echo Rune (the spell happens twice)"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "cards": [
+              "hellbreak:scrap_brawler",
+              "hellbreak:scrap_brawler"
+            ]
+          },
+          "text": "Add 2 Scrap Brawlers to the starting deck"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:garage_tinkerer",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:parts_runner",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:scrap_brawler",
+                "item": "base:item_hallowed_censer"
+              }
+            ]
+          },
+          "text": "Your followers start with Hallowed Censer (+1|+1 and Hallowed)"
         }
       ],
       "synergies": [
@@ -485,6 +627,48 @@
             ]
           },
           "text": "Your Range Officers start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:lock_and_load",
+                "item": "base:item_echo_rune"
+              }
+            ]
+          },
+          "text": "Your Lock and Loads start with Echo Rune (the spell happens twice)"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "cards": [
+              "hellbreak:range_officer",
+              "hellbreak:range_officer"
+            ]
+          },
+          "text": "Add 2 Range Officers to the starting deck"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:range_officer",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:rooftop_spotter",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:shell_caster",
+                "item": "base:item_hallowed_censer"
+              }
+            ]
+          },
+          "text": "Your followers start with Hallowed Censer (+1|+1 and Hallowed)"
         }
       ],
       "synergies": [
@@ -520,7 +704,7 @@
       ],
       "level_rewards": [
         {
-          "level": 3,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -562,7 +746,7 @@
           "text": "Unlock the Copper Lightning Rod relic"
         },
         {
-          "level": 11,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -608,6 +792,48 @@
             ]
           },
           "text": "Your Blade Buskers start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:bolt_from_the_blue",
+                "item": "base:item_echo_rune"
+              }
+            ]
+          },
+          "text": "Your Bolts from the Blue start with Echo Rune (the spell happens twice)"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "cards": [
+              "hellbreak:dock_bruiser",
+              "hellbreak:dock_bruiser"
+            ]
+          },
+          "text": "Add 2 Dock Bruisers to the starting deck"
+        },
+        {
+          "level": 1,
+          "reward": {
+            "items": [
+              {
+                "card": "hellbreak:blade_busker",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:dock_bruiser",
+                "item": "base:item_hallowed_censer"
+              },
+              {
+                "card": "hellbreak:storm_runner",
+                "item": "base:item_hallowed_censer"
+              }
+            ]
+          },
+          "text": "Your followers start with Hallowed Censer (+1|+1 and Hallowed)"
         }
       ],
       "synergies": [

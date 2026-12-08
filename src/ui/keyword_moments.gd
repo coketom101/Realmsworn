@@ -12,6 +12,7 @@ const Juice = preload("res://src/ui/battle_juice.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const Sigils = preload("res://src/ui/keyword_sigils.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
+const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 
 const MAX_FIRES = 8          # keyword ability pops per move (a big board can fire many at once)
 const FIRE_GAP = 0.12        # between one pop and the next
@@ -302,12 +303,14 @@ static func play_step(layer, s, widgets, old_rects, orbs, more):
 		"barrier":
 			if rect.size != Vector2.ZERO:
 				dome(layer, rect, Color(1.0, 0.95, 0.75), at)
+				Painted.play(layer, "shield", rect.get_center(), at, {"scale": clamp(rect.size.x / 200.0, 0.5, 1.3)})
 				if flashes:
 					Juice.shatter(layer, rect, Color(1.0, 0.93, 0.7), at + 0.05, int(s.get("uid", 0)) + 77, 0.7)
 				Juice.tag(layer, w, WORDS["barrier"], info.get("icon"), Color(1.0, 0.92, 0.6), at, true)
 		"spellshield":
 			if rect.size != Vector2.ZERO:
 				dome(layer, rect, Color(0.78, 0.6, 1.0), at, true)
+				Painted.play(layer, "shield", rect.get_center(), at, {"scale": clamp(rect.size.x / 200.0, 0.5, 1.3), "tint": [0.8, 0.6, 1.0]})
 				Juice.tag(layer, w, WORDS["spellshield"], info.get("icon"), Color(0.8, 0.65, 1.0), at, true)
 		"tough":
 			if rect.size != Vector2.ZERO:

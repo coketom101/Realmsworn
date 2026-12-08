@@ -3,6 +3,7 @@ extends RefCounted
 # Vault"): the champion's treasure slot on the relic tab (champion page and adventure setup), its picture picker with
 # region/set and playstyle filters, and the Treasure Vault screen (Collection > TREASURES) where treasures level up.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const MenuFx = preload("res://src/ui/menu_fx.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
@@ -278,6 +279,8 @@ func toggle_picker(champ):
 func choose(champ, id):
 	if prog().choose_treasure(champ, id):
 		ui.sfx("equip" if id != "" else "click")
+		if id != "":
+			MenuFx.treasure(ui, ["TreasureFace", "TreasureSlot"])
 		picking = ""
 		ui.message = ""
 		ui.saves.save(ui.PROFILE, ui.profile)
@@ -292,6 +295,7 @@ func upgrade(id, champ = ""):
 	elif prog().upgrade_treasure(id):
 		ui.sfx("fanfare")
 		ui.message = "%s is now level %d." % [db().cards[id]["name"], prog().treasure_level(id)]
+		MenuFx.treasure(ui, ["Treasure_" + str(id).replace(":", "_"), "TreasureFace", "UpgradeTreasure_" + str(id).replace(":", "_")], prog().treasure_level(id))
 		ui.saves.save(ui.PROFILE, ui.profile)
 	if champ != "":
 		menus.refresh_champion(champ)

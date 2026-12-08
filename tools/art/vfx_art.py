@@ -144,6 +144,13 @@ ELEMENTS = {
     "flawless_sheet": ("1024x1024", SHEET + " The effect: a perfect diamond of white-gold light forming, flashing into a brilliant four-pointed star with rainbow glints, then sparkles."),
     "reveal_legend_sheet": ("1024x1024", SHEET + " The effect: an orange and gold radiant flare unfolding like opening wings of light, a blazing burst, then floating golden embers."),
     "chest_sheet": ("1024x1024", SHEET + " The effect: a burst of golden light fanning upward as if a lid opens, coins and gems of light flying out, then glitter falling."),
+    # animation audit (2026-12-08): forging, burning cards, travel dust, transformations, star unlocks, equipment
+    "forge_strike_sheet": ("1024x1024", SHEET + " The effect: a white-hot molten impact like a hammer blow on glowing metal: a bright orange flash, a fountain of molten sparks arcing up and outward, glowing drops falling back, then cooling red embers."),
+    "card_ash_sheet": ("1024x1024", SHEET + " The effect: a plain upright rectangle of parchment catching fire at its edges, the flames eating inward with glowing orange rims, the sheet curling and blackening, then crumbling into drifting black ash flakes and a few embers rising."),
+    "dust_step": ("1024x1024", "A small low puff of pale dust and grit kicked up from the ground by a single footstep, wider than it is tall, soft wisps curling outward to both sides, lit warmly from above."),
+    "transform_swirl_sheet": ("1024x1024", SHEET + " The effect: a spiral of iridescent blue and violet mist winding inward around a central point, faster and brighter each frame, folding into a bright white flash in the middle frames, then unwinding outward as shimmering motes."),
+    "star_ignite_sheet": ("1024x1024", SHEET + " The effect: a tiny point of pale gold light that swells into a brilliant four-pointed star with long thin lens rays, a thin bright ring pulsing outward from it, then the star settling to a steady soft glow."),
+    "equip_lock_sheet": ("1024x1024", SHEET + " The effect: a ring of steel-blue and silver sparks rushing inward from all sides to the centre, snapping together in a sharp bright flash with a clean metallic ring of light, then a few sparks drifting away."),
     # ---- keyword pieces (recoloured and combined with the code keyword animations)
     "kw_leaves": ("1024x1024", "A scatter of several glowing leaves tumbling in different directions, soft green and gold light."),
     "kw_runes": ("1024x1024", "A loose ring of separate small glowing invented rune symbols floating in the air, bright golden lines, no circle joining them."),

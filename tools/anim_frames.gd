@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: records the battle animations as numbered PNG frames.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley|effects|ability|enemy_play|overkill|weight|reward_take|heavy_death]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley|effects|ability|enemy_play|overkill|weight|reward_take|heavy_death|flow|mulligan]
 # Sets up the "fx_combat" scenario, then plays a combat, a spell and a summon (main.fx_demo_step), capturing
 # frames in slowed time. frames.txt lists each frame's game-time in ms, for building a GIF at true speed.
 # Extra words after the scenario: speed=2x|3x (battle speed), phone (the phone layout on a 2400x1080 touch screen),
@@ -62,6 +62,17 @@ func _initialize():
 		scenario = "fx_juice"
 		triggers = {12: 31, 100: 32}
 		last = 230
+	if args.size() > 2 and args[2] == "flow":
+		# the in-between moments (flow_fx.gd): a landmark ticks and runs out, equipment snaps on and is Forged, a
+		# transform, the enemy draws, a new round (token crossing, new gem), burned and discarded cards, a Nexus heal
+		scenario = "fx_juice"
+		triggers = {12: 40, 60: 41, 110: 42, 160: 43, 205: 44, 250: 45, 290: 46, 345: 47, 420: 48}
+		last = 480
+	if args.size() > 2 and args[2] == "mulligan":
+		# the opening hand: two cards swapped fly back into the deck, two new ones fly in
+		scenario = "fx_juice"
+		triggers = {12: 49}
+		last = 100
 	if args.size() > 2 and args[2] == "boss":
 		# a boss stop: the VS intro with the boss's painted entrance, then the boss crossing into its next phase
 		scenario = "boss_phase"

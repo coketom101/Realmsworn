@@ -25,6 +25,7 @@ const FOCUS_COLOURS = {"hurt": Color(1.0, 0.42, 0.3), "heal": Color(0.45, 1.0, 0
 	"source": Color(1.0, 0.92, 0.6)}
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
 
 static var speed = 1.0
 static var shake = true
@@ -533,12 +534,16 @@ class Rise extends Control:
 
 # A keyword (or status) just gained: its icon and name pop above the unit.
 static func tag(layer, w, text, icon, color, at, punch, slot = 0):
+	_tag(layer, w, text, icon, color, at, punch, slot)
+
+static func _tag(layer, w, text, icon, color, at, punch, slot = 0, fs = 14, hold = 0.55) -> Control:
 	var p = Tag.new()
+	p.fs = fs
 	p.text = text
 	p.icon = icon
 	p.color = color
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.size = Vector2(max(110.0, 26.0 + 9.5 * text.length() + (24.0 if icon != null else 0.0)), 30)
+	p.size = Vector2(max(110.0 if fs <= 14 else 0.0, 26.0 + 9.5 * fs / 14.0 * text.length() + (24.0 if icon != null else 0.0)), 30.0 * fs / 14.0)
 	var top = w if w is Rect2 else w.get_global_rect()   # a widget, or where a unit that has gone stood
 	p.position = _local(layer, Vector2(top.get_center().x, top.position.y + 6 + slot * 32)) - Vector2(p.size.x / 2, 0)
 	p.pivot_offset = p.size / 2
@@ -551,16 +556,163 @@ static func tag(layer, w, text, icon, color, at, punch, slot = 0):
 	if punch:
 		p.scale = Vector2(1.6, 1.6)
 		t.tween_property(p, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.chain().tween_interval(0.55)
+	t.chain().tween_interval(hold)
 	t.chain().tween_property(p, "modulate:a", 0.0, 0.35)
 	t.tween_property(p, "position:y", p.position.y - (24 if punch else 0), 0.35)
 	t.chain().tween_callback(p.queue_free)
+	return p
+
+# A unit's Power or Health changed (Thomas, 2026-12-08: the new stats were lost under the effects' light; then "make
+# the stat buff tied to the theme"): a plate in the game's own look over the middle of the unit (its badges stay
+# clear), drawn above every painted layer and sigil (STAT_Z): the region crest of the card that gave it, then the
+# Power diamond and Health hexagon of the board badges with what each gained, framed in that region's colour. The
+# badges that changed swell and glow with a ring in that colour as their new number shows.
+const STAT_Z = 9
+const STAT_HOLD = 0.9
+const STAT_UP = Color(0.55, 1.0, 0.6)
+const STAT_DOWN = Color(0.85, 0.55, 1.0)
+static func stat_burst(layer, w, dp, dh, at, up, region = ""):
+	var accent = RegionIcon.colour(region) if region != "" else UITheme.GOLD
+	if not up:
+		accent = STAT_DOWN
+	var box = w.get_global_rect()
+	var plate = stat_plate(dp, dh, region, accent)
+	plate.position = _local(layer, box.get_center()) - plate.size / 2
+	plate.pivot_offset = plate.size / 2
+	plate.modulate.a = 0.0
+	plate.z_index = STAT_Z
+	layer.add_child(plate)
+	var t = _tw(plate)
+	t.tween_interval(at)
+	t.set_parallel(true)
+	t.chain().tween_property(plate, "modulate:a", 1.0, 0.1)
+	plate.scale = Vector2(1.6, 1.6)
+	t.tween_property(plate, "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(plate, "shine", 1.0, 0.5).set_delay(0.1)
+	t.chain().tween_interval(STAT_HOLD)
+	t.chain().tween_property(plate, "modulate:a", 0.0, 0.35)
+	t.tween_property(plate, "position:y", plate.position.y - 22, 0.35)
+	t.chain().tween_callback(plate.queue_free)
+	if not w.has_method("stat_spots"):
+		return
+	var spots = w.stat_spots()
+	var xf = w.get_global_transform()
+	var r = float(spots.get("r", 12.0)) * xf.get_scale().x
+	var pop = Vector2(1.0 if dp != 0 else 0.0, 1.0 if dh != 0 else 0.0)
+	for part in [["power", dp], ["health", dh]]:
+		if int(part[1]) == 0:
+			continue
+		ring(layer, xf * spots[part[0]], accent.lightened(0.2), at + 0.1, max(0.35, r * 3.2 / 110.0))
+		layer.get_child(layer.get_child_count() - 1).z_index = STAT_Z
+	if "buff_pop" in w and up:
+		w.buff_tint = accent.lightened(0.15) if region != "" else Color(0.5, 1.0, 0.55)
+		var tw = _tw(w)
+		tw.tween_interval(at + 0.1)
+		tw.tween_property(w, "buff_pop", pop, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(STAT_HOLD)
+		tw.tween_property(w, "buff_pop", Vector2.ZERO, 0.4)
+
+# The plate itself, sized to what it shows (tested without a layer).
+static func stat_plate(dp, dh, region, accent) -> Control:
+	var p = StatPlate.new()
+	p.region = region
+	p.accent = accent
+	for part in [["power", int(dp)], ["health", int(dh)]]:
+		if part[1] != 0:
+			p.parts.append(part)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.size = Vector2(p.width(), StatPlate.H)
+	return p
+
+class StatPlate extends Control:
+	const UITheme = preload("res://src/ui/ui_theme.gd")
+	const RegionIcon = preload("res://src/ui/region_icon.gd")
+	const H = 34.0
+	const FS = 20
+	const UP = Color(0.55, 1.0, 0.6)
+	const DOWN = Color(0.85, 0.55, 1.0)
+	var parts = []         # [["power", 2], ["health", 1]]: only the stats that changed
+	var region = ""
+	var accent = Color.WHITE
+	var shine = 0.0:       # 0..1 a light passing over the plate once it has landed
+		set(v):
+			shine = v
+			queue_redraw()
+
+	func _font():
+		var f = UITheme.display(800, 1)
+		return f if f != null else ThemeDB.fallback_font
+
+	func label(n) -> String:
+		return ("+%d" if n > 0 else "%d") % n
+
+	func width() -> float:
+		var x = 10.0 + (H * 0.62 + 6.0 if region != "" else 0.0)
+		for part in parts:
+			x += H * 0.66 + 4.0 + _font().get_string_size(label(part[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 10.0
+		return max(x + 2.0, H * 1.6)
+
+	func _draw():
+		var r = Rect2(Vector2.ZERO, size)
+		var sb = StyleBoxFlat.new()
+		sb.bg_color = Color(0.03, 0.03, 0.08, 0.95)
+		sb.border_color = Color(accent, 0.95)
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(7)
+		sb.shadow_color = Color(accent, 0.4)
+		sb.shadow_size = 10
+		draw_style_box(sb, r)
+		var inner = StyleBoxFlat.new()
+		inner.bg_color = Color(0, 0, 0, 0)
+		inner.border_color = Color(UITheme.GOLD, 0.45)
+		inner.set_border_width_all(1)
+		inner.set_corner_radius_all(5)
+		draw_style_box(inner, r.grow(-4))
+		if shine > 0.0 and shine < 1.0:
+			var sx = lerp(-20.0, size.x + 20.0, shine)
+			draw_colored_polygon(PackedVector2Array([Vector2(sx - 6, 3), Vector2(sx + 8, 3), Vector2(sx - 2, size.y - 3), Vector2(sx - 16, size.y - 3)]), Color(1, 1, 1, 0.18))
+		var x = 10.0
+		var cy = size.y / 2
+		if region != "":
+			RegionIcon.draw_crest(self, Vector2(x + H * 0.31, cy), H * 0.31, region)
+			x += H * 0.62 + 6.0
+		var font = _font()
+		for part in parts:
+			var R = H * 0.33
+			var c = Vector2(x + R, cy)
+			if part[0] == "power":
+				var pts = PackedVector2Array([c + Vector2(0, -R), c + Vector2(R, 0), c + Vector2(0, R), c + Vector2(-R, 0)])
+				draw_colored_polygon(pts, Color("#7a3e08"))
+				var inn = PackedVector2Array()
+				for q in pts:
+					inn.append(c + (q - c) * 0.78)
+				draw_colored_polygon(inn, Color("#f0a030"))
+				pts.append(pts[0])
+				draw_polyline(pts, Color(1, 0.9, 0.7, 0.7), 1.2, true)
+			else:
+				var pts = PackedVector2Array()
+				for i in range(6):
+					pts.append(c + Vector2(cos(TAU * i / 6.0), sin(TAU * i / 6.0)) * R * 1.05)
+				draw_colored_polygon(pts, Color("#4a0a12"))
+				var inn = PackedVector2Array()
+				for q in pts:
+					inn.append(c + (q - c) * 0.8)
+				draw_colored_polygon(inn, Color("#d8343f"))
+				pts.append(pts[0])
+				draw_polyline(pts, Color(1, 0.9, 0.7, 0.7), 1.2, true)
+			x += R * 2.0 + 4.0
+			var text = label(part[1])
+			var col = UP if part[1] > 0 else DOWN
+			draw_string(font, Vector2(x + 1, cy + FS * 0.36 + 1), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, Color(0, 0, 0, 0.7))
+			draw_string(font, Vector2(x, cy + FS * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, FS, col)
+			x += font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x + 10.0
 
 class Tag extends Control:
 	const UITheme = preload("res://src/ui/ui_theme.gd")
 	var text = ""
 	var icon = null
 	var color = Color.WHITE
+	var fs = 14
 
 	func _draw():
 		var r = Rect2(Vector2.ZERO, size)
@@ -579,7 +731,6 @@ class Tag extends Control:
 		var font = UITheme.display(800, 2)
 		if font == null:
 			font = get_theme_default_font()
-		var fs = 14
 		var tw = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		x = max(x, (size.x - tw) / 2 + (12.0 if icon != null else 0.0))
 		draw_string(font, Vector2(x, size.y / 2 + fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(color.lightened(0.25), 1.0))

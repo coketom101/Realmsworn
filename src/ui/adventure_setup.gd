@@ -16,6 +16,7 @@ extends RefCounted
 # the deck, and curses and a duo partner (Options). The paged picture choice is still one tap away.
 const Prestige = preload("res://src/progression/prestige.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const MenuFx = preload("res://src/ui/menu_fx.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
@@ -647,6 +648,7 @@ func unlock_star(const_id, node_id):
 		ui.saves.save(ui.PROFILE, ui.profile)
 		ui.sfx("star")
 		ui.message = "Unlocked " + prog().const_node(const_id, node_id)["name"] + "."
+		MenuFx.star_unlocked(ui, node_id)
 	show()
 
 # The full star map; its Back comes here.

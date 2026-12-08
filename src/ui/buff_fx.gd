@@ -71,6 +71,12 @@ static func extra(before, after, events, full, out, timing):
 	for st in out:
 		if st.get("anim") in ["buff", "debuff", "keyword", "heal"] and when.has(st.get("uid", -1)):
 			st["at"] = max(float(st["at"]), when[st["uid"]])
+		# a stat change wears the colours of the card that gave it (Juice.stat_burst)
+		if st.get("anim") in ["buff", "debuff"] and first.has(st.get("uid", -1)):
+			var e = first[st["uid"]]
+			st["from_card"] = str(e.get("card", ""))
+			if typeof(e.get("src", -1)) == TYPE_INT and int(e.get("src", -1)) >= 0:
+				st["from_uid"] = int(e["src"])
 	# cards in hand that changed (yours only: the enemy's hand stays hidden), one chip per card
 	var hand = {}
 	for e in events:
@@ -134,7 +140,8 @@ static func play_step(layer, s, widgets, orbs, more):
 			var w = hand[i]
 			var col = Color(1.0, 0.85, 0.35) if s.get("good", true) else Color(0.8, 0.5, 1.0)
 			Sigils.play(layer, w.get_global_rect(), Sigils.effect_recipe("buff" if s.get("good", true) else "debuff"), at, 0.8, false, w)
-			Juice.tag(layer, w, str(s["text"]), null, col, at + 0.05, true)
+			# over the sigil's light, so the new numbers read (Juice.STAT_Z)
+			Juice._tag(layer, w, str(s["text"]), null, col, at + 0.12, true, 0, 18, Juice.STAT_HOLD).z_index = Juice.STAT_Z
 			_glow(w, col, at)
 		"everywhere":
 			var side = int(s.get("side", 0))

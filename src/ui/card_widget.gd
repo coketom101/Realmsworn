@@ -75,6 +75,11 @@ var stat_pop = 0.0:    # 0..1 swell of the health badge as a hit lands (battle_f
 	set(v):
 		stat_pop = v
 		queue_redraw()
+var buff_pop = Vector2.ZERO:   # 0..1 swell and green glow of the Power (x) and Health (y) badges as a buff lands
+	set(v):
+		buff_pop = v
+		queue_redraw()
+var buff_tint = Color(0.5, 1.0, 0.55)   # the glow's colour: the region of what gave the buff (battle_juice)
 var lift_home = null   # hand cards: where the card rests; hovering raises it, straight and in front
 var lift_by = 16.0      # hand cards: how far hovering raises it
 var small_lift = false  # the opening hand: a small lift and a slight grow instead of the hand's 1.45x
@@ -520,18 +525,23 @@ func _draw_tile():
 	if info.has("power"):
 		var pc = Vector2(r + 1.0, stat_y)
 		var buffed_p = int(info["power"]) > int(info.get("base_power", info["power"]))
-		_power_badge(pc, r)
-		_center_text(str(info["power"]), pc, int(round(r * 1.25)), UITheme.good() if buffed_p else Color.WHITE, true)
+		var pr = r * (1.0 + 0.4 * buff_pop.x)
+		if buff_pop.x > 0.0:
+			draw_circle(pc, pr * 1.5, Color(buff_tint, 0.4 * buff_pop.x))
+		_power_badge(pc, pr)
+		_center_text(str(info["power"]), pc, int(round(pr * 1.25)), UITheme.good() if buffed_p else Color.WHITE, true)
 	if info.has("health"):
 		var hc = Vector2(size.x - r - 1.0, stat_y)
-		var hr = r * (1.0 + 0.45 * stat_pop)
+		var hr = r * (1.0 + 0.45 * max(stat_pop, buff_pop.y))
+		if buff_pop.y > 0.0:
+			draw_circle(hc, hr * 1.5, Color(buff_tint, 0.4 * buff_pop.y))
 		_health_badge(hc, hr)
 		var col = Color.WHITE
 		if info.get("damaged", false):
 			col = UITheme.bad().lightened(0.3)
 		elif int(info["health"]) > int(info.get("base_health", info["health"])):
 			col = UITheme.good()
-		_center_text(str(info["health"]), hc, int(round(r * 1.25 * (1.0 + 0.5 * stat_pop))), col, true)
+		_center_text(str(info["health"]), hc, int(round(r * 1.25 * (1.0 + 0.5 * max(stat_pop, buff_pop.y)))), col, true)
 	if int(info.get("countdown", -1)) >= 0:
 		var cc = Vector2(frame_r.get_center().x, stat_y)
 		var cr = r * 0.95
@@ -1942,6 +1952,18 @@ func medallion() -> Array:
 
 func orb() -> Array:
 	return [ORB_AT * size.x, ORB_R * size.x]
+
+# Where the Power and Health badges sit (local), and their radius: battle effects point at them (battle_juice
+# stat_burst). Board tiles and lane cards keep them on the edge facing the centre line, cards on the plates.
+func stat_spots() -> Dictionary:
+	if tile:
+		var r = tile_badge_r()
+		var fr = tile_frame()
+		var y = fr.position.y if stats_top() else fr.end.y
+		return {"power": Vector2(r + 1.0, y), "health": Vector2(size.x - r - 1.0, y), "r": r}
+	var pp = stat_plate(true)
+	var hp = stat_plate(false)
+	return {"power": pp.get_center(), "health": hp.get_center(), "r": pp.size.y * 0.5}
 
 # Power (left) and Health plates: they hang a little over the card's bottom corners.
 func stat_plate(left: bool) -> Rect2:

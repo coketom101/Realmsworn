@@ -1545,6 +1545,7 @@ func advance_countdown(l, amount):
 	if l == null or amount <= 0 or l["countdown"] <= 0 or find_landmark(l["uid"]) == null:
 		return
 	l["countdown"] = max(0, l["countdown"] - amount)
+	fx.append({"t": "countdown", "uid": l["uid"], "p": l["owner"], "card": l["card"], "left": l["countdown"]})   # UI only
 	if l["countdown"] > 0:
 		return
 	var p = l["owner"]

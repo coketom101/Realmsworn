@@ -68,3 +68,9 @@ def test_build_script_uses_it():
     assert "tools/windows/pc_art.py" in text
     release = open(os.path.join(ROOT, ".github", "workflows", "release.yml"), encoding="utf-8").read()
     assert "tools/windows/pc_art.py" in release, "the release job builds older refs with this workflow's scripts"
+
+
+def test_pc_build_ships_the_git_pictures_by_default():
+    """2026-12-08, Thomas: PC pictures looked poor; the WebP q80 copy was a second lossy pass over the git JPEGs."""
+    text = open(os.path.join(ROOT, "tools", "windows", "build_windows.sh"), encoding="utf-8").read()
+    assert '"${PC_ART:-copy}" = "copy"' in text

@@ -88,9 +88,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # tools/windows/pc_art.py stores the pictures as WebP. Pinned: an update fetches only pictures whose bytes changed,
-      # and another Pillow (libwebp) could change every picture's bytes at once. Raise it on purpose, knowing the next
-      # update then downloads the whole card art again.
+      # The PC pictures ship as they are in git (build_windows.sh PC_ART=copy); Pillow is only for PC_ART=webp
+      # (tools/windows/pc_art.py). Pinned for that case: an update fetches only pictures whose bytes changed, and another
+      # Pillow (libwebp) could change every picture's bytes at once.
       - run: pip install pillow==13.0.0
       - name: Build
         run: tools/windows/build_windows.sh ~/godot/godot build

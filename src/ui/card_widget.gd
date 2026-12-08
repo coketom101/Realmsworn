@@ -1459,13 +1459,19 @@ func _draw_cover(tex, area, focus = 0.3):
 # decoding the full picture again. Without threads (art_budget_usec 0 for screenshots, async_art false, or an
 # imported picture not yet in the thumbnail cache) at most art_budget_usec per frame is spent decoding on the main
 # thread and the rest load over the next frames, so opening a screen full of cards does not stall on a phone.
+# The tier is picked by the card's size in screen pixels (width x art_scale), so a 1440p or 4K screen gets bigger
+# copies than a 1280x800 window and no picture is stretched up (2026-12-08, Thomas: "on pc the quality of the images
+# are not good"). Shrunk copies use Lanczos: Godot's cubic resize reads only 4x4 pixels, so a 704 px picture shrunk
+# to 224 came out grainy and jagged (26 dB against a proper shrink; Lanczos 56 dB).
 const THUMB_ART_WIDTH = 224
-const THUMB_CARD_UP_TO = 112
+const THUMB_CARD_UP_TO = 112   # a card this wide (layout px) is a thumbnail at the 800 px layout (art_scale 1)
 const SMALL_ART_WIDTH = 352
 const SMALL_CARD_UP_TO = 170
+const LARGE_ART_WIDTH = 528   # big cards on 1440p/4K screens: a 704 px picture drawn under ~530 px is shrunk first
 const THUMB_DIR = "user://art_thumbs"
-const THUMB_VERSION = 1   # bump to drop every saved thumbnail
-static var art_cache_limit = {"thumb": 420, "small": 300, "full": 40}
+const THUMB_VERSION = 2   # bump to drop every saved thumbnail (2: Lanczos instead of the grainy cubic shrink)
+static var art_scale = 1.0   # screen pixels per layout pixel (main.fit_window_shape on PC; phones keep 1)
+static var art_cache_limit = {"thumb": 420, "small": 300, "large": 80, "full": 40}
 static var art_budget_usec = 6000   # 0 = no limit (screenshots)
 static var async_art = true         # decode on worker threads when on screen (tests turn it off)
 static var thumb_cache = true       # save shrunk copies under THUMB_DIR
@@ -1475,12 +1481,15 @@ static var _budget_used = 0
 static var art_loads = 0   # pictures decoded so far (tests)
 
 static func art_tier(width):
-	if width <= THUMB_CARD_UP_TO:
+	var px = float(width) * max(art_scale, 1.0)
+	if px <= THUMB_ART_WIDTH:
 		return "thumb"
-	return "small" if width <= SMALL_CARD_UP_TO else "full"
+	if px <= SMALL_ART_WIDTH:
+		return "small"
+	return "large" if px <= LARGE_ART_WIDTH else "full"
 
 static func tier_width(tier) -> int:
-	return {"thumb": THUMB_ART_WIDTH, "small": SMALL_ART_WIDTH}.get(tier, 0)
+	return {"thumb": THUMB_ART_WIDTH, "small": SMALL_ART_WIDTH, "large": LARGE_ART_WIDTH}.get(tier, 0)
 
 # The picture at `path` for a card drawn `width` px wide, or null. With budget, a picture that is not ready yet
 # returns null and pending_art is set: it is decoded on a worker thread (the card is redrawn when it arrives) or,
@@ -1546,7 +1555,7 @@ static func _store(key, tex):
 static func _shrink(img: Image, tier) -> Image:
 	var w = tier_width(tier)
 	if w > 0 and img.get_width() > w:
-		img.resize(w, max(1, int(round(float(w) * img.get_height() / img.get_width()))), Image.INTERPOLATE_CUBIC)
+		img.resize(w, max(1, int(round(float(w) * img.get_height() / img.get_width()))), Image.INTERPOLATE_LANCZOS)
 	return img
 
 static func clear_art_cache():

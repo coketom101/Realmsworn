@@ -70,7 +70,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # tools/windows/pc_art.py stores the pictures as WebP; pinned like release.yml (updates fetch only changed bytes)
+      # only for PC_ART=webp (tools/windows/pc_art.py); pinned like release.yml (updates fetch only changed bytes)
       - run: pip install pillow==13.0.0
       - name: Build
         id: build

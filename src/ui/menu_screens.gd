@@ -1,4 +1,5 @@
 extends RefCounted
+const WinMarks = preload("res://src/progression/win_marks.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 # Main menu, adventure selection, champion collection (levels, rewards, relic loadouts) and single battles.
@@ -3588,6 +3589,9 @@ func prestige_badge(champ_id, px = 28.0) -> Variant:
 
 # Puts a champion's prestige look on a ChampionPortrait (nothing before its first prestige).
 func prestige_portrait(w, champ_id):
+	# Win marks: the seal of the hardest adventure this champion has beaten (src/progression/win_marks.gd).
+	w.win_best = WinMarks.champion_best(db(), ui.profile, champ_id)
+	w.win_text = WinMarks.best_text(w.win_best)
 	var tier = prog().prestige_tier(champ_id)
 	if tier > 0:
 		w.set_prestige(tier, prog().prestige_stars(champ_id), str(db().champions[champ_id].get("region", "")))

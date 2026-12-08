@@ -175,7 +175,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottoline",
-      "text": "Ottoline carries Sapper's Goggles (+1|+1, Tough). When one of your countdowns ends: Grant all allies +1|+0 this round.",
+      "text": "Ottoline carries Sapper's Goggles (+1|+1, Tough). When one of your countdowns ends: Grant all allies +1|+0.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -185,7 +185,7 @@
               "target": "all_allies",
               "power": 1,
               "health": 0,
-              "duration": "round"
+              "duration": "permanent"
             }
           ]
         }

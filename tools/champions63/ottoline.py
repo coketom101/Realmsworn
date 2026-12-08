@@ -237,8 +237,8 @@ ch.stars = {
     3: S("Morning Delivery", "Round Start: Plant a Shrapnel Charge.", rs(summon(SC))),
     4: S("No Duds", "Game Start: Add 1 Blast. When you draw an Armed card with no room on your board, it goes off at "
          "once.", gs(ctr("bombs_go_off_when_jammed", 1), ctr("blast", 1))),
-    5: S("Demolition Crew", "When one of your countdowns ends: Grant all allies +1|+0 this round.",
-         ab("ally_countdown_completes", temp("all_allies", 1, 0))),
+    5: S("Demolition Crew", "When one of your countdowns ends: Grant all allies +1|+0.",
+         ab("ally_countdown_completes", perm("all_allies", 1, 0))),
     6: S("The Last Tick", "Game Start: Add 2 Blast. The first time 3 of your countdowns end in one round, all your "
          "other landmarks' countdowns end too.",
          gs(ctr("blast", 2)), rs(reset(LAST)),

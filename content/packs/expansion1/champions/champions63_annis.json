@@ -7,7 +7,7 @@
       "card": "expansion1:annis",
       "region": "Hollowfen",
       "homeland": "the black pools under Sallowmoor",
-      "description": "Annis keeps a bowl of fen-water that shows people as they could be: crueller, stronger, a little wrong. She lets her enemies look into it. They never trust each other again.",
+      "description": "Annis keeps a bowl of fen-water that shows people as they could be: crueller, stronger, a little wrong. When her enemies come at her, their own reflections climb out of the water to meet them.",
       "playstyle": "control",
       "themes": [
         "removal",
@@ -117,7 +117,7 @@
         }
       ],
       "synergies": [
-        "base:syn_removal",
+        "base:syn_swarm",
         "base:syn_empower"
       ],
       "reward_cards": [

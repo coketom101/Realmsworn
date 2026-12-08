@@ -8,7 +8,7 @@ const Vocab = preload("res://src/content/vocabulary.gd")
 const Describe = preload("res://src/content/describe.gd")
 
 # Triggers whose event names a unit ("that unit"). Checked against the engine's fire sites.
-const EVENT_UNIT = ["ally_equipped", "ally_summoned", "ally_kills", "ally_strikes_nexus", "ally_attacks", "spell_cast",
+const EVENT_UNIT = ["ally_equipped", "ally_summoned", "ally_kills", "ally_strikes_nexus", "ally_attacks", "enemy_attacks", "spell_cast",
 	"champion_levels_up", "on_block", "ally_blocks", "on_damaged", "you_heal", "ally_forged", "enemy_frostbitten",
 	"on_support", "you_steal", "you_capture", "ally_wins_duel", "ally_refuses_death", "ally_gains_stacks", "on_struck",
 	"ally_grafted", "ally_honed", "ally_joins", "talisman_rolled", "mask_shatters", "knot_played", "gambit_pays",

@@ -3702,3 +3702,17 @@ Audit before: all 179 keywords with abilities fired the same icon pop and ring; 
 - src/ui/keyword_sigils.gd draws them (18 motions, 30 shapes, one self-drawing Control per moment, follows a landing card; speed follows the battle speed, Flashes off drops the glow). 22 card-effect looks (damage, draw, summon, heal, tax, steal...) by the ability's first op (`effect_of`).
 - Where they show (keyword_moments.gd, battle_fx.gd): a keyword's ability going off (its sigil, then its icon); keywords gained (sigil per keyword under the tag); keywords taken away (sigil runs backwards, "-NAME" tag; over a new round only harmful ones); units landing with keywords (first two, full effects, three units a move); a card's own ability going off (engine fx `ability` from Combat._resolve_events for unit, equipment and landmark abilities; after the landing keywords). Tax: fx cards how "tax" (hidden in the enemy's hand), "TAXED +N" with coins over the hand; steal_card: fx cards how "steal", the card is shown and flies to the thief.
 - Tools: `tools/keyword_sigil_sheet.gd` (contact sheets of every look; `effects` for the card-effect looks), `tools/anim_frames.gd -- <dir> full keywords [speed=3x] [phone]` (demo steps 28-30). Tests: tests/suites/keyword_sigils.gd, tests/test_keyword_anims.py.
+
+## Annis rework: copies on the board (2026-12-08)
+Thomas: Annis did not play as intended. Her copies must go on the board (or turn one of your followers into the
+copy) and attack the enemy they copy, and enemies should not fight each other. He chose both copy fights.
+- Every Distorted copy now comes into play: on the board (Drowned Double, Twisted Shade, Blood Feud, Whisper Campaign
+  and others), as the unit itself (Mere Changeling, Bog Mimic, Reed Mimic, Envious Wisp) or by turning your chosen
+  follower into it (Black Water, Bitter Feud; 3-star Changeling Tide turns your weakest follower each Round Start).
+  Each copy attacks its original at once (target copied_enemy now follows the copy's `copied_from` uid).
+- Annis copies every enemy that attacks you (new trigger enemy_attacks). Sow Discord and the Discord keyword are gone
+  (icon removed); her synergy buckets are Swarm and Empower. Mirror Law makes each copy attack twice; The Drowned Court
+  (6-star) summons a copy of every enemy each Round Start.
+- Engine: distort onto `unit` with `into`, Combat.queue_summon_effects, trigger enemy_attacks (vocabulary, schema,
+  rule_fit). Tests tests/suites/annis_discord.gd (board copy, follower and self turns, champions never turn, attacker
+  copies, Changeling Tide). card_curve scores distort by count and placement.

@@ -10,7 +10,6 @@
       "health": 5,
       "champion": true,
       "keywords": [
-        "expansion1:discord",
         "expansion1:distorted"
       ],
       "abilities": [
@@ -19,16 +18,25 @@
           "effects": [
             {
               "op": "distort",
-              "of": "strongest_enemy",
-              "item": "expansion1:item_distorted"
-            },
+              "of": "strongest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
             {
-              "op": "discord"
+              "op": "distort",
+              "of": "event_unit",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
             }
           ]
         }
       ],
-      "text": "When summoned: Create a Distorted copy of the strongest enemy in hand, then Sow Discord. Level up: You've played 3 Distorted cards.",
+      "text": "When summoned: Summon a Distorted copy of the strongest enemy. When an enemy attacks: Summon a Distorted copy of it. Level up: 3 Distorted copies have come into play.",
       "level_up": {
         "counter": "annis_distorted",
         "at_least": 3,
@@ -53,7 +61,6 @@
       "champion": true,
       "token": true,
       "keywords": [
-        "expansion1:discord",
         "expansion1:distorted"
       ],
       "abilities": [
@@ -62,26 +69,48 @@
           "effects": [
             {
               "op": "distort",
-              "of": "strongest_enemy",
-              "item": "expansion1:item_distorted"
-            },
-            {
-              "op": "discord"
+              "of": "strongest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
             }
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "enemy_attacks",
           "effects": [
             {
-              "op": "discord"
+              "op": "distort",
+              "of": "event_unit",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "strongest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
       ],
-      "text": "When summoned: Create a Distorted copy of the strongest enemy in hand, then Sow Discord. Round Start: Sow Discord. Level up: Discord has killed 4 enemies.",
+      "text": "When summoned and at Round End, summon a Distorted copy of the strongest enemy. When an enemy attacks, copy it too. Level up: Copies have beaten 4 enemies.",
       "level_up": {
-        "counter": "discord_kills",
+        "counter": "duels_won",
         "at_least": 4,
         "into": "expansion1:annis_3"
       },
@@ -104,7 +133,6 @@
       "champion": true,
       "token": true,
       "keywords": [
-        "expansion1:discord",
         "expansion1:distorted",
         "fearsome"
       ],
@@ -114,25 +142,46 @@
           "effects": [
             {
               "op": "distort",
-              "of": "strongest_enemy",
-              "item": "expansion1:item_distorted"
-            },
-            {
-              "op": "discord"
+              "of": "strongest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
             }
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "enemy_attacks",
           "effects": [
             {
-              "op": "discord",
-              "amount": 2
+              "op": "distort",
+              "of": "event_unit",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "strongest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
       ],
-      "text": "When summoned: Create a Distorted copy of the strongest enemy in hand, then Sow Discord. Round Start: Sow Discord twice. Your Distorted cards get +2|+2 more.",
+      "text": "When summoned and at Round End, summon a Distorted copy of the strongest enemy. When an enemy attacks, copy it too. Your copies get +2|+2 more.",
       "subtypes": [
         "witch"
       ],
@@ -155,86 +204,9 @@
           "effects": [
             {
               "op": "distort",
-              "of": "strongest_enemy",
+              "of": "strongest_enemy_follower",
               "item": "expansion1:item_distorted",
               "onto": "self"
-            },
-            {
-              "op": "choose_random",
-              "options": [
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "self",
-                    "keyword": "overwhelm",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "self",
-                    "keyword": "quick_attack",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "self",
-                    "keyword": "tough",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "self",
-                    "keyword": "challenger",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "self",
-                    "keyword": "lifesteal",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "self",
-                    "keyword": "regeneration",
-                    "duration": "permanent"
-                  }
-                ],
-                [
-                  {
-                    "op": "grant_keyword",
-                    "target": "self",
-                    "keyword": "fearsome",
-                    "duration": "permanent"
-                  }
-                ]
-              ]
-            },
-            {
-              "op": "grant_keyword",
-              "target": "self",
-              "keyword": "expansion1:distorted",
-              "duration": "permanent"
-            },
-            {
-              "op": "add_counter",
-              "counter": "annis_distorted",
-              "amount": 1
-            },
-            {
-              "op": "duel",
-              "target": "copied_enemy",
-              "fighter": "self"
             }
           ],
           "conditions": [
@@ -249,7 +221,7 @@
           ]
         }
       ],
-      "text": "When summoned: I become a Distorted copy of the strongest enemy and fight it.",
+      "text": "When summoned: I become a Distorted copy of the strongest enemy.",
       "rarity": "rare",
       "region": "Hollowfen",
       "subtypes": [
@@ -273,13 +245,24 @@
           "effects": [
             {
               "op": "distort",
-              "of": "weakest_enemy",
-              "item": "expansion1:item_distorted"
+              "of": "weakest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "self"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
       ],
-      "text": "When summoned: Create a Distorted copy of the weakest enemy in hand.",
+      "text": "When summoned: I become a Distorted copy of the weakest enemy.",
       "rarity": "common",
       "region": "Hollowfen",
       "subtypes": [
@@ -302,12 +285,18 @@
           "trigger": "on_summon",
           "effects": [
             {
-              "op": "discord"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:distorted",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "When summoned: Sow Discord.",
+      "text": "When summoned: Grant your Distorted allies Everywhere +1|+1.",
       "rarity": "common",
       "region": "Hollowfen",
       "subtypes": [
@@ -324,12 +313,17 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
+      "target": "ally_unit",
       "effects": [
         {
-          "op": "discord"
+          "op": "distort",
+          "of": "strongest_enemy_follower",
+          "item": "expansion1:item_distorted",
+          "onto": "unit",
+          "into": "chosen"
         }
       ],
-      "text": "Sow Discord.",
+      "text": "Turn an ally follower into a Distorted copy of the strongest enemy.",
       "rarity": "common",
       "region": "Hollowfen",
       "art": {
@@ -348,10 +342,11 @@
         {
           "op": "distort",
           "of": "chosen",
-          "item": "expansion1:item_distorted"
+          "item": "expansion1:item_distorted",
+          "onto": "board"
         }
       ],
-      "text": "Create a Distorted copy of an enemy in hand.",
+      "text": "Summon a Distorted copy of an enemy.",
       "rarity": "common",
       "region": "Hollowfen",
       "art": {
@@ -375,7 +370,7 @@
           "effects": [
             {
               "op": "distort",
-              "of": "strongest_enemy",
+              "of": "strongest_enemy_follower",
               "item": "expansion1:item_distorted",
               "onto": "board"
             }
@@ -397,15 +392,17 @@
       "id": "expansion1:blood_feud",
       "name": "Blood Feud",
       "type": "spell",
-      "cost": 5,
+      "cost": 6,
       "speed": "slow",
       "effects": [
         {
-          "op": "discord",
-          "fighter": "all_enemies"
+          "op": "distort",
+          "of": "all_enemies",
+          "item": "expansion1:item_distorted",
+          "onto": "board"
         }
       ],
-      "text": "Every enemy makes a free attack on another random enemy.",
+      "text": "Summon a Distorted copy of every enemy.",
       "rarity": "epic",
       "region": "Hollowfen",
       "art": {
@@ -424,8 +421,9 @@
           "effects": [
             {
               "op": "distort",
-              "of": "random_enemy",
-              "item": "expansion1:item_distorted"
+              "of": "random_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
             }
           ],
           "conditions": [
@@ -440,7 +438,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Distorted copy of a random enemy in hand.",
+      "text": "Round Start: Summon a Distorted copy of a random enemy.",
       "rarity": "rare",
       "region": "Hollowfen",
       "art": {
@@ -456,15 +454,28 @@
       "speed": "slow",
       "effects": [
         {
-          "op": "discord",
-          "amount": 2
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_keyword": "expansion1:distorted",
+          "everywhere": true
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "challenger",
+          "duration": "permanent",
+          "with_keyword": "expansion1:distorted",
+          "everywhere": true
         },
         {
           "op": "draw",
           "amount": 1
         }
       ],
-      "text": "Sow Discord twice. Draw 1.",
+      "text": "Grant your Distorted allies Everywhere +1|+1 and Challenger. Draw 1.",
       "rarity": "rare",
       "region": "Hollowfen",
       "art": {
@@ -481,14 +492,21 @@
       "effects": [
         {
           "op": "distort",
-          "of": "strongest_enemy",
-          "item": "expansion1:item_distorted"
+          "of": "strongest_enemy_follower",
+          "item": "expansion1:item_distorted",
+          "onto": "board"
         },
         {
-          "op": "discord"
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent",
+          "with_keyword": "expansion1:distorted",
+          "everywhere": true
         }
       ],
-      "text": "Create a Distorted copy of the strongest enemy in hand. Sow Discord.",
+      "text": "Summon a Distorted copy of the strongest enemy. Grant your Distorted allies Everywhere +1|+0.",
       "champion_spell_of": "expansion1:annis",
       "rarity": "epic",
       "region": "Hollowfen",
@@ -509,12 +527,25 @@
           "trigger": "on_death",
           "effects": [
             {
-              "op": "discord"
+              "op": "distort",
+              "of": "weakest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
       ],
-      "text": "Last Breath: Sow Discord.",
+      "text": "Last Breath: Summon a Distorted copy of the weakest enemy.",
       "rarity": "common",
       "region": "Hollowfen",
       "subtypes": [
@@ -539,13 +570,24 @@
           "effects": [
             {
               "op": "distort",
-              "of": "random_enemy",
-              "item": "expansion1:item_distorted"
+              "of": "random_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "self"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
       ],
-      "text": "When summoned: Create a Distorted copy of a random enemy in hand.",
+      "text": "When summoned: I become a Distorted copy of a random enemy.",
       "rarity": "common",
       "region": "Hollowfen",
       "subtypes": [
@@ -649,16 +691,21 @@
       "type": "spell",
       "cost": 2,
       "speed": "fast",
+      "target": "ally_unit",
       "effects": [
         {
-          "op": "discord"
+          "op": "distort",
+          "of": "strongest_enemy_follower",
+          "item": "expansion1:item_distorted",
+          "onto": "unit",
+          "into": "chosen"
         },
         {
           "op": "draw",
           "amount": 1
         }
       ],
-      "text": "Sow Discord. Draw 1.",
+      "text": "Turn an ally follower into a Distorted copy of the strongest enemy. Draw 1.",
       "rarity": "common",
       "region": "Hollowfen",
       "support_of": "expansion1:champ_annis",
@@ -680,13 +727,14 @@
           "effects": [
             {
               "op": "distort",
-              "of": "strongest_enemy",
-              "item": "expansion1:item_distorted"
+              "of": "strongest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
             }
           ]
         }
       ],
-      "text": "When summoned: Create a Distorted copy of the strongest enemy in hand.",
+      "text": "When summoned: Summon a Distorted copy of the strongest enemy.",
       "rarity": "rare",
       "region": "Hollowfen",
       "subtypes": [
@@ -708,12 +756,18 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "discord"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:distorted",
+              "everywhere": true
             }
           ]
         }
       ],
-      "text": "Round Start: Sow Discord.",
+      "text": "Round Start: Grant your Distorted allies Everywhere +1|+1.",
       "rarity": "rare",
       "region": "Hollowfen",
       "support_of": "expansion1:champ_annis",
@@ -738,7 +792,7 @@
           "effects": [
             {
               "op": "distort",
-              "of": "weakest_enemy",
+              "of": "weakest_enemy_follower",
               "item": "expansion1:item_distorted",
               "onto": "board"
             }
@@ -761,15 +815,18 @@
       "id": "expansion1:whisper_campaign",
       "name": "Whisper Campaign",
       "type": "spell",
-      "cost": 3,
+      "cost": 4,
       "speed": "slow",
       "effects": [
         {
-          "op": "discord",
-          "amount": 3
+          "op": "distort",
+          "of": "strongest_enemy_follower",
+          "item": "expansion1:item_distorted",
+          "onto": "board",
+          "count": 2
         }
       ],
-      "text": "Sow Discord 3 times.",
+      "text": "Summon 2 Distorted copies of the strongest enemy.",
       "rarity": "epic",
       "region": "Hollowfen",
       "support_of": "expansion1:champ_annis",
@@ -790,12 +847,25 @@
           "trigger": "on_summon",
           "effects": [
             {
-              "op": "discord"
+              "op": "distort",
+              "of": "weakest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "self"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
       ],
-      "text": "When summoned: Sow Discord.",
+      "text": "When summoned: I become a Distorted copy of the weakest enemy.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Hollowfen",
@@ -818,10 +888,11 @@
         {
           "op": "distort",
           "of": "chosen",
-          "item": "expansion1:item_distorted"
+          "item": "expansion1:item_distorted",
+          "onto": "board"
         }
       ],
-      "text": "Create a Distorted copy of an enemy in hand.",
+      "text": "Summon a Distorted copy of an enemy.",
       "reward_pool": true,
       "rarity": "rare",
       "region": "Hollowfen",

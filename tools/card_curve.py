@@ -302,6 +302,11 @@ class Scorer:
             k = e.get("keyword", "").split(":")[-1]
             kv = abs(KEYWORDS.get(k, KEYWORD_DEFAULT)) or 0.5
             return max(kv, 1.0) * TRICK * self.target_mult(t) * cond
+        if op == "distort":
+            # Annis (2026-12-08): each copy of an enemy (+2|+2 and a keyword) lands on the board or
+            # replaces one of your followers, and attacks its original at once; "all_enemies" counts ~2.
+            n = self.amount(e.get("count", 1), notes) * (2 if e.get("of") == "all_enemies" else 1)
+            return FLAT["distort"] * (1.0 if e.get("onto", "hand") == "hand" else 1.3) * n * cond
         if op in ("summon", "create"):
             if e.get("side") in ("enemy", "fewer"):
                 notes.add("unrated op summon for the enemy")

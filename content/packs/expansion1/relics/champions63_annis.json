@@ -5,33 +5,23 @@
       "id": "expansion1:relic_scrying_bowl",
       "name": "Scrying Bowl",
       "rarity": "epic",
-      "text": "Annis only. Round Start: If you have 3 or fewer cards in hand, create a Distorted copy of the strongest enemy in hand.",
+      "text": "Annis only. When one of your Distorted copies beats the enemy it copies: Grant it +2|+0.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "ally_wins_duel",
           "effects": [
             {
-              "op": "distort",
-              "of": "strongest_enemy",
-              "item": "expansion1:item_distorted"
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
             {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
-            },
-            {
-              "type": "compare",
-              "left": {
-                "count": "hand"
-              },
-              "op": "<=",
-              "right": 3
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:distorted"
             }
           ]
         }

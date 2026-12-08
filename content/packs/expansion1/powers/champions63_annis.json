@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Game Start: Create a Mirror Hex in hand and count 1 Distorted card toward Annis's level-up.",
+      "text": "Game Start: Create a Mirror Hex in hand and count 1 Distorted copy toward Annis's level-up.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -50,19 +50,31 @@
     },
     {
       "id": "expansion1:star_annis_3",
-      "name": "Spoils of Spite",
+      "name": "Changeling Tide",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "When Discord kills an enemy: Create a Distorted copy of it in hand.",
+      "text": "Round Start: Turn your weakest follower into a Distorted copy of the strongest enemy.",
       "abilities": [
         {
-          "trigger": "discord_kill",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "distort",
-              "of": "event_card",
-              "item": "expansion1:item_distorted"
+              "of": "strongest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "unit",
+              "into": "weakest_ally_follower"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -74,14 +86,14 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Game Start: In your Discord, the striking enemy strikes twice before the other strikes back.",
+      "text": "Game Start: Your Distorted copies attack the enemy they copy twice.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "add_counter",
-              "counter": "discord_double",
+              "counter": "annis_mirror_law",
               "amount": 1
             }
           ]
@@ -123,14 +135,26 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Round Start: Every enemy makes a free attack on another random enemy.",
+      "text": "Round Start: Summon a Distorted copy of every enemy.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "discord",
-              "fighter": "all_enemies"
+              "op": "distort",
+              "of": "all_enemies",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

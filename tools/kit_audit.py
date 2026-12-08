@@ -74,7 +74,7 @@ ALLOW = {
     ("expansion1:champ_peregrine", "star4"): "Talisman roll rule (counter read by the Talisman engine)",
     ("expansion1:champ_peregrine", "star6"): "Talisman roll rule (counter read by the Talisman engine)",
     ("expansion1:champ_corisande", "star4"): "echoes the Gambit payout trigger (run by the Gambit power)",
-    ("expansion1:champ_annis", "star4"): "Discord rule (counter discord_double read by the Discord op)",
+    ("expansion1:champ_annis", "star4"): "Mirror Law rule (counter annis_mirror_law makes each Distorted copy attack its original twice)",
     ("expansion1:champ_kesh", "star6"): "every card On the Beat (counter read by the Cadence engine)",
     ("beyond:champ_morwen", "bucket:base:syn_thievery"): "Embrace raises enemy followers on her side",
     ("beyond:champ_ulshen", "bucket:base:syn_thievery"): "Study copies enemy units into her hand",

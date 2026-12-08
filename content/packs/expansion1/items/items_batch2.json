@@ -1602,13 +1602,26 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "When summoned: Sow Discord.",
+      "text": "When summoned: Summon a Distorted copy of the weakest enemy.",
       "abilities": [
         {
           "trigger": "on_summon",
           "effects": [
             {
-              "op": "discord"
+              "op": "distort",
+              "of": "weakest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

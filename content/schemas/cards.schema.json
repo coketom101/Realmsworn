@@ -879,8 +879,8 @@
           "description": "discord: true = you also get a free attack (default false)"
         },
         "onto": {
-          "enum": ["hand", "board", "self"],
-          "description": "distort: where the copy goes (self: the unit with this ability becomes it)"
+          "enum": ["hand", "board", "self", "unit"],
+          "description": "distort: where the copy goes (self: the unit with this ability becomes it; unit: your units named by into become it)"
         },
         "on_win": {
           "type": "array",
@@ -1270,6 +1270,7 @@
             "knot_played",
             "ally_wins_duel",
             "discord_kill",
+            "enemy_attacks",
             "ally_refuses_death",
             "on_beat",
             "drumroll",

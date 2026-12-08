@@ -119,6 +119,18 @@ func test_testing_economy_pays_fifty_times():
 	check(int(fast["currencies"].get("gemstones", 0)) == int(plain["currencies"].get("gemstones", 0)) * 50, "gemstones x50")
 	completed = true
 
+func test_faster_economy_pays_ten_times():
+	check(db.economy.has("base:economy_x10") and int(db.economy["base:economy_x10"]["multiplier"]) == 10, "Faster (x10) economy")
+	var st = {"champion_id": VEYRA, "champion": VEYRA, "adventure": ADV, "status": "won", "xp": 300,
+		"stats": {"wins": 4}, "relics_found": [], "completed": []}
+	var plain = Progression.new(db, SaveSystem.new().new_profile("eco_plain10")).apply_run(st.duplicate(true))
+	var p = SaveSystem.new().new_profile("eco_x10")
+	p["settings"]["economy"] = "base:economy_x10"
+	var fast = Progression.new(db, p).apply_run(st.duplicate(true))
+	check(int(fast["xp"]) == int(plain["xp"]) * 10, "XP x10 (%d vs %d)" % [fast["xp"], plain["xp"]])
+	check(int(fast["currencies"].get("gemstones", 0)) == int(plain["currencies"].get("gemstones", 0)) * 10, "gemstones x10")
+	completed = true
+
 func test_test_tab_on_the_setup_page():
 	var ui = make_ui(71)
 	ui.saves.save("bench_ui", ui.saves.new_profile("bench_ui"))

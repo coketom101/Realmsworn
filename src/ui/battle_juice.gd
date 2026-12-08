@@ -533,12 +533,16 @@ class Rise extends Control:
 
 # A keyword (or status) just gained: its icon and name pop above the unit.
 static func tag(layer, w, text, icon, color, at, punch, slot = 0):
+	_tag(layer, w, text, icon, color, at, punch, slot)
+
+static func _tag(layer, w, text, icon, color, at, punch, slot = 0, fs = 14, hold = 0.55) -> Control:
 	var p = Tag.new()
+	p.fs = fs
 	p.text = text
 	p.icon = icon
 	p.color = color
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.size = Vector2(max(110.0, 26.0 + 9.5 * text.length() + (24.0 if icon != null else 0.0)), 30)
+	p.size = Vector2(max(110.0 if fs <= 14 else 0.0, 26.0 + 9.5 * fs / 14.0 * text.length() + (24.0 if icon != null else 0.0)), 30.0 * fs / 14.0)
 	var top = w if w is Rect2 else w.get_global_rect()   # a widget, or where a unit that has gone stood
 	p.position = _local(layer, Vector2(top.get_center().x, top.position.y + 6 + slot * 32)) - Vector2(p.size.x / 2, 0)
 	p.pivot_offset = p.size / 2
@@ -551,16 +555,47 @@ static func tag(layer, w, text, icon, color, at, punch, slot = 0):
 	if punch:
 		p.scale = Vector2(1.6, 1.6)
 		t.tween_property(p, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.chain().tween_interval(0.55)
+	t.chain().tween_interval(hold)
 	t.chain().tween_property(p, "modulate:a", 0.0, 0.35)
 	t.tween_property(p, "position:y", p.position.y - (24 if punch else 0), 0.35)
 	t.chain().tween_callback(p.queue_free)
+	return p
+
+# A unit's Power or Health changed (Thomas, 2026-12-08: the new stats were lost under the effects' light): a big
+# dark-backed "+2|+2" plate over the middle of the unit (its badges stay clear), drawn above every painted layer
+# and sigil (STAT_Z), and the badges that changed swell and glow with a ring as their new number shows.
+const STAT_Z = 9
+const STAT_HOLD = 0.9
+static func stat_burst(layer, w, dp, dh, at, up):
+	var col = Color(0.5, 1.0, 0.55) if up else Color(0.85, 0.55, 1.0)
+	var box = w.get_global_rect()
+	var plate = _tag(layer, Rect2(box.get_center() - Vector2(0, 6), Vector2.ZERO), stat_text(dp, dh), null, col, at, true, 0, 22, STAT_HOLD)
+	plate.position.y -= plate.size.y * 0.5
+	plate.z_index = STAT_Z
+	if not w.has_method("stat_spots"):
+		return
+	var spots = w.stat_spots()
+	var xf = w.get_global_transform()
+	var r = float(spots.get("r", 12.0)) * xf.get_scale().x
+	var pop = Vector2(1.0 if dp != 0 else 0.0, 1.0 if dh != 0 else 0.0)
+	for part in [["power", dp], ["health", dh]]:
+		if int(part[1]) == 0:
+			continue
+		ring(layer, xf * spots[part[0]], Color(0.5, 1.0, 0.55) if int(part[1]) > 0 else Color(0.85, 0.55, 1.0), at + 0.1, max(0.35, r * 3.2 / 110.0))
+		layer.get_child(layer.get_child_count() - 1).z_index = STAT_Z
+	if "buff_pop" in w and up:
+		var t = _tw(w)
+		t.tween_interval(at + 0.1)
+		t.tween_property(w, "buff_pop", pop, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_interval(STAT_HOLD)
+		t.tween_property(w, "buff_pop", Vector2.ZERO, 0.4)
 
 class Tag extends Control:
 	const UITheme = preload("res://src/ui/ui_theme.gd")
 	var text = ""
 	var icon = null
 	var color = Color.WHITE
+	var fs = 14
 
 	func _draw():
 		var r = Rect2(Vector2.ZERO, size)
@@ -579,7 +614,6 @@ class Tag extends Control:
 		var font = UITheme.display(800, 2)
 		if font == null:
 			font = get_theme_default_font()
-		var fs = 14
 		var tw = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		x = max(x, (size.x - tw) / 2 + (12.0 if icon != null else 0.0))
 		draw_string(font, Vector2(x, size.y / 2 + fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(color.lightened(0.25), 1.0))

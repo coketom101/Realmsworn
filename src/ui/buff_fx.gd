@@ -134,7 +134,8 @@ static func play_step(layer, s, widgets, orbs, more):
 			var w = hand[i]
 			var col = Color(1.0, 0.85, 0.35) if s.get("good", true) else Color(0.8, 0.5, 1.0)
 			Sigils.play(layer, w.get_global_rect(), Sigils.effect_recipe("buff" if s.get("good", true) else "debuff"), at, 0.8, false, w)
-			Juice.tag(layer, w, str(s["text"]), null, col, at + 0.05, true)
+			# over the sigil's light, so the new numbers read (Juice.STAT_Z)
+			Juice._tag(layer, w, str(s["text"]), null, col, at + 0.12, true, 0, 18, Juice.STAT_HOLD).z_index = Juice.STAT_Z
 			_glow(w, col, at)
 		"everywhere":
 			var side = int(s.get("side", 0))

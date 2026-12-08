@@ -833,11 +833,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
 					var col = Color(1.0, 0.84, 0.3) if a == "buff" else Color(0.8, 0.5, 1.0)
-					_number(w, s["text"], col, at, 24)
+					# the new numbers come after the light and sit above it (Juice.stat_burst), not under it
+					Juice.stat_burst(layer, w, int(s.get("power", 0)), int(s.get("health", 0)), at + 0.18, a == "buff")
 					if s.get("rise", false):
 						Juice.rise(w, col, at, a == "buff")
 						if a == "buff":
-							Painted.play(layer, "buff", _center_of(w), at, {"seed": int(s["uid"]), "scale": 0.9})
+							Painted.play(layer, "buff", _center_of(w), at, {"seed": int(s["uid"]), "scale": 0.75})
 					else:
 						_flash(w, Color(1.5, 1.35, 0.8) if a == "buff" else Color(1.2, 0.9, 1.5), at)
 			"keyword":

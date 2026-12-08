@@ -107,3 +107,27 @@ func test_menu_moments_are_quiet_outside_the_scene_tree():
 	var page: Node = ui
 	check(page.get_node_or_null(MenuFx.LAYER_NAME) == null, "nothing was drawn")
 	completed = true
+
+# Thomas (2026-12-08): buffed stats were lost under the effects' light. The badges' places are known for tiles and
+# cards, the "+n|+n" plate is drawn above the painted layers, and the badges that changed swell.
+func test_stat_changes_are_drawn_above_the_effects():
+	const CardWidget = preload("res://src/ui/card_widget.gd")
+	const Juice = preload("res://src/ui/battle_juice.gd")
+	var cw = CardWidget.new()
+	cw.size = Vector2(112, 116)
+	cw.tile = true
+	runner.root.add_child(cw)
+	cw.setup({"name": "Test", "cost": 1, "type": "unit", "kind": "unit", "power": 3, "health": 3, "base_power": 2, "base_health": 3, "keywords": []}, "none", false)
+	var spots = cw.stat_spots()
+	check(spots["power"].x < spots["health"].x and spots["health"].x <= cw.size.x, "power on the left, health on the right: %s" % str(spots))
+	check(Juice.STAT_Z > 6, "above painted layers (z 5-6)")
+	var layer = Control.new()
+	runner.root.add_child(layer)
+	Juice.stat_burst(layer, cw, 1, 0, 0.0, true)
+	var plate = layer.get_child(0)
+	check(plate.z_index == Juice.STAT_Z and plate.text == "+1|+0", "the plate sits on top and says the change")
+	check(plate.size.x < 140.0, "the plate fits over a small board tile: %s" % str(plate.size))
+	check(layer.get_child_count() == 2, "one ring, for Power only")
+	layer.queue_free()
+	cw.queue_free()
+	completed = true

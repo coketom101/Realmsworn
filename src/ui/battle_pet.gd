@@ -6,8 +6,8 @@ extends "res://src/ui/pet.gd"
 
 const SIDE = 84.0
 const FreeSpot = preload("res://src/ui/free_spot.gd")
-const PC_SIDES = [84.0, 72.0, 60.0]
-const PHONE_SIDES = [64.0, 56.0, 48.0]
+const PC_SIDES = [140.0, 120.0, 100.0, 84.0, 72.0, 60.0]   # as big as the free corner allows (Thomas, 2026-12-08: "rise the size limit")
+const PHONE_SIDES = [104.0, 88.0, 76.0, 64.0, 56.0, 48.0]
 
 var ui                     # main.gd
 var _game = null

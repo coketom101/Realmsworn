@@ -259,7 +259,7 @@ func _gui_input(event):
 # In a free spot of the bottom-left corner (free_spot.gd; your pet takes the bottom right; 2026-12-08, under the name plate she
 # covered the deck pile on phones). Her painted figure stands up out of her disc, so the spot is taller than the disc.
 const FreeSpot = preload("res://src/ui/free_spot.gd")
-const SPOT_SIDES = [72.0, 60.0, 52.0]
+const SPOT_SIDES = [104.0, 88.0, 72.0, 60.0, 52.0]   # as big as the free corner allows (Thomas, 2026-12-08)
 var _spot_key = []
 var spot = null   # her disc's place (global Rect2), null = under the name plate as before
 func _place():

@@ -3953,3 +3953,11 @@ Art total $19.05. Sims (tools/champion_matchups.gd games=4 vs the 40 base champi
 Ivo 64, Hettle 62, Merrit 62, Aurick 61, Aurenne 56, Pascal 54, Ondine 51, Raskol 50, Dace 50, Maelis 48, Mabyn 47,
 Sorrel 46, Kragmaw 45, Cyrene 43, Halja 42, Brea 41, Ilyo 40. The twelve under 40% were buffed only (more stats on
 their cards, cheaper level-ups, Kragmaw costs 5, Sorrel has Quick Attack, the Veiled Figure is 3|3).
+
+## Pet and Posy out of the way in battle (2026-12-08, thread "Add pets and painted pet animations")
+Thomas on his phone (2.5): the pet sat on the enemy deck pile (under Auto pass in the right column), and Posy under the name plate covered your deck pile. He asked for a spot that covers nothing, then "I think right is better for pet".
+- src/ui/free_spot.gd: solids(root) lists what the page draws (non-container controls that are not full-screen layers), find() the lowest square in a region that keeps 6 px from all of them (jumps past blockers; about 0.5 ms on a phone battle).
+- The pet (BattlePet.pick_spot) takes the lowest, rightmost free square of the bottom-right corner (phone 64/56/48 px, PC 84/72/60), falling back to the old spot only when the corner is full; Posy (Cheerleader.pick_spot) the lowest, leftmost one of the bottom-left, with room for her painted head, avoiding the pet. Both look again when the battle page or the hand changes.
+- The map pet stands a little further left of the champion token (clear of the stop).
+- Check: `xvfb-run -a godot --path . --audio-driver Dummy -s tools/pet_place_shot.gd -- combat <out.png> 2400x1080 phone gf` (and 1920x1080, map); tests tests/suites/pet_place.gd.
+

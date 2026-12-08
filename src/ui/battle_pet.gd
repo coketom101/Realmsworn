@@ -1,10 +1,13 @@
 extends "res://src/ui/pet.gd"
-# Your pet in battle (src/progression/pets.gd): it sits under the Auto pass switch in the right column, hops for
+# Your pet in battle (src/progression/pets.gd): it sits in a free spot in the bottom-right corner (free_spot.gd), hops for
 # your kills, Nexus hits, level-ups and wins, droops at big hits and losses, dozes off when nothing happens, and
 # can be petted. Lives on main (not the page), like Posy, so the battle redrawing after every move does not reset
 # it; poll() reads the battle and does everything, so tests drive it without the scene tree.
 
 const SIDE = 84.0
+const FreeSpot = preload("res://src/ui/free_spot.gd")
+const PC_SIDES = [84.0, 72.0, 60.0]
+const PHONE_SIDES = [64.0, 56.0, 48.0]
 
 var ui                     # main.gd
 var _game = null
@@ -13,6 +16,8 @@ var _moves = 0
 var _foes = 0
 var _over = false
 var _place_t = 0.0
+var _spot_key = []
+var spot = null          # where it stands now (global Rect2), null = the old place under Auto pass
 
 func _init(main_ui = null):
 	super("", SIDE)
@@ -82,14 +87,40 @@ func _read(game):
 	if best != "":
 		act(best)
 
-# Under the Auto pass switch in the right column (PC and phone layouts alike), kept on the screen.
+# In the bottom-right corner (Thomas, 2026-12-08: a spot that "does not cover anything", then "I think right is
+# better for pet"): the lowest, rightmost free square there, a size smaller when the corner is tight; under the Auto pass switch only when the
+# corner has no room at all. Looked for again when the page or the hand changes.
 func _place():
 	var root = ui.screen_root if is_instance_valid(ui.screen_root) else null
-	var ap = root.find_child("AutoPass", true, false) if root != null else null
+	if root == null or not root.is_inside_tree():
+		return
+	var view = get_viewport_rect().size
+	var key = [root.get_instance_id(), root.get_child_count(), view, ui.hand_widgets.size(), UITheme.phone]
+	if key != _spot_key:
+		_spot_key = key
+		spot = pick_spot(FreeSpot.solids(root, view, [self]), view, PHONE_SIDES if UITheme.phone else PC_SIDES)
+	if spot != null:
+		size = spot.size
+		custom_minimum_size = spot.size
+		global_position = spot.position
+		return
+	_old_place(root, view)
+
+# The spot for a pet among `solid` rectangles: the first side in `sides` that fits the bottom-right corner.
+static func pick_spot(solid: Array, view: Vector2, sides: Array) -> Variant:
+	for s in sides:
+		var r = FreeSpot.find(solid, FreeSpot.bottom_right(view), s, 6.0, 6.0, true)
+		if r != null:
+			return r
+	return null
+
+# Under the Auto pass switch in the right column (before 2026-12-08), kept on the screen.
+func _old_place(root, view):
+	var ap = root.find_child("AutoPass", true, false)
 	if ap == null or not ap.is_inside_tree():
 		return
+	size = Vector2(SIDE, SIDE)
 	var r = ap.get_global_rect()
-	var view = get_viewport_rect().size
 	var x = r.get_center().x - size.x / 2.0
 	var y = r.end.y + 6.0
 	global_position = Vector2(clamp(x, 0.0, view.x - size.x), clamp(y, 0.0, view.y - size.y))

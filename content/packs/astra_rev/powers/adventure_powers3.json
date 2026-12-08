@@ -39,10 +39,10 @@
    "synergies": [
     "base:syn_giants"
    ],
-   "text": "Round Start: Grant the units in your hand +1|+0.",
+   "text": "When you cast a spell, grant the units in your hand +1|+0.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "buff_hand",
@@ -103,14 +103,14 @@
     "base:syn_giants",
     "base:syn_assault"
    ],
-   "text": "When you summon an ally that costs 5 or more, grant it Doom.",
+   "text": "When you summon an ally that costs 5 or more, grant all your allies Doom.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "all_allies",
        "keyword": "astra_rev:doom",
        "duration": "permanent"
       }
@@ -257,15 +257,21 @@
    "synergies": [
     "base:syn_giants"
    ],
-   "text": "Round Start: The costliest unit in your hand costs 1 less.",
+   "text": "When you play a unit, the costliest unit in your hand costs 1 less.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "card_played",
      "effects": [
       {
        "op": "reduce_cost",
        "cards": "costliest_hand_unit",
        "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
       }
      ]
     }
@@ -285,17 +291,15 @@
    "synergies": [
     "base:syn_giants"
    ],
-   "text": "When you summon an ally that costs 6 or more, grant it +1|+1.",
+   "text": "When you summon an ally that costs 6 or more, the costliest card in your hand costs 1 less.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "op": "reduce_cost",
+       "cards": "costliest_hand_card",
+       "amount": 1
       }
      ],
      "conditions": [
@@ -409,16 +413,16 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "When an ally attacks, grant it +0|+1 this round.",
+   "text": "When an ally attacks, grant the allies beside it +0|+2 this round.",
    "abilities": [
     {
      "trigger": "ally_attacks",
      "effects": [
       {
        "op": "buff",
-       "target": "event_unit",
+       "target": "event_neighbours",
        "power": 0,
-       "health": 1,
+       "health": 2,
        "duration": "round"
       }
      ]
@@ -509,11 +513,17 @@
     "base:syn_assault",
     "base:syn_giants"
    ],
-   "text": "When you summon an ally that costs 8 or more, grant all allies +2|+2.",
+   "text": "When you play a card that costs 7 or more, the units in your hand and all allies get +2|+2.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "card_played",
      "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 2,
+       "health": 2
+      },
       {
        "op": "buff",
        "target": "all_allies",
@@ -526,11 +536,10 @@
       {
        "type": "compare",
        "left": {
-        "stat": "cost",
-        "of": "event_unit"
+        "event_cost": true
        },
        "op": ">=",
-       "right": 8
+       "right": 7
       }
      ]
     }
@@ -545,14 +554,28 @@
    "synergies": [
     "base:syn_lockdown"
    ],
-   "text": "Round Start: Silence the strongest enemy follower.",
+   "text": "When your opponent plays a unit that costs 4 or more, Silence it.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "enemy_plays",
      "effects": [
       {
        "op": "silence",
-       "target": "strongest_enemy_follower"
+       "target": "event_unit"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "event_cost": true
+       },
+       "op": ">=",
+       "right": 4
       }
      ]
     }

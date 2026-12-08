@@ -359,4 +359,27 @@ UNIQUE = {
           A("ally_dies", heal("own_nexus", 2), buff("all_allies", 1, 0, with_keyword=B + "molt"), cond=card_sub("drake"))),
         "When I survive damage: Grant me +2|+2.",
         A("on_survive_damage", buff("self", 2, 2))),
+    # ------------------------------------------------------------------ Expansion 1 additions (after 2.1)
+    X + "champ_thyra": U(
+        S("Tomb of Glass", "When you Frostbite an enemy: Bury 1 card from the bottom of the enemy deck and grant your "
+          "Thaw allies +0|+1.",
+          A("enemy_frostbitten", op("mill", amount=1, side="enemy", bottom=True),
+            buff("all_allies", 0, 1, with_keyword=X + "thaw"))),
+        "When summoned: Frostbite every enemy with 3 or less Power.",
+        A("on_summon", frost("all_enemies", max_power=3))),
+    X + "champ_celandine": U(
+        S("Bells in the Pack", "When a Chime rings: Grant the units in your hand +1|+1.",
+          A("chime_rung", op("buff_hand", cards="hand_units", power=1, health=1))),
+        "When I attack: Ring a Chime.",
+        A("on_attack", op("ring", count=1))),
+    # ------------------------------------------------------------------ Hikari Academy addition (after 2.1)
+    B + "champ_hinako": U(
+        S("Shrine of Small Prayers", "When an ally dies: Grant Hinako Everywhere +1|+1, and 1 Devotion if she is on "
+          "the board.",
+          A("ally_dies", buff("all_allies", 1, 1, with_keyword=B + "godspark", everywhere=True),
+            dict(ctr("hinako_devotion"), conditions=[any_(*[{"type": "champion_on_board", "card": B + f} for f in
+                                                           ("hinako", "hinako_2", "hinako_3", "hinako_4",
+                                                            "hinako_5")])]))),
+        "When I strike: Grant your other allies +1|+1.",
+        A("on_strike", buff("all_allies", 1, 1, without_keyword=B + "godspark"))),
 }

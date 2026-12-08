@@ -209,7 +209,7 @@
       ],
       "champion": "expansion1:champ_celandine",
       "archetype": "star_signature",
-      "text": "+1|+2 and Elusive. When summoned: Ring a Chime.",
+      "text": "+1|+2 and Elusive. When summoned: Ring a Chime. When I attack: Ring a Chime.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -217,7 +217,7 @@
       ],
       "abilities": [
         {
-          "trigger": "on_summon",
+          "trigger": "on_attack",
           "effects": [
             {
               "op": "ring",
@@ -1532,7 +1532,7 @@
       ],
       "champion": "expansion1:champ_thyra",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When you Frostbite an enemy: Grant me +1|+0.",
+      "text": "+1|+2 and Tough. When you Frostbite an enemy: Grant me +1|+0. When summoned: Frostbite every enemy with 3 or less Power.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1540,14 +1540,12 @@
       ],
       "abilities": [
         {
-          "trigger": "enemy_frostbitten",
+          "trigger": "on_summon",
           "effects": [
             {
-              "op": "buff",
-              "target": "self",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
+              "op": "frostbite",
+              "target": "all_enemies",
+              "max_power": 3
             }
           ]
         }

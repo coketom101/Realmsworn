@@ -25,16 +25,17 @@
    "name": "Sharpened Spears",
    "rarity": "common",
    "archetype": "aggro",
-   "text": "Game Start: Grant the units in your hand +1|+0.",
+   "text": "When you draw a card, grant your strongest ally +1|+0.",
    "abilities": [
     {
-     "trigger": "game_start",
+     "trigger": "card_drawn",
      "effects": [
       {
-       "op": "buff_hand",
-       "cards": "hand_units",
+       "op": "buff",
+       "target": "strongest_ally",
        "power": 1,
-       "health": 0
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }
@@ -45,10 +46,10 @@
    "name": "Padded Gambeson",
    "rarity": "common",
    "archetype": "defence",
-   "text": "Game Start: Grant the units in your hand +0|+1.",
+   "text": "Round End: Grant the units in your hand +0|+1.",
    "abilities": [
     {
-     "trigger": "game_start",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "buff_hand",
@@ -103,7 +104,7 @@
    "name": "Watchful Eye",
    "rarity": "common",
    "archetype": "defence",
-   "text": "When an ally blocks, grant it +0|+3 this round.",
+   "text": "When an ally blocks, grant it +0|+3 this round and heal your weakest ally 2.",
    "abilities": [
     {
      "trigger": "ally_blocks",
@@ -114,6 +115,11 @@
        "power": 0,
        "health": 3,
        "duration": "round"
+      },
+      {
+       "op": "heal",
+       "target": "weakest_ally",
+       "amount": 2
       }
      ]
     }
@@ -124,17 +130,20 @@
    "name": "Spare Whetstone",
    "rarity": "common",
    "archetype": "equipment",
-   "text": "When you equip an ally, grant it +2|+0.",
+   "text": "When you equip an ally, Forge it 2 and your weakest ally 1.",
    "abilities": [
     {
      "trigger": "ally_equipped",
      "effects": [
       {
-       "op": "buff",
+       "op": "forge",
        "target": "event_unit",
-       "power": 2,
-       "health": 0,
-       "duration": "permanent"
+       "amount": 2
+      },
+      {
+       "op": "forge",
+       "target": "weakest_ally",
+       "amount": 1
       }
      ]
     }
@@ -176,7 +185,7 @@
    "name": "Scarred Resolve",
    "rarity": "common",
    "archetype": "self_damage",
-   "text": "When an ally survives damage, grant it +2|+0.",
+   "text": "When an ally survives damage, it gets +2|+0 and Challenger.",
    "abilities": [
     {
      "trigger": "ally_survives_damage",
@@ -186,6 +195,12 @@
        "target": "event_unit",
        "power": 2,
        "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "challenger",
        "duration": "permanent"
       }
      ]
@@ -255,15 +270,21 @@
    "name": "Leaking Satchel",
    "rarity": "common",
    "archetype": "deck_burn",
-   "text": "Round End: The enemy discards the top card of their deck.",
+   "text": "When your opponent plays a spell, they discard the top card of their deck.",
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "enemy_plays",
      "effects": [
       {
        "op": "mill",
        "amount": 1,
        "side": "enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "spell"
       }
      ]
     }
@@ -274,7 +295,7 @@
    "name": "Light Pockets",
    "rarity": "common",
    "archetype": "discard",
-   "text": "When you discard a card, deal 2 to the enemy Nexus.",
+   "text": "When you discard a card, deal 2 to the enemy Nexus and 1 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "card_discarded",
@@ -283,6 +304,11 @@
        "op": "damage",
        "target": "enemy_nexus",
        "amount": 2
+      },
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
       }
      ]
     }
@@ -351,16 +377,16 @@
    "name": "Living Bulwark",
    "rarity": "rare",
    "archetype": "defence",
-   "text": "Round Start: Grant your weakest ally +0|+3.",
+   "text": "When you summon an ally, grant your weakest ally +0|+2.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "buff",
        "target": "weakest_ally",
        "power": 0,
-       "health": 3,
+       "health": 2,
        "duration": "permanent"
       }
      ]
@@ -426,14 +452,21 @@
    "name": "Hoarfrost Veil",
    "rarity": "rare",
    "archetype": "frostbite",
-   "text": "When you Frostbite an enemy, grant your weakest ally +2|+2.",
+   "text": "When you Frostbite an enemy, it gets -1|-0 for good and your strongest ally gets +2|+2.",
    "abilities": [
     {
      "trigger": "enemy_frostbitten",
      "effects": [
       {
        "op": "buff",
-       "target": "weakest_ally",
+       "target": "event_unit",
+       "power": -1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
        "power": 2,
        "health": 2,
        "duration": "permanent"
@@ -466,10 +499,10 @@
    "name": "Gearwound Heart",
    "rarity": "rare",
    "archetype": "countdown",
-   "text": "Round Start: Advance your landmarks 1.",
+   "text": "When you cast a spell, advance your landmarks 1.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "advance_countdown",
@@ -485,7 +518,7 @@
    "name": "Muster Drums",
    "rarity": "epic",
    "archetype": "swarm",
-   "text": "When you summon an ally, grant it +2|+0.",
+   "text": "When you summon an ally, grant it +2|+0 and the allies beside it +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -494,6 +527,13 @@
        "op": "buff",
        "target": "event_unit",
        "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_neighbours",
+       "power": 1,
        "health": 0,
        "duration": "permanent"
       }
@@ -608,7 +648,7 @@
    "name": "Deep Pockets",
    "rarity": "rare",
    "archetype": "mana",
-   "text": "Game Start: Reduce the cost of the costliest card in your hand by 2.",
+   "text": "Game Start: The costliest card in your hand costs 2 less, and you gain 1 spell mana.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -617,6 +657,10 @@
        "op": "reduce_cost",
        "cards": "costliest_hand_card",
        "amount": 2
+      },
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
       }
      ]
     }
@@ -706,14 +750,15 @@
    "name": "Masterwork Kit",
    "rarity": "epic",
    "archetype": "equipment",
-   "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +2|+2.",
+   "text": "Game Start: Create 2 Iron Edges in hand. Equipped allies get +2|+2 and Overwhelm.",
    "abilities": [
     {
      "trigger": "game_start",
      "effects": [
       {
        "op": "create",
-       "card": "base:iron_edge"
+       "card": "base:iron_edge",
+       "count": 2
       }
      ]
     },
@@ -725,6 +770,12 @@
        "target": "event_unit",
        "power": 2,
        "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
        "duration": "permanent"
       }
      ]
@@ -764,22 +815,22 @@
    "name": "Covenant of Scars",
    "rarity": "epic",
    "archetype": "self_damage",
-   "text": "Round Start: Deal 1 to all allies, then grant them +2|+2.",
+   "text": "When you summon an ally, grant all allies +1|+1, then deal 1 to them.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_summoned",
      "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
       {
        "op": "damage",
        "target": "all_allies",
        "amount": 1
-      },
-      {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 2,
-       "health": 2,
-       "duration": "permanent"
       }
      ]
     }
@@ -881,10 +932,10 @@
    "name": "Unwritten End",
    "rarity": "epic",
    "archetype": "deck_burn",
-   "text": "Round Start: The enemy discards the top 2 cards of their deck.",
+   "text": "When you cast a spell, the enemy discards the top 2 cards of their deck.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "mill",
@@ -900,7 +951,7 @@
    "name": "Cartographer's Luck",
    "rarity": "epic",
    "archetype": "draw",
-   "text": "Game Start: Draw 2. Round Start: Foresee 1.",
+   "text": "Game Start: Draw 2 and Foresee 2. Round End: Foresee 1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -908,11 +959,15 @@
       {
        "op": "draw",
        "amount": 2
+      },
+      {
+       "op": "foresee",
+       "amount": 2
       }
      ]
     },
     {
-     "trigger": "round_start",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "foresee",

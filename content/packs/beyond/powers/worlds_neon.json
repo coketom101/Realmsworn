@@ -1939,27 +1939,22 @@
     "base:syn_lockdown",
     "base:syn_assault"
    ],
-   "text": "When you summon an ally that costs 2 or less, grant it Backdoor.",
+   "text": "When an ally strikes the enemy Nexus, grant it and your weakest ally Backdoor.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_strikes_nexus",
      "effects": [
       {
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "beyond:backdoor",
        "duration": "permanent"
-      }
-     ],
-     "conditions": [
+      },
       {
-       "type": "compare",
-       "left": {
-        "stat": "cost",
-        "of": "event_unit"
-       },
-       "op": "<=",
-       "right": 2
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "beyond:backdoor",
+       "duration": "permanent"
       }
      ]
     }
@@ -2205,10 +2200,10 @@
     "base:syn_assault",
     "base:syn_evasion"
    ],
-   "text": "When you summon an ally that costs 1, grant it Getaway.",
+   "text": "When you play a unit that costs 2 or less, grant it Getaway.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "card_played",
      "effects": [
       {
        "op": "grant_keyword",
@@ -2219,13 +2214,16 @@
      ],
      "conditions": [
       {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
+      {
        "type": "compare",
        "left": {
-        "stat": "cost",
-        "of": "event_unit"
+        "event_cost": true
        },
-       "op": "==",
-       "right": 1
+       "op": "<=",
+       "right": 2
       }
      ]
     }
@@ -2318,14 +2316,14 @@
     "base:syn_removal",
     "base:syn_lockdown"
    ],
-   "text": "Round Start: Give the strongest enemy Virus.",
+   "text": "When your opponent plays a unit, give it Virus.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "enemy_plays",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "strongest_enemy",
+       "target": "event_unit",
        "keyword": "beyond:virus",
        "duration": "permanent"
       },
@@ -2336,6 +2334,10 @@
       }
      ],
      "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
       {
        "type": "compare",
        "left": {

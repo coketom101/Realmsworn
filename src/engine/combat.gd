@@ -2480,6 +2480,10 @@ func spared_hit(u):
 	_broadcast(p, "ally_survives_damage", info)
 
 func damage_nexus(p, amount):
+	# Keyword rule nexus.tough (standing-rule powers): every hit on this Nexus is that much smaller.
+	var guard = int(players[p].get("kw_rules", NO_RULES)["allies"].get("nexus.tough", 0))
+	if guard > 0 and amount > 0:
+		amount = max(0, amount - guard)
 	var dealt = min(max(0, amount), players[p]["nexus"])
 	# Girlfriend mode's Heart Shield (config side "heart_shield", src/progression/girlfriend_mode.gd): the first
 	# blow that would take this Nexus to 0 leaves it at 1 instead, once per shield.
@@ -3144,11 +3148,7 @@ func _start_round():
 	_call_treasure()
 	_round_starting = true
 	for p in [attacker, 1 - attacker]:
-		for u in players[p]["board"]:
-			_queue_unit(u, "round_start", {})
-		for l in players[p]["landmarks"]:
-			_queue_landmark(l, "round_start", {})
-		_fire_powers(p, "round_start", {})
+		_broadcast(p, "round_start", {})   # units, landmarks, powers (and op echo "round_start")
 	_resolve_events()
 	_round_starting = false
 	# Countdowns tick after Round Start abilities.

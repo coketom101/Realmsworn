@@ -11,27 +11,21 @@
     "base:syn_assault",
     "base:syn_swarm"
    ],
-   "text": "When you summon an ally that costs 2 or less, grant it Oathbound.",
+   "text": "When you summon a champion, grant all allies Oathbound.",
    "abilities": [
     {
      "trigger": "ally_summoned",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "all_allies",
        "keyword": "oathbound",
        "duration": "permanent"
       }
      ],
      "conditions": [
       {
-       "type": "compare",
-       "left": {
-        "stat": "cost",
-        "of": "event_unit"
-       },
-       "op": "<=",
-       "right": 2
+       "type": "event_unit_is_champion"
       }
      ]
     }
@@ -78,7 +72,7 @@
     "base:syn_removal",
     "base:syn_assault"
    ],
-   "text": "When you summon an ally with 4 or more Power, grant it Rivalry.",
+   "text": "When you summon a champion or an ally with 4 or more Power, grant it Rivalry and +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -88,17 +82,32 @@
        "target": "event_unit",
        "keyword": "rivalry",
        "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
       }
      ],
      "conditions": [
       {
-       "type": "compare",
-       "left": {
-        "stat": "power",
-        "of": "event_unit"
-       },
-       "op": ">=",
-       "right": 4
+       "type": "any",
+       "conditions": [
+        {
+         "type": "event_unit_is_champion"
+        },
+        {
+         "type": "compare",
+         "left": {
+          "stat": "power",
+          "of": "event_unit"
+         },
+         "op": ">=",
+         "right": 4
+        }
+       ]
       }
      ]
     }
@@ -114,14 +123,14 @@
     "base:syn_assault",
     "base:syn_swarm"
    ],
-   "text": "When you summon an ally that costs 2 or less, grant it Warcry.",
+   "text": "Round End: Grant your weakest follower Warcry.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "weakest_ally_follower",
        "keyword": "warcry",
        "duration": "permanent"
       }
@@ -130,11 +139,10 @@
       {
        "type": "compare",
        "left": {
-        "stat": "cost",
-        "of": "event_unit"
+        "count": "allies"
        },
-       "op": "<=",
-       "right": 2
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -192,14 +200,14 @@
     "base:syn_death",
     "base:syn_empower"
    ],
-   "text": "When you summon an ally that costs 3 or less, grant it Grudge.",
+   "text": "When an enemy dies, grant your weakest ally Grudge.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "enemy_dies",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "weakest_ally",
        "keyword": "grudge",
        "duration": "permanent"
       }
@@ -208,11 +216,10 @@
       {
        "type": "compare",
        "left": {
-        "stat": "cost",
-        "of": "event_unit"
+        "count": "allies"
        },
-       "op": "<=",
-       "right": 3
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -303,16 +310,24 @@
     "base:syn_death",
     "base:syn_removal"
    ],
-   "text": "Round Start: Grant your weakest ally Scavenger.",
+   "text": "When you summon a follower, grant it Scavenger.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "weakest_ally",
+       "target": "event_unit",
        "keyword": "scavenger",
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
       }
      ]
     }
@@ -508,7 +523,7 @@
     "base:syn_swarm",
     "base:syn_death"
    ],
-   "text": "Each time an ally gains Brood, it gains 1 more.",
+   "text": "Each time an ally gains Brood, it gains 1 more. When an ally with Brood dies, grant your strongest ally +1|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -518,6 +533,24 @@
        "keyword": "brood",
        "rule": "stacks",
        "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "brood"
       }
      ]
     }
@@ -607,14 +640,14 @@
     "base:syn_equipment",
     "base:syn_empower"
    ],
-   "text": "When a Talisman lands on an ally, grant it +1|+1.",
+   "text": "When a Talisman lands on an ally, grant all allies +1|+1.",
    "abilities": [
     {
      "trigger": "talisman_rolled",
      "effects": [
       {
        "op": "buff",
-       "target": "event_unit",
+       "target": "all_allies",
        "power": 1,
        "health": 1,
        "duration": "permanent"
@@ -676,15 +709,23 @@
    "synergies": [
     "base:syn_equipment"
    ],
-   "text": "Round Start: Outfit a random ally with a common item.",
+   "text": "When you summon a follower, outfit it with a common item.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "outfit",
-       "target": "random_ally",
+       "target": "event_unit",
        "rarity": "common"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
       }
      ]
     }
@@ -735,24 +776,26 @@
     "base:syn_removal",
     "base:syn_empower"
    ],
-   "text": "Round Start: Your strongest ally casts a Reflection onto the enemy's board. Your Reflections have 1 Power.",
+   "text": "Round Start: Your strongest ally casts a Reflection onto the enemy's board. When one shatters, grant your allies +1|+1.",
    "abilities": [
-    {
-     "trigger": "game_start",
-     "effects": [
-      {
-       "op": "add_counter",
-       "counter": "small_reflections",
-       "amount": 1
-      }
-     ]
-    },
     {
      "trigger": "round_start",
      "effects": [
       {
        "op": "reflect",
        "target": "strongest_ally"
+      }
+     ]
+    },
+    {
+     "trigger": "reflection_shatters",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -838,15 +881,22 @@
     "base:syn_evasion",
     "base:syn_empower"
    ],
-   "text": "When one of your Masks shatters, grant its real unit +1|+1.",
+   "text": "When one of your Masks shatters, grant its real unit +1|+1 and your other allies +1|+0.",
    "abilities": [
     {
      "trigger": "mask_shatters",
      "effects": [
       {
        "op": "buff",
-       "target": "event_unit",
+       "target": "all_allies",
        "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
        "health": 1,
        "duration": "permanent"
       }
@@ -1132,10 +1182,10 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "Round Start: Volley 1.",
+   "text": "When you cast a spell, Volley 1.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "volley",
@@ -1259,10 +1309,10 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "Round Start: Add 1 Gallop.",
+   "text": "When an ally attacks, add 1 Gallop.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_attacks",
      "effects": [
       {
        "op": "add_counter",
@@ -1289,17 +1339,14 @@
     "base:syn_assault",
     "base:syn_engine"
    ],
-   "text": "When you play a card On the Beat, grant your strongest ally +1|+0.",
+   "text": "When you play a card On the Beat, refill 1 mana.",
    "abilities": [
     {
      "trigger": "on_beat",
      "effects": [
       {
-       "op": "buff",
-       "target": "strongest_ally",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent"
+       "op": "refill_mana",
+       "amount": 1
       }
      ]
     }
@@ -1441,18 +1488,8 @@
     "base:syn_removal",
     "base:syn_empower"
    ],
-   "text": "When you summon an ally, it casts a Reflection onto the enemy's board. Your Reflections have 1 Power.",
+   "text": "When you summon an ally, it casts a Reflection onto the enemy's board.",
    "abilities": [
-    {
-     "trigger": "game_start",
-     "effects": [
-      {
-       "op": "add_counter",
-       "counter": "small_reflections",
-       "amount": 1
-      }
-     ]
-    },
     {
      "trigger": "ally_summoned",
      "effects": [
@@ -1475,13 +1512,18 @@
     "base:syn_swarm",
     "base:syn_empower"
    ],
-   "text": "Game Start: Start the Wheel of seasons. When it turns, grant your allies +2|+2.",
+   "text": "Game Start: Start the Wheel of seasons; your season-turn effects go off twice. When it turns, grant allies +2|+2.",
    "abilities": [
     {
      "trigger": "game_start",
      "effects": [
       {
        "op": "season",
+       "amount": 1
+      },
+      {
+       "op": "echo",
+       "trigger": "season_turns",
        "amount": 1
       }
      ]

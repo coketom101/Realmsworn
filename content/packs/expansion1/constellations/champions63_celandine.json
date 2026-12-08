@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Gathered Wind",
+          "name": "3 Stars: Bells in the Pack",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -62,8 +62,7 @@
             "powers": [
               "expansion1:star_celandine_3"
             ]
-          },
-          "replaces": "s1"
+          }
         },
         {
           "id": "s4",

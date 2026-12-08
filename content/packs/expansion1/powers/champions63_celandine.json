@@ -7,60 +7,6 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_celandine",
-      "text": "Game Start: Shuffle 4 Chimes into your top 10 cards. When you summon an ally: Shuffle 1 more Chime into your deck.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "shuffle_into_deck",
-              "card": "expansion1:chime",
-              "count": 4,
-              "within": 10
-            }
-          ]
-        },
-        {
-          "trigger": "ally_summoned",
-          "effects": [
-            {
-              "op": "shuffle_into_deck",
-              "card": "expansion1:chime",
-              "count": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_celandine_2",
-      "name": "Mountain Air",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_celandine",
-      "text": "Game Start: Gain 1 mana gem and create a Toll the Hour in hand.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "gain_gem",
-              "amount": 1
-            },
-            {
-              "op": "create",
-              "card": "expansion1:toll_the_hour"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "expansion1:star_celandine_3",
-      "name": "Gathered Wind",
-      "rarity": "legendary",
-      "kind": "star_power",
-      "champion": "expansion1:champ_celandine",
       "text": "Game Start: Shuffle 6 Chimes into your top 10 cards. When you summon an ally: Shuffle 1 more Chime. Your Chimes double after 5 ring, not 8.",
       "abilities": [
         {
@@ -130,6 +76,50 @@
                   "right": 8
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_celandine_2",
+      "name": "Mountain Air",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_celandine",
+      "text": "Game Start: Gain 1 mana gem and create a Toll the Hour in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:toll_the_hour"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_celandine_3",
+      "name": "Bells in the Pack",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_celandine",
+      "text": "When a Chime rings: Grant the units in your hand +1|+1.",
+      "abilities": [
+        {
+          "trigger": "chime_rung",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 1
             }
           ]
         }

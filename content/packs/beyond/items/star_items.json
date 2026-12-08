@@ -897,7 +897,7 @@
       ],
       "champion": "beyond:champ_hinako",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I rise: Draw 1.",
+      "text": "+1|+1 and Tough. When I rise: Draw 1. When I strike: Grant your other allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -905,19 +905,15 @@
       ],
       "abilities": [
         {
-          "trigger": "champion_levels_up",
+          "trigger": "on_strike",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "not",
-              "condition": {
-                "type": "event_is_other"
-              }
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "without_keyword": "beyond:godspark"
             }
           ]
         }

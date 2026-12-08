@@ -460,6 +460,9 @@ static func run(c, effect, ctx, depth = 0):
 	# keyword rules spells.damage / gloom.spell_damage: your spells hit harder
 	if ctx.get("spell", false) and effect["op"] in ["damage", "drain"] and amount > 0:
 		amount += c.spell_bonus(p)
+		# spells.double: your spells' damage and drain count twice (once however many copies of the rule).
+		if int(c.players[p].get("kw_rules", c.NO_RULES)["allies"].get("spells.double", 0)) > 0:
+			amount *= 2
 	match effect["op"]:
 		"draw":
 			# side "enemy": the opponent draws. card: draw that card from the deck (if there is one).
@@ -578,6 +581,12 @@ static func run(c, effect, ctx, depth = 0):
 		"keyword_rule":
 			# Twists how a keyword works for this side (Combat.KEYWORD_RULES): on "allies" (your units, default) or
 			# "enemies" (units of the other side), for the rest of the battle.
+			# nexus.shield: the next blow that would take your Nexus to 0 leaves it at 1 instead (per amount; the
+			# same shield as Girlfriend mode's Heart Shield, Combat.damage_nexus).
+			if "%s.%s" % [effect["keyword"], effect["rule"]] == "nexus.shield":
+				var side = 1 - p if effect.get("on", "allies") == "enemies" else p
+				c.players[side]["heart_shield"] = int(c.players[side].get("heart_shield", 0)) + max(1, amount)
+				return
 			c.add_keyword_rule(p, "%s.%s" % [effect["keyword"], effect["rule"]], amount, effect.get("on", "allies"))
 		"mill":
 			# Removes cards from the top of a deck. An empty deck loses at its next draw.
@@ -1052,8 +1061,13 @@ static func _on_target(c, effect, t, ctx, amount):
 			c.heal_nexus(p, c.damage_unit(u, amount, true))
 		"buff":
 			var suffix = "" if effect.get("duration", "round") == "permanent" else "_temp"
-			u["power" + suffix] += c.effect_amount(p, value(c, effect.get("power", 0), ctx), ctx)
-			u["health" + suffix] += c.effect_amount(p, value(c, effect.get("health", 0), ctx), ctx)
+			var pw = value(c, effect.get("power", 0), ctx)
+			var hp = value(c, effect.get("health", 0), ctx)
+			# buffs.stay: round buffs (no stat lowered) on this side's units stay for good.
+			if suffix != "" and pw >= 0 and hp >= 0 and c.kw_bonus(u, "buffs.stay") > 0:
+				suffix = ""
+			u["power" + suffix] += c.effect_amount(p, pw, ctx)
+			u["health" + suffix] += c.effect_amount(p, hp, ctx)
 		"set_stats":
 			if effect.has("power"):
 				u["power"] = value(c, effect["power"], ctx)
@@ -1064,6 +1078,10 @@ static func _on_target(c, effect, t, ctx, amount):
 				u["damage"] = 0
 		"grant_keyword":
 			var list = "keywords" if effect.get("duration", "permanent") == "permanent" else "keywords_temp"
+			# buffs.stay: keywords given for a round (not harmful ones) stay for good.
+			if list == "keywords_temp" and c.kw_bonus(u, "buffs.stay") > 0 \
+					and not c.db.keywords.get(effect["keyword"], {}).get("harmful", false):
+				list = "keywords"
 			# A permanent grant of a stacking keyword adds stacks (amount, default 1).
 			if list == "keywords" and c.is_stacking(effect["keyword"]):
 				c.add_stacks(u, effect["keyword"], max(1, value(c, effect.get("amount", 1), ctx)))

@@ -3496,6 +3496,29 @@ Thomas asked for an Everywhere buff keyword and for the places that fit it to us
   wins; none lost more than noise. Enemies unchanged.
 - Tests: tests/suites/everywhere.gd (engine, filters, merge, adventure scope, clone, hand display), tests/test_everywhere_pass.py.
 
+
+## Adventure powers made unique (2026-12-07, uniqueness thread, Thomas tapped "All 7 power directions")
+- Powers join the uniqueness check (tools/uniqueness_check.py reads every offered power).
+- Repeat clean-up: tools/power_rewrites.py (POWER_REWRITES, 175 entries; uniqueness_pass.py applies them, each guarded
+  by its old text) rewrites near-twin powers into their own ideas and trims Round Start openers down to engines
+  (16 powers moved to other triggers).
+- Rule-breaking legendaries: plain-number legendaries now bend a rule: new keyword rules `buffs.stay` (round buffs to
+  your allies last; Thousand Banners), `spells.double` (spell damage doubled; Mana Wellspring), `nexus.shield` (Heart
+  Shield points; Undying Ember), `nexus.tough` (your Nexus takes n less from each hit; Eternal Light); others echo a
+  trigger (Sun God Ascendant: Round Start twice, Final Form Festival, Clockmaker's Heart, Wheel of Ages, Showstopper,
+  Thieves' Guildmark, Eternal Dynasty), copy the first card each round (Infinite Library), revive the first ally that
+  dies (Gravekeeper's Lantern; uncap_pass LOOP ally_dies -> revive), or change the run (Vein of Plenty +50% gold).
+  Round Start now goes through `_broadcast`, so echo works on it.
+- II versions: a universal power you already hold can be offered again as "<name> II" (the prestige tier-1 build,
+  AdventureRun.POWER_II_*), instead of plain duplicate copies.
+- Batch 4 (tools/powers_batch4.py -> content/base/powers/adventure_powers4.json, icons art/powers, looks
+  tools/art/power_looks4.json): 29 standing-rule powers (Everywhere rules for a keyword, subtype or cost band) and 20
+  random powers (choose_random / chance). 49 low-quality icons.
+- Shatterglass and Infinite Reflections lost the dead "Reflections have 1 Power" line (Reflections are Immobile since
+  PR 199); Shatterglass grants your allies +1|+1 when one shatters so it no longer reads like Dorrit's relic.
+- Thyra Glasswinter got a standalone 3-star (Tomb of Glass) and a rule on her signature item (star_unique_new63.py).
+- Tests: tests/suites/power_rewrites.gd, power_rule_breakers.gd, power_ii_versions.gd, powers_batch4.gd.
+
 ## Odran Rimeborn, the Spirit-Walker (2026-12-07, thread "Build an original spirit-stance champion")
 Thomas asked for a spirit-stance champion of our own (playstyle only: own name, spirits, cards and numbers; no tiger,
 turtle, bear or phoenix), in Frostmere, Expansion 1. Built on the champions63 framework: tools/champions63/odran.py.

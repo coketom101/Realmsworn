@@ -43,6 +43,8 @@ LOOP = {
     "card_discarded": {"discard"},
     "enemy_frostbitten": {"frostbite"},
     "ally_summoned": {"summon", "summon_copy", "revive", "recruit"},
+    # an ally brought back when it dies could die and come back again (Gravekeeper's Lantern)
+    "ally_dies": {"revive"},
     "ally_gains_stacks": {"add_stacks"},
 }
 # triggers that damage can re-fire when it lands on your own side

@@ -7,9 +7,10 @@
       "card": "expansion1:thyra",
       "region": "Frostmere",
       "homeland": "the Hollow Glacier",
-      "description": "Thyra sings to the giants asleep inside the glaciers, and the ice listens. It keeps everything it swallows, and when she asks, it gives the giants back.",
+      "description": "Thyra raises tombs of glacier ice and sings to the giants asleep inside them. The ice keeps everything it swallows, and when her song ends, it gives the giants back.",
       "playstyle": "control",
       "themes": [
+        "engine",
         "removal",
         "alt_win"
       ],
@@ -22,7 +23,7 @@
       },
       "support_cards": [
         "expansion1:tomb_ice_matron",
-        "expansion1:frost_shatter"
+        "expansion1:sleepers_shrine"
       ],
       "level_rewards": [
         {
@@ -41,10 +42,10 @@
           "level": 5,
           "reward": {
             "cards": [
-              "expansion1:hollow_glacier"
+              "expansion1:crypt_of_the_frost_king"
             ]
           },
-          "text": "Add a The Hollow Glacier to the starting deck"
+          "text": "Add a Crypt of the Frost King to the starting deck"
         },
         {
           "level": 7,
@@ -72,12 +73,12 @@
           "reward": {
             "items": [
               {
-                "card": "expansion1:deep_ice_chorister",
+                "card": "expansion1:tomb_wright",
                 "item": "base:item_padded_vest"
               }
             ]
           },
-          "text": "Your Choristers of the Deep Ice start with Padded Vest (+0|+3)"
+          "text": "Your Tomb-Wrights start with Padded Vest (+0|+3)"
         },
         {
           "level": 13,
@@ -117,11 +118,14 @@
         }
       ],
       "synergies": [
-        "base:syn_lockdown",
-        "base:syn_giants"
+        "base:syn_landmarks",
+        "base:syn_giants",
+        "base:syn_lockdown"
       ],
       "reward_cards": [
+        "expansion1:crypt_of_the_frost_king",
         "expansion1:hollow_glacier",
+        "expansion1:hailfall",
         "expansion1:shardstorm",
         "expansion1:hoarfrost_lance",
         "expansion1:icebound_troll",

@@ -1695,22 +1695,20 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally with Thaw: Bury 1 card from the bottom of the enemy deck.",
+   "text": "When one of your countdowns ends: Create a Glacier Tomb in hand. Your Glacier Tombs in hand cost 4 less.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "ally_countdown_completes",
      "effects": [
       {
-       "op": "mill",
-       "amount": 1,
-       "side": "enemy",
-       "bottom": true
-      }
-     ],
-     "conditions": [
+       "op": "create",
+       "card": "expansion1:glacier_tomb"
+      },
       {
-       "type": "event_unit_has_keyword",
-       "keyword": "expansion1:thaw"
+       "op": "reduce_cost",
+       "cards": "hand",
+       "amount": 4,
+       "card": "expansion1:glacier_tomb"
       }
      ]
     }
@@ -3525,6 +3523,11 @@
        "keyword": "expansion1:thaw",
        "amount": -2,
        "with_keyword": "expansion1:thaw"
+      },
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 2
       }
      ]
     }

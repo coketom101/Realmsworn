@@ -14,6 +14,21 @@
       ],
       "abilities": [
         {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:glacier_tomb"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "amount": 4,
+              "card": "expansion1:glacier_tomb"
+            }
+          ]
+        },
+        {
           "trigger": "enemy_frostbitten",
           "effects": [
             {
@@ -22,13 +37,18 @@
               "keyword": "expansion1:thaw",
               "amount": -1,
               "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ]
         }
       ],
-      "text": "When you Frostbite an enemy: Melt 1. Level up: 2 of your Sleepers wake.",
+      "text": "When summoned: Create a Glacier Tomb in hand. Your Glacier Tombs in hand cost 4 less. When you Frostbite an enemy: Melt 1. Level up: 2 of your giants rise.",
       "level_up": {
-        "counter": "sleepers_woken",
+        "counter": "giants_risen",
         "at_least": 2,
         "into": "expansion1:thyra_2"
       },
@@ -60,6 +80,10 @@
             {
               "op": "summon",
               "card": "expansion1:hrimgard"
+            },
+            {
+              "op": "create",
+              "card": "expansion1:glacier_tomb"
             }
           ],
           "conditions": [
@@ -92,11 +116,16 @@
               "keyword": "expansion1:thaw",
               "amount": -1,
               "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ]
         }
       ],
-      "text": "When I level up: Raise Hrimgard on your board. Round Start: Frostbite the strongest enemy. When you Frostbite an enemy: Melt 1. Level up: Hrimgard wakes.",
+      "text": "When I level up: Raise Hrimgard and create a Glacier Tomb. Round Start: Frostbite the strongest enemy. When you Frostbite an enemy: Melt 1. Level up: Hrimgard wakes.",
       "level_up": {
         "counter": "colossus_woken",
         "at_least": 1,
@@ -147,6 +176,11 @@
               "keyword": "expansion1:thaw",
               "amount": -1,
               "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ]
         }
@@ -188,7 +222,12 @@
             {
               "op": "mill",
               "amount": {
-                "counter": "meltwater"
+                "mul": [
+                  {
+                    "counter": "meltwater"
+                  },
+                  2
+                ]
               },
               "side": "enemy",
               "bottom": true,
@@ -212,7 +251,7 @@
           ]
         }
       ],
-      "text": "When I wake: Bury 1 card from the bottom of the enemy deck per Meltwater, never below 3 cards. Then I become Hrimgard, the Glacier Colossus.",
+      "text": "When I wake: Bury 2 cards from the bottom of the enemy deck per Meltwater, never below 3 cards. Then I become Hrimgard, the Glacier Colossus.",
       "rarity": "epic",
       "region": "Frostmere",
       "subtypes": [
@@ -302,7 +341,7 @@
           "effects": [
             {
               "op": "add_counter",
-              "counter": "sleepers_woken",
+              "counter": "giants_risen",
               "amount": 1
             },
             {
@@ -375,7 +414,7 @@
           "effects": [
             {
               "op": "add_counter",
-              "counter": "sleepers_woken",
+              "counter": "giants_risen",
               "amount": 1
             },
             {
@@ -453,7 +492,7 @@
             },
             {
               "op": "add_counter",
-              "counter": "sleepers_woken",
+              "counter": "giants_risen",
               "amount": 1
             },
             {
@@ -527,7 +566,7 @@
           "effects": [
             {
               "op": "add_counter",
-              "counter": "sleepers_woken",
+              "counter": "giants_risen",
               "amount": 1
             },
             {
@@ -596,6 +635,11 @@
           "with_keyword": "expansion1:thaw"
         },
         {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
           "op": "draw",
           "amount": 1
         }
@@ -627,6 +671,11 @@
           "keyword": "expansion1:thaw",
           "amount": -1,
           "with_keyword": "expansion1:thaw"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
         }
       ],
       "text": "Deal 1 to all units. Your allies take no damage from it but still count as surviving it. Melt 1.",
@@ -706,6 +755,11 @@
           "keyword": "expansion1:thaw",
           "amount": -1,
           "with_keyword": "expansion1:thaw"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
         }
       ],
       "text": "Frostbite all enemies. Melt 1.",
@@ -723,9 +777,6 @@
       "cost": 3,
       "power": 2,
       "health": 4,
-      "keywords": [
-        "expansion1:rimehide"
-      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -740,6 +791,11 @@
               "keyword": "expansion1:thaw",
               "amount": -1,
               "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ]
         }
@@ -770,6 +826,11 @@
               "keyword": "expansion1:thaw",
               "amount": -1,
               "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ]
         },
@@ -810,6 +871,11 @@
           "keyword": "expansion1:thaw",
           "amount": -2,
           "with_keyword": "expansion1:thaw"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
         }
       ],
       "text": "Raise Hrimgard on your board. Melt 2.",
@@ -855,6 +921,164 @@
       }
     },
     {
+      "id": "expansion1:glacier_tomb",
+      "name": "Glacier Tomb",
+      "type": "landmark",
+      "cost": 9,
+      "countdown": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies"
+            }
+          ]
+        },
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "giants_risen",
+              "amount": 1
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:tomb_giant"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite all enemies. When my countdown ends: Summon a Tomb Giant. Melt counts me down too.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:tomb_giant",
+      "name": "Tomb Giant",
+      "type": "unit",
+      "cost": 9,
+      "power": 8,
+      "health": 8,
+      "keywords": [
+        "expansion1:rimehide",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 2,
+              "side": "enemy",
+              "bottom": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Bury 2 cards from the bottom of the enemy deck.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "token": true,
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:crypt_of_the_frost_king",
+      "name": "Crypt of the Frost King",
+      "type": "landmark",
+      "cost": 9,
+      "countdown": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "expansion1:thaw",
+              "amount": -2,
+              "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "giants_risen",
+              "amount": 2
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:tomb_giant",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Melt 2. When my countdown ends: Summon 2 Tomb Giants.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:tomb_wright",
+      "name": "Tomb-Wright",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:glacier_tomb"
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "hand",
+              "amount": 2,
+              "card": "expansion1:glacier_tomb"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Glacier Tomb in hand. Your Glacier Tombs in hand cost 2 less.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
       "id": "expansion1:glacier_hymn",
       "name": "Glacier Hymn",
       "type": "spell",
@@ -872,6 +1096,11 @@
           "keyword": "expansion1:thaw",
           "amount": -2,
           "with_keyword": "expansion1:thaw"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 2
         }
       ],
       "text": "Frostbite an enemy. Melt 2.",
@@ -890,9 +1119,6 @@
       "cost": 1,
       "power": 1,
       "health": 2,
-      "keywords": [
-        "expansion1:rimehide"
-      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -903,6 +1129,11 @@
               "keyword": "expansion1:thaw",
               "amount": -1,
               "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ]
         }
@@ -934,6 +1165,11 @@
           "with_keyword": "expansion1:thaw"
         },
         {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
+        },
+        {
           "op": "buff",
           "target": "all_allies",
           "power": 0,
@@ -959,9 +1195,6 @@
       "cost": 2,
       "power": 3,
       "health": 2,
-      "keywords": [
-        "expansion1:rimehide"
-      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -976,6 +1209,11 @@
               "keyword": "expansion1:thaw",
               "amount": -1,
               "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ]
         }
@@ -1012,7 +1250,7 @@
           "effects": [
             {
               "op": "add_counter",
-              "counter": "sleepers_woken",
+              "counter": "giants_risen",
               "amount": 1
             },
             {
@@ -1085,6 +1323,11 @@
           "keyword": "expansion1:thaw",
           "amount": -1,
           "with_keyword": "expansion1:thaw"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
         }
       ],
       "text": "Bury 3 cards from the bottom of the enemy deck. Melt 1.",
@@ -1103,9 +1346,6 @@
       "cost": 5,
       "power": 3,
       "health": 6,
-      "keywords": [
-        "expansion1:rimehide"
-      ],
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1114,11 +1354,15 @@
               "op": "frostbite",
               "target": "all_enemies",
               "max_power": 3
+            },
+            {
+              "op": "create",
+              "card": "expansion1:glacier_tomb"
             }
           ]
         }
       ],
-      "text": "When summoned: Frostbite all enemies with 3 or less Power.",
+      "text": "When summoned: Frostbite all enemies with 3 or less Power and create a Glacier Tomb in hand.",
       "rarity": "rare",
       "region": "Frostmere",
       "subtypes": [
@@ -1145,6 +1389,11 @@
               "keyword": "expansion1:thaw",
               "amount": -1,
               "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -1205,6 +1454,11 @@
           "keyword": "expansion1:thaw",
           "amount": -1,
           "with_keyword": "expansion1:thaw"
+        },
+        {
+          "op": "advance_countdown",
+          "target": "all_ally_landmarks",
+          "amount": 1
         }
       ],
       "text": "Deal 3 to an enemy and Frostbite it. Melt 1.",

@@ -2583,6 +2583,11 @@
               "keyword": "expansion1:thaw",
               "amount": -1,
               "with_keyword": "expansion1:thaw"
+            },
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
             }
           ]
         }

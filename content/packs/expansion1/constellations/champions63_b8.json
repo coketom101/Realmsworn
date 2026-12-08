@@ -152,7 +152,7 @@
             "items": [
               {
                 "card": "expansion1:glacier_hymn",
-                "item": "base:item_rime_rune"
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -172,7 +172,7 @@
           "effect": {
             "rerolls": 1,
             "perks": {
-              "power_options": 1
+              "shop_discount": 25
             }
           }
         },
@@ -215,7 +215,7 @@
           },
           "effect": {
             "powers": [
-              "base:bonus_wonder_lockdown"
+              "base:bonus_wonder_landmarks"
             ]
           }
         },

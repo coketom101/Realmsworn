@@ -53,7 +53,7 @@ func test_a_sleeper_wakes_when_its_last_thaw_melts():
 	run(gm, [melt(1)])
 	check(s["card"] == X + "risen_ice_giant", "the last Thaw melted and it woke (%s)" % s["card"])
 	check(gm.power_of(s) == 8 and gm.health_of(s) == 8 and not gm.has_kw(s, "immobile"), "an 8|8 that can attack")
-	check(ctr(gm, "sleepers_woken") == 1 and ctr(gm, "meltwater") == 3, "woken and Meltwater counted")
+	check(ctr(gm, "giants_risen") == 1 and ctr(gm, "meltwater") == 3, "woken and Meltwater counted")
 	run(gm, [melt(1)])
 	check(ctr(gm, "meltwater") == 3, "an awake giant has no Thaw left to melt")
 	check(str(gm.error) == "", "no engine errors: %s" % gm.error)
@@ -112,12 +112,12 @@ func test_hrimgard_buries_by_meltwater_but_leaves_three():
 	gm.players[1]["deck"] = []
 	for i in range(30):
 		gm.players[1]["deck"].append("base:recruit")
-	gm.players[0]["counters"]["meltwater"] = 14
+	gm.players[0]["counters"]["meltwater"] = 4
 	var h = runner.put(gm, 0, X + "hrimgard")
 	check(gm.stacks_of(h, TH) == 6 and gm.has_kw(h, "immobile"), "Hrimgard sleeps with Thaw 6")
 	run(gm, [melt(6)])
 	check(h["card"] == X + "hrimgard_awake", "Hrimgard woke (%s)" % h["card"])
-	check(gm.players[1]["deck"].size() == 10, "20 Meltwater buried 20 of 30 (%d left)" % gm.players[1]["deck"].size())
+	check(gm.players[1]["deck"].size() == 10, "10 Meltwater buried 2 each, 20 of 30 (%d left)" % gm.players[1]["deck"].size())
 	check(ctr(gm, "colossus_woken") == 1, "colossus_woken counted")
 	var gm2 = game()
 	gm2.players[0]["counters"]["meltwater"] = 40
@@ -188,8 +188,71 @@ func test_hailfall_spares_your_side_and_rimehide_grows_from_it():
 
 func test_rimehide_grows_from_enemy_damage_too():
 	var gm = game()
-	var c = runner.put(gm, 0, X + "deep_ice_chorister")
+	var c = runner.put(gm, 0, X + "risen_ice_giant")
 	Effects.run_list(gm, [{"op": "damage", "target": "all_enemies", "amount": 2}], {"player": 1, "source": -1})
 	gm._resolve_events()
-	check(gm.power_of(c) == 4 and gm.health_of(c) == 4, "took 2, grew +2|+2: 4|6 with 2 damage = 4|4 (%d|%d)" % [gm.power_of(c), gm.health_of(c)])
+	check(gm.power_of(c) == 10 and gm.health_of(c) == 8, "took 2, grew +2|+2: 10|10 with 2 damage = 10|8 (%d|%d)" % [gm.power_of(c), gm.health_of(c)])
+	completed = true
+
+# Rework 2026-12-08 (Thomas): Glacier Tombs, 9-mana countdown landmarks that open into 8|8 Tomb Giants.
+func tomb_of(gm) -> Variant:
+	for l in gm.players[0]["landmarks"]:
+		if l["card"] == X + "glacier_tomb":
+			return l
+	return null
+
+func test_melt_counts_a_glacier_tomb_down_and_it_opens_into_a_tomb_giant():
+	var gm = game()
+	var foe = runner.put(gm, 1, "base:recruit")
+	var l = gm.place_landmark(0, X + "glacier_tomb")
+	gm._resolve_events()
+	check(l != null and l["countdown"] == 3, "a Glacier Tomb starts at countdown 3")
+	check(foe["frozen"], "it Frostbit the enemies when it arrived")
+	gm.players[1]["deck"] = []
+	for i in range(10):
+		gm.players[1]["deck"].append("base:recruit")
+	run(gm, bdb().cards[X + "thaw_song"]["effects"])
+	check(l["countdown"] == 2, "Thaw Song's Melt 1 counted the tomb down (%d)" % l["countdown"])
+	run(gm, bdb().cards[X + "glacier_hymn"]["effects"].slice(1))
+	gm._resolve_events()
+	var giant = find(gm, 0, X + "tomb_giant")
+	check(tomb_of(gm) == null, "the tomb opened and is gone")
+	check(giant != null and gm.power_of(giant) == 8 and gm.health_of(giant) == 8, "an 8|8 Tomb Giant broke out")
+	check(giant != null and gm.has_kw(giant, "overwhelm"), "with Overwhelm")
+	check(gm.players[1]["deck"].size() == 8, "and buried 2 enemy cards (%d left)" % gm.players[1]["deck"].size())
+	check(ctr(gm, "giants_risen") == 1, "a giant rose (%d)" % ctr(gm, "giants_risen"))
+	check(str(gm.error) == "", "no engine errors: %s" % gm.error)
+	completed = true
+
+func test_thyra_makes_a_cheap_tomb_and_levels_from_tomb_giants():
+	var gm = game()
+	gm.players[0]["hand"] = []
+	var t = runner.put(gm, 0, X + "thyra")
+	Effects.run_list(gm, bdb().cards[X + "thyra"]["abilities"][0]["effects"], {"player": 0, "source": t["uid"]})
+	gm._resolve_events()
+	var made = gm.players[0]["hand"].filter(func(id): return bdb().base_of(id) == X + "glacier_tomb")
+	check(made.size() == 1, "Thyra created a Glacier Tomb in hand (%s)" % [gm.players[0]["hand"]])
+	check(made.size() == 1 and int(gm.card(made[0])["cost"]) == 5, "costing 4 less: 5 (%s)" % [made])
+	for i in range(2):
+		var l = gm.place_landmark(0, X + "glacier_tomb")
+		gm.advance_countdown(l, 3)
+		gm._resolve_events()
+	gm._settle()
+	gm._resolve_events()
+	check(t["card"] == X + "thyra_2", "two Tomb Giants rose: Thyra levelled (%s)" % t["card"])
+	check(find(gm, 0, X + "hrimgard") != null, "and raised Hrimgard")
+	completed = true
+
+func test_tomb_wright_and_the_mark_keep_tombs_coming():
+	var gm = game()
+	gm.players[0]["hand"] = []
+	runner.put(gm, 0, X + "tomb_wright")
+	Effects.run_list(gm, bdb().cards[X + "tomb_wright"]["abilities"][0]["effects"], {"player": 0, "source": -1})
+	gm._resolve_events()
+	check(gm.players[0]["hand"].size() == 1 and int(gm.card(gm.players[0]["hand"][0])["cost"]) == 7, "Tomb-Wright: a tomb at 7 (%s)" % [gm.players[0]["hand"]])
+	gm.players[0]["powers"].append(X + "power_mark_thyra")
+	var l = gm.place_landmark(0, X + "glacier_tomb")
+	gm.advance_countdown(l, 3)
+	gm._resolve_events()
+	check(gm.players[0]["hand"].size() == 2, "the Mark made the next tomb when one opened (%s)" % [gm.players[0]["hand"]])
 	completed = true

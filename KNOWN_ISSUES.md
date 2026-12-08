@@ -553,3 +553,10 @@
   (4,969) and was called again inside the Vault's and picker's sort comparisons. It is now built once per loaded
   content (keyed by the CardDB) with an order map (order_of); Progression.owns_treasure no longer copies the treasury.
   The Vault opens in about 80 ms on PC and phone layouts (`tools/list_perf.gd -- treasures`, `-- 2400x1080 phone treasures`).
+## Slow pages sweep (2026-12-08)
+- All timings are headless on the cloud CPU; nothing was timed on a real phone. The first visit to Studio and to Cards in a session still takes about half a second on a desktop (script compiling), and the first Codex visit after a game update or a pack change rebuilds its index once (about a second on a desktop).
+- `CardDB.content_card_ids`, `Marks` and `CardText.glossary` keep their answers while their tables keep the same size: code that swaps one entry for another in place (same count) without reloading content would see the old list. Content reloads always make new tables.
+
+## Painted battle effects (2026-12-08)
+- Not yet seen on a real phone: Automatic picks the Light quality there (no bent-air rings or burning cards, fewer pieces). If a phone stutters in big fights, Settings > Display > Painted battle effects > Off.
+- 3D board: painted quads face the camera, so a layer's spin does not show there (2D only); shock rings and burning cards are 2D only.

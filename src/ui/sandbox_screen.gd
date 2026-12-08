@@ -137,12 +137,11 @@ func pick_ids() -> Array:
 			continue
 		if needle != "" and not str(c.get("name", "")).to_lower().contains(needle) and not str(c.get("text", "")).to_lower().contains(needle):
 			continue
-		out.append(id)
-	out.sort_custom(func(a, b):
-		var ca = int(db().cards[a].get("cost", 0))
-		var cb = int(db().cards[b].get("cost", 0))
-		return ca < cb if ca != cb else str(db().cards[a]["name"]) < str(db().cards[b]["name"]))
-	return out
+		out.append([int(c.get("cost", 0)), str(c.get("name", "")), id])
+	# by cost, then name: sorting [cost, name, id] keys compares in the engine (a script comparator looked up both
+	# cards on each of the ~50,000 comparisons: 0.15 s every time the Sandbox opened)
+	out.sort()
+	return out.map(func(k): return k[2])
 
 func set_target(side, zone):
 	target = [side, zone]

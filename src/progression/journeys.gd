@@ -19,9 +19,7 @@ func _init(card_db, progression):
 func template_for(champ_id) -> Dictionary:
 	var fallback = {}
 	var own = {}
-	var ids = db.journeys.keys()
-	ids.sort()
-	for id in ids:
+	for id in _sorted_ids():
 		var j = db.journeys[id]
 		if str(j.get("champion", "")) == champ_id and own.is_empty():
 			own = j
@@ -32,6 +30,15 @@ func template_for(champ_id) -> Dictionary:
 	if typeof(own.get("legs")) == TYPE_ARRAY and not own["legs"].is_empty():
 		return own
 	return _with_story(fallback, own)
+
+# The journey ids in order, sorted once per content database (template_for runs for every champion on a list).
+static var _ids_for = [null, 0, []]
+func _sorted_ids() -> Array:
+	if not is_same(_ids_for[0], db.journeys) or _ids_for[1] != db.journeys.size():
+		var ids = db.journeys.keys()
+		ids.sort()
+		_ids_for = [db.journeys, db.journeys.size(), ids]
+	return _ids_for[2]
 
 func _with_story(base, own) -> Dictionary:
 	var out = base.duplicate(true)

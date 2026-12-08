@@ -1,0 +1,2108 @@
+{
+  "schema_version": 1,
+  "_doc": "Painted battle effects (src/ui/vfx/painted_fx.gd). elements: painted pictures on black in assets/vfx/elements/<id>.webp (prompts in tools/art/vfx_art.py), each with a code-made stand-in (builtin soft/ring/streak/spark/shard/smoke) used while the painting is missing. effects: layers drawn together; each layer: el, blend add|paint|smoke, tint [r,g,b(,a)], size px, s0/s1 scale over life, rot deg or 'rand', spin deg, life s, delay s, in (fade-in share of life), erode [from,to], warp, glow, count + spread px, drift [x,y] px, frames [cols,rows] + frame_count, y offset px, radial 1 for a round soft edge. An effect may add shock {size, strength, life} (bent-air ring, full quality only). regions: region name -> {element, colour} (a card of that region showing off). keyword_shapes: keyword_sigils shape -> element (tinted by the keyword's colours, moved by its motion).",
+  "elements": {
+    "impact_burst": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "slash_arc": {
+      "fallback": "streak",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "shatter_shards": {
+      "fallback": "shard",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "smoke_puff": {
+      "fallback": "smoke",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "rune_circle": {
+      "fallback": "ring",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "light_pillar": {
+      "fallback": "streak_v",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "flame_wisp": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "frost_burst": {
+      "fallback": "spark",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "blast_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "boss_sigil": {
+      "fallback": "ring",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "boss_smoke_wall": {
+      "fallback": "smoke",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "phase_cracks": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "dark_corona": {
+      "fallback": "ring",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "dark_lightning": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "lightning_bolt": {
+      "fallback": "streak_v",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "arcane_vortex": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "arcane_starburst": {
+      "fallback": "spark",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "holy_nova": {
+      "fallback": "ring",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "shadow_nova": {
+      "fallback": "ring",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "heal_bloom": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "poison_cloud": {
+      "fallback": "smoke",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "fire_pillar": {
+      "fallback": "streak_v",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "comet_streak": {
+      "fallback": "streak",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "ice_spikes": {
+      "fallback": "spark",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "snow_swirl": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "rock_burst": {
+      "fallback": "shard",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "water_crown": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "wind_gust": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "orb_shatter": {
+      "fallback": "shard",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "victory_rays": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "defeat_ash": {
+      "fallback": "smoke",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "reveal_halo": {
+      "fallback": "ring",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "treasure_burst": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "lens_flare": {
+      "fallback": "streak",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "light_wings": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "shadow_blast_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "lightning_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "heal_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "portal_ring": {
+      "fallback": "ring",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "cosmic_burst": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_embers": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_frost": {
+      "fallback": "spark",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_thorns": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_bog_wisps": {
+      "fallback": "smoke",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_sea_spray": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_stars": {
+      "fallback": "spark",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_steam_gears": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_steel_sparks": {
+      "fallback": "spark",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_crimson_mist": {
+      "fallback": "smoke",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_sand_glyphs": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_holy_light": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_petals": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_ribbons": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_hellfire": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "sig_neon": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "claw_marks": {
+      "fallback": "streak",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "slash_cross": {
+      "fallback": "streak",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "slash_heavy": {
+      "fallback": "streak",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "thrust_streak": {
+      "fallback": "streak",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "crack_burst": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "shatter_ice": {
+      "fallback": "shard",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "shatter_stone": {
+      "fallback": "shard",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "spark_shower": {
+      "fallback": "spark",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "aura_rising": {
+      "fallback": "streak_v",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "aura_falling": {
+      "fallback": "streak_v",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_leaves": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_runes": {
+      "fallback": "ring",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_shadow_wisps": {
+      "fallback": "smoke",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_light_motes": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_arcs": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_droplets": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_feathers": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_smoke_ring": {
+      "fallback": "smoke",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_sparkles": {
+      "fallback": "spark",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_bubbles": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_ink": {
+      "fallback": "smoke",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_shield_glow": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_chains": {
+      "fallback": "ring",
+      "frames": [
+        1,
+        1
+      ]
+    },
+    "kw_hearts_glow": {
+      "fallback": "soft",
+      "frames": [
+        1,
+        1
+      ]
+    }
+  },
+  "effects": {
+    "impact": {
+      "layers": [
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.55,
+            0.3
+          ],
+          "size": 150,
+          "s0": 0.4,
+          "s1": 1.1,
+          "life": 0.3,
+          "in": 0.1,
+          "glow": 0.8
+        },
+        {
+          "el": "impact_burst",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.8,
+            0.6
+          ],
+          "size": 170,
+          "s0": 0.35,
+          "s1": 1.05,
+          "rot": "rand",
+          "life": 0.38,
+          "in": 0.08,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "warp": 0.04,
+          "glow": 1.3,
+          "radial": 1
+        }
+      ]
+    },
+    "impact_big": {
+      "layers": [
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.5,
+            0.25
+          ],
+          "size": 240,
+          "s0": 0.4,
+          "s1": 1.2,
+          "life": 0.4,
+          "in": 0.08,
+          "glow": 0.9
+        },
+        {
+          "el": "crack_burst",
+          "blend": "add",
+          "tint": [
+            1,
+            0.8,
+            0.6
+          ],
+          "size": 230,
+          "s0": 0.4,
+          "s1": 1.1,
+          "rot": "rand",
+          "life": 0.42,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.2,
+          "radial": 1,
+          "in": 0.06
+        },
+        {
+          "el": "impact_burst",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.75,
+            0.5
+          ],
+          "size": 260,
+          "s0": 0.3,
+          "s1": 1.1,
+          "rot": "rand",
+          "life": 0.48,
+          "in": 0.06,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "warp": 0.05,
+          "glow": 1.5,
+          "radial": 1
+        },
+        {
+          "el": "slash_arc",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.9,
+            0.7
+          ],
+          "size": 230,
+          "s0": 0.7,
+          "s1": 1.1,
+          "rot": "rand",
+          "life": 0.3,
+          "in": 0.05,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "glow": 1.4
+        }
+      ]
+    },
+    "impact_huge": {
+      "shock": {
+        "size": 520,
+        "strength": 0.025,
+        "life": 0.55
+      },
+      "layers": [
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.75,
+            0.3
+          ],
+          "size": 340,
+          "s0": 0.4,
+          "s1": 1.3,
+          "life": 0.5,
+          "in": 0.06,
+          "glow": 1.0
+        },
+        {
+          "el": "blast_sheet",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.85,
+            0.55
+          ],
+          "size": 360,
+          "s0": 0.8,
+          "s1": 1.15,
+          "rot": "rand",
+          "life": 0.6,
+          "in": 0.04,
+          "warp": 0.03,
+          "glow": 1.4,
+          "radial": 1
+        },
+        {
+          "el": "slash_arc",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.95,
+            0.75
+          ],
+          "size": 300,
+          "s0": 0.7,
+          "s1": 1.15,
+          "rot": "rand",
+          "life": 0.34,
+          "in": 0.04,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "glow": 1.6
+        },
+        {
+          "el": "spark_shower",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.5
+          ],
+          "size": 320,
+          "s0": 0.5,
+          "s1": 1.25,
+          "rot": "rand",
+          "life": 0.55,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.2,
+          "radial": 1,
+          "in": 0.05
+        }
+      ]
+    },
+    "clash": {
+      "layers": [
+        {
+          "el": "spark_shower",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.5
+          ],
+          "size": 180,
+          "s0": 0.4,
+          "s1": 1.1,
+          "rot": "rand",
+          "life": 0.35,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.0,
+          "radial": 1,
+          "in": 0.05
+        },
+        {
+          "el": "slash_arc",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.9,
+            0.65
+          ],
+          "size": 200,
+          "s0": 0.8,
+          "s1": 1.1,
+          "rot": 35,
+          "life": 0.3,
+          "in": 0.06,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "glow": 1.4
+        },
+        {
+          "el": "slash_arc",
+          "blend": "add",
+          "tint": [
+            0.8,
+            0.9,
+            1.0
+          ],
+          "size": 200,
+          "s0": 0.8,
+          "s1": 1.1,
+          "rot": 215,
+          "delay": 0.04,
+          "life": 0.3,
+          "in": 0.06,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "glow": 1.3
+        }
+      ]
+    },
+    "death": {
+      "layers": [
+        {
+          "el": "shatter_shards",
+          "blend": "paint",
+          "tint": [
+            1.0,
+            0.85,
+            0.75
+          ],
+          "size": 230,
+          "s0": 0.7,
+          "s1": 1.35,
+          "rot": "rand",
+          "spin": 25,
+          "life": 0.6,
+          "in": 0.05,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "glow": 1.0,
+          "radial": 1
+        },
+        {
+          "el": "smoke_puff",
+          "blend": "smoke",
+          "tint": [
+            0.09,
+            0.07,
+            0.1,
+            0.8
+          ],
+          "size": 210,
+          "s0": 0.5,
+          "s1": 1.3,
+          "rot": "rand",
+          "spin": 20,
+          "life": 0.85,
+          "delay": 0.05,
+          "in": 0.15,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "warp": 0.08,
+          "drift": [
+            0,
+            -30
+          ],
+          "radial": 1
+        },
+        {
+          "el": "shatter_stone",
+          "blend": "paint",
+          "tint": [
+            0.9,
+            0.85,
+            0.8
+          ],
+          "size": 180,
+          "s0": 0.6,
+          "s1": 1.25,
+          "rot": "rand",
+          "spin": -20,
+          "life": 0.55,
+          "delay": 0.03,
+          "erode": [
+            0,
+            1
+          ],
+          "radial": 1,
+          "in": 0.05
+        }
+      ]
+    },
+    "nexus_hit": {
+      "shock": {
+        "size": 420,
+        "strength": 0.02,
+        "life": 0.5
+      },
+      "layers": [
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.4,
+            0.25
+          ],
+          "size": 300,
+          "s0": 0.5,
+          "s1": 1.3,
+          "life": 0.5,
+          "in": 0.06,
+          "glow": 1.0
+        },
+        {
+          "el": "impact_burst",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.65,
+            0.4
+          ],
+          "size": 300,
+          "s0": 0.35,
+          "s1": 1.15,
+          "rot": "rand",
+          "life": 0.5,
+          "in": 0.06,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "warp": 0.05,
+          "glow": 1.5,
+          "radial": 1
+        },
+        {
+          "el": "orb_shatter",
+          "blend": "add",
+          "tint": [
+            1,
+            0.7,
+            0.5
+          ],
+          "size": 240,
+          "s0": 0.5,
+          "s1": 1.2,
+          "rot": "rand",
+          "life": 0.5,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.2,
+          "radial": 1,
+          "in": 0.05
+        },
+        {
+          "el": "flame_wisp",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.5,
+            0.25
+          ],
+          "size": 140,
+          "s0": 0.6,
+          "s1": 1.0,
+          "life": 0.7,
+          "delay": 0.06,
+          "in": 0.15,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "warp": 0.12,
+          "count": 3,
+          "spread": 60,
+          "drift": [
+            0,
+            -50
+          ],
+          "glow": 1.2
+        }
+      ]
+    },
+    "level_up": {
+      "shock": {
+        "size": 560,
+        "strength": 0.03,
+        "life": 0.7
+      },
+      "layers": [
+        {
+          "el": "rune_circle",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.82,
+            0.45
+          ],
+          "size": 300,
+          "s0": 0.4,
+          "s1": 1.05,
+          "spin": 90,
+          "life": 1.2,
+          "in": 0.12,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "glow": 1.3,
+          "y": 20
+        },
+        {
+          "el": "light_pillar",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.9,
+            0.65
+          ],
+          "size": 380,
+          "s0": 0.85,
+          "s1": 1.0,
+          "life": 1.0,
+          "delay": 0.1,
+          "in": 0.2,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "warp": 0.03,
+          "glow": 1.3,
+          "y": -60
+        },
+        {
+          "el": "light_wings",
+          "blend": "add",
+          "tint": [
+            1,
+            0.88,
+            0.6
+          ],
+          "size": 420,
+          "s0": 0.6,
+          "s1": 1.05,
+          "life": 1.0,
+          "delay": 0.15,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.1,
+          "y": -20,
+          "in": 0.2
+        },
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.85,
+            0.5
+          ],
+          "size": 360,
+          "s0": 0.5,
+          "s1": 1.2,
+          "life": 0.9,
+          "in": 0.1,
+          "glow": 0.8
+        }
+      ]
+    },
+    "buff": {
+      "layers": [
+        {
+          "el": "rune_circle",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.85,
+            0.4
+          ],
+          "size": 150,
+          "s0": 0.6,
+          "s1": 1.0,
+          "spin": 60,
+          "life": 0.8,
+          "in": 0.15,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "glow": 1.1,
+          "drift": [
+            0,
+            -24
+          ]
+        },
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.8,
+            0.4
+          ],
+          "size": 170,
+          "s0": 0.6,
+          "s1": 1.1,
+          "life": 0.6,
+          "in": 0.2,
+          "glow": 0.6
+        },
+        {
+          "el": "aura_rising",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.45
+          ],
+          "size": 150,
+          "s0": 0.8,
+          "s1": 1.0,
+          "life": 0.7,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.0,
+          "drift": [
+            0,
+            -20
+          ],
+          "in": 0.2
+        }
+      ]
+    },
+    "big_spell": {
+      "layers": [
+        {
+          "el": "arcane_vortex",
+          "blend": "add",
+          "tint": [
+            0.7,
+            0.8,
+            1
+          ],
+          "size": 360,
+          "s0": 0.5,
+          "s1": 1.05,
+          "spin": -120,
+          "life": 1.0,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.0,
+          "radial": 1,
+          "in": 0.15
+        },
+        {
+          "el": "rune_circle",
+          "blend": "add",
+          "tint": [
+            0.7,
+            0.8,
+            1.0
+          ],
+          "size": 380,
+          "s0": 0.5,
+          "s1": 1.0,
+          "spin": -70,
+          "life": 1.1,
+          "in": 0.12,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "glow": 1.2
+        },
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            0.55,
+            0.7,
+            1.0
+          ],
+          "size": 420,
+          "s0": 0.6,
+          "s1": 1.2,
+          "life": 0.9,
+          "in": 0.15,
+          "glow": 0.7
+        }
+      ]
+    },
+    "frost": {
+      "layers": [
+        {
+          "el": "frost_burst",
+          "blend": "add",
+          "tint": [
+            0.7,
+            0.9,
+            1.0
+          ],
+          "size": 190,
+          "s0": 0.5,
+          "s1": 1.05,
+          "rot": "rand",
+          "life": 0.6,
+          "in": 0.08,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "glow": 1.3,
+          "radial": 1
+        },
+        {
+          "el": "ice_spikes",
+          "blend": "add",
+          "tint": [
+            0.75,
+            0.9,
+            1
+          ],
+          "size": 170,
+          "s0": 0.4,
+          "s1": 1.0,
+          "life": 0.55,
+          "delay": 0.04,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.1,
+          "y": 10,
+          "in": 0.1
+        }
+      ]
+    },
+    "victory": {
+      "shock": {
+        "size": 900,
+        "strength": 0.035,
+        "life": 0.9
+      },
+      "layers": [
+        {
+          "el": "victory_rays",
+          "blend": "add",
+          "tint": [
+            1,
+            0.9,
+            0.6
+          ],
+          "size": 760,
+          "s0": 0.5,
+          "s1": 1.1,
+          "spin": 20,
+          "life": 1.4,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.0,
+          "radial": 1,
+          "in": 0.1
+        },
+        {
+          "el": "light_pillar",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.88,
+            0.55
+          ],
+          "size": 700,
+          "s0": 0.9,
+          "s1": 1.05,
+          "life": 1.6,
+          "in": 0.12,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "warp": 0.03,
+          "glow": 1.4
+        },
+        {
+          "el": "rune_circle",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.8,
+            0.45
+          ],
+          "size": 560,
+          "s0": 0.4,
+          "s1": 1.1,
+          "spin": 60,
+          "life": 1.6,
+          "in": 0.1,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "glow": 1.2
+        },
+        {
+          "el": "blast_sheet",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.9,
+            0.6
+          ],
+          "size": 520,
+          "s0": 0.7,
+          "s1": 1.2,
+          "life": 0.8,
+          "in": 0.04,
+          "glow": 1.3,
+          "radial": 1
+        }
+      ]
+    },
+    "defeat": {
+      "shock": {
+        "size": 900,
+        "strength": 0.03,
+        "life": 0.9
+      },
+      "layers": [
+        {
+          "el": "blast_sheet",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.35,
+            0.25
+          ],
+          "size": 520,
+          "s0": 0.7,
+          "s1": 1.2,
+          "life": 0.8,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        },
+        {
+          "el": "smoke_puff",
+          "blend": "smoke",
+          "tint": [
+            0.06,
+            0.03,
+            0.05,
+            0.9
+          ],
+          "size": 520,
+          "s0": 0.5,
+          "s1": 1.4,
+          "rot": "rand",
+          "spin": 15,
+          "life": 1.6,
+          "delay": 0.1,
+          "in": 0.12,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "warp": 0.1,
+          "drift": [
+            0,
+            -40
+          ],
+          "radial": 1
+        },
+        {
+          "el": "flame_wisp",
+          "blend": "add",
+          "tint": [
+            1.0,
+            0.3,
+            0.2
+          ],
+          "size": 200,
+          "s0": 0.6,
+          "s1": 1.0,
+          "life": 1.0,
+          "delay": 0.12,
+          "in": 0.15,
+          "erode": [
+            0.0,
+            1.0
+          ],
+          "warp": 0.12,
+          "count": 5,
+          "spread": 150,
+          "drift": [
+            0,
+            -70
+          ],
+          "glow": 1.1
+        },
+        {
+          "el": "defeat_ash",
+          "blend": "paint",
+          "tint": [
+            0.8,
+            0.35,
+            0.3
+          ],
+          "size": 640,
+          "s0": 0.9,
+          "s1": 1.05,
+          "life": 1.8,
+          "delay": 0.3,
+          "erode": [
+            0,
+            1
+          ],
+          "drift": [
+            0,
+            60
+          ],
+          "in": 0.2
+        }
+      ]
+    },
+    "heal": {
+      "layers": [
+        {
+          "el": "heal_sheet",
+          "blend": "add",
+          "tint": [
+            0.75,
+            1,
+            0.7
+          ],
+          "size": 170,
+          "s0": 0.9,
+          "s1": 1.05,
+          "life": 0.8,
+          "glow": 1.2,
+          "drift": [
+            0,
+            -20
+          ],
+          "in": 0.1
+        },
+        {
+          "el": "heal_bloom",
+          "blend": "add",
+          "tint": [
+            0.7,
+            1,
+            0.6
+          ],
+          "size": 150,
+          "s0": 0.5,
+          "s1": 1.0,
+          "life": 0.6,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 0.9,
+          "radial": 1,
+          "in": 0.15
+        }
+      ]
+    },
+    "bolt_hurt": {
+      "layers": [
+        {
+          "el": "spark_shower",
+          "blend": "add",
+          "tint": [
+            1,
+            0.6,
+            0.3
+          ],
+          "size": 140,
+          "s0": 0.4,
+          "s1": 1.1,
+          "rot": "rand",
+          "life": 0.35,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.1,
+          "radial": 1,
+          "in": 0.05
+        }
+      ]
+    },
+    "bolt_curse": {
+      "layers": [
+        {
+          "el": "shadow_nova",
+          "blend": "add",
+          "tint": [
+            0.8,
+            0.5,
+            1
+          ],
+          "size": 150,
+          "s0": 0.4,
+          "s1": 1.1,
+          "rot": "rand",
+          "life": 0.45,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.2,
+          "radial": 1,
+          "in": 0.06
+        }
+      ]
+    },
+    "bolt_magic": {
+      "layers": [
+        {
+          "el": "arcane_starburst",
+          "blend": "add",
+          "tint": [
+            0.7,
+            0.8,
+            1
+          ],
+          "size": 150,
+          "s0": 0.4,
+          "s1": 1.05,
+          "rot": "rand",
+          "life": 0.4,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.2,
+          "radial": 1,
+          "in": 0.06
+        }
+      ]
+    },
+    "bolt_stun": {
+      "layers": [
+        {
+          "el": "lightning_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.95,
+            0.6
+          ],
+          "size": 150,
+          "s0": 0.9,
+          "s1": 1.05,
+          "life": 0.5,
+          "glow": 1.2,
+          "radial": 1,
+          "in": 0.05
+        }
+      ]
+    },
+    "bolt_buff": {
+      "layers": [
+        {
+          "el": "kw_sparkles",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.4
+          ],
+          "size": 130,
+          "s0": 0.5,
+          "s1": 1.05,
+          "rot": "rand",
+          "life": 0.4,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.1,
+          "in": 0.08
+        }
+      ]
+    },
+    "boss_entrance": {
+      "layers": [
+        {
+          "el": "boss_sigil",
+          "blend": "add",
+          "tint": [
+            1,
+            0.4,
+            0.3
+          ],
+          "size": 620,
+          "s0": 0.4,
+          "s1": 1.0,
+          "spin": 40,
+          "life": 1.8,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.2,
+          "radial": 1,
+          "in": 0.12
+        },
+        {
+          "el": "boss_smoke_wall",
+          "blend": "smoke",
+          "tint": [
+            0.05,
+            0.02,
+            0.05,
+            0.85
+          ],
+          "size": 900,
+          "s0": 0.9,
+          "s1": 1.05,
+          "life": 2.0,
+          "delay": 0.1,
+          "erode": [
+            0,
+            1
+          ],
+          "warp": 0.06,
+          "y": 200,
+          "drift": [
+            0,
+            -60
+          ],
+          "in": 0.15
+        },
+        {
+          "el": "shadow_blast_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.5,
+            0.6
+          ],
+          "size": 520,
+          "s0": 0.8,
+          "s1": 1.15,
+          "life": 0.9,
+          "glow": 1.2,
+          "radial": 1,
+          "in": 0.04
+        }
+      ]
+    },
+    "elite_entrance": {
+      "layers": [
+        {
+          "el": "dark_corona",
+          "blend": "add",
+          "tint": [
+            1,
+            0.6,
+            0.4
+          ],
+          "size": 480,
+          "s0": 0.5,
+          "s1": 1.05,
+          "spin": 30,
+          "life": 1.3,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.1,
+          "radial": 1,
+          "in": 0.12
+        },
+        {
+          "el": "sig_steel_sparks",
+          "blend": "add",
+          "tint": [
+            1,
+            0.8,
+            0.5
+          ],
+          "size": 420,
+          "s0": 0.5,
+          "s1": 1.1,
+          "rot": "rand",
+          "life": 0.7,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.1,
+          "radial": 1,
+          "in": 0.05
+        }
+      ]
+    },
+    "boss_phase": {
+      "shock": {
+        "size": 700,
+        "strength": 0.035,
+        "life": 0.8
+      },
+      "layers": [
+        {
+          "el": "phase_cracks",
+          "blend": "add",
+          "tint": [
+            1,
+            0.45,
+            0.3
+          ],
+          "size": 420,
+          "s0": 0.5,
+          "s1": 1.15,
+          "rot": "rand",
+          "life": 1.3,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.3,
+          "radial": 1,
+          "in": 0.08
+        },
+        {
+          "el": "dark_corona",
+          "blend": "add",
+          "tint": [
+            0.9,
+            0.4,
+            1
+          ],
+          "size": 360,
+          "s0": 0.4,
+          "s1": 1.1,
+          "spin": -50,
+          "life": 1.2,
+          "delay": 0.1,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.2,
+          "radial": 1,
+          "in": 0.1
+        },
+        {
+          "el": "dark_lightning",
+          "blend": "add",
+          "tint": [
+            1,
+            0.6,
+            1
+          ],
+          "size": 380,
+          "s0": 0.7,
+          "s1": 1.1,
+          "rot": "rand",
+          "life": 0.5,
+          "delay": 0.15,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.3,
+          "radial": 1,
+          "in": 0.05
+        },
+        {
+          "el": "boss_smoke_wall",
+          "blend": "smoke",
+          "tint": [
+            0.06,
+            0.02,
+            0.06,
+            0.8
+          ],
+          "size": 520,
+          "s0": 0.8,
+          "s1": 1.1,
+          "life": 1.5,
+          "delay": 0.2,
+          "erode": [
+            0,
+            1
+          ],
+          "warp": 0.06,
+          "y": 80,
+          "drift": [
+            0,
+            -50
+          ],
+          "in": 0.15
+        }
+      ]
+    },
+    "reveal_rare": {
+      "layers": [
+        {
+          "el": "reveal_halo",
+          "blend": "add",
+          "tint": [
+            0.6,
+            0.8,
+            1
+          ],
+          "size": 260,
+          "s0": 0.5,
+          "s1": 1.1,
+          "life": 0.7,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.0,
+          "radial": 1,
+          "in": 0.1
+        }
+      ]
+    },
+    "reveal_epic": {
+      "layers": [
+        {
+          "el": "reveal_halo",
+          "blend": "add",
+          "tint": [
+            0.85,
+            0.6,
+            1
+          ],
+          "size": 300,
+          "s0": 0.5,
+          "s1": 1.15,
+          "life": 0.8,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.1,
+          "radial": 1,
+          "in": 0.1
+        },
+        {
+          "el": "arcane_starburst",
+          "blend": "add",
+          "tint": [
+            0.85,
+            0.6,
+            1
+          ],
+          "size": 300,
+          "s0": 0.4,
+          "s1": 1.1,
+          "spin": 30,
+          "life": 0.7,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.1,
+          "radial": 1,
+          "in": 0.06
+        }
+      ]
+    },
+    "reveal_legendary": {
+      "shock": {
+        "size": 520,
+        "strength": 0.025,
+        "life": 0.6
+      },
+      "layers": [
+        {
+          "el": "victory_rays",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.5
+          ],
+          "size": 440,
+          "s0": 0.5,
+          "s1": 1.1,
+          "spin": 25,
+          "life": 1.1,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.1,
+          "radial": 1,
+          "in": 0.1
+        },
+        {
+          "el": "treasure_burst",
+          "blend": "add",
+          "tint": [
+            1,
+            0.9,
+            0.7
+          ],
+          "size": 360,
+          "s0": 0.4,
+          "s1": 1.2,
+          "life": 0.8,
+          "erode": [
+            0,
+            1
+          ],
+          "glow": 1.1,
+          "radial": 1,
+          "in": 0.05
+        }
+      ]
+    }
+  },
+  "regions": {
+    "Crimson Reach": {
+      "element": "sig_crimson_mist",
+      "colour": "#e0504a"
+    },
+    "Iron Dominion": {
+      "element": "sig_steel_sparks",
+      "colour": "#a8b4c8"
+    },
+    "Frostmere": {
+      "element": "sig_frost",
+      "colour": "#7fd0ff"
+    },
+    "Gearhaven": {
+      "element": "sig_steam_gears",
+      "colour": "#f0a040"
+    },
+    "Cinderholt": {
+      "element": "sig_embers",
+      "colour": "#ff7a3a"
+    },
+    "Hollowfen": {
+      "element": "sig_bog_wisps",
+      "colour": "#4fd18b"
+    },
+    "Saltspire": {
+      "element": "sig_sea_spray",
+      "colour": "#3fb8c8"
+    },
+    "Starweald": {
+      "element": "sig_stars",
+      "colour": "#c7a6ff"
+    },
+    "Thornwild": {
+      "element": "sig_thorns",
+      "colour": "#8bc34a"
+    },
+    "Gallowmere": {
+      "element": "sig_holy_light",
+      "colour": "#d4b04a"
+    },
+    "Veilspire": {
+      "element": "sig_frost",
+      "colour": "#9fd8ff"
+    },
+    "Cinderforge": {
+      "element": "sig_embers",
+      "colour": "#e8743a"
+    },
+    "Thornhollow": {
+      "element": "sig_thorns",
+      "colour": "#7fbf5a"
+    },
+    "Varrow Marches": {
+      "element": "sig_steel_sparks",
+      "colour": "#b89a6a"
+    },
+    "Mirelight Fens": {
+      "element": "sig_bog_wisps",
+      "colour": "#c8d860"
+    },
+    "Oakhallow": {
+      "element": "sig_thorns",
+      "colour": "#a87c48"
+    },
+    "Greywall": {
+      "element": "sig_steel_sparks",
+      "colour": "#9aa3ad"
+    },
+    "The Starfall": {
+      "element": "sig_stars",
+      "colour": "#4fe0d0"
+    },
+    "The Moonward Isles": {
+      "element": "sig_sea_spray",
+      "colour": "#e06080"
+    },
+    "Hikari Academy": {
+      "element": "sig_petals",
+      "colour": "#ff8fc8"
+    },
+    "The Ashfall Frontier": {
+      "element": "sig_sand_glyphs",
+      "colour": "#e0a050"
+    },
+    "The Gaslit Veil": {
+      "element": "sig_bog_wisps",
+      "colour": "#9be070"
+    },
+    "The Gilded Necropolis": {
+      "element": "sig_sand_glyphs",
+      "colour": "#f0c850"
+    },
+    "The Drake Clans": {
+      "element": "sig_embers",
+      "colour": "#e04a30"
+    },
+    "The Hollow Carnival": {
+      "element": "sig_ribbons",
+      "colour": "#c060e0"
+    },
+    "The Hellbreak": {
+      "element": "sig_hellfire",
+      "colour": "#a040ff"
+    },
+    "Neon Verge": {
+      "element": "sig_neon",
+      "colour": "#30e8ff"
+    },
+    "The Worldspine": {
+      "element": "sig_sand_glyphs",
+      "colour": "#b0a080"
+    },
+    "Reign of Torment": {
+      "element": "sig_crimson_mist",
+      "colour": "#b02838"
+    },
+    "Order of the Eternal Light": {
+      "element": "sig_holy_light",
+      "colour": "#ffe08a"
+    },
+    "The Final Revelation": {
+      "element": "sig_stars",
+      "colour": "#b080ff"
+    }
+  },
+  "keyword_shapes": {
+    "wisp": "kw_shadow_wisps",
+    "drop": "kw_droplets",
+    "bubble": "kw_bubbles",
+    "cube": "shatter_ice",
+    "diamond": "shatter_ice",
+    "shard": "shatter_ice",
+    "ray": "kw_sparkles",
+    "star": "kw_sparkles",
+    "spark": "kw_sparkles",
+    "claw": "claw_marks",
+    "fang": "claw_marks",
+    "blade": "slash_cross",
+    "bolt": "kw_arcs",
+    "flame": "flame_wisp",
+    "heart": "kw_hearts_glow",
+    "card": "kw_light_motes",
+    "note": "kw_light_motes",
+    "coin": "kw_light_motes",
+    "gear": "sig_steam_gears",
+    "crown": "reveal_halo",
+    "leaf": "kw_leaves",
+    "petal": "sig_petals",
+    "chain": "kw_chains",
+    "eye": "kw_runes",
+    "rune": "kw_runes",
+    "hourglass": "kw_runes",
+    "swirl": "kw_smoke_ring",
+    "crescent": "kw_smoke_ring",
+    "shield": "kw_shield_glow",
+    "feather": "kw_feathers"
+  }
+}

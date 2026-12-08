@@ -207,15 +207,19 @@ func _results(body):
 		UITheme.heading(t, 20, UITheme.GOLD, 3, 700)
 		var cnt = ui._add_label(head, "  %d" % grp[1].size(), 15, UITheme.DIM)
 		cnt.size_flags_vertical = Control.SIZE_SHRINK_END
-		var flow = HFlowContainer.new()
-		flow.add_theme_constant_override("h_separation", 14)
-		flow.add_theme_constant_override("v_separation", 14)
-		list.add_child(flow)
+		# one LazyList grid per group: no node for a card until it comes near the screen
+		var builds = []
 		for id in grp[1]:
 			if shown_ids.size() >= limit:
 				break
 			shown_ids.append(id)
-			LazyList.slot(flow, slot_size, _card.bind(id, card_size))
+			builds.append(_card.bind(id, card_size))
+		if list.is_inside_tree():
+			LazyList.grid(list, slot_size, builds)
+		else:
+			var flow = HFlowContainer.new()
+			list.add_child(flow)
+			LazyList.grid(flow, slot_size, builds)
 	if ids.size() > limit:
 		ui._add_label(list, "Showing the first %d. Narrow the filters to see the rest." % MAX_SHOWN, 13, UITheme.DIM)
 

@@ -350,6 +350,8 @@ func reload_content() -> Variant:
 		db = fresh
 		return null
 	content_problems = packs.load_into(fresh, head["packs"], head["problems"])
+	if ContentCache.last == "hit" or ContentCache.last == "miss":
+		fresh.content_key = ContentCache.last_key + "-" + ContentCache.pack_signature(packs, packs.load_order().slice(head["packs"]))
 	db = fresh
 	_base_db = null
 	CardWidget.keyword_names = _all_keyword_names()
@@ -708,6 +710,8 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 		"champions": [champ] if db.cards.has(champ) else [], "label": str(run.adventure().get("name", ""))}
 	var foe_cards = cfg["enemy"]["cards"] if cfg["enemy"].has("cards") else db.deck_list(str(cfg["enemy"].get("deck", "")))
 	var theirs = {"name": battle_name, "cards": foe_cards, "label": str(cfg.get("description", ""))}
+	if run.current_node() != null:
+		theirs["kind"] = str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
 		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
 	return {"sides": [mine, theirs]}
@@ -1066,6 +1070,10 @@ func apply_settings():
 	KeywordFx.level = effects_level()
 	CardWidget.lane_text = SettingsModel.value(settings, "lane_text")
 	CardShine.level = SettingsModel.value(settings, "card_motion")
+	var painted = SettingsModel.value(settings, "painted_fx")
+	BattleFx.Painted.quality = ("light" if TouchInput.is_phone() else "full") if painted == "auto" else painted
+	if UITheme.reduced_motion and BattleFx.Painted.quality == "full":
+		BattleFx.Painted.quality = "light"   # no bent-air rings or burning cards
 	CardShine.still = UITheme.reduced_motion
 	var ui_scale = SettingsModel.ui_text_scale(settings)
 	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
@@ -3800,6 +3808,10 @@ func _show_intro(info):
 	add_child(v)
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.play()
+	var kind = str(info.get("sides", [{}, {}])[1].get("kind", "")) if info.get("sides", []).size() > 1 else ""
+	if kind in ["boss", "elite"] and effects_level() == "full":
+		var half = v.get_global_rect()
+		BattleFx.Painted.play(v, kind + "_entrance", half.position + Vector2(half.size.x * 0.75, half.size.y * 0.5), 0.45, {"seed": 9})
 
 func _hover_shot():
 	ai_token += 1

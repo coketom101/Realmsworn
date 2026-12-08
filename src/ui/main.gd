@@ -36,6 +36,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const BossLines = preload("res://src/content/boss_lines.gd")
 const SpeechBubble = preload("res://src/ui/speech_bubble.gd")
+const ChampionLines = preload("res://src/content/champion_lines.gd")
 const PackManager = preload("res://src/packs/pack_manager.gd")
 const ContentCache = preload("res://src/content/content_cache.gd")
 const Sound = preload("res://src/ui/sound.gd")
@@ -198,6 +199,9 @@ var boss_said = {}        # moments (intro/phase/defeat/win) already said this b
 var boss_bubble = {}      # the line on screen: {text, until (msec), new}
 var intro_node = null     # the VS intro while it plays (a boss waits for it to leave before it speaks)
 const BUBBLE_MS = 4500
+var hero_bubble = {}      # your champion's line on screen (played, levelled up): {text, until, new, who}
+var hero_game = null      # the battle hero_fx_seen counts in
+var hero_fx_seen = 0
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
 var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
@@ -3187,6 +3191,7 @@ func _boss_setup():
 	boss_region = ""
 	boss_said = {}
 	boss_bubble = {}
+	hero_bubble = {}
 	var node = run.current_node() if run != null else null
 	if node == null or str(node.get("type", "")) != "boss" or run.state.has("guided"):
 		return
@@ -3219,22 +3224,57 @@ func boss_moment() -> String:
 func _speech_bubble(overlay):
 	var now = Time.get_ticks_msec()
 	var m = boss_moment()
-	if m == "intro" and intro_node != null and is_instance_valid(intro_node) and intro_node.is_inside_tree():
+	var waiting = m == "intro" and intro_node != null and is_instance_valid(intro_node) and intro_node.is_inside_tree()
+	if waiting:   # the VS intro is still up: the boss speaks once it has gone
 		if not intro_node.tree_exited.is_connected(_after_intro):
 			intro_node.tree_exited.connect(_after_intro, CONNECT_ONE_SHOT)
-		return   # the VS intro is still up: speak once it has gone
-	if m != "" and not boss_said.has(m):
+	elif m != "" and not boss_said.has(m):
 		boss_said[m] = true
 		var line = BossLines.pick(battle_boss, boss_region, m, seed_used)
 		if line != "":
-			boss_bubble = {"text": line, "until": now + BUBBLE_MS, "new": true}
-	if boss_bubble.is_empty() or now >= int(boss_bubble["until"]):
+			boss_bubble = {"text": line, "until": now + BUBBLE_MS, "new": true, "who": battle_boss}
+	_hero_speech(now)
+	_show_bubble(overlay, boss_bubble, FOE, now)
+	_show_bubble(overlay, hero_bubble, ME, now)
+
+# Your champion speaks (2026-12-08, Thomas): a line when you play its card and when it levels up, read from the
+# battle's fx (new entries only: a resumed or rebuilt battle stays quiet about what already happened).
+func _hero_speech(now):
+	if game == null:
 		return
-	var b = SpeechBubble.new().setup(battle_boss, str(boss_bubble["text"]), false,
-		float(int(boss_bubble["until"]) - now) / 1000.0, bool(boss_bubble["new"]) and effects_level() != "off")
-	boss_bubble["new"] = false
-	b.position = Vector2(110, 290)   # beside the enemy Nexus; follow() keeps it there once the layout settles
-	var orb = nexus_widgets[FOE] if nexus_widgets.size() > FOE else null
+	if not is_same(hero_game, game):
+		hero_game = game
+		hero_fx_seen = game.fx.size()
+		return
+	var fresh = game.fx.slice(hero_fx_seen)
+	hero_fx_seen = game.fx.size()
+	if watching or profile == null or not bool(SettingsModel.value(profile.get("settings", {}), "speech_bubbles")):
+		return
+	for e in fresh:
+		if not (e is Dictionary) or int(e.get("p", -1)) != ME:
+			continue
+		var t = str(e.get("t", ""))
+		if t != "play" and t != "level_up":
+			continue
+		var card = str(e.get("card", ""))
+		var info = ChampionLines.entry(db, card)
+		if info.is_empty():
+			continue
+		var final_form = t == "level_up" and CardDB.level_forms(db.cards.get(CardDB.base_of(card), {})).is_empty()
+		var line = ChampionLines.line(db, card, "play" if t == "play" else "level", final_form)
+		if line != "":
+			hero_bubble = {"text": line, "until": now + BUBBLE_MS, "new": true, "who": str(info.get("name", ""))}
+
+# One speaker's bubble beside its side's Nexus, rebuilt on every redraw with the time it has left.
+func _show_bubble(overlay, bubble: Dictionary, side: int, now):
+	if bubble.is_empty() or now >= int(bubble["until"]):
+		return
+	var b = SpeechBubble.new().setup(str(bubble.get("who", "")), str(bubble["text"]), false,
+		float(int(bubble["until"]) - now) / 1000.0, bool(bubble["new"]) and effects_level() != "off")
+	b.name = "SpeechBubble" if side == FOE else "HeroBubble"
+	bubble["new"] = false
+	b.position = Vector2(110, 290 if side == FOE else 400)   # beside the Nexus; follow() keeps it there once laid out
+	var orb = nexus_widgets[side] if nexus_widgets.size() > side else null
 	if orb != null and is_instance_valid(orb):
 		b.follow(orb)
 	overlay.add_child(b)
@@ -5664,7 +5704,7 @@ func screenshot_setup(scenario):
 			menus.setup.open_picker()
 			menus.setup.picker.jump("adventures")
 		return
-	if scenario == "boss_lines":   # bosses that talk: the first boss of the Ashen Road says its intro line
+	if scenario == "boss_lines" or scenario == "speech_bubbles":   # bosses (and with speech_bubbles your champion) talk
 		saves.delete_run(PROFILE)
 		start_adventure("base:adv_ashen_road", "base:starter_veyra", 5)
 		var nodes = run.adventure()["nodes"]
@@ -5683,6 +5723,9 @@ func screenshot_setup(scenario):
 							if game.phase == "mulligan":
 								game.apply({"type": "mulligan", "player": p, "indices": []})
 						_refresh()
+						if scenario == "speech_bubbles":   # as if Veyra had just been played
+							game.fx.append({"t": "play", "p": ME, "card": str(db.champions["base:champ_veyra"]["card"]), "type": "unit"})
+							_refresh()
 						return
 		return
 	if scenario == "trial_map" or scenario == "trial_preview":   # battle trials: the map badge and the stop preview

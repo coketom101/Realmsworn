@@ -1,0 +1,2445 @@
+{
+ "schema_version": 1,
+ "cards": {
+  "astra_elight:aldwin": {
+   "champion": "astra_elight:champ_aldwin",
+   "name": "Ser Aldwin",
+   "play": [
+    "This shield has never broken. Mostly."
+   ],
+   "level": [
+    "Mended again. Stronger at the seams."
+   ]
+  },
+  "astra_elight:benedikt": {
+   "champion": "astra_elight:champ_benedikt",
+   "name": "Brother Benedikt of the Lightforge",
+   "play": [
+    "My arms outlast their bearers. Take one."
+   ],
+   "level": [
+    "The Lightforge burns brighter."
+   ]
+  },
+  "astra_elight:celestine": {
+   "champion": "astra_elight:champ_celestine",
+   "name": "Mother Celestine",
+   "play": [
+    "Come, child. Be anointed."
+   ],
+   "level": [
+    "Not one of mine has walked alone."
+   ]
+  },
+  "astra_elight:elight_aurelian": {
+   "champion": "astra_elight:champ_elight_aurelian",
+   "name": "Aurelian",
+   "play": [
+    "Judgement waits for no one."
+   ],
+   "level": [
+    "The Light has weighed you. Behold."
+   ]
+  },
+  "astra_elight:halvard": {
+   "champion": "astra_elight:champ_halvard",
+   "name": "Halvard",
+   "play": [
+    "The wall fell. I did not."
+   ],
+   "level": [
+    "The banner still flies while I hold it."
+   ]
+  },
+  "astra_elight:lumen": {
+   "champion": "astra_elight:champ_lumen",
+   "name": "Sir Lumen",
+   "play": [
+    "Another beacon lit. The road is safe."
+   ],
+   "level": [
+    "Every beacon burns. Follow the light."
+   ]
+  },
+  "astra_elight:mirabel": {
+   "champion": "astra_elight:champ_mirabel",
+   "name": "Sister Mirabel",
+   "play": [
+    "Take what you need. I've plenty."
+   ],
+   "level": [
+    "I gave everything, and still the Light gives back."
+   ]
+  },
+  "astra_elight:odile": {
+   "champion": "astra_elight:champ_odile",
+   "name": "Saint Odile the Bellwarden",
+   "play": [
+    "The bell rings for every fallen knight."
+   ],
+   "level": [
+    "Hear the bell. Our dead stand with us."
+   ]
+  },
+  "astra_elight:seraphine": {
+   "champion": "astra_elight:champ_seraphine",
+   "name": "Seraphine",
+   "play": [
+    "I only know how to give it all."
+   ],
+   "level": [
+    "The first light burns without end."
+   ]
+  },
+  "astra_elight:ysmeine": {
+   "champion": "astra_elight:champ_ysmeine",
+   "name": "Lady Ysmeine",
+   "play": [
+    "Softly, choir. Begin softly."
+   ],
+   "level": [
+    "And now, rise!"
+   ]
+  },
+  "astra_rev:azrakel": {
+   "champion": "astra_rev:champ_azrakel",
+   "name": "Azrakel",
+   "play": [
+    "I have rehearsed your verdict for an age."
+   ],
+   "level": [
+    "The verdict is read. Hear it."
+   ]
+  },
+  "astra_rev:ilyth": {
+   "champion": "astra_rev:champ_ilyth",
+   "name": "Ilyth",
+   "play": [
+    "Another world stirs inside me."
+   ],
+   "level": [
+    "A star hatches. The next world begins."
+   ]
+  },
+  "astra_rev:kethra": {
+   "champion": "astra_rev:champ_kethra",
+   "name": "Kethra",
+   "play": [
+    "Every side gets the same. Watch the scale."
+   ],
+   "level": [
+    "The scale is level. Now it tips."
+   ]
+  },
+  "astra_rev:morvath": {
+   "champion": "astra_rev:champ_morvath",
+   "name": "Morvath",
+   "play": [
+    "Not cruel. Only after."
+   ],
+   "level": [
+    "Stone crumbles. So will you."
+   ]
+  },
+  "astra_rev:null": {
+   "champion": "astra_rev:champ_null",
+   "name": "Null",
+   "play": [
+    "..."
+   ],
+   "level": [
+    "Nothing was here. Nothing ever was."
+   ]
+  },
+  "astra_rev:orvanne": {
+   "champion": "astra_rev:champ_orvanne",
+   "name": "Orvanne",
+   "play": [
+    "Someone must remember. I will."
+   ],
+   "level": [
+    "Every echo returns to me."
+   ]
+  },
+  "astra_rev:rev_eternus": {
+   "champion": "astra_rev:champ_rev_eternus",
+   "name": "Eternus",
+   "play": [
+    "Everything costs less at the end."
+   ],
+   "level": [
+    "The last price is paid. Nothing left to pay."
+   ]
+  },
+  "astra_rev:thessilune": {
+   "champion": "astra_rev:champ_thessilune",
+   "name": "Thessilune",
+   "play": [
+    "I fell upward. You'll fall too."
+   ],
+   "level": [
+    "The rivers run uphill for me now."
+   ]
+  },
+  "astra_rev:unburdened": {
+   "champion": "astra_rev:champ_unburdened",
+   "name": "The Unburdened",
+   "play": [
+    "I put the crown down. I'm lighter now."
+   ],
+   "level": [
+    "No kingdom, no grudge. Only me."
+   ]
+  },
+  "astra_rev:vaeth": {
+   "champion": "astra_rev:champ_vaeth",
+   "name": "Vaeth",
+   "play": [
+    "I've seen how this ends. I can wait."
+   ],
+   "level": [
+    "The ending you feared has arrived."
+   ]
+  },
+  "astra_torment:brask": {
+   "champion": "astra_torment:champ_brask",
+   "name": "Brask",
+   "play": [
+    "I wait for the end of the day."
+   ],
+   "level": [
+    "The wounded are tired. Now I swing."
+   ]
+  },
+  "astra_torment:casimir": {
+   "champion": "astra_torment:champ_casimir",
+   "name": "Casimir",
+   "play": [
+    "Curtain up. The cast is new tonight."
+   ],
+   "level": [
+    "Act two. Someone always dies in act two."
+   ]
+  },
+  "astra_torment:dreadmaw": {
+   "champion": "astra_torment:champ_dreadmaw",
+   "name": "Dreadmaw",
+   "play": [
+    "Were you bad? Dreadmaw knows."
+   ],
+   "level": [
+    "Out of the dream and into the room."
+   ]
+  },
+  "astra_torment:grizelda": {
+   "champion": "astra_torment:champ_grizelda",
+   "name": "Grizelda",
+   "play": [
+    "Every lord's paid me for a curse. Your turn."
+   ],
+   "level": [
+    "The bog bubbles. The curse is cooked."
+   ]
+  },
+  "astra_torment:hollowmaw": {
+   "champion": "astra_torment:champ_hollowmaw",
+   "name": "Hollowmaw",
+   "play": [
+    "The altar is hungry. Bring offerings."
+   ],
+   "level": [
+    "The offering is accepted."
+   ]
+  },
+  "astra_torment:seratha": {
+   "champion": "astra_torment:champ_seratha",
+   "name": "Seratha",
+   "play": [
+    "Go, my children. Empty the city."
+   ],
+   "level": [
+    "Mother is so proud of you all."
+   ]
+  },
+  "astra_torment:sorrowyn": {
+   "champion": "astra_torment:champ_sorrowyn",
+   "name": "Lady Sorrowyn",
+   "play": [
+    "Your sorrow would look lovely in glass."
+   ],
+   "level": [
+    "So many vials. So many tears."
+   ]
+  },
+  "astra_torment:torment_king": {
+   "champion": "astra_torment:champ_torment_king",
+   "name": "Malachar",
+   "play": [
+    "Pain is the only law I keep."
+   ],
+   "level": [
+    "Kneel. The Reign has only begun."
+   ]
+  },
+  "astra_torment:vexis": {
+   "champion": "astra_torment:champ_vexis",
+   "name": "Warden Vexis of the Chains",
+   "play": [
+    "I don't kill prisoners. I keep them."
+   ],
+   "level": [
+    "Every chain is mine to pull."
+   ]
+  },
+  "astra_torment:ysgarde": {
+   "champion": "astra_torment:champ_ysgarde",
+   "name": "Ysgarde",
+   "play": [
+    "I remember every slight. Every one."
+   ],
+   "level": [
+    "Your name is in the ledger now."
+   ]
+  },
+  "base:aldous": {
+   "champion": "base:champ_aldous",
+   "name": "Aldous Graymourn",
+   "play": [
+    "The toll is in years. I'll pay it."
+   ],
+   "level": [
+    "A century of tolls, and the river still listens."
+   ]
+  },
+  "base:anselm": {
+   "champion": "base:champ_anselm",
+   "name": "Anselm Rook",
+   "play": [
+    "Signed out, signed back in. Every ship."
+   ],
+   "level": [
+    "The harbour keeps its own. All home."
+   ]
+  },
+  "base:brisa": {
+   "champion": "base:champ_brisa",
+   "name": "Brisa Hollowell",
+   "play": [
+    "Stand behind me. I've got this."
+   ],
+   "level": [
+    "I don't break easy. Not today."
+   ]
+  },
+  "base:caius": {
+   "champion": "base:champ_caius",
+   "name": "Caius Prismhand",
+   "play": [
+    "Through the lens, a spell never ends."
+   ],
+   "level": [
+    "Perfect glass. Every word cut twice."
+   ]
+  },
+  "base:corra": {
+   "champion": "base:champ_corra",
+   "name": "Corra Tallowmere",
+   "play": [
+    "Everyone owes Corra a little something."
+   ],
+   "level": [
+    "Time to call in every favour on the shelf."
+   ]
+  },
+  "base:corvin": {
+   "champion": "base:champ_corvin",
+   "name": "Corvin",
+   "play": [
+    "Rest easy. I'll tend you after."
+   ],
+   "level": [
+    "The grave gives back what it owes me."
+   ]
+  },
+  "base:garrow": {
+   "champion": "base:champ_garrow",
+   "name": "Garrow Thane",
+   "play": [
+    "I built the watch. I am the watch."
+   ],
+   "level": [
+    "Two hundred and ninety-nine stones. Me, the last."
+   ]
+  },
+  "base:gorm": {
+   "champion": "base:champ_gorm",
+   "name": "Gorm the Devourer",
+   "play": [
+    "Morsels... so many morsels."
+   ],
+   "level": [
+    "BIGGER. Gorm is BIGGER."
+   ]
+  },
+  "base:grask": {
+   "champion": "base:champ_grask",
+   "name": "Grask the Berserker",
+   "play": [
+    "Hit me. Go on. Hit me harder."
+   ],
+   "level": [
+    "RAGE! More pain, more Grask!"
+   ]
+  },
+  "base:hesper": {
+   "champion": "base:champ_hesper",
+   "name": "Hesper Vane",
+   "play": [
+    "Storm's coming. Good. I need the light."
+   ],
+   "level": [
+    "The tower's lit. Lightning in a jar."
+   ]
+  },
+  "base:hessa": {
+   "champion": "base:champ_hessa",
+   "name": "Hessa Brightanvil",
+   "play": [
+    "Temper, quench, temper again."
+   ],
+   "level": [
+    "Every forge, a sharper edge."
+   ]
+  },
+  "base:hollis": {
+   "champion": "base:champ_hollis",
+   "name": "Hollis Cairnwright",
+   "play": [
+    "A stone here, a stone there. Something grows."
+   ],
+   "level": [
+    "Look how the place has filled in. My work."
+   ]
+  },
+  "base:idris": {
+   "champion": "base:champ_idris",
+   "name": "Idris Vellum",
+   "play": [
+    "Every story ends. Let's skip to yours."
+   ],
+   "level": [
+    "Only the last page left. Shall I read it?"
+   ]
+  },
+  "base:ilse": {
+   "champion": "base:champ_ilse",
+   "name": "Ilse Morrowlark",
+   "play": [
+    "The first note decides the day."
+   ],
+   "level": [
+    "The bell rang true. The day is mine."
+   ]
+  },
+  "base:kael": {
+   "champion": "base:champ_kael",
+   "name": "Kael",
+   "play": [
+    "Into the pit. Whoever walks out wins."
+   ],
+   "level": [
+    "I can smell the next fight already."
+   ]
+  },
+  "base:kaito": {
+   "champion": "base:champ_kaito",
+   "name": "Kaito",
+   "play": [
+    "One more round of training. Begin."
+   ],
+   "level": [
+    "Another form. The mountain was only the start."
+   ]
+  },
+  "base:kettu": {
+   "champion": "base:champ_kettu",
+   "name": "Old Kettu",
+   "play": [
+    "Mmm. Awake again. Who's on my shell?"
+   ],
+   "level": [
+    "The hill stirs. Best hold on, little ones."
+   ]
+  },
+  "base:liesl": {
+   "champion": "base:champ_liesl",
+   "name": "Liesl Vantorre",
+   "play": [
+    "What shall the loom make today?"
+   ],
+   "level": [
+    "The tapestry's walking off again. Good."
+   ]
+  },
+  "base:lio": {
+   "champion": "base:champ_lio",
+   "name": "Lio the Twice-Spoken",
+   "play": [
+    "Listen closely. I only say things twice."
+   ],
+   "level": [
+    "My voice has found its echo."
+   ]
+  },
+  "base:maren": {
+   "champion": "base:champ_maren",
+   "name": "Maren Quillwater",
+   "play": [
+    "Into the springs. You'll mend."
+   ],
+   "level": [
+    "Every wound on the ledger, healed."
+   ]
+  },
+  "base:mirela": {
+   "champion": "base:champ_mirela",
+   "name": "Mirela of the Ninth Star",
+   "play": [
+    "I have read this already. You lose."
+   ],
+   "level": [
+    "The ninth star turns. I see it all."
+   ]
+  },
+  "base:mordaunt": {
+   "champion": "base:champ_mordaunt",
+   "name": "Mordaunt Vale",
+   "play": [
+    "Hush now. The nightmares walk with me."
+   ],
+   "level": [
+    "The flock is restless tonight. Run."
+   ]
+  },
+  "base:nerra": {
+   "champion": "base:champ_nerra",
+   "name": "Nerra",
+   "play": [
+    "The tide's out. Time to raid."
+   ],
+   "level": [
+    "The sea rises with me. Mind your shore."
+   ]
+  },
+  "base:oren": {
+   "champion": "base:champ_oren",
+   "name": "Oren Ashmask",
+   "play": [
+    "Which mask today? Let the storm choose."
+   ],
+   "level": [
+    "The beast in the wood wears my face now."
+   ]
+  },
+  "base:orla": {
+   "champion": "base:champ_orla",
+   "name": "Orla",
+   "play": [
+    "Hold still. This blade needs a hand."
+   ],
+   "level": [
+    "The forge is hot. Let's make something that lasts."
+   ]
+  },
+  "base:oswin": {
+   "champion": "base:champ_oswin",
+   "name": "Oswin Drownbell",
+   "play": [
+    "The bell still rings under the sea."
+   ],
+   "level": [
+    "Hear it toll? The tide comes when I call."
+   ]
+  },
+  "base:rhoswen": {
+   "champion": "base:champ_rhoswen",
+   "name": "Rhoswen of the Last Watch",
+   "play": [
+    "The wall still stands while I do."
+   ],
+   "level": [
+    "Nobody falls on my watch. Nobody."
+   ]
+  },
+  "base:rosalind": {
+   "champion": "base:champ_rosalind",
+   "name": "Rosalind Vey",
+   "play": [
+    "One song. You'll hear both keys."
+   ],
+   "level": [
+    "The minor key now. The dead are listening."
+   ]
+  },
+  "base:sefa": {
+   "champion": "base:champ_sefa",
+   "name": "Sefa Lanternwake",
+   "play": [
+    "I carried a lantern for you. Come home."
+   ],
+   "level": [
+    "No flame goes out while I keep the vault."
+   ]
+  },
+  "base:skarn": {
+   "champion": "base:champ_skarn",
+   "name": "Skarn the Scrap-Picker",
+   "play": [
+    "Junk in, better junk out."
+   ],
+   "level": [
+    "Look at all this lovely scrap. Mine now."
+   ]
+  },
+  "base:sorvane": {
+   "champion": "base:champ_sorvane",
+   "name": "Empress Sorvane",
+   "play": [
+    "The legion marches. Soldiers are spent, not lost."
+   ],
+   "level": [
+    "Kneel to the Empress, all of you."
+   ]
+  },
+  "base:specimen_v": {
+   "champion": "base:champ_specimen_v",
+   "name": "Specimen V",
+   "play": [
+    "Specimen V. Active. Absorbing."
+   ],
+   "level": [
+    "Form updated. Weapon improved."
+   ]
+  },
+  "base:tamsin": {
+   "champion": "base:champ_tamsin",
+   "name": "Tamsin",
+   "play": [
+    "Tick. Tock. Every spell winds the spring."
+   ],
+   "level": [
+    "Fully wound! Stand well back."
+   ]
+  },
+  "base:tibbet": {
+   "champion": "base:champ_tibbet",
+   "name": "Tibbet Moorwhistle",
+   "play": [
+    "One whistle, and out they come!"
+   ],
+   "level": [
+    "Every hole on the moor is full of friends."
+   ]
+  },
+  "base:tova": {
+   "champion": "base:champ_tova",
+   "name": "Captain Tova Reedmarsh",
+   "play": [
+    "Front rank, with me! Shields up!"
+   ],
+   "level": [
+    "Hold the line and the line holds you."
+   ]
+  },
+  "base:varek": {
+   "champion": "base:champ_varek",
+   "name": "Varek",
+   "play": [
+    "I choose my fights. I chose you."
+   ],
+   "level": [
+    "My pride has teeth now."
+   ]
+  },
+  "base:velzhar": {
+   "champion": "base:champ_velzhar",
+   "name": "Vel'Zhar the Rift-born",
+   "play": [
+    "The rift opens, and the rot comes through."
+   ],
+   "level": [
+    "Your world tastes of decay. I like it."
+   ]
+  },
+  "base:vesna": {
+   "champion": "base:champ_vesna",
+   "name": "Vesna Charwick",
+   "play": [
+    "Let it burn. The ash will teach me."
+   ],
+   "level": [
+    "What burned is what I learned."
+   ]
+  },
+  "base:veyra": {
+   "champion": "base:champ_veyra",
+   "name": "Veyra",
+   "play": [
+    "I swore an oath. Blood keeps it."
+   ],
+   "level": [
+    "Every scar a promise kept. Here is one more."
+   ]
+  },
+  "base:ysolde": {
+   "champion": "base:champ_ysolde",
+   "name": "Ysolde",
+   "play": [
+    "The cold remembers everything."
+   ],
+   "level": [
+    "The obelisks wake. Kneel, or freeze standing."
+   ]
+  },
+  "beyond:abaket": {
+   "champion": "beyond:champ_abaket",
+   "name": "Abaket",
+   "play": [
+    "My cats go hunting tonight."
+   ],
+   "level": [
+    "A hundred cats. Pounce!"
+   ]
+  },
+  "beyond:ada": {
+   "champion": "beyond:champ_ada",
+   "name": "Ada Vance",
+   "play": [
+    "I never forget a face. Yours is on a poster."
+   ],
+   "level": [
+    "Wanted. Dead or alive. I'll take either."
+   ]
+  },
+  "beyond:aisling": {
+   "champion": "beyond:champ_aisling",
+   "name": "Aisling",
+   "play": [
+    "I sing for the dying. Listen."
+   ],
+   "level": [
+    "Hear me wail. The bog answers."
+   ]
+  },
+  "beyond:ashenti": {
+   "champion": "beyond:champ_ashenti",
+   "name": "Ashenti",
+   "play": [
+    "Buried a thousand years. Didn't stay."
+   ],
+   "level": [
+    "The sand cannot keep me."
+   ]
+  },
+  "beyond:aunee": {
+   "champion": "beyond:champ_aunee",
+   "name": "Aunee",
+   "play": [
+    "We grow until a body can't hold us."
+   ],
+   "level": [
+    "Let go... and rise."
+   ]
+  },
+  "beyond:ayame": {
+   "champion": "beyond:champ_ayame",
+   "name": "Ayame Kurosawa",
+   "play": [
+    "Your name. In the book. Now."
+   ],
+   "level": [
+    "Detention. For all of you."
+   ]
+  },
+  "beyond:barnaby": {
+   "champion": "beyond:champ_barnaby",
+   "name": "Barnaby Cage",
+   "play": [
+    "Shh. They're hungry tonight."
+   ],
+   "level": [
+    "Open the cages. Dinner time."
+   ]
+  },
+  "beyond:brakka": {
+   "champion": "beyond:champ_brakka",
+   "name": "Brakka Holt",
+   "play": [
+    "All chrome. No regrets."
+   ],
+   "level": [
+    "New parts installed. Let's dance."
+   ]
+  },
+  "beyond:brunhar": {
+   "champion": "beyond:champ_brunhar",
+   "name": "Brunhar Ironhoof",
+   "play": [
+    "Not around. Through."
+   ],
+   "level": [
+    "Walls, rivers, armies. Through!"
+   ]
+  },
+  "beyond:calliope": {
+   "champion": "beyond:champ_calliope",
+   "name": "Calliope",
+   "play": [
+    "Sing along with the organ."
+   ],
+   "level": [
+    "The carousel turns, and you can't get off."
+   ]
+  },
+  "beyond:chiyo": {
+   "champion": "beyond:champ_chiyo",
+   "name": "Chiyo Hanabira",
+   "play": [
+    "The old tree fights beside me."
+   ],
+   "level": [
+    "Petals fall like blades. Spring has come."
+   ]
+  },
+  "beyond:corvo": {
+   "champion": "beyond:champ_corvo",
+   "name": "Ringmaster Corvo Lurch",
+   "play": [
+    "Roll up! The show never ends."
+   ],
+   "level": [
+    "The posters never change. Neither will you."
+   ]
+  },
+  "beyond:daigo": {
+   "champion": "beyond:champ_daigo",
+   "name": "Daigo Raikō",
+   "play": [
+    "Hear the drum? The storm does."
+   ],
+   "level": [
+    "Thunder answers the drum. March!"
+   ]
+  },
+  "beyond:durga": {
+   "champion": "beyond:champ_durga",
+   "name": "Durga Scale-Smith",
+   "play": [
+    "No scale goes to waste."
+   ],
+   "level": [
+    "Forged from the fallen. Stronger than before."
+   ]
+  },
+  "beyond:edmund": {
+   "champion": "beyond:champ_edmund",
+   "name": "Edmund Gray",
+   "play": [
+    "Good evening. Lovely moon tonight."
+   ],
+   "level": [
+    "Pardon me. The moon is full."
+   ]
+  },
+  "beyond:ezra": {
+   "champion": "beyond:champ_ezra",
+   "name": "Ezra Thorne",
+   "play": [
+    "One cell, one key. Who's first?"
+   ],
+   "level": [
+    "Twenty years keeping the peace. Not stopping now."
+   ]
+  },
+  "beyond:gaurok": {
+   "champion": "beyond:champ_gaurok",
+   "name": "Gaurok",
+   "play": [
+    "Hear my roar and run faster!"
+   ],
+   "level": [
+    "ROAAAR! Fight harder!"
+   ]
+  },
+  "beyond:glimmerscale": {
+   "champion": "beyond:champ_glimmerscale",
+   "name": "Glimmerscale",
+   "play": [
+    "Every coin knows my name. Yours too."
+   ],
+   "level": [
+    "The hoard grows. MINE."
+   ]
+  },
+  "beyond:grady": {
+   "champion": "beyond:champ_grady",
+   "name": "Grady Burke",
+   "play": [
+    "Stand back. Way back."
+   ],
+   "level": [
+    "Bigger charge, bigger hole. Fire in the hole!"
+   ]
+  },
+  "beyond:grenna": {
+   "champion": "beyond:champ_grenna",
+   "name": "Grenna Splitstone",
+   "play": [
+    "Carved for a war. Found one."
+   ],
+   "level": [
+    "Broken again. Stronger at the cracks."
+   ]
+  },
+  "beyond:grimwald": {
+   "champion": "beyond:champ_grimwald",
+   "name": "Grimwald",
+   "play": [
+    "Six hundred years watching. I'm awake now."
+   ],
+   "level": [
+    "The stone guardian stirs. Run."
+   ]
+  },
+  "beyond:gutterlamp": {
+   "champion": "beyond:champ_gutterlamp",
+   "name": "Gutterlamp the Fire-Eater",
+   "play": [
+    "A penny for the show. Fire's free."
+   ],
+   "level": [
+    "Mmm. Hotter."
+   ]
+  },
+  "beyond:halden": {
+   "champion": "beyond:champ_halden",
+   "name": "Halden Crane",
+   "play": [
+    "Ship it now, patch it later."
+   ],
+   "level": [
+    "Overnight update. You'll love version two."
+   ]
+  },
+  "beyond:hanae": {
+   "champion": "beyond:champ_hanae",
+   "name": "Hanae Shizuka",
+   "play": [
+    "Tea first. The war can wait."
+   ],
+   "level": [
+    "Four wars, and the kettle still sings."
+   ]
+  },
+  "beyond:haru": {
+   "champion": "beyond:champ_haru",
+   "name": "Haru Kazemiya",
+   "play": [
+    "I'm not the strongest. But I'm here!"
+   ],
+   "level": [
+    "Everyone, with me! Together we're stronger!"
+   ]
+  },
+  "beyond:hayato": {
+   "champion": "beyond:champ_hayato",
+   "name": "Hayato Kirisame",
+   "play": [
+    "I never draw first. Come."
+   ],
+   "level": [
+    "The rain has stopped. So will you."
+   ]
+  },
+  "beyond:hekau": {
+   "champion": "beyond:champ_hekau",
+   "name": "Hekau",
+   "play": [
+    "Answer my riddle, traveller."
+   ],
+   "level": [
+    "Wrong answer."
+   ]
+  },
+  "beyond:hettie": {
+   "champion": "beyond:champ_hettie",
+   "name": "Hettie Brine",
+   "play": [
+    "Step right up! A tonic for every ailment!"
+   ],
+   "level": [
+    "Fresh batch! Results not guaranteed!"
+   ]
+  },
+  "beyond:hinako": {
+   "champion": "beyond:champ_hinako",
+   "name": "Hinako Sorano",
+   "play": [
+    "A hundred palm strikes a day. I'm ready."
+   ],
+   "level": [
+    "Something's waking up in me. I won't hold back!"
+   ]
+  },
+  "beyond:hisoka": {
+   "champion": "beyond:champ_hisoka",
+   "name": "Hisoka Tsumuji",
+   "play": [
+    "Feel that wind? Hold on to something."
+   ],
+   "level": [
+    "The kite's up. The sea wind is mine."
+   ]
+  },
+  "beyond:hosea": {
+   "champion": "beyond:champ_hosea",
+   "name": "Hosea Grant",
+   "play": [
+    "One more mile. Lay the track."
+   ],
+   "level": [
+    "The line runs straight through you."
+   ]
+  },
+  "beyond:hoshi": {
+   "champion": "beyond:champ_hoshi",
+   "name": "Hoshi Amane",
+   "play": [
+    "I can read the old seal-cards. Let me try!"
+   ],
+   "level": [
+    "The seal opened! I did it!"
+   ]
+  },
+  "beyond:hrafa": {
+   "champion": "beyond:champ_hrafa",
+   "name": "Hrafa Stormstride",
+   "play": [
+    "Every step a thunderclap!"
+   ],
+   "level": [
+    "The plains shake. Here I come!"
+   ]
+  },
+  "beyond:ines": {
+   "champion": "beyond:champ_ines",
+   "name": "Ines Tamura",
+   "play": [
+    "I fix people. Free of charge."
+   ],
+   "level": [
+    "Patched up and running hot."
+   ]
+  },
+  "beyond:ixa": {
+   "champion": "beyond:champ_ixa",
+   "name": "Ixa Thrumm",
+   "play": [
+    "Hear that? The stars are still talking."
+   ],
+   "level": [
+    "Spire's up. Signal's clear. They're listening."
+   ]
+  },
+  "beyond:jed": {
+   "champion": "beyond:champ_jed",
+   "name": "Jed Cole",
+   "play": [
+    "Gold's in these hills. I can smell it."
+   ],
+   "level": [
+    "Struck it rich! Twelfth time lucky!"
+   ]
+  },
+  "beyond:juno": {
+   "champion": "beyond:champ_juno",
+   "name": "Juno Kessler",
+   "play": [
+    "No door I can't open."
+   ],
+   "level": [
+    "Root access. The whole city's mine."
+   ]
+  },
+  "beyond:kaiden": {
+   "champion": "beyond:champ_kaiden",
+   "name": "Kaiden Hoshiro",
+   "play": [
+    "Sorry I'm late. Did I miss the fight?"
+   ],
+   "level": [
+    "Okay, maybe I'm not that ordinary."
+   ]
+  },
+  "beyond:kaz": {
+   "champion": "beyond:champ_kaz",
+   "name": "Kaz Moreno",
+   "play": [
+    "In and out. Never caught."
+   ],
+   "level": [
+    "Gone before the alarms."
+   ]
+  },
+  "beyond:kenzo": {
+   "champion": "beyond:champ_kenzo",
+   "name": "Kenzo Matsuda",
+   "play": [
+    "A snip here. It only hurts a little."
+   ],
+   "level": [
+    "Sixty years of patience. Look how it grew."
+   ]
+  },
+  "beyond:kessa": {
+   "champion": "beyond:champ_kessa",
+   "name": "Kessa-9",
+   "play": [
+    "Vat-tender Kessa-9, reporting. Copying now."
+   ],
+   "level": [
+    "Nine hundred years of practice. Watch the copies."
+   ]
+  },
+  "beyond:kestrel": {
+   "champion": "beyond:champ_kestrel",
+   "name": "Kestrel Ashwing",
+   "play": [
+    "Ashwing and I fly as one."
+   ],
+   "level": [
+    "Higher, Ashwing! Show them the sky!"
+   ]
+  },
+  "beyond:kethra": {
+   "champion": "beyond:champ_kethra",
+   "name": "Kethra Spinecaller",
+   "play": [
+    "Small? The titans listen to me."
+   ],
+   "level": [
+    "Come, great ones! Walk with me!"
+   ]
+  },
+  "beyond:koharu": {
+   "champion": "beyond:champ_koharu",
+   "name": "Koharu Ibuki",
+   "play": [
+    "Pass it along. I'll finish it."
+   ],
+   "level": [
+    "Perfect timing. That one's mine."
+   ]
+  },
+  "beyond:kuroha": {
+   "champion": "beyond:champ_kuroha",
+   "name": "Kuroha",
+   "play": [
+    "..."
+   ],
+   "level": [
+    "You never saw me. You never will."
+   ]
+  },
+  "beyond:kyo": {
+   "champion": "beyond:champ_kyo",
+   "name": "Kyo Amane",
+   "play": [
+    "I heard what you didn't say."
+   ],
+   "level": [
+    "Every thought in the room. Mine."
+   ]
+  },
+  "beyond:linnet": {
+   "champion": "beyond:champ_linnet",
+   "name": "Linnet Hargreave",
+   "play": [
+    "A doll for you. Free of charge."
+   ],
+   "level": [
+    "Every family keeps their doll. Every one."
+   ]
+  },
+  "beyond:lucan": {
+   "champion": "beyond:champ_lucan",
+   "name": "Lucan Ashby",
+   "play": [
+    "Candle, bell and book. Begone."
+   ],
+   "level": [
+    "By the light of this candle, out!"
+   ]
+  },
+  "beyond:lumen": {
+   "champion": "beyond:champ_lumen",
+   "name": "Lumen Rae",
+   "play": [
+    "A voice of my own. Listen!"
+   ],
+   "level": [
+    "The whole arena's singing with me!"
+   ]
+  },
+  "beyond:mae": {
+   "champion": "beyond:champ_mae",
+   "name": "Mae Holloway",
+   "play": [
+    "You won't see it coming."
+   ],
+   "level": [
+    "Smoke's still in the air. Holstered already."
+   ]
+  },
+  "beyond:mereku": {
+   "champion": "beyond:champ_mereku",
+   "name": "Mereku",
+   "play": [
+    "Ten thousand kings. A jar for each."
+   ],
+   "level": [
+    "The jars are full, and the kings wake."
+   ]
+  },
+  "beyond:mirthmaker": {
+   "champion": "beyond:champ_mirthmaker",
+   "name": "The Mirthmaker",
+   "play": [
+    "Come and play. The key turns."
+   ],
+   "level": [
+    "Wind it up. Everyone dances now."
+   ]
+  },
+  "beyond:morwen": {
+   "champion": "beyond:champ_morwen",
+   "name": "Morwen Ashgrave",
+   "play": [
+    "Welcome to the ball. Do stay."
+   ],
+   "level": [
+    "The guest list grows ever longer."
+   ]
+  },
+  "beyond:moxie": {
+   "champion": "beyond:champ_moxie",
+   "name": "Moxie Puffwright",
+   "play": [
+    "A balloon for you? It looks just like you!"
+   ],
+   "level": [
+    "So many balloons! Watch them pop!"
+   ]
+  },
+  "beyond:nebkhet": {
+   "champion": "beyond:champ_nebkhet",
+   "name": "Nebkhet",
+   "play": [
+    "Stone by stone, it rises."
+   ],
+   "level": [
+    "Another statue stands guard. Forever."
+   ]
+  },
+  "beyond:nefrekka": {
+   "champion": "beyond:champ_nefrekka",
+   "name": "Queen Nefrekka",
+   "play": [
+    "Eternity was tedious. So I came back."
+   ],
+   "level": [
+    "The queen does not stay dead."
+   ]
+  },
+  "beyond:nell": {
+   "champion": "beyond:champ_nell",
+   "name": "Nell Blackwing",
+   "play": [
+    "My crows know your name already."
+   ],
+   "level": [
+    "Four hundred wings. Feast."
+   ]
+  },
+  "beyond:nnel": {
+   "champion": "beyond:champ_nnel",
+   "name": "Nnel the Many",
+   "play": [
+    "We are many. We are changing."
+   ],
+   "level": [
+    "The jar is broken. We are MORE."
+   ]
+  },
+  "beyond:nyx": {
+   "champion": "beyond:champ_nyx",
+   "name": "Nyx-7",
+   "play": [
+    "Built for one body. Running forty."
+   ],
+   "level": [
+    "Every android learns from the best. Me."
+   ]
+  },
+  "beyond:odessa": {
+   "champion": "beyond:champ_odessa",
+   "name": "Odessa Wick",
+   "play": [
+    "Forty snakes. No antidote. Your move."
+   ],
+   "level": [
+    "The venom's in. Nobody's walking away."
+   ]
+  },
+  "beyond:ommu": {
+   "champion": "beyond:champ_ommu",
+   "name": "Ommu",
+   "play": [
+    "Mmm... who walks on my shoulders?"
+   ],
+   "level": [
+    "The forest stirs. Ommu wakes."
+   ]
+  },
+  "beyond:ottilie": {
+   "champion": "beyond:champ_ottilie",
+   "name": "Madame Ottilie Grisewood",
+   "play": [
+    "A shilling to speak with the dead. No refunds."
+   ],
+   "level": [
+    "The spirits are crowding in tonight."
+   ]
+  },
+  "beyond:otto": {
+   "champion": "beyond:champ_otto",
+   "name": "Iron Otto",
+   "play": [
+    "Iron bends. Otto doesn't."
+   ],
+   "level": [
+    "Twice a night, and never a scratch."
+   ]
+  },
+  "beyond:ourin": {
+   "champion": "beyond:champ_ourin",
+   "name": "Ourin",
+   "play": [
+    "I count the hours. Yours are few."
+   ],
+   "level": [
+    "The last grain falls. The dead wake."
+   ]
+  },
+  "beyond:oxx": {
+   "champion": "beyond:champ_oxx",
+   "name": "Oxx",
+   "play": [
+    "Hungry. Always hungry."
+   ],
+   "level": [
+    "Ate a sun once. You're dessert."
+   ]
+  },
+  "beyond:ozzie": {
+   "champion": "beyond:champ_ozzie",
+   "name": "Ozzie Pell",
+   "play": [
+    "One drone's a toy. Ten's a swarm."
+   ],
+   "level": [
+    "The whole swarm's online!"
+   ]
+  },
+  "beyond:pike": {
+   "champion": "beyond:champ_pike",
+   "name": "Dr. Ignatius Pike",
+   "play": [
+    "Fascinating. Hold still for science."
+   ],
+   "level": [
+    "Another stitch, another heartbeat!"
+   ]
+  },
+  "beyond:pip_and_cinder": {
+   "champion": "beyond:champ_pip_and_cinder",
+   "name": "Pip and Cinder",
+   "play": [
+    "Cinder, go get 'em!"
+   ],
+   "level": [
+    "Look how big Cinder's grown!"
+   ]
+  },
+  "beyond:quorra": {
+   "champion": "beyond:champ_quorra",
+   "name": "Quorra-Vel",
+   "play": [
+    "A fine specimen. Into the catalogue."
+   ],
+   "level": [
+    "The collection grows. You'll make a lovely exhibit."
+   ]
+  },
+  "beyond:ragna": {
+   "champion": "beyond:champ_ragna",
+   "name": "Ragna Hornbreaker",
+   "play": [
+    "Catch!"
+   ],
+   "level": [
+    "More mountain where that came from!"
+   ]
+  },
+  "beyond:rangva": {
+   "champion": "beyond:champ_rangva",
+   "name": "Rangva Scalebreaker",
+   "play": [
+    "I broke three chiefs. You're the fourth."
+   ],
+   "level": [
+    "The clans unite under my banner!"
+   ]
+  },
+  "beyond:reiko": {
+   "champion": "beyond:champ_reiko",
+   "name": "Reiko Shirogane",
+   "play": [
+    "The council is in session."
+   ],
+   "level": [
+    "Unanimous. As always."
+   ]
+  },
+  "beyond:rin": {
+   "champion": "beyond:champ_rin",
+   "name": "Rin Kagehara",
+   "play": [
+    "Every piece has a move. Even you."
+   ],
+   "level": [
+    "Promoted. Checkmate in three."
+   ]
+  },
+  "beyond:saphiri": {
+   "champion": "beyond:champ_saphiri",
+   "name": "Saphiri",
+   "play": [
+    "Every dawn, I greet the sun."
+   ],
+   "level": [
+    "The sun answers! Burn bright!"
+   ]
+  },
+  "beyond:seskra": {
+   "champion": "beyond:champ_seskra",
+   "name": "Seskra the Seeder",
+   "play": [
+    "Seeds need soil. You'll do nicely."
+   ],
+   "level": [
+    "The garden blooms again, in you."
+   ]
+  },
+  "beyond:sev": {
+   "champion": "beyond:champ_sev",
+   "name": "Sev Arkady",
+   "play": [
+    "It's already in your system."
+   ],
+   "level": [
+    "The virus wakes. Too late now."
+   ]
+  },
+  "beyond:silas": {
+   "champion": "beyond:champ_silas",
+   "name": "Silas Crowe",
+   "play": [
+    "Thirty years the fastest. Still counting."
+   ],
+   "level": [
+    "Reload. Everyone faster is buried."
+   ]
+  },
+  "beyond:sumi": {
+   "champion": "beyond:champ_sumi",
+   "name": "Sumi Kurogane",
+   "play": [
+    "A stroke of ink, and it breathes."
+   ],
+   "level": [
+    "The scroll is alive. Let them all walk out."
+   ]
+  },
+  "beyond:takharu": {
+   "champion": "beyond:champ_takharu",
+   "name": "Takharu",
+   "play": [
+    "Every scarab comes home to me."
+   ],
+   "level": [
+    "Home, little ones. Home and back again."
+   ]
+  },
+  "beyond:takumi": {
+   "champion": "beyond:champ_takumi",
+   "name": "Takumi Seno",
+   "play": [
+    "It was supposed to be a lawnmower. Get in!"
+   ],
+   "level": [
+    "Upgrades complete. Forty feet of robotics club!"
+   ]
+  },
+  "beyond:tavi": {
+   "champion": "beyond:champ_tavi",
+   "name": "Tavi Skyclaw",
+   "play": [
+    "Fastest drake in the clans. Catch me."
+   ],
+   "level": [
+    "Sky-raiders, dive!"
+   ]
+  },
+  "beyond:teremun": {
+   "champion": "beyond:champ_teremun",
+   "name": "Vizier Teremun",
+   "play": [
+    "I've served eleven kings. Pay your taxes."
+   ],
+   "level": [
+    "The tithe rises. Everything costs more now."
+   ]
+  },
+  "beyond:thale": {
+   "champion": "beyond:champ_thale",
+   "name": "Ambrose Thale",
+   "play": [
+    "Every footprint tells me something."
+   ],
+   "level": [
+    "The case is closed. You did it."
+   ]
+  },
+  "beyond:thorvaxis": {
+   "champion": "beyond:champ_thorvaxis",
+   "name": "Thorvaxis",
+   "play": [
+    "Who wakes the old one?"
+   ],
+   "level": [
+    "A thousand years of sleep. Now, fire."
+   ]
+  },
+  "beyond:tiko": {
+   "champion": "beyond:champ_tiko",
+   "name": "Tiko",
+   "play": [
+    "Only three hundred! Still growing!"
+   ],
+   "level": [
+    "I'm taller than the old ones now!"
+   ]
+  },
+  "beyond:tilda": {
+   "champion": "beyond:champ_tilda",
+   "name": "Tilda Tumble",
+   "play": [
+    "No net. Never a net!"
+   ],
+   "level": [
+    "Higher! Higher still!"
+   ]
+  },
+  "beyond:tokiko": {
+   "champion": "beyond:champ_tokiko",
+   "name": "Tokiko Minase",
+   "play": [
+    "I've lived this already. Trust me."
+   ],
+   "level": [
+    "Eleventh Tuesday. This time I get it right."
+   ]
+  },
+  "beyond:tomoe": {
+   "champion": "beyond:champ_tomoe",
+   "name": "Tomoe Shirasagi",
+   "play": [
+    "Before the armies meet, two people meet."
+   ],
+   "level": [
+    "The crane spreads its wings. Draw."
+   ]
+  },
+  "beyond:tsubaki": {
+   "champion": "beyond:champ_tsubaki",
+   "name": "Tsubaki",
+   "play": [
+    "Follow the lanterns. Don't look back."
+   ],
+   "level": [
+    "The foxfire burns brighter. Come closer."
+   ]
+  },
+  "beyond:ulshen": {
+   "champion": "beyond:champ_ulshen",
+   "name": "Ul-Shen",
+   "play": [
+    "Hold still. I am learning you."
+   ],
+   "level": [
+    "Understood completely. Now I am you, but better."
+   ]
+  },
+  "beyond:uvvu": {
+   "champion": "beyond:champ_uvvu",
+   "name": "Uvvu",
+   "play": [
+    "Deep... deeper than the titans go."
+   ],
+   "level": [
+    "Up from the dark. Uvvu rises."
+   ]
+  },
+  "beyond:vashka": {
+   "champion": "beyond:champ_vashka",
+   "name": "Broodmother Vashka",
+   "play": [
+    "Mother of half the clans. Kneel."
+   ],
+   "level": [
+    "My brood takes wing!"
+   ]
+  },
+  "beyond:vellka": {
+   "champion": "beyond:champ_vellka",
+   "name": "Vellka Stonewright",
+   "play": [
+    "The titans die out, so I build new ones."
+   ],
+   "level": [
+    "Another colossus wakes from the quarry."
+   ]
+  },
+  "beyond:velorrun": {
+   "champion": "beyond:champ_velorrun",
+   "name": "Vel-Orrun",
+   "play": [
+    "Space folds here. Mind the creases."
+   ],
+   "level": [
+    "Folded once more. You are smaller now."
+   ]
+  },
+  "beyond:vesper": {
+   "champion": "beyond:champ_vesper",
+   "name": "Vesper Knell",
+   "play": [
+    "Hold very still. I've never missed."
+   ],
+   "level": [
+    "The wheel spins. Pick a knife."
+   ]
+  },
+  "beyond:vrell": {
+   "champion": "beyond:champ_vrell",
+   "name": "Vrell",
+   "play": [
+    "Ten thousand of us. One thought."
+   ],
+   "level": [
+    "Nothing we learn is ever lost."
+   ]
+  },
+  "beyond:vyrrith": {
+   "champion": "beyond:champ_vyrrith",
+   "name": "Vyrrith",
+   "play": [
+    "Another skin to shed."
+   ],
+   "level": [
+    "Reborn, pale and new."
+   ]
+  },
+  "beyond:warden": {
+   "champion": "beyond:champ_warden",
+   "name": "Warden-77",
+   "play": [
+    "GATE SECURE. HALT."
+   ],
+   "level": [
+    "DIRECTIVE UNCHANGED. HOLD THE GATE."
+   ]
+  },
+  "beyond:wren": {
+   "champion": "beyond:champ_wren",
+   "name": "Wren Calloway",
+   "play": [
+    "Easy now. The herd knows me."
+   ],
+   "level": [
+    "Hear them thunder? Here comes the stampede."
+   ]
+  },
+  "beyond:ysra": {
+   "champion": "beyond:champ_ysra",
+   "name": "Ysra Flamecaller",
+   "play": [
+    "Sing with me, drakes. Breathe!"
+   ],
+   "level": [
+    "The flame obeys my song!"
+   ]
+  },
+  "beyond:zell": {
+   "champion": "beyond:champ_zell",
+   "name": "Madame Zell",
+   "play": [
+    "Cut the cards. I see... nothing good."
+   ],
+   "level": [
+    "Your fortune is sealed."
+   ]
+  },
+  "expansion1:agathe": {
+   "champion": "expansion1:champ_agathe",
+   "name": "Agathe Gloamwick",
+   "play": [
+    "Follow the light. It leads to me."
+   ],
+   "level": [
+    "Whatever followed the lantern is mine now."
+   ]
+  },
+  "expansion1:aldric": {
+   "champion": "expansion1:champ_aldric",
+   "name": "Ensign Aldric Banneret",
+   "play": [
+    "I'll hold the banner high! I think!"
+   ],
+   "level": [
+    "The banner flies! Follow me!"
+   ]
+  },
+  "expansion1:almer": {
+   "champion": "expansion1:champ_almer",
+   "name": "Almer Turnwheel",
+   "play": [
+    "Turn the page. Turn the season."
+   ],
+   "level": [
+    "The wheel turns. A new season."
+   ]
+  },
+  "expansion1:ambrel": {
+   "champion": "expansion1:champ_ambrel",
+   "name": "Curator Ambrel Quist",
+   "play": [
+    "No two exhibits alike. Let's add you."
+   ],
+   "level": [
+    "The museum's grown. Quite the collection."
+   ]
+  },
+  "expansion1:annis": {
+   "champion": "expansion1:champ_annis",
+   "name": "Annis Blackmere",
+   "play": [
+    "Look in the bowl. See who you could be."
+   ],
+   "level": [
+    "Your worse self is coming for you."
+   ]
+  },
+  "expansion1:brannoc": {
+   "champion": "expansion1:champ_brannoc",
+   "name": "Brannoc Emberjaw",
+   "play": [
+    "Kept the jaw. Kept the grudge."
+   ],
+   "level": [
+    "Hammer and jaw, both iron now."
+   ]
+  },
+  "expansion1:brynja": {
+   "champion": "expansion1:champ_brynja",
+   "name": "Skald Brynja Ashvoice",
+   "play": [
+    "Hear the saga, and it happens again."
+   ],
+   "level": [
+    "The old songs answer me!"
+   ]
+  },
+  "expansion1:caldera": {
+   "champion": "expansion1:champ_caldera",
+   "name": "Mother Caldera",
+   "play": [
+    "The mountain speaks through me."
+   ],
+   "level": [
+    "The mountain wakes. Stand back."
+   ]
+  },
+  "expansion1:celandine": {
+   "champion": "expansion1:champ_celandine",
+   "name": "Celandine Galefair",
+   "play": [
+    "Hear the chimes? Every one rings for me."
+   ],
+   "level": [
+    "The whole cliff is singing!"
+   ]
+  },
+  "expansion1:corisande": {
+   "champion": "expansion1:champ_corisande",
+   "name": "Corisande Pike",
+   "play": [
+    "I'm not stronger. I'm right."
+   ],
+   "level": [
+    "Exactly as I predicted."
+   ]
+  },
+  "expansion1:corwen": {
+   "champion": "expansion1:champ_twins",
+   "name": "Corwen and Ilka",
+   "play": [
+    "Two halves of one crown."
+   ],
+   "level": [
+    "Together, we rule."
+   ]
+  },
+  "expansion1:dagny": {
+   "champion": "expansion1:champ_dagny",
+   "name": "Dagny Hornblow",
+   "play": [
+    "The first charge is for the enemy!"
+   ],
+   "level": [
+    "And the second for the songs!"
+   ]
+  },
+  "expansion1:dain": {
+   "champion": "expansion1:champ_dain",
+   "name": "Dain Corrowmark",
+   "play": [
+    "Nine generations. This ends now."
+   ],
+   "level": [
+    "The last Corrowmark stands!"
+   ]
+  },
+  "expansion1:dorrit": {
+   "champion": "expansion1:champ_dorrit",
+   "name": "Dorrit Glasswright",
+   "play": [
+    "Look in the glass. See yourself, a little different."
+   ],
+   "level": [
+    "The glass shows the truth. Shatter."
+   ]
+  },
+  "expansion1:ebba": {
+   "champion": "expansion1:champ_ebba",
+   "name": "Ebba Stonemarch",
+   "play": [
+    "Ring the bell! Every hand, with me!"
+   ],
+   "level": [
+    "A whole company from one market crowd!"
+   ]
+  },
+  "expansion1:fen": {
+   "champion": "expansion1:champ_fen",
+   "name": "Fen Barrowby and Bramble",
+   "play": [
+    "Bramble, go on! Get 'em!"
+   ],
+   "level": [
+    "Bramble's angry now. Good luck."
+   ]
+  },
+  "expansion1:garn": {
+   "champion": "expansion1:champ_garn",
+   "name": "Garn Sootbeard",
+   "play": [
+    "A blade isn't done until it's quenched."
+   ],
+   "level": [
+    "Quenched twice. Twice as hard."
+   ]
+  },
+  "expansion1:gilda": {
+   "champion": "expansion1:champ_gilda",
+   "name": "Gilda Rivetbright",
+   "play": [
+    "Everyone gets kitted out."
+   ],
+   "level": [
+    "New gear for everyone! Improved, of course."
+   ]
+  },
+  "expansion1:grenna": {
+   "champion": "expansion1:champ_grenna",
+   "name": "Rowanne of the World-Root",
+   "play": [
+    "The World-Root holds us all."
+   ],
+   "level": [
+    "The roots run deep, and they rise."
+   ]
+  },
+  "expansion1:hadda": {
+   "champion": "expansion1:champ_hadda",
+   "name": "Kilnmother Hadda",
+   "play": [
+    "Red clay, hot kiln. Wake up."
+   ],
+   "level": [
+    "Out of the kiln. My golems walk."
+   ]
+  },
+  "expansion1:hallam": {
+   "champion": "expansion1:champ_hallam",
+   "name": "Hallam Oakes",
+   "play": [
+    "I swore an oath. I keep it."
+   ],
+   "level": [
+    "The order lives while I do."
+   ]
+  },
+  "expansion1:hask": {
+   "champion": "expansion1:champ_hask",
+   "name": "Sergeant Hask Drummond",
+   "play": [
+    "TOGETHER! Wheel and strike!"
+   ],
+   "level": [
+    "LOUDER! All of you, attack!"
+   ]
+  },
+  "expansion1:hrodna": {
+   "champion": "expansion1:champ_hrodna",
+   "name": "Hrodna Skullbreaker",
+   "play": [
+    "Shield walls break. So do skulls."
+   ],
+   "level": [
+    "The maul swings wider now."
+   ]
+  },
+  "expansion1:hulda": {
+   "champion": "expansion1:champ_hulda",
+   "name": "Smelter Hulda",
+   "play": [
+    "Everything melts down in the end."
+   ],
+   "level": [
+    "Fresh ingots for the troops!"
+   ]
+  },
+  "expansion1:ignatia": {
+   "champion": "expansion1:champ_ignatia",
+   "name": "Ignatia Cole",
+   "play": [
+    "Every page I read catches fire."
+   ],
+   "level": [
+    "The whole book burns!"
+   ]
+  },
+  "expansion1:ilvane": {
+   "champion": "expansion1:champ_ilvane",
+   "name": "Ilvane Stormvigil",
+   "play": [
+    "Every storm in the Starweald answers me."
+   ],
+   "level": [
+    "The Thunder Spire sings!"
+   ]
+  },
+  "expansion1:isveig": {
+   "champion": "expansion1:champ_isveig",
+   "name": "Queen Isveig of the Long Winter",
+   "play": [
+    "Winter is long. I am longer."
+   ],
+   "level": [
+    "The long winter falls."
+   ]
+  },
+  "expansion1:juniper": {
+   "champion": "expansion1:champ_juniper",
+   "name": "Juniper Quickwick",
+   "play": [
+    "No time for names. Wind it up!"
+   ],
+   "level": [
+    "It works! Whatever it is!"
+   ]
+  },
+  "expansion1:kesh": {
+   "champion": "expansion1:champ_kesh",
+   "name": "Kesh Thrumhollow",
+   "play": [
+    "Keep the beat. Miss it and fall."
+   ],
+   "level": [
+    "Faster! Everybody on the beat!"
+   ]
+  },
+  "expansion1:livia": {
+   "champion": "expansion1:champ_livia",
+   "name": "Treasurer Livia Coinwright",
+   "play": [
+    "Waste nothing. Not even mana."
+   ],
+   "level": [
+    "The books balance in my favour."
+   ]
+  },
+  "expansion1:marisol": {
+   "champion": "expansion1:champ_marisol",
+   "name": "Marisol Tidewarden",
+   "play": [
+    "The Highwater Wall holds."
+   ],
+   "level": [
+    "The sea rises, and I rise with it."
+   ]
+  },
+  "expansion1:mordecai": {
+   "champion": "expansion1:champ_mordecai",
+   "name": "Mordecai Inkwell",
+   "play": [
+    "Stamped, filed and forgotten."
+   ],
+   "level": [
+    "Into the archive of Oblivion with you."
+   ]
+  },
+  "expansion1:morel": {
+   "champion": "expansion1:champ_morel",
+   "name": "Mother Morel",
+   "play": [
+    "Everything rots. That's the lovely part."
+   ],
+   "level": [
+    "The Rotwood takes you back."
+   ]
+  },
+  "expansion1:nim": {
+   "champion": "expansion1:champ_nim",
+   "name": "Nim",
+   "play": [
+    "I have no face. I'll borrow yours."
+   ],
+   "level": [
+    "Look! I'm becoming someone!"
+   ]
+  },
+  "expansion1:odran": {
+   "champion": "expansion1:champ_odran",
+   "name": "Odran Rimeborn",
+   "play": [
+    "The spirits walk with me. Can you see them?"
+   ],
+   "level": [
+    "Bear, wolf, hawk, all of you. Come!"
+   ]
+  },
+  "expansion1:oriel": {
+   "champion": "expansion1:champ_oriel",
+   "name": "Oriel Mossveil",
+   "play": [
+    "What I plant grows both ways."
+   ],
+   "level": [
+    "The garden turns over."
+   ]
+  },
+  "expansion1:orrin": {
+   "champion": "expansion1:champ_orrin",
+   "name": "Orrin Sevenfold",
+   "play": [
+    "One more sigil on the door."
+   ],
+   "level": [
+    "The door is nearly open."
+   ]
+  },
+  "expansion1:ottavia": {
+   "champion": "expansion1:champ_ottavia",
+   "name": "Marshal Ottavia Linewright",
+   "play": [
+    "Thirty years of drill. Form up!"
+   ],
+   "level": [
+    "The Ninth never breaks ranks."
+   ]
+  },
+  "expansion1:ottoline": {
+   "champion": "expansion1:champ_ottoline",
+   "name": "Ottoline Tickwell",
+   "play": [
+    "Small, neat, punctual. Tick tock."
+   ],
+   "level": [
+    "Chain reaction! Lovely!"
+   ]
+  },
+  "expansion1:pell": {
+   "champion": "expansion1:champ_pell",
+   "name": "Pell Ratchet",
+   "play": [
+    "It works! Now let's make it better."
+   ],
+   "level": [
+    "Version three! Much better!"
+   ]
+  },
+  "expansion1:peregrine": {
+   "champion": "expansion1:champ_peregrine",
+   "name": "Peregrine Thimble",
+   "play": [
+    "A charm in every pocket. Who knows what it does?"
+   ],
+   "level": [
+    "Lucky stitch! Let's see what you do."
+   ]
+  },
+  "expansion1:quenna": {
+   "champion": "expansion1:champ_quenna",
+   "name": "Quenna Halloway",
+   "play": [
+    "You're worth a pretty penny."
+   ],
+   "level": [
+    "Payday!"
+   ]
+  },
+  "expansion1:ruska": {
+   "champion": "expansion1:champ_ruska",
+   "name": "Ruska Redmane",
+   "play": [
+    "Land, strike, and gone with the tide."
+   ],
+   "level": [
+    "The longships are beached. Raid!"
+   ]
+  },
+  "expansion1:sabeth": {
+   "champion": "expansion1:champ_sabeth",
+   "name": "Sabeth Nine-Candles",
+   "play": [
+    "One more candle. One more year."
+   ],
+   "level": [
+    "Nine candles lit. The chapel answers."
+   ]
+  },
+  "expansion1:sabine": {
+   "champion": "expansion1:champ_sabine",
+   "name": "Sabine Underveil",
+   "play": [
+    "Three masks. Which one is me?"
+   ],
+   "level": [
+    "The masquerade begins. Who's who?"
+   ]
+  },
+  "expansion1:selka": {
+   "champion": "expansion1:champ_selka",
+   "name": "Selka Starwright",
+   "play": [
+    "Stars into beasts. Walk the earth."
+   ],
+   "level": [
+    "The sky empties. My beasts are here."
+   ]
+  },
+  "expansion1:seren": {
+   "champion": "expansion1:champ_seren",
+   "name": "Seren Vael",
+   "play": [
+    "Every swing, a reflection."
+   ],
+   "level": [
+    "The frozen lake shows the perfect cut."
+   ]
+  },
+  "expansion1:severine": {
+   "champion": "expansion1:champ_severine",
+   "name": "Severine Marrow",
+   "play": [
+    "Let's make a deal. Everyone pays."
+   ],
+   "level": [
+    "The bargain is struck. No take-backs."
+   ]
+  },
+  "expansion1:sigrun": {
+   "champion": "expansion1:champ_sigrun",
+   "name": "Sigrun Ice-Reader",
+   "play": [
+    "The ice shows me what's next."
+   ],
+   "level": [
+    "The Mirror Lake is clear. I see it all."
+   ]
+  },
+  "expansion1:sola": {
+   "champion": "expansion1:champ_sola",
+   "name": "Sola Brindlethorn",
+   "play": [
+    "A graft here makes it stronger."
+   ],
+   "level": [
+    "The orchard bears fruit at last."
+   ]
+  },
+  "expansion1:tansy": {
+   "champion": "expansion1:champ_tansy",
+   "name": "Tansy Gallowglass",
+   "play": [
+    "Every lock has met me once."
+   ],
+   "level": [
+    "Pocketed! I'll return about half."
+   ]
+  },
+  "expansion1:teodric": {
+   "champion": "expansion1:champ_teodric",
+   "name": "Brother Teodric of the Mirror Gate",
+   "play": [
+    "Every spell here is caught in the glass."
+   ],
+   "level": [
+    "The Mirror Gate sends it back."
+   ]
+  },
+  "expansion1:tessaly": {
+   "champion": "expansion1:champ_tessaly",
+   "name": "Tessaly Hitch",
+   "play": [
+    "A good knot holds anything together."
+   ],
+   "level": [
+    "Tied tight. Luck's on our side."
+   ]
+  },
+  "expansion1:tharald": {
+   "champion": "expansion1:champ_tharald",
+   "name": "Tharald Runecarver",
+   "play": [
+    "Five runes. Carved and ready."
+   ],
+   "level": [
+    "The runes glow. The north remembers."
+   ]
+  },
+  "expansion1:thyra": {
+   "champion": "expansion1:champ_thyra",
+   "name": "Thyra Glasswinter",
+   "play": [
+    "Sleep, giants. The ice keeps you."
+   ],
+   "level": [
+    "Thaw, and wake!"
+   ]
+  },
+  "expansion1:ulfra": {
+   "champion": "expansion1:champ_ulfra",
+   "name": "Warlord Ulfra Gorehelm",
+   "play": [
+    "Only the strongest march with me."
+   ],
+   "level": [
+    "My giants grow taller still."
+   ]
+  },
+  "expansion1:ulla": {
+   "champion": "expansion1:champ_ulla",
+   "name": "Ulla Barrowmother",
+   "play": [
+    "Hush, great bears. Not yet."
+   ],
+   "level": [
+    "Wake, my bears! Wake!"
+   ]
+  },
+  "expansion1:vessa": {
+   "champion": "expansion1:champ_vessa",
+   "name": "Vessa Hivecroft",
+   "play": [
+    "They're all friends. Mostly."
+   ],
+   "level": [
+    "The hive is buzzing. Oh dear."
+   ]
+  },
+  "expansion1:vexa": {
+   "champion": "expansion1:champ_vexa",
+   "name": "Domina Vexa Pitcaller",
+   "play": [
+    "The crowd wants a show. I pick the fights."
+   ],
+   "level": [
+    "Bloodsand loves me. Give them blood!"
+   ]
+  },
+  "expansion1:vosk": {
+   "champion": "expansion1:champ_vosk",
+   "name": "Vosk the Overclocker",
+   "play": [
+    "Safety levers? Never heard of them."
+   ],
+   "level": [
+    "Overclocked! Everything at double!"
+   ]
+  },
+  "expansion1:wenna": {
+   "champion": "expansion1:champ_wenna",
+   "name": "Wenna Hushfoot",
+   "play": [
+    "Shh. Not a sound."
+   ],
+   "level": [
+    "The wyrm stirs. Grab what you can!"
+   ]
+  },
+  "expansion1:wrack": {
+   "champion": "expansion1:champ_wrack",
+   "name": "Captain Wrack of the Drowned Bell",
+   "play": [
+    "Still captain. Sunk or not."
+   ],
+   "level": [
+    "All hands on deck, drowned or not!"
+   ]
+  },
+  "expansion1:wynn": {
+   "champion": "expansion1:champ_wynn",
+   "name": "Wynn Ashgrave",
+   "play": [
+    "The bones never lie about the odds."
+   ],
+   "level": [
+    "Snake eyes for you. Again."
+   ]
+  },
+  "hellbreak:ambrose": {
+   "champion": "hellbreak:champ_ambrose",
+   "name": "Ambrose Holt",
+   "play": [
+    "Three moves ahead. Always."
+   ],
+   "level": [
+    "Exactly as planned. All three of them."
+   ]
+  },
+  "hellbreak:bridget": {
+   "champion": "hellbreak:champ_bridget",
+   "name": "Bridget Kane",
+   "play": [
+    "Human, and proud of it. Lock and load."
+   ],
+   "level": [
+    "Fresh rounds. Cast them myself."
+   ]
+  },
+  "hellbreak:cressida": {
+   "champion": "hellbreak:champ_cressida",
+   "name": "Cressida Lune",
+   "play": [
+    "The cracks under the city are my lab."
+   ],
+   "level": [
+    "The experiment works!"
+   ]
+  },
+  "hellbreak:gorrow": {
+   "champion": "hellbreak:champ_gorrow",
+   "name": "Gorrow",
+   "play": [
+    "Last train home. All aboard."
+   ],
+   "level": [
+    "Next stop: nowhere."
+   ]
+  },
+  "hellbreak:harrow": {
+   "champion": "hellbreak:champ_harrow",
+   "name": "Harrow Crane",
+   "play": [
+    "Forty years hunting. Something got in."
+   ],
+   "level": [
+    "The forest is in me now."
+   ]
+  },
+  "hellbreak:rhea": {
+   "champion": "hellbreak:champ_rhea",
+   "name": "Rhea Brandt",
+   "play": [
+    "Catch! No, wait, it comes back."
+   ],
+   "level": [
+    "Everything I throw comes home."
+   ]
+  },
+  "hellbreak:sol": {
+   "champion": "hellbreak:champ_sol",
+   "name": "Sol Gallagher",
+   "play": [
+    "Demons? Sure. What's it pay?"
+   ],
+   "level": [
+    "Now we're having fun!"
+   ]
+  },
+  "hellbreak:teo": {
+   "champion": "hellbreak:champ_teo",
+   "name": "Teo Brannick",
+   "play": [
+    "New tool for the arm. Let's test it."
+   ],
+   "level": [
+    "Upgrade bolted on. Ready."
+   ]
+  },
+  "hellbreak:vaultmaw": {
+   "champion": "hellbreak:champ_vaultmaw",
+   "name": "Vaultmaw",
+   "play": [
+    "Everybody owes me. Including you."
+   ],
+   "level": [
+    "Time to collect. With interest."
+   ]
+  },
+  "hellbreak:velvetine": {
+   "champion": "hellbreak:champ_velvetine",
+   "name": "Velvetine",
+   "play": [
+    "Welcome to the club. Don't leave."
+   ],
+   "level": [
+    "Nobody remembers coming in. Nobody leaves."
+   ]
+  }
+ }
+}

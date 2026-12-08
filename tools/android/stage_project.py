@@ -50,9 +50,12 @@ LOSSLESS_KINDS = {"keywords"}
 # .import files carry only what the game reads (make_art_pack.gd): about 94 MB. The pack's size is close to
 # 1.1 x the pictures' WebP size at these settings (Pillow, method 4) + 0.5 kB a picture: work a change out that way
 # before building. tools/android/build_apk.sh warns when the pack passes ART_PACK_WARN_MB (100).
-MOBILE_WIDTH = {"cards": 224, "relics": 256, "powers": 176, "items": 240, "adventures": 960, "backgrounds": 1280,
+# 2.4 (2026-12-08): the Hellbreak pack, five new champions, 514 painted icons and 49 new powers took it to 107 MB
+# (9,693 pictures). Cards 208 px and quality 0.50 bring it to about 92 MB (estimate as above). Next levers: powers
+# 160, relics 240, items 224 (about 89 MB with the rest of this setting).
+MOBILE_WIDTH = {"cards": 208, "relics": 256, "powers": 176, "items": 240, "adventures": 960, "backgrounds": 1280,
                 "regions": 960, "region_crests": 256}
-WEBP_QUALITY = 56          # Godot's lossy import quality is WEBP_QUALITY / 100
+WEBP_QUALITY = 50          # Godot's lossy import quality is WEBP_QUALITY / 100
 PACK_IMAGE_LIMIT = 640
 # Art kinds that stay inside the APK when the art is split out (small, and the keyword boxes need them).
 KEEP_IN_APK = {"keywords"}

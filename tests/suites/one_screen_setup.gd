@@ -40,7 +40,7 @@ func _another_unlocked(ui, not_this) -> String:
 func test_adventure_opens_one_screen_on_the_last_champion():
 	var ui = _ui(61)
 	ui.profile["last_champion"] = CHAMP
-	ui.menus.show_champion_first()
+	ui.menus.adventure_setup().open_home()
 	var setup = ui.menus.setup
 	check(ui.screen == "adventure_setup" and setup.tab == "champion", "Adventure opens the one-screen page on its Champion tab (%s, %s)" % [ui.screen, setup.tab])
 	check(setup.champion() == CHAMP, "on the champion played last")
@@ -53,14 +53,14 @@ func test_adventure_opens_one_screen_on_the_last_champion():
 	# a fresh profile with no last champion opens on one it can play
 	ui.profile.erase("last_champion")
 	ui.menus.selected_champion = ""
-	ui.menus.show_champion_first()
+	ui.menus.adventure_setup().open_home()
 	check(ui.screen == "adventure_setup" and ui.progression.why_locked(ui.menus.setup.champion()) == "", "a fresh profile opens on a champion it can play")
 	completed = true
 
 func test_picking_champion_and_adventure_in_place_then_embark():
 	var ui = _ui(62)
 	ui.profile["last_champion"] = CHAMP
-	ui.menus.show_champion_first()
+	ui.menus.adventure_setup().open_home()
 	var setup = ui.menus.setup
 	var other = _another_unlocked(ui, CHAMP)
 	check(other != "", "another champion to pick")
@@ -100,7 +100,7 @@ func test_picking_champion_and_adventure_in_place_then_embark():
 func test_locked_champion_is_not_picked():
 	var ui = _ui(63)
 	ui.profile["last_champion"] = CHAMP
-	ui.menus.show_champion_first()
+	ui.menus.adventure_setup().open_home()
 	var locked = ""
 	for c in ui.db.champions:
 		if ui.progression.why_locked(c) != "":

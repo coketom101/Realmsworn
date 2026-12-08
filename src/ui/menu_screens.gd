@@ -785,10 +785,10 @@ func _adventure_tabs(page, active):
 	UITheme.tab(ui._add_button(tabs, "Adventures", show_adventures), active == "adventures").custom_minimum_size = Vector2(170, 36)
 	UITheme.tab(ui._add_button(tabs, "Modes", show_modes), active == "modes").custom_minimum_size = Vector2(170, 36)
 
-# Adventure on the home menu (and "Start a new adventure"): the one-screen setup page on the champion played last,
-# where the champion, the adventure and everything else are chosen (src/ui/adventure_setup.gd open_home).
+# Adventure on the home menu (and "Start a new adventure"): the Adventures page (painted world map) on the champion
+# played last (src/ui/world_map.gd).
 func show_champion_first():
-	adventure_setup().open_home()
+	world_map().open()
 
 func show_journey_champions():
 	show_champion_first()
@@ -1208,28 +1208,42 @@ class StarRow extends Control:
 			draw_polyline(pts, Color("#e2b85a") if i < filled else Color("#4a5280"), 1.2, true)
 
 # ---------- champions ----------
+# The champion page (Thomas, 2026-12-08: menus laid out the way Path of Champions lays them out, on PC and phone):
+# CHAMPIONS on the home screen opens the roster, a full-screen grid of portraits. A portrait opens that champion's
+# own page, the one place where everything about it changes: a list on the left (Overview, Constellation, Champion
+# level, Starting deck, Relics, Marks, Looks), the section in the middle, and the champion card on the right with
+# PLAY ADVENTURE under it. SWAP CHAMPION (bottom left) goes back to the roster.
 var champion_tab = "gameplan"
+var champion_back = null   # where the champion page's Back goes (null: the roster)
 
+# The sections of the champion page, in the left list. "constellation" opens the full-screen star map.
+const CHAMPION_SECTIONS = [["gameplan", "Overview"], ["constellation", "Constellation"], ["rewards", "Champion level"],
+	["deck", "Starting deck"], ["relics", "Relics"], ["marks", "Marks"], ["looks", "Looks"]]
+
+# With no champion: the roster. With one: its champion page (the same champion again keeps the section's place).
 func show_champions(champ_id = ""):
-	# Picking a champion (or changing a tab) rebuilds the page: the roster stays where it was scrolled to.
-	var keep = roster_scroll.scroll_vertical if ui.screen == "champions" and is_instance_valid(roster_scroll) else 0
-	# the same champion again (a tab, a relic slot, an upgrade): the details stay where they were scrolled to
-	var same = ui.screen == "champions" and (champ_id == "" or champ_id == selected_champion)
-	var keep_detail = detail_scroll.scroll_vertical if same and is_instance_valid(detail_scroll) else 0
-	if not same:
+	if champ_id == "":
+		show_roster()
+		return
+	var keep_detail = detail_scroll.scroll_vertical if ui.screen == "champion" and champ_id == selected_champion and is_instance_valid(detail_scroll) else 0
+	if champ_id != selected_champion:
 		relic_pick_slot = -1
-	ui.screen = "champions"
-	if champ_id != "":
-		selected_champion = champ_id
-	if selected_champion == "" or not db().champions.has(selected_champion):
+	selected_champion = champ_id
+	if not db().champions.has(selected_champion):
 		selected_champion = db().champions.keys()[0]
-	var page = _header("Champions")
+	ui.screen = "champion"
+	var id = selected_champion
+	var c = db().champions[id]
+	var page = _header(c["name"], true, champion_back if champion_back != null else show_roster)
+	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var cols = HBoxContainer.new()
-	cols.add_theme_constant_override("separation", 16)
+	cols.name = "ChampionPage"
+	cols.add_theme_constant_override("separation", 18 if not UITheme.phone_pages else 12)
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(cols)
-	_roster(cols, keep)
+	_champion_nav(cols, id)
 	var scroll = ScrollContainer.new()
+	scroll.name = "ChampionTabScroll"
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	cols.add_child(scroll)
@@ -1237,30 +1251,49 @@ func show_champions(champ_id = ""):
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	detail.add_theme_constant_override("separation", 12)
 	scroll.add_child(detail)
-	_champion_detail(detail, selected_champion)
+	_champion_detail(detail, id)
 	detail_scroll = scroll
+	_champion_card_column(cols, id)
 	_restore_scroll(scroll, keep_detail)
 	ui.render_count += 1
 
-var detail_scroll = null   # the champion details' scroll list
+# The roster: every champion as a portrait, with search and filters over it. A tap opens the champion's page,
+# or, when a page asked for a champion (Swap champion on the adventure pages), hands it back (roster_pick).
+var roster_pick = null   # Callable(champ_id) while choosing a champion for another page; null opens the champion page
+var roster_back = null   # where the roster's Back goes (null: the home screen)
 
-func _roster(cols, keep = 0):
+func show_roster(pick = null, back_to = null):
+	var keep = roster_scroll.scroll_vertical if ui.screen == "champions" and is_instance_valid(roster_scroll) else 0
+	if ui.screen != "champions":
+		roster_pick = pick
+		roster_back = back_to
+	ui.screen = "champions"
+	var page = _header("Champions" if roster_pick == null else "Choose a champion", true, roster_back if roster_back != null else ui.show_menu)
+	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_roster(page, keep)
+	ui.render_count += 1
+
+var detail_scroll = null   # the champion page's section scroll list
+
+func _roster(parent, keep = 0):
 	var panel = PanelContainer.new()
 	panel.name = "RosterPanel"
-	panel.custom_minimum_size.x = 250
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
-	cols.add_child(panel)
+	parent.add_child(panel)
 	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
-	v.add_child(UITheme.SectionTitle.new("Roster"))
 	var scroll = ScrollContainer.new()
+	scroll.name = "RosterScroll"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var grid = GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 8)
-	var count = _champion_filter_bar(v, db().champions.keys(), _fill_roster.bind(grid), true)
+	var grid = HFlowContainer.new()
+	grid.name = "RosterGrid"
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 12)
+	var count = _champion_filter_bar(v, db().champions.keys(), _fill_roster.bind(grid), UITheme.phone_pages)
 	v.add_child(scroll)
 	scroll.add_child(grid)
 	roster_grid = grid
@@ -1269,10 +1302,12 @@ func _roster(cols, keep = 0):
 	roster_scroll = scroll
 	_restore_scroll(scroll, keep)
 
-var roster_scroll = null   # the roster's scroll list (picking a champion redraws the page: it stays where it was)
+var roster_scroll = null   # the roster's scroll list (it stays where it was when the page is drawn again)
 
-var roster_grid = null    # the roster's card grid (tests read it)
+var roster_grid = null    # the roster's portrait grid (tests read it)
 var roster_count = null   # "N of M champions" under the filters
+
+const ROSTER_TILE = Vector2(132, 184)
 
 func _fill_roster(grid):
 	if not is_instance_valid(grid):
@@ -1280,28 +1315,153 @@ func _fill_roster(grid):
 	for k in grid.get_children():
 		grid.remove_child(k)
 		k.queue_free()
-	var ids = shown_champions(db().champions.keys())
+	var all = db().champions.keys()
+	all.sort_custom(func(a, b): return [0 if prog().is_unlocked(a) else 1, str(db().champions[a]["name"])] < [0 if prog().is_unlocked(b) else 1, str(db().champions[b]["name"])])
+	var ids = shown_champions(all)
 	_count_line(roster_count, ids.size(), db().champions.size())
 	for id in ids:
-		LazyList.slot(grid, Vector2(100, 136 + 18), _roster_card.bind(id))
+		LazyList.slot(grid, ROSTER_TILE + Vector2(0, 22), _roster_card.bind(id))
 	if ids.is_empty():
 		ui._add_label(grid, "No champion matches.", 13, UITheme.DIM)
 
-# One roster entry (built when it scrolls into view, see LazyList).
+# One roster entry (built when it scrolls into view, see LazyList): the champion's portrait with its level, stars,
+# region crest, prestige and win seal.
 func _roster_card(slot, id):
 	var c = db().champions[id]
 	var why = prog().why_locked(id)
 	var holder = VBoxContainer.new()
-	holder.add_theme_constant_override("separation", 0)
+	holder.add_theme_constant_override("separation", 2)
 	slot.add_child(holder)
-	var w = ui._card_widget(holder, ui._card_info(c["card"]), "selected" if id == selected_champion else "none", Vector2(100, 136), true,
-		pick_champion.bind(id), "")
+	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(id), prog().stars(id), why != "").with_region(str(c.get("region", "")))
+	prestige_portrait(w, id)
+	w.name = "Roster_" + id.replace(":", "_")
 	w.set_meta("roster_champ", id)
-	w.dim = why != ""
-	w.tooltip_text = c["name"] + ("" if why == "" else "\n" + why)
+	w.set_meta("zoom_card", c["card"])
+	w.tooltip_text = c["name"] + ("" if why == "" else "\n" + why) + "\n" + champion_summary(id)
+	w.pressed.connect(pick_champion.bind(id))
+	holder.add_child(w)
 	var lv = ui._add_label(holder, "LV %d%s" % [prog().level(id), "" if why == "" else "  -  LOCKED"], 11)
 	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
 	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+# The left column of the champion page: the portrait with level, XP and stars, the list of sections, and SWAP
+# CHAMPION at the foot.
+func _champion_nav(cols, id):
+	var c = db().champions[id]
+	var left = VBoxContainer.new()
+	left.name = "ChampionNav"
+	left.custom_minimum_size.x = 230 if UITheme.phone_pages else 250
+	left.add_theme_constant_override("separation", 2 if UITheme.phone_pages else 4)
+	cols.add_child(left)
+	var top = HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
+	left.add_child(top)
+	var w = ChampionPortrait.new().setup("", db().art_file(c["card"]), prog().level(id), prog().stars(id), prog().why_locked(id) != "").with_region(str(c.get("region", "")))
+	prestige_portrait(w, id)
+	w.name = "ChampionPortrait"
+	w.set_meta("zoom_card", c["card"])
+	w.custom_minimum_size = Vector2(64, 88) if UITheme.phone_pages else Vector2(96, 132)
+	w.pressed.connect(func(): ui.open_card_zoom(ui._card_info(c["card"])))
+	top.add_child(w)
+	var info = VBoxContainer.new()
+	info.add_theme_constant_override("separation", 2)
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(info)
+	var lvl = prog().level(id)
+	var xp = prog().xp_progress(id)
+	UITheme.heading(ui._add_label(info, "LEVEL %d" % lvl, 18), 18, Color.WHITE, 2, 800).name = "ChampionLevel"
+	var bar = ProgressBar.new()
+	bar.name = "XpBar"
+	bar.max_value = max(1, xp[1])
+	bar.value = xp[0] if xp[1] > 0 else 1
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 8)
+	bar.tooltip_text = "Max level" if xp[1] == 0 else "%d / %d XP to the next level" % [xp[0], xp[1]]
+	info.add_child(bar)
+	var srow = HBoxContainer.new()
+	srow.add_theme_constant_override("separation", 6)
+	info.add_child(srow)
+	var badge = prestige_badge(id, 22.0)
+	if badge != null:
+		srow.add_child(badge)
+	srow.add_child(StarRow.for_champion(prog(), id))
+	var tier = prog().prestige_tier(id)
+	if tier > 0:
+		var pl = ui._add_label(info, "%s PRESTIGE" % Prestige.tier_name(tier).to_upper(), 11)
+		pl.name = "NavPrestige"
+		UITheme.heading(pl, 11, PrestigeLook.colour(tier), 2, 700)
+	var sp = Control.new()
+	sp.custom_minimum_size.y = 6
+	left.add_child(sp)
+	for t in CHAMPION_SECTIONS:
+		var on = champion_tab == t[0] or (t[0] == "gameplan" and champion_tab in ["journey", "record"])
+		var b = ui._add_button(left, ("◆  " if on else "     ") + t[1].to_upper(), _on_champion_tab.bind(id, t[0]))
+		b.name = "ChampionSection_" + t[0]
+		b.set_meta("chip", true)   # phones: 48 px rows (seven 56 px buttons ran off a phone's screen)
+		b.flat = true
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size.y = 42 if UITheme.phone_pages else 40
+		var f = UITheme.display(700 if on else 500, 2)
+		if f != null:
+			b.add_theme_font_override("font", f)
+		b.add_theme_font_size_override("font_size", UITheme.fs(16))
+		b.add_theme_color_override("font_color", UITheme.TEXT if on else UITheme.DIM)
+		b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
+		var slim = StyleBoxEmpty.new()   # the theme's button margins made seven rows too tall for a phone
+		slim.content_margin_left = 4
+		slim.content_margin_top = 2
+		slim.content_margin_bottom = 2
+		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+			b.add_theme_stylebox_override(st, slim)
+	var fill = Control.new()
+	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(fill)
+	var swap = ui._add_button(left, "Swap champion", show_roster)
+	swap.name = "SwapChampion"
+	swap.set_meta("chip", true)
+	swap.custom_minimum_size.y = 44 if UITheme.phone_pages else 40
+	swap.tooltip_text = "Every champion"
+
+# The right column: the champion card (its items show on its edge) and PLAY ADVENTURE under it.
+func _champion_card_column(cols, id):
+	var c = db().champions[id]
+	var right = VBoxContainer.new()
+	right.name = "ChampionCardColumn"
+	right.add_theme_constant_override("separation", 10)
+	cols.add_child(right)
+	var size = Vector2(176, 246) if UITheme.phone_pages else Vector2(220, 308)
+	var holder = Control.new()
+	holder.custom_minimum_size = size + Vector2(4, 6)
+	right.add_child(holder)
+	var info = ui._card_info(_champion_card_with_items(id))
+	var card = ui._card_widget(holder, info, "none", size, true, func(): ui.open_card_zoom(info), "")
+	card.name = "ChampionCard"
+	card.set_meta("zoom_card", c["card"])
+	var fill = Control.new()
+	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_child(fill)
+	var why = prog().why_locked(id)
+	var go = UITheme.primary(ui._add_button(right, "Play adventure", play_champion.bind(id)))
+	go.name = "ChampionAdventure"
+	go.custom_minimum_size = Vector2(size.x, 56 if UITheme.phone_pages else 50)
+	go.disabled = why != ""
+	go.tooltip_text = why if why != "" else "Set out with this champion"
+
+# The champion card as it starts every adventure: with the items its levels and stars put on it.
+func _champion_card_with_items(id) -> String:
+	var card = str(db().champions[id]["card"])
+	var b = prog().start_bonuses(id)
+	for e in b.get("items", []):
+		if e is Dictionary and str(e.get("card", "")) == card and db().items.has(str(e.get("item", ""))):
+			card = db().with_item(card, str(e["item"]))
+	return card
+
+# PLAY ADVENTURE: the adventures, with this champion chosen.
+func play_champion(id):
+	if prog().why_locked(id) != "":
+		return
+	ui.profile["last_champion"] = id
+	world_map().open(id, show_champions.bind(id))
 
 # ---------- champion search and filters (Champions roster and adventure champion choice) ----------
 var champion_query = ""    # search text
@@ -1477,97 +1637,8 @@ func ids_sorted(list):
 
 func _champion_detail(box, id):
 	var c = db().champions[id]
-	# the hero area sits on a glass panel with the champion's painting fading in from the right
-	var hero_panel = PanelContainer.new()
-	hero_panel.name = "ChampionHero"
-	hero_panel.add_theme_stylebox_override("panel", UITheme.glass())
-	box.add_child(hero_panel)
-	var banner = ArtBanner.new()
-	banner.name = "HeroBanner"
-	hero_panel.add_child(banner.setup(db().art_file(c["card"])))
-	var hero = HBoxContainer.new()
-	hero.add_theme_constant_override("separation", 22)
-	hero_panel.add_child(hero)
-	var card_holder = Control.new()
-	# phones: a smaller card, so the tabs start on the first screen (the hero panel filled it at phone size)
-	var hero_card = Vector2(150, 211) if UITheme.phone else Vector2(206, 290)
-	card_holder.custom_minimum_size = hero_card + Vector2(4, 6)
-	hero.add_child(card_holder)
-	ui._card_widget(card_holder, ui._card_info(c["card"]), "none", hero_card, false, func(): pass, "")
-	var info = VBoxContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.add_theme_constant_override("separation", 8)
-	hero.add_child(info)
-	UITheme.caption(ui._add_label(info, CardLibrary.clean_region(c.get("region", "")).to_upper(), 13))
-	var name_size = 24 if UITheme.phone else 30
-	UITheme.heading(ui._add_label(info, c["name"].to_upper(), name_size), name_size, UITheme.GOLD, 3, 800)
-	if not UITheme.phone:   # phones: the Gameplan tab says it in full
-		ui._add_label(info, c.get("description", ""), 14, UITheme.DIM)
-	_profile_tags(info, id)
-	var why = prog().why_locked(id)
-	if why != "":
-		ui._add_label(info, "LOCKED: " + why, 15, UITheme.GOLD)
-	var lvl = prog().level(id)
-	var xp = prog().xp_progress(id)
-	var lrow = HBoxContainer.new()
-	lrow.add_theme_constant_override("separation", 14)
-	info.add_child(lrow)
-	UITheme.heading(ui._add_label(lrow, "LEVEL %d" % lvl, 24), 24, Color.WHITE, 2, 800)
-	var of = ui._add_label(lrow, "of %d" % prog().max_level(id), 13, UITheme.DIM)
-	of.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	if ui.profile.get("sandbox", false):
-		var set_lvl = SpinBox.new()
-		set_lvl.min_value = 1
-		set_lvl.max_value = prog().max_level(id)
-		set_lvl.value = lvl
-		set_lvl.tooltip_text = "Sandbox: set the level directly"
-		set_lvl.value_changed.connect(func(v):
-			prog().set_level(id, int(v))
-			ui.saves.save(ui.PROFILE, ui.profile)
-			show_champions(id))
-		lrow.add_child(set_lvl)
-	var bar = ProgressBar.new()
-	bar.max_value = max(1, xp[1])
-	bar.value = xp[0] if xp[1] > 0 else 1
-	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 10)
-	info.add_child(bar)
-	ui._add_label(info, "Max level" if xp[1] == 0 else "%d / %d XP to the next level" % [xp[0], xp[1]], 12, UITheme.DIM)
-	var srow = HBoxContainer.new()
-	srow.add_theme_constant_override("separation", 14)
-	info.add_child(srow)
-	var badge = prestige_badge(id, 30.0)
-	if badge != null:
-		srow.add_child(badge)
-	srow.add_child(StarRow.for_champion(prog(), id))
-	_stat_chip(srow, "shard", str(prog().currency(prog().currency_key(id, "fragments"))), "%s fragments: spend them on the constellation" % c["name"].get_slice(",", 0))
-	var rec = ChampionStats.short_text(champion_stats(id))
-	if rec != "":
-		_stat_chip(srow, "sword", rec, "Adventures with %s (the Record tab has more)" % c["name"].get_slice(",", 0)).name = "RecordChip"
-	var crow = HBoxContainer.new()
-	crow.add_theme_constant_override("separation", 10)
-	info.add_child(crow)
-	# set out from here: the setup page, champion first (its Journey or any adventure, relics and stars on the way)
-	var go = UITheme.primary(ui._add_button(crow, "Adventure", adventure_setup().open_champion.bind(id, "champion_page")))
-	go.name = "ChampionAdventure"
-	go.custom_minimum_size.x = 170
-	go.disabled = why != ""
-	go.tooltip_text = why if why != "" else "Set out with this champion: its Journey or any adventure"
-	UITheme.primary(ui._add_button(crow, "Constellation", show_constellation.bind(id))).custom_minimum_size.x = 190
-	if ui.goals != null and not ui.goals.achievements(id).is_empty():
-		var n = ui.goals.achievement_count(id)
-		var ach = ui._add_button(crow, "Achievements %d / %d" % n, _show_champion_achievements.bind(id))
-		ach.tooltip_text = "This champion's achievements on the Quests screen"
-	var b = prog().start_bonuses(id)
-	_bonus_chips(info, id, b)
-	# Tabs
-	var tabs = HFlowContainer.new()   # seven tabs wrap to a second row on a narrow page
-	tabs.name = "ChampionTabs"
-	tabs.add_theme_constant_override("h_separation", 4)
-	tabs.add_theme_constant_override("v_separation", 2)
-	box.add_child(tabs)
-	for t in [["gameplan", "Gameplan"], ["relics", "Relics"], ["rewards", "Level rewards"], ["deck", "Starting deck"], ["journey", "Journey"], ["marks", "Marks"], ["record", "Record"]]:
-		UITheme.tab(ui._add_button(tabs, t[1], _on_champion_tab.bind(id, t[0])), champion_tab == t[0]).custom_minimum_size = Vector2(0, 36)
+	if champion_tab == "constellation":
+		champion_tab = "gameplan"
 	var body_panel = PanelContainer.new()
 	body_panel.name = "ChampionTabBody"
 	body_panel.add_theme_stylebox_override("panel", UITheme.glass())
@@ -1575,20 +1646,12 @@ func _champion_detail(box, id):
 	var body = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 8)
 	body_panel.add_child(body)
+	var why = prog().why_locked(id)
+	if why != "":
+		ui._add_label(body, "LOCKED: " + why, 15, UITheme.GOLD)
 	match champion_tab:
 		"rewards":
-			for e in prog().all_rewards(id):
-				var got = int(e["level"]) <= lvl
-				var r = HBoxContainer.new()
-				r.add_theme_constant_override("separation", 12)
-				body.add_child(r)
-				var lab = ui._add_label(r, "LV %d" % int(e["level"]), 13)
-				UITheme.heading(lab, 13, UITheme.GOLD if got else UITheme.FAINT, 1, 800)
-				lab.custom_minimum_size.x = 56
-				lab.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-				var ic = _reward_icon(r, e.get("reward", {}))
-				ic.modulate = Color.WHITE if got else Color(1, 1, 1, 0.45)
-				ui._add_label(r, prog().reward_text(id, e), 13, UITheme.TEXT if got else UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_level_section(body, id)
 		"deck":
 			starting_deck_view(body, id)
 		"journey":
@@ -1599,8 +1662,103 @@ func _champion_detail(box, id):
 			_record_tab(body, id)
 		"relics":
 			_relic_tab(body, id)
+		"looks":
+			adventure_setup()._looks_tab(body, id)
 		_:
-			_gameplan_tab(body, id)
+			_overview_section(body, id)
+
+# Overview: what kind of champion it is (playstyle and skill level), what it brings to every adventure, how to play
+# it, its Journey and its record.
+func _overview_section(body, id):
+	var c = db().champions[id]
+	var boxes = HBoxContainer.new()
+	boxes.name = "OverviewBoxes"
+	boxes.add_theme_constant_override("separation", 12)
+	body.add_child(boxes)
+	var style = ChampionFilters.playstyle(db(), id)
+	var lvl = ChampionFilters.difficulty(db(), id)
+	var ptier = prog().prestige_tier(id)
+	for b in [[ChampionFilters.label_of(style), "Playstyle", Color("#e2785a"), ChampionFilters.hint_of(style)],
+			[ChampionFilters.label_of(lvl), "Difficulty", LEVEL_COLOURS.get(lvl, UITheme.GOLD), ChampionFilters.hint_of(lvl)],
+			[Prestige.tier_name(ptier) if ptier > 0 else "Not yet", "Prestige", PrestigeLook.colour(ptier) if ptier > 0 else UITheme.DIM,
+				"Prestige tiers (Bronze to Diamond) power up stars, bonus stars and Marks. Prestige from the Constellation once all six stars are lit."]]:
+		var p = PanelContainer.new()
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		p.add_theme_stylebox_override("panel", UITheme.glass(false, 10))
+		p.tooltip_text = b[3]
+		boxes.add_child(p)
+		var v = VBoxContainer.new()
+		v.alignment = BoxContainer.ALIGNMENT_CENTER
+		p.add_child(v)
+		var big = ui._add_label(v, str(b[0]).to_upper(), 20)
+		UITheme.heading(big, 20, b[2], 3, 700)
+		big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var small = ui._add_label(v, b[1], 13, UITheme.DIM)
+		small.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UITheme.caption(ui._add_label(body, CardLibrary.clean_region(c.get("region", "")).to_upper(), 12))
+	var d = ui._add_label(body, c.get("description", ""), 15, UITheme.TEXT)
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_profile_tags(body, id)
+	if ui.profile.get("sandbox", false):
+		var lrow = HBoxContainer.new()
+		lrow.add_theme_constant_override("separation", 10)
+		body.add_child(lrow)
+		ui._add_label(lrow, "Sandbox level", 13, UITheme.DIM)
+		var set_lvl = SpinBox.new()
+		set_lvl.min_value = 1
+		set_lvl.max_value = prog().max_level(id)
+		set_lvl.value = prog().level(id)
+		set_lvl.tooltip_text = "Sandbox: set the level directly"
+		set_lvl.value_changed.connect(func(v):
+			prog().set_level(id, int(v))
+			ui.saves.save(ui.PROFILE, ui.profile)
+			show_champions(id))
+		lrow.add_child(set_lvl)
+	var b = prog().start_bonuses(id)
+	_bonus_chips(body, id, b)
+	var crow = HFlowContainer.new()
+	crow.add_theme_constant_override("h_separation", 10)
+	crow.add_theme_constant_override("v_separation", 6)
+	body.add_child(crow)
+	_stat_chip(crow, "shard", str(prog().currency(prog().currency_key(id, "fragments"))), "%s fragments: spend them on the constellation" % c["name"].get_slice(",", 0))
+	var rec = ChampionStats.short_text(champion_stats(id))
+	if rec != "":
+		_stat_chip(crow, "sword", rec, "Adventures with %s" % c["name"].get_slice(",", 0)).name = "RecordChip"
+	if ui.goals != null and not ui.goals.achievements(id).is_empty():
+		var n = ui.goals.achievement_count(id)
+		var ach = ui._add_button(crow, "Achievements %d / %d" % n, _show_champion_achievements.bind(id))
+		ach.tooltip_text = "This champion's achievements on the Quests screen"
+	var plan = VBoxContainer.new()
+	plan.add_theme_constant_override("separation", 8)
+	body.add_child(plan)
+	_gameplan_tab(plan, id)
+	body.add_child(UITheme.SectionTitle.new("Journey"))
+	_journey_tab(body, id)
+	body.add_child(UITheme.SectionTitle.new("Record"))
+	_record_tab(body, id)
+
+# Champion level: every level reward, the ones reached lit.
+func _level_section(body, id):
+	var lvl = prog().level(id)
+	var xp = prog().xp_progress(id)
+	var head = ui._add_label(body, ("LEVEL %d OF %d" % [lvl, prog().max_level(id)]) + ("" if xp[1] == 0 else "  -  %d / %d XP to the next level" % [xp[0], xp[1]]), 13)
+	UITheme.heading(head, 13, UITheme.GOLD, 2, 700)
+	for e in prog().all_rewards(id):
+		var got = int(e["level"]) <= lvl
+		var r = HBoxContainer.new()
+		r.add_theme_constant_override("separation", 12)
+		body.add_child(r)
+		var lab = ui._add_label(r, "LV %d" % int(e["level"]), 13)
+		UITheme.heading(lab, 13, UITheme.GOLD if got else UITheme.FAINT, 1, 800)
+		lab.custom_minimum_size.x = 56
+		lab.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var ic = _reward_icon(r, e.get("reward", {}))
+		ic.modulate = Color.WHITE if got else Color(1, 1, 1, 0.45)
+		var t = ui._add_label(r, prog().reward_text(id, e), 13, UITheme.TEXT if got else UITheme.DIM)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if got:
+			ui._add_label(r, "✓", 16, Color("#7fd08a")).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 # A champion's starting deck as cards (champion page Starting deck tab, adventure setup Deck tab): a count line,
 # then every card once with how many copies, cheapest first. Cards gained from stars and levels are counted in.
@@ -1768,14 +1926,14 @@ func _journey_tab(body, id):
 		ui._add_label(col, leg["outro"] if leg["done"] else leg["intro"], 12, UITheme.TEXT if leg["why"] == "" else UITheme.FAINT)
 		ui._add_label(col, "First clear: " + _journey_reward_text(leg["reward"]) + ("" if leg["why"] == "" or leg["done"] else "   (" + leg["why"] + ")"), 12, UITheme.GOLD_DIM)
 		if not leg["done"] and leg["why"] == "":
-			# one way to set out: the setup page with this leg chosen (relics and stars can change there first)
-			var b = UITheme.primary(ui._add_button(row, "Get ready", open_leg.bind(id, int(leg["index"]))))
+			# one way to set out: the Adventures map with this leg chosen and its side panel open (START)
+			var b = UITheme.primary(ui._add_button(row, "Play", open_leg.bind(id, int(leg["index"]))))
 			b.name = "JourneyGetReady%d" % leg["index"]
 			b.custom_minimum_size.x = 140
 
 func open_leg(id, index):
-	adventure_setup().open_champion(id, "champion_page")
-	adventure_setup().choose_leg(index)
+	world_map().open(id, show_champions.bind(id))
+	world_map().choose_leg(index)
 
 # Champion Marks (src/progression/marks.gd): every champion has a mark of its own (tools/champion_marks.py), bought
 # once and bound once the slot opens. Shared marks bought before 2026-12-05 are listed under it.
@@ -1893,44 +2051,37 @@ func adventure_setup():
 		setup = load(ADVENTURE_SETUP).new(self)
 	return setup
 
+# The Adventures page: the painted world map with its side panel (src/ui/world_map.gd).
+const WORLD_MAP = "res://src/ui/world_map.gd"
+var world = null
+
+func world_map():
+	if world == null:
+		world = load(WORLD_MAP).new(self)
+	return world
+
 func _on_champion_tab(id, tab):
-	champion_tab = tab
-	if not _redraw_detail(id):
-		show_champions(id)
-
-# A roster click: only the details change (and which card is lit), the roster stays as it is.
-func pick_champion(id):
-	if not _redraw_detail(id):
-		show_champions(id)
-
-# Tabs and roster picks used to rebuild the whole page, roster included (0.1-0.2 s a click on a desktop, much
-# more on a phone, 2026-12-08): now only the details column is built again. False when the page is not up.
-func _redraw_detail(id) -> bool:
-	if ui.screen != "champions" or not db().champions.has(id) or not is_instance_valid(detail_scroll) \
-			or not detail_scroll.is_inside_tree() or not is_instance_valid(roster_grid) or detail_scroll.get_child_count() == 0:
-		return false
-	var same = id == selected_champion
-	var keep = detail_scroll.scroll_vertical if same else 0
-	if not same:
+	if tab == "constellation":   # the star map is a full screen of its own; Back comes here
+		show_constellation(id, show_champions.bind(id))
+		return
+	if tab != champion_tab:
 		relic_pick_slot = -1
-	selected_champion = id
-	var old = detail_scroll.get_child(0)
-	detail_scroll.remove_child(old)
-	old.queue_free()
-	var detail = VBoxContainer.new()
-	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	detail.add_theme_constant_override("separation", 12)
-	detail_scroll.add_child(detail)
-	_champion_detail(detail, id)
-	if not same:
-		detail_scroll.scroll_vertical = 0
-	_restore_scroll(detail_scroll, keep)
-	for w in roster_grid.find_children("*", "Control", true, false):
-		if w.has_meta("roster_champ"):
-			w.mark = "selected" if w.get_meta("roster_champ") == id else "none"
-			w.queue_redraw()
-	ui.render_count += 1
-	return true
+		if is_instance_valid(detail_scroll):
+			detail_scroll.scroll_vertical = 0
+	champion_tab = tab
+	show_champions(id)
+
+# A roster tap: the champion's page, or (while another page asked for a champion) back to that page with it.
+func pick_champion(id):
+	if roster_pick != null:
+		var cb = roster_pick
+		roster_pick = null
+		cb.call(id)
+		return
+	champion_back = null
+	if id != selected_champion:
+		champion_tab = "gameplan"
+	show_champions(id)
 
 # ---------- small icon helpers (src/ui/stat_icon.gd draws the symbols) ----------
 # An icon and a value side by side, with an explanation on hover (PC) and on long-press (phone).

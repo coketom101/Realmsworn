@@ -54,7 +54,8 @@ LOSSLESS_KINDS = {"keywords"}
 # (9,693 pictures). Cards 208 px and quality 0.50 bring it to about 92 MB (estimate as above). Next levers: powers
 # 160, relics 240, items 224 (about 89 MB with the rest of this setting).
 MOBILE_WIDTH = {"cards": 208, "relics": 256, "powers": 176, "items": 240, "adventures": 960, "backgrounds": 1280,
-                "regions": 960, "region_crests": 256, "pets": 768}
+                "regions": 960, "region_crests": 256, "pets": 768,
+                "maps": 1280}
 WEBP_QUALITY = 50          # Godot's lossy import quality is WEBP_QUALITY / 100
 PACK_IMAGE_LIMIT = 640
 # Art kinds that stay inside the APK when the art is split out (small, and the keyword boxes need them).

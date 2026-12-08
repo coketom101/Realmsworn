@@ -1,0 +1,37 @@
+{
+	"about": "Adventures page maps (Thomas, 2026-12-08). Pictures art/maps/<art>.jpg (prompts tools/art/art_list/world_maps.csv). A place lists the adventure regions shown at its pin (and may name adventures by id); x and y are fractions of the picture. An adventure whose region no place lists goes under Other adventures.",
+	"maps": [
+		{"id": "base_world", "name": "Regions", "art": "base_world", "places": [
+			{"id": "frostmere", "name": "Frostmere", "regions": ["Frostmere"], "x": 0.20, "y": 0.18},
+			{"id": "starweald", "name": "Starweald", "regions": ["Starweald"], "x": 0.47, "y": 0.13},
+			{"id": "cinderholt", "name": "Cinderholt", "regions": ["Cinderholt"], "x": 0.73, "y": 0.13},
+			{"id": "ashfall_keep", "name": "Ashfall Keep", "regions": ["Ashfall Keep"], "x": 0.90, "y": 0.24},
+			{"id": "thornwild", "name": "Thornwild", "regions": ["Thornwild"], "x": 0.15, "y": 0.42},
+			{"id": "iron_dominion", "name": "Iron Dominion", "regions": ["Iron Dominion"], "adventures": ["base:adv_ashen_road"], "x": 0.49, "y": 0.40},
+			{"id": "gearhaven", "name": "Gearhaven", "regions": ["Gearhaven"], "x": 0.79, "y": 0.43},
+			{"id": "the_rift", "name": "The Rift", "regions": ["The Rift"], "x": 0.33, "y": 0.56},
+			{"id": "hollowfen", "name": "Hollowfen", "regions": ["Hollowfen"], "x": 0.17, "y": 0.70},
+			{"id": "crimson_reach", "name": "Crimson Reach", "regions": ["Crimson Reach"], "x": 0.48, "y": 0.70},
+			{"id": "saltspire", "name": "Saltspire", "regions": ["Saltspire"], "x": 0.79, "y": 0.68}
+		]},
+		{"id": "beyond_realms", "name": "Worlds Beyond", "art": "beyond_realms", "places": [
+			{"id": "starfall", "name": "The Starfall", "regions": ["The Starfall"], "x": 0.14, "y": 0.15},
+			{"id": "moonward_isles", "name": "The Moonward Isles", "regions": ["The Moonward Isles"], "x": 0.38, "y": 0.15},
+			{"id": "hikari_academy", "name": "Hikari Academy", "regions": ["Hikari Academy"], "x": 0.62, "y": 0.14},
+			{"id": "ashfall_frontier", "name": "The Ashfall Frontier", "regions": ["The Ashfall Frontier"], "x": 0.87, "y": 0.15},
+			{"id": "gaslit_veil", "name": "The Gaslit Veil", "regions": ["The Gaslit Veil"], "x": 0.14, "y": 0.43},
+			{"id": "gilded_necropolis", "name": "The Gilded Necropolis", "regions": ["The Gilded Necropolis"], "x": 0.38, "y": 0.44},
+			{"id": "drake_clans", "name": "The Drake Clans", "regions": ["The Drake Clans"], "x": 0.63, "y": 0.42},
+			{"id": "hollow_carnival", "name": "The Hollow Carnival", "regions": ["The Hollow Carnival"], "x": 0.87, "y": 0.43},
+			{"id": "neon_verge", "name": "Neon Verge", "regions": ["Neon Verge"], "x": 0.12, "y": 0.73},
+			{"id": "worldspine", "name": "The Worldspine", "regions": ["The Worldspine"], "x": 0.37, "y": 0.74},
+			{"id": "hellbreak", "name": "The Hellbreak", "regions": ["The Hellbreak"], "x": 0.63, "y": 0.73},
+			{"id": "varrow_marches", "name": "Varrow Marches", "regions": ["Varrow Marches"], "x": 0.87, "y": 0.75}
+		]},
+		{"id": "astralab", "name": "Astralab", "art": "astralab", "places": [
+			{"id": "eternal_light", "name": "Order of the Eternal Light", "regions": ["Order of the Eternal Light"], "x": 0.18, "y": 0.36},
+			{"id": "reign_of_torment", "name": "Reign of Torment", "regions": ["Reign of Torment"], "x": 0.50, "y": 0.36},
+			{"id": "final_revelation", "name": "The Final Revelation", "regions": ["The Final Revelation"], "x": 0.80, "y": 0.50}
+		]}
+	]
+}

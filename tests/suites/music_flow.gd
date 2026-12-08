@@ -75,7 +75,13 @@ func test_every_screen_and_stop_has_music():
 		if ui.menus.has_method(name):
 			ui.menus.call(name)
 			hear.call(name)
+	ui.saves.delete_run(ui.PROFILE)   # the test profile is shared: an earlier suite may have left a run in it
 	ui.start_adventure("base:adv_frostmere", "base:starter_orla", 31)
+	check(ui.run != null, "the adventure starts: %s" % ui.message)
+	if ui.run == null:
+		ui.free()
+		completed = true
+		return
 	for st in ["map", "reward", "shop", "healer", "event", "trader", "removal", "defeated", "draft", "chapter", "won", "lost"]:
 		ui.run.state["status"] = st
 		hear.call("run " + st)

@@ -34,6 +34,8 @@ const CardText = preload("res://src/ui/card_text.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
+const BossLines = preload("res://src/content/boss_lines.gd")
+const SpeechBubble = preload("res://src/ui/speech_bubble.gd")
 const PackManager = preload("res://src/packs/pack_manager.gd")
 const ContentCache = preload("res://src/content/content_cache.gd")
 const Sound = preload("res://src/ui/sound.gd")
@@ -190,6 +192,12 @@ var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
 var battle_trial = ""     # the battle trial taken for this stop (AdventureRun.trial_for), "" when none
+var battle_boss = ""      # the boss's name when this battle is a boss stop: it talks in a speech bubble (BossLines)
+var boss_region = ""      # its adventure's region, for bosses without lines of their own
+var boss_said = {}        # moments (intro/phase/defeat/win) already said this battle
+var boss_bubble = {}      # the line on screen: {text, until (msec), new}
+var intro_node = null     # the VS intro while it plays (a boss waits for it to leave before it speaks)
+const BUBBLE_MS = 4500
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
 var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
@@ -690,6 +698,7 @@ func start_run_battle():
 	battle_name = cfg["name"]
 	battle_effect = str(cfg.get("node_effect", ""))
 	battle_trial = str(cfg.get("trial", ""))
+	_boss_setup()
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
 	# A battle that starts fresh opens with the VS intro (Realmsworn 2.0); a resumed one goes straight on.
@@ -3146,6 +3155,7 @@ func _build_overlays():
 		sv.add_child(ss)
 		var st = _add_label(ss, state_text(), 12)
 		st.custom_minimum_size.x = 510
+	_speech_bubble(overlay)
 	if game.phase == "over":
 		# the result over the table: a veil, a crest and VICTORY or DEFEAT across it (TableMoments.ResultScreen)
 		# over the whole screen, with the way on as its own buttons (Thomas, 0.40: the old one covered only the table)
@@ -3169,6 +3179,65 @@ func _build_overlays():
 			t.tween_property(banner, "modulate:a", 1.0, 0.3)
 			banner.set_meta("tween", t)   # the finishing blow (battle_juice.gd) holds it back until it has played
 		result_banner = banner
+
+# Bosses that talk (2026-12-08): a boss stop's enemy says a line when the battle opens (after the mulligan), when
+# its Nexus first falls to half and when the battle ends. A resumed battle does not repeat what was already said.
+func _boss_setup():
+	battle_boss = ""
+	boss_region = ""
+	boss_said = {}
+	boss_bubble = {}
+	var node = run.current_node() if run != null else null
+	if node == null or str(node.get("type", "")) != "boss" or run.state.has("guided"):
+		return
+	battle_boss = battle_name
+	boss_region = str(run.adventure().get("region", ""))
+	if boss_region == "":
+		boss_region = _battle_region()
+	if not run.state["combat"].get("history", []).is_empty():
+		boss_said["intro"] = true
+	if game.players[FOE].get("half_fired", false):
+		boss_said["phase"] = true
+
+func _after_intro():
+	intro_node = null
+	if screen == "combat" and game != null and boss_moment() == "intro" and not boss_said.has("intro"):
+		_refresh.call_deferred()
+
+# The moment the boss speaks for now ("" none): the latest of intro, phase and the result.
+func boss_moment() -> String:
+	if battle_boss == "" or watching or game == null or profile == null:
+		return ""
+	if not bool(SettingsModel.value(profile.get("settings", {}), "speech_bubbles")):
+		return ""
+	if game.phase == "over":
+		return "defeat" if game.winner == ME else ("win" if game.winner == FOE else "")
+	if game.phase == "mulligan":
+		return ""
+	return "phase" if game.players[FOE].get("half_fired", false) else "intro"
+
+func _speech_bubble(overlay):
+	var now = Time.get_ticks_msec()
+	var m = boss_moment()
+	if m == "intro" and intro_node != null and is_instance_valid(intro_node) and intro_node.is_inside_tree():
+		if not intro_node.tree_exited.is_connected(_after_intro):
+			intro_node.tree_exited.connect(_after_intro, CONNECT_ONE_SHOT)
+		return   # the VS intro is still up: speak once it has gone
+	if m != "" and not boss_said.has(m):
+		boss_said[m] = true
+		var line = BossLines.pick(battle_boss, boss_region, m, seed_used)
+		if line != "":
+			boss_bubble = {"text": line, "until": now + BUBBLE_MS, "new": true}
+	if boss_bubble.is_empty() or now >= int(boss_bubble["until"]):
+		return
+	var b = SpeechBubble.new().setup(battle_boss, str(boss_bubble["text"]), false,
+		float(int(boss_bubble["until"]) - now) / 1000.0, bool(boss_bubble["new"]) and effects_level() != "off")
+	boss_bubble["new"] = false
+	b.position = Vector2(110, 290)   # beside the enemy Nexus; follow() keeps it there once the layout settles
+	var orb = nexus_widgets[FOE] if nexus_widgets.size() > FOE else null
+	if orb != null and is_instance_valid(orb):
+		b.follow(orb)
+	overlay.add_child(b)
 
 # Your Nexus is low: the screen edges glow red, beating like a heart (still with reduced effects; none when off).
 func _danger_edges():
@@ -3812,6 +3881,7 @@ func _show_intro(info):
 	if kind in ["boss", "elite"] and effects_level() == "full":
 		var half = v.get_global_rect()
 		BattleFx.Painted.play(v, kind + "_entrance", half.position + Vector2(half.size.x * 0.75, half.size.y * 0.5), 0.45, {"seed": 9})
+	intro_node = v
 
 func _hover_shot():
 	ai_token += 1
@@ -5593,6 +5663,27 @@ func screenshot_setup(scenario):
 			menus.setup.open_champion("base:champ_veyra")
 			menus.setup.open_picker()
 			menus.setup.picker.jump("adventures")
+		return
+	if scenario == "boss_lines":   # bosses that talk: the first boss of the Ashen Road says its intro line
+		saves.delete_run(PROFILE)
+		start_adventure("base:adv_ashen_road", "base:starter_veyra", 5)
+		var nodes = run.adventure()["nodes"]
+		for n in nodes:
+			if n["type"] == "boss":
+				for m in nodes:
+					if (m.get("next", []) as Array).has(n["id"]):
+						run.state["position"] = m["id"]
+						run.state["status"] = "map"
+						run.enter(n["id"])
+						start_run_battle()
+						if intro_node != null and is_instance_valid(intro_node):   # (the shot skips the VS intro)
+							intro_node.queue_free()
+							intro_node = null
+						for p in [ME, FOE]:
+							if game.phase == "mulligan":
+								game.apply({"type": "mulligan", "player": p, "indices": []})
+						_refresh()
+						return
 		return
 	if scenario == "trial_map" or scenario == "trial_preview":   # battle trials: the map badge and the stop preview
 		for s in range(300, 380):

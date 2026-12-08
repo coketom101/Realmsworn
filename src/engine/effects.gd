@@ -623,7 +623,7 @@ static func run(c, effect, ctx, depth = 0):
 							if me != null and me["owner"] == p and not me["doomed"] and not c.is_champion(me) and c.db.materialize(copy):
 								c.transform(me, copy)
 								me["copied_from"] = from[ci]
-								c.fx.append({"t": "turn", "uid": me["uid"], "card": copy})
+								c.fx.append({"t": "turn", "uid": me["uid"], "how": "distort"})   # UI only (battle_fx.gd)
 								c.queue_summon_effects(me)
 						break
 					_:

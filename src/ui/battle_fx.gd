@@ -27,7 +27,8 @@ const ZAP_STAGGER_MAX = 0.32   # and all of them have left within this (a board-
 const PILE_SHOWN = 3        # card faces shown when cards are discarded, burned or shuffled in (the count says the rest)
 # What a unit that changes sides or stats says over itself: engine fx "turn" how -> [words, colour]
 const TURN_WORDS = {"seize": ["SEIZED", [1.0, 0.5, 0.85]], "cross": ["CROSSES OVER", [0.75, 0.9, 1.0]],
-	"home": ["GOES HOME", [0.75, 0.9, 1.0]], "invert": ["INVERTED", [0.8, 0.6, 1.0]]}
+	"home": ["GOES HOME", [0.75, 0.9, 1.0]], "invert": ["INVERTED", [0.8, 0.6, 1.0]],
+	"distort": ["DISTORTED", [0.55, 0.95, 0.75]]}
 const ZAP_MAX = 12          # at most this many such bolts in one move (a board-wide burn shows a dozen, not fifty)
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const Juice = preload("res://src/ui/battle_juice.gd")
@@ -227,7 +228,7 @@ static func plan(before, after, events, level):
 			"capture":
 				gone[e["uid"]] = {"how": "capture", "by": e.get("by", -1)}
 			"turn":
-				marks[e["uid"]] = str(e["how"])
+				marks[e["uid"]] = str(e.get("how", ""))
 	for uid in marks:
 		if after["units"].has(uid) and TURN_WORDS.has(marks[uid]):
 			var tw = TURN_WORDS[marks[uid]]

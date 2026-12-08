@@ -131,6 +131,7 @@ func test_your_followers_turn_into_copies_but_champions_never_do():
 	check(me != null and gm.db.items_on(me["card"]).has(X + "item_distorted"), "my follower is now a Distorted copy")
 	check(me != null and gm.db.base_of(me["card"]) == "base:recruit", "of the strongest enemy")
 	check(gm.health_of(orig) < 9, "and attacked its original")
+	check(gm.fx.any(func(e): return e.get("t") == "turn" and e.get("uid") == uid and e.get("how") == "distort"), "the screen shows the turn (fx turn, how distort)")
 	# a champion is never turned
 	var gm2 = game(bdb())
 	foe(gm2, 3, 3)

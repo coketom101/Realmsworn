@@ -6229,7 +6229,7 @@ func screenshot_setup(scenario):
 				show_run()
 			else:
 				menus.show_adventure_champions("", "base:mode_double", "base:champ_hessa")
-		"modes", "random_map":
+		"modes", "random_map", "quick_map":
 			profile["adventures"]["won"] = 3
 			clock_override = 1796342400
 			if scenario == "modes":
@@ -6238,7 +6238,7 @@ func screenshot_setup(scenario):
 				menus.show_modes()
 			else:
 				saves.delete_run(PROFILE)
-				start_mode("base:mode_weekly", "base:champ_veyra", 5)
+				start_mode("base:mode_quick" if scenario == "quick_map" else "base:mode_weekly", "base:champ_veyra", 5)
 		"cosmetics", "cosmetics_battle", "cosmetics_pets":
 			profile["goals"]["achievements"] = ["base:q_a_first", "base:q_a_ten", "base:q_a_strikes250", "base:q_a_b100", "base:q_a_nm1"]
 			goals = Goals.new(db, profile, progression)

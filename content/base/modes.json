@@ -11,6 +11,27 @@
       "columns": 10
     },
     {
+      "id": "base:mode_quick",
+      "name": "Quick Road",
+      "kind": "random",
+      "quick": true,
+      "order": 0,
+      "description": "A short road for a quick sitting: six stops from the starting power to the boss, with a support champion, one elite or champion item, and a healer on the way.",
+      "difficulty": 2,
+      "columns": 6,
+      "art": "gearhaven",
+      "rewards": {
+        "win": {
+          "fragments": 8,
+          "gemstones": 10,
+          "stardust": 20
+        },
+        "loss": {
+          "fragments": 2
+        }
+      }
+    },
+    {
       "id": "base:mode_daily",
       "name": "Daily Road",
       "kind": "daily",

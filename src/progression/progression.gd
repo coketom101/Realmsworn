@@ -1015,6 +1015,8 @@ func apply_run(run_state):
 	if not eco.is_empty():
 		# Economy entry first, then the adventure's own "rewards" (pack adventures: base economy can't name them).
 		var own = db.adventures.get(run_state["adventure"], {}).get("rewards", {})
+		if typeof(run_state.get("generated")) == TYPE_DICTIONARY and typeof(run_state["generated"].get("rewards")) == TYPE_DICTIONARY:
+			own = run_state["generated"]["rewards"]   # a mode's own rewards (modes.json "rewards", e.g. quick runs)
 		var fallback = own if typeof(own) == TYPE_DICTIONARY and not own.is_empty() else eco.get("default_rewards", {})
 		var table = eco.get("adventure_rewards", {}).get(run_state["adventure"], fallback)
 		var gains = table.get("win" if won else "loss", {}).duplicate()

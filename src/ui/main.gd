@@ -862,12 +862,19 @@ func _hotseat_swap():
 # ---------- profiles ----------
 # The sandbox profile is a separate save: everything unlocked, free stars, unlimited currencies.
 func use_profile(name):
+	var device = device_settings(profile)
 	PROFILE = name
 	profile = saves.load_profile(PROFILE)
 	if profile == null:
 		profile = saves.new_profile(PROFILE)
 	if name == "sandbox":
 		profile["sandbox"] = true
+	# Display, sound, accessibility and control settings belong to the device: the profile switched to keeps the
+	# ones in use (a fresh sandbox profile would otherwise open in a window with default text sizes).
+	if typeof(profile.get("settings")) != TYPE_DICTIONARY:
+		profile["settings"] = {}
+	for key in device:
+		profile["settings"][key] = device[key]
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
 	progression.convert_old_duplicates()
@@ -881,6 +888,17 @@ func use_profile(name):
 	run_history = RunHistory.new(saves, PROFILE)
 	apply_settings()
 	run = null
+
+# The device's own settings of a profile (SaveTransfer.DEVICE_TABS: display, sound, accessibility, controls, updates).
+static func device_settings(p) -> Dictionary:
+	var out = {}
+	if p == null or typeof(p.get("settings")) != TYPE_DICTIONARY:
+		return out
+	for tab in ["display", "sound", "accessibility", "controls", "updates"]:
+		for key in SettingsModel.TAB_KEYS.get(tab, []):
+			if p["settings"].has(key):
+				out[key] = p["settings"][key]
+	return out
 
 # The clock quests rotate by: Unix seconds shifted to the computer's time zone, so days start at local midnight.
 # Tests set `clock_override`.

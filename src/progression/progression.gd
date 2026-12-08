@@ -10,6 +10,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
+const Pets = preload("res://src/progression/pets.gd")
 var db
 var profile
 
@@ -1010,6 +1011,11 @@ func apply_run(run_state):
 			var paid = gain(champ, name, amount)
 			var shown = "wild_fragments" if name == "fragments" and paid["key"] == "wild_fragments" else name
 			result["currencies"][shown] = int(result["currencies"].get(shown, 0)) + amount
+	# Pet Treats for adopting pets (src/progression/pets.gd), win or lose.
+	var treats = Pets.treats_for(run_state, won, db.adventures.get(run_state.get("adventure", ""), {}))
+	if treats > 0:
+		add_currency(Pets.TREATS, treats)
+		result["currencies"][Pets.TREATS] = int(result["currencies"].get(Pets.TREATS, 0)) + treats
 	if champ != "" and db.champions.has(champ):
 		var wild_before = currency("wild_fragments")
 		result["levels"] = add_xp(champ, result["xp"])

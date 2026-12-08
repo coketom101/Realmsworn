@@ -25,6 +25,17 @@ static var _ci: CanvasItem
 static var _xf = Transform2D()
 static var _stack = []
 static var _font: Font
+static var _maker = null   # src/ui/pet_maker.gd (draws the pets made from recipes); loaded on first use
+
+static func maker():
+	if _maker == null:
+		_maker = load("res://src/ui/pet_maker.gd")
+	return _maker
+
+static func aura_for(kind: String) -> Color:
+	if AURA.has(kind):
+		return AURA[kind]
+	return maker().aura_of(kind)
 
 # ---------- drawing helpers (local 100 x 100 space) ----------
 static func _push(pivot: Vector2, rot := 0.0, sc := Vector2.ONE, move := Vector2.ZERO):
@@ -133,7 +144,7 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, pose: Dictionary = {
 	var still = pose.get("still", false)
 	var mood = str(pose.get("mood", ""))
 	var k = float(pose.get("k", 0.0))
-	var aura = AURA.get(kind, Color.WHITE)
+	var aura = aura_for(kind)
 	# the glow on the ground and its shadow
 	for i in range(5):
 		oval(FEET + Vector2(0, -2), 34.0 - i * 5.0, 9.0 - i * 1.2, Color(aura, 0.035 + i * 0.02))
@@ -166,6 +177,7 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, pose: Dictionary = {
 		"fen": _fen(pose)
 		"bloop": _bloop(pose)
 		"harry": _harry(pose)
+		_: maker().body(kind, pose)
 	_pop()
 	# moods drawn over every pet: hearts while petted, Zzz while asleep, sparkles while happy, a raincloud while sad
 	if mood == "pet" and not still:

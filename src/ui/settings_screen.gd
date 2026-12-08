@@ -291,6 +291,7 @@ func _sound(v):
 	_hint(v, "The master volume turns everything up or down together. You can also mute from the battle screen's sound button.")
 	_choices(v, "Sound effects", "sound_style", SettingsModel.CHOICES["sound_style"])
 	_hint(v, "New: recorded-quality sound effects for cards, keywords, regions and champions. Classic: the game's earlier sounds.")
+	_toggle(v, "pet_sounds", "Pet sounds", "Your pet's own little call when you pet it, and its happy, sad, sleepy and trick sounds.")
 	UITheme.caption(ui._add_label(v, "CREDITS", 13))
 	var music_row = HBoxContainer.new()
 	music_row.add_theme_constant_override("separation", 8)

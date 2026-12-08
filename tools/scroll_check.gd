@@ -17,7 +17,7 @@ extends SceneTree
 # before each screen. shots=<dir> saves a picture of every screen checked.
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const SCENARIOS = ["menu", "champions", "champion_gameplan", "champion_record", "relic_picker", "level_rewards", "roster", "roster2", "roster3",
-	"roster_stars", "astra_roster", "astra_stars", "constellation", "quests", "cosmetics", "adventures", "adventures2",
+	"roster_stars", "astra_roster", "astra_stars", "constellation", "quests", "cosmetics", "cosmetics_pets", "adventures", "adventures2",
 	"modes", "adventure_pick", "adventure_setup", "setup_stars", "setup_deck", "setup_journey", "setup_adventures", "setup_nightmares", "journey_pick", "setup_champion_first", "cards", "cards2", "cards3", "cards_items", "library", "library_detail", "deckbuilder",
 	"deckbuilder_edit", "tutorials", "history", "run_history", "run_recap", "local", "local_message", "codex", "codex_keyword",
 	"codex_boss", "codex_beyond", "settings", "settings_display", "settings_accessibility", "settings_controls",

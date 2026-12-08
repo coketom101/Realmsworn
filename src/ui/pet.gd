@@ -8,6 +8,8 @@ const PetArt = preload("res://src/ui/pet_art.gd")
 const Pets = preload("res://src/progression/pets.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
+const TRICK_EVERY = 5
+
 var kind = ""
 var t = 0.0
 var mood = ""
@@ -16,7 +18,10 @@ var quiet = 0.0          # seconds since anything happened (it dozes off after P
 var can_sleep = true
 var pats = 0             # times petted (tests read it)
 var on_pat = Callable()  # called after each pat (main counts it for the achievement)
+var on_sound = Callable()  # called with (kind, mood) when its mood changes (main.pet_sound plays it)
 var face_left = false    # mirror it (it looks the other way)
+var frame_gap = 0.0      # seconds between redraws (0 = every frame; the Pets page's tiles draw at 20 a second)
+var _since_draw = 0.0
 
 func _init(pet_kind = "", side = 72.0):
 	kind = str(pet_kind)
@@ -43,6 +48,11 @@ func act(m):
 	mood = str(m)
 	mood_t = t
 	quiet = 0.0
+	_sound(mood)
+
+func _sound(m):
+	if m != "" and kind != "" and on_sound.is_valid():
+		on_sound.call(kind, m)
 
 # 1 right after the mood started, easing to 0 (sleep holds at 1 until something happens).
 func mood_amount() -> float:
@@ -64,12 +74,16 @@ func step(delta):
 	if mood == "" and can_sleep and quiet > Pets.SLEEP_AFTER:
 		mood = "sleep"
 		mood_t = t
+		_sound("sleep")
 
 func _process(delta):
 	if not is_visible_in_tree() or kind == "":
 		return
 	step(delta)
-	queue_redraw()
+	_since_draw += delta
+	if _since_draw >= frame_gap:
+		_since_draw = 0.0
+		queue_redraw()
 
 func _draw():
 	if kind == "":
@@ -80,7 +94,7 @@ func pat():
 	if kind == "":
 		return
 	pats += 1
-	act("pet")
+	act("trick" if pats % TRICK_EVERY == 0 else "pet")   # every fifth pat it shows off its own trick
 	if on_pat.is_valid():
 		on_pat.call()
 

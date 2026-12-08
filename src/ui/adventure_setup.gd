@@ -9,6 +9,11 @@ extends RefCounted
 # champion") opens the paged picture picker (src/ui/adventure_picker.gd): the Journey's legs with their regional
 # paintings, then every adventure the champion can take.
 # The EMBARK button sits under the page, outside every scroll list, so it stays on screen on phones.
+# One screen (Thomas, 2026-12-08: "we click adventure we can choose the champion and adventure, change all the details
+# we want"): Adventure on the home menu opens this page straight away (open_home) on the champion played last. Its
+# tabs choose the champion (Champion) and the Journey leg or adventure (Adventure) in place, and set everything else
+# a run takes: relics and treasure, stars, Mark, the champion's own looks (card back, board, Nexus, pet; Looks),
+# the deck, and curses and a duo partner (Options). The paged picture choice is still one tap away.
 const Prestige = preload("res://src/progression/prestige.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
@@ -16,7 +21,13 @@ const StatIcon = preload("res://src/ui/stat_icon.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 
-const TABS = [["relics", "Relics"], ["stars", "Stars"], ["marks", "Mark"], ["deck", "Deck"], ["gameplan", "Gameplan"]]
+const TABS = [["champion", "Champion"], ["adventure", "Adventure"], ["relics", "Relics"], ["stars", "Stars"], ["marks", "Mark"],
+	["looks", "Looks"], ["deck", "Deck"], ["gameplan", "Plan"], ["options", "Options"]]
+const Cosmetics = preload("res://src/progression/cosmetics.gd")
+const ArtTile = preload("res://src/ui/art_tile.gd")
+const ArtFolder = preload("res://src/content/art_folder.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
+const RunExtras = preload("res://src/adventure/run_extras.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
 const DeckBanner = preload("res://src/ui/deck_banner.gd")
@@ -29,6 +40,8 @@ var plan = {}
 var tab = "relics"
 var body_scroll = null   # the tab body's scroll list (tests read it)
 var picker = null        # AdventurePicker (the paged adventure choice)
+var tab_strip = null     # phones: the tab row's sideways scroll list
+var _tab_scroll = 0
 
 func _init(menu_screens):
 	menus = menu_screens
@@ -54,14 +67,36 @@ func open(adventure_id, mode_id, champ, second = "", curses = [], from = "champi
 	if start_tab == "adventure":
 		open_picker()
 
+# Adventure on the home menu: the one-screen page on the champion played last (else the first you can play), with
+# its next Journey leg chosen and the Champion tab open, so the champion and the adventure are both picked here.
+func open_home():
+	var champ = last_champion()
+	if champ == "":
+		show_champion_first()
+		return
+	open_champion(champ, "home", "champion")
+
+func last_champion() -> String:
+	var last = str(ui.profile.get("last_champion", "")) if ui.profile != null else ""
+	if db().champions.has(last) and prog().why_locked(last) == "":
+		return last
+	if db().champions.has(menus.selected_champion) and prog().why_locked(menus.selected_champion) == "":
+		return menus.selected_champion
+	var ids = db().champions.keys()
+	ids.sort_custom(func(a, b): return str(db().champions[a]["name"]) < str(db().champions[b]["name"]))
+	for id in ids:
+		if prog().why_locked(id) == "":
+			return id
+	return ""
+
 # Champion first: the page opens on the champion's relics with its next open Journey leg chosen, if it has one
 # (otherwise nothing is chosen yet); CHOOSE ADVENTURE shows every choice in pictures. `from` is where Back goes: "journeys" (the BY CHAMPION list) or
 # "champion_page" (the Champions section).
-func open_champion(champ, from = "journeys"):
+func open_champion(champ, from = "journeys", start_tab = "relics"):
 	var next = next_leg(champ)
 	plan = {"adventure": str(next.get("adventure", "")), "mode": "", "champion": champ, "second": "",
 		"curses": menus.chosen_curses.duplicate(), "journey": int(next.get("index", -1)), "from": from}
-	tab = "relics"
+	tab = start_tab
 	menus.relic_pick_slot = -1
 	_sting(champ)
 	show()
@@ -116,6 +151,8 @@ func show():
 		menus.show_adventures()
 		return
 	var keep = body_scroll.scroll_vertical if ui.screen == "adventure_setup" and is_instance_valid(body_scroll) else 0
+	_tab_scroll = tab_strip.scroll_horizontal if ui.screen == "adventure_setup" and is_instance_valid(tab_strip) else 0
+	tab_strip = null
 	ui.screen = "adventure_setup"
 	menus.selected_champion = id
 	var page = menus._header(title() + "  -  Get ready", true, back)
@@ -139,14 +176,33 @@ func show():
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 8)
 	right_panel.add_child(right)
-	var tabs = HFlowContainer.new()
+	# phones: one row of tabs that scrolls sideways (wrapped rows took a third of the panel's height)
+	var tabs = HBoxContainer.new() if UITheme.phone_pages else HFlowContainer.new()
 	tabs.name = "SetupTabs"
 	tabs.add_theme_constant_override("h_separation", 4)
-	right.add_child(tabs)
+	tabs.add_theme_constant_override("separation", 2)
+	if UITheme.phone_pages:
+		var strip = ScrollContainer.new()
+		strip.name = "SetupTabStrip"
+		strip.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		strip.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		strip.custom_minimum_size.y = 58
+		right.add_child(strip)
+		strip.add_child(tabs)
+		tab_strip = strip
+	else:
+		right.add_child(tabs)
 	for t in tabs_for():
 		var b = UITheme.tab(ui._add_button(tabs, t[1], set_tab.bind(t[0])), tab == t[0])
 		b.name = "SetupTab_" + t[0]
-		b.custom_minimum_size = Vector2(120, 38)
+		b.custom_minimum_size = Vector2(0, 56 if UITheme.phone_pages else 38)
+		# nine tabs in one row: a little smaller than other pages' tabs, closer together
+		b.add_theme_font_size_override("font_size", UITheme.fs(13))
+		for st in ["normal", "pressed", "disabled", "focus", "hover", "hover_pressed"]:
+			var sb = b.get_theme_stylebox(st).duplicate()
+			sb.content_margin_left = 8
+			sb.content_margin_right = 8
+			b.add_theme_stylebox_override(st, sb)
 	var scroll = ScrollContainer.new()
 	scroll.name = "SetupBody"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -159,6 +215,14 @@ func show():
 	body_scroll = scroll
 	menus.detail_scroll = scroll   # the relic picker scrolls itself into view in this list
 	match tab:
+		"champion":
+			_champion_tab(body, id)
+		"adventure":
+			_adventure_tab(body, id)
+		"looks":
+			_looks_tab(body, id)
+		"options":
+			_options_tab(body)
 		"stars":
 			_stars_tab(body, id)
 		"marks":
@@ -171,18 +235,25 @@ func show():
 			menus._relic_tab(body, id)
 	_footer(col)
 	menus._restore_scroll(scroll, keep)
+	if is_instance_valid(tab_strip) and tab_strip.is_inside_tree():
+		var sx = _tab_scroll
+		var strip = tab_strip
+		strip.get_tree().process_frame.connect(func():
+			if is_instance_valid(strip):
+				strip.scroll_horizontal = sx, CONNECT_ONE_SHOT)
 	ui.render_count += 1
 
 # A mode builds its own map, so a mode's setup has no Adventure tab.
+# A mode builds its own map and may offer only some champions (chosen on its own list), so a mode's setup has no
+# Champion or Adventure tab.
 func tabs_for() -> Array:
 	if plan.get("mode", "") != "":
-		return TABS.filter(func(t): return t[0] != "adventure")
+		return TABS.filter(func(t): return t[0] != "adventure" and t[0] != "champion")
 	return TABS
 
 func set_tab(t):
 	if t == "adventure":
-		open_picker()
-		return
+		plan["seen_choice"] = true
 	if t != tab:
 		menus.relic_pick_slot = -1
 		if is_instance_valid(body_scroll):
@@ -191,7 +262,9 @@ func set_tab(t):
 	show()
 
 func back():
-	if plan.get("from", "") == "journeys":
+	if plan.get("from", "") == "home":
+		menus.show_menu()
+	elif plan.get("from", "") == "journeys":
 		show_champion_first()
 	elif plan.get("from", "") == "champion_page":
 		menus.show_champions(champion())
@@ -224,7 +297,7 @@ func _champion_column(cols, id):
 	banner.name = "SetupChampionBanner"
 	banner.set_meta("zoom_card", c["card"])
 	banner.tooltip_text = str(c["name"])
-	banner.pressed.connect(func(): ui.open_card_zoom(ui._card_info(c["card"])))
+	banner.pressed.connect(func(): ui.open_card_zoom(ui._card_info(c["card"])) if plan.get("mode", "") != "" else set_tab("champion"))
 	var lrow = HBoxContainer.new()
 	lrow.add_theme_constant_override("separation", 10)
 	v.add_child(lrow)
@@ -241,7 +314,7 @@ func _champion_column(cols, id):
 	var relics = prog().equipped_relics(id)
 	var rl = ui._add_label(v, "Relics: %d equipped" % relics.size(), 12, UITheme.DIM)
 	rl.name = "SetupRelicCount"
-	var change = ui._add_button(v, "Change champion", back)
+	var change = ui._add_button(v, "Change champion", back if plan.get("mode", "") != "" else set_tab.bind("champion"))
 	change.name = "SetupChangeChampion"
 	# the adventure half
 	var where = _adventure_line()
@@ -249,8 +322,8 @@ func _champion_column(cols, id):
 	var adv_banner = _banner(v, [where["picture"]] if where["picture"] != "" else [], [], where["title"], where["sub"])
 	adv_banner.name = "SetupAdventureBanner"
 	if plan.get("mode", "") == "":
-		adv_banner.pressed.connect(open_picker)
-		adv_banner.tooltip_text = "Every Journey leg and adventure in pictures"
+		adv_banner.pressed.connect(set_tab.bind("adventure"))
+		adv_banner.tooltip_text = "Choose a Journey leg or any adventure"
 	else:
 		adv_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -371,10 +444,10 @@ func _footer(page):
 	if ui.screen == "adventure_setup" and plan.get("mode", "") == "":
 		# champion first, the picture choice is the next step until it has been seen once
 		var has = db().adventures.has(plan.get("adventure", "")) and (plan.get("from", "") == "champions" or plan.get("seen_choice", false))
-		var pick = ui._add_button(row, "CHANGE ADVENTURE" if has else "CHOOSE ADVENTURE", open_picker)
+		var pick = ui._add_button(row, "CHANGE ADVENTURE" if has else "CHOOSE ADVENTURE", set_tab.bind("adventure"))
 		pick.name = "ChooseAdventure"
 		pick.custom_minimum_size = Vector2(220, 50)
-		pick.tooltip_text = "Every Journey leg and adventure in pictures"
+		pick.tooltip_text = "Every Journey leg and adventure (the Adventure tab)"
 		if not has:
 			UITheme.primary(pick)
 	_prestige_dial(row)
@@ -436,6 +509,7 @@ func embark():
 		return
 	ui.message = ""
 	var id = champion()
+	ui.profile["last_champion"] = id   # Adventure on the home menu opens on it next time
 	var second = str(plan.get("second", ""))
 	var curses = plan.get("curses", []).duplicate()
 	var tier = prestige_choice()
@@ -632,3 +706,417 @@ func _journey_champion_card(slot, champ):
 	nl.custom_minimum_size.x = 132
 	nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nl.max_lines_visible = 2
+
+# ---------- one screen: the Champion tab ----------
+# Every champion as a portrait (with the champion page's search and filters); tapping one makes it the run's champion
+# here, keeping the chosen adventure when the new champion may take it.
+var pick_flow = null   # the champion portraits (tests read it)
+var pick_count = null
+
+func _champion_tab(body, id):
+	var all = db().champions.keys()
+	all.sort_custom(func(a, b): return [0 if prog().is_unlocked(a) else 1, str(db().champions[a]["name"])] < [0 if prog().is_unlocked(b) else 1, str(db().champions[b]["name"])])
+	var flow = HFlowContainer.new()
+	flow.name = "SetupChampions"
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flow.add_theme_constant_override("h_separation", 12)
+	flow.add_theme_constant_override("v_separation", 10)
+	pick_count = menus._champion_filter_bar(body, all, _fill_champions.bind(flow, all, id), UITheme.phone_pages)
+	body.add_child(flow)
+	_fill_champions(flow, all, id)
+
+func _fill_champions(flow, all, chosen):
+	if not is_instance_valid(flow):
+		return
+	pick_flow = flow
+	for k in flow.get_children():
+		flow.remove_child(k)
+		k.queue_free()
+	var ids = menus.shown_champions(all)
+	if pick_count != null:
+		menus._count_line(pick_count, ids.size(), all.size())
+	for champ in ids:
+		LazyList.slot(flow, Vector2(132, 184 + 22), _champion_pick.bind(champ, chosen))
+	if ids.is_empty():
+		ui._add_label(flow, "No champion matches. Clear the search or filters.", 13, UITheme.DIM)
+
+func _champion_pick(slot, champ, chosen):
+	var why = prog().why_locked(champ)
+	var c = db().champions[champ]
+	var holder = VBoxContainer.new()
+	holder.add_theme_constant_override("separation", 2)
+	slot.add_child(holder)
+	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "").with_region(str(c.get("region", "")))
+	menus.prestige_portrait(w, champ)
+	w.name = "SetupPick_" + champ.replace(":", "_")
+	w.set_meta("zoom_card", c["card"])
+	w.tooltip_text = (why if why != "" else "Set out as %s" % c["name"]) + "\n" + menus.champion_summary(champ)
+	w.pressed.connect(pick_champion.bind(champ))
+	holder.add_child(w)
+	var line = "CHOSEN" if champ == chosen else ("LOCKED" if why != "" else "LEVEL %d" % prog().level(champ))
+	var lv = ui._add_label(holder, line, 11)
+	UITheme.heading(lv, 11, UITheme.GOLD_BRIGHT if champ == chosen else (UITheme.GOLD_DIM if why == "" else UITheme.FAINT), 2, 800 if champ == chosen else 700)
+	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+# Makes `champ` the run's champion. The chosen adventure stays when the champion may take it (and counts as its
+# Journey leg when it is the next one); otherwise the champion's next Journey leg is chosen.
+func pick_champion(champ):
+	if not db().champions.has(champ):
+		return
+	var why = prog().why_locked(champ)
+	if why != "":
+		ui.message = why
+		ui.sfx("deny")
+		show()
+		return
+	ui.message = ""
+	plan["champion"] = champ
+	if str(plan.get("second", "")) == champ:
+		plan["second"] = ""
+	var aid = str(plan.get("adventure", ""))
+	var keep = plan.get("seen_choice", false) and db().adventures.has(aid) and db().adventure_champions(db().adventures[aid]).has(champ) \
+		and prog().why_adventure_locked(aid) == ""
+	if keep:
+		plan["journey"] = leg_for_adventure(champ, aid)
+	else:
+		var next = next_leg(champ)
+		plan["adventure"] = str(next.get("adventure", "")) if not next.is_empty() else (aid if db().adventures.has(aid) and db().adventure_champions(db().adventures[aid]).has(champ) else "")
+		plan["journey"] = int(next.get("index", -1))
+	menus.selected_champion = champ
+	menus.relic_pick_slot = -1
+	picker = null
+	_sting(champ)
+	show()
+
+# ---------- one screen: the Adventure tab ----------
+# The champion's Journey legs, then every adventure it may take and the Nightmares, as picture tiles; a tap chooses
+# one. The paged full-screen pictures and the game modes are a button away.
+const LEG_TILE = Vector2(220, 250)
+const ADV_TILE = Vector2(300, 170)
+
+func _adventure_tab(body, champ):
+	var tools_row = HBoxContainer.new()
+	tools_row.add_theme_constant_override("separation", 10)
+	body.add_child(tools_row)
+	var pages = ui._add_button(tools_row, "Full-screen pictures", open_picker)
+	pages.name = "OpenPicturePages"
+	pages.tooltip_text = "Every Journey leg and adventure as big pictures, page by page"
+	var modes = ui._add_button(tools_row, "Game modes", menus.show_modes)
+	modes.name = "OpenModes"
+	modes.tooltip_text = "Endless, boss rush, drafts, daily and weekly runs (each picks its own champions)"
+	var hint = ui._add_label(tools_row, "Tap a picture to choose it.", 12, UITheme.FAINT)
+	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var j = Journeys.new(db(), prog())
+	var legs = j.legs(champ)
+	var pick = AdventurePicker.new(self)
+	if not legs.is_empty():
+		var done = legs.filter(func(l): return l["done"]).size()
+		body.add_child(UITheme.SectionTitle.new(str(j.template_for(champ).get("name", "Journey")), "%d of %d legs done" % [done, legs.size()]))
+		var row = HFlowContainer.new()
+		row.name = "SetupLegs"
+		row.add_theme_constant_override("h_separation", 12)
+		row.add_theme_constant_override("v_separation", 12)
+		body.add_child(row)
+		var chosen = int(plan.get("journey", -1))
+		for leg in legs:
+			var adv = db().adventures.get(leg["adventure"], {})
+			var tile = ArtTile.new()
+			tile.name = "ChooseLeg%d" % leg["index"]
+			tile.custom_minimum_size = _leg_size(legs.size())
+			var diff = int(adv.get("difficulty", 1))
+			tile.stars = diff
+			tile.star_total = max(3, diff)
+			tile.selected = int(leg["index"]) == chosen
+			tile.tag = "DONE" if leg["done"] else ("CHOSEN" if tile.selected else "LEG %d" % (int(leg["index"]) + 1))
+			tile.locked_reason = leg["why"] if not leg["done"] else ""
+			tile.crest = str(db().champions.get(champ, {}).get("region", ""))
+			var reward = "First clear: " + menus._journey_reward_text(leg["reward"])
+			tile.setup(str(leg["name"]).to_upper(), [str(adv.get("name", "?")), reward], pick.leg_picture(champ, leg))
+			tile.tooltip_text = "%s\n%s\n%s" % [leg["outro"] if leg["done"] else leg["intro"], adv.get("name", "?"), reward] if leg["why"] == "" else "Locked: " + leg["why"]
+			if leg["done"] or leg["why"] != "":
+				tile.disabled = true
+			else:
+				tile.pressed.connect(choose_leg.bind(int(leg["index"])))
+			row.add_child(tile)
+	var ids = pick.adventure_ids(champ)
+	for group in [[ids[0], "Adventures", "SetupAdventures"], [ids[1], "Nightmares", "SetupNightmares"]]:
+		if group[0].is_empty():
+			continue
+		body.add_child(UITheme.SectionTitle.new(group[1], "%d" % group[0].size()))
+		var flow = HFlowContainer.new()
+		flow.name = group[2]
+		flow.add_theme_constant_override("h_separation", 12)
+		flow.add_theme_constant_override("v_separation", 12)
+		body.add_child(flow)
+		for aid in group[0]:
+			LazyList.slot(flow, _tile_size(ADV_TILE), _adventure_tile.bind(aid, champ))
+
+# Journey legs side by side in one row when they fit (never narrower than 150).
+# The width inside the right panel's scroll list (the page column less the left panel, gaps, margins and scroll bar).
+func _right_room() -> float:
+	var col = clamp(ui._content_w() - 20.0, 600.0, 1240.0)
+	return col - min(LEFT_W, max(300.0, ui._content_w() * 0.32)) - 14.0 - 48.0
+
+func _leg_size(n) -> Vector2:
+	var room = _right_room()
+	var w = clamp((room - 12.0 * (n - 1)) / max(1, n), 150.0, LEG_TILE.x)
+	return Vector2(floor(w), LEG_TILE.y)
+
+# Tiles shrink a little on narrow right panels (phones) so two still fit side by side.
+func _tile_size(want: Vector2) -> Vector2:
+	var room = _right_room()
+	var k = clamp((room - 12.0) / 2.0 / want.x, 0.6, 1.0) if room < want.x * 2.0 + 12.0 else 1.0
+	return (want * k).floor()
+
+func _adventure_tile(slot, aid, champ):
+	var adv = db().adventures[aid]
+	var why = prog().why_adventure_locked(aid)
+	var diff = int(adv.get("difficulty", 1))
+	var done = int(ui.profile["adventures"]["completed"].get(aid, 0))
+	var tile = ArtTile.new()
+	tile.name = "ChooseAdv_" + aid.replace(":", "_")
+	tile.custom_minimum_size = _tile_size(ADV_TILE)
+	tile.stars = diff
+	tile.star_total = max(3, diff)
+	tile.locked_reason = why
+	tile.selected = aid == str(plan.get("adventure", "")) and int(plan.get("journey", -1)) < 0
+	if tile.selected:
+		tile.tag = "CHOSEN"
+	elif adv.get("nightmare", false):
+		tile.tag = "NIGHTMARE"
+		tile.tag_color = Color(1.0, 0.45, 0.5)
+		tile.title_color = Color(1.0, 0.62, 0.62)
+	elif adv.has("region"):
+		tile.tag = str(adv["region"])
+	if RegionIcon.has_icon(adv.get("region", "")):
+		tile.crest = str(adv["region"])
+	var record = "Completed %d time%s" % [done, "" if done == 1 else "s"] if done > 0 else "Not completed yet"
+	var leg = leg_for_adventure(champ, aid)
+	if leg >= 0:
+		record += "  -  Journey leg %d" % (leg + 1)
+	tile.setup(str(adv["name"]).to_upper(), [record], ArtFolder.find("adventures", aid))
+	tile.tooltip_text = str(adv.get("description", "")) if why == "" else "Locked: " + why
+	if why == "":
+		tile.pressed.connect(choose_adventure.bind(aid))
+	else:
+		tile.disabled = true
+	slot.add_child(tile)
+
+# ---------- one screen: the Looks tab (cosmetics per champion) ----------
+# The champion's own card back, board theme, Nexus style and pet (Thomas, 2026-12-08: "applied to champion instead, to
+# choose different card backs, board colours and pets"). "Usual" follows Quests > Cosmetics; locked looks say how to
+# unlock them; a champion's own pet joins its adventures with its perk.
+const COSMETICS_SCREEN = "res://src/ui/cosmetics_screen.gd"
+const LOOK_TILE = Vector2(150, 150)
+var _cos_screen = null
+
+func _looks_tab(body, champ):
+	var cos = ui.cosmetics()
+	if cos == null:
+		return
+	if _cos_screen == null:
+		_cos_screen = load(COSMETICS_SCREEN).new(ui)
+	var name = str(db().champions[champ]["name"])
+	var intro = ui._add_label(body, "%s's own looks, shown in its adventures. Usual follows Quests > Cosmetics. Achievements unlock more; pets are adopted with Pet Treats." % name, 13, UITheme.DIM)
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for slot in Cosmetics.SLOTS:
+		var own = cos.champion_choice(champ, slot)
+		var ids = cos.in_slot(slot)
+		var locked = 0
+		if slot == "pet":   # a hundred pets: only yours are listed here
+			locked = ids.filter(func(x): return not cos.is_owned(x)).size()
+			ids = ids.filter(func(x): return cos.is_owned(x) and str(cos.items[x].get("look", {}).get("kind", "")) != "")
+		body.add_child(UITheme.SectionTitle.new(Cosmetics.SLOT_NAMES[slot], "Own look" if own != "" else "Usual"))
+		var flow = HFlowContainer.new()
+		flow.name = "Looks_" + slot
+		flow.add_theme_constant_override("h_separation", 10)
+		flow.add_theme_constant_override("v_separation", 10)
+		body.add_child(flow)
+		var usual = cos.usual(slot)
+		var ub = _look_tile(flow, cos, usual, "Usual: " + str(cos.items.get(usual, {}).get("name", "-")), own == "", true)
+		ub.name = "LookUsual_" + slot
+		ub.pressed.connect(set_look.bind(champ, slot, ""))
+		for id in ids:
+			var b = _look_tile(flow, cos, id, str(cos.items[id].get("name", id)), own == id, cos.is_owned(id))
+			b.name = "Look_" + str(id).replace(":", "_")
+			if cos.is_owned(id):
+				b.pressed.connect(set_look.bind(champ, slot, id))
+		if slot == "pet":
+			var more = ui._add_button(flow, "Adopt pets (%d more)" % locked if locked > 0 else "Open Pets", func(): menus.show_pets(show))
+			more.name = "LooksOpenPets"
+			more.custom_minimum_size = LOOK_TILE * Vector2(1, 0.5)
+			more.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+func _look_tile(flow, cos, id, label, worn, owned) -> Button:
+	var b = Button.new()
+	b.custom_minimum_size = LOOK_TILE
+	b.toggle_mode = false
+	b.clip_contents = true
+	var sb = UITheme.glass(worn, 10)
+	if worn:
+		sb.border_color = UITheme.GOLD_BRIGHT
+	for st in ["normal", "pressed", "focus", "disabled"]:
+		b.add_theme_stylebox_override(st, sb)
+	var hot = sb.duplicate()
+	hot.border_color = UITheme.GOLD_BRIGHT
+	b.add_theme_stylebox_override("hover", hot)
+	b.tooltip_text = str(cos.items.get(id, {}).get("text", "")) + ("" if owned else "\n" + cos.unlock_text(id))
+	if not owned:
+		b.disabled = true
+	flow.add_child(b)
+	var holder = CenterContainer.new()
+	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	holder.offset_bottom = -30
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(holder)
+	if cos.items.has(id):
+		var item = cos.items[id]
+		var pv = _cos_screen.preview(item) if str(item.get("slot", "")) != "pet" or str(item.get("look", {}).get("kind", "")) == "" \
+			else PetPreview.make(str(item.get("look", {}).get("kind", "")))
+		if pv is Control:
+			pv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			if str(item.get("slot", "")) == "board":
+				pv.custom_minimum_size = Vector2(130, 92)
+			elif str(item.get("slot", "")) == "card_back":
+				pv.custom_minimum_size = Vector2(70, 98)
+			holder.add_child(pv)
+	if not owned:
+		holder.modulate = Color(0.45, 0.45, 0.5, 1.0)
+	var l = ui._add_label(b, label, 12, UITheme.GOLD_BRIGHT if worn else (UITheme.TEXT if owned else UITheme.FAINT))
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.clip_text = true
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.anchor_right = 1
+	l.anchor_top = 1
+	l.anchor_bottom = 1
+	l.offset_left = 6
+	l.offset_right = -6
+	l.offset_top = -28
+	l.offset_bottom = -6
+	if not owned:   # how to unlock it, on the tile (phones have no hover)
+		holder.offset_bottom = -46
+		l.offset_top = -46
+		l.offset_bottom = -26
+		var how = ui._add_label(b, cos.unlock_text(id), 10, UITheme.GOLD_DIM)
+		how.name = "LookUnlock"
+		how.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		how.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		how.clip_text = true
+		how.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		how.anchor_right = 1
+		how.anchor_top = 1
+		how.anchor_bottom = 1
+		how.offset_left = 4
+		how.offset_right = -4
+		how.offset_top = -26
+		how.offset_bottom = -6
+	return b
+
+# A pet on a Looks tile: drawn small and still (a moving pet per tile would keep every tile redrawing).
+class PetPreview:
+	const PetScript = preload("res://src/ui/pet.gd")
+	static func make(kind) -> Control:
+		var pet = PetScript.new(kind, 92.0)
+		pet.can_sleep = false
+		return pet
+
+# Gives the champion its own look for a slot ("" = back to the usual one).
+func set_look(champ, slot, id):
+	var cos = ui.cosmetics()
+	if cos == null:
+		return
+	if id == "":
+		cos.clear_for(champ, slot)
+	elif not cos.equip_for(champ, id):
+		ui.message = cos.unlock_text(id)
+		ui.sfx("deny")
+		show()
+		return
+	ui.save_profile()
+	ui.apply_cosmetics()
+	ui.sfx("click")
+	show()
+
+# ---------- one screen: the Options tab (curses and a duo partner) ----------
+func _options_tab(body):
+	var won = int(ui.profile.get("adventures", {}).get("won", 0))
+	plan["curses"] = RunExtras.valid_curses(db(), plan.get("curses", []), won)
+	if not db().curses.is_empty():
+		var heat = RunExtras.heat(db(), plan["curses"])
+		var pct = RunExtras.reward_percent(heat, prog().economy().get("curses", {}))
+		body.add_child(UITheme.SectionTitle.new("Curses", "heat %d, +%d%% rewards" % [heat, pct] if heat > 0 else "optional"))
+		var why_line = ui._add_label(body, "Curses make the run harder. Each point of heat adds to the XP and rewards the run pays, and cursed runs earn extra gold per battle won.", 12, UITheme.DIM)
+		why_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var flow = HFlowContainer.new()
+		flow.name = "SetupCurses"
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 6)
+		body.add_child(flow)
+		for cid in RunExtras.curse_ids(db()):
+			var c = db().curses[cid]
+			var on = plan["curses"].has(cid)
+			var why = "" if on else RunExtras.why_not_curse(db(), cid, plan["curses"], won)
+			var cb = Button.new()
+			cb.name = "SetupCurse_" + cid.replace(":", "_")
+			cb.text = "%s  %s" % [c["name"], "*".repeat(int(c.get("heat", 1)))]
+			cb.tooltip_text = "%s\nHeat %d.%s" % [c.get("text", ""), int(c.get("heat", 1)), ("\n" + why) if why != "" else ""]
+			cb.disabled = why != ""
+			UITheme.chip(cb, on)
+			cb.pressed.connect(toggle_curse.bind(cid))
+			flow.add_child(cb)
+	if plan.get("mode", "") != "":
+		return
+	var second = str(plan.get("second", ""))
+	body.add_child(UITheme.SectionTitle.new("Duo partner", str(db().champions[second]["name"]) if db().champions.has(second) else "none"))
+	var line = ui._add_label(body, "Travel as a duo: the partner's signature cards join your deck, some pairs get a special bonus, and the partner earns half the XP.", 12, UITheme.DIM)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var none = UITheme.chip(ui._add_button(body, "No partner", set_partner.bind("")), second == "")
+	none.name = "SetupNoPartner"
+	none.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var flow2 = HFlowContainer.new()
+	flow2.name = "SetupPartners"
+	flow2.add_theme_constant_override("h_separation", 12)
+	flow2.add_theme_constant_override("v_separation", 10)
+	body.add_child(flow2)
+	var aid = str(plan.get("adventure", ""))
+	var all = db().champions.keys().filter(func(x): return x != champion() and prog().why_locked(x) == "" \
+		and (not db().adventures.has(aid) or db().adventure_champions(db().adventures[aid]).has(x)))
+	all.sort_custom(func(a, b): return str(db().champions[a]["name"]) < str(db().champions[b]["name"]))
+	for champ in all:
+		LazyList.slot(flow2, Vector2(132, 184 + 22), _partner_pick.bind(champ, second))
+
+func _partner_pick(slot, champ, chosen):
+	var c = db().champions[champ]
+	var holder = VBoxContainer.new()
+	holder.add_theme_constant_override("separation", 2)
+	slot.add_child(holder)
+	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), false).with_region(str(c.get("region", "")))
+	w.name = "SetupPartner_" + champ.replace(":", "_")
+	w.set_meta("zoom_card", c["card"])
+	w.pressed.connect(set_partner.bind(champ))
+	var duo = RunExtras.duo_for(db(), champion(), champ)
+	w.tooltip_text = "Travel with %s" % c["name"] + ("\nDuo bonus - %s: %s" % [duo["name"], menus._duo_text(duo)] if duo != null else "")
+	holder.add_child(w)
+	var text = "PARTNER" if champ == chosen else (str(duo["name"]).to_upper() if duo != null and duo.has("champions") else "")
+	var lv = ui._add_label(holder, text, 10)
+	UITheme.heading(lv, 10, UITheme.GOLD_BRIGHT, 1, 700)
+	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lv.custom_minimum_size.x = 132
+	lv.clip_text = true
+
+func set_partner(champ):
+	plan["second"] = "" if champ == champion() else str(champ)
+	ui.sfx("click")
+	show()
+
+func toggle_curse(cid):
+	var cs = plan.get("curses", [])
+	if cs.has(cid):
+		cs.erase(cid)
+	elif RunExtras.why_not_curse(db(), cid, cs, int(ui.profile.get("adventures", {}).get("won", 0))) == "":
+		cs.append(cid)
+	plan["curses"] = cs
+	menus.chosen_curses = cs.duplicate()
+	ui.sfx("click")
+	show()

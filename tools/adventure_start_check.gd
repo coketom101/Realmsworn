@@ -1,7 +1,7 @@
 extends SceneTree
 # Dev tool: starts an adventure the way a player does, with real taps (touch) or clicks (mouse) on the running game,
 # and checks that each tap does what it should: adventure list -> adventure tile -> champion -> EMBARK -> the map.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/adventure_start_check.gd -- [w h] [touch] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/adventure_start_check.gd -- [w h] [touch] [phone] [shots=<dir>]
 # Prints one "ok"/"FAIL" line per check and "adventure start check: N failures".
 const TouchInput = preload("res://src/ui/touch_input.gd")
 
@@ -23,6 +23,8 @@ func _initialize():
 			nums.append(int(a))
 		elif a == "touch":
 			touch = true
+		elif a == "phone":   # the phone layout (Settings > Display "Layout": Phone)
+			TouchInput.force_phone = true
 		elif a.begins_with("shots="):
 			shots = a.substr(6)
 			DirAccess.make_dir_recursive_absolute(shots)
@@ -167,41 +169,44 @@ func _process(_delta):
 			check(ui.run != null, "EMBARK starts the run (screen %s, message '%s')" % [ui.screen, ui.message])
 			check(ui.screen == "adventure", "and shows the adventure (%s)" % ui.screen)
 		5:
-			# champion first, the way Play goes: the champion list, a champion, its Adventure tab, an adventure, EMBARK
+			# the one screen (Thomas, 2026-12-08): Adventure on the home menu -> champion, adventure and looks on one
+			# page -> EMBARK
 			ui.abandon_run()
 			ui.show_menu()
 		6:
-			tap("HomeTilePlay")
+			tap("HomeTilePlay" if find("HomeTilePlay") != null else "Menu_adventures")
 		7:
-			check(ui.screen == "journey_champions", "Play opens the champion-first list (%s)" % ui.screen)
-			shot("5_champion_first")
-			var screen = ui.get_viewport().get_visible_rect()
-			var pick = ""
-			for n in _all(ui):
-				if n is Control and str(n.name).begins_with("JourneyPick_") and n.is_visible_in_tree() and not n.locked and screen.encloses(n.get_global_rect()):
-					pick = str(n.name)
-					break
-			check(pick != "", "an unlocked champion is on screen")
-			tap(pick)
-		8:
-			check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "relics", "the champion opens its setup page first (%s)" % ui.screen)
-			shot("6_setup_champion_first")
-			tap("ChooseAdventure")
-		9:
-			check(ui.screen == "choose_adventure", "CHOOSE ADVENTURE opens the paged picture choice (%s)" % ui.screen)
-			shot("6b_journey_page")
-			swipe_from = ui.menus.setup.picker.page if ui.menus.setup != null and ui.menus.setup.picker != null else -1
-			swipe("PickerPage")
-		10:
-			check(swipe_from >= 0 and ui.menus.setup.picker.page == swipe_from + 1, "a sideways swipe turns the page (%d -> %d)" % [swipe_from, ui.menus.setup.picker.page])
-			shot("6c_adventure_page")
+			check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "champion", "Adventure opens the one-screen page on its Champion tab (%s)" % ui.screen)
+			shot("5_one_screen")
 			var screen = ui.get_viewport().get_visible_rect()
 			chosen = ""
 			for n in _all(ui):
-				if n is Button and str(n.name).begins_with("ChooseAdv_") and n.is_visible_in_tree() and not n.disabled and not n.is_queued_for_deletion() and screen.encloses(n.get_global_rect()):
+				if n is Control and str(n.name).begins_with("SetupPick_") and n.is_visible_in_tree() and not n.locked and not n.is_queued_for_deletion() \
+						and screen.encloses(n.get_global_rect()) and str(n.name) != "SetupPick_" + ui.menus.setup.champion().replace(":", "_"):
 					chosen = str(n.name)
 					break
-			check(chosen != "", "an open adventure tile is on screen")
+			check(chosen != "", "another unlocked champion is on screen")
+			if chosen != "":
+				tap(chosen)
+		8:
+			check(ui.screen == "adventure_setup" and "SetupPick_" + ui.menus.setup.champion().replace(":", "_") == chosen, "the tap makes it the champion, on the same page (%s)" % ui.menus.setup.champion())
+			shot("6_champion_picked")
+			tap("SetupTab_adventure")
+		9:
+			check(ui.menus.setup.tab == "adventure", "the Adventure tab opens in place (%s)" % ui.menus.setup.tab)
+			# bring the first open adventure tile into the list's view, as a finger would
+			var first = null
+			for n in _all(ui):
+				if n is Button and str(n.name).begins_with("ChooseAdv_") and n.is_visible_in_tree() and not n.disabled and not n.is_queued_for_deletion():
+					first = n
+					break
+			check(first != null, "an open adventure tile is in the Adventure tab")
+			if first != null:
+				chosen = str(first.name)
+				var sc = ui.menus.setup.body_scroll
+				sc.scroll_vertical = int(sc.scroll_vertical + first.get_global_rect().position.y - sc.get_global_rect().position.y - 10)
+		10:
+			shot("7_adventure_tab")
 			if chosen != "":
 				tap(chosen)
 		11:
@@ -209,22 +214,39 @@ func _process(_delta):
 			for aid in ui.db.adventures:
 				if "ChooseAdv_" + aid.replace(":", "_") == chosen:
 					want = aid
-			check(chosen == "" or ui.menus.setup != null and ui.menus.setup.plan["adventure"] == want and ui.screen == "choose_adventure", "the tap chooses that adventure (%s)" % want)
-			shot("6d_chosen")
-			tap("Embark")
+			check(ui.screen == "adventure_setup" and ui.menus.setup.plan["adventure"] == want, "the tap chooses that adventure on the same page (%s)" % want)
+			tap("SetupTab_looks")
 		12:
-			shot("7_after_embark")
-			check(ui.run != null and ui.screen == "adventure", "EMBARK starts the run champion first (screen %s, message '%s')" % [ui.screen, ui.message])
-			# the end of a run: its buttons are on screen
+			check(ui.menus.setup.tab == "looks", "the Looks tab opens (%s)" % ui.menus.setup.tab)
+			shot("8_looks_tab")
+			chosen = ""
+			for n in _all(ui):
+				if n is Button and str(n.name).begins_with("Look_") and n.is_visible_in_tree() and not n.disabled and not n.is_queued_for_deletion() \
+						and ui.get_viewport().get_visible_rect().encloses(n.get_global_rect()):
+					chosen = str(n.name).substr(5)
+					tap(str(n.name))
+					break
+			check(chosen != "", "an owned look is on screen")
+		13:
+			var cos = ui.cosmetics()
+			var champ = ui.menus.setup.champion()
+			var slot = str(cos.items.get(chosen, {}).get("slot", ""))
+			check(cos.champion_choice(champ, slot) == chosen, "the champion wears its own %s (%s)" % [slot, chosen])
+			tap("Embark")
+		14:
+			shot("9_after_embark")
+			check(ui.run != null and ui.screen == "adventure", "EMBARK starts the run (screen %s, message '%s')" % [ui.screen, ui.message])
+			var cos = ui.cosmetics()
+			check(cos != null and cos.champion == str(ui.run.state.get("champion_id", "")) and cos.champion != "" if ui.run != null else false, "the run shows its champion's own looks")
 			if ui.run != null:
 				ui.run.state["status"] = "won"
 				ui.run.state["combat"] = {}
 				ui.show_run()
-		13:
-			shot("8_run_end")
+		15:
+			shot("10_run_end")
 			tap("EndRunAdventures")
-		14:
-			check(ui.run == null and ui.screen == "journey_champions", "Start a new adventure goes to the champion-first list (%s)" % ui.screen)
+		16:
+			check(ui.run == null and ui.screen == "adventure_setup", "Start a new adventure goes back to the one-screen page (%s)" % ui.screen)
 			print("adventure start check: %d failures" % failures)
 			quit(1 if failures > 0 else 0)
 	step += 1

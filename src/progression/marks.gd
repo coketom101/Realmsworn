@@ -47,10 +47,14 @@ func ids() -> Array:
 
 # The champion's own mark for a slot ("" when it has none).
 func own_mark(champ_id, slot = 3) -> String:
-	for id in ids():
-		if str(db.marks[id].get("champion", "")) == champ_id and slot_of(id) == int(slot):
-			return id
-	return ""
+	# (only the champion's own few marks are sorted: sorting every mark on each call made the Mark tab slow)
+	var mine = []
+	for id in db.marks:
+		if str(db.marks[id].get("champion", "")) == champ_id and slot_of(id) == int(slot) and db.powers.has(db.marks[id].get("power", "")):
+			mine.append(id)
+	if mine.size() > 1:
+		mine.sort_custom(func(a, b): return [int(db.marks[a].get("stars", 3)), db.marks[a]["name"]] < [int(db.marks[b].get("stars", 3)), db.marks[b]["name"]])
+	return mine[0] if not mine.is_empty() else ""
 
 # Shared marks are sold no more: only the ones this profile already owns are listed.
 func is_shared(id) -> bool:
@@ -62,7 +66,7 @@ func ids_for(champ_id, slot = 3) -> Array:
 	var own = own_mark(champ_id, slot)
 	if own != "":
 		out.append(own)
-	if int(slot) == 3:
+	if int(slot) == 3 and not data()["owned"].is_empty():
 		for id in ids():
 			if is_shared(id) and data()["owned"].has(id):
 				out.append(id)

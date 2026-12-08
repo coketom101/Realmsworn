@@ -422,7 +422,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		var extras = _run_extras(second, curses)
 		if int(prestige) > 0:
 			extras["prestige"] = int(prestige)   # prestige adventure tier (src/progression/prestige.gd)
-		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who)), progression.equipped_relics(who), "", extras)
+		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who), who), progression.equipped_relics(who), "", extras)
 		run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
 	else:
 		run.start(adventure_id, who, seed_value)
@@ -521,7 +521,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	if db.champions.has(who):
 		# Constellation trials play at a set level and star count; "relics": false leaves the relic slots empty.
 		var relics = progression.equipped_relics(who) if db.modes[mode_id].get("relics", true) else []
-		run.start(built["adventure"], who, built["seed"], pet_bonus(progression.start_bonuses(who, modes.fixed_progress(mode_id))), relics, kind, built["opts"])
+		run.start(built["adventure"], who, built["seed"], pet_bonus(progression.start_bonuses(who, modes.fixed_progress(mode_id)), who), relics, kind, built["opts"])
 	else:
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
@@ -909,7 +909,14 @@ func cosmetics() -> Variant:
 		return null
 	if _cosmetics == null or _cosmetics.profile != profile or _cosmetics.goals != goals:
 		_cosmetics = Cosmetics.new(profile, goals)
+	_cosmetics.champion = look_champion()
 	return _cosmetics
+
+# The champion whose own looks show now (Cosmetics "looks per champion"): the adventure run's, else none.
+func look_champion() -> String:
+	if run != null and typeof(run.state) == TYPE_DICTIONARY:
+		return str(run.state.get("champion_id", ""))
+	return ""
 
 # The board theme you wear (empty in hotseat, the classic table).
 func board_look() -> Dictionary:
@@ -936,10 +943,13 @@ func _sync_cheerleader():
 		cheerleader = null
 
 # Pets (src/progression/pets.gd): the pet you wear joins a new run with its perk; it lives on main like Posy.
-func pet_bonus(bonuses: Dictionary) -> Dictionary:
+func pet_bonus(bonuses: Dictionary, who = "") -> Dictionary:
 	var out = bonuses.duplicate()
-	if ai_enabled:
-		out.merge(Pets.run_bonus(cosmetics()), true)
+	if ai_enabled and cosmetics() != null:
+		var cos = cosmetics()
+		cos.champion = str(who)   # the champion setting out brings its own pet, if it has one
+		out.merge(Pets.run_bonus(cos), true)
+		cos.champion = look_champion()
 	return out
 
 # The pet drawn now: in an adventure the one it started with, else the one you wear ("" for none). Wearing
@@ -2137,6 +2147,8 @@ func _music_moment() -> Dictionary:
 # ---------- widgets ----------
 func _clear_screen():
 	close_run_viewer()
+	if profile != null:
+		apply_cosmetics()   # an adventure shows its champion's own card back (looks per champion)
 	set_mood("screen")
 	_queue_music()
 	_queue_backdrop()
@@ -5751,10 +5763,13 @@ func screenshot_setup(scenario):
 					break
 			show_run()
 			open_run_viewer("deck" if scenario == "run_viewer" else scenario.trim_prefix("run_viewer_"))
-		"adventure_setup", "setup_stars", "setup_journey", "setup_deck":   # the page after picking a champion (src/ui/adventure_setup.gd)
+		"adventure_setup", "setup_stars", "setup_journey", "setup_deck", "setup_champion", "setup_adventure_tab", "setup_looks", "setup_options":   # the page after picking a champion (src/ui/adventure_setup.gd)
 			saves.delete_run(PROFILE)
-			var tabs = {"adventure_setup": "relics", "setup_stars": "stars", "setup_journey": "adventure", "setup_deck": "deck"}
+			var tabs = {"adventure_setup": "relics", "setup_stars": "stars", "setup_journey": "adventure", "setup_deck": "deck",
+				"setup_champion": "champion", "setup_adventure_tab": "relics", "setup_looks": "looks", "setup_options": "options"}
 			menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", tabs[scenario])
+			if scenario == "setup_adventure_tab":
+				menus.setup.set_tab("adventure")
 		"setup_adventures", "setup_nightmares":   # the paged picture choice on its adventure pages
 			saves.delete_run(PROFILE)
 			menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", "adventure")

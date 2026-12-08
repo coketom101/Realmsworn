@@ -10,7 +10,10 @@ extends RefCounted
 #   {"legend_level": n}                  owned from that Legend level
 #   {"treats": n}                        adopted on the Pets page for n Pet Treats (pets only; adopt())
 # What you wear lives in profile["cosmetics"] = {"equipped": {slot: id}, "seen": [ids shown as owned],
-# "adopted": [pets adopted with treats]}.
+# "adopted": [pets adopted with treats], "champions": {champion id: {slot: id}}}.
+# Looks per champion (Thomas, 2026-12-08): a champion may wear its own card back, board, Nexus style and pet (the
+# setup page's Looks tab). `champion` names the champion the game is showing now (main sets it from the adventure
+# run); equipped()/look() use that champion's own choice when it has one and it is still owned, else your usual one.
 const TREATS = "pet_treats"
 const FILE = "res://assets/cosmetics/cosmetics.json"
 const SLOTS = ["card_back", "board", "nexus", "pet"]
@@ -20,6 +23,7 @@ var items = {}       # id -> entry
 var order = []       # ids in file order
 var profile
 var goals            # Goals (achievements and Legend level); null means only defaults are owned
+var champion = ""    # the champion whose own looks win over the usual ones ("" = the usual looks)
 
 static func load_list(path = FILE) -> Array:
 	if not FileAccess.file_exists(path):
@@ -49,6 +53,8 @@ func _init(profile_data, goal_book = null, list = null):
 		c["seen"] = []
 	if typeof(c.get("adopted")) != TYPE_ARRAY:
 		c["adopted"] = []
+	if typeof(c.get("champions")) != TYPE_DICTIONARY:
+		c["champions"] = {}
 
 # Problems in a cosmetics list (the validator and a test use it): unknown slots, missing looks, bad unlocks,
 # achievements that do not exist (all_quests: the quest ids known, or null to skip that check).
@@ -149,6 +155,13 @@ func adopt(id) -> bool:
 	return true
 
 func equipped(slot) -> String:
+	var own = champion_choice(champion, slot)
+	if own != "":
+		return own
+	return usual(slot)
+
+# What a slot wears when the champion has no look of its own.
+func usual(slot) -> String:
 	var id = str(profile["cosmetics"]["equipped"].get(slot, ""))
 	if items.has(id) and items[id]["slot"] == slot and is_owned(id):
 		return id
@@ -160,6 +173,37 @@ func equip(id) -> bool:
 		return false
 	profile["cosmetics"]["equipped"][items[id]["slot"]] = id
 	return true
+
+# ---------- looks per champion ----------
+# The champion's own choice for a slot ("" when it uses your usual look, or its choice is no longer owned).
+func champion_choice(champ, slot) -> String:
+	if str(champ) == "":
+		return ""
+	var mine = profile["cosmetics"]["champions"].get(str(champ), {})
+	if typeof(mine) != TYPE_DICTIONARY:
+		return ""
+	var id = str(mine.get(slot, ""))
+	if items.has(id) and items[id]["slot"] == slot and is_owned(id):
+		return id
+	return ""
+
+# Gives a champion its own look for that cosmetic's slot. Returns false (and changes nothing) for a locked or unknown one.
+func equip_for(champ, id) -> bool:
+	if str(champ) == "" or not is_owned(id):
+		return false
+	var all = profile["cosmetics"]["champions"]
+	if typeof(all.get(str(champ))) != TYPE_DICTIONARY:
+		all[str(champ)] = {}
+	all[str(champ)][items[id]["slot"]] = id
+	return true
+
+# The champion goes back to your usual look for a slot.
+func clear_for(champ, slot) -> void:
+	var mine = profile["cosmetics"]["champions"].get(str(champ), {})
+	if typeof(mine) == TYPE_DICTIONARY:
+		mine.erase(slot)
+		if mine.is_empty():
+			profile["cosmetics"]["champions"].erase(str(champ))
 
 # The look of what a slot wears (an empty Dictionary when the list has nothing for it).
 func look(slot) -> Dictionary:

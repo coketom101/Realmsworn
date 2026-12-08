@@ -182,6 +182,7 @@ func _menu_item(parent, text, caption, callback, tip = ""):
 
 # ---------- main menu ----------
 func show_menu():
+	_warm_codex_later()
 	ui.screen = "menu"
 	ui.run = null
 	ui._clear_screen()
@@ -675,6 +676,17 @@ func show_codex():
 		codex_screen = load(CODEX_SCREEN).new(ui)
 	codex_screen.show()
 
+# Builds the Codex's index on a worker thread while the player is on the home menu (only in the running game).
+var _codex_warm_asked = false
+func _warm_codex_later():
+	if _codex_warm_asked or not ui.is_inside_tree():
+		return
+	_codex_warm_asked = true
+	ui.get_tree().create_timer(4.0).timeout.connect(func():
+		if codex_screen == null:
+			codex_screen = load(CODEX_SCREEN).new(ui)
+		codex_screen.prewarm())
+
 # ---------- weekly cache ----------
 var cache_screen = null
 
@@ -771,8 +783,10 @@ func _adventure_tabs(page, active):
 	UITheme.tab(ui._add_button(tabs, "Adventures", show_adventures), active == "adventures").custom_minimum_size = Vector2(170, 36)
 	UITheme.tab(ui._add_button(tabs, "Modes", show_modes), active == "modes").custom_minimum_size = Vector2(170, 36)
 
+# Adventure on the home menu (and "Start a new adventure"): the one-screen setup page on the champion played last,
+# where the champion, the adventure and everything else are chosen (src/ui/adventure_setup.gd open_home).
 func show_champion_first():
-	adventure_setup().show_champion_first()
+	adventure_setup().open_home()
 
 func show_journey_champions():
 	show_champion_first()
@@ -3491,7 +3505,9 @@ func star_picture(n) -> Variant:
 	for src in StarEffects.picture_source(n.get("effect", {})):
 		var path = ArtFolder.find(src[0], src[1])
 		if path != "":
-			var tex = ui.CardWidget.texture(path)
+			# a thumbnail (star pictures show at 100 px or less): decoded once, then read from user://art_thumbs, so a
+			# constellation of 11+ stars no longer decodes every full-size picture each time it opens
+			var tex = ui.CardWidget.card_texture(path, 100)
 			if tex != null:
 				return tex
 	return null

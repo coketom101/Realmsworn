@@ -183,3 +183,30 @@ func test_arsenal_charges_do_their_jobs():
 	var after = g.players[0]["deck"].filter(func(id): return d.cards[id].get("type", "") == "landmark").size()
 	check(after + planted == before + 3, "Grab Bag shuffled 3 charges (%d in deck, %d planted)" % [after - before, planted])
 	completed = true
+
+# Thomas (2026-12-08): every bomb that gets planted, from a draw or played from hand, ticks down your other bomb that
+# is closest to going off (target soonest_ally_landmark).
+func test_planted_bomb_ticks_the_soonest_one():
+	var d = runner.bundled_db()
+	var g = _game(d)
+	var slow = g.place_landmark(0, X + "twincog_charge")   # Countdown 3
+	g._resolve_events()
+	check(slow["countdown"] == 3, "a lone bomb ticks nothing, not even itself")
+	var near = g.place_landmark(0, CC)                     # Countdown 2
+	g._resolve_events()
+	check(slow["countdown"] == 2 and near["countdown"] == 2, "planting the second ticks the first (3 -> 2)")
+	# drawn: plants itself and ticks the soonest one (the older of the two at 2)
+	g.players[0]["deck"].push_front(X + "mining_charge")
+	g.draw_card(0)
+	g._resolve_events()
+	check(slow["countdown"] == 1 and near["countdown"] == 2, "a drawn bomb ticks the oldest of the soonest")
+	# played from hand: the soonest bomb is at 1, so the new one sets it off
+	var before = g.players[1]["nexus"]
+	g.players[0]["hand"] = [CC]
+	g.players[0]["mana"] = 10
+	g.players[0]["deck"].push_front("base:recruit")
+	check(g.apply({"type": "play", "player": 0, "index": 0}), "Clockwork Charge played from hand")
+	g._resolve_events()
+	check(g.find_landmark(slow["uid"]) == null, "the bomb at 1 went off")
+	check(g.players[1]["nexus"] == before - 1, "Twin-Cog hit the enemy Nexus for 1 (%d)" % (before - g.players[1]["nexus"]))
+	completed = true

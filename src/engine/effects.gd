@@ -299,6 +299,17 @@ static func targets(c, spec, ctx):
 			return c.landmark_ids(p)
 		"all_enemy_landmarks":
 			return c.landmark_ids(1 - p)
+		# Your other landmark closest to going off (lowest countdown left; ties: the oldest). Ottoline's charges.
+		"soonest_ally_landmark":
+			var best = []
+			var low = 0
+			for l in c.players[p]["landmarks"]:
+				if l["uid"] == ctx.get("source", -1) or int(l["countdown"]) <= 0:
+					continue
+				if best.is_empty() or int(l["countdown"]) < low:
+					best = [l["uid"]]
+					low = int(l["countdown"])
+			return best
 		"random_enemy":
 			return _random_one(c, c.board_ids(1 - p))
 		"random_ally":

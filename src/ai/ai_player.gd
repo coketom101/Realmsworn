@@ -1054,6 +1054,8 @@ func _score_landmark_effect(c, p, e, target):
 		affected = c.landmark_ids(p)
 	elif e["target"] == "all_enemy_landmarks":
 		affected = c.landmark_ids(1 - p)
+	elif e["target"] == "soonest_ally_landmark":
+		affected = Effects.targets(c, "soonest_ally_landmark", {"player": p, "source": -1})
 	var total = 0.0
 	for uid in affected:
 		var l = c.find_landmark(uid)

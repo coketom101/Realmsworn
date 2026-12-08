@@ -143,6 +143,16 @@
       "countdown": 2,
       "abilities": [
         {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "trigger": "on_countdown",
           "effects": [
             {
@@ -186,6 +196,16 @@
       ],
       "countdown": 2,
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "on_countdown",
           "effects": [
@@ -231,6 +251,16 @@
       "countdown": 1,
       "abilities": [
         {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "trigger": "on_countdown",
           "effects": [
             {
@@ -266,6 +296,16 @@
       ],
       "countdown": 3,
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "on_countdown",
           "effects": [
@@ -309,6 +349,16 @@
       ],
       "countdown": 3,
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "on_countdown",
           "effects": [
@@ -365,6 +415,16 @@
       "countdown": 2,
       "abilities": [
         {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "trigger": "on_countdown",
           "effects": [
             {
@@ -400,6 +460,16 @@
       ],
       "countdown": 1,
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "on_countdown",
           "effects": [
@@ -438,6 +508,16 @@
       ],
       "countdown": 2,
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "on_countdown",
           "effects": [
@@ -489,6 +569,16 @@
       "countdown": 2,
       "abilities": [
         {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "trigger": "on_countdown",
           "effects": [
             {
@@ -533,6 +623,16 @@
       "countdown": 2,
       "abilities": [
         {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "trigger": "on_countdown",
           "effects": [
             {
@@ -563,6 +663,16 @@
       ],
       "countdown": 1,
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "on_countdown",
           "effects": [
@@ -597,6 +707,16 @@
       ],
       "countdown": 3,
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "on_countdown",
           "effects": [
@@ -1151,6 +1271,16 @@
       "countdown": 2,
       "abilities": [
         {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "trigger": "on_countdown",
           "effects": [
             {
@@ -1261,6 +1391,16 @@
       "countdown": 1,
       "abilities": [
         {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "trigger": "on_countdown",
           "effects": [
             {
@@ -1330,6 +1470,16 @@
       ],
       "countdown": 1,
       "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "soonest_ally_landmark",
+              "amount": 1
+            }
+          ]
+        },
         {
           "trigger": "on_countdown",
           "effects": [

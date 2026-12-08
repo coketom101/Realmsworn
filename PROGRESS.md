@@ -3667,3 +3667,10 @@ Checked Volley blades and ability damage on 2.4 (PC 1x/3x, phone; `tools/anim_fr
 - Zap steps carry their own `flight` (BattleFx.zap_flight(): READ_ZAP_FLIGHT 0.3 s at 1x, ZAP_FLIGHT 0.2 s at 2x/3x); bolts in one move leave ZAP_STAGGER apart (0.08 s at 1x), all within ZAP_STAGGER_MAX 0.32 s. Each hit still lands when its own bolt arrives.
 - Nexus damage numbers are at least "big" and rise from the middle of the planet; numbers still rising push the next one aside, so a Volley's "-4 -4 -4" stay readable.
 - The volley demo no longer shows its Nexus top-up as healing. Tests: tests/suites/ability_bolts.gd.
+
+## Ottoline: planted bombs tick the soonest one (2026-12-08)
+- Thomas: every bomb that gets planted, drawn or played from hand, counts down the bomb closest to going off. New
+  target `soonest_ally_landmark` (effects.gd, vocabulary, schema, validator, AI landmark scoring, card curve); every
+  Ottoline charge has `on_summon` advance_countdown on it, explained in the Armed keyword text. Test
+  tests/suites/ottoline_bombs.gd (test_planted_bomb_ticks_the_soonest_one). Sim (champion_matchups games=4 vs 40 base):
+  89% -> 99%, average 3.9 rounds.

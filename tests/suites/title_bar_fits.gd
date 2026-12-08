@@ -49,10 +49,15 @@ func test_a_bar_with_huge_numbers_still_fits():
 	var s = ui.run.state
 	for key in ["max_nexus", "nexus", "rerolls", "revives"]:
 		s[key] = 1234567890
+	# the map shows its numbers bottom left since 2026-12-08 (PoC layout), so the bar's chips are on the stop pages
+	var at = ui.run.available_nodes()
+	if not at.is_empty():
+		s["node"] = at[0]
+	s["status"] = "healer"
 	ui.show_run()
 	var screens = ui.adventure_ui
 	var bar = _bar(ui)
-	check(not ui.screen_root.find_children("RunPanelToggle", "", true, false).is_empty(), "the map has its DECK & POWERS button")
+	check(not ui.screen_root.find_children("RunPanelToggle", "", true, false).is_empty(), "the page has its DECK & POWERS button")
 	check(screens.bar_fit >= 4, "the bar went to step %d" % screens.bar_fit)
 	check(bar.get_child(0).get_theme_constant("separation") == 5, "its parts sit closer")
 	var cut = _cut(bar)

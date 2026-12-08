@@ -24,6 +24,7 @@ const PetScript = preload("res://src/ui/pet.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
+const StatIcon = preload("res://src/ui/stat_icon.gd")
 const NODE_SIZE = Vector2(130, 92)
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const NODE_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
@@ -71,6 +72,9 @@ var drawer_mode = false     # the page being shown keeps its run panel in the dr
 var drawer_open = false     # the drawer is open (kept from page to page)
 const DRAWER_TOP = 68       # the drawer starts under the title bar
 var stop_preview = null     # the map's open stop preview (AdventureFeel.stop_preview)
+var reward_pick = -1        # the reward choice tapped once (PoC: tap to choose, then SELECT; a second tap takes it too)
+var reward_select = null    # the SELECT button
+var bar_pills = true        # the title bar shows the run's numbers (the map shows them at its bottom left instead)
 var detail_scroll
 const PHONE_ITEM_TEXT_W = 200
 const PHONE_DETAIL_MIN_H = 44   # phone layout: the guided run's side panel also holds the guide
@@ -138,6 +142,8 @@ func _layout(title, drawer = false):
 			["REVIVES", str(int(s.get("revives", 0))), Color("#9ff0c0")], ["REROLLS", str(int(s.get("rerolls", 0))), Color("#9fd8f0")]]:
 		if UITheme.phone and pill[0] in ["REVIVES", "REROLLS"] and pill[1] == "0":
 			continue   # phones: no room for empty counts beside the bigger letters (the title would end in "...")
+		if not bar_pills:
+			continue
 		pills.append(_pill(top, pill[0], pill[1], pill[2]))
 	if drawer_mode:
 		var tog = UITheme.primary(ui._add_button(top, "DECK", toggle_drawer))
@@ -569,7 +575,9 @@ func _refs(control, id):
 
 # ---------- map ----------
 func show_map():
+	bar_pills = false   # PoC's map (2026-12-08): the run's numbers sit with the champion at the bottom left
 	var parts = _layout("Map", true)
+	bar_pills = true
 	var main = parts[0]
 	map_token = null
 	token_walking = false
@@ -594,17 +602,15 @@ func show_map():
 		hint.name = "SecretHint"
 		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	# the map sits on a glass panel under a section title, like the run panel beside it
+	# PoC's map (2026-12-08): the road fills the page on the painted backdrop, no box around it
 	var panel = PanelContainer.new()
 	panel.name = "MapPanel"
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	main.add_child(panel)
 	var inner = VBoxContainer.new()
 	inner.add_theme_constant_override("separation", 6)
 	panel.add_child(inner)
-	var stops = run().adventure()["nodes"].filter(func(n): return not run().is_hidden(n))
-	var how = "drag to move, pinch to zoom" if UITheme.touch else "drag to move, scroll to zoom"
-	inner.add_child(UITheme.SectionTitle.new("The road", "%d of %d stops  -  %s" % [run().state["completed"].size(), stops.size(), how]))
 	# The map is bigger than its panel: MapPan moves it under the mouse or a finger and zooms it. It opens centred
 	# on the stops you can go to next, at the zoom you last used.
 	var pan = MapPan.new()
@@ -715,8 +721,90 @@ func show_map():
 			token.add_child(pet)
 		map_token = token
 		map_centers = centers
+	_map_hud(pan)
 	view.queue_redraw()
 	ui.render_count += 1
+
+# PoC's map corners (2026-12-08): your champion with its level and the run's numbers at the bottom left, zoom in,
+# zoom out and back to me down the right. Over the map, not in the page's column, so the road keeps its room.
+func _map_hud(pan):
+	var layer = Control.new()
+	layer.name = "MapHud"
+	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.z_index = 12
+	ui.screen_root.add_child(layer)
+	var s = run().state
+	var chip = PanelContainer.new()
+	chip.name = "RunChampionChip"
+	var sb = UITheme.glass(false, 14)
+	sb.bg_color = Color(0.02, 0.03, 0.09, 0.9)
+	chip.add_theme_stylebox_override("panel", sb)
+	chip.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	chip.anchor_top = 1.0
+	chip.anchor_bottom = 1.0
+	chip.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	chip.offset_left = 12
+	chip.offset_top = -12
+	chip.offset_bottom = -12
+	chip.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(chip)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	chip.add_child(row)
+	var card = str(s.get("champion", ""))
+	var champ_id = ""
+	for id in db().champions:
+		if db().champions[id].get("card", "") == card:
+			champ_id = id
+			break
+	var por = AdventureFeel.RoundPortrait.new().setup_round(str(db().art_file(card)) if db().cards.has(card) else "",
+		ui.progression.level(champ_id) if champ_id != "" else 0, 84.0 if UITheme.phone_pages else 80.0)
+	por.name = "RunChampionPortrait"
+	por.set_meta("zoom_card", card)
+	por.tooltip_text = "Your deck, powers and relics"
+	por.pressed.connect(ui.open_run_viewer.bind("champion"))
+	row.add_child(por)
+	var stats = HBoxContainer.new()
+	stats.name = "RunStats"
+	stats.add_theme_constant_override("separation", 14)
+	stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(stats)
+	for st in [["heart", "%d/%d" % [s["nexus"], s["max_nexus"]], "Nexus health", "Nexus"], ["coin", str(s["gold"]), "Gold", "Gold"],
+			["card", str(s["deck"].size()), "Cards in your deck", "Deck"], ["power", str(s["powers"].size() + s.get("relics", []).size()), "Powers and relics", "Powers"],
+			["reroll", str(int(s.get("rerolls", 0))), "Rerolls", "Rerolls"], ["revive", str(int(s.get("revives", 0))), "Revives", "Revives"]]:
+		var col = VBoxContainer.new()
+		col.name = "RunStat_" + st[3]
+		col.add_theme_constant_override("separation", 0)
+		col.tooltip_text = st[2]
+		col.mouse_filter = Control.MOUSE_FILTER_PASS
+		stats.add_child(col)
+		var ic = StatIcon.make(st[0], 20 if UITheme.phone_pages else 18)
+		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		col.add_child(ic)
+		var v = ui._add_label(col, st[1], 17)
+		UITheme.heading(v, 17, UITheme.TEXT, 1, 800)
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# zoom and back to me down the right
+	var side = VBoxContainer.new()
+	side.name = "MapZoom"
+	side.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	side.anchor_left = 1.0
+	side.anchor_right = 1.0
+	side.anchor_top = 0.5
+	side.anchor_bottom = 0.5
+	side.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	side.grow_vertical = Control.GROW_DIRECTION_BOTH
+	side.offset_right = -14
+	side.add_theme_constant_override("separation", 8)
+	layer.add_child(side)
+	for z in [["+", 1.2, "Zoom in"], ["-", 1.0 / 1.2, "Zoom out"]]:
+		var b = ui._add_button(side, z[0], func(): pan.zoom_at(pan.size / 2.0, z[1]))
+		b.name = "MapZoom" + ("In" if z[1] > 1.0 else "Out")
+		b.custom_minimum_size = Vector2(52, 52) if UITheme.touch else Vector2(44, 44)
+		b.tooltip_text = z[2]
+		b.set_meta("compact", true)
+		b.add_theme_font_size_override("font_size", UITheme.fs(22))
 
 # Pixel centres of the stops on the map: columns from MapLayout (the road's order) and lanes it sorted so roads
 # cross as little as they can. "across" runs left to right, "up" from the bottom of the map to the top.
@@ -838,8 +926,77 @@ func _on_stop(id):
 	var n = run().node(id)
 	if n != null and AdventureFeel.previews(n) and (not run().available_nodes().has(id) or preview_battles()):
 		open_stop_preview(id)
+	elif n != null and run().available_nodes().has(id) and not run().state.has("guided") and preview_battles() and not token_walking:
+		open_stop_popup(id)
 	else:
 		_on_node(id)
+
+# Any other open stop (PoC's flow, 2026-12-08): a small card above it with its picture, what it is and TRAVEL.
+# Tapping the map elsewhere closes it. Off with "Battle details before going in" (then a tap goes straight there).
+func open_stop_popup(id):
+	close_stop_preview()
+	var n = run().node(id)
+	var veil = Control.new()
+	veil.name = "StopPopup"
+	veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_STOP
+	veil.z_index = 30
+	veil.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			close_stop_preview())
+	var panel = PanelContainer.new()
+	panel.name = "StopPopupPanel"
+	var sb = UITheme.glass(false, 10)
+	sb.bg_color = Color(0.03, 0.04, 0.10, 0.97)
+	sb.border_color = Color(UITheme.GOLD, 0.6)
+	sb.shadow_size = 14
+	sb.shadow_color = Color(0, 0, 0, 0.6)
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	var w = 330.0 if UITheme.phone_pages else 300.0
+	panel.custom_minimum_size = Vector2(w, 0)
+	veil.add_child(panel)
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	panel.add_child(box)
+	var pic = AdventureFeel.EnemyBanner.new()
+	pic.name = "StopPopupArt"
+	pic.art_file = scene_file(scene_id(n), "")
+	if pic.art_file == "":
+		pic.art_file = ArtFolder.find("adventures", str(run().state.get("adventure", "")))
+	pic.custom_minimum_size = Vector2(w - 24, 110 if UITheme.phone_pages else 120)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(pic)
+	var kind = ui._add_label(box, node_label(n).to_upper(), 22, UITheme.GOLD)
+	UITheme.heading(kind, 22, UITheme.GOLD, 4, 700)
+	kind.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if str(n.get("name", "")) != "":
+		var nm = ui._add_label(box, str(n["name"]), 14, UITheme.TEXT)
+		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var go = UITheme.primary(ui._add_button(box, "TRAVEL", go_from_preview.bind(str(id))))
+	go.name = "StopTravel"
+	go.custom_minimum_size.y = 54 if UITheme.phone_pages else 46
+	# above the stop when it is on screen, else in the middle
+	var at = Vector2(-1, -1)
+	var stop = ui.screen_root.find_child("Stop_" + str(id).validate_node_name(), true, false)
+	if stop != null and stop.is_inside_tree():
+		var r = stop.get_global_rect()
+		at = Vector2(r.get_center().x - w / 2.0, r.position.y - 290.0)
+	panel.position = at if at.x >= 0 else Vector2(200, 120)
+	if at.x >= 0 and ui.screen_root.size.x > 0:
+		panel.position.x = clamp(panel.position.x, 8.0, ui.screen_root.size.x - w - 8.0)
+		panel.position.y = clamp(panel.position.y, 8.0, max(8.0, ui.screen_root.size.y - 300.0))
+		if r_below(stop, panel):
+			panel.position.y = stop.get_global_rect().end.y + 8.0
+	stop_preview = veil
+	ui.screen_root.add_child(veil)
+	ui.sfx("click")
+
+# The card would cover the stop itself (a stop near the top): it goes under the stop instead.
+func r_below(stop, panel) -> bool:
+	var r = stop.get_global_rect()
+	return panel.position.y + 290.0 > r.position.y and r.position.y < 300.0
 
 # Holding a finger on a battle stop (or right-clicking it) shows its preview even when a tap would go straight in
 # (main.zoom_at asks here when no card is under the point). True when one opened.
@@ -957,6 +1114,7 @@ func _walk_token_to(id) -> bool:
 # ---------- reward choice ----------
 func show_reward():
 	var offer = run().state["offer"]
+	reward_pick = -1
 	var parts = _layout("Reward", true)
 	var main = parts[0]
 	var is_card = offer["kind"] in ["card", "loot"]
@@ -1023,13 +1181,22 @@ func show_reward():
 	skip_row.add_theme_constant_override("separation", 16)
 	main.add_child(skip_row)
 	var left = int(run().state.get("rerolls", 0))
-	var rb = ui._add_button(skip_row, "Reroll (%d left)" % left, _on_reroll)
-	rb.custom_minimum_size.x = 180
+	# PoC's foot (2026-12-08): SELECT takes the chosen one, REROLLS n beside it, Skip smaller
+	var sel = UITheme.primary(ui._add_button(skip_row, "SELECT", take_selected_reward))
+	sel.name = "RewardSelect"
+	sel.custom_minimum_size = Vector2(220, 56 if UITheme.phone_pages else 48)
+	sel.disabled = true
+	sel.tooltip_text = "Tap a choice, then Select (or tap it again)"
+	sel.visible = not run().state.has("guided")
+	reward_select = sel
+	var rb = ui._add_button(skip_row, "REROLLS %d" % left, _on_reroll)
+	rb.name = "RewardReroll"
+	rb.custom_minimum_size.x = 160
 	rb.disabled = run().why_cannot_reroll() != ""
 	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
-	if not rb.disabled:
-		UITheme.primary(rb)
-	ui._add_button(skip_row, "Skip", _on_reward.bind(-1)).custom_minimum_size.x = 160
+	var sk = ui._add_button(skip_row, "Skip", _on_reward.bind(-1))
+	sk.custom_minimum_size.x = 120
+	sk.flat = true
 	if ui.girlfriend_on() and not offer["options"].is_empty():   # Girlfriend mode: Posy picks for you
 		var pick = ui._add_button(skip_row, "Pick for me ♥", pick_for_me)
 		pick.name = "PickForMe"
@@ -1087,7 +1254,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 			var id = offer["options"][i]
 			var m = RewardFeel.PowerMedallion.new().setup(power_info(id), reward_rarity(offer["kind"], id), box)
 			m.name = "Medallion%d" % i
-			m.pressed.connect(_on_reward.bind(i))
+			m.pressed.connect(_press_reward.bind(i))
 			m.set_meta("ref_source", id)
 			row.add_child(m)
 			_hover(m, power_face(id))
@@ -1100,10 +1267,10 @@ func _build_reward_row(parent, offer, scale, wrap):
 			faces.append(_upgrade_offer(row, id, i, Callable(), (UPGRADE_CARD * scale).round(), true, icon, card))
 			continue
 		if offer["kind"] == "item":
-			faces.append(_item_offer(row, id["item"], id["card"], _on_reward.bind(i), card, "playable", icon))
+			faces.append(_item_offer(row, id["item"], id["card"], _press_reward.bind(i), card, "playable", icon))
 			continue
 		if offer["kind"] == "champion":
-			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _on_reward.bind(i), offer.get("support_items", {}).get(id, []), scale))
+			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale))
 			continue
 		var unit_item = run().offer_unit_item(id) if is_card and run() != null else ""
 		var info = ui._card_info(arrival(id, unit_item)) if is_card else power_info(id)
@@ -1114,14 +1281,56 @@ func _build_reward_row(parent, offer, scale, wrap):
 		var note = arrival_note(id, unit_item) if is_card else ""
 		if note != "":
 			detail = "%s\n\n%s" % [note, detail]
-		var b = ui._card_widget(row, info, "playable", card, false, _on_reward.bind(i), detail)
+		var holder = row
+		if unit_item != "" and db().items.has(unit_item):
+			# PoC (2026-12-08): the item a unit arrives with sits under its card, picture and words
+			holder = VBoxContainer.new()
+			holder.name = "RewardChoice%d" % i
+			holder.add_theme_constant_override("separation", 6)
+			row.add_child(holder)
+		var b = ui._card_widget(holder, info, "playable", card, false, _press_reward.bind(i), detail)
 		_hover(b, detail)
+		if holder != row:
+			_item_line(holder, unit_item, card.x, scale)
 		if fits != "":
 			_synergy_badge(b, scale)
 		faces.append(b)
 	_reward_faces = faces
 	_settle_labels(row)
 	return row
+
+# Under a reward card: the item it arrives with as a small picture, its name in its rarity's colour and its words.
+func _item_line(parent, item_id, width, scale):
+	var it = db().items[item_id]
+	var line = HBoxContainer.new()
+	line.name = "RewardItem"
+	line.add_theme_constant_override("separation", 6)
+	line.custom_minimum_size.x = width
+	line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	line.set_meta("ref_source", item_id)
+	parent.add_child(line)
+	item_icon(line, item_id, int(round(36 * clamp(scale, 0.7, 1.0))))
+	var words = VBoxContainer.new()
+	words.add_theme_constant_override("separation", 0)
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(words)
+	var nm = ui._add_label(words, str(it["name"]).to_upper(), 12)
+	UITheme.heading(nm, 12, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 1, 800)
+	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.custom_minimum_size.x = max(60.0, width - 44.0)
+	line.tooltip_text = "%s: %s" % [it["name"], it.get("text", "")]
+	nm.tooltip_text = line.tooltip_text
+	if UITheme.phone_pages:
+		nm.clip_text = false
+		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two short lines read better than a cut name
+		nm.max_lines_visible = 2
+		return   # phones: the name only (hold it for the words); the card keeps its height
+	var tx = ui._add_label(words, str(it.get("text", "")), 11, UITheme.DIM)
+	tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tx.max_lines_visible = 2
+	tx.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	tx.custom_minimum_size.x = max(60.0, width - 44.0)
 
 # An offered card as it will join the deck: a unit's own reward item (`extra`), the items its copies in the deck
 # already wear (items go on every copy) and bonus-star items (Discovery Star) on gained cards.
@@ -1605,6 +1814,29 @@ func power_face(id):
 	var p = db().ability_source(id)
 	var sets = RelicSets.describe(db(), id) if db().relics.has(RelicSets.RelicRanks.base_of(id)) else ""
 	return "%s\n%s power\n\n%s%s" % [p["name"], p.get("rarity", "common").capitalize(), p["text"], ("\n\n" + sets) if sets != "" else ""]
+
+# A tap on a reward choice: the first chooses it (the others dim, SELECT lights), a second tap on it takes it. The
+# guided adventure takes it at once (its coach says "tap a reward").
+func _press_reward(i):
+	if run().state.has("guided") or i == reward_pick:
+		_on_reward(i)
+		return
+	reward_pick = i
+	ui.sfx("click")
+	for j in range(_reward_faces.size()):
+		var f = _reward_faces[j]
+		if is_instance_valid(f):
+			f.modulate = Color.WHITE if j == i else Color(0.55, 0.57, 0.68)
+	for j in range(last_support_panels.size()):
+		var sp = last_support_panels[j]
+		if is_instance_valid(sp):
+			sp.modulate = Color.WHITE if j == i else Color(0.55, 0.57, 0.68)
+	if is_instance_valid(reward_select):
+		reward_select.disabled = false
+
+func take_selected_reward():
+	if reward_pick >= 0:
+		_on_reward(reward_pick)
 
 func _on_reward(i):
 	if i >= 0:

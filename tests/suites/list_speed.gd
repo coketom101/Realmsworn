@@ -64,7 +64,7 @@ func test_champion_roster_lists_every_champion():
 	ui.menus.show_champions()
 	var entries = ui.menus.roster_grid.get_children()
 	check(entries.size() == ui.db.champions.size(), "one roster entry per champion: %d" % entries.size())
-	check(entries[0] is VBoxContainer and entries[0].get_child(0) is CardWidget, "an entry holds the champion card")
+	check(entries[0] is VBoxContainer and str(entries[0].get_child(0).name).begins_with("Roster_"), "an entry holds the champion's portrait")
 	ui.show_cards()
 	check(ui.cards_ui.shown_ids.size() == min(ui.cards_ui.MAX_SHOWN, ui.cards_ui.lib.filtered(ui.cards_ui.filters).size()), "off screen the library builds at most %d cards" % ui.cards_ui.MAX_SHOWN)
 	ui.free()

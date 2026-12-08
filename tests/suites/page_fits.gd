@@ -135,7 +135,9 @@ func test_reward_choices_fit_the_page():
 	row = _reward(ui, "power", 3)
 	var before = ui.run.state["powers"].size()
 	screens._reward_faces[0].pressed.emit()
-	check(ui.run.state["powers"].size() == before + 1, "a fitted choice can be taken")
+	check(ui.run.state["powers"].size() == before and screens.reward_pick == 0, "a tap chooses a fitted choice")
+	screens._reward_faces[0].pressed.emit()
+	check(ui.run.state["powers"].size() == before + 1, "and a second tap takes it")
 	completed = true
 
 func test_shop_room_allows_for_its_scroll_bar():

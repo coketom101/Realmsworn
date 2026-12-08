@@ -599,3 +599,7 @@
 ## Sharper PC pictures (2026-12-08)
 - The first update to the build with the git JPEGs downloads the whole PC card art once more (~1.34 GB; the pictures' bytes all changed from WebP to JPEG).
 - The git card pictures are 704 px wide, so the full card view on a 1440p or larger screen (about 905 px wide) still stretches them a little; the 896 px originals are not in git.
+## PoC menus (2026-12-08)
+- The support champion pick still uses the three-panel layout (now tap then SELECT), not PoC's columns of card rows.
+- Rail and pill buttons on a phone are 60-62 px of the 600 px canvas (about 42 dp), a little under the 44 dp target, like the rest of the phone layout.
+- World map pins are placed by hand in assets/maps/world_maps.json; a new region or set without a place fails tests/suites/poc_menus.gd.

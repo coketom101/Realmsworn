@@ -10,7 +10,7 @@ extends RefCounted
 # The PC card art download (src/content/pc_art.gd) installs beside the .exe; when that folder can't be written it
 # uses user://art_pack, which then comes first (it holds the newer pictures).
 const EXTS = ["png", "jpg", "jpeg", "webp"]
-const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds", "scenes", "regions", "region_crests"]
+const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds", "scenes", "regions", "region_crests", "maps"]
 
 const PC_ART_FALLBACK = "user://art_pack"   # PcArt.FALLBACK_DIR
 static var _found = {}          # "kind|id" -> path ("" when there is none)

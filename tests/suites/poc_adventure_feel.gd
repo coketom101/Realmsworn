@@ -105,7 +105,7 @@ func test_battle_stop_preview():
 			if AdventureFeel.previews(ui.run.node(id)):
 				battle = id
 	if battle != "" and ui.run.state["status"] == "map":
-		# Settings > Gameplay "Battle details before going in" (off by default since the 0.40 playtest)
+		# Settings > Gameplay "Battle details before going in" (on by default again since 2.6: PoC's enemy panel)
 		ui.profile["settings"]["stop_preview"] = true
 		a._on_stop(battle)
 		var go = a.stop_preview.find_child("StopGo", true, false) if a.stop_preview != null else null

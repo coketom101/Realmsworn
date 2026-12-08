@@ -115,13 +115,15 @@ func test_event_healer_and_defeat_scene_art():
 func test_champion_page_hero_banner():
 	var ui = runner.make_adventure_ui()
 	ui.menus.show_champions("base:champ_veyra")
-	var hero = ui.screen_root.find_child("ChampionHero", true, false)
-	check(hero != null, "the champion's hero area sits on a glass panel")
-	var banner = ui.screen_root.find_child("HeroBanner", true, false)
-	check(banner != null and banner.art_file == ui.db.art_file(ui.db.champions["base:champ_veyra"]["card"]) and banner.art_file != "",
-		"the banner shows the champion's painting")
-	check(ui.screen_root.find_child("RosterPanel", true, false) != null and ui.screen_root.find_child("ChampionTabBody", true, false) != null,
-		"the roster and the tab body sit on glass panels")
+	# PoC's champion page (2026-12-08): portrait and sections on the left, the card on the right, the section body
+	# on a glass panel between them
+	check(ui.screen_root.find_child("ChampionNav", true, false) != null and ui.screen_root.find_child("ChampionPortrait", true, false) != null,
+		"the champion's portrait and section list sit on the left")
+	var card = ui.screen_root.find_child("ChampionCard", true, false)
+	check(card != null, "the champion card stands on the right")
+	check(ui.screen_root.find_child("ChampionTabBody", true, false) != null, "the section body sits on a glass panel")
+	ui.menus.show_champions()
+	check(ui.screen_root.find_child("RosterPanel", true, false) != null, "the roster is its own full page")
 	check(ui.menus.roster_grid != null and ui.menus.roster_grid.get_child_count() > 0, "the roster still lists champions")
 	completed = true
 

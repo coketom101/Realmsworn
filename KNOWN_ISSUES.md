@@ -597,3 +597,7 @@
   the unit's subtitle and the battle log; a set Snare has no face-down card picture on the board yet.
 - Surge pays its extra cost automatically whenever the mana is there; there is no way to decline it.
 - Sims of the 20 are in docs/balance (or the PR); champions are only ever buffed.
+
+## Sharper PC pictures (2026-12-08)
+- The first update to the build with the git JPEGs downloads the whole PC card art once more (~1.34 GB; the pictures' bytes all changed from WebP to JPEG).
+- The git card pictures are 704 px wide, so the full card view on a 1440p or larger screen (about 905 px wide) still stretches them a little; the 896 px originals are not in git.

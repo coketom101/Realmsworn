@@ -1253,9 +1253,13 @@ func fit_window_shape(window_size = null):
 			return
 		window_size = win.size
 	if UITheme.phone:
+		CardWidget.art_scale = 1.0   # phone pictures are small already (art pack): keep the layout-size tiers
 		fit_canvas()
 		return
 	var fit = SettingsModel.desktop_fit(window_size)
+	# screen pixels per layout pixel, so card pictures are picked for the size they are drawn on the screen
+	var base_size = SettingsModel.LAYOUT_SIZE if fit[1] else fit[0]
+	CardWidget.art_scale = max(1.0, min(float(window_size.x) / base_size.x, float(window_size.y) / base_size.y))
 	if win != null and owns_window():
 		var aspect = Window.CONTENT_SCALE_ASPECT_EXPAND if fit[1] else Window.CONTENT_SCALE_ASPECT_KEEP
 		if win.content_scale_aspect != aspect:

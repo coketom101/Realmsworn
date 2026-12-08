@@ -75,8 +75,40 @@ func test_small_cards_get_thumbnails():
 	CardWidget.clear_art_cache()
 	var thumb = CardWidget.card_texture(f, 100)
 	check(thumb != null and thumb.get_width() == CardWidget.THUMB_ART_WIDTH, "a roster-sized card gets a %d px picture" % CardWidget.THUMB_ART_WIDTH)
-	check(CardWidget.art_tier(100) == "thumb" and CardWidget.art_tier(140) == "small" and CardWidget.art_tier(300) == "full", "tiers by card width")
+	check(CardWidget.art_tier(100) == "thumb" and CardWidget.art_tier(300) == "small" and CardWidget.art_tier(500) == "large" and CardWidget.art_tier(600) == "full", "tiers by card width")
 	CardWidget.clear_art_cache()
+	completed = true
+
+# Pictures are picked by the size a card is drawn on the screen (2026-12-08, Thomas: PC pictures looked poor), so a
+# 1440p or 4K screen gets bigger copies than an 800 px tall window, never a small one stretched up.
+func test_tiers_follow_the_screen_size():
+	var was = CardWidget.art_scale
+	CardWidget.art_scale = 1.35   # 1080p
+	check(CardWidget.art_tier(112) == "thumb" and CardWidget.art_tier(170) == "small" and CardWidget.art_tier(300) == "large" and CardWidget.art_tier(400) == "full", "1080p tiers")
+	CardWidget.art_scale = 2.7    # 4K
+	check(CardWidget.art_tier(112) == "small" and CardWidget.art_tier(140) == "large" and CardWidget.art_tier(200) == "full", "4K tiers")
+	CardWidget.art_scale = 0.5    # a window smaller than the layout never asks for less than at 1x
+	check(CardWidget.art_tier(224) == "thumb" and CardWidget.art_tier(300) == "small", "small windows")
+	CardWidget.art_scale = was
+	completed = true
+
+# Shrunk copies are smooth: Godot's cubic resize reads only 4x4 source pixels, so a 704 px picture shrunk to 224
+# came out grainy. A fine checkerboard has to shrink to an even grey, not to a pattern.
+func test_shrunk_copies_are_smooth():
+	var img = Image.create(704, 905, false, Image.FORMAT_RGB8)
+	for y in range(905):
+		for x in range(704):
+			img.set_pixel(x, y, Color.WHITE if (x + y) % 2 == 0 else Color.BLACK)
+	var small = CardWidget._shrink(img, "thumb")
+	check(small.get_width() == CardWidget.THUMB_ART_WIDTH, "thumb width")
+	var lo = 1.0
+	var hi = 0.0
+	for y in range(20, 260, 7):
+		for x in range(20, 200, 7):
+			var v = small.get_pixel(x, y).get_luminance()
+			lo = min(lo, v)
+			hi = max(hi, v)
+	check(hi - lo < 0.12, "a fine pattern shrinks to an even grey (spread %.2f)" % (hi - lo))
 	completed = true
 
 func test_shrunk_pictures_are_saved_and_reused():
@@ -84,7 +116,7 @@ func test_shrunk_pictures_are_saved_and_reused():
 	CardWidget.clear_art_cache()
 	var path = CardWidget._thumb_path(f, "small")
 	DirAccess.remove_absolute(path)
-	CardWidget.card_texture(f, 140)
+	CardWidget.card_texture(f, 300)
 	check(FileAccess.file_exists(path), "the small copy is saved under %s" % CardWidget.THUMB_DIR)
 	var img = CardWidget._thumb_read(f, "small")
 	check(img is Image and img.get_width() == CardWidget.SMALL_ART_WIDTH, "and reads back at its size")

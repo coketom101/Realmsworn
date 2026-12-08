@@ -61,10 +61,12 @@ if [ "$AUDIO" = split ]; then
   fi
   "$PY" tools/windows/pc_audio.py manifest "$APCK" "$WORK" "$VERSION" "$URL_BASE" music_pack.json
 fi
-# Every art kind ArtFolder reads (cards, relics, powers, items, adventures, keywords, ...), with the JPEG pictures
-# saved as same-size WebP (about two thirds of the bytes, no visible change; tools/windows/pc_art.py, needs Pillow).
-# PC_ART=copy ships the pictures as they are in git; PC_ART_WIDTHS=cards:576,powers:400 would also scale kinds down.
-if [ "${PC_ART:-webp}" = "copy" ]; then
+# Every art kind ArtFolder reads (cards, relics, powers, items, adventures, keywords, ...), as they are in git
+# (2026-12-08, Thomas: "on pc the quality of the images are not good, can we raise them back to higher quality").
+# PC_ART=webp saves the JPEG pictures as same-size WebP q80 instead (tools/windows/pc_art.py, needs Pillow; about
+# two thirds of the bytes, 2.4 to 2.6 shipped that, but a second lossy pass: ~2 dB below the git JPEG), and
+# PC_ART_WIDTHS=cards:576,powers:400 would also scale kinds down.
+if [ "${PC_ART:-copy}" = "copy" ]; then
   mkdir -p "$DIR/art"
   cp art/README.txt "$DIR/art/"
   for src in art/*/; do

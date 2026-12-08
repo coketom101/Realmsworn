@@ -15,7 +15,7 @@ func test_imported_pictures_are_found_and_loaded():
 	var tex = CardWidget.texture(PACK_PICTURE)
 	check(tex is Texture2D, "CardWidget.texture gives a texture, never an Image")
 	CardWidget.clear_art_cache()
-	var small = CardWidget.card_texture(PACK_PICTURE, 140)
+	var small = CardWidget.card_texture(PACK_PICTURE, 300)
 	check(small is Texture2D and small.get_width() <= CardWidget.SMALL_ART_WIDTH, "a small card copy is made from it")
 	completed = true
 

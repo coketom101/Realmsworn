@@ -16,13 +16,13 @@ func _pics(n):
 func test_small_cards_get_small_pictures():
 	CardWidget.clear_art_cache()
 	var f = _pics(1)[0]
-	var small = CardWidget.card_texture(f, 140)
-	var big = CardWidget.card_texture(f, 300)
+	var small = CardWidget.card_texture(f, 300)
+	var big = CardWidget.card_texture(f, 600)
 	check(small != null and big != null, "both sizes load")
 	check(small.get_width() == CardWidget.SMALL_ART_WIDTH, "small copy is %d wide" % small.get_width())
 	check(big.get_width() > small.get_width(), "big preview keeps the full picture: %d" % big.get_width())
 	var loads = CardWidget.art_loads
-	check(CardWidget.card_texture(f, 120) == small and CardWidget.art_loads == loads, "cached: no second decode")
+	check(CardWidget.card_texture(f, 280) == small and CardWidget.art_loads == loads, "cached: no second decode")
 	CardWidget.clear_art_cache()
 	completed = true
 
@@ -56,7 +56,7 @@ func test_decoding_budget_spreads_loads_over_frames():
 	CardWidget.pending_art = false
 	check(CardWidget.card_texture(pics[1], 100, true) == null and CardWidget.pending_art, "the next waits for a later frame")
 	CardWidget.pending_art = false
-	check(CardWidget.card_texture(pics[1], 300, true) != null and not CardWidget.pending_art, "a big preview loads at once")
+	check(CardWidget.card_texture(pics[1], 600, true) != null and not CardWidget.pending_art, "a big preview loads at once")
 	check(CardWidget.card_texture(pics[1], 100, false) != null, "without a budget it loads now")
 	CardWidget.art_budget_usec = keep
 	CardWidget.async_art = true

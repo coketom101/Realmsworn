@@ -3554,3 +3554,9 @@ turtle, bear or phoenix), in Frostmere, Expansion 1. Built on the champions63 fr
   a ring 2.0 each. Tests tests/suites/chimes.gd. Art 37 pictures $0.85 (ledger
   /mnt/project-files/art/openai_run/celandine_ledger.jsonl), sheet /mnt/project-files/art/new_champions/celandine_galefair.jpg;
   ElevenLabs champion + Resonant sounds (33 credits).
+
+
+## Prestige re-tune on the unique stars (2026-12-07, thread "Add champion prestige tiers")
+- Gold tier numbers grow x5 (was x4) so Gold is a real step over Silver; Silver and Gold prestige enemies are a
+  little stronger (AdventureRun.PRESTIGE_ENEMY). Sims and numbers: docs/designs/champion_prestige.md
+  "Re-tune on the unique stars".

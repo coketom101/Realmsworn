@@ -49,13 +49,14 @@ func test_numbers_that_help_grow_and_harmful_ones_stay():
 	var rs = _ops(p1["abilities"], "round_start")
 	var dmg = rs.filter(func(e): return e["op"] == "damage")
 	var buffs = rs.filter(func(e): return e["op"] == "buff")
+	var gold = int(Prestige.DEFAULT_RULES["scale"][3])
 	check(not dmg.is_empty() and dmg.all(func(e): return int(e["amount"]) == 1), "damage to your own allies is never raised: " + str(dmg))
-	check(not buffs.is_empty() and buffs.all(func(e): return int(e["power"]) == 4), "a buff on your allies grows x4 at Gold: " + str(buffs))
+	check(not buffs.is_empty() and buffs.all(func(e): return int(e["power"]) == gold), "a buff on your allies grows with the Gold scale: " + str(buffs))
 	check(dmg.size() == 1 and buffs.size() == 2, "Gold triggers go off twice (the repeat leaves out the self-damage)")
 	var p6 = d.ability_source("base:star_veyra_6^1")
 	var hit = _ops(p6["abilities"], "round_end").filter(func(e): return e["op"] == "damage")[0]
 	check(typeof(hit["amount"]) == TYPE_DICTIONARY and hit["amount"].has("mul") and int(hit["amount"]["mul"][1]) == 2, "a counted hit on the enemy Nexus doubles at Bronze: " + str(hit))
-	check(p1["text"].contains("1 -> 4") and p1["text"].contains("Gold: goes off twice"), "the text shows the new numbers: " + p1["text"])
+	check(p1["text"].contains("1 -> %d" % gold) and p1["text"].contains("Gold: goes off twice"), "the text shows the new numbers: " + p1["text"])
 	check(not p1.has("universal") and int(p1["weight"]) == 0, "a tier version is never offered by itself")
 	completed = true
 

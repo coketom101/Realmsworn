@@ -19,7 +19,7 @@ Approved design (Claude Doc): https://claude.ai/artifact/9x9xsMgfi3MEZ7QftSwnAa
 | --- | --- | --- | --- | --- |
 | Bronze | x2 | once | as printed | 2-star: +1 mana gem |
 | Silver | x3 | twice | as printed | 2-star: +1 spell mana each Round Start |
-| Gold | x4 | twice | +1 unit | 4-star: Game Start draw the champion, it costs 1 less |
+| Gold | x5 (was x4) | twice | +1 unit | 4-star: Game Start draw the champion, it costs 1 less |
 | Diamond | x6 | three times | +1 unit | 6-star: Game Start summon the champion levelled once |
 
 - Applies to main star powers, bonus star powers, items (star items, Blessing, Discovery, Legend, signature) and
@@ -74,3 +74,15 @@ enemy=weaker only=<list> prestige=N`, or `champ_tier=N adv_tier=M`). 52 runs per
 - Tuned PRESTIGE_ENEMY: Silver Nexus x2.0 -> x2.3, stats x1.8 -> x2.0, effects x1.6 -> x1.75; Gold Nexus x3.0 -> x2.7,
   stats x2.4 -> x2.2, effects x2.0 -> x1.9. After: Silver 67%, Gold 62%. Bronze and Diamond left as they were.
 - Re-check after the star uniqueness rewrite (step 4) lands, since tier versions are built from the stars.
+
+## Re-tune on the unique stars (2026-12-07, after star step 4, PR 218)
+Same 26-champion sweep (list in the PR), now 4 runs each = 104 runs per line (about +-5 points).
+- Before: own tier Normal 87%, Bronze 70%, Silver 67%, Gold 60%, Diamond 58%; fresh (one tier below in the tier's
+  adventure) Bronze 22%, Silver 36%, Gold 53%, Diamond 30%.
+- Fresh Gold at 53% showed the Gold stars barely beat the Silver ones (same "twice", x4 vs x3). Gold numbers now
+  grow x5 (a buff, never a nerf), and the enemies follow: Silver Nexus x2.3 -> x2.5, effects x1.75 -> x1.8; Gold Nexus
+  x2.7 -> x3.0, stats x2.2 -> x2.35, effects x1.9 -> x2.0. Bronze and Diamond unchanged.
+- After: own Silver 64%, Gold 61% (Bronze 70%, Diamond 58% unchanged); fresh Silver 34%, Gold 39%, Diamond 37%.
+  Fresh Bronze stays 22%: raising Bronze enemies would make the first prestige step harsher, so it is left.
+- Thyra Glasswinter, Odran Rimeborn and Hinako Sorano get their unique stars in a later PR; their tier versions
+  follow on their own (built on demand).

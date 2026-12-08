@@ -53,18 +53,23 @@ func set_mood(m):
 	for t in layers:
 		t.material.set_shader_parameter("dim", DIM[m])
 
-static func _texture(path) -> Variant:
+static func _texture(path, max_width = 0) -> Variant:
 	var img = ArtFolder.load_image(path)
-	return null if img == null else ImageTexture.create_from_image(img)
+	if img == null:
+		return null
+	if max_width > 0 and img.get_width() > max_width:   # a dimmed painting mostly under the battle table: half size is plenty
+		img.resize(max_width, int(round(img.get_height() * float(max_width) / img.get_width())), Image.INTERPOLATE_BILINEAR)
+	return ImageTexture.create_from_image(img)
 
 # Shows the picture at `path` ("" for none). Returns true when the picture changed.
-func show_picture(path) -> bool:
+# max_width > 0 shrinks a wider picture to that width first (the battle's painting: less video memory).
+func show_picture(path, max_width = 0) -> bool:
 	path = str(path)
 	if path == current_path:
 		return false
 	var tex = null
 	if path != "":
-		tex = _texture(path)
+		tex = _texture(path, max_width)
 		if tex == null:
 			path = ""
 	if path == current_path:
@@ -86,7 +91,10 @@ func show_picture(path) -> bool:
 		if old.visible:
 			var from = float(old.material.get_shader_parameter("fade"))
 			tw.tween_method(func(v): old.material.set_shader_parameter("fade", v), from, 0.0, FADE_TIME)
-			tw.chain().tween_callback(func(): if layers[1] == old: old.visible = false)
+			tw.chain().tween_callback(func():
+				if layers[1] == old:
+					old.visible = false
+					old.texture = null)   # the faded-out picture no longer holds video memory
 	else:
 		fresh.material.set_shader_parameter("fade", 1.0)
 		old.material.set_shader_parameter("fade", 0.0)

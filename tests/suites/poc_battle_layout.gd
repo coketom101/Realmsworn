@@ -58,26 +58,58 @@ func test_gear_menu_holds_the_old_bar_buttons():
 	completed = true
 
 func test_each_side_owns_its_corner():
+	# PoC layout (2026-12-08): the enemy's plate top left in the bar, yours bottom left; the Nexus gems either side
+	# of the centre bar in the left column; your deck by your back row, the enemy's top right
 	var ui = make_ui(32)
 	var plates = [_named(ui.screen_root, "SidePlate0"), _named(ui.screen_root, "SidePlate1")]
 	check(plates[0] != null and plates[1] != null, "both name plates are drawn")
 	if plates[0] != null and plates[1] != null:
-		var col = plates[0].get_parent()
 		var me = ui.ME
 		var foe = 1 - me
 		var orb_me = ui.nexus_widgets[me]
 		var orb_foe = ui.nexus_widgets[foe]
-		check(plates[foe].get_index() == orb_foe.get_index() - 1, "the enemy plate sits right above the enemy Nexus")
-		check(plates[me].get_index() == orb_me.get_index() + 1, "your plate sits right below your Nexus")
-		check(col == orb_me.get_parent(), "plates and Nexus share the left column")
+		var col = orb_me.get_parent()
+		check(plates[foe].get_parent().name == "BattleBar" and plates[foe].get_index() == 0, "the enemy plate opens the top bar (top left)")
+		check(plates[me].get_parent() == col and plates[me].get_index() == col.get_child_count() - 1, "your plate is the last thing in the left column (bottom left)")
+		check(orb_foe.get_parent() == col and orb_foe.get_index() < orb_me.get_index(), "the enemy's Nexus above yours, both in the left column")
+		check(_named(col, "BattleMenuButton") != null, "the gear sits under the enemy plate, at the top of the left column")
+		check(_named(plates[foe], "PlateName%d" % foe).text == ui.side_name(foe), "the enemy plate names the battle")
 	var piles = ui.deck_piles
 	check(piles[0] != null and piles[1] != null, "both decks are shown")
 	if piles[0] != null and piles[1] != null:
 		var col_of = func(p): return p.get_parent().get_parent()
 		var me_col = col_of.call(piles[ui.ME])
-		check(me_col == ui.nexus_widgets[ui.ME].get_parent(), "your deck sits in the left column with your Nexus (astralab)")
+		check(me_col == ui.nexus_widgets[ui.ME].get_parent(), "your deck sits in the left column by your back row")
 		check(col_of.call(piles[1 - ui.ME]) != me_col, "the enemy's deck sits in the right column")
+	var table = _named(ui.screen_root, "BattleTable")
+	check(table != null and table.get_index() == 0, "the framed table is drawn under everything")
+	if table != null:
+		check(table.parts.size() == 5 and table.field_rect() is Rect2, "it knows the shelves, lanes and centre bar")
 	check(not _texts(ui.screen_root).has("YOUR BOARD") and not _texts(ui.screen_root).has("ENEMY BOARD"), "no placeholder words on the table")
+	check(ui.nexus_widgets[1 - ui.ME].shape == "gem", "the enemy's Nexus is a red gem (yours wears your Nexus style)")
+	ui.free()
+	completed = true
+
+func test_opening_hand_has_swap_buttons_and_who_attacks_first():
+	var ui = make_ui(34)
+	check(ui.game.phase == "mulligan", "the battle opens on the opening hand")
+	var n = ui.game.players[ui.ME]["hand"].size()
+	var first = _named(ui.screen_root, "Swap0")
+	check(first != null and first.text == "SWAP", "a SWAP button under the first card")
+	check(_named(ui.screen_root, "Swap%d" % (n - 1)) != null, "and under the last")
+	var who = _named(ui.screen_root, "MulliganFirst")
+	check(who != null and who.text == ("YOU ATTACK FIRST" if ui.game.first_attacker == ui.ME else "THE ENEMY ATTACKS FIRST"), "it says who attacks first")
+	check(_named(ui.screen_root, "MulliganTitle") != null, "a big heading over the cards")
+	check(ui._primary()[0] == "READY", "the dial says READY")
+	if first != null:
+		first.pressed.emit()
+	check(ui.mulligan_pick == [0], "SWAP marks the card to go back")
+	var again = _named(ui.screen_root, "Swap0")
+	check(again != null and again.text == "KEEP", "the button then offers to keep it")
+	check(ui._primary()[0] == "SWAP 1", "the dial counts the swaps")
+	if again != null:
+		again.pressed.emit()
+	check(ui.mulligan_pick.is_empty(), "KEEP takes it back")
 	ui.free()
 	completed = true
 

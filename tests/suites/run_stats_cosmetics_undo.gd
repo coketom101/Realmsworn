@@ -143,6 +143,12 @@ func test_a_finished_run_is_recapped_and_listed():
 	check(ui.run_history.runs.size() == 1 and ui.run_history.runs[0]["status"] == ui.run.state["status"], "the run is in the history once")
 	ui._apply_run_result()
 	check(ui.run_history.runs.size() == 1, "applying again does not add it twice")
+	# the experience page comes first (PoC layout); CONTINUE opens the results screen and it does not come back
+	ui.show_run()
+	check(ui.screen_root.find_child("XpResults", true, false) != null, "a finished run opens on the experience page")
+	ui._xp_results_done()
+	var xp_page = ui.screen_root.find_child("XpResults", true, false)
+	check((xp_page == null or not xp_page.visible) and ui.run.state.get("xp_seen", false), "Continue moves on to the results")
 	# results screen: recap tiles, best plays and powers
 	ui.show_run()
 	check(ui.screen_root.find_child("StatTile_Nexus_damage_dealt", true, false) != null, "damage dealt tile")
@@ -232,7 +238,7 @@ func test_cosmetics_show_in_battle_and_on_their_screen():
 	ui.start_game("base:enc_hours", 77)
 	ui._refresh()
 	check(ui.nexus_widgets[ui.ME] != null and ui.nexus_widgets[ui.ME].shape == "sun", "your Nexus uses the worn style")
-	check(ui.nexus_widgets[ui.FOE].shape == "planet", "the enemy Nexus keeps its own look")
+	check(ui.nexus_widgets[ui.FOE].shape == "gem", "the enemy Nexus keeps its own look")
 	check(ui.board_look().get("line", "") == "#ffc890", "the board theme is worn")
 	# the Cosmetics screen: every cosmetic with Wear, worn ones marked
 	ui.menus.show_cosmetics()

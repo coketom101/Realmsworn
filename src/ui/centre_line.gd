@@ -25,29 +25,32 @@ func setup(round_value, fight_on):
 	custom_minimum_size.y = 2
 	return self
 
+# PoC layout (2026-12-08): a gold rod in a dark groove across the framed field (battle_table.gd carries it on to the
+# screen's edges), a glint running along it, and the round number above its left end.
 func _draw():
 	var y = size.y / 2
 	var w = size.x
-	var steps = 24
-	for i in range(steps):
-		var a = float(i) / steps
-		var b = float(i + 1) / steps
-		# strongest in the middle, fading to nothing at the ends
-		var k = 1.0 - abs((a + b) - 1.0)
-		var col = UITheme.GOLD_BRIGHT.lerp(tint, 0.45) if lit else tint
-		draw_line(Vector2(w * a, y), Vector2(w * b, y), Color(col, (0.55 if lit else 0.35) * k), 1.5)
-		draw_line(Vector2(w * a, y), Vector2(w * b, y), Color(col, 0.10 * k), 6.0)
+	var gold = Color("#d9ad5c").lerp(tint, 0.15)
+	if lit:
+		gold = gold.lerp(UITheme.GOLD_BRIGHT, 0.4)
+	var t = 4.0 if size.x > 900 else 3.0
+	draw_line(Vector2(0, y), Vector2(w, y), Color("#2a1d0d"), t + 4)
+	draw_line(Vector2(0, y), Vector2(w, y), gold.darkened(0.15), t)
+	draw_line(Vector2(0, y - t * 0.3), Vector2(w, y - t * 0.3), Color(1.0, 0.89, 0.65, 0.55), 1.0)
+	if lit:
+		draw_line(Vector2(0, y), Vector2(w, y), Color(UITheme.GOLD_BRIGHT, 0.18), 12.0)
 	if beam_on:
 		var b = beam_at(Time.get_ticks_msec() / 1000.0)
 		var cx = w * b.x
-		var half = w * 0.09
-		var col = UITheme.GOLD_BRIGHT.lerp(tint, 0.55)
+		var half = w * 0.06
 		for i in range(8):
 			var f = float(i) / 8.0
 			var x0 = cx - half * (1.0 - f)
 			var x1 = cx + half * (1.0 - f) * 0.35
-			draw_line(Vector2(max(0.0, x0), y), Vector2(min(w, x1), y), Color(col, 0.10 * b.y), 1.5 + 3.0 * (1.0 - f))
+			draw_line(Vector2(max(0.0, x0), y), Vector2(min(w, x1), y), Color(1.0, 0.92, 0.7, 0.14 * b.y), 1.0 + 2.5 * (1.0 - f))
 	var font = UITheme.display(700, 4)
 	if font == null:
 		font = get_theme_default_font()
-	draw_string(font, Vector2(10, y - 8), "ROUND %d" % round_num, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(UITheme.DIM, 0.85))
+	var pos = Vector2(18, y - 9)
+	draw_string_outline(font, pos, "ROUND %d" % round_num, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.7))
+	draw_string(font, pos, "ROUND %d" % round_num, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.9, 0.7, 0.75))

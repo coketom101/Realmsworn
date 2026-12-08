@@ -11,7 +11,7 @@ var tint = Color(0.4, 0.7, 1.0)
 var label = ""
 var enemy = false
 var mark = "none"      # Nexus: "target" rings it while a Siege spell can aim at it (aim_layer.gd sets it too)
-var shape = "planet"   # Nexus style (Cosmetics): planet, sun, crystal or ring
+var shape = "gem"      # Nexus style (Cosmetics): gem (the cut gem in a gold setting, both sides' default), planet, sun, crystal, ring
 var phase_at = -1       # Nexus: a boss phase still to come at this health (src/ui/enemy_intent.gd), marked under the number
 var vertical = false
 var mana_from = []     # mana row: [mana, gems, spell mana] before the change being animated
@@ -43,13 +43,18 @@ var delta_s = 1.0:     # and its size
 		delta_s = v
 		queue_redraw()
 
+# The battle's Nexus (PoC layout, 2026-12-08): each side's Nexus is a cut gem in a gold setting on the table's
+# left edge, the enemy's red above the centre bar and yours blue below it, with its health beside it.
+const ENEMY_GEM = Color("#e2414f")
+const OWN_GEM = Color("#4d9bff")
+
 static func nexus(health, max_health, is_enemy):
 	var w = new()
 	w.kind = "nexus"
 	w.value = health
 	w.max_value = max_health
 	w.enemy = is_enemy
-	w.tint = Color("#9ff0c8") if is_enemy else Color("#ffd27a")
+	w.tint = ENEMY_GEM if is_enemy else OWN_GEM
 	w.custom_minimum_size = Vector2(150, 92)
 	w.mouse_filter = Control.MOUSE_FILTER_PASS
 	w.tooltip_text = "%s Nexus: %d of %d health" % ["Enemy" if is_enemy else "Your", health, max_health]
@@ -159,8 +164,11 @@ func _draw():
 			var pc = Vector2(44, size.y / 2 + bump)
 			var swell = 1.0 + 0.25 * flash
 			draw_set_transform(pc * (1.0 - swell), 0.0, Vector2.ONE * swell)
-			_draw_planet(pc, 34)
-			_draw_nexus_shape(pc, 34)
+			if shape == "gem":
+				_draw_gem(pc, 34)
+			else:
+				_draw_planet(pc, 34)
+				_draw_nexus_shape(pc, 34)
 			_draw_cracks(pc, 34)
 			if flash > 0.0:
 				draw_circle(pc, 34, Color(1, 1, 1, 0.45 * flash))
@@ -320,6 +328,56 @@ func _draw_nexus_shape(c, r):
 				var ang = TAU * i / 48.0
 				pts.append(c + Vector2(cos(ang) * (r + 12), sin(ang) * (r * 0.32)).rotated(-0.35))
 			draw_polyline(pts, Color(tint.lightened(0.35), 0.75), 2.2, true)
+
+# The cut gem: a wide eight-sided stone with a lighter table facet, alternating light and dark side facets, a gold
+# setting with three claws hugging its right side (where the health number sits) and a glint. Drawn, no picture.
+func _draw_gem(c, r):
+	for i in range(6):
+		draw_circle(c, r + 16 - i * 3, Color(tint, 0.03 + i * 0.012))
+	var rx = r * 1.08
+	var ry = r * 0.84
+	var outer = PackedVector2Array()
+	var inner = PackedVector2Array()
+	var table_c = c + Vector2(-r * 0.10, -r * 0.12)
+	for i in range(8):
+		var a = TAU * i / 8.0 + PI / 8.0
+		outer.append(c + Vector2(cos(a) * rx, sin(a) * ry))
+		inner.append(table_c + Vector2(cos(a) * rx * 0.52, sin(a) * ry * 0.50))
+	# the gold setting behind the stone: a thick crescent on the right, three claws
+	var gold = Color("#d6a64e")
+	var gold_dark = Color("#6b4a1c")
+	draw_arc(c, r + 3, -PI * 0.42, PI * 0.42, 32, gold_dark, 9.0, true)
+	draw_arc(c, r + 3, -PI * 0.40, PI * 0.40, 32, gold, 6.0, true)
+	draw_arc(c, r + 1, -PI * 0.38, PI * 0.38, 32, Color(1.0, 0.92, 0.7, 0.55), 1.5, true)
+	draw_colored_polygon(outer, tint.darkened(0.55))
+	# side facets: light towards the top left, dark towards the bottom right
+	for i in range(8):
+		var j = (i + 1) % 8
+		var mid = (outer[i] + outer[j]) / 2.0 - c
+		var light = clamp(0.5 - 0.5 * mid.normalized().dot(Vector2(0.7, 0.7)), 0.0, 1.0)
+		var col = tint.darkened(0.45).lerp(tint.lightened(0.25), light)
+		if i % 2 == 1:
+			col = col.darkened(0.12)
+		draw_colored_polygon(PackedVector2Array([outer[i], outer[j], inner[j], inner[i]]), col)
+	draw_colored_polygon(inner, tint.lightened(0.18))
+	draw_colored_polygon(PackedVector2Array([inner[4], inner[5], inner[6], table_c]), Color(1, 1, 1, 0.18))
+	for i in range(8):
+		draw_line(outer[i], inner[i], Color(1, 1, 1, 0.16), 1.0, true)
+	var ring = outer.duplicate()
+	ring.append(outer[0])
+	draw_polyline(ring, Color(tint.lightened(0.55), 0.85), 1.6, true)
+	var iring = inner.duplicate()
+	iring.append(inner[0])
+	draw_polyline(iring, Color(1, 1, 1, 0.28), 1.0, true)
+	# the claws over the stone's right edge
+	for k in [-0.3, 0.0, 0.3]:
+		var a = k * PI
+		var p = c + Vector2(cos(a) * rx * 0.97, sin(a) * ry * 0.97)
+		draw_circle(p, 3.6, gold_dark)
+		draw_circle(p, 2.6, gold)
+	# glint
+	draw_circle(c + Vector2(-r * 0.42, -r * 0.38), r * 0.10, Color(1, 1, 1, 0.75))
+	draw_circle(c + Vector2(-r * 0.42, -r * 0.38), r * 0.22, Color(1, 1, 1, 0.12))
 
 # A glowing planet: halo, shaded sphere with surface bands, rim light and a health arc.
 func _draw_planet(c, r):

@@ -53,6 +53,8 @@ func test_results_screen_panels():
 	ui.run.state["xp"] = 600
 	ui.show_run()
 	check(ui.run.state.get("applied", false), "the run's rewards are applied once")
+	check(ui.screen_root.find_child("XpTotal", true, false) != null and ui.screen_root.find_child("XpTotal", true, false).text == str(ui.run.state["result"]["xp"]), "the experience page comes first, with the XP earned")
+	ui._xp_results_done()
 	for n in ["ResultsHero", "HeroBanner", "XpBar", "ResultsStats"]:
 		check(ui.screen_root.find_child(n, true, false) != null, "the results screen has %s" % n)
 	var bar = ui.screen_root.find_child("XpBar", true, false)

@@ -1578,7 +1578,7 @@ func test_every_screen_draws_in_the_new_style():
 	check(ui.render_count == before + 7, "menu, adventures, battles, 3 champion tabs and constellation draw: %d" % (ui.render_count - before))
 	check(ui.CardWidget != null and UITheme.display(700, 2) != null, "display font loads from assets/fonts")
 	ui.start_game("base:enc_hours", 5)
-	check(ui._primary()[0] == "KEEP", "ring offers to keep the opening hand")
+	check(ui._primary()[0] == "READY", "ring offers to keep the opening hand")
 	ui._on_hand(0)
 	check(ui._primary()[0] == "SWAP 1", "ring counts mulligan swaps")
 	ui._on_hand(0)

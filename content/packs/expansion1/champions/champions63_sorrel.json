@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_sorrel",
+      "name": "Sorrel Blackthorn",
+      "card": "expansion1:sorrel",
+      "region": "Hollowfen",
+      "homeland": "the poison gardens of Gall Mere",
+      "description": "Sorrel grows the deadliest garden in the Hollowfen and tends it with gloves she never takes off. One scratch from her thorns is enough, and she shares her thorns generously.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "defence"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_sorrel",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_seed_of_the_black_rose",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:bog_hydra",
+        "expansion1:toxic_spores"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:toxic_toad",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Toxic Toads start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:thorn_asp"
+            ]
+          },
+          "text": "Add a Thorn Asp to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:fen_viper",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Fen Vipers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_seed_of_the_black_rose"
+            ]
+          },
+          "text": "Unlock the Seed of the Black Rose relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:gall_gardener",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Gall Gardeners start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:sorrel",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:rot_moth",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Rot Moths start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:nightshade_kiss",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Nightshade Kisss start with Thrift Rune (cost 1 less)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_death"
+      ],
+      "reward_cards": [
+        "expansion1:thorn_asp",
+        "expansion1:poison_garden",
+        "expansion1:gallmere_lurker"
+      ]
+    }
+  ]
+}

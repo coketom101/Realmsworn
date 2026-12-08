@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_mabyn_1",
+      "name": "First Draft",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mabyn",
+      "text": "Game Start: Create an Epic of the First Dawn in hand and count 1 Chronicle toward Mabyn's level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:epic_of_the_first_dawn"
+            },
+            {
+              "op": "add_counter",
+              "counter": "chronicles",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mabyn_2",
+      "name": "Spare Ink",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mabyn",
+      "text": "Game Start: Gain 1 mana gem and create a Turn the Page in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:turn_the_page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mabyn_3",
+      "name": "Ink That Remembers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mabyn",
+      "text": "When a Chronicle of yours ends: Create a random Chronicle.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:tale_of_the_wandering_star"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:ballad_of_twin_moons"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:chronicle_of_the_falling_sky"
+                  }
+                ]
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "chronicle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mabyn_4",
+      "name": "Season of Plenty",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mabyn",
+      "text": "Round Start: Ripen.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "ripen",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mabyn_5",
+      "name": "Margins Full of Stars",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mabyn",
+      "text": "Mabyn carries Starlit Quill (+1|+2, Barrier). When a Chronicle of yours ends: Grant your strongest ally +2|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "chronicle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_mabyn_6",
+      "name": "The Endless Book",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_mabyn",
+      "text": "When your fifth Chronicle ends: You win.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the endless book is finished"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "chronicle"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "chronicles"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

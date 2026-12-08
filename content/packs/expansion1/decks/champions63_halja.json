@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_halja",
+      "name": "Keeper of the Key (starter)",
+      "champion": "expansion1:halja",
+      "format": "starter",
+      "cards": {
+        "expansion1:halja": 2,
+        "expansion1:the_seeking_rite": 2,
+        "expansion1:shard_of_rime": 1,
+        "expansion1:shard_of_embers": 1,
+        "expansion1:shard_of_stone": 1,
+        "expansion1:shard_of_gales": 1,
+        "expansion1:shard_of_night": 1,
+        "expansion1:shard_seeker": 2,
+        "expansion1:rune_warden": 2,
+        "expansion1:fivefold_ward": 1,
+        "expansion1:hrimhall_sentry": 2,
+        "expansion1:keepers_hound": 2,
+        "expansion1:rime_scout": 2
+      }
+    }
+  ]
+}

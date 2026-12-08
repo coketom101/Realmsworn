@@ -1,0 +1,823 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:pascal",
+      "name": "Pascal Brightbow",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Reprise your last spell. Level up: You have Reprised 3 spells.",
+      "level_up": {
+        "counter": "reprises",
+        "at_least": 3,
+        "into": "expansion1:pascal_2"
+      },
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:pascal_2",
+      "name": "Pascal, Twice-Encored",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and Round Start: Reprise your last spell, costing 1 less. Level up: You have Reprised 7 spells.",
+      "level_up": {
+        "counter": "reprises",
+        "at_least": 7,
+        "into": "expansion1:pascal_3"
+      },
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:pascal_3",
+      "name": "Pascal, Maestro of the Tides",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:reprise",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last",
+              "amount": 1,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Reprise your last 2 spells, costing 1 less. When you cast a spell: Grant me +1|+0.",
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:sea_shanty",
+      "name": "Sea Shanty",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "buff",
+              "target": "chosen",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +1|+1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:shout_for_more",
+      "name": "Shout for More",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "effects": [
+        {
+          "op": "reprise",
+          "pick": "last",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Reprise your last spell, costing 1 less. Draw 1.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:tidal_refrain",
+      "name": "Tidal Refrain",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to all enemies.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:harbour_fiddler",
+      "name": "Harbour Fiddler",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:choir_of_gulls",
+      "name": "Choir of Gulls",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Reprise your last spell.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:wave_crash",
+      "name": "Wave Crash",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              2
+            ]
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "target": "chosen",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:lighthouse_stage",
+      "name": "Lighthouse Stage",
+      "type": "landmark",
+      "cost": 3,
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Reprise your last spell.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:chorus_captain",
+      "name": "Chorus Captain",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant all allies +1|+0 this round.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:final_verse",
+      "name": "Final Verse",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "effects": [
+        {
+          "op": "reprise",
+          "pick": "last",
+          "amount": 2,
+          "count": 3
+        }
+      ],
+      "text": "Reprise your last 3 spells. They cost 2 less.",
+      "rarity": "epic",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:one_more_time",
+      "name": "One More Time!",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "reprise",
+          "pick": "last",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Reprise your last spell, costing 2 less. Draw 1.",
+      "champion_spell_of": "expansion1:pascal",
+      "rarity": "epic",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:deckhand_drummer",
+      "name": "Deckhand Drummer",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Grant me +1|+0 this round.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_pascal",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:tavern_tenor",
+      "name": "Tavern Tenor",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Reprise your last spell.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_pascal",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:salt_spray",
+      "name": "Salt Spray",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "damage",
+              "target": "chosen",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to an enemy.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_pascal",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:rousing_shanty",
+      "name": "Rousing Shanty",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:storm"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "min": [
+              {
+                "counter": "spells_cast_round"
+              },
+              3
+            ]
+          },
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Grant all allies +1|+0.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_pascal",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:harbour_bard",
+      "name": "Harbour Bard",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "costliest"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Reprise your costliest spell.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_pascal",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:echoing_cove",
+      "name": "Echoing Cove",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If you cast 2 or more spells this round, Reprise your last spell.",
+      "rarity": "rare",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_pascal",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:breath_of_brine",
+      "name": "Breath of Brine",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "reprise",
+          "pick": "random"
+        }
+      ],
+      "text": "Heal an ally 3. Reprise a random spell.",
+      "rarity": "common",
+      "region": "Saltspire",
+      "support_of": "expansion1:champ_pascal",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:siren_of_the_spire",
+      "name": "Siren of the Spire",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Reprise your last 2 spells.",
+      "rarity": "epic",
+      "region": "Saltspire",
+      "subtypes": [
+        "deepkin"
+      ],
+      "support_of": "expansion1:champ_pascal",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:roving_songster",
+      "name": "Roving Songster",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Reprise your last spell.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Saltspire",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    },
+    {
+      "id": "expansion1:repeat_performance",
+      "name": "Repeat Performance",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "keywords": [
+        "expansion1:reprise"
+      ],
+      "effects": [
+        {
+          "op": "reprise",
+          "pick": "last",
+          "amount": 1
+        }
+      ],
+      "text": "Reprise your last spell, costing 1 less.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "region": "Saltspire",
+      "art": {
+        "motif": "wave",
+        "hue": 190
+      }
+    }
+  ]
+}

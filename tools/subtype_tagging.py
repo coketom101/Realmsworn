@@ -66,6 +66,8 @@ PACK_SUBTYPES = {
     ],
     "expansion1": [
         ("charge", "Charge", "Charges", ["Gearhaven"], "Ottoline's Armed landmarks: they plant themselves when drawn and go off when their countdown ends."),
+        ("keyshard", "Key Shard", "Key Shards", ["Frostmere"], "Halja's five Key Shards: hold all five different ones in hand and you win."),
+        ("chronicle", "Chronicle", "Chronicles", ["Starweald"], "Mabyn's Chronicles: landmarks told in three chapters."),
     ],
 }
 

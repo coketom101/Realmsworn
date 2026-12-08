@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:key_shard",
+      "name": "Key Shard",
+      "text": "There are five different Key Shards. Hold all five in your hand at once and you win. Each is also a spell, so every cast is a choice: its effect, or the key.",
+      "ai_value": 0.3,
+      "board_fx": "frost"
+    }
+  ]
+}

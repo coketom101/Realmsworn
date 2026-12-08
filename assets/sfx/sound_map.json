@@ -2687,6 +2687,16 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:bane": {
+   "v": "blade",
+   "root": 66,
+   "notes": [
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "expansion1:blaze": {
    "v": "crackle",
    "root": 46,
@@ -2719,6 +2729,29 @@
    ],
    "gap": 0.09,
    "len": 0.6,
+   "gain": 0.4
+  },
+  "expansion1:chronicle": {
+   "v": "wood",
+   "root": 78,
+   "notes": [
+    0,
+    4
+   ],
+   "gap": 0.06,
+   "len": 0.15,
+   "gain": 0.4
+  },
+  "expansion1:coalesce": {
+   "v": "pluck",
+   "root": 75,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
    "gain": 0.4
   },
   "expansion1:companion": {
@@ -2789,6 +2822,17 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:fealty": {
+   "v": "pluck",
+   "root": 52,
+   "notes": [
+    0,
+    4
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "expansion1:fireproof": {
    "v": "crackle",
    "root": 58,
@@ -2821,6 +2865,16 @@
    ],
    "gap": 0.09,
    "len": 0.5,
+   "gain": 0.4
+  },
+  "expansion1:key_shard": {
+   "v": "ice",
+   "root": 83,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
    "gain": 0.4
   },
   "expansion1:kiln": {
@@ -2922,6 +2976,27 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:regalia": {
+   "v": "wood",
+   "root": 75,
+   "notes": [
+    0,
+    12
+   ],
+   "gap": 0.06,
+   "len": 0.15,
+   "gain": 0.4
+  },
+  "expansion1:reprise": {
+   "v": "whoosh",
+   "root": 63,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
   "expansion1:resonant": {
    "v": "bell",
    "root": 69,
@@ -2966,9 +3041,32 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:ripen": {
+   "v": "wood",
+   "root": 65,
+   "notes": [
+    0,
+    6
+   ],
+   "gap": 0.06,
+   "len": 0.15,
+   "gain": 0.4
+  },
   "expansion1:rite": {
    "v": "bell",
    "root": 75,
+   "notes": [
+    0,
+    7,
+    12
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:ruin": {
+   "v": "bell",
+   "root": 74,
    "notes": [
     0,
     7,
@@ -5307,6 +5405,15 @@
     14
    ]
   },
+  "expansion1:aurenne": {
+   "theme": "iron dominion",
+   "notes": [
+    0,
+    7,
+    8,
+    22
+   ]
+  },
   "expansion1:brannoc": {
    "theme": "cinderforge",
    "notes": [
@@ -5433,6 +5540,15 @@
     20
    ]
   },
+  "expansion1:halja": {
+   "theme": "frostmere",
+   "notes": [
+    0,
+    0,
+    5,
+    15
+   ]
+  },
   "expansion1:hallam": {
    "theme": "oakhallow",
    "notes": [
@@ -5449,6 +5565,15 @@
     8,
     19,
     22
+   ]
+  },
+  "expansion1:hettle": {
+   "theme": "thornwild",
+   "notes": [
+    0,
+    5,
+    14,
+    21
    ]
   },
   "expansion1:hrodna": {
@@ -5514,6 +5639,15 @@
     19
    ]
   },
+  "expansion1:kragmaw": {
+   "theme": "crimson reach",
+   "notes": [
+    8,
+    11,
+    23,
+    30
+   ]
+  },
   "expansion1:livia": {
    "theme": "iron dominion",
    "notes": [
@@ -5521,6 +5655,15 @@
     8,
     15,
     22
+   ]
+  },
+  "expansion1:mabyn": {
+   "theme": "starweald",
+   "notes": [
+    0,
+    4,
+    16,
+    23
    ]
   },
   "expansion1:marisol": {
@@ -5602,6 +5745,15 @@
     9,
     12,
     17
+   ]
+  },
+  "expansion1:pascal": {
+   "theme": "saltspire",
+   "notes": [
+    0,
+    0,
+    9,
+    12
    ]
   },
   "expansion1:pell": {
@@ -5701,6 +5853,15 @@
     15,
     15,
     20
+   ]
+  },
+  "expansion1:sorrel": {
+   "theme": "hollowfen",
+   "notes": [
+    0,
+    0,
+    10,
+    14
    ]
   },
   "expansion1:tansy": {
@@ -6279,6 +6440,8 @@
   "expansion1:ambrel_3": "expansion1:ambrel",
   "expansion1:annis_2": "expansion1:annis",
   "expansion1:annis_3": "expansion1:annis",
+  "expansion1:aurenne_2": "expansion1:aurenne",
+  "expansion1:aurenne_3": "expansion1:aurenne",
   "expansion1:brannoc_2": "expansion1:brannoc",
   "expansion1:brannoc_3": "expansion1:brannoc",
   "expansion1:brynja_2": "expansion1:brynja",
@@ -6309,10 +6472,14 @@
   "expansion1:grenna_3": "expansion1:grenna",
   "expansion1:hadda_2": "expansion1:hadda",
   "expansion1:hadda_3": "expansion1:hadda",
+  "expansion1:halja_2": "expansion1:halja",
+  "expansion1:halja_3": "expansion1:halja",
   "expansion1:hallam_2": "expansion1:hallam",
   "expansion1:hallam_3": "expansion1:hallam",
   "expansion1:hask_2": "expansion1:hask",
   "expansion1:hask_3": "expansion1:hask",
+  "expansion1:hettle_2": "expansion1:hettle",
+  "expansion1:hettle_3": "expansion1:hettle",
   "expansion1:hrodna_2": "expansion1:hrodna",
   "expansion1:hrodna_3": "expansion1:hrodna",
   "expansion1:hulda_2": "expansion1:hulda",
@@ -6327,8 +6494,12 @@
   "expansion1:juniper_3": "expansion1:juniper",
   "expansion1:kesh_2": "expansion1:kesh",
   "expansion1:kesh_3": "expansion1:kesh",
+  "expansion1:kragmaw_2": "expansion1:kragmaw",
+  "expansion1:kragmaw_3": "expansion1:kragmaw",
   "expansion1:livia_2": "expansion1:livia",
   "expansion1:livia_3": "expansion1:livia",
+  "expansion1:mabyn_2": "expansion1:mabyn",
+  "expansion1:mabyn_3": "expansion1:mabyn",
   "expansion1:marisol_2": "expansion1:marisol",
   "expansion1:marisol_3": "expansion1:marisol",
   "expansion1:mordecai_2": "expansion1:mordecai",
@@ -6347,6 +6518,8 @@
   "expansion1:ottavia_3": "expansion1:ottavia",
   "expansion1:ottoline_2": "expansion1:ottoline",
   "expansion1:ottoline_3": "expansion1:ottoline",
+  "expansion1:pascal_2": "expansion1:pascal",
+  "expansion1:pascal_3": "expansion1:pascal",
   "expansion1:pell_2": "expansion1:pell",
   "expansion1:pell_3": "expansion1:pell",
   "expansion1:peregrine_2": "expansion1:peregrine",
@@ -6369,6 +6542,8 @@
   "expansion1:sigrun_3": "expansion1:sigrun",
   "expansion1:sola_2": "expansion1:sola",
   "expansion1:sola_3": "expansion1:sola",
+  "expansion1:sorrel_2": "expansion1:sorrel",
+  "expansion1:sorrel_3": "expansion1:sorrel",
   "expansion1:tansy_2": "expansion1:tansy",
   "expansion1:tansy_3": "expansion1:tansy",
   "expansion1:teodric_2": "expansion1:teodric",

@@ -1,0 +1,957 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:aurenne",
+      "name": "Aurenne the Uncrowned",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "expansion1:regalia"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "regalia"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Claim the Regalia. Round Start: If you hold the Regalia, grant me +1|+1. Level up: You have held the Regalia at 3 Round Starts.",
+      "level_up": {
+        "counter": "regalia_rounds",
+        "at_least": 3,
+        "into": "expansion1:aurenne_2"
+      },
+      "subtypes": [
+        "knight"
+      ],
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:aurenne_2",
+      "name": "Aurenne, Crowned in Iron",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:regalia",
+        "expansion1:fealty"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "regalia"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "max": [
+                  1,
+                  {
+                    "div": [
+                      {
+                        "region_count": "Iron Dominion"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Claim the Regalia. Round Start: If you hold it, grant all allies +1|+0 per 2 Iron Dominion allies. Level up: Allies struck the enemy Nexus 5 times.",
+      "level_up": {
+        "counter": "nexus_strikes",
+        "at_least": 5,
+        "into": "expansion1:aurenne_3"
+      },
+      "subtypes": [
+        "knight"
+      ],
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:aurenne_3",
+      "name": "Aurenne, Queen of the Iron Throne",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:regalia",
+        "expansion1:fealty",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "regalia"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": {
+                "min": [
+                  {
+                    "region_count": "Iron Dominion"
+                  },
+                  5
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Claim the Regalia. Round Start: If you hold it, draw 1 and grant all allies +1|+1. When I attack: Attackers get +1|+0 per Iron Dominion ally (up to +5).",
+      "subtypes": [
+        "knight"
+      ],
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:pretenders_page",
+      "name": "Pretender's Page",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:regalia"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "regalia",
+              "conditions": [
+                {
+                  "type": "not",
+                  "condition": {
+                    "type": "holds_regalia"
+                  }
+                },
+                {
+                  "type": "not",
+                  "condition": {
+                    "type": "holds_regalia",
+                    "side": "enemy"
+                  }
+                }
+              ]
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "holds_regalia"
+                    },
+                    {
+                      "type": "holds_regalia",
+                      "side": "enemy"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If nobody holds the Regalia, claim it. Otherwise grant me +1|+1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:iron_courtier",
+      "name": "Iron Courtier",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:fealty"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "sub": [
+                  {
+                    "region_count": "Iron Dominion"
+                  },
+                  1
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me +1|+0 for each other Iron Dominion ally.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:crownguard",
+      "name": "Crownguard",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If you hold the Regalia, grant your weakest ally +2|+2.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:usurpers_cut",
+      "name": "Usurper's Cut",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "holds_regalia",
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+0 and Elusive this round. If the enemy holds the Regalia, draw 1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:coronation",
+      "name": "Coronation",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "regalia"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Claim the Regalia. Grant all allies +1|+1.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:throne_herald",
+      "name": "Throne Herald",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:regalia"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "regalia"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Claim the Regalia. Draw 1.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:royal_procession",
+      "name": "Royal Procession",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:royal_guard"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If you hold the Regalia, summon a Royal Guard.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:royal_guard",
+      "name": "Royal Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "challenger"
+      ],
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "token": true,
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:throne_knight",
+      "name": "Throne Knight",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:fealty"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: If you hold the Regalia, grant other attacking allies +1|+1 this round.",
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:iron_oath",
+      "name": "Iron Oath",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:fealty"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "min": [
+              {
+                "region_count": "Iron Dominion"
+              },
+              3
+            ]
+          },
+          "health": {
+            "min": [
+              {
+                "region_count": "Iron Dominion"
+              },
+              3
+            ]
+          },
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+1 for each Iron Dominion ally (up to +3|+3).",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:seize_the_crown",
+      "name": "Seize the Crown",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "regalia"
+        },
+        {
+          "op": "buff",
+          "target": "strongest_ally",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Claim the Regalia. Grant your strongest ally +2|+2.",
+      "champion_spell_of": "expansion1:aurenne",
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:crown_squire",
+      "name": "Crown Squire",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you hold the Regalia, grant me +1|+1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_aurenne",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:banner_of_fealty",
+      "name": "Banner of Fealty",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "holds_regalia"
+              }
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "text": "Grant all allies +1|+0. If you hold the Regalia, grant them +1|+1 instead.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_aurenne",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:gilded_shieldman",
+      "name": "Gilded Shieldman",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you hold the Regalia, grant me Barrier.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_aurenne",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:court_spy",
+      "name": "Court Spy",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I strike the enemy Nexus: Draw 1.",
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "expansion1:champ_aurenne",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:kingmakers_decree",
+      "name": "Kingmaker's Decree",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "regalia"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Claim the Regalia. Draw 2.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_aurenne",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:iron_marshal",
+      "name": "Iron Marshal",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:fealty"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant other allies +1|+1.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "expansion1:champ_aurenne",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:crown_vault",
+      "name": "Crown Vault",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: If you hold the Regalia, grant your weakest ally +1|+1.",
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_aurenne",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:royal_charge",
+      "name": "Royal Charge",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "quick_attack",
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "text": "Grant all allies +1|+1 this round. If you hold the Regalia, they also get Quick Attack this round.",
+      "rarity": "epic",
+      "region": "Iron Dominion",
+      "support_of": "expansion1:champ_aurenne",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:crownless_wanderer",
+      "name": "Crownless Wanderer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:regalia"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia",
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If the enemy holds the Regalia, draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Iron Dominion",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    },
+    {
+      "id": "expansion1:pretenders_claim",
+      "name": "Pretender's Claim",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "regalia"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Claim the Regalia. Grant an ally +1|+1.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "region": "Iron Dominion",
+      "art": {
+        "motif": "crown",
+        "hue": 30
+      }
+    }
+  ]
+}

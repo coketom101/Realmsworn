@@ -1761,6 +1761,16 @@
     "Your worse self is coming for you."
    ]
   },
+  "expansion1:aurenne": {
+   "champion": "expansion1:champ_aurenne",
+   "name": "Aurenne the Uncrowned",
+   "play": [
+    "That crown has my name on it. I'm taking it back."
+   ],
+   "level": [
+    "Kneel. The Uncrowned is crowned."
+   ]
+  },
   "expansion1:brannoc": {
    "champion": "expansion1:champ_brannoc",
    "name": "Brannoc Emberjaw",
@@ -1911,6 +1921,16 @@
     "Out of the kiln. My golems walk."
    ]
   },
+  "expansion1:halja": {
+   "champion": "expansion1:champ_halja",
+   "name": "Halja Fivefold",
+   "play": [
+    "Five shards. One door. Keep it shut."
+   ],
+   "level": [
+    "Four shards glow. The door listens."
+   ]
+  },
   "expansion1:hallam": {
    "champion": "expansion1:champ_hallam",
    "name": "Hallam Oakes",
@@ -1929,6 +1949,16 @@
    ],
    "level": [
     "LOUDER! All of you, attack!"
+   ]
+  },
+  "expansion1:hettle": {
+   "champion": "expansion1:champ_hettle",
+   "name": "Hettle Mossbrood",
+   "play": [
+    "Come here, little ones. Huddle close."
+   ],
+   "level": [
+    "Three small, one big. That's how moss grows."
    ]
   },
   "expansion1:hrodna": {
@@ -2001,6 +2031,16 @@
     "Faster! Everybody on the beat!"
    ]
   },
+  "expansion1:kragmaw": {
+   "champion": "expansion1:champ_kragmaw",
+   "name": "Kragmaw the Ruinous",
+   "play": [
+    "GRRRMMMM."
+   ],
+   "level": [
+    "The ground shakes. The small things are gone."
+   ]
+  },
   "expansion1:livia": {
    "champion": "expansion1:champ_livia",
    "name": "Treasurer Livia Coinwright",
@@ -2009,6 +2049,16 @@
    ],
    "level": [
     "The books balance in my favour."
+   ]
+  },
+  "expansion1:mabyn": {
+   "champion": "expansion1:champ_mabyn",
+   "name": "Mabyn Pagewright",
+   "play": [
+    "Once upon a time... and it's coming true now."
+   ],
+   "level": [
+    "New chapter! Turn the page, quick!"
    ]
   },
   "expansion1:marisol": {
@@ -2099,6 +2149,16 @@
    ],
    "level": [
     "Chain reaction! Lovely!"
+   ]
+  },
+  "expansion1:pascal": {
+   "champion": "expansion1:champ_pascal",
+   "name": "Pascal Brightbow",
+   "play": [
+    "Last song of the night! ...Or is it?"
+   ],
+   "level": [
+    "Encore! Encore! Fine, one more!"
    ]
   },
   "expansion1:pell": {
@@ -2209,6 +2269,16 @@
    ],
    "level": [
     "The orchard bears fruit at last."
+   ]
+  },
+  "expansion1:sorrel": {
+   "champion": "expansion1:champ_sorrel",
+   "name": "Sorrel Blackthorn",
+   "play": [
+    "Don't touch the flowers, dear. Or do."
+   ],
+   "level": [
+    "My garden blooms. Everything in it bites."
    ]
   },
   "expansion1:tansy": {

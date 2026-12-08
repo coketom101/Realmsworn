@@ -1,0 +1,670 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:sorrel",
+      "name": "Sorrel Blackthorn",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "expansion1:bane"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "expansion1:bane",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your weakest other ally Bane. Level up: Bane has killed 4 units.",
+      "level_up": {
+        "counter": "bane_kills",
+        "at_least": 4,
+        "into": "expansion1:sorrel_2"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:sorrel_2",
+      "name": "Sorrel, the Nightshade",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:bane",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "expansion1:bane",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally Bane. Level up: Bane has killed 8 units.",
+      "level_up": {
+        "counter": "bane_kills",
+        "at_least": 8,
+        "into": "expansion1:sorrel_3"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:sorrel_3",
+      "name": "Sorrel, Queen of Poisons",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:bane",
+        "quick_attack",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "expansion1:bane",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:bane"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant all allies Bane this round. When an ally with Bane kills a unit: Grant it +1|+1.",
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:toxic_toad",
+      "name": "Toxic Toad",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "expansion1:bane"
+      ],
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:thorn_asp",
+      "name": "Thorn Asp",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "expansion1:bane",
+        "challenger"
+      ],
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:envenom",
+      "name": "Envenom",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:bane"
+      ],
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:bane",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Bane.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:nightshade_kiss",
+      "name": "Nightshade Kiss",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:bane"
+      ],
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:bane",
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "quick_attack",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Bane and Quick Attack this round.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:poison_garden",
+      "name": "Poison Garden",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "expansion1:bane",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally Bane.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:hemlock_hag",
+      "name": "Hemlock Hag",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:bane"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "expansion1:bane",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your strongest other ally Bane.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:rot_moth",
+      "name": "Rot Moth",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_ally",
+              "keyword": "expansion1:bane",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Grant a random ally Bane.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:gallmere_lurker",
+      "name": "Gallmere Lurker",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "expansion1:bane",
+        "tough"
+      ],
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:gall_gardener",
+      "name": "Gall Gardener",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:bane"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an ally with Bane kills a unit: Draw 1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:blackthorn_draught",
+      "name": "Blackthorn Draught",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:bane",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "challenger",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Bane and Challenger.",
+      "champion_spell_of": "expansion1:sorrel",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:fen_viper",
+      "name": "Fen Viper",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "expansion1:bane"
+      ],
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_sorrel",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:witchweed_gatherer",
+      "name": "Witchweed Gatherer",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:envenom"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create an Envenom.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_sorrel",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:toxic_spores",
+      "name": "Toxic Spores",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:bane"
+      ],
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "expansion1:bane",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant all allies Bane this round.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_sorrel",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:leech_hag",
+      "name": "Leech Hag",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "expansion1:bane",
+        "lifesteal"
+      ],
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_sorrel",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:sap_strangler",
+      "name": "Sap Strangler",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "expansion1:bane",
+        "challenger"
+      ],
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "treant"
+      ],
+      "support_of": "expansion1:champ_sorrel",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:blight_cauldron",
+      "name": "Blight Cauldron",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "expansion1:bane",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your strongest ally Bane this round.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_sorrel",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:barbed_snare",
+      "name": "Barbed Snare",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:bane"
+      ],
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:bane",
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "tough",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Bane and Tough this round.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_sorrel",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:bog_hydra",
+      "name": "Bog Hydra",
+      "type": "unit",
+      "cost": 6,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "expansion1:bane",
+        "regeneration"
+      ],
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_sorrel",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:pit_adder",
+      "name": "Pit Adder",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "expansion1:bane"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:deadly_draught",
+      "name": "Deadly Draught",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:bane"
+      ],
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "expansion1:bane",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Bane this round.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "claw",
+        "hue": 275
+      }
+    }
+  ]
+}

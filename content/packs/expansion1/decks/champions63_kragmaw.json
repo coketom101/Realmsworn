@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_kragmaw",
+      "name": "the Ruinous (starter)",
+      "champion": "expansion1:kragmaw",
+      "format": "starter",
+      "cards": {
+        "expansion1:kragmaw": 2,
+        "expansion1:call_of_ruin": 2,
+        "expansion1:ruinsworn_cultist": 2,
+        "expansion1:herald_of_ruin": 2,
+        "expansion1:causeway_stalker": 2,
+        "expansion1:taste_of_ruin": 2,
+        "expansion1:rubble_gnasher": 2,
+        "expansion1:crumbling_earth": 2,
+        "expansion1:rubble_crow": 2,
+        "expansion1:hollow_out": 2
+      }
+    }
+  ]
+}

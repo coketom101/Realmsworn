@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_hettle",
+      "name": "Mossmother (starter)",
+      "champion": "expansion1:hettle",
+      "format": "starter",
+      "cards": {
+        "expansion1:hettle": 2,
+        "expansion1:bloom_together": 2,
+        "expansion1:moss_sprout": 2,
+        "expansion1:bramble_pup": 2,
+        "expansion1:spore_puff": 2,
+        "expansion1:fungal_twins": 2,
+        "expansion1:root_burst": 2,
+        "expansion1:bog_beetle": 2,
+        "expansion1:lichen_crawler": 2,
+        "expansion1:compost": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_aurenne_1",
+      "name": "Rightful Heir",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurenne",
+      "text": "Game Start: Create a Seize the Crown in hand and count 1 Round Start with the Regalia toward Aurenne's level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:seize_the_crown"
+            },
+            {
+              "op": "add_counter",
+              "counter": "regalia_rounds",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aurenne_2",
+      "name": "Heir's Purse",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurenne",
+      "text": "Game Start: Gain 1 mana gem and create a Pretender's Page in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:pretenders_page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aurenne_3",
+      "name": "Crown of Iron",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurenne",
+      "text": "When you claim the Regalia: Grant all allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "regalia_claimed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aurenne_4",
+      "name": "Heavy Is the Head",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurenne",
+      "text": "Round Start: If you hold the Regalia, draw 1 more.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aurenne_5",
+      "name": "Sworn Banners",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurenne",
+      "text": "Aurenne carries Red-Stone Circlet (+1|+2, Tough). When you summon an Iron Dominion ally: Grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_region",
+              "region": "Iron Dominion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_aurenne_6",
+      "name": "Long Live the Queen",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_aurenne",
+      "text": "Round Start: If you hold the Regalia and have held it at 6 Round Starts, you win.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "the Uncrowned is crowned"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "regalia_rounds"
+              },
+              "op": ">=",
+              "right": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

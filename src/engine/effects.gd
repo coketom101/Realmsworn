@@ -1055,7 +1055,7 @@ static func run(c, effect, ctx, depth = 0):
 			for t in targets(c, effect.get("target", "self"), ctx):
 				c.coalesce(c.find_unit(t))
 		"reprise":
-			# Reprise (Ottavio): a spell you cast this battle returns as a Fleeting copy costing amount less (count copies).
+			# Reprise (Pascal): a spell you cast this battle returns as a Fleeting copy costing amount less (count copies).
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				if not c.reprise(p, str(effect.get("pick", "last")), max(0, amount)):
 					break

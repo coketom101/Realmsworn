@@ -338,6 +338,18 @@
    "text": "She shows you who you could be. You will not like it."
   },
   {
+   "id": "expansion1:mark_aurenne",
+   "name": "Mark of the Uncrowned",
+   "champion": "expansion1:champ_aurenne",
+   "power": "expansion1:power_mark_aurenne",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She has never worn it. She has never stopped chasing it."
+  },
+  {
    "id": "expansion1:mark_ruska",
    "name": "Mark of the Longship",
    "champion": "expansion1:champ_ruska",
@@ -734,6 +746,54 @@
    "text": "Every pilgrim on the stair gets a chime. Every chime gets a pilgrim."
   },
   {
+   "id": "expansion1:mark_halja",
+   "name": "Mark of the Fivefold Key",
+   "champion": "expansion1:champ_halja",
+   "power": "expansion1:power_mark_halja",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Five pieces. One door. Nobody should open it. She might."
+  },
+  {
+   "id": "expansion1:mark_hettle",
+   "name": "Mark of the Mossmother",
+   "champion": "expansion1:champ_hettle",
+   "power": "expansion1:power_mark_hettle",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Three small things, held close, are never small again."
+  },
+  {
+   "id": "expansion1:mark_kragmaw",
+   "name": "Mark of the Ruinous",
+   "champion": "expansion1:champ_kragmaw",
+   "power": "expansion1:power_mark_kragmaw",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It does not hate the small things. It just does not see them."
+  },
+  {
+   "id": "expansion1:mark_mabyn",
+   "name": "Mark of the Star-Scribe",
+   "champion": "expansion1:champ_mabyn",
+   "power": "expansion1:power_mark_mabyn",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every story is already written. She only reads it out loud."
+  },
+  {
    "id": "expansion1:mark_odran",
    "name": "Mark of the Spirit-Walker",
    "champion": "expansion1:champ_odran",
@@ -756,6 +816,30 @@
     "gemstones": 50
    },
    "text": "Everything ends on time."
+  },
+  {
+   "id": "expansion1:mark_pascal",
+   "name": "Mark of the Encore",
+   "champion": "expansion1:champ_pascal",
+   "power": "expansion1:power_mark_pascal",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "No song is ever really finished. It only waits for the crowd."
+  },
+  {
+   "id": "expansion1:mark_sorrel",
+   "name": "Mark of the Nightshade",
+   "champion": "expansion1:champ_sorrel",
+   "power": "expansion1:power_mark_sorrel",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Beautiful, patient, and never to be touched."
   },
   {
    "id": "expansion1:mark_wynn_6",
@@ -1092,6 +1176,18 @@
     "gemstones": 150
    },
    "text": "The water remembers every face it has ever shown."
+  },
+  {
+   "id": "expansion1:mark_aurenne_6",
+   "name": "Mark of the Red-Stone Crown",
+   "champion": "expansion1:champ_aurenne",
+   "power": "expansion1:power_mark_aurenne_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The throne is iron so that it outlasts every queen. Except one."
   },
   {
    "id": "expansion1:mark_ruska_6",
@@ -1490,6 +1586,54 @@
    "text": "When the whole mountain sings, nobody stands still."
   },
   {
+   "id": "expansion1:mark_halja_6",
+   "name": "Mark of the Sealed Vault",
+   "champion": "expansion1:champ_halja",
+   "power": "expansion1:power_mark_halja_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Behind the door is something very cold and very patient."
+  },
+  {
+   "id": "expansion1:mark_hettle_6",
+   "name": "Mark of the Green Tide",
+   "champion": "expansion1:champ_hettle",
+   "power": "expansion1:power_mark_hettle_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The moss does not hurry. It does not have to."
+  },
+  {
+   "id": "expansion1:mark_kragmaw_6",
+   "name": "Mark of the World-Ender",
+   "champion": "expansion1:champ_kragmaw",
+   "power": "expansion1:power_mark_kragmaw_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Cities are only rubble that has not happened yet."
+  },
+  {
+   "id": "expansion1:mark_mabyn_6",
+   "name": "Mark of the Starlit Margin",
+   "champion": "expansion1:champ_mabyn",
+   "power": "expansion1:power_mark_mabyn_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The last page is the one she writes first."
+  },
+  {
    "id": "expansion1:mark_odran_6",
    "name": "Mark of the Unleashed",
    "champion": "expansion1:champ_odran",
@@ -1512,6 +1656,30 @@
     "gemstones": 150
    },
    "text": "Tick, tick, tick."
+  },
+  {
+   "id": "expansion1:mark_pascal_6",
+   "name": "Mark of the Tides' Song",
+   "champion": "expansion1:champ_pascal",
+   "power": "expansion1:power_mark_pascal_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The sea learned his song and sings it back every night."
+  },
+  {
+   "id": "expansion1:mark_sorrel_6",
+   "name": "Mark of the Poison Queen",
+   "champion": "expansion1:champ_sorrel",
+   "power": "expansion1:power_mark_sorrel_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Her garden is open to everyone. Once."
   }
  ]
 }

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:bane",
+      "name": "Bane",
+      "text": "Any unit I strike dies.",
+      "abilities": [
+        {
+          "trigger": "on_strike_unit",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "bane_kills",
+              "amount": 1
+            },
+            {
+              "op": "kill",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.4,
+      "board_fx": "mist"
+    }
+  ]
+}

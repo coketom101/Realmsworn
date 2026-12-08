@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_pascal",
+      "name": "the Encore (starter)",
+      "champion": "expansion1:pascal",
+      "format": "starter",
+      "cards": {
+        "expansion1:pascal": 2,
+        "expansion1:one_more_time": 2,
+        "expansion1:sea_shanty": 2,
+        "expansion1:shout_for_more": 2,
+        "expansion1:harbour_fiddler": 2,
+        "expansion1:choir_of_gulls": 2,
+        "expansion1:wave_crash": 2,
+        "expansion1:deckhand_drummer": 2,
+        "expansion1:salt_spray": 2,
+        "expansion1:tavern_tenor": 2
+      }
+    }
+  ]
+}

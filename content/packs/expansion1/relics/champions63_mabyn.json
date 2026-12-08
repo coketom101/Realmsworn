@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_never_closing_book",
+      "name": "Never-Closing Book",
+      "rarity": "epic",
+      "text": "Mabyn only. Game Start: Create a random Chronicle in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:tale_of_the_wandering_star"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:ballad_of_twin_moons"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:chronicle_of_the_falling_sky"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_mabyn"
+    }
+  ]
+}

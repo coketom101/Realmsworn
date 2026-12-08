@@ -1,0 +1,1071 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:halja",
+      "name": "Halja Fivefold",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "expansion1:key_shard"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "halja_three",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "hand_distinct": "keyshard"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a Key Shard. Round End: If you hold 3 different Key Shards, count it. Level up: Counted once.",
+      "level_up": {
+        "counter": "halja_three",
+        "at_least": 1,
+        "into": "expansion1:halja_2"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:halja_2",
+      "name": "Halja, Keeper of Four",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:key_shard",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "halja_four",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "hand_distinct": "keyshard"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and Round Start: Draw a Key Shard. Round End: If you hold 4 different Key Shards, count it. Level up: Counted once.",
+      "level_up": {
+        "counter": "halja_four",
+        "at_least": 1,
+        "into": "expansion1:halja_3"
+      },
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:halja_3",
+      "name": "Halja, the Fivefold Key",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:key_shard",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_rime"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_embers"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_stone"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_gales"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_night"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "hand_distinct": "keyshard"
+              },
+              "health": {
+                "hand_distinct": "keyshard"
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a Key Shard. Round Start: Create a random Key Shard. Grant all allies +1|+1 for each different Key Shard you hold.",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shard_of_rime",
+      "name": "Shard of Rime",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:key_shard"
+      ],
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Frostbite an enemy. Draw 1.",
+      "subtypes": [
+        "keyshard"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shard_of_embers",
+      "name": "Shard of Embers",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:key_shard"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to an enemy.",
+      "subtypes": [
+        "keyshard"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shard_of_stone",
+      "name": "Shard of Stone",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:key_shard"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 3,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+3.",
+      "subtypes": [
+        "keyshard"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shard_of_gales",
+      "name": "Shard of Gales",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:key_shard"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Draw 1. Grant an ally Elusive this round.",
+      "subtypes": [
+        "keyshard"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shard_of_night",
+      "name": "Shard of Night",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:key_shard"
+      ],
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen",
+          "max_power": 3
+        }
+      ],
+      "text": "Kill an enemy follower with 3 or less Power.",
+      "subtypes": [
+        "keyshard"
+      ],
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shard_seeker",
+      "name": "Shard Seeker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_rime"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_embers"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_stone"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_gales"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_night"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a random Key Shard.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rune_warden",
+      "name": "Rune Warden",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "hand_distinct": "keyshard"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If you hold 3 or more different Key Shards, grant all allies +1|+1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:vault_of_the_key",
+      "name": "Vault of the Key",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Draw a Key Shard.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:fivefold_ward",
+      "name": "Fivefold Ward",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
+            "hand_distinct": "keyshard"
+          },
+          "health": {
+            "hand_distinct": "keyshard"
+          },
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+1 for each different Key Shard in your hand.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:hrimhall_sentry",
+      "name": "Hrimhall Sentry",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_rime"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_embers"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_stone"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_gales"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_night"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Create a random Key Shard.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:vault_breaker",
+      "name": "Vault Breaker",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "hand_distinct": "keyshard"
+              },
+              "health": {
+                "hand_distinct": "keyshard"
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a Key Shard. Grant me +1|+1 for each different Key Shard in your hand.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:the_seeking_rite",
+      "name": "The Seeking Rite",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1,
+          "subtype": "keyshard"
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "create",
+                "card": "expansion1:shard_of_rime"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:shard_of_embers"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:shard_of_stone"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:shard_of_gales"
+              }
+            ],
+            [
+              {
+                "op": "create",
+                "card": "expansion1:shard_of_night"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "Draw a Key Shard and create a random Key Shard.",
+      "champion_spell_of": "expansion1:halja",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rime_scout",
+      "name": "Rime Scout",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Draw a Key Shard.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_halja",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:keepers_hound",
+      "name": "Keeper's Hound",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a Key Shard.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_halja",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:glacier_sentry",
+      "name": "Glacier Sentry",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_halja",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:glittering_squall",
+      "name": "Glittering Squall",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": {
+            "hand_distinct": "keyshard"
+          }
+        }
+      ],
+      "text": "Deal 1 to all enemies for each different Key Shard in your hand.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_halja",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:frozen_archive",
+      "name": "Frozen Archive",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "hand_distinct": "keyshard"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If you hold 4 or more different Key Shards, draw 1.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_halja",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:oracle_of_the_north",
+      "name": "Oracle of the North",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_rime"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_embers"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_stone"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_gales"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_night"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a random Key Shard. Draw 1.",
+      "rarity": "rare",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "support_of": "expansion1:champ_halja",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:ice_lock",
+      "name": "Ice Lock",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "strongest_enemy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Frostbite the strongest enemy. Draw 1.",
+      "rarity": "common",
+      "region": "Frostmere",
+      "support_of": "expansion1:champ_halja",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:winter_colossus",
+      "name": "Winter Colossus",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_rime"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_embers"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_stone"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_gales"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_night"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a random Key Shard.",
+      "rarity": "epic",
+      "region": "Frostmere",
+      "subtypes": [
+        "giant"
+      ],
+      "support_of": "expansion1:champ_halja",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:shard_hunter",
+      "name": "Shard Hunter",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_rime"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_embers"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_stone"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_gales"
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "expansion1:shard_of_night"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a random Key Shard.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "subtypes": [
+        "rimeborn"
+      ],
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    },
+    {
+      "id": "expansion1:rimecut",
+      "name": "Rimecut",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "enemy_unit",
+        "ally_unit"
+      ],
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "chosen2",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Frostbite an enemy. Grant an ally +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Frostmere",
+      "art": {
+        "motif": "snowflake",
+        "hue": 200
+      }
+    }
+  ]
+}

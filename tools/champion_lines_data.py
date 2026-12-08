@@ -202,6 +202,13 @@ _B = {
 # ---------- Expansion 1 ----------
 _E = {
     "annis": ("Look in the bowl. See who you could be.", "Your worse self is coming for you."),
+    "aurenne": ("That crown has my name on it. I'm taking it back.", "Kneel. The Uncrowned is crowned."),
+    "mabyn": ("Once upon a time... and it's coming true now.", "New chapter! Turn the page, quick!"),
+    "hettle": ("Come here, little ones. Huddle close.", "Three small, one big. That's how moss grows."),
+    "kragmaw": ("GRRRMMMM.", "The ground shakes. The small things are gone."),
+    "sorrel": ("Don't touch the flowers, dear. Or do.", "My garden blooms. Everything in it bites."),
+    "halja": ("Five shards. One door. Keep it shut.", "Four shards glow. The door listens."),
+    "pascal": ("Last song of the night! ...Or is it?", "Encore! Encore! Fine, one more!"),
     "ruska": ("Land, strike, and gone with the tide.", "The longships are beached. Raid!"),
     "vexa": ("The crowd wants a show. I pick the fights.", "Bloodsand loves me. Give them blood!"),
     "hrodna": ("Shield walls break. So do skulls.", "The maul swings wider now."),

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_pascal_1",
+      "name": "Warm-Up",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pascal",
+      "text": "Game Start: Create a Sea Shanty in hand and count 1 Reprise toward Pascal's level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:sea_shanty"
+            },
+            {
+              "op": "add_counter",
+              "counter": "reprises",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pascal_2",
+      "name": "Tip Jar",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pascal",
+      "text": "Game Start: Gain 1 mana gem and create a Shout for More in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:shout_for_more"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pascal_3",
+      "name": "Standing Ovation",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pascal",
+      "text": "Round End: Reprise your last spell.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pascal_4",
+      "name": "Crowd Favourite",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pascal",
+      "text": "Your Reprised spells cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "reprise_discount",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pascal_5",
+      "name": "Sing Along",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pascal",
+      "text": "Pascal carries Salt-Worn Lute (+1|+2, SpellShield). When you cast a spell: Grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_pascal_6",
+      "name": "The Endless Encore",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_pascal",
+      "text": "Round Start: Reprise your last 3 spells, costing 2 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last",
+              "amount": 2,
+              "count": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

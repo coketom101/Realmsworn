@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_broken_key_ring",
+      "name": "Broken Key Ring",
+      "rarity": "epic",
+      "text": "Halja only. Game Start: Draw a Key Shard.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_halja"
+    }
+  ]
+}

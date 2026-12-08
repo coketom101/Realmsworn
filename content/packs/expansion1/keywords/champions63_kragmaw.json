@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:ruin",
+      "name": "Ruin",
+      "text": "Ruin N: When I attack, the N weakest enemy followers die.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": {
+                "stacks": "expansion1:ruin"
+              },
+              "effects": [
+                {
+                  "op": "add_counter",
+                  "counter": "ruined",
+                  "amount": 1,
+                  "conditions": [
+                    {
+                      "type": "compare",
+                      "left": {
+                        "count": "enemies"
+                      },
+                      "op": ">=",
+                      "right": 1
+                    }
+                  ]
+                },
+                {
+                  "op": "kill",
+                  "target": "weakest_enemy_follower"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "ai_value": 1.2,
+      "board_fx": "embers"
+    }
+  ]
+}

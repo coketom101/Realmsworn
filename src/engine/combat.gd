@@ -950,7 +950,7 @@ func _cast(item):
 	if many.size() > 1:
 		cast_info["event_targets"] = ctx["targets"].duplicate()   # every pick of a multi-target spell (copy_spell)
 	players[item["player"]]["saga"] = cast_info.duplicate(true)   # Saga: the last spell cast this round
-	# Reprise (Ottavio): every spell cast this battle, oldest first (plain card ids); op reprise reads it.
+	# Reprise (Pascal): every spell cast this battle, oldest first (plain card ids); op reprise reads it.
 	if not players[item["player"]].has("spent_spells"):
 		players[item["player"]]["spent_spells"] = []
 	players[item["player"]]["spent_spells"].append(db.base_of(db.strip_mods(str(item["card"]))))
@@ -2645,9 +2645,11 @@ func _pack_kw(u, short) -> String:
 			return kw
 	return short
 
-# Reprise (Ottavio): a spell you cast this battle comes back to hand as a Fleeting copy that costs `less` less.
-# pick: last, costliest or random. Each cast can be Reprised once (the copy's own cast adds a new entry). Counter reprises.
+# Reprise (Pascal): a spell you cast this battle comes back to hand as a Fleeting copy that costs `less` less (plus
+# the counter reprise_discount, a star rule). pick: last, costliest or random. Each cast can be Reprised once (the
+# copy's own cast adds a new entry). Counter reprises.
 func reprise(p, pick = "last", less = 0) -> bool:
+	less += int(players[p]["counters"].get("reprise_discount", 0))
 	var spent = players[p].get("spent_spells", [])
 	if spent.is_empty() or players[p]["hand"].size() >= MAX_HAND:
 		return false

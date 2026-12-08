@@ -1632,6 +1632,38 @@
       ]
     },
     {
+      "id": "expansion1:item_signet_of_fealty",
+      "name": "Signet of Fealty",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: If you hold the Regalia, grant me +2|+2.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "holds_regalia"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_aurenne"
+      ]
+    },
+    {
       "id": "expansion1:item_raiders_horn",
       "name": "Raider's Horn",
       "rarity": "rare",
@@ -2636,6 +2668,105 @@
       ]
     },
     {
+      "id": "expansion1:item_shard_compass",
+      "name": "Shard Compass",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: Draw a Key Shard.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "keyshard"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_halja"
+      ]
+    },
+    {
+      "id": "expansion1:item_moss_charm",
+      "name": "Moss Charm",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Summon a Moss Sprout.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:moss_sprout"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_hettle"
+      ]
+    },
+    {
+      "id": "expansion1:item_rubble_crown",
+      "name": "Rubble Crown",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Give me 1 Ruin.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "expansion1:ruin",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_kragmaw"
+      ]
+    },
+    {
+      "id": "expansion1:item_ink_of_ages",
+      "name": "Ink of Ages",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "landmarks",
+      "text": "When summoned: Ripen.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "ripen",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_mabyn"
+      ]
+    },
+    {
       "id": "expansion1:item_bone_charm",
       "name": "Bone Charm",
       "rarity": "rare",
@@ -2684,6 +2815,56 @@
       ],
       "champions": [
         "expansion1:champ_ottoline"
+      ]
+    },
+    {
+      "id": "expansion1:item_tuning_shell",
+      "name": "Tuning Shell",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Reprise your last spell.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reprise",
+              "pick": "last"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_pascal"
+      ]
+    },
+    {
+      "id": "expansion1:item_thorn_of_gall_mere",
+      "name": "Thorn of Gall Mere",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Grant me Bane.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "expansion1:bane",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_sorrel"
       ]
     }
   ]

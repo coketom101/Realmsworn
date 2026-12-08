@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:coalesce",
+      "name": "Coalesce",
+      "text": "When summoned: If 2 other copies of me are on your board, I take them in. I get their Power and Health, they are gone, and some of us grow into something bigger.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "coalesce",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "bubble"
+    }
+  ]
+}

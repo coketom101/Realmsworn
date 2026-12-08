@@ -783,8 +783,10 @@ func _adventure_tabs(page, active):
 	UITheme.tab(ui._add_button(tabs, "Adventures", show_adventures), active == "adventures").custom_minimum_size = Vector2(170, 36)
 	UITheme.tab(ui._add_button(tabs, "Modes", show_modes), active == "modes").custom_minimum_size = Vector2(170, 36)
 
+# Adventure on the home menu (and "Start a new adventure"): the one-screen setup page on the champion played last,
+# where the champion, the adventure and everything else are chosen (src/ui/adventure_setup.gd open_home).
 func show_champion_first():
-	adventure_setup().show_champion_first()
+	adventure_setup().open_home()
 
 func show_journey_champions():
 	show_champion_first()

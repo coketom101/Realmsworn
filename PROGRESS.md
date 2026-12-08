@@ -3674,3 +3674,24 @@ Checked Volley blades and ability damage on 2.4 (PC 1x/3x, phone; `tools/anim_fr
   Ottoline charge has `on_summon` advance_countdown on it, explained in the Armed keyword text. Test
   tests/suites/ottoline_bombs.gd (test_planted_bomb_ticks_the_soonest_one). Sim (champion_matchups games=4 vs 40 base):
   89% -> 99%, average 3.9 rounds.
+
+## Adventure on one screen, looks per champion, slow pages (2026-12-08, thread "Put adventure setup on one screen")
+- Thomas: "we click adventure we can choose the champion and adventure, change all the details we want". Adventure on
+  the home menu (and "Start a new adventure" after a run) now opens the setup page straight away
+  (AdventureSetup.open_home) on the champion played last (profile "last_champion", saved on EMBARK), Champion tab open.
+- Setup tabs: Champion (every champion with search/filters, tap = pick_champion; the chosen adventure stays when the
+  new champion may take it, else its next Journey leg), Adventure (Journey legs, adventures, Nightmares as picture
+  tiles in place; "Full-screen pictures" opens the paged picker, "Game modes" the modes list), Relics (with the
+  treasure), Stars, Mark, Looks, Deck, Plan, Options (curses, duo partner). Modes keep their own champion list and
+  have no Champion/Adventure tab. Phones: one tab row that scrolls sideways (SetupTabStrip).
+- Looks per champion (Thomas: "cosmetics ... applied to champion instead, to choose different card backs, board colours
+  and pets"): Cosmetics.champion_choice/equip_for/clear_for and profile cosmetics.champions {champ: {slot: id}};
+  Cosmetics.champion (set by main.cosmetics() from run.state.champion_id via main.look_champion) makes equipped()/look()
+  use the champion's own look in its runs; main._clear_screen re-applies the card back; main.pet_bonus(bonuses, who)
+  brings the champion's own pet. Usual looks still come from Quests > Cosmetics. Thomas chose to keep achievement
+  unlocks; locked looks show how to unlock on the tile.
+- Slow pages (tools/perf_report.gd only=flow is new): Treasure Vault (fixed on main in PR 237 at the same time), Journey legs no longer sort every champion per adventure (champion list 0.36 -> 0.16 s),
+  Mark tab 0.09 -> 0.03 s (Marks.own_mark), star pictures as thumbnails (constellation 0.57 -> 0.11 s), the Codex
+  index is built on a worker thread 4 s after the home menu opens (CodexScreen.prewarm).
+- Tests tests/suites/one_screen_setup.gd; real taps tools/adventure_start_check.gd (now walks the one screen;
+  0 failures at 1422x800 mouse, 1778x800 touch, 2400x1080 touch phone).

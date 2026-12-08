@@ -134,7 +134,7 @@ func test_adventure_tiles_and_codex_show_painted_crests():
 func test_portraits_carry_the_region():
 	var ui = _ui(77)
 	ui.saves.delete_run(ui.PROFILE)
-	ui.menus.show_champion_first()
+	ui.menus.adventure_setup().show_champion_first()
 	var p = _named(ui.screen_root, "JourneyPick_base_champ_veyra")
 	check(p != null and p.region == "Crimson Reach", "champion portraits know their region (crest top right)")
 	completed = true

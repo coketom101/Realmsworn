@@ -159,7 +159,7 @@ func test_journey_legs_from_the_adventure_flow():
 	# champion first: the BY CHAMPION tab of the adventure list
 	ui.menus.show_adventures()
 	check(_named(ui.screen_root, "JourneysTab") != null, "the adventure list has a By champion tab")
-	ui.menus.show_champion_first()
+	ui.menus.adventure_setup().show_champion_first()   # the champion grid (Adventure on the home menu opens the one-screen page now)
 	check(ui.screen == "journey_champions" and ui.menus.setup.journey_flow != null and ui.menus.setup.journey_flow.get_child_count() > 0, "it lists champions")
 	ui.menus.setup.open_champion(CHAMP)
 	check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "relics", "a champion opens on its relics (set up the champion first)")
@@ -168,6 +168,11 @@ func test_journey_legs_from_the_adventure_flow():
 	check(next != null and next.text == "CHOOSE ADVENTURE", "the next step is CHOOSE ADVENTURE")
 	if next != null:
 		next.pressed.emit()
+	check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "adventure" and _named(ui.screen_root, "ChooseLeg0") != null, "it opens the Adventure tab in place, with the Journey's legs (%s)" % ui.menus.setup.tab)
+	var big = _named(ui.screen_root, "OpenPicturePages")
+	check(big != null, "the full-screen picture pages are a button away")
+	if big != null:
+		big.pressed.emit()
 	check(ui.screen == "choose_adventure" and ui.menus.setup.picker.pages[ui.menus.setup.picker.page]["kind"] == "journey", "it opens on the Journey page, where the chosen leg is")
 	# or any adventure from the pages
 	var at = -1
@@ -250,5 +255,5 @@ func test_a_finished_run_starts_a_new_adventure_or_plays_again():
 	check(fresh != null and fresh.text == "Start a new adventure", "Start a new adventure")
 	if fresh != null:
 		fresh.pressed.emit()
-	check(ui.run == null and ui.screen == "journey_champions" and ui.saves.load_run(ui.PROFILE) == null, "goes to the champion-first adventure choice, not the main menu (%s)" % ui.screen)
+	check(ui.run == null and ui.screen == "adventure_setup" and ui.menus.setup.tab == "champion" and ui.saves.load_run(ui.PROFILE) == null, "goes to the one-screen adventure page on its Champion tab, not the main menu (%s)" % ui.screen)
 	completed = true

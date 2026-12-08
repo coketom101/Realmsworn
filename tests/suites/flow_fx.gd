@@ -104,5 +104,6 @@ func test_menu_moments_are_quiet_outside_the_scene_tree():
 	MenuFx.relic_set(ui, 0)
 	MenuFx.bought(ui, Rect2(0, 0, 10, 10), "BOUGHT")
 	MenuFx.page_arrives(ui, 0.3)
-	check(ui.get_node_or_null(MenuFx.LAYER_NAME) == null, "nothing was drawn")
+	var page: Node = ui
+	check(page.get_node_or_null(MenuFx.LAYER_NAME) == null, "nothing was drawn")
 	completed = true

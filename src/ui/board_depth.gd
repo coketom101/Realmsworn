@@ -10,19 +10,28 @@ extends RefCounted
 #           and clicks are mapped back through the same camera, so the board plays as before. The hand, the
 #           side columns and every panel stay flat, like a hand held in front of the table.
 #   tilted_lit  both.
+#   table_3d    both, with real 3D cards (concept C, src/ui/board3d.gd): the hand always, and board units while an
+#               animation lifts them (landings, lunges, level-up flips).
 # Concept C (3D cards in motion) is a separate look prototype: tools/board3d_demo.gd.
 # Nothing here changes a rule or a layout: every unit, row and lane keeps its place in the flat layout.
 
 const BattleFx = preload("res://src/ui/battle_fx.gd")
+const UITheme = preload("res://src/ui/ui_theme.gd")
 
-const STYLES = ["flat", "lit", "tilted", "tilted_lit"]
+const STYLES = ["flat", "lit", "tilted", "tilted_lit", "table_3d"]
+const Board3D = preload("res://src/ui/board3d.gd")
 static var style = "flat"      # settings "board_style" (main.apply_settings)
 
 static func tilted() -> bool:
-	return style == "tilted" or style == "tilted_lit"
+	return style == "tilted" or style == "tilted_lit" or style == "table_3d"
 
 static func lit() -> bool:
-	return style == "lit" or style == "tilted_lit"
+	return style == "lit" or style == "tilted_lit" or style == "table_3d"
+
+# Thomas's pick (2026-12-08: "i like the tilited and like way c is"): the tilted, lit table with real 3D cards
+# (src/ui/board3d.gd mirror): the hand always, board units while an animation lifts them.
+static func cards_3d() -> bool:
+	return style == "table_3d"
 
 # ---------- the camera: a homography from the flat table to the tilted one ----------
 # How far the far edge of the table pulls in on each side, and how far it drops, as parts of the table's size.
@@ -111,6 +120,17 @@ static func dress(host):
 			lamp.host = host
 			host.add_child(lamp)
 		host.move_child(lamp, -1)
+	var b3 = _find(host, "Board3D")
+	if not cards_3d() or host.screen != "combat" or not host.is_inside_tree():
+		if b3 != null:
+			b3.free_all()
+			b3.name = "Board3DOld"
+	elif b3 == null:
+		b3 = Board3D.new()
+		b3.name = "Board3D"
+		host.add_child(b3)
+		b3.setup(host, host.get_viewport().size, not UITheme.touch, 13)
+		b3.mirror(host)
 	if lit() and host.screen == "combat":
 		for uid in host.unit_widgets:
 			_add_shadow(host.unit_widgets[uid], 0.0)

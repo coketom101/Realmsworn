@@ -24,7 +24,7 @@ const CHOICES = {
 	"hand_tap": [["details", "Show the full card"], ["play", "Play the card"]],
 	"sound_style": [["new", "New"], ["classic", "Classic"]],
 	"power_offers": [["wild", "More random"], ["mixed", "Balanced"], ["focused", "More focused"]],
-	"board_style": [["flat", "Flat (2D)"], ["lit", "Lit table"], ["tilted", "Tilted table"], ["tilted_lit", "Tilted and lit"]],
+	"board_style": [["flat", "Flat (2D)"], ["lit", "Lit table"], ["tilted", "Tilted table"], ["tilted_lit", "Tilted and lit"], ["table_3d", "Tilted 3D table"]],
 }
 
 const DEFAULTS = {

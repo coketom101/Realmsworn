@@ -1,6 +1,10 @@
 {
   "schema_version": 1,
   "quests": [
-    {"id": "base:q_pet_pats", "name": "Best Friends", "text": "Pet your pet 30 times (tap it in battle or on the map). Unlocks Mochi.", "period": "achievement", "stat": "pet_pats", "target": 30, "reward": {"legend_xp": 50, "wild_fragments": 5}, "order": 310}
+    {"id": "base:q_pet_pats", "name": "Best Friends", "text": "Pet your pet 30 times (tap it in battle or on the map). Unlocks Mochi.", "period": "achievement", "stat": "pet_pats", "target": 30, "reward": {"legend_xp": 50, "wild_fragments": 5}, "order": 310},
+    {"id": "base:q_pet_adopt3", "name": "New Friends", "text": "Adopt 3 pets on the Pets page.", "period": "achievement", "stat": "pets_adopted", "target": 3, "reward": {"legend_xp": 60, "pet_treats": 20}, "order": 311},
+    {"id": "base:q_pet_adopt15", "name": "Full House", "text": "Adopt 15 pets.", "period": "achievement", "stat": "pets_adopted", "target": 15, "reward": {"legend_xp": 120, "pet_treats": 60}, "order": 312},
+    {"id": "base:q_pet_adopt40", "name": "Menagerie", "text": "Adopt 40 pets.", "period": "achievement", "stat": "pets_adopted", "target": 40, "reward": {"legend_xp": 250, "pet_treats": 150}, "order": 313},
+    {"id": "base:q_pet_adopt89", "name": "Keeper of a Hundred Friends", "text": "Adopt every pet on the Pets page.", "period": "achievement", "stat": "pets_adopted", "target": 89, "reward": {"legend_xp": 500, "nova_crystals": 3}, "order": 314}
   ]
 }

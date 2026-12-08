@@ -8,9 +8,20 @@ extends RefCounted
 # Sound names (Sound.stream_for resolves them through recipe()):
 #   "kw:<keyword id>"   the keyword's own sound          "theme:<region>"   a region's card-play accent
 #   "champ:<card id>"   a champion's sting                "champ_up:<card id>"  its level-up sting
+#   "pet:<kind>"        a pet's call (petted)             "pet_happy:" / "pet_sad:" / "pet_sleep:" / "pet_trick:<kind>"
 const Synth = preload("res://src/ui/sound_synth.gd")
+const Pets = preload("res://src/progression/pets.gd")
 const PATH = "res://assets/sfx/sound_map.json"
-const PREFIXES = ["kw:", "theme:", "champ:", "champ_up:"]
+const PREFIXES = ["kw:", "theme:", "champ:", "champ_up:", "pet:", "pet_happy:", "pet_sad:", "pet_sleep:", "pet_trick:"]
+const PET_MOODS = ["pet_happy", "pet_sad", "pet_sleep", "pet_trick"]
+# The sound under a pet's trick (its look's "trick"; the eleven hand-drawn pets have theirs in HAND_TRICKS).
+const PET_TRICK = {"puff": ["whoosh", 60], "flame": ["crackle", 64], "bubbles": ["bubble", 70], "notes": ["chime", 79],
+	"sparkle": ["glass", 84], "zap": ["zap", 72], "leaves": ["whoosh", 72], "snow": ["ice", 76], "dig": ["wood", 55],
+	"hop": ["drum", 52], "spin": ["whoosh", 70], "juggle": ["wood", 72], "hearts": ["chime", 84], "float": ["choir", 72],
+	"peek": ["wood", 60], "flick": ["pluck", 76], "wag": ["pluck", 70], "wiggle": ["bubble", 60], "yawn": ["coo", 55],
+	"stretch": ["whoosh", 60]}
+const HAND_TRICKS = {"pebble": "spin", "ripple": "juggle", "cinder": "flame", "hoot": "flick", "bramble": "spin", "mochi": "flick",
+	"wisp": "sparkle", "clank": "puff", "fen": "wag", "bloop": "hop", "harry": "dig"}
 const FALLBACK_KW_VOICES = ["bell", "chime", "glass", "pluck", "wood", "metal", "drip", "synth", "reed"]
 const FALLBACK_THEMES = ["thornwild", "saltspire", "starweald", "iron dominion", "hollowfen", "gearhaven", "frostmere", "cinderholt", "crimson reach"]
 const STING_GAP = 0.11
@@ -51,6 +62,11 @@ static func recipe(name) -> Dictionary:
 		return level_sting(s.substr(9))
 	if s.begins_with("champ:"):
 		return champion_sting(s.substr(6))
+	for m in PET_MOODS:
+		if s.begins_with(m + ":"):
+			return pet_sound(s.substr(m.length() + 1), m.substr(4))
+	if s.begins_with("pet:"):
+		return pet_sound(s.substr(4), "")
 	return {}
 
 # ---------- keywords ----------
@@ -144,3 +160,42 @@ static func arrival(status, node_type = "") -> String:
 
 static func screen_sound(screen) -> String:
 	return str(data().get("screens", {}).get(str(screen), "screen"))
+
+# ---------- pets ----------
+# A pet's call (assets/pets/pets.json "call"), or one made from its name when the list has none.
+static func pet_call(kind) -> Dictionary:
+	var c = Pets.entry(kind).get("call", {})
+	if typeof(c) == TYPE_DICTIONARY and not c.is_empty():
+		return c
+	var h = code("pet:" + str(kind))
+	var voices = ["chirp", "squeak", "mew", "coo", "trill"]
+	return {"v": voices[h % voices.size()], "root": 70 + (h >> 8) % 18, "notes": [0, [3, 4, 5, 7][(h >> 16) % 4]], "gap": 0.08, "len": 0.25, "gain": 0.36}
+
+# The sound of a pet in a mood: "" its call (petted), "happy" the call climbing with a sparkle, "sad" lower and slower,
+# "sleep" a soft breathing snore, "trick" the call over the sound of its own trick.
+static func pet_sound(kind, mood := "") -> Dictionary:
+	var c = pet_call(kind)
+	var root = int(c.get("root", 72))
+	var notes = c.get("notes", [0]).duplicate()
+	match str(mood):
+		"happy":
+			var up = notes.duplicate()
+			up.append(int(notes[-1]) + 5)
+			var lead = c.merged({"notes": up, "gap": float(c.get("gap", 0.08)) * 0.8}, true)
+			return {"layers": [lead, {"v": "glass", "root": root + 12, "notes": [0, 7, 12], "gap": 0.05, "len": 0.5, "gain": 0.16, "at": 0.06 * up.size()}]}
+		"sad":
+			var down = []
+			for n in notes:
+				down.append(-int(n))
+			return c.merged({"root": root - 3, "notes": down, "gap": float(c.get("gap", 0.08)) * 1.7, "len": float(c.get("len", 0.25)) * 1.5, "gain": 0.3}, true)
+		"sleep":
+			return {"layers": [{"v": "purr", "root": 40, "notes": [0], "len": 0.9, "gain": 0.22},
+				{"v": "whoosh", "root": 50, "notes": [0], "len": 0.7, "gain": 0.12, "at": 1.0}]}
+		"trick":
+			var look = Pets.look_of(kind)
+			var trick = str(look.get("trick", HAND_TRICKS.get(str(kind), "hop")))
+			var tv = PET_TRICK.get(trick, ["pluck", 72])
+			return {"layers": [c, {"v": tv[0], "root": int(tv[1]), "notes": [0, 7] if tv[0] in ["wood", "pluck", "chime", "glass", "drum"] else [0],
+				"gap": 0.09, "len": 0.45, "gain": 0.22, "at": 0.12}]}
+	return c
+

@@ -7,7 +7,10 @@ extends RefCounted
 #   {"default": true}                    always owned
 #   {"achievement": "<quest id>"}         owned once that achievement is done (claimed or not)
 #   {"legend_level": n}                  owned from that Legend level
-# What you wear lives in profile["cosmetics"] = {"equipped": {slot: id}, "seen": [ids shown as owned]}.
+#   {"treats": n}                        adopted on the Pets page for n Pet Treats (pets only; adopt())
+# What you wear lives in profile["cosmetics"] = {"equipped": {slot: id}, "seen": [ids shown as owned],
+# "adopted": [pets adopted with treats]}.
+const TREATS = "pet_treats"
 const FILE = "res://assets/cosmetics/cosmetics.json"
 const SLOTS = ["card_back", "board", "nexus", "pet"]
 const SLOT_NAMES = {"card_back": "Card backs", "board": "Board themes", "nexus": "Nexus styles", "pet": "Pets"}
@@ -43,6 +46,8 @@ func _init(profile_data, goal_book = null, list = null):
 		c["equipped"] = {}
 	if typeof(c.get("seen")) != TYPE_ARRAY:
 		c["seen"] = []
+	if typeof(c.get("adopted")) != TYPE_ARRAY:
+		c["adopted"] = []
 
 # Problems in a cosmetics list (the validator and a test use it): unknown slots, missing looks, bad unlocks,
 # achievements that do not exist (all_quests: the quest ids known, or null to skip that check).
@@ -60,8 +65,10 @@ static func check(list, all_quests = null) -> Array:
 		if typeof(e.get("look")) != TYPE_DICTIONARY or e["look"].is_empty():
 			out.append("%s: no look" % id)
 		var u = e.get("unlock", {})
-		if typeof(u) != TYPE_DICTIONARY or not (u.has("default") or u.has("achievement") or u.has("legend_level")):
-			out.append("%s: unlock must be default, achievement or legend_level" % id)
+		if typeof(u) != TYPE_DICTIONARY or not (u.has("default") or u.has("achievement") or u.has("legend_level") or u.has("treats")):
+			out.append("%s: unlock must be default, achievement, legend_level or treats" % id)
+		elif u.has("treats") and (str(e.get("slot", "")) != "pet" or int(u["treats"]) <= 0):
+			out.append("%s: only pets are adopted with treats, for a price above 0" % id)
 		elif u.get("default", false):
 			defaults[str(e.get("slot", ""))] = true
 		elif u.has("achievement") and all_quests != null and not all_quests.has(u["achievement"]):
@@ -87,6 +94,8 @@ func is_owned(id) -> bool:
 	var u = items[id].get("unlock", {})
 	if u.get("default", false):
 		return true
+	if u.has("treats"):
+		return profile["cosmetics"]["adopted"].has(id)
 	if goals == null:
 		return false
 	if u.has("achievement"):
@@ -109,7 +118,31 @@ func unlock_text(id) -> String:
 		return "Achievement: " + qname
 	if u.has("legend_level"):
 		return "Reach Legend %d" % int(u["legend_level"])
+	if u.has("treats"):
+		return "Adopt for %d Pet Treats" % int(u["treats"])
 	return ""
+
+# ---------- adopting pets (Pet Treats) ----------
+func treats() -> int:
+	return int(profile.get("currencies", {}).get(TREATS, 0))
+
+func price(id) -> int:
+	return int(items.get(id, {}).get("unlock", {}).get("treats", 0))
+
+func can_adopt(id) -> bool:
+	return price(id) > 0 and not is_owned(id) and (profile.get("sandbox", false) or treats() >= price(id))
+
+# Adopts a pet for its price in Pet Treats. Returns false (and changes nothing) when it can't.
+func adopt(id) -> bool:
+	if not can_adopt(id):
+		return false
+	if typeof(profile.get("currencies")) != TYPE_DICTIONARY:
+		profile["currencies"] = {}
+	if not profile.get("sandbox", false):
+		profile["currencies"][TREATS] = treats() - price(id)
+	profile["cosmetics"]["adopted"].append(id)
+	profile["cosmetics"]["seen"].append(id)
+	return true
 
 func equipped(slot) -> String:
 	var id = str(profile["cosmetics"]["equipped"].get(slot, ""))

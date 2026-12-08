@@ -146,6 +146,7 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	if pet_power != "" and db.powers.has(pet_power) and db.powers[pet_power].get("pet", false):
 		state["pet"] = str(bonuses.get("pet", ""))
 		state["pet_power"] = pet_power
+		_power_bonus(db.powers[pet_power].get("on_gain", {}))   # a pet's start-of-run gift (gold, rerolls, Nexus, revives)
 	if generated != null:
 		state["generated"] = generated
 	else:

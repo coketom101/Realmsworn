@@ -1,11 +1,14 @@
 extends "res://tests/suite.gd"
-# Pets (Thomas, 2026-12-07): eleven original code-drawn companions with a small adventure perk each
-# (src/progression/pets.gd, src/ui/pet_art.gd, src/ui/pet.gd, src/ui/battle_pet.gd).
+# Pets (Thomas, 2026-12-07): original code-drawn companions with a small adventure perk each
+# (src/progression/pets.gd, src/ui/pet_art.gd, src/ui/pet.gd, src/ui/battle_pet.gd); 2026-12-08 grown to 100 in four
+# tiers (assets/pets/pets.json, src/ui/pet_maker.gd), adopted with Pet Treats on the Pets page, each with its own sounds.
 const Pets = preload("res://src/progression/pets.gd")
 const PetArt = preload("res://src/ui/pet_art.gd")
 const PetScript = preload("res://src/ui/pet.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
+const PetMaker = preload("res://src/ui/pet_maker.gd")
+const SoundMap = preload("res://src/ui/sound_map.gd")
 
 func _pets(list) -> Array:
 	return list.filter(func(e): return str(e.get("slot", "")) == "pet")
@@ -21,13 +24,16 @@ func test_pet_list():
 		if kind == "":
 			continue
 		kinds.append(kind)
-		check(PetArt.KINDS.has(kind), "%s is drawn by pet_art" % kind)
+		check(PetArt.KINDS.has(kind) or not PetMaker.recipe(kind).is_empty(), "%s is drawn by pet_art or pet_maker" % kind)
+		check(Pets.TIERS.has(Pets.tier_of(kind)) and str(db.powers.get(str(e["look"].get("perk", "")), {}).get("rarity", "")) == Pets.tier_of(kind), "%s's perk is of its tier" % kind)
 		var perk = str(e["look"].get("perk", ""))
 		var p = db.powers.get(perk, {})
 		check(p.get("pet", false), "%s brings a pet perk (%s)" % [kind, perk])
 		check(not p.get("universal", false) and not names.has(p.get("name", "")), "%s's perk is never offered and has its own name" % kind)
 		names[p.get("name", "")] = true
-	check(kinds.size() == PetArt.KINDS.size() and kinds.size() >= 10, "%d pets, every drawn kind listed" % kinds.size())
+	check(kinds.size() == 100 and Pets.catalog().size() == 100, "%d pets, all of them in the catalogue" % kinds.size())
+	for kind in PetArt.KINDS:
+		check(kinds.has(kind), "the hand-drawn %s is still a pet" % kind)
 	check(kinds.has("pebble") and kinds.has("ripple") and kinds.has("harry"), "a penguin, an otter and Harry the hamster")
 	check(pets.any(func(e): return str(e["look"].get("kind", "x")) == ""), "and a No pet choice")
 	var cos = Cosmetics.new({}, null, list)
@@ -44,10 +50,14 @@ func test_perks_in_a_run():
 	var fen = AdventureRun.new(db)
 	fen.start("base:adv_ashen_road", "base:champ_veyra", 51, {"pet": "fen", "pet_power": "base:pet_fen"})
 	check(fen.state.get("pet") == "fen" and fen.pet_powers() == ["base:pet_fen"], "the run keeps its pet and perk")
-	check(fen.run_rule("price_percent") == price - 10, "Fen: shops 10% cheaper")
+	check(fen.run_rule("price_percent") == price - 20, "Fen: shops 20% cheaper")
 	var mochi = AdventureRun.new(db)
 	mochi.start("base:adv_ashen_road", "base:champ_veyra", 51, {"pet": "mochi", "pet_power": "base:pet_mochi"})
-	check(mochi.run_rule("heal_percent") == heal + 25, "Mochi: healers heal 25% more")
+	check(mochi.run_rule("heal_percent") == heal + 50, "Mochi: healers heal 50% more")
+	var plain_gold = int(plain.state["gold"])
+	var pip = AdventureRun.new(db)
+	pip.start("base:adv_ashen_road", "base:champ_veyra", 51, {"pet": "pip", "pet_power": "base:pet_pip"})
+	check(int(pip.state["gold"]) == plain_gold + 15, "Pip: 15 more gold at the start (%d vs %d)" % [pip.state["gold"], plain_gold])
 	var cinder = AdventureRun.new(db)
 	cinder.start("base:adv_ashen_road", "base:champ_veyra", 51, {"pet": "cinder", "pet_power": "base:pet_cinder"})
 	for n in cinder.adventure()["nodes"]:
@@ -152,13 +162,80 @@ func test_pet_moods():
 	pet.free()
 	completed = true
 
-func test_cosmetics_screen_shows_pets():
+func test_cosmetics_screen_points_to_pets():
 	var ui = make_ui(64)
 	ui.menus.show_cosmetics()
-	var pebble = ui.screen_root.find_child("Cosmetic_pet_pebble", true, false)
-	var harry = ui.screen_root.find_child("Cosmetic_pet_harry", true, false)
-	check(pebble != null and harry != null, "pets have their own row on the Cosmetics screen")
-	if pebble != null:
-		check(pebble.find_children("*", "Control", true, false).any(func(n): return n.get_script() == PetScript), "with the pet moving in its tile")
+	var open = ui.screen_root.find_child("OpenPets", true, false)
+	check(ui.screen_root.find_child("PetsRow", true, false) != null and open != null, "Cosmetics shows the pet you wear and a way to the Pets page")
+	check(ui.screen_root.find_child("Cosmetic_pet_pebble", true, false) == null, "the hundred pets are not all on Cosmetics")
+	if open != null:
+		open.pressed.emit()
+		check(ui.screen == "pets", "Open Pets opens the Pets page")
+	ui.free()
+	completed = true
+
+func test_pets_page_and_adopting():
+	var ui = make_ui(65)
+	var cos = ui.cosmetics()
+	ui.profile["cosmetics"]["adopted"] = []   # the test profile is shared: start with none adopted and no treats
+	ui.profile["currencies"]["pet_treats"] = 0
+	var before = ui.goals.progress("base:q_pet_adopt3")
+	ui.menus.show_pets()
+	var page = ui.menus.pets_screen
+	check(ui.screen == "pets" and page.listed("all").size() == 100, "the Pets page lists all 100 (%d)" % page.listed("all").size())
+	var pebble = ui.screen_root.find_child("Pet_pet_pebble", true, false)
+	check(pebble != null and pebble.find_children("*", "Control", true, false).any(func(n): return n.get_script() == PetScript), "each pet moves in its tile")
+	var yours = page.listed("yours")
+	check(page.listed("legendary").size() == 10 and yours.has("pet_pebble") and yours.has("pet_ripple") and yours.all(func(id): return cos.is_owned(id)), "filters by tier and by yours: %s" % str(yours))
+	check(cos.price("pet_pip") == 15 and not cos.can_adopt("pet_pip"), "a common pet costs 15 treats; none yet")
+	var b = page.buttons.get("pet_pip")
+	check(b != null and b.disabled, "its button waits for treats")
+	ui.profile["currencies"]["pet_treats"] = 20
+	ui.menus.show_pets()
+	page.buttons["pet_pip"].pressed.emit()
+	check(cos.is_owned("pet_pip") and cos.treats() == 5, "adopting spends 15 treats (%d left)" % cos.treats())
+	check(ui.goals.progress("base:q_pet_adopt3") == min(before + 1, 3), "and counts for New Friends")
+	check(not cos.adopt("pet_pip") and not cos.adopt("pet_solenne"), "no adopting twice, nor without treats")
+	page.buttons["pet_pip"].pressed.emit()
+	check(cos.equipped("pet") == "pet_pip", "Wear brings it along")
+	check(not cos.adopt("pet_clank"), "achievement pets are still won, not bought")
+	check(page.listed("yours").has("pet_pip") and not page.listed("yours").has("pet_comet"), "Yours lists the pets you have")
+	ui.profile["cosmetics"]["adopted"] = []
+	ui.profile["currencies"]["pet_treats"] = 0
+	ui.equip_cosmetic("pet_pebble")
+	ui.free()
+	completed = true
+
+func test_treats_from_adventures():
+	var adv = db.adventures["base:adv_ashen_road"]
+	var won = Pets.treats_for({"wins": 6}, true, adv)
+	var lost = Pets.treats_for({"wins": 6}, false, adv)
+	check(won > lost and lost > 0, "a win pays more than a loss, a loss still pays (%d, %d)" % [won, lost])
+	check(Pets.treats_for({"wins": 6, "guided": true}, true, adv) == 0, "the guided tutorial pays none")
+	var hard = adv.duplicate()
+	hard["difficulty"] = 8
+	check(Pets.treats_for({"wins": 6}, true, hard) > won, "harder adventures pay more")
+	completed = true
+
+func test_pet_sounds():
+	for e in Pets.catalog():
+		var kind = str(e["kind"])
+		for prefix in ["pet:", "pet_happy:", "pet_sad:", "pet_sleep:", "pet_trick:"]:
+			check(SoundMap.is_made(prefix + kind) and not SoundMap.recipe(prefix + kind).is_empty(), "%s%s is a sound" % [prefix, kind])
+	check(SoundMap.recipe("pet:pebble") != SoundMap.recipe("pet:ripple"), "each pet has its own call")
+	var ui = make_ui(66)
+	ui.pet_sounds_played = []
+	var pet = PetScript.new("nimbus", 64.0)
+	pet.on_sound = ui.pet_sound
+	pet.pat()
+	check(ui.pet_sounds_played == ["pet:nimbus"], "a pat plays its call: %s" % str(ui.pet_sounds_played))
+	for i in range(PetScript.TRICK_EVERY - 1):
+		pet.pat()
+	check(pet.mood == "trick" and ui.pet_sounds_played.back() == "pet_trick:nimbus", "every fifth pat it does its trick")
+	ui.profile["settings"]["pet_sounds"] = false
+	pet.pat()
+	check(ui.pet_sounds_played.back() == "pet_trick:nimbus", "Pet sounds off: quiet")
+	ui.profile["settings"].erase("pet_sounds")
+	pet.free()
 	ui.free()
 	completed = true

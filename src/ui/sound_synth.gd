@@ -13,7 +13,9 @@ const RATE = 22050
 const MAX_SECONDS = 2.4
 # Each voice is an instrument made from sine waves and filtered noise.
 const VOICES = ["bell", "glass", "chime", "pluck", "metal", "blade", "drum", "thunder", "wood", "brass", "reed", "synth",
-	"zap", "whoosh", "growl", "bubble", "crackle", "ice", "choir", "dark", "drain", "coin", "drip"]
+	"zap", "whoosh", "growl", "bubble", "crackle", "ice", "choir", "dark", "drain", "coin", "drip",
+	# little animal voices for the pets (src/progression/pets.gd), 2026-12-08
+	"chirp", "squeak", "mew", "yip", "purr", "croak", "coo", "trill", "honk", "beep"]
 
 static func hz(midi) -> float:
 	return 440.0 * pow(2.0, (float(midi) - 69.0) / 12.0)
@@ -202,6 +204,72 @@ static func _note(voice: String, f: float, seconds: float, rng: RandomNumberGene
 			for i in n:
 				var t = float(i) / RATE
 				o[i] = sin(TAU * f * (1.0 + min(t, 0.04) * 25.0) * t) * exp(-t * 25.0) * 0.45
+		"chirp":   # a bird's quick rising call
+			var ph = 0.0
+			for i in n:
+				var t = float(i) / RATE
+				var u = min(1.0, t / max(0.02, seconds * 0.5))
+				ph += TAU * f * (0.8 + 0.5 * u) / RATE
+				o[i] = (sin(ph) + 0.25 * sin(ph * 2.0)) * 0.35 * exp(-t * 9.0) * min(1.0, t * 600.0)
+		"squeak":   # a small rodent's whistle: up and back down
+			var ph = 0.0
+			for i in n:
+				var t = float(i) / RATE
+				var u = min(1.0, t / max(0.02, seconds))
+				ph += TAU * f * (1.0 + 0.28 * sin(PI * u)) / RATE
+				o[i] = (sin(ph) + 0.12 * sin(ph * 3.0)) * 0.35 * sin(PI * u) * min(1.0, t * 900.0)
+		"mew":   # a kitten: rises, then falls, a little nasal
+			var ph = 0.0
+			for i in n:
+				var t = float(i) / RATE
+				var u = min(1.0, t / max(0.05, seconds))
+				ph += TAU * f * (0.9 + 0.3 * sin(PI * min(1.0, u * 1.4)) - 0.12 * u) / RATE
+				o[i] = (sin(ph) * 0.5 + sin(ph * 2.0) * 0.3 + sin(ph * 3.0) * 0.18 + sin(ph * 4.0) * 0.08) * 0.4 * sin(PI * u)
+		"yip":   # a pup's yap: a sharp drop in pitch and a breath of noise
+			var ph = 0.0
+			for i in n:
+				var t = float(i) / RATE
+				ph += TAU * f * (1.0 + 0.6 * exp(-t * 30.0)) / RATE
+				o[i] = (sin(ph) * 0.5 + sin(ph * 2.0) * 0.3 + sin(ph * 3.0) * 0.15) * 0.4 * exp(-t * 11.0) * min(1.0, t * 500.0) + rng.randf_range(-1, 1) * exp(-t * 50.0) * 0.12
+		"purr":   # a soft rumble that rolls about twenty times a second
+			var a = 1.0 - exp(-TAU * 180.0 / RATE)
+			for i in n:
+				var t = float(i) / RATE
+				var u = min(1.0, t / max(0.05, seconds))
+				lp += a * (rng.randf_range(-1, 1) - lp)
+				o[i] = (lp * 2.0 + sin(TAU * 48.0 * t) * 0.3) * (0.5 + 0.5 * sin(TAU * 22.0 * t)) * sin(PI * u) * 0.5
+		"croak":   # a frog: a buzzy run of little pulses
+			for i in n:
+				var t = float(i) / RATE
+				var gate = 1.0 if fmod(t * 28.0, 1.0) < 0.45 else 0.15
+				var s = sin(TAU * f * t) + 0.6 * sin(TAU * f * 2.0 * t) + 0.4 * sin(TAU * f * 3.0 * t)
+				o[i] = s * gate * 0.3 * exp(-t * 4.0) * min(1.0, t * 200.0)
+		"coo":   # a soft round hoot with a slow wobble (owls, lambs, clouds)
+			for i in n:
+				var t = float(i) / RATE
+				var u = min(1.0, t / max(0.05, seconds))
+				var vib = 1.0 + 0.012 * sin(TAU * 6.0 * t)
+				o[i] = (sin(TAU * f * vib * t) * 0.45 + sin(TAU * f * 2.0 * vib * t) * 0.06) * sin(PI * u)
+		"trill":   # an insect's or songbird's flutter between two notes
+			var ph = 0.0
+			for i in n:
+				var t = float(i) / RATE
+				var hi = 1.12 if fmod(t * 26.0, 1.0) < 0.5 else 1.0
+				ph += TAU * f * hi / RATE
+				o[i] = (sin(ph) + 0.2 * sin(ph * 2.0)) * 0.32 * exp(-t * 5.0) * min(1.0, t * 400.0)
+		"honk":   # a duckling's or piglet's nasal honk
+			for i in n:
+				var t = float(i) / RATE
+				var pf = f * (1.0 - 0.05 * min(1.0, t / max(0.05, seconds)))
+				var s = 0.0
+				for h in [1, 2, 3, 5, 7]:
+					s += sin(TAU * pf * h * t) / (1.0 + h * 0.5)
+				o[i] = s * 0.25 * min(1.0, t / 0.02) * exp(-t * 7.0)
+		"beep":   # a little robot's square-ish bleep
+			for i in n:
+				var t = float(i) / RATE
+				var s = sin(TAU * f * t) + sin(TAU * f * 3.0 * t) / 3.0 + sin(TAU * f * 5.0 * t) / 5.0
+				o[i] = s * 0.3 * min(1.0, t * 800.0) * clamp((seconds - t) * 40.0, 0.0, 1.0)
 		_:
 			for i in n:
 				var t = float(i) / RATE

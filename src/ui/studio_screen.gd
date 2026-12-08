@@ -29,7 +29,7 @@ const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "sh
 	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion",
 	"upgrade": "upgrade", "removal": "removal", "treasure": "treasure", "trader": "shop"}
 const CURRENCY_LABELS = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
-	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
+	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust", "pet_treats": "Pet Treats"}
 const MAX_UI_DEPTH = 3
 
 var ui

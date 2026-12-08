@@ -261,7 +261,7 @@ def check_level_reward(e, where, cards, power_ids, relic_ids):
             errs.append(f"{where}: perk {k} must be one of {sorted(STAR_PERKS)} from 0 to its maximum")
     return errs
 
-CURRENCIES = {"fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust"}
+CURRENCIES = {"fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust", "pet_treats"}
 NODE_KINDS = {"star", "bonus", "regional", "custom"}
 
 def validate_constellation(con, cards, power_ids, relic_ids, champ_ids):
@@ -741,7 +741,7 @@ QUEST_PERIODS = {"daily", "weekly", "monthly", "achievement"}
 GOAL_STATS = {"adventures_played", "adventures_won", "nightmares_won", "battles_won", "elites_won", "bosses_won", "gold_earned",
               "cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels", "modes_won",
               "cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won",
-              "tournaments_won", "gf_adventures_won", "gf_hearts", "gf_saves", "gf_auto_picks", "gf_hints_taken", "pet_pats", "champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"}
+              "tournaments_won", "gf_adventures_won", "gf_hearts", "gf_saves", "gf_auto_picks", "gf_hints_taken", "pet_pats", "pets_adopted", "champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"}
 STATE_GOAL_STATS = {"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"}
 QUEST_PICKS = {"champion", "region", "adventure"}
 WEEKDAYS = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}

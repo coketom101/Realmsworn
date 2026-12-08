@@ -950,11 +950,29 @@ func pet_kind() -> String:
 		return str(run.state["pet"])
 	return Pets.kind_of(cosmetics())
 
-# Tapping a pet anywhere: a chime and one towards "Best Friends" (Pets.STAT_PATS).
+# Tapping a pet anywhere: its own call (pet_sound) and one towards "Best Friends" (Pets.STAT_PATS).
 func pet_patted():
-	sfx("gem")
 	if goals != null:
 		goals.record_event({Pets.STAT_PATS: 1}, local_now())
+
+# A pet's sound (src/ui/sound_map.gd "pet:<kind>", "pet_<mood>:<kind>"), unless Settings > Sound > Pet sounds is
+# off. Pats always sound; other moods at most one every PET_SOUND_GAP seconds, so a hop for every kill stays quiet.
+const PET_SOUND_GAP = 0.6
+const PET_SOUND_MOODS = {"pet": "pet:", "happy": "pet_happy:", "sad": "pet_sad:", "sleep": "pet_sleep:", "trick": "pet_trick:"}
+var _pet_sound_at = {}
+var pet_sounds_played = []   # tests read it
+func pet_sound(kind, mood):
+	if str(kind) == "" or not PET_SOUND_MOODS.has(str(mood)):
+		return
+	if profile != null and not bool(SettingsModel.value(profile.get("settings", {}), "pet_sounds")):
+		return
+	var now = Time.get_ticks_msec() / 1000.0
+	if mood != "pet" and mood != "trick" and now - float(_pet_sound_at.get(kind, -10.0)) < PET_SOUND_GAP:
+		return
+	_pet_sound_at[kind] = now
+	var name = PET_SOUND_MOODS[mood] + str(kind)
+	pet_sounds_played.append(name)
+	sfx(name)
 
 var battle_pet = null
 func _sync_pet():
@@ -6035,13 +6053,12 @@ func screenshot_setup(scenario):
 		"cosmetics", "cosmetics_battle", "cosmetics_pets":
 			profile["goals"]["achievements"] = ["base:q_a_first", "base:q_a_ten", "base:q_a_strikes250", "base:q_a_b100", "base:q_a_nm1"]
 			goals = Goals.new(db, profile, progression)
-			if scenario == "cosmetics_pets":   # the Pets row (src/progression/pets.gd), scrolled into view
+			if scenario == "cosmetics_pets":   # the Pets page (src/ui/pets_screen.gd) with a few adopted
 				equip_cosmetic("pet_cinder")
-				menus.show_cosmetics()
-				var tile = screen_root.find_child("Cosmetic_pet_pebble", true, false)
-				var scroll = screen_root.find_children("*", "ScrollContainer", true, false)
-				if tile != null and not scroll.is_empty():
-					get_tree().create_timer(0.1).timeout.connect(func(): scroll[0].ensure_control_visible(tile); scroll[0].scroll_vertical += 400)
+				profile["currencies"]["pet_treats"] = 400
+				for id in ["pet_pip", "pet_nimbus", "pet_comet", "pet_solenne"]:
+					cosmetics().adopt(id)
+				menus.show_pets()
 			elif scenario == "cosmetics":
 				equip_cosmetic("back_ember")
 				menus.show_cosmetics()

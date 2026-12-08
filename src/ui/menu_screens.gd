@@ -15,6 +15,7 @@ const CODEX_SCREEN = "res://src/ui/codex_screen.gd"
 const HISTORY_SCREEN = "res://src/ui/history_screen.gd"
 const RUN_HISTORY_SCREEN = "res://src/ui/run_history_screen.gd"
 const COSMETICS_SCREEN = "res://src/ui/cosmetics_screen.gd"
+const PETS_SCREEN = "res://src/ui/pets_screen.gd"
 const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
 const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
@@ -43,7 +44,7 @@ const Prestige = preload("res://src/progression/prestige.gd")
 const PrestigeLook = preload("res://src/ui/prestige_look.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
-	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust"}
+	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust", "pet_treats": "Pet Treats"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
 	"legendary": Color("#e2b85a")}
 
@@ -217,7 +218,7 @@ func show_menu():
 		_tutorial_offer(page)
 	# A short list beside the tiles (Thomas, 2026-12-06: "main menu does look cluttered"): play, champions and
 	# quests are the tiles; the rest sits in a few groups that open in place; EXIT closes the game.
-	var go = {"cards": ui.show_cards, "treasures": show_treasures, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.open_studio,
+	var go = {"cards": ui.show_cards, "pets": show_pets, "treasures": show_treasures, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.open_studio,
 		"sandbox": ui.show_sandbox, "packs": ui.show_packs, "tutorial": show_tutorials, "settings": show_settings, "credits": show_credits,
 		"exit": open_exit_confirm, "adventures": show_champion_first}
 	# Adventure (or Continue), Champions and Quests head the list: the way into adventures stays the same
@@ -419,9 +420,10 @@ func menu_plan() -> Array:
 	var n = ui.packs.pack_ids().size() if ui.packs != null else 0
 	var cache = _cache_caption()
 	var plan = [
-		{"key": "collection", "title": "COLLECTION", "caption": "Cards, Treasures, Codex, Weekly Cache" + (("  -  " + cache) if cache != "" else ""),
+		{"key": "collection", "title": "COLLECTION", "caption": "Cards, Pets, Treasures, Codex, Weekly Cache" + (("  -  " + cache) if cache != "" else ""),
 			"tip": "Every card and the deckbuilder, your treasures, the Codex of everything in the game, and the Weekly Cache",
 			"kids": [{"key": "cards", "title": "CARDS", "tip": "Every card with filters, and the deckbuilder for your own decks"},
+				{"key": "pets", "title": "PETS", "tip": "Your pets: wear one, pet it, and adopt new ones with Pet Treats"},
 				{"key": "treasures", "title": "TREASURES", "tip": "The Treasure Vault: every treasure you won from bosses, and where they level up to 10"},
 				{"key": "codex", "title": "CODEX", "tip": "Every card, keyword, relic, power, boss and region, with lore and where to find each one"},
 				{"key": "cache", "title": "WEEKLY CACHE", "tip": "The Weekly Cache: it fills as you play this week and opens when the week turns over"}]},
@@ -2586,6 +2588,10 @@ func show_quests():
 	cos_b.name = "CosmeticsButton"
 	cos_b.tooltip_text = "Card backs, board themes and Nexus styles your achievements unlock"
 	cos_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var pets_b = ui._add_button(row, "Pets", func(): show_pets(show_quests))
+	pets_b.name = "PetsButton"
+	pets_b.tooltip_text = "Wear a pet, pet it, and adopt new ones with Pet Treats"
+	pets_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ui._add_label(legend_box, "Legend XP comes from every adventure you finish and from quests. Battles, adventures, modes and tournaments all count.", 12, UITheme.FAINT)
 	# Rotating quests
 	var cols = HBoxContainer.new()
@@ -2736,7 +2742,7 @@ func _quest_row(box, id, now = -1):
 			swap.tooltip_text = "Replace this quest with another one (%d swap%s left)." % [g.rerolls_left(q["period"]), "" if g.rerolls_left(q["period"]) == 1 else "s"]
 
 const REWARD_NAMES = {"legend_xp": "Legend XP", "fragments": "fragments", "wild_fragments": "wild fragments", "star_crystals": "star crystals",
-	"nova_crystals": "Nova crystals", "gemstones": "gemstones", "stardust": "stardust"}
+	"nova_crystals": "Nova crystals", "gemstones": "gemstones", "stardust": "stardust", "pet_treats": "Pet Treats"}
 
 func _reward_text(r, champ):
 	var parts = []
@@ -2807,6 +2813,19 @@ func show_cosmetics():
 		cosmetics_screen = load(COSMETICS_SCREEN).new(ui)
 	cosmetics_screen.show(page)
 	ui.message = ""
+	ui.render_count += 1
+
+# ---------- pets ----------
+var pets_screen = null
+var pets_back = null   # where Back goes (the home list, Quests or Cosmetics)
+
+func show_pets(back_to = null):
+	pets_back = back_to
+	ui.screen = "pets"
+	var page = _header("Pets", true, pets_back if pets_back != null else show_menu)
+	if pets_screen == null:
+		pets_screen = load(PETS_SCREEN).new(ui)
+	pets_screen.show(page)
 	ui.render_count += 1
 
 var battles_tab = "local"

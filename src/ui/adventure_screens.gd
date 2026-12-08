@@ -681,6 +681,7 @@ func show_map():
 			pet.can_sleep = false
 			pet.position = Vector2(-40, token.size.y - 50)
 			pet.on_pat = ui.pet_patted
+			pet.on_sound = ui.pet_sound
 			token.add_child(pet)
 		map_token = token
 		map_centers = centers

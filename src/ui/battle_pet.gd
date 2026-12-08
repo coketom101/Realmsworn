@@ -22,6 +22,7 @@ func _init(main_ui = null):
 	visible = false
 	if ui != null:
 		on_pat = ui.pet_patted
+		on_sound = ui.pet_sound
 
 # On the table now: a battle against the AI that you are playing (not a replay), with a pet worn.
 func active() -> bool:

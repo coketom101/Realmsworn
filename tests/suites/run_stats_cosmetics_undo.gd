@@ -237,7 +237,8 @@ func test_cosmetics_show_in_battle_and_on_their_screen():
 	# the Cosmetics screen: every cosmetic with Wear, worn ones marked
 	ui.menus.show_cosmetics()
 	var cs = ui.menus.cosmetics_screen
-	check(ui.screen == "cosmetics" and cs.tiles.size() == ui.cosmetics().order.size(), "a tile per cosmetic")
+	var not_pets = ui.cosmetics().order.filter(func(id): return str(ui.cosmetics().items[id].get("slot", "")) != "pet")
+	check(ui.screen == "cosmetics" and cs.tiles.size() == not_pets.size(), "a tile per cosmetic (pets have their own page)")
 	check(cs.tiles["back_ember"].disabled and cs.tiles["back_ember"].text == "Wearing", "the worn back is marked")
 	check(cs.tiles["back_eye"].text == "Locked" and cs.tiles["back_eye"].disabled, "locked ones can't be worn")
 	cs.wear("back_starlit")

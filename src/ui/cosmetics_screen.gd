@@ -1,5 +1,6 @@
 extends RefCounted
-# The Cosmetics screen (Quests > Cosmetics): card backs, board themes, Nexus styles and pets (src/progression/pets.gd), each with a preview drawn
+# The Cosmetics screen (Quests > Cosmetics): card backs, board themes, Nexus styles and the pet you wear (the Pets page,
+# src/ui/pets_screen.gd, lists all of them), each with a preview drawn
 # in code, how to unlock it, and Wear. The rules live in src/progression/cosmetics.gd; main.equip_cosmetic wears one.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
@@ -33,12 +34,33 @@ func show(page):
 	scroll.add_child(body)
 	for slot in Cosmetics.SLOTS:
 		UITheme.caption(ui._add_label(body, Cosmetics.SLOT_NAMES[slot].to_upper(), 14))
+		if slot == Pets.SLOT:   # a hundred pets have a page of their own (src/ui/pets_screen.gd)
+			_pets_row(body, cos)
+			continue
 		var flow = HFlowContainer.new()
 		flow.add_theme_constant_override("h_separation", 12)
 		flow.add_theme_constant_override("v_separation", 12)
 		body.add_child(flow)
 		for id in cos.in_slot(slot):
 			_tile(flow, cos, id)
+
+func _pets_row(body, cos):
+	var row = HBoxContainer.new()
+	row.name = "PetsRow"
+	row.add_theme_constant_override("separation", 14)
+	body.add_child(row)
+	var worn = cos.equipped(Pets.SLOT)
+	row.add_child(preview(cos.items.get(worn, {"slot": Pets.SLOT})))
+	var ids = cos.in_slot(Pets.SLOT).filter(func(id): return str(cos.items[id].get("look", {}).get("kind", "")) != "")
+	var mine = ids.filter(func(id): return cos.is_owned(id)).size()
+	var col = VBoxContainer.new()
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(col)
+	ui._add_label(col, "%d of %d pets are yours. Wearing: %s." % [mine, ids.size(), str(cos.items.get(worn, {}).get("name", "No pet"))], 14)
+	ui._add_label(col, "Pet Treats: %d" % cos.treats(), 13, UITheme.GOLD)
+	var b = ui._add_button(col, "Open Pets", func(): ui.menus.show_pets(ui.menus.show_cosmetics))
+	b.name = "OpenPets"
+	UITheme.primary(b)
 
 func _tile(flow, cos, id):
 	var item = cos.items[id]
@@ -105,6 +127,7 @@ func preview(item) -> Control:
 			var pet = PetScript.new(str(look.get("kind", "")), 120.0)
 			pet.can_sleep = false
 			pet.on_pat = ui.pet_patted
+			pet.on_sound = ui.pet_sound
 			return pet
 		"nexus":
 			var orb = HudWidgets.nexus(20, 20, false)

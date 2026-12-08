@@ -256,13 +256,45 @@ func _gui_input(event):
 		accept_event()
 		give_hint()
 
-# Under your name plate (left column, phone and PC layouts alike).
+# In a free spot of the bottom-left corner (free_spot.gd; your pet takes the bottom right; 2026-12-08, under the name plate she
+# covered the deck pile on phones). Her painted figure stands up out of her disc, so the spot is taller than the disc.
+const FreeSpot = preload("res://src/ui/free_spot.gd")
+const SPOT_SIDES = [72.0, 60.0, 52.0]
+var _spot_key = []
+var spot = null   # her disc's place (global Rect2), null = under the name plate as before
 func _place():
-	var plate = ui.screen_root.find_child("SidePlate%d" % ui.ME, true, false) if is_instance_valid(ui.screen_root) else null
+	var root = ui.screen_root if is_instance_valid(ui.screen_root) else null
+	if root == null or not root.is_inside_tree():
+		return
+	var view = get_viewport_rect().size
+	var pet = ui.battle_pet if ui.get("battle_pet") != null and ui.battle_pet.visible else null
+	var pet_at = pet.get_global_rect() if pet != null else Rect2()
+	var key = [root.get_instance_id(), root.get_child_count(), view, ui.hand_widgets.size(), pet_at]
+	if key != _spot_key:
+		_spot_key = key
+		var solid = FreeSpot.solids(root, view, [self])
+		if pet != null:
+			solid.append(pet_at)
+		spot = pick_spot(solid, view)
+	if spot != null:
+		scale = Vector2.ONE * (spot.size.x / SIDE)
+		global_position = spot.position
+		return
+	scale = Vector2.ONE
+	var plate = root.find_child("SidePlate%d" % ui.ME, true, false)
 	if plate == null or not plate.is_inside_tree():
 		return
 	var r = plate.get_global_rect()
 	global_position = Vector2(r.position.x, r.end.y + 10)
+
+# Her disc's rectangle among `solid` ones: room for the disc plus her head above it (PAINTED_SCALE).
+static func pick_spot(solid: Array, view: Vector2) -> Variant:
+	for s in SPOT_SIDES:
+		var tall = s * 1.3
+		var r = FreeSpot.find(solid, FreeSpot.bottom_left(view), tall)
+		if r != null:
+			return Rect2(r.position.x + (tall - s) / 2.0, r.end.y - s, s, s)
+	return null
 
 # A little shower of hearts rising from `at` (global position). Off with Battle effects off.
 func hearts(at: Vector2):

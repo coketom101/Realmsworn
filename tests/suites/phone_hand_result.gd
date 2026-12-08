@@ -142,7 +142,7 @@ func test_open_stops_go_straight_in():
 	ui.start_adventure("base:adv_ashen_road", "base:starter_orla", 316)
 	ui.show_run()
 	var a = ui.adventure_ui
-	check(SettingsModel.value({}, "stop_preview") == false, "battle details before going in are off by default")
+	check(SettingsModel.value({}, "stop_preview") == true, "the enemy panel before going in is on by default (Thomas, 2026-12-08)")
 	var open = ui.run.available_nodes()
 	if not open.is_empty() and not AdventureFeel.previews(ui.run.node(open[0])):
 		a._on_node(open[0])

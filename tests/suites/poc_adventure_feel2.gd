@@ -80,7 +80,9 @@ func test_power_reward_medallions_turn_over():
 		check(not m.face_down and m.find_child("MedallionWords", true, false).visible, "turned over: the words show")
 		var before = ui.run.state["powers"].size()
 		m.pressed.emit()
-		check(ui.run.state["powers"].size() == before + 1, "pressing a medallion takes that power")
+		check(ui.run.state["powers"].size() == before, "the first tap only chooses it (PoC: tap, then SELECT)")
+		m.pressed.emit()
+		check(ui.run.state["powers"].size() == before + 1, "a second tap takes that power")
 	_offer(ui, "relic", 3)
 	if ui.run.state["status"] == "reward":
 		check(a._reward_faces.all(func(f): return f is RewardFeel.PowerMedallion), "relics are medallions too")

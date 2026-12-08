@@ -5,6 +5,7 @@ const CardLibrary = preload("res://src/content/card_library.gd")
 # Main menu, adventure selection, champion collection (levels, rewards, relic loadouts) and single battles.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
+const HomeParts = preload("res://src/ui/home_parts.gd")
 const GameInfo = preload("res://src/game_info.gd")
 const Updater = preload("res://src/update/updater.gd")
 const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
@@ -183,70 +184,78 @@ func _menu_item(parent, text, caption, callback, tip = ""):
 	return b
 
 # ---------- main menu ----------
+# The home screen like the PoC home (Thomas, 2026-12-08: "this is the design i am after for both pc and phone"; one
+# layout for PC and phone): a left rail of icon buttons (Home, Play, Champions, Quests, Collection, Battles, Create,
+# Settings, Exit), a row of sub-menu pills along the top (a group's screens when Collection or Create is open, else
+# Home, Tutorial and Credits) and one big picture panel with PLAY (CONTINUE when a run is saved) and the featured
+# champion's cards floating on its right. Notices (update, downloads, tutorial) keep their corner column.
 func show_menu():
 	_warm_codex_later()
 	ui.screen = "menu"
 	ui.run = null
 	ui._clear_screen()
 	ui.set_mood("menu")
+	var phone = UITheme.phone_pages
 	var page = Control.new()
 	page.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ui.screen_root.add_child(page)
-	# astralab's home (Realmsworn 2.0): a floating fan of three cards on the galaxy, the list on the left
-	_card_fan(page)
-	# Title block
-	var left = VBoxContainer.new()
-	left.position = Vector2(HOME_LEFT, 40)
-	left.add_theme_constant_override("separation", 0)
-	page.add_child(left)
-	_title_logo(left)
-	var tag = HBoxContainer.new()
-	tag.add_theme_constant_override("separation", 16)
-	left.add_child(tag)
-	var sub = ui._add_label(tag, GameInfo.TAGLINE, 15)
-	UITheme.heading(sub, 15, Color("#9aa3c8"), 6, 600)
-	sub.autowrap_mode = TextServer.AUTOWRAP_OFF
-	var rule = GoldRule.new()
-	rule.custom_minimum_size = Vector2(110, 2)
-	rule.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	tag.add_child(rule)
-	var spacer = Control.new()
-	spacer.custom_minimum_size.y = 26
-	left.add_child(spacer)
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 0)
-	left.add_child(col)
 	var saved = ui.saves.load_run(ui.PROFILE)
-	if saved == null and wants_tutorial_offer():
-		_tutorial_offer(page)
-	# A short list beside the tiles (Thomas, 2026-12-06: "main menu does look cluttered"): play, champions and
-	# quests are the tiles; the rest sits in a few groups that open in place; EXIT closes the game.
 	var go = {"cards": ui.show_cards, "pets": show_pets, "treasures": show_treasures, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.open_studio,
 		"sandbox": ui.show_sandbox, "packs": ui.show_packs, "tutorial": show_tutorials, "settings": show_settings, "credits": show_credits,
-		"exit": open_exit_confirm, "adventures": show_champion_first}
-	# Adventure (or Continue), Champions and Quests head the list: the way into adventures stays the same
-	# (Thomas, 2026-12-06), only drawn the astralab way.
-	var tile_go = {"continue": ui.resume_adventure, "adventures": show_champion_first, "champions": show_champions, "quests": show_quests}
-	for p in home_tiles_plan():
-		var cap = p["lines"][0] if p["go"] == "continue" or (p["go"] == "quests" and p["lines"][0].contains("-")) else ""
-		var it = _menu_item(col, p["title"], cap, tile_go[p["go"]], p["lines"][0])
-		it.name = p["name"]
-	if UITheme.phone:
-		_phone_home(page, left, col, go, tile_go, saved)
-		return
-	for entry in menu_plan():
-		var item = _menu_item(col, entry["title"] + ("  +" if entry.has("kids") and menu_group != entry["key"] else ("  -" if entry.has("kids") else "")),
-			entry.get("caption", ""), toggle_menu_group.bind(entry["key"]) if entry.has("kids") else go[entry["key"]], entry.get("tip", ""))
-		item.name = "Menu_" + entry["key"]
-		if entry["key"] == "exit":
-			item.set_meta("back", true)   # the Android back gesture on the home screen asks to leave the game
-		if entry.has("kids") and menu_group == entry["key"]:
-			for kid in entry["kids"]:
-				var sub_item = _menu_item(col, "      " + kid["title"], "", go[kid["key"]], kid.get("tip", ""))
-				sub_item.name = "Menu_" + kid["key"]
-				sub_item.add_theme_font_size_override("font_size", 17)
-				sub_item.custom_minimum_size.y = 28
-	# One notice at a time under the list (more would run off a phone screen): a card art or music download in
+		"exit": open_exit_confirm, "adventures": show_champion_first, "continue": ui.resume_adventure, "champions": show_champions, "quests": show_quests}
+	var tiles = home_tiles_plan()
+	var rail_w = HomeParts.PHONE_RAIL_W if phone else HomeParts.RAIL_W
+	_home_rail(page, rail_w, go, tiles)
+	var left = rail_w + (20 if phone else 28)
+	var right = 20 if phone else 28
+	# the top row: the wordmark, then the pills
+	var top = HBoxContainer.new()
+	top.name = "HomeTop"
+	top.add_theme_constant_override("separation", 22 if phone else 30)
+	page.add_child(top)
+	top.anchor_right = 1.0
+	top.offset_left = left
+	top.offset_right = -right
+	top.offset_top = 10 if phone else 18
+	var logo = _title_logo(top)
+	if logo is TextureRect:
+		var h = 64.0 if phone else 78.0
+		logo.custom_minimum_size = Vector2(h * logo.texture.get_width() / float(logo.texture.get_height()), h)
+	var pills = HBoxContainer.new()
+	pills.name = "HomePills"
+	pills.add_theme_constant_override("separation", 10)
+	pills.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(pills)
+	_home_pills(pills, go)
+	var fill = Control.new()
+	fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(fill)
+	var mark = ui._add_label(top, "%s  %s" % [GameInfo.NAME.to_upper(), ui.VERSION], 12)
+	mark.name = "HomeVersion"
+	UITheme.heading(mark, 12, UITheme.FAINT, 4, 600)
+	mark.autowrap_mode = TextServer.AUTOWRAP_OFF
+	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	# the big picture panel
+	var hero = HomeParts.Hero.new()
+	hero.name = "HomeHero"
+	hero.art_file = str(tiles[0]["art"])
+	page.add_child(hero)
+	hero.anchor_right = 1.0
+	hero.anchor_bottom = 1.0
+	hero.offset_left = left
+	hero.offset_right = -right
+	hero.offset_top = (10 + 64 + 12) if phone else (18 + 78 + 18)
+	hero.offset_bottom = -(14 if phone else 22)
+	_card_fan(hero)
+	var fan = hero.get_node_or_null("CardFan")
+	if fan != null:
+		fan.centre_y = 0.40 if phone else 0.44
+		fan.tall = 0.62 if phone else 0.66
+		fan.lay_out()
+	_hero_words(hero, tiles[0], saved, go)
+	if saved == null and wants_tutorial_offer():
+		_tutorial_offer(page)
+	# One notice at a time in the corner (more would run off a phone screen): a card art or music download in
 	# progress, else a new version (it brings its own art and music), else the card art offer, else the music offer.
 	var art_busy = pack_busy("art") or pack_busy("music")
 	_update_sig = update_signature()
@@ -254,162 +263,152 @@ func show_menu():
 		_update_offer(page)
 	elif pack_offer_kind() != "":
 		_pack_offer(page, pack_offer_kind())
-	if saved != null:
-		var ab = ui._add_button(page, "Abandon this run", ui.ask_abandon_run)
-		ab.name = "AbandonRun"
-		ab.flat = true
-		ab.position = Vector2(HOME_LEFT + 40, 0)
-		_pin_bottom(ab, HOME_LEFT + 330)
-		ab.add_theme_font_size_override("font_size", 12)
-		ab.add_theme_color_override("font_color", UITheme.FAINT)
-	if ui.message != "":
-		ui._add_label(left, ui.message, 14, UITheme.GOLD)
-	if not ui.content_problems.is_empty():
-		ui._add_label(left, "%d custom entr%s left out because of problems. Open Packs or the studio to see them." % [ui.content_problems.size(),
-			"y" if ui.content_problems.size() == 1 else "ies"], 13, UITheme.GOLD)
-	# Footer
-	var adv = ui.profile["adventures"]
-	var stats = ui._add_label(page, "Adventures won %d   -   Battles won %d   -   Relics %d" % [adv["won"], ui.profile["wins"], _relic_count()], 12, UITheme.FAINT)
-	stats.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_pin_bottom(stats, 56)
-	var mark = ui._add_label(page, "%s  %s" % [GameInfo.NAME.to_upper(), ui.VERSION], 12)
-	UITheme.heading(mark, 12, UITheme.FAINT, 5, 600)
-	mark.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_pin_bottom_right(mark, 40)
-	var cr = ui._add_button(page, "Credits", show_credits)
-	cr.flat = true
-	cr.add_theme_font_size_override("font_size", 12)
-	cr.add_theme_color_override("font_color", UITheme.FAINT)
-	_pin_bottom_right(cr, 260)
+	var corner = page.get_node_or_null("CornerOffers")
+	if corner != null:
+		corner.offset_top = -(30 if phone else 44)
+		corner.offset_bottom = corner.offset_top
+		if phone:
+			corner.custom_minimum_size.x = 480
 	ui.render_count += 1
 	# Every visit to the main menu asks quietly whether a newer version is out (when one is due): a phone keeps
 	# the game open for days, so asking only at start-up would miss releases.
 	if ui.updater != null:
 		ui.updater.auto_check(ui.SettingsModel.value(ui.profile.get("settings", {}), "update_check"))
 
-# The phone home (Settings > Display "Layout": Phone; Thomas, 2026-12-07: a version made for phones). The PC list
-# of nine entries does not fit a phone's bigger letters, so the three big entries (Adventure or Continue,
-# Champions, Quests) stay on the left with their captions and everything else is a row of finger-sized pills along
-# the bottom edge; a group (Collection, Create) opens in that row in place of the other pills. The logo is smaller
-# and the tagline and stats line are left out; the version and Credits sit top right, offers above the pills.
-const PHONE_PILL_H = 60
-func _phone_home(page, left, col, go, tile_go, saved):
-	var logo = left.get_node_or_null("TitleLogo")
-	if logo is TextureRect:
-		var h = 84.0
-		logo.custom_minimum_size = Vector2(h * logo.texture.get_width() / float(logo.texture.get_height()), h)
-	for c in left.get_children():
-		if c is HBoxContainer:
-			c.hide()   # the tagline
-		elif c != logo and c != col and not (c is VBoxContainer):
-			c.custom_minimum_size.y = 10
-	left.position = Vector2(PHONE_HOME_LEFT, 20)
-	for b in col.get_children():
-		if b is Button:
-			b.custom_minimum_size = Vector2(440, 58)
-	if saved != null:
-		var ab = ui._add_button(col, "Abandon this run", ui.ask_abandon_run)
-		ab.name = "AbandonRun"
-		ab.flat = true
-		ab.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		ab.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		ab.add_theme_font_size_override("font_size", UITheme.fs(13))
-		ab.add_theme_color_override("font_color", UITheme.FAINT)
-	if ui.message != "":
-		ui._add_label(left, ui.message, 14, UITheme.GOLD)
-	var row = HBoxContainer.new()
-	row.name = "PhonePills"
-	row.add_theme_constant_override("separation", 12)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	page.add_child(row)
-	row.anchor_left = 0.0
-	row.anchor_right = 1.0
-	row.anchor_top = 1.0
-	row.anchor_bottom = 1.0
-	row.offset_left = 0
-	row.offset_right = 0
-	row.offset_top = -PHONE_PILL_H - 4
-	row.offset_bottom = -4
-	var entries = menu_plan()
-	var open = {}
+# The rail: Home (this screen), Play, Champions, Quests, the two groups, Battles and Settings, with Exit and the
+# version at the bottom. Play, Champions and Quests keep the old tile names (HomeTile*) for tools and tests.
+func _home_rail(page, rail_w, go, tiles):
+	var phone = UITheme.phone_pages
+	var rail = HomeParts.Rail.new()
+	rail.name = "HomeRail"
+	page.add_child(rail)
+	rail.anchor_bottom = 1.0
+	rail.offset_left = -40   # over the left edge margin too
+	rail.offset_right = rail_w
+	rail.offset_top = -40   # over the screen's edge margin, so the strip runs from edge to edge
+	rail.offset_bottom = 40
+	var col = VBoxContainer.new()
+	col.name = "HomeRailList"
+	col.add_theme_constant_override("separation", 0)
+	rail.add_child(col)
+	col.anchor_right = 1.0
+	col.anchor_bottom = 1.0
+	col.offset_left = 40
+	col.offset_top = 40 + (2 if phone else 14)
+	col.offset_bottom = -40 - (2 if phone else 10)
+	var h = 62 if phone else 70
+	var ready = ui.goals.claimable_count() if ui.goals != null else 0
+	var entries = [
+		{"name": "Menu_home", "icon": "home", "text": "HOME", "go": go_home, "chosen": menu_group == ""},
+		{"name": "Menu_play", "icon": "play", "text": "PLAY", "go": go[tiles[0]["go"]], "tip": tiles[0]["lines"][0]},
+		{"name": "HomeTileChampions", "icon": "champions", "text": "CHAMPIONS", "go": go["champions"], "tip": tiles[1]["lines"][0]},
+		{"name": "HomeTileQuests", "icon": "quests", "text": "QUESTS", "go": go["quests"], "tip": tiles[2]["lines"][0], "badge": ready}]
+	for e in menu_plan():
+		if e["key"] in ["tutorial", "exit"]:
+			continue   # Tutorial is a pill on Home; Exit sits at the bottom
+		entries.append({"name": "Menu_" + e["key"], "icon": e["key"], "text": e["title"], "tip": e.get("tip", ""),
+			"go": toggle_menu_group.bind(e["key"]) if e.has("kids") else go[e["key"]], "chosen": menu_group == e["key"]})
 	for e in entries:
+		_rail_button(col, e, h)
+	var gap = Control.new()
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gap.custom_minimum_size.y = 0
+	col.add_child(gap)
+	var ex = _rail_button(col, {"name": "Menu_exit", "icon": "exit", "text": "EXIT", "go": go["exit"], "tip": "Close the game (your progress and your run are saved as you play)"}, h)
+	ex.set_meta("back", true)   # the Android back gesture on the home screen asks to leave the game
+
+func go_home():
+	menu_group = ""
+	show_menu()
+
+func _rail_button(col, e, h) -> Button:
+	var b = HomeParts.RailButton.new()
+	b.setup_rail(e["icon"], e["text"], h)
+	b.name = e["name"]
+	b.chosen = e.get("chosen", false)
+	b.badge = int(e.get("badge", 0))
+	b.tooltip_text = e.get("tip", "") if e.get("tip", "") != "" else e["text"].capitalize()
+	b.hover_sound = ui.sfx.bind("hover")
+	b.pressed.connect(e["go"])
+	b.pressed.connect(ui._click)
+	col.add_child(b)
+	return b
+
+# The pills along the top: the open group's screens, else Home, Tutorial (with lessons done) and Credits.
+func _home_pills(row, go):
+	var open = {}
+	for e in menu_plan():
 		if e.has("kids") and menu_group == e["key"]:
 			open = e
 	if not open.is_empty():
-		var back = _phone_pill(row, "< " + open["title"], toggle_menu_group.bind(open["key"]), open.get("tip", ""))
-		back.name = "Menu_" + open["key"]
 		for kid in open["kids"]:
-			_phone_pill(row, kid["title"], go[kid["key"]], kid.get("tip", "")).name = "Menu_" + kid["key"]
-	else:
-		for e in entries:
-			var pill = _phone_pill(row, e["title"] + ("  +" if e.has("kids") else ""), toggle_menu_group.bind(e["key"]) if e.has("kids") else go[e["key"]], e.get("tip", ""))
-			pill.name = "Menu_" + e["key"]
-			if e["key"] == "exit":
-				pill.set_meta("back", true)
-	var top = HBoxContainer.new()
-	top.name = "PhoneTopRight"
-	top.add_theme_constant_override("separation", 14)
-	page.add_child(top)
-	top.anchor_left = 1.0
-	top.anchor_right = 1.0
-	top.offset_left = -30
-	top.offset_right = -30
-	top.offset_top = 6
-	top.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	var mark = ui._add_label(top, "%s  %s" % [GameInfo.NAME.to_upper(), ui.VERSION], 12)
-	UITheme.heading(mark, 12, UITheme.FAINT, 4, 600)
-	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var cr = ui._add_button(top, "Credits", show_credits)
-	cr.flat = true
-	cr.add_theme_font_size_override("font_size", UITheme.fs(13))
-	cr.add_theme_color_override("font_color", UITheme.FAINT)
-	# one notice at a time, as on the PC home: a download in progress, else a new version, else card art, else music
-	var art_busy = pack_busy("art") or pack_busy("music")
-	_update_sig = update_signature()
-	if wants_update_offer() and not art_busy:
-		_update_offer(page)
-	elif pack_offer_kind() != "":
-		_pack_offer(page, pack_offer_kind())
-	var fan = page.get_node_or_null("CardFan")
-	if fan != null:
-		# the notices sit above the pill row: the fan floats higher, so they never cover a card
-		fan.centre_y = PHONE_FAN_Y
-		fan.tall = PHONE_FAN_TALL
-		fan.lay_out()
-	var corner = page.get_node_or_null("CornerOffers")
-	if corner != null:
-		corner.offset_top = -PHONE_PILL_H - 20
-		corner.offset_bottom = -PHONE_PILL_H - 20
-	ui.render_count += 1
-	if ui.updater != null:
-		ui.updater.auto_check(ui.SettingsModel.value(ui.profile.get("settings", {}), "update_check"))
+			HomeParts.pill(row, kid["title"], go[kid["key"]], false, kid.get("tip", "")).name = "Menu_" + kid["key"]
+		return
+	HomeParts.pill(row, "HOME", func(): pass, true).name = "PillHome"
+	for e in menu_plan():
+		if e["key"] == "tutorial":
+			var t = HomeParts.pill(row, "TUTORIAL", go["tutorial"], false, e.get("tip", "") + ("  (%s)" % e["caption"] if e.get("caption", "") != "" else ""))
+			t.name = "Menu_tutorial"
+	HomeParts.pill(row, "CREDITS", go["credits"], false, "Who made the art, music and sounds").name = "PillCredits"
 
-const PHONE_HOME_LEFT = 56
-const PHONE_FAN_Y = 0.34
-const PHONE_FAN_TALL = 0.40
-func _phone_pill(row, text, callback, tip = "") -> Button:
-	var b = Button.new()
-	b.text = text
-	b.tooltip_text = tip
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, PHONE_PILL_H)
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var f = UITheme.display(700, 3)
+# The words on the big panel, bottom left: what PLAY does, its line, PLAY itself and the run's Abandon.
+func _hero_words(hero, tile, saved, go):
+	var phone = UITheme.phone_pages
+	var v = VBoxContainer.new()
+	v.name = "HeroText"
+	v.add_theme_constant_override("separation", 4 if phone else 6)
+	hero.add_child(v)
+	v.anchor_top = 1.0
+	v.anchor_bottom = 1.0
+	v.offset_left = 26 if phone else 40
+	v.offset_bottom = -(18 if phone else 30)
+	v.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var kicker = ui._add_label(v, "YOUR ADVENTURE" if saved != null else "ADVENTURES", 13)
+	UITheme.heading(kicker, 13 if not phone else 14, UITheme.GOLD, 5, 700)
+	var adv_name = ""
+	if saved != null:
+		adv_name = saved["generated"].get("name", "") if saved.has("generated") else str(db().adventures.get(str(saved.get("adventure", "")), {}).get("name", ""))
+	var title = ui._add_label(v, adv_name.to_upper() if adv_name != "" else "CHOOSE YOUR ROAD", 40)
+	UITheme.heading(title, 30 if phone else 40, UITheme.GOLD_BRIGHT, 3, 800)
+	title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.7))
+	title.add_theme_constant_override("shadow_offset_y", 3)
+	var said = tile["lines"][0]
+	if saved != null and adv_name != "" and said.begins_with(adv_name + "  -  "):
+		said = said.substr(adv_name.length() + 5)   # the title already names the adventure
+	var line = ui._add_label(v, said if saved != null else "Pick a place on the world map and set out with your champion", 15, UITheme.TEXT)
+	line.autowrap_mode = TextServer.AUTOWRAP_OFF
+	if not phone:
+		var adv = ui.profile["adventures"]
+		var stats = ui._add_label(v, "Adventures won %d   -   Battles won %d   -   Relics %d" % [adv["won"], ui.profile["wins"], _relic_count()], 12, UITheme.DIM)
+		stats.autowrap_mode = TextServer.AUTOWRAP_OFF
+	if ui.message != "":
+		ui._add_label(v, ui.message, 14, UITheme.GOLD)
+	if not ui.content_problems.is_empty():
+		ui._add_label(v, "%d custom entr%s left out because of problems. Open Packs or the studio to see them." % [ui.content_problems.size(),
+			"y" if ui.content_problems.size() == 1 else "ies"], 13, UITheme.GOLD)
+	var gap = Control.new()
+	gap.custom_minimum_size.y = 6 if phone else 10
+	v.add_child(gap)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 18)
+	v.add_child(row)
+	var play = ui._add_button(row, tile["title"] if saved != null else "PLAY", go[tile["go"]])
+	play.name = tile["name"]
+	HomeParts.gold_button(play)
+	play.custom_minimum_size = Vector2(250, 60) if phone else Vector2(280, 64)
+	play.add_theme_font_size_override("font_size", 22 if phone else 24)
+	var f = UITheme.display(800, 4)
 	if f != null:
-		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", UITheme.fs(15))
-	for st in ["normal", "hover", "pressed"]:
-		var box = UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.78 if st == "normal" else 0.92), Color(UITheme.GOLD, 0.55 if st == "normal" else 0.95),
-			Color(UITheme.GOLD, 0.0 if st == "normal" else 0.25), 1, 30, 0 if st == "normal" else 8)
-		box.content_margin_left = 10
-		box.content_margin_right = 10
-		b.add_theme_stylebox_override(st, box)
-	b.add_theme_color_override("font_color", UITheme.TEXT)
-	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
-	b.pressed.connect(callback)
-	b.pressed.connect(ui._click.bind(b))
-	row.add_child(b)
-	return b
+		play.add_theme_font_override("font", f)
+	play.tooltip_text = tile["lines"][0]
+	if saved != null:
+		var ab = ui._add_button(row, "Abandon this run", ui.ask_abandon_run)
+		ab.name = "AbandonRun"
+		ab.flat = true
+		ab.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ab.add_theme_font_size_override("font_size", UITheme.fs(13))
+		ab.add_theme_color_override("font_color", UITheme.DIM)
 
 # The home list (pure data, tested): [{key, title, caption, tip, kids}]. Entries with kids are groups that open in
 # place (menu_group); the rest go straight to their screen.
@@ -531,11 +530,19 @@ func home_tiles_plan() -> Array:
 	return [
 		{"name": "HomeTilePlay", "title": "CONTINUE" if saved != null else "ADVENTURE",
 			"lines": [play_line],
-			"art": ArtFolder.find("adventures", adv_id) if adv_id != "" else "", "go": "continue" if saved != null else "adventures"},
+			"art": _play_art(saved, adv_id), "go": "continue" if saved != null else "adventures"},
 		{"name": "HomeTileChampions", "title": "CHAMPIONS", "lines": ["Levels, stars and relics"],
 			"art": db().art_file(champ_card) if champ_card != "" else "", "go": "champions"},
 		{"name": "HomeTileQuests", "title": "QUESTS", "lines": [quest_line],
 			"art": ArtFolder.find("backgrounds", "starweald"), "go": "quests"}]
+
+# The big home picture: the saved run's adventure, else the painted world map the Play button opens.
+func _play_art(saved, adv_id) -> String:
+	if saved == null:
+		var m = ArtFolder.find("maps", "base_world")
+		if m != "":
+			return m
+	return ArtFolder.find("adventures", adv_id) if adv_id != "" else ""
 
 # Three cards floating on the right of the home screen, as astralab shows them: the featured champion in the
 # middle, its champion spell tilted on the left and its levelled form tilted on the right, each drifting slowly

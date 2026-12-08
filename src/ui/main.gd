@@ -6184,6 +6184,10 @@ func screenshot_setup(scenario):
 				menus.show_constellation(vid, menus.show_champions.bind(vid))
 			else:
 				menus.show_champions(vid)
+		"home_fresh", "home_collection":   # the PoC-style home with no saved run, and with Collection open
+			saves.delete_run(PROFILE)
+			menus.menu_group = "collection" if scenario == "home_collection" else ""
+			menus.show_menu()
 		"world_map", "world_map_panel", "world_map_beyond":
 			progression.add_xp("base:champ_veyra", 2500)
 			profile["last_champion"] = "base:champ_veyra"

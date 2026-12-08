@@ -187,6 +187,7 @@ var bundled_packs_root = "res://content/packs"   # packs that ship with the game
 var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
+var battle_trial = ""     # the battle trial taken for this stop (AdventureRun.trial_for), "" when none
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
 var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
@@ -684,6 +685,7 @@ func start_run_battle():
 			tutorial = Tutorial.new(lesson)
 	battle_name = cfg["name"]
 	battle_effect = str(cfg.get("node_effect", ""))
+	battle_trial = str(cfg.get("trial", ""))
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
 	# A battle that starts fresh opens with the VS intro (Realmsworn 2.0); a resumed one goes straight on.
@@ -825,6 +827,7 @@ func start_config(enc, seed_value = -1):
 		enc["rules"] = Combat.RULES   # a new battle plays the current rules (Combat.RULES); replays name theirs
 	battle_config = enc
 	battle_effect = ""
+	battle_trial = ""
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	seed_used = seed_value
@@ -2473,6 +2476,7 @@ func _top_bar(box):
 	title.mouse_filter = Control.MOUSE_FILTER_PASS
 	_effect_chip(rest)
 	_intent_chip(rest)
+	_trial_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)
 	_season_chip(rest)
@@ -2589,6 +2593,26 @@ func _intent_chip(bar) -> Variant:
 	return chip
 
 # The enemy effect of this adventure stop, as a chip in the top bar; hover shows what it does.
+# The battle trial you took for this stop: an amber chip with the gold it pays on a win.
+func _trial_chip(bar) -> Variant:
+	var src = db.ability_source(battle_trial) if battle_trial != "" and run != null else null
+	if src == null:
+		return null
+	var chip = Button.new()
+	chip.name = "TrialChip"
+	chip.text = "TRIAL: " + str(src["name"]).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color("#ffb85a"))
+	var gold = int(run.state.get("trial", {}).get("gold", 0))
+	var text = "Battle trial: %s\n%s\nWin this battle for %d extra gold." % [src["name"], str(src["text"]), gold]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(_on_inspect.bind(text))
+	chip.set_meta("ref_source", battle_trial)
+	bar.add_child(chip)
+	return chip
+
 func _effect_chip(bar) -> Variant:
 	var src = db.ability_source(battle_effect) if battle_effect != "" else null
 	if src == null:
@@ -5543,6 +5567,19 @@ func screenshot_setup(scenario):
 		return
 	if scenario.begins_with("guided_") or scenario.begins_with("codex"):   # guided adventure and Codex shots
 		_guided_codex_shot(scenario)
+		return
+	if scenario == "trial_map" or scenario == "trial_preview":   # battle trials: the map badge and the stop preview
+		for s in range(300, 380):
+			saves.delete_run(PROFILE)
+			start_adventure("base:adv_ashen_road", "base:starter_veyra", s)
+			run.enter("boon0")
+			run.choose_reward(0)
+			for o in run.available_nodes():
+				if run.trial_for(run.node(o)) != "":
+					show_run()
+					if scenario == "trial_preview":
+						adventure_ui.open_stop_preview(o)
+					return
 		return
 	match scenario:
 		"tournament_setup", "tournament_bracket", "tournament_rr", "sandbox_setup":

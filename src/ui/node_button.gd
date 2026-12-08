@@ -12,6 +12,7 @@ var pulse = 0.0
 var mark = ""   # a third line, such as the enemy effect of a battle stop; draws a small rune on the orb too
 const MARK_COLOR = Color(0.82, 0.6, 1.0)
 var picture = null   # a Texture2D drawn inside the orb instead of the glyph (star powers with a picture)
+var trial = ""   # "offered" or "taken": a battle trial badge on the upper left (AdventureRun.trial_for)
 var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
 const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
 var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
@@ -89,6 +90,14 @@ func _draw():
 		draw_colored_polygon(gem, Color(TIER_COLORS[tier], 0.95 if state != "locked" else 0.6))
 		gem.append(gem[0])
 		draw_polyline(gem, Color(1, 1, 1, 0.8), 1.0, true)
+	if trial != "":
+		var tat = c + Vector2(-r * 0.72, -r * 0.72)
+		var td = 7.0
+		var badge = PackedVector2Array([tat + Vector2(0, -td), tat + Vector2(td, 0), tat + Vector2(0, td), tat + Vector2(-td, 0)])
+		draw_colored_polygon(badge, Color("#ffb85a") if trial == "taken" else Color("#3a2410"))
+		badge.append(badge[0])
+		draw_polyline(badge, Color("#ffb85a"), 1.5, true)
+		_text_center(get_theme_default_font(), "!", tat + Vector2(0, 4), 10, Color("#1a0e04") if trial == "taken" else Color("#ffb85a"))
 	var font = UITheme.display(700, 1)
 	if font == null:
 		font = get_theme_default_font()

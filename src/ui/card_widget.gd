@@ -1472,6 +1472,10 @@ const THUMB_DIR = "user://art_thumbs"
 const THUMB_VERSION = 2   # bump to drop every saved thumbnail (2: Lanczos instead of the grainy cubic shrink)
 static var art_scale = 1.0   # screen pixels per layout pixel (main.fit_window_shape on PC; phones keep 1)
 static var art_cache_limit = {"thumb": 420, "small": 300, "large": 80, "full": 40}
+# Phones keep fewer decoded pictures (phone speed pass 2026-12-08): the old limits could hold about 550 MB of
+# pictures, and a phone's graphics share its memory. Pictures dropped here come back from user://art_thumbs.
+const PC_ART_CACHE = {"thumb": 420, "small": 300, "large": 80, "full": 40}
+const PHONE_ART_CACHE = {"thumb": 300, "small": 120, "large": 24, "full": 8}
 static var art_budget_usec = 6000   # 0 = no limit (screenshots)
 static var async_art = true         # decode on worker threads when on screen (tests turn it off)
 static var thumb_cache = true       # save shrunk copies under THUMB_DIR

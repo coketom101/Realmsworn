@@ -255,6 +255,7 @@ func _ready():
 	background = bg
 	backgrounds = Backgrounds.new()
 	backdrop = Backdrop.new()
+	backdrop.behind = bg   # hidden while a painting covers it (no need to draw the sky under it)
 	add_child(backdrop)
 	var margin = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -1139,6 +1140,7 @@ func apply_settings():
 	KeywordFx.level = effects_level()
 	CardWidget.lane_text = SettingsModel.value(settings, "lane_text")
 	CardShine.level = SettingsModel.value(settings, "card_motion")
+	CardWidget.art_cache_limit = CardWidget.PHONE_ART_CACHE if TouchInput.is_phone() else CardWidget.PC_ART_CACHE
 	var painted = SettingsModel.value(settings, "painted_fx")
 	BattleFx.Painted.quality = ("light" if TouchInput.is_phone() else "full") if painted == "auto" else painted
 	if UITheme.reduced_motion and BattleFx.Painted.quality == "full":
@@ -1244,7 +1246,7 @@ func _apply_window(settings):
 	elif now != want:
 		DisplayServer.window_set_mode(want)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if SettingsModel.value(settings, "vsync") else DisplayServer.VSYNC_DISABLED)
-	Engine.max_fps = SettingsModel.value(settings, "max_fps")
+	Engine.max_fps = SettingsModel.fps_limit(settings, TouchInput.is_phone())
 	if owns_window():
 		var win = get_window()
 		# Deferred, never inside the signal: size_changed fires in the middle of Godot's own window update
@@ -2170,15 +2172,12 @@ func update_backdrop():
 	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
 	# the adventure choice shows the chosen leg's or adventure's own picture (src/ui/adventure_picker.gd)
 	var own = backdrop_picture if screen == "choose_adventure" else ""
-	if background != null:
-		background.visible = true
 	if screen == "combat" and game != null:
 		# PoC layout (2026-12-08): the battle table stands in the region's painting (backgrounds.json picks it for the
 		# battle's region or adventure); with paintings off it stands in the night sky as before
 		if background != null:
 			background.set_mood("nebula")
 		backdrop.show_picture(backgrounds.pick(backdrop_context()).get("path", "") if on else "", BATTLE_PAINTING_W)
-		_hide_sky_under_painting()
 		return
 	if screen == "constellation":
 		# the constellation hangs in astralab's night sky: a nebula, no painting (Realmsworn 2.0)
@@ -2201,19 +2200,8 @@ func update_backdrop():
 	backdrop.show_picture((own if own != "" else backgrounds.pick(backdrop_context()).get("path", "")) if on else "")
 
 const BATTLE_PAINTING_W = 960   # the battle's painting is dimmed and mostly under the table: half size saves video memory
-# The night sky is a full-screen shader (noise and stars on every pixel, every frame): once the battle's painting has
-# faded in over it, nothing of it shows, so it stops drawing (Thomas, 2026-12-08: "performance is king").
-func _hide_sky_under_painting():
-	if background == null or backdrop == null or backdrop.current_path == "":
-		return
-	if not is_inside_tree() or not backdrop.animate:
-		background.visible = false
-		return
-	var t = create_tween()
-	t.tween_interval(Backdrop.FADE_TIME + 0.05)
-	t.tween_callback(func():
-		if screen == "combat" and backdrop.current_path != "":
-			background.visible = false)
+# The night sky stops drawing while an opaque painting covers it (Backdrop.behind / refresh_cover, every screen;
+# Thomas, 2026-12-08: "performance is king").
 
 # Pages drawn on astralab's plain navy page rather than a painting (adventure pages keep their paintings).
 const ASTRAL_PAGES = ["cards", "battles", "sandbox", "studio", "settings", "packs", "tutorials", "credits", "codex",

@@ -13,7 +13,7 @@ const CHOICES = {
 	"colour_mode": [["standard", "Standard"], ["red_green", "Red-green safe"], ["blue_yellow", "Blue-yellow safe"], ["high_contrast", "High contrast"]],
 	"anim_speed": [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"], ["fastest", "Fastest"]],
 	"window_mode": [["windowed", "Window"], ["borderless", "Borderless full screen"], ["fullscreen", "Exclusive full screen"]],
-	"max_fps": [[30, "30"], [60, "60"], [120, "120"], [144, "144"], [0, "No limit"]],
+	"max_fps": [["auto", "Automatic"], [30, "30"], [60, "60"], [120, "120"], [144, "144"], [0, "No limit"]],
 	"touch_layout": [["auto", "Automatic"], ["on", "Always"], ["off", "Never"]],
 	"ui_layout": [["auto", "Automatic"], ["phone", "Phone"], ["pc", "PC"]],
 	"long_press": [["short", "Short"], ["normal", "Normal"], ["long", "Long"]],
@@ -31,7 +31,7 @@ const DEFAULTS = {
 	"master_volume": 100, "sfx_volume": 70, "music_volume": 40, "muted": false,
 	"text_size": "normal", "ui_text_size": "normal", "colour_mode": "standard", "reduced_motion": false,
 	"screen_shake": true, "flashes": true, "anim_speed": "normal",
-	"window_mode": "borderless", "window_size": "1920x1080", "vsync": true, "max_fps": 0,
+	"window_mode": "borderless", "window_size": "1920x1080", "vsync": true, "max_fps": "auto",
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto",
@@ -45,6 +45,16 @@ const DEFAULTS = {
 
 # Windowed sizes offered on desktop (the layout is drawn for 1280x800 and stretches to any of them).
 const WINDOW_SIZES = ["1280x800", "1366x768", "1440x900", "1600x900", "1680x1050", "1920x1080", "1920x1200", "2560x1440", "3840x2160"]
+
+# "auto" frame rate limit: phones draw at most AUTO_PHONE_FPS frames a second (a 90 or 120 Hz phone otherwise draws
+# twice the frames for the same picture, which costs battery and heat; phone speed pass 2026-12-08), PCs follow
+# vsync with no limit of their own.
+const AUTO_PHONE_FPS = 60
+static func fps_limit(settings, phone) -> int:
+	var v = value(settings, "max_fps")
+	if typeof(v) == TYPE_STRING:
+		return AUTO_PHONE_FPS if phone else 0
+	return int(v)
 
 const CARD_TEXT_SCALES = {"normal": 1.0, "large": 1.15, "larger": 1.3}
 const UI_TEXT_SCALES = {"small": 0.9, "normal": 1.0, "large": 1.12, "larger": 1.25}

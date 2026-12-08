@@ -293,7 +293,7 @@ func _display(v):
 	UITheme.caption(ui._add_label(v, "PERFORMANCE", 13))
 	_toggle(v, "vsync", "Vertical sync", "Matches frames to the screen, so moving cards do not tear.")
 	_choices(v, "Frame rate limit", "max_fps", SettingsModel.CHOICES["max_fps"])
-	_hint(v, "A lower limit saves battery and keeps laptops and phones cooler.")
+	_hint(v, "A lower limit saves battery and keeps laptops and phones cooler. Automatic draws at most 60 frames a second on phones and follows vertical sync on a PC.")
 	UITheme.caption(ui._add_label(v, "ART", 13))
 	var counts = ArtFolder.count()
 	var total = 0

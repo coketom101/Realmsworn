@@ -98,6 +98,8 @@ static func snapshot(game):
 			units[u["uid"]] = {"side": p, "card": u["card"], "health": hp, "power": game.power_of(u), "slot": i,
 				"max": hp + int(u.get("damage", 0)), "kw": game.keywords_of(u), "status": status,
 				"cost": int(data.get("cost", 0)), "champ": bool(data.get("champion", false))}
+			if units[u["uid"]]["champ"] and game.db != null:
+				units[u["uid"]]["root"] = game.db.champion_root(u["card"])   # its own level-up painting (PaintedFx)
 			i += 1
 	return {"units": units, "nexus": [game.players[0]["nexus"], game.players[1]["nexus"]],
 		"round": game.round_num, "over": game.phase == "over", "winner": game.winner,
@@ -359,7 +361,7 @@ static func plan(before, after, events, level):
 			var was = before["units"].get(uid, after["units"][uid])
 			var step = {"anim": "level_up", "at": max(struck if n > 0 else 0.0, after_cast) + 0.1, "uid": uid, "big": full,
 				"from": e.get("from", was.get("card", "")), "card": e.get("card", after["units"][uid]["card"]),
-				"path_name": str(e.get("path_name", "")),
+				"path_name": str(e.get("path_name", "")), "root": str(after["units"][uid].get("root", was.get("root", ""))),
 				"from_power": int(was.get("power", after["units"][uid].get("power", 0))), "from_health": int(was.get("health", 0)),
 				"to_health": int(after["units"][uid]["health"])}
 			flipped[uid] = step
@@ -632,7 +634,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 			if s.get("fall", false):
 				var crack = Weight.collapse_hit(s.get("weight", 0)) - 0.02 if _collapses(s) else 0.06
 				Juice.shatter(layer, r, Color(1.0, 0.6, 0.3) if s["side"] == 1 else Color(0.55, 0.75, 1.0), float(s["at"]) + crack, int(s["uid"]))
-				Painted.play(layer, "death", r.get_center(), float(s["at"]) + crack, {"seed": int(s["uid"]), "scale": clamp(r.size.x / 220.0, 0.5, 1.2),
+				# your units' souls rise; enemies collapse into shadow
+				Painted.play(layer, "death" if s["side"] == 0 else "death_shadow", r.get_center(), float(s["at"]) + crack, {"seed": int(s["uid"]), "scale": clamp(r.size.x / 220.0, 0.5, 1.2),
 					"tint": [1.0, 0.6, 0.35] if s["side"] == 1 else [0.6, 0.8, 1.0]})
 	var origin_used = false
 	for s in steps:
@@ -732,6 +735,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 							origin["rect"] if from_hand else Rect2(), _row_of(w, widgets), s.get("champ", false))
 						if s.get("champ", false) and "info" in w and typeof(w.info) == TYPE_DICTIONARY:
 							Painted.signature(layer, w.info.get("region", ""), _center_of(w), at + Weight.impact_time(int(s.get("weight", 0))), 300.0)
+						if int(s.get("weight", 0)) >= 3:
+							Painted.play(layer, "summon_heavy", _center_of(w), at + Weight.impact_time(int(s.get("weight", 0))) - 0.05, {"seed": int(s.get("uid", 0))})
 					else:
 						_arrive(w, s["side"], false, at, layer)
 			"nexus_hit", "nexus_heal":
@@ -764,7 +769,9 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						_level_flourish(layer, w, at, s.get("big", true))
 					if s.get("big", true):
 						_quake(layer.get_parent(), 6.0, at + (FLIP_HALF if w.has_meta("new_face") else 0.0))
-					Painted.play(layer, "level_up", _center_of(w), at + (FLIP_HALF if w.has_meta("new_face") else 0.0), {"scale": 1.0 if s.get("big", true) else 0.7})
+					var lat = at + (FLIP_HALF if w.has_meta("new_face") else 0.0)
+					Painted.play(layer, "level_up", _center_of(w), lat, {"scale": 1.0 if s.get("big", true) else 0.7})
+					Painted.champion_burst(layer, str(s.get("root", "")), _center_of(w), lat + 0.08, 1.0 if s.get("big", true) else 0.7)
 			"phase":
 				var porb = orbs[s["side"]] if s["side"] < orbs.size() else null
 				if is_instance_valid(porb):
@@ -787,6 +794,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var mw = more.get("mana", [null, null])[s["side"]]
 				if is_instance_valid(mw):
 					mw.play_mana(s["from"], s["to"], at, s.get("refill", false))
+					if s.get("refill", false) and s["side"] == 0 and mw is Control:
+						Painted.play(layer, "mana_refill", _center_of(mw), at, {"scale": 0.8})
 			"token":
 				var tw = more.get("token", [null, null])[s["side"]]
 				if is_instance_valid(tw):
@@ -901,6 +910,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 							Painted.signature(layer, c.info.get("region", ""), center, at + 0.1, 260.0 + 50.0 * wt)
 						if wt >= 2:
 							Weight.heavy_cast(load("res://src/ui/battle_fx.gd"), layer, c, wt, at, more.get("sfx", Callable()))
+							if "info" in c and typeof(c.info) == TYPE_DICTIONARY:
+								Painted.region_spell(layer, c.info.get("region", ""), center, at + 0.2, 300.0 + 60.0 * wt)
 							Painted.play(layer, "big_spell", center, at + 0.15, {"seed": int(s["side"]) + wt, "scale": 0.8 + 0.2 * wt,
 								"tint": [1.0, 0.6, 0.4] if s["side"] == 1 else [0.6, 0.75, 1.0]})
 

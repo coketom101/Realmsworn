@@ -16,7 +16,7 @@ def test_prompts_name_no_other_work():
     sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
     import vfx_art
     banned = ["runeterra", "riot", "league of legends", "diablo", "devil may cry", "warcraft", "final fantasy", "pokemon"]
-    for el, (size, text) in vfx_art.ELEMENTS.items():
+    for el, (size, text) in vfx_art.all_prompts().items():
         low = text.lower()
         assert not any(b in low for b in banned), el
         assert size in ("1024x1024", "1536x1024", "1024x1536"), el
@@ -25,4 +25,23 @@ def test_prompts_name_no_other_work():
 def test_painted_pictures_stay_small():
     d = os.path.join(ROOT, "assets", "vfx", "elements")
     total = sum(os.path.getsize(os.path.join(d, f)) for f in os.listdir(d) if f.endswith(".webp")) if os.path.isdir(d) else 0
-    assert total < 6 * 1024 * 1024, total
+    assert total < 16 * 1024 * 1024, total
+
+
+def test_every_champion_keyword_and_effect_has_its_painting():
+    """Batch 3 (2026-12-08): every bundled champion (lvl_), keyword (kwp_) and card-effect kind (fxp_) has its own
+    painting; a new champion or keyword needs one (vfx_art.py --csv, openai_batch.py, vfx_art.py --shrink)."""
+    sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
+    import vfx_art
+    d = os.path.join(ROOT, "assets", "vfx", "elements")
+    missing = [el for el in vfx_art.generated() if not os.path.exists(os.path.join(d, el + ".webp"))]
+    assert not missing, missing[:20]
+    assert len([el for el in vfx_art.generated() if el.startswith("lvl_")]) >= 240
+
+
+def test_elements_import_lossy():
+    d = os.path.join(ROOT, "assets", "vfx", "elements")
+    for f in os.listdir(d):
+        if f.endswith(".webp"):
+            with open(os.path.join(d, f + ".import"), encoding="utf-8") as fh:
+                assert "compress/mode=1" in fh.read(), f

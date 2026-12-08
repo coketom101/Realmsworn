@@ -27,7 +27,7 @@ const KEYS = ["normal", "bronze", "silver", "gold", "diamond"]
 const NAMES = ["Normal", "Bronze", "Silver", "Gold", "Diamond"]
 
 const DEFAULT_RULES = {
-	"scale": [1.0, 2.0, 3.0, 4.0, 6.0],
+	"scale": [1.0, 2.0, 3.0, 5.0, 6.0],
 	"fires": [1, 1, 2, 2, 3],
 	"extra_copies": [0, 0, 0, 1, 1],
 	# star and bonus star prices at each tier: the node's normal price times this (rounded up)

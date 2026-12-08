@@ -741,6 +741,8 @@ static func run(c, effect, ctx, depth = 0):
 			var picked = hand_indices(c, effect.get("cards", "random_hand_card"), foe)
 			for i in picked:
 				c.change_hand_card(foe, i, max(0, amount), 0, 0)
+				# UI only: the taxed card (hidden when it is in the enemy's hand) and by how much
+				c.fx.append({"t": "cards", "how": "tax", "p": foe, "card": c.db.strip_mods(c.players[foe]["hand"][i]), "amount": max(0, amount)})
 			c._count(p, "tithed", picked.size())
 		"shatter_gem":
 			# The enemy loses mana gems (never below 1); unspent mana above the new gem count goes too. Counter "gems_shattered".

@@ -10,15 +10,22 @@ extends RefCounted
 # Everything is drawn in code; sounds are made in code too (Sound.KW_NAMES), so none of this adds to the download.
 const Juice = preload("res://src/ui/battle_juice.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
+const Sigils = preload("res://src/ui/keyword_sigils.gd")
+const Weight = preload("res://src/ui/card_weight.gd")
 
 const MAX_FIRES = 8          # keyword ability pops per move (a big board can fire many at once)
 const FIRE_GAP = 0.12        # between one pop and the next
+const MAX_FLARES = 6         # card abilities going off per move (each flares its effect's look on the card)
+const MAX_ARRIVALS = 3       # units played or summoned in one move whose keywords flare as they land
+const MAX_LOST = 4           # keywords taken away in one move
+# Keywords used up by doing their job: their own moment (the dome breaking...) already shows them going.
+const SPENT = ["barrier", "spellshield", "deathless", "everywhere"]
 # What each moment sounds like when it names no keyword (generated clips in sound.gd); a moment with a keyword plays
 # that keyword's own sound ("kw:<id>", sound_map.gd), which for these engine keywords is the same clip.
 const SOUNDS = {"barrier": "kw_glass", "spellshield": "kw_rune", "tough": "kw_clang", "overwhelm": "kw_boom",
 	"lifesteal": "kw_drain", "quick": "kw_whoosh", "double": "kw_whoosh", "impact": "kw_boom", "fury": "kw_roar",
 	"formidable": "kw_clang", "regen": "kw_heal", "deathless": "kw_soul", "soul": "kw_soul", "ephemeral": "kw_soul",
-	"frost": "kw_frost", "stun": "kw_stun", "fire": "kw_pop"}
+	"frost": "kw_frost", "stun": "kw_stun", "fire": "kw_pop", "ability": "kw_pop"}
 # Moments that name themselves over the unit (the rest show the keyword's icon).
 const WORDS = {"barrier": "BLOCKED", "spellshield": "SPELL BLOCKED", "deathless": "DEATHLESS", "double": "DOUBLE STRIKE",
 	"overwhelm": "OVERWHELM", "fury": "FURY"}
@@ -176,6 +183,65 @@ static func extra(before, after, events, full, out, timing):
 			continue
 		mine.append(st)
 		fires += 1
+	# a card's own abilities going off (When summoned, When I attack, Round End...): the look of what it does,
+	# flared on the card (damage sparks, a draw's cards, a summon's bloom...; keyword_sigils.gd effect_recipe)
+	var landed = {}
+	for st in out:
+		if st["anim"] == "summon":
+			landed[st["uid"]] = Weight.impact_time(st.get("weight", 0)) + 0.05
+	var flares = 0
+	var seen_ab = {}
+	for e in events:
+		if e.get("t") != "ability" or flares >= MAX_FLARES:
+			continue
+		var uid = e.get("uid", -1)
+		var key = "%s:%s" % [uid, e.get("op", "")]
+		if seen_ab.has(key):
+			continue
+		seen_ab[key] = true
+		# a unit that has just landed shows its keywords first, then what its When summoned does
+		var after_land = landed[uid] + (0.32 if full else 0.0) if landed.has(uid) else 0.0
+		var st = {"anim": "kw", "what": "ability", "at": max(fire_at, after_land) + 0.05 + flares * FIRE_GAP,
+			"op": str(e.get("op", "")), "trigger": str(e.get("trigger", ""))}
+		if after["units"].has(uid):
+			st["uid"] = uid
+		elif before["units"].has(uid):
+			st["dead"] = uid
+		else:
+			continue
+		mine.append(st)
+		flares += 1
+	# units arriving: their keywords flare as they land (full effects; a few per move)
+	var arrivals = 0
+	if full:
+		for uid in landed:
+			if arrivals >= MAX_ARRIVALS or not after["units"].has(uid):
+				continue
+			var kws = after["units"][uid].get("kw", []).filter(func(k): return not (str(k) in SPENT))
+			if kws.is_empty():
+				continue
+			mine.append({"anim": "kw", "what": "arrive", "uid": uid, "at": landed[uid] + 0.05 + arrivals * 0.1, "kws": kws.slice(0, 2)})
+			arrivals += 1
+	# keywords taken away (Silence, Promote spent, Detention served...): the keyword's look runs backwards and leaves.
+	# Over a new round only harmful ones (Vulnerable wearing off); this-round keywords simply end.
+	var new_round = int(after.get("round", 0)) != int(before.get("round", 0))
+	var lost_n = 0
+	for uid in after["units"]:
+		if lost_n >= MAX_LOST or not before["units"].has(uid):
+			continue
+		var was = before["units"][uid]
+		var now = after["units"][uid]
+		if str(was.get("card", "")) != str(now.get("card", "")):
+			continue   # a level-up or transform: the card's own flip shows the change
+		var k = 0
+		for kw in was.get("kw", []):
+			if now.get("kw", []).has(kw) or str(kw) in SPENT or k >= 2 or lost_n >= MAX_LOST:
+				continue
+			if new_round and not Sigils.is_bad(kw):
+				continue
+			mine.append({"anim": "kw", "what": "lost", "uid": uid, "kw": str(kw), "at": max(after_cast, struck) + 0.1 + k * 0.15})
+			k += 1
+			lost_n += 1
 	if not full:
 		# reduced effects: no motion moments (quick blurs, slashes, drains); the rest stay as flashes and words
 		mine = mine.filter(func(st): return not (st["what"] in ["quick", "double", "lifesteal", "overwhelm"]))
@@ -322,9 +388,25 @@ static func play_step(layer, s, widgets, old_rects, orbs, more):
 				wisp(layer, rect, Color(0.7, 0.95, 1.0), at, 1.0)
 				badge(layer, rect, info.get("icon"), Color(0.7, 0.95, 1.0), at)
 		"fire":
+			# the keyword's own animation (keyword_sigils.gd: no two keywords look alike), its icon on top
 			if rect.size != Vector2.ZERO:
-				badge(layer, rect, info.get("icon"), col, at, "" if info.get("icon") != null else str(info.get("name", "")).to_upper())
-				Juice.ring(layer, rect.get_center(), col, at, 1.1)
+				Sigils.play(layer, rect, Sigils.recipe(s.get("kw", "")), at, 1.0, false, w)
+				badge(layer, rect, info.get("icon"), col, at + 0.08, "" if info.get("icon") != null else str(info.get("name", "")).to_upper())
+		"ability":
+			if rect.size != Vector2.ZERO:
+				Sigils.play(layer, rect, Sigils.effect_recipe(s.get("op", "")), at, 0.9, false, w)
+		"arrive":
+			if rect.size != Vector2.ZERO:
+				var i = 0
+				for kw in s.get("kws", []):
+					Sigils.play(layer, rect, Sigils.recipe(kw), at + i * 0.14, 0.85, false, w)
+					i += 1
+		"lost":
+			if rect.size != Vector2.ZERO:
+				Sigils.play(layer, rect, Sigils.recipe(s.get("kw", "")), at, 0.9, true, w)
+				if is_instance_valid(w):
+					var name = str(info.get("name", str(s.get("kw", "")).get_slice(":", 1) if ":" in str(s.get("kw", "")) else s.get("kw", "")))
+					Juice.tag(layer, w, "-" + name.to_upper(), info.get("icon"), Color(0.7, 0.72, 0.8), at, false, 1)
 
 # ---------- the drawn pieces ----------
 # A glowing dome over the card that swells, then breaks (Barrier; SpellShield draws runes on it).

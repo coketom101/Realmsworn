@@ -5319,6 +5319,33 @@ func fx_demo_step(n):
 			load("res://src/engine/effects.gd").run_list(game, lists[n], {"player": ME, "source": mine[0]["uid"], "target": foe[0]["uid"]}, 1)
 			game._resolve_events()
 			_refresh()
+		28, 29:
+			# "fx_juice" + keywords: you play a unit whose When summoned steals a card (28: its keywords flare as it
+			# lands, the steal flares on it, the card flies over), then one that deals damage (29)
+			game.players[FOE]["hand"] = ["base:troll", "base:spark"] + game.players[FOE]["hand"].slice(0, 2)
+			game.players[ME]["hand"] = ["base:wavebreaker_corsair" if n == 28 else "base:cinder_ram"]
+			game.players[ME]["mana"] = 10
+			game.priority = ME
+			var foe = game.players[FOE]["board"]
+			_do({"type": "play", "player": ME, "index": 0, "target": foe[0]["uid"] if not foe.is_empty() else -1})
+		30:
+			# "fx_juice" + keywords: a keyword gained, a keyword taken away, three keywords' own abilities going off
+			# and the enemy's hand taxed (dev demo: runs the effects and reports the keyword pops directly)
+			var mine = game.players[ME]["board"]
+			var foe = game.players[FOE]["board"]
+			if mine.size() < 2 or foe.is_empty():
+				return
+			var Fx = load("res://src/engine/effects.gd")
+			foe[0]["keywords"] = foe[0].get("keywords", []) + ["vulnerable"]
+			fx_before = BattleFx.snapshot(game)
+			Fx.run_list(game, [{"op": "grant_keyword", "keyword": "elusive", "target": "chosen"}], {"player": ME, "source": mine[0]["uid"], "target": mine[1]["uid"]}, 1)
+			Fx.run_list(game, [{"op": "remove_keyword", "keyword": "vulnerable", "target": "chosen"}], {"player": ME, "source": mine[0]["uid"], "target": foe[0]["uid"]}, 1)
+			Fx.run_list(game, [{"op": "tax", "cards": "hand", "amount": 1}], {"player": ME, "source": mine[0]["uid"]}, 1)
+			var kws = ["bloom", "thorns", "grudge"]
+			for i in range(min(3, mine.size())):
+				game.fx.append({"t": "keyword", "uid": mine[i]["uid"], "kw": kws[i]})
+			game._resolve_events()
+			_refresh()
 		13:
 			if game.phase == "block" and game.priority == FOE:
 				game.apply({"type": "block", "player": FOE, "blocks": {}})

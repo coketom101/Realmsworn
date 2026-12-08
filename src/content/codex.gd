@@ -24,8 +24,8 @@ var lib
 var lore = {}
 var _entries = {}     # kind -> [entry]
 var _refs = {}        # id -> [source]; a source is {kind, id, field} (adventure stops: kind "node", adv, node)
+var _packed = {}      # id -> sources as "kind\tid\tfield\tnode" lines, read from the saved index (refs() unpacks them)
 var _deck_users = {}  # deck id -> [source] of the adventure stops that field it
-var _ref_keys = {}    # sources already in _refs/_deck_users (see _add_ref)
 var _kw_cards = null  # keyword id -> card ids that print it, made on first use
 var _bosses = {}      # boss entry id ("<adventure id>/<stop id>") -> [adventure, stop]
 var _all = []         # every content card id, sorted (CardLibrary.all_ids)
@@ -44,7 +44,9 @@ func _init(card_db, lore_path = LORE_PATH):
 			_owner[card] = cid
 			todo.append_array(CardDB.level_forms(db.cards[card]))
 	lore = _read_json(lore_path)
-	_index()
+	if not _load_index():
+		_index()
+		_save_index()
 
 static func _read_json(path) -> Dictionary:
 	var f = FileAccess.open(path, FileAccess.READ)
@@ -228,6 +230,69 @@ func _boss_kind(n) -> String:
 	return "Boss"
 
 # ---------- the reverse index ----------
+# Building it reads every card, power, relic, item, deck, stop and the economy (about 0.65 s on a desktop and a few
+# seconds on a phone, 2026-12-08), so it is saved under user://codex_cache, named after db.content_key (the exact
+# content loaded), and read back on later visits and later starts. Content without a key is never saved.
+const INDEX_FORMAT = 3
+static var cache_dir = "user://codex_cache"   # tests point it elsewhere
+static var cache_enabled = true
+
+func _cache_path() -> String:
+	if not cache_enabled or str(db.content_key) == "":
+		return ""
+	return cache_dir.path_join("codex_%s.bin" % str(db.content_key).md5_text())
+
+func _load_index() -> bool:
+	var path = _cache_path()
+	if path == "" or not FileAccess.file_exists(path):
+		return false
+	var f = FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return false
+	var data = f.get_var()
+	if typeof(data) != TYPE_DICTIONARY or int(data.get("format", 0)) != INDEX_FORMAT or str(data.get("key", "")) != str(db.content_key):
+		return false
+	if typeof(data.get("refs")) != TYPE_DICTIONARY or typeof(data.get("deck_users")) != TYPE_DICTIONARY:
+		return false
+	for id in data["refs"]:
+		if typeof(data["refs"][id]) != TYPE_PACKED_STRING_ARRAY:
+			return false
+		break
+	_packed = data["refs"]
+	_refs = {}
+	_deck_users = data["deck_users"]
+	return true
+
+func _save_index():
+	var path = _cache_path()
+	if path == "":
+		return
+	DirAccess.make_dir_recursive_absolute(cache_dir)
+	# only the newest few: a game that changes packs makes a new one each time
+	var old = []
+	for name in DirAccess.get_files_at(cache_dir):
+		if name.begins_with("codex_") and name.ends_with(".bin"):
+			old.append([FileAccess.get_modified_time(cache_dir.path_join(name)), name])
+	old.sort()
+	for i in range(old.size() - 2):
+		DirAccess.remove_absolute(cache_dir.path_join(old[i][1]))
+	var tmp = "%s.%d.tmp" % [path, OS.get_process_id()]
+	var f = FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return
+	# each source as one "kind<TAB>id<TAB>field<TAB>node" string: a file of packed strings reads back many times
+	# faster than one of 60,000 small dictionaries
+	var packed = {}
+	for id in _refs:
+		var lines = PackedStringArray()
+		for src in _refs[id]:
+			lines.append("%s\t%s\t%s\t%s" % [src["kind"], src["id"], src["field"], src.get("node", "")])
+		packed[id] = lines
+	f.store_var({"format": INDEX_FORMAT, "key": str(db.content_key), "refs": packed, "deck_users": _deck_users})
+	f.close()
+	if DirAccess.rename_absolute(tmp, path) != OK:
+		DirAccess.remove_absolute(tmp)
+
 func _index():
 	var ids = {}
 	for d in [db.cards, db.powers, db.relics, db.items, db.decks, db.champions]:
@@ -268,33 +333,43 @@ func _index():
 	if typeof(db.economy) == TYPE_DICTIONARY:
 		_scan(db.economy, {"kind": "economy", "id": "", "field": ""}, ids)
 
+# Every id of `ids` that `v` names (a string, a dictionary key or a string anywhere inside) adds `src` to its
+# sources once. Each call makes a new source, so one set per call is all the de-duplication needed. The value is
+# turned into JSON text by the engine and cut at its quotes: every string and key comes out as one piece, which
+# is many times faster than walking the data in script (Codex first visit 1.2 s -> 0.5 s, 2026-12-08).
 func _scan(v, src, ids, own = ""):
-	match typeof(v):
-		TYPE_STRING, TYPE_STRING_NAME:
-			var s = str(v)
-			if s != own and ids.has(s):
-				_add_ref(_refs, s, src)
-		TYPE_DICTIONARY:
-			for k in v:
-				if ids.has(str(k)) and str(k) != own:   # deck lists are {card id: count}
-					_add_ref(_refs, str(k), src)
-				_scan(v[k], src, ids, own)
-		TYPE_ARRAY:
-			for x in v:
-				_scan(x, src, ids, own)
+	if typeof(v) == TYPE_STRING or typeof(v) == TYPE_STRING_NAME:
+		var s = str(v)
+		if s != own and ids.has(s):
+			_add_ref(_refs, s, src)
+		return
+	if typeof(v) != TYPE_DICTIONARY and typeof(v) != TYPE_ARRAY:
+		return
+	var found = {}
+	for piece in JSON.stringify(v).split("\"", false):
+		if ids.has(piece) and piece != own:
+			found[piece] = true
+	for id in found:
+		if not _refs.has(id):
+			_refs[id] = []
+		_refs[id].append(src)
 
 func _add_ref(table, id, src):
-	# one key per (table, id, source) instead of comparing with every source the id already has (popular cards
-	# have hundreds, which made building the index slow)
-	var key = "%d|%s|%s|%s|%s|%s" % [0 if table == _refs else 1, id, src["kind"], src["id"], src.get("node", ""), src["field"]]
-	if _ref_keys.has(key):
-		return
-	_ref_keys[key] = true
 	if not table.has(id):
 		table[id] = []
-	table[id].append(src)
+	if not table[id].has(src):
+		table[id].append(src)
 
 func refs(id) -> Array:
+	if not _refs.has(id) and _packed.has(id):
+		var out = []
+		for line in _packed[id]:
+			var p = line.split("\t")
+			var src = {"kind": p[0], "id": p[1], "field": p[2]}
+			if p[3] != "":
+				src["node"] = p[3]
+			out.append(src)
+		_refs[id] = out
 	return _refs.get(id, [])
 
 # ---------- details ----------

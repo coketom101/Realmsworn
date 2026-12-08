@@ -20,6 +20,7 @@ const LOADER_SCRIPTS = ["res://src/engine/card_db.gd", "res://src/content/valida
 static var enabled = true
 static var dir = "user://content_cache"   # tests point it elsewhere
 static var last = ""   # "hit", "miss" or "off": what the last load did (tests, tools)
+static var last_key = ""   # the hash the last load_base used ("" when the cache was off)
 
 # Loads `base_dir` and the bundled packs at the head of the pack load order into `db`, from the cache when it can.
 # Returns {"ok": the base content loaded, "packs": how many packs of the load order are in, "problems": theirs}
@@ -33,8 +34,10 @@ static func load_base(db, packs, base_dir = "res://content/base") -> Dictionary:
 			head.append(id)
 	if not enabled:
 		last = "off"
+		last_key = ""
 		return _load(db, packs, base_dir, head)
 	var key = _key(packs, base_dir, head)
+	last_key = key
 	var path = dir.path_join("content_%s.bin" % key)
 	var done = _restore(db, packs, path, head)
 	if not done.is_empty():
@@ -75,6 +78,25 @@ static func _key(packs, base_dir, head) -> String:
 	for f in files:
 		ctx.update(("\n%s\n" % f).to_utf8_buffer())
 		ctx.update(FileAccess.get_file_as_bytes(f))
+	return ctx.finish().hex_encode()
+
+# A cheap signature of packs that are not cached (player packs, the studio's own): every file's path, size and
+# modified time, so a change to any of them changes it. Used with last_key to name the whole loaded content.
+static func pack_signature(packs, ids) -> String:
+	var ctx = HashingContext.new()
+	ctx.start(HashingContext.HASH_MD5)
+	ctx.update(("%d" % ids.size()).to_utf8_buffer())
+	for id in ids:
+		var pdir = packs.pack_dir(id)
+		var files = ["%s/pack.json" % pdir, "%s/overrides.json" % pdir]
+		for kind in CardDB.USER_KINDS:
+			files.append_array(CardDB.content_files(pdir, kind))
+		for f in files:
+			var size = -1
+			if FileAccess.file_exists(f):
+				var h = FileAccess.open(f, FileAccess.READ)
+				size = h.get_length() if h != null else -1
+			ctx.update(("\n%s|%s|%d|%d" % [id, f, size, FileAccess.get_modified_time(f) if size >= 0 else 0]).to_utf8_buffer())
 	return ctx.finish().hex_encode()
 
 # The pack pictures (relics, powers, items, keywords) that loading the head packs registered with ArtFolder.

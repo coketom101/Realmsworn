@@ -234,12 +234,15 @@ func _list_panel(cols):
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 2)
 	scroll.add_child(list)
+	var rows = []
 	for id in model.search(kind, search_text, filter):
 		var e = model.get_entry(kind, id)
 		if kind == "cards" and cost_filter >= 0 and (int(e.get("cost", 0)) != cost_filter if cost_filter < 7 else int(e.get("cost", 0)) < 7):
 			continue
-		# Rows build as they scroll into view (LazyList): the card list alone has well over a thousand entries.
-		LazyList.slot(list, Vector2(0, 28), _entry_row.bind(id, e), true)
+		rows.append(_entry_row.bind(id, e))
+	# Rows build as they scroll into view (LazyList.grid, one column of full-width rows): the card list alone has
+	# thousands of entries.
+	LazyList.grid(list, Vector2(0, 28), rows, Vector2(0, 2), true)
 
 # One entry of the list on the left.
 func _entry_row(slot, id, e):

@@ -40,21 +40,37 @@ func slot_of(id) -> int:
 func _book(slot) -> Dictionary:
 	return data()["bound6"] if int(slot) == 6 else data()["bound"]
 
+# The list and the champions' own marks are worked out once per content (every champion card on a list asks, and
+# sorting 500 marks each time made the Marks tab and the champion lists slow, 2026-12-08).
+static var _index_for = [null, -1, null, -1, [], {}]   # [marks, size, powers, size, ids, "champ|slot" -> own mark]
+
+func _index():
+	if not is_same(_index_for[0], db.marks) or _index_for[1] != db.marks.size() or not is_same(_index_for[2], db.powers) or _index_for[3] != db.powers.size():
+		var keyed = []
+		for id in db.marks:
+			if db.powers.has(db.marks[id].get("power", "")):
+				keyed.append([int(db.marks[id].get("stars", 3)), str(db.marks[id]["name"]), id])
+		keyed.sort()
+		var list = keyed.map(func(k): return k[2])
+		var own = {}
+		for id in list:
+			var key = "%s|%d" % [str(db.marks[id].get("champion", "")), slot_of(id)]
+			if not own.has(key):
+				own[key] = id
+		_index_for = [db.marks, db.marks.size(), db.powers, db.powers.size(), list, own]
+	return _index_for
+
 func ids() -> Array:
-	var out = db.marks.keys().filter(func(id): return db.powers.has(db.marks[id].get("power", "")))
-	out.sort_custom(func(a, b): return [int(db.marks[a].get("stars", 3)), db.marks[a]["name"]] < [int(db.marks[b].get("stars", 3)), db.marks[b]["name"]])
-	return out
+	return _index()[4].duplicate()
 
 # The champion's own mark for a slot ("" when it has none).
 func own_mark(champ_id, slot = 3) -> String:
-	# (only the champion's own few marks are sorted: sorting every mark on each call made the Mark tab slow)
-	var mine = []
-	for id in db.marks:
-		if str(db.marks[id].get("champion", "")) == champ_id and slot_of(id) == int(slot) and db.powers.has(db.marks[id].get("power", "")):
-			mine.append(id)
-	if mine.size() > 1:
-		mine.sort_custom(func(a, b): return [int(db.marks[a].get("stars", 3)), db.marks[a]["name"]] < [int(db.marks[b].get("stars", 3)), db.marks[b]["name"]])
-	return mine[0] if not mine.is_empty() else ""
+	if str(champ_id) == "":
+		for id in ids():
+			if str(db.marks[id].get("champion", "")) == champ_id and slot_of(id) == int(slot):
+				return id
+		return ""
+	return str(_index()[5].get("%s|%d" % [champ_id, int(slot)], ""))
 
 # Shared marks are sold no more: only the ones this profile already owns are listed.
 func is_shared(id) -> bool:

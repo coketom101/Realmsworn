@@ -348,6 +348,8 @@ func reload_content() -> Variant:
 		db = fresh
 		return null
 	content_problems = packs.load_into(fresh, head["packs"], head["problems"])
+	if ContentCache.last == "hit" or ContentCache.last == "miss":
+		fresh.content_key = ContentCache.last_key + "-" + ContentCache.pack_signature(packs, packs.load_order().slice(head["packs"]))
 	db = fresh
 	_base_db = null
 	CardWidget.keyword_names = _all_keyword_names()

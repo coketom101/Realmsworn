@@ -270,37 +270,98 @@ static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
 			var tt = opts["tint"]
 			var c = l.get("tint", [1, 1, 1])
 			l["tint"] = [lerp(float(c[0]), float(tt[0]), 0.6), lerp(float(c[1]), float(tt[1]), 0.6), lerp(float(c[2]), float(tt[2]), 0.6)] + ([c[3]] if c.size() > 3 else [])
-		var s = Sprite2D.new()
-		var m = material_for(l)
-		s.texture = texture(l.get("el", "soft"))
-		s.material = m
-		s.centered = true
-		s.visible = false
-		s.z_index = 5
-		var off = Vector2(l["offset"][0], l["offset"][1]) * mul
-		s.position = origin + off
-		s.rotation_degrees = float(l["rot"]) + float(opts.get("rotation", 0.0))
-		layer.add_child(s)
-		# a sheet's texture holds every frame and the shader shows one cell over the whole sprite, so the sprite is
-		# sized to one cell: `size` pixels wide, as tall as the cell's shape
-		var tw = float(max(1, s.texture.get_width()))
-		var th = float(max(1, s.texture.get_height()))
-		var cell_aspect = (th / float(l["sheet"][1])) / (tw / float(l["sheet"][0]))
-		var px = float(l.get("size", 100)) * mul
-		var base = Vector2(px / tw, px * cell_aspect / th)
-		var start_rot = s.rotation_degrees
-		var start_pos = s.position
-		var move = func(t, what, v, life):
-			if what == "spin":
-				t.tween_property(s, "rotation_degrees", start_rot + v, life)
-			else:
-				t.tween_property(s, "position", start_pos + v * mul, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		_animate(s, m, l, at, base, start_pos, move)
-		made.append(s)
+		made.append(_spawn(layer, origin, l, at, mul, float(opts.get("rotation", 0.0))))
 	var sh = shock_of(name)
 	if not sh.is_empty():
 		made.append(shock(layer, global_pos, at, float(sh.get("size", 400)) * mul, float(sh.get("strength", 0.02)), float(sh.get("life", 0.5))))
 	return made
+
+# One settled layer (see layers()) as a sprite on the 2D layer, at origin (layer-local), running its life.
+static func _spawn(layer, origin, l, at, mul, extra_rot = 0.0) -> Sprite2D:
+	var s = Sprite2D.new()
+	var m = material_for(l)
+	s.texture = texture(l.get("el", "soft"))
+	s.material = m
+	s.centered = true
+	s.visible = false
+	s.z_index = 5
+	var off = Vector2(l["offset"][0], l["offset"][1]) * mul
+	s.position = origin + off
+	s.rotation_degrees = float(l["rot"]) + extra_rot
+	layer.add_child(s)
+	# a sheet's texture holds every frame and the shader shows one cell over the whole sprite, so the sprite is
+	# sized to one cell: `size` pixels wide, as tall as the cell's shape
+	var tw = float(max(1, s.texture.get_width()))
+	var th = float(max(1, s.texture.get_height()))
+	var cell_aspect = (th / float(l["sheet"][1])) / (tw / float(l["sheet"][0]))
+	var px = float(l.get("size", 100)) * mul
+	var base = Vector2(px / tw, px * cell_aspect / th)
+	var start_rot = s.rotation_degrees
+	var start_pos = s.position
+	var move = func(t, what, v, life):
+		if what == "spin":
+			t.tween_property(s, "rotation_degrees", start_rot + v, life)
+		else:
+			t.tween_property(s, "position", start_pos + v * mul, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_animate(s, m, l, at, base, start_pos, move)
+	return s
+
+# ---------- keyword pieces and region signatures ----------
+
+# How a keyword's code animation moves (keyword_sigils.gd motions) shapes its painted piece's life.
+const MOTION_LIFE = {
+	"rise": {"drift": [0, -50]}, "fountain": {"drift": [0, -60]}, "pillar": {"drift": [0, -40]},
+	"rain": {"drift": [0, 40]}, "drip": {"drift": [0, 30]},
+	"implode": {"s0": 1.3, "s1": 0.5}, "orbit": {"spin": 120}, "spiral": {"spin": 200}, "halo": {"spin": 60},
+	"ring": {"s0": 0.4, "s1": 1.25}, "burst": {"s0": 0.4, "s1": 1.2}, "bloom": {"s0": 0.3, "s1": 1.1},
+	"sweep": {"drift": [40, 0]}, "wave": {"drift": [30, -10]}, "zigzag": {"spin": -80}, "swarm": {"spin": 40},
+	"pulse": {"s0": 0.8, "s1": 1.05}, "cross": {"spin": 45},
+}
+
+# The painted piece for a keyword recipe's shape (vfx.json "keyword_shapes"), or "" for none.
+static func keyword_element(recipe) -> String:
+	return str(library().get("keyword_shapes", {}).get(str(recipe.get("shape", "")), ""))
+
+# A keyword's painted piece under its code animation: the shape picks the painting, the recipe's colours tint it and
+# its motion moves it, so every keyword keeps its own look. reverse (a keyword lost) shrinks it inward.
+static func keyword_underlay(layer, global_pos, recipe, at, card_w = 120.0, reverse = false) -> Variant:
+	var el = keyword_element(recipe)
+	if el == "" or quality == "off" or layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
+		return null
+	var col = recipe.get("col", [1.0, 1.0, 1.0])
+	var l = {"el": el, "blend": "add", "tint": [col[0], col[1], col[2]], "size": card_w * 1.6, "s0": 0.5, "s1": 1.1,
+		"life": 0.62, "in": 0.15, "erode": [0.0, 1.0], "glow": 1.1, "warp": 0.04, "radial": 1}
+	l.merge(MOTION_LIFE.get(str(recipe.get("motion", "")), {}), true)
+	if reverse:
+		var a = float(l["s0"])
+		l["s0"] = l["s1"]
+		l["s1"] = a
+	var rng = RandomNumberGenerator.new()
+	rng.seed = hash([el, recipe.get("motion", ""), col])
+	l["rot"] = rng.randf_range(0.0, 360.0)
+	l["offset"] = [0.0, 0.0]
+	l["delay"] = 0.0
+	l["sheet"] = sheet_of(el)
+	l["seed"] = rng.randf_range(0.0, 50.0)
+	if quality == "light":
+		l["size"] = float(l["size"]) * 0.85
+	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
+	return _spawn(layer, origin, l, at, 1.0)
+
+# A region's signature (vfx.json "regions": element + colour): a card of that region showing off. "" if none.
+static func region_signature(region) -> Dictionary:
+	return library().get("regions", {}).get(str(region), {})
+
+static func signature(layer, region, global_pos, at, size = 260.0) -> Variant:
+	var sig = region_signature(region)
+	if sig.is_empty() or quality == "off" or layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
+		return null
+	var c = Color(str(sig.get("colour", "#ffffff")))
+	var l = {"el": str(sig["element"]), "blend": "add", "tint": [c.r, c.g, c.b], "size": size, "s0": 0.55, "s1": 1.1,
+		"spin": float(sig.get("spin", 25)), "life": 0.95, "in": 0.15, "erode": [0.0, 1.0], "glow": 1.2, "warp": 0.05,
+		"radial": 1, "rot": 0.0, "offset": [0.0, 0.0], "delay": 0.0, "sheet": sheet_of(str(sig["element"])), "seed": 3.0}
+	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
+	return _spawn(layer, origin, l, at, 1.0)
 
 # A ring of bent air spreading from global_pos (full quality and flashes on only).
 static func shock(layer, global_pos, at, size = 400.0, strength = 0.02, life = 0.5, light = Color(1.0, 0.85, 0.6)):

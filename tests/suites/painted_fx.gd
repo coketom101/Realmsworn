@@ -63,3 +63,26 @@ func test_materials_for_2d_and_3d():
 		check(m2.shader != null and m3.shader != null and m2.shader != m3.shader, "a 2D and a 3D shader for %s" % l["el"])
 		check(m2.get_shader_parameter("tex") != null, "the element picture is bound")
 	completed = true
+
+func test_boss_phase_is_planned_once():
+	var before = {"units": {}, "nexus": [20, 20], "round": 2, "phase": [false, false]}
+	var after = {"units": {}, "nexus": [20, 9], "round": 2, "phase": [false, true]}
+	var steps = BattleFx.plan(before, after, [], "full")
+	check(steps.filter(func(st): return st["anim"] == "phase" and st["side"] == 1).size() == 1, "the boss's phase change shows")
+	var again = BattleFx.plan(after, after, [], "full")
+	check(again.filter(func(st): return st["anim"] == "phase").is_empty(), "and only once")
+	check(Painted.has_effect("boss_phase") and Painted.has_effect("boss_entrance") and Painted.has_effect("elite_entrance"), "boss effects exist")
+	completed = true
+
+func test_every_region_and_keyword_shape_has_a_painting():
+	var lib = Painted.library()
+	var regions = JSON.parse_string(FileAccess.get_file_as_string("res://assets/region_icons/regions.json"))["regions"]
+	for r in regions:
+		var sig = Painted.region_signature(r)
+		check(not sig.is_empty() and lib["elements"].has(sig.get("element", "")), "%s has a painted signature (vfx.json regions)" % r)
+	var shapes = {}
+	for id in load("res://src/ui/keyword_sigils.gd").data().get("keywords", {}):
+		shapes[str(load("res://src/ui/keyword_sigils.gd").data()["keywords"][id].get("shape", ""))] = true
+	for sh in shapes:
+		check(Painted.keyword_element({"shape": sh}) != "", "keyword shape %s has a painted piece (vfx.json keyword_shapes)" % sh)
+	completed = true

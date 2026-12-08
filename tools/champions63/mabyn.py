@@ -41,12 +41,12 @@ B.form("mabyn", "Mabyn Pagewright", 3, 2, 4, [CHRONICLE, RIPEN_KW],
        [ab("on_summon", one_of(X + "tale_of_the_wandering_star", X + "ballad_of_twin_moons",
                                X + "chronicle_of_the_falling_sky")),
         rs(ripen(), cond=cmp({"count": "landmarks"}, ">=", 1))],
-       "a young scribe in midnight-blue robes writing in a glowing book, quill trailing starlight",
+       "a young woman scribe in midnight-blue robes writing in a glowing book, quill trailing starlight",
        level_up=lu("chronicles", 2, "mabyn_2"))
 B.form("mabyn_2", "Mabyn, Keeper of Tales", 3, 3, 5, [CHRONICLE, RIPEN_KW],
        "When summoned and Round Start: Ripen. Level up: You have Ripened 6 times.",
        [ab("on_summon", ripen()), rs(ripen())],
-       "the scribe standing in a circular library where the books float open around her, stars pouring out",
+       "the young woman scribe standing in a circular library where the books float open around her, stars pouring out",
        level_up=lu("ripens", 6, "mabyn_3"))
 B.form("mabyn_3", "Mabyn, the Last Page", 3, 5, 7, [CHRONICLE, RIPEN_KW],
        "When summoned: Create a random Chronicle. Round Start: Ripen twice. When a Chronicle of yours ends: Grant all "
@@ -55,7 +55,7 @@ B.form("mabyn_3", "Mabyn, the Last Page", 3, 5, 7, [CHRONICLE, RIPEN_KW],
                                X + "chronicle_of_the_falling_sky")),
         rs(ripen(2)), ab("ally_countdown_completes", perm("all_allies", 1, 1),
                          cond=cond("event_card_subtype", subtype="chronicle"))],
-       "the scribe writing the last page of an enormous book that hangs in the night sky like a second moon")
+       "the young woman scribe writing the last page of an enormous book that hangs in the night sky like a second moon")
 
 # Chronicles
 chronicle("tale_of_the_wandering_star", "Tale of the Wandering Star", 2, [draw(1)], "Draw 1.",
@@ -181,9 +181,9 @@ ch.story = [("The Unfinished Saga", "A saga about {adventure} stops half way, an
              "Mabyn turned the page faster than they could fall. The sky caught up, and stayed up."),
             ("The Last Page", "The final chapter of the Starweald is being written in {adventure}.",
              "Mabyn wrote it herself. It ends with everyone home and the lanterns lit.")]
-ch.look = ("a young scribe in midnight-blue robes writing in a glowing book, quill trailing starlight",
+ch.look = ("a young woman scribe in midnight-blue robes writing in a glowing book, quill trailing starlight",
            "a vast library under an open starry sky with floating lantern-lit books")
-ch.final_look = "the scribe writing the last page of an enormous book that hangs in the night sky like a second moon"
+ch.final_look = "the young woman scribe writing the last page of an enormous book that hangs in the night sky like a second moon"
 ch.star_motif = "an open book with three stars rising from its pages"
 ch.relic_look = "a thick leather book with a star-shaped clasp that has been forced open, light pouring out"
 

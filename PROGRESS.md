@@ -3374,6 +3374,15 @@ wins (inspired by a LoR champion; every card, number, name and picture is our ow
 - Thomas's additions (20:57): Rimehide (pack keyword: When I survive damage, +2|+2) on Thyra's forms, her units and the
   awake giants; Hailfall and Shardstorm deal 1 to all units with op damage `spare_allies` (your own units take none of
   it but still count as surviving damage, Combat.spared_hit), so they feed Rimehide. Star powers unchanged.
+- Rework 2026-12-08 (Thomas: self-damage was only meant as a bonus; her plan is 9-mana countdown landmarks that open
+  into 8|8 giants, then the colossus that leaves the enemy 3 cards): Glacier Tomb (9, countdown 3, Frostbites all
+  enemies, opens into an 8|8 Tomb Giant with Overwhelm that buries 2) and Crypt of the Frost King (9, countdown 4, two
+  giants; reward card). Melt now also counts your landmarks down. Tombs come from Thyra (when summoned, 4 less),
+  Thyra's level-up, Tomb-Wright (new, 2 less), Tomb-Ice Matron, the 1-star, the 4-star (3 less in hand and deck), the
+  relic (4 less) and the 3-star Mark (a new tomb each time a countdown ends). Level up: 2 giants rise (counter
+  giants_risen: tombs and Sleepers). Hrimgard buries 2 per Meltwater, never below 3. Rimehide only on Thyra and the
+  giants; Hailfall left the starting deck (reward card). Sim (champion_matchups games=4): 91% (was 78%). Art: 4 low
+  pictures, $0.08.
 - Engine: trigger on_stacks_gone, keyword loss_counter, mill bottom/leave (EFFECT_ENGINE.md "Thyra"); card_curve values
   Melt at 1.3 per Thaw and printed Thaw at 0. Art: 44 OpenAI pictures ($1.05, logged), sheet
   /mnt/project-files/art/new_champions/thyra_glasswinter.jpg.

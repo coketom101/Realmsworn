@@ -1,5 +1,8 @@
 """Thyra Glasswinter, the Tomb-Singer (Frostmere, Expansion 1; Thomas 2026-12-07: an ice witch in the playstyle of
 Frostbite control, cheap frozen giants, a colossus and a deck attack that wins). Every card, number and word is our own.
+Rework 2026-12-08 (Thomas): her plan is Glacier Tombs, 9-mana countdown landmarks that open into 8|8 Tomb Giants, made
+and discounted by Thyra, Tomb-Wright, her stars, relic and Mark; Melt also counts the tombs down. Two giants rising level
+her and raise Hrimgard, whose wake leaves the enemy 3 cards. Rimehide and the 1-damage storms stay as a bonus only.
 
 Engine words (tests/suites/thyra_thaw.gd): trigger on_stacks_gone (a unit's last stack of a keyword is gone),
 keywords.json "loss_counter" (Thaw lost counts as Meltwater), op mill `bottom` + `leave` (Bury)."""
@@ -46,8 +49,14 @@ WOKEN = cmp({"stacks": TH}, "<=", 0)
 
 
 def melt(n=1):
-    """Melt n: your allies with Thaw lose n Thaw (each counts as Meltwater)."""
-    return op("add_stacks", target="all_allies", keyword=TH, amount=-n, with_keyword=TH)
+    """Melt n: your allies with Thaw lose n Thaw (each counts as Meltwater) and your Glacier Tombs count down n.
+    Two ops, so call sites unpack it: ab(..., *melt())."""
+    return (op("add_stacks", target="all_allies", keyword=TH, amount=-n, with_keyword=TH), tick(n))
+
+
+def tick(n=1):
+    """The tomb half of Melt: your countdown landmarks count down n."""
+    return op("advance_countdown", target="all_ally_landmarks", amount=n)
 
 
 def bury(n, leave=0):
@@ -59,7 +68,7 @@ def bury(n, leave=0):
 
 def wake(into, *before):
     """A Sleeper's wake: its own effects, count it, then become the giant."""
-    return ab("on_stacks_gone", *before, ctr("sleepers_woken"), op("transform", target="self", card=X + into),
+    return ab("on_stacks_gone", *before, ctr("giants_risen"), op("transform", target="self", card=X + into),
               cond=WOKEN)
 
 
@@ -69,31 +78,42 @@ B.keyword("rimehide", "Rimehide", "When I survive damage: Grant me +2|+2.", [ab(
 RH = X + "rimehide"
 HRIM = X + "hrimgard"
 RAISE = summon(HRIM)
+TOMB = X + "glacier_tomb"
+
+
+def cheaper_tombs(n):
+    """Your Glacier Tombs in hand cost n less."""
+    return op("reduce_cost", cards="hand", amount=n, card=TOMB)
+
+
+MAKE_TOMB = create(TOMB)
 ch = B.champion("thyra", "Thyra Glasswinter", "Tomb-Singer", FM, "the Hollow Glacier",
-                "Thyra sings to the giants asleep inside the glaciers, and the ice listens. It keeps everything it "
-                "swallows, and when she asks, it gives the giants back.",
-                "control", ["removal", "alt_win"], "expert", ["lockdown", "giants"], "witch", "snowflake")
+                "Thyra raises tombs of glacier ice and sings to the giants asleep inside them. The ice keeps everything "
+                "it swallows, and when her song ends, it gives the giants back.",
+                "control", ["engine", "removal", "alt_win"], "expert", ["landmarks", "giants", "lockdown"], "witch",
+                "snowflake")
 B.form("thyra", "Thyra Glasswinter", 4, 2, 5, [RH],
-       "When you Frostbite an enemy: Melt 1. Level up: 2 of your Sleepers wake.",
-       [ab("enemy_frostbitten", melt())],
+       "When summoned: Create a Glacier Tomb in hand. Your Glacier Tombs in hand cost 4 less. When you Frostbite an "
+       "enemy: Melt 1. Level up: 2 of your giants rise.",
+       [ab("on_summon", MAKE_TOMB, cheaper_tombs(4)), ab("enemy_frostbitten", *melt())],
        "a pale ice witch in a long white cloak singing, blue light rising from a glacier behind her",
-       level_up=lu("sleepers_woken", 2, "thyra_2"))
+       level_up=lu("giants_risen", 2, "thyra_2"))
 B.form("thyra_2", "Thyra, Glacier-Caller", 4, 3, 6, [RH],
-       "When I level up: Raise Hrimgard on your board. Round Start: Frostbite the strongest enemy. When you Frostbite "
-       "an enemy: Melt 1. Level up: Hrimgard wakes.",
-       [ab("champion_levels_up", RAISE, cond=NOT(OTHER), per_game=1), rs(frost("strongest_enemy")),
-        ab("enemy_frostbitten", melt())],
+       "When I level up: Raise Hrimgard and create a Glacier Tomb. Round Start: Frostbite the strongest enemy. When "
+       "you Frostbite an enemy: Melt 1. Level up: Hrimgard wakes.",
+       [ab("champion_levels_up", RAISE, MAKE_TOMB, cond=NOT(OTHER), per_game=1), rs(frost("strongest_enemy")),
+        ab("enemy_frostbitten", *melt())],
        "the ice witch with arms raised as a colossal frozen face rises out of a glacier behind her",
        level_up=lu("colossus_woken", 1, "thyra_3"))
 B.form("thyra_3", "Thyra, Voice of the Deep Ice", 4, 4, 8, [RH, "tough"],
        "Round Start: Frostbite the 2 strongest enemies. When you Frostbite an enemy: Melt 1. With me here, an awake "
        "Hrimgard wins if the enemy deck has 3 or fewer cards.",
-       [rs(frost("strongest_enemy"), frost("strongest_enemy")), ab("enemy_frostbitten", melt())],
+       [rs(frost("strongest_enemy"), frost("strongest_enemy")), ab("enemy_frostbitten", *melt())],
        "the ice witch standing on the shoulder of an awakened glacier colossus over a buried frozen army")
 B.unit("hrimgard", "Hrimgard, Asleep in the Glacier", 8, 0, 10, ["immobile", "tough", TH],
-       "When I wake: Bury 1 card from the bottom of the enemy deck per Meltwater, never below 3 cards. Then I become "
-       "Hrimgard, the Glacier Colossus.",
-       [ab("on_stacks_gone", ctr("colossus_woken"), bury(MW, 3),
+       "When I wake: Bury 2 cards from the bottom of the enemy deck per Meltwater, never below 3 cards. Then I "
+       "become Hrimgard, the Glacier Colossus.",
+       [ab("on_stacks_gone", ctr("colossus_woken"), bury({"mul": [MW, 2]}, 3),
            op("transform", target="self", card=X + "hrimgard_awake"), cond=WOKEN)],
        "epic", "a colossal giant's face and hands frozen inside a cliff of blue glacier ice", token=True,
        stacks={TH: 6}, subtypes=["giant"])
@@ -126,10 +146,10 @@ B.unit("icebound_troll", "Ice-Bound Troll", 3, 0, 5, SLEEPER, "When I wake, I be
        subtypes=["giant"])
 B.unit("thawed_troll", "Thawed Troll", 3, 6, 6, [RH, "regeneration"], "", [], "rare",
        "a hulking blue troll roaring as ice cracks off its arms", token=True, subtypes=["giant"])
-B.spell("thaw_song", "Thaw Song", 1, "burst", "Melt 1. Draw 1.", [melt(), draw(1)], "common",
+B.spell("thaw_song", "Thaw Song", 1, "burst", "Melt 1. Draw 1.", [*melt(), draw(1)], "common",
         "a witch humming as icicles drip and crack around her")
 B.spell("hailfall", "Hailfall", 1, "fast", "Deal 1 to all units. Your allies take no damage from it but still count as "
-        "surviving it. Melt 1.", [dmg("all_units", 1, spare_allies=True), melt()], "common",
+        "surviving it. Melt 1.", [dmg("all_units", 1, spare_allies=True), *melt()], "common",
         "hailstones the size of fists hammering a battlefield, a witch standing calm in the middle")
 B.spell("shardstorm", "Shardstorm", 3, "slow", "Deal 1 to all units. Your allies take no damage from it but still "
         "count as surviving it. Frostbite all enemies.", [dmg("all_units", 1, spare_allies=True), frost("all_enemies")], "rare",
@@ -138,31 +158,48 @@ B.spell("hoarfrost_lance", "Hoarfrost Lance", 2, "fast", "Deal 2 to an enemy and
         [dmg("chosen", 2), frost("chosen")], "common", "a spear of white frost piercing a soldier's shield",
         target="enemy_unit")
 B.spell("avalanche_hymn", "Avalanche Hymn", 5, "slow", "Frostbite all enemies. Melt 1.",
-        [frost("all_enemies"), melt()], "rare", "a witch's song bringing a wall of snow down a mountain onto an army")
-B.unit("deep_ice_chorister", "Chorister of the Deep Ice", 3, 2, 4, [RH],
+        [frost("all_enemies"), *melt()], "rare", "a witch's song bringing a wall of snow down a mountain onto an army")
+B.unit("deep_ice_chorister", "Chorister of the Deep Ice", 3, 2, 4, [],
        "When summoned: Frostbite the strongest enemy and Melt 1.",
-       [ab("on_summon", frost("strongest_enemy"), melt())], "common",
+       [ab("on_summon", frost("strongest_enemy"), *melt())], "common",
        "a hooded singer in white furs, her breath freezing in the air as she sings", subtypes=["witch"])
 B.landmark("hollow_glacier", "The Hollow Glacier", 3, "Round Start: Melt 1. Round End: Bury 1 card from the bottom "
-           "of the enemy deck.", [rs(melt()), re_(bury(1))], "rare",
+           "of the enemy deck.", [rs(*melt()), re_(bury(1))], "rare",
            "a vast hollow glacier with dark shapes of giants sleeping inside the ice")
 B.spell("call_of_the_deep_ice", "Call of the Deep Ice", 7, "slow", "Raise Hrimgard on your board. Melt 2.",
-        [RAISE, melt(2)], "epic", "a witch singing to a cliff of ice as a colossal frozen hand pushes out of it")
+        [RAISE, *melt(2)], "epic", "a witch singing to a cliff of ice as a colossal frozen hand pushes out of it")
 B.spell("the_long_burial", "The Long Burial", 6, "slow", "Bury 1 card from the bottom of the enemy deck for every 2 "
         "Meltwater, leaving at least 3. Draw 1.", [bury({"div": [MW, 2]}, 3), draw(1)], "epic",
         "snow and ice pouring over a battlefield, burying banners and weapons")
-B.champion_spell("glacier_hymn", "Glacier Hymn", 3, "fast", "Frostbite an enemy. Melt 2.", [frost("chosen"), melt(2)],
+B.landmark("glacier_tomb", "Glacier Tomb", 9, "When summoned: Frostbite all enemies. When my countdown ends: Summon a "
+           "Tomb Giant. Melt counts me down too.",
+           [ab("on_summon", frost("all_enemies")),
+            ab("on_countdown", ctr("giants_risen"), summon(X + "tomb_giant"))], "rare",
+           "a tall tomb of blue glacier ice with runes carved into it and a giant's shadow asleep inside",
+           countdown=3)
+B.unit("tomb_giant", "Tomb Giant", 9, 8, 8, [RH, "overwhelm"], "When summoned: Bury 2 cards from the bottom of the "
+       "enemy deck.", [ab("on_summon", bury(2))], "rare",
+       "a towering giant of ice and stone stepping out of a shattered glacier tomb", token=True, subtypes=["giant"])
+B.landmark("crypt_of_the_frost_king", "Crypt of the Frost King", 9, "When summoned: Melt 2. When my countdown ends: "
+           "Summon 2 Tomb Giants.", [ab("on_summon", *melt(2)),
+                                     ab("on_countdown", ctr("giants_risen", 2), summon(X + "tomb_giant", 2))], "epic",
+           "a vast crypt carved into a glacier, two giant kings asleep in the ice behind a frozen gate",
+           countdown=4)
+B.unit("tomb_wright", "Tomb-Wright", 3, 2, 4, [], "When summoned: Create a Glacier Tomb in hand. Your Glacier Tombs "
+       "in hand cost 2 less.", [ab("on_summon", MAKE_TOMB, cheaper_tombs(2))], "common",
+       "a broad-shouldered ice mason in white furs carving runes into a block of glacier ice", subtypes=["witch"])
+B.champion_spell("glacier_hymn", "Glacier Hymn", 3, "fast", "Frostbite an enemy. Melt 2.", [frost("chosen"), *melt(2)],
                  "the ice witch singing a single high note as a glacier cracks open", target="enemy_unit")
 
 # Support cards (Thyra's runs only): eight.
-B.unit("rimeheart_apprentice", "Rimeheart Apprentice", 1, 1, 2, [RH], "When summoned: Melt 1.",
-       [ab("on_summon", melt())], "common", "a young witch apprentice with frost in her hair warming her hands",
+B.unit("rimeheart_apprentice", "Rimeheart Apprentice", 1, 1, 2, [], "When summoned: Melt 1.",
+       [ab("on_summon", *melt())], "common", "a young witch apprentice with frost in her hair warming her hands",
        support=True, subtypes=["witch"])
 B.spell("cold_patience", "Cold Patience", 2, "burst", "Melt 1. Grant your allies with Thaw +0|+2.",
-        [melt(), perm("all_allies", 0, 2, with_keyword=TH)], "common", "snow settling softly on a frozen giant's head",
+        [*melt(), perm("all_allies", 0, 2, with_keyword=TH)], "common", "snow settling softly on a frozen giant's head",
         support=True)
-B.unit("glacier_hound", "Glacier Hound", 2, 3, 2, [RH], "When summoned: Frostbite a random enemy and Melt 1.",
-       [ab("on_summon", frost("random_enemy"), melt())], "common", "a white hound with icicle fur howling at a glacier",
+B.unit("glacier_hound", "Glacier Hound", 2, 3, 2, [], "When summoned: Frostbite a random enemy and Melt 1.",
+       [ab("on_summon", frost("random_enemy"), *melt())], "common", "a white hound with icicle fur howling at a glacier",
        support=True, subtypes=["beast"])
 B.unit("snowbound_ogre", "Snowbound Ogre", 2, 0, 4, SLEEPER, "When I wake, I become a Woken Ogre.",
        [wake("woken_ogre")], "common", "an ogre asleep under a snowdrift with only its nose showing", stacks={TH: 2},
@@ -170,31 +207,34 @@ B.unit("snowbound_ogre", "Snowbound Ogre", 2, 0, 4, SLEEPER, "When I wake, I bec
 B.unit("woken_ogre", "Woken Ogre", 2, 6, 5, [RH], "", [], "common", "a grumpy ogre rising from a snowdrift with a club",
        token=True, subtypes=["giant"])
 B.spell("buried_in_snow", "Buried in Snow", 2, "slow", "Bury 3 cards from the bottom of the enemy deck. Melt 1.",
-        [bury(3), melt()], "rare", "a heavy snowfall covering a pile of weapons and banners", support=True)
-B.unit("tomb_ice_matron", "Tomb-Ice Matron", 5, 3, 6, [RH], "When summoned: Frostbite all enemies with 3 or less Power.",
-       [ab("on_summon", frost("all_enemies", max_power=3))], "rare",
+        [bury(3), *melt()], "rare", "a heavy snowfall covering a pile of weapons and banners", support=True)
+B.unit("tomb_ice_matron", "Tomb-Ice Matron", 5, 3, 6, [], "When summoned: Frostbite all enemies with 3 or less Power "
+       "and create a Glacier Tomb in hand.", [ab("on_summon", frost("all_enemies", max_power=3), MAKE_TOMB)], "rare",
        "a tall old witch with a staff of black ice leading a frozen procession", support=True, subtypes=["witch"])
 B.landmark("sleepers_shrine", "Sleepers' Shrine", 1, "When you summon an ally with Thaw: Melt 1 and draw 1 (draw "
            "once a round).",
-           [ab("ally_summoned", melt(), cond=cond("event_unit_has_keyword", keyword=TH)),
+           [ab("ally_summoned", *melt(), cond=cond("event_unit_has_keyword", keyword=TH)),
             ab("ally_summoned", draw(1), cond=cond("event_unit_has_keyword", keyword=TH), per_round=1)], "rare",
            "a small stone shrine with blue candles in front of a glacier wall", support=True)
 B.spell("frost_shatter", "Frost Shatter", 4, "fast", "Deal 3 to an enemy and Frostbite it. Melt 1.",
-        [dmg("chosen", 3), frost("chosen"), melt()], "rare", "a frozen soldier cracking into shards of ice",
+        [dmg("chosen", 3), frost("chosen"), *melt()], "rare", "a frozen soldier cracking into shards of ice",
         target="enemy_unit", support=True)
 
 ch.deck = {X + "thyra": 2, X + "glacier_hymn": 2, X + "glacier_sleeper": 2, X + "rimelocked_mammoth": 2,
-           X + "icelocked_jarl": 2, X + "thaw_song": 2, X + "hailfall": 2, X + "avalanche_hymn": 2,
-           X + "deep_ice_chorister": 2, X + "rimeheart_apprentice": 2}
-ch.reward_cards = [X + "hollow_glacier", X + "shardstorm", X + "hoarfrost_lance", X + "icebound_troll",
-                   X + "call_of_the_deep_ice", X + "the_long_burial"]
+           X + "icelocked_jarl": 2, X + "thaw_song": 2, TOMB: 2, X + "avalanche_hymn": 2,
+           X + "deep_ice_chorister": 2, X + "tomb_wright": 2}
+ch.reward_cards = [X + "crypt_of_the_frost_king", X + "hollow_glacier", X + "hailfall", X + "shardstorm",
+                   X + "hoarfrost_lance", X + "icebound_troll", X + "call_of_the_deep_ice", X + "the_long_burial"]
 ch.stars = {
-    1: S("First Thaw", "Game Start: Add 3 Meltwater. Round Start: Melt 1.", gs(ctr("meltwater", 3)), rs(melt())),
+    1: S("First Thaw", "Game Start: Add 3 Meltwater and create a Glacier Tomb in hand. Round Start: Melt 1.",
+         gs(ctr("meltwater", 3), MAKE_TOMB), rs(*melt())),
     2: S("Winter's Patience", "Game Start: Gain 1 mana gem and create a Thaw Song in hand.",
          gs(gem(), create(X + "thaw_song"))),
-    3: S("Deep Thaw", "Game Start: Add 6 Meltwater. Round Start: Melt 1 and Frostbite the weakest enemy.",
-         gs(ctr("meltwater", 6)), rs(melt(), frost("weakest_enemy"))),
-    4: S("Cold Sleep", "When you summon an ally with Thaw, it loses 1 Thaw.",
+    3: S("Deep Thaw", "Game Start: Add 6 Meltwater and create a Glacier Tomb in hand. Round Start: Melt 1 and "
+         "Frostbite the weakest enemy.", gs(ctr("meltwater", 6), MAKE_TOMB), rs(*melt(), frost("weakest_enemy"))),
+    4: S("Cold Sleep", "Game Start: Your Glacier Tombs cost 3 less, in hand and deck. When you summon an ally with "
+         "Thaw, it loses 1 Thaw.",
+         gs(op("reduce_cost", cards="hand", amount=3, card=TOMB, deck=True)),
          ab("ally_summoned", op("add_stacks", target="event_unit", keyword=TH, amount=-1),
             cond=cond("event_unit_has_keyword", keyword=TH))),
     5: S("Choir of the Deep", "When you summon an ally with Thaw, Frostbite the weakest enemy.",
@@ -205,19 +245,19 @@ ch.stars = {
 ch.sig = ("Hoarfrost Circlet", 1, 2, ["tough"])
 ch.sig_text = "+1|+2 and Tough. When you Frostbite an enemy: Grant me +1|+0."
 ch.sig_abilities = [ab("enemy_frostbitten", perm("self", 1, 0))]
-ch.relic = ("Meltwater Phial", "Game Start: Create a Glacier Sleeper in hand. Round End: Melt 1.",
-            [gs(create(X + "glacier_sleeper")), re_(melt())])
+ch.relic = ("Meltwater Phial", "Game Start: Create a Glacier Tomb in hand. Your Glacier Tombs in hand cost 4 less. "
+            "Round End: Melt 1.", [gs(MAKE_TOMB, cheaper_tombs(4)), re_(*melt())])
 ch.mark3 = ("Mark of the Tomb-Singer", "The ice keeps what it swallows.",
-            "When you summon an ally with Thaw: Bury 1 card from the bottom of the enemy deck.",
-            [ab("ally_summoned", bury(1), cond=cond("event_unit_has_keyword", keyword=TH))])
+            "When one of your countdowns ends: Create a Glacier Tomb in hand. Your Glacier Tombs in hand cost 4 less.",
+            [ab("ally_countdown_completes", MAKE_TOMB, cheaper_tombs(4))])
 ch.mark6 = ("Mark of the Deep Ice", "Under the glacier, everything waits.",
-            "Round End: Frostbite the strongest enemy and Melt 2.", [re_(frost("strongest_enemy"), melt(2))])
+            "Round End: Frostbite the strongest enemy and Melt 2.", [re_(frost("strongest_enemy"), *melt(2))])
 ch.item = dict(slug="sleepers_cradle", name="Sleeper's Cradle", rarity="rare", slots=["unit"],
                text="+0|+2. When summoned: Melt 1.", look="a cradle carved from blue glacier ice with frost runes",
-               arch="lockdown", health=2, abilities=[ab("on_summon", melt())])
+               arch="lockdown", health=2, abilities=[ab("on_summon", *melt())])
 ch.level_items = [(X + "glacier_sleeper", "base:item_padded_vest", "Your Glacier Sleepers start with Padded Vest (+0|+3)"),
                   (X + "thaw_song", "base:item_thrift_rune", "Your Thaw Songs start with Thrift Rune (cost 1 less)"),
-                  (X + "deep_ice_chorister", "base:item_padded_vest", "Your Choristers of the Deep Ice start with Padded Vest (+0|+3)"),
+                  (X + "tomb_wright", "base:item_padded_vest", "Your Tomb-Wrights start with Padded Vest (+0|+3)"),
                   (X + "avalanche_hymn", "base:item_thrift_rune", "Your Avalanche Hymns start with Thrift Rune (cost 1 less)"),
                   (X + "icelocked_jarl", "base:item_padded_vest", "Your Ice-Locked Jarls start with Padded Vest (+0|+3)")]
 ch.story = [("The Cracked Glacier", "A glacier in {adventure} has cracked, and something inside it is singing back.",

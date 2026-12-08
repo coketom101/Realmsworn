@@ -219,6 +219,7 @@ class Batch:
         self.glyphs = {}
         self.champions = []
         self.current = None
+        self.items = []         # extra card items the batch's own cards hand out (never offered: weight 0)
 
     def id(self, key):
         return key if ":" in key else "%s:%s" % (self.pack, key)
@@ -377,6 +378,8 @@ class Batch:
             out["constellations"].append(constellation_entry(ch))
             out["relics"].append(relic_entry(ch))
             out["powers"] += star_stub_entries(ch) + list(ch.innate)
+        if self.items:
+            out["items"] = list(self.items)
         return out
 
 

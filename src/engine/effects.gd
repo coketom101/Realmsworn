@@ -331,6 +331,13 @@ static func targets(c, spec, ctx):
 			return _extreme(c, _other_allies(c, p, ctx), false)
 		"strongest_enemy":
 			return _extreme(c, c.board_ids(1 - p), true)
+		# Annis's Distorted copies: the enemy unit of the same card as the unit with this ability (its original).
+		"copied_enemy":
+			var me = c.find_unit(ctx.get("source", -1))
+			if me == null:
+				return []
+			var mine_base = c.db.base_of(me["card"])
+			return _extreme(c, c.board_ids(1 - p).filter(func(uid): return c.db.base_of(c.find_unit(uid)["card"]) == mine_base), true)
 		"weakest_enemy":
 			return _extreme(c, c.board_ids(1 - p), false)
 		# Followers: units that are not champions.
@@ -383,6 +390,36 @@ static func _followers(c, side):
 
 static func _random_one(c, ids):
 	return [] if ids.is_empty() else [ids[c.rng.next_int(ids.size())]]
+
+# Op discord: enemies of side p strike each other. Counter discord_double (Mirror Law) makes the fighter strike twice;
+# a kill counts discord_kills and fires discord_kill (event_card: the dead unit's card, event_unit: the fighter).
+static func _discord(c, p, fighter_spec, ctx):
+	var alive = func(uid):
+		var o = c.find_unit(uid)
+		return o != null and not o["doomed"] and c.health_of(o) > 0
+	var fighters = c.board_ids(1 - p) if fighter_spec == "all_enemies" else targets(c, fighter_spec, ctx)
+	var back = fighter_spec != "all_enemies"
+	var strikes = 2 if int(c.players[p]["counters"].get("discord_double", 0)) > 0 else 1
+	for fid in fighters:
+		if typeof(fid) != TYPE_INT or not alive.call(fid):
+			continue
+		var f = c.find_unit(fid)
+		if f["owner"] == p:
+			continue
+		var others = c.board_ids(f["owner"]).filter(func(uid): return uid != fid and alive.call(uid))
+		if others.is_empty():
+			continue
+		var v = c.find_unit(others[c.rng.next_int(others.size())])
+		for s in range(strikes):
+			if not alive.call(v["uid"]) or c.power_of(f) <= 0:
+				break
+			c.fx.append({"t": "strike", "src": f["uid"], "dst": v["uid"], "amount": c.damage_unit(v, c.power_of(f), true), "hp": c.health_of(v), "card": f["card"]})
+		if not alive.call(v["uid"]):
+			c.discord_kill(p, v["card"], f["uid"])
+		elif back and alive.call(fid) and c.power_of(v) > 0:
+			c.fx.append({"t": "strike", "src": v["uid"], "dst": f["uid"], "amount": c.damage_unit(f, c.power_of(v), true), "hp": c.health_of(f), "card": v["card"]})
+			if not alive.call(fid):
+				c.discord_kill(p, f["card"], v["uid"])
 
 # Highest (or lowest) power; ties go to the unit played first, so results are deterministic.
 static func _extreme(c, ids, highest):
@@ -512,6 +549,47 @@ static func run(c, effect, ctx, depth = 0):
 			# fleeting: the copies arrive Fleeting (they leave the hand at Round End if not played).
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				c.create_in_hand(p, effect["card"], effect.get("fleeting", false))
+		"discord":
+			# Sow Discord (Annis): the fighter (default the strongest enemy; "all_enemies": each enemy in turn, with no
+			# strike back) strikes another random enemy, which strikes back if it lives. amount: how many times.
+			# The enemies' fight is their free attack on the board (fx "discord" plays it as an attack). rally true: you
+			# also get a free attack.
+			for i in range(max(1, value(c, effect.get("amount", 1), ctx))):
+				_discord(c, p, str(effect.get("fighter", "strongest_enemy")), ctx)
+			if effect.get("rally", false):
+				c.players[p]["attack_token"] = true
+		"distort":
+			# A copy of an enemy unit's card with an item on it (Annis's Distorted copies). of: the unit(s) to copy
+			# (or "event_card", the card of the event); onto "hand" (default), "board" (summoned) or "self" (the unit
+			# with this ability becomes the copy). count: copies of each.
+			var cards = []
+			if str(effect.get("of", "strongest_enemy")) == "event_card":
+				if ctx.has("event_card"):
+					cards.append(str(ctx["event_card"]))
+			else:
+				for t in targets(c, effect.get("of", "strongest_enemy"), ctx):
+					var ou = c.find_unit(t) if typeof(t) == TYPE_INT else null
+					if ou != null:
+						cards.append(ou["card"])
+			for base_card in cards:
+				var copy = c.db.strip_mods(base_card)
+				if effect.has("item"):
+					var with = c.db.with_item(copy, effect["item"])
+					if with != "":
+						copy = with
+				match str(effect.get("onto", "hand")):
+					"board":
+						for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+							if c.db.materialize(copy):
+								c.summon(p, copy)
+					"self":
+						var me = c.find_unit(ctx.get("source", -1))
+						if me != null and not me["doomed"] and c.db.materialize(copy):
+							c.transform(me, copy)
+						break
+					_:
+						for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+							c.create_in_hand(p, copy)
 		"ring":
 			# Ring Chimes straight from your deck (the top-most first; no replacement draw). all: every Chime there.
 			var deck = c.players[p]["deck"]

@@ -543,6 +543,8 @@
             "echo",
             "share_keywords",
             "mirror_strongest",
+            "discord",
+            "distort",
             "unequip",
             "saga",
             "swell",
@@ -594,7 +596,8 @@
             "centre_ally",
             "chosen_neighbours",
             "frostbitten_allies",
-            "stunned_allies"
+            "stunned_allies",
+            "copied_enemy"
           ]
         },
         "into": {
@@ -863,6 +866,18 @@
             "strongest_enemy",
             "weakest_enemy"
           ]
+        },
+        "of": {
+          "type": "string",
+          "description": "distort: the unit(s) to copy (a target such as strongest_enemy, or event_card)"
+        },
+        "rally": {
+          "type": "boolean",
+          "description": "discord: true = you also get a free attack (default false)"
+        },
+        "onto": {
+          "enum": ["hand", "board", "self"],
+          "description": "distort: where the copy goes (self: the unit with this ability becomes it)"
         },
         "on_win": {
           "type": "array",
@@ -1251,6 +1266,7 @@
             "mask_shatters",
             "knot_played",
             "ally_wins_duel",
+            "discord_kill",
             "ally_refuses_death",
             "on_beat",
             "drumroll",

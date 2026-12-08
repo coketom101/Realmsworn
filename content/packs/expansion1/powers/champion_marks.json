@@ -721,6 +721,28 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_annis",
+   "name": "Mark of the Drowned Mirror",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When Discord kills an enemy: Grant your champions +2|+0.",
+   "abilities": [
+    {
+     "trigger": "discord_kill",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_ruska",
    "name": "Mark of the Longship",
    "rarity": "epic",
@@ -2554,6 +2576,36 @@
        "op": "recruit",
        "count": 1,
        "max_cost": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_annis_6",
+   "name": "Mark of the Black Mere",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Create a Distorted copy of the weakest enemy in hand.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "distort",
+       "of": "weakest_enemy",
+       "item": "expansion1:item_distorted"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

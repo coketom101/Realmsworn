@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_annis",
+      "name": "Drowned Mirror (starter)",
+      "champion": "expansion1:annis",
+      "format": "starter",
+      "cards": {
+        "expansion1:annis": 2,
+        "expansion1:mirror_hex": 2,
+        "expansion1:mere_changeling": 2,
+        "expansion1:bog_mimic": 2,
+        "expansion1:whispering_hag": 2,
+        "expansion1:black_water": 2,
+        "expansion1:drowned_double": 2,
+        "expansion1:fen_rumour": 2,
+        "expansion1:mire_gossip": 2,
+        "expansion1:spite_charm": 2
+      }
+    }
+  ]
+}

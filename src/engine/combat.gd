@@ -2559,6 +2559,11 @@ func _remove_kw(u, kw):
 		u["stacks"].erase(kw)
 
 # Op duel: the fighter on side p killed its target (counter duels_won, trigger ally_wins_duel with the winner).
+# Op discord (Annis): an enemy died in Discord (counter discord_kills, trigger discord_kill with its card).
+func discord_kill(p, card_id, killer_uid):
+	_count(p, "discord_kills", 1)
+	_broadcast(p, "discord_kill", {"event_card": card_id, "event_unit": killer_uid})
+
 func won_duel(p, uid):
 	_count(p, "duels_won", 1)
 	_broadcast(p, "ally_wins_duel", {"event_unit": uid})

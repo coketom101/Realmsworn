@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_annis_1",
+      "name": "Black Water Gaze",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_annis",
+      "text": "Game Start: Create a Mirror Hex in hand and count 1 Distorted card toward Annis's level-up.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:mirror_hex"
+            },
+            {
+              "op": "add_counter",
+              "counter": "annis_distorted",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_annis_2",
+      "name": "Fen Hearth",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_annis",
+      "text": "Game Start: Gain 1 mana gem and create a Black Water in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "expansion1:black_water"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_annis_3",
+      "name": "Spoils of Spite",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_annis",
+      "text": "When Discord kills an enemy: Create a Distorted copy of it in hand.",
+      "abilities": [
+        {
+          "trigger": "discord_kill",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "event_card",
+              "item": "expansion1:item_distorted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_annis_4",
+      "name": "Mirror Law",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_annis",
+      "text": "Game Start: In your Discord, the striking enemy strikes twice before the other strikes back.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "discord_double",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_annis_5",
+      "name": "Crooked Court",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_annis",
+      "text": "Annis carries Bog-Glass Locket (+1|+2, Fearsome). When you summon a Distorted ally: Grant all allies +1|+1 Everywhere.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:distorted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_annis_6",
+      "name": "The Drowned Court",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_annis",
+      "text": "Round Start: Every enemy makes a free attack on another random enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discord",
+              "fighter": "all_enemies"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -24,7 +24,7 @@ const TRIGGERS = {
 	"nexus_half": "When your Nexus first falls to half health (once per battle)",
 	"card_played": "When you play a card", "enemy_plays": "When your opponent plays a card",
 	"enemy_draws": "When your opponent draws a card", "enemy_overdraws": "When your opponent draws with a full hand",
-	"you_steal": "When you steal a card or unit", "you_capture": "When one of your units captures (that unit is the holder)", "ally_wins_duel": "When an ally wins a duel (that ally is the event unit)", "ally_refuses_death": "When an ally refuses to die (Deathless)", "on_rival_defeated": "When my Rival dies",
+	"you_steal": "When you steal a card or unit", "you_capture": "When one of your units captures (that unit is the holder)", "ally_wins_duel": "When an ally wins a duel (that ally is the event unit)", "discord_kill": "When Discord kills an enemy (event_card: the dead unit's card)", "ally_refuses_death": "When an ally refuses to die (Deathless)", "on_rival_defeated": "When my Rival dies",
 	"ally_gains_stacks": "When an ally gains stacks of a keyword",
 	"on_struck": "When a unit strikes me (that unit is the striker)",
 	"ally_grafted": "When you Graft (that unit is the receiver)",
@@ -48,7 +48,7 @@ const TARGETS = {
 	"all_enemies": "all enemies", "all_units": "all units", "all_equipped_allies": "equipped allies", "random_ally": "a random ally",
 	"random_enemy": "a random enemy", "ally_champions": "your champions", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
 	"strongest_other_ally": "your strongest other ally", "weakest_other_ally": "your weakest other ally",
-	"strongest_enemy": "the strongest enemy", "weakest_enemy": "the weakest enemy", "own_nexus": "your Nexus",
+	"strongest_enemy": "the strongest enemy", "copied_enemy": "the enemy I was copied from", "weakest_enemy": "the weakest enemy", "own_nexus": "your Nexus",
 	"frostbitten_enemies": "each Frostbitten enemy", "stunned_enemies": "each Stunned enemy",
 	"attacking_allies": "your attacking allies", "enemy_reflections": "your Reflections on the enemy's board",
 	"summoned": "the unit just summoned", "all_ally_masks": "your Masks",
@@ -69,7 +69,7 @@ const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "a
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
 	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "spells_cast_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
 	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "chimes_rung", "chimes_rung_round", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage", "recurs", "equipment_passed",
-	"different_cards", "gems_gained", "rings", "swells", "swelled", "iterations", "washed_up", "countdowns_round", "bombs_planted"]
+	"different_cards", "gems_gained", "rings", "swells", "swelled", "iterations", "washed_up", "countdowns_round", "bombs_planted", "discord_kills"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
@@ -120,6 +120,8 @@ const OPS = {
 	"create_copy": {"params": {"target": "target"}, "required": ["target"], "text": "Create a copy of {target} in hand"},
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
 	"destroy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Destroy {target}"},
+	"discord": {"params": {"amount": "value", "fighter": "target", "rally": "bool"}, "required": [], "text": "Sow Discord {amount}: the strongest enemy strikes another random enemy, which strikes back"},
+	"distort": {"params": {"of": "string", "item": "item", "onto": "string", "count": "value"}, "required": ["item"], "text": "Create a Distorted copy ({item}) of {of}"},
 	"copy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Plant a copy of {target} on your side, with the same countdown left"},
 	"draw": {"params": {"amount": "value", "side": "side", "card": "card", "champion": "bool", "unless_in_hand": "bool", "subtype": "subtype"}, "required": ["amount"], "text": "Draw {amount}"},
 	"summon": {"params": {"card": "board_card", "count": "value", "side": "summon_side"}, "required": ["card"], "text": "Summon {count} {card} {side}"},

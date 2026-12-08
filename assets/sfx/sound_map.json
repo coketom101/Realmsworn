@@ -2744,6 +2744,29 @@
    "len": 0.45,
    "gain": 0.4
   },
+  "expansion1:discord": {
+   "v": "blade",
+   "root": 83,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "expansion1:distorted": {
+   "v": "dark",
+   "root": 48,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.6,
+   "gain": 0.4
+  },
   "expansion1:drill": {
    "v": "drum",
    "root": 43,
@@ -5286,6 +5309,15 @@
     14
    ]
   },
+  "expansion1:annis": {
+   "theme": "hollowfen",
+   "notes": [
+    0,
+    8,
+    15,
+    14
+   ]
+  },
   "expansion1:brannoc": {
    "theme": "cinderforge",
    "notes": [
@@ -6256,6 +6288,8 @@
   "expansion1:almer_3": "expansion1:almer",
   "expansion1:ambrel_2": "expansion1:ambrel",
   "expansion1:ambrel_3": "expansion1:ambrel",
+  "expansion1:annis_2": "expansion1:annis",
+  "expansion1:annis_3": "expansion1:annis",
   "expansion1:brannoc_2": "expansion1:brannoc",
   "expansion1:brannoc_3": "expansion1:brannoc",
   "expansion1:brynja_2": "expansion1:brynja",

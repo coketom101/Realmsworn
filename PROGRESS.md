@@ -3590,3 +3590,32 @@ Thomas asked for about ten animated pets like Posy, a penguin and an otter among
 - Perks are powers with `"pet": true` in content/base/powers/pets.json (never offered). main.pet_bonus adds the worn pet to a new run (AdventureRun state `pet` + `pet_power`, frozen for the run); AdventureRun.pet_powers() feeds run_rule, after-win pay and every battle's player powers. Sims and old saves have no pet. Perk icons art/powers/base--pet_*.jpg are rendered from the code drawings by tools/art/pet_icons.gd.
 - In battle the pet (src/ui/battle_pet.gd, on main like Posy) sits under the Auto pass switch and reacts to the fx stream; on the map it walks beside the champion token (MapPet). Tap a pet anywhere to pet it.
 - Tools: tools/pet_sheet.gd (contact sheet of every pet in every mood), screenshot scenarios cosmetics_pets and cosmetics_battle. Tests tests/suites/pets.gd.
+
+## Annis Blackmere, the Drowned Mirror (Expansion 1, Hollowfen, 2026-12-08)
+Thomas asked for a champion that copies enemy units and makes them fight each other, plus deck units that make
+twisted copies of enemy units that are stronger, with extra keywords and stats. Then he asked that the fight play out
+as a free attack, and that each copy fight its original ("Both"). The character and words are original. It doesn't
+overlap Ul-Shen, who makes exact copies, or Casimir, who steals units.
+- Kit: tools/champions63/annis.py (Batch tag "annis"; run tools/champions63/run_chain.sh). Forms:
+  - Annis Blackmere: when summoned, a Distorted copy of the strongest enemy in hand, then Sow Discord. Levels up
+    after 3 Distorted cards, counted by counter annis_distorted.
+  - Annis, the Crooked Reflection: also Sows Discord at Round Start, and every Distorted card Sows Discord. Levels up
+    after 4 Discord kills.
+  - Annis, Queen of the Black Mere: Sows Discord twice at Round Start, and Distorted cards get +2|+2 more.
+- Cards:
+  - Changeling: becomes a Distorted copy of the strongest enemy and fights it.
+  - Bog Mimic, Drowned Double, Reed Mimic, Drowned Sister and Murky Reflection make copies in hand.
+  - Twisted Shade and Crooked Reflection summon copies straight onto the board.
+  - Black Water, Whispering Hag, Fen Rumour, Mere Cauldron and Whisper Campaign Sow Discord.
+  - Blood Feud makes every enemy strike another enemy.
+  - Champion spell Mirror Hex; 8 support cards; 2 general reward cards (Envious Wisp, Murky Reflection).
+- Stars:
+  1. Black Water Gaze.
+  2. Fen Hearth.
+  3. Spoils of Spite (standalone 3-star): a Discord kill gives you a Distorted copy of the dead unit.
+  4. Mirror Law (rule change): the fighter strikes twice.
+  5. Crooked Court: Distorted summons give all other allies +1|+1 Everywhere. Signature item Bog-Glass Locket.
+  6. The Drowned Court: every enemy strikes another enemy at each Round Start.
+- Other kit pieces: relic Scrying Bowl, two Marks, champion item Mere-Water Vial. Champions63 Batch can now carry
+  extra items (`B.items`, written to items/champions63_<tag>.json).
+- Art: 37 pictures for $0.86 (ledger /mnt/project-files/art/openai_run/annis_ledger.jsonl).

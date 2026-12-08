@@ -326,6 +326,18 @@
    "text": "A company from a market crowd, in one bell."
   },
   {
+   "id": "expansion1:mark_annis",
+   "name": "Mark of the Drowned Mirror",
+   "champion": "expansion1:champ_annis",
+   "power": "expansion1:power_mark_annis",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She shows you who you could be. You will not like it."
+  },
+  {
    "id": "expansion1:mark_ruska",
    "name": "Mark of the Longship",
    "champion": "expansion1:champ_ruska",
@@ -1068,6 +1080,18 @@
     "gemstones": 150
    },
    "text": "One bell, and every door on the street opens."
+  },
+  {
+   "id": "expansion1:mark_annis_6",
+   "name": "Mark of the Black Mere",
+   "champion": "expansion1:champ_annis",
+   "power": "expansion1:power_mark_annis_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The water remembers every face it has ever shown."
   },
   {
    "id": "expansion1:mark_ruska_6",

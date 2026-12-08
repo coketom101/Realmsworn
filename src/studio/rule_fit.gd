@@ -16,7 +16,7 @@ const EVENT_UNIT = ["ally_equipped", "ally_summoned", "ally_kills", "ally_strike
 # Triggers whose event names a card ("that card").
 const EVENT_CARD = ["on_kill", "on_death", "spell_cast", "card_drawn", "card_discarded", "card_created", "landmark_destroyed",
 	"you_steal", "you_capture", "ally_refuses_death", "on_rival_defeated", "ally_joins", "on_beat", "knot_played",
-	"card_played", "enemy_plays", "ally_dies", "enemy_dies", "reflection_shatters"]
+	"card_played", "enemy_plays", "ally_dies", "enemy_dies", "reflection_shatters", "discord_kill"]
 # Targets that a "When an ally ..." trigger most likely meant as "that unit".
 const GROUP_TARGETS = ["ally_champions", "all_allies", "other_allies", "strongest_ally", "weakest_ally", "random_ally",
 	"strongest_other_ally", "weakest_other_ally", "all_equipped_allies", "attacking_allies", "summoned"]

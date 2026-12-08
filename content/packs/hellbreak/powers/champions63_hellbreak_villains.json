@@ -182,7 +182,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_cressida",
-      "text": "Game Start: Add 3 Infusions toward my level-up. When you summon an ally, give it 1 Infused.",
+      "text": "Game Start: Add 3 Infusions toward my level-up. When you summon an ally, give it 1 Infused, or 2 if it's a Fiend.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -207,6 +207,23 @@
               "op": "add_counter",
               "counter": "infusions",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "hellbreak:infused",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "fiend"
             }
           ]
         }

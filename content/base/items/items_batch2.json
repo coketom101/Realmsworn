@@ -663,7 +663,7 @@
         "unit"
       ],
       "archetype": "deck_burn",
-      "text": "When summoned: The enemy discards the top 2 cards of their deck.",
+      "text": "When summoned: Ink spills: the enemy discards the top 2 cards of their deck and I get +2|+0.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -677,6 +677,18 @@
               "op": "add_counter",
               "counter": "pages_unwritten",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -1249,7 +1261,7 @@
         "champion"
       ],
       "archetype": "bulwark",
-      "text": "+0|+2, Tough. When I block: Grant me +2|+0 this round.",
+      "text": "+0|+2, Tough. When I block: Grant me +2|+0 this round and heal me 3.",
       "health": 2,
       "keywords": [
         "tough"
@@ -1264,6 +1276,16 @@
               "power": 2,
               "health": 0,
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 3
             }
           ]
         }
@@ -3315,7 +3337,7 @@
         "unit"
       ],
       "archetype": "thievery",
-      "text": "When summoned: Filch 1 from the enemy hand.",
+      "text": "When summoned: Filch 1 from the enemy hand and I get +1|+1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3324,6 +3346,18 @@
               "op": "steal_card",
               "from": "hand",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -3804,7 +3838,7 @@
         "champion"
       ],
       "archetype": "spells",
-      "text": "Round Start: Reduce the cost of the spells in your hand by 1.",
+      "text": "Round Start: Reduce the cost of the spells in your hand by 1. When summoned: Gain 2 spell mana.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3813,6 +3847,15 @@
               "op": "reduce_cost",
               "cards": "hand_spells",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
             }
           ]
         }

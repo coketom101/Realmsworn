@@ -552,7 +552,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Game Start: Add 4 Slumbers. Round Start: Grant your weakest ally +1|+1.",
+      "text": "Game Start: Add 4 Slumbers. Round Start: Grant your weakest ally +1|+1 and Slumber.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -573,6 +573,22 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "expansion1:slumber",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

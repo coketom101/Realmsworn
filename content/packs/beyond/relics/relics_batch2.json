@@ -1115,7 +1115,7 @@
       "rarity": "rare",
       "archetype": "seal",
       "universal": true,
-      "text": "When an ally kills a unit, grant it Seal.",
+      "text": "When an ally kills a unit, grant it Seal. Round Start: Your allies with Seal get +0|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -1125,6 +1125,20 @@
               "target": "event_unit",
               "keyword": "beyond:seal",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:seal",
+              "everywhere": true
             }
           ]
         }
@@ -1640,7 +1654,7 @@
       "rarity": "rare",
       "archetype": "rounds",
       "universal": true,
-      "text": "When you summon an ally, give it 1 Rounds.",
+      "text": "When you summon an ally, load it up: 1 Rounds, or 2 if it costs 3 or more.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1650,6 +1664,28 @@
               "target": "event_unit",
               "keyword": "beyond:rounds",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:rounds",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }
@@ -1667,7 +1703,7 @@
       "rarity": "rare",
       "archetype": "venom",
       "universal": true,
-      "text": "Round Start: Give the strongest enemy 1 Venom.",
+      "text": "Round Start: The rattler bites twice: 1 Venom to the strongest enemy and 1 to the weakest.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1677,6 +1713,27 @@
               "target": "strongest_enemy",
               "keyword": "beyond:venom",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "beyond:venom",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1782,7 +1839,7 @@
       "rarity": "rare",
       "archetype": "rails",
       "universal": true,
-      "text": "Round Start: Reduce the cost of the costliest card in your hand by 1.",
+      "text": "Round Start: Lay a spike: the costliest card in your hand costs 1 less, and gain 1 spell mana.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1790,6 +1847,15 @@
             {
               "op": "reduce_cost",
               "cards": "costliest_hand_card",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
               "amount": 1
             }
           ]

@@ -224,7 +224,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play your 3rd card in a round, grant all allies +1|+1 this round.",
+   "text": "When you play your 3rd card in a round, grant all allies +1|+1 this round and your champions +1|+0 for good.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -235,6 +235,28 @@
        "power": 1,
        "health": 1,
        "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "cards_played_round"
+       },
+       "op": "==",
+       "right": 3
+      }
+     ]
+    },
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
       }
      ],
      "conditions": [
@@ -748,7 +770,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally that costs 2 or less, grant it Scout.",
+   "text": "Allies you summon that cost 2 or less join the raid: Scout and +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -757,6 +779,28 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "scout",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "event_cost": true
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
        "duration": "permanent"
       }
      ],
@@ -2482,7 +2526,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Rivalry and Challenger.",
+   "text": "When you summon an ally, grant it Rivalry and Challenger, then name its rival: the strongest enemy becomes Vulnerable.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2498,6 +2542,27 @@
        "target": "event_unit",
        "keyword": "challenger",
        "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "vulnerable",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

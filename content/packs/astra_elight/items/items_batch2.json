@@ -38,7 +38,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "When summoned: Grant the costliest unit in your hand +2|+2 and add 1 Anoint.",
+      "text": "When summoned: Grant the units in your hand +1|+0 and the costliest one +2|+2 more. Add 1 Anoint.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -53,6 +53,17 @@
               "op": "add_counter",
               "counter": "anoints",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 1,
+              "health": 0
             }
           ]
         }

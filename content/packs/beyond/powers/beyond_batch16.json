@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mereku",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest ally Canopic. Then grant a random ally Canopic too.",
+      "text": "Game Start: Add 2 opened Jars toward my level-up. Round Start: Grant your weakest ally Canopic. Then grant a random ally Canopic too.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -183,7 +183,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ashenti",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: The strongest enemy gets -2|-0.",
+      "text": "Game Start: Add 2 Shrouds toward my level-up. Round Start: The strongest enemy gets -2|-0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -377,7 +377,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nebkhet",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your weakest other ally Monument and +1|+1.",
+      "text": "Game Start: Add 2 Monument tributes toward my level-up. Round Start: Grant your weakest other ally Monument and +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -558,7 +558,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_saphiri",
-      "text": "Game Start: Count 2 toward my level-up. When you cast a spell, grant your weakest ally +1|+1.",
+      "text": "Game Start: Add 2 spells toward my level-up. Each spell you cast warms your weakest ally: +1|+1 and Solar.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -579,6 +579,22 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:solar",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

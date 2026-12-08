@@ -421,7 +421,7 @@
       ],
       "champion": "beyond:champ_daigo",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. When I attack: Grant all attacking allies +1|+1 this round.",
+      "text": "+1|+1 and Overwhelm. When I attack: Grant all attacking allies +1|+1 this round and 1 Drumbeat each.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -437,6 +437,12 @@
               "power": 1,
               "health": 1,
               "duration": "round"
+            },
+            {
+              "op": "add_stacks",
+              "target": "attacking_allies",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
             }
           ]
         }
@@ -2184,7 +2190,7 @@
       ],
       "champion": "beyond:champ_ozzie",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I attack: Grant your Drone allies +1|+0 this round.",
+      "text": "+1|+1 and Quick Attack. When I attack: Grant your Drone allies +1|+0 and Quick Attack this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2199,6 +2205,13 @@
               "target": "all_allies",
               "power": 1,
               "health": 0,
+              "duration": "round",
+              "with_subtype": "drone"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
               "duration": "round",
               "with_subtype": "drone"
             }

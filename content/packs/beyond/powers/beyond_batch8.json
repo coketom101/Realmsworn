@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "Game Start: Count 3 toward my level-up. When you cast a spell, your Inked allies get +1|+1.",
+      "text": "Game Start: Add 3 Ink growths toward my level-up. Each spell you cast feeds the brush: your Inked allies get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -176,7 +176,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Game Start: Count 3 toward my level-up. When you summon a Samurai ally, Beat 2 on it.",
+      "text": "Game Start: Add 3 spent Drumbeats toward my level-up. When you summon a Samurai ally, Beat 2 on it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -333,7 +333,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Your Elusive allies get +1|+1 this round.",
+      "text": "Game Start: Add 2 Gusts toward my level-up. Round Start: Your Elusive allies get +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",

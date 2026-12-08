@@ -24,6 +24,9 @@ new content cannot add repeats, and on any listed pair that is gone, so the list
     python tools/uniqueness_check.py --all         # also print the baseline pairs
     python tools/uniqueness_check.py --baseline    # rewrite the baseline to today's pairs (only when shrinking it)
     python tools/uniqueness_check.py --near ID     # the ten entries that read most like ID
+
+Openers (uniqueness step 2, 2026-12-08): every 1-star and 3-star, with its "Game Start: ... toward my level-up" head
+start taken out, must stay under OPENER_THRESHOLD against every star of another champion (no baseline: none left).
 """
 import glob
 import json
@@ -37,7 +40,11 @@ import uncap_pass  # noqa: E402
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CONTENT = os.path.join(ROOT, "content")
 BASELINE = os.path.join(ROOT, "tools", "uniqueness_baseline.json")
-THRESHOLD = 0.8
+THRESHOLD = 0.75  # 0.8 until uniqueness step 3 (2026-12-08) rewrote every pair down to it
+# Openers (step 2): a 1-star or 3-star, with its level-up head start taken out, may not share this much with any star
+# of another champion (tools/star_openers.py gives each one an engine of its own).
+OPENER_THRESHOLD = 0.6
+HEAD_START = re.compile(r"^Game Start: [^.]*toward my level-up[^.]*\.\s*")
 SKIP_ITEMS = ("upgrade_", "item_burden_")
 # Fields that name, place or offer an item without changing what it does on the card.
 ITEM_LABEL_FIELDS = {"id", "name", "text", "rarity", "archetype", "champion", "champions", "requires", "synergy", "weight", "look",
@@ -165,7 +172,7 @@ def repeats(ents=None, threshold=THRESHOLD):
             s = jaccard(e[5], ents[j][5])
             if s >= threshold:
                 a, b = sorted([e[1], ents[j][1]])
-                if (a, b) not in seen:
+                if a != b and (a, b) not in seen:  # a constellation may list one power twice
                     seen.add((a, b))
                     out.append((round(s, 2), a, b))
     stat_items = {}
@@ -177,6 +184,28 @@ def repeats(ents=None, threshold=THRESHOLD):
         for x in range(len(ids)):
             for y in range(x + 1, len(ids)):
                 out.append((1.0, ids[x], ids[y]))
+    return sorted(out, key=lambda r: (-r[0], r[1], r[2]))
+
+
+def opener_repeats(ents=None, threshold=OPENER_THRESHOLD):
+    """[(score, opener id, other star id)]: 1-/3-stars whose engine reads like a star of another champion."""
+    ents = ents if ents is not None else entries()
+    names = _name_words(load("champions"))
+    stars = []
+    for e in ents:
+        m = re.search(r"^(.*) (\d)-star$", e[2]) if e[0] == "star" else None
+        if m:
+            stars.append((m.group(1), int(m.group(2)), e[1], grams(normalise(HEAD_START.sub("", e[3]), names))))
+    out = set()
+    for champ, n, sid, g in stars:
+        if n not in (1, 3):
+            continue
+        for other, m, oid, h in stars:
+            if other == champ or m == 5:  # 5-stars are the signature item line
+                continue
+            s = jaccard(g, h)
+            if s >= threshold:
+                out.add((round(s, 2), sid, oid))
     return sorted(out, key=lambda r: (-r[0], r[1], r[2]))
 
 
@@ -199,9 +228,14 @@ def main():
             print("%.2f  %-5s %-40s %s" % (s, e[0], e[1], e[3][:100]))
         return
     pairs = repeats(ents)
+    openers = opener_repeats(ents)
+    for s, a, b in openers:
+        print("%.2f opener %s: %s\n     reads like %s: %s" % (s, by_id[a][2], by_id[a][3][:90], by_id[b][2], by_id[b][3][:90]))
     if "--baseline" in args:
         with open(BASELINE, "w", encoding="utf-8") as f:
-            json.dump({"note": "Repeats waiting for their rewrite (tools/uniqueness_check.py). Only ever shrink this.",
+            json.dump({"note": "Repeats waiting for their rewrite (tools/uniqueness_check.py). Only ever shrink this. Since "
+                               "uniqueness step 3 (2026-12-08) only 2-star pairs are left: every 2-star opens with "
+                               "'Gain 1 mana gem' by design, and tests/test_uniqueness.py refuses any other pair here.",
                        "pairs": [[a, b] for _, a, b in pairs]}, f, indent=1)
             f.write("\n")
         print("baseline: %d pairs" % len(pairs))
@@ -221,7 +255,8 @@ def main():
         len(pairs), ", ".join("%s %d" % kv for kv in sorted(counts.items())), len(new), len(gone)))
     if gone:
         print("fixed baseline pairs (run --baseline to drop them): %s" % gone[:10])
-    sys.exit(1 if new or gone else 0)
+    print("%d 1-/3-star openers read like another champion's star" % len(openers))
+    sys.exit(1 if new or gone or openers else 0)
 
 
 if __name__ == "__main__":

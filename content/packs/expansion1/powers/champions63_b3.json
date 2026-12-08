@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "Game Start: Add 3 spells cast toward my level-up. Create 2 Cinder Scripts in hand.",
+      "text": "Game Start: Add 3 spells cast toward my level-up. Create 2 Cinder Scripts in hand. When you cast a Cinder Script, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -23,6 +23,24 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:cinder_script"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -230,7 +248,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Round End: Grant your Construct allies Everywhere +1|+1.",
+      "text": "Round End: Fire the kiln: grant your Construct allies Everywhere +1|+1, or +2|+2 with 3 or more Constructs.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -243,6 +261,31 @@
               "duration": "permanent",
               "with_subtype": "construct",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "construct",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "construct",
+                "in": "board"
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }
@@ -406,21 +449,25 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "When an ally with Fireproof attacks, deal 1 to all enemies.",
+      "text": "Round End: Grant your allies with Fireproof Everywhere +1|+1, then deal 1 to every enemy without Fireproof.",
       "abilities": [
         {
-          "trigger": "ally_attacks",
+          "trigger": "round_end",
           "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "expansion1:fireproof",
+              "everywhere": true
+            },
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "expansion1:fireproof"
+              "amount": 1,
+              "without_keyword": "expansion1:fireproof"
             }
           ]
         }

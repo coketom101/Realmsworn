@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Game Start: Count 2 toward my level-up. When you summon an ally, Tithe.",
+      "text": "Game Start: Add 2 Tithes toward my level-up. When you summon an ally, Tithe.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -176,7 +176,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Game Start: Count 2 toward my level-up. When an ally refuses to die, grant it +2|+3 and Tough.",
+      "text": "Game Start: Add 2 refused deaths toward my level-up. When an ally refuses to die, grant it +2|+3 and Tough.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -344,7 +344,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Game Start: Count 2 toward my level-up. When a Sacred Scarab dies, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 2 reborn Scarabs toward my level-up. When a Sacred Scarab dies, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",

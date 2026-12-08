@@ -3908,3 +3908,10 @@ Thomas: painted animated sprites for every Epic and Legendary pet plus Posy (an 
   pick now falls back to Random. Tests tests/suites/release_250_sweep.gd.
 - Sizes on main (CI): APK 61 MiB (the painted effects add about 12 MB), phone art pack 92 MiB (about 96.5 MB, close
   to the 100 MB line: next lever in stage_project.py's comment), music pack 42 MiB.
+
+## Unique star openers and twin rewrites (2026-12-08, uniqueness steps 2 and 3, thread "Make star openers and relics unique")
+Thomas: every star, relic, item and Mark as unique as possible, never weaker, no new once-a-round limits except on draws.
+- Step 2, openers: tools/star_openers.py (run last by star_rewrite.py). Every 1-star head start names what it counts ("Add 2 Spare Parts toward my level-up" instead of "Count 2 toward my level-up"), and 90 1-/3-stars that read like another champion's got an engine through that champion's own keyword, token, subtype or counter (Ragna's stones grow with Giants, Grady relights the next Fuse, Odile's bell tolls again, Vyrrith's drakes shed into Molt...). No 1-/3-star engine now reaches 0.6 likeness with another champion's star (was 28 1-stars and 54 3-stars).
+- Step 3, twins: 64 relics, items and adventure powers (tools/twin_rewrites.py, a second uniqueness_pass stage), 13 Marks and 2 signature relics (tools/kits/twins.py), 7 signature card item rules and 2 later stars (star_openers SIG_RULES/FIXES). Each keeps what it did and gains a twist of its own. 0 pairs left at 0.75 outside the 2-stars (was 97).
+- Check: tools/uniqueness_check.py THRESHOLD 0.8 -> 0.75, self-pairs of constellations that list one power twice dropped, opener check (`opener_repeats`, 0.6). Baseline: 45 2-star pairs only (every 2-star opens with "Gain 1 mana gem" by design); tests/test_uniqueness.py refuses anything else there.
+

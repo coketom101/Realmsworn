@@ -85,7 +85,7 @@
    "name": "First Blood",
    "rarity": "common",
    "archetype": "aggro",
-   "text": "When an ally strikes the enemy Nexus, deal 2 more to it.",
+   "text": "When an ally strikes the enemy Nexus, deal 2 more to it and grant that ally +1|+0.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -94,6 +94,18 @@
        "op": "damage",
        "target": "enemy_nexus",
        "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }
@@ -356,7 +368,7 @@
    "name": "Twin Fangs",
    "rarity": "rare",
    "archetype": "aggro",
-   "text": "When an ally attacks, grant it +2|+0 this round.",
+   "text": "When an ally attacks, it bares both fangs: +2|+0 and Quick Attack this round.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -366,6 +378,17 @@
        "target": "event_unit",
        "power": 2,
        "health": 0,
+       "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "quick_attack",
        "duration": "round"
       }
      ]

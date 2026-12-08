@@ -599,7 +599,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "When an ally with Sharpshot attacks, deal 2 to the strongest enemy.",
+      "text": "When an ally with Sharpshot attacks, deal 2 to the strongest enemy and 1 to the weakest.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -608,6 +608,11 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -728,7 +733,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Game Start: Add 2 throws toward my level-up. When an ally throws, grant it +1|+1.",
+      "text": "Game Start: Add 2 throws toward my level-up. When an ally throws its equipment, grant it +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -749,6 +754,11 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
             }
           ]
         }

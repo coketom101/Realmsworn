@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_sorrowyn",
-      "text": "Game Start: Count 2 toward my level-up. When your opponent discards, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 2 enemy discards toward my level-up. When your opponent discards, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -189,7 +189,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_casimir",
-      "text": "Game Start: Count 2 toward my level-up. When you take an enemy unit, grant it +1|+0 and Challenger this round.",
+      "text": "Game Start: Add 2 taken units toward my level-up. When you take an enemy unit, grant it +1|+0 and Challenger this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -377,7 +377,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Game Start: Count 2 toward my level-up. When your Nexus takes damage, grant your weakest ally +1|+1.",
+      "text": "Game Start: Add 2 Nexus hits toward my level-up. When your Nexus takes damage, grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -568,7 +568,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_grizelda",
-      "text": "Game Start: Count 2 toward my level-up. When a Hex goes off, grant your weakest ally +1|+1 and Stun the strongest enemy.",
+      "text": "Game Start: Add 2 burst Hexes toward my level-up. When a Hex goes off, grant your weakest ally +1|+1 and Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -722,7 +722,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Game Start: Count 1 toward my level-up. Round Start: The weakest and the strongest enemy each take 1 damage.",
+      "text": "Game Start: Add 1 execution toward my level-up. Round Start: Deal 1 to the weakest and the strongest enemy; a kill counts as an execution.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -740,12 +740,14 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 1,
+              "count_as": "executions"
             },
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 1,
+              "count_as": "executions"
             }
           ],
           "conditions": [

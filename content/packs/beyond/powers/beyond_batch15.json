@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Your weakest ally gets Wail, and so does one ally at random.",
+      "text": "Game Start: Add 2 Wails toward my level-up. Round Start: Your weakest ally gets Wail, and so does one ally at random.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -185,7 +185,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_lucan",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Silence the weakest enemy and give it -1|-0.",
+      "text": "Game Start: Add 2 Silences toward my level-up. Round Start: Silence the weakest enemy and give it -1|-0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -394,7 +394,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "Game Start: Count 3 toward my level-up. Round Start: Grant your weakest ally Carrion and +1|+0.",
+      "text": "Game Start: Add 3 feasts toward my level-up. Round Start: Grant your weakest ally Carrion and +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -547,7 +547,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Game Start: Count 2 toward my level-up. When an ally blocks, grant it +2|+0 this round.",
+      "text": "Game Start: Add 2 Vigil blocks toward my level-up. When an ally blocks, grant it +2|+0 this round. A blocker with Vigil also gets +0|+2 for good.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -568,6 +568,24 @@
               "power": 2,
               "health": 0,
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:vigil"
             }
           ]
         }
@@ -602,7 +620,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Round Start: If you don't have the attack token, grant your allies +0|+2 this round.",
+      "text": "Round Start: If you don't have the attack token, grant your allies +0|+2 this round and your allies with Vigil Everywhere +1|+0 for good.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -613,6 +631,15 @@
               "power": 0,
               "health": 2,
               "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "beyond:vigil",
+              "everywhere": true
             }
           ],
           "conditions": [

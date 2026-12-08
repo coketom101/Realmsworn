@@ -10,7 +10,8 @@ The star powers (tools/star_rewrite.py, the star rewrite thread) own the 4-star 
 the 5-star signature item and the 6-star capstone: these pieces never copy them.
 
 One module per pack (base.py, expansion1.py, beyond.py, astra.py), each a list KITS of kit(...) rows.
-tools/signature_relics.py writes the relics; tools/champion_marks.py takes the marks from here.
+tools/signature_relics.py writes the relics; tools/champion_marks.py takes the marks from here. tools/kits/twins.py
+rewrites the pieces that read like another relic, Mark, power or star (applied last by all_kits()).
 """
 from .fx import kit  # noqa: F401
 
@@ -24,7 +25,8 @@ def all_kits():
         except ImportError:
             continue
         out += mod.KITS
-    return out
+    from . import twins  # uniqueness step 3: pieces that read like another's get a twist of their own
+    return twins.apply(out)
 
 
 def by_champion():

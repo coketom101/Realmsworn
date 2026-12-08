@@ -138,7 +138,7 @@
       "id": "base:relic_splitting_maul",
       "name": "Splitting Maul",
       "rarity": "rare",
-      "text": "When you summon an ally that costs 4 or more, grant it Sunder 1.",
+      "text": "When you summon an ally that costs 4 or more, grant it Sunder 1, or Sunder 2 if it costs 7 or more.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -159,6 +159,28 @@
               },
               "op": ">=",
               "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "sunder",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 7
             }
           ]
         }

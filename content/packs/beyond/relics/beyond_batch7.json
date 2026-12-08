@@ -75,7 +75,7 @@
       "id": "beyond:relic_halo_shard",
       "name": "Halo Shard",
       "rarity": "epic",
-      "text": "Aunee only. Round Start: Grant your strongest ally +1|+1.",
+      "text": "Aunee only. Round Start: Grant your strongest ally +1|+1, or +2|+2 if it has Ascended.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -86,6 +86,29 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:ascended"
             }
           ],
           "conditions": [

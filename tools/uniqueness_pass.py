@@ -320,24 +320,44 @@ REWRITES = {
 # Adventure powers (direction 2 of Thomas's power directions): their rewrites live in tools/power_rewrites.py.
 from power_rewrites import POWER_REWRITES  # noqa: E402
 REWRITES.update(POWER_REWRITES)
+# Step 3 (2026-12-08): a second stage, guarded by the text the first stage left (tools/twin_rewrites.py).
+from twin_rewrites import TWIN_REWRITES  # noqa: E402
+STAGES = [REWRITES, TWIN_REWRITES]
+
+
+def stages(eid):
+    return [st[eid] for st in STAGES if eid in st]
+
+
+def final_texts():
+    """id -> the text the last stage leaves."""
+    out = {}
+    for st in STAGES:
+        out.update({k: w["text"] for k, w in st.items()})
+    return out
 
 
 def fix_entry(e):
-    """Rewrites one relic or item in place when it still has its old text; returns True when it changed."""
-    w = REWRITES.get(e.get("id"))
-    if w is None or e.get("text") != w["old"]:
-        return False
-    e["text"] = w["text"]
-    for k, v in w["fields"].items():
-        if k == "trigger_swap":  # same effects, another trigger (powers moved off "Round Start")
-            for a in e.get("abilities", []):
-                if a.get("trigger") == v[0]:
-                    a["trigger"] = v[1]
-        elif v is None:
-            e.pop(k, None)
-        else:
-            e[k] = v
-    return True
+    """Rewrites one relic, item or power in place when it still has an old text; returns True when it changed.
+    The stages run in order, so an entry written by a generator gets every rewrite in one go."""
+    changed = False
+    for w in stages(e.get("id")):
+        if e.get("text") != w["old"]:
+            continue
+        e["text"] = w["text"]
+        for k, v in w["fields"].items():
+            if k == "trigger_swap":  # same effects, another trigger (powers moved off "Round Start")
+                for a in e.get("abilities", []):
+                    if a.get("trigger") == v[0]:
+                        a["trigger"] = v[1]
+            elif v is None:
+                e.pop(k, None)
+            else:
+                e[k] = json.loads(json.dumps(v))
+        if w.get("add"):
+            e["abilities"] = list(e.get("abilities", [])) + json.loads(json.dumps(w["add"]))
+        changed = True
+    return changed
 
 
 def fix_entries(entries):
@@ -378,10 +398,10 @@ def apply_all(check=False, quiet=False):
         data = json.loads(raw)
         entries = data.get(kind, [])
         ids = {e.get("id") for e in entries if isinstance(e, dict)}
-        seen |= ids & set(REWRITES)
+        seen |= ids & (set(REWRITES) | set(TWIN_REWRITES))
         if check:
-            stale += [e["id"] for e in entries if isinstance(e, dict) and e.get("id") in REWRITES
-                      and e.get("text") == REWRITES[e["id"]]["old"]]
+            stale += [e["id"] for e in entries if isinstance(e, dict)
+                      and any(e.get("text") == w["old"] for w in stages(e.get("id")))]
             continue
         indent, tail = _layout(raw, data)
         n = fix_entries(entries)
@@ -397,7 +417,7 @@ def apply_all(check=False, quiet=False):
 def main():
     check = "--check" in sys.argv
     seen, stale, changed = apply_all(check)
-    missing = sorted(set(REWRITES) - seen)
+    missing = sorted((set(REWRITES) | set(TWIN_REWRITES)) - seen)
     if missing:
         print("not found (renamed or removed?):", ", ".join(missing))
     if check:

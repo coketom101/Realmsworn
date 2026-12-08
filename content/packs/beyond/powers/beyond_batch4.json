@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Game Start: Count 2 toward my level-up. Your Ephemeral allies arrive with Lifesteal and +1|+0.",
+      "text": "Game Start: Add 2 thralls toward my level-up. Your Ephemeral allies arrive with Lifesteal and +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -74,7 +74,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "When an ally with Lifesteal strikes the enemy Nexus, grant it +1|+1.",
+      "text": "When an ally with Lifesteal strikes the enemy Nexus, the blood calls: grant it and your Ephemeral allies +1|+1.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -85,6 +85,14 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "ephemeral"
             }
           ],
           "conditions": [
@@ -193,7 +201,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Count 2 toward my level-up. Each Ephemeral ally you summon gets +3|+2.",
+      "text": "Game Start: Add 2 ghosts toward my level-up. Each Ephemeral ally you summon gets +3|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -466,11 +474,16 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "When an enemy dies, grant your Construct allies +1|+0.",
+      "text": "When an enemy dies, add 1 more Spare Part and grant your Construct allies +1|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 1
+            },
             {
               "op": "buff",
               "target": "all_allies",

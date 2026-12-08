@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Count 2 crossings toward my level-up and create a Marsh Lantern in hand. When a unit crosses over to you, grant your allies +1|+1.",
+      "text": "Game Start: Add 2 crossings toward my level-up and create a Marsh Lantern in hand. When a unit crosses over to you, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -202,7 +202,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Game Start: Create a Silvered Footman in hand and count 2 shattered Reflections toward my level-up. When one of your Reflections shatters, grant your allies +1|+1.",
+      "text": "Game Start: Create a Silvered Footman in hand and add 2 shattered Reflections toward my level-up. When one of your Reflections shatters, grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",

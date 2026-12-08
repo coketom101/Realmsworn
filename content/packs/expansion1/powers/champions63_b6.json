@@ -55,7 +55,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Round End: Grant your Treant allies Everywhere +2|+2.",
+      "text": "Round End: Grant your Treant allies Everywhere +2|+2. With 10 mana gems, grant all allies +1|+1 too.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -68,6 +68,28 @@
               "duration": "permanent",
               "with_subtype": "treant",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": ">=",
+              "right": 10
             }
           ]
         }

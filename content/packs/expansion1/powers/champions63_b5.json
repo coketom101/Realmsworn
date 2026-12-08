@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilvane",
-      "text": "Game Start: Add 6 spells cast toward my level-up. Create 2 Storm Sparks in hand.",
+      "text": "Game Start: Add 6 spells cast toward my level-up. Create 2 Storm Sparks in hand. When you cast a Storm Spark, it arcs: deal 1 to the weakest enemy too.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -21,6 +21,30 @@
               "op": "create",
               "card": "expansion1:storm_spark",
               "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:storm_spark"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

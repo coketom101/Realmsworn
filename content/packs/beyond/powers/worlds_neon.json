@@ -7,7 +7,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_juno",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Hack the weakest and the strongest enemy.",
+   "text": "Game Start: Add 2 Hacks toward my level-up. Round Start: Hack the weakest and the strongest enemy.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -99,24 +99,22 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_juno",
-   "text": "Round Start: Hack every enemy with 1 Power or less.",
+   "text": "When you summon an ally, Hack the weakest enemy.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "ally_summoned",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "all_enemies",
+       "target": "weakest_enemy",
        "keyword": "cant_block",
-       "duration": "round",
-       "max_power": 1
+       "duration": "round"
       },
       {
        "op": "grant_keyword",
-       "target": "all_enemies",
+       "target": "weakest_enemy",
        "keyword": "beyond:hacked",
-       "duration": "round",
-       "max_power": 1
+       "duration": "round"
       },
       {
        "op": "add_counter",
@@ -260,7 +258,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brakka",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Overclock your weakest ally, then one more ally at random.",
+   "text": "Game Start: Add 2 Overclocks toward my level-up. Round Start: Overclock your weakest ally, then one more ally at random.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -330,8 +328,26 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brakka",
-   "text": "When an ally with Overclock attacks, deal 1 to the strongest enemy.",
+   "text": "When an ally with Overclock attacks, it vents steam: deal 1 to the strongest enemy and grant it +1|+0 for good.",
    "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:overclock"
+      }
+     ]
+    },
     {
      "trigger": "ally_attacks",
      "effects": [
@@ -440,7 +456,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_nyx",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Your strongest ally grows +1|+1.",
+   "text": "Game Start: Add 2 Syncs toward my level-up. Round Start: Grant your strongest ally +1|+1 and your allies with Sync Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -461,6 +477,15 @@
        "power": 1,
        "health": 1,
        "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_keyword": "beyond:sync",
+       "everywhere": true
       }
      ],
      "conditions": [
@@ -613,7 +638,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ines",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Upgrade the costliest unit in your hand with +2|+2.",
+   "text": "Game Start: Add 2 Installs toward my level-up. Round Start: Upgrade the costliest unit in your hand with +2|+2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -864,7 +889,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Patch +1|+1 this round.",
+   "text": "Game Start: Add 2 upgrades toward my level-up. Round Start: Grant your allies with Patch +1|+1 this round.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -920,23 +945,25 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "When an ally with Patch attacks, grant it +1|+1 this round.",
+   "text": "Round End: Your allies with Patch heal fully and get +1|+1 Everywhere for the next model.",
    "abilities": [
     {
-     "trigger": "ally_attacks",
+     "trigger": "round_end",
      "effects": [
       {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 99,
+       "with_keyword": "beyond:patch"
+      },
+      {
        "op": "buff",
-       "target": "event_unit",
+       "target": "all_allies",
        "power": 1,
        "health": 1,
-       "duration": "round"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "event_unit_has_keyword",
-       "keyword": "beyond:patch"
+       "duration": "permanent",
+       "with_keyword": "beyond:patch",
+       "everywhere": true
       }
      ]
     }
@@ -1041,7 +1068,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ozzie",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Drones +1|+1 this round.",
+   "text": "Game Start: Add 2 Drones toward my level-up. Round Start: Grant your Drones +1|+1 this round.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1203,7 +1230,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Your weakest ally slips away (Elusive this round), and so does one random ally.",
+   "text": "Game Start: Add 2 Getaways toward my level-up. Round Start: Your weakest ally slips away (Elusive this round), and so does one random ally.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1378,7 +1405,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Give your allies with Hype Everywhere 2 Hype.",
+   "text": "Game Start: Add 2 Hype payouts toward my level-up. Round Start: Give your allies with Hype Everywhere 2 Hype.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1540,7 +1567,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_warden",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Post a Sentry on your weakest ally and on one random ally.",
+   "text": "Game Start: Add 2 shots toward my level-up. Round Start: Post a Sentry on your weakest ally and on one random ally.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1729,7 +1756,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_sev",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Give the weakest and the strongest enemy Virus.",
+   "text": "Game Start: Add 2 infections toward my level-up. Round Start: Give the weakest and the strongest enemy Virus.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -2551,7 +2578,7 @@
     "base:syn_evasion",
     "base:syn_assault"
    ],
-   "text": "When an ally strikes the enemy Nexus, grant your other allies +1|+0 this round.",
+   "text": "When an ally strikes the enemy Nexus, it gets +0|+1 for good and your other allies +1|+0 this round.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -2562,6 +2589,18 @@
        "power": 1,
        "health": 0,
        "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }

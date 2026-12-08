@@ -28,7 +28,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant your equipped allies +1|+1.",
+   "text": "Round Start: Grant your equipped allies +1|+1. When you equip an ally, heal it 3.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -39,6 +39,16 @@
        "power": 1,
        "health": 1,
        "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "event_unit",
+       "amount": 3
       }
      ]
     }
@@ -1020,7 +1030,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Quick Attack this round.",
+   "text": "When you summon an ally, the tide lifts it: Quick Attack this round and +0|+1 for good.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1030,6 +1040,18 @@
        "target": "event_unit",
        "keyword": "quick_attack",
        "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -1102,7 +1124,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you equip an ally, grant all your equipped allies +1|+1 and Overwhelm.",
+   "text": "When you equip an ally, every equipped ally gets +1|+1 and Overwhelm, and the strongest enemy takes 2.",
    "abilities": [
     {
      "trigger": "ally_equipped",
@@ -1119,6 +1141,26 @@
        "target": "all_equipped_allies",
        "keyword": "overwhelm",
        "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -1707,7 +1749,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: The enemy discards the top 3 cards of their deck.",
+   "text": "Round Start: The enemy discards the top 3 cards of their deck. Round End: If their deck is smaller than yours, draw 1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1721,6 +1763,27 @@
        "op": "add_counter",
        "counter": "pages_unwritten",
        "amount": 3
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemy_deck"
+       },
+       "op": "<",
+       "right": {
+        "count": "deck"
+       }
       }
      ]
     }

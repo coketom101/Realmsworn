@@ -348,7 +348,7 @@
     "base:syn_removal",
     "base:syn_lockdown"
    ],
-   "text": "Round End: Every enemy gets -1|-0 for good.",
+   "text": "Round End: Every enemy gets -1|-0 for good, and the strongest enemy takes 1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -359,6 +359,26 @@
        "power": -1,
        "health": 0,
        "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

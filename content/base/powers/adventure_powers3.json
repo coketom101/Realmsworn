@@ -1254,7 +1254,7 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "When you summon an ally with 2 or less Power, grant it Quick Attack.",
+   "text": "Allies you summon with 2 or less Power are on a hair trigger: Quick Attack and +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1263,6 +1263,29 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "quick_attack",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "event_unit"
+       },
+       "op": "<=",
+       "right": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
        "duration": "permanent"
       }
      ],
@@ -2400,7 +2423,7 @@
     "base:syn_empower",
     "base:syn_assault"
    ],
-   "text": "Round Start: Give all allies 1 Ember. (Needs Tinderbox.)",
+   "text": "Round Start: Give all allies 1 Ember, and 1 more to your strongest. (Needs Tinderbox.)",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2410,6 +2433,27 @@
        "target": "all_allies",
        "keyword": "ember",
        "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_ally",
+       "keyword": "ember",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -2540,7 +2584,7 @@
     "base:syn_spells",
     "base:syn_empower"
    ],
-   "text": "When you cast a spell, grant all allies +1|+0 this round. (Needs Wet Ink.)",
+   "text": "When you cast a spell, grant all allies +1|+0 this round and your weakest ally +0|+1. (Needs Wet Ink.)",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -2551,6 +2595,28 @@
        "power": 1,
        "health": 0,
        "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

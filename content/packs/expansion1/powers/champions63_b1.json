@@ -346,7 +346,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hrodna",
-      "text": "Game Start: Add 4 Rampage damage toward my level-up. When an ally kills an enemy, grant it +1|+1.",
+      "text": "Game Start: Add 4 Rampage damage toward my level-up. When an ally kills an enemy, grant it +1|+1, or +2|+2 if it's a Gladiator.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -367,6 +367,19 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "gladiator"
             }
           ]
         }
@@ -1284,7 +1297,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulfra",
-      "text": "Game Start: Add 4 Might. Round Start: Grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 4 Might. Round Start: Grant your strongest ally +1|+1 and Mighty.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1305,6 +1318,22 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "expansion1:mighty",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

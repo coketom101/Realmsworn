@@ -7,7 +7,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Dormant allies Everywhere +1|+1.",
+   "text": "Game Start: Add 2 wakings toward my level-up. Round Start: Grant your Dormant allies Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -171,7 +171,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Thunder strikes the weakest and the strongest enemy for 1 each.",
+   "text": "Game Start: Add 2 Footfalls toward my level-up. Round Start: Thunder strikes the weakest and the strongest enemy for 1 each and gives your strongest ally Footfall.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -190,7 +190,22 @@
        "op": "damage",
        "target": "weakest_enemy",
        "amount": 1
-      },
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
       {
        "op": "damage",
        "target": "strongest_enemy",
@@ -202,6 +217,27 @@
        "type": "compare",
        "left": {
         "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "beyond:footfall",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
        },
        "op": ">=",
        "right": 1
@@ -359,7 +395,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Summon a Stone Shard and grant your Stone Shards Everywhere +1|+0.",
+   "text": "Game Start: Add 2 Splinters toward my level-up. Round Start: Summon a Stone Shard and grant your Stone Shards Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -531,7 +567,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your Titans Everywhere +1|+1.",
+   "text": "Game Start: Add 2 Titans toward my level-up. Round Start: Grant your Titans Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -713,7 +749,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_uvvu",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Sap the strongest enemy: -2|-0 this round.",
+   "text": "Game Start: Add 2 Engulfs toward my level-up. Round Start: Sap the strongest enemy: -2|-0 this round. Your allies with Engulf get +1|+1 Everywhere.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -744,6 +780,20 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:engulf",
+       "everywhere": true
       }
      ]
     }
@@ -900,7 +950,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Throw a stone for 2 at the weakest enemy.",
+   "text": "Game Start: Add 2 Hurls toward my level-up. Round Start: Throw a stone at the weakest enemy for 2, +1 for each Giant ally you have.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -918,7 +968,15 @@
       {
        "op": "damage",
        "target": "weakest_enemy",
-       "amount": 2
+       "amount": {
+        "add": [
+         2,
+         {
+          "subtype_count": "giant",
+          "in": "board"
+         }
+        ]
+       }
       }
      ],
      "conditions": [
@@ -1088,7 +1146,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brunhar",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Trample +2|+0 this round.",
+   "text": "Game Start: Add 2 Tramples toward my level-up. Round Start: Grant your strongest ally Trample. Your allies with Trample get +1|+0 Everywhere.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1104,12 +1162,34 @@
      "trigger": "round_start",
      "effects": [
       {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "beyond:trample",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
        "op": "buff",
        "target": "all_allies",
-       "power": 2,
+       "power": 1,
        "health": 0,
-       "duration": "round",
-       "with_keyword": "beyond:trample"
+       "duration": "permanent",
+       "with_keyword": "beyond:trample",
+       "everywhere": true
       }
      ]
     }
@@ -1257,7 +1337,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_gaurok",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies +1|+0 this round.",
+   "text": "Game Start: Add 2 Roars toward my level-up. Round Start: The mountain rumbles: grant your allies +1|+0 this round and your strongest ally +0|+2 for good.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1278,6 +1358,13 @@
        "power": 1,
        "health": 0,
        "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
       }
      ]
     }
@@ -1417,7 +1504,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Growth Spurt Everywhere +1|+1.",
+   "text": "Game Start: Add 2 Growth Spurts toward my level-up. Round Start: Grant your allies with Growth Spurt Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1579,7 +1666,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest Titan +1|+2.",
+   "text": "Game Start: Add 2 Parts toward my level-up. Round Start: Grant your strongest Titan +1|+2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -2021,7 +2108,7 @@
     "base:syn_assault",
     "base:syn_swarm"
    ],
-   "text": "When you summon an ally with Roar, grant your allies +0|+1.",
+   "text": "When you summon an ally with Roar, the drums answer: your allies get +0|+1 and the Roarer +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2031,6 +2118,24 @@
        "target": "all_allies",
        "power": 0,
        "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:roar"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
        "duration": "permanent"
       }
      ],

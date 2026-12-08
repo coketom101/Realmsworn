@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Infest the strongest and the weakest enemy.",
+      "text": "Game Start: Add 2 hatchings toward my level-up. Round Start: Infest the strongest and the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -196,7 +196,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Game Start: Count 2 toward my level-up. When an ally wins a duel, heal it and grant it +2|+0.",
+      "text": "Game Start: Add 2 won duels toward my level-up. When an ally wins a duel, heal it and grant it +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -375,7 +375,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest and weakest other allies Promote, and Elusive this round.",
+      "text": "Game Start: Add 2 promotions toward my level-up. Round Start: Grant your strongest and weakest other allies Promote, and Elusive this round.",
       "abilities": [
         {
           "trigger": "game_start",

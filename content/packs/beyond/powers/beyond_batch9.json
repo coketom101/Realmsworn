@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Game Start: Count 3 toward my level-up. When an enemy with Foxfire dies, light 2 Foxfire on the strongest enemy.",
+      "text": "Game Start: Add 3 Foxfire toward my level-up. When an enemy with Foxfire dies, light 2 Foxfire on the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -203,7 +203,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "Game Start: Count 4 toward my level-up. Round End: If you didn't attack this round, heal your Nexus 3 and grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 4 Serene rounds toward my level-up. Round End: If you didn't attack this round, heal your Nexus 3 and grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -273,23 +273,43 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "When an ally with Serenity blocks, grant it +2|+2 this round.",
+      "text": "Round End: Your allies with Serenity get +1|+1 Everywhere, or +2|+2 if you didn't attack this round.",
       "abilities": [
         {
-          "trigger": "ally_blocks",
+          "trigger": "round_end",
           "effects": [
             {
               "op": "buff",
-              "target": "event_unit",
-              "power": 2,
-              "health": 2,
-              "duration": "round"
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:serenity",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:serenity",
+              "everywhere": true
             }
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "beyond:serenity"
+              "type": "compare",
+              "left": {
+                "counter": "attacks_round"
+              },
+              "op": "==",
+              "right": 0
             }
           ]
         }
@@ -386,7 +406,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest other ally +2|+2, then deal 1 to it.",
+      "text": "Game Start: Add 2 Prunes toward my level-up. Round Start: Grant your strongest other ally +2|+2, then deal 1 to it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -461,17 +481,22 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "When an ally with Regeneration attacks, grant it +2|+0 this round.",
+      "text": "When an ally with Regeneration attacks, Prune it: deal 1 to it, then grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_attacks",
           "effects": [
             {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 1
+            },
+            {
               "op": "buff",
               "target": "event_unit",
               "power": 2,
-              "health": 0,
-              "duration": "round"
+              "health": 2,
+              "duration": "permanent"
             }
           ],
           "conditions": [

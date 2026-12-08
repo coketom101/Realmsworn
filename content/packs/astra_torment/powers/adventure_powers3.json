@@ -292,7 +292,7 @@
    "synergies": [
     "base:syn_thievery"
    ],
-   "text": "When you steal a card or unit, deal 2 to the strongest enemy and the enemy Nexus.",
+   "text": "When you steal a card or unit, deal 2 to the strongest enemy and the enemy Nexus, and grant your weakest ally +1|+1.",
    "abilities": [
     {
      "trigger": "you_steal",
@@ -306,6 +306,28 @@
        "op": "damage",
        "target": "enemy_nexus",
        "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "you_steal",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

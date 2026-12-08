@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Game Start: Count 2 Hones toward my level-up. When you summon a Soldier ally, Outfit it with a rare item.",
+      "text": "Game Start: Add 2 Hones toward my level-up. When you summon a Soldier ally, Outfit it with a rare item.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -175,7 +175,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Game Start: Gain 3 Luck and count 2 Fortune Threads toward my level-up. When you use a Talisman, grant your champions +1|+1.",
+      "text": "Game Start: Gain 3 Luck and add 2 Fortune Threads toward my level-up. When you use a Talisman, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",

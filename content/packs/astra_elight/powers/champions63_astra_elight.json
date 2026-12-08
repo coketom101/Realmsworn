@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Game Start: Add 2 tolls toward my level-up. Hallowed allies you summon get +1|+1.",
+      "text": "Game Start: Add 2 tolls toward my level-up. Round Start: Your Hallowed allies get +0|+1 Everywhere. Hallowed allies you summon get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -16,6 +16,20 @@
               "op": "add_counter",
               "counter": "tolls",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "hallowed",
+              "everywhere": true
             }
           ]
         },
@@ -68,11 +82,16 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "When a Hallowed ally dies, heal your Nexus 2. Draw 1 the first time each round.",
+      "text": "When a Hallowed ally dies, the bell tolls again: add 1 toll, heal your Nexus 2 and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "ally_dies",
           "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tolls",
+              "amount": 1
+            },
             {
               "op": "heal",
               "target": "own_nexus",
@@ -201,7 +220,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Add 2 passes toward my level-up. When you equip an ally, grant it +2|+2.",
+      "text": "Game Start: Add 2 passes toward my level-up. Every ally you equip is blessed at the forge: +2|+2 and Reliquary.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -221,6 +240,12 @@
               "target": "event_unit",
               "power": 2,
               "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "astra_elight:reliquary",
               "duration": "permanent"
             }
           ]
@@ -426,7 +451,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Round End: Grant your Pilgrim allies Everywhere +1|+1.",
+      "text": "Round End: Grant your Pilgrim allies +1|+1. When you summon an ally with Hymn, they sing along: Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -439,6 +464,26 @@
               "duration": "permanent",
               "with_subtype": "pilgrim",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "pilgrim",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:hymn"
             }
           ]
         }
@@ -610,11 +655,16 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Round End: Grant your Knight allies Everywhere +0|+2.",
+      "text": "Round End: Advance your Beacons 1, then your Knight allies get Everywhere +0|+2.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            },
             {
               "op": "buff",
               "target": "all_allies",

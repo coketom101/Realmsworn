@@ -266,7 +266,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_veyra",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Deal 1 to all allies, then grant them +1|+1.",
+      "text": "Game Start: Add 2 survivals toward my level-up. Round Start: Deal 1 to all allies, then grant them +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -420,7 +420,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "Game Start: Count 2 equips toward my level-up and create an Iron Edge in hand. When you equip an ally, grant it +2|+1.",
+      "text": "Game Start: Add 2 equips toward my level-up and create an Iron Edge in hand. When you equip an ally, grant it +2|+1, and +1|+1 more if it's a Smith.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -445,6 +445,19 @@
               "power": 2,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "smith"
             }
           ]
         }
@@ -628,7 +641,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "Game Start: Count 2 countdowns toward my level-up. Round Start: Frostbite the strongest and a random enemy, and advance your landmarks 1.",
+      "text": "Game Start: Add 2 countdowns toward my level-up. Round Start: Frostbite the strongest and a random enemy, and advance your landmarks 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -708,7 +721,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "Game Start: Count 2 spells toward my level-up and create a Ticking Shard in hand. When you cast a spell, your Constructs get +1|+0.",
+      "text": "Game Start: Add 2 spells toward my level-up and create a Ticking Shard in hand. When you cast a spell, your Constructs get +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -745,7 +758,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "When you cast your third spell each round, deal 3 to all enemies.",
+      "text": "When you cast your third spell each round, deal 3 to all enemies and gain 2 spell mana.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -754,6 +767,10 @@
               "op": "damage",
               "target": "all_enemies",
               "amount": 3
+            },
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
             }
           ],
           "conditions": [
@@ -863,7 +880,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Game Start: Count 2 deaths of each side toward my level-up. When an ally dies, grant your strongest ally +1|+1. Round End: Summon a Bone Wisp.",
+      "text": "Game Start: Add 2 deaths of each side toward my level-up. When an ally dies, grant your strongest ally +1|+1. Round End: Summon a Bone Wisp.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -999,7 +1016,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_nerra",
-      "text": "Game Start: Count 2 Nexus strikes toward my level-up. When an ally strikes the enemy Nexus, deal 2 more to it and draw 1 (draw once a round).",
+      "text": "Game Start: Add 2 Nexus strikes toward my level-up. When an ally strikes the enemy Nexus, deal 2 more to it and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1041,23 +1058,27 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_nerra",
-      "text": "Round End: If an ally struck the enemy Nexus this round, draw 1 and grant your Elusive allies Everywhere +1|+1.",
+      "text": "Round End: For each Nexus strike this round, grant your Elusive allies Everywhere +1|+1. If there was one, draw 1.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
-            },
-            {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": {
+                "counter": "nexus_strikes_round"
+              },
+              "health": {
+                "counter": "nexus_strikes_round"
+              },
               "duration": "permanent",
               "with_keyword": "elusive",
               "everywhere": true
+            },
+            {
+              "op": "draw",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -1226,7 +1247,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_varek",
-      "text": "Game Start: Add 2 Pride. When an ally with Challenger attacks, grant it +2|+1 this round and add 1 Pride.",
+      "text": "Game Start: Add 2 Pride. When an ally with Challenger attacks, grant it +2|+1 and Tough this round, and add 1 Pride.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1246,6 +1267,12 @@
               "target": "event_unit",
               "power": 2,
               "health": 1,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
               "duration": "round"
             },
             {
@@ -1350,7 +1377,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Game Start: Count 2 Morsels eaten toward my level-up. Round Start: Summon a Morsel. When a Morsel dies, grant your champions +1|+1.",
+      "text": "Game Start: Add 2 Morsels eaten toward my level-up. Round Start: Summon a Morsel. When a Morsel dies, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1512,7 +1539,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sorvane",
-      "text": "Game Start: Summon 2 Legion Soldiers and count 2 deaths toward my level-up. When a Soldier dies, grant your champions +1|+1.",
+      "text": "Game Start: Summon 2 Legion Soldiers and add 2 deaths toward my level-up. When a Soldier dies, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1555,7 +1582,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sorvane",
-      "text": "When an ally dies, deal 2 to the strongest enemy.",
+      "text": "When an ally dies, deal 2 to the strongest enemy and grant your Soldier allies +1|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1564,6 +1591,14 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "soldier"
             }
           ],
           "conditions": [
@@ -1574,6 +1609,32 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "soldier"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "compare",
+                "left": {
+                  "count": "enemies"
+                },
+                "op": ">=",
+                "right": 1
+              }
             }
           ]
         }
@@ -1760,7 +1821,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Game Start: Add 2 Rage. When an ally survives damage, grant it +1|+1.",
+      "text": "Game Start: Add 2 Rage. When an ally survives damage, grant it +1|+1 and Fury.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1780,6 +1841,12 @@
               "target": "event_unit",
               "power": 1,
               "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "fury",
               "duration": "permanent"
             }
           ]
@@ -1971,7 +2038,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "Game Start: Count 3 Forges toward my level-up. Round Start: Forge your strongest ally 2 and your weakest ally 1.",
+      "text": "Game Start: Add 3 Forges toward my level-up. Round Start: Forge your strongest ally 2 and your weakest ally 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2006,7 +2073,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "When you Forge an ally, deal 1 to the strongest enemy.",
+      "text": "When you Forge an ally, it strikes: deal 1 to the strongest enemy, +1 for every 4 Power it has.",
       "abilities": [
         {
           "trigger": "ally_forged",
@@ -2014,7 +2081,20 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": {
+                "add": [
+                  1,
+                  {
+                    "div": [
+                      {
+                        "stat": "power",
+                        "of": "event_unit"
+                      },
+                      4
+                    ]
+                  }
+                ]
+              }
             }
           ],
           "conditions": [
@@ -2063,7 +2143,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mirela",
-      "text": "Game Start: Count 2 Foresees toward my level-up. When you Foresee, grant your strongest ally +1|+1 and deal 1 to the weakest enemy.",
+      "text": "Game Start: Add 2 Foresees toward my level-up. When you Foresee, grant your strongest ally +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2100,8 +2180,23 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mirela",
-      "text": "When you Foresee, the costliest card in your hand costs 1 less.",
+      "text": "When you Foresee a spell on top of your deck, gain 1 spell mana; any other card, the costliest card in your hand costs 1 less.",
       "abilities": [
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "top_card_type",
+              "card_type": "spell"
+            }
+          ]
+        },
         {
           "trigger": "foreseen",
           "effects": [
@@ -2109,6 +2204,15 @@
               "op": "reduce_cost",
               "cards": "costliest_hand_card",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "top_card_type",
+                "card_type": "spell"
+              }
             }
           ]
         }
@@ -2176,7 +2280,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_lio",
-      "text": "Game Start: Count 2 spells toward my level-up and create a Spark. When you cast a spell, grant your champions +1|+1 this round.",
+      "text": "Game Start: Add 2 spells toward my level-up and create a Spark. When you cast a spell, grant your champions +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2265,7 +2369,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "Game Start: Count 2 blocks toward my level-up. When an ally blocks, grant it +1|+2 this round and heal your Nexus 1.",
+      "text": "Game Start: Add 2 blocks toward my level-up. When an ally blocks, grant it +1|+2 this round and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2370,7 +2474,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "Game Start: Add 2 Command. When an ally attacks, grant it +1|+1 this round.",
+      "text": "Game Start: Add 2 Command. When an ally attacks, grant it +1|+1 this round. A Support ally that attacks also adds 1 Command.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2391,6 +2495,22 @@
               "power": 1,
               "health": 1,
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "command",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "support"
             }
           ]
         }
@@ -2491,7 +2611,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "Game Start: Count 2 discards toward my level-up. When you discard a card, grant your champions +1|+1 and draw 1 (draw once a round).",
+      "text": "Game Start: Add 2 discards toward my level-up. When you discard a card, grant your champions +1|+1 and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "game_start",

@@ -99,7 +99,7 @@
       "rarity": "common",
       "archetype": "hone",
       "universal": true,
-      "text": "When an item on an ally is Honed, grant that ally +1|+0.",
+      "text": "When an item on an ally is Honed, grant that ally +1|+0 and heal it 2.",
       "abilities": [
         {
           "trigger": "ally_honed",
@@ -110,6 +110,16 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_honed",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "event_unit",
+              "amount": 2
             }
           ]
         }
@@ -271,7 +281,7 @@
       "rarity": "epic",
       "archetype": "knots",
       "universal": true,
-      "text": "When you play a Knot, grant all allies +1|+1 this round and deal 1 to all enemies.",
+      "text": "When you play a Knot, deal 1 to all enemies, then grant all allies +1|+1 this round and your weakest +1|+1 for good.",
       "abilities": [
         {
           "trigger": "knot_played",
@@ -287,6 +297,28 @@
               "op": "damage",
               "target": "all_enemies",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "knot_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -806,7 +838,7 @@
       "rarity": "common",
       "archetype": "bulwark",
       "universal": true,
-      "text": "Round Start: Grant your weakest ally +0|+2.",
+      "text": "Round Start: The jar glows: your weakest ally gets +0|+2 and your strongest Regeneration.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -817,6 +849,27 @@
               "power": 0,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "regeneration",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1247,7 +1300,7 @@
       "rarity": "rare",
       "archetype": "self_damage",
       "universal": true,
-      "text": "When an ally survives damage, grant it +1|+0 and deal 1 to the enemy Nexus.",
+      "text": "When an ally survives damage, the Reach takes its tithe: it gets +1|+0, the enemy Nexus loses 1 and yours heals 1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -1262,6 +1315,16 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 1
             }
           ]

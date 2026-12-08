@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tessaly",
-      "text": "Game Start: Create a Netmender in hand and count 1 Knot toward my level-up. When you play a Knot, refill 1 mana and grant your allies +1|+1.",
+      "text": "Game Start: Create a Netmender in hand and add 1 Knot toward my level-up. When you play a Knot, refill 1 mana and grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",

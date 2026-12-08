@@ -57,7 +57,7 @@
    "rarity": "common",
    "archetype": "glint",
    "universal": true,
-   "text": "Game Start: Create a Hoard Coin in hand.",
+   "text": "Game Start: Create a Hoard Coin in hand. When you play a Hoard Coin, grant your strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -65,6 +65,32 @@
       {
        "op": "create",
        "card": "beyond:hoard_coin"
+      }
+     ]
+    },
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "beyond:hoard_coin"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

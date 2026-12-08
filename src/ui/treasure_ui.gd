@@ -305,7 +305,7 @@ func upgrade(id, champ = ""):
 # ---------- the Treasure Vault screen (Collection > TREASURES) ----------
 func show_vault():
 	ui.screen = "treasures"
-	var page = menus._header("Treasure Vault")
+	var page = menus.hub_page("Collection", "collection", "treasures")
 	ui.message = ""
 	var scroll = ScrollContainer.new()
 	scroll.name = "TreasureScroll"

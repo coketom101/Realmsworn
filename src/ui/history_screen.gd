@@ -20,8 +20,9 @@ func show(page):
 	var h = ui.history
 	var bar = PanelContainer.new()
 	page.add_child(bar)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	var row = HFlowContainer.new()   # wraps onto a second line when the room beside a hub's section list is narrow
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 6)
 	bar.add_child(row)
 	var dp = OptionButton.new()
 	dp.add_theme_font_override("font", ThemeDB.fallback_font)
@@ -107,16 +108,11 @@ func _row(list, m):
 	row.add_child(col)
 	var title = ui._add_label(col, "%s  vs  %s" % [str(sides[0].get("name", "Player 1")), str(sides[1].get("name", "Player 2"))], 15)
 	UITheme.heading(title, 15, UITheme.TEXT, 1, 700)
-	title.autowrap_mode = TextServer.AUTOWRAP_OFF
-	title.clip_text = true
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # beside the Battles section list long names go over two lines
 	var facts = [MatchHistory.KIND_NAMES.get(str(m.get("kind", "")), "Battle"), str(m.get("name", "")),
 		"%d round%s" % [int(m.get("rounds", 0)), "" if int(m.get("rounds", 0)) == 1 else "s"], when(int(m.get("time", 0))), "seed %d" % int(m.get("seed", 0))]
 	var f = ui._add_label(col, "  -  ".join(PackedStringArray(facts.filter(func(x): return x != ""))), 12, UITheme.DIM)
-	if UITheme.phone_pages:
-		f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # phone letters are bigger: the facts go over two lines
-	else:
-		f.autowrap_mode = TextServer.AUTOWRAP_OFF
-		f.clip_text = true
+	f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # the facts go over two lines when the row is narrow
 	var badge = ui._add_label(row, result_text(m), 16)
 	UITheme.heading(badge, 16, UITheme.GOOD if good else (UITheme.BAD if r == "loss" else UITheme.GOLD), 3, 700)
 	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER

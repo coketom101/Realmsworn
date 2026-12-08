@@ -31,7 +31,7 @@ func show(page):
 	var col = VBoxContainer.new()
 	col.name = "LocalColumn"
 	col.add_theme_constant_override("separation", 14)
-	col.custom_minimum_size.x = clamp(ui._content_w() - 20.0, 600.0, 1240.0)
+	col.custom_minimum_size.x = clamp(ui.menus.page_w() - 20.0, 600.0, 1240.0)
 	centre.add_child(col)
 	page = col
 	# Phone layout (600 px tall pages): no MODE/STYLE captions, the toggles in a second row of the top panel and
@@ -235,9 +235,14 @@ func _side_panel(parent, side):
 	_deck_tile(grid, side, RANDOM)
 	for id in deck_ids(search[side]):
 		# Built when it scrolls into view: there are hundreds of decks (LazyList).
-		LazyList.slot(grid, Vector2(230, TILE_H), func(slot): _deck_tile(slot, side, id), true)
+		LazyList.slot(grid, Vector2(tile_w(), TILE_H), func(slot): _deck_tile(slot, side, id), true)
 
 const TILE_H = 100
+
+# Deck tile width: two tiles a side fit in each player panel beside the Battles section list (230 on wide screens).
+func tile_w() -> float:
+	var col = clamp(ui.menus.page_w() - 20.0, 600.0, 1240.0)
+	return clamp(floor(((col - 14.0) / 2.0 - 32.0 - 10.0 - 12.0) / 2.0), 170.0, 230.0)
 const LIST_MIN_H = 100
 const BANNER_H = 124
 const PHONE_BANNER_H = 66
@@ -290,7 +295,7 @@ func _deck_tile(grid, side, id, big = false):
 	hot.border_color = UITheme.GOLD_BRIGHT
 	b.add_theme_stylebox_override("hover", hot)
 	b.add_theme_stylebox_override("hover_pressed", hot)
-	b.custom_minimum_size = Vector2(230, (PHONE_BANNER_H if UITheme.phone_pages else BANNER_H) if big else TILE_H)
+	b.custom_minimum_size = Vector2(tile_w(), (PHONE_BANNER_H if UITheme.phone_pages else BANNER_H) if big else TILE_H)
 	grid.add_child(b)
 	if id == RANDOM:
 		var q = _centre_label(b, "?", 30, UITheme.GOLD, 0.30)

@@ -89,14 +89,8 @@ func model():
 func show():
 	ui.screen = "codex"
 	model()
-	var page = ui.menus._header("Codex")
-	var tabs = HFlowContainer.new()
-	tabs.add_theme_constant_override("h_separation", 2)
-	page.add_child(tabs)
-	for k in Codex.KINDS:
-		var b = ui._add_button(tabs, "%s  %d" % [Codex.KIND_NAMES[k], codex.count(k)], set_kind.bind(k))
-		UITheme.tab(b, kind == k)
-		b.name = "Tab_" + k
+	ui.menus.codex_screen = self
+	var page = ui.menus.hub_page("Collection", "collection", "codex", kind)
 	var body = HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 14)

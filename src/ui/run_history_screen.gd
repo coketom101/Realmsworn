@@ -21,8 +21,9 @@ func show(page):
 	var h = ui.run_history
 	var bar = PanelContainer.new()
 	page.add_child(bar)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	var row = HFlowContainer.new()   # wraps onto a second line when the room beside a hub's section list is narrow
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 6)
 	bar.add_child(row)
 	var cp = OptionButton.new()
 	cp.add_theme_font_override("font", ThemeDB.fallback_font)
@@ -116,8 +117,7 @@ func _row(list, r):
 	row.add_child(col)
 	var title = ui._add_label(col, "%s  -  %s" % [str(r.get("adventure_name", "Adventure")), str(r.get("champion_name", ""))], 15)
 	UITheme.heading(title, 15, UITheme.TEXT, 1, 700)
-	title.autowrap_mode = TextServer.AUTOWRAP_OFF
-	title.clip_text = true
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two lines when the row beside the section list is narrow
 	var tot = r.get("totals", {})
 	var facts = ["%d battle%s won" % [int(r.get("stats", {}).get("wins", 0)), "" if int(r.get("stats", {}).get("wins", 0)) == 1 else "s"],
 		"%d Nexus damage dealt" % int(tot.get("dealt", 0)), "%d powers" % r.get("powers", []).size()]
@@ -125,8 +125,7 @@ func _row(list, r):
 		facts.append("heat %d" % int(r["heat"]))
 	facts.append(when(int(r.get("time", 0))))
 	var f = ui._add_label(col, "  -  ".join(PackedStringArray(facts.filter(func(x): return x != ""))), 12, UITheme.DIM)
-	f.autowrap_mode = TextServer.AUTOWRAP_OFF
-	f.clip_text = true
+	f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two lines when the row beside the section list is narrow
 	var badge = ui._add_label(row, status_text(r), 16)
 	UITheme.heading(badge, 16, UITheme.GOOD if s == "won" else (UITheme.BAD if s == "lost" else UITheme.GOLD), 3, 700)
 	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER

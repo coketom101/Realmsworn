@@ -18,7 +18,7 @@ func show():
 	ui.save_profile()
 	var rules = v.rules()
 	ui.screen = "cache"
-	var page = menus._header(str(rules.get("name", "Weekly Cache")))
+	var page = menus.hub_page("Collection", "collection", "cache")
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

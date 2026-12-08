@@ -39,11 +39,7 @@ func show():
 	if lib == null or not is_same(lib.db, ui.db) or lib_cards != ui.db.cards.size():
 		lib = CardLibrary.new(ui.db)
 		lib_cards = ui.db.cards.size()
-	var page = ui.menus._header("Cards")
-	var tabs = HBoxContainer.new()
-	page.add_child(tabs)
-	for t in [["library", "Library"], ["decks", "Deckbuilder"]]:
-		UITheme.tab(ui._add_button(tabs, t[1], set_tab.bind(t[0])), tab == t[0]).custom_minimum_size = Vector2(0, 36)
+	var page = ui.menus.hub_page("Collection", "collection", "cards", tab)
 	if tab == "decks":
 		if decks == null:
 			decks = DeckbuilderScreen.new(ui)
@@ -260,7 +256,7 @@ func _card(slot, id, card_size):
 func _details_panel(body):
 	var panel = PanelContainer.new()
 	panel.name = "CardDetails"
-	panel.custom_minimum_size = Vector2(min(560.0, ui._content_w() * 0.36), 0)
+	panel.custom_minimum_size = Vector2(min(560.0, ui.menus.page_w() * 0.36), 0)
 	body.add_child(panel)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)

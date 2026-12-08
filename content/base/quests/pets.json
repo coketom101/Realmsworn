@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "quests": [
+    {"id": "base:q_pet_pats", "name": "Best Friends", "text": "Pet your pet 30 times (tap it in battle or on the map). Unlocks Mochi.", "period": "achievement", "stat": "pet_pats", "target": 30, "reward": {"legend_xp": 50, "wild_fragments": 5}, "order": 310}
+  ]
+}

@@ -206,7 +206,7 @@ func test_cosmetics_unlock_equip_and_look():
 		"stats": {"wins": 3, "gold_earned": 10}, "supports": [], "relics_found": []}
 	book.record_run(fake, 0, 1796342400)
 	check(book.is_done("base:q_a_first"), "First Steps is done")
-	check(cos.is_owned("back_ember") and cos.unseen() == ["back_ember"], "Ember Crest unlocked and new")
+	check(cos.is_owned("back_ember") and cos.unseen() == ["back_ember", "pet_fen"], "Ember Crest (and Fen the fox kit) unlocked and new")
 	check(cos.equip("back_ember") and cos.equipped("card_back") == "back_ember", "and worn")
 	check(cos.look("card_back")["sigil"] == "sun", "its look")
 	cos.mark_seen()

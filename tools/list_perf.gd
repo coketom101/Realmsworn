@@ -1,7 +1,8 @@
 extends SceneTree
 # Dev tool: times big list screens (building them, and the frames after). CPU only when run headless:
 #   godot --headless --path . --audio-driver Dummy -s tools/list_perf.gd -- [WxH] [screen...]
-# Screens: champions, adventure, codex, cards, studio, decks (default: all).
+# Screens: champions, adventure, treasures, codex, cards, studio, decks (default: all). "phone": the phone layout
+# on a 2400x1080 touch screen (pass that size too).
 var ui
 var CW = preload("res://src/ui/card_widget.gd")
 var frame_times = []
@@ -12,10 +13,18 @@ func _initialize():
 	var view = Vector2i(1778, 800)
 	var only = []
 	for a in args:
-		if "x" in a and a.get_slice("x", 0).is_valid_int():
+		if a == "phone":
+			only.append(a)
+			var TI = load("res://src/ui/touch_input.gd")
+			TI.force = true
+			TI.force_phone = true
+			TI.base_height = load("res://src/ui/settings_model.gd").PHONE_HEIGHT
+		elif "x" in a and a.get_slice("x", 0).is_valid_int():
 			view = Vector2i(int(a.get_slice("x", 0)), int(a.get_slice("x", 1)))
 		else:
 			only.append(a)
+	if only.has("phone") or load("res://src/ui/touch_input.gd").force_phone == true:
+		view = load("res://src/ui/touch_input.gd").layout_size(view)
 	DisplayServer.window_set_size(view)
 	root.content_scale_size = view
 	ui = load("res://src/ui/main.gd").new()
@@ -57,6 +66,7 @@ func _scroller(node):
 func _run(only):
 	await frames(5, "main menu")
 	print("champions %d, cards %d" % [ui.db.champions.size(), ui.db.cards.size()])
+	only.erase("phone")
 	var want = func(n): return only.is_empty() or only.has(n)
 	if want.call("champions"):
 		timed("champions: open", func(): ui.menus.show_champions())
@@ -79,6 +89,22 @@ func _run(only):
 		await frames(60, "adventure champions: frames after")
 		var sc = _scroller(ui.menus.pick_flow)
 		await frames(60, "adventure champions: scrolling", func(): sc.scroll_vertical += 30)
+	if want.call("treasures"):
+		var tu = ui.menus.treasures()
+		timed("treasures: open vault (none owned)", func(): ui.menus.show_treasures())
+		await frames(30, "treasures: 30 frames after")
+		for id in tu.all_treasures():
+			ui.progression.win_treasure(id)
+		timed("treasures: open vault (all owned)", func(): ui.menus.show_treasures())
+		await frames(30, "treasures: 30 frames after")
+		timed("treasures: owned only", func():
+			tu.vault_owned_only = true
+			ui.menus.show_treasures())
+		tu.vault_owned_only = false
+		var champ = ui.db.champions.keys()[0]
+		ui.menus.show_champions(champ)
+		timed("treasures: champion picker", func(): tu.toggle_picker(champ))
+		await frames(30, "treasures: picker frames after")
 	if want.call("screens"):
 		var shots = [["menu", func(): ui.menus.show_menu()],
 			["adventures", func(): ui.menus.show_adventures()],

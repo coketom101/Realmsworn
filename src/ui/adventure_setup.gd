@@ -251,6 +251,7 @@ func show():
 			if is_instance_valid(strip):
 				strip.scroll_horizontal = sx, CONNECT_ONE_SHOT)
 	ui.render_count += 1
+	ui.page_tours().on_page("adventure_setup")   # the page tour's box (new players get it once by themselves)
 
 # A mode builds its own map, so a mode's setup has no Adventure tab.
 # A mode builds its own map and may offer only some champions (chosen on its own list), so a mode's setup has no

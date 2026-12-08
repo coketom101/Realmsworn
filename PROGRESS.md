@@ -3736,3 +3736,29 @@ Thomas: "a section where I can unlock everything for champions but I can control
 - Rules: src/progression/test_bench.gd + Progression "champion test bench" (bench_* setters, set_relic_rank, set_treasure_level; all refuse a normal profile, and a bench entry in a normal save is ignored). Switched-off stars stay off at a prestige tier.
 - Settings > Gameplay rewards: new "Testing (x50)" economy (base:economy_test) pays currencies and champion XP x50 (economy field xp_multiplier, validated 1-100). It works on any profile, so it does change the profile it is chosen on.
 - Tests: tests/suites/test_bench.gd (6 tests). Screens: tools/test_bench_shot.gd (PC and phone).
+## Tutorial redo (2026-12-08, thread "Redo the in-game tutorial", Thomas: "you can redo the tutorial")
+The tutorial (content/base/tutorials.json + src/tutorial/tutorial.gd) still described the 0.x table (blue diamonds, a
+sword token beside YOU, hover-only words) and taught nothing past the shop. Rebuilt on the current screens:
+- Every coach step and guided tip rewritten for today's table (Nexus orbs, the mana row under the round ring, the sword
+  and YOU ATTACK plate, PASS/ATTACK/BLOCK/KEEP on the ring, drag or click). Steps and tips take an optional `touch`
+  wording (Tutorial.text_of; tap, PLAY in the card view, hold a finger), used whenever UITheme.touch is on.
+- Lessons: seven (Mana and summoning, Attacking, Blocking, Spells, Keywords (new: Elusive, Challenger, Tough, Quick
+  Attack), Champions, Your first battle). Point `enemy_board` added; mulligan steps ring the KEEP ring and the coach
+  box sits below the opening hand.
+- The Proving Path: a relic stop (Old Armoury, pool relics_tutorial: Hero's Ration, Ironbrow Band, Gate Lantern).
+  `keep_relics`: the first win keeps the chosen relic for good (main._apply_run_result; still no XP, quests or
+  counts). Tips may be {text, touch, point}: the guide rings what it talks about (src/ui/coach_ring.gd, moved out of
+  main.gd, finds controls by name each frame): map stops (NodeButtons are named Stop_<id>), RewardRow, LeaveShop,
+  HealButton. The last screen's SHOW ME THE ADVENTURE PAGE (GuideTour, main.guided_to_tour) closes the run and starts
+  the Adventure page tour.
+- Page tours (tutorials.json "tours", src/ui/page_tour.gd, main.page_tours()): a non-modal coach box + ring that
+  walks a menu page; steps may open a tab. "adventure_setup" walks Champion, Adventure (Journey), Relics, Stars, Mark
+  and EMBARK. New players (no adventure started) get it once by themselves (AdventureSetup.show -> on_page, only in the
+  running game); done/skipped tours are remembered as profile tutorials "tour:<id>".
+- Replay: Settings > Gameplay starts with a TUTORIAL section (Guided adventure, Lessons, Adventure page tour, Start
+  over = main.reset_tutorial, which brings the main menu offer back). The Tutorial page lists the page tours and its
+  lessons scroll. Girlfriend mode and Posy are untouched.
+- Tests tests/suites/tutorial_redo.gd (+ guided_tutorial_codex.gd, tutorial_coach.gd updated). Real taps:
+  `xvfb-run -a godot --path . --audio-driver Dummy -s tools/tutorial_check.gd -- <w> <h> [touch] [phone] [verbose] [shots=<dir>]`
+  plays the offer, the whole guided adventure (battles by taps; a stuck state makes one engine move, counted as a
+  fallback), the tour, Settings replay and the Keywords lesson.

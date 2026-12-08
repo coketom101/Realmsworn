@@ -175,6 +175,34 @@ func test_ui_slot_picker_and_vault():
 	check(prog.treasure_level(SPELL) == vbefore + 1, "from the Vault too")
 	completed = true
 
+# 2.4 froze on Collection > Treasures: the sorted list of every treasure was rebuilt (a walk over every card) inside
+# sort comparisons. Screens now build it once per loaded content and sort with order_of.
+func test_vault_builds_the_treasure_list_once():
+	var ui = make_ui(5)
+	var tu = ui.menus.treasures()
+	ui.menus.show_treasures()
+	var built = tu.rebuilds
+	check(built >= 1, "the Vault built the list")
+	ui.menus.show_treasures()
+	tu.vault_owned_only = true
+	ui.menus.show_treasures()
+	tu.vault_owned_only = false
+	check(tu.rebuilds == built, "opening and filtering the Vault again reuses it")
+	var all = tu.all_treasures()
+	check(all.size() >= 18, "every treasure is listed")
+	var sorted_ok = true
+	for i in range(all.size()):
+		if tu.order_of(all[i]) != i:
+			sorted_ok = false
+		if i > 0:
+			var a = [tu.region_of(all[i - 1]), str(ui.db.cards[all[i - 1]]["name"])]
+			var b = [tu.region_of(all[i]), str(ui.db.cards[all[i]]["name"])]
+			if a[0] > b[0] or (a[0] == b[0] and a[1] > b[1]):
+				sorted_ok = false
+	check(sorted_ok, "sorted by region then name, and order_of matches")
+	check(not all.any(func(id): return str(id).contains("^") or str(id).contains("@")), "no derived cards in the list")
+	completed = true
+
 # Treasures batch 2 (tools/treasures_batch2.py): 140 treasures over every bundled pack, each with a playstyle, six per
 # region or set, and every one (level 1 and level 10) has a legal play on a plain board and lets the round turn over.
 func test_every_treasure_has_a_style_and_a_home():

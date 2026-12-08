@@ -547,3 +547,9 @@
   page and scrolls as a whole, like heavy_upgrade (PHONE_ITEM_TEXT_W 200).
 - Phone layout with Menu text size Large: monkey seed 954 saw the Tutorial page and a battle page taller than the
   screen once; not reproduced by scroll_check or battle_fit_check at any menu text size.
+
+## Treasure Vault freeze in 2.4 (fixed 2026-12-08, thread "Redesign treasure rewards like relics")
+- 2.4 froze (minutes) on Collection > Treasures with every pack loaded: TreasureUI.all_treasures() walked every card
+  (4,969) and was called again inside the Vault's and picker's sort comparisons. It is now built once per loaded
+  content (keyed by the CardDB) with an order map (order_of); Progression.owns_treasure no longer copies the treasury.
+  The Vault opens in about 80 ms on PC and phone layouts (`tools/list_perf.gd -- treasures`, `-- 2400x1080 phone treasures`).

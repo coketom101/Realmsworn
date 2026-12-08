@@ -6,6 +6,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
+const CardDB = preload("res://src/engine/card_db.gd")
 
 var ui
 var menus
@@ -26,16 +27,40 @@ func prog():
 	return ui.progression
 
 # ---------- data ----------
-# Every treasure (loot card) loaded, sorted by region then name.
+# Every treasure (loot card) loaded, sorted by region then name. Built once per loaded content (the game has
+# thousands of cards, and 2.4 rebuilt this list inside sort comparisons, which froze the Treasure Vault).
+var _all = []
+var _order = {}          # treasure id -> its place in _all
+var _cache_key = ""
+var rebuilds = 0         # how often the list was built (tests check screens reuse it)
+
 func all_treasures() -> Array:
-	var out = db().content_card_ids().filter(func(id): return db().cards[id].get("loot", false))
-	out.sort_custom(func(a, b):
-		var ra = region_of(a)
-		var rb = region_of(b)
-		if ra != rb:
-			return ra < rb
-		return str(db().cards[a]["name"]) < str(db().cards[b]["name"]))
-	return out
+	# Content reloads make a new CardDB, so the db's identity is the key (derived cards added later are not treasures).
+	var key = str(db().get_instance_id())
+	if key == _cache_key:
+		return _all
+	rebuilds += 1
+	var keyed = []
+	for id in db().cards:
+		var c = db().cards[id]
+		if not c.get("loot", false):
+			continue
+		var sid = str(id)
+		if sid.contains(CardDB.ITEM_SEP) or sid.contains(CardDB.MOD_SEP) or sid.contains(TreasureLevels.SEP) or sid.begins_with(CardDB.KNOT_PREFIX):
+			continue
+		keyed.append([region_of(id), str(c.get("name", "")), id])
+	keyed.sort_custom(func(a, b): return a[0] < b[0] if a[0] != b[0] else a[1] < b[1])
+	_all = keyed.map(func(k): return k[2])
+	_order = {}
+	for i in _all.size():
+		_order[_all[i]] = i
+	_cache_key = key
+	return _all
+
+# Place in the region/name order, for sorting shown lists.
+func order_of(id) -> int:
+	all_treasures()
+	return int(_order.get(id, 1 << 30))
 
 func region_of(id) -> String:
 	return CardLibrary.clean_region(str(db().cards.get(id, {}).get("region", "")))
@@ -175,7 +200,7 @@ func picker(body, champ):
 		var fb = fits(champ, b)
 		if fa != fb:
 			return fa
-		return all_treasures().find(a) < all_treasures().find(b))
+		return order_of(a) < order_of(b))
 	v.add_child(UITheme.SectionTitle.new("Choose a treasure", "%d owned" % prog().treasury().size()))
 	_filters(v, func(): menus.refresh_champion(champ))
 	if list.is_empty():
@@ -306,7 +331,7 @@ func show_vault():
 		var ob = prog().owns_treasure(b)
 		if oa != ob:
 			return oa
-		return all_treasures().find(a) < all_treasures().find(b))
+		return order_of(a) < order_of(b))
 	if list.is_empty():
 		ui._add_label(box, "No treasure matches these filters.", 13, UITheme.FAINT)
 	for id in list:

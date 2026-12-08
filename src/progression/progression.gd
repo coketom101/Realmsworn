@@ -656,7 +656,10 @@ func treasury() -> Array:
 	return t.filter(func(id): return db.cards.has(id) and db.cards[id].get("loot", false)) if typeof(t) == TYPE_ARRAY else []
 
 func owns_treasure(card_id) -> bool:
-	return treasury().has(TreasureLevels.strip(card_id))
+	# no full treasury() copy here: screens ask this for every treasure, inside sorts too
+	var t = profile.get("treasury", [])
+	var id = TreasureLevels.strip(card_id)
+	return typeof(t) == TYPE_ARRAY and t.has(id) and db.cards.get(id, {}).get("loot", false)
 
 func add_to_treasury(card_id) -> bool:
 	if typeof(profile.get("treasury")) != TYPE_ARRAY:

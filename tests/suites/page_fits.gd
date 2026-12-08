@@ -88,8 +88,9 @@ func test_every_adventure_page_can_scroll_as_a_whole():
 		check(page.size_flags_vertical & Control.SIZE_EXPAND and column.size_flags_vertical & Control.SIZE_EXPAND, "%s: which fills the page" % status)
 		check(not _inside(_last(ui, "RunPanel"), page) and not _inside(_last(ui, "TitleBar"), page), "%s: the title bar and the run panel stay outside it" % status)
 		var footer = _last(ui, "PageFooter")
-		check(footer != null and not _inside(footer, page) and footer.get_parent() == page.get_parent(), "%s: and so does the footer for the screen's way out" % status)
-		check(footer.visible == (status in ["shop", "map"]), "%s: the footer shows only when a screen uses it (shop: Leave, map: Abandon run)" % status)
+		# PoC (2026-12-08): the footer shares a row with the champion chip, beside the page's scroll list
+		check(footer != null and not _inside(footer, page) and footer.get_parent().name == "PageFooterRow" and footer.get_parent().get_parent() == page.get_parent(), "%s: and so does the footer for the screen's way out" % status)
+		check(footer.visible == (status in ["shop", "map", "reward"]), "%s: the footer shows only when a screen uses it (shop: Leave, map: Abandon run, reward: Select)" % status)
 		seen.append(status)
 	check(seen.size() >= 5, "checked %s" % [seen])
 	completed = true
@@ -126,7 +127,8 @@ func test_reward_choices_fit_the_page():
 	var row = _reward(ui, "champion", 3)
 	if ui.run.state["status"] == "reward":
 		var need = row.get_combined_minimum_size()
-		check(screens.reward_scale < 1.0, "on a short page support champions are drawn smaller (%.2f)" % screens.reward_scale)
+		# PoC's card-row columns (2026-12-08) are short: they fit a short page at full size, or are drawn smaller
+		check(screens.reward_scale < 1.0 or need.y <= small_room.y + 1, "on a short page support champions fit (%.2f, %s in %s)" % [screens.reward_scale, need, small_room])
 		check(need.y <= small_room.y + 1 or screens.reward_scale == screens.REWARD_SCALE_MIN, "and fit it (%s in %s)" % [need, small_room])
 		var panels = row.find_children("SupportPanel_*", "", true, false)
 		check(panels.size() == 3 and screens.last_support_panels.size() == 3, "all three champions are still offered")

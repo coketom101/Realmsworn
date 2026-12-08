@@ -1592,6 +1592,9 @@ func _support_row(list, row_name, base_id, card_id, copies, with, detail, w):
 	b.add_theme_stylebox_override("hover_pressed", hot)
 	list.add_child(b)
 	_hover(b, detail)
+	var info = ui._card_info(card_id)
+	b.mouse_entered.connect(func(): ui._show_inspect(detail, b, info))   # the card big beside the row, with its items
+	b.mouse_exited.connect(ui._hide_inspect)
 	var row = HBoxContainer.new()
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	row.offset_left = 6

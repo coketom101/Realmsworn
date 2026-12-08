@@ -176,9 +176,12 @@ func hub_sections(hub) -> Array:
 			return out
 		"settings":
 			var out = []
-			if settings_screen != null:
-				for t in settings_screen.TABS:
-					out.append({"id": t[0], "title": t[1], "call": settings_screen.set_tab.bind(t[0])})
+			if settings_screen == null:
+				settings_screen = load(SETTINGS_SCREEN).new(self)
+			for t in settings_screen.TABS:
+				out.append({"id": t[0], "title": t[1], "call": settings_screen.set_tab.bind(t[0])})
+			out.append({"id": "tutorial", "title": "Tutorial", "call": show_tutorials, "tip": "The guided first adventure, lessons and page tours"})
+			out.append({"id": "credits", "title": "Credits", "call": show_credits, "tip": "Who made the art, music and sounds"})
 			return out
 	return []
 
@@ -3561,8 +3564,8 @@ func refresh_update_box():
 
 func show_tutorials():
 	ui.screen = "tutorials"
-	var page = _header("Tutorial")
-	ui._add_label(page, "A guide at your side: a first adventure, short lessons (each one a small battle; the tips move on as you play) and page tours. Settings > Gameplay has them too.", 14, UITheme.DIM)
+	var page = hub_page("Settings", "settings", "tutorial")
+	ui._add_label(page, "A guide at your side: a first adventure, short lessons (each one a small battle; the tips move on as you play) and page tours.", 14, UITheme.DIM)
 	var done = ui.profile.get("tutorials", {})
 	var all = ui.Tutorial.lessons()
 	var g = ui.Tutorial.guided()
@@ -4031,7 +4034,7 @@ func show_settings():
 # Everyone whose work ships with the game: the music (from the loaded music content, packs included).
 func show_credits():
 	ui.screen = "credits"
-	var page = _header("Credits")
+	var page = hub_page("Settings", "settings", "credits")
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

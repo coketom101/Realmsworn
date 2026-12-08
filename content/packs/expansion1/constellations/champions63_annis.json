@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "constellations": [
+    {
+      "id": "expansion1:const_annis",
+      "name": "Drowned Mirror Path",
+      "champion": "expansion1:champ_annis",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Black Water Gaze",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "expansion1:star_annis_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Fen Hearth",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "expansion1:star_annis_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Spoils of Spite",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "expansion1:star_annis_3"
+            ]
+          }
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Mirror Law",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "expansion1:annis",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "expansion1:star_annis_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Crooked Court",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "expansion1:star_annis_5"
+            ],
+            "items": [
+              {
+                "card": "expansion1:annis",
+                "item": "expansion1:sig_annis"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: The Drowned Court",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "expansion1:star_annis_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "expansion1:mirror_hex",
+                "item": "base:item_spark_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_empower",
+                "item": "base:bonus_item_empower_unit"
+              },
+              {
+                "bucket": "base:syn_empower",
+                "item": "base:bonus_item_empower_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_removal"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_control"
+            ],
+            "items": [
+              {
+                "card": "expansion1:annis",
+                "item": "base:bonus_legend_control"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

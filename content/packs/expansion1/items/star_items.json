@@ -116,6 +116,32 @@
       ]
     },
     {
+      "id": "expansion1:sig_annis",
+      "name": "Bog-Glass Locket",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_annis",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Fearsome. When I attack: Sow Discord.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "discord"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_brannoc",
       "name": "Coal Gauntlet",
       "rarity": "legendary",

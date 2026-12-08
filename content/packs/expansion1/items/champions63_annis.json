@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "expansion1:item_distorted",
+      "name": "Distorted",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "engine",
+      "weight": 0,
+      "power": 2,
+      "health": 2,
+      "text": "+2|+2. When summoned: I get a random keyword and fight the enemy I was copied from.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "fearsome",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "expansion1:distorted",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "annis_distorted",
+              "amount": 1
+            },
+            {
+              "op": "duel",
+              "target": "copied_enemy",
+              "fighter": "self"
+            },
+            {
+              "op": "discord",
+              "conditions": [
+                {
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:annis_2"
+                    },
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:annis_3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "any",
+                  "conditions": [
+                    {
+                      "type": "champion_on_board",
+                      "card": "expansion1:annis_3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

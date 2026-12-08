@@ -52,7 +52,7 @@ const SCALED = {
 const NO_REPEAT = ["draw", "create", "create_copy", "copy_to_hand", "conjure", "foresee", "win_game", "transform",
 	"echo", "gain_power", "lose_power", "discard", "steal_card", "knot", "gambit", "masquerade", "talisman", "outfit",
 	"hone", "graft", "recruit", "mill", "shuffle_into_deck", "summon_copy", "toss", "saga", "iterate", "reflect",
-	"duel", "capture", "steal_unit", "season", "din", "balloon", "inherit", "pass_equipment", "swap_stats", "set_stats"]
+	"duel", "capture", "steal_unit", "season", "din", "balloon", "inherit", "pass_equipment", "swap_stats", "set_stats", "distort"]
 const NUMERALS = ["", "I", "II", "III", "IV"]
 
 static func base_of(id) -> String:

@@ -1,0 +1,834 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:annis",
+      "name": "Annis Blackmere",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "expansion1:discord",
+        "expansion1:distorted"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "strongest_enemy",
+              "item": "expansion1:item_distorted"
+            },
+            {
+              "op": "discord"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Distorted copy of the strongest enemy in hand, then Sow Discord. Level up: You've played 3 Distorted cards.",
+      "level_up": {
+        "counter": "annis_distorted",
+        "at_least": 3,
+        "into": "expansion1:annis_2"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:annis_2",
+      "name": "Annis, the Crooked Reflection",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:discord",
+        "expansion1:distorted"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "strongest_enemy",
+              "item": "expansion1:item_distorted"
+            },
+            {
+              "op": "discord"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discord"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Distorted copy of the strongest enemy in hand, then Sow Discord. Round Start: Sow Discord. Level up: Discord has killed 4 enemies.",
+      "level_up": {
+        "counter": "discord_kills",
+        "at_least": 4,
+        "into": "expansion1:annis_3"
+      },
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:annis_3",
+      "name": "Annis, Queen of the Black Mere",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:discord",
+        "expansion1:distorted",
+        "fearsome"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "strongest_enemy",
+              "item": "expansion1:item_distorted"
+            },
+            {
+              "op": "discord"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discord",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Distorted copy of the strongest enemy in hand, then Sow Discord. Round Start: Sow Discord twice. Your Distorted cards get +2|+2 more.",
+      "subtypes": [
+        "witch"
+      ],
+      "region": "Hollowfen",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:mere_changeling",
+      "name": "Mere Changeling",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "strongest_enemy",
+              "item": "expansion1:item_distorted",
+              "onto": "self"
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "fearsome",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "expansion1:distorted",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "annis_distorted",
+              "amount": 1
+            },
+            {
+              "op": "duel",
+              "target": "copied_enemy",
+              "fighter": "self"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: I become a Distorted copy of the strongest enemy and fight it.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:bog_mimic",
+      "name": "Bog Mimic",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "weakest_enemy",
+              "item": "expansion1:item_distorted"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Distorted copy of the weakest enemy in hand.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:whispering_hag",
+      "name": "Whispering Hag",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "discord"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Sow Discord.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:black_water",
+      "name": "Black Water",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "discord"
+        }
+      ],
+      "text": "Sow Discord.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:drowned_double",
+      "name": "Drowned Double",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "distort",
+          "of": "chosen",
+          "item": "expansion1:item_distorted"
+        }
+      ],
+      "text": "Create a Distorted copy of an enemy in hand.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:twisted_shade",
+      "name": "Twisted Shade",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "strongest_enemy",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Distorted copy of the strongest enemy.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "subtypes": [
+        "wraith"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:blood_feud",
+      "name": "Blood Feud",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "discord",
+          "fighter": "all_enemies"
+        }
+      ],
+      "text": "Every enemy makes a free attack on another random enemy.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:mirror_pool",
+      "name": "Mirror-Pool",
+      "type": "landmark",
+      "cost": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "random_enemy",
+              "item": "expansion1:item_distorted"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Distorted copy of a random enemy in hand.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:fen_rumour",
+      "name": "Fen Rumour",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "discord",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Sow Discord twice. Draw 1.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:mirror_hex",
+      "name": "Mirror Hex",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "distort",
+          "of": "strongest_enemy",
+          "item": "expansion1:item_distorted"
+        },
+        {
+          "op": "discord"
+        }
+      ],
+      "text": "Create a Distorted copy of the strongest enemy in hand. Sow Discord.",
+      "champion_spell_of": "expansion1:annis",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:mire_gossip",
+      "name": "Mire Gossip",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "discord"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Sow Discord.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_annis",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:reed_mimic",
+      "name": "Reed Mimic",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "random_enemy",
+              "item": "expansion1:item_distorted"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Distorted copy of a random enemy in hand.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_annis",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:spite_charm",
+      "name": "Spite Charm",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "overwhelm",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "quick_attack",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "tough",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "challenger",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "lifesteal",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "regeneration",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "fearsome",
+                "duration": "permanent"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+2 and a random keyword.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_annis",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:bitter_feud",
+      "name": "Bitter Feud",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "discord"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Sow Discord. Draw 1.",
+      "rarity": "common",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_annis",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:drowned_sister",
+      "name": "Drowned Sister",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "strongest_enemy",
+              "item": "expansion1:item_distorted"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Distorted copy of the strongest enemy in hand.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "support_of": "expansion1:champ_annis",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:mere_cauldron",
+      "name": "Mere Cauldron",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "discord"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Sow Discord.",
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_annis",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:crooked_reflection",
+      "name": "Crooked Reflection",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "distort",
+              "of": "weakest_enemy",
+              "item": "expansion1:item_distorted",
+              "onto": "board"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Distorted copy of the weakest enemy.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "subtypes": [
+        "wraith"
+      ],
+      "support_of": "expansion1:champ_annis",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:whisper_campaign",
+      "name": "Whisper Campaign",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "discord",
+          "amount": 3
+        }
+      ],
+      "text": "Sow Discord 3 times.",
+      "rarity": "epic",
+      "region": "Hollowfen",
+      "support_of": "expansion1:champ_annis",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:envious_wisp",
+      "name": "Envious Wisp",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "discord"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Sow Discord.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Hollowfen",
+      "subtypes": [
+        "witch"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    },
+    {
+      "id": "expansion1:murky_reflection",
+      "name": "Murky Reflection",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "distort",
+          "of": "chosen",
+          "item": "expansion1:item_distorted"
+        }
+      ],
+      "text": "Create a Distorted copy of an enemy in hand.",
+      "reward_pool": true,
+      "rarity": "rare",
+      "region": "Hollowfen",
+      "art": {
+        "motif": "mirror",
+        "hue": 275
+      }
+    }
+  ]
+}

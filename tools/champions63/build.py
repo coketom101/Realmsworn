@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 import champions63  # noqa: E402
 from champions63.core import CONTENT  # noqa: E402
 
-KINDS = ("cards", "champions", "decks", "constellations", "relics", "powers", "keywords")
+KINDS = ("cards", "champions", "decks", "constellations", "relics", "powers", "keywords", "items")
 
 
 def pack_dir(pack):
@@ -27,7 +27,7 @@ def outputs():
     for b in champions63.batches():
         rows = b.rows()
         for kind in KINDS:
-            if not rows[kind]:
+            if not rows.get(kind):
                 continue
             path = os.path.join(pack_dir(b.pack), kind, "champions63_%s.json" % b.tag)
             out[path] = {"schema_version": 1, kind: rows[kind]}

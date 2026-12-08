@@ -410,3 +410,20 @@ played, it is drawn from the deck. Level-10 treasures (TreasureLevels) carry an 
   without room). Targets: `chosen` with card target `ally_countdown` / `ally_landmark`.
 - A Chain (a bomb going off advances `all_ally_landmarks` 1) is finite: every bomb that ends is destroyed, and each
   draw takes a card out of the deck. Tests: tests/suites/ottoline_bombs.gd.
+
+## Discord and Distorted copies (Annis Blackmere, Expansion 1, 2026-12-08)
+- Op `discord {amount?, fighter?, rally?}` (Sow Discord): the fighter (default `strongest_enemy`) makes a free attack
+  on another random enemy, and that enemy strikes back if it lives. Both are enemy units, so your own units never
+  take damage. `fighter: "all_enemies"` makes every enemy strike another random enemy in turn, with no strike back
+  (Blood Feud, the 6-star). One enemy alone has nobody to fight. `rally: true` also gives you a free attack (off by
+  default). Counter `discord_double` (4-star Mirror Law) makes the fighter strike twice before the strike back. A
+  kill counts `discord_kills` (a LEVEL_COUNTER) and fires trigger `discord_kill` with event_card set to the dead
+  unit's card and event_unit set to the unit that killed it.
+- Op `distort {item, of?, onto?, count?}`: a copy of an enemy unit's card wearing `item` (Annis's
+  `expansion1:item_distorted`: +2|+2, a random keyword, and it fights its original when summoned). `of` is a target
+  spec (default `strongest_enemy`) or `event_card`. `onto` is `hand` (the default), `board` (summoned) or `self` (the
+  unit with this ability transforms into the copy).
+- Target `copied_enemy`: the strongest enemy whose base card is the same as this unit's card (CardDB.base_of), so a
+  copy can find its original. The Distorted item runs `duel {target: copied_enemy, fighter: self}`.
+- AI: `_score_op` scores discord (the strongest enemy's Power while there are two enemies) and distort. Tests:
+  tests/suites/annis_discord.gd.

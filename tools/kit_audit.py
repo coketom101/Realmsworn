@@ -74,6 +74,7 @@ ALLOW = {
     ("expansion1:champ_peregrine", "star4"): "Talisman roll rule (counter read by the Talisman engine)",
     ("expansion1:champ_peregrine", "star6"): "Talisman roll rule (counter read by the Talisman engine)",
     ("expansion1:champ_corisande", "star4"): "echoes the Gambit payout trigger (run by the Gambit power)",
+    ("expansion1:champ_annis", "star4"): "Discord rule (counter discord_double read by the Discord op)",
     ("expansion1:champ_kesh", "star6"): "every card On the Beat (counter read by the Cadence engine)",
     ("beyond:champ_morwen", "bucket:base:syn_thievery"): "Embrace raises enemy followers on her side",
     ("beyond:champ_ulshen", "bucket:base:syn_thievery"): "Study copies enemy units into her hand",
@@ -108,7 +109,7 @@ TRIGGER_OPS = {"ally_forged": "forge", "enemy_frostbitten": "frostbite", "you_ca
                "you_steal": "steal_card", "foreseen": "foresee", "ally_honed": "hone", "ally_grafted": "graft",
                "card_discarded": "discard", "gambit_pays": "gambit", "mask_shatters": "masquerade",
                "reflection_shatters": "reflect", "knot_played": "knot", "talisman_rolled": "talisman",
-               "season_turns": "season", "ally_wins_duel": "duel"}
+               "season_turns": "season", "ally_wins_duel": "duel", "discord_kill": "discord"}
 # Keywords that work as a pair: Vulnerable enemies are what a Challenger champion hunts.
 KEYWORD_PAIRS = {"challenger": {"vulnerable"}, "vulnerable": {"challenger"}}
 # Ops that stand for a bucket the synergy rules don't catch on a power (no card type, odd targets).

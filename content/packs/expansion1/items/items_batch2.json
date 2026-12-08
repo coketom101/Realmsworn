@@ -1595,6 +1595,29 @@
       ]
     },
     {
+      "id": "expansion1:item_mere_water_vial",
+      "name": "Mere-Water Vial",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "When summoned: Sow Discord.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "discord"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_annis"
+      ]
+    },
+    {
       "id": "expansion1:item_raiders_horn",
       "name": "Raider's Horn",
       "rarity": "rare",

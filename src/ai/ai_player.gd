@@ -50,7 +50,7 @@ const GOAL_CANDIDATES = 3   # plays normal tries on a copy for goal progress
 # picks by position and status the scoring reads through the engine (they never roll).
 const SAFE_SPECS = ["attacking_allies", "neighbours", "chosen_neighbours", "leftmost_ally", "rightmost_ally", "centre_ally",
 	"strongest_other_ally", "weakest_other_ally", "frostbitten_allies", "stunned_allies", "frostbitten_enemies",
-	"stunned_enemies", "weakest_ally_follower", "all_ally_masks", "enemy_reflections"]
+	"stunned_enemies", "weakest_ally_follower", "all_ally_masks", "enemy_reflections", "copied_enemy"]
 const STAND_IN = -2      # uid of a unit card being scored from hand, put on the board for the scoring only
 var _granted = {}        # side -> keywords an earlier effect of the card being scored gives all its units
 var _rallying = false    # the card being scored Rallies: its this-round attack buffs pay off now
@@ -1561,6 +1561,26 @@ func _score_op(c, p, e, target, depth, source):
 			return max(1, _amount(c, p, e, target, "count")) * (1.0 + 0.3 * _card_unit_value(c, p, e.get("card", ""))) + (0.5 if _listens(c, p, "card_created") else 0.0)
 		"conjure":
 			return 2.5
+		"discord":
+			# Enemies strike each other: worth the strongest enemy's Power while it has someone to hit, plus the free attack.
+			var foes = c.board_ids(1 - p)
+			var rally_v = 1.0 if e.get("rally", true) and not c.players[p]["attack_token"] and not c.players[p]["board"].is_empty() else 0.0
+			if foes.size() < 2:
+				return rally_v if rally_v > 0.0 else -1.0
+			var top = 0
+			for uid in foes:
+				top = max(top, c.power_of(c.find_unit(uid)))
+			return max(1, _amount(c, p, e, target)) * (1.0 + 0.6 * float(top)) * float(w["removal"]) + rally_v
+		"distort":
+			# A stronger copy of an enemy unit (in hand, on the board, or this unit becomes it).
+			var best_v = -1.0
+			for uid in c.board_ids(1 - p):
+				best_v = max(best_v, _card_unit_value(c, p, c.find_unit(uid)["card"]))
+			if best_v < 0.0:
+				return -1.0
+			if str(e.get("onto", "hand")) == "hand" and c.players[p]["hand"].size() >= 9:
+				return -1.0
+			return 1.5 + 0.5 * best_v
 		"foresee":
 			return 1.0 * float(w["spells"])
 		"copy_spell":

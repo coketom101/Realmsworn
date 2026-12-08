@@ -148,6 +148,8 @@ func show(page):
 		brow.add_theme_constant_override("separation", 12)
 		bottom.add_child(brow)
 	for side in range(2):
+		if decks[side] != RANDOM and not ui.db.decks.has(decks[side]):
+			decks[side] = RANDOM   # the picked deck's pack was turned off or the content reloaded without it
 		_side_panel(sides, side)
 	var rs = CheckButton.new()
 	rs.text = "Random seed"

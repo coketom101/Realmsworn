@@ -39,6 +39,21 @@ func prewarm():
 	var d = ui.db
 	_warm_db = d
 	_warm_task = WorkerThreadPool.add_task(func(): _warm_codex = Codex.new(d), false, "codex index")
+	_collect_warm_later()
+
+# Every WorkerThreadPool task must be waited on once: a task left unwaited crashed the game as it closed (2.5 checks:
+# the pool freed its callable after the scripts were gone). So the finished build is picked up here, and
+# main._exit_tree calls finish_warm() in case the game closes while it is still running.
+func _collect_warm_later():
+	if _warm_task == -1 or not ui.is_inside_tree():
+		return
+	if WorkerThreadPool.is_task_completed(_warm_task):
+		_take_warm()
+		return
+	ui.get_tree().create_timer(0.5).timeout.connect(_collect_warm_later)
+
+func finish_warm():
+	_take_warm()
 
 func _take_warm():
 	if _warm_task == -1:

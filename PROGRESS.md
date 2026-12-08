@@ -3888,3 +3888,23 @@ Thomas: painted animated sprites for every Epic and Legendary pet plus Posy (an 
 - Checked on the flat board and on the tilted 3D board branch (PR 246) with tools/anim_frames.gd `flow` / `mulligan` (board=table_3d there); menus with the new tools/menu_fx_frames.gd. Tests: tests/suites/flow_fx.gd.
 - Stat changes over the light (Thomas after the clip: "can not see stats that been increased... overshadowed by effect"): a buff's "+2|+2" is now a big dark-backed plate over the middle of the unit, drawn above every painted layer and sigil (battle_juice STAT_Z 9, Juice.stat_burst), shown just after the light lands and held about 1.3 s; the badges that changed swell and glow green with a ring (CardWidget.buff_pop, stat_spots). Hand-card buff chips sit above their sigils too. The painted buff light is a little smaller (scale 0.75). Checked on the flat and 3D boards (anim_frames buffs).
 - Themed stat plates (Thomas: "make the stat buff tied to the theme"): the plate is now drawn in the game's own look (Juice.StatPlate): the region crest of the card that gave the buff, then the board's Power diamond and Health hexagon with what each gained (only the stats that changed), framed in that region's colour with an inner gold line and a passing shine; the badge glow (CardWidget.buff_tint), its rings and the painted buff light take the same colour. The region comes from the giving unit, else the card that did it (lift fx card, main.more region_of), else the unit's own; no region means gold. Debuffs stay violet. The buffs demo now buffs from a Starweald and a Crimson Reach card.
+
+## 2.5 release sweep (2026-12-08, polish thread)
+- Release checks on main ec72f34e (PRs 233-258: 100 pets and painted pets, painted battle effects and a sigil for
+  every keyword, every in-between moment animated, buffs you can follow, enemy intent, Light 3D board, Adventure on
+  one screen, Quick Road, battle trials, win marks, talking bosses and champions, the tutorial redo, Thyra, Ottoline
+  and Annis reworks, the test bench, x10/x50 economies). PC and touch round (adventure start taps at 4 sizes, battle
+  fit, scroll_check at four sizes plus rich, shop, drags, boss HUD, touch, window shapes, full-screen clicks, menu
+  notices, music_check, playtest PC and phone, studio_drive 597 steps, eight monkey seeds of 3,000 steps) and the
+  phone-layout round: 0 script errors except the two below; old saves from 2.4 (four rich runs mid-battle, one
+  monkey save) resume their battles and play to the end.
+- Crash on close (new since 2.4, found because shop_check/scroll_check/studio_drive and the real game with
+  --quit-after ended in SIGSEGV after finishing; bisected to PR 240): the Codex index build that the home menu
+  starts on a WorkerThreadPool task after 4 s was never waited on, and Godot crashed freeing the task's callable at
+  exit. codex_screen now collects the finished task (_collect_warm_later) and main._exit_tree waits for one still
+  running (finish_warm). Check: `xvfb-run -a godot --path . --audio-driver Dummy --quit-after 900` must exit 0.
+  Every WorkerThreadPool.add_task needs a wait_for_task_completion.
+- Monkey seed 927 (phone): Battles > Play local broke (db.decks[id] on a deck id that was no longer loaded); a stale
+  pick now falls back to Random. Tests tests/suites/release_250_sweep.gd.
+- Sizes on main (CI): APK 61 MiB (the painted effects add about 12 MB), phone art pack 92 MiB (about 96.5 MB, close
+  to the 100 MB line: next lever in stage_project.py's comment), music pack 42 MiB.

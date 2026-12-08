@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Game Start: Add 2 tolls toward my level-up. Round Start: Grant your weakest ally Hallowed. Hallowed allies you summon get +1|+1.",
+      "text": "Game Start: Add 2 tolls toward my level-up. Round Start: Your Hallowed allies get +0|+1 Everywhere. Hallowed allies you summon get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -23,20 +23,13 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "weakest_ally",
-              "keyword": "hallowed",
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 1
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "hallowed",
+              "everywhere": true
             }
           ]
         },

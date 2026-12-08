@@ -261,7 +261,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "When you cast a spell, add 1 more Ink, or 2 if it costs 3 or more.",
+      "text": "When you cast a spell, add 1 more Ink. A spell that costs 3 or more also grants your strongest ally +1|+0.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -282,14 +282,11 @@
           "trigger": "spell_cast",
           "effects": [
             {
-              "op": "add_counter",
-              "counter": "ink",
-              "amount": 1
-            },
-            {
-              "op": "add_counter",
-              "counter": "ink_written",
-              "amount": 1
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -300,6 +297,14 @@
               },
               "op": ">=",
               "right": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

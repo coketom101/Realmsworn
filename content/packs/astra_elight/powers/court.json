@@ -760,7 +760,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_halvard",
-      "text": "Game Start: Add 2 Valor charges toward my level-up. Round Start: Grant your strongest ally Valor. If your Nexus is at half health or less, grant your allies +1|+1 this round.",
+      "text": "Game Start: Add 2 Valor charges toward my level-up. Round Start: Your allies with Valor get +1|+0 Everywhere. If your Nexus is at half health or less, grant your allies +1|+1 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -776,20 +776,13 @@
           "trigger": "round_start",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "strongest_ally",
-              "keyword": "astra_elight:valor",
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "allies"
-              },
-              "op": ">=",
-              "right": 1
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "astra_elight:valor",
+              "everywhere": true
             }
           ]
         },

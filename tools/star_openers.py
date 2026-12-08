@@ -152,17 +152,17 @@ ENGINES = {
         A("ally_summoned", op("buff_hand", cards="costliest_hand_unit", power=1, health=1), ctr("anoints", 1),
           cond=cmp(stat("cost", "event_unit"), ">=", 5)))},
     "astra_elight:champ_halvard": {1: E(
-        "Round Start: Grant your strongest ally Valor. If your Nexus is at half health or less, grant your allies "
+        "Round Start: Your allies with Valor get +1|+0. If your Nexus is at half health or less, grant your allies "
         "+1|+1 this round.",
-        RS(kw("strongest_ally", VALOR), cond=ALLY_UP),
+        RS(buff("all_allies", 1, 0, with_keyword=VALOR)),
         RS(temp("all_allies", 1, 1), cond=cmp({"mul": [{"nexus": "own"}, 2]}, "<=", {"nexus_max": "own"})))},
     "astra_elight:champ_lumen": {3: E(
         "Round End: Advance your Beacons 1, then your Knight allies get Everywhere +0|+2.",
         RE(op("advance_countdown", target="all_ally_landmarks", amount=1),
            buff("all_allies", 0, 2, with_subtype="knight", everywhere=True)))},
     "astra_elight:champ_odile": {
-        1: E("Round Start: Grant your weakest ally Hallowed. Hallowed allies you summon get +1|+1.",
-             RS(kw("weakest_ally", HALLOWED), cond=ALLY_UP),
+        1: E("Round Start: Your Hallowed allies get +0|+1. Hallowed allies you summon get +1|+1.",
+             RS(buff("all_allies", 0, 1, with_keyword=HALLOWED)),
              A("ally_summoned", buff("event_unit", 1, 1), cond=has_kw(HALLOWED))),
         3: E("When a Hallowed ally dies, the bell tolls again: add 1 toll, heal your Nexus 2 and draw 1 (draw once a round).",
              A("ally_dies", ctr("tolls", 1), heal("own_nexus", 2), cond=has_kw(HALLOWED)),
@@ -475,9 +475,9 @@ FIXES = {
         A("game_start", op("keyword_rule", keyword="vulnerable", rule="damage", amount=1, on="enemies")),
         A("enemy_dies", op("gain_gold", amount=1), cond=has_kw("vulnerable")))},
     "expansion1:champ_mordecai": {4: E(
-        "When you cast a spell, add 1 more Ink, or 2 if it costs 3 or more.",
+        "When you cast a spell, add 1 more Ink. A spell that costs 3 or more also grants your strongest ally +1|+0.",
         A("spell_cast", ctr("ink", 1), ctr("ink_written", 1)),
-        A("spell_cast", ctr("ink", 1), ctr("ink_written", 1), cond=cmp({"event_cost": True}, ">=", 3)))},
+        A("spell_cast", buff("strongest_ally", 1, 0), cond=[cmp({"event_cost": True}, ">=", 3), ALLY_UP]))},
 }
 
 ATTACK = "on_attack"

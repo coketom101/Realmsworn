@@ -3609,6 +3609,9 @@ Thomas: "work on more pets, have them at different tiers of effect, and look for
 - Sounds: ten little animal voices in src/ui/sound_synth.gd (chirp, squeak, mew, yip, purr, croak, coo, trill, honk, beep). Each pet has its own call (pets.json "call"); src/ui/sound_map.gd builds "pet:<kind>" (pat), "pet_happy:", "pet_sad:", "pet_sleep:" and "pet_trick:" from it. Pets play them through on_sound -> main.pet_sound (Settings > Sound > Pet sounds, on by default; moods other than pats at most one per 0.6 s per pet). Every fifth pat the pet does its trick.
 - Tools: tools/pet_sheet.gd (grid, tier=, kinds=), tools/art/pet_icons.gd (all 100 perk icons with a tier ring, only= for some). Tests tests/suites/pets.gd.
 
+## Fix: no pet until you pick one (2026-12-08)
+Thomas: with no pet selected the penguin still showed on the map. Pebble was the slot's default, so every player who never picked a pet walked with it (and got its perk). The "No pet" entry now has `starts_worn: true` (Cosmetics.default_of prefers it; written by tools/pets_batch2.py), so nothing follows you until you pick a pet. A run that already started keeps its pet's perk, but picking No pet hides the pet at once (main.pet_kind). Test pets.test_no_pet_picked_means_no_pet_on_the_map.
+
 ## Annis Blackmere, the Drowned Mirror (Expansion 1, Hollowfen, 2026-12-08)
 Thomas asked for a champion that copies enemy units and makes them fight each other, plus deck units that make
 twisted copies of enemy units that are stronger, with extra keywords and stats. Then he asked that the fight play out

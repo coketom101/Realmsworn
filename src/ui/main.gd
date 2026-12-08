@@ -942,9 +942,10 @@ func pet_bonus(bonuses: Dictionary) -> Dictionary:
 		out.merge(Pets.run_bonus(cosmetics()), true)
 	return out
 
-# The pet drawn now: in an adventure the one it started with, else the one you wear ("" for none).
+# The pet drawn now: in an adventure the one it started with, else the one you wear ("" for none). Wearing
+# No pet hides it at once, also in a run that started with one (Thomas, 2026-12-08).
 func pet_kind() -> String:
-	if cosmetics() == null or not ai_enabled:
+	if cosmetics() == null or not ai_enabled or Pets.kind_of(cosmetics()) == "":
 		return ""
 	if run != null and run.state.has("pet"):
 		return str(run.state["pet"])

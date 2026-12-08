@@ -170,14 +170,20 @@ static func stop_preview(screens, n, can_go) -> Control:
 	inside.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	inside.add_theme_constant_override("separation", 8)
 	scroll.add_child(inside)
-	if not brief["powers"].is_empty():
+	var listed = brief["powers"].filter(func(p): return p["kind"] != "trial")
+	if not listed.is_empty():
 		panel.custom_minimum_size.x = 640
 		var cap = Label.new()
 		cap.text = "ENEMY POWERS"
 		UITheme.caption(cap)
 		inside.add_child(cap)
-		for p in brief["powers"]:
+		for p in listed:
 			inside.add_child(power_row(p))
+	# Battle trials (AdventureRun.trial_for): one more enemy effect you may take on for gold when you win.
+	var trial = trial_entry(screens.run(), screens.db(), n) if can_go else {}
+	if not trial.is_empty():
+		panel.custom_minimum_size.x = 640
+		inside.add_child(trial_section(screens, n, trial))
 	var details = Label.new()
 	details.name = "StopDetails"
 	# the first line repeats the kind and name shown above; style and powers are drawn above
@@ -194,7 +200,7 @@ static func stop_preview(screens, n, can_go) -> Control:
 	var room = 420.0
 	if screens.ui.screen_root != null and screens.ui.screen_root.size.y > 0:
 		room = max(160.0, screens.ui.screen_root.size.y - 330.0)
-	var need = brief["powers"].size() * (POWER_ICON + 16) + (24 if not brief["powers"].is_empty() else 0) + (lines.size() + 1) * UITheme.fs(20)
+	var need = (listed.size() + (2 if not trial.is_empty() else 0)) * (POWER_ICON + 16) + (24 if not brief["powers"].is_empty() else 0) + (lines.size() + 1) * UITheme.fs(20)
 	scroll.custom_minimum_size = Vector2(0, clamp(need, 110.0, room))
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_END
@@ -238,6 +244,7 @@ static func enemy_art(db, n) -> String:
 const POWER_ICON = 60
 const ENEMY_RING = Color("#e06a5a")
 const EFFECT_RING = Color("#c08cff")
+const TRIAL_RING = Color("#ffb85a")
 
 # What a battle stop's enemy brings, for the stop preview (pure data, tested):
 # {style_name, style_text, personality, deck: {total, units, spells, other, avg_cost, keywords [names]},
@@ -268,6 +275,49 @@ static func enemy_brief(run, db, n) -> Dictionary:
 			"text": str(p.get("text", "")).trim_prefix("Enemy effect. ").trim_prefix("Enemy power. ").trim_prefix("Boss power. "),
 			"art_file": ArtFolder.find(kind_dir, e[0])})
 	return out
+
+# ---------- battle trials ----------
+
+# The trial a battle stop offers, for the preview: {id, name, text, kind "trial", art_file, gold, taken}; {} when none.
+static func trial_entry(run, db, n) -> Dictionary:
+	if run == null or not run.has_method("trial_for"):
+		return {}
+	var pid = run.trial_for(n)
+	if pid == "":
+		return {}
+	var p = db.ability_source(pid)
+	return {"id": pid, "name": str(p.get("name", pid)), "kind": "trial", "gold": run.trial_gold(n), "taken": run.trial_taken(n),
+		"text": str(p.get("text", "")).trim_prefix("Enemy effect. ").trim_prefix("Enemy power. "),
+		"art_file": ArtFolder.find("relics" if db.relics.has(pid) else "powers", pid)}
+
+static func trial_section(screens, n, t) -> Control:
+	var box = VBoxContainer.new()
+	box.name = "TrialSection"
+	box.add_theme_constant_override("separation", 6)
+	var cap = Label.new()
+	cap.text = "OPTIONAL TRIAL:  +%d GOLD IF YOU WIN WITH IT" % int(t["gold"])
+	UITheme.caption(cap)
+	cap.add_theme_color_override("font_color", TRIAL_RING)
+	box.add_child(cap)
+	box.add_child(power_row(t))
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	box.add_child(row)
+	var b = screens.ui._add_button(row, "TRIAL TAKEN: UNDO" if t["taken"] else "TAKE THE TRIAL", toggle_trial.bind(screens, str(n["id"])))
+	b.name = "TrialToggle"
+	if not t["taken"]:
+		UITheme.primary(b)
+	b.tooltip_text = "The enemy gains this effect for this battle; win it for %d extra gold. Your choice stays until you go in." % int(t["gold"])
+	return box
+
+static func toggle_trial(screens, id):
+	var run = screens.run()
+	if run.trial_taken(run.node(id)):
+		run.drop_trial()
+	else:
+		run.take_trial(id)
+	screens.ui.save_run()
+	screens.open_stop_preview(id)
 
 # The card ids of an enemy's deck (inline list, counts, or a named deck), repeats included.
 static func enemy_cards(db, foe) -> Array:
@@ -360,7 +410,7 @@ static func power_row(p) -> Control:
 	row.name = "EnemyPower"
 	row.set_meta("power_id", p["id"])
 	row.add_theme_constant_override("separation", 12)
-	var icon = PowerIcon.new().setup(p["art_file"], EFFECT_RING if p["kind"] == "effect" else ENEMY_RING, POWER_ICON)
+	var icon = PowerIcon.new().setup(p["art_file"], {"effect": EFFECT_RING, "trial": TRIAL_RING}.get(p["kind"], ENEMY_RING), POWER_ICON)
 	row.add_child(icon)
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL

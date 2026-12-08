@@ -640,6 +640,8 @@ func show_map():
 		if fx != "" and state != "done":
 			b.mark = db().ability_source(fx)["name"]
 		b.tier = run().stop_tier(n)
+		if state == "open" and run().trial_for(n) != "":
+			b.trial = "taken" if run().trial_taken(n) else "offered"   # an amber trial badge (battle trials)
 		if n["type"] in ["encounter", "elite", "boss"]:   # battles show the face of who you meet there
 			var face = AdventureFeel.enemy_art(db(), n)
 			if face != "":
@@ -650,6 +652,8 @@ func show_map():
 		if AdventureFeel.previews(n) and state != "done":
 			b.set_meta("preview_stop", str(n["id"]))   # hold (phone) or right-click (PC): its preview, open or not
 		view.add_child(b)
+		if b.trial != "":
+			view.add_child(_trial_badge(b, str(n["id"])))
 	# a way to give up the run, under the map (asks first: main.ask_abandon_run; Thomas, 2.2 playtest). Guided runs
 	# have their own Skip tutorial in the coach's box.
 	if not run().state.has("guided") and not run().is_over():
@@ -835,6 +839,25 @@ func _stop_at(n, pos) -> Variant:
 		if hit != null:
 			return hit
 	return null
+
+# Battle trials: a tap on a stop still goes straight in (Thomas, 0.40 playtest), so the trial has its own small
+# button on the orb's badge; it opens the stop's preview, where TAKE THE TRIAL is.
+func _trial_badge(b, id) -> Control:
+	var tb = Button.new()
+	tb.name = "TrialBadge_" + id.replace(":", "_")
+	tb.flat = true
+	tb.focus_mode = Control.FOCUS_NONE
+	var side = 34.0 if UITheme.touch else 24.0
+	tb.custom_minimum_size = Vector2(side, side)
+	tb.size = tb.custom_minimum_size
+	var c = b.position + b.center() + Vector2(-b.radius * 0.72, -b.radius * 0.72)
+	tb.position = c - tb.size / 2
+	for st in ["normal", "hover", "pressed", "focus"]:
+		tb.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	tb.tooltip_text = ("Trial taken: the enemy has one more effect, and you win more gold" if b.trial == "taken"
+		else "Optional trial: give this enemy one more effect for extra gold. Tap to see it.")
+	tb.pressed.connect(open_stop_preview.bind(id))
+	return tb
 
 func preview_battles() -> bool:
 	return bool(SettingsModel.value(ui.profile.get("settings", {}), "stop_preview"))

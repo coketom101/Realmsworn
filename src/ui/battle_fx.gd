@@ -38,6 +38,7 @@ const Sigils = preload("res://src/ui/keyword_sigils.gd")
 const BuffFx = preload("res://src/ui/buff_fx.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
 const FxTheme = preload("res://src/ui/ui_theme.gd")
+const Painted = preload("res://src/ui/vfx/painted_fx.gd")   # painted layers and shaders over these animations
 
 # Settings (main.apply_settings, settings_model.gd): animation speed (2.0 = twice as fast), screen shakes and
 # bright flashes (off for photosensitive players: no white-hot flashes or bursts, numbers and fades stay).
@@ -536,6 +537,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	Sigils.flashes = flashes
 	BuffFx.speed = speed
 	BuffFx.flashes = flashes
+	Painted.speed = speed
+	Painted.flashes = flashes
 	Moments.schedule_sounds(steps, layer, more.get("sfx", Callable()))
 	# first put every survivor back where it was drawn before, so nothing jumps while the dead fade out
 	var settle_at = 0.0
@@ -599,12 +602,16 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				# a dear unit shudders, slumps onto the table and breaks up in dust (card_weight.gd)
 				Weight.collapse(load("res://src/ui/battle_fx.gd"), layer, ghost, r, int(s.get("side", 0)), int(s["weight"]), float(s["at"]))
 				ghosts[s["uid"]] = ghost
+				Painted.dissolve(ghost, float(s["at"]) + Weight.collapse_hit(s.get("weight", 0)), 0.6, Color(1.0, 0.5, 0.2) if s["side"] == 1 else Color(0.5, 0.75, 1.0))
 			elif ghost != null:
 				_fall(layer, ghost, r, s.get("fall", false), float(s["at"]), int(s.get("side", 0)))
 				ghosts[s["uid"]] = ghost
+				Painted.dissolve(ghost, float(s["at"]) + 0.08, DEATH_TIME * 0.9, Color(1.0, 0.5, 0.2) if s["side"] == 1 else Color(0.5, 0.75, 1.0))
 			if s.get("fall", false):
 				var crack = Weight.collapse_hit(s.get("weight", 0)) - 0.02 if _collapses(s) else 0.06
 				Juice.shatter(layer, r, Color(1.0, 0.6, 0.3) if s["side"] == 1 else Color(0.55, 0.75, 1.0), float(s["at"]) + crack, int(s["uid"]))
+				Painted.play(layer, "death", r.get_center(), float(s["at"]) + crack, {"seed": int(s["uid"]), "scale": clamp(r.size.x / 220.0, 0.5, 1.2),
+					"tint": [1.0, 0.6, 0.35] if s["side"] == 1 else [0.6, 0.8, 1.0]})
 	var origin_used = false
 	for s in steps:
 		var a = s["anim"]
@@ -643,6 +650,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_lunge(w, to, at, ghost, int(s.get("power", 0)))
 					if s.get("trail", false):
 						Juice.streak(layer, _center_of(w), to, at, col)
+						Painted.trail(layer, _center_of(w), to, at, col)
 					if int(s.get("power", 0)) >= HEAVY_BLOW:
 						# a big hitter's blow lands with a jolt through the whole table
 						_quake(layer.get_parent(), min(9.0, 1.5 + float(s["power"]) * 0.6), at + LUNGE_IN)
@@ -677,6 +685,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					if s.get("shake", false):
 						_shake(w, at, 1.0 + min(s["amount"], 8) * 0.15)
 					_burst(layer, _center_of(w), Color(1.0, 0.45, 0.3), at, {"normal": 1.0, "big": 1.5, "huge": 2.1}.get(size, 1.0))
+					Painted.play(layer, {"big": "impact_big", "huge": "impact_huge"}.get(size, "impact"), _center_of(w), at, {"seed": int(s["uid"]) * 7 + int(s["amount"])})
 					if s.get("stop", false):
 						_hit_stop(layer, at)
 			"heal":
@@ -711,6 +720,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_land_nexus(orb, s.get("to", -1), at)
 					if hurt:
 						_burst(layer, _center_of(orb), Color(1.0, 0.35, 0.25), at, {"normal": 1.4, "big": 1.9, "huge": 2.6}.get(nsize, 1.4))
+						Painted.play(layer, "nexus_hit", _center_of(orb), at, {"seed": int(s["amount"]), "scale": {"normal": 0.8, "big": 1.0, "huge": 1.3}.get(nsize, 1.0)})
 						if float(s.get("quake", 0.0)) > 0.0:
 							_quake(layer.get_parent(), float(s["quake"]), at)
 						if s.get("stop", false):
@@ -724,6 +734,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						_level_flourish(layer, w, at, s.get("big", true))
 					if s.get("big", true):
 						_quake(layer.get_parent(), 6.0, at + (FLIP_HALF if w.has_meta("new_face") else 0.0))
+					Painted.play(layer, "level_up", _center_of(w), at + (FLIP_HALF if w.has_meta("new_face") else 0.0), {"scale": 1.0 if s.get("big", true) else 0.7})
 			"round":
 				_round_banner(layer, s["round"], s["side"], at, s.get("slide", false), center)
 			"draw":
@@ -752,6 +763,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var pb = _center_of(wb) if is_instance_valid(wb) else old_rects.get(s["b"], Rect2()).get_center()
 				if pa != Vector2.ZERO and pb != Vector2.ZERO:
 					Juice.clash(layer, (pa + pb) / 2.0, at, int(s["a"]) * 31 + int(s["b"]))
+					Painted.play(layer, "clash", (pa + pb) / 2.0, at, {"seed": int(s["a"]) * 31 + int(s["b"]), "rotation": rad_to_deg((pb - pa).angle())})
 			"buff", "debuff":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
@@ -759,6 +771,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_number(w, s["text"], col, at, 24)
 					if s.get("rise", false):
 						Juice.rise(w, col, at, a == "buff")
+						if a == "buff":
+							Painted.play(layer, "buff", _center_of(w), at, {"seed": int(s["uid"]), "scale": 0.9})
 					else:
 						_flash(w, Color(1.5, 1.35, 0.8) if a == "buff" else Color(1.2, 0.9, 1.5), at)
 			"keyword":
@@ -779,6 +793,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var st = Juice.STATUS_TEXT[s["what"]]
 					Juice.tag(layer, w, st[0], null, st[1], at, true)
 					Juice.ring(layer, _center_of(w), st[1], at, 1.3)
+					if s["what"] == "frostbite":
+						Painted.play(layer, "frost", _center_of(w), at, {"seed": int(s["uid"])})
 			"bolt":
 				var w = widgets.get(s["uid"])
 				var to = _center_of(w) if is_instance_valid(w) else old_rects.get(s["uid"], Rect2()).get_center()
@@ -809,6 +825,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_hit_stop(layer, at, Juice.SLOW_SCALE, Juice.SLOW_SECONDS)
 					_quake(layer.get_parent(), 18.0, at)
 				Juice.screen_flash(layer, Color(1.0, 0.95, 0.85) if s.get("win", false) else Color(0.8, 0.05, 0.05), at, 0.35)
+				if is_instance_valid(orb):
+					Painted.play(layer, "victory" if s.get("win", false) else "defeat", center, at, {"seed": 4242})
 				if is_instance_valid(orb):
 					var orect = orb.get_global_rect()
 					Juice.ring(layer, orect.get_center(), Color(1.0, 0.85, 0.4), at, 2.2)
@@ -846,6 +864,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						var wt = Weight.tier(int(c.info.get("cost", 0)) if "info" in c and typeof(c.info) == TYPE_DICTIONARY else 0)
 						if wt >= 2:
 							Weight.heavy_cast(load("res://src/ui/battle_fx.gd"), layer, c, wt, at, more.get("sfx", Callable()))
+							Painted.play(layer, "big_spell", center, at + 0.15, {"seed": int(s["side"]) + wt, "scale": 0.8 + 0.2 * wt,
+								"tint": [1.0, 0.6, 0.4] if s["side"] == 1 else [0.6, 0.75, 1.0]})
 
 # A damage or healing number rising from a widget, when the hit lands.
 static func _number(w, text, color, at, font_size = 28, on_orb = false):

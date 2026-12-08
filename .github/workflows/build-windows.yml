@@ -219,6 +219,13 @@ jobs:
         with:
           name: pc-audio-pack
           path: game   # Store copies carry the music pack beside the exe (installed from there at first start)
+      - uses: actions/download-artifact@v4
+        with:
+          name: pc-art
+          path: artzip
+      - name: Store copies carry every picture
+        shell: pwsh
+        run: tar -xf (Get-ChildItem artzip/*.zip | Select-Object -First 1).FullName -C game
       - run: python -m pip install pillow
       - name: Pack, then install the test package and smoke-test it
         shell: pwsh

@@ -85,6 +85,8 @@ def test_build_release_and_store_carry_the_art():
     assert "pillow==" in rel
     ci = _read(".github/workflows/build-windows.yml")
     assert "name: pc-art" in ci and "SMOKE pc art matches: ok" in ci and "pillow==" in ci
+    store = ci[ci.index("store-package:"):]
+    assert "name: pc-art" in store and "tar -xf" in store   # the MSIX test package carries every picture
     ignore = _read(".gitignore")
     assert "/pc_art.json" in ignore and "/pc_art_index.json" in ignore
     # the asset name the game asks for is the one the build writes

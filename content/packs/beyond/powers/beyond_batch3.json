@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Game Start: Count 3 toward my level-up. Round Start: Load 2 on your strongest other ally.",
+      "text": "Game Start: Add 3 shots fired toward my level-up. Round Start: Load 2 on your strongest other ally.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -161,7 +161,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Your strongest ally becomes a Challenger with +1|+0 this round.",
+      "text": "Game Start: Add 2 Bounties toward my level-up. Round Start: Your strongest ally becomes a Challenger with +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -353,7 +353,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "Game Start: Count 3 toward my level-up. When you cast a Tonic, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 3 Tonics toward my level-up. When you cast a Tonic, grant your strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",

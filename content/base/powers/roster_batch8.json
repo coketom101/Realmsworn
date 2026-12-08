@@ -251,7 +251,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corra",
-      "text": "When you draw a card, grant your champions +0|+1.",
+      "text": "When you draw a card, grant your champions +0|+1, or +1|+1 while you hold 5 or more cards.",
       "abilities": [
         {
           "trigger": "card_drawn",
@@ -262,6 +262,28 @@
               "power": 0,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_drawn",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 5
             }
           ]
         }

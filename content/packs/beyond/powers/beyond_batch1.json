@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Game Start: Count 1 toward my level-up. When you play a landmark, advance your landmarks 2.",
+      "text": "Game Start: Add 1 finished countdown toward my level-up. When you play a landmark, advance your landmarks 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -181,7 +181,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_quorra",
-      "text": "Game Start: Count 2 toward my level-up. When you capture an enemy, heal your Nexus 3 and grant your weakest ally +1|+1.",
+      "text": "Game Start: Add 2 captures toward my level-up. When you capture an enemy, heal your Nexus 3 and grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -357,7 +357,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nnel",
-      "text": "Game Start: Count 2 toward my level-up. When you summon an Alien ally, it mutates twice.",
+      "text": "Game Start: Add 2 mutations toward my level-up. When you summon an Alien ally, it mutates twice.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1158,7 +1158,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest other ally Iai and Tough this round.",
+      "text": "Game Start: Add 2 blocks toward my level-up. Round Start: Grant your strongest other ally Iai and Tough this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1321,7 +1321,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "Game Start: Count 3 toward my level-up. Round Start: Grant Blossom to your weakest ally and to one random ally.",
+      "text": "Game Start: Add 3 fallen petals toward my level-up. Round Start: Grant Blossom to your weakest ally and to one random ally.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1381,8 +1381,33 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "When an ally with Blossom dies, draw 1 (once a round).",
+      "text": "When an ally with Blossom dies, its petal lands on your weakest ally: grant it Blossom. Draw 1 the first time each round.",
       "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:blossom",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:blossom"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
         {
           "trigger": "ally_dies",
           "effects": [
@@ -1489,7 +1514,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant the units in your hand +1|+1.",
+      "text": "Game Start: Add 2 Ambushes toward my level-up. Round Start: Grant the units in your hand +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1543,7 +1568,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "When an ally with Lurk attacks, deal 1 to all enemies.",
+      "text": "When an ally with Lurk attacks, it springs the ambush: deal 1 to all enemies, then 1 more to the weakest for every 2 Power it has.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1558,6 +1583,47 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "lurk"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": {
+                "div": [
+                  {
+                    "stat": "power",
+                    "of": "event_unit"
+                  },
+                  2
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "lurk"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 2
             }
           ]
         }
@@ -1665,7 +1731,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Game Start: Count 2 toward my level-up. When an ally kills a unit, grant it +1|+0 and the newest card in your hand costs 1 less.",
+      "text": "Game Start: Add 2 seals toward my level-up. When an ally kills a unit, grant it +1|+0 and the newest card in your hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1820,7 +1886,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Game Start: Count 2 toward my level-up. When you summon another ally while you have a champion on board, grant it +1|+1.",
+      "text": "Game Start: Add 2 Bonds toward my level-up. When you summon another ally while you have a champion on board, grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1883,8 +1949,28 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "When you summon an ally with Bonded, draw 1 (once a round).",
+      "text": "When you summon an ally with Bonded, grant it Barrier this round. Draw 1 the first time each round.",
       "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:bonded"
+            },
+            {
+              "type": "event_is_other"
+            }
+          ]
+        },
         {
           "trigger": "ally_summoned",
           "effects": [

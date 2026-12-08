@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Game Start: Count 2 toward my level-up. Round End: Give the enemy two Cursed Dolls.",
+      "text": "Game Start: Add 2 Curse strikes toward my level-up. Round End: Give the enemy two Cursed Dolls.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -194,7 +194,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your strongest and weakest other allies Clue.",
+      "text": "Game Start: Add 2 Clues toward my level-up. Round Start: Grant your strongest and weakest other allies Clue.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -254,11 +254,17 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "When an ally with Clue attacks, grant it +1|+1 this round.",
+      "text": "When an ally with Clue attacks, the strongest enemy becomes Vulnerable this round and your attacker gets +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
           "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "round"
+            },
             {
               "op": "buff",
               "target": "event_unit",
@@ -271,6 +277,14 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:clue"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -375,7 +389,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Grant your allies with Feral Everywhere +1|+2, then deal 1 to them.",
+      "text": "Game Start: Add 2 Feral growths toward my level-up. Round Start: Grant your allies with Feral Everywhere +1|+2, then deal 1 to them.",
       "abilities": [
         {
           "trigger": "game_start",

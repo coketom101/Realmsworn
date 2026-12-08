@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_koharu",
-      "text": "Game Start: Count 2 toward my level-up. From your third card each round, every card you play grants your allies +1|+0 this round.",
+      "text": "Game Start: Add 2 Tempo toward my level-up. From your third card each round, every card you play grants your allies +1|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -212,7 +212,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takumi",
-      "text": "Game Start: Count 2 toward my level-up. When you equip an ally, grant it +2|+2.",
+      "text": "Game Start: Add 2 Pilot sorties toward my level-up. When you equip an ally, grant it +2|+2. When you create a Training Frame, it costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -233,6 +233,22 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:training_frame"
             }
           ]
         }
@@ -371,7 +387,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "Game Start: Count 2 toward my level-up. When an ally with Rewind dies, the newest card in your hand costs 2 less.",
+      "text": "Game Start: Add 2 Rewinds toward my level-up. When an ally with Rewind dies, the newest card in your hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",

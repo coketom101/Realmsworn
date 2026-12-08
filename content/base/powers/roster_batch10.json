@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rosalind",
-      "text": "Game Start: Add 3 Harmony. Round Start: Grant your weakest ally +1|+1 and gain 1 spell mana.",
+      "text": "Game Start: Add 3 Harmony. Round Start: Grant your weakest ally +1|+1, gain 1 spell mana and add 1 Harmony.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -32,6 +32,11 @@
             {
               "op": "gain_spell_mana",
               "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "harmony",
+              "amount": 1
             }
           ]
         }
@@ -43,7 +48,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rosalind",
-      "text": "When you play a unit, grant your other allies +1|+0 this round.",
+      "text": "When you play a unit, grant your other allies +1|+0. With 5 or more Harmony, +1|+1 instead.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -53,13 +58,36 @@
               "target": "other_allies",
               "power": 1,
               "health": 0,
-              "duration": "round"
+              "duration": "permanent"
             }
           ],
           "conditions": [
             {
               "type": "event_card_type",
               "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "harmony",
+              "value": 5
             }
           ]
         }

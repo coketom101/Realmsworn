@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Game Start: Count 2 toward my level-up. When you summon an ally with Quickdraw, grant it +1|+1 and deal 1 to the weakest enemy.",
+      "text": "Game Start: Add 2 shots toward my level-up. When you summon an ally with Quickdraw, grant it +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -73,21 +73,28 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "When you summon an ally with Quick Attack, deal 1 to the strongest enemy.",
+      "text": "When an ally with Quickdraw attacks, it fires again: deal 1 to the strongest enemy and grant it +1|+0.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "ally_attacks",
           "effects": [
             {
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
             {
               "type": "event_unit_has_keyword",
-              "keyword": "quick_attack"
+              "keyword": "beyond:quickdraw"
             },
             {
               "type": "compare",
@@ -217,7 +224,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "Game Start: Count 2 toward my level-up. When an ally with Overwhelm attacks, grant it +2|+1 this round.",
+      "text": "Game Start: Add 2 Stampede charges toward my level-up. When an ally with Overwhelm attacks, it leads the herd: your attacking allies get +1|+0 this round and it gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -234,8 +241,15 @@
           "effects": [
             {
               "op": "buff",
+              "target": "attacking_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 1,
               "health": 1,
               "duration": "round"
             }
@@ -382,7 +396,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "Game Start: Count 3 toward my level-up. Round Start: Give the strongest enemy 2 Venom.",
+      "text": "Game Start: Add 3 Venom toward my level-up. Round Start: Give the strongest enemy 2 Venom and a random enemy 1 more.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -404,9 +418,15 @@
               "amount": 2
             },
             {
+              "op": "add_stacks",
+              "target": "random_enemy",
+              "keyword": "beyond:venom",
+              "amount": 1
+            },
+            {
               "op": "add_counter",
               "counter": "envenomed",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -585,7 +605,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: The costliest unit in your hand costs 1 less and gets +1|+1.",
+      "text": "Game Start: Add 2 track toward my level-up. Round Start: The costliest unit in your hand costs 1 less and gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",

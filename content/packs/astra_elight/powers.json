@@ -72,16 +72,26 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Round Start: Grant your weakest ally Judgement.",
+      "text": "When you draw a card, grant a random ally Judgement.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "card_drawn",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "weakest_ally",
+              "target": "random_ally",
               "keyword": "astra_elight:judgement_keyword",
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

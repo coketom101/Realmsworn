@@ -12,6 +12,10 @@ champion, in one shape (the spec doc "Realmsworn gameplay overhaul: spec and cos
           there by the star node's "items") and an ongoing team effect, often for the champion's subtype
   6-star  a capstone that breaks a rule or adds a win route
 
+Openers (uniqueness step 2, 2026-12-08): tools/star_openers.py runs last over every design. It names the 1-star head
+start after the champion's own level-up count ("Add 2 Spare Parts toward my level-up") and gives the 1-/3-stars that
+read like another champion's star an engine tied to that champion's mechanic (ENGINES there).
+
 Rules: no once/twice-a-round caps (the engine's loop guard stops real loops) except on triggered draws, which keep
 "once a round" (Thomas, 2026-12-06 11:44; tools/uncap_pass.py --check holds star powers to it); stars never let
 spells aim at the enemy Nexus; no two stars hand you the same card (tools/star_audit.py); texts follow
@@ -355,6 +359,8 @@ def designs():
         for cid, u in mod.UNIQUE.items():
             assert cid in out, "%s: no star design for %s" % (m, cid)
             unique(out[cid], u)
+    import star_openers  # step 2 of the uniqueness work: 1-/3-star openers with an engine of their own
+    star_openers.apply(out)
     return out
 
 

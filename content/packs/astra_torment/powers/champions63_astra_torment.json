@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_vexis",
-      "text": "Game Start: Add 2 Shackles toward my level-up. Round Start: Shackle the weakest and the strongest enemy.",
+      "text": "Game Start: Add 2 Shackles toward my level-up. Round Start: Shackle the weakest and the strongest enemy, then deal 1 to each Shackled enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -35,11 +35,6 @@
               "duration": "permanent"
             },
             {
-              "op": "add_counter",
-              "counter": "shackled",
-              "amount": 1
-            },
-            {
               "op": "grant_keyword",
               "target": "strongest_enemy",
               "keyword": "cant_block",
@@ -54,7 +49,13 @@
             {
               "op": "add_counter",
               "counter": "shackled",
-              "amount": 1
+              "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "with_keyword": "astra_torment:shackle"
             }
           ],
           "conditions": [
@@ -99,8 +100,44 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_vexis",
-      "text": "When a Shackled enemy dies, draw 1 (once a round).",
+      "text": "When a Shackled enemy dies, the chains move on: Shackle the weakest enemy. Draw 1 the first time each round.",
       "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "cant_block",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "astra_torment:shackle",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "shackled",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_torment:shackle"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
         {
           "trigger": "enemy_dies",
           "effects": [
@@ -617,7 +654,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "Game Start: Add 2 Nexus strikes toward my level-up. When an ally with Terror attacks, grant it +2|+0 this round.",
+      "text": "Game Start: Add 2 Nexus strikes toward my level-up. When an ally with Terror attacks, grant it +1|+0 and give the strongest enemy -1|-0 for good.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -635,9 +672,16 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 1,
               "health": 0,
-              "duration": "round"
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -678,8 +722,24 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "When an ally with Terror strikes the enemy Nexus, draw 1 (once a round).",
+      "text": "When an ally with Terror strikes the enemy Nexus, it counts twice toward my level-up. Draw 1 the first time each round.",
       "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nexus_strikes",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_torment:terror"
+            }
+          ]
+        },
         {
           "trigger": "ally_strikes_nexus",
           "effects": [

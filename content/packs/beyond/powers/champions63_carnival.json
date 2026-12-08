@@ -509,7 +509,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "Game Start: Add 4 lifts toward my level-up. Round Start: Grant your weakest ally +0|+2.",
+      "text": "Game Start: Add 4 lifts toward my level-up. Round Start: Grant your weakest ally +0|+2 and Strongman.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -530,6 +530,22 @@
               "power": 0,
               "health": 2,
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "beyond:strongman",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -564,16 +580,16 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "When an ally with Strongman survives damage, grant it +1|+1.",
+      "text": "When an ally with Strongman blocks, it braces: +0|+2 for good, before its Power rises to match.",
       "abilities": [
         {
-          "trigger": "ally_survives_damage",
+          "trigger": "ally_blocks",
           "effects": [
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 0,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -838,7 +854,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Game Start: Add 2 Toys toward my level-up. Round Start: Give the weakest enemy -2|-0 this round.",
+      "text": "Game Start: Add 2 Toys toward my level-up. Round Start: Give the weakest enemy -2|-0 this round. If that drops it to 0 Power, it becomes a Wind-up Toy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -869,6 +885,41 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "weakest_enemy",
+              "card": "beyond:windup_toy",
+              "max_power": 0
+            },
+            {
+              "op": "add_counter",
+              "counter": "toys",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "weakest_enemy"
+              },
+              "op": "<=",
+              "right": 0
             }
           ]
         }
@@ -903,7 +954,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Round End: Grant your Toy allies Everywhere +1|+1.",
+      "text": "Round End: Grant your Toy allies Everywhere +1|+1, and +1|+1 more for each Wind-up Toy on the enemy's side.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -911,8 +962,24 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": {
+                "add": [
+                  1,
+                  {
+                    "subtype_count": "toy",
+                    "in": "enemies"
+                  }
+                ]
+              },
+              "health": {
+                "add": [
+                  1,
+                  {
+                    "subtype_count": "toy",
+                    "in": "enemies"
+                  }
+                ]
+              },
               "duration": "permanent",
               "with_subtype": "toy",
               "everywhere": true
@@ -1566,7 +1633,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Game Start: Add 4 Swallow damage toward my level-up. Round Start: Grant your strongest ally 2 Swallow.",
+      "text": "Game Start: Add 4 Swallow damage toward my level-up. Round Start: Give your strongest ally 2 Swallow. When you cast a spell, give it 1 more.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1586,6 +1653,37 @@
               "target": "strongest_ally",
               "keyword": "beyond:swallow",
               "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "beyond:swallow",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1620,7 +1718,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "When an ally with Swallow attacks, deal 1 to all enemies.",
+      "text": "When an ally with Swallow attacks, it spits fire: deal 1 to all enemies and give it 1 more Swallow.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1628,6 +1726,12 @@
             {
               "op": "damage",
               "target": "all_enemies",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:swallow",
               "amount": 1
             }
           ],

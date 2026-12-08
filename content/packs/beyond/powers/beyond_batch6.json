@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_velorrun",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Crush the weakest enemy twice.",
+      "text": "Game Start: Add 2 Crushes toward my level-up. Round Start: Crush the weakest enemy twice.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -221,7 +221,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Game Start: Count 3 toward my level-up. Round End: If you have unspent mana, grant your weakest and strongest allies +1|+1.",
+      "text": "Game Start: Add 3 eaten mana toward my level-up. Round End: If you have unspent mana, grant your weakest and strongest allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -293,7 +293,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Round End: If you have 2 or more unspent mana, draw 1.",
+      "text": "Round End: With 2 or more unspent mana, draw 1, or 2 with 5 or more.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -311,6 +311,25 @@
               },
               "op": ">=",
               "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "mana"
+              },
+              "op": ">=",
+              "right": 5
             }
           ]
         }
@@ -452,7 +471,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "Game Start: Count 2 toward my level-up. When you summon an Ephemeral ally, grant it +2|+2.",
+      "text": "Game Start: Add 2 clones toward my level-up. When you summon an Ephemeral ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -513,7 +532,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "When an Ephemeral ally attacks, grant it +2|+0 this round.",
+      "text": "When an Ephemeral ally attacks, grant it +2|+0 this round. If it strikes the enemy Nexus, create a copy of it in hand.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -524,6 +543,21 @@
               "power": 2,
               "health": 0,
               "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "create_copy",
+              "target": "event_unit"
             }
           ],
           "conditions": [

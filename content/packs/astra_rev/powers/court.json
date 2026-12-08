@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "Game Start: Count 4 toward my level-up. Round Start: Grant the newest card in your hand +2|+2.",
+      "text": "Game Start: Add 4 Gestate growths toward my level-up. Round Start: Grant the newest card in your hand +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -61,7 +61,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "When you summon an ally with Gestate, draw 1 (once a round).",
+      "text": "When you summon an ally with Gestate or with 5 or more Power, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -73,11 +73,25 @@
           ],
           "conditions": [
             {
-              "type": "event_unit_has_keyword",
-              "keyword": "astra_rev:gestate"
+              "type": "event_is_other"
             },
             {
-              "type": "event_is_other"
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "event_unit_has_keyword",
+                  "keyword": "astra_rev:gestate"
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "stat": "power",
+                    "of": "event_unit"
+                  },
+                  "op": ">=",
+                  "right": 5
+                }
+              ]
             }
           ],
           "restriction": {
@@ -188,7 +202,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: The weakest enemy follower gets -1|-1.",
+      "text": "Game Start: Add 2 Ash Statues toward my level-up. Round Start: Give the weakest enemy follower -1|-1. When an Ash Statue dies, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -219,6 +233,22 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "astra_rev:ash_statue"
             }
           ]
         }
@@ -259,7 +289,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "When an enemy dies, grant your Herald allies +1|+1.",
+      "text": "When an enemy dies, grant your Herald allies +1|+1. If it was an Ash Statue, they get Tough too.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -271,6 +301,24 @@
               "health": 1,
               "duration": "permanent",
               "with_subtype": "herald"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "permanent",
+              "with_subtype": "herald"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "astra_rev:ash_statue"
             }
           ]
         }
@@ -552,7 +600,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "Game Start: Count 2 toward my level-up. When you swap an ally's Power and Health, grant it +1|+2.",
+      "text": "Game Start: Add 2 Inverts toward my level-up. When you swap an ally's Power and Health, grant it +1|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -718,7 +766,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Game Start: Count 4 toward my level-up. Round Start: Grant your weakest and your strongest ally Endure.",
+      "text": "Game Start: Add 4 worn-down units toward my level-up. Round Start: Grant your weakest and your strongest ally Endure.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -778,7 +826,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Round End: Grant your allies with Endure Everywhere +0|+2.",
+      "text": "Round End: Grant your allies with Endure Everywhere +0|+2. Then Entropy bites deeper: deal 1 to every enemy without Endure.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -791,6 +839,12 @@
               "duration": "permanent",
               "with_keyword": "astra_rev:endure",
               "everywhere": true
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "without_keyword": "astra_rev:endure"
             }
           ]
         }

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ayame",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: Give the strongest and the weakest enemy Detention.",
+      "text": "Game Start: Add 2 Detentions toward my level-up. Round Start: Give the strongest and the weakest enemy Detention.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -207,7 +207,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "Game Start: Count 2 toward my level-up. Round Start: The strongest enemy gets -2|-0 and the weakest -1|-0 this round.",
+      "text": "Game Start: Add 2 Psi surges toward my level-up. Round Start: The strongest enemy gets -2|-0 and the weakest -1|-0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -398,7 +398,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Game Start: Count 3 toward my level-up. When you summon a Council ally, grant your champions +1|+1.",
+      "text": "Game Start: Add 3 Council votes toward my level-up. When you summon a Council ally, grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",

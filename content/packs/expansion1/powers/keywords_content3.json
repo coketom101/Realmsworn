@@ -347,7 +347,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Game Start: Create a Muster Horn in hand and count 2 recruits toward my level-up. When you summon an ally, grant it +1|+1.",
+      "text": "Game Start: Create a Muster Horn in hand and count 2 recruits toward my level-up. When you summon an ally, grant it +1|+1. An ally that costs 2 or less also gets Warcry.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -372,6 +372,28 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "warcry",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "cost",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 2
             }
           ]
         }

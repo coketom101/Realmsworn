@@ -585,3 +585,9 @@
 - Not yet seen on Thomas's real PC: the MUSIC & SOUNDS panel, the download, and the automatic fetch after the first in-game update to a version with the pack. CI checks the real Windows build with and without the pack (build-windows.yml).
 - Players who update by hand into a new, empty folder from a version that had all the audio inside also get the automatic fetch (the version that ran last is kept in the save folder); a brand-new install is only offered the download.
 - A pack saved beside the .exe is copied into %APPDATA%\Realmsworn once (the game folder may be read-only), so it takes its space twice until the player deletes the copy beside the game.
+
+## PC card art download (2026-12-08)
+- Not yet seen on Thomas's real PC: the CARD ART panel, the first download and the small fetch after an update.
+- A Pillow (libwebp) upgrade changes every picture's bytes, so the next update downloads the whole card art again; Pillow is pinned in the workflows for that reason. A build made outside CI with another Pillow does the same.
+- The first update from a version that shipped its pictures (2.5 and older) hashes the art folder once (a few seconds) before it knows what to fetch. If 2.5 was built with another Pillow than the pinned one, that first update downloads the whole art zip.
+- A full download needs about twice the art's size free on disk for a moment (the zip, then the pictures).

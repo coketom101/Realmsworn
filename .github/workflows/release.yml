@@ -1,7 +1,8 @@
 name: Release
 
-# Publishes a GitHub Release (tag v<version>) with the Windows zip, the PC music and sounds pack
-# (realmsworn-<version>-pc-audio.pck, which the Windows game downloads from this release's page), the Android APK, the
+# Publishes a GitHub Release (tag v<version>) with the Windows zip, the PC card art (realmsworn-<version>-pc-art.zip)
+# and the PC music and sounds pack (realmsworn-<version>-pc-audio.pck), which the Windows game downloads from this
+# release's page (after an update only the changed pictures, as byte ranges of the art zip), the Android APK, the
 # phone card art pack (realmsworn-<version>-phone-art.pck) and the phone music pack
 # (realmsworn-<version>-phone-music.pck), which the APK downloads from this release's page, as downloads, so the game
 # can be fetched straight from a phone or PC browser at github.com/<owner>/<repo>/releases.
@@ -58,6 +59,7 @@ jobs:
           git show ${{ github.sha }}:tools/windows/build_windows.sh > tools/windows/build_windows.sh
           git show ${{ github.sha }}:tools/windows/pc_art.py > tools/windows/pc_art.py
           git show ${{ github.sha }}:tools/windows/pc_audio.py > tools/windows/pc_audio.py
+          git show ${{ github.sha }}:tools/windows/pc_art_pack.py > tools/windows/pc_art_pack.py
           git show ${{ github.sha }}:tools/android/make_art_pack.gd > tools/android/make_art_pack.gd
           chmod +x tools/windows/build_windows.sh
           v=$(sed -n 's/^const VERSION = "\(.*\)"/\1/p' src/ui/main.gd)
@@ -86,7 +88,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow   # tools/windows/pc_art.py stores the pictures as WebP
+      # tools/windows/pc_art.py stores the pictures as WebP. Pinned: an update fetches only pictures whose bytes changed,
+      # and another Pillow (libwebp) could change every picture's bytes at once. Raise it on purpose, knowing the next
+      # update then downloads the whole card art again.
+      - run: pip install pillow==13.0.0
       - name: Build
         run: tools/windows/build_windows.sh ~/godot/godot build
       - uses: actions/upload-artifact@v4
@@ -94,6 +99,7 @@ jobs:
           name: release-windows
           path: |
             build/realmsworn-*-windows.zip
+            build/realmsworn-*-pc-art.zip
             build/realmsworn-*-pc-audio.pck
           if-no-files-found: error
           retention-days: 3
@@ -183,8 +189,10 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          Get-ChildItem dist -Filter *.zip | ForEach-Object { Expand-Archive $_.FullName -DestinationPath unzipped }
+          Get-ChildItem dist -Filter *-windows.zip | ForEach-Object { Expand-Archive $_.FullName -DestinationPath unzipped }
           $game = (Get-ChildItem unzipped -Directory | Select-Object -First 1).FullName
+          # Store copies carry every picture (the card art zip's art/ goes beside the exe; they never download it)
+          Get-ChildItem dist -Filter *-pc-art.zip | ForEach-Object { tar -xf $_.FullName -C $game }
           # Store copies never download: they carry the music and sounds pack beside the exe (installed at first start)
           Get-ChildItem dist -Filter *-pc-audio.pck | ForEach-Object { Copy-Item $_.FullName $game }
           Push-Location repo

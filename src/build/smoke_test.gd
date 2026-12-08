@@ -11,6 +11,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
+const PcArt = preload("res://src/content/pc_art.gd")
 
 const ARG = "--smoke-test"
 const TEMP = "user://smoke_test"
@@ -61,6 +62,20 @@ func _check_art(db):
 	if ArtPack.status() == "missing":
 		check("art pictures", ArtFolder.keyword_icon("barrier") != "", "phone art pack not installed; keyword icons only")
 		return
+	# A Windows zip build (src/content/pc_art.gd) ships only the keyword icons and an index of the card art download.
+	if PcArt.split():
+		var want = PcArt.index_files()
+		check("pc art index", want.size() > 300 and want.size() == int(PcArt.manifest().get("count", -1)),
+			"%d pictures in the index of %s" % [want.size(), PcArt.file_name()])
+		var status = PcArt.status()
+		if status == "missing":
+			check("art pictures", ArtFolder.keyword_icon("barrier") != "", "PC art not installed; keyword icons only")
+			return
+		# pictures beside the game (the download unzipped there): every one must match the index byte for byte,
+		# or updates would fetch them again
+		var have = PcArt.scan(PcArt.target_dir(), want)
+		check("pc art matches", have.size() == want.size(), "PC art %s, %d of %d pictures match the index in %s" % [
+			status, have.size(), want.size(), PcArt.target_dir()])
 	var counts = ArtFolder.count()
 	var total = 0
 	for k in counts:

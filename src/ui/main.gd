@@ -92,6 +92,8 @@ const CentreLine = preload("res://src/ui/centre_line.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
 const MusicPack = preload("res://src/content/music_pack.gd")
 const ArtDownload = preload("res://src/ui/art_download.gd")
+const PcArt = preload("res://src/content/pc_art.gd")
+const PcArtDownload = preload("res://src/ui/pc_art_download.gd")
 const Updater = preload("res://src/update/updater.gd")
 const UpdateService = preload("res://src/update/update_service.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
@@ -286,15 +288,28 @@ func _ready():
 	if _smoke_test_wanted():
 		_smoke_test.call_deferred()
 
-# ---------- phone card art (src/content/art_pack.gd) ----------
+# ---------- card art downloads: phones (src/content/art_pack.gd), Windows zip builds (src/content/pc_art.gd) ----------
+# The card art the main menu offers: the phone pack, or the PC picture download.
+func art_pack():
+	return PcArt if PcArt.split() else ArtPack
+
 func start_art_download() -> bool:
-	if art_download == null:
-		art_download = ArtDownload.new()
-		add_child(art_download)
-		art_download.finished.connect(_on_art_installed)
+	_make_art_download()
 	return art_download.start()
 
+func _make_art_download():
+	if art_download == null:
+		art_download = PcArtDownload.new() if PcArt.split() else ArtDownload.new()
+		add_child(art_download)
+		art_download.finished.connect(_on_art_installed)
+
 func install_art_file(path) -> Dictionary:
+	if PcArt.split():   # the art zip: unpacked on a thread, the menu shows its progress
+		_make_art_download()
+		var ok = art_download.install_file(path)
+		if screen == "menu":
+			show_menu()
+		return {"ok": ok, "error": "" if ok else "The card art is already downloading."}
 	var done = ArtPack.install(path)
 	_on_art_installed(done["ok"], ArtDownload.installed_text(ArtPack) if done["ok"] else str(done["error"]))
 	return done
@@ -322,7 +337,7 @@ func _on_music_installed(ok, text):
 		show_menu()
 
 func _on_art_installed(ok, text):
-	if ok:
+	if ok or PcArt.split():   # a PC download that stopped half way still brought pictures
 		CardWidget.clear_art_cache()
 		CardWidget._stamps.clear()
 	message = text
@@ -340,9 +355,15 @@ func _start_updater():
 		if screen == "menu" or screen == "settings":
 			menus.refresh_update_box())
 	updater.startup(SettingsModel.value(profile.get("settings", {}), "update_check"))
+	var started = false
 	if _auto_music_download(MusicPack.status(), MusicPack.auto_update(), before, VERSION) and start_music_download():
-		if screen == "menu":
-			show_menu()   # the notice column shows the download's progress
+		started = true
+	# PC card art: pictures already there (an older version's zip, or an update that brought new ones) are brought
+	# in step by themselves; usually only a few changed pictures download. A fresh install is offered it on the menu.
+	if PcArt.split() and PcArt.status() in ["unchecked", "outdated"] and start_art_download():
+		started = true
+	if started and screen == "menu":
+		show_menu()   # the notice column shows the download's progress
 
 # PC (2026-12-08): the music and sounds pack is fetched without asking when an update made the installed one
 # outdated, or when the player comes from an older version, which had all the audio inside (the first version with

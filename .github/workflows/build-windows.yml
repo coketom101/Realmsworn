@@ -1,7 +1,8 @@
 name: Build Windows
 
-# Builds the Windows game folder (Realmsworn.exe + .pck + art/) and uploads it as a zip artifact, and the music and
-# sounds pack (realmsworn-<version>-pc-audio.pck, tools/windows/pc_audio.py) as a second artifact.
+# Builds the Windows game folder (Realmsworn.exe + .pck + art/keywords) and uploads it as a zip artifact, plus the card
+# art download (realmsworn-<version>-pc-art.zip, tools/windows/pc_art_pack.py) and the music and sounds pack
+# (realmsworn-<version>-pc-audio.pck, tools/windows/pc_audio.py) as two more artifacts.
 # Runs on demand (Actions > Build Windows > Run workflow), on version tags (v0.31, v1.0.0, ...) and on pull requests
 # that change the build itself.
 # A second job scans the folder with Microsoft Defender (latest signatures; a false "virus" flag fails the job, see
@@ -23,6 +24,9 @@ on:
       - tools/android/make_art_pack.gd
       - src/content/music_pack.gd
       - src/content/phone_pack.gd
+      - src/content/pc_art.gd
+      - src/content/art_folder.gd
+      - src/ui/pc_art_download.gd
 
 concurrency:
   group: build-windows-${{ github.ref }}
@@ -38,6 +42,7 @@ jobs:
     outputs:
       name: ${{ steps.build.outputs.name }}
       audio: ${{ steps.build.outputs.audio }}
+      art: ${{ steps.build.outputs.art }}
     steps:
       - uses: actions/checkout@v4
       - name: Cache Godot and export templates
@@ -65,7 +70,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow   # tools/windows/pc_art.py stores the pictures as WebP
+      # tools/windows/pc_art.py stores the pictures as WebP; pinned like release.yml (updates fetch only changed bytes)
+      - run: pip install pillow==13.0.0
       - name: Build
         id: build
         run: |
@@ -73,6 +79,7 @@ jobs:
           name=$(basename build/realmsworn-*-windows.zip .zip)
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "audio=$(basename build/realmsworn-*-pc-audio.pck)" >> "$GITHUB_OUTPUT"
+          echo "art=$(basename build/realmsworn-*-pc-art.zip)" >> "$GITHUB_OUTPUT"
           ls -la build
       - name: Upload the game folder
         uses: actions/upload-artifact@v4
@@ -85,6 +92,13 @@ jobs:
         with:
           name: pc-audio-pack
           path: build/realmsworn-*-pc-audio.pck
+          compression-level: 0
+          if-no-files-found: error
+      - name: Upload the card art download
+        uses: actions/upload-artifact@v4
+        with:
+          name: pc-art
+          path: build/realmsworn-*-pc-art.zip
           compression-level: 0
           if-no-files-found: error
 
@@ -105,6 +119,10 @@ jobs:
         with:
           name: pc-audio-pack
           path: audio
+      - uses: actions/download-artifact@v4
+        with:
+          name: pc-art
+          path: artzip
       - name: Scan the game with Microsoft Defender
         shell: pwsh
         run: |
@@ -120,17 +138,24 @@ jobs:
           if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE RESULT: \d+ passed, 0 failed" -Quiet)) { Write-Error "Smoke test failed (exit $code)"; exit 1 }
           if (Select-String -Path smoke_output.txt -Pattern "SCRIPT ERROR" -Quiet) { Write-Error "Script errors found"; exit 1 }
           if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE pack sounds: ok music pack missing" -Quiet)) { Write-Error "the build without its music pack still holds the packed sounds"; exit 1 }
-      - name: Smoke test again with the music and sounds pack beside the exe
+          if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE art pictures: ok PC art not installed" -Quiet)) { Write-Error "the build without its card art download still holds the pictures"; exit 1 }
+      - name: Smoke test again with the music and sounds pack and the card art beside the exe
         shell: pwsh
         run: |
           # A pack file of the right name and size beside the game is installed into %APPDATA% at start-up
           # (MusicPack.beside_file), then every track and the keyword/region/champion sounds must load.
+          # The card art zip unpacked beside the game (as a player would) must match the build's index byte for byte
+          # (src/content/pc_art.gd: otherwise every update would fetch those pictures again), and the art must load.
           Copy-Item audio/*.pck game/
+          tar -xf (Get-ChildItem artzip/*.zip | Select-Object -First 1).FullName -C game
           cd game
           & .\Realmsworn.console.exe --headless -- --smoke-test 2>&1 | Tee-Object -FilePath smoke_audio_output.txt
           if (-not (Select-String -Path smoke_audio_output.txt -Pattern "SMOKE RESULT: \d+ passed, 0 failed" -Quiet)) { Write-Error "Smoke test with the pack failed"; exit 1 }
           if (-not (Select-String -Path smoke_audio_output.txt -Pattern "SMOKE pack sounds: ok music pack ready" -Quiet)) { Write-Error "the music pack was not installed from beside the exe"; exit 1 }
+          if (-not (Select-String -Path smoke_audio_output.txt -Pattern "SMOKE pc art matches: ok" -Quiet)) { Write-Error "the unpacked card art does not match the build's index"; exit 1 }
+          if (-not (Select-String -Path smoke_audio_output.txt -Pattern "SMOKE art loads: ok" -Quiet)) { Write-Error "the card art does not load"; exit 1 }
           Remove-Item *.pck -Exclude Realmsworn.pck
+          Get-ChildItem art -Directory | Where-Object Name -ne 'keywords' | Remove-Item -Recurse -Force
       - name: In-game update swap on real Windows
         shell: pwsh
         run: |

@@ -27,6 +27,10 @@ music and sounds) when you ask it to, and all of that comes from GitHub, where t
   keyword, region and champion sounds) from the same release page when you choose Download. On Windows it is
   also fetched without asking right after you updated the game, when the update brings newer music or you had the
   music before, so an update does not leave the game quieter.
+- **Card art on Windows.** The Windows download fetches its card pictures from the same release page when you
+  choose Download. After an update the game compares the pictures you have with the new version's list and fetches
+  only the changed ones (parts of the same file), without asking. Nothing about you or your pictures is sent: the
+  requests name only the file and which bytes of it.
 
 As with visiting any website, GitHub sees your device's internet address when these requests reach it, under
 GitHub's own privacy statement. Realmsworn receives nothing from these requests and runs no server of its own.

@@ -3024,6 +3024,11 @@ const PACK_WORDS = {
 	"music": {"node": "Music", "title": "MUSIC", "new_title": "NEW MUSIC", "filter": "Music",
 		"offer": "The full soundtrack, with music for every region and boss, is a separate download (%s) so the app stays small. Until then a few core tracks play.",
 		"newer": "This version has new music (%s). Your current music plays until you update."},
+	# the Windows zip build's picture download (src/content/pc_art.gd, a zip; updates fetch only changed pictures)
+	"art_pc": {"node": "Art", "title": "CARD ART", "new_title": "NEW CARD ART", "filter": "Card art", "ext": "*.zip",
+		"offer": "Card pictures are a separate download (%s) so the game download stays small. Until then cards show drawn art.",
+		"newer": "This version has new or changed card pictures (%s to download). Your current ones show until then.",
+		"check": "Your card pictures need a check against this version (up to %s to download, usually far less)."},
 	# the Windows build's pack (tools/windows/pc_audio.py) also holds the keyword, region and champion sounds
 	"music_pc": {"node": "Music", "title": "MUSIC & SOUNDS", "new_title": "NEW MUSIC & SOUNDS", "filter": "Music and sounds",
 		"offer": "The full soundtrack and the keyword, region and champion sounds are a separate download (%s) so the game download stays small. Until then a few core tracks and simpler sounds play.",
@@ -3031,10 +3036,12 @@ const PACK_WORDS = {
 }
 
 func _pack_words(kind) -> Dictionary:
-	return PACK_WORDS["music_pc"] if kind == "music" and ui.MusicPack.sounds() else PACK_WORDS[kind]
+	if kind == "music":
+		return PACK_WORDS["music_pc"] if ui.MusicPack.sounds() else PACK_WORDS["music"]
+	return PACK_WORDS["art_pc"] if ui.PcArt.split() else PACK_WORDS["art"]
 
 func _pack(kind):
-	return ui.MusicPack if kind == "music" else ui.ArtPack
+	return ui.MusicPack if kind == "music" else ui.art_pack()
 
 func _pack_download(kind):
 	return ui.music_download if kind == "music" else ui.art_download
@@ -3045,7 +3052,7 @@ func pack_busy(kind) -> bool:
 
 func _pack_wanted(kind) -> bool:
 	var hidden = ui.music_offer_hidden if kind == "music" else ui.art_offer_hidden
-	return pack_busy(kind) or (_pack(kind).status() in ["missing", "outdated"] and not hidden)
+	return pack_busy(kind) or (_pack(kind).status() in ["missing", "outdated", "unchecked"] and not hidden)
 
 func wants_art_offer() -> bool:
 	return _pack_wanted("art")
@@ -3074,7 +3081,8 @@ func _pack_offer(parent, kind):
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
-	var outdated = pack.status() == "outdated"
+	var status = pack.status()
+	var outdated = status in ["outdated", "unchecked"]
 	UITheme.heading(ui._add_label(v, w["new_title"] if outdated else w["title"], 14), 14, UITheme.GOLD, 3, 700)
 	var dl = _pack_download(kind)
 	if dl != null and (dl.busy or dl.installing):
@@ -3100,13 +3108,13 @@ func _pack_offer(parent, kind):
 			bar.value = dl.progress())
 		panel.add_child(timer)
 		return
-	ui._add_label(v, (w["newer"] if outdated else w["offer"]) % pack.size_text(), 14)
+	ui._add_label(v, (w["check"] if status == "unchecked" else w["newer"] if outdated else w["offer"]) % pack.size_text(), 14)
 	if dl != null and dl.last_error != "":
 		ui._add_label(v, dl.last_error, 13, Color(1.0, 0.6, 0.55)).name = nm + "Error"
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	v.add_child(row)
-	UITheme.primary(ui._add_button(row, "Download (%s)" % pack.size_text(), func():
+	UITheme.primary(ui._add_button(row, "Download" if status == "unchecked" else "Download (%s)" % pack.size_text(), func():
 		if kind == "music":
 			ui.start_music_download()
 		else:
@@ -3125,7 +3133,7 @@ func _pick_pack_file(kind):
 	var dialog = FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
-	dialog.filters = PackedStringArray(["*.pck ; " + _pack_words(kind)["filter"]])
+	dialog.filters = PackedStringArray([str(_pack_words(kind).get("ext", "*.pck")) + " ; " + _pack_words(kind)["filter"]])
 	dialog.title = "Choose %s" % _pack(kind).file_name()
 	if OS.has_feature("android"):
 		dialog.use_native_dialog = true   # the system file picker; it hands back a content:// path FileAccess can read

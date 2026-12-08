@@ -7,9 +7,12 @@ extends RefCounted
 #   so Godot doesn't import the pictures; the Android build imports them as compressed textures instead, see
 #   tools/android/stage_project.py, so there a picture is a resource, found with ResourceLoader)
 #   3. user://art (the game's save-data folder).
+# The PC card art download (src/content/pc_art.gd) installs beside the .exe; when that folder can't be written it
+# uses user://art_pack, which then comes first (it holds the newer pictures).
 const EXTS = ["png", "jpg", "jpeg", "webp"]
 const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds", "scenes", "regions", "region_crests"]
 
+const PC_ART_FALLBACK = "user://art_pack"   # PcArt.FALLBACK_DIR
 static var _found = {}          # "kind|id" -> path ("" when there is none)
 static var roots_override = []  # tests point this at their own folders
 # Pictures that content packs name with "image" (relics, powers, card items, keywords): "kind|id" -> path.
@@ -31,6 +34,8 @@ static func roots():
 	if not roots_override.is_empty():
 		return roots_override
 	var out = []
+	if DirAccess.dir_exists_absolute(PC_ART_FALLBACK):
+		out.append(PC_ART_FALLBACK)
 	if not OS.has_feature("editor"):
 		out.append(OS.get_executable_path().get_base_dir().path_join("art"))
 	out.append("res://art")

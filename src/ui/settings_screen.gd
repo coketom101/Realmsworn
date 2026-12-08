@@ -312,6 +312,7 @@ func _display(v):
 	_hint(v, "Light sweeps across card pictures, champion frames glow and sparks drift up through them. Reduce motion keeps the glow and stops the rest. Right-click a card, or hold a finger on it and let go, to see it full size with every keyword explained and every champion level.")
 	_choices(v, "Painted battle effects", "painted_fx", SettingsModel.CHOICES["painted_fx"])
 	_hint(v, "Painted fire, light, slashes and shards on hits, deaths, level-ups and big spells, with rings of bent air on the biggest blows. Light drops the bent air and burning cards and draws fewer pieces (Automatic picks it on phones).")
+	_toggle(v, "painted_pets", "Painted pets", "Hand-painted animated frames for Epic and Legendary pets and for Posy. Off draws them in the simpler code style.")
 
 func _sound(v):
 	UITheme.caption(ui._add_label(v, "VOLUME", 13))

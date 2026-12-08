@@ -1,6 +1,7 @@
 extends Control
 # Posy, Girlfriend mode's cheerleader (src/progression/girlfriend_mode.gd): a small portrait drawn in code (an
-# original character: pink pigtails, a heart clip and two pom-poms) under your name plate in battle. She cheers your
+# original character: silver pigtails, a heart clip and two pom-poms; painted frames from art/pets/posy.webp when
+# present, see pet_sprites.gd) under your name plate in battle. She cheers your
 # kills, Nexus hits and level-ups, pops beaten enemies into hearts, and when you sit on your move for a while (or tap
 # her) she suggests one, worked out by the AI as if it played your side. Lives on main (not the page), so the battle
 # redrawing after every move does not reset her; poll() reads the battle and does everything, so tests drive it
@@ -10,6 +11,7 @@ const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const PetSprites = preload("res://src/ui/pet_sprites.gd")
 
 const SIDE = 72.0          # the portrait's size
 const IDLE_HINT = 14.0     # seconds on your move before she offers a hint by herself
@@ -320,6 +322,25 @@ func _draw():
 			var f = clamp((t - mood_t) * 1.2 - j * 0.3, 0.0, 1.0)
 			if f > 0.0 and f < 1.0:
 				draw_arc(c, r + 6 + f * 30.0, 0, TAU, 40, Color(pink, 1.0 - f), 3.0 * (1.0 - f) + 1.0, true)
+	if PetSprites.has(SHEET):
+		_draw_painted(c, r, tilt, k, sad, think, still)
+	else:
+		_draw_code(c, r, tilt, k, sad, think, still, cheering, pink)
+	# thinking: a little gold "!" bobs over her head
+	if think > 0.05:
+		var ex = c + Vector2(r * 0.55, -r - 12 + (0.0 if still else sin(t * 6.0) * 2.0))
+		var gold = Color(UITheme.GOLD_BRIGHT, think)
+		draw_line(ex + Vector2(0, -7), ex + Vector2(0, 2), gold, 3.0, true)
+		draw_circle(ex + Vector2(0, 6), 1.8, gold)
+	# little hearts float up over her while she cheers
+	if cheering and not still:
+		for j in range(3):
+			var f = fmod((t - cheer_t) * 0.9 + j * 0.33, 1.0)
+			var hp = c + Vector2((j - 1) * r * 0.7 + sin(t * 3.0 + j) * 4.0, -r - 4 - f * 26.0)
+			HudWidgets.draw_heart(self, hp, 4.0 + 2.0 * (1.0 - f), Color(pink.lightened(0.2), (1.0 - f) * k))
+
+# Drawn in code: the fallback when her painted sheet is missing (or painted pets are off).
+func _draw_code(c, r, tilt, k, sad, think, still, cheering, pink):
 	# pom-poms: at her shoulders, thrown up above her head while she cheers
 	var shake = 0.0 if still else sin(t * 22.0) * 4.0 * k
 	for side in [-1, 1]:
@@ -340,8 +361,8 @@ func _draw():
 	draw_circle(o, r + 3, Color("#ffe6f2"))
 	draw_circle(o, r, Color("#3a1430"))
 	draw_circle(o + Vector2(0, -r * 0.2), r * 0.85, Color("#5a2048"))
-	var hair = Color("#f27fb2")
-	var hair_dark = Color("#c95790")
+	var hair = Color("#dfe2ee")   # silver (Thomas, 2026-12-08)
+	var hair_dark = Color("#9ea3bd")
 	var skin = Color("#ffe3d0")
 	var face = o + Vector2(0, r * 0.12)
 	var fr = r * 0.52
@@ -399,15 +420,29 @@ func _draw():
 	HudWidgets.draw_heart(self, face + Vector2(fr * 0.85, -fr * 0.95), 6.5 * beat, Color("#ff3d7f"))
 	draw_arc(o, r + 2, 0, TAU, 40, Color(pink, 0.9), 2.0, true)
 	draw_set_transform(Vector2.ZERO)
-	# thinking: a little gold "!" bobs over her head
+
+# Her painted frames: she stands in her portrait disc and pops out over its top edge.
+const SHEET = "posy"
+const PAINTED_SCALE = 1.45   # her frame's side, in portrait sides
+func painted_frame(k := cheer_amount(), sad := mood_amount("sad"), think := mood_amount("think")) -> String:
+	var still = UITheme.reduced_motion
+	if sad > 0.05:
+		return "sad"
+	if mood in ["dance", "shield"] and t - mood_t < float(MOOD_FOR.get(mood, 1.4)):
+		return "trick" if t - mood_t < 1.0 or still else "trick_end"
+	if k > 0.05:
+		return "happy_jump" if not still and abs(sin(t * 9.0)) > 0.5 else "happy"
 	if think > 0.05:
-		var ex = c + Vector2(r * 0.55, -r - 12 + (0.0 if still else sin(t * 6.0) * 2.0))
-		var gold = Color(UITheme.GOLD_BRIGHT, think)
-		draw_line(ex + Vector2(0, -7), ex + Vector2(0, 2), gold, 3.0, true)
-		draw_circle(ex + Vector2(0, 6), 1.8, gold)
-	# little hearts float up over her while she cheers
-	if cheering and not still:
-		for j in range(3):
-			var f = fmod((t - cheer_t) * 0.9 + j * 0.33, 1.0)
-			var hp = c + Vector2((j - 1) * r * 0.7 + sin(t * 3.0 + j) * 4.0, -r - 4 - f * 26.0)
-			HudWidgets.draw_heart(self, hp, 4.0 + 2.0 * (1.0 - f), Color(pink.lightened(0.2), (1.0 - f) * k))
+		return "trick_end"
+	return "idle_blink" if not still and fmod(t, 3.7) < 0.12 else "idle"
+
+func _draw_painted(c, r, tilt, k, sad, think, still):
+	var pink = GirlfriendMode.PINK
+	draw_set_transform(c, 0.0, Vector2.ONE)
+	draw_circle(Vector2.ZERO, r + 3, Color("#ffe6f2"))
+	draw_circle(Vector2.ZERO, r, Color("#1c1430"))
+	draw_circle(Vector2(0, -r * 0.2), r * 0.85, Color("#2e2050"))
+	draw_arc(Vector2.ZERO, r + 2, 0, TAU, 40, Color(pink, 0.9), 2.0, true)
+	draw_set_transform(c, tilt, Vector2.ONE)
+	PetSprites.draw_frame(self, SHEET, painted_frame(k, sad, think), Vector2(0, r * 0.92), SIDE * PAINTED_SCALE)
+	draw_set_transform(Vector2.ZERO)

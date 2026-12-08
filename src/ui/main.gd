@@ -30,6 +30,7 @@ const SeededCards = preload("res://src/content/seeded_cards.gd")
 const PlaystyleCounters = preload("res://src/content/playstyle_counters.gd")
 const DeckViewer = preload("res://src/ui/deck_viewer.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
+const PetSprites = preload("res://src/ui/pet_sprites.gd")
 const CardText = preload("res://src/ui/card_text.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
@@ -1088,6 +1089,7 @@ func apply_settings():
 	if UITheme.reduced_motion and BattleFx.Painted.quality == "full":
 		BattleFx.Painted.quality = "light"   # no bent-air rings or burning cards
 	CardShine.still = UITheme.reduced_motion
+	PetSprites.on = SettingsModel.value(settings, "painted_pets")
 	var ui_scale = SettingsModel.ui_text_scale(settings)
 	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
 	var phone_now = SettingsModel.phone_on(settings, TouchInput.is_phone())

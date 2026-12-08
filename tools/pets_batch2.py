@@ -626,7 +626,7 @@ def cosmetics_entries():
         out.append({"id": "pet_" + p["kind"], "slot": "pet", "name": p["name"], "text": p["text"], "tier": p["tier"], "unlock": unlock,
                     "look": {"kind": p["kind"], "perk": "base:pet_" + p["kind"]}})
     out.append({"id": "pet_none", "slot": "pet", "name": "No pet", "text": "Play without a pet (and without a pet's perk).",
-                "unlock": {"default": True}, "look": {"kind": ""}})
+                "unlock": {"default": True}, "starts_worn": True, "look": {"kind": ""}})   # no pet until you pick one (Thomas, 2026-12-08)
     return out
 
 

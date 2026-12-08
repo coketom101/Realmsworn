@@ -38,7 +38,8 @@ func test_pet_list():
 	check(pets.any(func(e): return str(e["look"].get("kind", "x")) == ""), "and a No pet choice")
 	var cos = Cosmetics.new({}, null, list)
 	check(cos.is_owned("pet_pebble") and cos.is_owned("pet_ripple") and not cos.is_owned("pet_cinder"), "the penguin and the otter are yours from the start")
-	check(cos.equipped("pet") == "pet_pebble" and Pets.kind_of(cos) == "pebble", "new players walk with Pebble")
+	check(cos.equipped("pet") == "pet_none" and Pets.kind_of(cos) == "", "no pet until you pick one (Thomas, 2026-12-08)")
+	check(cos.equip("pet_pebble") and Pets.kind_of(cos) == "pebble", "then the one you picked comes along")
 	completed = true
 
 func test_perks_in_a_run():
@@ -86,11 +87,12 @@ func test_ripple_pays_after_a_win():
 
 func test_main_gives_your_pet_to_new_runs():
 	var ui = make_ui(61)
+	ui.equip_cosmetic("pet_pebble")
 	check(ui.pet_bonus({}).get("pet_power", "") == "base:pet_pebble", "the pet you wear joins a new run")
 	check(ui.equip_cosmetic("pet_none"), "No pet can be worn")
 	check(not ui.pet_bonus({"gold": 1}).has("pet") and ui.pet_bonus({"gold": 1})["gold"] == 1, "No pet: no perk, other bonuses untouched")
 	check(not ui.equip_cosmetic("pet_cinder"), "a locked pet cannot be worn")
-	ui.equip_cosmetic("pet_pebble")
+	ui.equip_cosmetic("pet_none")
 	ui.free()
 	completed = true
 
@@ -125,7 +127,7 @@ func test_battle_pet():
 	ui.equip_cosmetic("pet_none")
 	pet.poll(0.1)
 	check(not pet.visible, "No pet: nobody at the table")
-	ui.equip_cosmetic("pet_pebble")
+	ui.equip_cosmetic("pet_none")
 	ui.free()
 	completed = true
 
@@ -202,7 +204,7 @@ func test_pets_page_and_adopting():
 	check(page.listed("yours").has("pet_pip") and not page.listed("yours").has("pet_comet"), "Yours lists the pets you have")
 	ui.profile["cosmetics"]["adopted"] = []
 	ui.profile["currencies"]["pet_treats"] = 0
-	ui.equip_cosmetic("pet_pebble")
+	ui.equip_cosmetic("pet_none")
 	ui.free()
 	completed = true
 
@@ -237,5 +239,27 @@ func test_pet_sounds():
 	check(ui.pet_sounds_played.back() == "pet_trick:nimbus", "Pet sounds off: quiet")
 	ui.profile["settings"].erase("pet_sounds")
 	pet.free()
+	ui.free()
+	completed = true
+
+# Thomas, 2026-12-08: with no pet picked, the penguin still walked beside the champion on the map.
+func test_no_pet_picked_means_no_pet_on_the_map():
+	var ui = make_ui(67)
+	ui.profile["cosmetics"]["equipped"].erase("pet")
+	check(ui.pet_kind() == "" and ui.pet_bonus({}).get("pet_power", "") == "", "nothing picked: no pet and no perk")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 316)
+	ui.show_run()
+	check(not ui.run.state.has("pet"), "the run starts without a pet")
+	check(ui.screen_root.find_child("MapPet", true, false) == null, "and none walks beside the champion")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.equip_cosmetic("pet_ripple")
+	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 316)
+	ui.show_run()
+	check(ui.run.state.get("pet", "") == "ripple" and ui.screen_root.find_child("MapPet", true, false) != null, "a picked pet walks beside the champion")
+	ui.equip_cosmetic("pet_none")
+	check(ui.pet_kind() == "", "picking No pet in the middle of a run hides it at once")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.equip_cosmetic("pet_none")
 	ui.free()
 	completed = true

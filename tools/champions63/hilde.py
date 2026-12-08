@@ -41,18 +41,18 @@ B.form("hilde", "Hilde Gantry", 3, 2, 4, [],
        "When summoned: Summon an Unmanned Ballista and take 1 Crew off your allies. Level up: 2 siege engines have "
        "been crewed.",
        [ab("on_summon", summon(X + "unmanned_ballista"), uncrew())],
-       "a broad-shouldered engineer in a leather apron and goggles, a huge wrench over her shoulder, a ballista behind",
+       "a grey-haired older woman siege-master in a dented steel helmet and long blue-grey greatcoat, raising a red signal flag on the deck of a wheeled siege tower",
        level_up=lu("crewed", 2, "hilde_2"))
 B.form("hilde_2", "Hilde, Yard Boss", 3, 3, 5, [],
        "When summoned and Round Start: Take 1 Crew off your allies. Round Start: Grant your constructs +1|+1. Level "
        "up: 4 siege engines have been crewed.",
        [ab("on_summon", uncrew()), rs(uncrew(), perm("all_allies", 1, 1, with_subtype="construct"))],
-       "the engineer shouting orders from a scaffold as a crew winches a siege tower upright",
+       "the helmeted siege-master in her blue-grey greatcoat waving her red flag as a crew winches a giant catapult arm back",
        level_up=lu("crewed", 4, "hilde_3"))
 B.form("hilde_3", "Hilde, Mistress of the Siege", 3, 5, 7, ["tough"],
        "Round Start: Summon an Unmanned Ballista, take 1 Crew off your allies and grant your constructs +2|+2.",
        [rs(summon(X + "unmanned_ballista"), uncrew(), perm("all_allies", 2, 2, with_subtype="construct"))],
-       "the engineer riding atop a colossal walking siege engine as a whole army of engines rolls behind her")
+       "the helmeted grey-haired siege-master standing on the roof of a colossal rolling siege fortress, red flag streaming, a column of war engines behind")
 
 # siege engines
 engine("unmanned_ballista", "Unmanned Ballista", 3, 5, 4, [], 1, "", [], "common",
@@ -157,9 +157,9 @@ ch.story = [("The Stuck Gate", "The gate of {adventure} has been stuck shut for 
              "His engines did not need a crew. They did not need to work either, it turned out."),
             ("The Great Siege", "An iron fortress in {adventure} has never fallen.",
              "Hilde built an engine taller than its walls. It fell by lunchtime.")]
-ch.look = ("a broad-shouldered woman engineer in a leather apron and goggles, a huge wrench over her shoulder",
+ch.look = ("a grey-haired older woman siege-master in a dented steel helmet and long blue-grey greatcoat",
            "a smoky gantry yard full of half-built siege engines, cranes and chains")
-ch.final_look = "the engineer riding atop a colossal walking siege engine as a whole army of engines rolls behind her"
+ch.final_look = "the helmeted grey-haired siege-master standing on the roof of a colossal rolling siege fortress, red flag streaming, a column of war engines behind"
 ch.star_motif = "a gear wheel inside a siege wheel"
 ch.relic_look = "a rolled-up blueprint of a siege engine held with brass clips, glowing lines on it"
 

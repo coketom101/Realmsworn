@@ -41,19 +41,19 @@ B.form("halja", "Halja Fivefold", 4, 3, 6, [KEYSHARD],
        "When summoned: Draw a Key Shard. Round End: If you hold 3 different Key Shards, count it. Level up: Counted "
        "once.",
        [ab("on_summon", seek()), re_(ctr("halja_three"), cond=held(3))],
-       "a grey-haired woman, an ice-warden in a white fur cloak, holding one glowing shard of a broken key",
+       "a stout middle-aged woman vault-warden with short black hair, a dark red quilted coat and a heavy iron key-ring belt, holding one glowing shard of a broken key",
        level_up=lu("halja_three", 1, "halja_2"))
 B.form("halja_2", "Halja, Keeper of Four", 4, 4, 7, [KEYSHARD, "tough"],
        "When summoned and Round Start: Draw a Key Shard. Round End: If you hold 4 different Key Shards, count it. "
        "Level up: Counted once.",
        [ab("on_summon", seek()), rs(seek()), re_(ctr("halja_four"), cond=held(4))],
-       "the woman ice-warden in a frozen vault, four glowing key shards floating around her hands",
+       "the black-haired vault-warden in her dark red quilted coat in a frozen vault, four glowing key shards floating around her hands",
        level_up=lu("halja_four", 1, "halja_3"))
 B.form("halja_3", "Halja, the Fivefold Key", 4, 5, 9, [KEYSHARD, "tough"],
        "When summoned: Draw a Key Shard. Round Start: Create a random Key Shard. Grant all allies +1|+1 for each "
        "different Key Shard you hold.",
        [ab("on_summon", seek()), rs(RANDOM_SHARD, perm("all_allies", HELD, HELD))],
-       "the woman ice-warden before a vast frozen door, the five-shard key whole and blazing in her hand")
+       "the black-haired vault-warden in her dark red quilted coat before a vast frozen door with five keyholes, the whole five-shard key blazing in her hand")
 
 # the five shards
 for key, name, text, effects, target, look in [
@@ -163,9 +163,9 @@ ch.story = [("The Shard in the Ice", "A Key Shard has turned up frozen in a lake
              "Halja found it in the last place she looked. It was in her own pocket. It always is."),
             ("The Door Under Hrimhall", "Someone in {adventure} has the whole key and means to use it.",
              "Halja took the key back at the very threshold. She did not look through the door. Nearly.")]
-ch.look = ("a grey-haired woman, an ice-warden in a white fur cloak, holding one glowing shard of a broken key",
+ch.look = ("a stout black-haired woman vault-warden in a dark red quilted coat with an iron key-ring belt",
            "a vast frozen vault under a mountain hall, a great sealed door of black ice")
-ch.final_look = "the woman ice-warden before a vast frozen door, the five-shard key whole and blazing in her hand"
+ch.final_look = "the black-haired vault-warden in her dark red quilted coat before a vast frozen door with five keyholes, the whole five-shard key blazing in her hand"
 ch.star_motif = "a five-pointed key made of ice shards"
 ch.relic_look = "an iron key ring holding five empty hooks and one glowing shard of ice"
 

@@ -26,17 +26,17 @@ ch = B.champion("hettle", "Hettle Mossbrood", "Mossmother", TW, "the dripping ho
 B.form("hettle", "Hettle Mossbrood", 3, 2, 4, [COALESCE],
        "When summoned: Summon 2 Moss Sprouts. Level up: Your followers have coalesced twice.",
        [ab("on_summon", sprouts(2))],
-       "a stooped old woman made of moss and bark, a basket of tiny green moss creatures on her hip",
+       "a plump rosy-cheeked middle-aged woman with wild auburn hair full of moss and tiny flowers, sitting cross-legged on a mossy stump, small green moss creatures in her lap merging into one",
        level_up=lu("coalesced", 2, "hettle_2"))
 B.form("hettle_2", "Hettle, Broodmother", 3, 3, 5, [COALESCE],
        "When summoned and Round Start: Summon a Moss Sprout. Level up: Your followers have coalesced 4 times.",
        [ab("on_summon", sprouts()), rs(sprouts())],
-       "the moss-woman standing in a hollow full of small green creatures climbing over each other",
+       "the plump auburn-haired woman laughing in a hollow as small green moss creatures pile up and merge into a bigger one",
        level_up=lu("coalesced", 4, "hettle_3"))
 B.form("hettle_3", "Hettle, the Mossmother", 3, 5, 7, [COALESCE, "regeneration"],
        "Round Start: Summon 2 Moss Sprouts. When an ally coalesces: Grant it +2|+2 and Overwhelm.",
        [rs(sprouts(2)), ab("ally_coalesces", perm("event_unit", 2, 2), grant("event_unit", "overwhelm"))],
-       "the moss-woman grown huge, a walking hill of moss and roots with giant green beasts at her feet")
+       "the plump auburn-haired woman riding on the back of a towering beast made of a hundred merged moss creatures")
 
 # Coalesce followers and what they become
 B.unit("moss_sprout", "Moss Sprout", 1, 1, 2, [COALESCE], "", [], "common",
@@ -145,9 +145,9 @@ ch.story = [("The Lost Sprouts", "Three of Hettle's moss sprouts wandered off in
              "The wolves found three bramble pups. Then they found one bramble wolf, and ran."),
             ("The Green Tide", "The forest of {adventure} has been cut down to the stumps.",
              "Hettle walked through it once, slowly. Behind her the whole valley turned green.")]
-ch.look = ("a stooped old woman made of moss and bark, a basket of tiny green moss creatures on her hip",
+ch.look = ("a plump rosy-cheeked middle-aged woman with wild auburn hair full of moss and tiny flowers",
            "a damp green forest hollow full of moss, mushrooms and dripping roots")
-ch.final_look = "the moss-woman grown huge, a walking hill of moss and roots with giant green beasts at her feet"
+ch.final_look = "the plump auburn-haired woman riding on the back of a towering beast made of a hundred merged moss creatures"
 ch.star_motif = "three small moss balls joining into one"
 ch.relic_look = "a woven reed basket overflowing with soft green moss and two blinking eyes"
 

@@ -23,18 +23,18 @@ ch = B.champion("sorrel", "Sorrel Blackthorn", "Nightshade", HF, "the poison gar
 B.form("sorrel", "Sorrel Blackthorn", 3, 4, 4, [BANE, "quick_attack"],
        "When summoned: Grant your weakest other ally Bane. Level up: Bane has killed 3 units.",
        [ab("on_summon", bane("weakest_other_ally"))],
-       "a pale herb-witch in black gloves and a thorn-crowned hood, holding a sprig of nightshade",
+       "a sharp-featured young poisoner with short silver-white hair, a black lace collar, long black gloves and a wide-brimmed black gardening hat, holding a sprig of nightshade in a glasshouse",
        level_up=lu("bane_kills", 3, "sorrel_2"))
 B.form("sorrel_2", "Sorrel, the Nightshade", 3, 5, 5, [BANE, "quick_attack"],
        "Round Start: Grant your weakest ally Bane. Level up: Bane has killed 6 units.",
        [rs(bane("weakest_ally"))],
-       "the witch walking through a garden of black flowers that turn their heads to follow her",
+       "the silver-haired poisoner in her wide-brimmed black hat walking through a glasshouse of black flowers that turn their heads to follow her",
        level_up=lu("bane_kills", 6, "sorrel_3"))
 B.form("sorrel_3", "Sorrel, Queen of Poisons", 3, 6, 7, [BANE, "quick_attack", "regeneration"],
        "Round Start: Grant all allies Bane this round. When an ally with Bane kills a unit: Grant it +1|+1.",
        [rs(bane("all_allies", "round")),
         ab("ally_kills", perm("event_unit", 1, 1), cond=cond("event_unit_has_keyword", keyword=BANE))],
-       "the witch enthroned in a bower of black thorns, her poison garden stretching to the horizon")
+       "the silver-haired poisoner in her wide-brimmed black hat seated in a wrought-iron garden chair, her glowing poison garden stretching to the horizon")
 
 # own cards
 B.unit("toxic_toad", "Toxic Toad", 1, 3, 2, [BANE], "", [], "common",
@@ -131,9 +131,9 @@ ch.story = [("The Uninvited Guest", "A knight from {adventure} came to trample S
              "They traded gifts. Only Sorrel wore gloves."),
             ("The Black Bloom", "The great black rose of {adventure} blooms once a century.",
              "Sorrel picked it at midnight. Every thorn in the Hollowfen turned to follow her home.")]
-ch.look = ("a pale herb-witch in black gloves and a thorn-crowned hood, holding a sprig of nightshade",
+ch.look = ("a sharp-featured young poisoner with short silver-white hair and a wide-brimmed black gardening hat",
            "a dark walled garden of black roses and glowing green fungus in a misty fen")
-ch.final_look = "the witch enthroned in a bower of black thorns, her poison garden stretching to the horizon"
+ch.final_look = "the silver-haired poisoner in her wide-brimmed black hat seated in a wrought-iron garden chair, her glowing poison garden stretching to the horizon"
 ch.star_motif = "a black thorn with a green drop on its tip"
 ch.relic_look = "a single black rose seed glowing faintly green in a gloved palm"
 

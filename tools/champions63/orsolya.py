@@ -33,19 +33,19 @@ ch = B.champion("orsolya", "Orsolya and Imre", "The Twin Flames", CH, "the bello
 B.form("orsolya", "Orsolya", 3, 3, 4, [PARTNERS],
        "Partners with Imre. When summoned: Create an Imre in hand. Level up: Partners have joined once.",
        [ab("on_summon", fuse(FORMS, "imre"), create(X + "imre"))],
-       "a tall woman smith with a braid of red hair and a great hammer, sparks around her, a forge behind",
+       "a dark-haired woman glassblower with a leather mask pushed up on her head, turning a glowing ball of molten glass on a long iron pipe in a glass furnace",
        level_up=lu("fused", 1, "orsolya_2"))
 B.form("orsolya_2", "Orsolya, Twin Flame", 3, 4, 5, [PARTNERS],
        "Partners with Imre. Round Start: Grant your Partners +1|+1 and create an Imre in hand. Level up: Partners "
        "have joined 3 times.",
        [ab("on_summon", fuse(FORMS, "imre")), rs(GROW, create(X + "imre"))],
-       "the woman smith and a young man at the bellows working one glowing anvil together, flames rising",
+       "the dark-haired glassblower and a lanky shaven-headed young man shaping one huge glowing glass sculpture together on two pipes",
        level_up=lu("fused", 3, "orsolya_3"))
 B.form("orsolya_3", "Orsolya and Imre, One Fire", 3, 7, 7, [PARTNERS, "overwhelm"],
        "Partners with Imre. Round Start: Grant your Partners +2|+2. When I attack: Deal 2 to all enemies.",
        [ab("on_summon", fuse(FORMS, "imre")), rs(perm("all_allies", 2, 2, with_keyword=PARTNERS)),
         ab("on_attack", dmg("all_enemies", 2))],
-       "a sister and brother smith back to back wreathed in one great column of fire, hammer and tongs raised")
+       "a dark-haired sister and shaven-headed brother back to back inside a spinning sphere of molten glass and fire, iron pipes raised")
 pair_unit("imre", "Imre, the Bellows Boy", 3, 3, 2, ["quick_attack"], FORMS, "imre",
           "Partners with Orsolya.", [], "epic",
           "a wiry young man with soot on his face pumping a huge leather bellows, sparks swirling", subtypes=["smith"])
@@ -147,9 +147,9 @@ ch.story = [("The Cold Forge", "The great forge of {adventure} has gone cold.",
              "The twins beat both of them. Then they hired both of them."),
             ("One Fire", "A thing of living ice sleeps under {adventure}.",
              "Alone, either twin would have frozen. Together they made a fire it could not put out.")]
-ch.look = ("a tall woman smith with a red braid and a great hammer beside a wiry young man at a bellows",
+ch.look = ("a dark-haired woman glassblower with a leather mask pushed up beside a lanky shaven-headed young man",
            "a roaring double forge in a cavern of black rock and lava")
-ch.final_look = "a sister and brother smith back to back wreathed in one great column of fire, hammer and tongs raised"
+ch.final_look = "a dark-haired sister and shaven-headed brother back to back inside a spinning sphere of molten glass and fire, iron pipes raised"
 ch.star_motif = "two flames twined into one"
 ch.relic_look = "a single glowing ember held in two cupped hands"
 

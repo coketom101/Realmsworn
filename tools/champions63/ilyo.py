@@ -30,17 +30,17 @@ ch = B.champion("ilyo", "Master Ilyo Stillwater", "The Still Palm", SW, "the mou
 B.form("ilyo", "Master Ilyo Stillwater", 3, 3, 5, [MOVE],
        "Signature Move, Palm Strike (1 mana): Deal 1 to the strongest enemy. Grant me +1|+0. Level up: You've used "
        "your move 2 times.", [],
-       "an old bald monk with a long white beard in simple grey robes, one open palm raised, eyes calm",
+       "a small wiry old master with a long white topknot and a drooping white moustache, in a sleeveless rust-red training gi, balanced on one foot on a wooden post above a misty river",
        level_up=lu("moves", 2, "ilyo_2"))
 B.form("ilyo_2", "Ilyo, the Flowing Palm", 3, 4, 6, [MOVE],
        "Signature Move, Flowing Palm (1 mana): Deal 2 to the strongest enemy. Grant me +1|+1. Level up: You've used "
        "your move 5 times.", [],
-       "the old monk mid-step, one palm forward, a ripple of air bending the grass around him",
+       "the wiry old master with the white topknot and rust-red gi striking with one palm, a ripple of air flattening the river reeds",
        level_up=lu("moves", 5, "ilyo_3"))
 B.form("ilyo_3", "Ilyo, the Still Palm", 3, 6, 8, [MOVE, "elusive"],
        "Signature Move, Thousand Palms (2 mana): Deal 2 to all enemies. Grant me +1|+1 and your other allies "
        "+1|+0.", [],
-       "the old monk standing perfectly still as a thousand glowing palm prints fill the air around him, stars above")
+       "the wiry old master with the white topknot and rust-red gi standing on the water itself as a thousand glowing palm prints fill the air, stars above")
 for c in B.cards:   # B.form takes no extra fields: each form carries its own move
     key = c["id"].split(":")[-1]
     if key in MOVES:
@@ -147,9 +147,9 @@ ch.story = [("The Rude Student", "A loud young fighter in {adventure} wants to t
              "They showed him all hundred. He showed them one."),
             ("The Still Point", "At the heart of {adventure} is a storm that never stops.",
              "Ilyo stepped into the eye of it and stood still. The storm stopped to watch.")]
-ch.look = ("an old bald monk with a long white beard in simple grey robes, one open palm raised",
+ch.look = ("a small wiry old master with a long white topknot and drooping white moustache in a rust-red training gi",
            "a mountain dojo under a sky full of quiet stars")
-ch.final_look = "the old monk standing perfectly still as a thousand glowing palm prints fill the air around him"
+ch.final_look = "the wiry old master with the white topknot and rust-red gi standing on the water itself as a thousand glowing palm prints fill the air, stars above"
 ch.star_motif = "an open palm inside a ring of stars"
 ch.relic_look = "a smooth old wooden walking stick wrapped in a grey cloth"
 

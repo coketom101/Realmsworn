@@ -35,20 +35,20 @@ ch = B.champion("raskol", "Raskol Deepfield", "The Landshaper", FM, "the deep va
 B.form("raskol", "Raskol Deepfield", 3, 5, 7, [],
        "When summoned: Create a random Terrain in hand. Level up: Your Terrains have lasted 3 rounds.",
        [ab("on_summon", random_terrain())],
-       "a huge bearded giant in furs with a stone maul, frost spreading from his feet across the ground",
+       "a towering clean-shaven giant with grey granite skin and ice crystals growing from his shoulders, in a long leather surveyor's coat, planting a carved stone marker into frozen ground",
        level_up=lu("terrain_rounds", 3, "raskol_2"))
 B.form("raskol_2", "Raskol, Shaper of Valleys", 3, 6, 8, ["tough"],
        "Round Start: If you have a landmark, grant all allies +1|+0. Otherwise create a random Terrain in hand. Level "
        "up: Your Terrains have lasted 7 rounds.",
        [rs(when(perm("all_allies", 1, 0), HAS_LAND), when(random_terrain(), cmp({"count": "landmarks"}, "<", 1)))],
-       "the giant striking the ground with his maul, a whole valley cracking into ice and stone around him",
+       "the granite-skinned giant in the surveyor's coat pressing a carved stone marker down, a whole valley cracking open into ice and stone",
        level_up=lu("terrain_rounds", 7, "raskol_3"))
 B.form("raskol_3", "Raskol, the Living Mountain", 3, 8, 10, ["tough"],
        "Round Start: If you have a landmark, grant all allies +1|+1 and deal 1 to all enemies. Otherwise create a "
        "random Terrain in hand.",
        [rs(when(perm("all_allies", 1, 1), HAS_LAND), when(dmg("all_enemies", 1), HAS_LAND),
            when(random_terrain(), cmp({"count": "landmarks"}, "<", 1)))],
-       "the giant grown as tall as a mountain, glaciers for shoulders, the land reshaping in his footsteps")
+       "the granite-skinned giant grown as tall as a mountain, crystal ice spires on his shoulders, unrolling the land like a map in his footsteps")
 
 terrain("frozen_tundra", "Frozen Tundra", 2, "Grant all allies +0|+1.", [perm("all_allies", 0, 1)], "common",
         "a flat endless tundra of white snow under a pale sky")
@@ -148,9 +148,9 @@ ch.story = [("The Wrong Valley", "The army waiting in {adventure} chose the grou
              "Raskol made a new one. It is a little to the left."),
             ("The Last Mountain", "An old power in {adventure} wants to flatten the world.",
              "Raskol stood up. It turned out he was the mountain.")]
-ch.look = ("a huge bearded giant in furs with a stone maul, frost spreading from his feet",
+ch.look = ("a towering clean-shaven giant with grey granite skin and ice crystals on his shoulders",
            "a deep snowy valley under a vast glacier wall")
-ch.final_look = "the giant grown as tall as a mountain, glaciers for shoulders, the land reshaping in his footsteps"
+ch.final_look = "the granite-skinned giant grown as tall as a mountain, crystal ice spires on his shoulders, unrolling the land like a map in his footsteps"
 ch.star_motif = "a mountain peak over a snowflake"
 ch.relic_look = "a rolled map of ice and mountains drawn on sealskin"
 

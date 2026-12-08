@@ -65,6 +65,7 @@ const DeckStack = preload("res://src/ui/deck_stack.gd")
 const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
+const EnemyIntent = preload("res://src/ui/enemy_intent.gd")
 const Cheerleader = preload("res://src/ui/cheerleader.gd")
 const Pets = preload("res://src/progression/pets.gd")
 const BattlePet = preload("res://src/ui/battle_pet.gd")
@@ -188,6 +189,7 @@ var bundled_packs_root = "res://content/packs"   # packs that ship with the game
 var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
+var battle_trial = ""     # the battle trial taken for this stop (AdventureRun.trial_for), "" when none
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
 var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
@@ -685,6 +687,7 @@ func start_run_battle():
 			tutorial = Tutorial.new(lesson)
 	battle_name = cfg["name"]
 	battle_effect = str(cfg.get("node_effect", ""))
+	battle_trial = str(cfg.get("trial", ""))
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
 	# A battle that starts fresh opens with the VS intro (Realmsworn 2.0); a resumed one goes straight on.
@@ -832,6 +835,7 @@ func start_config(enc, seed_value = -1):
 		enc["rules"] = Combat.RULES   # a new battle plays the current rules (Combat.RULES); replays name theirs
 	battle_config = enc
 	battle_effect = ""
+	battle_trial = ""
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	seed_used = seed_value
@@ -2479,6 +2483,8 @@ func _top_bar(box):
 	title.tooltip_text = title.text   # a squeezed title ends in "...": the whole name shows on hover or a held finger
 	title.mouse_filter = Control.MOUSE_FILTER_PASS
 	_effect_chip(rest)
+	_intent_chip(rest)
+	_trial_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)
 	_season_chip(rest)
@@ -2567,7 +2573,54 @@ func _gambit_chip(bar) -> Variant:
 	bar.add_child(chip)
 	return chip
 
+# Enemy intent (src/ui/enemy_intent.gd): what the enemy's powers do at this Round End, at the next Round Start and
+# when its Nexus falls to half, as an amber chip in the top bar; hover or tap lists them all.
+func _intent_chip(bar) -> Variant:
+	if game == null or watching or not ai_enabled:
+		return null
+	var s = EnemyIntent.summary(game, FOE)
+	if s.is_empty():
+		return null
+	var chip = Button.new()
+	chip.name = "IntentChip"
+	chip.text = "\u26a0 " + EnemyIntent.chip_text(s)
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(1.0, 0.72, 0.35))
+	var f = UITheme.symbols()
+	if f != null:
+		chip.add_theme_font_override("font", f)
+	var text = "Enemy intent\n" + EnemyIntent.describe(s)
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(_on_inspect.bind(text))
+	var first = s.get("round_end", s.get("next_round", []))
+	if not first.is_empty():
+		chip.set_meta("ref_source", first[0]["id"])   # the cards and keywords it names beside it (ref_peek.gd)
+	bar.add_child(chip)
+	return chip
+
 # The enemy effect of this adventure stop, as a chip in the top bar; hover shows what it does.
+# The battle trial you took for this stop: an amber chip with the gold it pays on a win.
+func _trial_chip(bar) -> Variant:
+	var src = db.ability_source(battle_trial) if battle_trial != "" and run != null else null
+	if src == null:
+		return null
+	var chip = Button.new()
+	chip.name = "TrialChip"
+	chip.text = "TRIAL: " + str(src["name"]).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color("#ffb85a"))
+	var gold = int(run.state.get("trial", {}).get("gold", 0))
+	var text = "Battle trial: %s\n%s\nWin this battle for %d extra gold." % [src["name"], str(src["text"]), gold]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(_on_inspect.bind(text))
+	chip.set_meta("ref_source", battle_trial)
+	bar.add_child(chip)
+	return chip
+
 func _effect_chip(bar) -> Variant:
 	var src = db.ability_source(battle_effect) if battle_effect != "" else null
 	if src == null:
@@ -2749,6 +2802,14 @@ func _nexus_orb(side):
 		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
 		orb.shape = str(nl.get("shape", "planet"))
 	nexus_widgets[side] = orb
+	if side == FOE and ai_enabled and not watching:   # a boss phase still to come: marked on the enemy Nexus
+		var ph = EnemyIntent.phase(game, FOE)
+		if not ph.is_empty():
+			orb.phase_at = int(ph["at"])
+			var names = []
+			for e in ph["powers"]:
+				names.append("%s: %s" % [e["name"], e["text"]])
+			orb.tooltip_text += "\nAt %d health: %s" % [orb.phase_at, "\n".join(PackedStringArray(names))]
 	if game.phase == "mulligan":
 		orb.modulate = MULLIGAN_DIM   # astralab dims the table while you choose your opening hand
 	# Siege spells can aim at a Nexus: it is a target like a unit (arrow snapping, drops, clicks)
@@ -5506,6 +5567,19 @@ func screenshot_setup(scenario):
 	if scenario.begins_with("guided_") or scenario.begins_with("codex"):   # guided adventure and Codex shots
 		_guided_codex_shot(scenario)
 		return
+	if scenario == "trial_map" or scenario == "trial_preview":   # battle trials: the map badge and the stop preview
+		for s in range(300, 380):
+			saves.delete_run(PROFILE)
+			start_adventure("base:adv_ashen_road", "base:starter_veyra", s)
+			run.enter("boon0")
+			run.choose_reward(0)
+			for o in run.available_nodes():
+				if run.trial_for(run.node(o)) != "":
+					show_run()
+					if scenario == "trial_preview":
+						adventure_ui.open_stop_preview(o)
+					return
+		return
 	match scenario:
 		"tournament_setup", "tournament_bracket", "tournament_rr", "sandbox_setup":
 			if scenario == "sandbox_setup":
@@ -6223,18 +6297,22 @@ func screenshot_setup(scenario):
 			progression.save_relic_build("base:champ_veyra", "Burn")
 			menus.champion_tab = "relics"
 			menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
+		"map", "reward", "shop", "event", "adventure_combat", "enemy_intent", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
 				return
 			run.enter("boon0")   # the opening power
 			run.choose_reward(0)
-			if scenario == "adventure_combat" or scenario == "run_intro":
+			if scenario in ["adventure_combat", "enemy_intent", "run_intro"]:
 				run.enter("a1")
 				show_run()
-				if scenario == "adventure_combat":
+				if scenario != "run_intro":
 					_on_confirm_mulligan()
+				if scenario == "enemy_intent":   # a boss's warnings: a Round Start power from round 3 and a half-health phase
+					game.players[FOE]["powers"] += ["base:boss_rime_matron", "base:boss_brass_foreman"]
+					game.round_num = 2
+					_refresh()
 				return
 			run.state["gold"] = 80
 			run.enter("a1")

@@ -96,71 +96,98 @@ class ChampionToken extends Control:
 			draw_circle(c, r, Color(0.14, 0.16, 0.3))
 		draw_arc(c, r + 1.5, 0, TAU, 40, UITheme.GOLD_BRIGHT, 3.0, true)
 
+# PoC's corner portrait (2026-12-08): the champion's face in a gold ring with its level on a badge at the foot.
+class RoundPortrait extends Button:
+	const UITheme = preload("res://src/ui/ui_theme.gd")
+	const CardWidget = preload("res://src/ui/card_widget.gd")
+	var art_file = ""
+	var level = 0
+
+	func setup_round(file, lvl, side = 84.0) -> Button:
+		art_file = str(file)
+		level = int(lvl)
+		text = ""
+		flat = true
+		focus_mode = Control.FOCUS_NONE
+		custom_minimum_size = Vector2(side, side)
+		mouse_entered.connect(queue_redraw)
+		mouse_exited.connect(queue_redraw)
+		return self
+
+	func _draw():
+		var c = size / 2.0 - Vector2(0, 4)
+		var r = min(size.x, size.y) / 2.0 - 8.0
+		for i in range(5):
+			draw_circle(c, r + 8 - i * 1.5, Color(0.55, 0.85, 1.0, 0.04 + i * 0.025))
+		draw_circle(c, r + 3, Color(0.02, 0.03, 0.09, 0.95))
+		var tex = CardWidget.texture_for(self, art_file, 128) if art_file != "" else null
+		if tex != null:
+			var ts = tex.get_size()
+			var side_len = min(ts.x, ts.y) * 0.62
+			var src = Rect2(Vector2((ts.x - side_len) * 0.5, ts.y * 0.08), Vector2(side_len, side_len))
+			var pts = PackedVector2Array()
+			var uvs = PackedVector2Array()
+			for i in range(36):
+				var a = TAU * i / 36.0
+				var d = Vector2(cos(a), sin(a))
+				pts.append(c + d * r)
+				uvs.append((src.position + src.size * (Vector2(0.5, 0.5) + d * 0.5)) / ts)
+			draw_colored_polygon(pts, Color.WHITE, uvs, tex)
+		else:
+			draw_circle(c, r, Color(0.14, 0.16, 0.3))
+		draw_arc(c, r + 1.5, 0, TAU, 48, UITheme.GOLD_BRIGHT if is_hovered() else UITheme.GOLD, 3.0, true)
+		if level > 0:
+			var b = c + Vector2(0, r + 2)
+			draw_circle(b, 13, Color(0.02, 0.03, 0.09))
+			draw_arc(b, 13, 0, TAU, 24, UITheme.GOLD, 2.0, true)
+			var font = UITheme.display(700, 0)
+			if font == null:
+				font = get_theme_default_font()
+			var t = str(level)
+			var fs = 13
+			var w = font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			draw_string(font, b + Vector2(-w / 2.0, fs * 0.36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UITheme.GOLD_BRIGHT)
+
 # ---------- stop preview ----------
 
 # A panel in the middle of the map saying what waits at a battle stop, with its go button (when you can go there)
 # and Close. screens: the AdventureScreens; n: the stop; can_go: it is open.
+# The enemy panel (Thomas, 2026-12-08, PoC's flow): a tall panel down the right of the map with the enemy's painting
+# at the top, who they are and a line in their voice, their powers, the trial and the stop's details, and FIGHT at
+# the foot. Tapping the map beside it closes it.
+const PANEL_W = 470.0
+const PHONE_PANEL_W = 500.0
 static func stop_preview(screens, n, can_go) -> Control:
 	var veil = ColorRect.new()
 	veil.name = "StopPreview"
-	veil.color = Color(0.0, 0.0, 0.03, 0.6)
+	veil.color = Color(0.0, 0.0, 0.03, 0.35)
 	veil.set_anchors_preset(Control.PRESET_FULL_RECT)
 	veil.mouse_filter = Control.MOUSE_FILTER_STOP
 	veil.z_index = 30
 	veil.gui_input.connect(func(e):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			screens.close_stop_preview())
-	var centre = CenterContainer.new()
-	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
-	centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	veil.add_child(centre)
 	var panel = PanelContainer.new()
 	panel.name = "StopPreviewPanel"
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
-	panel.custom_minimum_size = Vector2(520, 0)
+	var sb = UITheme.glass(false, 0)
+	sb.bg_color = Color(0.03, 0.04, 0.10, 0.97)
+	sb.border_color = Color(UITheme.GOLD, 0.45)
+	sb.shadow_size = 18
+	sb.shadow_color = Color(0, 0, 0, 0.6)
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+	var w = PHONE_PANEL_W if UITheme.phone_pages else PANEL_W
+	panel.anchor_left = 1.0
+	panel.offset_left = -w
+	panel.offset_right = 0
+	panel.offset_top = 0
+	panel.offset_bottom = 0
+	panel.custom_minimum_size = Vector2(w, 0)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	centre.add_child(panel)
+	veil.add_child(panel)
 	var box = VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
+	box.add_theme_constant_override("separation", 8)
 	panel.add_child(box)
-	var head = HBoxContainer.new()
-	head.add_theme_constant_override("separation", 14)
-	box.add_child(head)
-	# the enemy's face: their deck's champion, else the stop's own picture, else nothing
-	var art = enemy_art(screens.db(), n)
-	if art != "":
-		var face = CardWidget.new()
-		face.custom_minimum_size = Vector2(112, 157)
-		face.size = face.custom_minimum_size
-		face.setup(screens.ui._card_info(enemy_face(screens.db(), n)), "none", false)
-		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		head.add_child(face)
-	var words = VBoxContainer.new()
-	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	words.add_theme_constant_override("separation", 4)
-	head.add_child(words)
-	var kind = Label.new()
-	kind.text = screens.node_label(n).to_upper()
-	UITheme.heading(kind, 13, Color("#e07a7a") if n["type"] == "boss" else UITheme.GOLD, 4, 700)
-	words.add_child(kind)
-	var title = Label.new()
-	title.name = "StopName"
-	title.text = str(n.get("name", ""))
-	UITheme.heading(title, 24, UITheme.GOLD_BRIGHT, 2, 800)
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	words.add_child(title)
-	# what the enemy plays: its style and deck at a glance (gap list #6, 2026-12-06)
-	var brief = enemy_brief(screens.run(), screens.db(), n)
-	if brief["style_name"] != "" or brief["deck"]["total"] > 0:
-		words.add_child(style_chips(brief))
-	if brief["style_text"] != "":
-		var style = Label.new()
-		style.name = "StopStyle"
-		style.text = brief["style_text"]
-		style.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		style.add_theme_font_size_override("font_size", UITheme.fs(14))
-		style.add_theme_color_override("font_color", UITheme.TEXT)
-		words.add_child(style)
 	var scroll = ScrollContainer.new()
 	scroll.name = "StopDetailsScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -170,9 +197,40 @@ static func stop_preview(screens, n, can_go) -> Control:
 	inside.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	inside.add_theme_constant_override("separation", 8)
 	scroll.add_child(inside)
+	# the enemy's painting across the top, the name over its foot
+	var art = enemy_art(screens.db(), n)
+	if art == "":
+		art = ArtFolder.find("adventures", str(screens.run().state.get("adventure", "")))
+	var banner = EnemyBanner.new()
+	banner.name = "StopEnemyArt"
+	banner.art_file = art
+	banner.custom_minimum_size = Vector2(w - 28, 190 if UITheme.phone_pages else 230)
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.add_child(banner)
+	var kind = Label.new()
+	kind.text = screens.node_label(n).to_upper()
+	UITheme.heading(kind, 13, Color("#e07a7a") if n["type"] == "boss" else UITheme.GOLD, 4, 700)
+	inside.add_child(kind)
+	var title = Label.new()
+	title.name = "StopName"
+	title.text = str(n.get("name", ""))
+	UITheme.heading(title, 26, UITheme.GOLD_BRIGHT, 2, 800)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	inside.add_child(title)
+	# what the enemy plays: its style and deck at a glance (gap list #6, 2026-12-06), its style line as a quote
+	var brief = enemy_brief(screens.run(), screens.db(), n)
+	if brief["style_name"] != "" or brief["deck"]["total"] > 0:
+		inside.add_child(style_chips(brief))
+	if brief["style_text"] != "":
+		var style = Label.new()
+		style.name = "StopStyle"
+		style.text = "\u201c%s\u201d" % brief["style_text"]
+		style.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		style.add_theme_font_size_override("font_size", UITheme.fs(15))
+		style.add_theme_color_override("font_color", UITheme.TEXT)
+		inside.add_child(style)
 	var listed = brief["powers"].filter(func(p): return p["kind"] != "trial")
 	if not listed.is_empty():
-		panel.custom_minimum_size.x = 640
 		var cap = Label.new()
 		cap.text = "ENEMY POWERS"
 		UITheme.caption(cap)
@@ -182,7 +240,6 @@ static func stop_preview(screens, n, can_go) -> Control:
 	# Battle trials (AdventureRun.trial_for): one more enemy effect you may take on for gold when you win.
 	var trial = trial_entry(screens.run(), screens.db(), n) if can_go else {}
 	if not trial.is_empty():
-		panel.custom_minimum_size.x = 640
 		inside.add_child(trial_section(screens, n, trial))
 	var details = Label.new()
 	details.name = "StopDetails"
@@ -196,14 +253,7 @@ static func stop_preview(screens, n, can_go) -> Control:
 	details.add_theme_font_size_override("font_size", UITheme.fs(14))
 	details.add_theme_color_override("font_color", UITheme.DIM)
 	inside.add_child(details)
-	# tall enough for what it holds, never taller than the screen leaves (it scrolls past that)
-	var room = 420.0
-	if screens.ui.screen_root != null and screens.ui.screen_root.size.y > 0:
-		room = max(160.0, screens.ui.screen_root.size.y - 330.0)
-	var need = (listed.size() + (2 if not trial.is_empty() else 0)) * (POWER_ICON + 16) + (24 if not brief["powers"].is_empty() else 0) + (lines.size() + 1) * UITheme.fs(20)
-	scroll.custom_minimum_size = Vector2(0, clamp(need, 110.0, room))
 	var row = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_END
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
 	var close = UITheme.back(screens.ui._add_button(row, "Close", screens.close_stop_preview))
@@ -212,14 +262,32 @@ static func stop_preview(screens, n, can_go) -> Control:
 	if can_go:
 		var go = UITheme.primary(screens.ui._add_button(row, go_text(n), screens.go_from_preview.bind(str(n["id"]))))
 		go.name = "StopGo"
-		go.custom_minimum_size.x = 200
+		go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		go.custom_minimum_size.y = 56 if UITheme.phone_pages else 50
 	else:
 		var why = Label.new()
 		why.text = "Not on your road yet."
 		why.add_theme_color_override("font_color", UITheme.DIM)
+		why.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(why)
-		row.move_child(why, 0)
 	return veil
+
+# The enemy's painting cut to a wide banner (cover), fading into the panel at its foot.
+class EnemyBanner extends Control:
+	var art_file = ""
+	func _draw():
+		var r = Rect2(Vector2.ZERO, size)
+		draw_rect(r, Color("#0a0f26"))
+		var tex = CardWidget.texture_for(self, art_file, size.x) if art_file != "" else null
+		if tex != null:
+			var ts = tex.get_size()
+			var k = max(r.size.x / ts.x, r.size.y / ts.y)
+			var src = r.size / k
+			draw_texture_rect_region(tex, r, Rect2(Vector2((ts.x - src.x) * 0.5, (ts.y - src.y) * 0.22), src))
+		for i in range(10):
+			var t = float(i) / 10.0
+			draw_rect(Rect2(0, size.y * (0.6 + 0.04 * i), size.x, size.y * 0.04 + 1), Color(0.03, 0.04, 0.10, 0.1 + 0.09 * i))
+		draw_rect(r, Color(UITheme.GOLD, 0.35), false, 1.0)
 
 # The card that stands for a battle stop's enemy: its deck's champion (or first champion card), else "".
 static func enemy_face(db, n) -> String:

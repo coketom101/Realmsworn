@@ -125,8 +125,9 @@ func test_map_badge_and_preview_toggle():
 		toggle = a.stop_preview.find_child("TrialToggle", true, false) if a.stop_preview != null else null
 		check(toggle != null and toggle.text.begins_with("TRIAL TAKEN"), "the preview shows it taken")
 		a.close_stop_preview()
+		ui.profile["settings"]["stop_preview"] = false
 		a._on_stop(id)
-		check(ui.run.state["status"] == "combat", "a tap on the stop still goes straight in")
+		check(ui.run.state["status"] == "combat", "with battle details off, a tap on the stop goes straight in")
 		ui._refresh()
 		check(ui.screen_root.find_child("TrialChip", true, false) != null, "the battle bar shows the trial")
 	ui.saves.delete_run(ui.PROFILE)

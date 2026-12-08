@@ -36,7 +36,7 @@ const DEFAULTS = {
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto",
-	"update_check": true, "hand_tap": "details", "stop_preview": false,
+	"update_check": true, "hand_tap": "details", "stop_preview": true,
 	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true,
 	"speech_bubbles": true, "board_style": "flat",
 }
@@ -130,6 +130,11 @@ static func migrate(settings) -> Dictionary:
 	if not settings.get("auto_pass_default_on", false):
 		settings.erase("auto_pass")
 		settings["auto_pass_default_on"] = true
+	# A tap on a battle stop opens its enemy panel with FIGHT since 2.6 (Thomas's PoC screenshots, 2026-12-08); older
+	# saves get the new default once, and switching it off afterwards sticks.
+	if not settings.get("stop_panel_default_on", false):
+		settings.erase("stop_preview")
+		settings["stop_panel_default_on"] = true
 	# The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05). A save that says "window" without a
 	# chosen window size never really picked one (it was the default), so it gets the new default once; a player
 	# who picked a window size keeps the window, and switching back to a window afterwards sticks.

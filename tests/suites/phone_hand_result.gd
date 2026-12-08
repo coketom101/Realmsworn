@@ -155,8 +155,10 @@ func test_open_stops_go_straight_in():
 			battle = id
 	check(battle != "", "an open battle on the road")
 	if battle != "":
+		ui.profile["settings"]["stop_preview"] = false   # Settings: battle details off (the enemy panel is the default since 2.6)
 		a._on_stop(battle)
-		check(a.stop_preview == null and ui.run.state["status"] == "combat", "tapping it starts the battle with no box first (%s)" % ui.run.state["status"])
+		check(a.stop_preview == null and ui.run.state["status"] == "combat", "with details off, tapping it starts the battle with no box first (%s)" % ui.run.state["status"])
+		ui.profile["settings"].erase("stop_preview")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.free()
 	completed = true

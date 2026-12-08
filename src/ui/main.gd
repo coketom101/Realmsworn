@@ -6044,6 +6044,12 @@ func screenshot_setup(scenario):
 		"map_up":   # the map running from the bottom to the top
 			adventure_ui.map_direction = "up"
 			screenshot_setup("map")
+		"map_popup":
+			# PoC's flow: a non-battle stop's small TRAVEL card over the map
+			screenshot_setup("map")
+			var first = run.available_nodes()
+			if not first.is_empty() and is_inside_tree():
+				get_tree().create_timer(0.3).timeout.connect(adventure_ui.open_stop_popup.bind(first[0]))
 		"map_preview", "map_drawer":
 			# the map with a battle's preview open, or with the run panel's drawer open
 			screenshot_setup("map")

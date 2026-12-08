@@ -437,8 +437,8 @@ static func champion_burst(layer, root, global_pos, at, mul = 1.0) -> Variant:
 	if el == "" or quality == "off" or layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
 		return null
 	# it comes in as the gold light settles, so the emblem reads on its own rather than adding to the glare
-	var l = {"el": el, "blend": "add", "tint": [1.0, 1.0, 1.0], "size": 250.0, "s0": 0.6, "s1": 1.05, "life": 1.4,
-		"in": 0.2, "erode": [0.0, 1.0], "glow": 0.95, "warp": 0.02, "radial": 1, "rot": 0.0, "offset": [0.0, -70.0],
+	var l = {"el": el, "blend": "add", "tint": [1.0, 1.0, 1.0], "size": 170.0, "s0": 0.6, "s1": 1.05, "life": 1.4,
+		"in": 0.2, "erode": [0.0, 1.0], "glow": 0.95, "warp": 0.02, "radial": 1, "rot": 0.0, "offset": [0.0, -48.0],
 		"delay": 0.35, "sheet": [1, 1, 1], "seed": 7.0, "drift": [0, -20]}
 	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
 	return _spawn(layer, origin, l, at, mul)

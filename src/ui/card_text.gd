@@ -124,11 +124,23 @@ static func rich(text: String, keyword_names = [], palette = "standard") -> Stri
 
 # The keywords and rules words a text names, in the order they first appear:
 # [{"name", "text", "keyword_id" (keywords only)}]. keywords: db.keywords (id -> {name, text}).
+# Called for every card of every champion on the champion lists (Gameplan, adventure champion choice): the
+# name table and the answers are kept per keyword table, so each text is read once (2026-12-08: 0.2 s per list).
+static var _gloss_for = [null, -1, {}, null, {}]   # [keywords, size, by_name, regex, text -> answer]
+
 static func glossary(text: String, keywords = {}) -> Array:
-	var by_name = {}
-	for id in keywords:
-		by_name[str(keywords[id].get("name", ""))] = id
-	var re = _names_regex(by_name.keys())
+	if not is_same(_gloss_for[0], keywords) or _gloss_for[1] != keywords.size():
+		var names = {}
+		for id in keywords:
+			names[str(keywords[id].get("name", ""))] = id
+		_gloss_for = [keywords, keywords.size(), names, _names_regex(names.keys()), {}]
+	var memo = _gloss_for[4]
+	if memo.has(text):
+		return memo[text].duplicate(true)
+	if memo.size() > 20000:
+		memo.clear()
+	var by_name = _gloss_for[2]
+	var re = _gloss_for[3]
 	var seen = {}
 	var out = []
 	for m in re.search_all(text):
@@ -141,4 +153,5 @@ static func glossary(text: String, keywords = {}) -> Array:
 			out.append({"name": word, "text": str(keywords[id].get("text", "")), "keyword_id": id})
 		elif TERMS.has(word):
 			out.append({"name": word, "text": TERMS[word]})
+	memo[text] = out.duplicate(true)
 	return out

@@ -84,6 +84,50 @@ jobs:
           name: test_output_${{ matrix.part }}
           path: test_output.txt
 
+  # How long every screen takes to open (tools/screen_sweep.gd; 2026-12-08, Thomas: pages that took long to load).
+  # The first pass makes the saved caches a player has after a first visit (content, Codex index, pack counts);
+  # the second is timed on the PC and the phone layout and fails when a screen takes more than SCREEN_FAIL_MS.
+  # A runner's speed varies, so the limit is about three times today's slowest screen: a failure means something
+  # got much slower (a list that builds every entry, a scan of all content on open), not a little.
+  screen-times:
+    name: Screen open times
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SCREEN_FAIL_MS: 1800
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+      - name: Download Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          curl -sSLf -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+      - name: Import project
+        run: ~/godot/godot --headless --path . --import || true
+      - name: Warm the caches
+        run: ~/godot/godot --headless --path . --audio-driver Dummy -s tools/screen_sweep.gd -- "only=codex,packs" > /dev/null 2>&1 || true
+      - name: Time every screen (PC and phone)
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --audio-driver Dummy -s tools/screen_sweep.gd -- fail=$SCREEN_FAIL_MS 2>&1 | tee sweep_pc.txt
+          ~/godot/godot --headless --path . --audio-driver Dummy -s tools/screen_sweep.gd -- phone fail=$SCREEN_FAIL_MS 2>&1 | tee sweep_phone.txt
+      - name: Summary
+        if: always()
+        run: |
+          for f in sweep_pc.txt sweep_phone.txt; do
+            echo "### $f" >> "$GITHUB_STEP_SUMMARY"
+            sed -n '/--- slowest ---/,$p' "$f" | head -20 | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY" || true
+            if grep -q "SCRIPT ERROR" "$f"; then echo "::error::Script errors while opening screens ($f)"; grep -A3 "SCRIPT ERROR" "$f" | head -40; exit 1; fi
+          done
+
   # The check main requires: green only when every part passed.
   godot:
     name: Godot headless test suite

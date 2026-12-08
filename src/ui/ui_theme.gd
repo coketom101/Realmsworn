@@ -289,7 +289,17 @@ static func select_box(rim: Color, fill: Color = SELECT_FILL) -> StyleBoxFlat:
 	return s
 
 # A 12 x 8 chevron pointing down (drawn at 4x, then shrunk for soft edges): the drop-down arrow.
+# Icons drawn pixel by pixel in script are made once per look (every drop-down and switch asked for its own:
+# 3 ms each, dozens per screen).
+static var _icons = {}
+
 static func chevron_icon(color: Color, up = false) -> ImageTexture:
+	var key = "chev|%s|%s" % [color.to_html(), up]
+	if not _icons.has(key):
+		_icons[key] = _chevron_icon(color, up)
+	return _icons[key]
+
+static func _chevron_icon(color: Color, up = false) -> ImageTexture:
 	var k = 4
 	var w = 12
 	var h = 8
@@ -316,6 +326,12 @@ static func _seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
 
 # A 36 x 20 switch drawn in code: a rounded track and a round knob (right and gold when on).
 static func switch_icon(on, enabled = true) -> ImageTexture:
+	var key = "switch|%s|%s" % [bool(on), bool(enabled)]
+	if not _icons.has(key):
+		_icons[key] = _switch_icon(on, enabled)
+	return _icons[key]
+
+static func _switch_icon(on, enabled = true) -> ImageTexture:
 	var w = 36
 	var h = 20
 	var img = Image.create(w * 2, h * 2, false, Image.FORMAT_RGBA8)   # drawn at 2x, then halved: soft edges
@@ -585,6 +601,12 @@ static func split_option(text) -> Array:
 
 # A 22-pixel check box icon drawn in code: a rounded outline, filled gold with a tick when checked.
 static func check_icon(checked, enabled = true) -> ImageTexture:
+	var key = "check|%s|%s" % [bool(checked), bool(enabled)]
+	if not _icons.has(key):
+		_icons[key] = _check_icon(checked, enabled)
+	return _icons[key]
+
+static func _check_icon(checked, enabled = true) -> ImageTexture:
 	var n = 22
 	var img = Image.create(n, n, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))

@@ -132,8 +132,16 @@ func matches(id, f):
 				return false
 	return true
 
+# The same filters give the same list for this library (going back to the Cards screen re-asks for it).
+var _filter_memo = {}
+
 func filtered(f):
-	return all_ids().filter(func(id): return matches(id, f))
+	var key = JSON.stringify(f, "", true)
+	if not _filter_memo.has(key):
+		if _filter_memo.size() > 50:
+			_filter_memo.clear()
+		_filter_memo[key] = all_ids().filter(func(id): return matches(id, f))
+	return _filter_memo[key].duplicate()
 
 # Groups a list into [[heading, [ids]], ...] by "kind", "region", "cost" or "none".
 func grouped(ids, by):

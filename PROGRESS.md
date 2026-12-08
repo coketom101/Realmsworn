@@ -3648,3 +3648,10 @@ overlap Ul-Shen, who makes exact copies, or Casimir, who steals units.
 - 2.3 saves (four rich fixtures from a 2.3 worktree plus a monkey save): runs open and play to the end, but a
   battle left half way restarts ("Saved battle could not be replayed") because star powers, powers and cards
   changed under its saved moves. Said in the notes.
+
+## Clearer ability bolts and Nexus hit numbers (2026-12-08, thread "Improve volley and ability animations")
+Checked Volley blades and ability damage on 2.4 (PC 1x/3x, phone; `tools/anim_frames.gd -- <dir> full volley|ability [speed=2x|3x] [phone]`, new `ability` demo = a unit's ability hitting the enemy Nexus and a unit). Blades and spell bolts worked; ability bolts were dotted specks flying 0.2 s all at once, and Nexus damage numbers were small and rose into the ENEMY name plate. Now:
+- Bolts (zap and spell bolts) are comets: a tapering streak behind a bright head; damaging ability bolts burst into sparks where they hit.
+- Zap steps carry their own `flight` (BattleFx.zap_flight(): READ_ZAP_FLIGHT 0.3 s at 1x, ZAP_FLIGHT 0.2 s at 2x/3x); bolts in one move leave ZAP_STAGGER apart (0.08 s at 1x), all within ZAP_STAGGER_MAX 0.32 s. Each hit still lands when its own bolt arrives.
+- Nexus damage numbers are at least "big" and rise from the middle of the planet; numbers still rising push the next one aside, so a Volley's "-4 -4 -4" stay readable.
+- The volley demo no longer shows its Nexus top-up as healing. Tests: tests/suites/ability_bolts.gd.

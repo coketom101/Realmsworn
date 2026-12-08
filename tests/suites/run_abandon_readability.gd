@@ -130,7 +130,7 @@ func test_combat_blows_are_not_marked_but_spaced():
 	var marks = BattleFx.focus_steps(steps, {3: 0.5})
 	check(not marks.any(func(m): return m["uid"] == 3), "a combat blow is not marked")
 	check(marks.any(func(m): return m["uid"] == 4 and m["kind"] == "hurt"), "an ability hit is marked red")
-	check(marks.any(func(m): return m["uid"] == 5 and is_equal_approx(m["at"], max(0.0, 0.2 + BattleFx.ZAP_FLIGHT - BattleFx.FOCUS_LEAD))), "a bolt's target is marked before it lands")
+	check(marks.any(func(m): return m["uid"] == 5 and is_equal_approx(m["at"], max(0.0, 0.2 + BattleFx.zap_flight() - BattleFx.FOCUS_LEAD))), "a bolt's target is marked before it lands")
 	check(marks.any(func(m): return m["uid"] == 7 and m["kind"] == "source"), "the unit that sent it glows as the source")
 	var keep = BattleFx.readable
 	BattleFx.readable = true

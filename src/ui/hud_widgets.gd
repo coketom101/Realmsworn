@@ -12,6 +12,7 @@ var label = ""
 var enemy = false
 var mark = "none"      # Nexus: "target" rings it while a Siege spell can aim at it (aim_layer.gd sets it too)
 var shape = "planet"   # Nexus style (Cosmetics): planet, sun, crystal or ring
+var phase_at = -1       # Nexus: a boss phase still to come at this health (src/ui/enemy_intent.gd), marked under the number
 var vertical = false
 var mana_from = []     # mana row: [mana, gems, spell mana] before the change being animated
 var mana_t = 1.0:      # 0..1 progress of that change
@@ -170,6 +171,8 @@ func _draw():
 			var col = Color.WHITE if value > max_value / 4 else Color(1, 0.55, 0.5)
 			draw_string_outline(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.8))
 			draw_string(font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col.lerp(Color(1, 0.35, 0.3), pop))
+			if phase_at > 0 and value > phase_at:
+				_draw_phase_mark(font, Vector2(pos.x, min(size.y - 3, pos.y + 18)))
 			if delta != 0 and delta_a > 0.0:
 				# the change tag beside the number ("20-1"): pops in, stays a moment, fades
 				var dt = ("+%d" if delta > 0 else "%d") % delta
@@ -248,6 +251,19 @@ func _draw():
 			var base_y = fs * 0.86
 			draw_string_outline(font, Vector2(0, base_y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6 + fs / 14, Color.BLACK)
 			draw_string(font, Vector2(0, base_y), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, tint)
+
+# The phase mark: a small amber diamond and the health the boss's next phase starts at ("PHASE 15"), so a big hit
+# that crosses it is never a surprise.
+const PHASE_COL = Color(1.0, 0.72, 0.35)
+func _draw_phase_mark(font, at: Vector2):
+	var fs = 12
+	var d = 4.5
+	var c = at + Vector2(d, -fs * 0.36)
+	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -d), c + Vector2(d, 0), c + Vector2(0, d), c + Vector2(-d, 0)]), PHASE_COL)
+	var t = "PHASE %d" % phase_at
+	var p = at + Vector2(d * 2 + 4, 0)
+	draw_string_outline(font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0, 0, 0, 0.8))
+	draw_string(font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, PHASE_COL)
 
 # How cracked a Nexus looks: none above three quarters of its health, then more cracks as it falls (0..1).
 static func crack_level(health, max_health) -> float:

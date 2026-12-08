@@ -9,6 +9,7 @@ extends Node
 
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const HandPeek = preload("res://src/ui/hand_peek.gd")
+const CardWeight = preload("res://src/ui/card_weight.gd")
 
 const FOV = 38.0
 const THICK = 3.0   # card thickness in layout pixels
@@ -151,11 +152,38 @@ func face(info: Dictionary, card_size: Vector2, scale = 2.0, compact = false) ->
 	holder.add_child(w)
 	add_child(sv)
 	faces.append(sv)
-	# baked: once its picture has arrived the face stops redrawing (a card face costs nothing per frame after that)
-	get_tree().create_timer(0.6).timeout.connect(func():
-		if is_instance_valid(sv):
-			sv.render_target_update_mode = SubViewport.UPDATE_DISABLED)
+	sv.set_meta("born", Engine.get_process_frames())
+	sv.set_meta("card", w)
+	# a picture that arrives after the face was baked redraws its card, and that draws the face once more
+	w.draw.connect(func():
+		if is_instance_valid(sv) and sv.render_target_update_mode == SubViewport.UPDATE_DISABLED:
+			sv.render_target_update_mode = SubViewport.UPDATE_ONCE)
 	return sv.get_texture()
+
+# Baked: a face stops redrawing a few frames after its picture has arrived (a card face costs nothing per frame
+# after that). Faces that move by themselves (_is_live) are redrawn by _keep_live instead.
+func _bake_faces():
+	var now = Engine.get_process_frames()
+	for sv in faces:
+		if not is_instance_valid(sv) or sv.render_target_update_mode != SubViewport.UPDATE_ALWAYS:
+			continue
+		if not sv.has_meta("art_at"):
+			if _has_art(sv.get_meta("card", null)):
+				sv.set_meta("art_at", now)
+		elif now - int(sv.get_meta("art_at")) >= 3:
+			sv.render_target_update_mode = SubViewport.UPDATE_ONCE if sv.has_meta("live") else SubViewport.UPDATE_DISABLED
+
+static func _has_art(cw) -> bool:
+	if cw == null or not is_instance_valid(cw):
+		return true
+	return str(cw.info.get("art_file", "")) == "" or cw._shown_tex != null
+
+# A new face has been drawn at least once (until then its 3D card would show blank, so the 2D card stays).
+static func face_ready(sv) -> bool:
+	if sv.has_meta("art_at"):
+		return Engine.get_process_frames() - int(sv.get_meta("art_at")) >= 2
+	# a picture that takes long: show the card without it rather than not at all
+	return Engine.get_process_frames() - int(sv.get_meta("born", 0)) >= 30
 
 # A card: a thin dark-gold body with the face on top and a back below. Faces +Z (towards the camera) at rest.
 func card(front: Texture2D, card_size: Vector2, back: Texture2D = null) -> Node3D:
@@ -247,6 +275,7 @@ var pool = []       # spare card nodes
 var face_cache = {} # key -> [SubViewport, last used frame]
 var hidden_units = {}   # widget instance id -> widget (board units hidden while their 3D twin flies)
 var cam_d = 1000.0
+var last_face = null   # the SubViewport face_of last handed out
 
 func mirror(h):
 	host = h
@@ -270,11 +299,51 @@ func _exit_tree():
 		if is_instance_valid(w):
 			hide_2d(w, false)
 
-static func hide_2d(n: CanvasItem, on = true):
+# Hides a 2D card that its 3D twin stands for. Only the card itself goes: its face (what face_of draws) and its
+# shadows (the 3D card casts its own). Everything an animation puts on the card (a damage number, buff chevrons,
+# ice, stun stars, a challenge glow, a mulligan mark) stays, drawn over the 3D card: it covers the same place on
+# screen. Such a layer on a board unit is lifted above the 3D view (OVERLAY_Z) while the unit flies, and put back after.
+const OVERLAY_Z = 14   # over the 3D view (13), under the battle's animations (15) and the tilt pass (50)
+static func hide_2d(w: CanvasItem, on = true):
+	w.visibility_layer = HIDE_LAYER if on else 1
+	for c in w.get_children():
+		if not (c is CanvasItem):
+			continue
+		if _face_part(w, c):
+			_hide_all(c, on)
+		elif on:
+			if not c.has_meta("b3_z") and _abs_z(w) < OVERLAY_Z:
+				c.set_meta("b3_z", [c.z_index, c.z_as_relative])
+				c.z_as_relative = false
+				c.z_index = OVERLAY_Z
+		elif c.has_meta("b3_z"):
+			var z = c.get_meta("b3_z")
+			c.z_index = z[0]
+			c.z_as_relative = z[1]
+			c.remove_meta("b3_z")
+
+static func _hide_all(n: CanvasItem, on):
 	n.visibility_layer = HIDE_LAYER if on else 1
 	for c in n.get_children():
 		if c is CanvasItem:
-			hide_2d(c, on)
+			_hide_all(c, on)
+
+# Parts of a card that its 3D face already shows (or that the 3D card replaces, like its shadow).
+static func _face_part(w, c) -> bool:
+	if c == w.get("name_label") or c == w.get("text_label") or c == w.get("shine") or c == w.get("_tilt_shadow"):
+		return true
+	if str(c.name) in ["HandPeek", "LampShadow"]:
+		return true
+	return c is CardWeight.Shadow
+
+static func _abs_z(n) -> int:
+	var z = 0
+	while n != null and n is CanvasItem:
+		z += n.z_index
+		if not n.z_as_relative:
+			break
+		n = n.get_parent()
+	return z
 
 # The face of a 2D card as a texture, drawn once per look (kept for the last FACE_CACHE looks).
 func face_of(w) -> Texture2D:
@@ -285,7 +354,8 @@ func face_of(w) -> Texture2D:
 	var f = Engine.get_process_frames()
 	if face_cache.has(key):
 		face_cache[key][1] = f
-		return face_cache[key][0].get_texture()
+		last_face = face_cache[key][0]
+		return last_face.get_texture()
 	var tex = face(w.info, w.size, 2.0, w.compact if "compact" in w else false)
 	var sv = faces[-1]
 	if "mark" in w:
@@ -296,6 +366,9 @@ func face_of(w) -> Texture2D:
 		if room > 0.0:
 			cw.add_child(HandPeek.new().setup(w.info, w.size, room))
 	face_cache[key] = [sv, f]
+	last_face = sv
+	if _is_live(sv.get_child(0).get_child(0)):
+		sv.set_meta("live", true)
 	if face_cache.size() > FACE_CACHE:
 		var oldest = ""
 		for k in face_cache:
@@ -306,6 +379,21 @@ func face_of(w) -> Texture2D:
 		faces.erase(gone)
 		gone.queue_free()
 	return tex
+
+# A face that moves by itself (a tile's keyword looks, a living card's light) keeps redrawing while a 3D card wears
+# it: every other frame, so a hand full of champions does not cost a full face redraw each frame.
+static func _is_live(cw) -> bool:
+	if "fx_styles" in cw and not cw.fx_styles.is_empty() and CardWidget.KeywordFx.level == "full":
+		return true
+	return "shine" in cw and cw.shine != null and is_instance_valid(cw.shine)
+
+func _keep_live(tex: Texture2D):
+	for k in face_cache:
+		var sv = face_cache[k][0]
+		if sv.get_texture() == tex:
+			if sv.has_meta("live") and Engine.get_process_frames() % 2 == 0:
+				sv.render_target_update_mode = SubViewport.UPDATE_ONCE
+			return
 
 func _card_for(w) -> Node3D:
 	var id = w.get_instance_id()
@@ -320,20 +408,35 @@ func _card_for(w) -> Node3D:
 	n.visible = true
 	return n
 
-func _set_face(n: Node3D, tex: Texture2D, size: Vector2, alpha: float):
+func _set_face(n: Node3D, tex: Texture2D, size: Vector2, alpha: float, tint = Color.WHITE):
 	var body: MeshInstance3D = n.get_child(0)
 	(body.mesh as BoxMesh).size = Vector3(size.x - 4.0, size.y - 4.0, THICK)
 	var fm: MeshInstance3D = n.get_child(1)
 	(fm.mesh as QuadMesh).size = size
 	var m: StandardMaterial3D = fm.material_override
 	m.albedo_texture = tex
-	m.albedo_color = Color(1, 1, 1, alpha)
+	# a 2D flash (self_modulate above 1, a buff lighting a hand card) brightens the 3D face through its emission
+	m.albedo_color = Color(min(tint.r, 1.0), min(tint.g, 1.0), min(tint.b, 1.0), alpha)
+	var extra = Color(max(tint.r - 1.0, 0.0), max(tint.g - 1.0, 0.0), max(tint.b - 1.0, 0.0)) * 0.5
+	m.emission_enabled = extra.r + extra.g + extra.b > 0.01
+	if m.emission_enabled:
+		m.emission = extra
+		m.emission_texture = tex
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR if alpha > 0.99 else BaseMaterial3D.TRANSPARENCY_ALPHA
 	body.visible = alpha > 0.99
 	n.set_meta("size", size)
 
 # How much a 2D card shows, from its own modulate up to (not including) the page: the page fades while a redraw
 # swaps screens, and the hand must not blink then.
+static func _tint_of(w) -> Color:
+	var c = Color.WHITE
+	var n = w
+	while n != null and n is CanvasItem and not (n.get_parent() != null and n.get_parent().get("screen_root") == n):
+		var m = n.modulate * (n.self_modulate if n == w else Color.WHITE)
+		c = Color(c.r * m.r, c.g * m.g, c.b * m.b)
+		n = n.get_parent()
+	return c
+
 static func _alpha_of(w) -> float:
 	var a = 1.0
 	var n = w
@@ -347,6 +450,7 @@ func _sync():
 		return
 	if host.size != layout_size and host.size.y > 0:
 		_fit(host.size, host.get_viewport().size)
+	_bake_faces()
 	var seen = {}
 	if host.screen == "combat":
 		var drag_w = host.aim.drag_w if is_instance_valid(host.aim) and host.aim.dragging else null
@@ -358,15 +462,18 @@ func _sync():
 				elif w.lift_home != null and w.position.y < w.lift_home.y - 8.0:
 					h = HAND_LIFT_H
 				var over = Rect2(Vector2.ZERO, w.size).has_point(w.get_local_mouse_position())
-				_mirror(w, h, over and h == HAND_LIFT_H, seen)
-				hide_2d(w)
+				if _mirror(w, h, over and h == HAND_LIFT_H, seen):
+					hide_2d(w)
+				else:
+					hide_2d(w, false)
 		for uid in host.unit_widgets:
 			var w = host.unit_widgets[uid]
 			if not is_instance_valid(w) or not w.is_visible_in_tree():
 				continue
 			var lift = _lift_of(w)
 			if lift > 0.0:
-				_mirror(w, lift, false, seen)
+				if not _mirror(w, lift, false, seen):
+					continue
 				if not hidden_units.has(w.get_instance_id()):
 					hidden_units[w.get_instance_id()] = w
 				hide_2d(w)
@@ -387,16 +494,21 @@ func _sync():
 # moves it off its slot (a lunge) lifts it.
 static func _lift_of(w) -> float:
 	var s = w.scale.y
-	var off = w.position.length()
+	var off = abs(w.position.y)   # a lunge goes up or down the table; a row sliding aside to make room stays put
 	if s < 1.015 and off < 2.0 and abs(w.scale.x - w.scale.y) < 0.01:
 		return 0.0
 	return clamp((s - 1.0) * 420.0, 0.0, 260.0) + clamp(off * 0.35, 0.0, 70.0) + 6.0
 
-func _mirror(w, h, hovered, seen):
+# Returns false while the card's face is still being drawn for the first time (the 2D card stays meanwhile).
+func _mirror(w, h, hovered, seen) -> bool:
+	var tex = face_of(w)
+	if not face_ready(last_face):
+		return false
 	var n = _card_for(w)
 	seen[w.get_instance_id()] = true
 	var a = _alpha_of(w)
-	_set_face(n, face_of(w), w.size, a)
+	_set_face(n, tex, w.size, a, _tint_of(w))
+	_keep_live(tex)
 	var xf: Transform2D = w.get_global_transform()
 	var sc = xf.get_scale()
 	var c = xf * (w.size / 2.0)
@@ -416,3 +528,4 @@ func _mirror(w, h, hovered, seen):
 	n.position = at(p, h)
 	n.rotation = Vector3(rx, ry, -xf.get_rotation())
 	n.scale = Vector3(sc.y * k, sc.y * k, 1.0)
+	return true

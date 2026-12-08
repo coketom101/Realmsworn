@@ -213,6 +213,7 @@ static func screen_point(region: Rect2, p: Vector2) -> Vector2:
 class Tilt extends ColorRect:
 	var BD = load("res://src/ui/board_depth.gd")
 	const FRONT_Z = 60   # drawn after the tilt (the old screen of a redraw sits at 30, the tilt at 50)
+	const BELOW = 0.12   # the pass reaches this far below the table (its box heights): the band where it eases out
 	var host = null
 	var region = Rect2()
 	var lamp_on = false:
@@ -229,31 +230,43 @@ uniform vec4 rect_uv = vec4(0.0, 0.0, 1.0, 1.0);   // the table's box in SCREEN_
 uniform mat3 uncam;                                // screen (0..1 in the box) -> flat table (0..1)
 uniform float lamp = 0.0;
 uniform vec2 box_px = vec2(800.0, 500.0);
+uniform vec2 band = vec2(0.05, 0.12);              // x: the sides' and far edge's blend (box widths), y: below
 uniform vec4 fog_colour : source_color = vec4(0.015, 0.025, 0.07, 1.0);
 uniform vec4 lamp_colour : source_color = vec4(1.0, 0.85, 0.6, 1.0);
 uniform vec4 rim_colour : source_color = vec4(0.95, 0.78, 0.42, 1.0);
 
 void fragment() {
-	vec3 s = uncam * vec3(UV, 1.0);
+	// this pixel in the table's box (0..1; the pass also covers a band below the table, where y > 1)
+	vec2 uv = (SCREEN_UV - rect_uv.xy) / rect_uv.zw;
+	vec3 s = uncam * vec3(uv, 1.0);
 	vec2 src = s.xy / s.z;
 	vec2 m = min(src, 1.0 - src);
 	float inside = step(0.0, min(m.x, m.y));
-	vec3 c = texture(screen_tex, rect_uv.xy + clamp(src, 0.0, 1.0) * rect_uv.zw).rgb;
+	// towards the box's sides and far edge, and through the band below it, where the pixel is read from slides
+	// back to the plain screen: a card or a burst crossing the table's edge goes on without a jump
+	float ws = 1.0 - smoothstep(0.0, band.x, min(uv.x, 1.0 - uv.x));
+	float wt = 1.0 - smoothstep(0.0, band.x * 0.5, uv.y);
+	float wb = smoothstep(1.0, 1.0 + band.y, uv.y);
+	float w = clamp(max(max(ws, wt), wb), 0.0, 1.0);
+	vec2 at = mix(rect_uv.xy + src * rect_uv.zw, SCREEN_UV, w);
+	vec3 c = texture(screen_tex, at).rgb;
 	float far = 1.0 - clamp(src.y, 0.0, 1.0);            // 0 at your edge, 1 at the far edge
 	// the far side recedes into the night, a little darker and bluer
-	vec3 col = mix(c, c * 0.62 + fog_colour.rgb * 0.5, far * far * 0.75);
+	vec3 col = mix(c, c * 0.62 + fog_colour.rgb * 0.5, far * far * 0.75 * inside);
 	if (lamp > 0.5) {
 		float d = length((src - vec2(0.5, 0.62)) * vec2(1.0, 1.5));
 		float pool = 1.0 - smoothstep(0.08, 0.75, d);
-		col = col * mix(0.72, 1.0, pool) + c * lamp_colour.rgb * pool * 0.22;
+		col = col * mix(0.72, 1.0, pool) + c * lamp_colour.rgb * pool * 0.22 * inside;
 	}
 	// a thin lit rim along the table's edges, and a soft shadow just outside them
 	float edge = min(m.x * box_px.x, m.y * box_px.y);
-	col += rim_colour.rgb * inside * (1.0 - smoothstep(0.0, 2.5, edge)) * 0.45;
-	// beyond the table: the night, with the table's own soft shadow along its edge
+	col += rim_colour.rgb * inside * (1.0 - smoothstep(0.0, 2.5, edge)) * 0.45 * (1.0 - w);
+	// beyond the table: the night (it hides the flat table's edges), with the table's own soft shadow along its
+	// edge; it thins out where the plain screen takes over
 	float out_d = -min(m.x, m.y);
-	vec3 beyond = mix(vec3(0.012, 0.018, 0.05), texture(screen_tex, SCREEN_UV).rgb * 0.3, smoothstep(0.0, 0.08, out_d));
+	vec3 beyond = mix(vec3(0.012, 0.018, 0.05), c * 0.3, smoothstep(0.0, 0.08, out_d));
 	beyond *= smoothstep(0.0, 0.025, out_d) * 0.6 + 0.4;
+	beyond = mix(beyond, c, w);
 	COLOR = vec4(mix(beyond, col, inside), 1.0);
 }
 """
@@ -279,7 +292,7 @@ void fragment() {
 		region = r
 		var parent_origin = host.get_global_rect().position
 		position = r.position - parent_origin
-		size = r.size
+		size = r.size + Vector2(0.0, r.size.y * BELOW)
 		var vs = get_viewport().get_visible_rect().size
 		material.set_shader_parameter("rect_uv", Vector4(r.position.x / vs.x, r.position.y / vs.y, r.size.x / vs.x, r.size.y / vs.y))
 		material.set_shader_parameter("box_px", r.size)

@@ -88,6 +88,9 @@ const SMOKE_TEST_ARG = "--smoke-test"   # SmokeTest.ARG (a test keeps them equal
 const Backgrounds = preload("res://src/content/backgrounds.gd")
 const Backdrop = preload("res://src/ui/backdrop.gd")
 const CentreLine = preload("res://src/ui/centre_line.gd")
+const BattleTable = preload("res://src/ui/battle_table.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
+const XpResults = preload("res://src/ui/xp_results.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
 const MusicPack = preload("res://src/content/music_pack.gd")
 const ArtDownload = preload("res://src/ui/art_download.gd")
@@ -684,7 +687,18 @@ func show_run():
 			adventure_ui.show_draft()
 		"won", "lost":
 			_apply_run_result()
-			adventure_ui.show_end()
+			if XpResults.wanted(run):   # PoC layout: the experience the run earned first, on a page of its own
+				XpResults.show(self, _xp_results_done)
+			else:
+				adventure_ui.show_end()
+
+# CONTINUE on the experience page: it is not shown again for this run; the run's summary page follows.
+func _xp_results_done():
+	if run == null:
+		return
+	run.state["xp_seen"] = true
+	save_run()
+	show_run()
 
 # A stop's own sound when the run arrives at a new status: the shop bell, a chest, a book opening (sound_map.json).
 func _arrival_sound():
@@ -2156,8 +2170,18 @@ func update_backdrop():
 	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
 	# the adventure choice shows the chosen leg's or adventure's own picture (src/ui/adventure_picker.gd)
 	var own = backdrop_picture if screen == "choose_adventure" else ""
-	if (screen == "combat" and game != null) or screen == "constellation":
-		# astralab's battle sky (the constellation hangs in the same night sky): a nebula behind the table, no painting (Realmsworn 2.0)
+	if background != null:
+		background.visible = true
+	if screen == "combat" and game != null:
+		# PoC layout (2026-12-08): the battle table stands in the region's painting (backgrounds.json picks it for the
+		# battle's region or adventure); with paintings off it stands in the night sky as before
+		if background != null:
+			background.set_mood("nebula")
+		backdrop.show_picture(backgrounds.pick(backdrop_context()).get("path", "") if on else "", BATTLE_PAINTING_W)
+		_hide_sky_under_painting()
+		return
+	if screen == "constellation":
+		# the constellation hangs in astralab's night sky: a nebula, no painting (Realmsworn 2.0)
 		if background != null:
 			background.set_mood("nebula")
 		backdrop.show_picture("")
@@ -2175,6 +2199,21 @@ func update_backdrop():
 		backdrop.show_picture("")
 		return
 	backdrop.show_picture((own if own != "" else backgrounds.pick(backdrop_context()).get("path", "")) if on else "")
+
+const BATTLE_PAINTING_W = 960   # the battle's painting is dimmed and mostly under the table: half size saves video memory
+# The night sky is a full-screen shader (noise and stars on every pixel, every frame): once the battle's painting has
+# faded in over it, nothing of it shows, so it stops drawing (Thomas, 2026-12-08: "performance is king").
+func _hide_sky_under_painting():
+	if background == null or backdrop == null or backdrop.current_path == "":
+		return
+	if not is_inside_tree() or not backdrop.animate:
+		background.visible = false
+		return
+	var t = create_tween()
+	t.tween_interval(Backdrop.FADE_TIME + 0.05)
+	t.tween_callback(func():
+		if screen == "combat" and backdrop.current_path != "":
+			background.visible = false)
 
 # Pages drawn on astralab's plain navy page rather than a painting (adventure pages keep their paintings).
 const ASTRAL_PAGES = ["cards", "battles", "sandbox", "studio", "settings", "packs", "tutorials", "credits", "codex",
@@ -2472,6 +2511,10 @@ func _refresh():
 	_build_left(left)
 	_build_table(table)
 	_build_right(right)
+	# the framed table under it all (PoC layout): shelves, the slate field in its frame, the gold centre bar
+	var bt = BattleTable.new().setup(table_parts, UITheme.phone_battle, plate_acting(ME))
+	screen_root.add_child(bt)
+	screen_root.move_child(bt, 0)
 	_build_overlays()
 	if battle_menu_open and is_same(battle_menu_game, game):
 		_add_battle_menu()   # over everything else on the table
@@ -2537,7 +2580,7 @@ func _top_bar(box):
 	bar.name = "BattleBar"
 	bar.add_theme_constant_override("separation", 8)
 	box.add_child(bar)
-	BattleMenu.bar_left(self, bar)
+	_side_plate(bar, FOE)   # PoC layout: the enemy's name plate in the top left corner (the menu buttons sit under it)
 	if game.sandbox:
 		UITheme.primary(_bar_button(bar, "Close tools" if show_tools else "Tools", _on_toggle_tools))
 		_bar_button(bar, "Hide state" if show_state else "State", _on_toggle_state).tooltip_text = "Inspect the game state and the effect queue"
@@ -2553,8 +2596,7 @@ func _top_bar(box):
 	rest.add_theme_constant_override("separation", 8)
 	rest.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	rest_box.add_child(rest)
-	var title = _add_label(rest, battle_name.to_upper(), 13)
-	UITheme.heading(title, 13, UITheme.DIM, 4, 600)
+	var title = _add_label(rest, "", 13)   # the enemy's plate names the battle now: a spacer that keeps the chips centred
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.clip_text = true
@@ -2742,24 +2784,29 @@ func _effect_chip(bar) -> Variant:
 	return chip
 
 func _build_left(box):
-	# the enemy's Nexus sits just above the centre line and yours just below it; your deck at the bottom
-	# each name plate sits against its own Nexus (enemy above, yours below), so whose is whose reads at a glance;
-	# your deck sits low on the left (astralab), the enemy's top right
+	# PoC layout (2026-12-08): the menu buttons under the enemy's name plate (which sits top left in the bar), the
+	# enemy's Nexus gem just above the gold centre bar and yours just below it, your deck by your back row and your
+	# name plate in the bottom left corner
 	box.add_theme_constant_override("separation", 0)
-	_spacer(box, CENTRE_Y - 4 - 92 - 30 - _side_lift())
-	_side_plate(box, FOE)
+	var menu_row = HBoxContainer.new()
+	menu_row.name = "BattleMenuRow"
+	menu_row.add_theme_constant_override("separation", 4 if UITheme.phone_battle else 8)
+	box.add_child(menu_row)
+	BattleMenu.bar_left(self, menu_row)
+	var top_h = menu_row.get_combined_minimum_size().y
+	_spacer(box, CENTRE_Y - 4 - 92 - top_h - _side_lift())
 	box.add_child(_nexus_orb(FOE))
-	_spacer(box, 4 if UITheme.phone_battle else 8)
+	_spacer(box, 8)
 	box.add_child(_nexus_orb(ME))
-	_side_plate(box, ME)
 	var gap = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(gap)
-	_deck_pile(box, ME)   # astralab: your deck on the left beside your back row (the enemy's is top right)
-	var foot = 2 if UITheme.phone_battle else 6
+	_deck_pile(box, ME)   # your deck by your back row (the enemy's is top right, by theirs)
+	var foot = 2 if UITheme.phone_battle else 4
 	_spacer(box, foot)
 	box.add_child(ChampionTracker.new().setup(game, ME))   # your champions' level-up progress
 	_spacer(box, foot)
+	_side_plate(box, ME)
 
 # The phone board with a bigger Screen edge space (Medium, Large) has no slack under the side columns: the Nexus
 # orbs and the dial sit up to 24 px above the centre line instead of pushing the page past the screen.
@@ -2828,51 +2875,86 @@ func _token_glow(tok, fresh):
 	pulse.parallel().tween_property(ghost, "modulate:a", 0.0, 0.21).set_ease(Tween.EASE_OUT)
 	pulse.tween_callback(ghost.queue_free)
 
+# A side's name plate (PoC layout): a dark bronze-edged plate, the enemy's in the top left corner and yours in the
+# bottom left, with the side's region crest, its name and Passed once it has passed. The plate of the side that is
+# acting is lit. The attack token is the sword beside that side's mana on the right.
+const PLATE_W = LEFT_W
+const FOE_PLATE_W = 280
 func _side_plate(box, side):
 	var pl = game.players[side]
-	# astralab's name plate: a small pill with the side's name, its attack token and Passed
 	var plate = PanelContainer.new()
 	plate.name = "SidePlate%d" % side
 	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	var pill = UITheme.box(Color(0.03, 0.05, 0.14, 0.85), Color(0.80, 0.82, 0.92, 0.35), 1, 14)
-	# astralab lights the plate of the side that is acting: its rim turns bright and glows (0.4 s each way)
+	plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	plate.custom_minimum_size.x = PLATE_W if side == ME else FOE_PLATE_W   # the enemy's has the bar's room
+	var pill = UITheme.box(Color(0.06, 0.05, 0.04, 0.92), Color(0.80, 0.82, 0.92, 0.35), 2, 4)
 	var acting = plate_acting(side)
 	var was = plates_lit[side]
 	plates_lit[side] = acting
 	_light_plate(plate, pill, acting, was != acting)
-	pill.content_margin_left = 12
-	pill.content_margin_right = 10
-	pill.content_margin_top = 2
-	pill.content_margin_bottom = 2
+	pill.content_margin_left = 8
+	pill.content_margin_right = 8
+	pill.content_margin_top = 3
+	pill.content_margin_bottom = 3
 	plate.add_theme_stylebox_override("panel", pill)
 	box.add_child(plate)
 	var row = HBoxContainer.new()
 	row.custom_minimum_size.y = 26
 	row.add_theme_constant_override("separation", 6)
 	plate.add_child(row)
-	var name = _add_label(row, "ENEMY" if side == FOE else "YOU", 13)
-	UITheme.heading(name, 13, UITheme.GOLD if pl["attack_token"] else UITheme.TEXT, 3, 700)
+	var region = side_region(side)
+	if region != "":
+		var crest = RegionIcon.make(region, 22)
+		crest.name = "PlateCrest%d" % side
+		crest.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		crest.tooltip_text = region
+		row.add_child(crest)
+	var name = _add_label(row, side_name(side), 14)
+	name.name = "PlateName%d" % side
+	UITheme.heading(name, 14, UITheme.GOLD if pl["attack_token"] and game.phase != "over" else Color("#efe6d6"), 1, 700)
 	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	name.clip_text = true
+	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name.tooltip_text = name.text + ("\nHolds the attack token this round" if pl["attack_token"] and game.phase != "over" else "")
+	name.mouse_filter = Control.MOUSE_FILTER_PASS
 	_plate_prestige(row, side)
-	if pl["attack_token"] and game.phase != "over":   # the attack token, by the Nexus of the side that holds it
-		var tok = _add_label(row, "\u2694 ATTACK", 10)
-		UITheme.heading(tok, 10, UITheme.GOLD_BRIGHT, 2, 700)
-		var f = UITheme.symbols()
-		if f != null:
-			tok.add_theme_font_override("font", f)
-		tok.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		tok.tooltip_text = "%s the attack token this round" % ("The enemy holds" if side == FOE else "You hold")
-		tok.mouse_filter = Control.MOUSE_FILTER_PASS
-		_token_glow(tok, not tokens_seen[side])
 	tokens_seen[side] = pl["attack_token"] and game.phase != "over"
 	if pl.get("passed", false) or (game.passes >= 1 and game.priority != side and game.phase == "main" and game.stack.is_empty()):
 		var passed = _add_label(row, "Passed", 10)
+		passed.name = "Passed%d" % side
 		passed.add_theme_color_override("font_color", Color("#c9cfe2"))
 		var tag = UITheme.box(Color(0.10, 0.12, 0.26, 0.9), Color(0.80, 0.82, 0.92, 0.35), 1, 8)
-		tag.content_margin_left = 7
-		tag.content_margin_right = 7
+		tag.content_margin_left = 5
+		tag.content_margin_right = 5
 		passed.add_theme_stylebox_override("normal", tag)
 		passed.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+# The name on a side's plate: the enemy is the battle's name; you are your champion in an adventure, else your profile.
+func side_name(side) -> String:
+	if side == FOE:
+		return battle_name if battle_name != "" else "Enemy"
+	if not ai_enabled:
+		return "Player %d" % (side + 1)
+	if run != null and run.state.get("status", "") == "combat":
+		var cid = str(run.state.get("champion_id", ""))
+		if db.champions.has(cid):
+			return str(db.champions[cid].get("name", "You"))
+	var pn = str(profile.get("name", "")) if profile != null else ""
+	return pn.capitalize() if pn != "" and pn != PROFILE else "You"
+
+# The region crest on a side's plate: the region of that side's first champion card (on the board, in hand, then
+# in its deck), as the battle's music and painting pick theirs.
+func side_region(side) -> String:
+	var p = game.players[side]
+	for zone in ["board", "hand", "deck"]:
+		for c in p.get(zone, []):
+			var id = str(c.get("card", "")) if c is Dictionary else str(c)
+			var data = db.cards.get(CardDB.base_of(id), {})
+			if data.get("champion", false) and str(data.get("region", "")) != "" and RegionIcon.has_icon(str(data["region"])):
+				return str(data["region"])
+	return ""
 
 # Prestige on the name plates of an adventure battle (src/ui/prestige_badge.gd): YOU shows the champion's tier (or the
 # run's prestige difficulty), ENEMY shows that difficulty only. Nothing outside runs or below Bronze.
@@ -2901,8 +2983,8 @@ func _nexus_orb(side):
 		var nl = cosmetics().look("nexus") if cosmetics() != null else {}
 		if girlfriend_on() and cosmetics() != null:   # Girlfriend mode: the Heartlight Nexus
 			nl = cosmetics().items.get("nexus_heart", {}).get("look", nl)
-		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
-		orb.shape = str(nl.get("shape", "planet"))
+		orb.tint = Color(str(nl.get("tint", "#4d9bff")))
+		orb.shape = str(nl.get("shape", "gem"))
 	nexus_widgets[side] = orb
 	if side == FOE and ai_enabled and not watching:   # a boss phase still to come: marked on the enemy Nexus
 		var ph = EnemyIntent.phase(game, FOE)
@@ -2955,6 +3037,7 @@ func _table_dims():
 	CENTRE_Y = ENEMY_HAND_H + BACK_H + BAND_GAP + LANE_H + 1
 	TABLE_H = CENTRE_Y + 1 + LANE_H + BAND_GAP + BACK_H
 
+var table_parts = {}   # the table's bands and centre line, for the framed table drawn under them (battle_table.gd)
 func _build_table(box):
 	box.add_theme_constant_override("separation", 0)
 	_enemy_hand(box)
@@ -2971,6 +3054,8 @@ func _build_table(box):
 	_spacer(box, BAND_GAP)
 	var my_back = _board_zone(box, ME, BACK_H, true)
 	lane_rows = [my_lane, foe_lane] if ME == 0 else [foe_lane, my_lane]
+	table_parts = {"foe_back": foe_back.get_parent(), "foe_lane": foe_lane.get_parent(), "my_lane": my_lane.get_parent(),
+		"my_back": my_back.get_parent(), "line": line}
 	var pairs = combat_pairs()
 	_fill_board(foe_back, FOE, pairs)
 	_fill_lane(foe_lane, FOE, pairs)
@@ -4413,7 +4498,7 @@ func _prompt():
 			return "DRAW"
 		return "VICTORY!" if game.winner == ME else "DEFEAT"
 	if game.phase == "mulligan":
-		return "Tap cards to swap them, then confirm."
+		return "Swap any cards you don't want, then press the dial."
 	if _my_choice():
 		return "Choose one of the cards."
 	if game.priority != ME:
@@ -4458,7 +4543,7 @@ func _primary():
 			return ["BRACKET", show_tournament, true]
 		return ["AGAIN", start_config.bind(battle_config), false]
 	if game.phase == "mulligan":
-		return ["KEEP" if mulligan_pick.is_empty() else "SWAP %d" % mulligan_pick.size(), _on_confirm_mulligan, true]
+		return ["READY" if mulligan_pick.is_empty() else "SWAP %d" % mulligan_pick.size(), _on_confirm_mulligan, true]
 	if _my_choice():
 		return ["CHOOSE", null, false]
 	if game.priority != ME:
@@ -5144,11 +5229,27 @@ func _fill_hand(box):
 				mt.tween_property(w, "modulate:a", 1.0, 0.22).set_delay(0.12 + i * 0.06)
 				mt.chain().tween_callback(func(): if is_instance_valid(w): w.pivot_offset = Vector2(card_size.x / 2, card_size.y))
 	if game.phase == "mulligan" and n > 0:
-		# a heading over the opening hand saying what to do
+		# PoC layout: a big heading over the opening hand, a SWAP button under each card and who attacks first
 		var head = TableMoments.mulligan_heading(mulligan_pick.size())
-		head.position = Vector2(0, CENTRE_Y - card_size.y / 2 - TABLE_H - 100)
-		head.size = Vector2(avail, 50)
+		var head_h = 80.0 if not UITheme.phone_battle else 62.0
+		head.position = Vector2(0, CENTRE_Y - card_size.y / 2 - TABLE_H - head_h - (22 if UITheme.phone_battle else 40))   # clear of a card lifted by the pointer
+		head.size = Vector2(avail, head_h)
 		holder.add_child(head)
+		var card_top = CENTRE_Y - card_size.y / 2 - TABLE_H
+		var bh = 36.0 if UITheme.phone_battle else 40.0
+		for i in range(n):
+			var b = TableMoments.swap_button(mulligan_pick.has(i))
+			b.name = "Swap%d" % i
+			b.position = Vector2(left + step * i + 6, card_top + card_size.y + 10)
+			b.size = Vector2(card_size.x - 12, bh)
+			b.pressed.connect(func():
+				sfx("click")
+				use_hand_card(i))
+			holder.add_child(b)
+		var first = TableMoments.first_line(game.first_attacker == ME)
+		first.position = Vector2(0, card_top + card_size.y + bh + 18)
+		first.size = Vector2(avail, 30)
+		holder.add_child(first)
 
 # ---------- highlighting ----------
 func _unit_name(uid):
@@ -6634,7 +6735,7 @@ func screenshot_setup(scenario):
 			progression.save_relic_build("base:champ_veyra", "Burn")
 			menus.champion_tab = "relics"
 			menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "enemy_intent", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
+		"map", "reward", "shop", "event", "adventure_combat", "enemy_intent", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "xp_results", "power_reward", "relic_reward", "healer_stop", "trader_stop":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
@@ -6654,11 +6755,12 @@ func screenshot_setup(scenario):
 			run.state["gold"] = 80
 			run.enter("a1")
 			run.finish_combat(0, 15)
-			if scenario == "adventure_end":   # the results screen after a won run
+			if scenario == "adventure_end" or scenario == "xp_results":   # the results screen after a won run
 				run.state["status"] = "won"
 				run.state["xp"] = 1400
 				run.state["champion_id"] = "base:champ_veyra"
 				run.state["relics_found"] = ["base:relic_old_tome"]
+				run.state["xp_seen"] = scenario == "adventure_end"   # the summary page, or the experience page before it
 			elif scenario == "event":
 				run.choose_reward(0)
 				run.enter("ally0")

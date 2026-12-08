@@ -102,7 +102,7 @@ func test_opening_hand_lies_flat_with_swap_marks():
 	check(head != null, "a heading says what to do")
 	var cap = _named(ui.screen_root, "MulliganCaption")
 	check(cap != null and cap.text == TableMoments.mulligan_caption(1), "the caption counts the cards going back")
-	check(TableMoments.mulligan_caption(0).begins_with("Tap") and TableMoments.mulligan_caption(2).begins_with("2 cards"), "caption wording")
+	check(TableMoments.mulligan_caption(0) == "CHOOSE CARDS TO SWAP" and TableMoments.mulligan_caption(2).begins_with("2 CARDS"), "caption wording")
 	ui._on_confirm_mulligan()
 	check(_named(ui.screen_root, "MulliganHeading") == null, "the heading goes once the hand is kept")
 	ui.free()

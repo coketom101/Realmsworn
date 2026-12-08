@@ -23,23 +23,7 @@ func setup(tint_value, fill_value, is_back, centre_below):
 	add_theme_stylebox_override("panel", s)
 	return self
 
-# Realmsworn 2.0 (astralab's table): each back row is a framed glass panel, a rounded box with a thin rim in
-# the owner's colour over a dark see-through fill; the attack lanes stay open sky between them.
+# PoC layout (2026-12-08): the framed table under the battle (src/ui/battle_table.gd) draws the shelves and the
+# field; this band only holds its row and keeps the owner's colour for the shelf's rim.
 func _draw():
-	var w = size.x
-	var h = size.y
-	if w <= 2 or h <= 2 or not back:
-		return
-	var box = StyleBoxFlat.new()
-	box.bg_color = Color(fill.lerp(Color("#0a1434"), 0.5), 0.62)
-	# astralab rims the enemy's row in sky blue and yours in gold (the board look's colour shows through a little)
-	var rim = tint.lerp(FOE_RIM if edge_down else OWN_RIM, 0.25 if UITheme.sweetheart else 0.92)   # Girlfriend mode: the pink shows
-	box.border_color = Color(rim, 0.85)
-	box.set_border_width_all(1)
-	box.set_corner_radius_all(8)
-	box.shadow_color = Color(rim, 0.16)   # a faint glow of the rim colour
-	box.shadow_size = 10
-	draw_style_box(box, Rect2(Vector2.ZERO, size))
-	# a brighter line on the edge that faces the centre line
-	var ey = h - 1.5 if edge_down else 1.5
-	draw_line(Vector2(10, ey), Vector2(w - 10, ey), Color(rim.lightened(0.25), 0.6), 1.5, true)
+	pass

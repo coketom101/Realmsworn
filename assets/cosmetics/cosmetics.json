@@ -33,8 +33,8 @@
     {"id": "board_sweetheart", "slot": "board", "name": "Sweetheart Table", "text": "Rose glass and candy-pink rims. Girlfriend mode lays it out for you.", "unlock": {"achievement": "base:q_gf_date"},
      "look": {"back_bg": "#2a0c22", "lane_bg": "#1a0616", "mine": "#ff8fc8", "foe": "#c79bff", "line": "#ffd0e6"}},
 
-    {"id": "nexus_gold", "slot": "nexus", "name": "Golden Orb", "text": "The classic sunlit Nexus.", "unlock": {"default": true},
-     "look": {"tint": "#ffd27a", "shape": "planet"}},
+    {"id": "nexus_gold", "slot": "nexus", "name": "Sapphire Gem", "text": "The classic Nexus: a cut sapphire in a gold setting.", "unlock": {"default": true},
+     "look": {"tint": "#4d9bff", "shape": "gem"}},
     {"id": "nexus_ember", "slot": "nexus", "name": "Ember Heart", "text": "A molten core that flares when struck.", "unlock": {"achievement": "base:q_a_strikes250"},
      "look": {"tint": "#ff7a4a", "shape": "sun"}},
     {"id": "nexus_frost", "slot": "nexus", "name": "Frost Crystal", "text": "A faceted crystal of blue ice.", "unlock": {"achievement": "base:q_a_blocks300"},

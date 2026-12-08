@@ -9,34 +9,69 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 
 static func mulligan_caption(picked) -> String:
 	if picked <= 0:
-		return "Tap a card to send it back. Keep the rest."
-	return "%d card%s will be swapped for new ones." % [picked, "" if picked == 1 else "s"]
+		return "CHOOSE CARDS TO SWAP"
+	return "%d CARD%s WILL BE SWAPPED" % [picked, "" if picked == 1 else "S"]
 
+# PoC layout (2026-12-08): a big title over the opening hand with a smaller line under it, our own words.
 static func mulligan_heading(picked) -> Control:
 	var box = VBoxContainer.new()
 	box.name = "MulliganHeading"
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.alignment = BoxContainer.ALIGNMENT_END
-	box.add_theme_constant_override("separation", 2)
+	box.add_theme_constant_override("separation", 0)
 	var title = Label.new()
+	title.name = "MulliganTitle"
 	title.text = "OPENING HAND"
-	UITheme.heading(title, 18, UITheme.GOLD, 5, 700)   # astralab: small spaced gold caps over the cards
+	var big = 30 if UITheme.phone_battle else 44
+	UITheme.heading(title, big, Color("#e9dcc3"), 3, 800)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	title.add_theme_constant_override("outline_size", 6)
+	title.add_theme_constant_override("outline_size", 8)
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(title)
 	var sub = Label.new()
 	sub.name = "MulliganCaption"
 	sub.text = mulligan_caption(picked)
-	sub.add_theme_font_size_override("font_size", UITheme.fs(14))
-	sub.add_theme_color_override("font_color", UITheme.TEXT if picked <= 0 else Color("#ffb38a"))
+	UITheme.heading(sub, 16 if UITheme.phone_battle else 20, Color("#e9dcc3") if picked <= 0 else Color("#ffb38a"), 2, 700)
 	sub.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	sub.add_theme_constant_override("outline_size", 4)
+	sub.add_theme_constant_override("outline_size", 6)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(sub)
 	return box
+
+# The button under each opening card: SWAP sends it back; once picked it turns ember and says KEEP (tap to keep it).
+static func swap_button(picked) -> Button:
+	var b = Button.new()
+	b.text = "KEEP" if picked else "SWAP"
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = "Keep this card after all" if picked else "Send this card back for a new one"
+	var f = UITheme.display(800, 3)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", UITheme.fs(15))
+	var fill = Color("#5a2a14") if picked else Color("#2b2620")
+	var rim = Color("#ff9a5a") if picked else Color("#8a6a3a")
+	for st in ["normal", "hover", "pressed"]:
+		var box = UITheme.box(fill.lightened(0.12) if st == "hover" else fill, rim.lightened(0.2) if st == "hover" else rim, 2, 6)
+		box.shadow_color = Color(0, 0, 0, 0.5)
+		box.shadow_size = 6
+		b.add_theme_stylebox_override(st, box)
+	b.add_theme_color_override("font_color", Color("#ffd2b0") if picked else Color("#e9dcc3"))
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	return b
+
+# Who has the attack token in round 1, under the opening hand.
+static func first_line(you_first) -> Label:
+	var l = Label.new()
+	l.name = "MulliganFirst"
+	l.text = "YOU ATTACK FIRST" if you_first else "THE ENEMY ATTACKS FIRST"
+	UITheme.heading(l, 16 if UITheme.phone_battle else 22, Color("#e9dcc3"), 2, 700)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	l.add_theme_constant_override("outline_size", 6)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
 
 # A card going back: the card darkens, a ring of two turning arrows sits on it and SWAP underneath.
 class SwapMark extends Control:

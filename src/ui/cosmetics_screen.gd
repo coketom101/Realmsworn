@@ -132,7 +132,7 @@ func preview(item) -> Control:
 		"nexus":
 			var orb = HudWidgets.nexus(20, 20, false)
 			orb.tint = Color(str(look.get("tint", "#ffd27a")))
-			orb.shape = str(look.get("shape", "planet"))
+			orb.shape = str(look.get("shape", "gem"))
 			orb.tooltip_text = ""
 			return orb
 	var board = BoardSwatch.new()

@@ -566,3 +566,13 @@
 - Not yet seen on a real phone: Automatic picks the Light quality there (no bent-air rings or burning cards, fewer pieces). If a phone stutters in big fights, Settings > Display > Painted battle effects > Off.
 - 3D board: painted quads face the camera, so a layer's spin does not show there (2D only); shock rings and burning cards are 2D only.
 - Batch 3 (2026-12-08): the painted pictures add about 12 MB to the APK (654 small WebP files, imported lossy). Particles are CPU particles that run at the battle speed but ignore hit-stop and slow motion. A champion, keyword or region added later has no painting of its own until vfx_art.py is re-run for it (it falls back to the shared pieces; tests/test_vfx_art.py fails until then).
+
+## 2.5 release (2026-12-08)
+- Phone layout with Menu text size Large or Largest: Play local with a message (Largest) and some reward pages
+  (heavy_midboss_reward at Large, heavy_draft at Largest) are taller than the 600 px page and scroll as a whole
+  (scroll_check with a scratch copy that sets ui_text_size). Normal text: only heavy_item and heavy_upgrade, as in 2.4.
+- tools/monkey.gd with `phone` measures PC-canvas screens (studio, sandbox battles) against the 600 px phone window
+  and reports them as too tall (studio 606-633 px, a sandbox hotseat battle 796 px); battle_fit_check `phone
+  sandbox` shows the sandbox battle fits its own 800 px canvas, so these are monkey reports, not phone problems.
+- The phone art pack is about 96.5 MB (9,865 pictures): the next art batch needs the next lever in
+  tools/android/stage_project.py (powers 160, relics 240, items 224).

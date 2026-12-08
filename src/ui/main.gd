@@ -99,7 +99,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "2.4"
+const VERSION = "2.5"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -952,6 +952,11 @@ func quit_game():
 		save_profile()
 	if is_inside_tree():
 		get_tree().quit()
+
+# Closing: wait for the Codex index build if it is still running (an unwaited worker task crashed the game on exit).
+func _exit_tree():
+	if menus != null and menus.codex_screen != null:
+		menus.codex_screen.finish_warm()
 
 # Cosmetics (src/progression/cosmetics.gd): card backs, board themes and Nexus styles unlocked by achievements.
 # Kept on the profile, so a fresh one is cheap; rebuilt when the profile or content changes.

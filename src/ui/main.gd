@@ -64,6 +64,7 @@ const DeckStack = preload("res://src/ui/deck_stack.gd")
 const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
+const EnemyIntent = preload("res://src/ui/enemy_intent.gd")
 const Cheerleader = preload("res://src/ui/cheerleader.gd")
 const Pets = preload("res://src/progression/pets.gd")
 const BattlePet = preload("res://src/ui/battle_pet.gd")
@@ -2471,6 +2472,7 @@ func _top_bar(box):
 	title.tooltip_text = title.text   # a squeezed title ends in "...": the whole name shows on hover or a held finger
 	title.mouse_filter = Control.MOUSE_FILTER_PASS
 	_effect_chip(rest)
+	_intent_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)
 	_season_chip(rest)
@@ -2556,6 +2558,33 @@ func _gambit_chip(bar) -> Variant:
 	chip.add_theme_color_override("font_color", UITheme.GOLD)
 	chip.tooltip_text = "Your secret calls. Each one that comes true pays at Round End."
 	chip.name = "GambitChip"
+	bar.add_child(chip)
+	return chip
+
+# Enemy intent (src/ui/enemy_intent.gd): what the enemy's powers do at this Round End, at the next Round Start and
+# when its Nexus falls to half, as an amber chip in the top bar; hover or tap lists them all.
+func _intent_chip(bar) -> Variant:
+	if game == null or watching or not ai_enabled:
+		return null
+	var s = EnemyIntent.summary(game, FOE)
+	if s.is_empty():
+		return null
+	var chip = Button.new()
+	chip.name = "IntentChip"
+	chip.text = "\u26a0 " + EnemyIntent.chip_text(s)
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(1.0, 0.72, 0.35))
+	var f = UITheme.symbols()
+	if f != null:
+		chip.add_theme_font_override("font", f)
+	var text = "Enemy intent\n" + EnemyIntent.describe(s)
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(_on_inspect.bind(text))
+	var first = s.get("round_end", s.get("next_round", []))
+	if not first.is_empty():
+		chip.set_meta("ref_source", first[0]["id"])   # the cards and keywords it names beside it (ref_peek.gd)
 	bar.add_child(chip)
 	return chip
 
@@ -2741,6 +2770,14 @@ func _nexus_orb(side):
 		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
 		orb.shape = str(nl.get("shape", "planet"))
 	nexus_widgets[side] = orb
+	if side == FOE and ai_enabled and not watching:   # a boss phase still to come: marked on the enemy Nexus
+		var ph = EnemyIntent.phase(game, FOE)
+		if not ph.is_empty():
+			orb.phase_at = int(ph["at"])
+			var names = []
+			for e in ph["powers"]:
+				names.append("%s: %s" % [e["name"], e["text"]])
+			orb.tooltip_text += "\nAt %d health: %s" % [orb.phase_at, "\n".join(PackedStringArray(names))]
 	if game.phase == "mulligan":
 		orb.modulate = MULLIGAN_DIM   # astralab dims the table while you choose your opening hand
 	# Siege spells can aim at a Nexus: it is a target like a unit (arrow snapping, drops, clicks)
@@ -6224,18 +6261,22 @@ func screenshot_setup(scenario):
 			progression.save_relic_build("base:champ_veyra", "Burn")
 			menus.champion_tab = "relics"
 			menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
+		"map", "reward", "shop", "event", "adventure_combat", "enemy_intent", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
 				return
 			run.enter("boon0")   # the opening power
 			run.choose_reward(0)
-			if scenario == "adventure_combat" or scenario == "run_intro":
+			if scenario in ["adventure_combat", "enemy_intent", "run_intro"]:
 				run.enter("a1")
 				show_run()
-				if scenario == "adventure_combat":
+				if scenario != "run_intro":
 					_on_confirm_mulligan()
+				if scenario == "enemy_intent":   # a boss's warnings: a Round Start power from round 3 and a half-health phase
+					game.players[FOE]["powers"] += ["base:boss_rime_matron", "base:boss_brass_foreman"]
+					game.round_num = 2
+					_refresh()
 				return
 			run.state["gold"] = 80
 			run.enter("a1")

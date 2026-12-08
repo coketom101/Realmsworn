@@ -3736,3 +3736,9 @@ Thomas: "a section where I can unlock everything for champions but I can control
 - Rules: src/progression/test_bench.gd + Progression "champion test bench" (bench_* setters, set_relic_rank, set_treasure_level; all refuse a normal profile, and a bench entry in a normal save is ignored). Switched-off stars stay off at a prestige tier.
 - Settings > Gameplay rewards: new "Testing (x50)" economy (base:economy_test) pays currencies and champion XP x50 (economy field xp_multiplier, validated 1-100). It works on any profile, so it does change the profile it is chosen on.
 - Tests: tests/suites/test_bench.gd (6 tests). Screens: tools/test_bench_shot.gd (PC and phone).
+## Enemy intent: boss and elite warnings (2026-12-08, Thomas picked it from the "what similar card games do well" research)
+Before, enemy powers went off with no warning: a Round Start power from round 3, a Round End power or a boss's half-health phase was only seen once it had happened.
+- src/ui/enemy_intent.gd (pure data, no state change): `round_end`, `next_round`, `phase`, `summary`, `chip_text`, `describe`. Reads the enemy side's powers (Combat players[p].powers) by trigger; round conditions (`round_at_least`, a compare on {"round": true}) are checked on a clone one round on; used-up per_game / per_adventure limits drop a power; other conditions are read as they stand now and say "if its condition still holds".
+- Battle bar: an amber INTENT chip ("NEXT ROUND: <power> +n", or ROUND END / AT N HEALTH) after the enemy effect chip (main._intent_chip, name IntentChip); hover or tap lists everything. Not shown in replays or hotseat.
+- Enemy Nexus: a boss phase still to come is drawn under the number as an amber diamond and "PHASE N" (HudWidgets.phase_at), with the phase powers in the orb's tooltip.
+- Screenshot scenario `enemy_intent`; tests tests/suites/enemy_intent.gd. battle_fit_check 0 failures at 1280x800 and 2400x1080 touch phone.

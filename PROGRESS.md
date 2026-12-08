@@ -3702,3 +3702,28 @@ Audit before: all 179 keywords with abilities fired the same icon pop and ring; 
 - src/ui/keyword_sigils.gd draws them (18 motions, 30 shapes, one self-drawing Control per moment, follows a landing card; speed follows the battle speed, Flashes off drops the glow). 22 card-effect looks (damage, draw, summon, heal, tax, steal...) by the ability's first op (`effect_of`).
 - Where they show (keyword_moments.gd, battle_fx.gd): a keyword's ability going off (its sigil, then its icon); keywords gained (sigil per keyword under the tag); keywords taken away (sigil runs backwards, "-NAME" tag; over a new round only harmful ones); units landing with keywords (first two, full effects, three units a move); a card's own ability going off (engine fx `ability` from Combat._resolve_events for unit, equipment and landmark abilities; after the landing keywords). Tax: fx cards how "tax" (hidden in the enemy's hand), "TAXED +N" with coins over the hand; steal_card: fx cards how "steal", the card is shown and flies to the thief.
 - Tools: `tools/keyword_sigil_sheet.gd` (contact sheets of every look; `effects` for the card-effect looks), `tools/anim_frames.gd -- <dir> full keywords [speed=3x] [phone]` (demo steps 28-30). Tests: tests/suites/keyword_sigils.gd, tests/test_keyword_anims.py.
+
+## Light 3D battle board prototypes (2026-12-08, thread "Try a light 3D battle board", NOT merged until Thomas picks)
+Thomas: concepts for a "light 3D" board, closer to LoR's feel in our own style, reusing the 2D card art (no 3D models).
+Three prototypes, all built on the real battle screen; flat 2D stays the default (Settings > Display "Battle board", board_style flat/lit/tilted/tilted_lit).
+- B "Lit table" (src/ui/board_depth.gd Lamp, LampShadow): a hanging lamp over the flat board. Two cheap shader passes
+  (blend_mul shade, blend_add warm pool, no screen copy), a soft shadow behind every board and hand card thrown away
+  from the lamp (show_behind_parent child, redrawn only when the card moves), the table floats over the sky with a
+  little parallax (pointer on PC, the phone's tilt via the accelerometer; BattleFx.shift_page key "parallax").
+- A "Tilted table" (board_depth.gd Tilt): the battle table is laid out and animated flat as always, then one shader
+  pass over a copy of the screen shows it through a perspective camera (homography: far edge in TILT_INSET, near edge
+  out TILT_SPREAD, far fog, lit rim). The hand, side columns and panels stay flat (z FRONT_Z). Input: main._input
+  calls BoardDepth.remap_input, which re-sends a pointer on the tilted table at the flat spot under it (taps on the
+  dark beyond the table do nothing). Every 2D animation and the coming painted effects work unchanged.
+- C "3D cards" (src/ui/board3d.gd + tools/board3d_demo.gd, a scripted look prototype, not wired into battles): a
+  transparent 3D view over the screen, camera straight down, 1 unit = 1 layout pixel, so a card resting on the table
+  sits exactly where the 2D layout put it and a raised card grows in true perspective. Card faces are the game's own
+  CardWidgets drawn once into textures (baked after 0.6 s). One DirectionalLight3D gives the faces sheen as they tilt;
+  shadows are each card's outline cast along the lamp onto the table, drawn by a 2D layer under the 3D view (shadow
+  maps cost more on phones, and shadow_to_opacity / blended 3D shadows draw nothing over a transparent view in the
+  Compatibility renderer). Board3D.effect() puts a painted effect in the scene as a lit or glowing quad.
+- Tools: tools/lane_shot.gd board=<style> [phone] frames=N (stills), tools/board_depth_clip.gd board=<style> [frames=<dir>] [perf]
+  (a fight in motion, frame times and draw calls), tools/board3d_demo.gd [frames=<dir>] [still=<s>] [perf] [no3d].
+  Clips and the comparison sheet: /mnt/project-files/screenshots/board-3d/. Tests tests/suites/board_depth.gd.
+- Cost (cloud machine, which draws on its processor, phone layout 2400x1080; only the differences mean anything):
+  see docs/designs/light_3d_board.md.

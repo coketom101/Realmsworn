@@ -24,6 +24,7 @@ const CHOICES = {
 	"hand_tap": [["details", "Show the full card"], ["play", "Play the card"]],
 	"sound_style": [["new", "New"], ["classic", "Classic"]],
 	"power_offers": [["wild", "More random"], ["mixed", "Balanced"], ["focused", "More focused"]],
+	"board_style": [["flat", "Flat (2D)"], ["lit", "Lit table"], ["tilted", "Tilted table"], ["tilted_lit", "Tilted and lit"]],
 }
 
 const DEFAULTS = {
@@ -36,6 +37,7 @@ const DEFAULTS = {
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special",
 	"update_check": true, "hand_tap": "details", "stop_preview": false,
 	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "girlfriend_mode": false, "pet_sounds": true,
+	"board_style": "flat",
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -55,7 +57,7 @@ const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
 # Which settings each tab of the Settings screen resets with "Restore defaults".
 const TAB_KEYS = {
 	"sound": ["master_volume", "sfx_volume", "music_volume", "muted", "sound_style", "pet_sounds"],
-	"display": ["ui_layout", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion"],
+	"display": ["ui_layout", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "board_style"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],

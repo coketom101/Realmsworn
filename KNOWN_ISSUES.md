@@ -553,3 +553,8 @@
   (4,969) and was called again inside the Vault's and picker's sort comparisons. It is now built once per loaded
   content (keyed by the CardDB) with an order map (order_of); Progression.owns_treasure no longer copies the treasury.
   The Vault opens in about 80 ms on PC and phone layouts (`tools/list_perf.gd -- treasures`, `-- 2400x1080 phone treasures`).
+
+## Light 3D board prototypes (2026-12-08, branch claude/project-thread-nqwldw, not merged)
+- Tilted table: drags, aim arrows and panels near the table's edges are not checked yet on PC or phone touch; taps on the dark beyond the far corners do nothing on purpose.
+- 3D cards (concept C) is a scripted clip (tools/board3d_demo.gd), not wired into battles.
+- No timing on a real phone yet; numbers in docs/designs/light_3d_board.md are from the cloud machine's processor renderer.

@@ -47,6 +47,7 @@ const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleMenu = preload("res://src/ui/battle_menu.gd")
 const ConfirmPanel = preload("res://src/ui/confirm_panel.gd")
 const TableSurface = preload("res://src/ui/table_surface.gd")
+const BoardDepth = preload("res://src/ui/board_depth.gd")   # light 3D board prototypes (Settings > Display "Battle board")
 const StackView = preload("res://src/ui/stack_view.gd")
 const TableMoments = preload("res://src/ui/table_moments.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
@@ -1034,6 +1035,7 @@ func apply_settings():
 	KeywordFx.level = effects_level()
 	CardWidget.lane_text = SettingsModel.value(settings, "lane_text")
 	CardShine.level = SettingsModel.value(settings, "card_motion")
+	BoardDepth.style = SettingsModel.value(settings, "board_style")
 	CardShine.still = UITheme.reduced_motion
 	var ui_scale = SettingsModel.ui_text_scale(settings)
 	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
@@ -1235,6 +1237,8 @@ func toggle_fullscreen():
 		menus.show_settings()
 
 func _input(event):
+	if BoardDepth.remap_input(self, event):
+		return
 	if key_capture == "" and is_fullscreen_key(event):
 		toggle_fullscreen()
 		if is_inside_tree():
@@ -2376,6 +2380,7 @@ func _refresh():
 		if is_inside_tree() and effects_level() == "full":
 			_show_intro(intro)
 		intro = {}
+	BoardDepth.dress(self)
 	render_count += 1
 
 # Width inside the screen margins: 1252 on the 1280-wide layout, more on wide phones (TouchInput.layout_size).

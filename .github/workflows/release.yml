@@ -1,9 +1,10 @@
 name: Release
 
-# Publishes a GitHub Release (tag v<version>) with the Windows zip, the Android APK, the phone card art pack
-# (realmsworn-<version>-phone-art.pck) and the phone music pack (realmsworn-<version>-phone-music.pck), which the APK
-# downloads from this release's page, as downloads, so the game can be fetched straight from a phone or PC browser at
-# github.com/<owner>/<repo>/releases.
+# Publishes a GitHub Release (tag v<version>) with the Windows zip, the PC music and sounds pack
+# (realmsworn-<version>-pc-audio.pck, which the Windows game downloads from this release's page), the Android APK, the
+# phone card art pack (realmsworn-<version>-phone-art.pck) and the phone music pack
+# (realmsworn-<version>-phone-music.pck), which the APK downloads from this release's page, as downloads, so the game
+# can be fetched straight from a phone or PC browser at github.com/<owner>/<repo>/releases.
 # Run it from Actions > Release > Run workflow (or `gh api -X POST .../actions/workflows/release.yml/dispatches`):
 #   version  the version to publish, e.g. 0.31 (must match main.gd VERSION at that ref; notes come from
 #            docs/releases/<version>.md)
@@ -56,6 +57,8 @@ jobs:
         run: |
           git show ${{ github.sha }}:tools/windows/build_windows.sh > tools/windows/build_windows.sh
           git show ${{ github.sha }}:tools/windows/pc_art.py > tools/windows/pc_art.py
+          git show ${{ github.sha }}:tools/windows/pc_audio.py > tools/windows/pc_audio.py
+          git show ${{ github.sha }}:tools/android/make_art_pack.gd > tools/android/make_art_pack.gd
           chmod +x tools/windows/build_windows.sh
           v=$(sed -n 's/^const VERSION = "\(.*\)"/\1/p' src/ui/main.gd)
           if [ "$v" != "${{ inputs.version }}" ]; then echo "main.gd VERSION is $v, not ${{ inputs.version }}" >&2; exit 1; fi
@@ -89,7 +92,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: release-windows
-          path: build/realmsworn-*-windows.zip
+          path: |
+            build/realmsworn-*-windows.zip
+            build/realmsworn-*-pc-audio.pck
           if-no-files-found: error
           retention-days: 3
 
@@ -180,6 +185,8 @@ jobs:
         run: |
           Get-ChildItem dist -Filter *.zip | ForEach-Object { Expand-Archive $_.FullName -DestinationPath unzipped }
           $game = (Get-ChildItem unzipped -Directory | Select-Object -First 1).FullName
+          # Store copies never download: they carry the music and sounds pack beside the exe (installed at first start)
+          Get-ChildItem dist -Filter *-pc-audio.pck | ForEach-Object { Copy-Item $_.FullName $game }
           Push-Location repo
           & tools/windows/msix/build_msix.ps1 -GameDir $game -OutDir ../msix -Version $env:VERSION -TestInstall
           Pop-Location

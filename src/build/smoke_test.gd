@@ -84,9 +84,11 @@ func _check_art(db):
 # (src/content/music_pack.gd) has only the core tracks: those must load and cover the menu.
 func _check_audio(main):
 	var ids = main.db.music.keys() if main.db != null else []
+	if main.music_lib != null:   # tracks another track replaces never play (the Windows build leaves them out)
+		ids = ids.filter(func(id): return not main.music_lib.retired.has(id))
 	if main.music_lib != null and main.MusicPack.status() == "missing":
 		ids = ids.filter(func(id): return main.music_lib.available(id))
-		check("core music", main.music_lib.track_for({"slot": "menu"}) != "", "phone music pack not installed; %d core tracks" % ids.size())
+		check("core music", main.music_lib.track_for({"slot": "menu"}) != "", "music pack not installed; %d core tracks" % ids.size())
 	var loaded = 0
 	for id in ids:
 		if main.music_lib != null and main.music_lib.stream(id) != null:
@@ -95,6 +97,16 @@ func _check_audio(main):
 	var files = main.sound.files_for("click") if main.sound != null else []
 	var sfx = main.sound.stream_for("click") if main.sound != null else null
 	check("sound effects load", files.size() > 0 and sfx is AudioStreamOggVorbis, "%d files for click" % files.size())
+	# The PC build (tools/windows/pc_audio.py) keeps the keyword/region/champion sounds in its music pack: they must
+	# be missing without it (so the zip really is smaller) and load with it.
+	if main.MusicPack.split() and main.MusicPack.sounds() and main.sound != null:
+		var status = main.MusicPack.status()
+		var named = []
+		for f in main.sound.ai_files_for("kw:deep") + main.sound.ai_files_for("theme:frostmere"):
+			named.append(ResourceLoader.exists("res://assets/sfx/" + str(f)))
+		var want_here = status == "ready"
+		check("pack sounds", named.size() > 0 and named.all(func(x): return x == want_here),
+			"music pack %s, %d of %d keyword/region sounds here" % [status, named.count(true), named.size()])
 
 func _check_saves(main):
 	var path = ProjectSettings.globalize_path(main.save_root)

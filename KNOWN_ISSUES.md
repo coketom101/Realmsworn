@@ -580,3 +580,8 @@
 - Nightmare win rates are measured with bots at level 30, all stars, no relics, treasures or pets; real max-star players are stronger. The Ninefold Gauntlet (difficulty 9, 50%) is harder than the Crown (10, 62%).
 - Enemy effect numbers round in steps: an `effects` threat above about 0.62 (1.75x at max threat) turns printed 2s into 4s and halves max-star wins (Crown 72% -> 33%).
 - Hellbreak starting decks and Celandine were weak (deck strength, not AI); buffed in the feel pass (Hallowed Censers from level 1 and more, docs/balance/feel_pass_2026-12-08.md section 4). Harrow is still the lowest at max-star Nightmare (about 4 of 12 runs).
+
+## PC music and sounds download (2026-12-08)
+- Not yet seen on Thomas's real PC: the MUSIC & SOUNDS panel, the download, and the automatic fetch after the first in-game update to a version with the pack. CI checks the real Windows build with and without the pack (build-windows.yml).
+- Players who update by hand into a new, empty folder from a version that had all the audio inside also get the automatic fetch (the version that ran last is kept in the save folder); a brand-new install is only offered the download.
+- A pack saved beside the .exe is copied into %APPDATA%\Realmsworn once (the game folder may be read-only), so it takes its space twice until the player deletes the copy beside the game.

@@ -3024,7 +3024,14 @@ const PACK_WORDS = {
 	"music": {"node": "Music", "title": "MUSIC", "new_title": "NEW MUSIC", "filter": "Music",
 		"offer": "The full soundtrack, with music for every region and boss, is a separate download (%s) so the app stays small. Until then a few core tracks play.",
 		"newer": "This version has new music (%s). Your current music plays until you update."},
+	# the Windows build's pack (tools/windows/pc_audio.py) also holds the keyword, region and champion sounds
+	"music_pc": {"node": "Music", "title": "MUSIC & SOUNDS", "new_title": "NEW MUSIC & SOUNDS", "filter": "Music and sounds",
+		"offer": "The full soundtrack and the keyword, region and champion sounds are a separate download (%s) so the game download stays small. Until then a few core tracks and simpler sounds play.",
+		"newer": "This version has new music and sounds (%s). Your current ones play until it is in."},
 }
+
+func _pack_words(kind) -> Dictionary:
+	return PACK_WORDS["music_pc"] if kind == "music" and ui.MusicPack.sounds() else PACK_WORDS[kind]
 
 func _pack(kind):
 	return ui.MusicPack if kind == "music" else ui.ArtPack
@@ -3057,7 +3064,7 @@ func pack_offer_kind() -> String:
 	return ""
 
 func _pack_offer(parent, kind):
-	var w = PACK_WORDS[kind]
+	var w = _pack_words(kind)
 	var pack = _pack(kind)
 	var nm = w["node"]
 	var panel = PanelContainer.new()
@@ -3118,7 +3125,7 @@ func _pick_pack_file(kind):
 	var dialog = FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
-	dialog.filters = PackedStringArray(["*.pck ; " + PACK_WORDS[kind]["filter"]])
+	dialog.filters = PackedStringArray(["*.pck ; " + _pack_words(kind)["filter"]])
 	dialog.title = "Choose %s" % _pack(kind).file_name()
 	if OS.has_feature("android"):
 		dialog.use_native_dialog = true   # the system file picker; it hands back a content:// path FileAccess can read

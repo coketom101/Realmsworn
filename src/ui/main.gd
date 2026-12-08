@@ -333,12 +333,26 @@ func _on_art_installed(ok, text):
 func _start_updater():
 	if save_root != "user://profiles" or _smoke_test_wanted() or DisplayServer.get_name() == "headless":
 		return
+	var before = str(Updater.load_state().get("seen_version", ""))   # the version that ran last (startup() moves it on)
 	updater = UpdateService.new(VERSION)
 	add_child(updater)
 	updater.changed.connect(func():
 		if screen == "menu" or screen == "settings":
 			menus.refresh_update_box())
 	updater.startup(SettingsModel.value(profile.get("settings", {}), "update_check"))
+	if _auto_music_download(MusicPack.status(), MusicPack.auto_update(), before, VERSION) and start_music_download():
+		if screen == "menu":
+			show_menu()   # the notice column shows the download's progress
+
+# PC (2026-12-08): the music and sounds pack is fetched without asking when an update made the installed one
+# outdated, or when the player comes from an older version, which had all the audio inside (the first version with
+# the pack). A fresh install is only offered it on the main menu.
+static func _auto_music_download(status, auto, last_version, version) -> bool:
+	if not auto:
+		return false
+	if status == "outdated":
+		return true
+	return status == "missing" and last_version != "" and Updater.compare_versions(last_version, version) < 0
 
 # Exported-build check: `Realmsworn.exe --headless -- --smoke-test` (src/build/smoke_test.gd).
 func _smoke_test():

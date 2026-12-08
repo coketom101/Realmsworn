@@ -1,6 +1,7 @@
 name: Build Windows
 
-# Builds the Windows game folder (Realmsworn.exe + .pck + art/) and uploads it as a zip artifact.
+# Builds the Windows game folder (Realmsworn.exe + .pck + art/) and uploads it as a zip artifact, and the music and
+# sounds pack (realmsworn-<version>-pc-audio.pck, tools/windows/pc_audio.py) as a second artifact.
 # Runs on demand (Actions > Build Windows > Run workflow), on version tags (v0.31, v1.0.0, ...) and on pull requests
 # that change the build itself.
 # A second job scans the folder with Microsoft Defender (latest signatures; a false "virus" flag fails the job, see
@@ -19,6 +20,9 @@ on:
       - src/update/**
       - tools/windows/**
       - .github/workflows/build-windows.yml
+      - tools/android/make_art_pack.gd
+      - src/content/music_pack.gd
+      - src/content/phone_pack.gd
 
 concurrency:
   group: build-windows-${{ github.ref }}
@@ -33,6 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       name: ${{ steps.build.outputs.name }}
+      audio: ${{ steps.build.outputs.audio }}
     steps:
       - uses: actions/checkout@v4
       - name: Cache Godot and export templates
@@ -67,11 +72,20 @@ jobs:
           tools/windows/build_windows.sh ~/godot/godot build
           name=$(basename build/realmsworn-*-windows.zip .zip)
           echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "audio=$(basename build/realmsworn-*-pc-audio.pck)" >> "$GITHUB_OUTPUT"
+          ls -la build
       - name: Upload the game folder
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.build.outputs.name }}
           path: build/${{ steps.build.outputs.name }}/
+          if-no-files-found: error
+      - name: Upload the music and sounds pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: pc-audio-pack
+          path: build/realmsworn-*-pc-audio.pck
+          compression-level: 0
           if-no-files-found: error
 
   smoke-test:
@@ -87,6 +101,10 @@ jobs:
         with:
           name: ${{ needs.export.outputs.name }}
           path: game
+      - uses: actions/download-artifact@v4
+        with:
+          name: pc-audio-pack
+          path: audio
       - name: Scan the game with Microsoft Defender
         shell: pwsh
         run: |
@@ -101,6 +119,18 @@ jobs:
           $code = $LASTEXITCODE
           if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE RESULT: \d+ passed, 0 failed" -Quiet)) { Write-Error "Smoke test failed (exit $code)"; exit 1 }
           if (Select-String -Path smoke_output.txt -Pattern "SCRIPT ERROR" -Quiet) { Write-Error "Script errors found"; exit 1 }
+          if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE pack sounds: ok music pack missing" -Quiet)) { Write-Error "the build without its music pack still holds the packed sounds"; exit 1 }
+      - name: Smoke test again with the music and sounds pack beside the exe
+        shell: pwsh
+        run: |
+          # A pack file of the right name and size beside the game is installed into %APPDATA% at start-up
+          # (MusicPack.beside_file), then every track and the keyword/region/champion sounds must load.
+          Copy-Item audio/*.pck game/
+          cd game
+          & .\Realmsworn.console.exe --headless -- --smoke-test 2>&1 | Tee-Object -FilePath smoke_audio_output.txt
+          if (-not (Select-String -Path smoke_audio_output.txt -Pattern "SMOKE RESULT: \d+ passed, 0 failed" -Quiet)) { Write-Error "Smoke test with the pack failed"; exit 1 }
+          if (-not (Select-String -Path smoke_audio_output.txt -Pattern "SMOKE pack sounds: ok music pack ready" -Quiet)) { Write-Error "the music pack was not installed from beside the exe"; exit 1 }
+          Remove-Item *.pck -Exclude Realmsworn.pck
       - name: In-game update swap on real Windows
         shell: pwsh
         run: |
@@ -137,6 +167,7 @@ jobs:
           name: windows_smoke_output
           path: |
             game/smoke_output.txt
+            game/smoke_audio_output.txt
             defender_report.txt
             apply_output.txt
             apply_errors.txt
@@ -159,6 +190,10 @@ jobs:
         with:
           name: ${{ needs.export.outputs.name }}
           path: game
+      - uses: actions/download-artifact@v4
+        with:
+          name: pc-audio-pack
+          path: game   # Store copies carry the music pack beside the exe (installed from there at first start)
       - run: python -m pip install pillow
       - name: Pack, then install the test package and smoke-test it
         shell: pwsh

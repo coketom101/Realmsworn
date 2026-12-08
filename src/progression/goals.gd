@@ -439,6 +439,15 @@ func state_value(q):
 # The highest main star bought for a champion's active constellation. Unlike Progression.stars, the
 # "all stars" test setting does not count, so star achievements can't be claimed for free.
 func bought_stars(champ):
+	if _state_cache != null:
+		# one champion's stars are asked by each of its star achievements in a claimable() pass
+		var k = "stars@" + str(champ)
+		if not _state_cache.has(k):
+			_state_cache[k] = _bought_stars(champ)
+		return _state_cache[k]
+	return _bought_stars(champ)
+
+func _bought_stars(champ):
 	var const_id = prog.active_constellation(champ)
 	if const_id == "" or not db.constellations.has(const_id):
 		return 0
@@ -472,7 +481,20 @@ func can_claim(quest_id):
 		return is_visible(quest_id) and is_done(quest_id)
 	return is_done(quest_id) and active(q["period"]).has(quest_id)
 
+# claimable() checks every quest and achievement (about 0.02 s on a desktop, several times that on a phone) and the
+# home screen asks on every visit: the answer is kept until the profile or the content changes (the profile's
+# bytes are hashed, which costs a fraction of that).
+var _claim_memo = [null, []]
+
 func claimable():
+	var key = [hash(var_to_bytes(profile)), db.get_instance_id() if db != null else 0, _built_for == db]
+	if _claim_memo[0] == key:
+		return _claim_memo[1].duplicate()
+	var out = _claimable()
+	_claim_memo = [key, out.duplicate()]
+	return out
+
+func _claimable():
 	return batch(func():
 		var out = []
 		for period in PERIODS:
@@ -501,20 +523,24 @@ func claimable_count():
 # Achievements in display order. group: "" (all), "account" (no champion) or a champion id.
 func achievements(group = ""):
 	var all = all_quests()
-	if _ach_lists.has(group):
-		return _ach_lists[group].duplicate()
-	var out = []
-	for id in all:
-		var q = all[id]
-		if q.get("period", "") != "achievement":
-			continue
-		var champ = q.get("champion", "")
-		if group == "account" and champ != "" or group != "" and group != "account" and champ != group:
-			continue
-		out.append(id)
-	out.sort_custom(func(a, b): return [int(all[a].get("order", 0)), a] < [int(all[b].get("order", 0)), b])
-	_ach_lists[group] = out.duplicate()
-	return out
+	if _ach_lists.is_empty():
+		# every group in one pass over the quests (screens ask for each champion's list in turn: one pass and one
+		# sort each made the Quests page and the champion lists slow, 2026-12-08)
+		var keyed = []
+		for id in all:
+			var q = all[id]
+			if q.get("period", "") == "achievement":
+				keyed.append([int(q.get("order", 0)), id, str(q.get("champion", ""))])
+		keyed.sort()
+		_ach_lists[""] = []
+		_ach_lists["account"] = []
+		for k in keyed:
+			_ach_lists[""].append(k[1])
+			var g = "account" if k[2] == "" else k[2]
+			if not _ach_lists.has(g):
+				_ach_lists[g] = []
+			_ach_lists[g].append(k[1])
+	return _ach_lists.get(group, []).duplicate()
 
 # [claimed, total] for an achievement group.
 func achievement_count(group = ""):

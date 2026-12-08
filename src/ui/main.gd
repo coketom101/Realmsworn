@@ -188,6 +188,7 @@ var bundled_packs_root = "res://content/packs"   # packs that ship with the game
 var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
+var battle_trial = ""     # the battle trial taken for this stop (AdventureRun.trial_for), "" when none
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
 var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
@@ -348,6 +349,8 @@ func reload_content() -> Variant:
 		db = fresh
 		return null
 	content_problems = packs.load_into(fresh, head["packs"], head["problems"])
+	if ContentCache.last == "hit" or ContentCache.last == "miss":
+		fresh.content_key = ContentCache.last_key + "-" + ContentCache.pack_signature(packs, packs.load_order().slice(head["packs"]))
 	db = fresh
 	_base_db = null
 	CardWidget.keyword_names = _all_keyword_names()
@@ -685,6 +688,7 @@ func start_run_battle():
 			tutorial = Tutorial.new(lesson)
 	battle_name = cfg["name"]
 	battle_effect = str(cfg.get("node_effect", ""))
+	battle_trial = str(cfg.get("trial", ""))
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
 	# A battle that starts fresh opens with the VS intro (Realmsworn 2.0); a resumed one goes straight on.
@@ -705,6 +709,8 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 		"champions": [champ] if db.cards.has(champ) else [], "label": str(run.adventure().get("name", ""))}
 	var foe_cards = cfg["enemy"]["cards"] if cfg["enemy"].has("cards") else db.deck_list(str(cfg["enemy"].get("deck", "")))
 	var theirs = {"name": battle_name, "cards": foe_cards, "label": str(cfg.get("description", ""))}
+	if run.current_node() != null:
+		theirs["kind"] = str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
 		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
 	return {"sides": [mine, theirs]}
@@ -826,6 +832,7 @@ func start_config(enc, seed_value = -1):
 		enc["rules"] = Combat.RULES   # a new battle plays the current rules (Combat.RULES); replays name theirs
 	battle_config = enc
 	battle_effect = ""
+	battle_trial = ""
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	seed_used = seed_value
@@ -1057,6 +1064,10 @@ func apply_settings():
 	CardWidget.lane_text = SettingsModel.value(settings, "lane_text")
 	CardShine.level = SettingsModel.value(settings, "card_motion")
 	BoardDepth.style = SettingsModel.value(settings, "board_style")
+	var painted = SettingsModel.value(settings, "painted_fx")
+	BattleFx.Painted.quality = ("light" if TouchInput.is_phone() else "full") if painted == "auto" else painted
+	if UITheme.reduced_motion and BattleFx.Painted.quality == "full":
+		BattleFx.Painted.quality = "light"   # no bent-air rings or burning cards
 	CardShine.still = UITheme.reduced_motion
 	var ui_scale = SettingsModel.ui_text_scale(settings)
 	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
@@ -2478,6 +2489,7 @@ func _top_bar(box):
 	title.mouse_filter = Control.MOUSE_FILTER_PASS
 	_effect_chip(rest)
 	_intent_chip(rest)
+	_trial_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)
 	_season_chip(rest)
@@ -2594,6 +2606,26 @@ func _intent_chip(bar) -> Variant:
 	return chip
 
 # The enemy effect of this adventure stop, as a chip in the top bar; hover shows what it does.
+# The battle trial you took for this stop: an amber chip with the gold it pays on a win.
+func _trial_chip(bar) -> Variant:
+	var src = db.ability_source(battle_trial) if battle_trial != "" and run != null else null
+	if src == null:
+		return null
+	var chip = Button.new()
+	chip.name = "TrialChip"
+	chip.text = "TRIAL: " + str(src["name"]).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color("#ffb85a"))
+	var gold = int(run.state.get("trial", {}).get("gold", 0))
+	var text = "Battle trial: %s\n%s\nWin this battle for %d extra gold." % [src["name"], str(src["text"]), gold]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(_on_inspect.bind(text))
+	chip.set_meta("ref_source", battle_trial)
+	bar.add_child(chip)
+	return chip
+
 func _effect_chip(bar) -> Variant:
 	var src = db.ability_source(battle_effect) if battle_effect != "" else null
 	if src == null:
@@ -3782,6 +3814,10 @@ func _show_intro(info):
 	add_child(v)
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.play()
+	var kind = str(info.get("sides", [{}, {}])[1].get("kind", "")) if info.get("sides", []).size() > 1 else ""
+	if kind in ["boss", "elite"] and effects_level() == "full":
+		var half = v.get_global_rect()
+		BattleFx.Painted.play(v, kind + "_entrance", half.position + Vector2(half.size.x * 0.75, half.size.y * 0.5), 0.45, {"seed": 9})
 
 func _hover_shot():
 	ai_token += 1
@@ -5549,6 +5585,19 @@ func screenshot_setup(scenario):
 	if scenario.begins_with("guided_") or scenario.begins_with("codex"):   # guided adventure and Codex shots
 		_guided_codex_shot(scenario)
 		return
+	if scenario == "trial_map" or scenario == "trial_preview":   # battle trials: the map badge and the stop preview
+		for s in range(300, 380):
+			saves.delete_run(PROFILE)
+			start_adventure("base:adv_ashen_road", "base:starter_veyra", s)
+			run.enter("boon0")
+			run.choose_reward(0)
+			for o in run.available_nodes():
+				if run.trial_for(run.node(o)) != "":
+					show_run()
+					if scenario == "trial_preview":
+						adventure_ui.open_stop_preview(o)
+					return
+		return
 	match scenario:
 		"tournament_setup", "tournament_bracket", "tournament_rr", "sandbox_setup":
 			if scenario == "sandbox_setup":
@@ -6197,7 +6246,7 @@ func screenshot_setup(scenario):
 				show_run()
 			else:
 				menus.show_adventure_champions("", "base:mode_double", "base:champ_hessa")
-		"modes", "random_map":
+		"modes", "random_map", "quick_map":
 			profile["adventures"]["won"] = 3
 			clock_override = 1796342400
 			if scenario == "modes":
@@ -6206,7 +6255,7 @@ func screenshot_setup(scenario):
 				menus.show_modes()
 			else:
 				saves.delete_run(PROFILE)
-				start_mode("base:mode_weekly", "base:champ_veyra", 5)
+				start_mode("base:mode_quick" if scenario == "quick_map" else "base:mode_weekly", "base:champ_veyra", 5)
 		"cosmetics", "cosmetics_battle", "cosmetics_pets":
 			profile["goals"]["achievements"] = ["base:q_a_first", "base:q_a_ten", "base:q_a_strikes250", "base:q_a_b100", "base:q_a_nm1"]
 			goals = Goals.new(db, profile, progression)

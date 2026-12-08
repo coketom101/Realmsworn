@@ -1,0 +1,28 @@
+"""Painted battle effects: every painted element in assets/vfx/vfx.json has a prompt in tools/art/vfx_art.py,
+and the painted pictures stay small (they ship in the phone APK)."""
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def test_every_element_has_a_prompt():
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "art", "vfx_art.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_prompts_name_no_other_work():
+    sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
+    import vfx_art
+    banned = ["runeterra", "riot", "league of legends", "diablo", "devil may cry", "warcraft", "final fantasy", "pokemon"]
+    for el, (size, text) in vfx_art.ELEMENTS.items():
+        low = text.lower()
+        assert not any(b in low for b in banned), el
+        assert size in ("1024x1024", "1536x1024", "1024x1536"), el
+
+
+def test_painted_pictures_stay_small():
+    d = os.path.join(ROOT, "assets", "vfx", "elements")
+    total = sum(os.path.getsize(os.path.join(d, f)) for f in os.listdir(d) if f.endswith(".webp")) if os.path.isdir(d) else 0
+    assert total < 6 * 1024 * 1024, total

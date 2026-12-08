@@ -62,6 +62,11 @@ func _initialize():
 		scenario = "fx_juice"
 		triggers = {12: 31, 100: 32}
 		last = 230
+	if args.size() > 2 and args[2] == "boss":
+		# a boss stop: the VS intro with the boss's painted entrance, then the boss crossing into its next phase
+		scenario = "boss_phase"
+		triggers = {}
+		last = 220
 	if args.size() > 2 and args[2] == "enemy_play":
 		# the enemy plays a unit: shown big in the middle, then it lands in its row
 		triggers = {12: 18}

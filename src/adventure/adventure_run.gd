@@ -552,6 +552,8 @@ func enter(node_id):
 	var n = node(node_id)
 	state["node"] = node_id
 	state["offer"] = {}
+	if str(state.get("trial", {}).get("node", "")) != str(node_id):
+		state.erase("trial")   # a trial taken for another stop lapses
 	state.erase("notice")
 	state.erase("fight")
 	var w = wayfarers()
@@ -792,6 +794,9 @@ func encounter_config():
 	for pw in prestige_enemy_powers(n, fight):
 		if not enemy_powers.has(pw):
 			enemy_powers.append(pw)
+	var trial = str(state["trial"]["power"]) if trial_taken(n) and not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")) else ""
+	if trial != "" and not enemy_powers.has(trial):
+		enemy_powers.append(trial)
 	var nexus = enemy_base_nexus(n, foe)
 	var grown = enemy_nexus_bonus(nexus)
 	var ptier = prestige_tier()
@@ -849,7 +854,7 @@ func encounter_config():
 	var cmb = state.get("combat", {})
 	var rules_now = int(cmb.get("rules", 1 if not cmb.get("history", []).is_empty() else CombatRules.RULES))
 	return {"rules": rules_now, "enemy_strength": strength, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
-		"node_effect": effect, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
+		"node_effect": effect, "trial": trial, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),
 			"heart_shield": GirlfriendMode.HEART_SHIELDS if cmb.get("girlfriend", false) else 0,
@@ -903,6 +908,10 @@ func stop_enemy_powers(n) -> Array:
 	var effect = node_effect(n)
 	if effect != "" and not out.any(func(e): return e[0] == effect):
 		out.append([effect, "effect"])
+	if trial_taken(n):
+		var tp = str(state["trial"]["power"])
+		if not out.any(func(e): return e[0] == tp):
+			out.append([tp, "trial"])
 	return out
 
 func node_effect(n) -> String:
@@ -932,6 +941,52 @@ func node_effect(n) -> String:
 
 func _effect_weight(id):
 	return max(0, int(db.powers[id].get("node_effect", {}).get("weight", 1)))
+
+# ---------- battle trials ----------
+# Battle trials (2026-12-08, Thomas picked them from the "what similar card games do well" research): some battle
+# stops offer an optional trial, one more enemy effect from the stop's effect pool that you can take on for extra gold
+# when you win. The offer is rolled from the run seed, the floor and the stop id (it never changes and needs nothing
+# saved); taking it is state["trial"] = {"node", "power", "gold"}, kept until that battle is won (a revive retries
+# it with the trial) and dropped when you enter another stop. Never in guided runs, event fights or adventures with
+# "trials": false.
+const TRIAL_GOLD = {"encounter": 30, "elite": 50}
+const TRIAL_CHANCE = 40   # percent of encounter and elite stops that offer one
+
+func trial_for(n) -> String:
+	if n == null or not TRIAL_GOLD.has(str(n.get("type", ""))) or state.has("guided") or not adventure().get("trials", true):
+		return ""
+	if n.get("enemy", {}).has("trial"):   # a stop can name its own trial power, or "none"
+		var named = str(n["enemy"]["trial"])
+		return named if named != NO_EFFECT and db.ability_source(named) != null else ""
+	var roll = Rng.new(hash("trial|%d|%d|%s|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", ""))]) & 0x7fffffff | 1)
+	roll.next_int(7)
+	if roll.next_int(100) >= TRIAL_CHANCE:
+		return ""
+	var pool = node_effect_pool(str(n["type"])).duplicate()
+	pool.erase(node_effect(n))
+	pool = pool.filter(func(id): return db.ability_source(id) != null)
+	if pool.is_empty():
+		return ""
+	return str(pool[roll.next_int(pool.size())])
+
+func trial_gold(n) -> int:
+	return int(TRIAL_GOLD.get(str(n.get("type", "")), 0)) if n != null else 0
+
+# Take the trial of an open stop on the map (true when there is one to take).
+func take_trial(node_id) -> bool:
+	var n = node(node_id)
+	var pid = trial_for(n)
+	if pid == "" or state.get("status", "") != "map" or not available_nodes().has(node_id):
+		return false
+	state["trial"] = {"node": str(node_id), "power": pid, "gold": trial_gold(n)}
+	return true
+
+func drop_trial():
+	state.erase("trial")
+
+func trial_taken(n) -> bool:
+	var t = state.get("trial", {})
+	return n != null and typeof(t) == TYPE_DICTIONARY and str(t.get("node", "")) == str(n.get("id", "")) and db.ability_source(str(t.get("power", ""))) != null
 
 # A boss stop with more stops after it is a mid-boss (the last boss ends the adventure).
 func is_midboss(n):
@@ -1163,6 +1218,13 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		state["gold"] += gold_won
 		state["stats"]["gold_earned"] += gold_won
 		_log("Bounties paid: %d gold" % gold_won)
+	if won_node != null and trial_taken(won_node) and typeof(state.get("fight")) != TYPE_DICTIONARY:
+		var tg = int(state["trial"].get("gold", 0))
+		state["gold"] += tg
+		state["stats"]["gold_earned"] += tg
+		state["stats"]["trials_won"] = int(state["stats"].get("trials_won", 0)) + 1
+		_log("Trial won: %d gold" % tg)
+		state.erase("trial")
 	if int(flawless_gold) > 0:
 		state["gold"] += int(flawless_gold)
 		state["stats"]["gold_earned"] += int(flawless_gold)

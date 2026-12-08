@@ -14,6 +14,7 @@ const CONFIG = "packs.json"
 const BACKUPS = "_backups"
 const MAX_BACKUPS = 10
 const Validator = preload("res://src/content/validator.gd")
+const ContentCache = preload("res://src/content/content_cache.gd")
 
 var root = "user://packs"
 var bundled_root = ""   # read-only packs that ship with the game (res://content/packs); "" for none
@@ -74,7 +75,35 @@ func manifest(id):
 		m["dependencies"] = ["base"]
 	return m
 
+# How many entries of each kind a pack holds. Bundled packs are big (several MB of JSON each: the Packs screen took
+# 0.4 s to read them all, 2026-12-08) and only change with the game, so their counts are kept per session and in
+# user://pack_counts.json, named after the pack's files (sizes and times) and the game version.
+static var counts_file = "user://pack_counts.json"   # tests point it elsewhere
+static var _counts_memo = null
+
 func entry_counts(id):
+	if not is_bundled(id):
+		return _count_entries(id)
+	var key = "%s|%s|%s" % [id, str(ProjectSettings.get_setting("application/config/version", "")), ContentCache.pack_signature(self, [id])]
+	if _counts_memo == null:
+		_counts_memo = {}
+		var saved = _read(counts_file)
+		if typeof(saved) == TYPE_DICTIONARY:
+			_counts_memo = saved
+	if typeof(_counts_memo.get(key)) == TYPE_DICTIONARY:
+		var out = {}
+		for k in _counts_memo[key]:
+			out[k] = int(_counts_memo[key][k])
+		return out
+	var counts = _count_entries(id)
+	for k in _counts_memo.keys():
+		if str(k).begins_with(id + "|"):
+			_counts_memo.erase(k)
+	_counts_memo[key] = counts
+	_write(counts_file, _counts_memo)
+	return counts
+
+func _count_entries(id):
 	var out = {}
 	for kind in KINDS:
 		var n = entries(id, kind).size()

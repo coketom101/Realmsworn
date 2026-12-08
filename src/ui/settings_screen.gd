@@ -283,6 +283,8 @@ func _display(v):
 	_hint(v, "Light sweeps across card pictures, champion frames glow and sparks drift up through them. Reduce motion keeps the glow and stops the rest. Right-click a card, or hold a finger on it and let go, to see it full size with every keyword explained and every champion level.")
 	_choices(v, "Battle board (prototype)", "board_style", SettingsModel.CHOICES["board_style"])
 	_hint(v, "Flat is the 2D board. Lit table hangs a lamp over the board: cards throw shadows and the table floats over the sky. Tilted table shows the board through a camera looking down at it, like a real table.")
+	_choices(v, "Painted battle effects", "painted_fx", SettingsModel.CHOICES["painted_fx"])
+	_hint(v, "Painted fire, light, slashes and shards on hits, deaths, level-ups and big spells, with rings of bent air on the biggest blows. Light drops the bent air and burning cards and draws fewer pieces (Automatic picks it on phones).")
 
 func _sound(v):
 	UITheme.caption(ui._add_label(v, "VOLUME", 13))

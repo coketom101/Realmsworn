@@ -33,6 +33,9 @@ var prestige_rules = {}   # champion prestige rules of the active economy ({} = 
 var treasure_rules = {}     # treasure level rules of the active economy ({} = TreasureLevels.DEFAULT_RULES); Progression sets it
 var relic_rank_rules = {}   # relic upgrade rules of the active economy ({} = RelicRanks.DEFAULT_RULES); main sets it
 var errors = []
+# A name for exactly this content (main.reload_content: the content cache's hash plus a signature of every player
+# pack loaded after it), so work derived from all of it can be saved and reused (the Codex index). "" = unknown.
+var content_key = ""
 var art_files = {}   # card id -> image file of a pack card (art.image resolved against its pack folder)
 var music_files = {} # music id -> .ogg file of a pack track (file resolved against its pack folder)
 
@@ -55,6 +58,7 @@ static func content_files(dir_path, kind) -> Array:
 func invalidate_champion_index():
 	_roots = {}
 	_champion_spells = {}
+	_sorted_champions = []
 
 const PACK_KINDS = ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes", "foes"]
 func load_pack(dir_path):
@@ -180,18 +184,29 @@ const ITEM_SEP = "@"
 const MAX_ITEMS = 3
 
 # Content card ids only (no derived cards with items), for pickers and lists.
+# Kept while the card table keeps its size (derived cards join it as they are made, which changes the size).
 func content_card_ids():
-	return cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP) and not str(id).contains(MOD_SEP) and not str(id).begins_with(KNOT_PREFIX) \
-		and not str(id).contains(TreasureLevels.SEP))
+	if _content_ids_for != cards.size() or not is_same(_content_ids_table, cards):
+		_content_ids = cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP) and not str(id).contains(MOD_SEP) and not str(id).begins_with(KNOT_PREFIX) \
+			and not str(id).contains(TreasureLevels.SEP))
+		_content_ids_for = cards.size()
+		_content_ids_table = cards
+	return _content_ids.duplicate()
+var _content_ids = []
+var _content_ids_for = -1
+var _content_ids_table = null
 
 # Champions that can take an adventure: its list, or every loaded champion when "any_champion" is true
 # (so champions from packs can play the base adventures).
 func adventure_champions(adv):
 	if adv.get("any_champion", false):
-		var all = champions.keys()
-		all.sort()
-		return all
+		# sorted once per roster (screens ask for every adventure and champion): a copy, so callers may change it
+		if _sorted_champions.size() != champions.size():
+			_sorted_champions = champions.keys()
+			_sorted_champions.sort()
+		return _sorted_champions.duplicate()
 	return adv.get("champions", [])
+var _sorted_champions = []
 
 # The image file for a card's art ("" when it has none), for derived cards too.
 # A picture in the drop-in art folder (src/content/art_folder.gd) wins over a pack image.

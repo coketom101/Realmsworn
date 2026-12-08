@@ -558,3 +558,10 @@
 - Tilted table: drags, aim arrows and panels near the table's edges are not checked yet on PC or phone touch; taps on the dark beyond the far corners do nothing on purpose.
 - 3D cards (concept C) is a scripted clip (tools/board3d_demo.gd), not wired into battles.
 - No timing on a real phone yet; numbers in docs/designs/light_3d_board.md are from the cloud machine's processor renderer.
+## Slow pages sweep (2026-12-08)
+- All timings are headless on the cloud CPU; nothing was timed on a real phone. The first visit to Studio and to Cards in a session still takes about half a second on a desktop (script compiling), and the first Codex visit after a game update or a pack change rebuilds its index once (about a second on a desktop).
+- `CardDB.content_card_ids`, `Marks` and `CardText.glossary` keep their answers while their tables keep the same size: code that swaps one entry for another in place (same count) without reloading content would see the old list. Content reloads always make new tables.
+
+## Painted battle effects (2026-12-08)
+- Not yet seen on a real phone: Automatic picks the Light quality there (no bent-air rings or burning cards, fewer pieces). If a phone stutters in big fights, Settings > Display > Painted battle effects > Off.
+- 3D board: painted quads face the camera, so a layer's spin does not show there (2D only); shock rings and burning cards are 2D only.

@@ -22,6 +22,7 @@ func _init(card_db):
 #   enemy_nexus: extra Nexus for every enemy (endless floors)
 #   secret_path: false leaves out the hidden trail and secret boss (on by default when the loaded adventures have
 #            secret bosses to borrow; never in boss rush)
+#   quick: a six-stop map (_quick_layout), columns are ignored and there is no hidden trail
 #   opening: false leaves out the standard opening (power, one battle, support champion); endless floors after
 #            the first do. Maps always get a mid-boss and a champion item stop (src/adventure/adventure_structure.gd).
 func generate(seed_value, opts = {}):
@@ -37,6 +38,8 @@ func generate(seed_value, opts = {}):
 	var layout = []   # per column: node ids
 	if opts.get("boss_rush", false):
 		layout = _boss_rush_layout(columns)
+	elif opts.get("quick", false):
+		layout = _quick_layout()
 	else:
 		layout = _layout(columns, opening)
 	var bonus = int(opts.get("enemy_nexus", 0))
@@ -67,7 +70,7 @@ func generate(seed_value, opts = {}):
 		"healer_amount": int(base.get("healer_amount", 8)),
 		"xp": {"per_win": int(base.get("xp", {}).get("per_win", 10)), "completion": int(base.get("xp", {}).get("completion", 50))},
 		"nodes": nodes}
-	if opts.get("secret_path", true) and not opts.get("boss_rush", false):
+	if opts.get("secret_path", true) and not opts.get("boss_rush", false) and not opts.get("quick", false):
 		_add_secret_path(nodes, src)
 	var enemy_powers = opts.get("enemy_powers", [])
 	if not enemy_powers.is_empty():
@@ -117,6 +120,14 @@ func _sources(difficulty):
 # the last column is the boss and the one before it offers rest.
 const MAX_COLUMNS = 28
 const SECOND_MIDBOSS_SPAN = 10
+
+# Quick runs (2026-12-08, Thomas picked them from the "what similar card games do well" research): six stops on
+# any walk for a short sitting on the phone. The standard opening (power, a battle, a support champion), then one
+# choice of an elite or a champion item stop (or a shop), a healer or a power, and the boss. No mid-boss and no
+# hidden trail.
+func _quick_layout():
+	var third = ["elite", "champion_item", "shop"] if rng.next_int(2) == 0 else ["elite", "champion_item"]
+	return [["power"], ["encounter"], ["champion"], third, ["healer", "power"], ["boss"]]
 
 func _layout(columns, opening = true):
 	var out = [["power"], ["encounter"], ["champion"]] if opening else [["encounter"]]

@@ -1293,7 +1293,8 @@ func _roster_card(slot, id):
 	holder.add_theme_constant_override("separation", 0)
 	slot.add_child(holder)
 	var w = ui._card_widget(holder, ui._card_info(c["card"]), "selected" if id == selected_champion else "none", Vector2(100, 136), true,
-		show_champions.bind(id), "")
+		pick_champion.bind(id), "")
+	w.set_meta("roster_champ", id)
 	w.dim = why != ""
 	w.tooltip_text = c["name"] + ("" if why == "" else "\n" + why)
 	var lv = ui._add_label(holder, "LV %d%s" % [prog().level(id), "" if why == "" else "  -  LOCKED"], 11)
@@ -1892,7 +1893,42 @@ func adventure_setup():
 
 func _on_champion_tab(id, tab):
 	champion_tab = tab
-	show_champions(id)
+	if not _redraw_detail(id):
+		show_champions(id)
+
+# A roster click: only the details change (and which card is lit), the roster stays as it is.
+func pick_champion(id):
+	if not _redraw_detail(id):
+		show_champions(id)
+
+# Tabs and roster picks used to rebuild the whole page, roster included (0.1-0.2 s a click on a desktop, much
+# more on a phone, 2026-12-08): now only the details column is built again. False when the page is not up.
+func _redraw_detail(id) -> bool:
+	if ui.screen != "champions" or not db().champions.has(id) or not is_instance_valid(detail_scroll) \
+			or not detail_scroll.is_inside_tree() or not is_instance_valid(roster_grid) or detail_scroll.get_child_count() == 0:
+		return false
+	var same = id == selected_champion
+	var keep = detail_scroll.scroll_vertical if same else 0
+	if not same:
+		relic_pick_slot = -1
+	selected_champion = id
+	var old = detail_scroll.get_child(0)
+	detail_scroll.remove_child(old)
+	old.queue_free()
+	var detail = VBoxContainer.new()
+	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail.add_theme_constant_override("separation", 12)
+	detail_scroll.add_child(detail)
+	_champion_detail(detail, id)
+	if not same:
+		detail_scroll.scroll_vertical = 0
+	_restore_scroll(detail_scroll, keep)
+	for w in roster_grid.find_children("*", "Control", true, false):
+		if w.has_meta("roster_champ"):
+			w.mark = "selected" if w.get_meta("roster_champ") == id else "none"
+			w.queue_redraw()
+	ui.render_count += 1
+	return true
 
 # ---------- small icon helpers (src/ui/stat_icon.gd draws the symbols) ----------
 # An icon and a value side by side, with an explanation on hover (PC) and on long-press (phone).

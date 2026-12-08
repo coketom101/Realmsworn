@@ -123,6 +123,6 @@ func test_finished_run_has_back_and_adventures_buttons():
 	var again = _find(ui.screen_root, "EndRunAdventures")
 	check(again != null, "and a button to the adventure list")
 	again.pressed.emit()
-	check(ui.run == null and ui.screen == "journey_champions", "it ends the run and opens the adventure choice, champion first (%s)" % ui.screen)
+	check(ui.run == null and ui.screen == "adventure_setup", "it ends the run and opens the one-screen adventure page (%s)" % ui.screen)
 	check(ui.saves.load_run(ui.PROFILE) == null, "the finished run is cleared")
 	completed = true

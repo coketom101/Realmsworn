@@ -4,7 +4,7 @@ extends SceneTree
 # Sets up the "fx_combat" scenario, then plays a combat, a spell and a summon (main.fx_demo_step), capturing
 # frames in slowed time. frames.txt lists each frame's game-time in ms, for building a GIF at true speed.
 # Extra words after the scenario: speed=2x|3x (battle speed), phone (the phone layout on a 2400x1080 touch screen),
-# board=<style> (Settings > Display "Battle board": tilted, table_3d ...), wide (a 1920x1080 PC window, normal battle board).
+# wide (a 1920x1080 PC window, normal battle board).
 const SLOW = 0.25
 var ui
 var frames = 0
@@ -104,8 +104,6 @@ func _initialize():
 			battle_speed = a.substr(6)
 		if a == "phone":
 			phone = true
-		if a.begins_with("board="):
-			board = a.get_slice("=", 1)
 		if a == "wide":
 			wide = true
 	DirAccess.make_dir_recursive_absolute(out)
@@ -129,7 +127,6 @@ func _initialize():
 	ui.save_root = "user://shot_profiles"
 	root.add_child(ui)
 
-var board = ""
 var wide = false
 
 func _process(_delta):
@@ -137,8 +134,6 @@ func _process(_delta):
 	if frames == 2:
 		ui.profile["settings"]["effects"] = effects
 		ui.profile["settings"]["battle_speed"] = battle_speed
-		if board != "":
-			ui.profile["settings"]["board_style"] = board
 		ui.screenshot_setup(scenario)
 		ui.apply_settings()
 		if (phone or wide) and ui.game != null:

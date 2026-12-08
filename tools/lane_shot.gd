@@ -3,7 +3,7 @@ extends SceneTree
 # the lane card (CardWidget.wide) with champions, levelled forms, many keywords, statuses, items and buffs.
 #   xvfb-run -a godot --path . --audio-driver Dummy -s tools/lane_shot.gd -- <out.png> [width height] [touch] [scene] [text]
 # "text" turns the rules text on the lane cards on (settings "lane_text").
-# "phone" uses the phone board. board=<flat|lit|tilted|tilted_lit> picks Settings > Display "Battle board"; frames=N waits longer before the picture.
+# "phone" uses the phone board; frames=N waits longer before the picture.
 # scene: "mix" (default: three pairs, a full back row), "six" (six pairs, the narrowest lane cards), "block" (you block).
 const TouchInput = preload("res://src/ui/touch_input.gd")
 var ui
@@ -12,7 +12,6 @@ var out = "user://lane.png"
 var view = Vector2i(1280, 800)
 var scene = "mix"
 var text = false
-var board = "flat"
 var shot_at = 16
 
 func _initialize():
@@ -27,9 +26,7 @@ func _initialize():
 			scene = a
 	text = "text" in args
 	for a in args:
-		if a.begins_with("board="):
-			board = a.get_slice("=", 1)
-		elif a.begins_with("frames="):
+		if a.begins_with("frames="):
 			shot_at = max(16, int(a.get_slice("=", 1)))
 	TouchInput.force = touch
 	load("res://src/ui/card_widget.gd").art_budget_usec = 0
@@ -44,7 +41,6 @@ func _initialize():
 func _setup():
 	ui.profile["settings"]["auto_pass"] = false
 	ui.profile["settings"]["lane_text"] = text
-	ui.profile["settings"]["board_style"] = board
 	if "phone" in OS.get_cmdline_user_args():
 		ui.profile["settings"]["ui_layout"] = "phone"   # the phone board (Settings > Display "Layout")
 	ui.apply_settings()

@@ -554,10 +554,8 @@
   content (keyed by the CardDB) with an order map (order_of); Progression.owns_treasure no longer copies the treasury.
   The Vault opens in about 80 ms on PC and phone layouts (`tools/list_perf.gd -- treasures`, `-- 2400x1080 phone treasures`).
 
-## Light 3D board prototypes (2026-12-08, branch claude/project-thread-nqwldw, not merged)
-- Tilted table: drags, aim arrows and panels near the table's edges are not checked yet on PC or phone touch; taps on the dark beyond the far corners do nothing on purpose.
-- Tilted 3D table: resting board units are flat cards on the tilted table (3D only while they move); the landing focus frame is a little bent where it crosses the band below the table; the weight and heavy-death demos of tools/anim_frames.gd cannot play their units in the fx_combat scenario (flat too), so landings were checked with tools/board3d_play_clip.gd instead.
-- No timing on a real phone yet; numbers in docs/designs/light_3d_board.md are from the cloud machine's processor renderer.
+## Light 3D board (removed 2026-12-08)
+- The 3D battle board of 2.5 (Settings > Display "Battle board") ran poorly on Thomas's phone and used close to 1000 MB on his PC, so it was taken out; the flat 2D board is the only one. No known issues left from it.
 ## Slow pages sweep (2026-12-08)
 - All timings are headless on the cloud CPU; nothing was timed on a real phone. The first visit to Studio and to Cards in a session still takes about half a second on a desktop (script compiling), and the first Codex visit after a game update or a pack change rebuilds its index once (about a second on a desktop).
 - `CardDB.content_card_ids`, `Marks` and `CardText.glossary` keep their answers while their tables keep the same size: code that swaps one entry for another in place (same count) without reloading content would see the old list. Content reloads always make new tables.

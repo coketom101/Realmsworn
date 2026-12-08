@@ -3953,3 +3953,10 @@ Art total $19.05. Sims (tools/champion_matchups.gd games=4 vs the 40 base champi
 Ivo 64, Hettle 62, Merrit 62, Aurick 61, Aurenne 56, Pascal 54, Ondine 51, Raskol 50, Dace 50, Maelis 48, Mabyn 47,
 Sorrel 46, Kragmaw 45, Cyrene 43, Halja 42, Brea 41, Ilyo 40. The twelve under 40% were buffed only (more stats on
 their cards, cheaper level-ups, Kragmaw costs 5, Sorrel has Quick Attack, the Veiled Figure is 3|3).
+
+## 3D board removed (2026-12-08)
+- Thomas played the Tilted 3D table in 2.5: "very poor performance" on his phone and close to 1000 MB on his PC; he asked to focus on the 2D board and remove everything 3D ("performance is king").
+- Removed: src/ui/board3d.gd, src/ui/board_depth.gd (lit, tilted, tilted_lit and table_3d looks, the tilt pass and input remap), tools/board3d_demo.gd, board3d_play_clip.gd, board_depth_clip.gd, tests/suites/board_depth.gd, PaintedFx.play_3d and its spatial shaders, CardWeight's hand_flight report, the fx layer's battle_fx_layer mark and the board= arguments of the tools.
+- Settings: "board_style" is gone from DEFAULTS, CHOICES and the Display tab; SettingsModel.migrate drops it from old saves (tests/suites/flat_board_only.gd), so a save that chose any 3D look opens on the flat board.
+- What the profiling found before the removal (cloud processor renderer, phone layout 2400x1080, play clip): flat 117-128 ms a frame, tilted + lit 142-145, 3D table 158-166; with nothing moving 103 / 127 / 155 ms. Both 3D views redrew the whole screen every frame and the tilt pass copied the screen every frame, whatever was moving.
+

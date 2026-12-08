@@ -1,7 +1,7 @@
 extends "res://tests/suite.gd"
 # Painted battle effects (2026-12-08, Thomas: painted VFX for the big moments, shaders for the rest):
 # src/ui/vfx/painted_fx.gd plays the effects of assets/vfx/vfx.json (painted elements in assets/vfx/elements, with
-# code-made stand-ins), on the 2D board and on a 3D board; battle_fx.gd calls it for hits, deaths, Nexus hits,
+# code-made stand-ins) on the battle board; battle_fx.gd calls it for hits, deaths, Nexus hits,
 # level-ups, clashes, buffs, Frostbite, big spells and the finishing blow.
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
@@ -53,17 +53,13 @@ func test_play_outside_the_tree_is_a_no_op():
 	check(Painted.play(layer, "impact", Vector2(10, 10), 0.0).is_empty(), "no nodes outside the scene tree")
 	check(Painted.trail(layer, Vector2.ZERO, Vector2(50, 50), 0.0) == null, "no trail outside the tree")
 	check(Painted.shock(layer, Vector2.ZERO, 0.0) == null, "no shock outside the tree")
-	var n3 = Node3D.new()
-	check(Painted.play_3d(n3, "level_up", Vector3.ZERO, 0.0).is_empty(), "3D: nothing outside the tree")
 	layer.free()
-	n3.free()
 	completed = true
 
-func test_materials_for_2d_and_3d():
+func test_materials_for_every_layer():
 	for l in Painted.layers("nexus_hit", 1, "full"):
-		var m2 = Painted.material_for(l, false)
-		var m3 = Painted.material_for(l, true)
-		check(m2.shader != null and m3.shader != null and m2.shader != m3.shader, "a 2D and a 3D shader for %s" % l["el"])
+		var m2 = Painted.material_for(l)
+		check(m2.shader != null, "a shader for %s" % l["el"])
 		check(m2.get_shader_parameter("tex") != null, "the element picture is bound")
 	completed = true
 

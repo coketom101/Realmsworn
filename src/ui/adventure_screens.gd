@@ -1791,7 +1791,8 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 
 # The item's picture (art/items/<id>), centred, when there is one. Returns the TextureRect or null.
 func item_icon(parent, item_id, side) -> Variant:
-	var tex = ui.CardWidget.texture(ArtFolder.find("items", item_id))
+	# a copy at about the size it is shown (a 512 px picture shown at 72 px wasted memory on phones)
+	var tex = ui.CardWidget.card_texture(ArtFolder.find("items", item_id), side, false)
 	if tex == null:
 		return null
 	var icon = TextureRect.new()

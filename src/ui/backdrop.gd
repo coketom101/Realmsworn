@@ -26,6 +26,7 @@ var current_path = ""
 var mood = "screen"
 var animate = true      # main turns this off when effects are off or outside the scene tree
 var layers = []         # [front, back] TextureRects
+var behind = null       # the starfield under it: hidden while an opaque picture covers the whole screen (speed)
 
 func _init():
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -59,13 +60,16 @@ static func _texture(path, max_width = 0) -> Variant:
 		return null
 	if max_width > 0 and img.get_width() > max_width:   # a dimmed painting mostly under the battle table: half size is plenty
 		img.resize(max_width, int(round(img.get_height() * float(max_width) / img.get_width())), Image.INTERPOLATE_BILINEAR)
-	return ImageTexture.create_from_image(img)
+	var tex = ImageTexture.create_from_image(img)
+	tex.set_meta("opaque", img.detect_alpha() == Image.ALPHA_NONE)
+	return tex
 
 # Shows the picture at `path` ("" for none). Returns true when the picture changed.
 # max_width > 0 shrinks a wider picture to that width first (the battle's painting: less video memory).
 func show_picture(path, max_width = 0) -> bool:
 	path = str(path)
 	if path == current_path:
+		refresh_cover()
 		return false
 	var tex = null
 	if path != "":
@@ -75,6 +79,7 @@ func show_picture(path, max_width = 0) -> bool:
 	if path == current_path:
 		return false
 	current_path = path
+	_uncover()
 	var old = layers[0]
 	var fresh = layers[1]
 	layers = [fresh, old]
@@ -88,6 +93,7 @@ func show_picture(path, max_width = 0) -> bool:
 		if tex != null:
 			fresh.material.set_shader_parameter("fade", 0.0)
 			tw.tween_method(func(v): fresh.material.set_shader_parameter("fade", v), 0.0, 1.0, FADE_TIME)
+			tw.chain().tween_callback(func(): if layers[0] == fresh: _cover(fresh))
 		if old.visible:
 			var from = float(old.material.get_shader_parameter("fade"))
 			tw.tween_method(func(v): old.material.set_shader_parameter("fade", v), from, 0.0, FADE_TIME)
@@ -100,4 +106,23 @@ func show_picture(path, max_width = 0) -> bool:
 		old.material.set_shader_parameter("fade", 0.0)
 		old.visible = false
 		old.texture = null
+		if tex != null:
+			_cover(fresh)
 	return true
+
+# An opaque picture fully faded in covers every pixel of the starfield behind it, which then needs no drawing.
+func _cover(layer):
+	if behind != null and layer.visible and layer.texture != null and layer.texture.get_meta("opaque", false):
+		behind.visible = false
+
+# Shows or hides the starfield for the picture on top now (fully faded in and opaque: hidden).
+func refresh_cover():
+	if behind == null:
+		return
+	var front = layers[0]
+	var faded_in = float(front.material.get_shader_parameter("fade")) >= 0.999
+	behind.visible = not (front.visible and front.texture != null and faded_in and front.texture.get_meta("opaque", false))
+
+func _uncover():
+	if behind != null:
+		behind.visible = true

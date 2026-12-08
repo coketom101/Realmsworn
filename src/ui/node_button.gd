@@ -4,7 +4,10 @@ extends Button
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 var glyph = "battle"   # battle, elite, boss, shop, healer, card, power, relic, gold, event, star, bonus
-var state = "locked"
+var state = "locked":   # only an open stop pulses, so only it runs _process (phone speed pass)
+	set(v):
+		state = v
+		set_process(v == "open")
 var caption = ""
 var sub = ""
 var radius = 24.0
@@ -37,6 +40,9 @@ func center():
 	if caption_above:
 		return Vector2(size.x / 2, size.y - radius - 6)
 	return Vector2(size.x / 2, radius + 6)
+
+func _ready():
+	set_process(state == "open")
 
 func _process(delta):
 	if state == "open":

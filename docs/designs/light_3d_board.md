@@ -1,5 +1,9 @@
 # Light 3D battle board: three prototypes (2026-12-08)
 
+**Removed the same day.** Thomas tried the Tilted 3D table in 2.5: it ran very poorly on his phone and took close
+to 1000 MB on his PC, and he asked to focus on the 2D board ("performance is king"). The code was taken out (see
+PROGRESS.md "3D board removed"); this page stays as the record of what was tried and what it cost.
+
 Thomas asked for concepts for a "light 3D" board, closer to LoR's feel in Realmsworn's own style. Cards and the board
 get depth, light and shadow and reuse the existing 2D card art, with no 3D models. Flat 2D stays a choice in Settings.
 Nothing is merged until he picks a direction. Code notes are in PROGRESS.md ("Light 3D battle board prototypes").

@@ -25,7 +25,6 @@ const CHOICES = {
 	"hand_tap": [["details", "Show the full card"], ["play", "Play the card"]],
 	"sound_style": [["new", "New"], ["classic", "Classic"]],
 	"power_offers": [["wild", "More random"], ["mixed", "Balanced"], ["focused", "More focused"]],
-	"board_style": [["flat", "Flat (2D)"], ["lit", "Lit table"], ["tilted", "Tilted table"], ["tilted_lit", "Tilted and lit"], ["table_3d", "Tilted 3D table"]],
 }
 
 const DEFAULTS = {
@@ -38,7 +37,7 @@ const DEFAULTS = {
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto",
 	"update_check": true, "hand_tap": "details", "stop_preview": false,
 	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true,
-	"speech_bubbles": true, "board_style": "flat",
+	"speech_bubbles": true,
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -58,7 +57,7 @@ const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
 # Which settings each tab of the Settings screen resets with "Restore defaults".
 const TAB_KEYS = {
 	"sound": ["master_volume", "sfx_volume", "music_volume", "muted", "sound_style", "pet_sounds"],
-	"display": ["ui_layout", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "painted_fx", "painted_pets", "board_style"],
+	"display": ["ui_layout", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "painted_fx", "painted_pets"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],
@@ -138,6 +137,9 @@ static func migrate(settings) -> Dictionary:
 			settings.erase("window_mode")
 			settings.erase("fullscreen")
 		settings["fullscreen_default_on"] = true
+	# The light 3D battle board (lit, tilted and 3D table looks, 2.5) is gone (Thomas, 2026-12-08: it ran poorly on
+	# his phone and PC, "performance is king"): the flat board is the only one, so the old choice is dropped.
+	settings.erase("board_style")
 	sync_legacy(settings)
 	return settings
 

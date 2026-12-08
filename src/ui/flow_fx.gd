@@ -11,8 +11,6 @@ extends RefCounted
 #   gem               a new mana gem lighting up
 #   extra(before, after, events, full, out, timing)  pure data: adds the steps above (tested)
 #   play_step(layer, step, widgets, orbs, more, make_card)  draws one step (only inside the scene tree)
-# Everything is drawn on the battle's fx layer, which sits on the table, so the tilted 3D table (board_depth.gd)
-# shows these moments tilted with the rest of the board.
 const Juice = preload("res://src/ui/battle_juice.gd")
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 

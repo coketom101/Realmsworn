@@ -3954,6 +3954,12 @@ Ivo 64, Hettle 62, Merrit 62, Aurick 61, Aurenne 56, Pascal 54, Ondine 51, Rasko
 Sorrel 46, Kragmaw 45, Cyrene 43, Halja 42, Brea 41, Ilyo 40. The twelve under 40% were buffed only (more stats on
 their cards, cheaper level-ups, Kragmaw costs 5, Sorrel has Quick Attack, the Veiled Figure is 3|3).
 
+## 3D board removed (2026-12-08)
+- Thomas played the Tilted 3D table in 2.5: "very poor performance" on his phone and close to 1000 MB on his PC; he asked to focus on the 2D board and remove everything 3D ("performance is king").
+- Removed: src/ui/board3d.gd, src/ui/board_depth.gd (lit, tilted, tilted_lit and table_3d looks, the tilt pass and input remap), tools/board3d_demo.gd, board3d_play_clip.gd, board_depth_clip.gd, tests/suites/board_depth.gd, PaintedFx.play_3d and its spatial shaders, CardWeight's hand_flight report, the fx layer's battle_fx_layer mark and the board= arguments of the tools.
+- Settings: "board_style" is gone from DEFAULTS, CHOICES and the Display tab; SettingsModel.migrate drops it from old saves (tests/suites/flat_board_only.gd), so a save that chose any 3D look opens on the flat board.
+- What the profiling found before the removal (cloud processor renderer, phone layout 2400x1080, play clip): flat 117-128 ms a frame, tilted + lit 142-145, 3D table 158-166; with nothing moving 103 / 127 / 155 ms. Both 3D views redrew the whole screen every frame and the tilt pass copied the screen every frame, whatever was moving.
+
 ## Pet and Posy out of the way in battle (2026-12-08, thread "Add pets and painted pet animations")
 Thomas on his phone (2.5): the pet sat on the enemy deck pile (under Auto pass in the right column), and Posy under the name plate covered your deck pile. He asked for a spot that covers nothing, then "I think right is better for pet".
 - src/ui/free_spot.gd: solids(root) lists what the page draws (non-container controls that are not full-screen layers), find() the lowest square in a region that keeps 6 px from all of them (jumps past blockers; about 0.5 ms on a phone battle).

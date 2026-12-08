@@ -7,9 +7,8 @@ extends RefCounted
 #     assets/vfx/elements/<id>.webp, painted on black (prompts and shrinking: tools/art/vfx_art.py). An element whose
 #     picture is missing draws a code-made stand-in (BUILTINS), so every effect works before and without its painting.
 #   plan side (pure data, tested): layers(name, seed, quality) resolves an effect's layers with their random parts.
-#   play side: play(layer, name, global_pos, at, opts) on the 2D board (a Control layer), play_3d(parent, name,
-#     position, at, opts) on a 3D board (camera-facing quads with the same shaders' spatial copies). Both are no-ops
-#     outside the scene tree (tests) and when quality is "off".
+#   play side: play(layer, name, global_pos, at, opts) on the 2D board (a Control layer). A no-op outside the scene
+#     tree (tests) and when quality is "off".
 # Quality (settings "painted_fx", main.apply_settings): full, light (no shock rings or dissolves, half the scattered
 # copies: phones) or off. BattleFx.play keeps speed and flashes in step with the battle animations.
 
@@ -17,8 +16,6 @@ const LIB_PATH = "res://assets/vfx/vfx.json"
 const ELEMENT_DIR = "res://assets/vfx/elements/"
 const ADD_SHADER = preload("res://src/ui/vfx/painted_add.gdshader")
 const MIX_SHADER = preload("res://src/ui/vfx/painted_mix.gdshader")
-const ADD_SHADER_3D = preload("res://src/ui/vfx/painted_add_3d.gdshader")
-const MIX_SHADER_3D = preload("res://src/ui/vfx/painted_mix_3d.gdshader")
 const SHOCK_SHADER = preload("res://src/ui/vfx/shockwave.gdshader")
 const DISSOLVE_SHADER = preload("res://src/ui/vfx/dissolve.gdshader")
 const BUILTINS = ["soft", "ring", "streak", "streak_v", "spark", "shard", "smoke"]
@@ -77,7 +74,7 @@ static func sheet_of(id) -> Array:
 	return [int(fr[0]), int(fr[1]), int(e.get("frame_count", int(fr[0]) * int(fr[1])))]
 
 # The effect's layers with every random part settled (rot "rand", scatter offsets), one entry per drawn copy.
-# Same name + seed + quality gives the same list. Plain data: the tests and the 3D board can read it.
+# Same name + seed + quality gives the same list. Plain data: the tests can read it.
 static func layers(name, seed_value = 0, q = "") -> Array:
 	q = quality if q == "" else q
 	if q == "off" or not has_effect(name):
@@ -218,13 +215,10 @@ static func _tween(node) -> Tween:
 	t.set_speed_scale(clamp(speed, 0.25, 8.0))
 	return t
 
-static func material_for(l, three_d = false) -> ShaderMaterial:
+static func material_for(l) -> ShaderMaterial:
 	var blend = str(l.get("blend", "add"))
 	var m = ShaderMaterial.new()
-	if three_d:
-		m.shader = ADD_SHADER_3D if blend == "add" else MIX_SHADER_3D
-	else:
-		m.shader = ADD_SHADER if blend == "add" else MIX_SHADER
+	m.shader = ADD_SHADER if blend == "add" else MIX_SHADER
 	var el = str(l.get("el", "soft"))
 	m.set_shader_parameter("tex", texture(el))
 	var sh = l.get("sheet", sheet_of(el))
@@ -249,7 +243,7 @@ static func material_for(l, three_d = false) -> ShaderMaterial:
 	m.set_shader_parameter("frame", 0.0)
 	return m
 
-# Runs one layer's life on `node` (a Sprite2D or MeshInstance3D) and its material. size_of(scale) -> node scale.
+# Runs one layer's life on `node` (a Sprite2D) and its material. size_of(scale) -> node scale.
 static func _animate(node, m, l, at, base_scale, base_pos, move):
 	var life = float(l["life"])
 	var s0 = float(l.get("s0", 1.0))
@@ -376,47 +370,6 @@ static func _particles(layer, origin, l, at, mul) -> CPUParticles2D:
 	p.seed = int(float(l.get("seed", 0.0)) * 1000.0)
 	p.use_fixed_seed = true
 	layer.add_child(p)
-	var t = _tween(p)
-	t.tween_interval(at + float(l["delay"]))
-	t.tween_callback(func(): p.emitting = true)
-	t.tween_interval(float(l["life"]) * 1.6 + 0.1)
-	t.tween_callback(p.queue_free)
-	return p
-
-static func _particles_3d(parent, pos, l, at, unit) -> CPUParticles3D:
-	var p = CPUParticles3D.new()
-	var q = QuadMesh.new()
-	q.size = Vector2.ONE * float(l.get("size", 18.0)) * unit
-	var m = StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if str(l.get("blend", "add")) == "add" else BaseMaterial3D.BLEND_MODE_MIX
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	m.vertex_color_use_as_albedo = true
-	m.albedo_texture = texture(str(l.get("el", "spark")))
-	m.no_depth_test = false
-	m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-	q.material = m
-	p.mesh = q
-	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	p.emitting = false
-	p.one_shot = true
-	p.explosiveness = 0.92
-	p.amount = int(l["particles"])
-	p.lifetime = float(l["life"])
-	p.speed_scale = clamp(speed, 0.25, 8.0)
-	p.position = pos + Vector3(l["offset"][0], -l["offset"][1], 0.0) * unit
-	p.direction = Vector3(0, 1, 0)
-	p.spread = float(l.get("angle", 180.0))
-	var sp = l.get("speed", [120.0, 320.0])
-	p.initial_velocity_min = float(sp[0]) * unit
-	p.initial_velocity_max = float(sp[1]) * unit
-	var g = l.get("gravity", [0.0, 0.0])
-	p.gravity = Vector3(float(g[0]), -float(g[1]), 0.0) * unit
-	p.scale_amount_min = 0.5
-	p.scale_amount_max = 1.0
-	p.color_ramp = _ramp(l)
-	parent.add_child(p)
 	var t = _tween(p)
 	t.tween_interval(at + float(l["delay"]))
 	t.tween_callback(func(): p.emitting = true)
@@ -632,44 +585,3 @@ static func trail(layer, from, to, at, colour = Color(1.0, 0.8, 0.45), width = 2
 	t.tween_property(line, "modulate:a", 0.0, life * 0.55)
 	t.tween_callback(line.queue_free)
 	return line
-
-# ---------- 3D board ----------
-
-# The same effect on a 3D board: one camera-facing quad per layer under `parent` (a Node3D), at `pos` (local to it).
-# opts: unit (metres per effect pixel, default 0.01), plus play()'s scale/tint/seed. Returns the nodes made.
-static func play_3d(parent, name, pos, at = 0.0, opts = {}) -> Array:
-	if parent == null or not is_instance_valid(parent) or not parent.is_inside_tree():
-		return []
-	var made = []
-	var unit = float(opts.get("unit", 0.01))
-	var mul = float(opts.get("scale", 1.0))
-	for l in layers(name, int(opts.get("seed", 0))):
-		if l.has("particles"):
-			made.append(_particles_3d(parent, pos, l, at, unit * mul))
-			continue
-		var q = QuadMesh.new()
-		var sh = l["sheet"]
-		var tx = texture(l.get("el", "soft"))
-		var aspect = (float(tx.get_height()) / float(sh[1])) / (float(tx.get_width()) / float(sh[0]))
-		q.size = Vector2(1.0, aspect)
-		var mi = MeshInstance3D.new()
-		mi.mesh = q
-		var m = material_for(l, true)
-		mi.material_override = m
-		mi.visible = false
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var off = Vector3(l["offset"][0], -l["offset"][1], 0.0) * unit * mul
-		mi.position = pos + off
-		mi.rotation.z = deg_to_rad(float(l["rot"]))
-		parent.add_child(mi)
-		var base = Vector3.ONE * float(l.get("size", 100)) * unit * mul
-		var start_pos = mi.position
-		var start_rot = mi.rotation.z
-		var move = func(t, what, v, life):
-			if what == "spin":
-				t.tween_property(mi, "rotation:z", start_rot - deg_to_rad(v), life)
-			else:
-				t.tween_property(mi, "position", start_pos + Vector3(v.x, -v.y, 0.0) * unit * mul, life)
-		_animate(mi, m, l, at, base, start_pos, move)
-		made.append(mi)
-	return made

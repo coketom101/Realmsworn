@@ -6,8 +6,8 @@
       "name": "Brea Thornwick",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "champion": true,
       "keywords": [
         "expansion1:snare"
@@ -43,8 +43,8 @@
       "name": "Brea, Mistress of Snares",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -112,8 +112,8 @@
       "name": "Brea, Heart of the Hollowfen",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -328,8 +328,8 @@
       "name": "Reed Lurker",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "snare_sprung",
@@ -360,8 +360,8 @@
       "name": "Trapper's Apprentice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -459,8 +459,8 @@
       "name": "Bog Hound",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "quick_attack"
       ],
@@ -526,8 +526,8 @@
       "name": "Marsh Watcher",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 3,
+      "power": 2,
+      "health": 4,
       "abilities": [
         {
           "trigger": "snare_sprung",
@@ -587,8 +587,8 @@
       "name": "Snare-Setter",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -672,8 +672,8 @@
       "name": "Drowned Ranger",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "elusive"
       ],

@@ -33,18 +33,18 @@ ch = B.champion("ivo", "Ivo Brassheart", "The Overpressure Knight", ID, "the boi
                 "Ivo's armour runs on a boiler, and Ivo runs it hot. When he pushes past the red line, the pressure "
                 "has to go somewhere, and it usually comes out as a second soldier, a third, and a lot of steam.",
                 "ramp", ["swarm", "engine"], "intermediate", ["engine", "assault"], "knight", "gear")
-B.form("ivo", "Ivo Brassheart", 4, 4, 4, [SURGE, SPILL],
-       "Surge 2: When summoned, spill over 4. Level up: You've Surged 3 times.",
+B.form("ivo", "Ivo Brassheart", 4, 6, 6, [SURGE, SPILL],
+       "Surge 2: When summoned, spill over 4. Level up: You've Surged 2 times.",
        [ab("on_summon", spill(4), cond=SURGED)],
        "a knight in steam-powered brass armour with a boiler on his back, vents hissing, gauntlet raised",
-       level_up=lu("surges", 3, "ivo_2"))
-B.form("ivo_2", "Ivo, Past the Red Line", 4, 5, 5, [SURGE, SPILL],
-       "Surge 2: When summoned, spill over 5. When you play a Surged card: Spill over 3. Level up: You've Surged 6 "
+       level_up=lu("surges", 2, "ivo_2"))
+B.form("ivo_2", "Ivo, Past the Red Line", 4, 7, 7, [SURGE, SPILL],
+       "Surge 2: When summoned, spill over 5. When you play a Surged card: Spill over 3. Level up: You've Surged 4 "
        "times.",
        [ab("on_summon", spill(5), cond=SURGED), ab("card_played", spill(3), cond=SURGED)],
        "the brass knight charging through a wall of steam, his armour glowing red-hot at the seams",
-       level_up=lu("surges", 6, "ivo_3"))
-B.form("ivo_3", "Ivo, the Boiling Heart", 4, 7, 7, [SURGE, SPILL, "overwhelm"],
+       level_up=lu("surges", 4, "ivo_3"))
+B.form("ivo_3", "Ivo, the Boiling Heart", 4, 9, 9, [SURGE, SPILL, "overwhelm"],
        "Surge 2: When summoned, spill over 6 twice. When you play a Surged card: Spill over 4 and grant all allies "
        "+1|+0.",
        [ab("on_summon", spill(6, 2), cond=SURGED), ab("card_played", spill(4), perm("all_allies", 1, 0),
@@ -55,13 +55,13 @@ for c in B.cards:   # B.form takes no extra fields: every form Surges 2
         c["surge"] = 2
 
 # own cards
-surge_unit("steam_recruit", "Steam Recruit", 1, 1, 2, [], 1, "Surge 1: When summoned, gain +2|+1.",
+surge_unit("steam_recruit", "Steam Recruit", 1, 3, 4, [], 1, "Surge 1: When summoned, gain +2|+1.",
            [ab("on_summon", perm("self", 2, 1), cond=SURGED)], "common",
            "a young soldier in a dented brass helmet with a tiny boiler on her back", subtypes=["soldier"])
-surge_unit("boiler_knight", "Boiler Knight", 4, 4, 5, [], 2, "Surge 2: When summoned, spill over 4.",
+surge_unit("boiler_knight", "Boiler Knight", 4, 6, 7, [], 2, "Surge 2: When summoned, spill over 4.",
            [ab("on_summon", spill(4), cond=SURGED)], "rare",
            "a knight in heavy steam armour with a smoking chimney on his helmet", subtypes=["knight"])
-surge_unit("pressure_trooper", "Pressure Trooper", 2, 2, 2, [], 1, "Surge 1: When summoned, draw 1.",
+surge_unit("pressure_trooper", "Pressure Trooper", 2, 4, 4, [], 1, "Surge 1: When summoned, draw 1.",
            [ab("on_summon", draw(1), cond=SURGED)], "common",
            "a trooper with a pressure gauge on his chest, needle near the red", subtypes=["soldier"])
 B.spell("red_line_rush", "Red-Line Rush", 2, "fast", "Grant an ally +2|+2 this round. Surge 2: Make it permanent and grant "
@@ -75,7 +75,7 @@ B.spell("gauge_check", "Gauge Check", 1, "burst", "Draw 1. Surge 1: Draw 1 more.
         "common", "a gloved finger tapping a brass gauge", kw=[SURGE], surge=1)
 B.landmark("boiler_fort", "Boiler Fort", 4, "Round Start: Spill over 3.", [rs(spill(3))], "rare",
            "a squat iron fort covered in chimneys and pipes, steam pouring out", kw=[SPILL])
-surge_unit("shield_engineer", "Shield Engineer", 3, 2, 4, ["tough"], 1, "Surge 1: When summoned, grant all allies "
+surge_unit("shield_engineer", "Shield Engineer", 3, 4, 6, ["tough"], 1, "Surge 1: When summoned, grant all allies "
            "+0|+1.", [ab("on_summon", perm("all_allies", 0, 1), cond=SURGED)], "common",
            "an engineer bolting a steel plate onto a comrade's shield", subtypes=["soldier"])
 B.champion_spell("full_steam", "Full Steam", 3, "slow", "Spill over 4. Surge 2: Create an Ivo in hand.",
@@ -83,10 +83,10 @@ B.champion_spell("full_steam", "Full Steam", 3, "slow", "Spill over 4. Surge 2: 
                  "a brass knight bursting out of a cloud of steam at a charge", kw=[SURGE, SPILL], surge=2)
 
 # support cards (8)
-surge_unit("valve_page", "Valve Page", 1, 2, 1, [], 1, "Surge 1: When summoned, gain Quick Attack.",
+surge_unit("valve_page", "Valve Page", 1, 4, 3, [], 1, "Surge 1: When summoned, gain Quick Attack.",
            [ab("on_summon", grant("self", "quick_attack"), cond=SURGED)], "common",
            "a young page turning a big brass valve wheel", support=True, subtypes=["soldier"])
-surge_unit("piston_lancer", "Piston Lancer", 3, 3, 3, [], 2, "Surge 2: When summoned, gain +2|+2 and Overwhelm.",
+surge_unit("piston_lancer", "Piston Lancer", 3, 5, 5, [], 2, "Surge 2: When summoned, gain +2|+2 and Overwhelm.",
            [ab("on_summon", perm("self", 2, 2), grant("self", "overwhelm"), cond=SURGED)], "common",
            "a lancer with a piston-driven lance, steam shooting out behind", support=True, subtypes=["knight"])
 B.spell("stoke", "Stoke", 1, "burst", "Gain 1 spell mana. Draw 1.", [op("gain_spell_mana", amount=1), draw(1)],
@@ -98,10 +98,10 @@ B.spell("pressure_release", "Pressure Release", 2, "fast", "Deal 2 to an enemy. 
 B.landmark("steam_works", "Steam Works", 2, "Round Start: Grant your strongest ally +1|+1. When you play a "
            "Surged card: Draw 1.", [rs(perm("strongest_ally", 1, 1)), ab("card_played", draw(1), cond=SURGED, per_round=1)], "common",
            "a busy factory of brass boilers and spinning flywheels", support=True)
-surge_unit("steam_colossus", "Steam Colossus", 6, 6, 7, ["tough"], 2, "Surge 2: When summoned, spill over 5 twice.",
+surge_unit("steam_colossus", "Steam Colossus", 6, 8, 9, ["tough"], 2, "Surge 2: When summoned, spill over 5 twice.",
            [ab("on_summon", spill(5, 2), cond=SURGED)], "epic",
            "a huge steam-driven iron knight taller than a house", support=True, subtypes=["construct"])
-B.unit("stoker_sergeant", "Stoker Sergeant", 2, 2, 3, [], "When summoned: Draw 1.",
+B.unit("stoker_sergeant", "Stoker Sergeant", 2, 4, 5, [], "When summoned: Draw 1.",
        [ab("on_summon", draw(1))], "common", "a sergeant with a coal shovel shouting orders", support=True,
        subtypes=["soldier"])
 B.spell("overflow", "Overflow", 4, "slow", "Spill over 4 twice.", [spill(4, 2)], "rare",

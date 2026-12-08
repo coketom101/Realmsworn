@@ -6,16 +6,16 @@
       "name": "Master Ilyo Stillwater",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "champion": true,
       "keywords": [
         "expansion1:signature_move"
       ],
-      "text": "Signature Move, Palm Strike (1 mana): Deal 1 to the strongest enemy. Grant me +1|+0. Level up: You've used your move 3 times.",
+      "text": "Signature Move, Palm Strike (1 mana): Deal 1 to the strongest enemy. Grant me +1|+0. Level up: You've used your move 2 times.",
       "level_up": {
         "counter": "moves",
-        "at_least": 3,
+        "at_least": 2,
         "into": "expansion1:ilyo_2"
       },
       "subtypes": [
@@ -51,17 +51,17 @@
       "name": "Ilyo, the Flowing Palm",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
         "expansion1:signature_move"
       ],
-      "text": "Signature Move, Flowing Palm (1 mana): Deal 2 to the strongest enemy. Grant me +1|+1. Level up: You've used your move 7 times.",
+      "text": "Signature Move, Flowing Palm (1 mana): Deal 2 to the strongest enemy. Grant me +1|+1. Level up: You've used your move 5 times.",
       "level_up": {
         "counter": "moves",
-        "at_least": 7,
+        "at_least": 5,
         "into": "expansion1:ilyo_3"
       },
       "subtypes": [
@@ -97,8 +97,8 @@
       "name": "Ilyo, the Still Palm",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -146,8 +146,8 @@
       "name": "Temple Novice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "signature_move",
@@ -178,8 +178,8 @@
       "name": "Still-Water Disciple",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "signature_move",
@@ -210,8 +210,8 @@
       "name": "Temple Bell Ringer",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 2,
+      "power": 4,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -351,8 +351,8 @@
       "name": "Wandering Master",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "abilities": [
         {
           "trigger": "signature_move",
@@ -413,8 +413,8 @@
       "name": "Practice Dummy",
       "type": "unit",
       "cost": 1,
-      "power": 0,
-      "health": 4,
+      "power": 1,
+      "health": 5,
       "keywords": [
         "tough"
       ],
@@ -449,8 +449,8 @@
       "name": "Tea Master",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "signature_move",
@@ -567,8 +567,8 @@
       "name": "Senior Student",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "abilities": [
         {
           "trigger": "signature_move",
@@ -600,8 +600,8 @@
       "name": "Mountain Hermit",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "abilities": [
         {
           "trigger": "on_summon",

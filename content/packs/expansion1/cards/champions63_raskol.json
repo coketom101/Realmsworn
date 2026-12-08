@@ -6,8 +6,8 @@
       "name": "Raskol Deepfield",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "abilities": [
         {
@@ -45,10 +45,10 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Terrain in hand. Level up: Your Terrains have lasted 4 rounds.",
+      "text": "When summoned: Create a random Terrain in hand. Level up: Your Terrains have lasted 3 rounds.",
       "level_up": {
         "counter": "terrain_rounds",
-        "at_least": 4,
+        "at_least": 3,
         "into": "expansion1:raskol_2"
       },
       "subtypes": [
@@ -65,8 +65,8 @@
       "name": "Raskol, Shaper of Valleys",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
+      "power": 6,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -135,10 +135,10 @@
           ]
         }
       ],
-      "text": "Round Start: If you have a landmark, grant all allies +1|+0. Otherwise create a random Terrain in hand. Level up: Your Terrains have lasted 10 rounds.",
+      "text": "Round Start: If you have a landmark, grant all allies +1|+0. Otherwise create a random Terrain in hand. Level up: Your Terrains have lasted 7 rounds.",
       "level_up": {
         "counter": "terrain_rounds",
-        "at_least": 10,
+        "at_least": 7,
         "into": "expansion1:raskol_3"
       },
       "subtypes": [
@@ -155,8 +155,8 @@
       "name": "Raskol, the Living Mountain",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 8,
+      "power": 8,
+      "health": 10,
       "champion": true,
       "token": true,
       "keywords": [
@@ -435,8 +435,8 @@
       "name": "Tusked Calf",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "tough"
       ],
@@ -456,8 +456,8 @@
       "name": "Rime Surveyor",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 4,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -510,8 +510,8 @@
       "name": "Tundra Strider",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 5,
+      "power": 6,
+      "health": 7,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -601,8 +601,8 @@
       "name": "Glacier Warden",
       "type": "unit",
       "cost": 5,
-      "power": 4,
-      "health": 7,
+      "power": 6,
+      "health": 9,
       "keywords": [
         "tough"
       ],
@@ -783,8 +783,8 @@
       "name": "Snow Hare Scout",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -823,8 +823,8 @@
       "name": "Valley Herder",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 4,
+      "health": 6,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -913,8 +913,8 @@
       "name": "Stoneback Giant",
       "type": "unit",
       "cost": 6,
-      "power": 6,
-      "health": 8,
+      "power": 8,
+      "health": 10,
       "keywords": [
         "tough"
       ],
@@ -971,8 +971,8 @@
       "name": "Ice Cartographer",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 4,
+      "health": 5,
       "abilities": [
         {
           "trigger": "round_start",

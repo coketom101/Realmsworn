@@ -25,18 +25,18 @@ ch = B.champion("cyrene", "Cyrene Stillword", "The Last Word", ID, "the silent c
                 "written down. When she reads one she does not like, she draws a line through it, and the spell "
                 "simply never was.", "control", ["removal", "spells"], "expert", ["lockdown", "spells"], "mage",
                 "eye")
-B.form("cyrene", "Cyrene Stillword", 3, 3, 4, [UNWEAVE],
+B.form("cyrene", "Cyrene Stillword", 3, 3, 5, [UNWEAVE],
        "When summoned: Create a Snip the Thread in hand. Level up: You've Unwoven or Silenced 3 times.",
        [ab("on_summon", create(X + "snip_the_thread"))],
        "a stern grey-haired woman judge in black and silver robes holding a quill like a blade, a glowing thread cut "
        "in two before her", level_up=lu("unwoven", 3, "cyrene_2"))
-B.form("cyrene_2", "Cyrene, Reader of Spells", 3, 4, 5, [UNWEAVE],
+B.form("cyrene_2", "Cyrene, Reader of Spells", 3, 4, 6, [UNWEAVE],
        "Round Start: Create a Fleeting Snip the Thread in hand. When you cast a spell: Deal 1 to the strongest enemy. "
        "Level up: You've Unwoven or Silenced 7 times.",
        [rs(create(X + "snip_the_thread", fleeting=True)), ab("spell_cast", dmg("strongest_enemy", 1))],
        "the judge reading a scroll of burning spells and striking them out one by one",
        level_up=lu("unwoven", 7, "cyrene_3"))
-B.form("cyrene_3", "Cyrene, the Last Word", 3, 6, 7, [UNWEAVE, "spellshield"],
+B.form("cyrene_3", "Cyrene, the Last Word", 3, 6, 8, [UNWEAVE, "spellshield"],
        "Round Start: Create a Fleeting Unweave in hand and Silence the strongest enemy. When you cast a spell: Deal "
        "1 to all enemies.",
        [rs(create(X + "unweave_spell", fleeting=True), op("silence", target="strongest_enemy")),
@@ -53,13 +53,13 @@ B.spell("gag_order", "Gag Order", 2, "fast", "Silence an enemy. Draw 1.", hush("
 B.spell("stilled_tongue", "Stilled Tongue", 3, "fast", "Silence and Stun an enemy.",
         hush("chosen") + [op("stun", target="chosen")], "common",
         "a mage frozen mid-word, the spell dying on his lips", target="enemy_unit")
-B.unit("court_scribe", "Court Scribe", 1, 1, 2, [], "When summoned: Create a Snip the Thread in hand.",
+B.unit("court_scribe", "Court Scribe", 1, 1, 3, [], "When summoned: Create a Snip the Thread in hand.",
        [ab("on_summon", create(X + "snip_the_thread"))], "common",
        "a young scribe with ink-stained fingers writing on a long scroll", subtypes=["mage"])
-B.unit("thread_warden", "Thread-Warden", 3, 3, 3, [], "When summoned: Silence the strongest enemy.",
+B.unit("thread_warden", "Thread-Warden", 3, 3, 4, [], "When summoned: Silence the strongest enemy.",
        [ab("on_summon", *hush("strongest_enemy"))], "common",
        "a guard in grey plate holding a staff wound with silver thread", subtypes=["soldier"])
-B.unit("hushed_inquisitor", "Hushed Inquisitor", 4, 4, 5, ["tough"], "When you cast a spell: Grant me +1|+0.",
+B.unit("hushed_inquisitor", "Hushed Inquisitor", 4, 4, 6, ["tough"], "When you cast a spell: Grant me +1|+0.",
        [ab("spell_cast", perm("self", 1, 0))], "rare", "a masked inquisitor in black robes with a sealed book",
        subtypes=["mage"])
 B.landmark("hall_of_quiet", "Hall of Quiet", 3, "Round Start: Create a Fleeting Snip the Thread in hand.",
@@ -70,14 +70,14 @@ B.champion_spell("strike_from_the_record", "Strike from the Record", 3, "fast",
                  "a quill drawing a bold line through a burning line of spell-writing", kw=[UNWEAVE])
 
 # support cards (8)
-B.unit("silent_clerk", "Silent Clerk", 1, 2, 1, [], "When you cast a spell: Grant me +0|+1.",
+B.unit("silent_clerk", "Silent Clerk", 1, 2, 2, [], "When you cast a spell: Grant me +0|+1.",
        [ab("spell_cast", perm("self", 0, 1))], "common", "a clerk with a finger to her lips stamping a document",
        support=True, subtypes=["mage"])
 B.spell("objection", "Objection", 2, "burst", "Unweave a spell that costs 4 or less.", [unweave(4)], "common",
         "a judge's gavel coming down hard, a spell shattering in the air", support=True, kw=[UNWEAVE])
 B.spell("sealed_lips", "Sealed Lips", 1, "burst", "Silence an enemy follower.",
         hush("chosen"), "common", "a wax seal stamped over a scroll", target="enemy_unit", support=True)
-B.unit("bailiff", "Bailiff", 3, 3, 4, [], "When summoned: Create a Sealed Lips in hand.",
+B.unit("bailiff", "Bailiff", 3, 3, 5, [], "When summoned: Create a Sealed Lips in hand.",
        [ab("on_summon", create(X + "sealed_lips"))], "common", "a burly bailiff in a grey uniform with a heavy key ring",
        support=True, subtypes=["soldier"])
 B.spell("recess", "Recess", 3, "slow", "Draw 2. Grant your champions +1|+1.", [draw(2), perm("ally_champions", 1, 1)],
@@ -85,10 +85,10 @@ B.spell("recess", "Recess", 3, "slow", "Draw 2. Grant your champions +1|+1.", [d
 B.landmark("archive_of_struck_spells", "Archive of Struck Spells", 1, "When you cast a spell: Grant your strongest "
            "ally +1|+1.", [ab("spell_cast", perm("strongest_ally", 1, 1))], "common",
            "shelves of scrolls with every line crossed out in silver ink", support=True)
-B.unit("high_justice", "High Justice", 6, 5, 6, ["spellshield"], "When summoned: Silence all enemies.",
+B.unit("high_justice", "High Justice", 6, 5, 7, ["spellshield"], "When summoned: Silence all enemies.",
        [ab("on_summon", *hush("all_enemies"))], "epic", "a towering judge in a silver mask on a high throne",
        support=True, subtypes=["knight"])
-B.unit("oathbound_witness", "Oathbound Witness", 2, 2, 3, [], "When summoned: Draw 1.",
+B.unit("oathbound_witness", "Oathbound Witness", 2, 2, 4, [], "When summoned: Draw 1.",
        [ab("on_summon", draw(1))], "common", "a nervous witness with a hand raised, swearing an oath on a book",
        support=True, subtypes=["soldier"])
 

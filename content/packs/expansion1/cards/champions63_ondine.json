@@ -6,8 +6,8 @@
       "name": "Ondine Vatwright",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "champion": true,
       "keywords": [
         "expansion1:amalgam"
@@ -44,8 +44,8 @@
       "name": "Ondine, Mistress of the Vat",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -83,8 +83,8 @@
       "name": "Ondine, the Vat-Mother",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -125,8 +125,8 @@
       "name": "Vat Amalgam",
       "type": "unit",
       "cost": 2,
-      "power": 1,
-      "health": 1,
+      "power": 2,
+      "health": 2,
       "rarity": "rare",
       "region": "Gearhaven",
       "subtypes": [
@@ -143,8 +143,8 @@
       "name": "Vat Rat",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "rarity": "common",
       "region": "Gearhaven",
       "subtypes": [
@@ -160,8 +160,8 @@
       "name": "Willing Subject",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_death",
@@ -189,8 +189,8 @@
       "name": "Spare-Parts Golem",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 2,
+      "power": 4,
+      "health": 3,
       "keywords": [
         "tough"
       ],
@@ -221,8 +221,8 @@
       "name": "Acid Spitter",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "quick_attack"
       ],
@@ -354,8 +354,8 @@
       "name": "Vat Tender",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -422,8 +422,8 @@
       "name": "Lab Leech",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "lifesteal"
       ],
@@ -443,8 +443,8 @@
       "name": "Stitched Hound",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 2,
+      "power": 4,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_death",
@@ -473,8 +473,8 @@
       "name": "Brass Carapace",
       "type": "unit",
       "cost": 3,
-      "power": 1,
-      "health": 5,
+      "power": 2,
+      "health": 6,
       "keywords": [
         "tough"
       ],
@@ -602,8 +602,8 @@
       "name": "Chimera Prototype",
       "type": "unit",
       "cost": 5,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [
         "overwhelm"
       ],
@@ -636,8 +636,8 @@
       "name": "Vat Intern",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_death",

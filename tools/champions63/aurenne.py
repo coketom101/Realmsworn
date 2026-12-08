@@ -24,20 +24,20 @@ ch = B.champion("aurenne", "Aurenne the Uncrowned", "Uncrowned Queen", ID, "the 
                 "Aurenne was born to a crown that was stolen before she could wear it. She has followed it across the "
                 "Iron Dominion ever since, and every hand that holds it learns that the rightful queen is coming.",
                 "aggro", ["growth", "evasion"], "intermediate", ["assault", "empower"], "knight", "crown")
-B.form("aurenne", "Aurenne the Uncrowned", 4, 3, 5, [REGALIA],
+B.form("aurenne", "Aurenne the Uncrowned", 4, 4, 6, [REGALIA],
        "When summoned: Claim the Regalia. Round Start: If you hold the Regalia, grant me +1|+1. Level up: You have "
        "held the Regalia at 3 Round Starts.",
        [ab("on_summon", CLAIM), rs(perm("self", 1, 1), cond=HOLD)],
        "a young queen in plain iron armour without a crown, a torn royal banner on her back, eyes fixed ahead",
        level_up=lu("regalia_rounds", 3, "aurenne_2"))
-B.form("aurenne_2", "Aurenne, Crowned in Iron", 4, 4, 6, [REGALIA, FEALTY],
+B.form("aurenne_2", "Aurenne, Crowned in Iron", 4, 5, 7, [REGALIA, FEALTY],
        "When summoned: Claim the Regalia. Round Start: If you hold it, grant all allies +1|+0 per 2 Iron Dominion "
        "allies. Level up: Allies struck the enemy Nexus 5 times.",
        [ab("on_summon", CLAIM),
         rs(perm("all_allies", {"max": [1, {"div": [FEALTY_N, 2]}]}, 0), cond=HOLD)],
        "the young queen wearing an iron crown set with a red stone, raising her sword before kneeling soldiers",
        level_up=lu("nexus_strikes", 5, "aurenne_3"))
-B.form("aurenne_3", "Aurenne, Queen of the Iron Throne", 4, 6, 8, [REGALIA, FEALTY, "overwhelm"],
+B.form("aurenne_3", "Aurenne, Queen of the Iron Throne", 4, 7, 9, [REGALIA, FEALTY, "overwhelm"],
        "When summoned: Claim the Regalia. Round Start: If you hold it, draw 1 and grant all allies +1|+1. When I "
        "attack: Attackers get +1|+0 per Iron Dominion ally (up to +5).",
        [ab("on_summon", CLAIM), rs(draw(1), perm("all_allies", 1, 1), cond=HOLD),
@@ -45,15 +45,15 @@ B.form("aurenne_3", "Aurenne, Queen of the Iron Throne", 4, 6, 8, [REGALIA, FEAL
        "the queen on a great iron throne, crowned, a sea of banners and spears saluting her")
 
 # own cards
-B.unit("pretenders_page", "Pretender's Page", 1, 1, 2, [REGALIA],
+B.unit("pretenders_page", "Pretender's Page", 1, 2, 3, [REGALIA],
        "When summoned: If nobody holds the Regalia, claim it. Otherwise grant me +1|+1.",
        [ab("on_summon", when(CLAIM, *NOBODY_HOLDS), when(perm("self", 1, 1), cond("any", conditions=[HOLD, ENEMY_HOLDS])))],
        "common", "a nervous page boy carrying a velvet cushion with no crown on it", subtypes=["soldier"])
-B.unit("iron_courtier", "Iron Courtier", 2, 2, 3, [FEALTY],
+B.unit("iron_courtier", "Iron Courtier", 2, 3, 4, [FEALTY],
        "When summoned: Grant me +1|+0 for each other Iron Dominion ally.",
        [ab("on_summon", perm("self", {"sub": [FEALTY_N, 1]}, 0))], "common",
        "a courtier in an iron-grey doublet bowing low, a dagger hidden in his sleeve", subtypes=["soldier"])
-B.unit("crownguard", "Crownguard", 3, 2, 5, ["tough"],
+B.unit("crownguard", "Crownguard", 3, 3, 6, ["tough"],
        "Round Start: If you hold the Regalia, grant your weakest ally +2|+2.",
        [rs(perm("weakest_ally", 2, 2), cond=HOLD)], "common",
        "a towering guard in a full iron helm standing before an empty throne")
@@ -64,16 +64,16 @@ B.spell("usurpers_cut", "Usurper's Cut", 2, "fast",
 B.spell("coronation", "Coronation", 4, "slow", "Claim the Regalia. Grant all allies +1|+1.",
         [CLAIM, perm("all_allies", 1, 1)], "rare",
         "a crown being lowered onto a kneeling queen's head in a cathedral of iron")
-B.unit("throne_herald", "Throne Herald", 4, 3, 4, [REGALIA],
+B.unit("throne_herald", "Throne Herald", 4, 4, 5, [REGALIA],
        "When summoned: Claim the Regalia. Draw 1.", [ab("on_summon", CLAIM, draw(1))], "rare",
        "a herald blowing a long iron trumpet from the steps of a palace")
 B.landmark("royal_procession", "Royal Procession", 3,
            "Round Start: If you hold the Regalia, summon a Royal Guard.",
            [rs(summon(X + "royal_guard"), cond=HOLD)], "rare",
            "a long procession of iron-clad guards marching behind a crown carried on a litter")
-B.unit("royal_guard", "Royal Guard", 2, 2, 2, ["challenger"], "", [], "common",
+B.unit("royal_guard", "Royal Guard", 2, 3, 3, ["challenger"], "", [], "common",
        "a royal guard in a crested iron helm, halberd lowered", token=True, subtypes=["soldier"])
-B.unit("throne_knight", "Throne Knight", 5, 4, 5, [FEALTY],
+B.unit("throne_knight", "Throne Knight", 5, 5, 6, [FEALTY],
        "When I attack: If you hold the Regalia, grant other attacking allies +1|+1 this round.",
        [ab("on_attack", temp("attacking_allies", 1, 1), cond=HOLD)], "epic",
        "a knight on an armoured warhorse charging under a crowned banner")
@@ -86,23 +86,23 @@ B.champion_spell("seize_the_crown", "Seize the Crown", 3, "fast",
                  "a gauntleted hand snatching a red-stoned iron crown off a toppled throne")
 
 # support cards (8)
-B.unit("crown_squire", "Crown Squire", 1, 1, 2, [],
+B.unit("crown_squire", "Crown Squire", 1, 2, 3, [],
        "When summoned: If you hold the Regalia, grant me +1|+1.", [ab("on_summon", perm("self", 1, 1), cond=HOLD)],
        "common", "an eager squire polishing a helmet much too big for him", support=True, subtypes=["soldier"])
 B.spell("banner_of_fealty", "Banner of Fealty", 2, "slow",
         "Grant all allies +1|+0. If you hold the Regalia, grant them +1|+1 instead.",
         [when(perm("all_allies", 1, 0), NOT(HOLD)), when(perm("all_allies", 1, 1), HOLD)], "common",
         "a great iron-grey banner unfurled over a line of kneeling soldiers", support=True)
-B.unit("gilded_shieldman", "Gilded Shieldman", 3, 2, 4, ["tough"],
+B.unit("gilded_shieldman", "Gilded Shieldman", 3, 3, 5, ["tough"],
        "When summoned: If you hold the Regalia, grant me Barrier.",
        [ab("on_summon", grant("self", "barrier"), cond=HOLD)], "common",
        "a shieldman with a gilded tower shield bearing a crown", support=True, subtypes=["soldier"])
-B.unit("court_spy", "Court Spy", 2, 2, 1, ["elusive"], "When I strike the enemy Nexus: Draw 1.",
+B.unit("court_spy", "Court Spy", 2, 3, 2, ["elusive"], "When I strike the enemy Nexus: Draw 1.",
        [ab("on_nexus_strike", draw(1))], "common",
        "a masked spy in a dark court gown listening at a keyhole", support=True)
 B.spell("kingmakers_decree", "Kingmaker's Decree", 5, "slow", "Claim the Regalia. Draw 2.",
         [CLAIM, draw(2)], "rare", "a wax-sealed decree with a crown stamp nailed to a palace door", support=True)
-B.unit("iron_marshal", "Iron Marshal", 4, 3, 4, [FEALTY],
+B.unit("iron_marshal", "Iron Marshal", 4, 4, 5, [FEALTY],
        "When summoned: Grant other allies +1|+1.",
        [ab("on_summon", perm("other_allies", 1, 1))], "rare",
        "a grizzled marshal in iron plate pointing his baton toward the enemy", support=True)

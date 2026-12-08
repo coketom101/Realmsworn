@@ -6,8 +6,8 @@
       "name": "Aurenne the Uncrowned",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "expansion1:regalia"
@@ -59,8 +59,8 @@
       "name": "Aurenne, Crowned in Iron",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -126,8 +126,8 @@
       "name": "Aurenne, Queen of the Iron Throne",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -200,8 +200,8 @@
       "name": "Pretender's Page",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "expansion1:regalia"
       ],
@@ -267,8 +267,8 @@
       "name": "Iron Courtier",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "expansion1:fealty"
       ],
@@ -309,8 +309,8 @@
       "name": "Crownguard",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 5,
+      "power": 3,
+      "health": 6,
       "keywords": [
         "tough"
       ],
@@ -415,8 +415,8 @@
       "name": "Throne Herald",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "expansion1:regalia"
       ],
@@ -479,8 +479,8 @@
       "name": "Royal Guard",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "challenger"
       ],
@@ -500,8 +500,8 @@
       "name": "Throne Knight",
       "type": "unit",
       "cost": 5,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [
         "expansion1:fealty"
       ],
@@ -608,8 +608,8 @@
       "name": "Crown Squire",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -690,8 +690,8 @@
       "name": "Gilded Shieldman",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "keywords": [
         "tough"
       ],
@@ -730,8 +730,8 @@
       "name": "Court Spy",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 1,
+      "power": 3,
+      "health": 2,
       "keywords": [
         "elusive"
       ],
@@ -787,8 +787,8 @@
       "name": "Iron Marshal",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "expansion1:fealty"
       ],

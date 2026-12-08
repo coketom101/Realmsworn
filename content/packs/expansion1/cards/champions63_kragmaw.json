@@ -5,9 +5,9 @@
       "id": "expansion1:kragmaw",
       "name": "Kragmaw the Ruinous",
       "type": "unit",
-      "cost": 6,
-      "power": 5,
-      "health": 5,
+      "cost": 5,
+      "power": 6,
+      "health": 6,
       "champion": true,
       "keywords": [
         "expansion1:ruin",
@@ -32,9 +32,9 @@
       "id": "expansion1:kragmaw_2",
       "name": "Kragmaw, the Unmaker",
       "type": "unit",
-      "cost": 6,
-      "power": 7,
-      "health": 7,
+      "cost": 5,
+      "power": 8,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -76,9 +76,9 @@
       "id": "expansion1:kragmaw_3",
       "name": "Kragmaw, World-Ender",
       "type": "unit",
-      "cost": 6,
-      "power": 9,
-      "health": 9,
+      "cost": 5,
+      "power": 10,
+      "health": 10,
       "champion": true,
       "token": true,
       "keywords": [
@@ -128,8 +128,8 @@
       "name": "Ruinsworn Cultist",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 1,
+      "power": 2,
+      "health": 2,
       "abilities": [
         {
           "trigger": "on_death",
@@ -159,8 +159,8 @@
       "name": "Rubble Gnasher",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "expansion1:ruin"
       ],
@@ -182,8 +182,8 @@
       "name": "Ruinous Brute",
       "type": "unit",
       "cost": 5,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "keywords": [
         "expansion1:ruin",
         "overwhelm"
@@ -232,8 +232,8 @@
       "name": "Bone Grinder",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "overwhelm"
       ],
@@ -318,8 +318,8 @@
       "name": "Herald of Ruin",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -349,8 +349,8 @@
       "name": "Causeway Stalker",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 2,
+      "power": 4,
+      "health": 3,
       "keywords": [
         "quick_attack"
       ],
@@ -415,8 +415,8 @@
       "name": "Rubble Crow",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -448,8 +448,8 @@
       "name": "Wasteland Raider",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "expansion1:ruin",
         "quick_attack"
@@ -528,8 +528,8 @@
       "name": "Dust Eater",
       "type": "unit",
       "cost": 5,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -610,8 +610,8 @@
       "name": "Gorge Tyrant",
       "type": "unit",
       "cost": 6,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "keywords": [
         "expansion1:ruin",
         "fearsome"

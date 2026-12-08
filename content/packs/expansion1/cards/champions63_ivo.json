@@ -6,8 +6,8 @@
       "name": "Ivo Brassheart",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 6,
+      "health": 6,
       "champion": true,
       "keywords": [
         "expansion1:surge",
@@ -29,10 +29,10 @@
           ]
         }
       ],
-      "text": "Surge 2: When summoned: Spill over 4. Level up: You've Surged 3 times.",
+      "text": "Surge 2: When summoned: Spill over 4. Level up: You've Surged 2 times.",
       "level_up": {
         "counter": "surges",
-        "at_least": 3,
+        "at_least": 2,
         "into": "expansion1:ivo_2"
       },
       "subtypes": [
@@ -50,8 +50,8 @@
       "name": "Ivo, Past the Red Line",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 5,
+      "power": 7,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -88,10 +88,10 @@
           ]
         }
       ],
-      "text": "Surge 2: When summoned: Spill over 5. When you play a Surged card: Spill over 3. Level up: You've Surged 6 times.",
+      "text": "Surge 2: When summoned: Spill over 5. When you play a Surged card: Spill over 3. Level up: You've Surged 4 times.",
       "level_up": {
         "counter": "surges",
-        "at_least": 6,
+        "at_least": 4,
         "into": "expansion1:ivo_3"
       },
       "subtypes": [
@@ -109,8 +109,8 @@
       "name": "Ivo, the Boiling Heart",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 7,
+      "power": 9,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -172,8 +172,8 @@
       "name": "Steam Recruit",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "expansion1:surge"
       ],
@@ -213,8 +213,8 @@
       "name": "Boiler Knight",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 5,
+      "power": 6,
+      "health": 7,
       "keywords": [
         "expansion1:surge"
       ],
@@ -251,8 +251,8 @@
       "name": "Pressure Trooper",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "expansion1:surge"
       ],
@@ -434,8 +434,8 @@
       "name": "Shield Engineer",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 4,
+      "health": 6,
       "keywords": [
         "expansion1:surge",
         "tough"
@@ -511,8 +511,8 @@
       "name": "Valve Page",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 1,
+      "power": 4,
+      "health": 3,
       "keywords": [
         "expansion1:surge"
       ],
@@ -552,8 +552,8 @@
       "name": "Piston Lancer",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "expansion1:surge"
       ],
@@ -715,8 +715,8 @@
       "name": "Steam Colossus",
       "type": "unit",
       "cost": 6,
-      "power": 6,
-      "health": 7,
+      "power": 8,
+      "health": 9,
       "keywords": [
         "expansion1:surge",
         "tough"
@@ -756,8 +756,8 @@
       "name": "Stoker Sergeant",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 4,
+      "health": 5,
       "abilities": [
         {
           "trigger": "on_summon",

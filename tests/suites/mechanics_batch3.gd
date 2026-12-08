@@ -100,7 +100,7 @@ func test_veiled_comes_in_face_down_and_unveils():
 	play(gm, 0, X + "masked_admiral")
 	var u = gm.players[0]["board"][0]
 	check(u["card"] == X + "veiled_figure" and u.get("veiled_card", "") == X + "masked_admiral", "face down")
-	check(gm.power_of(u) == 2, "the enemy sees a 2|2")
+	check(gm.power_of(u) == int(gm.card(X + "veiled_figure")["power"]), "the enemy sees the Veiled Figure's stats")
 	gm.players[0]["mana"] = 4
 	gm._end_round()
 	var after = gm.find_unit(u["uid"])

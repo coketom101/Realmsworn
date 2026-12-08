@@ -37,19 +37,19 @@ ch.innate = [{"id": X + "power_the_fivefold_key", "name": "The Fivefold Key", "r
               "abilities": [ab("card_drawn", *WIN, cond=cmp(HELD, ">=", NEED)),
                             ab("card_created", *WIN, cond=cmp(HELD, ">=", NEED)),
                             re_(*WIN, cond=cmp(HELD, ">=", NEED))]}]
-B.form("halja", "Halja Fivefold", 4, 2, 5, [KEYSHARD],
+B.form("halja", "Halja Fivefold", 4, 3, 6, [KEYSHARD],
        "When summoned: Draw a Key Shard. Round End: If you hold 3 different Key Shards, count it. Level up: Counted "
        "once.",
        [ab("on_summon", seek()), re_(ctr("halja_three"), cond=held(3))],
        "a grey-haired woman, an ice-warden in a white fur cloak, holding one glowing shard of a broken key",
        level_up=lu("halja_three", 1, "halja_2"))
-B.form("halja_2", "Halja, Keeper of Four", 4, 3, 6, [KEYSHARD, "tough"],
+B.form("halja_2", "Halja, Keeper of Four", 4, 4, 7, [KEYSHARD, "tough"],
        "When summoned and Round Start: Draw a Key Shard. Round End: If you hold 4 different Key Shards, count it. "
        "Level up: Counted once.",
        [ab("on_summon", seek()), rs(seek()), re_(ctr("halja_four"), cond=held(4))],
        "the woman ice-warden in a frozen vault, four glowing key shards floating around her hands",
        level_up=lu("halja_four", 1, "halja_3"))
-B.form("halja_3", "Halja, the Fivefold Key", 4, 4, 8, [KEYSHARD, "tough"],
+B.form("halja_3", "Halja, the Fivefold Key", 4, 5, 9, [KEYSHARD, "tough"],
        "When summoned: Draw a Key Shard. Round Start: Create a random Key Shard. Grant all allies +1|+1 for each "
        "different Key Shard you hold.",
        [ab("on_summon", seek()), rs(RANDOM_SHARD, perm("all_allies", HELD, HELD))],
@@ -72,9 +72,9 @@ for key, name, text, effects, target, look in [
     B.spell(key, name, 2, "burst", text, effects, "rare", look, target=target, kw=[KEYSHARD], subtypes=["keyshard"])
 
 # own cards
-B.unit("shard_seeker", "Shard Seeker", 2, 2, 2, [], "When summoned: Create a random Key Shard.",
+B.unit("shard_seeker", "Shard Seeker", 2, 3, 3, [], "When summoned: Create a random Key Shard.",
        [ab("on_summon", RANDOM_SHARD)], "common", "a young rimeborn scout digging through snow with a glowing lantern")
-B.unit("rune_warden", "Rune Warden", 3, 2, 5, ["tough"],
+B.unit("rune_warden", "Rune Warden", 3, 3, 6, ["tough"],
        "Round End: If you hold 3 or more different Key Shards, grant all allies +1|+1.",
        [re_(perm("all_allies", 1, 1), cond=held(3))], "common",
        "a stone-faced warden in runed armour guarding a sealed door")
@@ -83,9 +83,9 @@ B.landmark("vault_of_the_key", "Vault of the Key", 3, "Round Start: Draw a Key S
 B.spell("fivefold_ward", "Fivefold Ward", 2, "fast",
         "Grant an ally +1|+1 for each different Key Shard in your hand.", [perm("chosen", HELD, HELD)], "common",
         "five glowing shards circling a warrior like a shield", target="ally_unit")
-B.unit("hrimhall_sentry", "Hrimhall Sentry", 1, 1, 3, [], "Last Breath: Create a random Key Shard.",
+B.unit("hrimhall_sentry", "Hrimhall Sentry", 1, 2, 4, [], "Last Breath: Create a random Key Shard.",
        [ab("on_death", RANDOM_SHARD)], "common", "a young guard in white furs standing at a frozen gate")
-B.unit("vault_breaker", "Vault Breaker", 5, 4, 5, [],
+B.unit("vault_breaker", "Vault Breaker", 5, 5, 6, [],
        "When summoned: Draw a Key Shard. Grant me +1|+1 for each different Key Shard in your hand.",
        [ab("on_summon", seek(), perm("self", HELD, HELD))], "epic",
        "a huge rimeborn thief with an ice pick, standing before a cracked vault", subtypes=["giant"])
@@ -94,12 +94,12 @@ B.champion_spell("the_seeking_rite", "The Seeking Rite", 3, "slow", "Draw a Key 
                  "an ice-warden kneeling in a circle of runes as key shards rise glowing from the snow")
 
 # support cards (8)
-B.unit("rime_scout", "Rime Scout", 1, 1, 2, [], "Last Breath: Draw a Key Shard.", [ab("on_death", seek())],
+B.unit("rime_scout", "Rime Scout", 1, 2, 3, [], "Last Breath: Draw a Key Shard.", [ab("on_death", seek())],
        "common", "a small scout on skis with a bow, peering into a blizzard", support=True)
-B.unit("keepers_hound", "Keeper's Hound", 2, 2, 3, [], "When summoned: Draw a Key Shard.",
+B.unit("keepers_hound", "Keeper's Hound", 2, 3, 4, [], "When summoned: Draw a Key Shard.",
        [ab("on_summon", seek())], "common", "a white wolfhound with a glowing shard in its jaws", support=True,
        subtypes=["beast"])
-B.unit("glacier_sentry", "Glacier Sentry", 3, 1, 6, ["tough"], "", [], "common",
+B.unit("glacier_sentry", "Glacier Sentry", 3, 2, 7, ["tough"], "", [], "common",
        "a sentry carved from glacier ice, holding a shield taller than a man", support=True,
        subtypes=["elemental"])
 B.spell("glittering_squall", "Glittering Squall", 4, "slow", "Deal 1 to all enemies for each different Key Shard in your hand.",
@@ -107,13 +107,13 @@ B.spell("glittering_squall", "Glittering Squall", 4, "slow", "Deal 1 to all enem
         support=True)
 B.landmark("frozen_archive", "Frozen Archive", 2, "Round End: If you hold 4 or more different Key Shards, draw 1.",
            [re_(draw(1), cond=held(4))], "rare", "shelves of ice holding frozen scrolls in a silent hall", support=True)
-B.unit("oracle_of_the_north", "Oracle of the North", 4, 3, 4, [], "When summoned: Create a random Key Shard. Draw 1.",
+B.unit("oracle_of_the_north", "Oracle of the North", 4, 4, 5, [], "When summoned: Create a random Key Shard. Draw 1.",
        [ab("on_summon", RANDOM_SHARD, draw(1))], "rare",
        "a blind oracle in white robes reading the aurora with outstretched hands", support=True)
 B.spell("ice_lock", "Ice Lock", 2, "fast", "Frostbite the strongest enemy. Draw 1.",
         [op("frostbite", target="strongest_enemy"), draw(1)], "common",
         "a great padlock of ice snapping shut around a monster's chains", support=True)
-B.unit("winter_colossus", "Winter Colossus", 6, 6, 7, [], "When summoned: Create a random Key Shard.",
+B.unit("winter_colossus", "Winter Colossus", 6, 7, 8, [], "When summoned: Create a random Key Shard.",
        [ab("on_summon", RANDOM_SHARD)], "epic", "a giant of packed snow and ice with a shard glowing in its chest",
        support=True, subtypes=["giant"])
 

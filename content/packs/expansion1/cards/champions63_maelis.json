@@ -6,8 +6,8 @@
       "name": "Maelis Fogwater",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "champion": true,
       "keywords": [
         "elusive"
@@ -43,8 +43,8 @@
       "name": "Maelis, Fog Captain",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -92,10 +92,10 @@
           ]
         }
       ],
-      "text": "Round Start: Create a random Veiled card in hand. When an ally unveils: Grant it +1|+1. Level up: 5 of your allies have unveiled.",
+      "text": "Round Start: Create a random Veiled card in hand. When an ally unveils: Grant it +1|+1. Level up: 4 of your allies have unveiled.",
       "level_up": {
         "counter": "unveils",
-        "at_least": 5,
+        "at_least": 4,
         "into": "expansion1:maelis_3"
       },
       "subtypes": [
@@ -112,8 +112,8 @@
       "name": "Maelis, Queen of the Fog Fleet",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -163,8 +163,8 @@
       "name": "Veiled Figure",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "text": "Something hides under this hood.",
       "rarity": "common",
       "region": "Saltspire",
@@ -182,8 +182,8 @@
       "name": "Hooded Smuggler",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "expansion1:veiled"
       ],
@@ -218,8 +218,8 @@
       "name": "Cloaked Cutthroat",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 3,
+      "power": 5,
+      "health": 4,
       "keywords": [
         "expansion1:veiled",
         "quick_attack"
@@ -256,8 +256,8 @@
       "name": "Fogbound Duelist",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "expansion1:veiled",
         "challenger"
@@ -295,8 +295,8 @@
       "name": "Masked Admiral",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 7,
+      "power": 8,
+      "health": 8,
       "keywords": [
         "expansion1:veiled",
         "overwhelm"
@@ -335,8 +335,8 @@
       "name": "Shrouded Kraken",
       "type": "unit",
       "cost": 3,
-      "power": 9,
-      "health": 9,
+      "power": 10,
+      "health": 10,
       "keywords": [
         "expansion1:veiled"
       ],
@@ -372,8 +372,8 @@
       "name": "Fog Lookout",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "ally_unveils",
@@ -496,8 +496,8 @@
       "name": "Deck Impostor",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "abilities": [
         {
           "trigger": "ally_unveils",
@@ -554,8 +554,8 @@
       "name": "Grey Cabin Boy",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 1,
+      "power": 3,
+      "health": 2,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -584,8 +584,8 @@
       "name": "Silent Harpooner",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 2,
+      "power": 5,
+      "health": 3,
       "keywords": [
         "expansion1:veiled"
       ],
@@ -708,8 +708,8 @@
       "name": "Hidden Bosun",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 7,
       "keywords": [
         "expansion1:veiled",
         "tough"
@@ -749,8 +749,8 @@
       "name": "Greywater Spy",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "elusive"
       ],

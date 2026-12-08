@@ -11,7 +11,7 @@ SS = "Saltspire"
 UNVEILS = "ally_unveils"
 
 VEILED = B.keyword("veiled", "Veiled",
-                   "Veiled N: I come in face down as a 2|2 Veiled Figure. At Round End, if you have N unspent mana, "
+                   "Veiled N: I come in face down as a 3|3 Veiled Figure. At Round End, if you have N unspent mana, "
                    "you pay it and I turn face up. The enemy never knows what I am until then.",
                    glyph="a hooded figure whose face is only fog", look="mist", ai_value=0.0)
 FIGURE = X + "veiled_figure"
@@ -32,42 +32,42 @@ ch = B.champion("maelis", "Maelis Fogwater", "Queen of the Fog Fleet", SS, "the 
                 "Nobody has seen Maelis's face, and nobody aboard her fleet is who they say they are. The cabin boy "
                 "is a duellist, the cook is an admiral, and the fog around her ships hides far worse than either.",
                 "tempo", ["evasion", "growth"], "expert", ["evasion", "empower"], "pirate", "moon")
-B.form("maelis", "Maelis Fogwater", 3, 3, 3, ["elusive"],
+B.form("maelis", "Maelis Fogwater", 3, 4, 4, ["elusive"],
        "When summoned: Create a Hooded Smuggler in hand. Level up: 2 of your allies have unveiled.",
        [ab("on_summon", create(X + "hooded_smuggler"))],
        "a pirate captain in a grey long coat and a fog-grey veil over her face, a lantern in one hand",
        level_up=lu("unveils", 2, "maelis_2"))
-B.form("maelis_2", "Maelis, Fog Captain", 3, 4, 4, ["elusive"],
-       "Round Start: Create a random Veiled card in hand. When an ally unveils: Grant it +1|+1. Level up: 5 of your "
+B.form("maelis_2", "Maelis, Fog Captain", 3, 5, 5, ["elusive"],
+       "Round Start: Create a random Veiled card in hand. When an ally unveils: Grant it +1|+1. Level up: 4 of your "
        "allies have unveiled.", [rs(random_veiled()), ab(UNVEILS, perm("event_unit", 1, 1))],
        "the veiled captain at the wheel of a ship sailing out of a fog bank, shadowy crew behind her",
-       level_up=lu("unveils", 5, "maelis_3"))
-B.form("maelis_3", "Maelis, Queen of the Fog Fleet", 3, 6, 6, ["elusive"],
+       level_up=lu("unveils", 4, "maelis_3"))
+B.form("maelis_3", "Maelis, Queen of the Fog Fleet", 3, 7, 7, ["elusive"],
        "Round Start: Unveil all your Veiled allies for free. When an ally unveils: Grant it +2|+2 and Quick Attack.",
        [rs(op("unveil", target="all_allies")), ab(UNVEILS, perm("event_unit", 2, 2),
                                                    grant("event_unit", "quick_attack"))],
        "the captain lifting her veil on the deck of a ghostly flagship as a whole fleet bursts from the fog")
 
-B.unit("veiled_figure", "Veiled Figure", 2, 2, 2, [], "Something hides under this hood.", [], "common",
+B.unit("veiled_figure", "Veiled Figure", 2, 3, 3, [], "Something hides under this hood.", [], "common",
        "a figure in a long grey hooded cloak whose face is only fog", token=True, subtypes=["pirate"])
 
 # Veiled cards
-veiled("hooded_smuggler", "Hooded Smuggler", 2, 1, 3, 3, [], "When unveiled: Draw 2.", [draw(2)], "common",
+veiled("hooded_smuggler", "Hooded Smuggler", 2, 1, 4, 4, [], "When unveiled: Draw 2.", [draw(2)], "common",
        "a smuggler throwing back her hood on a moonlit dock, crates of contraband behind her", subtypes=["pirate"])
-veiled("cloaked_cutthroat", "Cloaked Cutthroat", 2, 2, 4, 3, ["quick_attack"],
+veiled("cloaked_cutthroat", "Cloaked Cutthroat", 2, 2, 5, 4, ["quick_attack"],
        "When unveiled: Deal 2 to the weakest enemy.", [dmg("weakest_enemy", 2)], "common",
        "a cutthroat dropping a cloak to reveal two curved knives", subtypes=["pirate"])
-veiled("fogbound_duelist", "Fogbound Duelist", 2, 2, 4, 4, ["challenger"], "When unveiled: Gain Barrier.",
+veiled("fogbound_duelist", "Fogbound Duelist", 2, 2, 5, 5, ["challenger"], "When unveiled: Gain Barrier.",
        [grant("self", "barrier")], "common", "a duellist with a rapier stepping out of thick fog", subtypes=["pirate"])
-veiled("masked_admiral", "Masked Admiral", 3, 4, 7, 7, ["overwhelm"], "When unveiled: Grant all allies +1|+1.",
+veiled("masked_admiral", "Masked Admiral", 3, 4, 8, 8, ["overwhelm"], "When unveiled: Grant all allies +1|+1.",
        [perm("all_allies", 1, 1)], "epic", "a huge admiral tearing off a cook's apron to reveal a gold-braided coat",
        subtypes=["pirate"])
-veiled("shrouded_kraken", "Shrouded Kraken", 3, 5, 9, 9, [], "When unveiled: Deal 3 to all enemies.",
+veiled("shrouded_kraken", "Shrouded Kraken", 3, 5, 10, 10, [], "When unveiled: Deal 3 to all enemies.",
        [dmg("all_enemies", 3)], "epic", "a colossal kraken rising out of a fog bank, tentacles over a ship",
        subtypes=["deepkin"])
 
 # own cards
-B.unit("fog_lookout", "Fog Lookout", 1, 1, 2, [], "When an ally unveils: Draw 1.", [ab(UNVEILS, draw(1), per_round=1)],
+B.unit("fog_lookout", "Fog Lookout", 1, 2, 3, [], "When an ally unveils: Draw 1.", [ab(UNVEILS, draw(1), per_round=1)],
        "common", "a lookout in the crow's nest peering into grey fog with a spyglass", subtypes=["pirate"])
 B.spell("roll_in_the_fog", "Roll in the Fog", 2, "slow", "Create a Cloaked Cutthroat and a Fogbound Duelist in hand.",
         [create(X + "cloaked_cutthroat"), create(X + "fogbound_duelist")], "common",
@@ -77,7 +77,7 @@ B.spell("lift_the_veil", "Lift the Veil", 2, "fast", "Unveil an ally for free. D
         target="ally_unit")
 B.landmark("smugglers_cove", "Smugglers' Cove", 3, "Round Start: Create a random Veiled card in hand.",
            [rs(random_veiled())], "rare", "a hidden cove under cliffs with lanterns glowing in caves")
-B.unit("deck_impostor", "Deck Impostor", 3, 3, 3, [], "When an ally unveils: Grant me +2|+1.",
+B.unit("deck_impostor", "Deck Impostor", 3, 4, 4, [], "When an ally unveils: Grant me +2|+1.",
        [ab(UNVEILS, perm("self", 2, 1))], "common", "a sailor whose false beard is slipping off",
        subtypes=["pirate"])
 B.champion_spell("not_who_you_think", "Not Who You Think", 2, "burst",
@@ -86,10 +86,10 @@ B.champion_spell("not_who_you_think", "Not Who You Think", 2, "burst",
                  "a cloaked figure with a sly smile, a gold admiral's coat showing under the cloak")
 
 # support cards (8)
-B.unit("grey_cabin_boy", "Grey Cabin Boy", 1, 2, 1, [], "When summoned: Create a Hooded Smuggler in hand.",
+B.unit("grey_cabin_boy", "Grey Cabin Boy", 1, 3, 2, [], "When summoned: Create a Hooded Smuggler in hand.",
        [ab("on_summon", create(X + "hooded_smuggler"))], "common", "a cheeky cabin boy with a grey scarf over his face",
        support=True, subtypes=["pirate"])
-veiled("silent_harpooner", "Silent Harpooner", 2, 2, 4, 2, [], "When unveiled: Deal 3 to the strongest enemy.",
+veiled("silent_harpooner", "Silent Harpooner", 2, 2, 5, 3, [], "When unveiled: Deal 3 to the strongest enemy.",
        [dmg("strongest_enemy", 3)], "common", "a harpooner stepping out of fog, harpoon drawn back", support=True,
        subtypes=["pirate"])
 B.spell("false_colours", "False Colours", 1, "burst", "Grant an ally +1|+1 and Elusive this round.",
@@ -101,10 +101,10 @@ B.spell("fog_bank", "Fog Bank", 3, "slow", "Grant all allies Elusive this round.
 B.landmark("lantern_signal", "Lantern Signal", 1, "When an ally unveils: Grant your strongest ally +2|+1.",
            [ab(UNVEILS, perm("strongest_ally", 2, 1))], "common",
            "a hooded lantern flashing a secret signal across dark water", support=True)
-veiled("hidden_bosun", "Hidden Bosun", 3, 3, 6, 6, ["tough"], "When unveiled: Grant your other allies +0|+2.",
+veiled("hidden_bosun", "Hidden Bosun", 3, 3, 7, 7, ["tough"], "When unveiled: Grant your other allies +0|+2.",
        [perm("other_allies", 0, 2)], "rare", "a huge bosun disguised as a barrel of fish", support=True,
        subtypes=["pirate"])
-B.unit("greywater_spy", "Greywater Spy", 2, 2, 2, ["elusive"], "When summoned: Draw 1.", [ab("on_summon", draw(1))],
+B.unit("greywater_spy", "Greywater Spy", 2, 3, 3, ["elusive"], "When summoned: Draw 1.", [ab("on_summon", draw(1))],
        "common", "a spy in a grey cloak listening at a tavern door", support=True, subtypes=["pirate"])
 B.unit("mist_corsair", "Mist Corsair", 4, 4, 4, ["elusive"], "When summoned: Create a random Veiled card in hand.",
        [ab("on_summon", random_veiled())], "rare", "a corsair leaping from fog onto a ship's deck, sabre raised",

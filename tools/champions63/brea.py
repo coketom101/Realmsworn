@@ -34,17 +34,17 @@ ch = B.champion("brea", "Brea Thornwick", "The Trapper of Hollowfen", HF, "the d
                 "Brea knows every path through the Hollowfen, and every path through the Hollowfen has one of her "
                 "traps on it. Visitors are welcome. They just have to watch where they step.",
                 "control", ["removal", "engine"], "expert", ["lockdown", "removal"], "witch", "claw")
-B.form("brea", "Brea Thornwick", 3, 3, 3, [SNARE],
+B.form("brea", "Brea Thornwick", 3, 4, 4, [SNARE],
        "When summoned: Set a Bramble Snare. Level up: 2 of your Snares have sprung.",
        [ab("on_summon", set_("bramble_snare"))],
        "a wiry young woman in a mossy hooded cloak crouching in the reeds, a coil of thorny vine in her hands",
        level_up=lu("snares_sprung", 2, "brea_2"))
-B.form("brea_2", "Brea, Mistress of Snares", 3, 4, 4, [SNARE],
+B.form("brea_2", "Brea, Mistress of Snares", 3, 5, 5, [SNARE],
        "Round Start: Set a random Snare. When a Snare springs: Grant me +1|+1. Level up: 5 of your Snares have "
        "sprung.", [rs(random_snare()), ab(SPRUNG, perm("self", 1, 1))],
        "the trapper drawing a hidden vine tight across a misty path, a trapped beast struggling behind her",
        level_up=lu("snares_sprung", 5, "brea_3"))
-B.form("brea_3", "Brea, Heart of the Hollowfen", 3, 6, 6, [SNARE, "elusive"],
+B.form("brea_3", "Brea, Heart of the Hollowfen", 3, 7, 7, [SNARE, "elusive"],
        "Round Start: Set 2 random Snares. When a Snare springs: Deal 1 to all enemies.",
        [rs(random_snare(), random_snare()), ab(SPRUNG, dmg("all_enemies", 1))],
        "the trapper standing in a drowned forest where every root and vine is a waiting trap, glowing eyes in the mist")
@@ -65,10 +65,10 @@ snare("spell_eater", "Spell-Eater Bog", 2, "enemy_plays", "Snare: When the enemy
       [draw(2)], "rare", "a bog that swallows a glowing spell like a frog swallows a fly", kind="spell")
 
 # own cards
-B.unit("reed_lurker", "Reed Lurker", 2, 2, 3, [], "When a Snare springs: Grant me +1|+1.",
+B.unit("reed_lurker", "Reed Lurker", 2, 3, 4, [], "When a Snare springs: Grant me +1|+1.",
        [ab(SPRUNG, perm("self", 1, 1))], "common", "a frog-faced bog creature peering from the reeds",
        subtypes=["wraith"])
-B.unit("trapper_apprentice", "Trapper's Apprentice", 1, 1, 2, [], "When summoned: Set a Bramble Snare.",
+B.unit("trapper_apprentice", "Trapper's Apprentice", 1, 2, 3, [], "When summoned: Set a Bramble Snare.",
        [ab("on_summon", set_("bramble_snare"))], "common", "a muddy boy setting a little snare of grass and twigs",
        subtypes=["witch"])
 B.spell("lay_the_traps", "Lay the Traps", 2, "slow", "Set a Leech Pit and a Hex Tripwire.",
@@ -76,7 +76,7 @@ B.spell("lay_the_traps", "Lay the Traps", 2, "slow", "Set a Leech Pit and a Hex 
         "hands pressing moss over a hidden pit in a foggy marsh", kw=[SNARE])
 B.landmark("trappers_hut", "Trapper's Hut", 3, "Round Start: Set a random Snare.", [rs(random_snare())], "rare",
            "a crooked hut on stilts over the bog hung with nets, ropes and traps")
-B.unit("bog_hound", "Bog Hound", 3, 3, 3, ["quick_attack"], "When a Snare springs: Grant me +2|+0 this round.",
+B.unit("bog_hound", "Bog Hound", 3, 4, 4, ["quick_attack"], "When a Snare springs: Grant me +2|+0 this round.",
        [ab(SPRUNG, temp("self", 2, 0))], "common", "a lean black hound with glowing green eyes stalking through fog",
        subtypes=["beast"])
 B.champion_spell("watch_your_step", "Watch Your Step", 2, "burst",
@@ -84,13 +84,13 @@ B.champion_spell("watch_your_step", "Watch Your Step", 2, "burst",
                  "a trapper's grin in the dark as a foot comes down on a hidden vine", kw=[SNARE])
 
 # support cards (8)
-B.unit("marsh_watcher", "Marsh Watcher", 1, 1, 3, [], "When a Snare springs: Draw 1.",
+B.unit("marsh_watcher", "Marsh Watcher", 1, 2, 4, [], "When a Snare springs: Draw 1.",
        [ab(SPRUNG, draw(1), per_round=1)], "common", "an old woman on a stool in the reeds with a lantern and pipe",
        support=True, subtypes=["witch"])
 snare("tangling_moss", "Tangling Moss", 1, "enemy_attacks", "Snare: When the enemy attacks, grant that attacker "
       "-2|-0 this round.", [temp("event_unit", -2, 0)], "common", "a blanket of grey moss wrapping a warrior's legs",
       support=True)
-B.unit("snare_setter", "Snare-Setter", 2, 2, 2, [], "When summoned: Set a Hex Tripwire.",
+B.unit("snare_setter", "Snare-Setter", 2, 3, 3, [], "When summoned: Set a Hex Tripwire.",
        [ab("on_summon", set_("hex_tripwire"))], "common", "a hooded woman stringing a glowing thread across a path",
        support=True, subtypes=["witch"])
 B.spell("sprung", "Sprung!", 2, "fast", "Deal 2 to an enemy. Draw 1.",
@@ -99,7 +99,7 @@ B.spell("sprung", "Sprung!", 2, "fast", "Deal 2 to an enemy. Draw 1.",
 B.landmark("fog_of_hollowfen", "Fog of Hollowfen", 1, "When a Snare springs: Grant your strongest ally +2|+1.",
            [ab(SPRUNG, perm("strongest_ally", 2, 1))], "common", "thick green fog rolling over dark water",
            support=True)
-B.unit("drowned_ranger", "Drowned Ranger", 4, 4, 4, ["elusive"], "When summoned: Set a random Snare.",
+B.unit("drowned_ranger", "Drowned Ranger", 4, 5, 5, ["elusive"], "When summoned: Set a random Snare.",
        [ab("on_summon", random_snare())], "rare", "a pale ranger with river weed in her hair, a bow of black wood",
        support=True, subtypes=["wraith"])
 snare("bog_mouth", "Bog Mouth", 4, "enemy_attacks", "Snare: When the enemy attacks, kill that attacker if it has 5 "

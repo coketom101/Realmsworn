@@ -32,18 +32,18 @@ ch = B.champion("raskol", "Raskol Deepfield", "The Landshaper", FM, "the deep va
                 "lake; twice, and it becomes a mountain pass. Armies that came to fight on grass find themselves on "
                 "ice.", "control", ["defence", "engine"], "intermediate", ["landmarks", "bulwark"], "giant",
                 "snowflake")
-B.form("raskol", "Raskol Deepfield", 3, 3, 5, [],
-       "When summoned: Create a random Terrain in hand. Level up: Your Terrains have lasted 4 rounds.",
+B.form("raskol", "Raskol Deepfield", 3, 5, 7, [],
+       "When summoned: Create a random Terrain in hand. Level up: Your Terrains have lasted 3 rounds.",
        [ab("on_summon", random_terrain())],
        "a huge bearded giant in furs with a stone maul, frost spreading from his feet across the ground",
-       level_up=lu("terrain_rounds", 4, "raskol_2"))
-B.form("raskol_2", "Raskol, Shaper of Valleys", 3, 4, 6, ["tough"],
+       level_up=lu("terrain_rounds", 3, "raskol_2"))
+B.form("raskol_2", "Raskol, Shaper of Valleys", 3, 6, 8, ["tough"],
        "Round Start: If you have a landmark, grant all allies +1|+0. Otherwise create a random Terrain in hand. Level "
-       "up: Your Terrains have lasted 10 rounds.",
+       "up: Your Terrains have lasted 7 rounds.",
        [rs(when(perm("all_allies", 1, 0), HAS_LAND), when(random_terrain(), cmp({"count": "landmarks"}, "<", 1)))],
        "the giant striking the ground with his maul, a whole valley cracking into ice and stone around him",
-       level_up=lu("terrain_rounds", 10, "raskol_3"))
-B.form("raskol_3", "Raskol, the Living Mountain", 3, 6, 8, ["tough"],
+       level_up=lu("terrain_rounds", 7, "raskol_3"))
+B.form("raskol_3", "Raskol, the Living Mountain", 3, 8, 10, ["tough"],
        "Round Start: If you have a landmark, grant all allies +1|+1 and deal 1 to all enemies. Otherwise create a "
        "random Terrain in hand.",
        [rs(when(perm("all_allies", 1, 1), HAS_LAND), when(dmg("all_enemies", 1), HAS_LAND),
@@ -60,17 +60,17 @@ terrain("hot_springs", "Hot Springs", 3, "Heal all allies 2.", [op("heal", targe
         "steaming hot springs in a ring of snowy rocks, mist rising")
 terrain("mammoth_plains", "Mammoth Plains", 5, "Summon a Tusked Calf.", [summon(X + "tusked_calf")], "rare",
         "a wide snowy plain with a herd of woolly mammoths on the horizon")
-B.unit("tusked_calf", "Tusked Calf", 2, 2, 3, ["tough"], "", [], "common",
+B.unit("tusked_calf", "Tusked Calf", 2, 4, 5, ["tough"], "", [], "common",
        "a young woolly mammoth calf with short tusks", token=True, subtypes=["beast"])
-B.unit("rime_surveyor", "Rime Surveyor", 2, 2, 2, [], "When summoned: Create a random Terrain in hand.",
+B.unit("rime_surveyor", "Rime Surveyor", 2, 4, 4, [], "When summoned: Create a random Terrain in hand.",
        [ab("on_summon", random_terrain())], "common", "a surveyor in furs with a brass rod and map of the ice",
        subtypes=["rimeborn"])
-B.unit("tundra_strider", "Tundra Strider", 4, 4, 5, [], "When summoned: If you have a landmark, gain +2|+2.",
+B.unit("tundra_strider", "Tundra Strider", 4, 6, 7, [], "When summoned: If you have a landmark, gain +2|+2.",
        [ab("on_summon", when(perm("self", 2, 2), HAS_LAND))], "common",
        "a long-legged frost giant striding across a snowfield", subtypes=["giant"])
 B.spell("shift_the_ground", "Shift the Ground", 2, "slow", "Create a random Terrain in hand. Draw 1.",
         [random_terrain(), draw(1)], "common", "the ground heaving up into a ridge of ice and stone")
-B.unit("glacier_warden", "Glacier Warden", 5, 4, 7, ["tough"], "Round Start: If you have a landmark, grant all "
+B.unit("glacier_warden", "Glacier Warden", 5, 6, 9, ["tough"], "Round Start: If you have a landmark, grant all "
        "allies +0|+1.", [rs(when(perm("all_allies", 0, 1), HAS_LAND))], "rare",
        "a giant in armour of blue ice standing guard over a glacier", subtypes=["giant"])
 B.champion_spell("stamp_the_earth", "Stamp the Earth", 3, "slow",
@@ -84,10 +84,10 @@ terrain("pine_ridge", "Pine Ridge", 2, "Grant your strongest ally +1|+1.", [perm
 terrain("frozen_lake", "Frozen Lake", 3, "Frostbite the weakest enemy and draw 1.",
         [op("frostbite", target="weakest_enemy"), draw(1)], "rare",
         "a huge frozen lake, smooth as glass, with things moving beneath the ice", support=True)
-B.unit("snow_hare_scout", "Snow Hare Scout", 1, 1, 2, [], "When summoned: If you have a landmark, draw 1.",
+B.unit("snow_hare_scout", "Snow Hare Scout", 1, 3, 4, [], "When summoned: If you have a landmark, draw 1.",
        [ab("on_summon", when(draw(1), HAS_LAND))], "common", "a white hare sitting up on a snowdrift, ears high",
        support=True, subtypes=["beast"])
-B.unit("valley_herder", "Valley Herder", 3, 2, 4, [], "When summoned: Summon a Tusked Calf.",
+B.unit("valley_herder", "Valley Herder", 3, 4, 6, [], "When summoned: Summon a Tusked Calf.",
        [ab("on_summon", summon(X + "tusked_calf"))], "common",
        "a herder in thick furs leading a mammoth calf on a rope", support=True, subtypes=["rimeborn"])
 B.spell("lay_of_the_land", "Lay of the Land", 1, "burst", "Grant all allies +1|+0 this round. If you have a "
@@ -95,10 +95,10 @@ B.spell("lay_of_the_land", "Lay of the Land", 1, "burst", "Grant all allies +1|+
         "a scout pointing out a hidden path across a glacier map", support=True)
 B.spell("avalanche", "Avalanche", 5, "slow", "Deal 3 to all enemies.", [dmg("all_enemies", 3)], "rare",
         "a wall of snow thundering down a mountainside", support=True)
-B.unit("stoneback_giant", "Stoneback Giant", 6, 6, 8, ["tough"], "When summoned: Create a random Terrain in hand.",
+B.unit("stoneback_giant", "Stoneback Giant", 6, 8, 10, ["tough"], "When summoned: Create a random Terrain in hand.",
        [ab("on_summon", random_terrain())], "epic", "a giant with a mountain ridge grown along his spine",
        support=True, subtypes=["giant"])
-B.unit("ice_cartographer", "Ice Cartographer", 2, 2, 3, [], "Round Start: If you have a landmark, grant me +1|+1.",
+B.unit("ice_cartographer", "Ice Cartographer", 2, 4, 5, [], "Round Start: If you have a landmark, grant me +1|+1.",
        [rs(when(perm("self", 1, 1), HAS_LAND))], "common",
        "an old mapmaker scratching lines on a sheet of ice with a knife", support=True, subtypes=["rimeborn"])
 

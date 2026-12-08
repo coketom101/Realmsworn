@@ -6,8 +6,8 @@
       "name": "Mabyn Pagewright",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "champion": true,
       "keywords": [
         "expansion1:chronicle",
@@ -82,8 +82,8 @@
       "name": "Mabyn, Keeper of Tales",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -130,8 +130,8 @@
       "name": "Mabyn, the Last Page",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -478,8 +478,8 @@
       "name": "Starwatcher",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -496,8 +496,8 @@
       "name": "Moon Acolyte",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -514,8 +514,8 @@
       "name": "Dawn Herald",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "barrier"
       ],
@@ -535,8 +535,8 @@
       "name": "The First Dawn",
       "type": "unit",
       "cost": 8,
-      "power": 8,
-      "health": 8,
+      "power": 9,
+      "health": 9,
       "keywords": [
         "overwhelm"
       ],
@@ -556,8 +556,8 @@
       "name": "Pagewright's Apprentice",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "expansion1:ripen"
       ],
@@ -588,8 +588,8 @@
       "name": "Ink Seer",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "round_end",
@@ -677,8 +677,8 @@
       "name": "Gloaming Scribe",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -725,8 +725,8 @@
       "name": "Folio Golem",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "abilities": [
         {
           "trigger": "round_start",
@@ -805,8 +805,8 @@
       "name": "Archive Moth",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 1,
+      "power": 2,
+      "health": 2,
       "keywords": [
         "expansion1:ripen"
       ],
@@ -838,8 +838,8 @@
       "name": "Lantern Scholar",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -896,8 +896,8 @@
       "name": "Patient Reader",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "abilities": [
         {
           "trigger": "round_start",
@@ -939,8 +939,8 @@
       "name": "Bookbinder",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "keywords": [
         "expansion1:ripen"
       ],
@@ -1042,8 +1042,8 @@
       "name": "Tome Warden",
       "type": "unit",
       "cost": 5,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "abilities": [
         {
           "trigger": "on_summon",

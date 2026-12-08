@@ -2,6 +2,8 @@ extends SceneTree
 # Dev tool: drags board units into the attack lane with real input events, by mouse and by finger, in a running game.
 #   xvfb-run -a godot --path . --audio-driver Dummy -s tools/drag_check.gd -- [mouse|touch] [WxH] [out.png] [phone]
 # "phone" (anywhere): the phone layout (the phone board on its 600 canvas); positions are turned into window pixels.
+# "board=<style>" (anywhere): Settings > Display "Battle board" (tilted, table_3d ...); flat-table points are pressed
+# where the tilted table shows them, so the game's own input remap has to bring them back.
 # Prints one "ok"/"FAIL" line per check and "drag check: N failures". The headless suite covers drop_unit_on's rules;
 # this covers what only a running scene tree does: the press, the motion events reaching the unit, the drop.
 const TouchInput = preload("res://src/ui/touch_input.gd")
@@ -18,6 +20,7 @@ var foe = null
 var foe2 = null
 var duel = null
 var view = Vector2i(1280, 800)
+var board = ""
 var hold = 0   # frames the finger rests before it moves ("hold" as a fourth argument: past the long-press time)
 
 func _initialize():
@@ -30,6 +33,11 @@ func _initialize():
 		out = args[2]
 	if args.has("hold"):
 		hold = 50
+	for a in args:
+		if a.begins_with("board="):
+			board = a.get_slice("=", 1)
+	if args.size() > 2 and args[2].begins_with("board="):
+		out = ""
 	TouchInput.force = mode == "touch"
 	DisplayServer.window_set_size(view)
 	root.content_scale_size = view
@@ -51,8 +59,16 @@ func check(ok, label):
 	if not ok:
 		failures += 1
 
+# A flat-table point as the player sees it: on a tilted board, where the tilted table shows it.
+func on_screen(pos):
+	var BD = load("res://src/ui/board_depth.gd")
+	if board == "" or not BD.tilted() or ui.get_node_or_null("BoardTilt") == null:
+		return pos
+	var region = ui.get_node("BoardTilt").region
+	return BD.screen_point(region, pos) if region.has_point(pos) else pos
+
 func press(pos, pressed):
-	pos = root.get_final_transform() * pos   # canvas -> window pixels (the same without a content scale)
+	pos = root.get_final_transform() * on_screen(pos)   # canvas -> window pixels (the same without a content scale)
 	if mode == "touch":
 		var e = InputEventScreenTouch.new()
 		e.index = 0
@@ -69,7 +85,7 @@ func press(pos, pressed):
 		Input.parse_input_event(m)
 
 func move(pos, rel):
-	pos = root.get_final_transform() * pos
+	pos = root.get_final_transform() * on_screen(pos)
 	rel = root.get_final_transform().basis_xform(rel)
 	if mode == "touch":
 		var e = InputEventScreenDrag.new()
@@ -131,6 +147,9 @@ func _process(_delta):
 	match step:
 		0:
 			ui.profile["settings"]["enemy_pace"] = "instant"
+			if board != "":
+				ui.profile["settings"]["board_style"] = board
+				ui.apply_settings()
 			ui.start_game("base:enc_hours", 7)
 			ui._on_confirm_mulligan()
 			if OS.get_cmdline_user_args().has("phone"):

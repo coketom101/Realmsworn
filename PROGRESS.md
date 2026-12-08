@@ -3703,6 +3703,60 @@ Audit before: all 179 keywords with abilities fired the same icon pop and ring; 
 - Where they show (keyword_moments.gd, battle_fx.gd): a keyword's ability going off (its sigil, then its icon); keywords gained (sigil per keyword under the tag); keywords taken away (sigil runs backwards, "-NAME" tag; over a new round only harmful ones); units landing with keywords (first two, full effects, three units a move); a card's own ability going off (engine fx `ability` from Combat._resolve_events for unit, equipment and landmark abilities; after the landing keywords). Tax: fx cards how "tax" (hidden in the enemy's hand), "TAXED +N" with coins over the hand; steal_card: fx cards how "steal", the card is shown and flies to the thief.
 - Tools: `tools/keyword_sigil_sheet.gd` (contact sheets of every look; `effects` for the card-effect looks), `tools/anim_frames.gd -- <dir> full keywords [speed=3x] [phone]` (demo steps 28-30). Tests: tests/suites/keyword_sigils.gd, tests/test_keyword_anims.py.
 
+## Light 3D battle board prototypes (2026-12-08, thread "Try a light 3D battle board", NOT merged until Thomas picks)
+Thomas: concepts for a "light 3D" board, closer to LoR's feel in our own style, reusing the 2D card art (no 3D models).
+Three prototypes, all built on the real battle screen; flat 2D stays the default (Settings > Display "Battle board", board_style flat/lit/tilted/tilted_lit).
+- B "Lit table" (src/ui/board_depth.gd Lamp, LampShadow): a hanging lamp over the flat board. Two cheap shader passes
+  (blend_mul shade, blend_add warm pool, no screen copy), a soft shadow behind every board and hand card thrown away
+  from the lamp (show_behind_parent child, redrawn only when the card moves), the table floats over the sky with a
+  little parallax (pointer on PC, the phone's tilt via the accelerometer; BattleFx.shift_page key "parallax").
+- A "Tilted table" (board_depth.gd Tilt): the battle table is laid out and animated flat as always, then one shader
+  pass over a copy of the screen shows it through a perspective camera (homography: far edge in TILT_INSET, near edge
+  out TILT_SPREAD, far fog, lit rim). The hand, side columns and panels stay flat (z FRONT_Z). Input: main._input
+  calls BoardDepth.remap_input, which re-sends a pointer on the tilted table at the flat spot under it (taps on the
+  dark beyond the table do nothing). Every 2D animation and the coming painted effects work unchanged.
+- C "3D cards" (src/ui/board3d.gd + tools/board3d_demo.gd, a scripted look prototype, not wired into battles): a
+  transparent 3D view over the screen, camera straight down, 1 unit = 1 layout pixel, so a card resting on the table
+  sits exactly where the 2D layout put it and a raised card grows in true perspective. Card faces are the game's own
+  CardWidgets drawn once into textures (baked after 0.6 s). One DirectionalLight3D gives the faces sheen as they tilt;
+  shadows are each card's outline cast along the lamp onto the table, drawn by a 2D layer under the 3D view (shadow
+  maps cost more on phones, and shadow_to_opacity / blended 3D shadows draw nothing over a transparent view in the
+  Compatibility renderer). Board3D.effect() puts a painted effect in the scene as a lit or glowing quad.
+- Tools: tools/lane_shot.gd board=<style> [phone] frames=N (stills), tools/board_depth_clip.gd board=<style> [frames=<dir>] [perf]
+  (a fight in motion, frame times and draw calls), tools/board3d_demo.gd [frames=<dir>] [still=<s>] [perf] [no3d].
+  Clips and the comparison sheet: /mnt/project-files/screenshots/board-3d/. Tests tests/suites/board_depth.gd.
+- Cost (cloud machine, which draws on its processor, phone layout 2400x1080; only the differences mean anything):
+  see docs/designs/light_3d_board.md.
+- A + C "Tilted 3D table" (Thomas picked it: "i like the tilited and like way c is"; board_style table_3d): the tilted
+  table with a 3D mirror of the 2D battle (Board3D.mirror). The 2D board stays the truth (layout, tweens, input); the
+  3D view draws every hand card and any board unit a 2D animation lifts (scale up, a move up or down the table: a
+  landing, a lunge, a level-up flip; a row sliding aside stays flat). Each 3D card covers its 2D card's place exactly
+  (perspective compensated) and the hidden 2D card (visibility layer HIDE_LAYER, culled) still takes input. The 3D
+  view is drawn at z 13, under the animation layer (15) and the tilt pass (50), so the tilt bends cards and effects
+  together and every 2D effect lands on the 3D card it belongs to.
+  What keeps animations right on it: hide_2d hides only the card's face parts; layers an animation adds to the card
+  (damage numbers, chevrons, ice, stars, glows) stay and are lifted over the 3D view (OVERLAY_Z); a 2D flash on a card
+  (self_modulate over 1) lights the 3D face; faces with moving keyword looks or a living-card light redraw every
+  other frame; a new face shows only once its picture has arrived (the 2D card stays meanwhile); the tilt eases out
+  to the plain screen along the table's sides, far edge and a band below it, so cards, bolts and callouts crossing
+  the edge do not jump or get cut; a BackBufferCopy gives the tilt a fresh screen copy (the painted effects' ring of
+  bent air reads the screen too); layers over the battle from z 40 up (VS intro, gear menu, result veil, pet,
+  cheerleader) are moved in front of the tilt (_lift_front), the aim layer stays under it. Phones draw the 3D view
+  at 70% resolution with 1.5x faces. Checks: tools/anim_frames.gd <dir> full <demo> wide|phone board=table_3d (every
+  demo looked at), tools/board3d_play_clip.gd (real hover, drag-play, attack; perf), tools/drag_check.gd board=table_3d.
+- Upright hand (Thomas: hand cards "not tilted", but a played unit becomes tilted with the table): a second view of the
+  same 3D world, the hand view (Board3D.HAND_VIEW_Z 57, over the tilt pass, under the layers in front at 60), draws
+  your hand, so the tilt never bends or cuts it; the lean towards the pointer is gone. A card dragged over the table
+  stays upright under your finger (BoardDepth.screen_point of its flat spot, a little smaller further up). A unit
+  played from your hand flies in the hand view and leans back as CardWeight.land reports (meta "hand_flight" =
+  [turn, frame], Board3D.flight_turn): Board3D._table_pose fits the lean and scale to the card's footprint where the
+  tilt shows it (BoardDepth.shown_point, which eases out like the pass), so by the drop it lies at the table's angle,
+  and the board view (under the tilt) takes it at the impact. Units on the board are as before. Animations in the
+  fx layer (meta battle_fx_layer) over your hand are lifted over the hand view while they are there
+  (Board3D._lift_hand_fx, HAND_FX_Z 58). The board view only renders while it has a card, and uses 2x MSAA on PC.
+  Clips: /mnt/project-files/screenshots/board-3d/upright_hand_play_pc.mp4, upright_hand_play_phone.mp4,
+  upright_hand_before_after.jpg.
+
 ## Annis rework: copies on the board (2026-12-08)
 Thomas: Annis did not play as intended. Her copies must go on the board (or turn one of your followers into the
 copy) and attack the enemy they copy, and enemies should not fight each other. He chose both copy fights.

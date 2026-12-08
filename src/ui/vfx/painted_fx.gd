@@ -364,7 +364,7 @@ static func signature(layer, region, global_pos, at, size = 260.0) -> Variant:
 	return _spawn(layer, origin, l, at, 1.0)
 
 # A ring of bent air spreading from global_pos (full quality and flashes on only).
-static func shock(layer, global_pos, at, size = 400.0, strength = 0.02, life = 0.5, light = Color(1.0, 0.85, 0.6)):
+static func shock(layer, global_pos, at, size = 400.0, strength = 0.02, life = 0.5, light = Color(1.0, 0.85, 0.6)) -> Variant:
 	if layer == null or not layer.is_inside_tree() or quality != "full" or not flashes:
 		return null
 	var r = ColorRect.new()
@@ -393,7 +393,7 @@ static func shock(layer, global_pos, at, size = 400.0, strength = 0.02, life = 0
 
 # A dying card burns away: `ghost` (a Control already on the effects layer) is moved into a CanvasGroup whose shader
 # eats it with noise from the edges in, leaving a glowing rim. Its own tweens (falling, fading) carry on as before.
-static func dissolve(ghost, at, dur = 0.5, rim = Color(1.0, 0.55, 0.2)):
+static func dissolve(ghost, at, dur = 0.5, rim = Color(1.0, 0.55, 0.2)) -> Variant:
 	if quality != "full" or ghost == null or not is_instance_valid(ghost) or not ghost.is_inside_tree():
 		return null
 	var parent = ghost.get_parent()
@@ -423,7 +423,7 @@ static func dissolve(ghost, at, dur = 0.5, rim = Color(1.0, 0.55, 0.2)):
 	return g
 
 # A glowing trail from `from` to `to` (global points) that draws itself and burns out: an attacker's charge, a bolt.
-static func trail(layer, from, to, at, colour = Color(1.0, 0.8, 0.45), width = 22.0, life = 0.32):
+static func trail(layer, from, to, at, colour = Color(1.0, 0.8, 0.45), width = 22.0, life = 0.32) -> Variant:
 	if layer == null or not layer.is_inside_tree() or quality == "off":
 		return null
 	var origin = layer.get_global_rect().position if layer is Control else Vector2.ZERO

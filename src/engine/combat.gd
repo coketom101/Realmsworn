@@ -1061,6 +1061,7 @@ func _attack(p, list):
 		var uid = used[i]
 		_queue_unit(find_unit(uid), "on_attack", {})
 		_broadcast(p, "ally_attacks", {"event_unit": uid})
+		_broadcast(1 - p, "enemy_attacks", {"event_unit": uid})
 		# Support: an attacker helps the ally attacking to its right (the next one in the attack order).
 		if i + 1 < used.size() and has_kw(find_unit(uid), "support"):
 			_queue_unit(find_unit(uid), "on_support", {"event_unit": used[i + 1]})
@@ -2392,6 +2393,7 @@ func volley(p, card_id, count, bonus = 0):
 		for uid in made:
 			_queue_unit(find_unit(uid), "on_attack", {})
 			_broadcast(p, "ally_attacks", {"event_unit": uid})
+			_broadcast(1 - p, "enemy_attacks", {"event_unit": uid})
 
 func _ask(p, kind, options):
 	choices.append({"player": p, "kind": kind, "options": options, "then": [], "resume": -1, "open": true})
@@ -2560,6 +2562,11 @@ func _remove_kw(u, kw):
 		u["stacks"].erase(kw)
 
 # Op duel: the fighter on side p killed its target (counter duels_won, trigger ally_wins_duel with the winner).
+# Op distort onto self/unit (Annis): a unit that just became a copy acts as if summoned (its own and its items'
+# When summoned effects run).
+func queue_summon_effects(u):
+	_queue_unit(u, "on_summon", {})
+
 # Op discord (Annis): an enemy died in Discord (counter discord_kills, trigger discord_kill with its card).
 func discord_kill(p, card_id, killer_uid):
 	_count(p, "discord_kills", 1)

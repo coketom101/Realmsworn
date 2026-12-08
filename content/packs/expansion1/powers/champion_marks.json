@@ -726,10 +726,10 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When Discord kills an enemy: Grant your champions +2|+0.",
+   "text": "When one of your allies beats the enemy it fights: Grant your champions +2|+0.",
    "abilities": [
     {
-     "trigger": "discord_kill",
+     "trigger": "ally_wins_duel",
      "effects": [
       {
        "op": "buff",
@@ -2585,25 +2585,19 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: Create a Distorted copy of the weakest enemy in hand.",
+   "text": "Round Start: Grant your Distorted allies Everywhere +1|+1.",
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "round_start",
      "effects": [
       {
-       "op": "distort",
-       "of": "weakest_enemy",
-       "item": "expansion1:item_distorted"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "compare",
-       "left": {
-        "count": "enemies"
-       },
-       "op": ">=",
-       "right": 1
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "expansion1:distorted",
+       "everywhere": true
       }
      ]
     }

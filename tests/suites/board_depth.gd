@@ -42,7 +42,8 @@ func test_flat_adds_nothing_to_a_battle():
 	var ui = make_ui(21)
 	BoardDepth.style = "flat"
 	BoardDepth.dress(ui)
-	var extra = ui.get_children().filter(func(c): return str(c.name).begins_with("BoardTilt") or str(c.name).begins_with("BoardLamp"))
+	var page: Node = ui
+	var extra = page.get_children().filter(func(c): return str(c.name).begins_with("BoardTilt") or str(c.name).begins_with("BoardLamp"))
 	check(extra.is_empty(), "no tilt or lamp layer on the flat board")
 	var ev = InputEventMouseButton.new()
 	ev.position = Vector2(400, 300)

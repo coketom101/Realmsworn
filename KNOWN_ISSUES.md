@@ -538,3 +538,12 @@
   shows no card, and a bonus star that puts an item on a key card shows that card (it is the card that changes).
 - Not yet tagged: champion page Gameplan rows, curse/duo texts, adventure setup's Journey leg texts. Not felt on a
   real phone yet (long-press opens it; check it does not fight the long-press tooltip).
+
+## 2.4 release (2026-12-08)
+- A battle left half way in 2.3 restarts from its first turn in 2.4 (content changed under its saved moves; the run
+  carries on). Content changes are not versioned like Combat.RULES, so this can happen whenever a release changes
+  star powers or cards a saved battle uses.
+- Phone layout: the item reward page with long item texts (scroll_check heavy_item) is 6 px taller than the 600 px
+  page and scrolls as a whole, like heavy_upgrade (PHONE_ITEM_TEXT_W 200).
+- Phone layout with Menu text size Large: monkey seed 954 saw the Tutorial page and a battle page taller than the
+  screen once; not reproduced by scroll_check or battle_fit_check at any menu text size.

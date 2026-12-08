@@ -3619,3 +3619,23 @@ overlap Ul-Shen, who makes exact copies, or Casimir, who steals units.
 - Other kit pieces: relic Scrying Bowl, two Marks, champion item Mere-Water Vial. Champions63 Batch can now carry
   extra items (`B.items`, written to items/champions63_<tag>.json).
 - Art: 37 pictures for $0.86 (ledger /mnt/project-files/art/openai_run/annis_ledger.jsonl).
+
+## 2.4 release sweep (2026-12-08, polish thread)
+- Phone art pack: main's Android build warned at 106.9 MB (Hellbreak, five new champions, 514 painted icons, 49 new
+  powers). PR 229: phone cards 208 px and lossy quality 0.50 (estimate 91.9 MB, built 92.6 MB; 89 MiB with pets
+  and Annis). The next lever is in stage_project.py's comment. From 2.4 a release has five files: APK, phone art
+  pack, phone music pack, Windows zip and SHA256SUMS.txt.
+- Release checks on main 59430acc (Hellbreak, Thyra, Odran, Hinako, Celandine, Ottoline, Annis, unique 3-stars,
+  power uniqueness, Everywhere, prestige, treasures and relic levels, related-card peeks, Girlfriend mode, pets,
+  readable 1x battles, AI for the 2.1 champions, phone music pack, smaller PC download, missing pictures): the PC
+  and touch round (adventure start taps at 4 sizes, battle fit, scroll_check at four sizes plus rich, shop, drags,
+  boss HUD, touch, window shapes, full-screen clicks, menu notices, music_check, playtest PC and phone,
+  studio_drive 597 steps, eight monkey seeds of 3,000 steps): all clean. Phone-layout round as in 2.3: 0 script
+  errors; scroll_check phone 2 problems (heavy_upgrade as before, and heavy_item now 6 px over: a longer item text);
+  monkey seed 954 reported the Tutorial page (688 px) and a battle (786 px) taller than the 600 px page once each
+  with Menu text size Large; tutorials and every screen re-checked with scroll_check at Large and Largest (scratch
+  copy that sets ui_text_size) and battle_fit_check at every menu text size, all fit, and a re-run of the seed did
+  not take the same path, so not reproduced.
+- 2.3 saves (four rich fixtures from a 2.3 worktree plus a monkey save): runs open and play to the end, but a
+  battle left half way restarts ("Saved battle could not be replayed") because star powers, powers and cards
+  changed under its saved moves. Said in the notes.

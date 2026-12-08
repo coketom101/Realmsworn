@@ -93,16 +93,20 @@ def pet(kind, name, species, tier, text, look, snd, perk_name, pk, unlock=None):
 HAND = {}   # the eleven hand-drawn pets of PR 221 have no recipe
 
 # ======================= COMMON (40) =======================
-pet("pebble", "Pebble", "penguin", "common", "A penguin chick in a frost-blue scarf. Waddles about, and belly-slides when it gets bored.", HAND,
+# Pebble and Harry are Legendary (Thomas, 2026-12-08: "make sure Harry and the penguin are in a high tier"); their
+# perks only grew (Pebble was +1|+1 on the first summon, Harry healed 2 after a win).
+pet("pebble", "Pebble", "penguin", "legendary", "A penguin chick in a frost-blue scarf. Waddles about, and belly-slides when it gets bored.", HAND,
     call("chirp", 79, [0, 4]), "Pebble's Belly Flop",
-    perk("The first time you summon an ally each battle, grant it +1|+1.", [ab("ally_summoned", buff("event_unit", 1, 1), first=True)]),
+    perk("When you summon an ally, grant it +1|+1. The first one each battle also gets Barrier.",
+         [ab("ally_summoned", buff("event_unit", 1, 1)), ab("ally_summoned", grant("event_unit", "barrier"), first=True)]),
     unlock={"default": True})
 pet("ripple", "Ripple", "otter", "common", "A river otter with a rune-lit stone it never lets go of. Tosses it up to show off.", HAND,
     call("squeak", 81, [0, 3, 0]), "Ripple's Shiny Stones",
     perk("After each battle you win, gain 6 gold.", after_win={"gold": 6}), unlock={"default": True})
-pet("harry", "Harry", "hamster", "common", "A golden hamster with cheeks full of seeds. Runs laps in his little wheel when nobody is looking.", HAND,
+pet("harry", "Harry", "hamster", "legendary", "A golden hamster with cheeks full of seeds. Runs laps in his little wheel when nobody is looking.", HAND,
     call("squeak", 86, [0, 2, 4]), "Harry's Cheek Pouches",
-    perk("After each battle you win, heal your Nexus 2.", after_win={"heal": 2}), unlock={"achievement": "base:q_a_cards500"})
+    perk("Game Start: Draw 1. After each battle you win, heal your Nexus 6 and raise its max health by 2.",
+         [ab("game_start", draw(1))], after_win={"heal": 6, "max_nexus": 2}), unlock={"achievement": "base:q_a_cards500"})
 pet("bramble", "Bramble", "hedgehog", "common", "A hedgehog who carries a berry on its spines and curls into a ball to roll about.", HAND,
     call("squeak", 76, [0, -2]), "Bramble's Prickles",
     perk("When your Nexus first falls to half health in a battle, grant all allies +0|+2.", [ab("nexus_half", buff("all_allies", 0, 2))]),
@@ -702,7 +706,7 @@ def check_table():
     if len(names) != len(set(names)):
         errs.append("repeated names")
     counts = {t: sum(1 for p in P if p["tier"] == t) for t in TIERS}
-    if counts != {"common": 40, "rare": 30, "epic": 20, "legendary": 10}:
+    if counts != {"common": 38, "rare": 30, "epic": 20, "legendary": 12}:
         errs.append("tier counts %s" % counts)
     texts = [p["perk"]["text"] for p in P]
     if len(texts) != len(set(texts)):

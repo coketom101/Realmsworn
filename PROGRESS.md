@@ -3790,6 +3790,32 @@ Thomas: "a section where I can unlock everything for champions but I can control
 - Rules: src/progression/test_bench.gd + Progression "champion test bench" (bench_* setters, set_relic_rank, set_treasure_level; all refuse a normal profile, and a bench entry in a normal save is ignored). Switched-off stars stay off at a prestige tier.
 - Settings > Gameplay rewards: new "Testing (x50)" economy (base:economy_test) pays currencies and champion XP x50 (economy field xp_multiplier, validated 1-100). It works on any profile, so it does change the profile it is chosen on.
 - Tests: tests/suites/test_bench.gd (6 tests). Screens: tools/test_bench_shot.gd (PC and phone).
+## Tutorial redo (2026-12-08, thread "Redo the in-game tutorial", Thomas: "you can redo the tutorial")
+The tutorial (content/base/tutorials.json + src/tutorial/tutorial.gd) still described the 0.x table (blue diamonds, a
+sword token beside YOU, hover-only words) and taught nothing past the shop. Rebuilt on the current screens:
+- Every coach step and guided tip rewritten for today's table (Nexus orbs, the mana row under the round ring, the sword
+  and YOU ATTACK plate, PASS/ATTACK/BLOCK/KEEP on the ring, drag or click). Steps and tips take an optional `touch`
+  wording (Tutorial.text_of; tap, PLAY in the card view, hold a finger), used whenever UITheme.touch is on.
+- Lessons: seven (Mana and summoning, Attacking, Blocking, Spells, Keywords (new: Elusive, Challenger, Tough, Quick
+  Attack), Champions, Your first battle). Point `enemy_board` added; mulligan steps ring the KEEP ring and the coach
+  box sits below the opening hand.
+- The Proving Path: a relic stop (Old Armoury, pool relics_tutorial: Hero's Ration, Ironbrow Band, Gate Lantern).
+  `keep_relics`: the first win keeps the chosen relic for good (main._apply_run_result; still no XP, quests or
+  counts). Tips may be {text, touch, point}: the guide rings what it talks about (src/ui/coach_ring.gd, moved out of
+  main.gd, finds controls by name each frame): map stops (NodeButtons are named Stop_<id>), RewardRow, LeaveShop,
+  HealButton. The last screen's SHOW ME THE ADVENTURE PAGE (GuideTour, main.guided_to_tour) closes the run and starts
+  the Adventure page tour.
+- Page tours (tutorials.json "tours", src/ui/page_tour.gd, main.page_tours()): a non-modal coach box + ring that
+  walks a menu page; steps may open a tab. "adventure_setup" walks Champion, Adventure (Journey), Relics, Stars, Mark
+  and EMBARK. New players (no adventure started) get it once by themselves (AdventureSetup.show -> on_page, only in the
+  running game); done/skipped tours are remembered as profile tutorials "tour:<id>".
+- Replay: Settings > Gameplay starts with a TUTORIAL section (Guided adventure, Lessons, Adventure page tour, Start
+  over = main.reset_tutorial, which brings the main menu offer back). The Tutorial page lists the page tours and its
+  lessons scroll. Girlfriend mode and Posy are untouched.
+- Tests tests/suites/tutorial_redo.gd (+ guided_tutorial_codex.gd, tutorial_coach.gd updated). Real taps:
+  `xvfb-run -a godot --path . --audio-driver Dummy -s tools/tutorial_check.gd -- <w> <h> [touch] [phone] [verbose] [shots=<dir>]`
+  plays the offer, the whole guided adventure (battles by taps; a stuck state makes one engine move, counted as a
+  fallback), the tour, Settings replay and the Keywords lesson.
 ## Enemy intent: boss and elite warnings (2026-12-08, Thomas picked it from the "what similar card games do well" research)
 Before, enemy powers went off with no warning: a Round Start power from round 3, a Round End power or a boss's half-health phase was only seen once it had happened.
 - src/ui/enemy_intent.gd (pure data, no state change): `round_end`, `next_round`, `phase`, `summary`, `chip_text`, `describe`. Reads the enemy side's powers (Combat players[p].powers) by trigger; round conditions (`round_at_least`, a compare on {"round": true}) are checked on a clone one round on; used-up per_game / per_adventure limits drop a power; other conditions are read as they stand now and say "if its condition still holds".
@@ -3821,3 +3847,36 @@ Thomas asked for a sweep of why pages take long to load. `tools/screen_sweep.gd`
 - Wired into battles (hits, deaths that burn away, Nexus hits and heals, level-ups, clashes, buffs, Frostbite, ability bolts, casts and champions with their region's signature, boss phases, the finishing blow), boss/elite VS entrances, reward reveals and every keyword sigil.
 - Settings > Display > Painted battle effects (Automatic/Full/Light/Off; Automatic is Light on phones).
 - Tests: tests/suites/painted_fx.gd, tests/test_vfx_art.py.
+
+## Painted battle effects batch 3 (2026-12-08, Thomas chose "all of it", about $28)
+- 575 more paintings ($25.43 at medium quality, none redone; painted-effects total $28.79): a level-up emblem for every one of the 244 champions (lvl_<card>, its star emblem motif in its region's colour), a sigil for every one of the 267 keywords (kwp_<id>, its icon symbol in its colours) and the 22 card-effect kinds (fxp_<kind>), and 42 moving 4x4 sheets (slashes, crushes, crits, three deaths, Nexus crack and heal, two level-ups, boss rise and phase, elite flare, 16 spell families, buff/debuff, shield, stun, summon portal, mana refill, victory, defeat, flawless, legendary reveal, chest).
+- Wired in: the champion's own emblem rises as its level-up light settles (BattleFx snapshot "root" = CardDB.champion_root), keyword and effect sigils use their own painting (KeywordSigils recipes carry "id"/"fx"), dear spells play their region's spell sheet (vfx.json regions[].spell), heavy units (weight 3+) open a summon portal, Barrier/SpellShield flash a shield, enemies die in shadow, the round's mana refill glows, and the big effects gained the new sheets.
+- Free particles: a vfx.json layer with "particles": N throws N small pieces (CPUParticles2D, or CPUParticles3D on a 3D board; speed, gravity, angle; light quality halves them).
+- Sharper big moments: 17 big elements (vfx_art.SHARP) ship at 1024 px.
+- Phone size: every element is now imported as lossy WebP (was lossless, several times bigger in the APK); all 654 pictures are about 12 MB.
+- Clip: /mnt/project-files/animations/painted_fx_batch3_1x.mp4. Tests: tests/suites/painted_fx.gd (12 tests), tests/test_vfx_art.py (5).
+## Win marks (2026-12-08, Thomas picked them from the "what similar card games do well" research)
+- Rules in src/progression/win_marks.gd (no UI): a won run writes "mark" (seal tier: 1 plain win, 2-5 a win at prestige Bronze..Diamond) and "heat" into the champion's adventure history (Progression.apply_run -> WinMarks.note_win). Old saves' wins read as tier 1. `seal(profile, champ, adv)`, `champion_best` (hardest adventure won; Nightmares above every normal adventure; generated maps left out), `champions_won`, `best_text`.
+- Look: src/ui/win_seal.gd draws a rosette in the tier's colour (crimson with the number for a Nightmare). Champion portraits (menus.prestige_portrait sets ChampionPortrait.win_best/win_text) carry the hardest win's difficulty bottom right and a "Hardest win" line in the tooltip; adventure tiles in the picker (ArtTile.seal) show the chosen champion's seal with WON / WON AT SILVER and "won with N champions".
+- Screenshot scenarios `win_marks`, `win_marks_picker`; tests tests/suites/win_marks.gd.
+
+## Bosses that talk (2026-12-08, Thomas picked it from the "what similar card games do well" report: written lines, no audio)
+- Every boss stop says a line in a speech bubble beside the enemy Nexus: when the battle opens (after the mulligan and the VS intro), when its Nexus first falls to half, and when the battle ends (defeat or win). A resumed battle does not repeat what was already said; history playback stays quiet.
+- Lines: tools/boss_lines_data.py (hand-written lines for the 60 base bosses by stop name; pools for every region, Worlds Beyond set, Hellbreak and Astralab pack with {name}; DEFAULT), built by `python tools/boss_lines.py` into assets/dialogue/boss_lines.json (169 boss stops; `--check` in tests/test_boss_lines.py also fails when a BOSSES entry names no boss stop). All text is original.
+- Runtime: src/content/boss_lines.gd (lookup by full name, then the name before a comma, then the region pool, then default; a stable hash picks the line) and src/ui/speech_bubble.gd (follows the enemy Nexus, fades after 4.5 s). main: battle_boss/boss_region (_boss_setup in start_run_battle), boss_moment(), _speech_bubble in _build_overlays.
+- Setting: Settings > Gameplay "Bosses speak" (speech_bubbles, on).
+- Screenshot scenario `boss_lines`; tests tests/suites/boss_lines.gd.
+
+## Champions that talk (2026-12-08, Thomas: "the same for all champions... their personality and when they level up")
+- Your champion says a line in a speech bubble beside your Nexus when you play its card and when it levels up (the enemy playing a champion does not count). Written lines only, no audio.
+- Lines: tools/champion_lines_data.py holds a play line and a level-up line for all 244 bundled champions, written from each one's Journey story and description (FINAL can give a final form its own line). `python tools/champion_lines.py` writes assets/dialogue/champion_lines.json keyed by the champion's base card (`--check` in tests/test_champion_lines.py: every champion has lines, none over 90 characters).
+- Runtime: src/content/champion_lines.gd (any form finds its champion through CardDB.champion_root); main._hero_speech reads new Combat.fx "play"/"level_up" entries of your side (a resumed or rebuilt battle stays quiet), main._show_bubble draws either speaker's bubble. The setting is now "Speech bubbles" (speech_bubbles) and covers both.
+- Screenshot scenario `speech_bubbles`; tests tests/suites/champion_lines.gd.
+
+## Painted pets and Posy (2026-12-08, thread "Add pets and painted pet animations")
+Thomas: painted animated sprites for every Epic and Legendary pet plus Posy (an original silver-haired anime girl in a dark fantasy cheer outfit), Harry and Pebble in a high tier.
+- Harry the hamster and Pebble the penguin moved to Legendary (tiers now 38/30/20/12); their perks only grew (Pebble: +1|+1 to every ally summoned, the first one each battle also gets Barrier; Harry: Game Start draw 1, after each win heal 6 and +2 max Nexus).
+- tools/art/pet_sprites.py paints one 4 x 2 sheet per pet (gpt-image, transparent background, high quality, about $0.04 each; 33 sheets $1.44 incl. one repaint, ledger /mnt/project-files/art/openai_run/pets_ledger.jsonl), and `--cut` splits it by connected parts (a part belongs to the cell that holds its centre), scales every pose alike and stands it on one floor line, into art/pets/<id>.webp (1024 x 512, ~130 KB; phones get 768 wide, stage_project MOBILE_WIDTH "pets").
+- src/ui/pet_sprites.gd: sheet cache, pose per mood (happy hops between happy and happy_jump, petted = happy, trick then trick_end, idle blinks and shows off now and then), draw_frame on the pet's floor line. PetArt.draw keeps the code's bob, squash, glow and mood overlays on top of the painted pose; Posy stands in her portrait disc and pops out over its top (Cheerleader.painted_frame: cheer = happy, win/Heart Shield = cheer jump, hint = pleased). Without a sheet (Common/Rare pets, phones without the art pack) or with Settings > Display > Painted pets off, the code drawings stay (Posy's code hair is silver now too).
+- Tests: tests/suites/pet_sprites.gd, tests/test_pet_sprites.py. Clips: `xvfb-run -a godot --path . --audio-driver Dummy -s tools/pet_anim.gd -- <dir> kinds=posy,pebble,harry` then ffmpeg.
+

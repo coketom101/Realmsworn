@@ -2,9 +2,9 @@
   "version": 1,
   "note": "Made by tools/pets_batch2.py (change pets there). Looks are drawn by src/ui/pet_maker.gd (empty = hand-drawn in src/ui/pet_art.gd); calls are played by src/ui/sound_synth.gd.",
   "pets": [
-    {"kind": "pebble", "name": "Pebble", "species": "penguin", "tier": "common", "look": {}, "call": {"v": "chirp", "root": 79, "notes": [0, 4], "gap": 0.08, "len": 0.25, "gain": 0.36}},
+    {"kind": "pebble", "name": "Pebble", "species": "penguin", "tier": "legendary", "look": {}, "call": {"v": "chirp", "root": 79, "notes": [0, 4], "gap": 0.08, "len": 0.25, "gain": 0.36}},
     {"kind": "ripple", "name": "Ripple", "species": "otter", "tier": "common", "look": {}, "call": {"v": "squeak", "root": 81, "notes": [0, 3, 0], "gap": 0.08, "len": 0.25, "gain": 0.36}},
-    {"kind": "harry", "name": "Harry", "species": "hamster", "tier": "common", "look": {}, "call": {"v": "squeak", "root": 86, "notes": [0, 2, 4], "gap": 0.08, "len": 0.25, "gain": 0.36}},
+    {"kind": "harry", "name": "Harry", "species": "hamster", "tier": "legendary", "look": {}, "call": {"v": "squeak", "root": 86, "notes": [0, 2, 4], "gap": 0.08, "len": 0.25, "gain": 0.36}},
     {"kind": "bramble", "name": "Bramble", "species": "hedgehog", "tier": "common", "look": {}, "call": {"v": "squeak", "root": 76, "notes": [0, -2], "gap": 0.08, "len": 0.25, "gain": 0.36}},
     {"kind": "bloop", "name": "Bloop", "species": "slime", "tier": "common", "look": {}, "call": {"v": "bubble", "root": 64, "notes": [0, 5, 9], "gap": 0.08, "len": 0.25, "gain": 0.36}},
     {"kind": "pip", "name": "Pip", "species": "field mouse", "tier": "common", "look": {"body": "sit", "col": "#9a8270", "belly": "#efe2d0", "ears": "mouse", "inner": "#f0a8b8", "face": "nose", "mouth": "cat", "tail": "thin", "marks": ["belly", "whiskers"], "eye": "#5a3a2a", "aura": "#e8c8a0", "trick": "dig", "size": 0.9}, "call": {"v": "squeak", "root": 88, "notes": [0, 3], "gap": 0.08, "len": 0.25, "gain": 0.36}},

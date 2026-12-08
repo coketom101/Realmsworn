@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "_doc": "Painted battle effects (src/ui/vfx/painted_fx.gd). elements: painted pictures on black in assets/vfx/elements/<id>.webp (prompts in tools/art/vfx_art.py), each with a code-made stand-in (builtin soft/ring/streak/spark/shard/smoke) used while the painting is missing. effects: layers drawn together; each layer: el, blend add|paint|smoke, tint [r,g,b(,a)], size px, s0/s1 scale over life, rot deg or 'rand', spin deg, life s, delay s, in (fade-in share of life), erode [from,to], warp, glow, count + spread px, drift [x,y] px, frames [cols,rows] + frame_count, y offset px, radial 1 for a round soft edge. An effect may add shock {size, strength, life} (bent-air ring, full quality only). regions: region name -> {element, colour} (a card of that region showing off). keyword_shapes: keyword_sigils shape -> element (tinted by the keyword's colours, moved by its motion).",
+  "_doc": "Painted battle effects (src/ui/vfx/painted_fx.gd). elements: painted pictures on black in assets/vfx/elements/<id>.webp (prompts in tools/art/vfx_art.py), each with a code-made stand-in (builtin soft/ring/streak/spark/shard/smoke) used while the painting is missing. effects: layers drawn together; each layer: el, blend add|paint|smoke, tint [r,g,b(,a)], size px, s0/s1 scale over life, rot deg or 'rand', spin deg, life s, delay s, in (fade-in share of life), erode [from,to], warp, glow, count + spread px, drift [x,y] px, frames [cols,rows] + frame_count, y offset px, radial 1 for a round soft edge. An effect may add shock {size, strength, life} (bent-air ring, full quality only). regions: region name -> {element, colour} (a card of that region showing off). keyword_shapes: keyword_sigils shape -> element (tinted by the keyword's colours, moved by its motion). A layer with particles N is a burst of N small pieces of el (code particles: speed [min,max], gravity [x,y], angle spread deg; light quality halves N). regions also name a spell sheet (a dear spell of that region). Generated paintings outside this list: lvl_<champion card> (level-ups), kwp_<keyword>, fxp_<effect kind> (tools/art/vfx_art.py).",
   "elements": {
     "impact_burst": {
       "fallback": "soft",
@@ -558,6 +558,342 @@
         1,
         1
       ]
+    },
+    "slash_sheet": {
+      "fallback": "streak",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "crush_sheet": {
+      "fallback": "ring",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "pierce_sheet": {
+      "fallback": "streak",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "shatter_sheet": {
+      "fallback": "shard",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "crit_sheet": {
+      "fallback": "spark",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "death_soul_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "death_burn_sheet": {
+      "fallback": "smoke",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "death_shadow_sheet": {
+      "fallback": "smoke",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "nexus_crack_sheet": {
+      "fallback": "ring",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "nexus_heal_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "levelup_rise_sheet": {
+      "fallback": "streak_v",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "levelup_crown_sheet": {
+      "fallback": "ring",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "boss_rise_sheet": {
+      "fallback": "smoke",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "boss_phase_sheet": {
+      "fallback": "ring",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "elite_flare_sheet": {
+      "fallback": "spark",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_fire_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_frost_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_holy_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_nature_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_water_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_wind_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_earth_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_arcane_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_blood_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_poison_sheet": {
+      "fallback": "smoke",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_time_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_star_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_void_sheet": {
+      "fallback": "smoke",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_tech_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_sand_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "spell_bone_sheet": {
+      "fallback": "smoke",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "buff_rise_sheet": {
+      "fallback": "streak_v",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "debuff_sink_sheet": {
+      "fallback": "smoke",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "shield_sheet": {
+      "fallback": "ring",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "stun_sheet": {
+      "fallback": "spark",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "summon_portal_sheet": {
+      "fallback": "ring",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "mana_refill_sheet": {
+      "fallback": "soft",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "victory_sheet": {
+      "fallback": "spark",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "defeat_sheet": {
+      "fallback": "smoke",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "flawless_sheet": {
+      "fallback": "spark",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "reveal_legend_sheet": {
+      "fallback": "spark",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
+    },
+    "chest_sheet": {
+      "fallback": "spark",
+      "frames": [
+        4,
+        4
+      ],
+      "frame_count": 16
     }
   },
   "effects": {
@@ -599,6 +935,22 @@
           "warp": 0.04,
           "glow": 1.3,
           "radial": 1
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.75,
+            0.45
+          ],
+          "particles": 10,
+          "life": 0.45,
+          "speed": [
+            160,
+            380
+          ],
+          "size": 16
         }
       ]
     },
@@ -681,6 +1033,42 @@
             1.0
           ],
           "glow": 1.4
+        },
+        {
+          "el": "crush_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.7
+          ],
+          "size": 260,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.55,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.7,
+            0.4
+          ],
+          "particles": 18,
+          "life": 0.55,
+          "speed": [
+            200,
+            480
+          ],
+          "size": 18,
+          "gravity": [
+            0,
+            500
+          ]
         }
       ]
     },
@@ -764,6 +1152,42 @@
           "glow": 1.2,
           "radial": 1,
           "in": 0.05
+        },
+        {
+          "el": "crit_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.9,
+            0.7
+          ],
+          "size": 360,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.6,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.8,
+            0.5
+          ],
+          "particles": 28,
+          "life": 0.7,
+          "speed": [
+            260,
+            620
+          ],
+          "size": 20,
+          "gravity": [
+            0,
+            520
+          ]
         }
       ]
     },
@@ -830,6 +1254,39 @@
             1.0
           ],
           "glow": 1.3
+        },
+        {
+          "el": "slash_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.95,
+            0.9
+          ],
+          "size": 300,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.5,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "rot": "rand"
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.6
+          ],
+          "particles": 16,
+          "life": 0.45,
+          "speed": [
+            220,
+            520
+          ],
+          "size": 16
         }
       ]
     },
@@ -906,6 +1363,46 @@
           ],
           "radial": 1,
           "in": 0.05
+        },
+        {
+          "el": "death_soul_sheet",
+          "blend": "add",
+          "tint": [
+            0.8,
+            0.9,
+            1
+          ],
+          "size": 220,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.9,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "y": -30,
+          "delay": 0.1
+        },
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            0.7,
+            0.85,
+            1
+          ],
+          "particles": 10,
+          "life": 0.9,
+          "speed": [
+            40,
+            140
+          ],
+          "size": 14,
+          "angle": 40,
+          "gravity": [
+            0,
+            -60
+          ],
+          "delay": 0.1
         }
       ]
     },
@@ -1000,13 +1497,49 @@
             -50
           ],
           "glow": 1.2
+        },
+        {
+          "el": "nexus_crack_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.8
+          ],
+          "size": 300,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.6,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        },
+        {
+          "el": "shard",
+          "blend": "add",
+          "tint": [
+            1,
+            0.8,
+            0.7
+          ],
+          "particles": 14,
+          "life": 0.7,
+          "speed": [
+            180,
+            420
+          ],
+          "size": 18,
+          "gravity": [
+            0,
+            700
+          ]
         }
       ]
     },
     "level_up": {
       "shock": {
-        "size": 560,
-        "strength": 0.03,
+        "size": 364,
+        "strength": 0.05,
         "life": 0.7
       },
       "layers": [
@@ -1018,7 +1551,7 @@
             0.82,
             0.45
           ],
-          "size": 300,
+          "size": 195,
           "s0": 0.4,
           "s1": 1.05,
           "spin": 90,
@@ -1029,7 +1562,7 @@
             1.0
           ],
           "glow": 1.3,
-          "y": 20
+          "y": 13
         },
         {
           "el": "light_pillar",
@@ -1039,7 +1572,7 @@
             0.9,
             0.65
           ],
-          "size": 380,
+          "size": 247,
           "s0": 0.85,
           "s1": 1.0,
           "life": 1.0,
@@ -1050,8 +1583,8 @@
             1.0
           ],
           "warp": 0.03,
-          "glow": 1.3,
-          "y": -60
+          "glow": 1.45,
+          "y": -39
         },
         {
           "el": "light_wings",
@@ -1061,7 +1594,7 @@
             0.88,
             0.6
           ],
-          "size": 420,
+          "size": 273,
           "s0": 0.6,
           "s1": 1.05,
           "life": 1.0,
@@ -1070,8 +1603,8 @@
             0,
             1
           ],
-          "glow": 1.1,
-          "y": -20,
+          "glow": 0.9,
+          "y": -13,
           "in": 0.2
         },
         {
@@ -1082,12 +1615,69 @@
             0.85,
             0.5
           ],
-          "size": 360,
+          "size": 234,
           "s0": 0.5,
           "s1": 1.2,
           "life": 0.9,
           "in": 0.1,
           "glow": 0.8
+        },
+        {
+          "el": "levelup_rise_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.92,
+            0.75
+          ],
+          "size": 221,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 1.0,
+          "in": 0.02,
+          "glow": 1.0,
+          "radial": 1,
+          "y": -32,
+          "delay": 0.05
+        },
+        {
+          "el": "levelup_crown_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.9,
+            0.7
+          ],
+          "size": 182,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.9,
+          "in": 0.04,
+          "glow": 0.8,
+          "radial": 1,
+          "delay": 0.4
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.45
+          ],
+          "particles": 36,
+          "life": 1.1,
+          "speed": [
+            70,
+            220
+          ],
+          "size": 18,
+          "angle": 50,
+          "gravity": [
+            0,
+            -120
+          ],
+          "delay": 0.1
         }
       ]
     },
@@ -1154,6 +1744,23 @@
             -20
           ],
           "in": 0.2
+        },
+        {
+          "el": "buff_rise_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.95,
+            0.8
+          ],
+          "size": 200,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.7,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "y": -20
         }
       ]
     },
@@ -1260,6 +1867,42 @@
           "glow": 1.1,
           "y": 10,
           "in": 0.1
+        },
+        {
+          "el": "spell_frost_sheet",
+          "blend": "add",
+          "tint": [
+            0.85,
+            0.95,
+            1
+          ],
+          "size": 220,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.7,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            0.75,
+            0.9,
+            1
+          ],
+          "particles": 12,
+          "life": 0.8,
+          "speed": [
+            40,
+            160
+          ],
+          "size": 14,
+          "gravity": [
+            0,
+            120
+          ]
         }
       ]
     },
@@ -1346,6 +1989,61 @@
           "in": 0.04,
           "glow": 1.3,
           "radial": 1
+        },
+        {
+          "el": "victory_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.95,
+            0.8
+          ],
+          "size": 620,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 1.0,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "delay": 0.1
+        },
+        {
+          "el": "flawless_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            1,
+            1
+          ],
+          "size": 360,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.9,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "delay": 0.45
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.4
+          ],
+          "particles": 48,
+          "life": 1.6,
+          "speed": [
+            200,
+            640
+          ],
+          "size": 24,
+          "gravity": [
+            0,
+            380
+          ],
+          "delay": 0.15
         }
       ]
     },
@@ -1449,6 +2147,43 @@
             60
           ],
           "in": 0.2
+        },
+        {
+          "el": "defeat_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.8,
+            0.7
+          ],
+          "size": 600,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 1.4,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        },
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            0.55,
+            0.45,
+            0.42
+          ],
+          "particles": 26,
+          "life": 2.0,
+          "speed": [
+            20,
+            90
+          ],
+          "size": 16,
+          "gravity": [
+            0,
+            70
+          ],
+          "y": -200
         }
       ]
     },
@@ -1492,6 +2227,44 @@
           "glow": 0.9,
           "radial": 1,
           "in": 0.15
+        },
+        {
+          "el": "nexus_heal_sheet",
+          "blend": "add",
+          "tint": [
+            0.9,
+            1,
+            0.9
+          ],
+          "size": 220,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.8,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "y": -10
+        },
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            0.6,
+            1,
+            0.6
+          ],
+          "particles": 10,
+          "life": 0.9,
+          "speed": [
+            30,
+            120
+          ],
+          "size": 12,
+          "angle": 40,
+          "gravity": [
+            0,
+            -80
+          ]
         }
       ]
     },
@@ -1542,6 +2315,22 @@
           "glow": 1.2,
           "radial": 1,
           "in": 0.06
+        },
+        {
+          "el": "debuff_sink_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.9,
+            1
+          ],
+          "size": 170,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.6,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
         }
       ]
     },
@@ -1587,6 +2376,22 @@
           "glow": 1.2,
           "radial": 1,
           "in": 0.05
+        },
+        {
+          "el": "stun_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            1,
+            0.85
+          ],
+          "size": 170,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.6,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
         }
       ]
     },
@@ -1611,6 +2416,22 @@
           ],
           "glow": 1.1,
           "in": 0.08
+        },
+        {
+          "el": "buff_rise_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.95,
+            0.8
+          ],
+          "size": 170,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.6,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
         }
       ]
     },
@@ -1678,6 +2499,45 @@
           "glow": 1.2,
           "radial": 1,
           "in": 0.04
+        },
+        {
+          "el": "boss_rise_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.8,
+            0.8
+          ],
+          "size": 560,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 1.3,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "delay": 0.1
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.35,
+            0.2
+          ],
+          "particles": 36,
+          "life": 1.6,
+          "speed": [
+            60,
+            260
+          ],
+          "size": 20,
+          "angle": 60,
+          "gravity": [
+            0,
+            -160
+          ],
+          "delay": 0.2
         }
       ]
     },
@@ -1724,6 +2584,40 @@
           "glow": 1.1,
           "radial": 1,
           "in": 0.05
+        },
+        {
+          "el": "elite_flare_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.95,
+            1
+          ],
+          "size": 420,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.9,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "delay": 0.1
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            0.85,
+            0.7,
+            1
+          ],
+          "particles": 20,
+          "life": 1.0,
+          "speed": [
+            120,
+            380
+          ],
+          "size": 16,
+          "delay": 0.1
         }
       ]
     },
@@ -1824,6 +2718,42 @@
             -50
           ],
           "in": 0.15
+        },
+        {
+          "el": "boss_phase_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.8
+          ],
+          "size": 480,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 1.0,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.4,
+            0.2
+          ],
+          "particles": 30,
+          "life": 1.2,
+          "speed": [
+            160,
+            520
+          ],
+          "size": 20,
+          "gravity": [
+            0,
+            300
+          ]
         }
       ]
     },
@@ -1848,6 +2778,22 @@
           "glow": 1.0,
           "radial": 1,
           "in": 0.1
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            0.6,
+            0.8,
+            1
+          ],
+          "particles": 16,
+          "life": 0.9,
+          "speed": [
+            120,
+            320
+          ],
+          "size": 16
         }
       ]
     },
@@ -1893,6 +2839,43 @@
           "glow": 1.1,
           "radial": 1,
           "in": 0.06
+        },
+        {
+          "el": "chest_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.9,
+            1
+          ],
+          "size": 320,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.9,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "y": -10
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            0.85,
+            0.6,
+            1
+          ],
+          "particles": 24,
+          "life": 1.0,
+          "speed": [
+            140,
+            380
+          ],
+          "size": 18,
+          "gravity": [
+            0,
+            240
+          ]
         }
       ]
     },
@@ -1943,6 +2926,279 @@
           "glow": 1.1,
           "radial": 1,
           "in": 0.05
+        },
+        {
+          "el": "reveal_legend_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.95,
+            0.85
+          ],
+          "size": 420,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 1.1,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.75,
+            0.35
+          ],
+          "particles": 36,
+          "life": 1.3,
+          "speed": [
+            160,
+            460
+          ],
+          "size": 20,
+          "gravity": [
+            0,
+            260
+          ]
+        }
+      ]
+    },
+    "summon_heavy": {
+      "layers": [
+        {
+          "el": "summon_portal_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            1,
+            1
+          ],
+          "size": 300,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.8,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "y": 10
+        },
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            0.6,
+            0.95,
+            1
+          ],
+          "particles": 14,
+          "life": 0.8,
+          "speed": [
+            60,
+            200
+          ],
+          "size": 14,
+          "angle": 35,
+          "gravity": [
+            0,
+            -80
+          ]
+        }
+      ]
+    },
+    "mana_refill": {
+      "layers": [
+        {
+          "el": "mana_refill_sheet",
+          "blend": "add",
+          "tint": [
+            0.85,
+            0.92,
+            1
+          ],
+          "size": 150,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.7,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        }
+      ]
+    },
+    "shield": {
+      "layers": [
+        {
+          "el": "shield_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            1,
+            1
+          ],
+          "size": 200,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.7,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        }
+      ]
+    },
+    "death_burn": {
+      "layers": [
+        {
+          "el": "death_burn_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.9,
+            0.8
+          ],
+          "size": 230,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.9,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "y": -20
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.55,
+            0.2
+          ],
+          "particles": 14,
+          "life": 1.0,
+          "speed": [
+            40,
+            160
+          ],
+          "size": 14,
+          "angle": 40,
+          "gravity": [
+            0,
+            -120
+          ]
+        }
+      ]
+    },
+    "death_shadow": {
+      "layers": [
+        {
+          "el": "death_shadow_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.9,
+            1
+          ],
+          "size": 230,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.8,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        },
+        {
+          "el": "soft",
+          "blend": "add",
+          "tint": [
+            0.55,
+            0.3,
+            0.8
+          ],
+          "particles": 10,
+          "life": 0.9,
+          "speed": [
+            60,
+            180
+          ],
+          "size": 14
+        }
+      ]
+    },
+    "pierce": {
+      "layers": [
+        {
+          "el": "pierce_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            0.95,
+            0.85
+          ],
+          "size": 240,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.5,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1,
+          "rot": "rand"
+        },
+        {
+          "el": "spark",
+          "blend": "add",
+          "tint": [
+            1,
+            0.85,
+            0.5
+          ],
+          "particles": 10,
+          "life": 0.4,
+          "speed": [
+            200,
+            460
+          ],
+          "size": 14
+        }
+      ]
+    },
+    "shatter": {
+      "layers": [
+        {
+          "el": "shatter_sheet",
+          "blend": "add",
+          "tint": [
+            1,
+            1,
+            1
+          ],
+          "size": 260,
+          "s0": 0.85,
+          "s1": 1.1,
+          "life": 0.7,
+          "in": 0.04,
+          "glow": 1.2,
+          "radial": 1
+        },
+        {
+          "el": "shard",
+          "blend": "add",
+          "tint": [
+            0.9,
+            0.85,
+            1
+          ],
+          "particles": 16,
+          "life": 0.8,
+          "speed": [
+            160,
+            420
+          ],
+          "size": 16,
+          "gravity": [
+            0,
+            600
+          ]
         }
       ]
     }
@@ -1950,127 +3206,158 @@
   "regions": {
     "Crimson Reach": {
       "element": "sig_crimson_mist",
-      "colour": "#e0504a"
+      "colour": "#e0504a",
+      "spell": "spell_blood_sheet"
     },
     "Iron Dominion": {
       "element": "sig_steel_sparks",
-      "colour": "#a8b4c8"
+      "colour": "#a8b4c8",
+      "spell": "spell_earth_sheet"
     },
     "Frostmere": {
       "element": "sig_frost",
-      "colour": "#7fd0ff"
+      "colour": "#7fd0ff",
+      "spell": "spell_frost_sheet"
     },
     "Gearhaven": {
       "element": "sig_steam_gears",
-      "colour": "#f0a040"
+      "colour": "#f0a040",
+      "spell": "spell_time_sheet"
     },
     "Cinderholt": {
       "element": "sig_embers",
-      "colour": "#ff7a3a"
+      "colour": "#ff7a3a",
+      "spell": "spell_fire_sheet"
     },
     "Hollowfen": {
       "element": "sig_bog_wisps",
-      "colour": "#4fd18b"
+      "colour": "#4fd18b",
+      "spell": "spell_poison_sheet"
     },
     "Saltspire": {
       "element": "sig_sea_spray",
-      "colour": "#3fb8c8"
+      "colour": "#3fb8c8",
+      "spell": "spell_water_sheet"
     },
     "Starweald": {
       "element": "sig_stars",
-      "colour": "#c7a6ff"
+      "colour": "#c7a6ff",
+      "spell": "spell_star_sheet"
     },
     "Thornwild": {
       "element": "sig_thorns",
-      "colour": "#8bc34a"
+      "colour": "#8bc34a",
+      "spell": "spell_nature_sheet"
     },
     "Gallowmere": {
       "element": "sig_holy_light",
-      "colour": "#d4b04a"
+      "colour": "#d4b04a",
+      "spell": "spell_holy_sheet"
     },
     "Veilspire": {
       "element": "sig_frost",
-      "colour": "#9fd8ff"
+      "colour": "#9fd8ff",
+      "spell": "spell_frost_sheet"
     },
     "Cinderforge": {
       "element": "sig_embers",
-      "colour": "#e8743a"
+      "colour": "#e8743a",
+      "spell": "spell_fire_sheet"
     },
     "Thornhollow": {
       "element": "sig_thorns",
-      "colour": "#7fbf5a"
+      "colour": "#7fbf5a",
+      "spell": "spell_nature_sheet"
     },
     "Varrow Marches": {
       "element": "sig_steel_sparks",
-      "colour": "#b89a6a"
+      "colour": "#b89a6a",
+      "spell": "spell_earth_sheet"
     },
     "Mirelight Fens": {
       "element": "sig_bog_wisps",
-      "colour": "#c8d860"
+      "colour": "#c8d860",
+      "spell": "spell_poison_sheet"
     },
     "Oakhallow": {
       "element": "sig_thorns",
-      "colour": "#a87c48"
+      "colour": "#a87c48",
+      "spell": "spell_nature_sheet"
     },
     "Greywall": {
       "element": "sig_steel_sparks",
-      "colour": "#9aa3ad"
+      "colour": "#9aa3ad",
+      "spell": "spell_earth_sheet"
     },
     "The Starfall": {
       "element": "sig_stars",
-      "colour": "#4fe0d0"
+      "colour": "#4fe0d0",
+      "spell": "spell_star_sheet"
     },
     "The Moonward Isles": {
       "element": "sig_sea_spray",
-      "colour": "#e06080"
+      "colour": "#e06080",
+      "spell": "spell_water_sheet"
     },
     "Hikari Academy": {
       "element": "sig_petals",
-      "colour": "#ff8fc8"
+      "colour": "#ff8fc8",
+      "spell": "spell_wind_sheet"
     },
     "The Ashfall Frontier": {
       "element": "sig_sand_glyphs",
-      "colour": "#e0a050"
+      "colour": "#e0a050",
+      "spell": "spell_sand_sheet"
     },
     "The Gaslit Veil": {
       "element": "sig_bog_wisps",
-      "colour": "#9be070"
+      "colour": "#9be070",
+      "spell": "spell_bone_sheet"
     },
     "The Gilded Necropolis": {
       "element": "sig_sand_glyphs",
-      "colour": "#f0c850"
+      "colour": "#f0c850",
+      "spell": "spell_sand_sheet"
     },
     "The Drake Clans": {
       "element": "sig_embers",
-      "colour": "#e04a30"
+      "colour": "#e04a30",
+      "spell": "spell_fire_sheet"
     },
     "The Hollow Carnival": {
       "element": "sig_ribbons",
-      "colour": "#c060e0"
+      "colour": "#c060e0",
+      "spell": "spell_arcane_sheet"
     },
     "The Hellbreak": {
       "element": "sig_hellfire",
-      "colour": "#a040ff"
+      "colour": "#a040ff",
+      "spell": "spell_void_sheet"
     },
     "Neon Verge": {
       "element": "sig_neon",
-      "colour": "#30e8ff"
+      "colour": "#30e8ff",
+      "spell": "spell_tech_sheet"
     },
     "The Worldspine": {
       "element": "sig_sand_glyphs",
-      "colour": "#b0a080"
+      "colour": "#b0a080",
+      "spell": "spell_earth_sheet"
     },
     "Reign of Torment": {
       "element": "sig_crimson_mist",
-      "colour": "#b02838"
+      "colour": "#b02838",
+      "spell": "spell_blood_sheet"
     },
     "Order of the Eternal Light": {
       "element": "sig_holy_light",
-      "colour": "#ffe08a"
+      "colour": "#ffe08a",
+      "spell": "spell_holy_sheet"
     },
     "The Final Revelation": {
       "element": "sig_stars",
-      "colour": "#b080ff"
+      "colour": "#b080ff",
+      "spell": "spell_star_sheet"
     }
   },
   "keyword_shapes": {

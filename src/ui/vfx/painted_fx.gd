@@ -25,7 +25,11 @@ const BUILTINS = ["soft", "ring", "streak", "streak_v", "spark", "shard", "smoke
 const BLENDS = ["add", "paint", "smoke"]
 const QUALITIES = ["full", "light", "off"]
 const LAYER_KEYS = ["el", "blend", "tint", "size", "s0", "s1", "rot", "spin", "life", "delay", "in", "erode", "warp",
-	"glow", "count", "spread", "drift", "y", "radial", "frames", "frame_count", "edge"]
+	"glow", "count", "spread", "drift", "y", "radial", "frames", "frame_count", "edge",
+	"particles", "speed", "gravity", "angle"]
+# A layer with "particles": N is a one-shot burst of N small pieces of `el` (CPU particles, so phones without a
+# GPU particle path draw them too): speed [min, max] px/s, gravity [x, y] px/s², angle = spread in degrees around
+# straight up (180 = every way), size = one piece in px. Light quality halves N.
 
 static var quality = "full"
 static var speed = 1.0
@@ -56,8 +60,13 @@ static func element_path(id) -> String:
 	return ELEMENT_DIR + str(id) + ".webp"
 
 # Is the element's painting in the game (else its stand-in draws)?
+static var _exists = {}
 static func painted(id) -> bool:
-	return not BUILTINS.has(id) and ResourceLoader.exists(element_path(id))
+	if BUILTINS.has(id):
+		return false
+	if not _exists.has(id):
+		_exists[id] = ResourceLoader.exists(element_path(id))
+	return _exists[id]
 
 # Sheet layout of an element: [columns, rows, frame count].
 static func sheet_of(id) -> Array:
@@ -78,6 +87,17 @@ static func layers(name, seed_value = 0, q = "") -> Array:
 	var out = []
 	for spec in library()["effects"][name].get("layers", []):
 		var n = max(1, int(spec.get("count", 1)))
+		if spec.has("particles"):
+			var l = spec.duplicate(true)
+			l["particles"] = max(1, int(spec["particles"]) / (2 if q == "light" else 1))
+			l["rot"] = 0.0
+			l["offset"] = [0.0, float(spec.get("y", 0.0))]
+			l["delay"] = float(spec.get("delay", 0.0))
+			l["life"] = float(spec.get("life", 0.6))
+			l["sheet"] = [1, 1, 1]
+			l["seed"] = rng.randf_range(0.0, 50.0)
+			out.append(l)
+			continue
 		if q == "light" and n > 1:
 			n = int(ceil(n / 2.0))
 		for i in range(n):
@@ -132,6 +152,8 @@ static func check() -> Array:
 					bad.append("%s: unknown layer key %s" % [name, k])
 			if float(spec.get("life", 0.4)) <= 0.0 or float(spec.get("size", 100)) <= 0.0:
 				bad.append("%s: life and size must be above 0" % name)
+			if spec.has("particles") and (int(spec["particles"]) < 1 or int(spec["particles"]) > 64 or sheet_of(el)[2] > 1):
+				bad.append("%s: particles must be 1-64 pieces of a single-frame element" % name)
 	return bad
 
 # ---------- pictures ----------
@@ -270,6 +292,9 @@ static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
 			var tt = opts["tint"]
 			var c = l.get("tint", [1, 1, 1])
 			l["tint"] = [lerp(float(c[0]), float(tt[0]), 0.6), lerp(float(c[1]), float(tt[1]), 0.6), lerp(float(c[2]), float(tt[2]), 0.6)] + ([c[3]] if c.size() > 3 else [])
+		if l.has("particles"):
+			made.append(_particles(layer, origin, l, at, mul))
+			continue
 		made.append(_spawn(layer, origin, l, at, mul, float(opts.get("rotation", 0.0))))
 	var sh = shock_of(name)
 	if not sh.is_empty():
@@ -306,6 +331,118 @@ static func _spawn(layer, origin, l, at, mul, extra_rot = 0.0) -> Sprite2D:
 	_animate(s, m, l, at, base, start_pos, move)
 	return s
 
+# ---------- particles (free, made in code; pieces are any single-frame element) ----------
+
+static func _ramp(l) -> Gradient:
+	var c = l.get("tint", [1, 1, 1])
+	var col = Color(float(c[0]), float(c[1]), float(c[2]), 1.0) * Color(float(l.get("glow", 1.0)), float(l.get("glow", 1.0)), float(l.get("glow", 1.0)), 1.0)
+	var g = Gradient.new()
+	g.set_color(0, col)
+	g.set_color(1, Color(col.r, col.g, col.b, 0.0))
+	g.add_point(0.6, Color(col.r, col.g, col.b, 0.8))
+	return g
+
+static func _particles(layer, origin, l, at, mul) -> CPUParticles2D:
+	var p = CPUParticles2D.new()
+	var tx = texture(str(l.get("el", "spark")))
+	p.texture = tx
+	var cm = CanvasItemMaterial.new()
+	cm.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD if str(l.get("blend", "add")) == "add" else CanvasItemMaterial.BLEND_MODE_MIX
+	p.material = cm
+	p.z_index = 6
+	p.emitting = false
+	p.one_shot = true
+	p.explosiveness = 0.92
+	p.amount = int(l["particles"])
+	p.lifetime = float(l["life"])
+	p.speed_scale = clamp(speed, 0.25, 8.0)
+	p.randomness = 0.5
+	p.position = origin + Vector2(l["offset"][0], l["offset"][1]) * mul
+	p.direction = Vector2(0, -1)
+	p.spread = float(l.get("angle", 180.0))
+	var sp = l.get("speed", [120.0, 320.0])
+	p.initial_velocity_min = float(sp[0]) * mul
+	p.initial_velocity_max = float(sp[1]) * mul
+	var g = l.get("gravity", [0.0, 0.0])
+	p.gravity = Vector2(float(g[0]), float(g[1])) * mul
+	p.damping_min = 20.0 * mul
+	p.damping_max = 80.0 * mul
+	var px = float(l.get("size", 18.0)) * mul / float(max(1, tx.get_width()))
+	p.scale_amount_min = px * 0.5
+	p.scale_amount_max = px
+	p.angle_min = 0.0
+	p.angle_max = 360.0
+	p.color_ramp = _ramp(l)
+	p.seed = int(float(l.get("seed", 0.0)) * 1000.0)
+	p.use_fixed_seed = true
+	layer.add_child(p)
+	var t = _tween(p)
+	t.tween_interval(at + float(l["delay"]))
+	t.tween_callback(func(): p.emitting = true)
+	t.tween_interval(float(l["life"]) * 1.6 + 0.1)
+	t.tween_callback(p.queue_free)
+	return p
+
+static func _particles_3d(parent, pos, l, at, unit) -> CPUParticles3D:
+	var p = CPUParticles3D.new()
+	var q = QuadMesh.new()
+	q.size = Vector2.ONE * float(l.get("size", 18.0)) * unit
+	var m = StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if str(l.get("blend", "add")) == "add" else BaseMaterial3D.BLEND_MODE_MIX
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.vertex_color_use_as_albedo = true
+	m.albedo_texture = texture(str(l.get("el", "spark")))
+	m.no_depth_test = false
+	m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	q.material = m
+	p.mesh = q
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.emitting = false
+	p.one_shot = true
+	p.explosiveness = 0.92
+	p.amount = int(l["particles"])
+	p.lifetime = float(l["life"])
+	p.speed_scale = clamp(speed, 0.25, 8.0)
+	p.position = pos + Vector3(l["offset"][0], -l["offset"][1], 0.0) * unit
+	p.direction = Vector3(0, 1, 0)
+	p.spread = float(l.get("angle", 180.0))
+	var sp = l.get("speed", [120.0, 320.0])
+	p.initial_velocity_min = float(sp[0]) * unit
+	p.initial_velocity_max = float(sp[1]) * unit
+	var g = l.get("gravity", [0.0, 0.0])
+	p.gravity = Vector3(float(g[0]), -float(g[1]), 0.0) * unit
+	p.scale_amount_min = 0.5
+	p.scale_amount_max = 1.0
+	p.color_ramp = _ramp(l)
+	parent.add_child(p)
+	var t = _tween(p)
+	t.tween_interval(at + float(l["delay"]))
+	t.tween_callback(func(): p.emitting = true)
+	t.tween_interval(float(l["life"]) * 1.6 + 0.1)
+	t.tween_callback(p.queue_free)
+	return p
+
+# ---------- every champion's own level-up painting ----------
+
+# The painting of a champion (its first form's card id, CardDB.champion_root): assets/vfx/elements/lvl_<id>.webp
+# with ":" as "--" (tools/art/vfx_art.py paints its emblem motif in its region's colour). "" when it has none.
+static func champion_element(root) -> String:
+	var id = "lvl_" + str(root).replace(":", "--")
+	return id if str(root) != "" and painted(id) else ""
+
+static func champion_burst(layer, root, global_pos, at, mul = 1.0) -> Variant:
+	var el = champion_element(root)
+	if el == "" or quality == "off" or layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
+		return null
+	# it comes in as the gold light settles, so the emblem reads on its own rather than adding to the glare
+	var l = {"el": el, "blend": "add", "tint": [1.0, 1.0, 1.0], "size": 170.0, "s0": 0.6, "s1": 1.05, "life": 1.4,
+		"in": 0.2, "erode": [0.0, 1.0], "glow": 0.95, "warp": 0.02, "radial": 1, "rot": 0.0, "offset": [0.0, -48.0],
+		"delay": 0.35, "sheet": [1, 1, 1], "seed": 7.0, "drift": [0, -20]}
+	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
+	return _spawn(layer, origin, l, at, mul)
+
 # ---------- keyword pieces and region signatures ----------
 
 # How a keyword's code animation moves (keyword_sigils.gd motions) shapes its painted piece's life.
@@ -320,7 +457,20 @@ const MOTION_LIFE = {
 
 # The painted piece for a keyword recipe's shape (vfx.json "keyword_shapes"), or "" for none.
 static func keyword_element(recipe) -> String:
+	var own = own_painting(recipe)
+	if own != "":
+		return own
 	return str(library().get("keyword_shapes", {}).get(str(recipe.get("shape", "")), ""))
+
+# A keyword's or card-effect kind's own painting (kwp_<keyword id> / fxp_<kind>; KeywordSigils puts "id" / "fx"
+# in its recipes), "" when it has none (a studio keyword): then the shape's shared piece is used.
+static func own_painting(recipe) -> String:
+	var id = ""
+	if recipe.has("id"):
+		id = "kwp_" + str(recipe["id"]).replace(":", "--")
+	elif recipe.has("fx"):
+		id = "fxp_" + str(recipe["fx"])
+	return id if id != "" and painted(id) else ""
 
 # A keyword's painted piece under its code animation: the shape picks the painting, the recipe's colours tint it and
 # its motion moves it, so every keyword keeps its own look. reverse (a keyword lost) shrinks it inward.
@@ -329,16 +479,24 @@ static func keyword_underlay(layer, global_pos, recipe, at, card_w = 120.0, reve
 	if el == "" or quality == "off" or layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
 		return null
 	var col = recipe.get("col", [1.0, 1.0, 1.0])
+	var own = el.begins_with("kwp_") or el.begins_with("fxp_")
 	var l = {"el": el, "blend": "add", "tint": [col[0], col[1], col[2]], "size": card_w * 1.6, "s0": 0.5, "s1": 1.1,
 		"life": 0.62, "in": 0.15, "erode": [0.0, 1.0], "glow": 1.1, "warp": 0.04, "radial": 1}
 	l.merge(MOTION_LIFE.get(str(recipe.get("motion", "")), {}), true)
+	if own:
+		# painted in its own colours already: a light tint, upright, turning a little at most
+		l["tint"] = [lerp(1.0, float(col[0]), 0.25), lerp(1.0, float(col[1]), 0.25), lerp(1.0, float(col[2]), 0.25)]
+		l["size"] = card_w * 1.45
+		l["spin"] = clamp(float(l.get("spin", 0.0)), -30.0, 30.0)
+		l["life"] = 0.75
+		l["glow"] = 1.2
 	if reverse:
 		var a = float(l["s0"])
 		l["s0"] = l["s1"]
 		l["s1"] = a
 	var rng = RandomNumberGenerator.new()
 	rng.seed = hash([el, recipe.get("motion", ""), col])
-	l["rot"] = rng.randf_range(0.0, 360.0)
+	l["rot"] = rng.randf_range(-12.0, 12.0) if own else rng.randf_range(0.0, 360.0)
 	l["offset"] = [0.0, 0.0]
 	l["delay"] = 0.0
 	l["sheet"] = sheet_of(el)
@@ -360,6 +518,19 @@ static func signature(layer, region, global_pos, at, size = 260.0) -> Variant:
 	var l = {"el": str(sig["element"]), "blend": "add", "tint": [c.r, c.g, c.b], "size": size, "s0": 0.55, "s1": 1.1,
 		"spin": float(sig.get("spin", 25)), "life": 0.95, "in": 0.15, "erode": [0.0, 1.0], "glow": 1.2, "warp": 0.05,
 		"radial": 1, "rot": 0.0, "offset": [0.0, 0.0], "delay": 0.0, "sheet": sheet_of(str(sig["element"])), "seed": 3.0}
+	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
+	return _spawn(layer, origin, l, at, 1.0)
+
+# A dear spell of a region: its own moving sheet (vfx.json regions[...].spell), lightly tinted by the region's colour.
+static func region_spell(layer, region, global_pos, at, size = 360.0) -> Variant:
+	var sig = region_signature(region)
+	var el = str(sig.get("spell", ""))
+	if el == "" or quality == "off" or layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
+		return null
+	var c = Color(str(sig.get("colour", "#ffffff")))
+	var l = {"el": el, "blend": "add", "tint": [lerp(1.0, c.r, 0.3), lerp(1.0, c.g, 0.3), lerp(1.0, c.b, 0.3)], "size": size,
+		"s0": 0.85, "s1": 1.1, "life": 0.95, "in": 0.04, "glow": 1.2, "radial": 1, "rot": 0.0, "offset": [0.0, 0.0],
+		"delay": 0.0, "sheet": sheet_of(el), "seed": 5.0}
 	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
 	return _spawn(layer, origin, l, at, 1.0)
 
@@ -473,6 +644,9 @@ static func play_3d(parent, name, pos, at = 0.0, opts = {}) -> Array:
 	var unit = float(opts.get("unit", 0.01))
 	var mul = float(opts.get("scale", 1.0))
 	for l in layers(name, int(opts.get("seed", 0))):
+		if l.has("particles"):
+			made.append(_particles_3d(parent, pos, l, at, unit * mul))
+			continue
 		var q = QuadMesh.new()
 		var sh = l["sheet"]
 		var tx = texture(l.get("el", "soft"))

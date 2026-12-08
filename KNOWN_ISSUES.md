@@ -565,3 +565,4 @@
 ## Painted battle effects (2026-12-08)
 - Not yet seen on a real phone: Automatic picks the Light quality there (no bent-air rings or burning cards, fewer pieces). If a phone stutters in big fights, Settings > Display > Painted battle effects > Off.
 - 3D board: painted quads face the camera, so a layer's spin does not show there (2D only); shock rings and burning cards are 2D only.
+- Batch 3 (2026-12-08): the painted pictures add about 12 MB to the APK (654 small WebP files, imported lossy). Particles are CPU particles that run at the battle speed but ignore hit-stop and slow motion. A champion, keyword or region added later has no painting of its own until vfx_art.py is re-run for it (it falls back to the shared pieces; tests/test_vfx_art.py fails until then).

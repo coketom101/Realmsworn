@@ -6,6 +6,7 @@ extends Button
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const WinSeal = preload("res://src/ui/win_seal.gd")
 
 var title = ""
 var lines = []          # small lines under the title (description, counts)
@@ -18,6 +19,7 @@ var tag_color = Color("#e2b85a")
 var crest = ""          # a region: its painted crest sits in the top right corner, the tag moves left of it
 var locked_reason = ""  # non-empty: dimmed, with this under a lock
 var selected = false
+var seal = {}           # a win mark (WinMarks.seal): a rosette under the stars, in its tier's colour
 var title_color = Color("#f3d48a")
 
 func setup(t, sub_lines = [], picture = "") -> Button:
@@ -103,6 +105,13 @@ func _draw():
 				pts.append(c + Vector2(cos(ang), sin(ang)) * rad)
 			draw_colored_polygon(pts, Color(0, 0, 0, 0.45) if i >= stars else Color("#e2b85a"))
 			draw_polyline(pts, Color("#e2b85a") if i < stars else Color(0.8, 0.8, 0.9, 0.6), 1.1, true)
+	if not seal.is_empty() and locked_reason == "":
+		var sc = art.position + Vector2(22, 46 if star_total > 0 else 22)
+		WinSeal.draw(self, sc, 14.0, int(seal.get("tier", 1)))
+		var sf = UITheme.fs(11)
+		var label = str(seal.get("name", "Won")).to_upper()
+		draw_string_outline(body_font, sc + Vector2(20, 4), label, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, 3, Color(0, 0, 0, 0.85))
+		draw_string(body_font, sc + Vector2(20, 4), label, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, WinSeal.colour(int(seal.get("tier", 1))))
 	var tag_right = art.end.x - 10
 	if crest != "":
 		var ct = RegionIcon.painted_texture(crest)

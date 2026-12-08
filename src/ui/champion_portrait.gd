@@ -8,6 +8,7 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const PrestigeLook = preload("res://src/ui/prestige_look.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
+const WinSeal = preload("res://src/ui/win_seal.gd")
 const SIZE = Vector2(132, 184)
 const STAR_MAX = 6
 
@@ -19,6 +20,8 @@ var locked = false
 var region_colour = UITheme.GOLD
 var region = ""   # the champion's region: its crest sits top right and its colour edges the frame
 var prestige_tier = 0   # after a prestige: pips in the tier's colours, a tier frame and the region-crest badge
+var win_best = {}   # the hardest adventure won (WinMarks.champion_best): a seal with its difficulty, bottom right
+var win_text = ""   # added under the tooltip
 var _tex = null   # held here: the shared picture cache may drop it while this portrait still draws it
 
 func setup(name_text, picture, level_value, star_count, is_locked, colour = UITheme.GOLD) -> Button:
@@ -127,6 +130,10 @@ func _draw():
 			lf = font
 		var lw = lf.get_string_size(lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 		draw_string(lf, bc + Vector2(-lw / 2, 5), lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
+	# win seal: the hardest adventure this champion has beaten
+	if not win_best.is_empty() and not locked:
+		WinSeal.draw(self, Vector2(inner.end.x - 17, inner.end.y - 46), 14.0, int(win_best.get("tier", 1)),
+			str(win_best.get("difficulty", "")), bool(win_best.get("nightmare", false)))
 	# frame
 	if prestige_tier > 0 and not hot:   # the tier's colour round the frame, with its glow
 		draw_rect(r.grow(-3), Color(PrestigeLook.glow(prestige_tier), 0.55), false, 3.0)
@@ -162,3 +169,7 @@ func _star(c, rad, col):
 		var a = -PI / 2 + k * PI / 5
 		pts.append(c + Vector2(cos(a), sin(a)) * (rad if k % 2 == 0 else rad * 0.45))
 	draw_colored_polygon(pts, col)
+
+# The tooltip with the win mark's line under it.
+func _get_tooltip(_at_position: Vector2) -> String:
+	return tooltip_text if win_text == "" or tooltip_text == "" else tooltip_text + "\n" + win_text

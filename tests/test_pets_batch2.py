@@ -1,4 +1,4 @@
-"""The 100 pets (tools/pets_batch2.py): the written files match the table, tiers hold 40/30/20/10, every look word
+"""The 100 pets (tools/pets_batch2.py): the written files match the table, tiers hold 38/30/20/12 (Pebble and Harry moved up to Legendary), every look word
 is one src/ui/pet_maker.gd draws, every pet has a call and a perk icon."""
 import json
 import os
@@ -26,7 +26,7 @@ def test_hundred_pets_in_four_tiers():
     tiers = {}
     for p in pets:
         tiers[p["tier"]] = tiers.get(p["tier"], 0) + 1
-    assert tiers == {"common": 40, "rare": 30, "epic": 20, "legendary": 10}
+    assert tiers == {"common": 38, "rare": 30, "epic": 20, "legendary": 12}
     assert {"pebble", "ripple", "harry"} <= {p["kind"] for p in pets}
 
 

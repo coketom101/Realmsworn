@@ -37,8 +37,8 @@ const DEFAULTS = {
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto",
 	"update_check": true, "hand_tap": "details", "stop_preview": false,
-	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "girlfriend_mode": false, "pet_sounds": true,
-	"board_style": "flat",
+	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true,
+	"speech_bubbles": true, "board_style": "flat",
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -58,11 +58,11 @@ const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
 # Which settings each tab of the Settings screen resets with "Restore defaults".
 const TAB_KEYS = {
 	"sound": ["master_volume", "sfx_volume", "music_volume", "muted", "sound_style", "pet_sounds"],
-	"display": ["ui_layout", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "painted_fx", "board_style"],
+	"display": ["ui_layout", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "painted_fx", "painted_pets", "board_style"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text", "stop_preview", "power_offers", "girlfriend_mode"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text", "stop_preview", "speech_bubbles", "power_offers", "girlfriend_mode"],
 }
 
 static func default_of(key) -> Variant:

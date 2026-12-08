@@ -30,16 +30,21 @@ const SeededCards = preload("res://src/content/seeded_cards.gd")
 const PlaystyleCounters = preload("res://src/content/playstyle_counters.gd")
 const DeckViewer = preload("res://src/ui/deck_viewer.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
+const PetSprites = preload("res://src/ui/pet_sprites.gd")
 const CardText = preload("res://src/ui/card_text.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
+const BossLines = preload("res://src/content/boss_lines.gd")
+const SpeechBubble = preload("res://src/ui/speech_bubble.gd")
+const ChampionLines = preload("res://src/content/champion_lines.gd")
 const PackManager = preload("res://src/packs/pack_manager.gd")
 const ContentCache = preload("res://src/content/content_cache.gd")
 const Sound = preload("res://src/ui/sound.gd")
 const MusicPlayer = preload("res://src/ui/music_player.gd")
 const MusicLibrary = preload("res://src/content/music_library.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
+const PageTour = preload("res://src/ui/page_tour.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
@@ -163,6 +168,7 @@ var _backdrop_queued = false
 var log_seen = 0         # battle log lines already turned into sounds
 var over_sounded = false
 var tutorial = null      # Tutorial in progress (set by start_config when the battle is a lesson)
+var page_tour = null     # PageTour (src/ui/page_tour.gd): a menu page's tour; page_tours() makes it
 var intro = {}           # {names, decks}: a "vs" splash shown once when a local battle starts
 var history = null       # MatchHistory of the current profile
 var run_history = null   # RunHistory of the current profile (finished and abandoned adventure runs)
@@ -189,6 +195,15 @@ var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
 var battle_trial = ""     # the battle trial taken for this stop (AdventureRun.trial_for), "" when none
+var battle_boss = ""      # the boss's name when this battle is a boss stop: it talks in a speech bubble (BossLines)
+var boss_region = ""      # its adventure's region, for bosses without lines of their own
+var boss_said = {}        # moments (intro/phase/defeat/win) already said this battle
+var boss_bubble = {}      # the line on screen: {text, until (msec), new}
+var intro_node = null     # the VS intro while it plays (a boss waits for it to leave before it speaks)
+const BUBBLE_MS = 4500
+var hero_bubble = {}      # your champion's line on screen (played, levelled up): {text, until, new, who}
+var hero_game = null      # the battle hero_fx_seen counts in
+var hero_fx_seen = 0
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
 var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
@@ -689,6 +704,7 @@ func start_run_battle():
 	battle_name = cfg["name"]
 	battle_effect = str(cfg.get("node_effect", ""))
 	battle_trial = str(cfg.get("trial", ""))
+	_boss_setup()
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
 	# A battle that starts fresh opens with the VS intro (Realmsworn 2.0); a resumed one goes straight on.
@@ -732,10 +748,16 @@ func _on_battle_done():
 func _apply_run_result():
 	if run.state.get("applied", false):
 		return
-	if run.state.has("guided"):   # the guided adventure only marks itself done: no XP, relics or quests
+	if run.state.has("guided"):   # the guided adventure only marks itself done: no XP or quests
 		if run.state["status"] == "won":
 			if not profile.has("tutorials"):
 				profile["tutorials"] = {}
+			# the first win keeps the relic chosen at its relic stop (tutorials.json "keep_relics"): your first relic
+			if not profile["tutorials"].has(run.state["guided"]) and Tutorial.guided().get("keep_relics", false):
+				for r in run.state.get("relics_found", []):
+					if db.relics.has(r):
+						progression.grant_relic(r)
+						run.state["tutorial_relics"] = run.state.get("tutorial_relics", []) + [r]
 			profile["tutorials"][run.state["guided"]] = true
 		run.state["result"] = {}
 		run.state["applied"] = true
@@ -1069,6 +1091,7 @@ func apply_settings():
 	if UITheme.reduced_motion and BattleFx.Painted.quality == "full":
 		BattleFx.Painted.quality = "light"   # no bent-air rings or burning cards
 	CardShine.still = UITheme.reduced_motion
+	PetSprites.on = SettingsModel.value(settings, "painted_pets")
 	var ui_scale = SettingsModel.ui_text_scale(settings)
 	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
 	var phone_now = SettingsModel.phone_on(settings, TouchInput.is_phone())
@@ -3143,6 +3166,7 @@ func _build_overlays():
 		sv.add_child(ss)
 		var st = _add_label(ss, state_text(), 12)
 		st.custom_minimum_size.x = 510
+	_speech_bubble(overlay)
 	if game.phase == "over":
 		# the result over the table: a veil, a crest and VICTORY or DEFEAT across it (TableMoments.ResultScreen)
 		# over the whole screen, with the way on as its own buttons (Thomas, 0.40: the old one covered only the table)
@@ -3166,6 +3190,101 @@ func _build_overlays():
 			t.tween_property(banner, "modulate:a", 1.0, 0.3)
 			banner.set_meta("tween", t)   # the finishing blow (battle_juice.gd) holds it back until it has played
 		result_banner = banner
+
+# Bosses that talk (2026-12-08): a boss stop's enemy says a line when the battle opens (after the mulligan), when
+# its Nexus first falls to half and when the battle ends. A resumed battle does not repeat what was already said.
+func _boss_setup():
+	battle_boss = ""
+	boss_region = ""
+	boss_said = {}
+	boss_bubble = {}
+	hero_bubble = {}
+	var node = run.current_node() if run != null else null
+	if node == null or str(node.get("type", "")) != "boss" or run.state.has("guided"):
+		return
+	battle_boss = battle_name
+	boss_region = str(run.adventure().get("region", ""))
+	if boss_region == "":
+		boss_region = _battle_region()
+	if not run.state["combat"].get("history", []).is_empty():
+		boss_said["intro"] = true
+	if game.players[FOE].get("half_fired", false):
+		boss_said["phase"] = true
+
+func _after_intro():
+	intro_node = null
+	if screen == "combat" and game != null and boss_moment() == "intro" and not boss_said.has("intro"):
+		_refresh.call_deferred()
+
+# The moment the boss speaks for now ("" none): the latest of intro, phase and the result.
+func boss_moment() -> String:
+	if battle_boss == "" or watching or game == null or profile == null:
+		return ""
+	if not bool(SettingsModel.value(profile.get("settings", {}), "speech_bubbles")):
+		return ""
+	if game.phase == "over":
+		return "defeat" if game.winner == ME else ("win" if game.winner == FOE else "")
+	if game.phase == "mulligan":
+		return ""
+	return "phase" if game.players[FOE].get("half_fired", false) else "intro"
+
+func _speech_bubble(overlay):
+	var now = Time.get_ticks_msec()
+	var m = boss_moment()
+	var waiting = m == "intro" and intro_node != null and is_instance_valid(intro_node) and intro_node.is_inside_tree()
+	if waiting:   # the VS intro is still up: the boss speaks once it has gone
+		if not intro_node.tree_exited.is_connected(_after_intro):
+			intro_node.tree_exited.connect(_after_intro, CONNECT_ONE_SHOT)
+	elif m != "" and not boss_said.has(m):
+		boss_said[m] = true
+		var line = BossLines.pick(battle_boss, boss_region, m, seed_used)
+		if line != "":
+			boss_bubble = {"text": line, "until": now + BUBBLE_MS, "new": true, "who": battle_boss}
+	_hero_speech(now)
+	_show_bubble(overlay, boss_bubble, FOE, now)
+	_show_bubble(overlay, hero_bubble, ME, now)
+
+# Your champion speaks (2026-12-08, Thomas): a line when you play its card and when it levels up, read from the
+# battle's fx (new entries only: a resumed or rebuilt battle stays quiet about what already happened).
+func _hero_speech(now):
+	if game == null:
+		return
+	if not is_same(hero_game, game):
+		hero_game = game
+		hero_fx_seen = game.fx.size()
+		return
+	var fresh = game.fx.slice(hero_fx_seen)
+	hero_fx_seen = game.fx.size()
+	if watching or profile == null or not bool(SettingsModel.value(profile.get("settings", {}), "speech_bubbles")):
+		return
+	for e in fresh:
+		if not (e is Dictionary) or int(e.get("p", -1)) != ME:
+			continue
+		var t = str(e.get("t", ""))
+		if t != "play" and t != "level_up":
+			continue
+		var card = str(e.get("card", ""))
+		var info = ChampionLines.entry(db, card)
+		if info.is_empty():
+			continue
+		var final_form = t == "level_up" and CardDB.level_forms(db.cards.get(CardDB.base_of(card), {})).is_empty()
+		var line = ChampionLines.line(db, card, "play" if t == "play" else "level", final_form)
+		if line != "":
+			hero_bubble = {"text": line, "until": now + BUBBLE_MS, "new": true, "who": str(info.get("name", ""))}
+
+# One speaker's bubble beside its side's Nexus, rebuilt on every redraw with the time it has left.
+func _show_bubble(overlay, bubble: Dictionary, side: int, now):
+	if bubble.is_empty() or now >= int(bubble["until"]):
+		return
+	var b = SpeechBubble.new().setup(str(bubble.get("who", "")), str(bubble["text"]), false,
+		float(int(bubble["until"]) - now) / 1000.0, bool(bubble["new"]) and effects_level() != "off")
+	b.name = "SpeechBubble" if side == FOE else "HeroBubble"
+	bubble["new"] = false
+	b.position = Vector2(110, 290 if side == FOE else 400)   # beside the Nexus; follow() keeps it there once laid out
+	var orb = nexus_widgets[side] if nexus_widgets.size() > side else null
+	if orb != null and is_instance_valid(orb):
+		b.follow(orb)
+	overlay.add_child(b)
 
 # Your Nexus is low: the screen edges glow red, beating like a heart (still with reduced effects; none when off).
 func _danger_edges():
@@ -3644,6 +3763,26 @@ func skip_guided_tutorial():
 	saves.save(PROFILE, profile)
 	show_menu()
 
+# The guided adventure's end: close the finished run and show the Adventure page with its tour.
+func guided_to_tour():
+	if run != null and run.state.has("guided"):
+		end_run()
+	page_tours().start("adventure_setup", true)
+
+func page_tours():
+	if page_tour == null:
+		page_tour = PageTour.new(self)
+	return page_tour
+
+# Settings > Gameplay "Tutorial": forget what the tutorial has shown, so a new-player start comes again (the main
+# menu's offer, the page tours). Lessons and the guided adventure stay playable from the Tutorial page.
+func reset_tutorial():
+	profile.erase("tutorials")
+	profile.erase("tutorial_prompted")
+	if page_tour != null:
+		page_tour.active = false
+	save_profile()
+
 func start_tutorial(id):
 	var lesson = Tutorial.find(id)
 	if lesson == null:
@@ -3679,6 +3818,8 @@ func _tutorial_panel():
 	panel.name = "CoachPanel"
 	# astralab's coach sits over the left end of the enemy's row, clear of the Nexus orbs and plates
 	panel.position = Vector2(LEFT_W + 6, 40)
+	if game.phase == "mulligan" and screen_root.size.y > 0:
+		panel.position.y = screen_root.size.y * 0.65   # the opening hand fills the middle: the coach waits below it
 	panel.custom_minimum_size = Vector2(330, 0)
 	panel.z_index = 10
 	var overlay = Control.new()
@@ -3719,7 +3860,8 @@ func _tutorial_panel():
 		UITheme.primary(_bar_button(row2, "Try again", start_tutorial.bind(tutorial.lesson["id"])))
 		_bar_button(row2, "Lessons", menus.show_tutorials)
 		return
-	var tip = _add_label(v, str(tutorial.current().get("text", "")), 14)
+	var tip = _add_label(v, Tutorial.text_of(tutorial.current(), UITheme.touch), 14)
+	tip.name = "CoachText"
 	tip.custom_minimum_size.x = 306
 	var aim = coach_target(Tutorial.point_of(tutorial.current()))
 	if aim != null:
@@ -3733,6 +3875,7 @@ func _tutorial_panel():
 	v.add_child(foot)
 	if tutorial.current().get("wait", "") == "continue":
 		var b = _bar_button(foot, "Continue", on_tutorial_continue)
+		b.name = "CoachContinue"
 		UITheme.primary(b)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	else:
@@ -3762,47 +3905,14 @@ func coach_target(point) -> Variant:
 			t = token_widgets[ME]
 		"board":
 			t = board_rows[ME]
+		"enemy_board":
+			t = board_rows[FOE]
 		"enemy_nexus":
 			t = nexus_widgets[FOE]
 	return t if is_instance_valid(t) else null
 
-# A soft gold ring that breathes around what the coach is talking about (it follows its target's place).
-class CoachRing extends Control:
-	var target = null
-	var calm = false
-	var t = 0.0
-	func _ready():
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		z_index = 9
-	func _process(delta):
-		t += delta
-		var r = Rect2()
-		for n in (target if target is Array else [target]):
-			if is_instance_valid(n) and n.is_visible_in_tree():
-				r = n.get_global_rect() if r.size == Vector2.ZERO else r.merge(n.get_global_rect())
-		visible = r.size != Vector2.ZERO
-		if not visible:
-			return
-		r = r.grow(8)
-		global_position = r.position
-		size = r.size
-		queue_redraw()
-	func _draw():
-		var pulse = 0.0 if calm else 0.5 + 0.5 * sin(t * TAU / 1.4)
-		var rect = Rect2(Vector2.ZERO, size)
-		var gold = Color("#f3d48a")
-		if abs(size.x - size.y) < size.x * 0.2:
-			# a round target (the turn ring, a Nexus orb): circles
-			var c = size / 2.0
-			var rad = min(size.x, size.y) / 2.0
-			for i in range(4):
-				draw_arc(c, rad + 2 + i * 3 + pulse * 3, 0, TAU, 64, Color(gold, 0.12 * (1.0 - i / 4.0) * (0.6 + 0.4 * pulse)), 3.0, true)
-			draw_arc(c, rad, 0, TAU, 64, Color(gold, 0.75 + 0.25 * pulse), 2.0, true)
-			return
-		for i in range(4):
-			var g = rect.grow(2 + i * 3 + pulse * 3)
-			draw_rect(g, Color(gold, 0.12 * (1.0 - i / 4.0) * (0.6 + 0.4 * pulse)), false, 3.0)
-		draw_rect(rect, Color(gold, 0.75 + 0.25 * pulse), false, 2.0)
+# The coach's ring around what it is talking about (src/ui/coach_ring.gd).
+const CoachRing = preload("res://src/ui/coach_ring.gd")
 
 # The VS intro (Realmsworn 2.0, src/ui/vs_intro.gd): two halves, a gold seam and the VS diamond, about five
 # seconds (a click hurries it).
@@ -3818,6 +3928,7 @@ func _show_intro(info):
 	if kind in ["boss", "elite"] and effects_level() == "full":
 		var half = v.get_global_rect()
 		BattleFx.Painted.play(v, kind + "_entrance", half.position + Vector2(half.size.x * 0.75, half.size.y * 0.5), 0.45, {"seed": 9})
+	intro_node = v
 
 func _hover_shot():
 	ai_token += 1
@@ -5585,6 +5696,45 @@ func screenshot_setup(scenario):
 		return
 	if scenario.begins_with("guided_") or scenario.begins_with("codex"):   # guided adventure and Codex shots
 		_guided_codex_shot(scenario)
+		return
+	if scenario == "win_marks" or scenario == "win_marks_picker":   # win marks: seals on portraits and adventure tiles
+		saves.delete_run(PROFILE)
+		for w in [["base:champ_veyra", "base:adv_ashen_road", 2], ["base:champ_veyra", "base:adv_frostmere", 0], ["base:champ_veyra", "base:adv_nightmare_hollowfen", 0],
+				["base:champ_orla", "base:adv_crown_of_ash", 3], ["base:champ_kael", "base:adv_ashen_road", 0],
+				["beyond:champ_abaket", "base:adv_crown_of_ash", 1], ["beyond:champ_ada", "base:adv_nightmare_gauntlet", 0], ["expansion1:champ_agathe", "base:adv_frostmere", 4]]:
+			if db.champions.has(w[0]):
+				progression.apply_run({"status": "won", "adventure": w[1], "champion_id": w[0], "xp": 0, "stats": {}, "prestige": w[2]})
+		menus.show_champion_first()
+		if scenario == "win_marks":
+			menus.setup.set_tab("champion")
+		else:
+			menus.setup.open_champion("base:champ_veyra")
+			menus.setup.open_picker()
+			menus.setup.picker.jump("adventures")
+		return
+	if scenario == "boss_lines" or scenario == "speech_bubbles":   # bosses (and with speech_bubbles your champion) talk
+		saves.delete_run(PROFILE)
+		start_adventure("base:adv_ashen_road", "base:starter_veyra", 5)
+		var nodes = run.adventure()["nodes"]
+		for n in nodes:
+			if n["type"] == "boss":
+				for m in nodes:
+					if (m.get("next", []) as Array).has(n["id"]):
+						run.state["position"] = m["id"]
+						run.state["status"] = "map"
+						run.enter(n["id"])
+						start_run_battle()
+						if intro_node != null and is_instance_valid(intro_node):   # (the shot skips the VS intro)
+							intro_node.queue_free()
+							intro_node = null
+						for p in [ME, FOE]:
+							if game.phase == "mulligan":
+								game.apply({"type": "mulligan", "player": p, "indices": []})
+						_refresh()
+						if scenario == "speech_bubbles":   # as if Veyra had just been played
+							game.fx.append({"t": "play", "p": ME, "card": str(db.champions["base:champ_veyra"]["card"]), "type": "unit"})
+							_refresh()
+						return
 		return
 	if scenario == "trial_map" or scenario == "trial_preview":   # battle trials: the map badge and the stop preview
 		for s in range(300, 380):

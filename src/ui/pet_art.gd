@@ -11,6 +11,7 @@ extends RefCounted
 # Everything is in a 100 x 100 space with the pet's feet at (50, 92); draw() scales it to the rect.
 
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
+const PetSprites = preload("res://src/ui/pet_sprites.gd")
 
 const KINDS = ["pebble", "ripple", "cinder", "hoot", "bramble", "mochi", "wisp", "clank", "fen", "bloop", "harry"]
 const FEET = Vector2(50, 92)
@@ -19,6 +20,7 @@ const AURA = {"pebble": Color("#7fc8ee"), "ripple": Color("#5fd0c0"), "cinder": 
 	"bramble": Color("#b8d070"), "mochi": Color("#d8c8ff"), "wisp": Color("#ffe7a0"), "clank": Color("#5ee0d0"),
 	"fen": Color("#ffb060"), "bloop": Color("#7affd8"), "harry": Color("#ffd890")}
 const INK = Color("#120c16")
+const PAINTED_SIDE = 100.0   # a painted frame fills the 100-unit box (pet_sprites.gd)
 const EYE_SCALE = 1.4   # big round eyes: cute first, moody lighting second
 
 static var _ci: CanvasItem
@@ -165,19 +167,11 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, pose: Dictionary = {
 			squash.y += sin(t * 1.2) * 0.02
 	oval(FEET, 20.0 * (1.0 + hop / 40.0), 4.0, Color(0, 0, 0, 0.45))
 	_push(FEET, tilt, squash, Vector2(0, hop))
-	match kind:
-		"pebble": _pebble(pose)
-		"ripple": _ripple(pose)
-		"cinder": _cinder(pose)
-		"hoot": _hoot(pose)
-		"bramble": _bramble(pose)
-		"mochi": _mochi(pose)
-		"wisp": _wisp(pose)
-		"clank": _clank(pose)
-		"fen": _fen(pose)
-		"bloop": _bloop(pose)
-		"harry": _harry(pose)
-		_: maker().body(kind, pose)
+	if PetSprites.has(kind):   # a painted sheet (Epic and Legendary pets); the code drawing is the fallback
+		_ci.draw_set_transform_matrix(_xf)
+		PetSprites.draw_frame(_ci, kind, PetSprites.frame_for(pose, eyes_for(pose) == "shut"), FEET, PAINTED_SIDE)
+	else:
+		_body(kind, pose)
 	_pop()
 	# moods drawn over every pet: hearts while petted, Zzz while asleep, sparkles while happy, a raincloud while sad
 	if mood == "pet" and not still:
@@ -202,6 +196,22 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, pose: Dictionary = {
 			var y = 16 + fmod(drop + j * 0.33, 1.0) * 14
 			line(Vector2(42 + j * 7, y), Vector2(41 + j * 7, y + 3), Color("#8ab0e0", 0.7 * k), 1.2)
 	_ci.draw_set_transform_matrix(Transform2D())
+
+# The pet drawn in code (also what a pet without a painted sheet shows).
+static func _body(kind: String, pose: Dictionary):
+	match kind:
+		"pebble": _pebble(pose)
+		"ripple": _ripple(pose)
+		"cinder": _cinder(pose)
+		"hoot": _hoot(pose)
+		"bramble": _bramble(pose)
+		"mochi": _mochi(pose)
+		"wisp": _wisp(pose)
+		"clank": _clank(pose)
+		"fen": _fen(pose)
+		"bloop": _bloop(pose)
+		"harry": _harry(pose)
+		_: maker().body(kind, pose)
 
 static func _sparkle(p: Vector2, r: float, col: Color):
 	poly([p + Vector2(0, -r * 2), p + Vector2(r * 0.5, -r * 0.5), p + Vector2(r * 2, 0), p + Vector2(r * 0.5, r * 0.5),

@@ -37,7 +37,7 @@ func test_guided_adventure_data_is_valid():
 	check(problems.is_empty(), "guided adventure data: %s" % [problems])
 	var adv = guide["adventure"]
 	var types = adv["nodes"].map(func(n): return n["type"])
-	for t in ["encounter", "power", "shop", "healer", "boss"]:
+	for t in ["encounter", "power", "shop", "healer", "relic", "boss"]:
 		check(types.has(t), "the guided map teaches a %s stop" % t)
 	for n in adv["nodes"]:
 		if n["type"] in ["encounter", "elite", "boss"]:
@@ -48,9 +48,9 @@ func test_guided_adventure_data_is_valid():
 			waits[s["wait"]] = true
 	for w in ["play_unit", "pass", "attack", "block", "kill", "play_spell", "level_up", "win"]:
 		check(waits.has(w), "a battle step teaches: " + w)
-	check(Tutorial.guided_tip(guide, "map", "") != "" and Tutorial.guided_tip(guide, "map", "") == guide["tips"]["map:start"], "the first map tip")
-	check(Tutorial.guided_tip(guide, "reward", "g1") == guide["tips"]["reward:g1"], "a tip for one stop")
-	check(Tutorial.guided_tip(guide, "reward", "zz") == guide["tips"]["reward"], "falls back to the status tip")
+	check(Tutorial.guided_tip(guide, "map", "") != "" and Tutorial.guided_tip(guide, "map", "") == Tutorial.text_of(guide["tips"]["map:start"]), "the first map tip")
+	check(Tutorial.guided_tip(guide, "reward", "g1") == Tutorial.text_of(guide["tips"]["reward:g1"]), "a tip for one stop")
+	check(Tutorial.guided_tip(guide, "reward", "zz") == Tutorial.text_of(guide["tips"]["reward"]), "falls back to the status tip")
 	completed = true
 
 func test_first_launch_offers_the_tutorial_and_skip_remembers():
@@ -73,7 +73,7 @@ func test_guided_adventure_plays_start_to_finish():
 	var wins_before = ui.profile["wins"]
 	ui.start_guided_tutorial()
 	check(ui.run != null and ui.run.state.has("guided"), "a guided run starts")
-	check(ui.screen == "adventure" and _guide_text(ui) == Tutorial.guided()["tips"]["map:start"], "the map shows the first tip: " + _guide_text(ui))
+	check(ui.screen == "adventure" and _guide_text(ui) == Tutorial.text_of(Tutorial.guided()["tips"]["map:start"]), "the map shows the first tip: " + _guide_text(ui))
 	check(_find(ui.screen_root, "SkipTutorial") != null, "the coach offers Skip")
 	var bot = AIPlayer.new("aggressive", "hard")
 	var stops = 0
@@ -120,7 +120,7 @@ func test_guided_adventure_plays_start_to_finish():
 	check(ui.run.state["status"] == "won", "the guided adventure can be won (%s)" % ui.run.state["status"])
 	check(battles >= 3, "three battles: %d" % battles)
 	check(tips_seen.size() >= 5, "the coach changes its tip along the way: %d" % tips_seen.size())
-	check(_guide_text(ui) == Tutorial.guided()["tips"]["won"], "the end screen congratulates")
+	check(_guide_text(ui) == Tutorial.text_of(Tutorial.guided()["tips"]["won"]), "the end screen congratulates")
 	check(ui.profile.get("tutorials", {}).has(Tutorial.guided()["id"]), "the guided adventure is marked done")
 	check(ui.progression.level(champ) == level_before and ui.profile["wins"] == wins_before, "no XP or win counts from the tutorial")
 	check(int(ui.profile["adventures"]["started"]) == 0, "the tutorial is not counted as an adventure")

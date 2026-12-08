@@ -188,7 +188,7 @@ func test_pets_page_and_adopting():
 	var pebble = ui.screen_root.find_child("Pet_pet_pebble", true, false)
 	check(pebble != null and pebble.find_children("*", "Control", true, false).any(func(n): return n.get_script() == PetScript), "each pet moves in its tile")
 	var yours = page.listed("yours")
-	check(page.listed("legendary").size() == 10 and yours.has("pet_pebble") and yours.has("pet_ripple") and yours.all(func(id): return cos.is_owned(id)), "filters by tier and by yours: %s" % str(yours))
+	check(page.listed("legendary").size() == 12 and yours.has("pet_pebble") and yours.has("pet_ripple") and yours.all(func(id): return cos.is_owned(id)), "filters by tier and by yours: %s" % str(yours))
 	check(cos.price("pet_pip") == 15 and not cos.can_adopt("pet_pip"), "a common pet costs 15 treats; none yet")
 	var b = page.buttons.get("pet_pip")
 	check(b != null and b.disabled, "its button waits for treats")

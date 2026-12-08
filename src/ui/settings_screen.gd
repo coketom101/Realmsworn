@@ -168,6 +168,7 @@ func _slider(v, key, label, test_sound = ""):
 # ---------- tabs ----------
 func _gameplay(v):
 	var st = settings()
+	_tutorial_section(v)
 	UITheme.caption(ui._add_label(v, "GIRLFRIEND MODE ♥", 13))
 	_toggle(v, "girlfriend_mode", "Girlfriend mode", "A cosy way to play. Posy cheers you on in battle and gives hints when you are stuck (tap her any time). Your Nexus survives one killing blow per adventure battle, shops are half price, battles pay double gold, healers heal more, runs pay double XP, playable cards glow pink, beaten enemies pop into hearts and battles play softer music. Silly achievements included.").name = "GirlfriendMode"
 	UITheme.caption(ui._add_label(v, "POWER FANTASY", 13))
@@ -231,6 +232,7 @@ func _gameplay(v):
 			["auto_continue", "Go on after a win", "After you win an adventure battle, carry on to the rewards and the map by itself once the victory has shown."],
 			["lane_text", "Rules text on fighting units", "Attacking and blocking units show their full art; with this on, a short rules text is laid over the picture too. Hovering (or a long press) always shows the whole card."],
 			["stop_preview", "Battle details before going in", "Tapping a battle stop on the adventure map first shows who waits there, with a button to go in. Off: the battle starts at once (hold a finger on a stop, or right-click it, to see its details first)."],
+			["speech_bubbles", "Speech bubbles", "Bosses say a line when the battle opens, when their Nexus falls to half and when it ends; your champions speak when you play them and when they level up."],
 			["take_back", "Take back in adventures", "One-step Take back of your last move in adventure battles, before the enemy answers it and only if it revealed nothing (no draws or random results)."],
 			["undo_in_runs", "Full undo in adventures", "Allow unlimited Undo and Redo in adventure battles too, like free battles. Replaces Take back."]]:
 		var row = _row(v, opt[1])
@@ -239,6 +241,33 @@ func _gameplay(v):
 		cb.toggled.connect(func(on): menus.set_setting(opt[0], on))
 		row.add_child(cb)
 		_hint(row, opt[2])
+
+# Play the tutorial again: the guided first adventure, the lessons, the Adventure page tour, or a fresh start.
+func _tutorial_section(v):
+	UITheme.caption(ui._add_label(v, "TUTORIAL", 13))
+	_hint(v, "Play the guided first adventure again, pick a single lesson (mana, attacking, blocking, spells, keywords, champions), or take the Adventure page tour. Start over shows the first-time offer and the tours again.")
+	var row = HFlowContainer.new()
+	row.name = "TutorialButtons"
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 8)
+	v.add_child(row)
+	var guided = UITheme.primary(ui._add_button(row, "Guided adventure", ui.start_guided_tutorial))
+	guided.name = "ReplayGuided"
+	guided.tooltip_text = "A short first adventure with a guide: battles, the map, rewards and your first relic."
+	ui._add_button(row, "Lessons", menus.show_tutorials).name = "ReplayLessons"
+	var tour = ui._add_button(row, "Adventure page tour", func(): ui.page_tours().start("adventure_setup", true))
+	tour.name = "ReplayTour"
+	var reset = ui._add_button(row, "Start over", _on_reset_tutorial)
+	reset.name = "ResetTutorial"
+	reset.tooltip_text = "Forget which lessons and tours you have seen."
+	for b in row.get_children():
+		b.custom_minimum_size = Vector2(0, 44 if UITheme.touch else 36)
+
+func _on_reset_tutorial():
+	ui.reset_tutorial()
+	ui.message = "The tutorial will greet you again on the main menu."
+	show()
+	ui.message = ""
 
 func _display(v):
 	UITheme.caption(ui._add_label(v, "LAYOUT", 13))
@@ -285,6 +314,7 @@ func _display(v):
 	_hint(v, "Flat is the 2D board. Lit table hangs a lamp over the board: cards throw shadows and the table floats over the sky. Tilted table shows the board through a camera looking down at it, like a real table. Tilted 3D table adds real 3D cards: your hand, and every unit while it lands, attacks or levels up.")
 	_choices(v, "Painted battle effects", "painted_fx", SettingsModel.CHOICES["painted_fx"])
 	_hint(v, "Painted fire, light, slashes and shards on hits, deaths, level-ups and big spells, with rings of bent air on the biggest blows. Light drops the bent air and burning cards and draws fewer pieces (Automatic picks it on phones).")
+	_toggle(v, "painted_pets", "Painted pets", "Hand-painted animated frames for Epic and Legendary pets and for Posy. Off draws them in the simpler code style.")
 
 func _sound(v):
 	UITheme.caption(ui._add_label(v, "VOLUME", 13))

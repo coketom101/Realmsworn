@@ -3812,3 +3812,9 @@ Thomas asked for a sweep of why pages take long to load. `tools/screen_sweep.gd`
 - Runtime: src/content/boss_lines.gd (lookup by full name, then the name before a comma, then the region pool, then default; a stable hash picks the line) and src/ui/speech_bubble.gd (follows the enemy Nexus, fades after 4.5 s). main: battle_boss/boss_region (_boss_setup in start_run_battle), boss_moment(), _speech_bubble in _build_overlays.
 - Setting: Settings > Gameplay "Bosses speak" (speech_bubbles, on).
 - Screenshot scenario `boss_lines`; tests tests/suites/boss_lines.gd.
+
+## Champions that talk (2026-12-08, Thomas: "the same for all champions... their personality and when they level up")
+- Your champion says a line in a speech bubble beside your Nexus when you play its card and when it levels up (the enemy playing a champion does not count). Written lines only, no audio.
+- Lines: tools/champion_lines_data.py holds a play line and a level-up line for all 244 bundled champions, written from each one's Journey story and description (FINAL can give a final form its own line). `python tools/champion_lines.py` writes assets/dialogue/champion_lines.json keyed by the champion's base card (`--check` in tests/test_champion_lines.py: every champion has lines, none over 90 characters).
+- Runtime: src/content/champion_lines.gd (any form finds its champion through CardDB.champion_root); main._hero_speech reads new Combat.fx "play"/"level_up" entries of your side (a resumed or rebuilt battle stays quiet), main._show_bubble draws either speaker's bubble. The setting is now "Speech bubbles" (speech_bubbles) and covers both.
+- Screenshot scenario `speech_bubbles`; tests tests/suites/champion_lines.gd.

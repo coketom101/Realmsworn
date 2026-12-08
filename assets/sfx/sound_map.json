@@ -2744,17 +2744,6 @@
    "len": 0.45,
    "gain": 0.4
   },
-  "expansion1:discord": {
-   "v": "blade",
-   "root": 83,
-   "notes": [
-    5,
-    0
-   ],
-   "gap": 0.06,
-   "len": 0.45,
-   "gain": 0.4
-  },
   "expansion1:distorted": {
    "v": "dark",
    "root": 48,

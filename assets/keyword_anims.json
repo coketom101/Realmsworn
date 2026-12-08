@@ -178,7 +178,6 @@
     "expansion1:boar_spirit": {"motion": "drip", "shape": "claw", "col": [0.9, 0.62, 0.35], "col2": [0.92, 0.89, 0.69], "n": 9, "dir": 1},
     "expansion1:companion": {"motion": "wave", "shape": "heart", "col": [1.0, 0.45, 0.65], "col2": [0.97, 0.73, 0.73], "n": 9, "dir": 1},
     "expansion1:constellate": {"motion": "implode", "shape": "star", "col": [0.95, 0.9, 1.0], "col2": [0.94, 0.73, 0.97], "n": 8, "dir": -1},
-    "expansion1:discord": {"motion": "drip", "shape": "blade", "col": [0.82, 0.86, 0.95], "col2": [0.79, 0.78, 0.92], "n": 7, "dir": 1},
     "expansion1:distorted": {"motion": "fountain", "shape": "cube", "col": [1.0, 0.3, 0.85], "col2": [0.97, 0.69, 0.81], "n": 7, "dir": -1},
     "expansion1:drill": {"motion": "cross", "shape": "gear", "col": [0.9, 0.6, 0.35], "col2": [0.92, 0.88, 0.69], "n": 10, "dir": -1},
     "expansion1:elk_spirit": {"motion": "halo", "shape": "claw", "col": [0.9, 0.62, 0.35], "col2": [0.92, 0.89, 0.69], "n": 11, "dir": 1},

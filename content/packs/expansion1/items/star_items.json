@@ -124,7 +124,7 @@
       ],
       "champion": "expansion1:champ_annis",
       "archetype": "star_signature",
-      "text": "+1|+2 and Fearsome. When I attack: Sow Discord.",
+      "text": "+1|+2 and Fearsome. When I attack: Summon a Distorted copy of the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -135,7 +135,21 @@
           "trigger": "on_attack",
           "effects": [
             {
-              "op": "discord"
+              "op": "distort",
+              "of": "strongest_enemy_follower",
+              "item": "expansion1:item_distorted",
+              "onto": "board",
+              "ephemeral": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

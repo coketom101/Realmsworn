@@ -738,12 +738,12 @@
         {
           "name": "The Two Captains",
           "intro": "Two captains in {adventure} have sworn to fight side by side.",
-          "outro": "Annis showed each of them his reflection. They fought each other instead, and the road opened."
+          "outro": "Annis showed each of them his reflection. The reflections won."
         },
         {
           "name": "The Copied Beast",
           "intro": "A monster in {adventure} has eaten three villages.",
-          "outro": "Annis made it a twin, twice as hungry. The twins ate each other."
+          "outro": "Annis made it a twin, twice as hungry. The twin ate it."
         },
         {
           "name": "The Bowl of the Mere",
@@ -753,7 +753,7 @@
         {
           "name": "The Drowned Court",
           "intro": "An army is marching through {adventure} toward the fen.",
-          "outro": "Annis let the fog speak to them all night. By morning there was no army, only a lot of quarrels."
+          "outro": "At the water's edge every soldier met himself coming the other way. None of them got past."
         }
       ]
     },

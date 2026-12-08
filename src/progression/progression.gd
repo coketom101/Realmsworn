@@ -11,6 +11,7 @@ const StarEffects = preload("res://src/progression/star_effects.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const Pets = preload("res://src/progression/pets.gd")
+const TestBench = preload("res://src/progression/test_bench.gd")
 var db
 var profile
 
@@ -127,6 +128,11 @@ func start_bonuses(champ_id, fixed = {}):
 	var tr = chosen_treasure(champ_id) if not fixed.has("stars") else ""
 	if tr != "":
 		b["treasure"] = levelled_treasure(tr)
+	# Sandbox test bench (src/progression/test_bench.gd): items put on starting cards for testing.
+	if not fixed.has("stars"):
+		for pair in TestBench.items(profile, champ_id):
+			if db.items.has(pair["item"]) and db.cards.has(pair["card"]):
+				b["items"].append(pair)
 	return b
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).
@@ -217,12 +223,18 @@ func all_stars_free():
 # other node kinds (regional, custom) keep their Normal unlock.
 func node_unlocked(const_id, node_id):
 	if all_stars_free():
-		return true
+		return not _bench_off(const_id, node_id)
 	var champ = db.constellations[const_id]["champion"] if db.constellations.has(const_id) else ""
 	var tier = prestige_tier(champ) if champ != "" else 0
 	if tier > 0 and _prestige_node(const_id, node_id):
 		return prestige_record(champ)["lit"].has(node_id)
 	return profile["constellations"].get(const_id, []).has(node_id)
+
+# A star the sandbox test bench switched off for this constellation's champion (never off outside the sandbox).
+func _bench_off(const_id, node_id) -> bool:
+	if not TestBench.active(profile) or not db.constellations.has(const_id):
+		return false
+	return TestBench.is_off(profile, db.constellations[const_id]["champion"], node_id)
 
 func _prestige_node(const_id, node_id) -> bool:
 	var n = const_node(const_id, node_id)
@@ -290,7 +302,7 @@ func constellation_effects(champ_id):
 	var on = {}
 	for n in db.constellations[const_id]["nodes"]:
 		# after a prestige every main and bonus star stays on (at its tier, see node_tier)
-		if node_unlocked(const_id, n["id"]) or (tier > 0 and _prestige_node(const_id, n["id"])):
+		if node_unlocked(const_id, n["id"]) or (tier > 0 and _prestige_node(const_id, n["id"]) and not _bench_off(const_id, n["id"])):
 			on[n["id"]] = true
 	var replaced = {}
 	for n in db.constellations[const_id]["nodes"]:
@@ -330,7 +342,7 @@ func stars(champ_id):
 	var count = 0
 	if const_id == "":
 		return 0
-	if prestige_tier(champ_id) > 0:
+	if prestige_tier(champ_id) > 0 and TestBench.peek(profile, champ_id).get("off", []).is_empty():
 		return 6   # a prestiged champion keeps every star power (and what needs stars, such as Mark slots)
 	for n in db.constellations[const_id]["nodes"]:
 		if n["kind"] == "star" and node_unlocked(const_id, n["id"]):
@@ -368,6 +380,9 @@ func prestige_record(champ_id) -> Dictionary:
 # The champion's prestige tier (0 Normal .. 4 Diamond). With every star free (sandbox, "all stars" setting) the
 # setting "prestige_test_tier" picks the tier to test.
 func prestige_tier(champ_id) -> int:
+	var bench = TestBench.tier(profile, champ_id)
+	if bench >= 0:
+		return clamp(bench, 0, Prestige.MAX_TIER)
 	if all_stars_free():
 		var t = int(profile.get("settings", {}).get("prestige_test_tier", 0))
 		if t > 0:
@@ -652,6 +667,8 @@ func loadout(champ_id):
 # the order won, profile["treasure_levels"] = {card id: level} (missing = 1), profile["treasure_pick"] =
 # {champion id: card id}: the one treasure that champion carries into its adventures.
 func treasury() -> Array:
+	if profile.get("sandbox", false):   # the sandbox owns every treasure
+		return all_treasures()
 	var t = profile.get("treasury", [])
 	return t.filter(func(id): return db.cards.has(id) and db.cards[id].get("loot", false)) if typeof(t) == TYPE_ARRAY else []
 
@@ -659,7 +676,18 @@ func owns_treasure(card_id) -> bool:
 	# no full treasury() copy here: screens ask this for every treasure, inside sorts too
 	var t = profile.get("treasury", [])
 	var id = TreasureLevels.strip(card_id)
+	if profile.get("sandbox", false):
+		return db.cards.get(id, {}).get("loot", false)
 	return typeof(t) == TYPE_ARRAY and t.has(id) and db.cards.get(id, {}).get("loot", false)
+
+# Every treasure in the loaded content (the sandbox's Vault), by name.
+func all_treasures() -> Array:
+	var out = []
+	for id in db.cards:
+		if db.cards[id].get("loot", false) and not str(id).contains(TreasureLevels.SEP) and db.base_of(id) == id:
+			out.append(id)
+	out.sort_custom(func(a, b): return str(db.cards[a]["name"]) < str(db.cards[b]["name"]))
+	return out
 
 func add_to_treasury(card_id) -> bool:
 	if typeof(profile.get("treasury")) != TYPE_ARRAY:
@@ -968,6 +996,7 @@ func apply_run(run_state):
 	var xtier = clamp(int(run_state.get("prestige", 0)), 0, Prestige.MAX_TIER)
 	if xtier > 0:   # prestige adventures pay more XP too
 		result["xp"] = int(round(float(result["xp"]) * float(Prestige.pick(prestige_rules(), "reward_mult", xtier))))
+	result["xp"] *= max(1, int(eco.get("xp_multiplier", 1)))   # economy "xp_multiplier" (Testing x50)
 	if run_state.get("girlfriend", false):   # Girlfriend mode doubles champion XP (src/progression/girlfriend_mode.gd)
 		result["xp"] *= GirlfriendMode.XP_MULT
 	if bonus > 0:
@@ -1096,3 +1125,105 @@ func take_comeback(champ) -> Dictionary:
 func _note_conversion(result, gains):
 	for name in gains:
 		result["converted"][name] = int(result["converted"].get(name, 0)) + int(gains[name])
+
+# ---------- champion test bench (sandbox profile only; src/progression/test_bench.gd) ----------
+# Every setter returns false (and changes nothing) outside the sandbox profile.
+func bench_set_tier(champ_id, tier) -> bool:
+	if not TestBench.active(profile) or not db.champions.has(champ_id):
+		return false
+	TestBench.entry(profile, champ_id)["tier"] = clamp(int(tier), -1, Prestige.MAX_TIER)
+	return true
+
+# Switches one star (main or bonus) of the champion's constellations on or off.
+func bench_set_star(champ_id, node_id, on) -> bool:
+	if not TestBench.active(profile) or not db.champions.has(champ_id):
+		return false
+	var off = TestBench.entry(profile, champ_id)["off"]
+	if on:
+		off.erase(node_id)
+	elif not off.has(node_id):
+		off.append(node_id)
+	return true
+
+# Main stars 1..count on and the rest off; bonus stars on or off together.
+func bench_set_stars(champ_id, count, bonus = true) -> bool:
+	var const_id = active_constellation(champ_id)
+	if not TestBench.active(profile) or const_id == "":
+		return false
+	for n in db.constellations[const_id]["nodes"]:
+		var kind = str(n.get("kind", ""))
+		if kind == "star":
+			bench_set_star(champ_id, n["id"], int(n.get("star", 0)) <= int(count))
+		elif kind == "bonus":
+			bench_set_star(champ_id, n["id"], bonus)
+	return true
+
+# Whether every bonus star of the active constellation is on.
+func bench_bonus_on(champ_id) -> bool:
+	var const_id = active_constellation(champ_id)
+	if const_id == "":
+		return false
+	for n in db.constellations[const_id]["nodes"]:
+		if str(n.get("kind", "")) == "bonus" and not node_unlocked(const_id, n["id"]):
+			return false
+	return true
+
+# "" when the item can go on that card of the champion's starting deck.
+func why_no_bench_item(champ_id, card_id, item_id) -> String:
+	if not TestBench.active(profile):
+		return "Test items are for the testing profile."
+	if not db.items.has(item_id) or str(item_id).contains(Prestige.SEP):
+		return "Unknown item."
+	if not db.cards.has(card_id):
+		return "Unknown card."
+	var on = TestBench.items(profile, champ_id).filter(func(p): return p["card"] == card_id)
+	var id = card_id
+	for p in on:
+		if p["item"] == item_id:
+			return "That card already has it."
+		var next = db.with_item(id, p["item"])
+		if next != "":
+			id = next
+	var why = db.why_no_item(id, item_id)
+	if why != "":
+		return why.substr(0, 1).to_upper() + why.substr(1) + "."
+	if TestBench.items(profile, champ_id).size() >= TestBench.MAX_ITEMS:
+		return "At most %d test items." % TestBench.MAX_ITEMS
+	return ""
+
+func bench_add_item(champ_id, card_id, item_id) -> bool:
+	if why_no_bench_item(champ_id, card_id, item_id) != "":
+		return false
+	TestBench.entry(profile, champ_id)["items"].append({"card": card_id, "item": item_id})
+	return true
+
+func bench_remove_item(champ_id, index) -> bool:
+	if not TestBench.active(profile):
+		return false
+	var list = TestBench.entry(profile, champ_id)["items"]
+	if index < 0 or index >= list.size():
+		return false
+	list.remove_at(index)
+	return true
+
+# Back to the sandbox's usual champion: every star on, the usual tier, no test items (level and relics stay).
+func bench_reset(champ_id) -> bool:
+	if not TestBench.active(profile):
+		return false
+	TestBench.reset(profile, champ_id)
+	return true
+
+# Sandbox only: set a relic's or a treasure's level straight away (up or down).
+func set_relic_rank(relic_id, rank) -> bool:
+	if not TestBench.active(profile) or not db.relics.has(relic_id) or str(relic_id).contains(RelicRanks.SEP):
+		return false
+	var ranks = profile.get("relic_ranks", {})
+	ranks[relic_id] = clamp(int(rank), 1, max_relic_rank())
+	profile["relic_ranks"] = ranks
+	return true
+
+func set_treasure_level(card_id, lvl) -> bool:
+	if not TestBench.active(profile) or not db.cards.get(TreasureLevels.strip(card_id), {}).get("loot", false):
+		return false
+	_set_treasure_level(card_id, clamp(int(lvl), 1, max_treasure_level()))
+	return true

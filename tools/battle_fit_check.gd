@@ -81,6 +81,12 @@ func _process(_d):
 			ui.game.sandbox = false   # a normal battle: the phone board
 			ui.show_tools = false
 			ui.fit_canvas()
+		if a.has("seeded"):   # the deck pile's extra lines: seeded cards (Chimes, Hexes...) and play-style counters
+			for id in ["expansion1:chime", "expansion1:clockwork_charge", "astra_torment:hex", "base:rosalind", "beyond:hinako"]:
+				if ui.db.cards.has(id):
+					ui.game.players[ui.ME]["deck"].append(id)
+			ui.game.players[ui.ME]["counters"]["held"] = 2
+			ui.game.players[ui.ME]["counters"]["hinako_worship"] = 1
 		if ui.attack_group.is_empty() and not ui.game.can_attack(ui.ME):
 			print("FAIL  the set-up battle cannot attack: nothing to check")
 			failures += 1

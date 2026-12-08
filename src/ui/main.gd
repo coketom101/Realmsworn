@@ -26,6 +26,8 @@ const CardForms = preload("res://src/content/card_forms.gd")
 const CardRefs = preload("res://src/ui/card_refs.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
 const BoardHistory = preload("res://src/ui/board_history.gd")
+const SeededCards = preload("res://src/content/seeded_cards.gd")
+const PlaystyleCounters = preload("res://src/content/playstyle_counters.gd")
 const DeckViewer = preload("res://src/ui/deck_viewer.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
 const CardText = preload("res://src/ui/card_text.gd")
@@ -63,6 +65,7 @@ const DeckStack = preload("res://src/ui/deck_stack.gd")
 const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
+const EnemyIntent = preload("res://src/ui/enemy_intent.gd")
 const Cheerleader = preload("res://src/ui/cheerleader.gd")
 const Pets = preload("res://src/progression/pets.gd")
 const BattlePet = preload("res://src/ui/battle_pet.gd")
@@ -861,12 +864,19 @@ func _hotseat_swap():
 # ---------- profiles ----------
 # The sandbox profile is a separate save: everything unlocked, free stars, unlimited currencies.
 func use_profile(name):
+	var device = device_settings(profile)
 	PROFILE = name
 	profile = saves.load_profile(PROFILE)
 	if profile == null:
 		profile = saves.new_profile(PROFILE)
 	if name == "sandbox":
 		profile["sandbox"] = true
+	# Display, sound, accessibility and control settings belong to the device: the profile switched to keeps the
+	# ones in use (a fresh sandbox profile would otherwise open in a window with default text sizes).
+	if typeof(profile.get("settings")) != TYPE_DICTIONARY:
+		profile["settings"] = {}
+	for key in device:
+		profile["settings"][key] = device[key]
 	saves.save(PROFILE, profile)
 	progression = Progression.new(db, profile)
 	progression.convert_old_duplicates()
@@ -880,6 +890,17 @@ func use_profile(name):
 	run_history = RunHistory.new(saves, PROFILE)
 	apply_settings()
 	run = null
+
+# The device's own settings of a profile (SaveTransfer.DEVICE_TABS: display, sound, accessibility, controls, updates).
+static func device_settings(p) -> Dictionary:
+	var out = {}
+	if p == null or typeof(p.get("settings")) != TYPE_DICTIONARY:
+		return out
+	for tab in ["display", "sound", "accessibility", "controls", "updates"]:
+		for key in SettingsModel.TAB_KEYS.get(tab, []):
+			if p["settings"].has(key):
+				out[key] = p["settings"][key]
+	return out
 
 # The clock quests rotate by: Unix seconds shifted to the computer's time zone, so days start at local midnight.
 # Tests set `clock_override`.
@@ -2456,6 +2477,7 @@ func _top_bar(box):
 	title.tooltip_text = title.text   # a squeezed title ends in "...": the whole name shows on hover or a held finger
 	title.mouse_filter = Control.MOUSE_FILTER_PASS
 	_effect_chip(rest)
+	_intent_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)
 	_season_chip(rest)
@@ -2541,6 +2563,33 @@ func _gambit_chip(bar) -> Variant:
 	chip.add_theme_color_override("font_color", UITheme.GOLD)
 	chip.tooltip_text = "Your secret calls. Each one that comes true pays at Round End."
 	chip.name = "GambitChip"
+	bar.add_child(chip)
+	return chip
+
+# Enemy intent (src/ui/enemy_intent.gd): what the enemy's powers do at this Round End, at the next Round Start and
+# when its Nexus falls to half, as an amber chip in the top bar; hover or tap lists them all.
+func _intent_chip(bar) -> Variant:
+	if game == null or watching or not ai_enabled:
+		return null
+	var s = EnemyIntent.summary(game, FOE)
+	if s.is_empty():
+		return null
+	var chip = Button.new()
+	chip.name = "IntentChip"
+	chip.text = "\u26a0 " + EnemyIntent.chip_text(s)
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(1.0, 0.72, 0.35))
+	var f = UITheme.symbols()
+	if f != null:
+		chip.add_theme_font_override("font", f)
+	var text = "Enemy intent\n" + EnemyIntent.describe(s)
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(_on_inspect.bind(text))
+	var first = s.get("round_end", s.get("next_round", []))
+	if not first.is_empty():
+		chip.set_meta("ref_source", first[0]["id"])   # the cards and keywords it names beside it (ref_peek.gd)
 	bar.add_child(chip)
 	return chip
 
@@ -2726,6 +2775,14 @@ func _nexus_orb(side):
 		orb.tint = Color(str(nl.get("tint", "#ffd27a")))
 		orb.shape = str(nl.get("shape", "planet"))
 	nexus_widgets[side] = orb
+	if side == FOE and ai_enabled and not watching:   # a boss phase still to come: marked on the enemy Nexus
+		var ph = EnemyIntent.phase(game, FOE)
+		if not ph.is_empty():
+			orb.phase_at = int(ph["at"])
+			var names = []
+			for e in ph["powers"]:
+				names.append("%s: %s" % [e["name"], e["text"]])
+			orb.tooltip_text += "\nAt %d health: %s" % [orb.phase_at, "\n".join(PackedStringArray(names))]
 	if game.phase == "mulligan":
 		orb.modulate = MULLIGAN_DIM   # astralab dims the table while you choose your opening hand
 	# Siege spells can aim at a Nexus: it is a target like a unit (arrow snapping, drops, clicks)
@@ -2954,11 +3011,44 @@ func _deck_pile(box, side):
 	var facts = _add_label(col, "deck  -  hand %d" % pl["hand"].size(), 11, UITheme.DIM)
 	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
 	row.tooltip_text = "%s deck: %d card(s). Hand: %d. Tap to see your deck and graveyard." % ["Enemy" if side == FOE else "Your", pl["deck"].size(), pl["hand"].size()]
+	# cards that matter while they wait in the deck (Chimes, Charges, Hexes you planted...): how many are left
+	_pile_line(row, col, SeededCards.parts(db, pl["deck"], side == ME), Color(1.0, 0.86, 0.45), "Seeded%d" % side, "In the deck now")
+	# your champions' own numbers (Worship, Releases, Wyrm feasts...): src/content/playstyle_counters.gd. Never the
+	# enemy's: their counters would tell you about cards you cannot see.
+	if side == ME:
+		_pile_line(row, col, PlaystyleCounters.parts(game, side), Color(0.62, 0.82, 1.0), "Tracker%d" % side, "Your champions")
 	row.name = "DeckPile%d" % side
 	row.mouse_filter = Control.MOUSE_FILTER_STOP
 	row.gui_input.connect(func(ev):
 		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
 			toggle_deck_view())
+
+# One small line beside a deck pile: as many parts as fit the left column (PILE_TEXT_W), all of them in the tooltip.
+const PILE_TEXT_W = LEFT_W - 52
+func _pile_line(row, col, parts, colour, label_name, what):
+	if parts.is_empty():
+		return
+	var l = _add_label(col, "", 11, colour)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.name = label_name
+	var size = l.get_theme_font_size("font_size")
+	l.text = fit_parts(parts, l.get_theme_font("font"), size, PILE_TEXT_W * max(1.0, size / 11.0))   # phone letters are bigger, and so is its column
+	row.tooltip_text += "\n%s: %s." % [what, ", ".join(PackedStringArray(parts))]
+
+# The first parts that fit `width` side by side (at least one, cut short with "..." if even that is too long).
+static func fit_parts(parts, font, size, width) -> String:
+	var text = ""
+	for part in parts:
+		var next = part if text == "" else text + "  " + part
+		if font.get_string_size(next, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+			break
+		text = next
+	if text == "" and not parts.is_empty():
+		text = str(parts[0])
+		while text.length() > 4 and font.get_string_size(text + "...", HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+			text = text.substr(0, text.length() - 1)
+		text = text.strip_edges() + "..."
+	return text
 
 func _build_overlays():
 	result_banner = null
@@ -5351,6 +5441,21 @@ func fx_demo_step(n):
 				game.fx.append({"t": "keyword", "uid": mine[i]["uid"], "kw": kws[i]})
 			game._resolve_events()
 			_refresh()
+		31, 32:
+			# "fx_juice" + buffs (buff_fx.gd): your first unit buffs every ally and each one lights up in turn (31),
+			# then an Everywhere buff reaches your hand and two cards are shuffled into your deck (32)
+			var mine = game.players[ME]["board"]
+			if mine.is_empty():
+				return
+			var Fx = load("res://src/engine/effects.gd")
+			fx_before = BattleFx.snapshot(game)
+			if n == 31:
+				Fx.run_list(game, [{"op": "buff", "target": "all_allies", "power": 1, "health": 1}], {"player": ME, "source": mine[0]["uid"]}, 1)
+			else:
+				Fx.run_list(game, [{"op": "buff", "target": "all_allies", "power": 1, "health": 0, "everywhere": true},
+					{"op": "shuffle_into_deck", "card": "base:spark", "count": 2}], {"player": ME, "source": mine[0]["uid"]}, 1)
+			game._resolve_events()
+			_refresh()
 		13:
 			if game.phase == "block" and game.priority == FOE:
 				game.apply({"type": "block", "player": FOE, "blocks": {}})
@@ -6161,18 +6266,22 @@ func screenshot_setup(scenario):
 			progression.save_relic_build("base:champ_veyra", "Burn")
 			menus.champion_tab = "relics"
 			menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
+		"map", "reward", "shop", "event", "adventure_combat", "enemy_intent", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "power_reward", "relic_reward", "healer_stop", "trader_stop":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
 				return
 			run.enter("boon0")   # the opening power
 			run.choose_reward(0)
-			if scenario == "adventure_combat" or scenario == "run_intro":
+			if scenario in ["adventure_combat", "enemy_intent", "run_intro"]:
 				run.enter("a1")
 				show_run()
-				if scenario == "adventure_combat":
+				if scenario != "run_intro":
 					_on_confirm_mulligan()
+				if scenario == "enemy_intent":   # a boss's warnings: a Round Start power from round 3 and a half-health phase
+					game.players[FOE]["powers"] += ["base:boss_rime_matron", "base:boss_brass_foreman"]
+					game.round_num = 2
+					_refresh()
 				return
 			run.state["gold"] = 80
 			run.enter("a1")

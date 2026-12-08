@@ -347,6 +347,9 @@ static func targets(c, spec, ctx):
 			var me = c.find_unit(ctx.get("source", -1))
 			if me == null:
 				return []
+			var orig = c.find_unit(int(me.get("copied_from", -1)))
+			if orig != null and orig["owner"] != p and not orig["doomed"]:
+				return [orig["uid"]]
 			var mine_base = c.db.base_of(me["card"])
 			return _extreme(c, c.board_ids(1 - p).filter(func(uid): return c.db.base_of(c.find_unit(uid)["card"]) == mine_base), true)
 		"weakest_enemy":
@@ -571,18 +574,32 @@ static func run(c, effect, ctx, depth = 0):
 				c.players[p]["attack_token"] = true
 		"distort":
 			# A copy of an enemy unit's card with an item on it (Annis's Distorted copies). of: the unit(s) to copy
-			# (or "event_card", the card of the event); onto "hand" (default), "board" (summoned) or "self" (the unit
-			# with this ability becomes the copy). count: copies of each.
+			# (or "event_card", the card of the event); onto "hand" (default), "board" (summoned), "self" (the unit
+			# with this ability becomes the copy) or "unit" (your units named by `into` become it). count: copies of each.
+			# copied_from (on the copy unit): the uid it copied, so target copied_enemy finds that very unit.
+			# Copies never copy again (a Distorted copy's own distort does nothing), and champions are never
+			# copied (one of each champion; a copied Annis or Changeling would copy itself without end).
 			var cards = []
-			if str(effect.get("of", "strongest_enemy")) == "event_card":
+			var from = []
+			var src_unit = c.find_unit(ctx.get("source", -1))
+			# a copy's Last Breath: the source is gone, and the event card (the dead unit's) wears the item
+			var dead_copy = src_unit == null and typeof(ctx.get("source", -1)) == TYPE_INT and int(ctx.get("source", -1)) >= 0 \
+				and ctx.get("event_unit", -2) == ctx.get("source") and effect.has("item") \
+				and c.db.items_on(str(ctx.get("event_card", ""))).has(effect["item"])
+			if dead_copy or (src_unit != null and src_unit.has("copied_from")):
+				pass
+			elif str(effect.get("of", "strongest_enemy")) == "event_card":
 				if ctx.has("event_card"):
 					cards.append(str(ctx["event_card"]))
+					from.append(-1)
 			else:
 				for t in targets(c, effect.get("of", "strongest_enemy"), ctx):
 					var ou = c.find_unit(t) if typeof(t) == TYPE_INT else null
-					if ou != null:
+					if ou != null and not c.is_champion(ou):
 						cards.append(ou["card"])
-			for base_card in cards:
+						from.append(ou["uid"])
+			for ci in range(cards.size()):
+				var base_card = cards[ci]
 				var copy = c.db.strip_mods(base_card)
 				if effect.has("item"):
 					var with = c.db.with_item(copy, effect["item"])
@@ -592,11 +609,25 @@ static func run(c, effect, ctx, depth = 0):
 					"board":
 						for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 							if c.db.materialize(copy):
-								c.summon(p, copy)
-					"self":
-						var me = c.find_unit(ctx.get("source", -1))
-						if me != null and not me["doomed"] and c.db.materialize(copy):
-							c.transform(me, copy)
+								var nu = c.summon(p, copy)
+								if nu != null:
+									nu["copied_from"] = from[ci]
+									# ephemeral (Thomas, 2026-12-08): the copy is a passing shade, not a board slot
+									if effect.get("ephemeral", false) and not c.has_kw(nu, "ephemeral"):
+										nu["keywords"].append("ephemeral")
+					"self", "unit":
+						# self: the unit with this ability becomes the copy; unit: each of your units named by `into`
+						# (a target spec such as chosen or weakest_ally_follower). The new copy acts as if just
+						# summoned (its When summoned effects and the copy's item run).
+						var who = [ctx.get("source", -1)] if str(effect.get("onto")) == "self" else targets(c, effect.get("into", "chosen"), ctx)
+						for wid in who:
+							var me = c.find_unit(wid) if typeof(wid) == TYPE_INT else null
+							# your champions never turn into copies (they would lose their forms)
+							if me != null and me["owner"] == p and not me["doomed"] and not c.is_champion(me) and c.db.materialize(copy):
+								c.transform(me, copy)
+								me["copied_from"] = from[ci]
+								c.fx.append({"t": "turn", "uid": me["uid"], "how": "distort"})   # UI only (battle_fx.gd)
+								c.queue_summon_effects(me)
 						break
 					_:
 						for i in range(max(1, value(c, effect.get("count", 1), ctx))):
@@ -628,8 +659,7 @@ static func run(c, effect, ctx, depth = 0):
 				if spot == -1 or not effect.get("together", false):
 					spot = c.rng.next_int(span)
 				deck.insert(spot, effect["card"])
-				if into_side != p:
-					c.fx.append({"t": "cards", "how": "shuffle", "p": into_side, "card": effect["card"]})   # UI only
+				c.fx.append({"t": "cards", "how": "shuffle", "p": into_side, "card": effect["card"]})   # UI only: it flies into the deck
 		"rally":
 			c.players[p]["attack_token"] = true
 		"share_keywords":
@@ -1098,6 +1128,7 @@ static func _passes(c, effect, u):
 	return true
 
 # Effects on a unit that fly from their source as a bolt of this colour (BattleFx "zap"; damage and drain are "hurt").
+const LIFT_OPS = {"buff": true, "grant_keyword": true, "heal": true, "add_stacks": true, "set_stats": true}
 const ZAP_KINDS = {"kill": "hurt", "recall": "magic", "obliterate": "curse", "transform": "magic", "swap_stats": "curse",
 	"steal_unit": "curse", "capture": "curse", "stun": "stun", "frostbite": "frost", "silence": "curse", "unequip": "curse"}
 
@@ -1144,6 +1175,10 @@ static func _on_target(c, effect, t, ctx, amount):
 	if (effect["op"] in ["damage", "drain"] and amount > 0) or ZAP_KINDS.has(effect["op"]):
 		# UI only (battle_fx.gd): a bolt flies from the source to the unit it hurts, removes, seizes or changes
 		c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "dst": u["uid"], "amount": amount, "kind": ZAP_KINDS.get(effect["op"], "hurt")})
+	elif LIFT_OPS.has(effect["op"]):
+		# UI only (battle_fx.gd): which units a buff, keyword, heal or stacks reached, in order, and from what
+		# (a unit, or the card that rang/was cast: a Chime, a Talisman), so each one lights up in turn
+		c.fx.append({"t": "lift", "p": p, "src": ctx.get("source", -1), "dst": u["uid"], "op": effect["op"], "card": str(ctx.get("event_card", ""))})
 	match effect["op"]:
 		"damage":
 			# spare_allies (Thyra's Hailfall): your own units take none of it but still count as surviving damage.

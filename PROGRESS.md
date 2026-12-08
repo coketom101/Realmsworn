@@ -3727,3 +3727,43 @@ Three prototypes, all built on the real battle screen; flat 2D stays the default
   Clips and the comparison sheet: /mnt/project-files/screenshots/board-3d/. Tests tests/suites/board_depth.gd.
 - Cost (cloud machine, which draws on its processor, phone layout 2400x1080; only the differences mean anything):
   see docs/designs/light_3d_board.md.
+
+## Annis rework: copies on the board (2026-12-08)
+Thomas: Annis did not play as intended. Her copies must go on the board (or turn one of your followers into the
+copy) and attack the enemy they copy, and enemies should not fight each other. He chose both copy fights.
+- Every Distorted copy now comes into play: on the board (Drowned Double, Twisted Shade, Blood Feud, Whisper Campaign
+  and others), as the unit itself (Mere Changeling, Bog Mimic, Reed Mimic, Envious Wisp) or by turning your chosen
+  follower into it (Black Water, Bitter Feud; 3-star Changeling Tide turns your weakest follower each Round Start).
+  Each copy attacks its original at once (target copied_enemy now follows the copy's `copied_from` uid).
+- Annis copies every enemy that attacks you (new trigger enemy_attacks). Sow Discord and the Discord keyword are gone
+  (icon removed); her synergy buckets are Swarm and Empower. Mirror Law makes each copy attack twice; The Drowned Court
+  (6-star) summons a copy of every enemy each Round Start.
+- Engine: distort onto `unit` with `into`, Combat.queue_summon_effects, trigger enemy_attacks (vocabulary, schema,
+  rule_fit). Tests tests/suites/annis_discord.gd (board copy, follower and self turns, champions never turn, attacker
+  copies, Changeling Tide). card_curve scores distort by count and placement.
+- 09:33 Thomas: summoned copies are Ephemeral and fade right after they strike (no board slot); followers that turn
+  into copies stay. distort param `ephemeral`, the Distorted item ends with a kill on an Ephemeral copy.
+  A fading copy grants your strongest other ally +2|+2 (Nightmare Ashen Road max stars fell 8/8 -> 4/8 without it;
+  with it 10/12, Ashen Road lv5 7/8, battles 86% vs 40 base).
+
+## Buffs you can follow, cards going into decks, seeded-card and play-style counters (2026-12-08, Thomas testing Celandine: "could not see which units got buffed", an animation when a card is added to a deck, "show the number of that said item in the deck", counters for other champions' play styles)
+- Buffs: Effects reports engine fx `lift` for every unit a buff, grant_keyword, heal, add_stacks or set_stats reaches (source unit, op, event card). src/ui/buff_fx.gd (called by BattleFx.plan after the keyword moments) lights the units up one after another (LIFT_GAP, at most MAX_LIFTS), a small bolt flies from the unit, deck pile (Chimes, Talismans) or Nexus that did it, the effect's sigil follows the unit, and that unit's +X|+Y / keyword tag moves to its own moment. Units already hit by a spell bolt keep the bolt's timing. A chime's buffs wait until its "CHIME RINGS" card has been shown (CHIME_WAIT).
+- Hand and Everywhere: Combat.change_hand_card reports fx `hand` (cost/stat change of a hand card) -> "hand_buff" steps (sigil, tag, glow on that hand card, your side only); Combat.add_everywhere reports fx `everywhere` -> a sigil on your deck pile, an "+1|+0 EVERYWHERE" callout and a glow on the unit cards in your hand.
+- Cards going into decks: shuffle_into_deck now shows on your own side too ("SHUFFLED IN xN", the cards fly from the middle into the deck); recur ("BACK ON TOP") and champions shuffled in show the same way. The pile words sit over the middle (they were cut off at the screen edge beside the left deck).
+- Seeded cards: src/content/seeded_cards.gd finds every card that matters while it waits in a deck (chime/hex/talisman flags, Armed `plant_when_drawn` keywords, whatever any card, power, relic, item or keyword shuffles into a deck; champions and self-shuffles left out) and groups them (Chimes, Talismans, Fortunes, Hexes, Charges, else the card's short name). Under each deck pile (label Seeded<side>): "2 Chimes  1 Charge"; the enemy deck shows only what you planted there.
+- Play-style counters: src/content/playstyle_counters.gd lists the counters your champions' cards keep (Worship, Held, Wyrm feasts, Blast...; the level-up counter the champion tracker's portrait ring already shows is left out, so are a later form's level-up counters) with their values, numbers already moving first, at most three. Under your deck pile only (label Tracker0; the enemy's would give away hidden cards). Both lines keep to the left column (main.fit_parts, PILE_TEXT_W); the tooltip lists everything.
+- Tools: `tools/anim_frames.gd -- <dir> full buffs` (demo steps 31-32; clip /mnt/project-files/animations/buffs_and_deck_shuffle_1x.gif), `tools/battle_fit_check.gd -- <w> <h> [touch] [phone] seeded` (deck pile with both lines; 0 failures PC and phone, edge=large too). Tests tests/suites/buffs_and_seeded.gd, effect_fx.gd.
+
+## Champion test bench and Testing (x50) rewards (2026-12-08, thread "Add a champion testing sandbox")
+Thomas: "a section where I can unlock everything for champions but I can control the level of prestige or star powers each one has, for testing" (then: "or just make XP gain and resources 50x").
+- Built on the existing sandbox profile (a separate save, everything unlocked, nothing touches the real save). On that profile the one-screen Adventure page gets a **Test** tab first: level (-10/-1/+1/+10, Lv 1/10/20/30/50), prestige tier (Normal to Diamond, per champion), stars (0-6 stars, bonus stars on/off, every star and bonus star on or off by tapping it), relic and treasure levels (1 to 10 for the equipped relics and the carried treasure), and test items on any starting card (search, only items that fit). Relics, the treasure and Marks are picked on their own tabs (the sandbox owns them all, now every treasure too). EMBARK plays the adventure with that setup; the prestige dial offers prestige adventures up to the bench tier.
+- Options > Testing switches to the testing profile and back from the same page; the profile switch keeps the device's display, sound, accessibility and control settings.
+- Rules: src/progression/test_bench.gd + Progression "champion test bench" (bench_* setters, set_relic_rank, set_treasure_level; all refuse a normal profile, and a bench entry in a normal save is ignored). Switched-off stars stay off at a prestige tier.
+- Settings > Gameplay rewards: new "Testing (x50)" economy (base:economy_test) pays currencies and champion XP x50 (economy field xp_multiplier, validated 1-100). It works on any profile, so it does change the profile it is chosen on.
+- Tests: tests/suites/test_bench.gd (6 tests). Screens: tools/test_bench_shot.gd (PC and phone).
+## Enemy intent: boss and elite warnings (2026-12-08, Thomas picked it from the "what similar card games do well" research)
+Before, enemy powers went off with no warning: a Round Start power from round 3, a Round End power or a boss's half-health phase was only seen once it had happened.
+- src/ui/enemy_intent.gd (pure data, no state change): `round_end`, `next_round`, `phase`, `summary`, `chip_text`, `describe`. Reads the enemy side's powers (Combat players[p].powers) by trigger; round conditions (`round_at_least`, a compare on {"round": true}) are checked on a clone one round on; used-up per_game / per_adventure limits drop a power; other conditions are read as they stand now and say "if its condition still holds".
+- Battle bar: an amber INTENT chip ("NEXT ROUND: <power> +n", or ROUND END / AT N HEALTH) after the enemy effect chip (main._intent_chip, name IntentChip); hover or tap lists everything. Not shown in replays or hotseat.
+- Enemy Nexus: a boss phase still to come is drawn under the number as an amber diamond and "PHASE N" (HudWidgets.phase_at), with the phase powers in the orb's tooltip.
+- Screenshot scenario `enemy_intent`; tests tests/suites/enemy_intent.gd. battle_fit_check 0 failures at 1280x800 and 2400x1080 touch phone.

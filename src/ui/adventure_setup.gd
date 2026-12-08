@@ -31,6 +31,8 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
 const DeckBanner = preload("res://src/ui/deck_banner.gd")
+const TestBenchTab = preload("res://src/ui/test_bench_tab.gd")
+const TestBench = preload("res://src/progression/test_bench.gd")
 
 var menus
 var ui
@@ -42,6 +44,7 @@ var body_scroll = null   # the tab body's scroll list (tests read it)
 var picker = null        # AdventurePicker (the paged adventure choice)
 var tab_strip = null     # phones: the tab row's sideways scroll list
 var _tab_scroll = 0
+var bench = null         # TestBenchTab (the TEST tab, testing profile only)
 
 func _init(menu_screens):
 	menus = menu_screens
@@ -150,12 +153,14 @@ func show():
 	if not db().champions.has(id):
 		menus.show_adventures()
 		return
+	if not tabs_for().any(func(t): return t[0] == tab):
+		tab = "relics"   # e.g. the Test tab after leaving the testing profile
 	var keep = body_scroll.scroll_vertical if ui.screen == "adventure_setup" and is_instance_valid(body_scroll) else 0
 	_tab_scroll = tab_strip.scroll_horizontal if ui.screen == "adventure_setup" and is_instance_valid(tab_strip) else 0
 	tab_strip = null
 	ui.screen = "adventure_setup"
 	menus.selected_champion = id
-	var page = menus._header(title() + "  -  Get ready", true, back)
+	var page = menus._header(title() + ("  -  TESTING" if testing() else "  -  Get ready"), true, back)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	# astralab's Play local layout (Realmsworn 2.0): a centred column with two panels side by side (the champion
 	# and the adventure on the left, its relics/stars/Mark on the right) and the START bar under them.
@@ -223,6 +228,10 @@ func show():
 			_looks_tab(body, id)
 		"options":
 			_options_tab(body)
+		"test":
+			if bench == null:
+				bench = TestBenchTab.new(self)
+			bench.draw(body, id)
 		"stars":
 			_stars_tab(body, id)
 		"marks":
@@ -247,9 +256,43 @@ func show():
 # A mode builds its own map and may offer only some champions (chosen on its own list), so a mode's setup has no
 # Champion or Adventure tab.
 func tabs_for() -> Array:
+	var out = TABS
 	if plan.get("mode", "") != "":
-		return TABS.filter(func(t): return t[0] != "adventure" and t[0] != "champion")
-	return TABS
+		out = TABS.filter(func(t): return t[0] != "adventure" and t[0] != "champion")
+	if testing():
+		out = [["test", "Test"]] + out   # the testing profile's champion test bench comes first
+	return out
+
+# ---------- the testing profile (the sandbox profile: a separate save with everything unlocked) ----------
+func testing() -> bool:
+	return TestBench.active(ui.profile)
+
+# Switches to the testing profile and opens this champion's TEST tab (Options > Testing).
+func enter_testing():
+	_switch_profile("sandbox", "test")
+	ui.message = "Testing profile: everything is unlocked and nothing here changes your real save."
+
+func leave_testing():
+	_switch_profile("default", "relics")
+	ui.message = "Back on your own profile."
+
+func _switch_profile(name, start_tab):
+	var champ = champion()
+	var keep = plan.duplicate(true)
+	ui.use_profile(name)
+	if not db().champions.has(champ) or prog().why_locked(champ) != "":
+		open_home()
+		return
+	plan = keep
+	plan["prestige"] = 0
+	plan["journey"] = leg_for_adventure(champ, str(plan.get("adventure", ""))) if plan.get("mode", "") == "" else -1
+	if plan.get("mode", "") == "" and db().adventures.has(str(plan.get("adventure", ""))) and prog().why_adventure_locked(plan["adventure"]) != "":
+		var next = next_leg(champ)
+		plan["adventure"] = str(next.get("adventure", ""))
+		plan["journey"] = int(next.get("index", -1))
+	tab = start_tab
+	menus.relic_pick_slot = -1
+	show()
 
 func set_tab(t):
 	if t == "adventure":
@@ -1040,6 +1083,7 @@ func set_look(champ, slot, id):
 
 # ---------- one screen: the Options tab (curses and a duo partner) ----------
 func _options_tab(body):
+	_testing_section(body)
 	var won = int(ui.profile.get("adventures", {}).get("won", 0))
 	plan["curses"] = RunExtras.valid_curses(db(), plan.get("curses", []), won)
 	if not db().curses.is_empty():
@@ -1085,6 +1129,19 @@ func _options_tab(body):
 	all.sort_custom(func(a, b): return str(db().champions[a]["name"]) < str(db().champions[b]["name"]))
 	for champ in all:
 		LazyList.slot(flow2, Vector2(132, 184 + 22), _partner_pick.bind(champ, second))
+
+# Options > Testing: the way into (and out of) the testing profile from this page.
+func _testing_section(body):
+	var on = testing()
+	body.add_child(UITheme.SectionTitle.new("Testing", "testing profile on" if on else "your own profile"))
+	var line = ui._add_label(body, "The testing profile is a separate save: every champion, star, relic, Mark and treasure unlocked, and its Test tab sets each champion's level, prestige tier, stars and items. Your real save never changes there." if not on else "You are on the testing profile. Its Test tab sets this champion up; your real save is untouched.", 12, UITheme.DIM)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var b = ui._add_button(body, "Back to my profile" if on else "Switch to the testing profile", leave_testing if on else enter_testing)
+	b.name = "TestingProfile"
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.custom_minimum_size = Vector2(260, 56 if UITheme.phone_pages else 40)
+	if not on:
+		UITheme.primary(b)
 
 func _partner_pick(slot, champ, chosen):
 	var c = db().champions[champ]

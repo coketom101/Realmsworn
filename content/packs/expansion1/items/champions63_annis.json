@@ -13,7 +13,7 @@
       "weight": 0,
       "power": 2,
       "health": 2,
-      "text": "+2|+2. When summoned: I get a random keyword and fight the enemy I was copied from.",
+      "text": "+2|+2. When summoned: Get a random keyword, attack my original. If Ephemeral, fade: strongest other ally gets +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -91,29 +91,6 @@
               "amount": 1
             },
             {
-              "op": "duel",
-              "target": "copied_enemy",
-              "fighter": "self"
-            },
-            {
-              "op": "discord",
-              "conditions": [
-                {
-                  "type": "any",
-                  "conditions": [
-                    {
-                      "type": "champion_on_board",
-                      "card": "expansion1:annis_2"
-                    },
-                    {
-                      "type": "champion_on_board",
-                      "card": "expansion1:annis_3"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
               "op": "buff",
               "target": "self",
               "power": 2,
@@ -128,6 +105,49 @@
                       "card": "expansion1:annis_3"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "op": "duel",
+              "target": "copied_enemy",
+              "fighter": "self"
+            },
+            {
+              "op": "duel",
+              "target": "copied_enemy",
+              "fighter": "self",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "annis_mirror_law"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "event_unit_has_keyword",
+                  "keyword": "ephemeral"
+                }
+              ]
+            },
+            {
+              "op": "kill",
+              "target": "self",
+              "conditions": [
+                {
+                  "type": "event_unit_has_keyword",
+                  "keyword": "ephemeral"
                 }
               ]
             }

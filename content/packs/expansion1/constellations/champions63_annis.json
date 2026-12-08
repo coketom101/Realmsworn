@@ -46,7 +46,7 @@
         },
         {
           "id": "s3",
-          "name": "3 Stars: Spoils of Spite",
+          "name": "3 Stars: Changeling Tide",
           "kind": "star",
           "star": 3,
           "x": 2,
@@ -152,7 +152,7 @@
             "items": [
               {
                 "card": "expansion1:mirror_hex",
-                "item": "base:item_spark_rune"
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -172,7 +172,8 @@
           "effect": {
             "rerolls": 1,
             "perks": {
-              "card_options": 1
+              "support_options": 1,
+              "support_item_bonus": 1
             }
           }
         },
@@ -215,7 +216,7 @@
           },
           "effect": {
             "powers": [
-              "base:bonus_wonder_removal"
+              "base:bonus_wonder_swarm"
             ]
           }
         },

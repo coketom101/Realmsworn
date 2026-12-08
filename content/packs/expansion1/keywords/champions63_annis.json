@@ -2,16 +2,9 @@
   "schema_version": 1,
   "keywords": [
     {
-      "id": "expansion1:discord",
-      "name": "Discord",
-      "text": "Sow Discord: The strongest enemy makes a free attack on another random enemy, which strikes back if it lives.",
-      "ai_value": 0.6,
-      "board_fx": "runes"
-    },
-    {
       "id": "expansion1:distorted",
       "name": "Distorted",
-      "text": "A Distorted copy is an enemy unit's card with +2|+2 and a random keyword (Overwhelm, Quick Attack, Tough, Challenger, Lifesteal, Regeneration or Fearsome). When summoned, it fights the enemy it was copied from, striking first. Once Annis has levelled, it also Sows Discord.",
+      "text": "A Distorted copy is an enemy unit's card with +2|+2 and a random keyword (Overwhelm, Quick Attack, Tough, Challenger, Lifesteal, Regeneration or Fearsome). When it comes into play, it attacks the enemy it was copied from, striking first. Summoned copies are Ephemeral and fade after they strike; a unit that turns into a copy stays. Only followers are copied, and copies never copy.",
       "ai_value": 0.6,
       "board_fx": "runes"
     }

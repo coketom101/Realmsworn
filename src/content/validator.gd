@@ -333,6 +333,8 @@ func _card_items(list, w, extra):
 func _economy(e, extra):
 	if e.has("multiplier") and not _int_range(e["multiplier"], 1, 100):
 		_err("multiplier must be 1 to 100")
+	if e.has("xp_multiplier") and not _int_range(e["xp_multiplier"], 1, 100):
+		_err("xp_multiplier must be 1 to 100")
 	if e.has("wild_fragment_substitute") and typeof(e["wild_fragment_substitute"]) != TYPE_BOOL:
 		_err("wild_fragment_substitute must be true or false")
 	_bundle(e.get("per_battle_win", {}), "per battle win", extra, false)

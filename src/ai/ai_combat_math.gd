@@ -58,6 +58,12 @@ static func _hit(body, amount):
 	body[0] -= amount
 	return amount
 
+# Whether `amount` of non-combat damage kills the unit (Barrier and Tough count; Deathless does not die).
+static func dies_to(c, u, amount):
+	var body = _body(c, u, 0)
+	_hit(body, amount)
+	return _dead(body)
+
 static func _dead(body):
 	if body[0] > 0:
 		return false

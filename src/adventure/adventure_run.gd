@@ -1038,7 +1038,19 @@ func enemy_scaling():
 		out["stats_from_powers"] = ((NIGHTMARE_THREAT if tuning >= 3 else NIGHTMARE_THREAT_V2) if nightmare else THREAT).duplicate()
 	elif nightmare:
 		out["stats_from_powers"] = STATS_FROM_POWERS.duplicate()
-	var own = adv.get("enemy_scaling", {})
+	_merge_scaling(out, adv.get("enemy_scaling", {}), v2)
+	# "enemy_scaling_from": {"<tuning>": {...}} changes that apply only from that enemy rules version on, so a battle
+	# saved before the change replays with the numbers it started with (feel pass, ENEMY_TUNING 4).
+	var later = adv.get("enemy_scaling_from", {})
+	if typeof(later) == TYPE_DICTIONARY:
+		var versions = later.keys()
+		versions.sort_custom(func(a, b): return int(a) < int(b))
+		for k in versions:
+			if tuning >= int(k):
+				_merge_scaling(out, later[k], v2)
+	return out
+
+static func _merge_scaling(out, own, v2):
 	if typeof(own) == TYPE_DICTIONARY:
 		for k in own:
 			if k == "nexus":
@@ -1055,7 +1067,6 @@ func enemy_scaling():
 				if full.has(k):
 					full[k] = float(sfp[k])
 			out["stats_from_powers"] = full
-	return out
 
 # x in the stats_from_powers rule (0 when the adventure does not use it).
 func enemy_power_growth() -> float:

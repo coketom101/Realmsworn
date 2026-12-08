@@ -552,6 +552,27 @@ def validate_duos(duos, power_ids, champ_ids):
             errs.append(f"{did}: priority must be 0 to 1000")
     return errs
 
+def _scaling_errors(aid, label, block):
+    """Errors in one enemy_scaling block (also each enemy_scaling_from version block)."""
+    errs = []
+    for k, v in block.items():
+        if k == "nexus":   # enemy Nexus multiplier per stop type (AdventureRun.NEXUS_MULT)
+            if not isinstance(v, dict) or any(t not in COMBAT_NODES or not isinstance(m, (int, float)) or not 0.1 <= m <= 10 for t, m in v.items()):
+                errs.append(f"{aid}: {label} nexus must map encounter, elite or boss to 0.1-10")
+            continue
+        if k in ("stats_from_powers", "threat"):   # threat: enemy rules version 2 (AdventureRun.THREAT)
+            if not isinstance(v, dict):
+                errs.append(f"{aid}: {label} {k} must be an object")
+                continue
+            for k2, v2 in v.items():
+                if k2 not in ("start", "per", "max", "stats", "effects", "gems") or not isinstance(v2, (int, float)) or not 0 <= v2 <= 20:
+                    errs.append(f"{aid}: {label} {k} {k2} must be start, per, max, stats, effects or gems, 0 to 20")
+            continue
+        if k not in ("per_power", "per_support", "per_item", "max") or not isinstance(v, (int, float)) or not 0 <= v <= 200:
+            errs.append(f"{aid}: {label} {k} must be per_power, per_support, per_item or max, 0 to 200")
+    return errs
+
+
 def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), adv_ids=frozenset()):
     aid = adv.get("id", "?")
     errs = []
@@ -573,21 +594,14 @@ def validate_adventure(adv, cards, deck_ids, power_ids, champ_ids=frozenset(), a
         errs.append(f"{aid}: node_effects must be true or false")
     if "stop_tiers" in adv and not isinstance(adv["stop_tiers"], bool):
         errs.append(f"{aid}: stop_tiers must be true or false")
-    for k, v in adv.get("enemy_scaling", {}).items():
-        if k == "nexus":   # enemy Nexus multiplier per stop type (AdventureRun.NEXUS_MULT)
-            if not isinstance(v, dict) or any(t not in COMBAT_NODES or not isinstance(m, (int, float)) or not 0.1 <= m <= 10 for t, m in v.items()):
-                errs.append(f"{aid}: enemy_scaling nexus must map encounter, elite or boss to 0.1-10")
-            continue
-        if k in ("stats_from_powers", "threat"):   # threat: enemy rules version 2 (AdventureRun.THREAT)
-            if not isinstance(v, dict):
-                errs.append(f"{aid}: enemy_scaling {k} must be an object")
-                continue
-            for k2, v2 in v.items():
-                if k2 not in ("start", "per", "max", "stats", "effects", "gems") or not isinstance(v2, (int, float)) or not 0 <= v2 <= 20:
-                    errs.append(f"{aid}: enemy_scaling {k} {k2} must be start, per, max, stats, effects or gems, 0 to 20")
-            continue
-        if k not in ("per_power", "per_support", "per_item", "max") or not isinstance(v, (int, float)) or not 0 <= v <= 200:
-            errs.append(f"{aid}: enemy_scaling {k} must be per_power, per_support, per_item or max, 0 to 200")
+    scalings = [("enemy_scaling", adv.get("enemy_scaling", {}))]
+    later = adv.get("enemy_scaling_from", {})   # {"<enemy rules version>": {same keys}} (AdventureRun.enemy_scaling)
+    if not isinstance(later, dict) or any(not str(t).isdigit() or not isinstance(b, dict) for t, b in later.items()):
+        errs.append(f"{aid}: enemy_scaling_from must map enemy rules versions (\"4\") to enemy_scaling objects")
+        later = {}
+    scalings += [(f"enemy_scaling_from {t}", b) for t, b in later.items()]
+    for label, block in scalings:
+        errs += _scaling_errors(aid, label, block)
     mut = adv.get("mutators", {})
     for key in ("enemy_powers", "player_powers"):
         errs += [f"{aid}: mutator {key} has unknown power {p}" for p in mut.get(key, []) if p not in power_ids]

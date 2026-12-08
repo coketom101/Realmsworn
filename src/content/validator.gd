@@ -1039,31 +1039,17 @@ func _adventure(a, extra):
 		_err("node_effects must be true or false")
 	if a.has("stop_tiers") and typeof(a["stop_tiers"]) != TYPE_BOOL:
 		_err("stop_tiers must be true or false")
-	var scaling = a.get("enemy_scaling", {})
-	if typeof(scaling) != TYPE_DICTIONARY:
-		_err("enemy_scaling must be an object")
+	_check_scaling(a.get("enemy_scaling", {}), "enemy_scaling")
+	# "enemy_scaling_from": {"<enemy rules version>": {same keys}} (AdventureRun.enemy_scaling)
+	var later = a.get("enemy_scaling_from", {})
+	if typeof(later) != TYPE_DICTIONARY:
+		_err("enemy_scaling_from must be an object")
 	else:
-		for k in scaling:
-			if k == "nexus":
-				var nm = scaling[k]
-				if typeof(nm) != TYPE_DICTIONARY:
-					_err("enemy_scaling nexus must be an object")
-					continue
-				for t in nm:
-					if not Vocab.COMBAT_NODE_TYPES.has(t) or not typeof(nm[t]) in [TYPE_INT, TYPE_FLOAT] or float(nm[t]) < 0.1 or float(nm[t]) > 10:
-						_err("enemy_scaling nexus %s must be encounter, elite or boss, 0.1 to 10" % str(t))
-				continue
-			if k == "stats_from_powers" or k == "threat":
-				var sfp = scaling[k]
-				if typeof(sfp) != TYPE_DICTIONARY:
-					_err("enemy_scaling %s must be an object" % k)
-					continue
-				for k2 in sfp:
-					if not Vocab.STATS_FROM_POWERS_KEYS.has(k2) or not typeof(sfp[k2]) in [TYPE_INT, TYPE_FLOAT] or float(sfp[k2]) < 0 or float(sfp[k2]) > 20:
-						_err("enemy_scaling %s %s must be one of %s, 0 to 20" % [k, str(k2), Vocab.STATS_FROM_POWERS_KEYS])
-				continue
-			if not Vocab.ENEMY_SCALING_KEYS.has(k) or not typeof(scaling[k]) in [TYPE_INT, TYPE_FLOAT] or float(scaling[k]) < 0 or float(scaling[k]) > 200:
-				_err("enemy_scaling %s must be one of %s, 0 to 200" % [str(k), Vocab.ENEMY_SCALING_KEYS])
+		for v in later:
+			if not str(v).is_valid_int():
+				_err("enemy_scaling_from keys must be enemy rules versions such as \"4\"")
+			else:
+				_check_scaling(later[v], "enemy_scaling_from " + str(v))
 	var mut = a.get("mutators", {})
 	if typeof(mut) != TYPE_DICTIONARY:
 		_err("mutators must be an object")
@@ -1743,3 +1729,30 @@ func _journey(e, extra):
 	for leg in e.get("legs", []):
 		if typeof(leg) != TYPE_DICTIONARY or (leg.has("adventure") and not _has(db.adventures, str(leg["adventure"]), extra, "adventures")):
 			_err("a leg names an unknown adventure")
+
+# One enemy_scaling block (also each enemy_scaling_from version block).
+func _check_scaling(scaling, label):
+	if typeof(scaling) != TYPE_DICTIONARY:
+		_err(label + " must be an object")
+	else:
+		for k in scaling:
+			if k == "nexus":
+				var nm = scaling[k]
+				if typeof(nm) != TYPE_DICTIONARY:
+					_err(label + " nexus must be an object")
+					continue
+				for t in nm:
+					if not Vocab.COMBAT_NODE_TYPES.has(t) or not typeof(nm[t]) in [TYPE_INT, TYPE_FLOAT] or float(nm[t]) < 0.1 or float(nm[t]) > 10:
+						_err(label + " nexus %s must be encounter, elite or boss, 0.1 to 10" % str(t))
+				continue
+			if k == "stats_from_powers" or k == "threat":
+				var sfp = scaling[k]
+				if typeof(sfp) != TYPE_DICTIONARY:
+					_err(label + " %s must be an object" % k)
+					continue
+				for k2 in sfp:
+					if not Vocab.STATS_FROM_POWERS_KEYS.has(k2) or not typeof(sfp[k2]) in [TYPE_INT, TYPE_FLOAT] or float(sfp[k2]) < 0 or float(sfp[k2]) > 20:
+						_err(label + " %s %s must be one of %s, 0 to 20" % [k, str(k2), Vocab.STATS_FROM_POWERS_KEYS])
+				continue
+			if not Vocab.ENEMY_SCALING_KEYS.has(k) or not typeof(scaling[k]) in [TYPE_INT, TYPE_FLOAT] or float(scaling[k]) < 0 or float(scaling[k]) > 200:
+				_err(label + " %s must be one of %s, 0 to 200" % [str(k), Vocab.ENEMY_SCALING_KEYS])

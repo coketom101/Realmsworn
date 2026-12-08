@@ -56,6 +56,8 @@ var _granted = {}        # side -> keywords an earlier effect of the card being 
 var _rallying = false    # the card being scored Rallies: its this-round attack buffs pay off now
 var _planted = false     # the card being scored has just planted Fortunes (hexes) near the top of the enemy deck
 var _death_depth = 0     # death payoffs that score effects do not recurse
+var _picks = []          # every pick of the card being scored (throw_equipment reads the thrower and the target)
+var _wake_depth = 0      # sleeper wake payoffs that score effects do not recurse
 
 func _init(style = "midrange", level = "normal", extra_weights = {}):
 	personality = style if Personality.STYLES.has(style) else "midrange"
@@ -375,11 +377,31 @@ func _card_unit_value(c, p, card_id):
 	for kw in info.get("keywords", []):
 		v += CMath.keyword_worth(c, kw)
 	v += _recurring_abilities(info)
+	v += _sleeper_bonus(c, p, info, v)
 	if info.get("champion", false):
 		v += 3.0 * float(_w["champion"])
 	if info.get("keywords", []).has("ephemeral"):
 		v *= 0.5
 	return v
+
+# A sleeper (0|6 Immobile with Thaw that wakes into a giant) is worth part of what it wakes into, less for each
+# stack it still has to lose.
+func _sleeper_bonus(c, p, info, now):
+	if _wake_depth > 0:
+		return 0.0
+	for ab in info.get("abilities", []):
+		if typeof(ab) != TYPE_DICTIONARY or ab.get("trigger", "") != "on_stacks_gone":
+			continue
+		for fx in ab.get("effects", []):
+			if typeof(fx) == TYPE_DICTIONARY and fx.get("op", "") == "transform" and fx.get("target", "") == "self":
+				_wake_depth += 1
+				var woken = _card_unit_value(c, p, fx.get("card", ""))
+				_wake_depth -= 1
+				var stacks = 0
+				for n in info.get("stacks", {}).values():
+					stacks += int(n)
+				return max(0.0, woken - now) * 0.6 / (1.0 + 0.35 * max(1, stacks))
+	return 0.0
 
 # ---------- look-ahead (hard; normal uses it for combat tricks and answers) ----------
 # Plays `action` on a copy and lets it settle: spells resolve, the opponent blocks from its visible board,
@@ -983,10 +1005,18 @@ func _score_list(c, p, effects, target, targets = [], source = -1):
 	var saved = counters.duplicate()
 	var outer = [_granted.duplicate(true), _rallying, _planted]
 	var total = 0.0
+	var outer_picks = _picks
+	_picks = targets
+	var first = true
 	for e in effects:
 		if typeof(e) != TYPE_DICTIONARY:
 			continue
-		if targets.size() > 1 and e.get("target", "") in MULTI_PICKS:
+		var rider = not first
+		first = false
+		if rider and _nothing_to_hit(c, p, e, target, source):
+			# A rider with nothing to reach ("Advance your landmarks 1" with none in play) costs nothing.
+			pass
+		elif targets.size() > 1 and e.get("target", "") in MULTI_PICKS and not e.has("thrower"):
 			# each pick of a multi-target spell is scored as if it were the only target
 			var one = e.duplicate()
 			one["target"] = "chosen"
@@ -1017,12 +1047,30 @@ func _score_list(c, p, effects, target, targets = [], source = -1):
 			"repeat", "choose_random":
 				if JSON.stringify(e).contains("\"within\": 3") or JSON.stringify(e).contains("\"within\":3"):
 					_planted = true
+	_picks = outer_picks
 	counters.clear()
 	counters.merge(saved)
 	_granted = outer[0]
 	_rallying = outer[1]
 	_planted = outer[2]
 	return total
+
+# Group riders that would reach nothing right now: no landmark to advance, no ally or enemy that passes the filters.
+# (Everywhere buffs still reach cards in hand and deck, so they are scored as usual.)
+const GROUP_SPECS = ["all_allies", "all_enemies", "all_units", "other_allies", "all_equipped_allies", "ally_champions"]
+const LANDMARK_SPECS = ["all_ally_landmarks", "all_enemy_landmarks", "soonest_ally_landmark"]
+
+func _nothing_to_hit(c, p, e, target, source):
+	if e.get("everywhere", false) or not e.get("conditions", []).is_empty():
+		return false
+	var spec = str(e.get("target", ""))
+	if spec in LANDMARK_SPECS:
+		if spec == "all_enemy_landmarks":
+			return c.landmark_ids(1 - p).is_empty()
+		return c.landmark_ids(p).is_empty()
+	if spec in GROUP_SPECS and e.get("op", "") in ["buff", "grant_keyword", "add_stacks", "remove_keyword", "heal", "frostbite", "stun"]:
+		return _affected(c, p, e, target, source).is_empty()
+	return false
 
 static func _equip_worth(info):
 	return 1.0 + float(info.get("power", 0)) + 0.8 * float(info.get("health", 0)) + info.get("keywords", []).size() + 1.5 * info.get("abilities", []).size()
@@ -1367,17 +1415,20 @@ func _score_op(c, p, e, target, depth, source):
 				fs += h["share"] * _disable_gain(c, p, h["u"], op)
 			return fs if fs != 0.0 else -1.0
 		"add_stacks":
-			var kwv = CMath.keyword_worth(c, e.get("keyword", ""))
+			var kw3 = e.get("keyword", "")
+			var kwv = CMath.keyword_worth(c, kw3)
 			var amount = _amount(c, p, e, target)
 			var spec3 = e.get("target", "chosen")
 			if u != null and spec3 == "chosen":
-				return kwv * amount if mine else -kwv * amount
+				return (kwv * amount + _wake_gain(c, u, kw3, amount)) if mine else -kwv * amount
 			var hits3 = _affected(c, p, e, target, source)
+			var reach3 = _everywhere_reach(c, p, e, target, source, kwv * amount) if e.get("everywhere", false) else 0.0
 			if hits3.is_empty():
-				return -1.0
-			var tot3 = 0.0
+				return reach3 if reach3 > 0.0 else -1.0
+			var tot3 = reach3
 			for h in hits3:
-				tot3 += h["share"] * kwv * amount * (1.0 if h["u"]["owner"] == p else -1.0)
+				var mine3 = h["u"]["owner"] == p
+				tot3 += h["share"] * (kwv * amount * (1.0 if mine3 else -1.0) + (_wake_gain(c, h["u"], kw3, amount) if mine3 else 0.0))
 			return tot3
 		"spend_stacks":
 			var spent = 0.0
@@ -1425,7 +1476,8 @@ func _score_op(c, p, e, target, depth, source):
 			return ex
 		"throw_equipment":
 			# Hellbreak: the thrower's equipment hits for its Power (+bonus) and usually leaves it for the round.
-			var tctx = {"player": p, "source": source, "event_unit": source, "target": target}
+			var tctx = {"player": p, "source": source, "event_unit": source, "target": target,
+				"targets": _picks if not _picks.is_empty() else [target]}
 			var tv = 0.0
 			for th in Effects.targets(c, e.get("thrower", "self"), tctx):
 				var tu = c.find_unit(th) if typeof(th) == TYPE_INT else null
@@ -1437,10 +1489,18 @@ func _score_op(c, p, e, target, depth, source):
 					if hu == null or hu["owner"] == p:
 						continue
 					tv += _damage_delta(c, p, hu, hit, e.get("target", "") == "chosen2" or e.get("target", "") == "chosen")
-					for sub in e.get("then", []):
-						tv += 0.6 * _score_effect(c, p, sub, hu["uid"], depth + 1, source)
-				if not e.get("keep", false):
-					tv -= 0.3 * _equip_worth(c.card(tu["equip"]))
+					# a hit that kills leaves nothing for the rider (Stun) to land on
+					if not CMath.dies_to(c, hu, hit):
+						for sub in e.get("then", []):
+							tv += 0.6 * _score_effect(c, p, sub, hu["uid"], depth + 1, source)
+				# Homing gear flies back; otherwise it goes back to hand (paid again later) or is destroyed.
+				var keep = e.get("keep", false)
+				for kw in c.card(tu["equip"]).get("keywords", []):
+					if c.db.keywords.get(kw, {}).get("return_on_throw", false):
+						keep = true
+				if not keep:
+					var gear = c.card(tu["equip"])
+					tv -= (0.6 * _equip_worth(gear)) if str(e.get("into", "hand")) == "destroy" else (0.4 * float(gear.get("cost", 0)) + 0.5)
 			return tv if tv != 0.0 else -1.0
 		"equip_from_hand":
 			# Hot Swap: a free equipment play from hand (its on_equip effects fire again).
@@ -1973,8 +2033,8 @@ func _score_grant(c, p, e, target, depth, source):
 			return -2.0
 		# Corrupted kills a 1-health unit at the next Round Start; otherwise it is slow attrition.
 		return _value(c, u) if c.health_of(u) <= 1 else 1.0 + 0.4 * _value(c, u)
-	var total = 0.0
 	var worth = max(0.2, CMath.keyword_worth(c, kw))
+	var total = _everywhere_reach(c, p, e, target, source, worth) if permanent and e.get("everywhere", false) else 0.0
 	for h in _affected(c, p, e, target, source):
 		var hu = h["u"]
 		if hu["owner"] != p or c.has_kw(hu, kw):
@@ -1990,9 +2050,14 @@ func _score_grant(c, p, e, target, depth, source):
 func _score_buff(c, p, e, target, source):
 	var permanent = e.get("duration", "round") == "permanent"
 	var hits = _affected(c, p, e, target, source)
+	var reach = 0.0
+	if permanent and e.get("everywhere", false):
+		var dp0 = c.effect_amount(p, _amount(c, p, e, target, "power"))
+		var dh0 = c.effect_amount(p, _amount(c, p, e, target, "health"))
+		reach = _everywhere_reach(c, p, e, target, source, 0.9 * dp0 + 0.8 * dh0)
 	if hits.is_empty():
-		return -1.0
-	var total = 0.0
+		return reach if reach > 0.0 else -1.0
+	var total = reach
 	for h in hits:
 		var hu = h["u"]
 		var dp = c.effect_amount(p, _amount(c, p, e, target, "power"))
@@ -2008,6 +2073,64 @@ func _score_buff(c, p, e, target, source):
 			d = 0.15 * (dp + dh)
 		total += h["share"] * (d if hu["owner"] == p else -d)
 	return total
+
+# Sleepers (Thyra's Thaw and the like): taking stacks off one of your units whose "when the last one goes" ability
+# wakes it (transform, Frostbite all...) brings that payoff closer; taking the last ones off pays it now.
+func _wake_gain(c, u, kw, amount):
+	if amount >= 0 or _wake_depth > 0 or not c.has_kw(u, kw):
+		return 0.0
+	var payoff = _wake_payoff(c, u, kw)
+	if payoff <= 0.0:
+		return 0.0
+	var left = c.stacks_of(u, kw)
+	if left <= -amount:
+		return payoff
+	return payoff * float(-amount) / float(left + 1)
+
+func _wake_payoff(c, u, kw):
+	var total = 0.0
+	_wake_depth += 1
+	for ab in c.card(u["card"]).get("abilities", []):
+		if typeof(ab) != TYPE_DICTIONARY or ab.get("trigger", "") != "on_stacks_gone":
+			continue
+		for fx in ab.get("effects", []):
+			if typeof(fx) != TYPE_DICTIONARY:
+				continue
+			if fx.get("op", "") == "transform" and fx.get("target", "") == "self":
+				total += max(0.0, _card_unit_value(c, u["owner"], fx.get("card", "")) - _value(c, u))
+			else:
+				total += max(0.0, _score_effect(c, u["owner"], fx, u["uid"], 1, u["uid"]))
+	_wake_depth -= 1
+	return total
+
+# Everywhere buffs (Combat.add_everywhere) also reach the matching unit cards in hand and in the deck, so a buff for
+# "your drakes" or "Hinako" is worth something while they are still in hand. Which cards it reaches follows
+# Effects._record_everywhere; a card in hand counts most, deck cards less (they may never be drawn).
+func _everywhere_reach(c, p, e, target, source, per_card):
+	if per_card <= 0.0:
+		return 0.0
+	var spec = str(e.get("target", ""))
+	var only = {}
+	if Effects.EVERYWHERE_GROUPS.has(spec):
+		only = Effects.EVERYWHERE_GROUPS[spec].duplicate()
+	else:
+		var u = c.find_unit(source if spec == "self" else target)
+		if u == null or u["owner"] != p or u["uid"] == STAND_IN:
+			return 0.0
+		only["card"] = c.db.base_of(c.db.strip_mods(u["card"]))
+	for k in ["with_subtype", "without_subtype", "with_keyword", "without_keyword"]:
+		if e.has(k):
+			only[k] = e[k]
+	var entry = {"only": only}
+	var in_hand = 0
+	for id in c.players[p]["hand"]:
+		if c.everywhere_fits(entry, id):
+			in_hand += 1
+	var in_deck = 0
+	for id in c.players[p]["deck"]:
+		if c.everywhere_fits(entry, id):
+			in_deck += 1
+	return per_card * (0.8 * in_hand + 0.3 * min(in_deck, 5))
 
 # How much a temporary +X|+Y on a unit in combat changes the trade it is in (side p's view).
 func _combat_swing(c, p, u, bonus):

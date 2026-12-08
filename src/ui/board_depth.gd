@@ -91,17 +91,33 @@ static func to_basis(m: Array) -> Basis:
 # ---------- dressing the battle screen (main._refresh calls this after every redraw) ----------
 static func dress(host):
 	var tilt = _find(host, "BoardTilt")
+	var copy = _find(host, "BoardTiltCopy")
 	if not tilted() or host.screen != "combat" or not is_instance_valid(host.hand_holder):
 		if tilt != null:
 			tilt.queue_free()
 			tilt.name = "BoardTiltOld"
+		if copy != null:
+			copy.queue_free()
+			copy.name = "BoardTiltCopyOld"
+		_lift_front(host, false)
 	else:
 		if tilt == null:
 			tilt = Tilt.new()
 			tilt.name = "BoardTilt"
 			tilt.host = host
 			host.add_child(tilt)
+		# a fresh copy of the screen just before the tilt reads it: Godot copies the screen once per frame for
+		# screen-reading shaders, so an effect drawn under the table that reads it too (the painted effects' ring of
+		# bent air) would otherwise leave the tilt with a copy taken before the effects
+		if copy == null:
+			copy = BackBufferCopy.new()
+			copy.name = "BoardTiltCopy"
+			copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+			copy.z_index = Tilt.Z
+			host.add_child(copy)
+		host.move_child(copy, -1)
 		host.move_child(tilt, -1)
+		_lift_front(host, true)
 		tilt.lamp_on = lit()
 		# panels, the hand and the choice cards stay flat in front of the tilted table
 		for c in host.screen_root.get_children():
@@ -128,6 +144,11 @@ static func dress(host):
 	elif b3 == null:
 		b3 = Board3D.new()
 		b3.name = "Board3D"
+		if UITheme.touch:
+			# phones: the 3D view at 70% of the screen's pixels and smaller card faces (their screens are dense
+			# enough that the cards stay sharp, and it saves fill and video memory)
+			b3.view_res = PHONE_VIEW_RES
+			b3.face_scale = PHONE_FACE_SCALE
 		host.add_child(b3)
 		b3.setup(host, host.get_viewport().size, not UITheme.touch, 13)
 		b3.mirror(host)
@@ -136,6 +157,26 @@ static func dress(host):
 			_add_shadow(host.unit_widgets[uid], 0.0)
 		for w in host.hand_widgets:
 			_add_shadow(w, 0.6)
+
+# Layers that sit over the battle (the VS intro, the gear menu, the result veil, the cheerleader, the pet) stay
+# flat in front of the tilted table: anything from z 40 up to the tilt is moved in front of it while the table is
+# tilted (and back after). The aim layer stays under it: its arrows point at the tilted cards.
+static func _lift_front(host, on):
+	var all = host.get_children()
+	if is_instance_valid(host.screen_root):
+		all.append_array(host.screen_root.get_children())
+	for c in all:
+		if not (c is CanvasItem) or c == host.aim or str(c.name).begins_with("BoardTilt"):
+			continue
+		if on and c.z_index >= 40 and c.z_index < Tilt.FRONT_Z and not c.has_meta("tilt_z"):
+			c.set_meta("tilt_z", c.z_index)
+			c.z_index = Tilt.FRONT_Z
+		elif not on and c.has_meta("tilt_z"):
+			c.z_index = c.get_meta("tilt_z")
+			c.remove_meta("tilt_z")
+
+const PHONE_VIEW_RES = 0.7
+const PHONE_FACE_SCALE = 1.5
 
 static func _find(host, n) -> Variant:
 	for c in host.get_children():
@@ -213,6 +254,7 @@ static func screen_point(region: Rect2, p: Vector2) -> Vector2:
 class Tilt extends ColorRect:
 	var BD = load("res://src/ui/board_depth.gd")
 	const FRONT_Z = 60   # drawn after the tilt (the old screen of a redraw sits at 30, the tilt at 50)
+	const Z = 50
 	const BELOW = 0.12   # the pass reaches this far below the table (its box heights): the band where it eases out
 	var host = null
 	var region = Rect2()
@@ -273,7 +315,7 @@ void fragment() {
 
 	func _init():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		z_index = 50
+		z_index = Z
 		var sh = Shader.new()
 		sh.code = SHADER
 		material = ShaderMaterial.new()
@@ -289,6 +331,7 @@ void fragment() {
 			visible = false
 			return
 		visible = true
+		BD._lift_front(host, true)   # layers opened since the last redraw (the gear menu, the VS intro)
 		region = r
 		var parent_origin = host.get_global_rect().position
 		position = r.position - parent_origin

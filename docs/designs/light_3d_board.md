@@ -29,6 +29,26 @@ What this means on a phone GPU:
 - A costs one full-screen copy and one shader pass every frame. That is fill-rate work, and it is the part that hurts on weak phones. One fix is to copy only the table box, not the whole screen.
 - C costs one full-screen transparent 3D view. The card faces are baked once. It is only needed while cards move or the hand is shown. Phones should use it without MSAA.
 
+## Tilted 3D table (A + C), built after Thomas's pick
+Settings > Display > Battle board > "Tilted 3D table". Every hand card is a 3D card; board units become 3D cards while
+they land, attack, block or level up, then rest flat on the tilted table. Every 2D animation (keyword sigils and their
+painted layers, buff lights, SHUFFLED IN, deck counters, bolts, damage numbers, painted effects, VS intro, result
+screen) was recorded on it with tools/anim_frames.gd (wide and phone) and looked at frame by frame. Clips:
+/mnt/project-files/screenshots/board-3d/tilted_3d_play_pc.mp4, tilted_3d_play_phone.mp4, tilted_3d_animations_pc.mp4.
+
+Cost, same machine (board3d_play_clip.gd perf, a hover, a drag-play and a fight, 300 frames):
+
+| | Frame time | vs flat | Draw calls | Video memory |
+|---|---|---|---|---|
+| Phone 2400x1080 flat | 138 ms | | 1230 | 125 MB |
+| Phone tilted | 155 ms | +13% | 1231 | 126 MB |
+| Phone tilted 3D (3D view at 70%, 1.5x faces) | 173 ms | +26% | 1301 | 168 MB (+43) |
+| PC 1920x1080 flat | 121 ms | | 1230 | 128 MB |
+| PC tilted 3D (4x MSAA, 2x faces) | 189 ms | +56% | 1301 | 234 MB |
+
+The processor renderer pays for every pixel of the full-screen 3D view and the screen copy, which a phone GPU does far
+faster; still, it is the dearest choice and has not been timed on a real phone.
+
 ## Next steps once Thomas picks
 - B: tune strength, add the lamp to card pictures (sheen), make it the default if he likes it.
 - A: test drags/aim arrows and every panel at the table edges on PC and phone (tools/drag_check.gd, touch_check.gd with board_style tilted), copy only the table box, a "camera angle" slider.

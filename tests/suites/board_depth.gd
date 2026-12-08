@@ -49,3 +49,47 @@ func test_flat_adds_nothing_to_a_battle():
 	ev.position = Vector2(400, 300)
 	check(not BoardDepth.remap_input(ui, ev), "input passes straight through")
 	completed = true
+
+func test_3d_cards_keep_what_animations_put_on_them():
+	var B3 = load("res://src/ui/board3d.gd")
+	var w = Control.new()
+	var peek = Control.new()
+	peek.name = "HandPeek"
+	w.add_child(peek)
+	var number = Control.new()   # a damage number, buff chevrons, ice...
+	w.add_child(number)
+	B3.hide_2d(w)
+	check(w.visibility_layer == B3.HIDE_LAYER and peek.visibility_layer == B3.HIDE_LAYER, "the card and its face parts are hidden")
+	check(number.visibility_layer == 1, "an animation on the card stays")
+	check(number.z_index == B3.OVERLAY_Z and not number.z_as_relative, "and is drawn over the 3D card")
+	B3.hide_2d(w, false)
+	check(w.visibility_layer == 1 and peek.visibility_layer == 1, "shown again when the 3D card lands")
+	check(number.z_index == 0 and number.z_as_relative, "the animation goes back to its own layer")
+	w.free()
+	completed = true
+
+func test_only_lunges_and_lifts_raise_a_unit_into_3d():
+	var B3 = load("res://src/ui/board3d.gd")
+	var w = Control.new()
+	check(B3._lift_of(w) == 0.0, "a unit at rest stays flat")
+	w.position = Vector2(40, 0)
+	check(B3._lift_of(w) == 0.0, "a row sliding aside to make room stays flat")
+	w.position = Vector2(0, -60)
+	check(B3._lift_of(w) > 0.0, "a lunge up the table rises")
+	w.position = Vector2.ZERO
+	w.scale = Vector2(1.3, 1.3)
+	check(B3._lift_of(w) > 0.0, "a landing (scaled up) rises")
+	w.free()
+	completed = true
+
+func test_layers_over_the_battle_stay_in_front_of_the_tilt():
+	var ui = make_ui(22)
+	var page: Node = ui
+	var veil = Control.new()
+	veil.z_index = 50   # the VS intro's place
+	page.add_child(veil)
+	BoardDepth._lift_front(ui, true)
+	check(veil.z_index >= 60, "the VS intro is drawn flat in front of the tilted table")
+	BoardDepth._lift_front(ui, false)
+	check(veil.z_index == 50, "and goes back when the board is flat again")
+	completed = true

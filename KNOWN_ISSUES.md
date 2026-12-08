@@ -556,7 +556,7 @@
 
 ## Light 3D board prototypes (2026-12-08, branch claude/project-thread-nqwldw, not merged)
 - Tilted table: drags, aim arrows and panels near the table's edges are not checked yet on PC or phone touch; taps on the dark beyond the far corners do nothing on purpose.
-- 3D cards (concept C) is a scripted clip (tools/board3d_demo.gd), not wired into battles.
+- Tilted 3D table: resting board units are flat cards on the tilted table (3D only while they move); the landing focus frame is a little bent where it crosses the band below the table; the weight and heavy-death demos of tools/anim_frames.gd cannot play their units in the fx_combat scenario (flat too), so landings were checked with tools/board3d_play_clip.gd instead.
 - No timing on a real phone yet; numbers in docs/designs/light_3d_board.md are from the cloud machine's processor renderer.
 ## Slow pages sweep (2026-12-08)
 - All timings are headless on the cloud CPU; nothing was timed on a real phone. The first visit to Studio and to Cards in a session still takes about half a second on a desktop (script compiling), and the first Codex visit after a game update or a pack change rebuilds its index once (about a second on a desktop).

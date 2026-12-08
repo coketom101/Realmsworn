@@ -5,7 +5,8 @@ extends Node
 # grows towards you in true perspective. A lamp (DirectionalLight3D) lights the cards (sheen on tilting faces);
 # their shadows are each card's outline cast along the lamp's direction onto the table (one mesh, one draw call:
 # shadow maps cost far more on phones, and shadow_to_opacity drew nothing in the Compatibility renderer). Card faces are the game's own CardWidgets drawn once into textures: no 3D models, no new art.
-# Used by tools/board3d_demo.gd; the game does not use it yet.
+# Battles use it for Settings > Display "Battle board": Tilted 3D table (mirror() below); tools/board3d_demo.gd is the
+# scripted concept clip.
 
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const HandPeek = preload("res://src/ui/hand_peek.gd")
@@ -20,6 +21,8 @@ var cam: Camera3D = null
 var lamp: DirectionalLight3D = null
 var layout_size = Vector2(1280, 800)
 var cam_home = Vector3.ZERO
+var view_res = 1.0     # the 3D view's resolution against the window's (phones: less, see BoardDepth.dress)
+var face_scale = 2.0   # card faces are drawn this many times their layout size
 var faces = []   # the SubViewports that drew card faces (kept until the overlay goes)
 
 # host: the Control to cover (main); px_size: the window's size in real pixels (the 3D view renders at it)
@@ -28,7 +31,7 @@ var faces = []   # the SubViewports that drew card faces (kept until the overlay
 func setup(host: Control, px_size: Vector2i, msaa = true, z = 70):
 	layout_size = host.size
 	view = SubViewport.new()
-	view.size = px_size
+	view.size = Vector2i((Vector2(px_size) * view_res).round())
 	view.transparent_bg = true
 	view.own_world_3d = true
 	view.msaa_3d = Viewport.MSAA_4X if msaa else Viewport.MSAA_DISABLED   # phones: off (the faces are mipmapped)
@@ -120,7 +123,7 @@ class ShadowLayer extends Control:
 # The window or layout changed size: the camera keeps one unit = one layout pixel.
 func _fit(lsize: Vector2, px: Vector2i):
 	layout_size = lsize
-	view.size = px
+	view.size = Vector2i((Vector2(px) * view_res).round())
 	var d = layout_size.y / (2.0 * tan(deg_to_rad(FOV) / 2.0))
 	cam_home = Vector3(layout_size.x / 2.0, -layout_size.y / 2.0, d)
 	cam.position = cam_home
@@ -141,6 +144,7 @@ func face(info: Dictionary, card_size: Vector2, scale = 2.0, compact = false) ->
 	var sv = SubViewport.new()
 	sv.size = Vector2i(card_size * scale)
 	sv.transparent_bg = true
+	sv.disable_3d = true   # a face is 2D only: no 3D buffers for it
 	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var holder = Control.new()
 	holder.scale = Vector2(scale, scale)
@@ -356,7 +360,7 @@ func face_of(w) -> Texture2D:
 		face_cache[key][1] = f
 		last_face = face_cache[key][0]
 		return last_face.get_texture()
-	var tex = face(w.info, w.size, 2.0, w.compact if "compact" in w else false)
+	var tex = face(w.info, w.size, face_scale, w.compact if "compact" in w else false)
 	var sv = faces[-1]
 	if "mark" in w:
 		var cw = sv.get_child(0).get_child(0)

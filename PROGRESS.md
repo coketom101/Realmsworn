@@ -3727,6 +3727,23 @@ Three prototypes, all built on the real battle screen; flat 2D stays the default
   Clips and the comparison sheet: /mnt/project-files/screenshots/board-3d/. Tests tests/suites/board_depth.gd.
 - Cost (cloud machine, which draws on its processor, phone layout 2400x1080; only the differences mean anything):
   see docs/designs/light_3d_board.md.
+- A + C "Tilted 3D table" (Thomas picked it: "i like the tilited and like way c is"; board_style table_3d): the tilted
+  table with a 3D mirror of the 2D battle (Board3D.mirror). The 2D board stays the truth (layout, tweens, input); the
+  3D view draws every hand card and any board unit a 2D animation lifts (scale up, a move up or down the table: a
+  landing, a lunge, a level-up flip; a row sliding aside stays flat). Each 3D card covers its 2D card's place exactly
+  (perspective compensated) and the hidden 2D card (visibility layer HIDE_LAYER, culled) still takes input. The 3D
+  view is drawn at z 13, under the animation layer (15) and the tilt pass (50), so the tilt bends cards and effects
+  together and every 2D effect lands on the 3D card it belongs to.
+  What keeps animations right on it: hide_2d hides only the card's face parts; layers an animation adds to the card
+  (damage numbers, chevrons, ice, stars, glows) stay and are lifted over the 3D view (OVERLAY_Z); a 2D flash on a card
+  (self_modulate over 1) lights the 3D face; faces with moving keyword looks or a living-card light redraw every
+  other frame; a new face shows only once its picture has arrived (the 2D card stays meanwhile); the tilt eases out
+  to the plain screen along the table's sides, far edge and a band below it, so cards, bolts and callouts crossing
+  the edge do not jump or get cut; a BackBufferCopy gives the tilt a fresh screen copy (the painted effects' ring of
+  bent air reads the screen too); layers over the battle from z 40 up (VS intro, gear menu, result veil, pet,
+  cheerleader) are moved in front of the tilt (_lift_front), the aim layer stays under it. Phones draw the 3D view
+  at 70% resolution with 1.5x faces. Checks: tools/anim_frames.gd <dir> full <demo> wide|phone board=table_3d (every
+  demo looked at), tools/board3d_play_clip.gd (real hover, drag-play, attack; perf), tools/drag_check.gd board=table_3d.
 
 ## Annis rework: copies on the board (2026-12-08)
 Thomas: Annis did not play as intended. Her copies must go on the board (or turn one of your followers into the

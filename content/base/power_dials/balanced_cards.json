@@ -7862,7 +7862,7 @@
      "effects": 0.6
     },
     "forgotten:designer_handbag": {
-     "effects": 0.88
+     "effects": 0.76
     },
     "forgotten:dice_roll": {
      "effects": 0.73
@@ -7973,9 +7973,6 @@
      "power": 1,
      "health": 2
     },
-    "forgotten:safety_goggles": {
-     "effects": 0.67
-    },
     "forgotten:school_crossing_warden": {
      "power": 2,
      "health": 3,
@@ -7991,9 +7988,6 @@
     },
     "forgotten:scrap_collector": {
      "effects": 0.7
-    },
-    "forgotten:silk_scarf": {
-     "effects": 0.84
     },
     "forgotten:sketchbook": {
      "effects": 0.6

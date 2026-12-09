@@ -819,7 +819,7 @@
       "name": "Juleth Hearthwell",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 5,
       "champion": true,
       "abilities": [
@@ -897,10 +897,10 @@
           ]
         }
       ],
-      "text": "When summoned: Mark a Wet Floor on the enemy's next empty spot. Round Start: Mark a random Spot. When an enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 4 times.",
+      "text": "When summoned: Mark a Wet Floor on the enemy's next empty spot. Round Start: Mark a random Spot. When an enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 3 times.",
       "level_up": {
         "counter": "spots_sprung",
-        "at_least": 4,
+        "at_least": 3,
         "into": "forgotten:juleth_2"
       },
       "subtypes": [
@@ -1050,10 +1050,10 @@
           ]
         }
       ],
-      "text": "Round Start: Mark 2 random Spots. When an enemy steps on your Spot, it's Vulnerable this round. When an enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 10 times.",
+      "text": "Round Start: Mark 2 random Spots. When an enemy steps on your Spot, it's Vulnerable this round. When an enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 8 times.",
       "level_up": {
         "counter": "spots_sprung",
-        "at_least": 10,
+        "at_least": 8,
         "into": "forgotten:juleth_3"
       },
       "subtypes": [
@@ -1372,7 +1372,7 @@
       "name": "House-Proud Neighbour",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "abilities": [
         {
@@ -1403,7 +1403,7 @@
       "name": "Cleaning Crew",
       "type": "unit",
       "cost": 3,
-      "power": 3,
+      "power": 4,
       "health": 4,
       "abilities": [
         {
@@ -1523,7 +1523,7 @@
       "name": "Strict Aunt",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "abilities": [
         {
@@ -1532,14 +1532,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": -1,
+              "power": -2,
               "health": 0,
               "duration": "round"
             }
           ]
         }
       ],
-      "text": "When an enemy attacks, give it -1|-0 this round.",
+      "text": "When an enemy attacks, give it -2|-0 this round.",
       "rarity": "common",
       "region": "The Forgotten One",
       "subtypes": [
@@ -1791,8 +1791,8 @@
       "name": "Professor Halloran Hearthwell",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "keywords": [
         "forgotten:lab_bench"
@@ -1808,10 +1808,10 @@
           ]
         }
       ],
-      "text": "Enemy keywords go in your Notebook. When summoned: Study every enemy. Signature Move, Lab Bench (1 mana): Grant your strongest follower a Notebook keyword and +1|+1. Level up: 5 Notebook keywords.",
+      "text": "Enemy keywords go in your Notebook. When summoned: Study every enemy. Signature Move, Lab Bench (1 mana): Grant your strongest follower a Notebook keyword and +1|+1. Level up: 4 Notebook keywords.",
       "level_up": {
         "counter": "studied",
-        "at_least": 5,
+        "at_least": 4,
         "into": "forgotten:professor_2"
       },
       "subtypes": [
@@ -1848,8 +1848,8 @@
       "name": "Professor Hearthwell, Senior Chemist",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1866,10 +1866,10 @@
           ]
         }
       ],
-      "text": "Round Start: Study every enemy. Signature Move, Lab Bench (1 mana): Grant your strongest follower 2 Notebook keywords, Antidote and +1|+1. Level up: 9 Notebook keywords.",
+      "text": "Round Start: Study every enemy. Signature Move, Lab Bench (1 mana): Grant your strongest follower 2 Notebook keywords, Antidote and +1|+1. Level up: 7 Notebook keywords.",
       "level_up": {
         "counter": "studied",
-        "at_least": 9,
+        "at_least": 7,
         "into": "forgotten:professor_3"
       },
       "subtypes": [
@@ -1912,8 +1912,8 @@
       "name": "Professor Hearthwell, Grand Formula",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1978,8 +1978,8 @@
       "name": "Lab Assistant",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 3,
+      "power": 2,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2126,8 +2126,8 @@
       "name": "Research Fellow",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "forgotten:antidote"
       ],
@@ -2224,8 +2224,8 @@
       "name": "Bookworm",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2338,7 +2338,7 @@
       "name": "Absent-Minded Genius",
       "type": "unit",
       "cost": 4,
-      "power": 4,
+      "power": 5,
       "health": 5,
       "keywords": [
         "forgotten:antidote"
@@ -2398,7 +2398,7 @@
       "name": "Grad Student",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "abilities": [
         {

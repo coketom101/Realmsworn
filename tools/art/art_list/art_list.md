@@ -20720,7 +20720,7 @@
 ## Adventures (generate at 1152x896)
 
 - **Family Games Night** (adventure) - `art/adventures/forgotten--adv_family_games_night.png`
-  epic wide fantasy landscape, family games night, a winding road through it toward a distant stronghold, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+  epic wide fantasy landscape, family games night, a winding road through it toward a distant stronghold, a glowing lantern, ember orange colour palette, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 
 ## Cards (generate at 896x1152)
 

@@ -247,8 +247,9 @@
       ],
       "reward_cards": [
         "forgotten:spring_clean",
-        "forgotten:laundry_lady",
-        "forgotten:polish_the_floor"
+        "forgotten:spot_check",
+        "forgotten:polish_the_floor",
+        "forgotten:mop_and_bucket"
       ]
     },
     {
@@ -310,12 +311,12 @@
           "reward": {
             "items": [
               {
-                "card": "forgotten:litmus_test",
+                "card": "forgotten:titration",
                 "item": "base:item_insight_rune"
               }
             ]
           },
-          "text": "Your Litmus Tests start with Insight Rune (also draw 1)"
+          "text": "Your Titrations start with Insight Rune (also draw 1)"
         },
         {
           "level": 9,
@@ -381,8 +382,9 @@
       ],
       "reward_cards": [
         "forgotten:home_laboratory",
-        "forgotten:absent_minded_genius",
-        "forgotten:eureka"
+        "forgotten:litmus_test",
+        "forgotten:eureka",
+        "forgotten:safety_goggles"
       ]
     },
     {

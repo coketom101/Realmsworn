@@ -514,20 +514,20 @@ ch = B.champion("jalena", "Jalena Goldcrest", "The Unshakeable", FO, "a tidy fla
                 "again, and again, until you do. She also has very expensive taste, and she has earned every bit of "
                 "it, thank you very much.",
                 "control", ["removal", "equipment"], "intermediate", ["removal", "equipment"], "household", "crown")
-B.form("jalena", "Jalena Goldcrest", 4, 4, 5, [],
-       "When summoned: Deal 2 to the strongest enemy and give it 1 Insisted. Level up: 3 Insisted enemies died.",
+B.form("jalena", "Jalena Goldcrest", 4, 5, 6, [],
+       "When summoned: Deal 2 to the strongest enemy and give it 1 Insisted. Level up: 2 Insisted enemies died.",
        [ab("on_summon", *POINT(2), cond=HAS_ENEMY), LANDED],
        "a determined young woman with long black hair with a plum sheen, a black cardigan, gold jewellery and a "
        "designer handbag, one finger raised to make her point",
-       level_up=lu("insists", 3, "jalena_2"))
-B.form("jalena_2", "Jalena, Unshakeable", 4, 5, 6, [],
+       level_up=lu("insists", 2, "jalena_2"))
+B.form("jalena_2", "Jalena, Unshakeable", 4, 6, 7, [],
        "When summoned and Round Start: Deal 2 to the strongest enemy and give it 1 Insisted. Round Start: Your "
-       "Luxuries cost 1 less. Level up: 6 Insisted enemies died.",
+       "Luxuries cost 1 less. Level up: 5 Insisted enemies died.",
        [ab("on_summon", *POINT(2), cond=HAS_ENEMY), rs(*POINT(2), cond=HAS_ENEMY),
         rs(op("reduce_cost", cards="hand_subtype:luxury", amount=1)), LANDED],
        "the determined young woman with plum-black hair striding through a rainy street, gold jewellery glinting, "
        "an umbrella like a sceptre, nobody standing in her way",
-       level_up=lu("insists", 6, "jalena_3"))
+       level_up=lu("insists", 5, "jalena_3"))
 B.form("jalena_3", "Jalena, First Class", 4, 7, 7, ["spellshield"],
        "Round Start: Give every enemy 1 Insisted and deal 2 to the strongest. Your Luxuries cost 1 less. When an "
        "Insisted enemy dies, grant me +1|+1.",
@@ -537,7 +537,7 @@ B.form("jalena_3", "Jalena, First Class", 4, 7, 7, ["spellshield"],
            cond=cond("event_unit_has_stacks", keyword=INSIST, value=1))],
        "the young woman with plum-black hair relaxing in a first-class seat above the clouds, gold everywhere, a glass "
        "of something sparkling, utterly unbothered")
-B.equipment("designer_handbag", "Designer Handbag", 3, 2, 2, [],
+B.equipment("designer_handbag", "Designer Handbag", 3, 3, 2, [],
             "When equipped: Give the strongest enemy 2 Insisted.",
             [ab("on_equip", stacks("strongest_enemy", INSIST, 2), cond=HAS_ENEMY)], "rare",
             "a gleaming black designer handbag with a gold clasp, on a velvet stand", subtypes=LUX)
@@ -554,7 +554,7 @@ B.landmark("holiday", "Holiday", 3, "Countdown 2: Heal your allies 5 and grant t
 B.spell("make_a_point", "Make a Point", 2, "fast", "Deal 2 to an enemy and give it 2 Insisted.",
         [dmg("chosen", 2), stacks("chosen", INSIST, 2)], "common",
         "a manicured finger pointing firmly, a ripple of force in the air", target="enemy_unit")
-B.unit("personal_shopper", "Personal Shopper", 2, 2, 3, [], "When summoned: Your Luxuries in hand cost 1 less.",
+B.unit("personal_shopper", "Personal Shopper", 2, 3, 3, [], "When summoned: Your Luxuries in hand cost 1 less.",
        [ab("on_summon", op("reduce_cost", cards="hand_subtype:luxury", amount=1))], "common",
        "a personal shopper carrying a stack of glossy shopping bags", subtypes=KIN)
 B.champion_spell("final_word", "Final Word", 3, "fast", "Stun an enemy and give it 2 Insisted. Draw 1.",
@@ -562,7 +562,7 @@ B.champion_spell("final_word", "Final Word", 3, "fast", "Stun an enemy and give 
                  "a determined woman with plum-black hair having the last word, a gold ring of force freezing a "
                  "monster mid-step", target="enemy_unit")
 # support (8)
-B.unit("stubborn_neighbour", "Stubborn Neighbour", 2, 3, 2, [],
+B.unit("stubborn_neighbour", "Stubborn Neighbour", 2, 3, 3, [],
        "When summoned: Give the strongest enemy 1 Insisted.",
        [ab("on_summon", stacks("strongest_enemy", INSIST, 1), cond=HAS_ENEMY)], "common",
        "a stubborn neighbour with arms folded at a garden fence", subtypes=KIN, support=True)
@@ -591,9 +591,9 @@ B.equipment("pearl_necklace", "Pearl Necklace", 3, 2, 3, [], "When equipped: Hea
             [ab("on_equip", heal("all_allies", 2))], "rare", "a long string of glowing pearls on a velvet bust",
             subtypes=LUX, support=True)
 ch.deck = {X + "jalena": 2, X + "final_word": 2, X + "make_a_point": 2, X + "designer_handbag": 2,
-           X + "silk_scarf": 2, X + "statement_heels": 2, X + "personal_shopper": 2, X + "diamond_earrings": 2,
+           X + "lady_who_lunches": 2, X + "concierge": 2, X + "personal_shopper": 2, X + "diamond_earrings": 2,
            X + "stubborn_neighbour": 2, X + "strongly_worded_letter": 2}
-ch.reward_cards = [X + "holiday", X + "speak_to_the_manager", X + "pearl_necklace"]
+ch.reward_cards = [X + "holiday", X + "speak_to_the_manager", X + "pearl_necklace", X + "statement_heels", X + "silk_scarf"]
 ch.stars = {
     1: S("Second Opinion", "Game Start: Add 1 Insist toward my level-up. When you equip an ally, give the strongest "
                            "enemy 1 Insisted.",

@@ -147,7 +147,7 @@ adventures = [{
 enemy_skip = [[X + k for k in ("lesson_courage", "lesson_kindness", "lesson_patience", "lesson_stand_tall",
                                "lesson_never_give_up", "lesson_speak_up", "lesson_look_both_ways", "spare_parts_box", "scrap_collector",
                                "science_fair_kid", "glue_gun", "duct_tape",
-                               "sketchbook")]]
+                               "sketchbook", "belly_rubs", "groomer", "big_hug", "cosy_blanket", "dog_walker")]]
 
 adventure_art = [{X + "adv_family_games_night": "a cosy terraced house at night seen from the street in drizzle, every "
                   "window warmly lit, a board game glowing on a front-room table through the window, streetlamps, a "

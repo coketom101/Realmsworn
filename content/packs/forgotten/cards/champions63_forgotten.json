@@ -3790,8 +3790,8 @@
       "name": "Jalena Goldcrest",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "champion": true,
       "abilities": [
         {
@@ -3838,10 +3838,10 @@
           ]
         }
       ],
-      "text": "When summoned: Deal 2 to the strongest enemy and give it 1 Insisted. Level up: 3 Insisted enemies died.",
+      "text": "When summoned: Deal 2 to the strongest enemy and give it 1 Insisted. Level up: 2 Insisted enemies died.",
       "level_up": {
         "counter": "insists",
-        "at_least": 3,
+        "at_least": 2,
         "into": "forgotten:jalena_2"
       },
       "subtypes": [
@@ -3859,8 +3859,8 @@
       "name": "Jalena, Unshakeable",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "abilities": [
@@ -3944,10 +3944,10 @@
           ]
         }
       ],
-      "text": "When summoned and Round Start: Deal 2 to the strongest enemy and give it 1 Insisted. Round Start: Your Luxuries cost 1 less. Level up: 6 Insisted enemies died.",
+      "text": "When summoned and Round Start: Deal 2 to the strongest enemy and give it 1 Insisted. Round Start: Your Luxuries cost 1 less. Level up: 5 Insisted enemies died.",
       "level_up": {
         "counter": "insists",
-        "at_least": 6,
+        "at_least": 5,
         "into": "forgotten:jalena_3"
       },
       "subtypes": [
@@ -4050,7 +4050,7 @@
       "name": "Designer Handbag",
       "type": "equipment",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 2,
       "abilities": [
         {
@@ -4223,7 +4223,7 @@
       "name": "Personal Shopper",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 3,
       "abilities": [
         {
@@ -4286,7 +4286,7 @@
       "type": "unit",
       "cost": 2,
       "power": 3,
-      "health": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",

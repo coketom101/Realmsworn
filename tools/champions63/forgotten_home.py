@@ -180,22 +180,22 @@ ch = B.champion("juleth", "Juleth Hearthwell", "Mistress of the House", FO, "a s
                 "Juleth keeps the cleanest house in the street and has never once been afraid to say what she thinks. "
                 "Walk across her floor in muddy boots and you will hear about it. Better still, you will slip.",
                 "control", ["removal", "defence"], "intermediate", ["lockdown", "removal"], "household", "eye")
-B.form("juleth", "Juleth Hearthwell", 3, 2, 5, [],
+B.form("juleth", "Juleth Hearthwell", 3, 3, 5, [],
        "When summoned: Mark a Wet Floor on the enemy's next empty spot. Round Start: Mark a random Spot. When an "
-       "enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 4 times.",
+       "enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 3 times.",
        [ab("on_summon", spot(WET_FLOOR)), rs(random_spot()), TELL_OFF],
        "a sharp-eyed woman with windswept auburn-red hair, a long purple wool coat and a patterned magenta scarf, "
        "yellow rubber gloves and a feather duster held like a wand",
-       level_up=lu("spots_sprung", 4, "juleth_2"))
+       level_up=lu("spots_sprung", 3, "juleth_2"))
 B.form("juleth_2", "Juleth, Spotless", 3, 3, 6, [],
        "Round Start: Mark 2 random Spots. When an enemy steps on your Spot, it's Vulnerable this round. When an enemy "
-       "attacks, give it -1|-0 this round. Level up: Your Spots sprang 10 times.",
+       "attacks, give it -1|-0 this round. Level up: Your Spots sprang 8 times.",
        [rs(random_spot(), random_spot()),
         ab("spot_springs", grant("event_unit", "vulnerable", "round"), cond=NOT(cond("event_unit_is_ally"))),
         TELL_OFF],
        "the auburn-haired woman in the purple coat sweeping a gleaming floor that shines like ice, a feather duster "
        "trailing sparkles",
-       level_up=lu("spots_sprung", 10, "juleth_3"))
+       level_up=lu("spots_sprung", 8, "juleth_3"))
 B.form("juleth_3", "Juleth, House Rules", 3, 5, 7, ["spellshield"],
        "When summoned: Your Spots never fade. Round Start: Mark 2 random Spots. When an enemy steps on your Spot, "
        "deal 1 to every enemy. When an enemy attacks, give it -2|-0 this round.",
@@ -218,10 +218,10 @@ B.spell("withering_look", "Withering Look", 1, "burst", "Give an enemy -2|-0 thi
         target="enemy_unit")
 B.spell("spot_check", "Spot Check", 1, "burst", "Mark a Bleach and a Dust Sheet on the enemy's empty spots.",
         [spot(BLEACH), spot(DUST_SHEET)], "common", "a gloved finger running along a shelf, checking for dust")
-B.unit("house_proud_neighbour", "House-Proud Neighbour", 2, 2, 4, [],
+B.unit("house_proud_neighbour", "House-Proud Neighbour", 2, 3, 4, [],
        "When summoned: Mark a Tidy Away on the enemy's next empty spot.", [ab("on_summon", spot(TIDY_AWAY))], "common",
        "a house-proud neighbour polishing her front door knocker", subtypes=KIN)
-B.unit("cleaning_crew", "Cleaning Crew", 3, 3, 4, [], "When summoned: Mark a random Spot.",
+B.unit("cleaning_crew", "Cleaning Crew", 3, 4, 4, [], "When summoned: Mark a random Spot.",
        [ab("on_summon", random_spot())], "common", "a team of cleaners with mops and buckets marching in",
        subtypes=KIN)
 B.champion_spell("deep_clean", "Deep Clean", 5, "slow",
@@ -231,8 +231,8 @@ B.champion_spell("deep_clean", "Deep Clean", 5, "slow",
 # support (8)
 B.spell("mop_and_bucket", "Mop and Bucket", 1, "burst", "Mark a Wet Floor on the enemy's next empty spot.",
         [spot(WET_FLOOR)], "common", "a mop leaning in a sudsy bucket on a gleaming floor", support=True)
-B.unit("strict_aunt", "Strict Aunt", 2, 2, 3, [], "When an enemy attacks, give it -1|-0 this round.",
-       [ab("enemy_attacks", temp("event_unit", -1, 0))], "common",
+B.unit("strict_aunt", "Strict Aunt", 2, 3, 3, [], "When an enemy attacks, give it -2|-0 this round.",
+       [ab("enemy_attacks", temp("event_unit", -2, 0))], "common",
        "a strict aunt with folded arms and pursed lips", subtypes=KIN, support=True)
 B.spell("telling_off", "Telling Off", 2, "fast", "Give an enemy -2|-1 and Vulnerable this round.",
         [temp("chosen", -2, -1), grant("chosen", "vulnerable", "round")], "common",
@@ -252,9 +252,9 @@ B.unit("feather_duster_sprite", "Feather Duster Sprite", 1, 1, 2, ["elusive"], "
        [ab("on_summon", random_spot())], "common", "a tiny sprite made of a feather duster, sneezing glitter",
        subtypes=KIN, support=True)
 ch.deck = {X + "juleth": 2, X + "deep_clean": 2, X + "elbow_grease": 2, X + "not_on_my_carpet": 2,
-           X + "withering_look": 2, X + "spot_check": 2, X + "house_proud_neighbour": 2, X + "cleaning_crew": 2,
-           X + "mop_and_bucket": 2, X + "strict_aunt": 2}
-ch.reward_cards = [X + "spring_clean", X + "laundry_lady", X + "polish_the_floor"]
+           X + "withering_look": 2, X + "laundry_lady": 2, X + "house_proud_neighbour": 2, X + "cleaning_crew": 2,
+           X + "caretaker": 2, X + "strict_aunt": 2}
+ch.reward_cards = [X + "spring_clean", X + "spot_check", X + "polish_the_floor", X + "mop_and_bucket"]
 ch.stars = {
     1: S("House Rules", "Game Start: Add 1 Spot toward my level-up. Mark a Wet Floor on the enemy's next empty spot.",
          gs(ctr("spots_sprung"), spot(WET_FLOOR))),
@@ -328,21 +328,21 @@ ch.short = "the Professor"
 MOVE_KW = B.keyword("lab_bench", "Lab Bench",
                     "While I'm on the board, you have my move: once a round, pay its cost to use it at once.",
                     glyph="a lab bench with a bubbling flask and a notebook", look="runes", ai_value=0.0)
-B.form("professor", "Professor Halloran Hearthwell", 4, 3, 6, [MOVE_KW],
+B.form("professor", "Professor Halloran Hearthwell", 4, 5, 7, [MOVE_KW],
        "Enemy keywords go in your Notebook. When summoned: Study every enemy. Signature Move, Lab Bench (1 mana): "
-       "Grant your strongest follower a Notebook keyword and +1|+1. Level up: 5 Notebook keywords.",
+       "Grant your strongest follower a Notebook keyword and +1|+1. Level up: 4 Notebook keywords.",
        [ab("on_summon", op("study", target="all_enemies"))],
        "an elderly professor with grey hair and glasses in a brown knit cardigan, in an armchair before tall "
        "bookshelves, holding up a glowing flask",
-       level_up=lu("studied", 5, "professor_2"))
-B.form("professor_2", "Professor Hearthwell, Senior Chemist", 4, 4, 7, [MOVE_KW],
+       level_up=lu("studied", 4, "professor_2"))
+B.form("professor_2", "Professor Hearthwell, Senior Chemist", 4, 6, 8, [MOVE_KW],
        "Round Start: Study every enemy. Signature Move, Lab Bench (1 mana): Grant your strongest follower 2 Notebook "
-       "keywords, Antidote and +1|+1. Level up: 9 Notebook keywords.",
+       "keywords, Antidote and +1|+1. Level up: 7 Notebook keywords.",
        [rs(op("study", target="all_enemies"))],
        "the grey-haired professor in glasses and a knit cardigan at a lab bench of bubbling glassware, a notebook "
        "full of glowing symbols open beside him",
-       level_up=lu("studied", 9, "professor_3"))
-B.form("professor_3", "Professor Hearthwell, Grand Formula", 4, 6, 8, [MOVE_KW, ANTIDOTE],
+       level_up=lu("studied", 7, "professor_3"))
+B.form("professor_3", "Professor Hearthwell, Grand Formula", 4, 7, 9, [MOVE_KW, ANTIDOTE],
        "Round Start: Study every enemy and grant your followers Antidote. Signature Move, Grand Formula (1 mana): "
        "Grant your allies a Notebook keyword, Antidote and +1|+1.",
        [rs(op("study", target="all_enemies"), grant("all_allies", ANTIDOTE))],
@@ -355,7 +355,7 @@ for c in B.cards:
 ch.innate = [{"id": X + "power_field_notes", "name": "Field Notes", "rarity": "rare",
               "text": "Game Start: Open your Notebook. Every keyword on an enemy that comes into play is written in it.",
               "abilities": [gs(ctr("notebook_open"))]}]
-B.unit("lab_assistant", "Lab Assistant", 1, 1, 3, [], "When summoned: Study the strongest enemy. Draw 1 if your "
+B.unit("lab_assistant", "Lab Assistant", 1, 2, 4, [], "When summoned: Study the strongest enemy. Draw 1 if your "
                                                       "Notebook has 3+ keywords.",
        [ab("on_summon", op("study", target="strongest_enemy"), when(draw(1), cmp(NOTEBOOK, ">=", 3)))], "common",
        "a young lab assistant in a white coat holding a clipboard and a test tube", subtypes=KIN)
@@ -371,7 +371,7 @@ B.spell("peer_review", "Peer Review", 2, "fast", "Study every enemy. Grant your 
                                                 "keywords this round.",
         [op("study", target="all_enemies"), temp("all_allies", {"div": [NOTEBOOK, 2]}, 0)], "common",
         "two scientists arguing over a chalkboard of formulas")
-B.unit("research_fellow", "Research Fellow", 3, 3, 4, [ANTIDOTE], "When summoned: Grant me a Notebook keyword.",
+B.unit("research_fellow", "Research Fellow", 3, 4, 5, [ANTIDOTE], "When summoned: Grant me a Notebook keyword.",
        [ab("on_summon", op("grant_studied", target="self", count=1))], "common",
        "a research fellow in a lab coat holding up a glowing sample to the light", subtypes=KIN)
 B.landmark("home_laboratory", "Home Laboratory", 3, "Round Start: Study every enemy. Grant your weakest ally a "
@@ -385,7 +385,7 @@ B.champion_spell("titration", "Titration", 2, "burst", "Study an enemy. Grant an
                  "a steady hand dripping a glowing liquid from a burette into a flask, drop by drop",
                  targets=["enemy_unit", "ally_unit"])
 # support (8)
-B.unit("bookworm", "Bookworm", 1, 1, 2, [], "When summoned: Study every enemy.",
+B.unit("bookworm", "Bookworm", 1, 2, 3, [], "When summoned: Study every enemy.",
        [ab("on_summon", op("study", target="all_enemies"))], "common",
        "a student hidden behind a tower of library books", subtypes=KIN, support=True)
 B.spell("hypothesis", "Hypothesis", 1, "burst", "Draw 1. Study the strongest enemy.",
@@ -397,13 +397,13 @@ B.unit("lab_technician", "Lab Technician", 3, 3, 4, [], "When summoned: Grant yo
 B.spell("neutralise", "Neutralise", 2, "fast", "Silence an enemy and deal 2 to it.",
         [op("silence", target="chosen"), dmg("chosen", 2)], "common", "a hissing green liquid neutralising a bubbling purple one",
         target="enemy_unit", support=True)
-B.unit("absent_minded_genius", "Absent-Minded Genius", 4, 4, 5, [ANTIDOTE],
+B.unit("absent_minded_genius", "Absent-Minded Genius", 4, 5, 5, [ANTIDOTE],
        "When summoned: Grant me 2 Notebook keywords.", [ab("on_summon", op("grant_studied", target="self", count=2))],
        "rare", "a scientist with wild hair and three pairs of glasses on his head", subtypes=KIN, support=True)
 B.spell("eureka", "Eureka!", 3, "burst", "Draw 2. Grant your followers a Notebook keyword.",
         [draw(2), op("grant_studied", target="all_allies", count=1)], "rare",
         "a light bulb blazing over a messy desk at midnight", support=True)
-B.unit("grad_student", "Grad Student", 2, 2, 3, [], "When summoned: Study the strongest enemy and grant me +1|+1.",
+B.unit("grad_student", "Grad Student", 2, 3, 3, [], "When summoned: Study the strongest enemy and grant me +1|+1.",
        [ab("on_summon", op("study", target="strongest_enemy"), perm("self", 1, 1))], "common",
        "a tired grad student with a coffee and a pile of papers", subtypes=KIN, support=True)
 B.equipment("lab_coat", "Lab Coat", 2, 1, 3, [ANTIDOTE], "", [], "common",
@@ -411,10 +411,10 @@ B.equipment("lab_coat", "Lab Coat", 2, 1, 3, [ANTIDOTE], "", [], "common",
 for c in B.cards:
     if c["id"] == X + "neutralise":
         c["text"] = "Silence an enemy and deal 2 to it."
-ch.deck = {X + "professor": 2, X + "titration": 2, X + "lab_assistant": 2, X + "litmus_test": 2, X + "catalyst": 2,
-           X + "safety_goggles": 2, X + "research_fellow": 2, X + "peer_review": 2, X + "bookworm": 2,
+ch.deck = {X + "professor": 2, X + "titration": 2, X + "lab_assistant": 2, X + "grad_student": 2, X + "catalyst": 2,
+           X + "absent_minded_genius": 2, X + "research_fellow": 2, X + "peer_review": 2, X + "bookworm": 2,
            X + "hypothesis": 2}
-ch.reward_cards = [X + "home_laboratory", X + "absent_minded_genius", X + "eureka"]
+ch.reward_cards = [X + "home_laboratory", X + "litmus_test", X + "eureka", X + "safety_goggles"]
 ch.stars = {
     1: S("Field Journal", "Game Start: Add 1 Notebook keyword toward my level-up... Study every enemy when you "
                           "summon a follower.",
@@ -447,7 +447,7 @@ ch.mark6 = ("Mark of the Grand Formula", "Simple, once you know the answer.",
 ch.item = dict(slug="glowing_flask", name="Glowing Flask", rarity="rare", slots=["unit"],
                text="+1|+1. Antidote.", power=1, health=1, keywords=[ANTIDOTE],
                look="a round glass flask with a cork, glowing green liquid swirling inside", arch="engine")
-ch.level_items = level_items(("lab_assistant", "Lab Assistants", WHET), ("litmus_test", "Litmus Tests", INSIGHT),
+ch.level_items = level_items(("lab_assistant", "Lab Assistants", WHET), ("titration", "Titrations", INSIGHT),
                              ("research_fellow", "Research Fellows", VEST), ("catalyst", "Catalysts", THRIFT),
                              ("bookworm", "Bookworms", PULSE))
 ch.story = [("Field Notes", "Strange creatures are crawling out of {adventure}. The Professor wants to study them.",

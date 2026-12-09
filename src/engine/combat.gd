@@ -57,8 +57,13 @@ const VOLLEY_CARD = "base:volley_blade"
 # Overwhelm +1 to the Nexus, Fated every time, Hallowed for good, Lurk in the deck too, Gloom at half Nexus, Augment
 # +1|+1, Evolve counts itself at 5, Attune 2, Regeneration grows, Fury +2|+2, Formidable grows, Vulnerable takes +1)
 # and the keyword abilities in keywords.json (a keyword's "abilities_before" keeps the old ones for older battles).
-const RULES = 4
+# Rules 5 (2.6 playtest, Thomas, 2026-12-09): one champion of each KIND in play (CardDB.champion_kind: all its forms,
+# masks and stances), checked when anything enters the board, not only when it is played; while it is in play every
+# other copy in hand AND deck stands in as its champion spell, and they come back as the champion (in the form it last
+# had in play, so levelled) once it leaves play (_one_in_play).
+const RULES = 5
 const KW_RULES = 4
+const ONE_RULES = 5
 var rules = RULES
 const CHAMPION_ECHO = "base:champion_echo"   # what a spare copy becomes when its champion has no champion spell yet
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
@@ -1407,6 +1412,10 @@ func _lifesteal(u, dealt):
 # ---------- state changes ----------
 func summon(p, card_id) -> Variant:
 	if not has_room(p):
+		return null
+	# Rules 5: a champion whose kind is already in play doesn't come in (a revive, a recruit, a summon effect).
+	if rules >= ONE_RULES and _kind_in_play(p, db.strip_mods(card_id)):
+		_log("P%d: %s is already in play" % [p, card(db.strip_mods(card_id))["name"]])
 		return null
 	# Veiled (Maelis): a card with "veil" {"cost", "as"} comes in face down as its "as" stand-in, holding the real card.
 	var veil = card(db.strip_mods(card_id)).get("veil", {})
@@ -3201,7 +3210,9 @@ func _settle():
 	_resolve_events()
 	_check_deaths()
 	_check_winner()
-	if rules_at_least(2):
+	if rules >= ONE_RULES:
+		_one_in_play()
+	elif rules_at_least(2):
 		_one_of_each()
 	# A pending choice takes priority; the player who had it gets it back after choosing.
 	if not choices.is_empty() and phase != "over":
@@ -3241,8 +3252,116 @@ func _one_of_each():
 			_count(p, "champion_copies_turned", 1)
 			hand[i] = spell
 
+# Rules 5: one champion of each kind in play. An extra copy that got onto the board anyway (freed from capture, stolen
+# back, ...) is recalled, keeping the levelled one; every copy in hand and deck turns into the kind's champion spell
+# (Champion's Echo if none), remembered in players[p]["stand_ins"] {kind: {spell, ids}}; once the kind is no longer in
+# play that many of those spells (hand first, then deck) turn back into the champion, in the form it last had in play
+# (players[p]["champ_form"]), items kept.
+func _one_in_play():
+	for p in range(2):
+		var pl = players[p]
+		var keep = {}
+		var extra = []
+		for u in pl["board"]:
+			if not is_champion(u) or u.has("mask_of") or u.has("reflector") or int(u.get("owner", p)) != p:
+				continue
+			var k = db.champion_kind(u["card"])
+			if k == "":
+				continue
+			if not keep.has(k):
+				keep[k] = u
+			elif _levelled(u) and not _levelled(keep[k]):
+				extra.append(keep[k])
+				keep[k] = u
+			else:
+				extra.append(u)
+		for u in extra:
+			_log("P%d: only one %s can be in play" % [p, card(u["card"])["name"]])
+			recall(u)
+		var forms = pl.get("champ_form", {})
+		for k in keep:
+			forms[k] = db.base_of(keep[k]["card"])
+		pl["champ_form"] = forms
+		var stand = pl.get("stand_ins", {})
+		if keep.is_empty() and stand.is_empty():
+			continue   # nothing in play to stand in for, nothing to bring back
+		for zone in ["hand", "deck"]:
+			var cards_in = pl[zone]
+			for i in range(cards_in.size()):
+				var c = card(cards_in[i])
+				if c.get("type", "") != "unit" or not c.get("champion", false):
+					continue
+				var k = db.champion_kind(cards_in[i])
+				if not keep.has(k):
+					continue
+				var spell = db.kind_spell(k)
+				if spell == "" or not db.materialize(spell):
+					spell = CHAMPION_ECHO
+					if not db.cards.has(spell):
+						continue
+				var entry = stand.get(k, {"spell": spell, "ids": []})
+				entry["ids"].append(cards_in[i])
+				stand[k] = entry
+				if zone == "hand":
+					_log("P%d: a second %s turns into %s" % [p, c["name"], card(spell)["name"]])
+					fx.append({"t": "cards", "how": "champion_spell", "p": p, "card": spell, "from": db.strip_mods(cards_in[i])})   # UI only
+				_count(p, "champion_copies_turned", 1)
+				cards_in[i] = entry["spell"]
+		for k in stand.keys():
+			if keep.has(k):
+				continue
+			var entry = stand[k]
+			var ids = entry["ids"]
+			var at = 0
+			for zone in ["hand", "deck"]:
+				var cards_in = pl[zone]
+				for i in range(cards_in.size()):
+					if at >= ids.size():
+						break
+					if db.base_of(cards_in[i]) != str(entry["spell"]):
+						continue
+					var back = _restored_copy(ids[at], str(forms.get(k, "")))
+					at += 1
+					if zone == "hand":
+						fx.append({"t": "cards", "how": "champion_back", "p": p, "card": back, "from": db.strip_mods(cards_in[i])})   # UI only
+					cards_in[i] = back
+			if at > 0:
+				_log("P%d: %d %s card%s turn back into the champion" % [p, at, card(entry["spell"])["name"], "" if at == 1 else "s"])
+			stand.erase(k)
+		pl["stand_ins"] = stand
+
+# A champion unit past its first form (levelled, or a later stance of a levelled form).
+func _levelled(u) -> bool:
+	return db.base_of(u["card"]) != db.champion_root(u["card"])
+
+# A spare copy coming back: the form its kind last had in play, wearing the copy's own items.
+func _restored_copy(orig, form) -> String:
+	if form == "" or not db.cards.has(form) or db.champion_kind(form) != db.champion_kind(orig):
+		return str(orig)
+	var out = form
+	for item_id in db.items_on(orig):
+		var w = db.with_item(out, item_id)
+		if w != "":
+			out = w
+	return out
+
+# Whether a champion of this card's kind is in play on p's own board (rules 5).
+func _kind_in_play(p, id) -> bool:
+	var c = card(id)
+	if not c.get("champion", false) or c.get("type", "") != "unit":
+		return false
+	var k = db.champion_kind(id)
+	if k == "":
+		return false
+	for u in players[p]["board"]:
+		if is_champion(u) and not u.has("mask_of") and not u.has("reflector") and db.champion_kind(u["card"]) == k:
+			return true
+	return false
+
 # Whether a champion card may be played now: under rules 2 not while one of its kind is on your board.
 func _champion_already_out(p, id) -> bool:
+	if rules >= ONE_RULES:
+		return _kind_in_play(p, id)
 	if not rules_at_least(2) or not card(id).get("champion", false) or card(id).get("type", "") != "unit":
 		return false
 	var root = db.champion_root(id)

@@ -51,7 +51,9 @@ var _last_pos = Vector2.ZERO
 var _last_usec = 0
 var _gliding = false
 var test_under = null        # tests (outside the scene tree): the control a press lands on
-var card_view_at = Callable()   # main.zoom_at: letting go of a long-press on a card opens the full card view
+var holding = false   # true while a long-press is showing what hovering shows (see long_press)
+var card_view_at = Callable()
+var tap_up = Callable()   # called when a finger lifts after a plain tap (no long-press)   # main.zoom_at: letting go of a long-press on a card opens the full card view
 var ref_peek = Callable()       # main.ref_peek.long_press: the cards and keywords a held power or relic names
 var _armed = false           # a long-press fired and the finger has not moved away since
 var _blocked = ""            # "h" or "v": the control under the finger drags along that axis itself (sliders, text boxes)
@@ -185,6 +187,8 @@ func _input(event):
 			set_process(false)
 			if _armed:
 				release_long_press(event.position)
+			elif tap_up.is_valid():
+				tap_up.call()   # main: a plain tap leaves no hover card behind outside battles
 	elif event is InputEventScreenDrag and event.index == 0 and (_down or _armed):
 		if event.position.distance_to(_start) > MOVE_SLOP:
 			_down = false
@@ -389,7 +393,9 @@ func long_press(c, pos = Vector2.ZERO) -> Variant:
 	if vibrate and OS.has_feature("mobile"):
 		Input.vibrate_handheld(30)
 	if target.mouse_entered.get_connections().size() > 0:
+		holding = true   # main._show_inspect: outside battles a finger shows the hover card only on a long-press
 		target.mouse_entered.emit()
+		holding = false
 	if str(target.tooltip_text) != "":
 		show_tip(target.tooltip_text, pos)
 	return target

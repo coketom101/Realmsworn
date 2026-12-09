@@ -4310,7 +4310,9 @@ func test_batch_simulation():
 	two.add_matchup(a, {"deck": "base:starter_veyra", "level": "easy", "style": "midrange"}, 3, 1, 12)
 	two.run_all()
 	check(two.stats(0)["games"] == 2 and two.stats(1)["games"] == 3 and two.stats()["games"] == 5, "stats per matchup and overall")
-	check(two.matchups[1]["results"].all(func(x): return x["winner"] < 0 or x["damage"][x["winner"]] >= 12), "the Nexus setting is used")
+	# a win takes 12 Nexus damage, or a long game ends on an empty deck (starting decks hold 20 cards)
+	check(two.matchups[1]["results"].all(func(x): return x["winner"] < 0 or x["damage"][x["winner"]] >= 12 or x["rounds"] >= 14), "the Nexus setting is used")
+	check(two.matchups[1]["results"].any(func(x): return x["winner"] >= 0 and x["damage"][x["winner"]] == 12), "a 12-Nexus win")
 	completed = true
 
 func test_simulation_screen():

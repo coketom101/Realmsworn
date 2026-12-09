@@ -522,6 +522,31 @@ func _input(event):
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 		get_viewport().set_input_as_handled()
 		back()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and is_inside_tree():
+		# 2.6 playtest (Thomas, phone): a tap anywhere off the card closes the view, also on the details beside it
+		# (on a phone they fill most of the screen). A drag (scrolling the details) or a tap on a button or a card
+		# (forms, related cards) does not.
+		var at = event.position   # viewport pixels (keeps_tap works in the same space)
+		if event.pressed:
+			_press_at = at
+		elif _press_at != null and at.distance_to(_press_at) <= TAP_SLOP and not keeps_tap(at):
+			_press_at = null
+			get_viewport().set_input_as_handled()
+			close()
+		else:
+			_press_at = null
+
+const TAP_SLOP = 14.0
+var _press_at = null
+
+# Whether a tap at `pt` (viewport pixels) is for something in the view: a button, or a card (the big card, its
+# forms, the cards it makes). Anything else is "off the card".
+func keeps_tap(pt) -> bool:
+	for c in find_children("*", "", true, false):
+		if c is Control and c.is_visible_in_tree() and (c is BaseButton or c is CardWidget):
+			if (c.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, c.size)).has_point(pt):
+				return true
+	return false
 
 # The hero card's picture drifts slowly, or follows the pointer while it is over the card; the shine follows too.
 func _process(delta):

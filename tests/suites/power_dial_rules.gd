@@ -3,6 +3,7 @@ extends "res://tests/suite.gd"
 # things work, not only their numbers: star/power mana gems arrive later, star head starts shrink, run bonuses from
 # powers shrink, common reward units come without items, and the Balanced preset pays 25% more gold and XP.
 const PowerDials = preload("res://src/engine/power_dials.gd")
+const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const Progression = preload("res://src/progression/progression.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
@@ -196,4 +197,60 @@ func test_balanced_items_and_legendaries():
 	check(targets == [1], "the card with two items is not offered (%s)" % str(targets))
 	run.set_power_dials(_frozen(PowerDials.DEFAULT_PRESET))
 	check(run.item_targets(item).size() == 2, "Power Fantasy offers both")
+	completed = true
+
+# The Balanced card sheet (tools/card_sheet.py): cards above the power curve come down, weaker cards keep their numbers.
+func test_balanced_card_sheet():
+	var sheet = db.power_dials.get("base:sheet_balanced_cards", {}).get("sheet", {})
+	check(sheet.size() > 500, "a sheet of many cards: %d" % sheet.size())
+	var unit = ""
+	var spell = ""
+	for id in sheet:
+		if not db.cards.has(id):
+			continue
+		var c = db.cards[id]
+		if unit == "" and c.get("type", "") == "unit" and sheet[id].has("power") and not c.get("champion", false):
+			unit = id
+		if spell == "" and c.get("type", "") == "spell" and sheet[id].has("effects"):
+			spell = id
+	check(unit != "" and spell != "", "a unit and a spell on the sheet")
+	var pf = _game(PowerDials.DEFAULT_PRESET)
+	var bal = _game(PowerDials.BALANCED_PRESET)
+	var u = bal.summon(0, unit)
+	check(u != null and u["power"] == int(sheet[unit]["power"]) and u["health"] == int(sheet[unit]["health"]),
+		"Balanced summons the sheet's stats: %s vs %s" % [str([u["power"], u["health"]]) if u != null else "none", str(sheet[unit])])
+	check(bal.shown_stats(0, unit) == [int(sheet[unit]["power"]), int(sheet[unit]["health"])], "the hand shows them too")
+	var v = pf.summon(0, unit)
+	check(v["power"] == PowerFantasy.scale(int(db.cards[unit]["power"]), 1.37) or v["power"] >= int(db.cards[unit]["power"]), "Power Fantasy ignores the sheet")
+	check(bal.effect_amount(0, 10, {"sheet_card": spell}) == PowerFantasy.scale(10, float(sheet[spell]["effects"])), "a sheet spell's effects shrink")
+	check(bal.effect_amount(0, 10, {"sheet_card": "base:recruit"}) == 10, "a card off the sheet keeps its numbers")
+	check(pf.effect_amount(0, 10, {"sheet_card": spell}) == 13, "Power Fantasy: x1.25 as before")
+	# halfway step: halfway between printed and the sheet
+	var half = PowerDials.resolve(db, {"preset": PowerDials.CUSTOM, "steps": PowerDials.preset_steps(db, PowerDials.BALANCED_PRESET).merged({"base:dial_cards": "strong"}, true)})
+	check(is_equal_approx(float(half["player"].get("sheet_weight", 0)), 0.5), "the Keen step applies half the sheet")
+	completed = true
+
+# Card text shows the dialled numbers below Power Fantasy (src/ui/dial_text.gd), never at Power Fantasy.
+func test_card_text_shows_dialled_numbers():
+	var DialText = load("res://src/ui/dial_text.gd")
+	check(DialText.rewrite("When summoned: Deal 3 to an enemy.", 0.6) == "When summoned: Deal 2 (3) to an enemy.", DialText.rewrite("When summoned: Deal 3 to an enemy.", 0.6))
+	check(DialText.rewrite("Grant an ally +2|+2. Heal 4.", 0.5) == "Grant an ally +1|+1 (+2|+2). Heal 2 (4).", DialText.rewrite("Grant an ally +2|+2. Heal 4.", 0.5))
+	check(DialText.rewrite("Deal 1 to all enemies.", 0.6) == "Deal 1 to all enemies.", "numbers that stay the same are left alone")
+	check(DialText.rewrite("Deal 3.", 1.0) == "Deal 3.", "x1: as printed")
+	var ui = make_ui(15)
+	var spell = ""
+	var sheet = db.power_dials["base:sheet_balanced_cards"]["sheet"]
+	for id in sheet:
+		if db.cards.has(id) and str(db.cards[id].get("text", "")).begins_with("Deal ") and float(sheet[id].get("effects", 1.0)) < 0.7:
+			spell = id
+			break
+	check(spell != "", "a sheet card that deals damage")
+	ui.profile["settings"]["power_preset"] = PowerDials.BALANCED_PRESET
+	ui.start_game("base:enc_hours", 21)
+	var info = ui._with_power_fantasy(ui._card_info(spell), 0)
+	check(str(info["text"]).contains("("), "Balanced: the hand shows the real number beside the printed one: " + str(info["text"]))
+	ui.profile["settings"]["power_preset"] = PowerDials.DEFAULT_PRESET
+	ui.start_game("base:enc_hours", 21)
+	info = ui._with_power_fantasy(ui._card_info(spell), 0)
+	check(info["text"] == db.cards[spell]["text"], "Power Fantasy: the printed text")
 	completed = true

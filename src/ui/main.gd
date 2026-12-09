@@ -4,6 +4,7 @@ const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
+const DialText = preload("res://src/ui/dial_text.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const UserDirMigration = preload("res://src/save/user_dir_migration.gd")
@@ -4403,7 +4404,13 @@ func _card_info(id):
 
 # A unit in hand shows the stats it will be summoned with at this battle's Power Fantasy level.
 func _with_power_fantasy(info, p):
-	if info.get("type", "") != "unit" or game == null:
+	if game == null:
+		return info
+	# Power dials: below Power Fantasy the card's text shows the damage, healing and buffs you will really get.
+	var m = game.effect_amount_mult(p, {"sheet_card": str(info.get("id", ""))})
+	if m < 0.999 and typeof(info.get("text")) == TYPE_STRING:
+		info["text"] = DialText.rewrite(info["text"], m)
+	if info.get("type", "") != "unit":
 		return info
 	# Everywhere buffs: the card in hand shows the keywords they give and the Everywhere mark.
 	var ew = game.everywhere_bonus(p, info["id"])

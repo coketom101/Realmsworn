@@ -423,8 +423,11 @@
      "id": "balanced",
      "name": "Fair",
      "order": 1,
-     "description": "Cards as printed.",
-     "player": {}
+     "description": "Cards on the Balanced sheet: cards above the power curve lose some stats or effect size (tools/card_sheet.py); weaker cards stay as printed.",
+     "player": {
+      "card_sheet": "base:sheet_balanced_cards",
+      "sheet_weight": 1.0
+     }
     },
     {
      "id": "firm",
@@ -432,7 +435,9 @@
      "order": 2,
      "description": "",
      "player": {
-      "effects": 1.05
+      "effects": 1.05,
+      "card_sheet": "base:sheet_balanced_cards",
+      "sheet_weight": 0.75
      }
     },
     {
@@ -441,7 +446,9 @@
      "order": 3,
      "description": "",
      "player": {
-      "effects": 1.1
+      "effects": 1.1,
+      "card_sheet": "base:sheet_balanced_cards",
+      "sheet_weight": 0.5
      }
     },
     {
@@ -450,7 +457,9 @@
      "order": 4,
      "description": "",
      "player": {
-      "effects": 1.2
+      "effects": 1.2,
+      "card_sheet": "base:sheet_balanced_cards",
+      "sheet_weight": 0.25
      }
     },
     {

@@ -90,10 +90,15 @@
    "name": "Iron Dominion: Exploring",
    "regions": [
     "Iron Dominion",
-    "Greywall"
+    "Greywall",
+    "Ashfall Keep"
    ],
    "region_slots": [
     "map"
+   ],
+   "replaces": [
+    "base:music_iron_dominion_battle",
+    "base:music_region_war"
    ]
   },
   {
@@ -105,7 +110,8 @@
    "name": "Iron Dominion: Battle I",
    "regions": [
     "Iron Dominion",
-    "Greywall"
+    "Greywall",
+    "Ashfall Keep"
    ],
    "region_slots": [
     "battle"
@@ -121,7 +127,8 @@
    "name": "Iron Dominion: Battle II",
    "regions": [
     "Iron Dominion",
-    "Greywall"
+    "Greywall",
+    "Ashfall Keep"
    ],
    "region_slots": [
     "battle"
@@ -138,7 +145,8 @@
    "name": "Iron Dominion: Boss",
    "regions": [
     "Iron Dominion",
-    "Greywall"
+    "Greywall",
+    "Ashfall Keep"
    ],
    "region_slots": [
     "boss"
@@ -159,7 +167,8 @@
     "map"
    ],
    "replaces": [
-    "base:music_frostmere_battle"
+    "base:music_frostmere_battle",
+    "base:music_region_frost"
    ]
   },
   {
@@ -346,14 +355,19 @@
    "regions": [
     "Hollowfen",
     "Gallowmere",
-    "Mirelight Fens"
+    "Mirelight Fens",
+    "The Rift"
    ],
    "region_slots": [
     "map"
    ],
    "replaces": [
     "base:music_hollowfen_battle",
-    "base:music_hollowfen_map"
+    "base:music_hollowfen_map",
+    "base:music_region_dark_shrine",
+    "base:music_region_depths",
+    "base:music_region_haunted",
+    "base:music_rift_battle"
    ],
    "loop_end": 74.55
   },
@@ -367,7 +381,8 @@
    "regions": [
     "Hollowfen",
     "Gallowmere",
-    "Mirelight Fens"
+    "Mirelight Fens",
+    "The Rift"
    ],
    "region_slots": [
     "battle"
@@ -383,7 +398,8 @@
    "regions": [
     "Hollowfen",
     "Gallowmere",
-    "Mirelight Fens"
+    "Mirelight Fens",
+    "The Rift"
    ],
    "region_slots": [
     "battle"
@@ -400,7 +416,8 @@
    "regions": [
     "Hollowfen",
     "Gallowmere",
-    "Mirelight Fens"
+    "Mirelight Fens",
+    "The Rift"
    ],
    "region_slots": [
     "boss"
@@ -420,6 +437,7 @@
     "map"
    ],
    "replaces": [
+    "base:music_region_coast",
     "base:music_saltspire_battle",
     "base:music_saltspire_map"
    ],
@@ -948,7 +966,8 @@
    ],
    "replaces": [
     "base:music_necropolis_battle",
-    "base:music_necropolis_map"
+    "base:music_necropolis_map",
+    "base:music_region_desert"
    ],
    "start": 0.18,
    "loop_end": 74.24

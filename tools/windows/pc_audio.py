@@ -8,7 +8,7 @@ from pc"). The Windows zip was about 1 GB and grew with every batch; the phones 
   * goes in realmsworn-<version>-pc-audio.pck beside the zip: every other music folder (the ElevenLabs region music,
     CC0 alternates and regional tracks) and the ElevenLabs keyword, region and champion sounds ("kw:", "theme:",
     "champ:"). Until the pack is in, those sounds use their made-in-code versions (src/ui/sound_map.gd);
-  * in neither: the music tracks another track "replaces" (the 35 retired CC0 region tracks): the game never plays
+  * in neither: the music tracks another track "replaces" (the retired CC0 region tracks): the game never plays
     them (MusicLibrary.retired). Their entries stay in the music lists.
 
 tools/windows/build_windows.sh runs this:

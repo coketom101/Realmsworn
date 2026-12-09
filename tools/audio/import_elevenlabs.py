@@ -28,12 +28,18 @@ AUTHOR = "Made for Realmsworn with ElevenLabs"
 LICENSE = "ElevenLabs"  # made on a paid plan (commercial use allowed for a free game; tools/validate_content.py)
 SOURCE = "https://elevenlabs.io"
 
-# Smaller lands that borrow a bigger one's music (Expansion 1 homelands; the titans' second land).
+# Smaller lands that borrow a bigger one's music (Expansion 1 homelands; the titans' second land; the old base
+# adventures' lands, matching their paintings in assets/backgrounds/backgrounds.json "aliases").
 ALIASES = {
-    "Cinderholt": ["Cinderforge"], "Hollowfen": ["Gallowmere", "Mirelight Fens"], "Iron Dominion": ["Greywall"],
+    "Cinderholt": ["Cinderforge"], "Hollowfen": ["Gallowmere", "Mirelight Fens", "The Rift"],
+    "Iron Dominion": ["Greywall", "Ashfall Keep"],
     "Thornwild": ["Oakhallow", "Thornhollow"], "Crimson Reach": ["Varrow Marches"], "Starweald": ["Veilspire"],
     "The Worldspine": ["The Titanfall Steppe"],
 }
+# Mood words the first CC0 tracks carried beside their region (no adventure or champion is in these lands). They
+# don't keep an old track playing once its real regions have new music (2026-12-09: the CC0 Frost, Haunted, Coast,
+# War and Desert tracks still took turns with the new map music there).
+MOOD_TAGS = {"frost", "haunted", "coast", "depths", "desert", "war"}
 USES = {"map": "map", "battle_a": "battle", "battle_b": "battle", "boss": "boss"}
 TITLES = {"map": "Exploring", "battle_a": "Battle I", "battle_b": "Battle II", "boss": "Boss"}
 CORE_NAMES = {"main_theme": "Main Theme", "menu_alt": "Main Theme (Journey)", "final_boss_1": "Final Boss I",
@@ -109,12 +115,12 @@ def music():
     for row in rows:
         if row.get("region_slots") != ["map"]:
             continue
-        place = row["regions"][0]
+        lands = [r.lower() for r in row["regions"]]   # the place and the lands that borrow its music
         rep = []
         for t in olds:
-            regions = [r.lower() for r in t["regions"]]
+            regions = [r.lower() for r in t["regions"] if r.lower() not in MOOD_TAGS]
             uses = t.get("region_slots", ["map"])
-            if place.lower() in regions and all(all(u in covered.get(r, ()) for u in uses) for r in regions):
+            if any(r in lands for r in regions) and all(all(u in covered.get(r, ()) for u in uses) for r in regions):
                 rep.append(t["id"])
         if rep:
             row["replaces"] = sorted(rep)

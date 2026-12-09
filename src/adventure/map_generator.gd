@@ -77,6 +77,12 @@ func generate(seed_value, opts = {}):
 		adv["mutators"] = {"enemy_powers": enemy_powers.duplicate()}
 	return adv
 
+# The region whose music an adventure plays (its "music" region, else its region).
+static func _music_region(a) -> String:
+	var am = a.get("music", {})
+	var tag = str(am.get("region", "")) if typeof(am) == TYPE_DICTIONARY else ""
+	return tag if tag != "" else str(a.get("region", ""))
+
 static func _column_ids(layout, x):
 	var out = []
 	for y in range(layout[x].size()):
@@ -94,6 +100,7 @@ func _sources(difficulty):
 		if a.get("generated", false):
 			continue
 		var d = int(a.get("difficulty", 1))
+		var home = _music_region(a)
 		var near = abs(d - difficulty) + (2 if a.get("nightmare", false) else 0)
 		if near < best:
 			best = near
@@ -101,11 +108,11 @@ func _sources(difficulty):
 		for n in a.get("nodes", []):
 			if n["type"] == "boss" and n.has("secret") and n.has("enemy"):
 				out["secret"].append({"enemy": n["enemy"], "name": n.get("name", ""), "description": n.get("description", ""),
-					"reward": n.get("reward", {}), "difficulty": d + (3 if a.get("nightmare", false) else 0)})
+					"reward": n.get("reward", {}), "difficulty": d + (3 if a.get("nightmare", false) else 0), "home": home})
 				continue
 			if n["type"] in ["encounter", "elite", "boss"] and n.has("enemy"):
 				out[n["type"]].append({"enemy": n["enemy"], "name": n.get("name", ""), "description": n.get("description", ""),
-					"reward": n.get("reward", {}), "difficulty": d + (3 if a.get("nightmare", false) else 0)})
+					"reward": n.get("reward", {}), "difficulty": d + (3 if a.get("nightmare", false) else 0), "home": home})
 			elif n["type"] == "event" and n.has("event"):
 				out["event"].append({"event": n["event"], "name": n.get("name", "Event"), "description": n.get("description", "")})
 	for kind in ["encounter", "elite", "boss", "secret"]:
@@ -226,6 +233,8 @@ func _fill(n, src, difficulty, bonus):
 			n["description"] = pick["description"]
 			n["reward"] = pick["reward"].duplicate(true)
 			n["reward"].erase("pool")   # pools belong to the source adventure
+			if str(pick.get("home", "")) != "":
+				n["music_region"] = pick["home"]   # its battle plays the music of the land it came from (MusicLibrary.track_for)
 		"event":
 			var events = src["event"] + _library_events()
 			if events.is_empty():
@@ -306,6 +315,9 @@ func _add_secret_path(nodes, src):
 	var sb = {"id": "hidden_boss", "type": "boss", "name": boss["name"] if boss["name"] != "" else "Secret Boss", "x": int(final["x"]), "y": low,
 		"next": [], "secret": secret, "secret_boss": true, "enemy": boss["enemy"].duplicate(true), "description": boss["description"],
 		"reward": {"gold": int(boss["reward"].get("gold", 80)), "choose": "relic", "min_rarity": "epic", "then": {"choose": "power", "min_rarity": "legendary"}}}
+	for stop in [[trail, guard], [sb, boss]]:
+		if str(stop[1].get("home", "")) != "":
+			stop[0]["music_region"] = stop[1]["home"]
 	for n in before:
 		n["next"].append("hidden_trail")
 	nodes.append(trail)

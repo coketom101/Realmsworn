@@ -4015,5 +4015,6 @@ Thomas (on his phone, 2.5): "tabs in tabs in tabs"; then sent PoC screenshots, "
 
 ## Release 2.6 (2026-12-09)
 - Version 2.6: main.VERSION, project.godot config/version, notes in docs/releases/2.6.md. Holds PRs 259-271 (PC music/sounds/art downloads, 20 design-space champions, unique star openers, feel pass, 3D board removed, sharper PC pictures, battle board and menus in the new layout, phone speed pass, pet spots).
+- Phone art pack: 102 MB on the first CI build; stage_project.py cards 200, powers 160, relics 240, items 224 (estimate about 95 MB).
 - First release with seven files: APK, phone-art.pck, phone-music.pck, Windows zip, pc-art.zip, pc-audio.pck, SHA256SUMS.txt.
 - Checks: monkey PC and phone, a 2.5 save with a battle left half way resumed and played on (tools/playtest.gd only=oldsave), main menu notices at 1280x800, 1920x1080 and a 2400x1080 phone.

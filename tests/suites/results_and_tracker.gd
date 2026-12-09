@@ -1,5 +1,6 @@
 extends "res://tests/suite.gd"
 # The end-of-adventure results screen and the in-battle champion tracker beside your deck.
+const XpResults = preload("res://src/ui/xp_results.gd")
 const ChampionTracker = preload("res://src/ui/champion_tracker.gd")
 const AdventureScreens = preload("res://src/ui/adventure_screens.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
@@ -54,7 +55,15 @@ func test_results_screen_panels():
 	ui.show_run()
 	check(ui.run.state.get("applied", false), "the run's rewards are applied once")
 	check(ui.screen_root.find_child("XpTotal", true, false) != null and ui.screen_root.find_child("XpTotal", true, false).text == str(ui.run.state["result"]["xp"]), "the experience page comes first, with the XP earned")
-	ui._xp_results_done()
+	# the experience page is the run's only end page (2.6 playtest): what the run paid and the ways on are on it
+	for n in ["EndRunMenu", "EndRunAdventures"]:
+		check(ui.screen_root.find_child(n, true, false) != null, "the experience page has %s" % n)
+	check(ui.screen_root.find_child("ResultsHero", true, false) == null, "and no second victory page under it")
+	if not XpResults.reward_lines(ui, ui.run, true).is_empty():
+		check(ui.screen_root.find_child("XpRewards", true, false) != null, "the rewards are listed on it")
+	# the summary page is left for runs whose experience page was already passed (and runs that pay no XP)
+	ui.run.state["xp_seen"] = true
+	ui.show_run()
 	for n in ["ResultsHero", "HeroBanner", "XpBar", "ResultsStats"]:
 		check(ui.screen_root.find_child(n, true, false) != null, "the results screen has %s" % n)
 	var bar = ui.screen_root.find_child("XpBar", true, false)
@@ -65,6 +74,14 @@ func test_results_screen_panels():
 	if not ui.run.state["result"].get("levels", []).is_empty():
 		var chips = ui.screen_root.find_child("LevelRewards", true, false)
 		check(chips != null and chips.get_child_count() == ui.run.state["result"]["levels"].size(), "one chip per level gained")
-	var btn = ui.screen_root.find_children("*", "Button", true, false).filter(func(b): return b.text == "Main menu")
+	var btn = ui.screen_root.find_children("*", "Button", true, false).filter(func(b): return b.text == "Main menu" and _shown(b))
 	check(btn.size() == 1, "the way back to the menu")
 	completed = true
+
+# Shown on the page: it and every parent up to the page are visible (old pages are hidden before they are freed).
+func _shown(n) -> bool:
+	while n != null:
+		if n is CanvasItem and not n.visible:
+			return false
+		n = n.get_parent()
+	return true

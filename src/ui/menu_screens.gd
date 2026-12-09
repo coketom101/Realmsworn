@@ -1064,7 +1064,7 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 	var holder = VBoxContainer.new()
 	holder.add_theme_constant_override("separation", 2)
 	slot.add_child(holder)
-	# picking a champion opens the setup page (relics, stars, Journey leg, then EMBARK); a duo asks for the partner first
+	# picking a champion sets out at once (2.6 playtest; the setup page only opens when it can't); a duo asks for the partner first
 	var go = open_setup.bind(adv_id, mode_id, champ, "")
 	if double and first == "":
 		go = show_adventure_champions.bind(adv_id, mode_id, champ)
@@ -1095,7 +1095,7 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 			w.tooltip_text += "\nDuo bonus - %s: %s" % [duo["name"], _duo_text(duo)]
 
 func open_setup(adv_id, mode_id, champ, second):
-	adventure_setup().open(adv_id, mode_id, champ, second, chosen_curses)
+	adventure_setup().set_out(adv_id, mode_id, champ, second, chosen_curses)
 
 # A champion's gameplan in a few lines (hover or long-press on the adventure champion choice).
 func champion_summary(champ) -> String:

@@ -143,13 +143,13 @@ func test_a_finished_run_is_recapped_and_listed():
 	check(ui.run_history.runs.size() == 1 and ui.run_history.runs[0]["status"] == ui.run.state["status"], "the run is in the history once")
 	ui._apply_run_result()
 	check(ui.run_history.runs.size() == 1, "applying again does not add it twice")
-	# the experience page comes first (PoC layout); CONTINUE opens the results screen and it does not come back
+	# the experience page is the run's one end page (2.6 playtest: no second, older victory page after it)
 	ui.show_run()
 	check(ui.screen_root.find_child("XpResults", true, false) != null, "a finished run opens on the experience page")
-	ui._xp_results_done()
-	var xp_page = ui.screen_root.find_child("XpResults", true, false)
-	check((xp_page == null or not xp_page.visible) and ui.run.state.get("xp_seen", false), "Continue moves on to the results")
-	# results screen: recap tiles, best plays and powers
+	check(ui.screen_root.find_child("EndRunAdventures", true, false) != null and ui.screen_root.find_child("ResultsStats", true, false) == null,
+		"it ends the run itself; the old summary page does not follow")
+	# the summary page (runs that pay no XP, or saves already past the experience page): recap tiles, best plays and powers
+	ui.run.state["xp_seen"] = true
 	ui.show_run()
 	check(ui.screen_root.find_child("StatTile_Nexus_damage_dealt", true, false) != null, "damage dealt tile")
 	if not RunRecap.highlights(ui.run.state, ui.db).is_empty():

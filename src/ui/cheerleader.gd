@@ -106,9 +106,11 @@ func poll(delta = 0.0):
 		said = ""
 		bubble.visible = false
 	_place_t -= delta
-	if _place_t <= 0.0 and is_inside_tree():
+	if (_place_t <= 0.0 or not settled()) and is_inside_tree():
 		_place_t = 0.25
 		_place()
+	if is_inside_tree() and not settled():
+		visible = false   # out of sight until its spot for this battle is taken (it never jumps in front of you)
 
 func _new_battle(game):
 	_game = game
@@ -261,21 +263,29 @@ func _gui_input(event):
 const FreeSpot = preload("res://src/ui/free_spot.gd")
 const SPOT_SIDES = [104.0, 88.0, 72.0, 60.0, 52.0]   # as big as the free corner allows (Thomas, 2026-12-08)
 var _spot_key = []
+var _settled_in = -1     # the battle whose spot is taken (battle_serial)
 var spot = null   # her disc's place (global Rect2), null = under the name plate as before
 func _place():
 	var root = ui.screen_root if is_instance_valid(ui.screen_root) else null
 	if root == null or not root.is_inside_tree():
 		return
+	if ui.game == null or ui.game.phase == "mulligan":
+		return   # the opening hand: it waits off the table, so the cards moving away never move it
 	var view = get_viewport_rect().size
-	var pet = ui.battle_pet if ui.get("battle_pet") != null and ui.battle_pet.visible else null
-	var pet_at = pet.get_global_rect() if pet != null else Rect2()
-	var key = [root.get_instance_id(), root.get_child_count(), view, ui.hand_widgets.size(), pet_at]
+	# Once per battle, like the pet (battle_pet.gd _place; 2.6 playtest: she kept moving with every move). She waits
+	# for your pet to take its spot first, so it never pushes her along.
+	var pet = ui.battle_pet if ui.get("battle_pet") != null and ui.battle_pet.active() else null
+	if pet != null and not pet.settled():
+		return
+	var key = [ui.battle_serial, view, UITheme.phone]
 	if key != _spot_key:
-		_spot_key = key
-		var solid = FreeSpot.solids(root, view, [self])
+		var solid = FreeSpot.solids(root, view, [self]) + FreeSpot.reserved(ui)
 		if pet != null:
-			solid.append(pet_at)
+			solid.append(pet.get_global_rect())
 		spot = pick_spot(solid, view)
+		if FreeSpot.laid_out(ui):
+			_spot_key = key
+			_settled_in = ui.battle_serial
 	if spot != null:
 		scale = Vector2.ONE * (spot.size.x / SIDE)
 		global_position = spot.position
@@ -478,3 +488,7 @@ func _draw_painted(c, r, tilt, k, sad, think, still):
 	draw_set_transform(c, tilt, Vector2.ONE)
 	PetSprites.draw_frame(self, SHEET, painted_frame(k, sad, think), Vector2(0, r * 0.92), SIDE * PAINTED_SCALE)
 	draw_set_transform(Vector2.ZERO)
+
+# Its spot for this battle is taken (the opening hand is kept and the page laid out): until then it stays hidden.
+func settled() -> bool:
+	return ui != null and ui.game != null and ui.game.phase != "mulligan" and _settled_in == ui.battle_serial

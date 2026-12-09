@@ -998,6 +998,13 @@ func apply_run(run_state):
 	if xtier > 0:   # prestige adventures pay more XP too
 		result["xp"] = int(round(float(result["xp"]) * float(Prestige.pick(prestige_rules(), "reward_mult", xtier))))
 	result["xp"] *= max(1, int(eco.get("xp_multiplier", 1)))   # economy "xp_multiplier" (Testing x50)
+	# Power dials: the battles won on a preset with a reward_bonus (Balanced +25%) raise the run's XP by their average
+	# bonus over all wins (AdventureRun.finish_combat adds up stats "dial_bonus").
+	var dial_bonus = float(run_state.get("stats", {}).get("dial_bonus", 0.0))
+	var dial_wins = int(run_state.get("stats", {}).get("wins", 0))
+	if dial_bonus > 0.0 and dial_wins > 0:
+		result["xp"] = int(round(float(result["xp"]) * (1.0 + dial_bonus / dial_wins)))
+		result["dial_bonus"] = dial_bonus / dial_wins
 	if run_state.get("girlfriend", false):   # Girlfriend mode doubles champion XP (src/progression/girlfriend_mode.gd)
 		result["xp"] *= GirlfriendMode.XP_MULT
 	if bonus > 0:

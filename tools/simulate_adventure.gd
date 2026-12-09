@@ -247,7 +247,12 @@ func _initialize():
 						var cfg = run.encounter_config()
 						g.setup(cfg)
 						var start_nexus = int(g.players[0]["nexus"])
-						var bots = [AIPlayer.new("midrange", player_level), AIPlayer.new(cfg["enemy"]["personality"], cfg["enemy"].get("ai_level", "normal" if enemy_ai == "" else enemy_ai))]
+						var foe_level = cfg["enemy"].get("ai_level", "normal" if enemy_ai == "" else enemy_ai)
+						# the Enemies power dial's lowest AI level, as in the game (main.ai_level)
+						var foe_floor = g.dial_rule(1, "ai_level") if not cfg["enemy"].has("ai_level") else null
+						if foe_floor != null and ["easy", "normal", "hard"].find(str(foe_floor)) > ["easy", "normal", "hard"].find(str(foe_level)):
+							foe_level = str(foe_floor)
+						var bots = [AIPlayer.new("midrange", player_level), AIPlayer.new(cfg["enemy"]["personality"], foe_level)]
 						var steps = 0
 						while g.phase != "over" and g.error == "" and steps < 3000:
 							steps += 1

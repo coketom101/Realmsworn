@@ -481,6 +481,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run = AdventureRun.new(db)
 	run.offer_style = power_offer_style()
 	run.set_girlfriend(girlfriend_on())
+	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
 	if db.champions.has(who):
 		var extras = _run_extras(second, curses)
 		if int(prestige) > 0:
@@ -581,6 +582,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run = AdventureRun.new(db)
 	run.offer_style = power_offer_style()
 	run.set_girlfriend(girlfriend_on())
+	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
 	if db.champions.has(who):
 		# Constellation trials play at a set level and star count; "relics": false leaves the relic slots empty.
 		var relics = progression.equipped_relics(who) if db.modes[mode_id].get("relics", true) else []
@@ -611,6 +613,7 @@ func resume_adventure():
 	run = AdventureRun.new(db, saved)
 	run.offer_style = power_offer_style()
 	run.set_girlfriend(girlfriend_on())
+	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
 	show_run()
 
 # Ids a saved run needs that the loaded content does not have (for example from a disabled pack).
@@ -663,6 +666,7 @@ func show_run():
 	message = ""
 	run.offer_style = power_offer_style()
 	run.set_girlfriend(girlfriend_on())
+	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
 	screen = "adventure"
 	_arrival_sound()
 	match run.state["status"]:
@@ -1119,6 +1123,7 @@ func apply_settings():
 	if run != null:
 		run.offer_style = power_offer_style()
 		run.set_girlfriend(girlfriend_on())
+		run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
 	if progression != null:
 		progression.sync_relic_rules()   # the economy setting picks the relic upgrade rules
 		progression.sync_prestige_rules()   # and the prestige tier rules
@@ -1588,7 +1593,13 @@ func _ai_must_act():
 
 # How hard the AI plays: the battle's own "ai_level" if it sets one, else the player's setting.
 func ai_level(enemy_cfg):
-	return enemy_cfg.get("ai_level", profile.get("settings", {}).get("ai_difficulty", PowerFantasy.DEFAULT_AI))
+	var level = enemy_cfg.get("ai_level", profile.get("settings", {}).get("ai_difficulty", PowerFantasy.DEFAULT_AI))
+	# Power dials (enemy rule ai_level): the Enemies dial's step sets the lowest AI level its battles play at.
+	var floor_level = game.dial_rule(1, "ai_level") if game != null and not enemy_cfg.has("ai_level") else null
+	var order = ["easy", "normal", "hard"]
+	if floor_level != null and order.find(str(floor_level)) > order.find(str(level)):
+		level = str(floor_level)
+	return level
 
 # Watching enemy turns: in the running game the AI makes one move at a time with a pause between moves.
 # Tests and the headless tools are not in the scene tree, so the AI acts at once there.
@@ -1771,6 +1782,8 @@ func power_dials() -> Dictionary:
 # The quick power switch (battle menu, adventure pages): Balanced <-> Power Fantasy, from the next battle on.
 func toggle_balanced():
 	PowerDials.toggle_balanced(db, profile["settings"])
+	if run != null:
+		run.set_power_dials(power_dials())
 	save_profile()
 	if screen == "combat":
 		_refresh()
@@ -3925,6 +3938,7 @@ func start_guided_tutorial():
 	run = AdventureRun.new(db)
 	run.offer_style = power_offer_style()
 	run.set_girlfriend(girlfriend_on())
+	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
 	run.start(guide["adventure"].duplicate(true), guide["champion"], int(guide.get("seed", 1)))
 	run.state["guided"] = str(guide.get("id", "guided"))
 	save_run()

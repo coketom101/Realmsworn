@@ -78,6 +78,9 @@ static func side_from(level_id, level_name, block, override = {}, mult = {}) -> 
 			if int(raw[key]) != 0:
 				kr[str(key)] = int(raw[key])
 	out["keyword_rules"] = kr
+	# Power dial rule levers (power_dials.gd), read by Combat.dial_rule.
+	if typeof(src.get("rules")) == TYPE_DICTIONARY and not src["rules"].is_empty():
+		out["rules"] = src["rules"].duplicate(true)
 	return out
 
 static func plain() -> Dictionary:

@@ -606,5 +606,5 @@
 
 ## Power dials (2026-12-09)
 - Balanced numbers are untuned first guesses until the balance loop (phase 5) runs; card text still shows printed numbers for effects (stats in hand already show the dialled numbers).
-- The Balanced preset's +25% XP and gold (reward_bonus) is not paid yet (phase 2).
-- The enemy dial does not change the AI level (Settings > Gameplay > AI difficulty still decides).
+- Custom dial choices pay no reward bonus (only the Balanced preset pays +25%).
+- The Enemies dial raises the AI level only on its Hard (Normal) and Brutal (Hard) steps; the setting still decides when it is higher. Balanced leaves it alone: with Normal AI the first sims fell from 76% to 42% of max-star Ashen Road runs won.

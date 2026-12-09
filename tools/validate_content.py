@@ -833,6 +833,22 @@ POWER_NUMBERS = ("unit_stats", "champion_stats", "effects", "power_effects", "ne
 DIAL_SOURCE_NUMBERS = ("effects_star", "effects_power", "effects_relic", "effects_item", "stats_item", "stats_star_item")
 
 
+# Power dial rule levers (power_dials.gd header) and a check of each value.
+DIAL_RULES = {
+    "gems_round_star": lambda v: isinstance(v, int) and 1 <= v <= 10,
+    "gems_round_power": lambda v: isinstance(v, int) and 1 <= v <= 10,
+    "counters_star": lambda v: isinstance(v, (int, float)) and 0.1 <= v <= 10,
+    "run_bonus": lambda v: isinstance(v, (int, float)) and 0 <= v <= 10,
+    "unit_item_rarity": lambda v: v in ("common", "rare", "epic", "legendary"),
+    "star_cards_round": lambda v: isinstance(v, int) and 0 <= v <= 10,
+    "relic_ascended": lambda v: isinstance(v, bool),
+    "legendary_weight": lambda v: isinstance(v, (int, float)) and 0 <= v <= 10,
+    "items_per_card": lambda v: isinstance(v, int) and 1 <= v <= 20,
+    "item_scope": lambda v: v in ("card", "all_copies"),
+    "ai_level": lambda v: v in ("easy", "normal", "hard"),
+}
+
+
 def validate_power_dials(entries, keyword_ids):
     """Power dials (src/engine/power_dials.gd): dials with ordered named steps, and presets naming one step per dial.
     Each side key belongs to one dial only, so two dials never fight over the same number."""
@@ -872,6 +888,19 @@ def validate_power_dials(entries, keyword_ids):
                     for kw in v.get("keywords", []):
                         if kw not in keyword_ids:
                             errs.append(f"{sid}: unknown keyword {kw}")
+                elif k == "rules":
+                    # rule levers: each rule key belongs to one dial only, like the numbers
+                    if not isinstance(v, dict):
+                        errs.append(f"{sid}: rules must be an object")
+                        continue
+                    for rk, rv in v.items():
+                        if rk not in DIAL_RULES:
+                            errs.append(f"{sid}: unknown rule {rk} (known: {', '.join(sorted(DIAL_RULES))})")
+                        elif not DIAL_RULES[rk](rv):
+                            errs.append(f"{sid}: rule {rk} has a bad value {rv!r}")
+                        elif owner.setdefault((side, "rules." + rk), did) != did:
+                            errs.append(f"{sid}: rule {rk} already belongs to {owner[(side, 'rules.' + rk)]}")
+                    continue
                 else:
                     errs.append(f"{sid}: unknown {side} key {k}")
                     continue

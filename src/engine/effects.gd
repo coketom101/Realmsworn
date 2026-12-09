@@ -3,6 +3,7 @@ extends RefCounted
 # `c` is the combat engine. `ctx`: {player, source (uid or -1), target, event_unit, event_card, noncombat}
 # Numbers in effects may be plain integers or value expressions (see value()).
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
+const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const MAX_REPEAT = 20
 const MAX_DEPTH = 8
 
@@ -555,7 +556,13 @@ static func _run(c, effect, ctx, depth = 0):
 			# "start with your champion in hand" must not add a second copy to a 5-star power's draw).
 			if effect.get("unless_in_hand", false) and c.players[who]["hand"].any(func(id): return c.card(id).get("champion", false)):
 				amount = 0
+			# Power dials (star_cards_round): star powers draw or create only so many cards a round on the lower steps.
+			var star_cap = c.star_cards_left(p) if who == p and c.effect_source(ctx) == "star" else -1
+			if star_cap >= 0:
+				amount = min(amount, star_cap)
 			for i in range(amount):
+				if star_cap >= 0:
+					c.use_star_card(p)
 				var wanted = effect.get("card", "")
 				# subtype: draw the first card of that subtype in the deck (nothing more once there is none).
 				if effect.get("subtype", "") != "":
@@ -594,7 +601,13 @@ static func _run(c, effect, ctx, depth = 0):
 					ctx["summoned"] = su["uid"]   # target "summoned": the unit this list just summoned (Knotted bonuses)
 		"create":
 			# fleeting: the copies arrive Fleeting (they leave the hand at Round End if not played).
+			var star_left = c.star_cards_left(p) if c.effect_source(ctx) == "star" else -1
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+				if star_left == 0:
+					break
+				if star_left > 0:
+					star_left -= 1
+					c.use_star_card(p)
 				c.create_in_hand(p, effect["card"], effect.get("fleeting", false))
 		"discord":
 			# Sow Discord (Annis): the fighter (default the strongest enemy; "all_enemies": each enemy in turn, with no
@@ -768,6 +781,9 @@ static func _run(c, effect, ctx, depth = 0):
 			c.players[p]["mana"] = min(c.players[p]["gems"], c.players[p]["mana"] + amount)
 		"gain_gem":
 			# Counts gems_gained; gems past 10 become Rings (counter rings, 63 new champions batch 3).
+			# Power dials: early gems from star powers / adventure powers may wait for a later round (Combat.hold_gems).
+			if c.hold_gems(p, amount, c.effect_source(ctx)):
+				return
 			var before = c.players[p]["gems"]
 			c.players[p]["gems"] = min(10, before + amount)
 			c._count(p, "gems_gained", c.players[p]["gems"] - before)
@@ -830,6 +846,10 @@ static func _run(c, effect, ctx, depth = 0):
 				else:
 					c.summon(p, rid)
 		"add_counter":
+			# Power dials (counters_star): star powers' counts (level-up head starts) are scaled, never below 1.
+			var cm = c.dial_rule(p, "counters_star")
+			if cm != null and amount > 0 and c.effect_source(ctx) == "star":
+				amount = max(1, PowerFantasy.scale(amount, float(cm)))
 			if effect.get("scope", "game") == "adventure":
 				var store = c.players[p]["persist"]["counters"]
 				store[effect["counter"]] = int(store.get(effect["counter"], 0)) + amount

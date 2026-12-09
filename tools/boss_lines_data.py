@@ -395,6 +395,10 @@ SETS = {
     "The Hellbreak": {
         "intro": ["Midnight on the Break. Your soul's up for collection.", "Hunters always come. Hunters always fall."],
         "phase": ["Now you see what I really am."], "defeat": ["Back to the pit with me..."], "win": ["Another hunter's soul."]},
+    "The Forgotten One": {
+        "intro": ["Nobody remembers this town. Nobody will remember you.", "You're a long way off the map."],
+        "phase": ["The lights are going out, street by street."], "defeat": ["Somebody... remembered..."],
+        "win": ["Forgotten. Like the rest."]},
     "Order of the Eternal Light": {
         "intro": ["The Light judges you. I am its hand.", "Kneel and be cleansed."],
         "phase": ["Radiance, descend!"], "defeat": ["The Light... forgives..."], "win": ["Purified."]},

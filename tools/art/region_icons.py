@@ -192,6 +192,12 @@ REGIONS = {
         '<path d="M8 82 L30 80 L38 88 L50 80 L62 90 L72 80 L92 84 L92 94 L8 94Z" %s/>'
         '<path d="M50 34 L44 50 L54 56 L46 72" stroke="#000" stroke-width="6" fill="none" stroke-linecap="round" '
         'stroke-linejoin="round" opacity="0.6"/>' % (W, W)),
+    # the town the Realms forgot: a lit front window under a house roof
+    "The Forgotten One": ("#f0a040",
+        '<path d="M50 8 L92 46 L80 46 L80 90 L20 90 L20 46 L8 46Z" %s/>'
+        '<rect x="32" y="48" width="36" height="30" rx="3" fill="#000" opacity="0.6"/>'
+        '<path d="M36 52 L48 52 L48 61 L36 61Z M52 52 L64 52 L64 61 L52 61Z M36 65 L48 65 L48 74 L36 74Z '
+        'M52 65 L64 65 L64 74 L52 74Z" %s/>' % (W, W)),
     # a megacity of runners and ripperdocs: a chip with traces
     "Neon Verge": ("#30e8ff",
         '<rect x="28" y="28" width="44" height="44" rx="5" %s/>'
@@ -255,6 +261,7 @@ PAINT = {
     "The Drake Clans": ("fire-red", "a large dragon egg raked by three diagonal claw marks"),
     "The Hollow Carnival": ("violet", "a striped circus big-top tent with a small pennant on its peak"),
     "The Hellbreak": ("violet hellfire", "a flame bursting up through a cracked city street"),
+    "The Forgotten One": ("warm amber", "a house roof over a single warmly lit front window"),
     "Neon Verge": ("electric cyan", "a square microchip with circuit traces running out from all four sides"),
     "The Worldspine": ("weathered stone", "a jagged mountain peak with a closed sleeping eye carved into its face"),
     "Reign of Torment": ("dark crimson", "a crown of sharp thorn spikes on a heavy band"),

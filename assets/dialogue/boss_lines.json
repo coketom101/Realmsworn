@@ -2778,6 +2778,21 @@
     "It is finished."
    ]
   },
+  "The Forgotten One": {
+   "intro": [
+    "Nobody remembers this town. Nobody will remember you.",
+    "You're a long way off the map."
+   ],
+   "phase": [
+    "The lights are going out, street by street."
+   ],
+   "defeat": [
+    "Somebody... remembered..."
+   ],
+   "win": [
+    "Forgotten. Like the rest."
+   ]
+  },
   "The Gaslit Veil": {
    "intro": [
     "The lamps flicker when I am near. Did you notice?",

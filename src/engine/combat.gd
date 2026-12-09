@@ -3174,18 +3174,30 @@ func add_echo(p, trigger, amount):
 
 func _fire_powers(p, trigger, info):
 	var copies = {}
+	# Power dials (wake_round_star / wake_round_power): on the lower steps star powers / adventure powers and relics
+	# sleep until that round; their Game Start abilities go off at its Round Start instead.
+	var wakes = {"star": int(dial_rule(p, "wake_round_star", 0)), "power": int(dial_rule(p, "wake_round_power", 0))}
+	wakes["relic"] = wakes["power"]
+	var sleepy = wakes["star"] > 1 or wakes["power"] > 1
 	for power_id in players[p]["powers"]:
 		var source = db.ability_source(power_id)
 		if source == null:
 			fail("Unknown power or relic: " + str(power_id))
 			continue
+		var late_start = false
+		if sleepy:
+			var wake = int(wakes.get(db.power_kind(power_id), 0))
+			if wake > 1:
+				if trigger == "game_start" or round_num < wake:
+					continue
+				late_start = trigger == "round_start" and round_num == wake
 		# A stacked power (two copies of the same id) fires once per copy, each with its own use limits.
 		var n = int(copies.get(power_id, 0))
 		copies[power_id] = n + 1
 		var tag = power_id if n == 0 else "%s#%d" % [power_id, n + 1]
 		var abilities = source.get("abilities", [])
 		for i in range(abilities.size()):
-			if abilities[i]["trigger"] == trigger:
+			if abilities[i]["trigger"] == trigger or (late_start and abilities[i]["trigger"] == "game_start"):
 				var ctx = {"player": p, "source": -1, "power": power_id}
 				ctx.merge(info, true)
 				events.append({"ability": abilities[i], "ctx": ctx, "key": "%s:%d" % [tag, i], "adv_key": "%s:%d" % [tag, i]})

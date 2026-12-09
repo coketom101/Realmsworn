@@ -833,10 +833,16 @@ POWER_NUMBERS = ("unit_stats", "champion_stats", "effects", "power_effects", "ne
 DIAL_SOURCE_NUMBERS = ("effects_star", "effects_power", "effects_relic", "effects_item", "stats_item", "stats_star_item")
 
 
+# A dial step's own difficulty-tier numbers (PowerDials.TIER_INFO keys).
+TIER_KEYS = ("enemy_nexus", "enemy_stats", "enemy_effects", "enemy_gems", "enemy_keywords", "player_nexus",
+             "player_stats", "player_effects", "player_gems", "player_keywords", "gold")
+
 # Power dial rule levers (power_dials.gd header) and a check of each value.
 DIAL_RULES = {
     "gems_round_star": lambda v: isinstance(v, int) and 1 <= v <= 10,
     "gems_round_power": lambda v: isinstance(v, int) and 1 <= v <= 10,
+    "wake_round_star": lambda v: isinstance(v, int) and 1 <= v <= 10,
+    "wake_round_power": lambda v: isinstance(v, int) and 1 <= v <= 10,
     "counters_star": lambda v: isinstance(v, (int, float)) and 0.1 <= v <= 10,
     "run_bonus": lambda v: isinstance(v, (int, float)) and 0 <= v <= 10,
     "unit_item_rarity": lambda v: v in ("common", "rare", "epic", "legendary"),
@@ -868,8 +874,14 @@ def validate_power_dials(entries, keyword_ids):
             sid = f"{did} {st.get('id')}"
             if not st.get("name"):
                 errs.append(f"{sid}: needs a name")
+            tier_ids = {t.get("id") for e in entries for t in e.get("tiers", []) if isinstance(t, dict)}
+            for tid, nums in (st.get("tiers") or {}).items() if isinstance(st.get("tiers", {}), dict) else []:
+                if tid not in tier_ids:
+                    errs.append(f"{sid}: tiers names an unknown difficulty tier {tid}")
+                elif not isinstance(nums, dict) or any(nk not in TIER_KEYS or not isinstance(nv, (int, float)) for nk, nv in nums.items()):
+                    errs.append(f"{sid}: tiers.{tid} takes numbers for {', '.join(TIER_KEYS)}")
             for k in st:
-                if k not in ("id", "name", "order", "description", side, "strength"):
+                if k not in ("id", "name", "order", "description", side, "strength", "tiers"):
                     errs.append(f"{sid}: unknown field {k} (a {side} dial's numbers go in its \"{side}\" block)")
             if "strength" in st and (side != "enemy" or not isinstance(st["strength"], (int, float)) or not 0.1 <= st["strength"] <= 10):
                 errs.append(f"{sid}: strength is a number from 0.1 to 10 on enemy dials only")

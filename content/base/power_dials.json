@@ -12,7 +12,26 @@
      "name": "Mortal",
      "order": 1,
      "description": "Champions as printed: printed level-up targets, no extra payoff, Nexus as printed.",
-     "player": {}
+     "player": {
+      "nexus": 1.3
+     },
+     "tiers": {
+      "stars_1_2": {
+       "player_nexus": 1.1
+      },
+      "stars_3_4": {
+       "player_nexus": 1.1
+      },
+      "stars_7": {
+       "player_nexus": 1.2
+      },
+      "nightmare_7_8": {
+       "player_nexus": 1.6
+      },
+      "nightmare_9_10": {
+       "player_nexus": 1.8
+      }
+     }
     },
     {
      "id": "firm",
@@ -21,7 +40,7 @@
      "description": "A little sturdier, a little quicker to level.",
      "player": {
       "champion_stats": 1.05,
-      "nexus": 1.1,
+      "nexus": 1.35,
       "level_up_needed": 0.95
      }
     },
@@ -32,7 +51,7 @@
      "description": "Sturdier, quicker to level, harder Impact.",
      "player": {
       "champion_stats": 1.1,
-      "nexus": 1.25,
+      "nexus": 1.4,
       "level_up_needed": 0.9,
       "keyword_rules": {
        "impact.damage": 1
@@ -46,7 +65,7 @@
      "description": "Strong champions that level fast and grow on each level-up.",
      "player": {
       "champion_stats": 1.2,
-      "nexus": 1.4,
+      "nexus": 1.45,
       "level_up_needed": 0.8,
       "level_up": {
        "power": 1,
@@ -152,7 +171,8 @@
       "rules": {
        "gems_round_star": 3,
        "counters_star": 0.5,
-       "star_cards_round": 1
+       "star_cards_round": 1,
+       "wake_round_star": 3
       }
      }
     },
@@ -247,7 +267,8 @@
        "gems_round_power": 3,
        "run_bonus": 0.5,
        "relic_ascended": false,
-       "legendary_weight": 0.5
+       "legendary_weight": 0.5,
+       "wake_round_power": 3
       }
      }
     },
@@ -544,7 +565,23 @@
      "order": 4,
      "description": "Enemies as printed.",
      "enemy": {},
-     "strength": 1.0
+     "strength": 1.0,
+     "tiers": {
+      "stars_7": {
+       "enemy_stats": 0.9,
+       "enemy_effects": 0.9
+      },
+      "nightmare_7_8": {
+       "enemy_nexus": 0.85,
+       "enemy_stats": 0.65,
+       "enemy_effects": 0.65
+      },
+      "nightmare_9_10": {
+       "enemy_nexus": 0.8,
+       "enemy_stats": 0.55,
+       "enemy_effects": 0.55
+      }
+     }
     },
     {
      "id": "titan",

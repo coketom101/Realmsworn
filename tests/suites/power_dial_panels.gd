@@ -68,9 +68,10 @@ func test_advanced_numbers_make_a_custom_choice():
 func test_settings_page_panels():
 	var ui = make_ui(16)
 	ui.profile["settings"]["power_preset"] = PowerDials.BALANCED_PRESET
-	ui.set_meta("power_advanced_open", true)
-	ui.set_meta("power_tiers_open", true)
-	ui.set_meta("power_tier", "nightmare_9_10")
+	var host: Object = ui
+	host.set_meta("power_advanced_open", true)
+	host.set_meta("power_tiers_open", true)
+	host.set_meta("power_tier", "nightmare_9_10")
 	ui.menus.show_settings()
 	var row = ui.screen_root.find_child("Num_dial_stars_effects_star", true, false)
 	check(row != null, "a number row for star effects")

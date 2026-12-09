@@ -191,7 +191,7 @@ func show():
 		entries.append({"id": t[0], "title": t[1], "call": set_tab.bind(t[0]), "name": "SetupTab_" + t[0]})
 	var nav = SideNav.build(ui, split, entries, tab)
 	nav["nav"].name = "SetupTabs"
-	nav["nav"].custom_minimum_size.x = 150.0 if UITheme.phone_pages else 170.0
+	nav["nav"].custom_minimum_size.x = 196.0 if UITheme.phone_pages else 190.0
 	var page_b = SideNav.row(ui, nav["foot"], "Champion page", false, open_champion_page)
 	page_b.name = "SetupChampionPage"
 	page_b.tooltip_text = "Stars, Marks, looks, the starting deck and how this champion plays"

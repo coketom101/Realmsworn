@@ -138,7 +138,9 @@ func test_looks_per_champion_rules():
 
 func test_looks_tab_and_runs_use_the_champions_own_looks():
 	var ui = _ui(64)
-	ui.menus.adventure_setup().open(ADV, "", CHAMP, "", [], "champions", "looks")
+	# looks live on the champion page's Looks section since the PoC pass (2026-12-08)
+	ui.menus.champion_tab = "looks"
+	ui.menus.show_champions(CHAMP)
 	for slot in Cosmetics.SLOTS:
 		check(_named(ui.screen_root, "Looks_" + slot) != null and _named(ui.screen_root, "LookUsual_" + slot) != null, "a %s row with Usual" % slot)
 	var cos = ui.cosmetics()
@@ -154,15 +156,16 @@ func test_looks_tab_and_runs_use_the_champions_own_looks():
 				ui.goals.goals()["achievements"].append(q)
 				break
 	check(own != "" and ui.cosmetics().is_owned(own), "a second card back is owned")
-	ui.menus.setup.show()
+	ui.menus.show_champions(CHAMP)
 	var b = _named(ui.screen_root, "Look_" + own.replace(":", "_"))
-	check(b != null and not b.disabled, "the look is a tile on the Looks tab")
+	check(b != null and not b.disabled, "the look is a tile in the Looks section")
 	if b != null:
 		b.pressed.emit()
 	check(ui.cosmetics().champion_choice(CHAMP, "card_back") == own, "tapping it gives the champion that card back")
 	check(ui.cosmetics().usual("card_back") != own, "the usual card back is unchanged")
 	var u = _named(ui.screen_root, "LookUsual_card_back")
 	check(u != null, "a Usual tile")
+	ui.menus.adventure_setup().open(ADV, "", CHAMP, "", [], "champions")
 	ui.menus.setup.embark()
 	check(ui.run != null, "the run starts")
 	if ui.run != null:

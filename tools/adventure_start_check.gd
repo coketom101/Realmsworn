@@ -149,6 +149,9 @@ func _process(_delta):
 			ui.menus.world_map().open()
 		1:
 			check(ui.screen == "world_map", "the world map opens (%s)" % ui.screen)
+			if find("MoreOptions") == null:
+				tap("JourneyTile")   # the next Journey leg opens the place's side panel
+				return false
 			shot("1_world_map")
 			tap("MoreOptions")
 		2:
@@ -172,7 +175,7 @@ func _process(_delta):
 			tap("HomeTilePlay" if find("HomeTilePlay") != null else "Menu_adventures")
 		7:
 			if ui.screen == "world_map":
-				tap("MoreOptions")   # Play opens the world map; its More options is the one-screen page
+				tap("MoreOptions" if find("MoreOptions") != null else "JourneyTile")   # Play opens the world map; its More options is the one-screen page
 				return false
 			if ui.screen == "adventure_setup" and ui.menus.setup.tab != "champion":
 				tap("SetupTab_champion")

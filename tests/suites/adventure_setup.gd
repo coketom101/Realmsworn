@@ -87,6 +87,7 @@ func test_relics_change_on_the_setup_page_and_the_run_takes_them():
 func test_the_champion_page_row_opens_the_champion_page_and_comes_back():
 	# PoC (2026-12-08): stars, Marks, looks, deck and plan live on the champion page only; this page links to it
 	var ui = _setup_ui(43)
+	ui.menus.adventure_setup().open(ADV, "", CHAMP, "", [], "champions")
 	for t in ["stars", "marks", "looks", "deck", "gameplan"]:
 		check(_named(ui.screen_root, "SetupTab_" + t) == null, "no %s tab here any more" % t)
 	var b = _named(ui.screen_root, "SetupChampionPage")

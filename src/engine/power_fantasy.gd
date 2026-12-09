@@ -78,6 +78,9 @@ static func side_from(level_id, level_name, block, override = {}, mult = {}) -> 
 			if int(raw[key]) != 0:
 				kr[str(key)] = int(raw[key])
 	out["keyword_rules"] = kr
+	# Power dials difficulty tier: mana gems this side starts with (Combat.setup).
+	if int(src.get("start_gems", 0)) > 0:
+		out["start_gems"] = clamp(int(src["start_gems"]), 0, 3)
 	# Power dials card sheet (Combat.sheet_entry): the sheet's id and how far to apply it.
 	if str(src.get("card_sheet", "")) != "":
 		out["card_sheet"] = str(src["card_sheet"])

@@ -1225,8 +1225,10 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	# (stats "dial_bonus": the bonuses of the battles won, Progression.apply_run averages it over the wins).
 	var dial_bonus = 0.0
 	var frozen = state.get("combat", {}).get("power_dials", {})
+	var gold_mult = 1.0   # a difficulty tier's "Battle gold" number (power_dials.gd TIER_INFO)
 	if typeof(frozen) == TYPE_DICTIONARY:
 		dial_bonus = max(0.0, float(frozen.get("reward_bonus", 0.0)))
+		gold_mult = float(frozen.get("gold_mult", 1.0))
 	# Gold won in battle (op gain_gold) is paid only for a win.
 	var gold_won = int(state["persist"]["counters"].get("gold_won", 0))
 	state["persist"]["counters"].erase("gold_won")
@@ -1318,6 +1320,12 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	# PoC's reward page says "You also receive +N gold": everything this win paid (stop reward, bounties, trials,
 	# flawless, curses, powers), kept on the first choice it offers
 	var won_gold = int(state["gold"]) - gold_before
+	if not is_equal_approx(gold_mult, 1.0) and won_gold > 0:
+		var change = int(round(won_gold * (gold_mult - 1.0)))
+		state["gold"] = max(0, int(state["gold"]) + change)
+		state["stats"]["gold_earned"] += change
+		won_gold += change
+		_log("Difficulty settings: %+d gold" % change)
 	if dial_bonus > 0.0:
 		state["stats"]["dial_bonus"] = float(state["stats"].get("dial_bonus", 0.0)) + dial_bonus
 		var extra = int(round(won_gold * dial_bonus))

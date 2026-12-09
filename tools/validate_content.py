@@ -918,6 +918,17 @@ def validate_power_dials(entries, keyword_ids):
         if "steps" in e:
             continue
         pid = e.get("id", "?")
+        if isinstance(e.get("tiers"), list):
+            # difficulty tiers: [{id, name, min, max, nightmare}]
+            seen = set()
+            for t in e["tiers"]:
+                if not isinstance(t, dict) or not t.get("id") or not t.get("name") or t["id"] in seen:
+                    errs.append(f"{pid}: every tier needs a unique id and a name")
+                    continue
+                seen.add(t["id"])
+                if not (isinstance(t.get("min"), int) and isinstance(t.get("max"), int) and 0 <= t["min"] <= t["max"] <= 10):
+                    errs.append(f"{pid}: tier {t['id']} needs min <= max, 0-10")
+            continue
         if isinstance(e.get("sheet"), dict):
             # a card sheet (tools/card_sheet.py): {card id: {power, health, effects}}
             for cid, row in e["sheet"].items():

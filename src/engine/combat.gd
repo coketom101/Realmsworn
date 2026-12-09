@@ -133,6 +133,8 @@ func setup(config):
 	sandbox = config.get("sandbox", false)
 	for p in range(2):
 		_dial_relics(p)
+		# Power dials difficulty tier: starting mana gems (the first Round Start adds one more as usual).
+		players[p]["gems"] = int(players[p]["pf"].get("start_gems", 0))
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
 	# Power Fantasy keyword rules (rules 4): a level can make one side's keywords stronger (power_levels.json).
 	if rules >= KW_RULES:

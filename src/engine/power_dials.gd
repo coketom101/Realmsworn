@@ -35,6 +35,28 @@ const DEFAULT_PRESET = "base:preset_power_fantasy"
 const BALANCED_PRESET = "base:preset_balanced"
 const CUSTOM = "custom"     # setting power_preset: the per-dial steps in setting power_dials
 const CLASSIC = "classic"   # setting power_preset: the old Power Fantasy level + Enemy strength settings, no dials
+# Advanced numbers (phase 4): the numbers of a dial's steps that the Settings page lets you set yourself.
+# key -> [label, min, max, step]. "strength" is the enemy dial's own strength number.
+const NUMBER_INFO = {
+	"champion_stats": ["Champion stats", 0.5, 3.0, 0.05], "unit_stats": ["Follower stats", 0.5, 3.0, 0.05],
+	"nexus": ["Nexus health", 0.5, 3.0, 0.05], "level_up_needed": ["Level-up target", 0.5, 2.0, 0.05],
+	"effects": ["Card effects", 0.25, 3.0, 0.05], "effects_star": ["Star power effects", 0.25, 3.0, 0.05],
+	"effects_power": ["Adventure power effects", 0.25, 3.0, 0.05], "effects_relic": ["Relic effects", 0.25, 3.0, 0.05],
+	"effects_item": ["Item effects", 0.25, 3.0, 0.05], "stats_item": ["Item stats", 0.25, 3.0, 0.05],
+	"stats_star_item": ["Star item stats", 0.25, 3.0, 0.05], "sheet_weight": ["Balanced card sheet", 0.0, 1.0, 0.25],
+	"strength": ["Enemy strength", 0.5, 2.0, 0.05]}
+# Difficulty tier panels (phase 4, Thomas: "choose multiplier of health, starting mana, keywords, power, extra"):
+# settings power_tiers {tier id: {key: value}} on top of the dials for adventures of that tier.
+#   key -> [label, min, max, step, default]
+const TIER_INFO = {
+	"enemy_nexus": ["Enemy Nexus health", 0.5, 3.0, 0.1, 1.0], "enemy_stats": ["Enemy unit stats", 0.5, 3.0, 0.1, 1.0],
+	"enemy_effects": ["Enemy effects", 0.25, 3.0, 0.1, 1.0], "enemy_gems": ["Enemy starting mana", 0, 3, 1, 0],
+	"enemy_keywords": ["Enemy keyword boosts", 0, 2, 1, 0], "player_nexus": ["Your Nexus health", 0.5, 3.0, 0.1, 1.0],
+	"player_stats": ["Your unit stats", 0.5, 3.0, 0.1, 1.0], "player_effects": ["Your effects", 0.25, 3.0, 0.1, 1.0],
+	"player_gems": ["Your starting mana", 0, 3, 1, 0], "player_keywords": ["Your keyword boosts", 0, 2, 1, 0],
+	"gold": ["Battle gold", 0.5, 3.0, 0.1, 1.0]}
+# Keyword boosts: each point adds 1 to these keyword rules (the Story level's three).
+const BOOST_RULES = ["impact.damage", "lifesteal.extra", "overwhelm.extra"]
 const EFFECT_KEYS = {"effects_star": "star", "effects_power": "power", "effects_relic": "relic", "effects_item": "item"}
 const STAT_KEYS = {"stats_item": "item", "stats_star_item": "star"}
 
@@ -98,6 +120,7 @@ static func choice(db, settings) -> Dictionary:
 	var preset = str(s["power_preset"]) if s.has("power_preset") else legacy_preset(s)
 	if preset == CLASSIC:
 		return {"preset": CLASSIC, "steps": {}}
+	var tiers = s.get("power_tiers", {})
 	if preset != CUSTOM and not (db.power_dials.has(preset) and is_preset(db.power_dials[preset])):
 		preset = DEFAULT_PRESET
 	var picked = preset_steps(db, DEFAULT_PRESET if preset == CUSTOM else preset)
@@ -107,7 +130,14 @@ static func choice(db, settings) -> Dictionary:
 			for d in dials(db):
 				if mine.has(d["id"]) and step(d, mine[d["id"]]) != null:
 					picked[d["id"]] = str(mine[d["id"]])
-	return {"preset": preset, "steps": picked}
+	var out = {"preset": preset, "steps": picked}
+	# Advanced numbers belong to the custom choice only; tier panels go with any preset.
+	var over = s.get("power_overrides", {})
+	if preset == CUSTOM and typeof(over) == TYPE_DICTIONARY and not over.is_empty():
+		out["overrides"] = over.duplicate(true)
+	if typeof(tiers) == TYPE_DICTIONARY and not tiers.is_empty():
+		out["tiers"] = tiers.duplicate(true)
+	return out
 
 # The preset whose steps equal these (so a custom choice that matches a preset is shown as that preset), else "custom".
 static func matching_preset(db, picked) -> String:
@@ -118,10 +148,11 @@ static func matching_preset(db, picked) -> String:
 
 # The frozen battle block for a choice (see the header): {"preset", "name", "steps", "player", "enemy",
 # "strength", "reward_bonus"}. JSON-safe. Returns {} for the classic choice (no dials).
-static func resolve(db, picked_choice) -> Dictionary:
+static func resolve(db, picked_choice, tier_id = "") -> Dictionary:
 	if typeof(picked_choice) != TYPE_DICTIONARY or str(picked_choice.get("preset", "")) == CLASSIC:
 		return {}
 	var picked = picked_choice.get("steps", {})
+	var overrides = picked_choice.get("overrides", {})
 	var src = {"player": {}, "enemy": {}}
 	var rules = {"player": {}, "enemy": {}}
 	var strength = 1.0
@@ -131,6 +162,13 @@ static func resolve(db, picked_choice) -> Dictionary:
 			continue
 		var side_name = str(d.get("side", "player"))
 		var block = st.get(side_name, {})
+		# Advanced numbers: your own values for this dial's numbers replace the step's.
+		var mine = overrides.get(d["id"], {}) if typeof(overrides) == TYPE_DICTIONARY else {}
+		if typeof(mine) == TYPE_DICTIONARY and not mine.is_empty() and typeof(block) == TYPE_DICTIONARY:
+			block = block.duplicate(true)
+			for k in mine:
+				if NUMBER_INFO.has(k) and k != "strength":
+					block[k] = clamp(float(mine[k]), float(NUMBER_INFO[k][1]), float(NUMBER_INFO[k][2]))
 		if typeof(block) == TYPE_DICTIONARY:
 			var b = block.duplicate(true)
 			# Rule levers (Phase 2): each dial owns its own rule keys, so they add up instead of replacing each other.
@@ -140,6 +178,11 @@ static func resolve(db, picked_choice) -> Dictionary:
 			src[side_name].merge(b, true)
 		if side_name == "enemy":
 			strength = float(st.get("strength", 1.0))
+			if typeof(mine) == TYPE_DICTIONARY and mine.has("strength"):
+				strength = clamp(float(mine["strength"]), float(NUMBER_INFO["strength"][1]), float(NUMBER_INFO["strength"][2]))
+	# A difficulty tier's own panel goes on top of the dials (multipliers, starting mana, keyword boosts).
+	var tier = _tier_numbers(picked_choice, tier_id)
+	_apply_tier(src, rules, tier)
 	# Per-source effect and item-stat numbers become "by" and "stats_by" (Combat.effect_amount, Combat.base_stat).
 	var player = src["player"]
 	var by = {"card": float(player.get("effects", 1.0))}
@@ -159,9 +202,71 @@ static func resolve(db, picked_choice) -> Dictionary:
 			src[side_name]["rules"] = rules[side_name]
 	var preset = str(picked_choice.get("preset", CUSTOM))
 	var entry = db.power_dials.get(preset, {})
-	return {"preset": preset, "name": str(entry.get("name", "Custom")), "steps": picked.duplicate(),
+	var out = {"preset": preset, "name": str(entry.get("name", "Custom")), "steps": picked.duplicate(),
 		"player": player, "enemy": src["enemy"], "strength": strength,
 		"reward_bonus": float(entry.get("reward_bonus", 0.0))}
+	if not tier.is_empty():
+		out["tier"] = str(tier_id)
+		if not is_equal_approx(float(tier.get("gold", 1.0)), 1.0):
+			out["gold_mult"] = float(tier["gold"])
+	return out
+
+# The difficulty tiers (content entry with "tiers": [{id, name, min, max, nightmare}]) in order.
+static func tiers(db) -> Array:
+	for id in db.power_dials:
+		var e = db.power_dials[id]
+		if typeof(e) == TYPE_DICTIONARY and typeof(e.get("tiers")) == TYPE_ARRAY:
+			return e["tiers"]
+	return []
+
+# The tier an adventure belongs to ("" when none fits: encounters, modes without a difficulty).
+static func tier_for(db, adventure) -> String:
+	if typeof(adventure) != TYPE_DICTIONARY or not adventure.has("difficulty"):
+		return ""
+	var d = int(adventure.get("difficulty", 0))
+	var nm = bool(adventure.get("nightmare", false))
+	for t in tiers(db):
+		if bool(t.get("nightmare", false)) == nm and d >= int(t.get("min", 0)) and d <= int(t.get("max", 99)):
+			return str(t["id"])
+	return ""
+
+# A tier's numbers from the choice, each clamped to its range; {} when the tier has none set.
+static func _tier_numbers(picked_choice, tier_id) -> Dictionary:
+	var all = picked_choice.get("tiers", {})
+	if str(tier_id) == "" or typeof(all) != TYPE_DICTIONARY or typeof(all.get(tier_id)) != TYPE_DICTIONARY:
+		return {}
+	var out = {}
+	for k in all[tier_id]:
+		if TIER_INFO.has(k):
+			var v = clamp(float(all[tier_id][k]), float(TIER_INFO[k][1]), float(TIER_INFO[k][2]))
+			if not is_equal_approx(v, float(TIER_INFO[k][4])):
+				out[k] = v
+	return out
+
+# Folds a tier panel into the side blocks: multipliers on stats, effects and Nexus, starting mana gems, keyword boosts.
+static func _apply_tier(src, rules, tier):
+	if tier.is_empty():
+		return
+	for side_name in ["player", "enemy"]:
+		var b = src[side_name]
+		var pre = side_name + "_"
+		if tier.has(pre + "nexus"):
+			b["nexus"] = float(b.get("nexus", 1.0)) * tier[pre + "nexus"]
+		if tier.has(pre + "stats"):
+			for k in ["unit_stats", "champion_stats"]:
+				b[k] = float(b.get(k, 1.0)) * tier[pre + "stats"]
+		if tier.has(pre + "effects"):
+			# player effects scale every source; per-source keys are folded in resolve() after this
+			for k in ["effects"] + (EFFECT_KEYS.keys() if side_name == "player" else []):
+				if k == "effects" or b.has(k):
+					b[k] = float(b.get(k, 1.0)) * tier[pre + "effects"]
+		if tier.has(pre + "gems"):
+			b["start_gems"] = int(tier[pre + "gems"])
+		if tier.has(pre + "keywords"):
+			var kr = b.get("keyword_rules", {}).duplicate()
+			for r in BOOST_RULES:
+				kr[r] = int(kr.get(r, 0)) + int(tier[pre + "keywords"])
+			b["keyword_rules"] = kr
 
 # The resolved Power Fantasy side block (power_fantasy.gd side()) for a frozen dial block.
 static func side(frozen, side_name, override = {}, mult = {}) -> Dictionary:
@@ -201,6 +306,79 @@ static func set_dial(db, settings, dial_id, step_id):
 	settings["power_preset"] = match_id
 	if match_id == CUSTOM:
 		settings["power_dials"] = picked
+	return settings
+
+# The numbers a dial's Advanced panel shows: [key, value now] for every NUMBER_INFO key its steps use, the value from
+# your own number or the chosen step (missing keys read 1.0, the enemy strength the step's strength).
+static func dial_numbers(db, settings, dial) -> Array:
+	var now = choice(db, settings)
+	var side_name = str(dial.get("side", "player"))
+	var keys = []
+	for st in dial.get("steps", []):
+		for k in st.get(side_name, {}):
+			if NUMBER_INFO.has(k) and not keys.has(k):
+				keys.append(k)
+		if side_name == "enemy" and st.has("strength") and not keys.has("strength"):
+			keys.append("strength")
+	var st_now = step(dial, now["steps"].get(dial["id"], ""))
+	var mine = now.get("overrides", {}).get(dial["id"], {})
+	var out = []
+	for k in keys:
+		var v = 1.0
+		if st_now != null:
+			v = float(st_now.get("strength", 1.0)) if k == "strength" else float(st_now.get(side_name, {}).get(k, 0.0 if k == "sheet_weight" else 1.0))
+		if mine.has(k):
+			v = float(mine[k])
+		out.append([k, v])
+	return out
+
+# Sets one of a dial's numbers yourself: the choice becomes custom (keeping the current steps).
+static func set_number(db, settings, dial_id, key, value):
+	var now = choice(db, settings)
+	if now["preset"] != CUSTOM:
+		settings["power_dials"] = (now["steps"] if now["preset"] != CLASSIC else preset_steps(db, DEFAULT_PRESET)).duplicate()
+		settings["power_preset"] = CUSTOM
+		settings["power_overrides"] = {}
+	var over = settings.get("power_overrides", {})
+	var mine = over.get(str(dial_id), {})
+	var info = NUMBER_INFO.get(str(key), [str(key), 0.1, 10.0, 0.05])
+	mine[str(key)] = snappedf(clamp(float(value), float(info[1]), float(info[2])), 0.01)
+	over[str(dial_id)] = mine
+	settings["power_overrides"] = over
+	return settings
+
+# Drops your own numbers of one dial (back to its step's).
+static func reset_numbers(settings, dial_id):
+	var over = settings.get("power_overrides", {})
+	if typeof(over) == TYPE_DICTIONARY:
+		over.erase(str(dial_id))
+	return settings
+
+# A tier panel's numbers: [key, value] for every TIER_INFO key.
+static func tier_numbers(settings, tier_id) -> Array:
+	var mine = settings.get("power_tiers", {}).get(str(tier_id), {}) if typeof(settings.get("power_tiers", {})) == TYPE_DICTIONARY else {}
+	var out = []
+	for k in TIER_INFO:
+		out.append([k, float(mine.get(k, TIER_INFO[k][4]))])
+	return out
+
+# Sets one number of a tier panel (the default value removes it).
+static func set_tier_number(settings, tier_id, key, value):
+	if not TIER_INFO.has(str(key)):
+		return settings
+	var info = TIER_INFO[str(key)]
+	var v = snappedf(clamp(float(value), float(info[1]), float(info[2])), 0.01)
+	var all = settings.get("power_tiers", {})
+	var mine = all.get(str(tier_id), {})
+	if is_equal_approx(v, float(info[4])):
+		mine.erase(str(key))
+	else:
+		mine[str(key)] = v
+	if mine.is_empty():
+		all.erase(str(tier_id))
+	else:
+		all[str(tier_id)] = mine
+	settings["power_tiers"] = all
 	return settings
 
 # The quick switch (battle menu, adventure pages): Balanced <-> Power Fantasy.

@@ -662,6 +662,51 @@
     "base:dial_cards": "mythic",
     "base:dial_enemies": "mythic"
    }
+  },
+  {
+   "id": "base:dial_tiers",
+   "name": "Difficulty tiers",
+   "description": "Adventures grouped by difficulty; each tier can have its own numbers on top of the dials (Settings > Gameplay > Power > Difficulty tiers).",
+   "tiers": [
+    {
+     "id": "stars_1_2",
+     "name": "1-2 star adventures",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "stars_3_4",
+     "name": "3-4 star adventures",
+     "min": 3,
+     "max": 4
+    },
+    {
+     "id": "stars_5_6",
+     "name": "5-6 star adventures",
+     "min": 5,
+     "max": 6
+    },
+    {
+     "id": "stars_7",
+     "name": "7 star adventures",
+     "min": 7,
+     "max": 10
+    },
+    {
+     "id": "nightmare_7_8",
+     "name": "Nightmares 7-8",
+     "min": 1,
+     "max": 8,
+     "nightmare": true
+    },
+    {
+     "id": "nightmare_9_10",
+     "name": "Nightmares 9-10",
+     "min": 9,
+     "max": 10,
+     "nightmare": true
+    }
+   ]
   }
  ]
 }

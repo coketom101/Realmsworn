@@ -68,3 +68,25 @@ static func bottom_right(view: Vector2, margin := 4.0) -> Rect2:
 # The bottom-left part of the page where riders look for room: the left third, lower half.
 static func bottom_left(view: Vector2, margin := 4.0) -> Rect2:
 	return Rect2(margin, view.y * 0.45, view.x * 0.33, view.y * 0.55 - margin)
+
+# What a rider must leave room for beyond what is drawn now (2.6 playtest, Thomas: "pets and posy keep moving"):
+# riders now take their spot once per battle and keep it, so the hand's whole strip counts as taken (cards fan
+# wider as the hand grows), from the top of its highest card to the strip's foot.
+static func reserved(ui) -> Array:
+	var out = []
+	var holder = ui.get("hand_holder")
+	if holder == null or not is_instance_valid(holder) or not holder.is_inside_tree():
+		return out
+	var band = holder.get_global_rect()
+	if band.size.x <= 2.0:
+		return out
+	for w in ui.get("hand_widgets") if ui.get("hand_widgets") != null else []:
+		if is_instance_valid(w) and w is Control and w.is_inside_tree():
+			band = band.merge(w.get_global_rect())
+	out.append(band)
+	return out
+
+# True when a rider's battle spot is settled: the battle page has been laid out (its hand strip has a size).
+static func laid_out(ui) -> bool:
+	var holder = ui.get("hand_holder")
+	return holder != null and is_instance_valid(holder) and holder.is_inside_tree() and holder.size.x > 2.0

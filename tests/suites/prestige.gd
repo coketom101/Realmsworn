@@ -271,7 +271,7 @@ func test_setup_page_dial_starts_a_prestige_run():
 	ui.saves.delete_run(ui.PROFILE)
 	ui.menus.chosen_curses = []
 	ui.menus.duo_on = false
-	ui.menus.open_setup(ADV, "", VEYRA, "")
+	ui.menus.adventure_setup().open(ADV, "", VEYRA, "")
 	check(_named(ui.screen_root, "PrestigeDial") == null, "no dial before the champion prestiges")
 	ui.profile["prestige"] = {VEYRA: {"tier": 2, "lit": []}}
 	ui.menus.setup.show()

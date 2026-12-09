@@ -71,6 +71,20 @@ func open(adventure_id, mode_id, champ, second = "", curses = [], from = "champi
 	if start_tab == "adventure":
 		open_picker()
 
+# Sets out at once with this plan (2.6 playtest, Thomas: choosing an adventure, a mode's champion or Play again goes
+# straight into the run, never to this page first). Only when the run can't start does the page open, with why.
+func set_out(adventure_id, mode_id, champ, second = "", curses = [], from = "champions"):
+	plan = {"adventure": adventure_id, "mode": mode_id, "champion": champ, "second": second,
+		"curses": curses.duplicate(), "journey": -1, "from": from}
+	if mode_id == "" and adventure_id != "":
+		plan["journey"] = leg_for_adventure(champ, adventure_id)
+	var why = why_not_embark()
+	if why != "":
+		ui.message = why
+		open(adventure_id, mode_id, champ, second, curses, from)
+		return
+	embark()
+
 # Adventure on the home menu: the one-screen page on the champion played last (else the first you can play), with
 # its next Journey leg chosen and the Champion tab open, so the champion and the adventure are both picked here.
 func open_home():

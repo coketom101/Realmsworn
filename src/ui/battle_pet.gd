@@ -17,6 +17,7 @@ var _foes = 0
 var _over = false
 var _place_t = 0.0
 var _spot_key = []
+var _settled_in = -1     # the battle whose spot is taken (battle_serial)
 var spot = null          # where it stands now (global Rect2), null = the old place under Auto pass
 
 func _init(main_ui = null):
@@ -59,9 +60,11 @@ func poll(delta = 0.0):
 			mood = ""
 	_read(game)
 	_place_t -= delta
-	if _place_t <= 0.0 and is_inside_tree():
+	if (_place_t <= 0.0 or not settled()) and is_inside_tree():
 		_place_t = 0.25
 		_place()
+	if is_inside_tree() and not settled():
+		visible = false   # out of sight until its spot for this battle is taken (it never jumps in front of you)
 
 func _read(game):
 	if game.fx.size() < _fx_seen:
@@ -89,16 +92,23 @@ func _read(game):
 
 # In the bottom-right corner (Thomas, 2026-12-08: a spot that "does not cover anything", then "I think right is
 # better for pet"): the lowest, rightmost free square there, a size smaller when the corner is tight; under the Auto pass switch only when the
-# corner has no room at all. Looked for again when the page or the hand changes.
+# corner has no room at all. Taken once per battle and kept (see below).
 func _place():
 	var root = ui.screen_root if is_instance_valid(ui.screen_root) else null
 	if root == null or not root.is_inside_tree():
 		return
+	if ui.game == null or ui.game.phase == "mulligan":
+		return   # the opening hand: it waits off the table, so the cards moving away never move it
 	var view = get_viewport_rect().size
-	var key = [root.get_instance_id(), root.get_child_count(), view, ui.hand_widgets.size(), UITheme.phone]
+	# Once per battle (2.6 playtest, Thomas: "pets and posy keep moving", in the opening hand too): the spot is taken
+	# when the battle page is first laid out after the opening hand, and kept until the battle ends (or the window
+	# changes size). The hand's whole strip counts as taken, since the hand fans wider as it grows.
+	var key = [ui.battle_serial, view, UITheme.phone]
 	if key != _spot_key:
-		_spot_key = key
-		spot = pick_spot(FreeSpot.solids(root, view, [self]), view, PHONE_SIDES if UITheme.phone else PC_SIDES)
+		spot = pick_spot(FreeSpot.solids(root, view, [self]) + FreeSpot.reserved(ui), view, PHONE_SIDES if UITheme.phone else PC_SIDES)
+		if FreeSpot.laid_out(ui):
+			_spot_key = key
+			_settled_in = ui.battle_serial
 	if spot != null:
 		size = spot.size
 		custom_minimum_size = spot.size
@@ -124,3 +134,7 @@ func _old_place(root, view):
 	var x = r.get_center().x - size.x / 2.0
 	var y = r.end.y + 6.0
 	global_position = Vector2(clamp(x, 0.0, view.x - size.x), clamp(y, 0.0, view.y - size.y))
+
+# Its spot for this battle is taken (the opening hand is kept and the page laid out): until then it stays hidden.
+func settled() -> bool:
+	return ui != null and ui.game != null and ui.game.phase != "mulligan" and _settled_in == ui.battle_serial

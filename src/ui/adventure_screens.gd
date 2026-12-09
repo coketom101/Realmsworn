@@ -587,6 +587,12 @@ func _refs(control, id):
 	if control.mouse_filter == Control.MOUSE_FILTER_IGNORE:
 		control.mouse_filter = Control.MOUSE_FILTER_PASS
 
+# The map's line about hidden stops: one sentence for one or two hints.
+static func secret_hint_line(hints: Array) -> String:
+	if hints.size() == 1:
+		return "A secret stop is hidden on this road. To find it: %s." % hints[0]
+	return "Two secret stops are hidden on this road. To find them: %s, and %s." % [hints[0], hints[1]]
+
 # ---------- map ----------
 func show_map():
 	bar_pills = false   # PoC's map (2026-12-08): the run's numbers sit with the champion at the bottom left
@@ -611,8 +617,9 @@ func show_map():
 			var h = run().secret_hint(n)
 			if not behind and h != "" and not hints.has(h):
 				hints.append(h)
-	for h in hints:
-		var hint = ui._add_label(main, "A secret stop is hidden on this road. To find it: %s." % h, 13, Color(0.78, 0.6, 1.0))
+	# one line for both (2.6 playtest, Thomas: the map's text repeated itself, two lines saying the same first half)
+	if not hints.is_empty():
+		var hint = ui._add_label(main, secret_hint_line(hints), 13, Color(0.78, 0.6, 1.0))
 		hint.name = "SecretHint"
 		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	# the map sits on a glass panel under a section title, like the run panel beside it
@@ -1002,29 +1009,52 @@ func open_stop_popup(id):
 		var nm = ui._add_label(box, str(n["name"]), 14, UITheme.TEXT)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nm.custom_minimum_size.x = w - 24   # its wrap width from the start, so the card knows its real height
 	var go = UITheme.primary(ui._add_button(box, "TRAVEL", go_from_preview.bind(str(id))))
 	go.name = "StopTravel"
 	go.custom_minimum_size.y = 54 if UITheme.phone_pages else 46
-	# above the stop when it is on screen, else in the middle
-	var at = Vector2(-1, -1)
-	var stop = ui.screen_root.find_child("Stop_" + str(id).validate_node_name(), true, false)
-	if stop != null and stop.is_inside_tree():
-		var r = stop.get_global_rect()
-		at = Vector2(r.get_center().x - w / 2.0, r.position.y - 290.0)
-	panel.position = at if at.x >= 0 else Vector2(200, 120)
-	if at.x >= 0 and ui.screen_root.size.x > 0:
-		panel.position.x = clamp(panel.position.x, 8.0, ui.screen_root.size.x - w - 8.0)
-		panel.position.y = clamp(panel.position.y, 8.0, max(8.0, ui.screen_root.size.y - 300.0))
-		if r_below(stop, panel):
-			panel.position.y = stop.get_global_rect().end.y + 8.0
 	stop_preview = veil
 	ui.screen_root.add_child(veil)
+	# Above the stop when there is room, else below it, else beside it, and always wholly on the screen (2.6
+	# playtest, Thomas: the card opened below a stop and he had to drag the map up to reach TRAVEL). Placed again
+	# whenever the card's size settles, so the guess before layout never leaves it cut off.
+	var stop = ui.screen_root.find_child("Stop_" + str(id).validate_node_name(), true, false)
+	var place = func():
+		if not is_instance_valid(panel) or not is_instance_valid(veil):
+			return
+		var screen = veil.get_global_rect()
+		if veil.is_inside_tree():
+			screen = screen.intersection(veil.get_viewport_rect())
+		var at = Rect2()
+		if is_instance_valid(stop) and stop.is_inside_tree():
+			at = stop.get_global_rect()
+		panel.reset_size()   # a wrapped name first asks for a tall card; the card shrinks back once it has its width
+		panel.global_position = popup_spot(at, panel.size, screen)
+	panel.resized.connect(place)
+	place.call()
 	ui.sfx("click")
 
-# The card would cover the stop itself (a stop near the top): it goes under the stop instead.
-func r_below(stop, panel) -> bool:
-	var r = stop.get_global_rect()
-	return panel.position.y + 290.0 > r.position.y and r.position.y < 300.0
+# Where a stop's TRAVEL card goes (global top-left corner): above the stop `at` when it fits, else below, else to
+# its right or left, and always inside `screen` (8 px in). An empty `at` (the stop is not on the page) puts it in
+# the middle.
+static func popup_spot(at: Rect2, card: Vector2, screen: Rect2, gap := 10.0) -> Vector2:
+	var inner = screen.grow(-8.0)
+	var clamp_in = func(p: Vector2) -> Vector2:
+		return Vector2(clamp(p.x, inner.position.x, max(inner.position.x, inner.end.x - card.x)),
+			clamp(p.y, inner.position.y, max(inner.position.y, inner.end.y - card.y)))
+	if at.size == Vector2.ZERO:
+		return clamp_in.call(inner.get_center() - card / 2.0)
+	var cx = at.get_center().x - card.x / 2.0
+	var cy = at.get_center().y - card.y / 2.0
+	if at.position.y - gap - card.y >= inner.position.y:
+		return clamp_in.call(Vector2(cx, at.position.y - gap - card.y))
+	if at.end.y + gap + card.y <= inner.end.y:
+		return clamp_in.call(Vector2(cx, at.end.y + gap))
+	if at.end.x + gap + card.x <= inner.end.x:
+		return clamp_in.call(Vector2(at.end.x + gap, cy))
+	if at.position.x - gap - card.x >= inner.position.x:
+		return clamp_in.call(Vector2(at.position.x - gap - card.x, cy))
+	return clamp_in.call(Vector2(cx, cy))
 
 # Holding a finger on a battle stop (or right-clicking it) shows its preview even when a tap would go straight in
 # (main.zoom_at asks here when no card is under the point). True when one opened.

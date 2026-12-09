@@ -3,12 +3,15 @@ extends RefCounted
 # the run's summary page, a quiet page of its own: the champion's round portrait on the left with the experience
 # the run earned in big numbers and what paid it, the champion's name and level with the gold bar filling through
 # every level reached on the right, and CONTINUE. Layout and flow follow the screenshots Thomas sent; the words,
-# frame and drawing are our own. Shown once per finished run (run.state "xp_seen"); the summary page follows.
+# frame and drawing are our own. Since the 2.6 playtest it is the run's only end page (Thomas: two victory pages,
+# "remove the old one"): what the run paid is listed under the bar and the run ends from its buttons. The old
+# summary page (AdventureScreens.show_end) is left for runs that pay no XP (the guided tutorial) and for saves that
+# had already moved past this page (run.state "xp_seen"); the run's numbers and best plays stay in Battles > Runs.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const RewardFeel = preload("res://src/ui/reward_feel.gd")
 
-# True when a finished run should show this page first: it paid champion XP and the page has not been seen.
+# True when a finished run ends on this page: it paid champion XP (and the old summary was not reached already).
 static func wanted(run) -> bool:
 	if run == null or not (str(run.state.get("status", "")) in ["won", "lost"]):
 		return false
@@ -36,8 +39,9 @@ static func parts(run, adventure: Dictionary) -> Array:
 		out.append(["EXPERIENCE", total])
 	return out
 
-# Builds the page on ui.screen_root. on_continue runs when CONTINUE is pressed.
-static func show(ui, on_continue: Callable):
+# Builds the page on ui.screen_root: the run's last page, with the ways on (Main menu, Play again, Start a new
+# adventure), like the summary page it replaced.
+static func show(ui):
 	var run = ui.run
 	var db = ui.db
 	var champ = str(run.state.get("champion_id", ""))
@@ -145,18 +149,74 @@ static func show(ui, on_continue: Callable):
 	if typeof(partner) == TYPE_DICTIONARY and db.champions.has(str(partner.get("champion", ""))):
 		var pl = ui._add_label(right, "%s also earned %d XP" % [db.champions[partner["champion"]]["name"], int(partner.get("xp", 0))], 14, UITheme.DIM)
 		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	# CONTINUE, bottom centre
-	var foot = CenterContainer.new()
+	# what the run paid, in a list of its own that scrolls when long (2.6 playtest, Thomas: two victory pages at
+	# the end, the new one and the old one; this page is now the only one, so the rewards moved here)
+	var lines = reward_lines(ui, run, won)
+	if not lines.is_empty():
+		ui._spacer(right, 10 if not phone else 2)
+		var scroll = ScrollContainer.new()
+		scroll.name = "XpRewards"
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		scroll.custom_minimum_size = Vector2(0, 170 if not phone else 110)
+		right.add_child(scroll)
+		var list = VBoxContainer.new()
+		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		list.add_theme_constant_override("separation", 6 if not phone else 3)
+		scroll.add_child(list)
+		for l in lines:
+			var row = HBoxContainer.new()
+			row.add_theme_constant_override("separation", 12)
+			list.add_child(row)
+			var tag = ui._add_label(row, l[0], 12)
+			UITheme.heading(tag, 12, l[2], 2, 800)
+			tag.custom_minimum_size.x = 150 if not phone else 120
+			tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+			var text = ui._add_label(row, l[1], 14, UITheme.TEXT)
+			text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# the ways on, bottom centre: the same three the old summary page had
+	var foot = HBoxContainer.new()
+	foot.name = "XpButtons"
+	foot.alignment = BoxContainer.ALIGNMENT_CENTER
+	foot.add_theme_constant_override("separation", 14 if not phone else 10)
 	foot.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	foot.offset_top = -100 if not phone else -78
 	foot.offset_bottom = -24 if not phone else -12
 	page.add_child(foot)
-	var go = UITheme.primary(ui._add_button(foot, "Continue", on_continue))
-	go.name = "XpContinue"
+	var h = 56
+	var home = ui._add_button(foot, "Main menu", ui.end_run)
+	home.name = "EndRunMenu"
+	home.custom_minimum_size = Vector2(190 if not phone else 160, h)
+	if not ui.play_again_plan().is_empty():
+		var same = ui._add_button(foot, "Play again", ui.end_run_play_again)
+		same.name = "EndRunPlayAgain"
+		same.custom_minimum_size = Vector2(200 if not phone else 170, h)
+		same.tooltip_text = "The same adventure with the same champion"
+	var go = UITheme.primary(ui._add_button(foot, "Start a new adventure", ui.end_run_to_adventures))
+	go.name = "EndRunAdventures"
 	go.set_meta("back", true)   # the back gesture moves on too
-	go.custom_minimum_size = Vector2(240, 56) if not phone else Vector2(220, 56)
+	go.custom_minimum_size = Vector2(300 if not phone else 260, h)
 	ui.render_count += 1
 	return page
+
+# [[tag, text, colour]] for what the run paid: level rewards, currencies, relics found, treasure, first wins,
+# Journey legs and the rest (AdventureScreens.result_lines, the old summary page's list).
+static func reward_lines(ui, run, won) -> Array:
+	var out = []
+	var db = ui.db
+	var champ = str(run.state.get("champion_id", ""))
+	var result = run.state.get("result", {})
+	for lvl in result.get("levels", []):
+		var texts = []
+		for e in ui.progression.rewards_at(champ, int(lvl)):
+			texts.append(str(e.get("text", "")))
+		out.append(["LEVEL %d" % int(lvl), ", ".join(PackedStringArray(texts)) if not texts.is_empty() else "Level up!", UITheme.GOLD_BRIGHT])
+	for rid in run.state.get("relics_found", []):
+		if db.relics.has(rid):
+			out.append(["RELIC", "%s - %s" % [db.relics[rid]["name"], db.relics[rid]["text"]], Color("#d8a8ff")])
+	if ui.get("adventure_ui") != null:
+		out += ui.adventure_ui.result_lines(result, run.state, won).filter(func(l): return l[0] != "DUO")   # the page names the partner already
+	return out
 
 # A warm dark veil over the painting with two soft shafts of light, so the page reads as its own moment.
 class Shade extends Control:

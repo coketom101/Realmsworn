@@ -35,11 +35,22 @@ func _setup_ui(seed_value):
 	ui.menus.duo_on = false
 	return ui
 
-func test_picking_a_champion_opens_the_setup_page():
+func test_picking_a_champion_sets_out_at_once():
+	# 2.6 playtest (Thomas): choosing goes straight into the run, never to the setup page and a second EMBARK
+	var ui = _setup_ui(40)
+	ui.menus.show_adventure_champions("", "base:mode_random")
+	ui.menus.open_setup("", "base:mode_random", CHAMP, "")
+	check(ui.run != null and ui.run.state.get("mode_id", "") == "base:mode_random", "picking a mode's champion starts the run (%s)" % ui.screen)
+	ui.abandon_run()
+	# when the run can't start, the setup page opens and says why
+	ui.menus.open_setup(ADV, "", "no_such_champion", "")
+	check(ui.run == null, "a run that can't start is not started (%s)" % ui.screen)
+	completed = true
+
+func test_the_setup_page():
 	var ui = _setup_ui(41)
-	ui.menus.show_adventure_champions(ADV)
-	ui.menus.open_setup(ADV, "", CHAMP, "")
-	check(ui.screen == "adventure_setup" and ui.run == null, "picking a champion opens the setup page, no run yet (%s)" % ui.screen)
+	ui.menus.adventure_setup().open(ADV, "", CHAMP, "")
+	check(ui.screen == "adventure_setup" and ui.run == null, "More options opens the setup page, no run yet (%s)" % ui.screen)
 	var embark = _named(ui.screen_root, "Embark")
 	var footer = _named(ui.screen_root, "SetupFooter")
 	var body = _named(ui.screen_root, "SetupBody")
@@ -71,7 +82,7 @@ func test_relics_change_on_the_setup_page_and_the_run_takes_them():
 					break
 				ui.profile["relics"].erase(id)
 	check(rid != "", "a relic to equip")
-	ui.menus.open_setup(ADV, "", CHAMP, "")
+	ui.menus.adventure_setup().open(ADV, "", CHAMP, "")
 	ui.menus._on_relic_slot(CHAMP, 0)
 	check(ui.screen == "adventure_setup" and _named(ui.screen_root, "RelicPicker") != null, "a slot opens the picture picker on the setup page")
 	ui.menus._on_relic_set(CHAMP, 0, rid)
@@ -109,7 +120,7 @@ func test_journey_legs_from_the_adventure_flow():
 	var first = legs[0]
 	check(first["why"] == "" and first["adventure"] != "", "the first leg is open")
 	# picking the leg's own adventure counts as the leg
-	ui.menus.open_setup(first["adventure"], "", CHAMP, "")
+	ui.menus.adventure_setup().open(first["adventure"], "", CHAMP, "")
 	check(int(ui.menus.setup.plan["journey"]) == 0, "the next leg's adventure counts as that leg")
 	check(str(_named(ui.screen_root, "SetupSummary").text).contains("Journey leg 1"), "the footer says so")
 	# another adventure: the Journey tab chooses a leg, which takes its adventure
@@ -118,7 +129,7 @@ func test_journey_legs_from_the_adventure_flow():
 		if id != first["adventure"] and ui.progression.why_adventure_locked(id) == "" and ui.db.adventure_champions(ui.db.adventures[id]).has(CHAMP):
 			other = id
 			break
-	ui.menus.open_setup(other, "", CHAMP, "")
+	ui.menus.adventure_setup().open(other, "", CHAMP, "")
 	check(int(ui.menus.setup.plan["journey"]) == -1, "another adventure is not a leg")
 	ui.menus.setup.open_picker()
 	check(ui.screen == "choose_adventure", "CHOOSE ADVENTURE opens the picture choice (%s)" % ui.screen)
@@ -189,7 +200,7 @@ func test_journey_legs_from_the_adventure_flow():
 
 func test_modes_and_duos_go_through_the_setup_page():
 	var ui = _setup_ui(45)
-	ui.menus.open_setup("", "base:mode_random", CHAMP, "")
+	ui.menus.adventure_setup().open("", "base:mode_random", CHAMP, "")
 	check(ui.screen == "adventure_setup" and _named(ui.screen_root, "SetupTab_adventure") == null, "a mode's setup has no Adventure tab")
 	ui.menus.setup.embark()
 	check(ui.run != null and ui.run.state.get("mode_id", "") == "base:mode_random", "EMBARK starts the mode")
@@ -198,7 +209,7 @@ func test_modes_and_duos_go_through_the_setup_page():
 	var pair = ui.db.adventure_champions(ui.db.adventures[ADV]).filter(func(c): return ui.progression.is_unlocked(c))
 	check(pair.size() >= 2, "two unlocked champions for a duo")
 	ui.menus.show_adventure_champions(ADV, "", pair[0])
-	ui.menus.open_setup(ADV, "", pair[0], pair[1])
+	ui.menus.adventure_setup().open(ADV, "", pair[0], pair[1])
 	check(_named(ui.screen_root, "SetupPartner") != null, "the partner shows on the setup page")
 	check(ui.menus.setup.why_not_embark() == "", "the duo can set out: " + ui.menus.setup.why_not_embark())
 	ui.menus.setup.embark()
@@ -220,8 +231,10 @@ func test_a_finished_run_starts_a_new_adventure_or_plays_again():
 	check(again != null, "Play again")
 	if again != null:
 		again.pressed.emit()
-	check(ui.run == null and ui.screen == "adventure_setup", "Play again ends the run and opens the setup page (%s)" % ui.screen)
-	check(ui.menus.setup.plan["adventure"] == ADV and ui.menus.setup.plan["champion"] == CHAMP, "for the same adventure and champion")
+	check(ui.run != null and ui.screen != "adventure_setup", "Play again goes straight into a new run (%s)" % ui.screen)
+	check(ui.run != null and ui.run.state.get("adventure", "") == ADV and ui.run.state.get("champion_id", "") == CHAMP, "of the same adventure and champion")
+	if ui.run != null:
+		ui.abandon_run()
 	ui.start_adventure(ADV, CHAMP, 47)
 	ui.run.state["status"] = "lost"
 	ui.run.state["combat"] = {}

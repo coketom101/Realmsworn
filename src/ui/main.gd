@@ -688,18 +688,10 @@ func show_run():
 			adventure_ui.show_draft()
 		"won", "lost":
 			_apply_run_result()
-			if XpResults.wanted(run):   # PoC layout: the experience the run earned first, on a page of its own
-				XpResults.show(self, _xp_results_done)
+			if XpResults.wanted(run):   # PoC layout: the experience page is the run's one end page (2.6 playtest)
+				XpResults.show(self)
 			else:
 				adventure_ui.show_end()
-
-# CONTINUE on the experience page: it is not shown again for this run; the run's summary page follows.
-func _xp_results_done():
-	if run == null:
-		return
-	run.state["xp_seen"] = true
-	save_run()
-	show_run()
 
 # A stop's own sound when the run arrives at a new status: the shop bell, a chest, a book opening (sound_map.json).
 func _arrival_sound():
@@ -840,14 +832,14 @@ func end_run_to_adventures():
 	end_run()
 	menus.show_champion_first()
 
-# From a finished run's results to the setup page of the same adventure (or mode) and champion, to go again.
+# From a finished run's results straight into the same adventure (or mode) with the same champion, to go again.
 func end_run_play_again():
 	var again = play_again_plan()
 	end_run()
 	if again.is_empty():
 		menus.show_adventures()
 		return
-	menus.adventure_setup().open(again["adventure"], again["mode"], again["champion"], again["second"], again["curses"])
+	menus.adventure_setup().set_out(again["adventure"], again["mode"], again["champion"], again["second"], again["curses"])
 
 # What "Play again" would set up for the current run ({} when it can't: tutorial runs, generated maps without a
 # mode, champions that are gone).

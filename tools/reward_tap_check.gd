@@ -140,7 +140,7 @@ func _reward_page(scenario):
 		_covered(scenario + " after SELECT")
 		check(JSON.stringify(ui.run.state.get("offer", {})) != memo["offer"] or ui.run.state["status"] != memo["status"], "%s: SELECT took it (status %s)" % [scenario, ui.run.state["status"]]), 20)
 
-func _shop():
+func _shop() -> Variant:
 	_then(func():
 		ui.screenshot_setup("shop")
 		memo["gold"] = int(ui.run.state.get("gold", 0))

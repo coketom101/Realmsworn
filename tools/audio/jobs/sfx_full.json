@@ -6225,7 +6225,7 @@
    "sound": "champ:forgotten:professor",
    "seconds": 2.0,
    "model": "eleven_text_to_sound_v3",
-   "prompt": "Signature arrival sting for a fantasy card game champion named Professor Halloran Hearthwell. Character: a mad-scientist professor with bubbling test tubes and a notebook Sound palette: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Professor Edric Hearthwell. Character: a mad-scientist professor with bubbling test tubes and a notebook Sound palette: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion forgotten:professor"
   },
   {

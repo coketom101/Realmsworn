@@ -302,7 +302,7 @@ ch.star_motif = "a feather duster crossed with a wet-floor sign"
 ch.relic_look = "a bright plastic bucket brimming with glowing suds"
 
 # =====================================================================================================================
-# 7. Professor Halloran Hearthwell: writes enemy keywords in his Notebook; Lab Bench gives them to followers.
+# 7. Professor Edric Hearthwell: writes enemy keywords in his Notebook; Lab Bench gives them to followers.
 # =====================================================================================================================
 NOTEBOOK = N("notebook")
 BENCH = {
@@ -319,7 +319,7 @@ BENCH = {
                     "effects": [op("grant_studied", target="all_allies", count=1),
                                 grant("all_allies", ANTIDOTE), perm("all_allies", 1, 1)]},
 }
-ch = B.champion("professor", "Professor Halloran Hearthwell", "The Chemist", FO, "a study lined with tall bookshelves",
+ch = B.champion("professor", "Professor Edric Hearthwell", "The Chemist", FO, "a study lined with tall bookshelves",
                 "The Professor is the cleverest man in the family and a chemical engineer to his fingertips. He "
                 "watches every enemy, writes down every trick they have in his Notebook, then brews something that "
                 "takes those tricks away and hands them to his own side instead.",
@@ -328,7 +328,7 @@ ch.short = "the Professor"
 MOVE_KW = B.keyword("lab_bench", "Lab Bench",
                     "While I'm on the board, you have my move: once a round, pay its cost to use it at once.",
                     glyph="a lab bench with a bubbling flask and a notebook", look="runes", ai_value=0.0)
-B.form("professor", "Professor Halloran Hearthwell", 4, 5, 7, [MOVE_KW],
+B.form("professor", "Professor Edric Hearthwell", 4, 5, 7, [MOVE_KW],
        "Enemy keywords go in your Notebook. When summoned: Study every enemy. Signature Move, Lab Bench (1 mana): "
        "Grant your strongest follower a Notebook keyword and +1|+1. Level up: 4 Notebook keywords.",
        [ab("on_summon", op("study", target="all_enemies"))],

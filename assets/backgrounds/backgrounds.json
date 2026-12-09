@@ -545,6 +545,21 @@
       "regions": [
         "The Hellbreak"
       ]
+    },
+    {
+      "id": "forgotten_family_games_night",
+      "title": "Family Games Night",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "forgotten:adv_family_games_night"
+      ],
+      "regions": [
+        "The Forgotten One"
+      ]
     }
   ]
 }

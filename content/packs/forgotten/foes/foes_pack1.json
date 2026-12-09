@@ -1,0 +1,242 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "forgotten:foe_nosy_neighbours",
+   "name": "Nosy Neighbours",
+   "archetype": "midrange",
+   "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
+   "description": "They saw everything. They'll tell everyone.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "forgotten:foe_nosy_neighbours"
+   ],
+   "cards": [
+    "forgotten:diamond_earrings",
+    "forgotten:diamond_earrings",
+    "forgotten:diamond_earrings",
+    "forgotten:stubborn_neighbour",
+    "forgotten:stubborn_neighbour",
+    "forgotten:stubborn_neighbour",
+    "forgotten:teaching_assistant",
+    "forgotten:teaching_assistant",
+    "forgotten:teaching_assistant",
+    "forgotten:titration",
+    "forgotten:titration",
+    "forgotten:titration",
+    "forgotten:treat_jar",
+    "forgotten:treat_jar",
+    "forgotten:treat_jar",
+    "forgotten:cleaning_crew",
+    "forgotten:cleaning_crew",
+    "forgotten:cleaning_crew",
+    "forgotten:convention_cosplayer",
+    "forgotten:convention_cosplayer",
+    "forgotten:convention_cosplayer",
+    "forgotten:pearl_necklace",
+    "forgotten:weekend_handyman",
+    "forgotten:absent_minded_genius"
+   ],
+   "regions": [
+    "The Forgotten One"
+   ]
+  },
+  {
+   "id": "forgotten:foe_parish_council",
+   "name": "The Parish Council",
+   "archetype": "midrange",
+   "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
+   "description": "Item seven: you. Motion carried.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "forgotten:foe_parish_council"
+   ],
+   "cards": [
+    "forgotten:bookworm",
+    "forgotten:bookworm",
+    "forgotten:bookworm",
+    "forgotten:patient_roommate",
+    "forgotten:patient_roommate",
+    "forgotten:patient_roommate",
+    "forgotten:rescue_pup",
+    "forgotten:rescue_pup",
+    "forgotten:rescue_pup",
+    "forgotten:board_game_buddy",
+    "forgotten:board_game_buddy",
+    "forgotten:board_game_buddy",
+    "forgotten:house_guard_dog",
+    "forgotten:house_guard_dog",
+    "forgotten:house_guard_dog",
+    "forgotten:teaching_assistant",
+    "forgotten:teaching_assistant",
+    "forgotten:teaching_assistant",
+    "forgotten:treat_jar",
+    "forgotten:treat_jar",
+    "forgotten:treat_jar",
+    "forgotten:park_regular",
+    "forgotten:tantrum",
+    "forgotten:red_mist"
+   ],
+   "regions": [
+    "The Forgotten One"
+   ]
+  },
+  {
+   "id": "forgotten:foe_fog_at_the_end_of_the_street",
+   "name": "The Fog at the End of the Street",
+   "archetype": "midrange",
+   "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
+   "description": "The streetlamps go out one by one.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "forgotten:foe_fog_at_the_end_of_the_street"
+   ],
+   "cards": [
+    "forgotten:bookworm",
+    "forgotten:bookworm",
+    "forgotten:bookworm",
+    "forgotten:patient_roommate",
+    "forgotten:patient_roommate",
+    "forgotten:patient_roommate",
+    "forgotten:gripper_rod",
+    "forgotten:gripper_rod",
+    "forgotten:gripper_rod",
+    "forgotten:stubborn_neighbour",
+    "forgotten:stubborn_neighbour",
+    "forgotten:stubborn_neighbour",
+    "forgotten:teaching_assistant",
+    "forgotten:teaching_assistant",
+    "forgotten:teaching_assistant",
+    "forgotten:tantrum",
+    "forgotten:tantrum",
+    "forgotten:tantrum",
+    "forgotten:weekend_handyman",
+    "forgotten:weekend_handyman",
+    "forgotten:weekend_handyman",
+    "forgotten:absent_minded_genius",
+    "forgotten:lady_who_lunches",
+    "forgotten:red_mist"
+   ],
+   "regions": [
+    "The Forgotten One"
+   ]
+  },
+  {
+   "id": "forgotten:foe_school_run_stampede",
+   "name": "The School Run Stampede",
+   "archetype": "midrange",
+   "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
+   "description": "Elite. Eight-fifteen, and nobody is giving way.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "forgotten:foe_school_run_stampede",
+    "forgotten:foe_fog_at_the_end_of_the_street"
+   ],
+   "cards": [
+    "forgotten:rescue_pup",
+    "forgotten:rescue_pup",
+    "forgotten:rescue_pup",
+    "forgotten:spot_check",
+    "forgotten:spot_check",
+    "forgotten:spot_check",
+    "forgotten:board_game_buddy",
+    "forgotten:board_game_buddy",
+    "forgotten:board_game_buddy",
+    "forgotten:personal_shopper",
+    "forgotten:personal_shopper",
+    "forgotten:personal_shopper",
+    "forgotten:statement_heels",
+    "forgotten:statement_heels",
+    "forgotten:statement_heels",
+    "forgotten:teaching_assistant",
+    "forgotten:teaching_assistant",
+    "forgotten:teaching_assistant",
+    "forgotten:cleaning_crew",
+    "forgotten:cleaning_crew",
+    "forgotten:cleaning_crew",
+    "forgotten:tantrum",
+    "forgotten:laundry_lady",
+    "forgotten:red_mist"
+   ],
+   "regions": [
+    "The Forgotten One"
+   ]
+  },
+  {
+   "id": "forgotten:foe_car_boot_sale",
+   "name": "The Midnight Car Boot Sale",
+   "archetype": "midrange",
+   "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
+   "description": "Elite. Everything's for sale. Even you.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "defensive",
+   "powers": [
+    "forgotten:foe_car_boot_sale",
+    "forgotten:foe_fog_at_the_end_of_the_street"
+   ],
+   "cards": [
+    "forgotten:mop_and_bucket",
+    "forgotten:mop_and_bucket",
+    "forgotten:mop_and_bucket",
+    "forgotten:silk_scarf",
+    "forgotten:silk_scarf",
+    "forgotten:silk_scarf",
+    "forgotten:spot_check",
+    "forgotten:spot_check",
+    "forgotten:spot_check",
+    "forgotten:apprentice_fitter",
+    "forgotten:apprentice_fitter",
+    "forgotten:apprentice_fitter",
+    "forgotten:board_game_buddy",
+    "forgotten:board_game_buddy",
+    "forgotten:board_game_buddy",
+    "forgotten:personal_shopper",
+    "forgotten:personal_shopper",
+    "forgotten:personal_shopper",
+    "forgotten:convention_cosplayer",
+    "forgotten:convention_cosplayer",
+    "forgotten:convention_cosplayer",
+    "forgotten:weekend_handyman",
+    "forgotten:laundry_lady",
+    "forgotten:red_mist"
+   ],
+   "regions": [
+    "The Forgotten One"
+   ]
+  }
+ ]
+}

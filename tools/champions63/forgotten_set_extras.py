@@ -143,6 +143,12 @@ adventures = [{
                          _eff("heal", target="own_nexus", amount=5))]},
 }]
 
+# Cards kept out of enemy lists: Lessons only teach Evelune, and Tad's build cards are his own engine.
+enemy_skip = [[X + k for k in ("lesson_courage", "lesson_kindness", "lesson_patience", "lesson_stand_tall",
+                               "lesson_never_give_up", "lesson_speak_up", "lesson_look_both_ways", "spare_parts_box", "scrap_collector",
+                               "science_fair_kid", "glue_gun", "duct_tape",
+                               "sketchbook")]]
+
 adventure_art = [{X + "adv_family_games_night": "a cosy terraced house at night seen from the street in drizzle, every "
                   "window warmly lit, a board game glowing on a front-room table through the window, streetlamps, a "
                   "faint magical shimmer over the roof"}]
@@ -167,8 +173,9 @@ RELICS = [
      [_a("round_end", _eff("heal", target="all_allies", amount=1), _eff("heal", target="own_nexus", amount=1))], {},
      "a lumpy hand-knitted tea cosy on a brown teapot, steam curling out"),
     ("relic_school_report", "Glowing School Report", "rare", "empower",
-     "When you cast a spell, grant your weakest ally +1|+0.",
-     [_a("spell_cast", _buff("weakest_ally", 1, 0))], {}, "a school report card covered in gold stars"),
+     "Your first spell each round grants your allies +1|+0 this round.",
+     [_a("spell_cast", _buff("all_allies", 1, 0, duration="round"),
+         c={"type": "compare", "left": {"counter": "spells_cast_round"}, "op": "==", "right": 1})], {}, "a school report card covered in gold stars"),
     ("relic_dog_lead", "Double Dog Lead", "rare", "swarm", "Game Start: Summon a Rescue Pup.",
      [_a("game_start", _eff("summon", card=X + "rescue_pup"))], {},
      "a double dog lead with two clips, one black and one gold"),
@@ -183,11 +190,11 @@ RELICS = [
 ]
 
 POWERS = [
-    ("power_kettle_on", "Kettle On", "common", ["base:syn_healing"], "Round Start: Heal your allies 1.",
-     [_a("round_start", _eff("heal", target="all_allies", amount=1))], {}, "a steaming kettle on a hob at night"),
+    ("power_kettle_on", "Kettle On", "common", ["base:syn_healing"], "Round Start: Give your allies Regeneration this round.",
+     [_a("round_start", _eff("grant_keyword", target="all_allies", keyword="regeneration", duration="round"))], {}, "a steaming kettle on a hob at night"),
     ("power_streetlamp", "Streetlamp Glow", "common", ["base:syn_empower"],
-     "Round Start: Grant your weakest ally +1|+1.",
-     [_a("round_start", _buff("weakest_ally", 1, 1))], {}, "a lone streetlamp glowing warm in the drizzle"),
+     "Round Start: Grant your Kin allies +0|+1.",
+     [_a("round_start", _buff("all_allies", 0, 1, with_subtype="kin"))], {}, "a lone streetlamp glowing warm in the drizzle"),
     ("power_doorstep_chat", "Doorstep Chat", "common", ["base:syn_engine"],
      "When you summon a Kin ally, draw 1.",
      [_a("ally_summoned", _eff("draw", amount=1), c=KIN)], {"restriction": {"per_round": 1}},
@@ -205,8 +212,8 @@ POWERS = [
      [_a("round_start", _stacks("all_allies", "devoted", 1, with_subtype="dog"))], {},
      "two dog bowls with paw prints, one black and one gold"),
     ("power_say_it_again", "Say It Again", "rare", ["base:syn_removal"],
-     "When you cast a spell, give the strongest enemy 1 Insisted.",
-     [_a("spell_cast", _stacks("strongest_enemy", "insisted", 1), c=HAS_ENEMY)], {},
+     "After you cast your second spell each round, give every enemy 1 Insisted.",
+     [_a("spell_cast", _stacks("all_enemies", "insisted", 1), c=[HAS_ENEMY, {"type": "compare", "left": {"counter": "spells_cast_round"}, "op": "==", "right": 2}])], {},
      "a speech bubble with an exclamation mark, repeated three times"),
     ("power_garage_tinkering", "Garage Tinkering", "rare", ["base:syn_swarm"],
      "Round Start: Summon a Wind-Up Bot.",

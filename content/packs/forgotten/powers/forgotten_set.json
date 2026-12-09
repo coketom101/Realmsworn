@@ -1,0 +1,361 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "forgotten:power_kettle_on",
+   "name": "Kettle On",
+   "rarity": "common",
+   "archetype": "forgotten",
+   "universal": true,
+   "synergies": [
+    "base:syn_healing"
+   ],
+   "text": "Round Start: Give your allies Regeneration this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "regeneration",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_streetlamp",
+   "name": "Streetlamp Glow",
+   "rarity": "common",
+   "archetype": "forgotten",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "Round Start: Grant your Kin allies Everywhere +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "kin",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_doorstep_chat",
+   "name": "Doorstep Chat",
+   "rarity": "common",
+   "archetype": "forgotten",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "When you summon a Kin ally, draw 1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "kin"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_neighbourhood_watch",
+   "name": "Neighbourhood Watch",
+   "rarity": "rare",
+   "archetype": "forgotten",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown"
+   ],
+   "text": "Round Start: Mark a random Spot on the enemy's next empty spot.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:wet_floor"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:bleach"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:polish"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:dust_sheet"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:tidy_away"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_new_carpet",
+   "name": "New Carpet Smell",
+   "rarity": "rare",
+   "archetype": "forgotten",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "When you summon an ally, lay a Thick Pile under it.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "mark_spot",
+       "target": "event_unit",
+       "keyword": "forgotten:thick_pile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_good_dogs",
+   "name": "Very Good Dogs",
+   "rarity": "rare",
+   "archetype": "forgotten",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "Round Start: Your dogs gain 1 Devoted Everywhere.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "forgotten:devoted",
+       "amount": 1,
+       "with_subtype": "dog",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_say_it_again",
+   "name": "Say It Again",
+   "rarity": "rare",
+   "archetype": "forgotten",
+   "universal": true,
+   "synergies": [
+    "base:syn_removal"
+   ],
+   "text": "After you cast your second spell each round, give every enemy 1 Insisted.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_enemies",
+       "keyword": "forgotten:insisted",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      },
+      {
+       "type": "compare",
+       "left": {
+        "counter": "spells_cast_round"
+       },
+       "op": "==",
+       "right": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_garage_tinkering",
+   "name": "Garage Tinkering",
+   "rarity": "rare",
+   "archetype": "forgotten",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "Round Start: Summon a Wind-Up Bot.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "forgotten:windup_bot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_field_research",
+   "name": "Field Research",
+   "rarity": "epic",
+   "archetype": "forgotten",
+   "universal": true,
+   "synergies": [
+    "base:syn_engine"
+   ],
+   "text": "Game Start: Open your Notebook. When you summon a follower, grant it a Notebook keyword.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "notebook_open",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_studied",
+       "target": "event_unit",
+       "count": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_champion"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_home_sweet_home",
+   "name": "Home Sweet Home",
+   "rarity": "legendary",
+   "archetype": "forgotten",
+   "universal": true,
+   "synergies": [
+    "base:syn_bulwark"
+   ],
+   "text": "Round Start: Lay a random Rug under each ally. Grant your allies Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "mark_spot",
+          "target": "all_allies",
+          "keyword": "forgotten:underlay"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "target": "all_allies",
+          "keyword": "forgotten:thick_pile"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "target": "all_allies",
+          "keyword": "forgotten:doormat"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "target": "all_allies",
+          "keyword": "forgotten:hearth_rug"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

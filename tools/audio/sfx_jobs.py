@@ -144,6 +144,7 @@ SOUND_OF = {
     "the titanfall steppe": "earth-shaking footsteps, a rumble and a distant thunder",
     "the worldspine": "huge grinding stone, an earthquake rumble and a titanic horn",
     "the hellbreak": "a distorted electric guitar chug, a shotgun pump and a burst of hellfire",
+    "the forgotten one": "a front door opening onto a warm lit hallway, a happy dog bark and a kettle click",
     "reign of torment": "rattling chains, a cruel dark organ hit and a whip",
     "order of the eternal light": "a radiant choir, church bells and a holy shimmer",
     "the final revelation": "a cosmic hum, a reversed swell and a deep otherworldly boom",
@@ -191,6 +192,32 @@ KW_WORDS = {
     "hellbreak:quarry": "a hunting horn note and an arrow thunk",
     "hellbreak:bewitched": "a sultry red-smoke whoosh and fluttering moth wings",
     "hellbreak:carriage": "a heavy train coupling clank and a hiss of brakes",
+    "forgotten:shy": "a quick nervous gulp and a soft shuffle backwards",
+    "forgotten:devoted": "a warm heartbeat thump with a gentle sparkle",
+    "forgotten:insisted": "a firm finger tapping a table three times",
+    "forgotten:underlay": "a soft rug being unrolled across a wooden floor",
+    "forgotten:thick_pile": "a deep plush carpet squish under a heavy boot",
+    "forgotten:doormat": "boots being wiped hard on a bristly doormat",
+    "forgotten:hearth_rug": "a cosy crackling fireplace and a soft cushion flump",
+    "forgotten:wet_floor": "a squeaky trainer slipping on a wet tiled floor",
+    "forgotten:bleach": "a spray bottle squirt and a sharp fizzing hiss",
+    "forgotten:polish": "a cloth squeaking as it buffs a shiny surface",
+    "forgotten:dust_sheet": "a big cloth sheet flapping down over furniture",
+    "forgotten:tidy_away": "toys swept into a box and the lid snapping shut",
+    "forgotten:antidote": "a little glass vial uncorked and a calming bubbly fizz",
+    "forgotten:lab_bench": "glass test tubes clinking and a bunsen burner whoomph",
+}
+
+# Champions whose sting should be about their play, not their story (The Forgotten One, 2026-12-09).
+CHAMP_WORDS = {
+    "forgotten:emberlyn": "a gentle heroine who calls her two loyal little dachshunds to her side",
+    "forgotten:tamlin": "a kind young man who snaps into a furious goblin-like rage form",
+    "forgotten:tad": "a small inventor who builds bottle rockets, box tanks and wind-up robots",
+    "forgotten:jalena": "a glamorous woman with designer handbags who always gets her way",
+    "forgotten:jarek": "a carpet fitter who rolls out rugs to shield his family",
+    "forgotten:juleth": "a house-proud mother who mops, sprays and polishes every enemy spot",
+    "forgotten:professor": "a mad-scientist professor with bubbling test tubes and a notebook",
+    "forgotten:drystan": "a teacher holding up a torch to light the way for his young pupil",
 }
 
 
@@ -221,6 +248,7 @@ def jobs():
         name = c.get("name", card.split(":")[-1].replace("_", " ").title())
         desc = re.split(r"(?<=[.!?])\s", c.get("description", "").strip())[0][:160]
         style = SOUND_OF.get(r.get("theme", ""), "a magical shimmer")
+        desc = CHAMP_WORDS.get(card, desc)
         about = f" Character: {desc}" if desc else ""
         out.append({"id": "champ_" + slug(card), "kind": "sfx", "sound": "champ:" + card, "seconds": 2.0, "model": M,
                     "prompt": f"Signature arrival sting for a fantasy card game champion named {name}.{about} Sound palette: {style}. "

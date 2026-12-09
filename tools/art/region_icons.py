@@ -193,7 +193,7 @@ REGIONS = {
         '<path d="M50 34 L44 50 L54 56 L46 72" stroke="#000" stroke-width="6" fill="none" stroke-linecap="round" '
         'stroke-linejoin="round" opacity="0.6"/>' % (W, W)),
     # the town the Realms forgot: a lit front window under a house roof
-    "The Forgotten One": ("#f0a040",
+    "The Forgotten One": ("#f2b86a",
         '<path d="M50 8 L92 46 L80 46 L80 90 L20 90 L20 46 L8 46Z" %s/>'
         '<rect x="32" y="48" width="36" height="30" rx="3" fill="#000" opacity="0.6"/>'
         '<path d="M36 52 L48 52 L48 61 L36 61Z M52 52 L64 52 L64 61 L52 61Z M36 65 L48 65 L48 74 L36 74Z '

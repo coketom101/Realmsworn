@@ -881,6 +881,50 @@
    "note": "The Hellbreak boss"
   },
   {
+   "id": "the_forgotten_one_map",
+   "kind": "music",
+   "seconds": 75,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Forgotten One",
+   "use": "map",
+   "prompt": "Original instrumental exploring the adventure map music for a dark fantasy card adventure game, in the land of the forgotten one: a cosy modern town at dusk, family homes with warm lit windows; acoustic guitar, upright piano, pizzicato strings, soft brushed drums, glockenspiel and a warm small orchestra. Quiet streets at dusk with lights coming on, gentle fingerpicked acoustic guitar and soft piano, homely and warm, 84 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Forgotten One map"
+  },
+  {
+   "id": "the_forgotten_one_battle_a",
+   "kind": "music",
+   "seconds": 80,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Forgotten One",
+   "use": "battle_a",
+   "prompt": "Original instrumental battle music for a dark fantasy card adventure game, in the land of the forgotten one: a cosy modern town at dusk, family homes with warm lit windows; acoustic guitar, upright piano, pizzicato strings, soft brushed drums, glockenspiel and a warm small orchestra. Playful family squabble, bouncy pizzicato strings, hand claps and upbeat acoustic strumming, cheeky and bright, 128 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Forgotten One battle_a"
+  },
+  {
+   "id": "the_forgotten_one_battle_b",
+   "kind": "music",
+   "seconds": 80,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Forgotten One",
+   "use": "battle_b",
+   "prompt": "Original instrumental battle music for a dark fantasy card adventure game, in the land of the forgotten one: a cosy modern town at dusk, family homes with warm lit windows; acoustic guitar, upright piano, pizzicato strings, soft brushed drums, glockenspiel and a warm small orchestra. Board game night gets heated, driving folk-rock with stomping drums, fiddle runs and piano stabs, 140 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Forgotten One battle_b"
+  },
+  {
+   "id": "the_forgotten_one_boss",
+   "kind": "music",
+   "seconds": 90,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Forgotten One",
+   "use": "boss",
+   "prompt": "Original instrumental boss battle music for a dark fantasy card adventure game, in the land of the forgotten one: a cosy modern town at dusk, family homes with warm lit windows; acoustic guitar, upright piano, pizzicato strings, soft brushed drums, glockenspiel and a warm small orchestra. Last game of the night showdown, big warm orchestra with pounding timpani, choir and soaring strings, heroic and homely, 118 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Forgotten One boss"
+  },
+  {
    "id": "reign_of_torment_map",
    "kind": "music",
    "seconds": 75,

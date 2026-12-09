@@ -488,7 +488,7 @@ B_KW_NAMES = {"challenger": "Challenger", "lifesteal": "Lifesteal", "regeneratio
               "fearsome": "Fearsome", "elusive": "Elusive", "deathless": "Deathless", "quick_attack": "Quick Attack"}
 GROW = lambda into: ab("champion_levels_up", op("transform", target="self", card=X + into, keep=True))
 ch = B.champion("drystan", "Drystan Fairweather", "Passing the Torch", FO, "a classroom after hours",
-                "Drystan teaches by day and raises his daughter by himself the rest of the time. His best lessons "
+                "Drystan teaches by day and spends every evening teaching his daughter too. His best lessons "
                 "were never on the timetable: be brave, be kind, never give up. Every one of them sticks, and one day "
                 "she will carry the torch further than he ever could.",
                 "midrange", ["growth", "engine"], "beginner", ["empower", "spells"], "kin", "sun")

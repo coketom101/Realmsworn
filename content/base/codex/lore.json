@@ -352,6 +352,18 @@
     "The cracks glow brighter every night. So do the hunters.",
     "Rain on the asphalt, fire underneath, and a job to finish before morning."
    ]
+  },
+  "The Forgotten One": {
+   "lore": "Nobody remembers drawing the town off the map. One rainy night its people woke with powers shaped by who they already were: the shy dog-lover, the carpet fitter, the chemist, the teacher. Now the lights stay on a little later on every street, and nobody here is ever quite ordinary again.",
+   "unit": [
+    "Wipe your feet. Then we'll talk.",
+    "Every house on the street has a light in the window. Every one of them is someone's.",
+    "Nothing happens here. That's what they thought, anyway."
+   ],
+   "spell": [
+    "Kettle on. Doors locked. Ready.",
+    "Small town, big hearts, and a very long memory."
+   ]
   }
  },
  "neutral": {

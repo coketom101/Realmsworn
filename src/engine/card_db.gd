@@ -57,6 +57,8 @@ static func content_files(dir_path, kind) -> Array:
 
 func invalidate_champion_index():
 	_roots = {}
+	_kinds = {}
+	_kind_spells = {}
 	_champion_spells = {}
 	_sorted_champions = []
 
@@ -541,6 +543,80 @@ func _build_champion_index():
 			_champion_spells[champion_root(of)] = sid
 	if _roots.is_empty():
 		_roots["~"] = "~"   # built, even with no champions
+
+# A champion's whole kind (2.6 playtest, rules 5): every card joined to it by a level-up, a shared later form or a
+# champion-to-champion transform in its own text (Oren's masks, Rosalind's stances, Kaiden's giant). Two units of one
+# kind can't be in play together. The id is the kind's first card id (sorted); "" for a card that is no champion.
+func champion_kind(id) -> String:
+	if _kinds.is_empty():
+		_build_kinds()
+	return str(_kinds.get(base_of(id), ""))
+
+# The champion spell that stands in for spare copies of a kind ("" when none of its cards has one).
+func kind_spell(kind) -> String:
+	if _kinds.is_empty():
+		_build_kinds()
+	return str(_kind_spells.get(kind, ""))
+
+var _kinds = {}
+var _kind_spells = {}
+
+func _build_kinds():
+	var up = {}
+	var find = func(x):
+		var r = x
+		var guard = 0
+		while up.get(r, r) != r and guard < 256:
+			r = up[r]
+			guard += 1
+		return r
+	var join = func(a, b):
+		var ra = find.call(a)
+		var rb = find.call(b)
+		if ra != rb:
+			if str(rb) < str(ra):
+				up[ra] = rb
+			else:
+				up[rb] = ra
+	var ids = []
+	for cid in cards:
+		if cards[cid].get("champion", false) and str(cid).find(ITEM_SEP) == -1 and str(cid).find(MOD_SEP) == -1:
+			ids.append(cid)
+			up[cid] = up.get(cid, cid)
+	for cid in ids:
+		for f in level_forms(cards[cid]):
+			if cards.has(f) and cards[f].get("champion", false):
+				up[f] = up.get(f, f)
+				join.call(cid, f)
+		for into in _transforms_in(cards[cid].get("abilities", [])):
+			if cards.has(into) and cards[into].get("champion", false):
+				up[into] = up.get(into, into)
+				join.call(cid, into)
+	ids.sort()
+	for cid in ids:
+		var k = find.call(cid)
+		_kinds[cid] = k
+		if not _kind_spells.has(k):
+			var sp = champion_spell_for(cid)
+			if sp != "":
+				_kind_spells[k] = sp
+	if _kinds.is_empty():
+		_kinds["~"] = "~"   # built, even with no champions
+
+# The cards a list of abilities transforms into (op transform's "into" or "card"), searched all the way down.
+static func _transforms_in(o) -> Array:
+	var found = []
+	if typeof(o) == TYPE_DICTIONARY:
+		if str(o.get("op", "")) == "transform":
+			for key in ["into", "card"]:
+				if typeof(o.get(key)) == TYPE_STRING:
+					found.append(o[key])
+		for v in o.values():
+			found.append_array(_transforms_in(v))
+	elif typeof(o) == TYPE_ARRAY:
+		for v in o:
+			found.append_array(_transforms_in(v))
+	return found
 
 # Every card a card can level up into (its level_up form and each level path's form).
 static func level_forms(c) -> Array:

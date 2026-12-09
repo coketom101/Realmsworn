@@ -240,6 +240,7 @@ func _ready():
 		get_tree().node_added.connect(_sound_control)
 	touch_input = TouchInput.new()
 	touch_input.card_view_at = zoom_at
+	touch_input.tap_up = func(): if screen != "combat": _hide_inspect()
 	add_child(touch_input)
 	ref_peek = RefPeek.new(self)
 	add_child(ref_peek)
@@ -3708,6 +3709,11 @@ const INSPECT_CARD_TOUCH = Vector2(296, 414)   # bigger with the touch layout
 func _show_inspect(text, w, info = {}):
 	if is_instance_valid(aim) and aim.dragging:
 		return   # no hover panels while a card is being dragged
+	# 2.6 playtest (Thomas, phone): a finger landing on a reward, shop or power card "hovered" it and the big card
+	# stayed over the page (a finger never leaves), so the choices could not be picked. Off the battle board a tap
+	# only picks; holding the finger shows the card, and letting go opens the full card view.
+	if UITheme.touch and screen != "combat" and touch_input != null and not touch_input.holding:
+		return
 	_on_inspect(text)
 	if not is_instance_valid(inspect_panel) or text == "":
 		return

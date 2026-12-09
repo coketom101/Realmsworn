@@ -94,7 +94,12 @@ func test_recur_returns_on_the_next_draw():
 	var printed = _pdb().cards["astra_rev:echo_sentinel"]
 	check(int(back["power"]) == int(printed["power"]) + 1 and int(back["health"]) == int(printed["health"]) + 1, "Orvanne grants a Recurring ally +1|+1 (%d|%d)" % [back["power"], back["health"]])
 	# Champions never recur.
-	var champ = _put(g, 0, "astra_rev:orvanne")
+	var champ = null
+	for v in g.players[0]["board"]:
+		if g.db.champion_kind(v["card"]) == g.db.champion_kind("astra_rev:orvanne"):
+			champ = v   # one Orvanne in play (rules 5): the one already there
+	if champ == null:
+		champ = _put(g, 0, "astra_rev:orvanne")
 	_kill(g, champ)
 	check(g.players[0]["deck"][0] != "astra_rev:orvanne", "a champion does not recur")
 	check(str(g.error) == "", "no engine errors: %s" % g.error)

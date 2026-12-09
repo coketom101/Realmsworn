@@ -139,7 +139,8 @@ func test_celandine_grows_levels_and_her_last_form_hits_the_nexus():
 	gm._settle()
 	check(ctr(gm, "chimes_rung") >= 8, "8 rang (%d)" % ctr(gm, "chimes_rung"))
 	check(cel["card"] == X + "celandine_2", "she levelled up to Wind-Singer (%s)" % cel["card"])
-	var final = runner.put(gm, 0, X + "celandine_3")
+	gm.transform(cel, X + "celandine_3")   # one Celandine in play (rules 5): her last form is the same unit
+	var final = cel
 	var nexus = gm.players[1]["nexus"]
 	deck.insert(0, CHIME)
 	Effects.run_list(gm, [{"op": "ring", "count": 1}], {"player": 0, "source": -1})

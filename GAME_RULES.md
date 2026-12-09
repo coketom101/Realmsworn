@@ -57,3 +57,10 @@ Values are our own placeholders, not official Path of Champions numbers.
 - When spells were cast after blocks, the fight no longer starts as soon as they resolve: the player who did not start the stack gets priority, and both sides may keep casting Fast and Burst spells until both pass in a row. If no attacker is left, the fight ends at once.
 - Battles started under rules 1 or 2 (saved runs, replays) keep the old window: the fight started as soon as the stack resolved.
 - Equipment can now be taken off by effects (op unequip: back to hand, destroyed or stolen), and summon effects can place landmarks.
+
+## One champion in play (rules 5, 2026-12-09)
+- Only one unit of a champion's kind can be in play on your side: all its level forms, masks and stances count as one kind.
+- While it is in play, every other copy in your hand and deck stands in as its champion spell (Champion's Echo if it has none). A champion of that kind can't be played, summoned, revived or recruited meanwhile; one that gets onto the board another way is sent back to hand (the levelled one stays).
+- When it leaves play (dies, is recalled, obliterated...), the stand-in spells turn back into the champion, in the form it last had in play, so a levelled champion's copies come back levelled.
+- Battles started under rules 2-4 keep the older rule (only hand copies turn, and they stay spells).
+

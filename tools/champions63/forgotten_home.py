@@ -30,7 +30,7 @@ B.keyword("hearth_rug", "Hearth Rug", "A Rug. When I step on it: +1|+1.", [ab("o
           glyph="a round rug in front of a glowing fireplace", look="heat", ai_value=0.6)
 # Juleth's Spots: marks on the enemy's board (harmful).
 B.keyword("wet_floor", "Wet Floor", "A Spot. When I step on it: I'm Stunned.", [ab("on_spot", stun("self"))],
-          glyph="a yellow wet-floor warning sign", look="water", harmful=True, ai_value=-0.8)
+          glyph="a yellow wet-floor warning sign", look="tide", harmful=True, ai_value=-0.8)
 B.keyword("bleach", "Bleach", "A Spot. Round End: I get -1|-1.", [ab("round_end", perm("self", -1, -1))],
           glyph="a bottle of bleach with a skull-free hazard stripe", look="frost", harmful=True, ai_value=-1.0)
 B.keyword("polish", "Polish", "A Spot. When I step on it: I can't block.", [ab("on_spot", grant("self", "cant_block"))],
@@ -53,7 +53,7 @@ ch = B.champion("jarek", "Jarek Hearthwell", "Head of the House", FO, "a family 
                 "Jarek fits floors for a living: carpets, underlay, the lot. At home, his whole job is keeping his "
                 "family safe and comfortable. Nothing gets past him to the people he loves, and every room he walks "
                 "into ends up a little warmer.",
-                "midrange", ["defence", "growth"], "beginner", ["bulwark", "empower"], "household", "shield")
+                "midrange", ["defence", "growth"], "beginner", ["bulwark", "empower"], "household", "anvil")
 B.form("jarek", "Jarek Hearthwell", 4, 3, 7, ["tough"],
        "When summoned: Lay a random Rug under each other ally. Round Start: Grant your weakest other ally Barrier "
        "this round. When an ally's Barrier breaks: Grant me +0|+1. Level up: Barriers broke 3 times.",
@@ -204,8 +204,8 @@ B.form("juleth_3", "Juleth, House Rules", 3, 5, 7, ["spellshield"],
         ab("enemy_attacks", temp("event_unit", -2, 0))],
        "the auburn-haired woman in the purple coat standing in a spotless grand hall, glowing rune-like marks across "
        "the shining floor, a feather duster raised like a sceptre")
-B.spell("spring_clean", "Spring Clean", 3, "slow", "Recall every enemy with 2 or less Power. Mark a Polish.",
-        [op("recall", target="all_enemies", max_power=2), spot(POLISH)], "rare",
+B.spell("spring_clean", "Spring Clean", 3, "slow", "Recall the weakest enemy, then the next weakest. Mark a Polish.",
+        [op("recall", target="weakest_enemy"), op("recall", target="weakest_enemy"), spot(POLISH)], "rare",
         "a whirlwind of dust and suds sweeping through a room, a mop at its heart")
 B.spell("elbow_grease", "Elbow Grease", 2, "fast", "Frostbite an enemy and give it -2|-0.",
         [frost("chosen"), perm("chosen", -2, 0)], "common",
@@ -602,7 +602,7 @@ ch.level_items = level_items(("teaching_assistant", "Teaching Assistants", WHET)
                                                                                    "Lessons: Courage", INSIGHT),
                              ("school_crossing_warden", "Crossing Wardens", VEST), ("lesson_stand_tall",
                                                                                     "Lessons: Stand Tall", THRIFT),
-                             ("gold_star", "Gold Stars", PULSE))
+                             ("head_teacher", "Head Teachers", PULSE))
 ch.story = [("First Day", "Evelune's first day at school, and the school bus has gone missing in {adventure}.",
              "They found the bus. Evelune told everyone at school she rode a monster there."),
             ("After Hours", "Drystan's classroom is haunted by something from {adventure}. It wants a lesson.",

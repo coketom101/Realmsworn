@@ -48,7 +48,7 @@ ch = B.champion("emberlyn", "Emberlyn Hushwood", "The Quiet Heart", FO, "a quiet
                 "Emberlyn never goes looking for trouble. She stays where it is warm and safe, with a cup of tea and "
                 "her two little dachshunds. Shadow and Phoenix, on the other hand, will fight anything that comes "
                 "near her, and they get braver every day she keeps them close.",
-                "midrange", ["growth", "defence"], "beginner", ["empower", "bulwark"], "kin", "heart")
+                "midrange", ["growth", "defence"], "beginner", ["empower", "bulwark"], "kin", "moon")
 B.form("emberlyn", "Emberlyn Hushwood", 3, 2, 5, [SHY],
        "When summoned: Summon Shadow and Phoenix. Round Start: Your dogs gain 1 Devoted. When I take damage: Deal 1 "
        "to the strongest enemy for each dog. Level up: Your dogs gained 6 Devoted.",
@@ -210,7 +210,7 @@ ch = B.champion("tamlin", "Tamlin Hearthwell", "The Earnest", FO, "a cluttered b
                 "Tamlin tries his very best to look after everyone. He remembers birthdays, carries spare plasters and "
                 "says sorry for things that weren't his fault. But everyone has a limit, and when he reaches his, "
                 "something big and red and very loud takes his place for a little while.",
-                "midrange", ["growth", "removal"], "intermediate", ["empower", "removal"], "household", "mask")
+                "midrange", ["growth", "removal"], "intermediate", ["empower", "removal"], "household", "horns")
 B.form("tamlin", "Tamlin Hearthwell", 3, 3, 4, [],
        "When you summon another ally, grant it +0|+1. When the enemy plays 2 cards, I snap into Grimlin and strike "
        "the strongest enemy. Level up: Snap 3 times.",
@@ -452,7 +452,8 @@ for c in B.cards:   # the Designs on "all_allies" should only reach Gizmos
         for e in c["effects"]:
             for opt in e.get("options", []):
                 for x in opt:
-                    x["with_subtype"] = "gizmo"
+                    if x.get("op") != "summon":   # BUILD's summons are shared dicts: never touch them
+                        x["with_subtype"] = "gizmo"
 ch.deck = {X + "tad": 2, X + "weekend_project": 2, X + "evander": 2, X + "spare_parts_box": 2, X + "sketchbook": 2,
            X + "duct_tape": 2, X + "science_fair_kid": 2, X + "remote_control": 2, X + "scrap_collector": 2,
            X + "glue_gun": 2}
@@ -630,7 +631,7 @@ ch.level_items = level_items(("personal_shopper", "Personal Shoppers", WHET), ("
                                                                                INSIGHT),
                              ("stubborn_neighbour", "Stubborn Neighbours", VEST), ("designer_handbag",
                                                                                    "Designer Handbags", THRIFT),
-                             ("diamond_earrings", "Diamond Earrings", PULSE))
+                             ("lady_who_lunches", "Ladies Who Lunch", PULSE))
 ch.story = [("Refund", "A shop in {adventure} won't give Jalena her refund. That was a mistake.",
              "She got the refund, a voucher and a written apology from the shop's resident monster."),
             ("Holiday Plans", "Jalena has a holiday booked, and something in {adventure} is in the way of the airport.",

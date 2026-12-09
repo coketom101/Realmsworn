@@ -99,7 +99,7 @@
       ],
       "harmful": true,
       "ai_value": -0.8,
-      "board_fx": "water"
+      "board_fx": "tide"
     },
     {
       "id": "forgotten:bleach",

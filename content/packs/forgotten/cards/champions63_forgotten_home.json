@@ -92,7 +92,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -188,7 +188,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -272,7 +272,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -301,7 +301,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -328,7 +328,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -385,7 +385,7 @@
       "rarity": "rare",
       "region": "The Forgotten One",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -411,7 +411,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -441,7 +441,7 @@
         "kin"
       ],
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -499,7 +499,7 @@
         "kin"
       ],
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -531,7 +531,7 @@
       "rarity": "rare",
       "region": "The Forgotten One",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -590,7 +590,7 @@
       "rarity": "epic",
       "region": "The Forgotten One",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -612,7 +612,7 @@
       ],
       "support_of": "forgotten:champ_jarek",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -637,7 +637,7 @@
       "region": "The Forgotten One",
       "support_of": "forgotten:champ_jarek",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -669,7 +669,7 @@
       ],
       "support_of": "forgotten:champ_jarek",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -695,7 +695,7 @@
       "region": "The Forgotten One",
       "support_of": "forgotten:champ_jarek",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -730,7 +730,7 @@
       ],
       "support_of": "forgotten:champ_jarek",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -753,7 +753,7 @@
       "region": "The Forgotten One",
       "support_of": "forgotten:champ_jarek",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -784,7 +784,7 @@
       ],
       "support_of": "forgotten:champ_jarek",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -810,7 +810,7 @@
       "region": "The Forgotten One",
       "support_of": "forgotten:champ_jarek",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -1235,8 +1235,11 @@
       "effects": [
         {
           "op": "recall",
-          "target": "all_enemies",
-          "max_power": 2
+          "target": "weakest_enemy"
+        },
+        {
+          "op": "recall",
+          "target": "weakest_enemy"
         },
         {
           "op": "mark_spot",
@@ -1245,7 +1248,7 @@
           "keyword": "forgotten:polish"
         }
       ],
-      "text": "Recall every enemy with 2 or less Power. Mark a Polish.",
+      "text": "Recall the weakest enemy, then the next weakest. Mark a Polish.",
       "rarity": "rare",
       "region": "The Forgotten One",
       "art": {
@@ -3409,7 +3412,7 @@
         "kin"
       ],
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },
@@ -3436,7 +3439,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "shield",
+        "motif": "anvil",
         "hue": 35
       }
     },

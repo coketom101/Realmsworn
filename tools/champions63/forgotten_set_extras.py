@@ -80,7 +80,7 @@ def _rug(t, k):
 
 # ---------- foes (tools/foes_packs.py GROUPS) ----------
 foes = [{
-    "pack": PACK, "region": FO, "archetype": "midrange", "personality": "defensive", "spells": 6,
+    "pack": PACK, "region": FO, "archetype": "legion", "personality": "defensive", "spells": 6,
     "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
     "foes": [
         ("I", "nosy_neighbours", "Nosy Neighbours", "They saw everything. They'll tell everyone.",
@@ -108,7 +108,7 @@ adventures = [{
     "description": "Once a month the whole family gathers for games night, and tonight the stakes are real. Win your "
                    "way across town, from the park to the garage to the spotless front room, to the Professor's study "
                    "where the last game is waiting.",
-    "art": {"motif": "heart", "hue": 35}, "unlock": {"adventures_won": 3},
+    "art": {"motif": "lantern", "hue": 35}, "unlock": {"adventures_won": 3},
     "bosses": [(X + "champ_tamlin", "Tamlin Hearthwell", "Mid-boss: he's losing at the board game, and his Patience "
                                                          "is running out."),
                (X + "champ_jalena", "Jalena Goldcrest", "Mid-boss: she is right about the rules, and she will keep "

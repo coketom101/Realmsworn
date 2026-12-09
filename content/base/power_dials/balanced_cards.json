@@ -7844,6 +7844,196 @@
      "power": 5,
      "health": 5
     },
+    "forgotten:apology_cake": {
+     "effects": 0.73
+    },
+    "forgotten:belly_rubs": {
+     "effects": 0.6
+    },
+    "forgotten:big_brother_helper": {
+     "power": 3,
+     "health": 4,
+     "effects": 0.7
+    },
+    "forgotten:big_hug": {
+     "effects": 0.6
+    },
+    "forgotten:cosy_blanket": {
+     "effects": 0.6
+    },
+    "forgotten:designer_handbag": {
+     "effects": 0.88
+    },
+    "forgotten:dice_roll": {
+     "effects": 0.73
+    },
+    "forgotten:dog_walker": {
+     "power": 2,
+     "health": 2,
+     "effects": 0.79
+    },
+    "forgotten:duct_tape": {
+     "effects": 0.6
+    },
+    "forgotten:evander": {
+     "power": 2,
+     "health": 3,
+     "effects": 0.73
+    },
+    "forgotten:family_photo": {
+     "effects": 0.8
+    },
+    "forgotten:final_word": {
+     "effects": 0.65
+    },
+    "forgotten:glue_gun": {
+     "effects": 0.6
+    },
+    "forgotten:gold_star": {
+     "effects": 0.74
+    },
+    "forgotten:good_boy": {
+     "effects": 0.6
+    },
+    "forgotten:groomer": {
+     "power": 2,
+     "health": 2,
+     "effects": 0.7
+    },
+    "forgotten:insist_politely": {
+     "effects": 0.6
+    },
+    "forgotten:instruction_manual": {
+     "effects": 0.6
+    },
+    "forgotten:lab_technician": {
+     "power": 3,
+     "health": 3
+    },
+    "forgotten:lady_who_lunches": {
+     "power": 4,
+     "health": 4
+    },
+    "forgotten:lesson_courage": {
+     "effects": 0.6
+    },
+    "forgotten:lesson_kindness": {
+     "effects": 0.6
+    },
+    "forgotten:lesson_look_both_ways": {
+     "effects": 0.6
+    },
+    "forgotten:lesson_never_give_up": {
+     "effects": 0.6
+    },
+    "forgotten:lesson_patience": {
+     "effects": 0.6
+    },
+    "forgotten:lesson_speak_up": {
+     "effects": 0.6
+    },
+    "forgotten:lesson_stand_tall": {
+     "effects": 0.6
+    },
+    "forgotten:make_a_point": {
+     "effects": 0.73
+    },
+    "forgotten:neutralise": {
+     "effects": 0.82
+    },
+    "forgotten:night_in": {
+     "effects": 0.73
+    },
+    "forgotten:paint_splatter": {
+     "effects": 0.6
+    },
+    "forgotten:parents_evening": {
+     "effects": 0.6
+    },
+    "forgotten:pearl_necklace": {
+     "effects": 0.84
+    },
+    "forgotten:pet_shop_owner": {
+     "power": 3,
+     "health": 4,
+     "effects": 0.86
+    },
+    "forgotten:protective_uncle": {
+     "power": 3,
+     "health": 4,
+     "effects": 0.87
+    },
+    "forgotten:prototype": {
+     "effects": 0.6
+    },
+    "forgotten:report_card": {
+     "effects": 0.6
+    },
+    "forgotten:rescue_pup": {
+     "power": 1,
+     "health": 2
+    },
+    "forgotten:safety_goggles": {
+     "effects": 0.67
+    },
+    "forgotten:school_crossing_warden": {
+     "power": 2,
+     "health": 3,
+     "effects": 0.71
+    },
+    "forgotten:school_trip": {
+     "effects": 0.8
+    },
+    "forgotten:science_fair_kid": {
+     "power": 2,
+     "health": 2,
+     "effects": 0.7
+    },
+    "forgotten:scrap_collector": {
+     "effects": 0.7
+    },
+    "forgotten:silk_scarf": {
+     "effects": 0.84
+    },
+    "forgotten:sketchbook": {
+     "effects": 0.6
+    },
+    "forgotten:sleepy_dachshund": {
+     "power": 2,
+     "health": 3,
+     "effects": 0.83
+    },
+    "forgotten:spare_key": {
+     "effects": 0.6
+    },
+    "forgotten:spare_parts_box": {
+     "effects": 0.6
+    },
+    "forgotten:speak_to_the_manager": {
+     "effects": 0.77
+    },
+    "forgotten:stay_close": {
+     "effects": 0.6
+    },
+    "forgotten:strongly_worded_letter": {
+     "effects": 0.6
+    },
+    "forgotten:tin_robot": {
+     "power": 2,
+     "health": 3
+    },
+    "forgotten:walkies": {
+     "effects": 0.6
+    },
+    "forgotten:weekend_project": {
+     "effects": 0.6
+    },
+    "forgotten:weekend_tinkering": {
+     "effects": 0.6
+    },
+    "forgotten:withering_look": {
+     "effects": 0.82
+    },
     "hellbreak:antler_brute": {
      "power": 3,
      "health": 4

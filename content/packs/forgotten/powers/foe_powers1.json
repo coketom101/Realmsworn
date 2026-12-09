@@ -21,7 +21,7 @@
     }
    ],
    "weight": 0,
-   "archetype": "foe_midrange"
+   "archetype": "foe_legion"
   },
   {
    "id": "forgotten:foe_parish_council",
@@ -53,7 +53,7 @@
     }
    ],
    "weight": 0,
-   "archetype": "foe_midrange"
+   "archetype": "foe_legion"
   },
   {
    "id": "forgotten:foe_fog_at_the_end_of_the_street",
@@ -75,7 +75,7 @@
     }
    ],
    "weight": 0,
-   "archetype": "foe_midrange"
+   "archetype": "foe_legion"
   },
   {
    "id": "forgotten:foe_school_run_stampede",
@@ -96,7 +96,7 @@
     }
    ],
    "weight": 0,
-   "archetype": "foe_midrange"
+   "archetype": "foe_legion"
   },
   {
    "id": "forgotten:foe_car_boot_sale",
@@ -124,7 +124,7 @@
     }
    ],
    "weight": 0,
-   "archetype": "foe_midrange"
+   "archetype": "foe_legion"
   }
  ]
 }

@@ -483,12 +483,12 @@
           "reward": {
             "items": [
               {
-                "card": "forgotten:diamond_earrings",
+                "card": "forgotten:lady_who_lunches",
                 "item": "base:item_giants_pulse"
               }
             ]
           },
-          "text": "Your Diamond Earrings start with Giant's Pulse (+3|+3 and Regeneration)"
+          "text": "Your Ladies Who Lunch start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "synergies": [

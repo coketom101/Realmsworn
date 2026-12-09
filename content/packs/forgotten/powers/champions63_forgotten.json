@@ -541,22 +541,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]

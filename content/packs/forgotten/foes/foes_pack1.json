@@ -4,7 +4,7 @@
   {
    "id": "forgotten:foe_nosy_neighbours",
    "name": "Nosy Neighbours",
-   "archetype": "midrange",
+   "archetype": "legion",
    "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
    "description": "They saw everything. They'll tell everyone.",
    "tiers": [
@@ -51,7 +51,7 @@
   {
    "id": "forgotten:foe_parish_council",
    "name": "The Parish Council",
-   "archetype": "midrange",
+   "archetype": "legion",
    "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
    "description": "Item seven: you. Motion carried.",
    "tiers": [
@@ -98,7 +98,7 @@
   {
    "id": "forgotten:foe_fog_at_the_end_of_the_street",
    "name": "The Fog at the End of the Street",
-   "archetype": "midrange",
+   "archetype": "legion",
    "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
    "description": "The streetlamps go out one by one.",
    "tiers": [
@@ -145,7 +145,7 @@
   {
    "id": "forgotten:foe_school_run_stampede",
    "name": "The School Run Stampede",
-   "archetype": "midrange",
+   "archetype": "legion",
    "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
    "description": "Elite. Eight-fifteen, and nobody is giving way.",
    "tiers": [
@@ -193,7 +193,7 @@
   {
    "id": "forgotten:foe_car_boot_sale",
    "name": "The Midnight Car Boot Sale",
-   "archetype": "midrange",
+   "archetype": "legion",
    "style": "The Forgotten One: nosy neighbours, the parish council and things in the fog at the end of the street",
    "description": "Elite. Everything's for sale. Even you.",
    "tiers": [

@@ -492,12 +492,12 @@
           "reward": {
             "items": [
               {
-                "card": "forgotten:gold_star",
+                "card": "forgotten:head_teacher",
                 "item": "base:item_giants_pulse"
               }
             ]
           },
-          "text": "Your Gold Stars start with Giant's Pulse (+3|+3 and Regeneration)"
+          "text": "Your Head Teachers start with Giant's Pulse (+3|+3 and Regeneration)"
         }
       ],
       "synergies": [

@@ -79,7 +79,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -177,7 +177,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -278,7 +278,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -301,7 +301,7 @@
       ],
       "token": true,
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -339,7 +339,7 @@
       ],
       "token": true,
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -368,7 +368,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -398,7 +398,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -431,7 +431,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -465,7 +465,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -499,7 +499,7 @@
         "kin"
       ],
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -532,7 +532,7 @@
       "rarity": "rare",
       "region": "The Forgotten One",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -574,7 +574,7 @@
         "kin"
       ],
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -633,7 +633,7 @@
       "rarity": "epic",
       "region": "The Forgotten One",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -666,7 +666,7 @@
       ],
       "support_of": "forgotten:champ_emberlyn",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -710,7 +710,7 @@
       ],
       "support_of": "forgotten:champ_emberlyn",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -742,7 +742,7 @@
       "region": "The Forgotten One",
       "support_of": "forgotten:champ_emberlyn",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -764,7 +764,7 @@
       ],
       "support_of": "forgotten:champ_emberlyn",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -793,7 +793,7 @@
       "region": "The Forgotten One",
       "support_of": "forgotten:champ_emberlyn",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -823,7 +823,7 @@
       ],
       "support_of": "forgotten:champ_emberlyn",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -854,7 +854,7 @@
       "region": "The Forgotten One",
       "support_of": "forgotten:champ_emberlyn",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -887,7 +887,7 @@
       ],
       "support_of": "forgotten:champ_emberlyn",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -1018,7 +1018,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1079,7 +1079,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1226,7 +1226,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1300,7 +1300,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1369,7 +1369,7 @@
       ],
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1394,7 +1394,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1420,7 +1420,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1447,7 +1447,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1475,7 +1475,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1508,7 +1508,7 @@
         "kin"
       ],
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1540,7 +1540,7 @@
         "kin"
       ],
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1570,7 +1570,7 @@
         "kin"
       ],
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1604,7 +1604,7 @@
       "rarity": "epic",
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1644,7 +1644,7 @@
       ],
       "support_of": "forgotten:champ_tamlin",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1669,7 +1669,7 @@
       "region": "The Forgotten One",
       "support_of": "forgotten:champ_tamlin",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1703,7 +1703,7 @@
       ],
       "support_of": "forgotten:champ_tamlin",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1725,7 +1725,7 @@
       "region": "The Forgotten One",
       "support_of": "forgotten:champ_tamlin",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1758,7 +1758,7 @@
       ],
       "support_of": "forgotten:champ_tamlin",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1785,7 +1785,7 @@
       "region": "The Forgotten One",
       "support_of": "forgotten:champ_tamlin",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1824,7 +1824,7 @@
       ],
       "support_of": "forgotten:champ_tamlin",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1845,7 +1845,7 @@
       ],
       "support_of": "forgotten:champ_tamlin",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -1867,22 +1867,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -1903,22 +1900,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -1966,22 +1960,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -1997,22 +1988,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -2040,22 +2028,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -2071,22 +2056,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -2144,22 +2126,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -2175,22 +2154,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -2740,22 +2716,19 @@
             [
               {
                 "op": "summon",
-                "card": "forgotten:bottle_rocket",
-                "with_subtype": "gizmo"
+                "card": "forgotten:bottle_rocket"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:cardboard_tank",
-                "with_subtype": "gizmo"
+                "card": "forgotten:cardboard_tank"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:windup_bot",
-                "with_subtype": "gizmo"
+                "card": "forgotten:windup_bot"
               }
             ]
           ]
@@ -3065,22 +3038,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -3117,22 +3087,19 @@
             [
               {
                 "op": "summon",
-                "card": "forgotten:bottle_rocket",
-                "with_subtype": "gizmo"
+                "card": "forgotten:bottle_rocket"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:cardboard_tank",
-                "with_subtype": "gizmo"
+                "card": "forgotten:cardboard_tank"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:windup_bot",
-                "with_subtype": "gizmo"
+                "card": "forgotten:windup_bot"
               }
             ]
           ]
@@ -3148,22 +3115,19 @@
             [
               {
                 "op": "summon",
-                "card": "forgotten:bottle_rocket",
-                "with_subtype": "gizmo"
+                "card": "forgotten:bottle_rocket"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:cardboard_tank",
-                "with_subtype": "gizmo"
+                "card": "forgotten:cardboard_tank"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:windup_bot",
-                "with_subtype": "gizmo"
+                "card": "forgotten:windup_bot"
               }
             ]
           ]
@@ -3209,22 +3173,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -3331,22 +3292,19 @@
             [
               {
                 "op": "summon",
-                "card": "forgotten:bottle_rocket",
-                "with_subtype": "gizmo"
+                "card": "forgotten:bottle_rocket"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:cardboard_tank",
-                "with_subtype": "gizmo"
+                "card": "forgotten:cardboard_tank"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:windup_bot",
-                "with_subtype": "gizmo"
+                "card": "forgotten:windup_bot"
               }
             ]
           ]
@@ -3527,22 +3485,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -3558,22 +3513,19 @@
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:bottle_rocket",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:bottle_rocket"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:cardboard_tank",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:cardboard_tank"
                   }
                 ],
                 [
                   {
                     "op": "summon",
-                    "card": "forgotten:windup_bot",
-                    "with_subtype": "gizmo"
+                    "card": "forgotten:windup_bot"
                   }
                 ]
               ]
@@ -3611,22 +3563,19 @@
             [
               {
                 "op": "summon",
-                "card": "forgotten:bottle_rocket",
-                "with_subtype": "gizmo"
+                "card": "forgotten:bottle_rocket"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:cardboard_tank",
-                "with_subtype": "gizmo"
+                "card": "forgotten:cardboard_tank"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:windup_bot",
-                "with_subtype": "gizmo"
+                "card": "forgotten:windup_bot"
               }
             ]
           ]
@@ -4636,7 +4585,7 @@
         "dog"
       ],
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -4666,7 +4615,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "heart",
+        "motif": "moon",
         "hue": 35
       }
     },
@@ -4705,7 +4654,7 @@
         "kin"
       ],
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -4738,7 +4687,7 @@
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
-        "motif": "mask",
+        "motif": "horns",
         "hue": 35
       }
     },
@@ -4777,22 +4726,19 @@
             [
               {
                 "op": "summon",
-                "card": "forgotten:bottle_rocket",
-                "with_subtype": "gizmo"
+                "card": "forgotten:bottle_rocket"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:cardboard_tank",
-                "with_subtype": "gizmo"
+                "card": "forgotten:cardboard_tank"
               }
             ],
             [
               {
                 "op": "summon",
-                "card": "forgotten:windup_bot",
-                "with_subtype": "gizmo"
+                "card": "forgotten:windup_bot"
               }
             ]
           ]

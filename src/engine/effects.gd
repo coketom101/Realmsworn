@@ -387,6 +387,8 @@ static func targets(c, spec, ctx):
 			return _random_one(c, _followers(c, 1 - p))
 		"weakest_ally_follower":
 			return _extreme(c, _followers(c, p), false)
+		"strongest_ally_follower":
+			return _extreme(c, _followers(c, p), true)
 		"own_nexus":
 			return ["nexus%d" % p]
 		"enemy_nexus":

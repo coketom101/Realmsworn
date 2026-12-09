@@ -562,6 +562,9 @@
             "harmonize",
             "amalgam",
             "bide",
+            "mark_spot",
+            "study",
+            "grant_studied",
             "spillover",
             "unweave",
             "extra_moves",
@@ -1333,6 +1336,8 @@
             "hex_bursts",
             "chime_rung",
             "balloon_pops",
+            "on_spot",
+            "spot_springs",
             "on_barrier_break",
             "ally_barrier_breaks",
             "nexus_damaged",
@@ -1977,7 +1982,9 @@
                 "enemy_hand",
                 "attack_token",
                 "attackers",
-                "strong_allies"
+                "strong_allies",
+                "notebook",
+                "spots"
               ]
             },
             "stat": {

@@ -1280,6 +1280,7 @@ func _resolve_combat():
 		var att = find_unit(a["attacker"])
 		if att == null:
 			continue
+		_antidote_pair(att, find_unit(a["blocker"]))   # Antidote (The Forgotten One) before any strike
 		var quick = has_kw(att, "quick_attack") or challenger_first(att, a)
 		var twice = has_kw(att, "double_attack")
 		if quick or twice:
@@ -1457,6 +1458,8 @@ func summon(p, card_id) -> Variant:
 		u["power"] += int(kept.get("p", 0))
 		u["health"] += int(kept.get("h", 0))
 	mark_rival(u)
+	_spot_arrival(p, u)       # Spots (The Forgotten One): a marked position springs on the unit that arrives there
+	_note_keywords(1 - p, u)  # Notebook (The Forgotten One): the other side writes down this unit's keywords
 	if has_kw(u, "attune"):
 		players[p]["spell_mana"] = min(MAX_SPELL_MANA, players[p]["spell_mana"] + (2 if rules >= KW_RULES else 1))
 		fx.append({"t": "keyword", "uid": u["uid"], "kw": "attune"})
@@ -1494,7 +1497,10 @@ func obliterate(u):
 	release_captured(u)
 
 # Becomes a different card: new base stats and keywords, buffs and damage kept.
-func transform(u, into):
+func transform(u, into, keep = false):
+	# keep (The Forgotten One, growing up): the unit keeps every keyword and stack it has as well as the new card's.
+	var kept_kw = u["keywords"].duplicate() if keep else []
+	var kept_stacks = u["stacks"].duplicate() if keep else {}
 	# A champion changing form (a stance swap) keeps the items on its card.
 	if card(into).get("champion", false):
 		for item_id in db.items_on(u["card"]):
@@ -1505,6 +1511,11 @@ func transform(u, into):
 	var next_card = card(into)
 	_restat(u, u["card"], into)
 	_card_keywords(u, next_card)
+	for kw in kept_kw:
+		if not u["keywords"].has(kw):
+			u["keywords"].append(kw)
+	for kw in kept_stacks:
+		u["stacks"][kw] = max(int(u["stacks"].get(kw, 0)), int(kept_stacks[kw]))
 	u["card"] = into
 	u["silenced"] = false
 	_log("%s transforms into %s" % [old["name"], next_card["name"]])
@@ -3964,6 +3975,141 @@ func _fade_fleeting():
 				_count(p, "fleeting_faded", 1)
 				fx.append({"t": "cards", "how": "fade", "p": p, "card": db.strip_mods(gone)})   # UI only
 				_log("%s fades from hand" % card(gone)["name"])
+
+# ---------- The Forgotten One (2026-12-09) ----------
+# Spots (Juleth, Jarek): a mark on one position (0 .. MAX_BOARD-1, the board's left-to-right order) of a side's board,
+# made by player `by`, holding a keyword. Marking a position a unit stands on springs at once on that unit; an empty
+# position keeps the mark in players[side]["spots"] until a unit arrives there (Combat.summon). Springing grants the
+# keyword (a stack for stacking ones), runs the unit's "on_spot" abilities (the keyword's own abilities do the work:
+# Wet Floor stuns, Underlay gives +0|+2...), counts spots_sprung for `by` and fires spot_springs for `by`. A sprung
+# mark is gone unless it was made with keep or `by` has counter spots_keep. Counts: spots (marks on the enemy side).
+func mark_spot(by, side, pos, kw, keep = false):
+	if pos < 0 or pos >= MAX_BOARD or kw == "" or phase == "over":
+		return
+	var spot = {"pos": pos, "kw": kw, "by": by, "keep": keep}
+	var board = players[side]["board"]
+	if pos < board.size():
+		spring_spot(board[pos], spot)
+		return
+	if not players[side].has("spots"):
+		players[side]["spots"] = []
+	var list = players[side]["spots"]
+	for i in range(list.size()):
+		if int(list[i]["pos"]) == pos:
+			list[i] = spot
+			return
+	list.append(spot)
+	fx.append({"t": "spot", "p": side, "pos": pos, "kw": kw})   # UI only
+	_log("P%d marks a %s spot on P%d's board" % [by, db.keywords.get(kw, {}).get("name", kw), side])
+
+# The positions of a side's board a new mark can go: "next_empty" (where the next unit will stand), "all_empty",
+# "random_empty" (empty and not yet marked).
+func spot_positions(side, at) -> Array:
+	var taken = []
+	for s in players[side].get("spots", []):
+		taken.append(int(s["pos"]))
+	var free = []
+	for i in range(players[side]["board"].size(), MAX_BOARD):
+		if not taken.has(i):
+			free.append(i)
+	match at:
+		"next_empty":
+			return [] if free.is_empty() else [free[0]]
+		"all_empty":
+			return free
+		"random_empty":
+			return [] if free.is_empty() else [free[rng.next_int(free.size())]]
+	return []
+
+func spring_spot(u, spot):
+	if u == null:
+		return
+	var kw = str(spot["kw"])
+	if is_stacking(kw):
+		add_stacks(u, kw, 1)
+	elif not u["keywords"].has(kw):
+		u["keywords"].append(kw)
+	var by = int(spot["by"])
+	fx.append({"t": "keyword", "uid": u["uid"], "kw": kw})   # UI only
+	_count(by, "spots_sprung", 1)
+	_log("%s steps on a %s spot" % [card(u["card"])["name"], db.keywords.get(kw, {}).get("name", kw)])
+	_queue_unit(u, "on_spot", {"event_unit": u["uid"]})
+	_broadcast(by, "spot_springs", {"event_unit": u["uid"]})
+
+func _spot_arrival(p, u):
+	var list = players[p].get("spots", [])
+	if list.is_empty():
+		return
+	var pos = players[p]["board"].find(u)
+	for s in list.duplicate():
+		if int(s["pos"]) != pos:
+			continue
+		spring_spot(u, s)
+		if not s.get("keep", false) and int(players[int(s["by"])]["counters"].get("spots_keep", 0)) <= 0:
+			list.erase(s)
+
+# Notebook (the Professor): once a side has counter notebook_open, every keyword on an enemy unit that comes into play
+# (and every keyword op study reads) goes into players[p]["notebook"], once each; counter studied = its size.
+# Op grant_studied hands them out; the Antidote keyword (keyword field "antidote": true) takes them away.
+func _note_keywords(q, u):
+	if int(players[q]["counters"].get("notebook_open", 0)) <= 0:
+		return
+	study(q, u)
+
+func study(q, u):
+	if u == null:
+		return
+	if not players[q].has("notebook"):
+		players[q]["notebook"] = []
+	for kw in keywords_of(u):
+		if kw == "everywhere" or players[q]["notebook"].has(kw):
+			continue
+		players[q]["notebook"].append(kw)
+		_count(q, "studied", 1)
+		_log("P%d writes %s in the Notebook" % [q, db.keywords.get(kw, {}).get("name", kw)])
+
+# Keywords a Notebook may give an ally: not harmful, not a mark of what a unit is.
+const NOT_GIVEN = ["vulnerable", "ephemeral", "immobile", "everywhere", "fleeting", "corrupted", "wither", "doomed"]
+
+func studied_gifts(p, u) -> Array:
+	var out = []
+	for kw in players[p].get("notebook", []):
+		if NOT_GIVEN.has(kw) or db.keywords.get(kw, {}).get("harmful", false) or db.keywords.get(kw, {}).get("antidote", false):
+			continue
+		if u != null and keywords_of(u).has(kw):
+			continue
+		out.append(kw)
+	return out
+
+func has_antidote(u) -> bool:
+	for kw in keywords_of(u):
+		if db.keywords.get(kw, {}).get("antidote", false):
+			return true
+	return false
+
+# Antidote: when a unit with it fights (attacks or blocks), its foe loses every keyword in the Notebook of the
+# Antidote unit's side, for good. Counter antidotes.
+func _antidote_pair(a, b):
+	if a == null or b == null:
+		return
+	for pair in [[a, b], [b, a]]:
+		if not has_antidote(pair[0]):
+			continue
+		var foe = pair[1]
+		var book = players[pair[0]["owner"]].get("notebook", [])
+		var lost = false
+		for kw in book:
+			for list_name in ["keywords", "keywords_temp", "keywords_equip"]:
+				if foe[list_name].has(kw):
+					foe[list_name].erase(kw)
+					lost = true
+			if foe["stacks"].has(kw):
+				foe["stacks"].erase(kw)
+				lost = true
+		if lost:
+			_count(pair[0]["owner"], "antidotes", 1)
+			fx.append({"t": "keyword", "uid": pair[0]["uid"], "kw": "antidote"})   # UI only
+			_log("%s neutralises %s" % [card(pair[0]["card"])["name"], card(foe["card"])["name"]])
 
 func _log(line):
 	log_lines.append(line)

@@ -55,9 +55,11 @@ UNIQUE = {
         "When I attack: The costliest card in your hand costs 2 less.",
         A("on_attack", op("reduce_cost", cards="costliest_hand_card", amount=2))),
     RE_ + "champ_null": U(
-        S("Void Hunger", "Round End: If you have 6 or more Void, deal 2 to the strongest enemy.",
-          RE(dmg("strongest_enemy", 2), cond=[at_least("void", 6), ENEMY_UP])),
-        "When I kill a unit: Add 2 Void.",
+        # Null rework (2026-12-09): enemies the Unmaking shrank to nothing are Unmade at Round End.
+        S("Into the Hollow", "Round End: Unmake the weakest enemy follower if it has 1 or less Power.",
+          RE(op("obliterate", target="weakest_enemy_follower"), ctr("void", 1), ctr("unmade", 1),
+             cond=[cmp({"stat": "power", "of": "weakest_enemy_follower"}, "<=", 1), ENEMY_UP])),
+        "When I kill a unit: Add 2 Void Shards.",
         A("on_kill", ctr("void", 2))),
     RE_ + "champ_orvanne": U(
         S("Echoing Step", "When an ally Recurs, draw 1 (once a round).",

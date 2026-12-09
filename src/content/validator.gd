@@ -1660,7 +1660,7 @@ func _param(kind, v, extra, depth):
 			if not _is_power(v, extra):
 				_err("unknown power or relic " + str(v))
 
-const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod", "subtype_count", "region_count", "countdown", "hand_distinct"]
+const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod", "subtype_count", "region_count", "countdown", "hand_distinct", "counter_steps"]
 
 func _value(v, depth):
 	if _is_int(v):
@@ -1701,6 +1701,11 @@ func _value(v, depth):
 		"hand_distinct":
 			if typeof(v["hand_distinct"]) != TYPE_STRING or not _subtype_name(v["hand_distinct"]):
 				_err("hand_distinct needs a subtype (a lowercase word)")
+		"counter_steps":
+			if typeof(v["counter_steps"]) != TYPE_STRING or str(v["counter_steps"]) == "":
+				_err("counter_steps needs a counter name")
+			if v.has("every"):
+				_value(v["every"], depth + 1)
 		"nexus", "nexus_max":
 			if not v[key] in ["own", "enemy"]:
 				_err("%s must be own or enemy" % key)

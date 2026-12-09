@@ -25,6 +25,12 @@ static func value(c, v, ctx, depth = 0) -> int:
 	if typeof(v) != TYPE_DICTIONARY or depth > MAX_DEPTH:
 		return 0
 	var p = ctx["player"]
+	if v.has("counter_steps"):
+		# counter_added: how many multiples of `every` the event's counter passed (0 for another counter).
+		if str(ctx.get("event_counter", "")) != str(v["counter_steps"]):
+			return 0
+		var every = max(1, value(c, v.get("every", 1), ctx, depth + 1))
+		return int(floor(int(ctx.get("event_to", 0)) / float(every))) - int(floor(int(ctx.get("event_from", 0)) / float(every)))
 	if v.has("counter"):
 		if v.get("scope", "game") == "adventure":
 			return int(c.players[p]["persist"]["counters"].get(v["counter"], 0))
@@ -860,7 +866,13 @@ static func _run(c, effect, ctx, depth = 0):
 				store[effect["counter"]] = int(store.get(effect["counter"], 0)) + amount
 			else:
 				# side "enemy": the count goes to the other player (a keyword planted on an enemy unit counting for you).
-				c._count(1 - p if effect.get("side", "own") == "enemy" else p, effect["counter"], amount)
+				var cp = 1 - p if effect.get("side", "own") == "enemy" else p
+				var before = int(c.players[cp]["counters"].get(effect["counter"], 0))
+				c._count(cp, effect["counter"], amount)
+				# Trigger counter_added (Null's Void Shards): value {"counter_steps": name, "every": N} reads how many
+				# multiples of N the count just passed.
+				if amount > 0:
+					c.counter_added(cp, str(effect["counter"]), before, amount)
 		"repeat":
 			var times = min(MAX_REPEAT, value(c, effect.get("times", 1), ctx))
 			for i in range(times):
@@ -1220,6 +1232,8 @@ static func _run(c, effect, ctx, depth = 0):
 # all_allies: every unit of yours; ally_champions: your champions; all_ally_followers-style targets are not used;
 # a single unit (self, event_unit, chosen, summoned...): that unit's card and every copy of it.
 const EVERYWHERE_GROUPS = {"all_allies": {}, "other_allies": {}, "ally_champions": {"champion": true}}
+# Enemy groups (Null's Unmaking): the entry goes to the other side, so every enemy unit card shrinks wherever it is.
+const EVERYWHERE_ENEMY_GROUPS = {"all_enemies": {}}
 
 static func _record_everywhere(c, effect, ctx, list, amount):
 	var p = ctx["player"]
@@ -1230,7 +1244,11 @@ static func _record_everywhere(c, effect, ctx, list, amount):
 		return
 	var tgt = str(effect.get("target", ""))
 	var only = {}
-	if EVERYWHERE_GROUPS.has(tgt):
+	var side = p
+	if EVERYWHERE_ENEMY_GROUPS.has(tgt):
+		only = EVERYWHERE_ENEMY_GROUPS[tgt].duplicate()
+		side = 1 - p
+	elif EVERYWHERE_GROUPS.has(tgt):
 		only = EVERYWHERE_GROUPS[tgt].duplicate()
 	else:
 		var first = null
@@ -1258,7 +1276,7 @@ static func _record_everywhere(c, effect, ctx, list, amount):
 				return
 			entry["keyword"] = str(effect["keyword"])
 			entry["stacks"] = amount
-	c.add_everywhere(p, entry, str(effect.get("scope", "game")))
+	c.add_everywhere(side, entry, str(effect.get("scope", "game")))
 
 # The units an effect's target names that pass its with_subtype / with_keyword filters (share_keywords, mirror_strongest).
 static func _filtered_units(c, effect, ctx):

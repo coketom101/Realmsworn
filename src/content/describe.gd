@@ -21,6 +21,8 @@ static func value(db, v) -> String:
 		return "[round number]"
 	if v.has("countdown"):
 		return "[my countdown]"
+	if v.has("counter_steps"):
+		return "[steps of %s %s passed]" % [str(v.get("every", 1)), str(v["counter_steps"]).replace("_", " ")]
 	if v.has("hand_distinct"):
 		return "[different %s in hand]" % _subtype_name(db, v["hand_distinct"])
 	if v.has("stacks"):

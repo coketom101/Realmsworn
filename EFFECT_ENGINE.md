@@ -186,6 +186,18 @@ later, recalled and played again. Only permanent effects are kept (a `buff` need
 - Counter `everywhere_buffs` (each Everywhere buff given). Keyword `everywhere` (content/base/keywords.json) is the
   word cards use in their text and the mark that hand cards and board units carrying a buff show; no unit prints it.
 - Content: `tools/everywhere_pass.py` turned ~290 player effects into Everywhere effects (see CONTENT_SCHEMA.md).
+- Target `all_enemies` (Null's Unmaking, 2026-12-09): the entry goes to the OTHER side's list, so every enemy unit
+  card (board now, hand, deck, summoned later) gets it; used for debuffs such as `-1|-0`. Counter `everywhere_buffs`
+  then counts on the enemy side.
+
+## Counter steps: Null's Void Shards (2026-12-09)
+- Trigger `counter_added`: op `add_counter` (game scope, amount above 0) broadcasts it to the side whose count went up
+  (Combat.counter_added; ctx `event_counter`, `amount`, `event_from`, `event_to`). Engine counts (`_count`) don't fire it.
+- Value `{"counter_steps": "<counter>", "every": N}`: how many multiples of N the event's counter just passed
+  (`floor(to/N) - floor(from/N)`), 0 when the event is another counter. Pair it with a `compare` condition `>= 1`.
+- Null's level-1 power `astra_rev:power_the_unmaking`: per 3 Void Shards (counter `void`), Everywhere `-1|-0` on
+  `all_enemies`; the 6-star adds `-0|-1`, the signature relic gives your champions Everywhere `+1|+1` per step.
+  Tests tests/suites/null_unmaking.gd.
 
 ## Graft (expansion 1, Sola)
 Op `graft {target, into}`: fuses one of your units into another. `target` is the donor (default `chosen`); `into` is the receiver (default `strongest_other_ally`). The donor is obliterated (no Last Breath, no death triggers; its equipment goes back to hand). The receiver keeps the donor's current Power and Health (damage taken off) as a permanent buff, and its keywords and stacks for good, except Ephemeral and equipment keywords. With no receiver nothing happens. Each graft adds 1 to the built-in counter `grafts` and fires `ally_grafted` (event_unit = the receiver).

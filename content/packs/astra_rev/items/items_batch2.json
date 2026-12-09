@@ -246,7 +246,7 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "When summoned: Deal 2 to the strongest enemy and 1 to the enemy Nexus.",
+      "text": "When summoned: Deal 2 to the strongest enemy and 1 to the enemy Nexus. Add 1 Void Shard.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -259,6 +259,11 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "void",
               "amount": 1
             }
           ]
@@ -425,7 +430,7 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "When summoned: Add 2 Void.",
+      "text": "When summoned: Add 2 Void Shards.",
       "abilities": [
         {
           "trigger": "on_summon",

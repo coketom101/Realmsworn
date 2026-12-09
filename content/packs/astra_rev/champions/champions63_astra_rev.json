@@ -151,6 +151,15 @@
       ],
       "level_rewards": [
         {
+          "level": 1,
+          "reward": {
+            "powers": [
+              "astra_rev:power_the_unmaking"
+            ]
+          },
+          "text": "For every 3 Void Shards you gather, give enemies Everywhere -1|-0."
+        },
+        {
           "level": 3,
           "reward": {
             "items": [

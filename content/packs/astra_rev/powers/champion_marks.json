@@ -174,7 +174,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, add 1 Void.",
+   "text": "When you summon an ally, add 1 Void Shard.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -473,7 +473,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Deal damage equal to Void divided by 3 to the strongest enemy follower.",
+   "text": "Round Start: Deal 1 to the strongest enemy follower for each 3 Void Shards.",
    "abilities": [
     {
      "trigger": "round_start",

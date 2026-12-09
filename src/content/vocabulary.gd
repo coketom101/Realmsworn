@@ -35,7 +35,7 @@ const TRIGGERS = {
 	"season_turns": "When the Wheel of seasons starts or turns",
 	"mask_shatters": "When one of your Masks shatters (that unit is its real unit)", "knot_played": "When you play a Knot",
 	"wyrm_wakes_on_enemy": "When the Wyrm wakes on your opponent (the Din reached 20 on their card)", "gambit_pays": "When one of your Gambits comes true (at Round End)",
-	"enemy_discards": "When your opponent discards a card", "hex_bursts": "When a Hex you planted goes off", "chime_rung": "When one of your Chimes rings", "balloon_pops": "When one of your Balloons pops (the event card is the card it copied)",
+	"enemy_discards": "When your opponent discards a card", "hex_bursts": "When a Hex you planted goes off", "chime_rung": "When one of your Chimes rings", "counter_added": "When one of your counters goes up (value counter_steps reads how many steps it passed)", "balloon_pops": "When one of your Balloons pops (the event card is the card it copied)",
 	"on_spot": "When I step on a Spot", "spot_springs": "When a Spot you made springs (that unit)",
 	"on_barrier_break": "When my Barrier breaks", "ally_barrier_breaks": "When an ally's Barrier breaks (that unit)",
 	"nexus_damaged": "When your Nexus takes damage", "nexus_overheals": "When you heal your Nexus past full",

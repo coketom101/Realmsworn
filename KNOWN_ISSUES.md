@@ -603,3 +603,8 @@
 - The support champion pick still uses the three-panel layout (now tap then SELECT), not PoC's columns of card rows.
 - Rail and pill buttons on a phone are 60-62 px of the 600 px canvas (about 42 dp), a little under the 44 dp target, like the rest of the phone layout.
 - World map pins are placed by hand in assets/maps/world_maps.json; a new region or set without a place fails tests/suites/poc_menus.gd.
+
+## Power dials (2026-12-09)
+- Balanced numbers are untuned first guesses until the balance loop (phase 5) runs; card text still shows printed numbers for effects (stats in hand already show the dialled numbers).
+- The Balanced preset's +25% XP and gold (reward_bonus) is not paid yet (phase 2).
+- The enemy dial does not change the AI level (Settings > Gameplay > AI difficulty still decides).

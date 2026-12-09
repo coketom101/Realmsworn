@@ -1,0 +1,602 @@
+{
+ "schema_version": 1,
+ "power_dials": [
+  {
+   "id": "base:dial_champions",
+   "name": "Champions",
+   "order": 1,
+   "description": "Your champions' own stats, how fast they level up and what a level-up gives, your Nexus health and stronger keywords.",
+   "steps": [
+    {
+     "id": "balanced",
+     "name": "Mortal",
+     "order": 1,
+     "description": "Champions as printed: printed level-up targets, no extra payoff, Nexus as printed.",
+     "player": {}
+    },
+    {
+     "id": "firm",
+     "name": "Seasoned",
+     "order": 2,
+     "description": "A little sturdier, a little quicker to level.",
+     "player": {
+      "champion_stats": 1.05,
+      "nexus": 1.1,
+      "level_up_needed": 0.95
+     }
+    },
+    {
+     "id": "strong",
+     "name": "Veteran",
+     "order": 3,
+     "description": "Sturdier, quicker to level, harder Impact.",
+     "player": {
+      "champion_stats": 1.1,
+      "nexus": 1.25,
+      "level_up_needed": 0.9,
+      "keyword_rules": {
+       "impact.damage": 1
+      }
+     }
+    },
+    {
+     "id": "mighty",
+     "name": "Renowned",
+     "order": 4,
+     "description": "Strong champions that level fast and grow on each level-up.",
+     "player": {
+      "champion_stats": 1.2,
+      "nexus": 1.4,
+      "level_up_needed": 0.8,
+      "level_up": {
+       "power": 1,
+       "health": 1
+      },
+      "keyword_rules": {
+       "impact.damage": 1,
+       "lifesteal.extra": 1
+      }
+     }
+    },
+    {
+     "id": "power_fantasy",
+     "name": "Legend",
+     "order": 5,
+     "description": "Power Fantasy: today's game.",
+     "player": {
+      "champion_stats": 1.25,
+      "nexus": 1.5,
+      "level_up_needed": 0.75,
+      "level_up": {
+       "power": 1,
+       "health": 1
+      },
+      "keyword_rules": {
+       "impact.damage": 1,
+       "lifesteal.extra": 1,
+       "overwhelm.extra": 1
+      }
+     }
+    },
+    {
+     "id": "heroic",
+     "name": "Hero",
+     "order": 6,
+     "description": "Heroic: towering champions.",
+     "player": {
+      "champion_stats": 2.0,
+      "nexus": 1.5,
+      "level_up_needed": 0.75,
+      "level_up": {
+       "power": 2,
+       "health": 2,
+       "heal": true
+      },
+      "keyword_rules": {
+       "impact.damage": 1,
+       "lifesteal.extra": 1,
+       "overwhelm.extra": 1,
+       "fury.power": 1,
+       "barrier.power": 1,
+       "gloom.power": 1
+      }
+     }
+    },
+    {
+     "id": "mythic",
+     "name": "Myth",
+     "order": 7,
+     "description": "Mythic: champions that change the battle.",
+     "player": {
+      "champion_stats": 3.0,
+      "nexus": 2.0,
+      "level_up_needed": 0.5,
+      "level_up": {
+       "power": 4,
+       "health": 4,
+       "keywords": [
+        "overwhelm"
+       ],
+       "heal": true
+      },
+      "keyword_rules": {
+       "impact.damage": 1,
+       "lifesteal.extra": 1,
+       "overwhelm.extra": 1,
+       "fury.power": 1,
+       "barrier.power": 1,
+       "gloom.power": 1,
+       "tough.amount": 1,
+       "regeneration.grow": 1,
+       "ephemeral.power": 1,
+       "deep.threshold": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:dial_stars",
+   "name": "Star powers",
+   "order": 2,
+   "description": "Damage, healing and buffs from your champion's star powers and bonus stars, and the stats of the items stars put on your cards.",
+   "steps": [
+    {
+     "id": "balanced",
+     "name": "Faint",
+     "order": 1,
+     "description": "Star powers at a fair strength.",
+     "player": {
+      "effects_star": 0.6,
+      "stats_star_item": 0.5
+     }
+    },
+    {
+     "id": "firm",
+     "name": "Glimmer",
+     "order": 2,
+     "description": "",
+     "player": {
+      "effects_star": 0.75,
+      "stats_star_item": 0.6
+     }
+    },
+    {
+     "id": "strong",
+     "name": "Kindled",
+     "order": 3,
+     "description": "",
+     "player": {
+      "effects_star": 0.9,
+      "stats_star_item": 0.75
+     }
+    },
+    {
+     "id": "mighty",
+     "name": "Bright",
+     "order": 4,
+     "description": "",
+     "player": {
+      "effects_star": 1.1,
+      "stats_star_item": 0.9
+     }
+    },
+    {
+     "id": "power_fantasy",
+     "name": "Radiant",
+     "order": 5,
+     "description": "Power Fantasy: today's game.",
+     "player": {
+      "effects_star": 1.25
+     }
+    },
+    {
+     "id": "heroic",
+     "name": "Blazing",
+     "order": 6,
+     "description": "Heroic.",
+     "player": {
+      "effects_star": 1.99995
+     }
+    },
+    {
+     "id": "mythic",
+     "name": "Supernova",
+     "order": 7,
+     "description": "Mythic.",
+     "player": {
+      "effects_star": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:dial_powers",
+   "name": "Adventure powers and relics",
+   "order": 3,
+   "description": "Damage, healing and buffs from adventure powers, relics, Marks, pets and other run bonuses.",
+   "steps": [
+    {
+     "id": "balanced",
+     "name": "Mundane",
+     "order": 1,
+     "description": "Powers and relics at a fair strength.",
+     "player": {
+      "effects_power": 0.6,
+      "effects_relic": 0.6
+     }
+    },
+    {
+     "id": "firm",
+     "name": "Charmed",
+     "order": 2,
+     "description": "",
+     "player": {
+      "effects_power": 0.75,
+      "effects_relic": 0.75
+     }
+    },
+    {
+     "id": "strong",
+     "name": "Gifted",
+     "order": 3,
+     "description": "",
+     "player": {
+      "effects_power": 0.9,
+      "effects_relic": 0.9
+     }
+    },
+    {
+     "id": "mighty",
+     "name": "Blessed",
+     "order": 4,
+     "description": "",
+     "player": {
+      "effects_power": 1.1,
+      "effects_relic": 1.1
+     }
+    },
+    {
+     "id": "power_fantasy",
+     "name": "Exalted",
+     "order": 5,
+     "description": "Power Fantasy: today's game.",
+     "player": {
+      "effects_power": 1.25,
+      "effects_relic": 1.25
+     }
+    },
+    {
+     "id": "heroic",
+     "name": "Ascendant",
+     "order": 6,
+     "description": "Heroic.",
+     "player": {
+      "effects_power": 1.99995,
+      "effects_relic": 1.99995
+     }
+    },
+    {
+     "id": "mythic",
+     "name": "Divine",
+     "order": 7,
+     "description": "Mythic.",
+     "player": {
+      "effects_power": 3.0,
+      "effects_relic": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:dial_items",
+   "name": "Card items",
+   "order": 4,
+   "description": "The stats card items add and the damage, healing and buffs their abilities do.",
+   "steps": [
+    {
+     "id": "balanced",
+     "name": "Plain",
+     "order": 1,
+     "description": "Items at a fair strength.",
+     "player": {
+      "effects_item": 0.6,
+      "stats_item": 0.5
+     }
+    },
+    {
+     "id": "firm",
+     "name": "Sturdy",
+     "order": 2,
+     "description": "",
+     "player": {
+      "effects_item": 0.75,
+      "stats_item": 0.6
+     }
+    },
+    {
+     "id": "strong",
+     "name": "Fine",
+     "order": 3,
+     "description": "",
+     "player": {
+      "effects_item": 0.9,
+      "stats_item": 0.75
+     }
+    },
+    {
+     "id": "mighty",
+     "name": "Superior",
+     "order": 4,
+     "description": "",
+     "player": {
+      "effects_item": 1.1,
+      "stats_item": 0.9
+     }
+    },
+    {
+     "id": "power_fantasy",
+     "name": "Masterwork",
+     "order": 5,
+     "description": "Power Fantasy: today's game.",
+     "player": {
+      "effects_item": 1.25
+     }
+    },
+    {
+     "id": "heroic",
+     "name": "Heirloom",
+     "order": 6,
+     "description": "Heroic.",
+     "player": {
+      "effects_item": 1.5
+     }
+    },
+    {
+     "id": "mythic",
+     "name": "Godforged",
+     "order": 7,
+     "description": "Mythic.",
+     "player": {
+      "effects_item": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:dial_cards",
+   "name": "Cards",
+   "order": 5,
+   "description": "Your followers' stats and the damage, healing and buffs of your cards, champion abilities and spells.",
+   "steps": [
+    {
+     "id": "balanced",
+     "name": "Fair",
+     "order": 1,
+     "description": "Cards as printed.",
+     "player": {}
+    },
+    {
+     "id": "firm",
+     "name": "Honed",
+     "order": 2,
+     "description": "",
+     "player": {
+      "effects": 1.05
+     }
+    },
+    {
+     "id": "strong",
+     "name": "Keen",
+     "order": 3,
+     "description": "",
+     "player": {
+      "effects": 1.1
+     }
+    },
+    {
+     "id": "mighty",
+     "name": "Tempered",
+     "order": 4,
+     "description": "",
+     "player": {
+      "effects": 1.2
+     }
+    },
+    {
+     "id": "power_fantasy",
+     "name": "Empowered",
+     "order": 5,
+     "description": "Power Fantasy: today's game.",
+     "player": {
+      "effects": 1.25
+     }
+    },
+    {
+     "id": "heroic",
+     "name": "Heroic",
+     "order": 6,
+     "description": "Heroic.",
+     "player": {
+      "unit_stats": 1.5,
+      "effects": 1.5
+     }
+    },
+    {
+     "id": "mythic",
+     "name": "Mythic",
+     "order": 7,
+     "description": "Mythic.",
+     "player": {
+      "unit_stats": 2.0,
+      "effects": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "base:dial_enemies",
+   "name": "Enemies",
+   "order": 6,
+   "side": "enemy",
+   "description": "Enemy units', champions' and effects' strength and enemy Nexus health. Higher steps are tougher enemies.",
+   "steps": [
+    {
+     "id": "feeble",
+     "name": "Feeble",
+     "order": 1,
+     "description": "Much weaker enemies.",
+     "enemy": {
+      "unit_stats": 0.6,
+      "champion_stats": 0.6,
+      "effects": 0.7,
+      "nexus": 0.7
+     },
+     "strength": 1.0
+    },
+    {
+     "id": "gentle",
+     "name": "Gentle",
+     "order": 2,
+     "description": "Power Fantasy: today's game.",
+     "enemy": {
+      "unit_stats": 0.85,
+      "champion_stats": 0.85,
+      "nexus": 0.8
+     },
+     "strength": 0.85
+    },
+    {
+     "id": "steady",
+     "name": "Steady",
+     "order": 3,
+     "description": "A little weaker than printed.",
+     "enemy": {
+      "unit_stats": 0.85,
+      "champion_stats": 0.85,
+      "effects": 0.9,
+      "nexus": 0.9
+     },
+     "strength": 1.0
+    },
+    {
+     "id": "balanced",
+     "name": "Balanced",
+     "order": 4,
+     "description": "Enemies as printed.",
+     "enemy": {},
+     "strength": 1.0
+    },
+    {
+     "id": "titan",
+     "name": "Titan",
+     "order": 5,
+     "description": "The Heroic level's enemies.",
+     "enemy": {
+      "unit_stats": 1.2,
+      "champion_stats": 1.2,
+      "effects": 1.2,
+      "nexus": 1.25
+     },
+     "strength": 0.85
+    },
+    {
+     "id": "hard",
+     "name": "Hard",
+     "order": 6,
+     "description": "Tougher than printed.",
+     "enemy": {
+      "unit_stats": 1.15,
+      "champion_stats": 1.15,
+      "effects": 1.15,
+      "nexus": 1.25
+     },
+     "strength": 1.0
+    },
+    {
+     "id": "mythic",
+     "name": "Mythic",
+     "order": 7,
+     "description": "The Mythic level's enemies.",
+     "enemy": {
+      "unit_stats": 1.4,
+      "champion_stats": 1.4,
+      "effects": 1.4,
+      "nexus": 1.5
+     },
+     "strength": 0.85
+    },
+    {
+     "id": "brutal",
+     "name": "Brutal",
+     "order": 8,
+     "description": "Brutal enemies.",
+     "enemy": {
+      "unit_stats": 1.3,
+      "champion_stats": 1.3,
+      "effects": 1.3,
+      "nexus": 1.6
+     },
+     "strength": 1.0
+    }
+   ]
+  },
+  {
+   "id": "base:preset_balanced",
+   "name": "Balanced",
+   "order": 1,
+   "description": "Fair fights that last several rounds: you have to attack and plan to win. Pays 25% more XP and gold.",
+   "preset": {
+    "base:dial_champions": "balanced",
+    "base:dial_stars": "balanced",
+    "base:dial_powers": "balanced",
+    "base:dial_items": "balanced",
+    "base:dial_cards": "balanced",
+    "base:dial_enemies": "balanced"
+   },
+   "reward_bonus": 0.25
+  },
+  {
+   "id": "base:preset_power_fantasy",
+   "name": "Power Fantasy",
+   "order": 2,
+   "description": "Mighty champions, strong cards and a little weaker enemies. The game as it has always played. The default.",
+   "preset": {
+    "base:dial_champions": "power_fantasy",
+    "base:dial_stars": "power_fantasy",
+    "base:dial_powers": "power_fantasy",
+    "base:dial_items": "power_fantasy",
+    "base:dial_cards": "power_fantasy",
+    "base:dial_enemies": "gentle"
+   }
+  },
+  {
+   "id": "base:preset_heroic",
+   "name": "Heroic",
+   "order": 3,
+   "description": "Your champions and cards hit much harder. Enemies grow too, so every fight is bigger.",
+   "preset": {
+    "base:dial_champions": "heroic",
+    "base:dial_stars": "heroic",
+    "base:dial_powers": "heroic",
+    "base:dial_items": "heroic",
+    "base:dial_cards": "heroic",
+    "base:dial_enemies": "titan"
+   }
+  },
+  {
+   "id": "base:preset_mythic",
+   "name": "Mythic",
+   "order": 4,
+   "description": "A true power fantasy: towering champions, huge spells and star powers. Enemies are mighty too.",
+   "preset": {
+    "base:dial_champions": "mythic",
+    "base:dial_stars": "mythic",
+    "base:dial_powers": "mythic",
+    "base:dial_items": "mythic",
+    "base:dial_cards": "mythic",
+    "base:dial_enemies": "mythic"
+   }
+  }
+ ]
+}

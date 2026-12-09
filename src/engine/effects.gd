@@ -521,7 +521,16 @@ static func run_list(c, list, ctx, depth = 0):
 	if depth == 0:
 		c.close_choices()
 
+# A spell effect a card item added carries "item": while it runs, ctx says so (power dials: Combat.effect_source).
 static func run(c, effect, ctx, depth = 0):
+	if not effect.has("item") or ctx.has("item"):
+		_run(c, effect, ctx, depth)
+		return
+	ctx["item"] = effect["item"]
+	_run(c, effect, ctx, depth)
+	ctx.erase("item")
+
+static func _run(c, effect, ctx, depth = 0):
 	if depth > MAX_DEPTH:
 		c.fail("Effects nested too deeply")
 		return
@@ -530,6 +539,7 @@ static func run(c, effect, ctx, depth = 0):
 	var p = ctx["player"]
 	var amount = value(c, effect.get("amount", 0), ctx)
 	if SCALED_OPS.has(effect["op"]):
+		# A spell effect a card item added carries "item" (power dials: Combat.effect_source).
 		amount = c.effect_amount(p, amount, ctx)
 	# keyword rules spells.damage / gloom.spell_damage: your spells hit harder
 	if ctx.get("spell", false) and effect["op"] in ["damage", "drain"] and amount > 0:

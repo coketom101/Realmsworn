@@ -4,6 +4,7 @@ extends RefCounted
 const Rng = preload("res://src/engine/rng.gd")
 const Effects = preload("res://src/engine/effects.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
+const PowerDials = preload("res://src/engine/power_dials.gd")
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const MAX_BOARD = 6
 const MAX_HAND = 10
@@ -113,9 +114,14 @@ func setup(config):
 		# "bottom": cards placed under the shuffled deck (a boss guards its loot there; steal_card "loot" finds it).
 		deck.append_array(db.materialize_all(s.get("bottom", [])))
 		var mult = s.get("power_mult", {})
-		if side == "enemy":   # config "enemy_strength": 0.85 = enemy stats and effects at 85% (power_fantasy.gd)
-			mult = PowerFantasy.with_strength(mult, float(config.get("enemy_strength", 1.0)))
-		var pf = PowerFantasy.side(db, config.get("power_fantasy", ""), side, s.get("power", {}), mult)
+		var pf
+		if typeof(config.get("power_dials")) == TYPE_DICTIONARY and not config["power_dials"].is_empty():
+			# Power dials (power_dials.gd): a frozen block per side; the enemy dial carries its own strength.
+			pf = PowerDials.side(config["power_dials"], side, s.get("power", {}), mult)
+		else:
+			if side == "enemy":   # config "enemy_strength": 0.85 = enemy stats and effects at 85% (power_fantasy.gd)
+				mult = PowerFantasy.with_strength(mult, float(config.get("enemy_strength", 1.0)))
+			pf = PowerFantasy.side(db, config.get("power_fantasy", ""), side, s.get("power", {}), mult)
 		players.append({"nexus": PowerFantasy.scale(int(s.get("nexus", 20)), pf["nexus"]),
 			"max_nexus": PowerFantasy.scale(int(s.get("max_nexus", s.get("nexus", 20))), pf["nexus"]), "pf": pf,
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
@@ -131,7 +137,9 @@ func setup(config):
 			var kr = players[p]["pf"].get("keyword_rules", {})
 			for key in kr:
 				add_keyword_rule(p, key, kr[key])
-	if players[0]["pf"]["level"] != "":
+	if typeof(config.get("power_dials")) == TYPE_DICTIONARY and not config["power_dials"].is_empty():
+		_log("Power: " + str(config["power_dials"].get("name", "")))
+	elif players[0]["pf"]["level"] != "":
 		_log("Power Fantasy: " + players[0]["pf"]["name"])
 	# config "first": 0 (you, the default), 1 (the enemy) or "random" (decided by the seed)
 	var first = config.get("first", 0)
@@ -1429,9 +1437,8 @@ func summon(p, card_id) -> Variant:
 	var mods = db.mods_of(card_id)
 	card_id = db.strip_mods(card_id)
 	var c = card(card_id)
-	var mult = stat_mult(p, card_id)
-	var u = {"uid": next_uid, "owner": p, "spent": false, "card": card_id, "power": max(0, PowerFantasy.scale(c["power"] + mods["p"], mult)),
-		"health": max(1, PowerFantasy.scale(c["health"] + mods["h"], mult)),
+	var u = {"uid": next_uid, "owner": p, "spent": false, "card": card_id, "power": max(0, base_stat(p, card_id, "power", mods["p"])),
+		"health": max(1, base_stat(p, card_id, "health", mods["h"])),
 		"power_temp": 0, "health_temp": 0, "damage": 0, "keywords": [], "stacks": {},
 		"keywords_temp": [], "keywords_equip": [], "equip": "", "equip_round": 0, "rival": -1,
 		"frozen": false, "stunned": false, "doomed": false, "kills": 0, "silenced": false, "forge": 0}
@@ -1961,9 +1968,8 @@ func _store_legacy():
 			if not has_kw(u, "legacy"):
 				continue
 			var c = card(u["card"])
-			var mult = stat_mult(p, u["card"])
-			var gained_p = clamp(u["power"] - PowerFantasy.scale(int(c.get("power", 0)), mult), 0, LEGACY_CAP)
-			var gained_h = clamp(u["health"] - PowerFantasy.scale(int(c.get("health", 0)), mult), 0, LEGACY_CAP)
+			var gained_p = clamp(u["power"] - base_stat(p, u["card"], "power"), 0, LEGACY_CAP)
+			var gained_h = clamp(u["health"] - base_stat(p, u["card"], "health"), 0, LEGACY_CAP)
 			if not players[p]["persist"].has("legacy"):
 				players[p]["persist"]["legacy"] = {}
 			var store = players[p]["persist"]["legacy"]
@@ -3046,6 +3052,8 @@ func _queue_list(abilities, trigger, info, p, source, key_prefix, adv_id):
 		if abilities[i]["trigger"] == trigger:
 			var ctx = {"player": p, "source": source, "event_unit": source}
 			ctx.merge(info, true)
+			if abilities[i].has("item"):   # an ability a card item gave (power dials: Combat.effect_source)
+				ctx["item"] = abilities[i]["item"]
 			events.append({"ability": abilities[i], "ctx": ctx, "key": "%s:%d" % [key_prefix, i], "adv_key": "%s:%d" % [adv_id, i]})
 
 # Side-wide events reach that side's units, landmarks, powers and relics.
@@ -3435,23 +3443,63 @@ func _restat(u, from_id, into):
 	var p = u["owner"]
 	var old = card(from_id)
 	var next_card = card(into)
-	u["power"] += PowerFantasy.scale(next_card.get("power", 0), stat_mult(p, into)) - PowerFantasy.scale(old.get("power", 0), stat_mult(p, from_id))
-	u["health"] += PowerFantasy.scale(next_card.get("health", 0), stat_mult(p, into)) - PowerFantasy.scale(old.get("health", 0), stat_mult(p, from_id))
+	if next_card.has("power") or old.has("power"):
+		u["power"] += (base_stat(p, into, "power") if next_card.has("power") else 0) - (base_stat(p, from_id, "power") if old.has("power") else 0)
+	if next_card.has("health") or old.has("health"):
+		u["health"] += (base_stat(p, into, "health") if next_card.has("health") else 0) - (base_stat(p, from_id, "health") if old.has("health") else 0)
+
+# A card's scaled Power or Health at this side's power level (summons, level-ups, hand display). `extra`: changes
+# made in hand. Power dials may scale what card items add on their own ("stats_by"); otherwise the item stats are
+# part of the card's and scale with it.
+func base_stat(p, card_id, key, extra = 0) -> int:
+	var c = card(card_id)
+	var mult = stat_mult(p, card_id)
+	var n = int(c.get(key, 0)) + int(extra)
+	var sb = pf(p).get("stats_by")
+	var parts = c.get("item_stats", {})
+	if typeof(sb) != TYPE_DICTIONARY or sb.is_empty() or parts.is_empty():
+		return PowerFantasy.scale(n, mult)
+	var i = 0 if key == "power" else 1
+	var out = 0
+	for item_id in parts:
+		var part = int(parts[item_id][i])
+		n -= part
+		out += PowerFantasy.scale(part, mult * float(sb.get(db.item_kind(item_id), 1.0)))
+	return PowerFantasy.scale(n, mult) + out
 
 # A number in one of a side's effects (damage, healing, buffs); powers and relics also get power_effects.
+# With power dials the side has "by" {card, star, power, relic, item}: each source has its own multiplier.
 func effect_amount(p, n, ctx = {}):
 	var s = pf(p)
+	var by = s.get("by")
+	if typeof(by) == TYPE_DICTIONARY:
+		return PowerFantasy.scale(n, float(by.get(effect_source(ctx), s["effects"])))
 	var mult = s["effects"] * (s["power_effects"] if ctx.get("power", "") != "" else 1.0)
 	return PowerFantasy.scale(n, mult)
+
+# Where an effect comes from, for the power dials: "star", "power", "relic", "item" or "card".
+func effect_source(ctx) -> String:
+	var pw = str(ctx.get("power", ""))
+	if pw != "":
+		return db.power_kind(pw)
+	var it = str(ctx.get("item", ""))
+	if it != "":
+		return db.item_kind(it)
+	return "card"
 
 # The Power and Health a unit card in this side's hand would be summoned with (for the hand display and the AI),
 # Everywhere buffs included.
 func shown_stats(p, card_id):
 	var c = card(card_id)
-	var mult = stat_mult(p, db.strip_mods(card_id))
+	var plain = db.strip_mods(card_id)
+	var mods = db.mods_of(card_id) if plain != card_id else {"p": 0, "h": 0}
 	var ew = everywhere_bonus(p, card_id)
-	return [max(0, PowerFantasy.scale(int(c.get("power", 0)), mult) + ew["power"]),
-		max(1, PowerFantasy.scale(int(c.get("health", 0)), mult) + ew["health"])]
+	if typeof(pf(p).get("stats_by")) != TYPE_DICTIONARY:
+		var mult = stat_mult(p, plain)
+		return [max(0, PowerFantasy.scale(int(c.get("power", 0)), mult) + ew["power"]),
+			max(1, PowerFantasy.scale(int(c.get("health", 0)), mult) + ew["health"])]
+	return [max(0, base_stat(p, plain, "power", mods["p"]) + ew["power"]),
+		max(1, base_stat(p, plain, "health", mods["h"]) + ew["health"])]
 
 # ---------- Everywhere ----------
 # An Everywhere buff (buff / grant_keyword / add_stacks with "everywhere": true) reaches the matching units on your

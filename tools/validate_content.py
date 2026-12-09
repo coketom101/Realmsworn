@@ -830,6 +830,73 @@ def validate_legend(legend):
     return errs
 
 POWER_NUMBERS = ("unit_stats", "champion_stats", "effects", "power_effects", "nexus", "level_up_needed")
+DIAL_SOURCE_NUMBERS = ("effects_star", "effects_power", "effects_relic", "effects_item", "stats_item", "stats_star_item")
+
+
+def validate_power_dials(entries, keyword_ids):
+    """Power dials (src/engine/power_dials.gd): dials with ordered named steps, and presets naming one step per dial.
+    Each side key belongs to one dial only, so two dials never fight over the same number."""
+    errs = []
+    dials = {e["id"]: e for e in entries if "steps" in e}
+    owner = {}
+    for did, d in dials.items():
+        if not d.get("name"):
+            errs.append(f"{did}: needs a name")
+        side = d.get("side", "player")
+        if side not in ("player", "enemy"):
+            errs.append(f"{did}: side must be player or enemy")
+        ids = [s.get("id") for s in d["steps"]]
+        if len(ids) < 2 or len(set(ids)) != len(ids):
+            errs.append(f"{did}: needs at least two steps with unique ids")
+        for st in d["steps"]:
+            sid = f"{did} {st.get('id')}"
+            if not st.get("name"):
+                errs.append(f"{sid}: needs a name")
+            for k in st:
+                if k not in ("id", "name", "order", "description", side, "strength"):
+                    errs.append(f"{sid}: unknown field {k} (a {side} dial's numbers go in its \"{side}\" block)")
+            if "strength" in st and (side != "enemy" or not isinstance(st["strength"], (int, float)) or not 0.1 <= st["strength"] <= 10):
+                errs.append(f"{sid}: strength is a number from 0.1 to 10 on enemy dials only")
+            block = st.get(side, {})
+            if not isinstance(block, dict):
+                errs.append(f"{sid}: {side} must be an object")
+                continue
+            for k, v in block.items():
+                if k in POWER_NUMBERS or (side == "player" and k in DIAL_SOURCE_NUMBERS):
+                    if not isinstance(v, (int, float)) or not 0.1 <= v <= 10:
+                        errs.append(f"{sid}: {k} must be a number from 0.1 to 10")
+                elif k == "keyword_rules":
+                    if not isinstance(v, dict) or any(rk.count(".") != 1 or not isinstance(rv, int) for rk, rv in v.items()):
+                        errs.append(f"{sid}: keyword_rules must look like {{\"impact.damage\": 1}}")
+                elif k == "level_up":
+                    for kw in v.get("keywords", []):
+                        if kw not in keyword_ids:
+                            errs.append(f"{sid}: unknown keyword {kw}")
+                else:
+                    errs.append(f"{sid}: unknown {side} key {k}")
+                    continue
+                key = (side, k)
+                if owner.setdefault(key, did) != did:
+                    errs.append(f"{sid}: {side} {k} already belongs to {owner[key]}")
+    for e in entries:
+        if "steps" in e:
+            continue
+        pid = e.get("id", "?")
+        if not isinstance(e.get("preset"), dict):
+            errs.append(f"{pid}: a power_dials entry needs steps (a dial) or preset (a preset)")
+            continue
+        if not e.get("name"):
+            errs.append(f"{pid}: needs a name")
+        for did, sid in e["preset"].items():
+            if did not in dials:
+                errs.append(f"{pid}: unknown dial {did}")
+            elif sid not in [s.get("id") for s in dials[did]["steps"]]:
+                errs.append(f"{pid}: {did} has no step {sid}")
+        rb = e.get("reward_bonus", 0)
+        if not isinstance(rb, (int, float)) or not 0 <= rb <= 2:
+            errs.append(f"{pid}: reward_bonus must be 0 to 2")
+    return errs
+
 
 def validate_power_levels(levels, keyword_ids):
     """Power Fantasy levels (src/engine/power_fantasy.gd): multipliers 0.1-10 and an optional level-up payoff."""
@@ -1147,6 +1214,7 @@ def validate_pack(pack):
     music_folder = ROOT / "assets/music" if pack.resolve() == (ROOT / "content/base").resolve() else pack
     errors += validate_music(opt("music"), music_folder, opt("adventures"), load(pack, "encounters")["encounters"])
     errors += validate_power_levels(opt("power_levels"), {k["id"] for k in opt("keywords")})
+    errors += validate_power_dials(opt("power_dials"), {k["id"] for k in opt("keywords")})
     errors += validate_modes(opt("modes"), {p["id"] for p in load(pack, "powers")["powers"]} | {r["id"] for r in opt("relics")},
                              {a["id"] for a in opt("adventures")}, {r["id"] for r in opt("relics")})
     errors += validate_economy_extras(opt("economy"))

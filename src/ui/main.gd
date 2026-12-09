@@ -3,6 +3,7 @@ extends Control
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
+const PowerDials = preload("res://src/engine/power_dials.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const UserDirMigration = preload("res://src/save/user_dir_migration.gd")
@@ -719,6 +720,10 @@ func start_run_battle():
 	undo_mark = {}
 	tutorial = null
 	# The Power Fantasy level is fixed per battle, so resuming and undo replay with the same numbers.
+	# Power dials: frozen the same way, only for a battle that has not started (one saved part-way before the dials
+	# keeps its Power Fantasy level). {} = the classic settings.
+	if not run.state["combat"].has("power_fantasy") and not run.state["combat"].has("power_dials"):
+		run.state["combat"]["power_dials"] = power_dials()
 	if not run.state["combat"].has("power_fantasy"):
 		run.state["combat"]["power_fantasy"] = power_fantasy()
 	if not run.state["combat"].has("enemy_strength"):
@@ -870,6 +875,8 @@ func _reset_animation_memory():
 
 func start_game(id, seed_value = -1):
 	var enc = db.encounters[id].duplicate(true)
+	if not enc.has("power_fantasy") and not enc.has("power_dials"):
+		enc["power_dials"] = power_dials()
 	if not enc.has("power_fantasy"):
 		enc["power_fantasy"] = power_fantasy()
 	if not enc.has("enemy_strength"):
@@ -1756,6 +1763,29 @@ func power_fantasy():
 	if db.power_levels.has(v):
 		return v
 	return PowerFantasy.DEFAULT if db.power_levels.has(PowerFantasy.DEFAULT) else PowerFantasy.NORMAL
+
+# The power dials from the settings, resolved for a battle (power_dials.gd); {} for the classic settings.
+func power_dials() -> Dictionary:
+	return PowerDials.resolve(db, PowerDials.choice(db, profile.get("settings", {})))
+
+# The quick power switch (battle menu, adventure pages): Balanced <-> Power Fantasy, from the next battle on.
+func toggle_balanced():
+	PowerDials.toggle_balanced(db, profile["settings"])
+	save_profile()
+	if screen == "combat":
+		_refresh()
+
+# "Balanced" or "Power Fantasy" (or another preset's name, "Custom", "Classic") for the quick switch's label.
+func power_preset_name() -> String:
+	var now = PowerDials.choice(db, profile.get("settings", {}))["preset"]
+	if now == PowerDials.CUSTOM:
+		return "Custom"
+	if now == PowerDials.CLASSIC:
+		return "Classic"
+	return str(db.power_dials.get(now, {}).get("name", now))
+
+func is_balanced() -> bool:
+	return PowerDials.choice(db, profile.get("settings", {}))["preset"] == PowerDials.BALANCED_PRESET
 
 # The enemy strength modifier from the settings (0.85 = enemy stats and effects at 85%; power_fantasy.gd).
 # How power offers lean towards the champion (setting power_offers; AdventureRun.OFFER_STYLES).
@@ -6148,6 +6178,7 @@ func screenshot_setup(scenario):
 		"mythic_combat":
 			# Power Fantasy at Mythic: scaled stats in hand and on the board
 			profile["settings"]["power_fantasy"] = "base:power_mythic"
+			profile["settings"]["power_preset"] = "base:preset_mythic"
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()
 			game.players[ME]["hand"] = ["base:veyra", "base:recruit", "base:troll", "base:bolt"]
@@ -6157,6 +6188,7 @@ func screenshot_setup(scenario):
 				game.summon(FOE, id)
 			game.events.clear()
 			profile["settings"]["power_fantasy"] = PowerFantasy.NORMAL
+			profile["settings"]["power_preset"] = PowerDials.DEFAULT_PRESET
 			_refresh()
 		"battle":
 			# the enemy must answer at once here, or the loop below waits on its paced moves
@@ -6568,6 +6600,16 @@ func screenshot_setup(scenario):
 			studio.show()
 		"settings":
 			menus.show_settings()
+		"power_settings":   # Settings > Gameplay with the power dials on Custom (one dial moved off its preset)
+			profile["settings"]["power_preset"] = PowerDials.BALANCED_PRESET
+			PowerDials.set_dial(db, profile["settings"], "base:dial_stars", "strong")
+			menus.show_settings()
+			if is_inside_tree():
+				get_tree().create_timer(0.3).timeout.connect(func():
+					var grid = screen_root.find_child("PowerPresets", true, false)
+					var sc = menus.settings_screen.scroll
+					if grid != null and is_instance_valid(sc):
+						sc.scroll_vertical = int(grid.global_position.y - sc.global_position.y) - 60)
 		"studio_champion":   # a bundled champion in the editor: the preview column holds its card, forms and story
 			packs_root = "user://shot_packs"
 			reload_content()

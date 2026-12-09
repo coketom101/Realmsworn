@@ -167,6 +167,11 @@ static func panel(host) -> Control:
 	_item(v, "Enemy pace: " + str(host.playback_speed()), host.cycle_speed).tooltip_text = "How fast enemy moves and replays play: slow, normal, fast or instant"
 	_item(v, "Animations: " + str(host.effects_level()), host.cycle_effects).tooltip_text = "Animations: full, reduced or off"
 	_item(v, "Sound: on" if host.sound_on() else "Sound: muted", host.toggle_sound).tooltip_text = "Sound effects and music on or off"
+	if not host.watching and host.game != null and not host.game.sandbox:
+		# The quick power switch (power dials): Balanced <-> Power Fantasy from the next battle on.
+		var pw = _item(v, "Next battle power: %s" % host.power_preset_name(), host.toggle_balanced)
+		pw.name = "PowerSwitch"
+		pw.tooltip_text = "Switch between Balanced (fair fights, +25% XP and gold) and Power Fantasy. This battle keeps its power; the next one uses the new choice. More choices in Settings > Gameplay."
 	return shade
 
 static func _item(parent, text, callback) -> Button:

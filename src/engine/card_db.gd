@@ -20,6 +20,7 @@ var legend = {}
 var modes = {}
 var music = {}         # music tracks (src/content/music_library.gd plays them)
 var power_levels = {}   # Power Fantasy levels (src/engine/power_fantasy.gd)
+var power_dials = {}   # power dials and their presets (src/engine/power_dials.gd)
 var stops = {}   # stop tiers, traders and library events (src/adventure/wayfarers.gd)
 var journeys = {}   # champion journey templates (src/progression/journeys.gd)
 var marks = {}   # Champion Marks (src/progression/marks.gd)
@@ -61,8 +62,10 @@ func invalidate_champion_index():
 	_kind_spells = {}
 	_champion_spells = {}
 	_sorted_champions = []
+	_star_ids = {}
+	_star_items = {}
 
-const PACK_KINDS = ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes", "foes"]
+const PACK_KINDS = ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "power_dials", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes", "foes"]
 func load_pack(dir_path):
 	invalidate_champion_index()
 	for kind in PACK_KINDS:
@@ -108,6 +111,43 @@ func deck_list(deck_id):
 		for i in range(counts[card_id]):
 			out.append(card_id)
 	return out
+
+# Where a power-like ability comes from, for the power dials (src/engine/power_dials.gd): "star" (star powers and
+# bonus stars of any constellation), "relic" (relics, their levels and set bonuses) or "power" (adventure powers,
+# Marks, pets and the rest). Built once per content load.
+func power_kind(id) -> String:
+	if _star_ids.is_empty() and not constellations.is_empty():
+		_build_star_ids()
+	var plain = str(id).get_slice(Prestige.SEP, 0).get_slice(RelicRanks.SEP, 0)
+	if _star_ids.has(plain):
+		return "star"
+	if relics.has(plain) or powers.get(plain, {}).get("set_bonus", false):
+		return "relic"
+	return "power"
+
+# "star" for items that constellations put on cards (signature 5-star items, Blessing items...), else "item".
+func item_kind(item_id) -> String:
+	if _star_ids.is_empty() and not constellations.is_empty():
+		_build_star_ids()
+	return "star" if _star_items.has(str(item_id).get_slice(Prestige.SEP, 0)) else "item"
+
+var _star_ids = {}
+var _star_items = {}
+func _build_star_ids():
+	_star_ids = {"": true}   # never empty once built
+	_star_items = {}
+	for cid in constellations:
+		for node in constellations[cid].get("nodes", []):
+			var eff = node.get("effect", {})
+			if typeof(eff) != TYPE_DICTIONARY:
+				continue
+			for pw in eff.get("powers", []):
+				_star_ids[str(pw)] = true
+			for it in eff.get("items", []):
+				if typeof(it) == TYPE_DICTIONARY:
+					_star_items[str(it.get("item", ""))] = true
+				else:
+					_star_items[str(it)] = true
 
 # Powers and relics share one ability format; combat looks both up through here.
 func ability_source(id) -> Variant:
@@ -628,6 +668,13 @@ static func level_forms(c) -> Array:
 	return out
 
 func _apply_item(c, item):
+	# What each item adds to Power and Health, kept for the power dials' item stat numbers (Combat.base_stat).
+	if c["type"] == "unit" and (int(item.get("power", 0)) != 0 or int(item.get("health", 0)) != 0):
+		var stats = c.get("item_stats", {}).duplicate()
+		var iid = str(item.get("id", ""))
+		var was = stats.get(iid, [0, 0])
+		stats[iid] = [int(was[0]) + int(item.get("power", 0)), int(was[1]) + int(item.get("health", 0))]
+		c["item_stats"] = stats
 	if c.has("power"):
 		c["power"] = max(0, int(c["power"]) + int(item.get("power", 0)))
 	if c.has("health"):
@@ -651,9 +698,16 @@ func _apply_item(c, item):
 		if item.get("cast_again", false):
 			extra.append_array(c["effects"].duplicate(true))
 		extra.append_array(item.get("effects", []).duplicate(true))
+		for e in extra:   # tagged for the power dials (Combat.effect_amount)
+			if typeof(e) == TYPE_DICTIONARY:
+				e["item"] = str(item.get("id", ""))
 		c["effects"] = c["effects"] + extra
 	else:
-		c["abilities"] = c.get("abilities", []) + item.get("abilities", []).duplicate(true)
+		var added = item.get("abilities", []).duplicate(true)
+		for a in added:
+			if typeof(a) == TYPE_DICTIONARY:
+				a["item"] = str(item.get("id", ""))
+		c["abilities"] = c.get("abilities", []) + added
 
 # Builds every derived id in a list (used when a saved run or battle loads). Unknown ids are dropped.
 func materialize_all(ids):

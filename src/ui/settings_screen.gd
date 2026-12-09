@@ -46,18 +46,12 @@ func val(key) -> Variant:
 
 func show():
 	ui.screen = "settings"
-	var page = menus._header("Settings")
-	var tabs = HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 4)
-	page.add_child(tabs)
-	for t in TABS:
-		UITheme.tab(ui._add_button(tabs, t[1], set_tab.bind(t[0])), tab == t[0]).custom_minimum_size = Vector2(0, 36)
-	var spacer = Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tabs.add_child(spacer)
+	var page = menus.hub_page("Settings", "settings", tab)
 	if tab != "saves":
-		var reset = ui._add_button(tabs, "Restore defaults", reset_tab)
-		reset.tooltip_text = "Put this tab's settings back to how the game starts"
+		var reset = ui._add_button(menus.hub_foot, "Restore defaults", reset_tab)
+		reset.name = "RestoreDefaults"
+		reset.set_meta("chip", true)
+		reset.tooltip_text = "Put this section's settings back to how the game starts"
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -86,6 +80,10 @@ func show():
 		_:
 			_gameplay(v)
 	ui.render_count += 1
+
+# Columns of the 360 px choice cards (reward profiles) that fit beside the section list.
+func card_columns() -> int:
+	return clamp(int((menus.page_w() - 24.0 + 12.0) / (360.0 + 12.0)), 1, 3)
 
 static func _restore_scroll(ref, y):
 	var s = ref.get_ref()
@@ -201,7 +199,7 @@ func _gameplay(v):
 	UITheme.caption(ui._add_label(v, "REWARD PROFILE", 13))
 	_hint(v, "How much adventures pay out in fragments, crystals, gemstones and stardust. Make your own in the studio's Rewards tab.")
 	var grid = GridContainer.new()
-	grid.columns = 3
+	grid.columns = card_columns()
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	v.add_child(grid)

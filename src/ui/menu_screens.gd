@@ -6,6 +6,8 @@ const CardLibrary = preload("res://src/content/card_library.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const HomeParts = preload("res://src/ui/home_parts.gd")
+const SideNav = preload("res://src/ui/side_nav.gd")
+const BATTLES_TABS = [["local", "Play local"], ["sim", "Simulation"], ["tournament", "Tournament"], ["history", "History"], ["runs", "Runs"], ["set", "Set battles"]]
 const GameInfo = preload("res://src/game_info.gd")
 const Updater = preload("res://src/update/updater.gd")
 const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
@@ -74,6 +76,7 @@ func _panel(parent, min_size = Vector2.ZERO):
 
 func _header(title, back = true, back_to = null):
 	ui._clear_screen()
+	hub_room = 0.0
 	ui.set_mood("screen")
 	var page = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 12)
@@ -111,6 +114,89 @@ func _header(title, back = true, back_to = null):
 		else:
 			ui._add_label(page, ui.message, 15, UITheme.GOLD)
 	return page
+
+# ---------- hub pages (PoC look, 2026-12-08) ----------
+# A hub page: the title bar, then the hub's section list down the left (src/ui/side_nav.gd) and the open section's
+# page beside it. Returns the column the section builds into (a VBox like _header's page). Collection, Quests,
+# Battles and Settings are hubs, so none of them needs a strip of tabs (Thomas: "tabs in tabs in tabs").
+var quests_section = "quests"   # the open section of Quests: "quests" or "achievements"
+var hub_room = 0.0    # width the open hub's section list takes from the page (0 on other pages); pages size by page_w()
+var hub_foot = null   # the section list's foot (a page puts its own buttons there, e.g. Settings' Restore defaults)
+
+func hub_page(title, hub, section, kid = "", back_to = null) -> VBoxContainer:
+	var page = _header(title, true, back_to)
+	hub_room = hub_nav_room()
+	var cols = HBoxContainer.new()
+	cols.name = "HubColumns"
+	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cols.add_theme_constant_override("separation", 14 if UITheme.phone_pages else 18)
+	page.add_child(cols)
+	var nav = SideNav.build(ui, cols, hub_sections(hub), section, kid)
+	hub_foot = nav["foot"]
+	var content = VBoxContainer.new()
+	content.name = "HubContent"
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation", 12)
+	cols.add_child(content)
+	return content
+
+# The sections of each hub, in the order the list shows them. The open section's kids are its own parts.
+func hub_sections(hub) -> Array:
+	match hub:
+		"collection":
+			var codex_kids = []
+			if codex_screen != null and codex_screen.codex != null:
+				for k in codex_screen.Codex.KINDS:
+					var kname = codex_screen.Codex.KIND_NAMES[k]
+					codex_kids.append({"id": k, "title": kname if UITheme.phone_pages else "%s  %d" % [kname, codex_screen.codex.count(k)],
+						"tip": "%s  %d" % [kname, codex_screen.codex.count(k)],
+						"name": "Tab_" + k, "call": func(): codex_screen.set_kind(k)})
+			var new_looks = ui.cosmetics().unseen().size() if ui.cosmetics() != null else 0
+			return [
+				{"id": "cards", "title": "Cards", "call": func(): _open_cards("library"), "tip": "Every card with filters, and the deckbuilder",
+					"kids": [{"id": "library", "title": "Library", "call": func(): _open_cards("library")},
+						{"id": "decks", "title": "Deckbuilder", "call": func(): _open_cards("decks")}]},
+				{"id": "cosmetics", "title": "Cosmetics" + ("  (%d new)" % new_looks if new_looks > 0 else ""), "call": show_cosmetics, "name": "CosmeticsButton",
+					"tip": "Card backs, board themes and Nexus styles your achievements unlock"},
+				{"id": "pets", "title": "Pets", "call": func(): show_pets(), "name": "PetsButton", "tip": "Wear a pet, pet it, and adopt new ones with Pet Treats"},
+				{"id": "treasures", "title": "Treasures", "call": show_treasures, "tip": "Every treasure you won from bosses, and where they level up"},
+				{"id": "codex", "title": "Codex", "call": show_codex, "kids": codex_kids, "tip": "Every card, keyword, relic, power, boss and region"},
+				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}]
+		"quests":
+			return [
+				{"id": "quests", "title": "Quests", "call": func(): quests_section = "quests"; show_quests(), "tip": "Legend level, daily, weekly and monthly quests"},
+				{"id": "achievements", "title": "Achievements", "call": func(): quests_section = "achievements"; show_quests(),
+					"kids": [{"id": "account", "title": "Account", "call": func(): _on_achievement_group("account")},
+						{"id": "champions", "title": "Champions", "call": func(): _on_achievement_group("champions")}]}]
+		"battles":
+			var out = []
+			for t in BATTLES_TABS:
+				out.append({"id": t[0], "title": t[1], "call": func(): battles_tab = t[0]; show_battles()})
+			return out
+		"settings":
+			var out = []
+			if settings_screen == null:
+				settings_screen = load(SETTINGS_SCREEN).new(self)
+			for t in settings_screen.TABS:
+				out.append({"id": t[0], "title": t[1], "call": settings_screen.set_tab.bind(t[0])})
+			out.append({"id": "tutorial", "title": "Tutorial", "call": show_tutorials, "tip": "The guided first adventure, lessons and page tours"})
+			out.append({"id": "credits", "title": "Credits", "call": show_credits, "tip": "Who made the art, music and sounds"})
+			return out
+	return []
+
+# The width a page's own content has: the screen's, less a hub's section list.
+func page_w() -> float:
+	return ui._content_w() - hub_room
+
+# How much width a hub's section list and its gap take from the page.
+func hub_nav_room() -> float:
+	return float(SideNav.PHONE_NAV_W if UITheme.phone_pages else SideNav.NAV_W) + (14.0 if UITheme.phone_pages else 18.0)
+
+func _open_cards(tab):
+	if ui.cards_ui == null:
+		ui.cards_ui = load(ui.CARDS_SCREEN).new(ui)
+	ui.cards_ui.set_tab(tab)
 
 # A thin gold line that fades out to the right.
 func _rule():
@@ -2752,7 +2838,7 @@ func show_quests():
 	var now = ui.local_now()
 	if g.refresh(now):
 		ui.saves.save(ui.PROFILE, ui.profile)
-	var top = _header("Quests")
+	var top = hub_page("Quests", "quests", quests_section, achievement_group if quests_section == "achievements" else "")
 	# The whole page scrolls as one list, so the achievements get the full screen height (on a phone the quest
 	# panels above them used to leave only a sliver for their own small list).
 	var page_scroll = ScrollContainer.new()
@@ -2765,6 +2851,10 @@ func show_quests():
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	page.add_theme_constant_override("separation", 12)
 	page_scroll.add_child(page)
+	if quests_section == "achievements":
+		_achievements_section(page, g, now)
+		ui.render_count += 1
+		return
 	# Legend level
 	var legend_box = _panel(page)
 	var row = HBoxContainer.new()
@@ -2792,15 +2882,6 @@ func show_quests():
 		var all_b = ui._add_button(row, "Claim all (%d)" % ready, _on_claim_all)
 		UITheme.primary(all_b)
 		all_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var new_looks = ui.cosmetics().unseen().size() if ui.cosmetics() != null else 0
-	var cos_b = ui._add_button(row, "Cosmetics (%d new)" % new_looks if new_looks > 0 else "Cosmetics", show_cosmetics)
-	cos_b.name = "CosmeticsButton"
-	cos_b.tooltip_text = "Card backs, board themes and Nexus styles your achievements unlock"
-	cos_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var pets_b = ui._add_button(row, "Pets", func(): show_pets(show_quests))
-	pets_b.name = "PetsButton"
-	pets_b.tooltip_text = "Wear a pet, pet it, and adopt new ones with Pet Treats"
-	pets_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ui._add_label(legend_box, "Legend XP comes from every adventure you finish and from quests. Battles, adventures, modes and tournaments all count.", 12, UITheme.FAINT)
 	# Rotating quests
 	var cols = HBoxContainer.new()
@@ -2809,11 +2890,11 @@ func show_quests():
 	for period in ["daily", "weekly", "monthly"]:
 		var box = _panel(cols, Vector2(0, 0))
 		box.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var head = HBoxContainer.new()
+		var head = VBoxContainer.new()   # the title over its timer: three columns beside the section list are narrow
+		head.add_theme_constant_override("separation", 0)
 		box.add_child(head)
 		var t = ui._add_label(head, PERIOD_TITLES[period], 14)
 		UITheme.caption(t)
-		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var when = "new in " + _duration(g.time_left(period, now))
 		if g.rerolls_for(period) > 0:
 			when += "  -  swaps left: %d" % g.rerolls_left(period)
@@ -2822,7 +2903,10 @@ func show_quests():
 			ui._add_label(box, "No quests available.", 13, UITheme.DIM)
 		for id in g.active(period):
 			_quest_row(box, id, now)
-	# Achievements
+	ui.render_count += 1
+
+# The Achievements section of Quests: Account or one champion's (the section list picks which), claimed or not.
+func _achievements_section(page, g, now):
 	var ach_head = HBoxContainer.new()
 	ach_head.add_theme_constant_override("separation", 12)
 	page.add_child(ach_head)
@@ -2836,8 +2920,7 @@ func show_quests():
 		var n = g.achievement_count(c)
 		cdone += n[0]
 		ctotal += n[1]
-	for grp in [["account", "Account  %d / %d" % acc], ["champions", "Champions  %d / %d" % [cdone, ctotal]]]:
-		UITheme.tab(ui._add_button(ach_head, grp[1], _on_achievement_group.bind(grp[0])), achievement_group == grp[0])
+	ui._add_label(ach_head, ("Account  %d / %d" % acc) if achievement_group != "champions" else ("Champions  %d / %d" % [cdone, ctotal]), 13, UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var spacer = Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ach_head.add_child(spacer)
@@ -2865,7 +2948,7 @@ func show_quests():
 		if champs.is_empty():
 			ui._add_label(page, "Unlock a champion to see their achievements.", 13, UITheme.DIM)
 	var grid = GridContainer.new()
-	grid.columns = 3
+	grid.columns = max(1, int((page_w() + 14.0) / (390.0 + 14.0)))
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 10)
@@ -2885,7 +2968,6 @@ func show_quests():
 		LazyList.slot(grid, Vector2(390, 96), func(slot): _quest_row(_panel(slot, Vector2(390, 0)), id, now), true)
 	if list.is_empty() and group != "":
 		ui._add_label(grid, "Every achievement here is claimed." if quest_filter == "open" else "No achievements.", 13, UITheme.DIM)
-	ui.render_count += 1
 
 # Puts a redrawn page's scroll list back where it was, once the new page has been laid out.
 func _restore_scroll(sc, v):
@@ -2938,7 +3020,7 @@ func _quest_row(box, id, now = -1):
 	for l in [name, text]:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(160, 8)
+	bar.custom_minimum_size = Vector2(110, 8)   # three quest columns beside the section list on a 1280 screen
 	bar.show_percentage = false
 	bar.max_value = int(q["target"])
 	bar.value = g.progress(id)
@@ -2986,6 +3068,7 @@ func _on_quest_filter(f):
 
 func _on_achievement_group(grp):
 	achievement_group = grp
+	quests_section = "achievements"
 	show_quests()
 
 func _on_achievement_champion(champ):
@@ -3025,7 +3108,7 @@ var cosmetics_screen = null
 
 func show_cosmetics():
 	ui.screen = "cosmetics"
-	var page = _header("Cosmetics", true, show_quests)
+	var page = hub_page("Collection", "collection", "cosmetics")
 	if cosmetics_screen == null:
 		cosmetics_screen = load(COSMETICS_SCREEN).new(ui)
 	cosmetics_screen.show(page)
@@ -3039,7 +3122,7 @@ var pets_back = null   # where Back goes (the home list, Quests or Cosmetics)
 func show_pets(back_to = null):
 	pets_back = back_to
 	ui.screen = "pets"
-	var page = _header("Pets", true, pets_back if pets_back != null else show_menu)
+	var page = hub_page("Collection", "collection", "pets", "", pets_back)
 	if pets_screen == null:
 		pets_screen = load(PETS_SCREEN).new(ui)
 	pets_screen.show(page)
@@ -3065,18 +3148,15 @@ func centred_column(page, most = 1240.0) -> VBoxContainer:
 	page.add_child(centre)
 	var col = VBoxContainer.new()
 	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col.custom_minimum_size = Vector2(min(ui._content_w(), max(most * 0.62, min(most, ui._content_w() * 0.68))), 0)
+	var room = page_w()
+	col.custom_minimum_size = Vector2(min(room, max(most * 0.62, min(most, room * 0.68))), 0)
 	col.add_theme_constant_override("separation", 10)
 	centre.add_child(col)
 	return col
 
 func show_battles():
 	ui.screen = "battles"
-	var page = _header("Battles")
-	var tabs = HBoxContainer.new()
-	page.add_child(tabs)
-	for t in [["local", "Play local"], ["sim", "Simulation"], ["tournament", "Tournament"], ["history", "History"], ["runs", "Runs"], ["set", "Set battles"]]:
-		UITheme.tab(ui._add_button(tabs, t[1], func(): battles_tab = t[0]; show_battles()), battles_tab == t[0]).custom_minimum_size = Vector2(0, 36)
+	var page = hub_page("Battles", "battles", battles_tab)
 	if battles_tab == "local":
 		if local == null:
 			local = LocalScreen.new(ui)
@@ -3484,8 +3564,8 @@ func refresh_update_box():
 
 func show_tutorials():
 	ui.screen = "tutorials"
-	var page = _header("Tutorial")
-	ui._add_label(page, "A guide at your side: a first adventure, short lessons (each one a small battle; the tips move on as you play) and page tours. Settings > Gameplay has them too.", 14, UITheme.DIM)
+	var page = hub_page("Settings", "settings", "tutorial")
+	ui._add_label(page, "A guide at your side: a first adventure, short lessons (each one a small battle; the tips move on as you play) and page tours.", 14, UITheme.DIM)
 	var done = ui.profile.get("tutorials", {})
 	var all = ui.Tutorial.lessons()
 	var g = ui.Tutorial.guided()
@@ -3954,7 +4034,7 @@ func show_settings():
 # Everyone whose work ships with the game: the music (from the loaded music content, packs included).
 func show_credits():
 	ui.screen = "credits"
-	var page = _header("Credits")
+	var page = hub_page("Settings", "settings", "credits")
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

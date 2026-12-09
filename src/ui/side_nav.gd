@@ -1,0 +1,97 @@
+extends RefCounted
+# PoC-style section list down the left of a hub page (2026-12-08, Thomas: "this is the design i am after for both pc
+# and phone"; his complaint was "tabs in tabs in tabs"). One column of section rows; the open section shows its own
+# parts as indented rows under it, so a hub never needs a second strip of tabs. Used by Collection (cards, looks,
+# pets, treasures, codex, weekly cache), Quests, Battles and Settings through MenuScreens.hub_page; the champion page
+# draws its own list in the same style (MenuScreens._champion_nav).
+#
+# entries: [{id, title, call: Callable, tip?, name?, kids?: [{id, title, call, tip?, name?}]}]
+# Rows are named Section_<id> and SectionKid_<id> unless the entry names itself ("name"). Row text is the title as
+# written (tools find buttons by their words); the font is the display face, so it reads as engraved caps.
+const UITheme = preload("res://src/ui/ui_theme.gd")
+
+const NAV_W = 210
+const PHONE_NAV_W = 184
+
+# Builds the list in `parent` and returns {"nav": the panel, "list": the rows' column, "foot": a column under the
+# rows for a page's own buttons (Restore defaults...)}.
+static func build(ui, parent, entries, active, active_kid = "") -> Dictionary:
+	var panel = PanelContainer.new()
+	panel.name = "SideNav"
+	panel.custom_minimum_size.x = PHONE_NAV_W if UITheme.phone_pages else NAV_W
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.015, 0.02, 0.07, 0.72)
+	sb.border_color = Color(UITheme.GOLD, 0.28)
+	sb.border_width_right = 1
+	sb.content_margin_left = 6
+	sb.content_margin_right = 8
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	panel.add_theme_stylebox_override("panel", sb)
+	parent.add_child(panel)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	panel.add_child(col)
+	var scroll = ScrollContainer.new()
+	scroll.name = "SideNavScroll"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	col.add_child(scroll)
+	var list = VBoxContainer.new()
+	list.name = "SideNavList"
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 2)
+	scroll.add_child(list)
+	for e in entries:
+		var on = str(e["id"]) == str(active)
+		var b = row(ui, list, str(e["title"]), on, e["call"], false)
+		b.name = str(e.get("name", "Section_" + str(e["id"])))
+		if e.has("tip"):
+			b.tooltip_text = str(e["tip"])
+		if on:
+			for k in e.get("kids", []):
+				var kb = row(ui, list, str(k["title"]), str(k["id"]) == str(active_kid), k["call"], true)
+				kb.name = str(k.get("name", "SectionKid_" + str(k["id"])))
+				if k.has("tip"):
+					kb.tooltip_text = str(k["tip"])
+	var foot = VBoxContainer.new()
+	foot.name = "SideNavFoot"
+	foot.add_theme_constant_override("separation", 6)
+	col.add_child(foot)
+	return {"nav": panel, "list": list, "foot": foot}
+
+# One row: a flat, left-aligned button in the display face; the open one is gold with a gold bar on its left.
+static func row(ui, parent, text, on, callback, kid = false) -> Button:
+	var b = ui._add_button(parent, text, callback)
+	b.set_meta("chip", true)    # phones: slim rows (a list of 56 px buttons ran off a phone's screen)
+	b.set_meta("sfx", "tab")
+	b.flat = false
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.clip_text = true
+	b.custom_minimum_size = Vector2(0, (36 if kid else 44) if UITheme.phone_pages else (32 if kid else 40))
+	var f = UITheme.display(700 if on else 500, 2)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", UITheme.fs(13 if kid else 15))
+	var colour = UITheme.GOLD_BRIGHT if on else (UITheme.DIM if kid else UITheme.TEXT)
+	for c in ["font_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(c, colour)
+	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
+	b.add_theme_color_override("font_hover_pressed_color", UITheme.GOLD_BRIGHT)
+	var st = StyleBoxFlat.new()
+	st.bg_color = Color(UITheme.GOLD, 0.12) if on else Color(0, 0, 0, 0)
+	st.border_color = UITheme.GOLD if on else Color(0, 0, 0, 0)
+	st.border_width_left = 3
+	st.content_margin_left = 26 if kid else 12
+	st.content_margin_right = 6
+	st.content_margin_top = 2
+	st.content_margin_bottom = 2
+	var hover = st.duplicate()
+	hover.bg_color = Color(UITheme.GOLD, 0.16 if on else 0.07)
+	hover.border_color = UITheme.GOLD if on else Color(UITheme.GOLD, 0.45)
+	for s in ["normal", "pressed", "focus", "disabled"]:
+		b.add_theme_stylebox_override(s, st)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("hover_pressed", hover)
+	return b

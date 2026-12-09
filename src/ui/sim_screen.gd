@@ -74,7 +74,7 @@ func show(page):
 	else:
 		page.add_child(centre)
 	var col = VBoxContainer.new()
-	col.custom_minimum_size = Vector2(clamp(ui._content_w() * 0.62, min(ui._content_w(), 760.0), 1180.0), 0)
+	col.custom_minimum_size = Vector2(clamp(ui.menus.page_w() * 0.62, min(ui.menus.page_w(), 760.0), 1180.0), 0)
 	col.add_theme_constant_override("separation", 12)
 	centre.add_child(col)
 	var top = PanelContainer.new()

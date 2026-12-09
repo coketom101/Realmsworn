@@ -416,19 +416,24 @@ func test_support_offer_panel_shows_armed_cards_and_hover():
 	check(panels.size() == offer["options"].size(), "framed panels drawn: %d" % panels.size())
 	# Hovering a support card shows it large, with its item named in the details.
 	var pair = offer["support_items"][offer["options"][0]][0]
+	# PoC columns (2026-12-08): every card is a row (cost, name, items); hovering one shows it large with its items
 	var widget = null
 	for n in _all(panels[0]):
-		if n is CardWidget and str(n.info.get("id", "")).contains(pair[1]):
+		if n is Button and str(n.get_meta("zoom_card", "")).contains(pair[1]):
 			widget = n
-	check(widget != null, "the armed card is a card widget in the panel")
+	check(widget != null, "the armed card is a card row in the column")
 	if widget != null:
 		widget.mouse_entered.emit()
 		check(ui.inspect_text.contains(run.db.items[pair[1]]["name"]), "hover names the item: " + ui.inspect_text)
 		check(is_instance_valid(ui.inspect_panel) and ui.inspect_panel.visible, "hover shows the big preview")
-		# Tapping a support card chooses that champion; a second tap (or SELECT) takes it.
-		widget.pressed.emit()
-		widget.pressed.emit()
-		check(run.state["supports"] == [offer["options"][0]] and run.state["deck"].has(pair[0] + "@" + pair[1]), "clicking a card in the panel picks its champion")
+		# Tapping the column chooses that champion; a second tap (or SELECT) takes it.
+		for i in range(2):
+			for down in [true, false]:
+				var e = InputEventMouseButton.new()
+				e.button_index = MOUSE_BUTTON_LEFT
+				e.pressed = down
+				panels[0].gui_input.emit(e)
+		check(run.state["supports"] == [offer["options"][0]] and run.state["deck"].has(pair[0] + "@" + pair[1]), "tapping the column picks its champion")
 	ui.abandon_run()
 	ui.free()
 	completed = true

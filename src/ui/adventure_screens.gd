@@ -52,6 +52,7 @@ var _footer                 # the page's footer, under its scroll list (page_foo
 # The strip under the page's scroll list, for the buttons that leave the screen: always on screen.
 func page_footer():
 	_footer.visible = true
+	_footer.get_parent().visible = true
 	return _footer
 const RUN_PANEL_W = 270
 const PHONE_GUIDED_PANEL_W = 380
@@ -137,13 +138,15 @@ func _layout(title, drawer = false):
 	var bar_name = UITheme.caption(ui._add_label(titles, adv_name, 12))
 	var bar_title = UITheme.heading(ui._add_label(titles, title.to_upper(), 26), 26, UITheme.GOLD, 5, 700)
 	var pills = []
+	# PoC (2026-12-08): the champion chip with the run's numbers sits at the bottom left of every run page
+	var with_chip = bar_pills and not run().is_over()
 	for pill in [["NEXUS", "%d / %d" % [s["nexus"], s["max_nexus"]], Color("#ffd27a")], ["GOLD", str(s["gold"]), UITheme.GOLD_BRIGHT],
 			["DECK", str(s["deck"].size()), Color("#a8c4ff")], ["POWERS", str(s["powers"].size() + s.get("relics", []).size()), Color("#d8a8ff")],
 			["REVIVES", str(int(s.get("revives", 0))), Color("#9ff0c0")], ["REROLLS", str(int(s.get("rerolls", 0))), Color("#9fd8f0")]]:
 		if UITheme.phone and pill[0] in ["REVIVES", "REROLLS"] and pill[1] == "0":
 			continue   # phones: no room for empty counts beside the bigger letters (the title would end in "...")
-		if not bar_pills:
-			continue
+		if not bar_pills or with_chip:
+			continue   # the map and every page of a run in progress show these in the champion chip instead
 		pills.append(_pill(top, pill[0], pill[1], pill[2]))
 	if drawer_mode:
 		var tog = UITheme.primary(ui._add_button(top, "DECK", toggle_drawer))
@@ -176,10 +179,21 @@ func _layout(title, drawer = false):
 	page_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	page_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page_side.add_child(page_scroll)
+	var foot_row = HBoxContainer.new()
+	foot_row.name = "PageFooterRow"
+	foot_row.add_theme_constant_override("separation", 14)
+	foot_row.visible = with_chip
+	page_side.add_child(foot_row)
+	if with_chip:
+		var chip = champion_chip(true)
+		chip.size_flags_vertical = Control.SIZE_SHRINK_END
+		foot_row.add_child(chip)
 	_footer = VBoxContainer.new()
 	_footer.name = "PageFooter"
 	_footer.visible = false
-	page_side.add_child(_footer)
+	_footer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_footer.size_flags_vertical = Control.SIZE_SHRINK_END
+	foot_row.add_child(_footer)
 	var main = VBoxContainer.new()
 	main.name = "PageColumn"
 	main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -734,12 +748,7 @@ func _map_hud(pan):
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.z_index = 12
 	ui.screen_root.add_child(layer)
-	var s = run().state
-	var chip = PanelContainer.new()
-	chip.name = "RunChampionChip"
-	var sb = UITheme.glass(false, 14)
-	sb.bg_color = Color(0.02, 0.03, 0.09, 0.9)
-	chip.add_theme_stylebox_override("panel", sb)
+	var chip = champion_chip(false)
 	chip.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	chip.anchor_top = 1.0
 	chip.anchor_bottom = 1.0
@@ -747,44 +756,7 @@ func _map_hud(pan):
 	chip.offset_left = 12
 	chip.offset_top = -12
 	chip.offset_bottom = -12
-	chip.mouse_filter = Control.MOUSE_FILTER_STOP
 	layer.add_child(chip)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	chip.add_child(row)
-	var card = str(s.get("champion", ""))
-	var champ_id = ""
-	for id in db().champions:
-		if db().champions[id].get("card", "") == card:
-			champ_id = id
-			break
-	var por = AdventureFeel.RoundPortrait.new().setup_round(str(db().art_file(card)) if db().cards.has(card) else "",
-		ui.progression.level(champ_id) if champ_id != "" else 0, 84.0 if UITheme.phone_pages else 80.0)
-	por.name = "RunChampionPortrait"
-	por.set_meta("zoom_card", card)
-	por.tooltip_text = "Your deck, powers and relics"
-	por.pressed.connect(ui.open_run_viewer.bind("champion"))
-	row.add_child(por)
-	var stats = HBoxContainer.new()
-	stats.name = "RunStats"
-	stats.add_theme_constant_override("separation", 14)
-	stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(stats)
-	for st in [["heart", "%d/%d" % [s["nexus"], s["max_nexus"]], "Nexus health", "Nexus"], ["coin", str(s["gold"]), "Gold", "Gold"],
-			["card", str(s["deck"].size()), "Cards in your deck", "Deck"], ["power", str(s["powers"].size() + s.get("relics", []).size()), "Powers and relics", "Powers"],
-			["reroll", str(int(s.get("rerolls", 0))), "Rerolls", "Rerolls"], ["revive", str(int(s.get("revives", 0))), "Revives", "Revives"]]:
-		var col = VBoxContainer.new()
-		col.name = "RunStat_" + st[3]
-		col.add_theme_constant_override("separation", 0)
-		col.tooltip_text = st[2]
-		col.mouse_filter = Control.MOUSE_FILTER_PASS
-		stats.add_child(col)
-		var ic = StatIcon.make(st[0], 20 if UITheme.phone_pages else 18)
-		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		col.add_child(ic)
-		var v = ui._add_label(col, st[1], 17)
-		UITheme.heading(v, 17, UITheme.TEXT, 1, 800)
-		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# zoom and back to me down the right
 	var side = VBoxContainer.new()
 	side.name = "MapZoom"
@@ -805,6 +777,62 @@ func _map_hud(pan):
 		b.tooltip_text = z[2]
 		b.set_meta("compact", true)
 		b.add_theme_font_size_override("font_size", UITheme.fs(22))
+
+# PoC's champion chip (2026-12-08): your champion's round portrait with its level, and the run's numbers (Nexus,
+# gold, deck, powers, rerolls, revives) beside it. The map floats it over its bottom left corner; every other run
+# page has it at the left of its footer, where the title bar's number pills used to be. `compact` is the footer's
+# smaller one. Tapping the portrait opens the run viewer (deck, powers, relics).
+func champion_chip(compact = true) -> PanelContainer:
+	var s = run().state
+	var chip = PanelContainer.new()
+	chip.name = "RunChampionChip"
+	var sb = UITheme.glass(false, 14)
+	sb.bg_color = Color(0.02, 0.03, 0.09, 0.9)
+	if compact:
+		sb.content_margin_top = 4
+		sb.content_margin_bottom = 4
+	chip.add_theme_stylebox_override("panel", sb)
+	chip.mouse_filter = Control.MOUSE_FILTER_STOP
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10 if compact else 12)
+	chip.add_child(row)
+	var card = str(s.get("champion", ""))
+	var champ_id = str(s.get("champion_id", ""))
+	if not db().champions.has(champ_id):
+		champ_id = ""
+		for id in db().champions:
+			if db().champions[id].get("card", "") == card:
+				champ_id = id
+				break
+	var size = (56.0 if UITheme.phone_pages else 52.0) if compact else (84.0 if UITheme.phone_pages else 80.0)
+	var por = AdventureFeel.RoundPortrait.new().setup_round(str(db().art_file(card)) if db().cards.has(card) else "",
+		ui.progression.level(champ_id) if champ_id != "" else 0, size)
+	por.name = "RunChampionPortrait"
+	por.set_meta("zoom_card", card)
+	por.tooltip_text = "Your deck, powers and relics"
+	por.pressed.connect(ui.open_run_viewer.bind("champion"))
+	row.add_child(por)
+	var stats = HBoxContainer.new()
+	stats.name = "RunStats"
+	stats.add_theme_constant_override("separation", 12 if compact else 14)
+	stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(stats)
+	for st in [["heart", "%d/%d" % [s["nexus"], s["max_nexus"]], "Nexus health", "Nexus"], ["coin", str(s["gold"]), "Gold", "Gold"],
+			["card", str(s["deck"].size()), "Cards in your deck", "Deck"], ["power", str(s["powers"].size() + s.get("relics", []).size()), "Powers and relics", "Powers"],
+			["reroll", str(int(s.get("rerolls", 0))), "Rerolls", "Rerolls"], ["revive", str(int(s.get("revives", 0))), "Revives", "Revives"]]:
+		var col = VBoxContainer.new()
+		col.name = "RunStat_" + st[3]
+		col.add_theme_constant_override("separation", 0)
+		col.tooltip_text = st[2]
+		col.mouse_filter = Control.MOUSE_FILTER_PASS
+		stats.add_child(col)
+		var ic = StatIcon.make(st[0], 20 if UITheme.phone_pages else 18)
+		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		col.add_child(ic)
+		var v = ui._add_label(col, st[1], 16 if compact else 17)
+		UITheme.heading(v, 16 if compact else 17, UITheme.TEXT, 1, 800)
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return chip
 
 # Pixel centres of the stops on the map: columns from MapLayout (the road's order) and lanes it sorted so roads
 # cross as little as they can. "across" runs left to right, "up" from the bottom of the map to the top.
@@ -1151,6 +1179,11 @@ func show_reward():
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 14 if UITheme.phone else 17, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if int(offer.get("gold_won", 0)) > 0:
+		# PoC: the battle's gold is named on its reward page
+		var gl = ui._add_label(main, "You also receive +%d gold" % int(offer["gold_won"]), 14 if UITheme.phone else 16, UITheme.GOLD_BRIGHT)
+		gl.name = "RewardGoldLine"
+		gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var gap = Control.new()
 	gap.custom_minimum_size.y = 4 if UITheme.phone else 14
 	main.add_child(gap)
@@ -1162,6 +1195,10 @@ func show_reward():
 	# The choices are drawn as large as the page allows (0.37: three support champions, or three upgrades with two
 	# versions each, were taller or wider than a phone's page and took Reroll and Skip off the screen with them).
 	var room = reward_room()
+	if int(offer.get("gold_won", 0)) > 0:
+		room.y -= 26   # the gold line
+	if UITheme.phone and (offer["kind"] == "item" or (is_card and offer["options"].any(func(o): return run().offer_unit_item(o) != ""))):
+		room.y -= 60   # phones: the item lines under unit cards wrap, and a fit measures wrapped words short
 	var font = head.get_theme_font("font")
 	if font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
 		room.y -= 28   # the prompt takes a second line
@@ -1172,14 +1209,13 @@ func show_reward():
 	reward_scale = fit[1]
 	var faces = _reward_faces
 	_reveal_rewards(offer, faces)
-	var gap2 = Control.new()
-	gap2.custom_minimum_size.y = 8 if UITheme.phone else 20
-	main.add_child(gap2)
+	# the buttons sit in the page's footer beside the champion chip (PoC: SELECT at the foot of the page), where the
+	# choices' scroll list can never move them off the screen
 	var skip_row = HBoxContainer.new()
 	skip_row.name = "RewardButtons"
 	skip_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	skip_row.add_theme_constant_override("separation", 16)
-	main.add_child(skip_row)
+	page_footer().add_child(skip_row)
 	var left = int(run().state.get("rerolls", 0))
 	# PoC's foot (2026-12-08): SELECT takes the chosen one, REROLLS n beside it, Skip smaller
 	var sel = UITheme.primary(ui._add_button(skip_row, "SELECT", take_selected_reward))
@@ -1211,6 +1247,7 @@ func show_reward():
 const REWARD_CARD = Vector2(204, 286)    # a card, power or relic to choose at full size
 const REWARD_SCALE_MIN = 0.6
 const PHONE_PAGE_REST = 46   # the phone layout's bigger letters and buttons make the rest of a shop page taller...
+const PHONE_CHIP_REST = 24   # phones: the footer with the champion chip is a little taller than the old button row
 const PHONE_REWARD_REST = 20 # ...and of a reward page (whose title and prompt are smaller on phones)
 const REWARD_PAGE_REST = 272             # the reward page's height around the choices (title bar, panel, titles,
                                          # Reroll and Skip), without the screen's edge margins
@@ -1223,7 +1260,7 @@ func reward_room() -> Vector2:
 	var m = ui.edge_margins
 	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
 	var w = ui._content_w() - UITheme.glass().get_minimum_size().x - run_panel_room()
-	var h = page_h - m[1] - m[3] - REWARD_PAGE_REST - (PHONE_REWARD_REST if UITheme.phone else 0) - (36 if ui.message != "" else 0)
+	var h = page_h - m[1] - m[3] - REWARD_PAGE_REST - (PHONE_REWARD_REST + PHONE_CHIP_REST if UITheme.phone else 0) - (36 if ui.message != "" else 0)
 	return Vector2(max(w, 200.0), max(h, 200.0))
 
 # The row of choices of a reward at `scale`; the cards that the reveal flips are left in _reward_faces.
@@ -1318,13 +1355,14 @@ func _item_line(parent, item_id, width, scale):
 	UITheme.heading(nm, 12, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 1, 800)
 	nm.clip_text = true
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	nm.custom_minimum_size.x = max(60.0, width - 44.0)
+	nm.custom_minimum_size.x = max(90.0, width - 44.0)
 	line.tooltip_text = "%s: %s" % [it["name"], it.get("text", "")]
 	nm.tooltip_text = line.tooltip_text
 	if UITheme.phone_pages:
 		nm.clip_text = false
 		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two short lines read better than a cut name
 		nm.max_lines_visible = 2
+		nm.custom_minimum_size.x = max(nm.custom_minimum_size.x, 120.0)   # one long word per line at most
 		return   # phones: the name only (hold it for the words); the card keeps its height
 	var tx = ui._add_label(words, str(it.get("text", "")), 11, UITheme.DIM)
 	tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1432,72 +1470,87 @@ func _on_reroll():
 	ui.save_run()
 	ui.show_run()
 
-# A support champion offer: one framed panel with the champion card and every support card that joins with it,
-# each shown with the items it arrives with. Hovering any card shows it large with its items; clicking any card
-# or the button below picks this champion. Returns the champion card (the reward reveal flips it).
-const SUPPORT_CARD = Vector2(150, 210)
-const SUPPORT_SMALL = Vector2(108, 151)
+# A support champion offer, PoC style (2026-12-08): one column per champion with its round portrait, name, synergy
+# and a card row for everything that joins your deck (cost, name, copies, rarity, the items it arrives with). Tap a
+# row to see that card big; tap the column to choose it, then SELECT (a second tap takes it). Same on PC and phones.
+# Returns the column (the reward reveal and the choice dimming use it).
+const SUPPORT_COL_W = 330
+const SUPPORT_ROW_H = 44
 var last_support_panels = []   # [{champion, cards: [shown card ids]}] of the last support screen, for tests
 
 func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0):
-	if UITheme.phone:
-		return _support_offer_phone(parent, champ_id, copies, on_press, items, scale)
 	var c = db().champions[champ_id]
-	var big = (SUPPORT_CARD * scale).round()
-	var small = (SUPPORT_SMALL * scale).round()
+	var w = SUPPORT_COL_W   # the page is wide enough for three; only the height gives way (scale)
 	var panel = PanelContainer.new()
-	var st = UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.9), UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 12, 10)
+	var st = UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.92), UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 12, 10)
 	st.content_margin_left = 12
 	st.content_margin_right = 12
 	st.content_margin_top = 10
-	st.content_margin_bottom = 10
+	st.content_margin_bottom = 12
 	panel.add_theme_stylebox_override("panel", st)
 	panel.name = "SupportPanel_%d" % last_support_panels.size()
 	panel.set_meta("support_champion", champ_id)
+	panel.custom_minimum_size.x = w
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.tooltip_text = "Tap to choose %s, then Select" % c["name"]
+	# a tap (press and let go in about the same place) chooses it; a drag that scrolls the page does not
+	panel.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+			if e.pressed:
+				panel.set_meta("press_at", e.global_position)
+			elif panel.has_meta("press_at") and e.global_position.distance_to(panel.get_meta("press_at")) < 14.0:
+				panel.remove_meta("press_at")
+				on_press.call())
 	parent.add_child(panel)
 	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 6)
+	col.add_theme_constant_override("separation", 8)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(col)
-	var title = ui._add_label(col, c["name"].to_upper(), 14)
-	UITheme.heading(title, 14, UITheme.GOLD_BRIGHT, 2, 800)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.custom_minimum_size.x = small.x * 2 + 12
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(head)
+	var por = AdventureFeel.RoundPortrait.new().setup_round(str(db().art_file(c["card"])), 0, (52.0 if UITheme.phone else round(72 * clamp(scale, 0.7, 1.0))))
+	por.name = "SupportPortrait"
+	por.set_meta("zoom_card", c["card"])
+	por.pressed.connect(on_press)
+	head.add_child(por)
+	var names_col = VBoxContainer.new()
+	names_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	names_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	names_col.add_theme_constant_override("separation", 0)
+	names_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_child(names_col)
+	var title = ui._add_label(names_col, c["name"].to_upper(), 15)
+	UITheme.heading(title, 15, UITheme.GOLD_BRIGHT, 2, 800)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.custom_minimum_size.x = w - 120
 	var region = str(c.get("region", ""))
-	if region != "":
-		var r = ui._add_label(col, region, 11, UITheme.DIM)
-		r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if region != "" and not UITheme.phone:
+		ui._add_label(names_col, region, 11, UITheme.DIM)
 	# Its synergy buckets; the ones it shares with your champion in gold.
 	var shared = run().support_fit(champ_id) if run() != null else []
 	var names = []
 	for sid in Synergies.of_champion(db(), champ_id):
 		names.append(Synergies.name_of(db(), sid))
 	if not names.is_empty():
-		var syn = ui._add_label(col, ("SYNERGY: " if not shared.is_empty() else "") + ", ".join(PackedStringArray(names)), 11,
+		var syn = ui._add_label(names_col if UITheme.phone else col, ("SYNERGY: " if not shared.is_empty() else "") + ", ".join(PackedStringArray(names)), 12,
 			UITheme.GOLD if not shared.is_empty() else UITheme.DIM)
 		syn.name = "SupportSynergy"
-		syn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		syn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		syn.custom_minimum_size.x = small.x * 2 + 12
-	# The champion card, with how many copies join.
-	var top = VBoxContainer.new()
-	top.alignment = BoxContainer.ALIGNMENT_CENTER
-	top.add_theme_constant_override("separation", 2)
-	col.add_child(top)
+		syn.custom_minimum_size.x = w - (110 if UITheme.phone else 24)
+		syn.max_lines_visible = 1 if UITheme.phone else 2
+		syn.tooltip_text = syn.text
+		syn.mouse_filter = Control.MOUSE_FILTER_PASS
+		syn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var list = VBoxContainer.new()
+	list.name = "SupportCards"
+	list.add_theme_constant_override("separation", 4)
+	list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(list)
 	var champ_detail = "%s\n%s\n\n%dx champion card joins your deck.\n\n%s" % [c["name"], c.get("description", ""), copies, CardView.card_info(db(), c["card"])]
-	var holder = CenterContainer.new()
-	top.add_child(holder)
-	var face = ui._card_widget(holder, ui._card_info(c["card"]), "playable", big, false, on_press, champ_detail)
-	_hover(face, champ_detail)
-	var copies_label = ui._add_label(top, "x%d CHAMPION" % copies, 12)
-	UITheme.heading(copies_label, 12, UITheme.GOLD, 2, 700)
-	copies_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	# The support cards, each with its items.
+	var face = _support_row(list, "SupportChampionCard", c["card"], c["card"], copies, [], champ_detail, w)
 	var shown = []
-	var row = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 12)
-	col.add_child(row)
 	for id in c.get("support_cards", []):
 		if not db().cards.has(id):
 			continue
@@ -1511,133 +1564,85 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0)
 			if armed != "":
 				card_id = armed
 		shown.append(card_id)
-		var cell = VBoxContainer.new()
-		cell.add_theme_constant_override("separation", 3)
-		row.add_child(cell)
 		var lines = []
 		for it in with:
 			lines.append("Item: %s - %s" % [db().items[it]["name"], db().items[it]["text"]])
 		var detail = "%s\n%s\n\n%s" % [db().cards[id]["name"], CardView.join_lines(lines) if not lines.is_empty() else "No item.", CardView.card_info(db(), card_id)]
-		var w = ui._card_widget(cell, ui._card_info(card_id), "playable", small, false, on_press, detail)
-		_hover(w, detail)
-		for it in with:
-			var line = HBoxContainer.new()
-			line.add_theme_constant_override("separation", 4)
-			line.custom_minimum_size.x = small.x
-			cell.add_child(line)
-			item_icon(line, it, 20)
-			var name = ui._add_label(line, db().items[it]["name"], 11)
-			name.add_theme_color_override("font_color", RARITY_COLORS.get(db().items[it].get("rarity", "common"), UITheme.TEXT))
-			name.custom_minimum_size.x = small.x - 24
-			name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var pick = ui._add_button(col, "Choose", on_press)
-	UITheme.primary(pick)
-	pick.custom_minimum_size = Vector2(0, 34)
+		_support_row(list, "SupportCard_%d" % (shown.size() - 1), id, card_id, 1, with, detail, w)
 	last_support_panels.append({"champion": champ_id, "cards": shown})
-	return face
+	return panel
 
-# Phone layout: the champion card big on the left, its support cards as named rows beside it (tap one to see the
-# card with its items), the name and CHOOSE across the top. Three small card pictures per panel were too small to
-# read on a phone.
-func _support_offer_phone(parent, champ_id, copies, on_press, items, scale):
-	var c = db().champions[champ_id]
-	var big = (SUPPORT_CARD * scale).round()
-	var panel = PanelContainer.new()
-	var st = UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.9), UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 12, 10)
-	st.content_margin_left = 12
-	st.content_margin_right = 12
-	st.content_margin_top = 8
-	st.content_margin_bottom = 10
-	panel.add_theme_stylebox_override("panel", st)
-	panel.name = "SupportPanel_%d" % last_support_panels.size()
-	panel.set_meta("support_champion", champ_id)
-	parent.add_child(panel)
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 8)
-	panel.add_child(col)
-	var head = HBoxContainer.new()
-	head.add_theme_constant_override("separation", 10)
-	col.add_child(head)
-	var names_col = VBoxContainer.new()
-	names_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	names_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	names_col.add_theme_constant_override("separation", 0)
-	head.add_child(names_col)
-	var title = ui._add_label(names_col, "%s  x%d" % [c["name"].to_upper(), copies], 14)
-	UITheme.heading(title, 14, UITheme.GOLD_BRIGHT, 2, 800)
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.custom_minimum_size.x = 200
-	var shared = run().support_fit(champ_id) if run() != null else []
-	var names = []
-	for sid in Synergies.of_champion(db(), champ_id):
-		names.append(Synergies.name_of(db(), sid))
-	if not names.is_empty():
-		var syn = ui._add_label(names_col, ", ".join(PackedStringArray(names)), 11, UITheme.GOLD if not shared.is_empty() else UITheme.DIM)
-		syn.name = "SupportSynergy"
-		syn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		syn.custom_minimum_size.x = 200
-		syn.max_lines_visible = 1
-		syn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		syn.tooltip_text = syn.text
-		syn.mouse_filter = Control.MOUSE_FILTER_PASS
-	var pick = ui._add_button(head, "Choose", on_press)
-	UITheme.primary(pick)
-	pick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var body = HBoxContainer.new()
-	body.add_theme_constant_override("separation", 10)
-	col.add_child(body)
-	var champ_detail = "%s\n%s\n\n%dx champion card joins your deck.\n\n%s" % [c["name"], c.get("description", ""), copies, CardView.card_info(db(), c["card"])]
-	var holder = CenterContainer.new()
-	body.add_child(holder)
-	var face = ui._card_widget(holder, ui._card_info(c["card"]), "playable", big, false, on_press, champ_detail)
-	_hover(face, champ_detail)
-	var list = VBoxContainer.new()
-	list.name = "SupportCards"
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	list.add_theme_constant_override("separation", 6)
-	body.add_child(list)
-	list.tooltip_text = "These cards join your deck with the champion. Tap one to see it with its items."
-	var shown = []
-	for id in c.get("support_cards", []):
-		if not db().cards.has(id):
-			continue
-		var with = []
-		for pair in items:
-			if pair[0] == id and db().items.has(pair[1]):
-				with.append(pair[1])
-		var card_id = id
-		for it in with:
-			var armed = db().with_item(card_id, it)
-			if armed != "":
-				card_id = armed
-		shown.append(card_id)
-		var row = Button.new()
-		row.name = "SupportCard_%d" % (shown.size() - 1)
-		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		row.text = "%d  %s" % [int(db().cards[id].get("cost", 0)), db().cards[id]["name"]]
-		row.clip_text = true
-		row.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		row.custom_minimum_size.x = 190
-		row.add_theme_font_override("font", ThemeDB.fallback_font)   # plain letters: the names fit the row
-		row.set_meta("zoom_card", card_id)
-		row.pressed.connect(func(): ui.open_card_zoom(ui._card_info(card_id)))
-		var lines = []
-		for it in with:
-			lines.append("Item: %s - %s" % [db().items[it]["name"], db().items[it]["text"]])
-		row.tooltip_text = "%s\n%s" % [db().cards[id]["name"], CardView.join_lines(lines) if not lines.is_empty() else "No item."]
-		var line = HBoxContainer.new()
-		line.add_theme_constant_override("separation", 4)
-		list.add_child(line)
-		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		line.add_child(row)
-		for it in with:
-			var ic = item_icon(line, it, 28)
-			if ic != null:
-				ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-				ic.tooltip_text = "%s: %s" % [db().items[it]["name"], db().items[it]["text"]]
-	last_support_panels.append({"champion": champ_id, "cards": shown})
-	return face
+# One card row of a support column: the mana cost in a gem, the name, how many copies join, the items it arrives
+# with as hexagons and a rarity mark. Tapping it opens the card big (with its items).
+func _support_row(list, row_name, base_id, card_id, copies, with, detail, w):
+	var card = db().cards.get(base_id, {})
+	var b = Button.new()
+	b.name = row_name
+	b.custom_minimum_size = Vector2(w - 24, SUPPORT_ROW_H - (4 if UITheme.phone else 0))
+	b.set_meta("zoom_card", card_id)
+	b.set_meta("compact", true)
+	b.tooltip_text = detail
+	b.pressed.connect(func(): ui.open_card_zoom(ui._card_info(card_id)))
+	var st = UITheme.box(Color(0.06, 0.08, 0.2, 0.95), Color(UITheme.GOLD, 0.22), 1, 8)
+	var hot = st.duplicate()
+	hot.border_color = UITheme.GOLD
+	for s in ["normal", "pressed", "focus"]:
+		b.add_theme_stylebox_override(s, st)
+	b.add_theme_stylebox_override("hover", hot)
+	b.add_theme_stylebox_override("hover_pressed", hot)
+	list.add_child(b)
+	_hover(b, detail)
+	var info = ui._card_info(card_id)
+	b.mouse_entered.connect(func(): ui._show_inspect(detail, b, info))   # the card big beside the row, with its items
+	b.mouse_exited.connect(ui._hide_inspect)
+	var row = HBoxContainer.new()
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 6
+	row.offset_right = -8
+	row.add_theme_constant_override("separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	var gem = Label.new()
+	gem.text = str(int(card.get("cost", 0)))
+	gem.custom_minimum_size = Vector2(30, 30)
+	gem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	gem.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	gem.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	gem.add_theme_stylebox_override("normal", UITheme.box(Color("#2a55c8"), Color("#9fc4ff"), 2, 15))
+	gem.add_theme_font_size_override("font_size", UITheme.fs(15))
+	gem.add_theme_color_override("font_color", Color.WHITE)
+	row.add_child(gem)
+	var nm = Label.new()
+	nm.text = str(card.get("name", base_id))
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.add_theme_font_size_override("font_size", UITheme.fs(14))
+	nm.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT if card.get("champion", false) else UITheme.TEXT)
+	row.add_child(nm)
+	for it in with:
+		var ic = item_icon(row, it, 26)
+		if ic != null:
+			ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if copies > 1:
+		var x = Label.new()
+		x.text = "x%d" % copies
+		x.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		x.add_theme_font_size_override("font_size", UITheme.fs(14))
+		x.add_theme_color_override("font_color", UITheme.GOLD)
+		row.add_child(x)
+	var rarity = "champion" if card.get("champion", false) else str(card.get("rarity", "common"))
+	var mark = Label.new()
+	mark.text = "\u2b22"
+	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	mark.add_theme_font_override("font", UITheme.symbols())
+	mark.add_theme_font_size_override("font_size", UITheme.fs(16))
+	mark.add_theme_color_override("font_color", UITheme.GOLD if rarity == "champion" else RARITY_COLORS.get(rarity, UITheme.DIM))
+	mark.tooltip_text = rarity.capitalize()
+	row.add_child(mark)
+	return b
 
 # ---------- draft ----------
 func show_draft():
@@ -1660,7 +1665,7 @@ func show_draft():
 		var holder = VBoxContainer.new()
 		holder.add_theme_constant_override("separation", 6)
 		row.add_child(holder)
-		var b = ui._card_widget(holder, ui._card_info(id), "playable", Vector2(204, 286), false, _on_draft.bind(i), detail)
+		var b = ui._card_widget(holder, ui._card_info(id), "playable", Vector2(164, 230) if UITheme.phone else Vector2(204, 286), false, _on_draft.bind(i), detail)
 		_hover(b, detail)
 		var note = ui._add_label(holder, "SUGGESTED" if i == hint else " ", 11)
 		UITheme.heading(note, 11, UITheme.GOLD_DIM, 2, 700)
@@ -1771,7 +1776,7 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
 	parent.add_child(col)
-	item_icon(col, item_id, icon_side)
+	item_icon(col, item_id, int(icon_side * 0.75) if UITheme.phone_pages else icon_side)
 	var title = ui._add_label(col, it["name"].to_upper(), 14)
 	UITheme.heading(title, 14, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 2, 800)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1780,6 +1785,10 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 	sub.custom_minimum_size.x = max(card_size.x, 110.0)   # a small card keeps readable lines of text above it
 	if UITheme.phone_pages:
 		sub.custom_minimum_size.x = max(card_size.x, PHONE_ITEM_TEXT_W)   # phones: wider lines, fewer of them
+		sub.max_lines_visible = 3   # the rest on hold (the card's details name the whole item)
+		sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		sub.tooltip_text = it["text"]
+		sub.mouse_filter = Control.MOUSE_FILTER_PASS
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var preview = db().with_item(card_id, item_id)
 	var shown = preview if preview != "" else card_id
@@ -2299,33 +2308,17 @@ static func scene_file(id, fallback = "") -> String:
 func _scene(main, title, text, kind, scene = "", backdrop = false):
 	var picture = scene_file(scene, {"landmark": "event", "equipment": "healer", "champion": "defeat"}.get(kind, ""))
 	if backdrop:
-		# PoC feel part 6: the scene fills the page behind the story, which sits a little lower on it
-		SceneBackdrop.add(ui.screen_root, picture, ui.edge_margins, ui.effects_level())
-		var above = Control.new()
-		above.name = "SceneAbove"
-		above.custom_minimum_size.y = 24
-		above.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		main.add_child(above)
+		return _scene_side_panel(main, title, text, kind, picture)
 	var panel = PanelContainer.new()
 	panel.name = "ScenePanel"
-	var glass = UITheme.glass()
-	if backdrop:
-		glass.bg_color = Color(0.02, 0.03, 0.08, 0.84)
-		glass.border_color = Color(UITheme.GOLD, 0.45)
-		glass.shadow_size = 16
-		glass.shadow_color = Color(0, 0, 0, 0.55)
-		glass.content_margin_left = 22
-		glass.content_margin_right = 22
-		glass.content_margin_top = 18
-		glass.content_margin_bottom = 18
-	panel.add_theme_stylebox_override("panel", glass)
+	panel.add_theme_stylebox_override("panel", UITheme.glass())
 	main.add_child(panel)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 24)
 	panel.add_child(row)
 	var art = ui.CardWidget.new()
 	art.name = "SceneArt"
-	art.custom_minimum_size = Vector2(360, 240) if backdrop else Vector2(400, 266)
+	art.custom_minimum_size = Vector2(400, 266)
 	art.size = art.custom_minimum_size
 	art.setup({"art_only": true, "id": title, "kind": kind, "art_file": picture})
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2340,6 +2333,59 @@ func _scene(main, title, text, kind, scene = "", backdrop = false):
 	var gap = Control.new()
 	gap.custom_minimum_size.y = 10
 	col.add_child(gap)
+	return col
+
+# PoC's stop panel (2026-12-08): the scene fills the page behind, and the story sits in a tall panel down the right
+# (its picture on top, the name, the words, then the choices), like the enemy panel of a battle stop. Returns the
+# column the choices go in.
+const SCENE_PANEL_W = 500
+const PHONE_SCENE_PANEL_W = 540
+func _scene_side_panel(main, title, text, kind, picture):
+	SceneBackdrop.add(ui.screen_root, picture, ui.edge_margins, ui.effects_level())
+	var row = HBoxContainer.new()
+	row.name = "SceneRow"
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	row.add_theme_constant_override("separation", 0)
+	main.add_child(row)
+	var above = Control.new()   # the open part of the page, where the scene shows
+	above.name = "SceneAbove"
+	above.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(above)
+	var panel = PanelContainer.new()
+	panel.name = "ScenePanel"
+	var glass = UITheme.glass()
+	glass.bg_color = Color(0.02, 0.03, 0.08, 0.9)
+	glass.border_color = Color(UITheme.GOLD, 0.45)
+	glass.shadow_size = 16
+	glass.shadow_color = Color(0, 0, 0, 0.55)
+	glass.content_margin_left = 18
+	glass.content_margin_right = 18
+	glass.content_margin_top = 16
+	glass.content_margin_bottom = 16
+	panel.add_theme_stylebox_override("panel", glass)
+	panel.custom_minimum_size.x = PHONE_SCENE_PANEL_W if UITheme.phone_pages else round(max(SCENE_PANEL_W, ui._content_w() * 0.36))
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	row.add_child(panel)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8 if UITheme.phone_pages else 10)
+	panel.add_child(col)
+	var aw = panel.custom_minimum_size.x - 36
+	if not UITheme.phone_pages:   # phones: the scene behind is the picture (a 600 px page has no height for both)
+		var art = ui.CardWidget.new()
+		art.name = "SceneArt"
+		art.custom_minimum_size = Vector2(aw, round(aw * 0.46))
+		art.size = art.custom_minimum_size
+		art.setup({"art_only": true, "id": title, "kind": kind, "art_file": picture})
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_child(art)
+	var h = ui._add_label(col, title.to_upper(), 24)
+	UITheme.heading(h, 24, UITheme.GOLD, 4, 700)
+	h.name = "SceneTitle"
+	h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var t = ui._add_label(col, text, 15)
+	t.name = "SceneText"
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.custom_minimum_size.x = aw
 	return col
 
 func _on_heal():

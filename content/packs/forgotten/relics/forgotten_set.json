@@ -1,0 +1,210 @@
+{
+ "schema_version": 1,
+ "relics": [
+  {
+   "id": "forgotten:relic_spare_house_key",
+   "name": "Spare House Key",
+   "rarity": "common",
+   "archetype": "bulwark",
+   "universal": true,
+   "text": "Game Start: Lay an Underlay on your next empty spot.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "mark_spot",
+       "side": "own",
+       "at": "next_empty",
+       "keyword": "forgotten:underlay"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:relic_fridge_magnet",
+   "name": "Fridge Magnet",
+   "rarity": "common",
+   "archetype": "empower",
+   "universal": true,
+   "text": "When you summon a Kin ally, grant it +0|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "kin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:relic_wet_floor_sign",
+   "name": "Wet Floor Sign",
+   "rarity": "rare",
+   "archetype": "lockdown",
+   "universal": true,
+   "text": "Round Start: Mark a Wet Floor on the enemy's next empty spot.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "mark_spot",
+       "side": "enemy",
+       "at": "next_empty",
+       "keyword": "forgotten:wet_floor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:relic_tea_cosy",
+   "name": "Knitted Tea Cosy",
+   "rarity": "rare",
+   "archetype": "healing",
+   "universal": true,
+   "text": "Round End: Heal your allies 1 and your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 1
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:relic_school_report",
+   "name": "Glowing School Report",
+   "rarity": "rare",
+   "archetype": "empower",
+   "universal": true,
+   "text": "Your first spell each round grants your allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "spells_cast_round"
+       },
+       "op": "==",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:relic_dog_lead",
+   "name": "Double Dog Lead",
+   "rarity": "rare",
+   "archetype": "swarm",
+   "universal": true,
+   "text": "Game Start: Summon a Rescue Pup.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "forgotten:rescue_pup"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:relic_parking_ticket",
+   "name": "Parking Ticket",
+   "rarity": "common",
+   "archetype": "removal",
+   "universal": true,
+   "text": "Game Start: Give the strongest enemy 2 Insisted.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_enemy",
+       "keyword": "forgotten:insisted",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:relic_family_heirloom",
+   "name": "Family Heirloom Clock",
+   "rarity": "legendary",
+   "archetype": "bulwark",
+   "universal": true,
+   "text": "Round Start: Grant your allies Barrier this round and +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "barrier",
+       "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

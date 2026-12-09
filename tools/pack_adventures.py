@@ -345,6 +345,8 @@ for _adv in _worlds2.set_field("adventure"):
     ADVENTURES.append({key: v for key, v in _adv.items() if key != "boss_power"})
 # New Worlds Beyond sets of the 63 new champions keep their rows with their kits (tools/champions63/*_set_extras.py).
 import champions63  # noqa: E402
+for _skip in champions63.set_rows("enemy_skip"):   # cards a set keeps out of its enemy lists (they need the champion)
+    ENEMY_SKIP |= set(_skip)
 for _adv in champions63.set_rows("adventures"):
     BOSS_POWERS[_adv["id"]] = _adv["boss_power"]
     ADVENTURES.append({_k: _v for _k, _v in _adv.items() if _k != "boss_power"})
@@ -672,7 +674,7 @@ def place_art(generated="/mnt/project-files/art/generated/backgrounds"):
         entry = {"id": bid, "title": spec["name"], "artist": "Made for this game (OpenAI image model)", "year": "2026",
                  "license": "Original", "source_url": "", "prompt_csv": "tools/art/art_list/pack_adventures.csv",
                  "adventures": [spec["id"]]}
-        if pack in ("beyond", "hellbreak"):
+        if pack in ("beyond", "hellbreak", "forgotten"):
             entry["regions"] = [spec["region"]]
         manifest["backgrounds"] = [b for b in manifest["backgrounds"] if b["id"] != bid] + [entry]
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

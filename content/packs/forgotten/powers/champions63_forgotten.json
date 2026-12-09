@@ -1,0 +1,837 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "forgotten:star_emberlyn_1",
+      "name": "First Walk",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_emberlyn",
+      "text": "Game Start: Add 2 Devotion toward my level-up. When you summon a dog, give it 1 Devoted.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "devotion",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "forgotten:devoted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "dog"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_emberlyn_2",
+      "name": "Biscuit Tin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_emberlyn",
+      "text": "Game Start: Gain 1 mana gem and create a Big Hug in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "forgotten:big_hug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_emberlyn_3",
+      "name": "Never Leave Her Side",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_emberlyn",
+      "text": "When you summon a dog, give it 2 Devoted and grant it Tough.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "forgotten:devoted",
+              "amount": 2
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "dog"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_emberlyn_4",
+      "name": "Guard Dogs",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_emberlyn",
+      "text": "When your champion survives damage, grant your dogs Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round",
+              "with_subtype": "dog"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_emberlyn_5",
+      "name": "Pack of Two",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_emberlyn",
+      "text": "Emberlyn carries Matching Collars (+1|+2, Tough, Regeneration). When you summon a dog, grant your other allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "dog"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_emberlyn_6",
+      "name": "The Whole Pack",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_emberlyn",
+      "text": "Round Start: Your dogs gain Devoted equal to the round, up to 4, and get Overwhelm.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "forgotten:devoted",
+              "amount": {
+                "min": [
+                  {
+                    "round": 1
+                  },
+                  4
+                ]
+              },
+              "with_subtype": "dog"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_subtype": "dog"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tamlin_1",
+      "name": "Short Fuse",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tamlin",
+      "text": "Game Start: Add 1 Snap toward my level-up. When the enemy plays a unit, grant your weakest ally +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tam_snaps",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tamlin_2",
+      "name": "Snack Drawer",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tamlin",
+      "text": "Game Start: Gain 1 mana gem and create a Character Sheet in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "forgotten:character_sheet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tamlin_3",
+      "name": "Everyone Matters",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tamlin",
+      "text": "When you summon another ally, grant it +1|+0 and heal your champions 1.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "ally_champions",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tamlin_4",
+      "name": "Last Straw",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tamlin",
+      "text": "When the enemy casts a spell, deal 1 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tamlin_5",
+      "name": "Big Feelings",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tamlin",
+      "text": "Tamlin carries Lucky Twenty-Sided Die (+2|+1, Overwhelm, Regeneration). When the enemy plays a card, grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tamlin_6",
+      "name": "Both Halves",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tamlin",
+      "text": "When the enemy plays a card, grant your allies +1|+0 this round and heal them 1.",
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tad_1",
+      "name": "Blueprints",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tad",
+      "text": "Game Start: Add 1 Gizmo toward my level-up. Round End: Grant your Gizmos Everywhere +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "gizmo",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tad_2",
+      "name": "Pocket Money",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tad",
+      "text": "Game Start: Gain 1 mana gem and create a Spare Parts Box in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "forgotten:spare_parts_box"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tad_3",
+      "name": "Brothers' Paint Pots",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tad",
+      "text": "When you summon a Gizmo, paint a random Design on it.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 2,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 0,
+                    "health": 3,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "scout",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "fury",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "designs",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gizmo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tad_4",
+      "name": "Never Throw Anything Away",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tad",
+      "text": "When a Gizmo dies, build a random Gizmo.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gizmo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tad_5",
+      "name": "Show and Tell",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tad",
+      "text": "Tad carries Lucky Goggles (+2|+1, Quick Attack, Fury). Round Start: Grant your allies +1|+0 for each Gizmo you have, up to 3, this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "min": [
+                  {
+                    "subtype_count": "gizmo"
+                  },
+                  3
+                ]
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_tad_6",
+      "name": "Built to Last",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_tad",
+      "text": "Your Gizmos have Overwhelm Everywhere. Round End: Grant your Gizmos Everywhere +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_subtype": "gizmo",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "gizmo",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jalena_1",
+      "name": "Second Opinion",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jalena",
+      "text": "Game Start: Add 1 Insist toward my level-up. When you equip an ally, give the strongest enemy 1 Insisted.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "insists",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jalena_2",
+      "name": "Store Card",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jalena",
+      "text": "Game Start: Gain 1 mana gem and create a Silk Scarf in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "forgotten:silk_scarf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jalena_3",
+      "name": "Point Proven",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jalena",
+      "text": "When an Insisted enemy dies, draw 1 and grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "forgotten:insisted",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jalena_4",
+      "name": "Not Taking No",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jalena",
+      "text": "Round Start: Give every enemy 1 Insisted.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jalena_5",
+      "name": "Treat Yourself",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jalena",
+      "text": "Jalena carries Gold Signet Ring (+2|+2, SpellShield, Tough). When you equip an ally, grant it +1|+1 and your other allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jalena_6",
+      "name": "The Last Word",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jalena",
+      "text": "Insisted enemies have Vulnerable. When an Insisted enemy dies, Rally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "vulnerable",
+              "duration": "round",
+              "with_keyword": "forgotten:insisted"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "forgotten:insisted",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "forgotten:star_jarek_1",
+      "name": "Off-Cuts",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jarek",
+      "text": "Game Start: Add 1 Shield toward my level-up. When you summon an ally, lay an Underlay under it.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "shields",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "target": "event_unit",
+              "keyword": "forgotten:underlay"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jarek_2",
+      "name": "Trade Discount",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jarek",
+      "text": "Game Start: Gain 1 mana gem and create a Carpet Offcut in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "forgotten:carpet_offcut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jarek_3",
+      "name": "Thick Pile Throughout",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jarek",
+      "text": "When you summon an ally, lay a Thick Pile under it and grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "target": "event_unit",
+              "keyword": "forgotten:thick_pile"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jarek_4",
+      "name": "Nobody Touches Them",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jarek",
+      "text": "Round Start: Grant your Household allies Barrier this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "round",
+              "with_subtype": "household"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jarek_5",
+      "name": "Warm Floors",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jarek",
+      "text": "Jarek carries Knee-Kicker (+2|+2, Tough, Regeneration). When a Rug springs under an ally, grant your other allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "spot_springs",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_ally"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_jarek_6",
+      "name": "Home Is Where the Rug Is",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_jarek",
+      "text": "When an ally's Barrier breaks, grant your allies +1|+1 and heal them 1.",
+      "abilities": [
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_juleth_1",
+      "name": "House Rules",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_juleth",
+      "text": "Game Start: Add 1 Spot toward my level-up. Mark a Wet Floor on the enemy's next empty spot.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spots_sprung",
+              "amount": 1
+            },
+            {
+              "op": "mark_spot",
+              "side": "enemy",
+              "at": "next_empty",
+              "keyword": "forgotten:wet_floor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_juleth_2",
+      "name": "Cleaning Cupboard",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_juleth",
+      "text": "Game Start: Gain 1 mana gem and create a Spot Check in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "forgotten:spot_check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_juleth_3",
+      "name": "Spotless Standards",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_juleth",
+      "text": "Game Start: Mark a Wet Floor and a Polish. When your Spot springs, draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "side": "enemy",
+              "at": "next_empty",
+              "keyword": "forgotten:wet_floor"
+            },
+            {
+              "op": "mark_spot",
+              "side": "enemy",
+              "at": "next_empty",
+              "keyword": "forgotten:polish"
+            }
+          ]
+        },
+        {
+          "trigger": "spot_springs",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_juleth_4",
+      "name": "Mind the Floor",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_juleth",
+      "text": "Your Spots never fade.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spots_keep",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_juleth_5",
+      "name": "Shoes Off",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_juleth",
+      "text": "Juleth carries Yellow Rubber Gloves (+1|+3, SpellShield, Tough). When an enemy steps on your Spot, grant your allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "spot_springs",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_juleth_6",
+      "name": "Not in My House",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_juleth",
+      "text": "Round Start: Mark a random Spot on every empty enemy spot.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "all_empty",
+                    "keyword": "forgotten:wet_floor"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "all_empty",
+                    "keyword": "forgotten:bleach"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "all_empty",
+                    "keyword": "forgotten:polish"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "all_empty",
+                    "keyword": "forgotten:dust_sheet"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "all_empty",
+                    "keyword": "forgotten:tidy_away"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_professor_1",
+      "name": "Field Journal",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_professor",
+      "text": "When you summon a follower, study every enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "study",
+              "target": "all_enemies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_professor_2",
+      "name": "Pocket Protector",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_professor",
+      "text": "Game Start: Gain 1 mana gem and create a Litmus Test in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "forgotten:litmus_test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_professor_3",
+      "name": "Controlled Experiment",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_professor",
+      "text": "When you summon a follower, grant it a Notebook keyword.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_studied",
+              "target": "event_unit",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_professor_4",
+      "name": "Peer-Reviewed",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_professor",
+      "text": "When you summon a follower, grant it Antidote.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "forgotten:antidote",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_professor_5",
+      "name": "Applied Science",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_professor",
+      "text": "the Professor carries Cracked Reading Glasses (+1|+2, SpellShield, Regeneration). Round Start: Grant your followers +1|+0 for each 3 Notebook keywords, up to 3.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "count": "notebook"
+                      },
+                      3
+                    ]
+                  },
+                  3
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_professor_6",
+      "name": "Breakthrough",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_professor",
+      "text": "Round Start: Grant every ally a Notebook keyword. Your allies have Antidote.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_studied",
+              "target": "all_allies",
+              "count": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "forgotten:antidote",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:power_field_notes",
+      "name": "Field Notes",
+      "rarity": "rare",
+      "text": "Game Start: Open your Notebook. Every keyword on an enemy that comes into play is written in it.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "notebook_open",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_drystan_1",
+      "name": "Homework Club",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_drystan",
+      "text": "Game Start: Add 1 Lesson toward my level-up. When you teach a Lesson, grant Evelune +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "lessons",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "torchbearer"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_drystan_2",
+      "name": "School Run",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_drystan",
+      "text": "Game Start: Gain 1 mana gem and create a Lesson: Courage in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "forgotten:lesson_courage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_drystan_3",
+      "name": "Teacher's Pet",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_drystan",
+      "text": "When you teach a Lesson, draw 1 (once a round) and grant Evelune +1|+0.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "torchbearer"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_drystan_4",
+      "name": "Lessons for Everyone",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_drystan",
+      "text": "When you teach a Lesson, grant your other followers +1|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "without_subtype": "torchbearer"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_drystan_5",
+      "name": "Proud Dad",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_drystan",
+      "text": "Drystan carries Stick of Chalk (+1|+2, Challenger, Regeneration). Round Start: Your Lessons in hand cost 1 less.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:lesson",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forgotten:star_drystan_6",
+      "name": "Pass the Torch",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "forgotten:champ_drystan",
+      "text": "When Evelune attacks, grant her +3|+3 and your other allies +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "torchbearer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -131,6 +131,9 @@ static func count(c, what, p):
 		"attackers": return c.attacks.size() if c.attacking_player == p else 0
 		# 63 new champions (Mighty): your allies with 5 or more Power.
 		"strong_allies": return c.players[p]["board"].filter(func(u): return c.power_of(u) >= 5).size()
+		# The Forgotten One: keywords in your Notebook, marks waiting on the enemy board.
+		"notebook": return c.players[p].get("notebook", []).size()
+		"spots": return c.players[1 - p].get("spots", []).size()
 	c.fail("Unknown count: " + str(what))
 	return 0
 
@@ -384,6 +387,8 @@ static func targets(c, spec, ctx):
 			return _random_one(c, _followers(c, 1 - p))
 		"weakest_ally_follower":
 			return _extreme(c, _followers(c, p), false)
+		"strongest_ally_follower":
+			return _extreme(c, _followers(c, p), true)
 		"own_nexus":
 			return ["nexus%d" % p]
 		"enemy_nexus":
@@ -1097,6 +1102,46 @@ static func _run(c, effect, ctx, depth = 0):
 		"fuse":
 			# Partners (Orsolya and Imre): your ally whose card is one of `host` takes in your ally whose card is `partner`.
 			c.fuse(p, effect.get("host", []), str(effect.get("partner", "")))
+		"mark_spot":
+			# Spots (The Forgotten One): mark board positions with a keyword (Combat.mark_spot). side "enemy" (default)
+			# or "own"; at "next_empty" (default), "all_empty", "random_empty"; count: how many marks (next/random).
+			# target: units to mark where they stand instead (the mark springs on them at once). keep: the mark stays
+			# after it springs.
+			var kw = str(effect.get("keyword", ""))
+			var keep = bool(effect.get("keep", false))
+			var side = p if str(effect.get("side", "enemy")) == "own" else 1 - p
+			if effect.has("target"):
+				for t in targets(c, effect["target"], ctx):
+					var su2 = c.find_unit(t)
+					if su2 != null:
+						c.spring_spot(su2, {"pos": -1, "kw": kw, "by": p, "keep": keep})
+			else:
+				var at = str(effect.get("at", "next_empty"))
+				var times = 1 if at == "all_empty" else max(1, value(c, effect.get("count", 1), ctx))
+				for i in range(times):
+					var spots = c.spot_positions(side, at)
+					if spots.is_empty():
+						break
+					for pos in spots:
+						c.mark_spot(p, side, int(pos), kw, keep)
+		"study":
+			# Notebook (the Professor): write the keywords of the target units in your Notebook (Combat.study).
+			for t in targets(c, effect.get("target", "all_enemies"), ctx):
+				c.study(p, c.find_unit(t))
+		"grant_studied":
+			# Notebook: each target gains `count` (default 1) random keywords from your Notebook it lacks.
+			# duration "round" or "permanent" (default).
+			for t in targets(c, effect.get("target", "self"), ctx):
+				var gu = c.find_unit(t)
+				if gu == null:
+					continue
+				for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+					var gifts = c.studied_gifts(p, gu)
+					if gifts.is_empty():
+						break
+					var pick = gifts[c.rng.next_int(gifts.size())]
+					_on_target(c, {"op": "grant_keyword", "keyword": pick, "duration": effect.get("duration", "permanent")}, t, ctx, 1)
+					c.fx.append({"t": "keyword", "uid": gu["uid"], "kw": pick})   # UI only
 		"harmonize":
 			# Harmonize (Aurick): followers whose costs add up to `total` (cheapest first) become one `card`.
 			c.harmonize(p, value(c, effect.get("total", 0), ctx), str(effect.get("card", "")))
@@ -1358,7 +1403,7 @@ static func _on_target(c, effect, t, ctx, amount):
 		"obliterate":
 			c.obliterate(u)
 		"transform":
-			c.transform(u, effect["card"])
+			c.transform(u, effect["card"], effect.get("keep", false))
 		"create_copy":
 			c.create_in_hand(p, u["card"])
 		"add_stacks":

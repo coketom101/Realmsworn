@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "forgotten:relic_twin_dog_tags",
+      "name": "Twin Dog Tags",
+      "rarity": "epic",
+      "text": "Emberlyn only. When a dog dies, your other dogs gain 2 Devoted.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "forgotten:devoted",
+              "amount": 2,
+              "with_subtype": "dog"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "dog"
+            }
+          ]
+        }
+      ],
+      "champion": "forgotten:champ_emberlyn"
+    },
+    {
+      "id": "forgotten:relic_worn_dice_bag",
+      "name": "Worn Dice Bag",
+      "rarity": "epic",
+      "text": "Tamlin only. Round Start: Tamlin's Patience runs out 1 play sooner. Grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "annoyed",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "forgotten:champ_tamlin"
+    },
+    {
+      "id": "forgotten:relic_brothers_toolbox",
+      "name": "Brothers' Toolbox",
+      "rarity": "epic",
+      "text": "Tad only. Game Start: Build a random Gizmo. When you summon a Gizmo, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gizmo"
+            }
+          ]
+        }
+      ],
+      "champion": "forgotten:champ_tad"
+    },
+    {
+      "id": "forgotten:relic_platinum_loyalty_card",
+      "name": "Platinum Loyalty Card",
+      "rarity": "epic",
+      "text": "Jalena only. When you play a Luxury, give the strongest enemy 1 Insisted and draw 1 (once a round).",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "luxury"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "champion": "forgotten:champ_jalena"
+    }
+  ]
+}

@@ -36,6 +36,7 @@ const TRIGGERS = {
 	"mask_shatters": "When one of your Masks shatters (that unit is its real unit)", "knot_played": "When you play a Knot",
 	"wyrm_wakes_on_enemy": "When the Wyrm wakes on your opponent (the Din reached 20 on their card)", "gambit_pays": "When one of your Gambits comes true (at Round End)",
 	"enemy_discards": "When your opponent discards a card", "hex_bursts": "When a Hex you planted goes off", "chime_rung": "When one of your Chimes rings", "balloon_pops": "When one of your Balloons pops (the event card is the card it copied)",
+	"on_spot": "When I step on a Spot", "spot_springs": "When a Spot you made springs (that unit)",
 	"on_barrier_break": "When my Barrier breaks", "ally_barrier_breaks": "When an ally's Barrier breaks (that unit)",
 	"nexus_damaged": "When your Nexus takes damage", "nexus_overheals": "When you heal your Nexus past full",
 	"you_invert": "When you Invert a unit (swap its Power and Health; that unit)",
@@ -61,7 +62,7 @@ const TARGETS = {
 	"attacking_allies": "your attacking allies", "enemy_reflections": "your Reflections on the enemy's board",
 	"summoned": "the unit just summoned", "all_ally_masks": "your Masks",
 	"strongest_enemy_follower": "the strongest enemy follower", "weakest_enemy_follower": "the weakest enemy follower",
-	"random_enemy_follower": "a random enemy follower", "weakest_ally_follower": "your weakest follower",
+	"random_enemy_follower": "a random enemy follower", "weakest_ally_follower": "your weakest follower", "strongest_ally_follower": "your strongest follower",
 	"enemy_nexus": "the enemy Nexus", "all_ally_landmarks": "your landmarks", "all_enemy_landmarks": "enemy landmarks", "soonest_ally_landmark": "your landmark closest to going off",
 	"neighbours": "the allies beside me", "event_neighbours": "the units beside that unit", "leftmost_ally": "your leftmost ally",
 	"rightmost_ally": "your rightmost ally", "centre_ally": "your ally in the middle", "chosen_neighbours": "the units beside the chosen one",
@@ -81,7 +82,7 @@ const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "a
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
-const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items", "din", "masks", "season", "attackers", "enemy_hand", "attack_token", "strong_allies"]
+const COUNTS = ["allies", "enemies", "hand", "deck", "enemy_deck", "landmarks", "equipped_allies", "dead_allies", "spell_mana", "mana", "gems", "levelups", "fine_items", "din", "masks", "season", "attackers", "enemy_hand", "attack_token", "strong_allies", "notebook", "spots"]
 const COMPARE_OPS = [">=", ">", "<=", "<", "==", "!="]
 # Keyword rules (op keyword_rule, Combat.kw_bonus): keyword -> the rules it has. Any stacking keyword also takes
 # "stacks" (more stacks each time some are added); "spells" is no keyword: your spells' damage and drain.
@@ -124,7 +125,7 @@ const OPS = {
 	"unequip": {"params": {"target": "target", "into": "unequip_into"}, "required": ["target"], "text": "Take the equipment off {target} ({into})"},
 	"recall": {"params": {"target": "target"}, "required": ["target"], "text": "Recall {target}"},
 	"obliterate": {"params": {"target": "target", "max_power": "value"}, "required": ["target"], "text": "Obliterate {target}"},
-	"transform": {"params": {"target": "target", "card": "unit_card", "max_power": "value"}, "required": ["target", "card"], "text": "Transform {target} into {card}"},
+	"transform": {"params": {"target": "target", "card": "unit_card", "max_power": "value", "keep": "bool"}, "required": ["target", "card"], "text": "Transform {target} into {card}"},
 	"create_copy": {"params": {"target": "target"}, "required": ["target"], "text": "Create a copy of {target} in hand"},
 	"advance_countdown": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Advance {target} {amount}"},
 	"destroy_landmark": {"params": {"target": "target"}, "required": ["target"], "text": "Destroy {target}"},
@@ -136,6 +137,9 @@ const OPS = {
 	"fuse": {"params": {"host": "card_list", "partner": "card"}, "required": ["host", "partner"], "text": "Your {host} takes in your {partner}"},
 	"harmonize": {"params": {"total": "value", "card": "board_card"}, "required": ["total", "card"], "text": "Harmonize {total}: followers whose costs add up to {total} become {card}"},
 	"amalgam": {"params": {"count": "value", "card": "unit_card"}, "required": ["card"], "text": "Your last {count} dead followers return as one {card}"},
+	"mark_spot": {"params": {"side": "string", "at": "string", "count": "value", "target": "target", "keyword": "keyword", "keep": "bool"}, "required": ["keyword"], "text": "Mark a {keyword} Spot"},
+	"study": {"params": {"target": "target"}, "required": [], "text": "Write the keywords of {target} in your Notebook"},
+	"grant_studied": {"params": {"target": "target", "count": "value", "duration": "duration"}, "required": [], "text": "Grant {target} {count} keywords from your Notebook {duration}"},
 	"bide": {"params": {"card": "card", "rounds": "value"}, "required": ["card", "rounds"], "text": "In {rounds} rounds, {card} happens for free"},
 	"spillover": {"params": {"below": "value", "count": "value"}, "required": ["below"], "text": "Play a random card from your deck that costs less than {below} for free"},
 	"set_snare": {"params": {"card": "card"}, "required": ["card"], "text": "Set a {card} Snare face down"},
@@ -182,7 +186,7 @@ const OPS = {
 	"swell": {"params": {"amount": "value"}, "required": ["amount"], "text": "Raise your Nexus and its maximum by {amount}"},
 	"iterate": {"params": {"keyword": "keyword", "power": "value", "health": "value"}, "required": ["keyword"], "text": "Grant every unit with {keyword} in your hand and deck +{power}|+{health}"},
 	"foresee": {"params": {"amount": "value"}, "required": ["amount"], "text": "Foresee {amount} (look at the top cards of your deck and put one on top)"},
-	"add_stacks": {"params": {"target": "target", "keyword": "keyword", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "everywhere": "bool", "scope": "scope"}, "required": ["target", "keyword", "amount"], "text": "Give {target} {amount} {keyword}"},
+	"add_stacks": {"params": {"target": "target", "keyword": "keyword", "amount": "value", "count_as": "counter", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "everywhere": "bool", "scope": "scope"}, "required": ["target", "keyword", "amount"], "text": "Give {target} {amount} {keyword}"},
 	"spend_stacks": {"params": {"target": "target", "keyword": "keyword", "effects": "effects", "always": "bool"}, "required": ["target", "keyword", "effects"], "text": "Spend all {keyword} on {target}, then (N = the number spent): {effects}"},
 	"cleanse": {"params": {"target": "target"}, "required": ["target"], "text": "Cleanse {target} (remove harmful keywords, Frostbite and Stun)"},
 	"summon_copy": {"params": {"ephemeral": "bool", "without": "keyword"}, "required": [], "text": "Summon a copy of that card (Ephemeral if set, without {without})"},

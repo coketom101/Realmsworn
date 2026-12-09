@@ -50,7 +50,7 @@ const GOAL_CANDIDATES = 3   # plays normal tries on a copy for goal progress
 # picks by position and status the scoring reads through the engine (they never roll).
 const SAFE_SPECS = ["attacking_allies", "neighbours", "chosen_neighbours", "leftmost_ally", "rightmost_ally", "centre_ally",
 	"strongest_other_ally", "weakest_other_ally", "frostbitten_allies", "stunned_allies", "frostbitten_enemies",
-	"stunned_enemies", "weakest_ally_follower", "all_ally_masks", "enemy_reflections", "copied_enemy"]
+	"stunned_enemies", "weakest_ally_follower", "strongest_ally_follower", "all_ally_masks", "enemy_reflections", "copied_enemy"]
 const STAND_IN = -2      # uid of a unit card being scored from hand, put on the board for the scoring only
 var _granted = {}        # side -> keywords an earlier effect of the card being scored gives all its units
 var _rallying = false    # the card being scored Rallies: its this-round attack buffs pay off now
@@ -1221,7 +1221,7 @@ func _affected(c, p, e, target, source = -1):
 			ids = Effects._extreme(c, c.board_ids(p), spec == "strongest_ally")
 		"strongest_enemy", "weakest_enemy":
 			ids = Effects._extreme(c, c.board_ids(1 - p), spec == "strongest_enemy")
-		"strongest_enemy_follower", "weakest_enemy_follower", "weakest_ally_follower":
+		"strongest_enemy_follower", "weakest_enemy_follower", "weakest_ally_follower", "strongest_ally_follower":
 			ids = Effects.targets(c, spec, {"player": p, "source": source})
 		"random_enemy_follower":
 			ids = Effects._followers(c, 1 - p)

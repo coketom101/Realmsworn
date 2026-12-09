@@ -562,6 +562,9 @@
             "harmonize",
             "amalgam",
             "bide",
+            "mark_spot",
+            "study",
+            "grant_studied",
             "spillover",
             "unweave",
             "extra_moves",
@@ -612,6 +615,7 @@
             "weakest_enemy_follower",
             "random_enemy_follower",
             "weakest_ally_follower",
+            "strongest_ally_follower",
             "neighbours",
             "event_neighbours",
             "leftmost_ally",
@@ -1333,6 +1337,8 @@
             "hex_bursts",
             "chime_rung",
             "balloon_pops",
+            "on_spot",
+            "spot_springs",
             "on_barrier_break",
             "ally_barrier_breaks",
             "nexus_damaged",
@@ -1977,7 +1983,9 @@
                 "enemy_hand",
                 "attack_token",
                 "attackers",
-                "strong_allies"
+                "strong_allies",
+                "notebook",
+                "spots"
               ]
             },
             "stat": {

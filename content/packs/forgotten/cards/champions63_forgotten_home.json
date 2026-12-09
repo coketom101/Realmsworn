@@ -1,0 +1,3625 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "forgotten:jarek",
+      "name": "Jarek Hearthwell",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 7,
+      "champion": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "other_allies",
+                    "keyword": "forgotten:underlay"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "other_allies",
+                    "keyword": "forgotten:thick_pile"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "other_allies",
+                    "keyword": "forgotten:doormat"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "other_allies",
+                    "keyword": "forgotten:hearth_rug"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "shields",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay a random Rug under each other ally. Round Start: Grant your weakest other ally Barrier this round. When an ally's Barrier breaks: Grant me +0|+1. Level up: Barriers broke 3 times.",
+      "level_up": {
+        "counter": "shields",
+        "at_least": 3,
+        "into": "forgotten:jarek_2"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:jarek_2",
+      "name": "Jarek, Head of the House",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "other_allies",
+                    "keyword": "forgotten:underlay"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "other_allies",
+                    "keyword": "forgotten:thick_pile"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "other_allies",
+                    "keyword": "forgotten:doormat"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "other_allies",
+                    "keyword": "forgotten:hearth_rug"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "shields",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest other ally Barrier this round. Round End: Lay a random Rug under each other ally. When an ally's Barrier breaks: Grant it +1|+1. Level up: Barriers broke 7 times.",
+      "level_up": {
+        "counter": "shields",
+        "at_least": 7,
+        "into": "forgotten:jarek_3"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:jarek_3",
+      "name": "Jarek, Hearth Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 10,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "all_allies",
+                    "keyword": "forgotten:underlay"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "all_allies",
+                    "keyword": "forgotten:thick_pile"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "all_allies",
+                    "keyword": "forgotten:doormat"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "all_allies",
+                    "keyword": "forgotten:hearth_rug"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "household",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your other allies Barrier this round. Round End: Lay a random Rug under each ally and grant your Household allies Everywhere +1|+1.",
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:carpet_offcut",
+      "name": "Carpet Offcut",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "mark_spot",
+          "target": "chosen",
+          "keyword": "forgotten:thick_pile"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Lay a Thick Pile under an ally and grant it +1|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:gripper_rod",
+      "name": "Gripper Rod",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "mark_spot",
+          "side": "own",
+          "at": "next_empty",
+          "keyword": "forgotten:underlay"
+        }
+      ],
+      "text": "Stun an enemy. Lay an Underlay on your next empty spot.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:van_full_of_tools",
+      "name": "Van Full of Tools",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "own",
+                    "at": "next_empty",
+                    "keyword": "forgotten:underlay"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "own",
+                    "at": "next_empty",
+                    "keyword": "forgotten:thick_pile"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "own",
+                    "at": "next_empty",
+                    "keyword": "forgotten:doormat"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "own",
+                    "at": "next_empty",
+                    "keyword": "forgotten:hearth_rug"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Lay a random Rug on your next empty spot.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:measure_twice",
+      "name": "Measure Twice",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "mark_spot",
+          "side": "own",
+          "at": "next_empty",
+          "keyword": "forgotten:underlay"
+        }
+      ],
+      "text": "Draw 1. Lay an Underlay on your next empty spot.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:apprentice_fitter",
+      "name": "Apprentice Fitter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "target": "self",
+              "keyword": "forgotten:doormat"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay a Doormat under me.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:family_friend",
+      "name": "Family Friend",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "weakest_ally",
+                    "keyword": "forgotten:underlay"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "weakest_ally",
+                    "keyword": "forgotten:thick_pile"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "weakest_ally",
+                    "keyword": "forgotten:doormat"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "weakest_ally",
+                    "keyword": "forgotten:hearth_rug"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay a random Rug under your weakest ally.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:sunday_roast",
+      "name": "Sunday Roast",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "all_allies",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Heal your allies 3 and grant them +1|+1. Draw 1.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:fitted_wall_to_wall",
+      "name": "Fitted Wall to Wall",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "mark_spot",
+                "target": "all_allies",
+                "keyword": "forgotten:underlay"
+              }
+            ],
+            [
+              {
+                "op": "mark_spot",
+                "target": "all_allies",
+                "keyword": "forgotten:thick_pile"
+              }
+            ],
+            [
+              {
+                "op": "mark_spot",
+                "target": "all_allies",
+                "keyword": "forgotten:doormat"
+              }
+            ],
+            [
+              {
+                "op": "mark_spot",
+                "target": "all_allies",
+                "keyword": "forgotten:hearth_rug"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent",
+          "with_subtype": "household",
+          "everywhere": true
+        }
+      ],
+      "text": "Lay a random Rug under every ally. Grant your Household allies Everywhere +0|+2.",
+      "champion_spell_of": "forgotten:jarek",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:house_guard_dog",
+      "name": "Old Guard Dog",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "dog"
+      ],
+      "support_of": "forgotten:champ_jarek",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:knee_pads",
+      "name": "Knee Pads",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 3,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +0|+3.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_jarek",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:weekend_handyman",
+      "name": "Weekend Handyman",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "side": "own",
+              "at": "next_empty",
+              "keyword": "forgotten:underlay"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay an Underlay on your next empty spot.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_jarek",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:family_photo",
+      "name": "Family Photo",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "kin",
+          "everywhere": true
+        }
+      ],
+      "text": "Grant your Kin allies Everywhere +1|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_jarek",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:protective_uncle",
+      "name": "Protective Uncle",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 7,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_other_ally",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest other ally Barrier this round.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_jarek",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:night_in",
+      "name": "Night In",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "barrier",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant your allies Barrier this round.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_jarek",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:carpet_layer",
+      "name": "Carpet Layer",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "target": "self",
+              "keyword": "forgotten:hearth_rug"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lay a Hearth Rug under me.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_jarek",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:spare_key",
+      "name": "Spare Key",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "recall",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Recall an ally. Draw 1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_jarek",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:juleth",
+      "name": "Juleth Hearthwell",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "side": "enemy",
+              "at": "next_empty",
+              "keyword": "forgotten:wet_floor"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:wet_floor"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:bleach"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:polish"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:dust_sheet"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:tidy_away"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Mark a Wet Floor on the enemy's next empty spot. Round Start: Mark a random Spot. When an enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 3 times.",
+      "level_up": {
+        "counter": "spots_sprung",
+        "at_least": 3,
+        "into": "forgotten:juleth_2"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:juleth_2",
+      "name": "Juleth, Spotless",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:wet_floor"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:bleach"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:polish"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:dust_sheet"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:tidy_away"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:wet_floor"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:bleach"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:polish"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:dust_sheet"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:tidy_away"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "spot_springs",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "vulnerable",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Mark 2 random Spots. When an enemy steps on your Spot, it's Vulnerable this round. When an enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 8 times.",
+      "level_up": {
+        "counter": "spots_sprung",
+        "at_least": 8,
+        "into": "forgotten:juleth_3"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:juleth_3",
+      "name": "Juleth, House Rules",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spots_keep",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:wet_floor"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:bleach"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:polish"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:dust_sheet"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:tidy_away"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:wet_floor"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:bleach"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:polish"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:dust_sheet"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:tidy_away"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "spot_springs",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your Spots never fade. Round Start: Mark 2 random Spots. When an enemy steps on your Spot, deal 1 to every enemy. When an enemy attacks, give it -2|-0 this round.",
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:spring_clean",
+      "name": "Spring Clean",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "recall",
+          "target": "weakest_enemy"
+        },
+        {
+          "op": "recall",
+          "target": "weakest_enemy"
+        },
+        {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:polish"
+        }
+      ],
+      "text": "Recall the weakest enemy, then the next weakest. Mark a Polish.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:elbow_grease",
+      "name": "Elbow Grease",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "frostbite",
+          "target": "chosen"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -2,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Frostbite an enemy and give it -2|-0.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:not_on_my_carpet",
+      "name": "Not on My Carpet!",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:wet_floor"
+        }
+      ],
+      "text": "Stun an enemy and mark a Wet Floor.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:withering_look",
+      "name": "Withering Look",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Give an enemy -2|-0 this round. Draw 1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:spot_check",
+      "name": "Spot Check",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:bleach"
+        },
+        {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:dust_sheet"
+        }
+      ],
+      "text": "Mark a Bleach and a Dust Sheet on the enemy's empty spots.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:house_proud_neighbour",
+      "name": "House-Proud Neighbour",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "side": "enemy",
+              "at": "next_empty",
+              "keyword": "forgotten:tidy_away"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Mark a Tidy Away on the enemy's next empty spot.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:cleaning_crew",
+      "name": "Cleaning Crew",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:wet_floor"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:bleach"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:polish"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:dust_sheet"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:tidy_away"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Mark a random Spot.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:deep_clean",
+      "name": "Deep Clean",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "all_empty",
+          "keyword": "forgotten:wet_floor"
+        },
+        {
+          "op": "frostbite",
+          "target": "all_enemies"
+        }
+      ],
+      "text": "Mark a Wet Floor on every empty enemy spot. Frostbite all enemies.",
+      "champion_spell_of": "forgotten:juleth",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:mop_and_bucket",
+      "name": "Mop and Bucket",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:wet_floor"
+        }
+      ],
+      "text": "Mark a Wet Floor on the enemy's next empty spot.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_juleth",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:strict_aunt",
+      "name": "Strict Aunt",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy attacks, give it -2|-0 this round.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_juleth",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:telling_off",
+      "name": "Telling Off",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -2,
+          "health": -1,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "vulnerable",
+          "duration": "round"
+        }
+      ],
+      "text": "Give an enemy -2|-1 and Vulnerable this round.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_juleth",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:caretaker",
+      "name": "Caretaker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "side": "enemy",
+              "at": "next_empty",
+              "keyword": "forgotten:dust_sheet"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Mark a Dust Sheet on the enemy's next empty spot.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_juleth",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:polish_the_floor",
+      "name": "Polish the Floor",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:polish"
+        },
+        {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:wet_floor"
+        }
+      ],
+      "text": "Mark a Polish and a Wet Floor.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_juleth",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:laundry_lady",
+      "name": "Laundry Lady",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Frostbite the strongest enemy.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_juleth",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:sharp_tongue",
+      "name": "Sharp Tongue",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:bleach"
+        }
+      ],
+      "text": "Deal 3 to an enemy. Mark a Bleach.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_juleth",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:feather_duster_sprite",
+      "name": "Feather Duster Sprite",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:wet_floor"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:bleach"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:polish"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:dust_sheet"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:tidy_away"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Mark a random Spot.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_juleth",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:professor",
+      "name": "Professor Edric Hearthwell",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "keywords": [
+        "forgotten:lab_bench"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "study",
+              "target": "all_enemies"
+            }
+          ]
+        }
+      ],
+      "text": "Enemy keywords go in your Notebook. When summoned: Study every enemy. Signature Move, Lab Bench (1 mana): Grant your strongest follower a Notebook keyword and +1|+1. Level up: 4 Notebook keywords.",
+      "level_up": {
+        "counter": "studied",
+        "at_least": 4,
+        "into": "forgotten:professor_2"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      },
+      "move": {
+        "name": "Lab Bench",
+        "cost": 1,
+        "text": "Grant your strongest follower a keyword from your Notebook and +1|+1.",
+        "effects": [
+          {
+            "op": "grant_studied",
+            "target": "strongest_ally_follower",
+            "count": 1
+          },
+          {
+            "op": "buff",
+            "target": "strongest_ally_follower",
+            "power": 1,
+            "health": 1,
+            "duration": "permanent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "forgotten:professor_2",
+      "name": "Professor Hearthwell, Senior Chemist",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "forgotten:lab_bench"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "study",
+              "target": "all_enemies"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Study every enemy. Signature Move, Lab Bench (1 mana): Grant your strongest follower 2 Notebook keywords, Antidote and +1|+1. Level up: 7 Notebook keywords.",
+      "level_up": {
+        "counter": "studied",
+        "at_least": 7,
+        "into": "forgotten:professor_3"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      },
+      "move": {
+        "name": "Lab Bench",
+        "cost": 1,
+        "text": "Grant your strongest follower 2 keywords from your Notebook, Antidote and +1|+1.",
+        "effects": [
+          {
+            "op": "grant_studied",
+            "target": "strongest_ally_follower",
+            "count": 2
+          },
+          {
+            "op": "grant_keyword",
+            "target": "strongest_ally_follower",
+            "keyword": "forgotten:antidote",
+            "duration": "permanent"
+          },
+          {
+            "op": "buff",
+            "target": "strongest_ally_follower",
+            "power": 1,
+            "health": 1,
+            "duration": "permanent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "forgotten:professor_3",
+      "name": "Professor Hearthwell, Grand Formula",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 9,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "forgotten:lab_bench",
+        "forgotten:antidote"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "study",
+              "target": "all_enemies"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "forgotten:antidote",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Study every enemy and grant your followers Antidote. Signature Move, Grand Formula (1 mana): Grant your allies a Notebook keyword, Antidote and +1|+1.",
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      },
+      "move": {
+        "name": "Grand Formula",
+        "cost": 1,
+        "text": "Grant your followers a keyword from your Notebook, Antidote and +1|+1.",
+        "effects": [
+          {
+            "op": "grant_studied",
+            "target": "all_allies",
+            "count": 1
+          },
+          {
+            "op": "grant_keyword",
+            "target": "all_allies",
+            "keyword": "forgotten:antidote",
+            "duration": "permanent"
+          },
+          {
+            "op": "buff",
+            "target": "all_allies",
+            "power": 1,
+            "health": 1,
+            "duration": "permanent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "forgotten:lab_assistant",
+      "name": "Lab Assistant",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "study",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "notebook"
+                  },
+                  "op": ">=",
+                  "right": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Study the strongest enemy. Draw 1 if your Notebook has 3+ keywords.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:litmus_test",
+      "name": "Litmus Test",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "targets": [
+        "enemy_unit",
+        "ally_unit"
+      ],
+      "effects": [
+        {
+          "op": "study",
+          "target": "chosen"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen2",
+          "keyword": "forgotten:antidote",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Study an enemy. Grant an ally Antidote.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:catalyst",
+      "name": "Catalyst",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_studied",
+          "target": "chosen",
+          "count": 2
+        }
+      ],
+      "text": "Grant an ally 2 keywords from your Notebook.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:safety_goggles",
+      "name": "Safety Goggles",
+      "type": "equipment",
+      "cost": 1,
+      "power": 0,
+      "health": 2,
+      "keywords": [
+        "spellshield",
+        "forgotten:antidote"
+      ],
+      "text": "",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:peer_review",
+      "name": "Peer Review",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "study",
+          "target": "all_enemies"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": {
+            "div": [
+              {
+                "count": "notebook"
+              },
+              2
+            ]
+          },
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Study every enemy. Grant your followers +1|+0 for each 2 Notebook keywords this round.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:research_fellow",
+      "name": "Research Fellow",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "forgotten:antidote"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_studied",
+              "target": "self",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me a Notebook keyword.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:home_laboratory",
+      "name": "Home Laboratory",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "study",
+              "target": "all_enemies"
+            },
+            {
+              "op": "grant_studied",
+              "target": "weakest_ally",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Study every enemy. Grant your weakest ally a Notebook keyword.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:titration",
+      "name": "Titration",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "targets": [
+        "enemy_unit",
+        "ally_unit"
+      ],
+      "effects": [
+        {
+          "op": "study",
+          "target": "chosen"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen2",
+          "keyword": "forgotten:antidote",
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_studied",
+          "target": "chosen2",
+          "count": 2
+        }
+      ],
+      "text": "Study an enemy. Grant an ally Antidote and 2 Notebook keywords.",
+      "champion_spell_of": "forgotten:professor",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:bookworm",
+      "name": "Bookworm",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "study",
+              "target": "all_enemies"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Study every enemy.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_professor",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:hypothesis",
+      "name": "Hypothesis",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "study",
+          "target": "strongest_enemy"
+        }
+      ],
+      "text": "Draw 1. Study the strongest enemy.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_professor",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:lab_technician",
+      "name": "Lab Technician",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "forgotten:antidote",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your other followers Antidote.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_professor",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:neutralise",
+      "name": "Neutralise",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "silence",
+          "target": "chosen"
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        }
+      ],
+      "text": "Silence an enemy and deal 2 to it.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_professor",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:absent_minded_genius",
+      "name": "Absent-Minded Genius",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "forgotten:antidote"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_studied",
+              "target": "self",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant me 2 Notebook keywords.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_professor",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:eureka",
+      "name": "Eureka!",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "grant_studied",
+          "target": "all_allies",
+          "count": 1
+        }
+      ],
+      "text": "Draw 2. Grant your followers a Notebook keyword.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_professor",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:grad_student",
+      "name": "Grad Student",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "study",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Study the strongest enemy and grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_professor",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:lab_coat",
+      "name": "Lab Coat",
+      "type": "equipment",
+      "cost": 2,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "forgotten:antidote"
+      ],
+      "text": "",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_professor",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:drystan",
+      "name": "Drystan Fairweather",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:evelune"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon Little Evelune. When you teach a Lesson: Grant me +1|+1. Level up: Teach 3 Lessons.",
+      "level_up": {
+        "counter": "lessons",
+        "at_least": 3,
+        "into": "forgotten:drystan_2"
+      },
+      "subtypes": [
+        "kin"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:drystan_2",
+      "name": "Drystan, Head of Year",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:evelune"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "torchbearer"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "torchbearer"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:lesson",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon Little Evelune if she isn't here. When you teach a Lesson: Grant me and Evelune +1|+1. Round Start: Your Lessons cost 1 less. Level up: Teach 6 Lessons.",
+      "level_up": {
+        "counter": "lessons",
+        "at_least": 6,
+        "into": "forgotten:drystan_3"
+      },
+      "subtypes": [
+        "kin"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:drystan_3",
+      "name": "Drystan, the Old Hand",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:evelune_3"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "torchbearer"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "torchbearer"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:lesson",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon Evelune if she isn't here. When you teach a Lesson: Grant me and Evelune +2|+2 and draw 1. Round Start: Your Lessons cost 1 less.",
+      "subtypes": [
+        "kin"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:evelune",
+      "name": "Little Evelune",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "forgotten:evelune_2",
+              "keep": true
+            }
+          ]
+        }
+      ],
+      "text": "When your champion levels up, I grow up and keep everything I've learned.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "torchbearer"
+      ],
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:evelune_2",
+      "name": "Evelune, the Student",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "forgotten:evelune_3",
+              "keep": true
+            }
+          ]
+        }
+      ],
+      "text": "When your champion levels up, I grow up and keep everything I've learned.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "torchbearer"
+      ],
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:evelune_3",
+      "name": "Evelune Fairweather, Torchbearer",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Grant your allies +1|+1.",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "torchbearer"
+      ],
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:lesson_courage",
+      "name": "Lesson: Courage",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "challenger",
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "lessons",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "everywhere": true
+        }
+      ],
+      "text": "Teach Evelune +1|+1 and Challenger Everywhere for this adventure. Grant your champions +1|+1.",
+      "subtypes": [
+        "lesson"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:lesson_kindness",
+      "name": "Lesson: Kindness",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "lifesteal",
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "lessons",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "everywhere": true
+        }
+      ],
+      "text": "Teach Evelune +0|+1 and Lifesteal Everywhere for this adventure. Grant your champions +1|+1.",
+      "subtypes": [
+        "lesson"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:lesson_patience",
+      "name": "Lesson: Patience",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "regeneration",
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "lessons",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "everywhere": true
+        }
+      ],
+      "text": "Teach Evelune +0|+2 and Regeneration Everywhere for this adventure. Grant your champions +1|+1.",
+      "subtypes": [
+        "lesson"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:lesson_stand_tall",
+      "name": "Lesson: Stand Tall",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "tough",
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "lessons",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "everywhere": true
+        }
+      ],
+      "text": "Teach Evelune +1|+2 and Tough Everywhere for this adventure. Grant your champions +1|+1.",
+      "subtypes": [
+        "lesson"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:lesson_never_give_up",
+      "name": "Lesson: Never Give Up",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "deathless",
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "lessons",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "everywhere": true
+        }
+      ],
+      "text": "Teach Evelune +1|+1 and Deathless Everywhere for this adventure. Grant your champions +1|+1.",
+      "subtypes": [
+        "lesson"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:teaching_assistant",
+      "name": "Teaching Assistant",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ]
+        }
+      ],
+      "text": "When you teach a Lesson: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:parents_evening",
+      "name": "Parents' Evening",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "forgotten:evelune",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "torchbearer"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "subtype": "lesson"
+        }
+      ],
+      "text": "Teach Evelune +2|+2 Everywhere for this adventure. Draw a Lesson. Summon Little Evelune if she isn't here.",
+      "champion_spell_of": "forgotten:drystan",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:lesson_speak_up",
+      "name": "Lesson: Speak Up",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "fearsome",
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "lessons",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "everywhere": true
+        }
+      ],
+      "text": "Teach Evelune +1|+0 and Fearsome Everywhere for this adventure. Grant your champions +1|+1.",
+      "subtypes": [
+        "lesson"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      },
+      "support_of": "forgotten:champ_drystan"
+    },
+    {
+      "id": "forgotten:lesson_look_both_ways",
+      "name": "Lesson: Look Both Ways",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "elusive",
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "add_counter",
+          "counter": "lessons",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "everywhere": true
+        }
+      ],
+      "text": "Teach Evelune +1|+1 and Elusive Everywhere for this adventure. Grant your champions +1|+1.",
+      "subtypes": [
+        "lesson"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      },
+      "support_of": "forgotten:champ_drystan"
+    },
+    {
+      "id": "forgotten:school_crossing_warden",
+      "name": "Crossing Warden",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "torchbearer",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant Evelune Everywhere +1|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_drystan",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:gold_star",
+      "name": "Gold Star",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +2|+2.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_drystan",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:head_teacher",
+      "name": "Head Teacher",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "lesson"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a Lesson.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_drystan",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:bedtime_story",
+      "name": "Bedtime Story",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "all_allies",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Heal your allies 2 and draw 1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_drystan",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:school_friend",
+      "name": "School Friend",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ]
+        }
+      ],
+      "text": "When you teach a Lesson: Grant me +1|+0.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_drystan",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:report_card",
+      "name": "Report Card",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "torchbearer",
+          "everywhere": true,
+          "scope": "adventure"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Teach Evelune +1|+1 Everywhere for this adventure. Grant your allies +1|+1.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_drystan",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:roll_of_carpet",
+      "name": "Roll of Carpet",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:wipe_your_feet",
+      "name": "Wipe Your Feet",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "mark_spot",
+          "target": "chosen",
+          "keyword": "forgotten:doormat"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Lay a Doormat under an ally. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "anvil",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:nosy_neighbour",
+      "name": "Nosy Neighbour",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "side": "enemy",
+              "at": "next_empty",
+              "keyword": "forgotten:polish"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Mark a Polish on the enemy's next empty spot.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:slippery_when_wet",
+      "name": "Slippery When Wet",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:wet_floor",
+          "count": 2
+        }
+      ],
+      "text": "Mark 2 Wet Floors on the enemy's empty spots.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:chemistry_teacher",
+      "name": "Chemistry Teacher",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "forgotten:antidote"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "study",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Study the strongest enemy.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:trial_and_error",
+      "name": "Trial and Error",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_studied",
+          "target": "chosen",
+          "count": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally a Notebook keyword and +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "eye",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:supply_teacher",
+      "name": "Supply Teacher",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "lesson"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a Lesson.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:school_trip",
+      "name": "School Trip",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant your followers +1|+1 this round. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "sun",
+        "hue": 35
+      }
+    }
+  ]
+}

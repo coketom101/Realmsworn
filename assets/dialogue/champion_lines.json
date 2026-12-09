@@ -2541,6 +2541,86 @@
     "Snake eyes for you. Again."
    ]
   },
+  "forgotten:drystan": {
+   "champion": "forgotten:champ_drystan",
+   "name": "Drystan Fairweather",
+   "play": [
+    "Right, class. Today's lesson: courage."
+   ],
+   "level": [
+    "She's ready. I always knew she would be."
+   ]
+  },
+  "forgotten:emberlyn": {
+   "champion": "forgotten:champ_emberlyn",
+   "name": "Emberlyn Hushwood",
+   "play": [
+    "Stay close, you two. I'll be right here."
+   ],
+   "level": [
+    "Look at you both. Such brave boys."
+   ]
+  },
+  "forgotten:jalena": {
+   "champion": "forgotten:champ_jalena",
+   "name": "Jalena Goldcrest",
+   "play": [
+    "I'll say it once more, nicely."
+   ],
+   "level": [
+    "I told you. I always tell you."
+   ]
+  },
+  "forgotten:jarek": {
+   "champion": "forgotten:champ_jarek",
+   "name": "Jarek Hearthwell",
+   "play": [
+    "Behind me, everyone. I've got you."
+   ],
+   "level": [
+    "Nobody gets past me. Not tonight."
+   ]
+  },
+  "forgotten:juleth": {
+   "champion": "forgotten:champ_juleth",
+   "name": "Juleth Hearthwell",
+   "play": [
+    "Shoes off. I mean it."
+   ],
+   "level": [
+    "Spotless. As it should be."
+   ]
+  },
+  "forgotten:professor": {
+   "champion": "forgotten:champ_professor",
+   "name": "Professor Edric Hearthwell",
+   "play": [
+    "Fascinating. Let me write that down."
+   ],
+   "level": [
+    "The formula is complete."
+   ]
+  },
+  "forgotten:tad": {
+   "champion": "forgotten:champ_tad",
+   "name": "Tad Hearthwell",
+   "play": [
+    "Pass me the tape. I've got an idea."
+   ],
+   "level": [
+    "We're gonna need a bigger garage!"
+   ]
+  },
+  "forgotten:tamlin": {
+   "champion": "forgotten:champ_tamlin",
+   "name": "Tamlin Hearthwell",
+   "play": [
+    "I'm sure we can sort this out nicely."
+   ],
+   "level": [
+    "Okay. Okay. Deep breaths. I've got this."
+   ]
+  },
   "hellbreak:ambrose": {
    "champion": "hellbreak:champ_ambrose",
    "name": "Ambrose Holt",

@@ -1,0 +1,130 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "forgotten:foe_nosy_neighbours",
+   "name": "Twitching Curtains",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Grant your weakest ally +0|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "forgotten:foe_parish_council",
+   "name": "Any Other Business",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Give the strongest enemy -1|-0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "forgotten:foe_fog_at_the_end_of_the_street",
+   "name": "Lamps Out",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Grant your allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "forgotten:foe_school_run_stampede",
+   "name": "Late for School",
+   "rarity": "rare",
+   "text": "Elite power. Round Start: Grant your allies Quick Attack this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "quick_attack",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  },
+  {
+   "id": "forgotten:foe_car_boot_sale",
+   "name": "Bargain Bin",
+   "rarity": "epic",
+   "text": "Elite power. Round Start: Grant your strongest ally +2|+0 and Tough this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "tough",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_legion"
+  }
+ ]
+}

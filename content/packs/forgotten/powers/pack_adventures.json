@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "forgotten:boss_last_game_of_the_night",
+      "name": "The Last Game of the Night",
+      "rarity": "legendary",
+      "text": "Boss power. Round Start: Grant your allies +1|+1. At half health: Allies get +2|+2 and Tough. Heal 5 Nexus.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

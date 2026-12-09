@@ -251,7 +251,7 @@ Any stolen loot card is remembered in the thief's persist `loot_stolen`, and an 
 Words added for the fifteen court champions of the Torment, Eternal Light and Revelation packs (tests/suites/court_engine.gd):
 - `discard` and `shuffle_into_deck` take `side: "enemy"`: your opponent discards (counter `enemy_discards` for you, trigger `enemy_discards`), or the cards go into their deck. `shuffle_into_deck` `within: N` puts each card among the top N.
 - `steal_unit` with `until: "round_end"` borrows a unit: it fights for you and goes home at Round End (`Combat.return_borrowed`; a unit with no room at home is lost). Counter `units_borrowed`. `mark`: a keyword the unit wears this round (Puppet).
-- Follower targets: `strongest_enemy_follower`, `weakest_enemy_follower`, `random_enemy_follower`, `weakest_ally_follower` (never champions).
+- Follower targets: `strongest_enemy_follower`, `weakest_enemy_follower`, `random_enemy_follower`, `weakest_ally_follower`, `strongest_ally_follower` (never champions).
 - `nexus_damaged` fires for the side whose Nexus took damage, with `{"event_amount": true}` = the damage. Counters `nexus_hits` and `nexus_hits_round`.
 - Healing a Nexus past full counts `nexus_overhealed` and fires `nexus_overheals` with the extra as `event_amount`.
 - `you_heal` carries the healing done as `event_amount` (event unit -1 when it was your Nexus).
@@ -490,3 +490,11 @@ Broad ideas from other card games rebuilt under our own names and rules (tools/c
   its `on_unveil` abilities run; trigger `ally_unveils`, counters `veiled`, `unveils`. Op `unveil {target}` turns
   them up for free. Only the owner's screen names the real card (main._tile_info subtitle).
 - Tests: tests/suites/mechanics_batch1..3.gd, design_space_batch1..2.gd.
+
+## The Forgotten One (2026-12-09, pack `forgotten`)
+- **Spots** (Juleth, Jarek's Rugs): `mark_spot {side: own|enemy (default enemy), at: next_empty|all_empty|random_empty, count, target, keyword, keep}` marks board positions with a keyword. A mark under a standing unit springs at once; one on an empty position waits in `players[side].spots` until a unit arrives there (Combat.summon -> `_spot_arrival`). Springing grants the keyword (a stack if stacking), runs the unit's `on_spot` abilities (the keyword's own abilities do the work), counts `spots_sprung` for the marker and fires `spot_springs` for them. A sprung mark is gone unless made with `keep` or the marker has counter `spots_keep`. Count `spots` = marks on the enemy side.
+- **Notebook** (the Professor): with counter `notebook_open`, every keyword on an enemy unit that comes into play goes into `players[p].notebook` once (counter `studied`). Op `study {target}` (default all_enemies) reads units now. Op `grant_studied {target, count, duration}` hands out random Notebook keywords the target lacks (never harmful ones or Combat.NOT_GIVEN). Count `notebook` = Notebook size.
+- **Antidote**: a keyword with `"antidote": true`. When its unit fights, its foe loses every keyword in the Antidote side's Notebook, for good (counter `antidotes`).
+- **Shy**: a keyword with `"no_attack": true` keeps its unit from attacking (Combat.can_be_attacker); it still blocks.
+- **Growing up**: `transform {keep: true}` keeps every keyword and stack the unit had as well as the new card's (Evelune).
+- Target `strongest_ally_follower` (your strongest non-champion unit).

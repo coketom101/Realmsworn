@@ -3034,6 +3034,132 @@
    "note": "keyword fleeting"
   },
   {
+   "id": "kw_forgotten_antidote",
+   "kind": "sfx",
+   "sound": "kw:forgotten:antidote",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Antidote: a little glass vial uncorked and a calming bubbly fizz, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:antidote"
+  },
+  {
+   "id": "kw_forgotten_bleach",
+   "kind": "sfx",
+   "sound": "kw:forgotten:bleach",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Bleach: a spray bottle squirt and a sharp fizzing hiss, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:bleach"
+  },
+  {
+   "id": "kw_forgotten_devoted",
+   "kind": "sfx",
+   "sound": "kw:forgotten:devoted",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Devoted: a warm heartbeat thump with a gentle sparkle, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:devoted"
+  },
+  {
+   "id": "kw_forgotten_doormat",
+   "kind": "sfx",
+   "sound": "kw:forgotten:doormat",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Doormat: boots being wiped hard on a bristly doormat, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:doormat"
+  },
+  {
+   "id": "kw_forgotten_dust_sheet",
+   "kind": "sfx",
+   "sound": "kw:forgotten:dust_sheet",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Dust Sheet: a big cloth sheet flapping down over furniture, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:dust_sheet"
+  },
+  {
+   "id": "kw_forgotten_hearth_rug",
+   "kind": "sfx",
+   "sound": "kw:forgotten:hearth_rug",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Hearth Rug: a cosy crackling fireplace and a soft cushion flump, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:hearth_rug"
+  },
+  {
+   "id": "kw_forgotten_insisted",
+   "kind": "sfx",
+   "sound": "kw:forgotten:insisted",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Insisted: a firm finger tapping a table three times, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:insisted"
+  },
+  {
+   "id": "kw_forgotten_lab_bench",
+   "kind": "sfx",
+   "sound": "kw:forgotten:lab_bench",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Lab Bench: glass test tubes clinking and a bunsen burner whoomph, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:lab_bench"
+  },
+  {
+   "id": "kw_forgotten_polish",
+   "kind": "sfx",
+   "sound": "kw:forgotten:polish",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Polish: a cloth squeaking as it buffs a shiny surface, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:polish"
+  },
+  {
+   "id": "kw_forgotten_shy",
+   "kind": "sfx",
+   "sound": "kw:forgotten:shy",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Shy: a quick nervous gulp and a soft shuffle backwards, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:shy"
+  },
+  {
+   "id": "kw_forgotten_thick_pile",
+   "kind": "sfx",
+   "sound": "kw:forgotten:thick_pile",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Thick Pile: a deep plush carpet squish under a heavy boot, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:thick_pile"
+  },
+  {
+   "id": "kw_forgotten_tidy_away",
+   "kind": "sfx",
+   "sound": "kw:forgotten:tidy_away",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Tidy Away: toys swept into a box and the lid snapping shut, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:tidy_away"
+  },
+  {
+   "id": "kw_forgotten_underlay",
+   "kind": "sfx",
+   "sound": "kw:forgotten:underlay",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Underlay: a soft rug being unrolled across a wooden floor, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:underlay"
+  },
+  {
+   "id": "kw_forgotten_wet_floor",
+   "kind": "sfx",
+   "sound": "kw:forgotten:wet_floor",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Wet Floor: a squeaky trainer slipping on a wet tiled floor, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword forgotten:wet_floor"
+  },
+  {
    "id": "kw_formidable",
    "kind": "sfx",
    "sound": "kw:formidable",
@@ -3644,6 +3770,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Very short accent as a card from the final revelation is played: a cosmic hum, a reversed swell and a deep otherworldly boom. Under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "region accent the final revelation"
+  },
+  {
+   "id": "theme_the_forgotten_one",
+   "kind": "sfx",
+   "sound": "theme:the forgotten one",
+   "seconds": 0.8,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Very short accent as a card from the forgotten one is played: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. Under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "region accent the forgotten one"
   },
   {
    "id": "theme_the_gaslit_veil",
@@ -6038,6 +6173,78 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Wynn Ashgrave. Character: Wynn reads the future in thrown knucklebones and has never been wrong about the odds. Sound palette: war drums, low brass and a harsh blood-red arena feel. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion expansion1:wynn"
+  },
+  {
+   "id": "champ_forgotten_drystan",
+   "kind": "sfx",
+   "sound": "champ:forgotten:drystan",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Drystan Fairweather. Character: a teacher holding up a torch to light the way for his young pupil Sound palette: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion forgotten:drystan"
+  },
+  {
+   "id": "champ_forgotten_emberlyn",
+   "kind": "sfx",
+   "sound": "champ:forgotten:emberlyn",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Emberlyn Hushwood. Character: a gentle heroine who calls her two loyal little dachshunds to her side Sound palette: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion forgotten:emberlyn"
+  },
+  {
+   "id": "champ_forgotten_jalena",
+   "kind": "sfx",
+   "sound": "champ:forgotten:jalena",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Jalena Goldcrest. Character: a glamorous woman with designer handbags who always gets her way Sound palette: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion forgotten:jalena"
+  },
+  {
+   "id": "champ_forgotten_jarek",
+   "kind": "sfx",
+   "sound": "champ:forgotten:jarek",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Jarek Hearthwell. Character: a carpet fitter who rolls out rugs to shield his family Sound palette: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion forgotten:jarek"
+  },
+  {
+   "id": "champ_forgotten_juleth",
+   "kind": "sfx",
+   "sound": "champ:forgotten:juleth",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Juleth Hearthwell. Character: a house-proud mother who mops, sprays and polishes every enemy spot Sound palette: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion forgotten:juleth"
+  },
+  {
+   "id": "champ_forgotten_professor",
+   "kind": "sfx",
+   "sound": "champ:forgotten:professor",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Professor Edric Hearthwell. Character: a mad-scientist professor with bubbling test tubes and a notebook Sound palette: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion forgotten:professor"
+  },
+  {
+   "id": "champ_forgotten_tad",
+   "kind": "sfx",
+   "sound": "champ:forgotten:tad",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Tad Hearthwell. Character: a small inventor who builds bottle rockets, box tanks and wind-up robots Sound palette: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion forgotten:tad"
+  },
+  {
+   "id": "champ_forgotten_tamlin",
+   "kind": "sfx",
+   "sound": "champ:forgotten:tamlin",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Tamlin Hearthwell. Character: a kind young man who snaps into a furious goblin-like rage form Sound palette: a front door opening onto a warm lit hallway, a happy dog bark and a kettle click. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion forgotten:tamlin"
   },
   {
    "id": "champ_hellbreak_ambrose",

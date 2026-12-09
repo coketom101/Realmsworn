@@ -55,6 +55,17 @@ PLAIN_FIXES = [
 ]
 # Texts allowed past their length limit, with the reason (a person decided they cannot get shorter).
 LONG_OK = {
+    # The Forgotten One (2026-12-09): forms name their dogs, Rugs, Spots or Lab Bench move plus the level-up
+    "forgotten:emberlyn": "summons both dogs, their Devoted and the Protective strike",
+    "forgotten:emberlyn_2": "Devoted, the Protective strike and bringing the dogs back",
+    "forgotten:emberlyn_3": "Devoted with Challenger, the Protective strike and bringing the dogs back",
+    "forgotten:jarek": "Rugs, the Barrier shield and its growth",
+    "forgotten:jarek_2": "the Barrier shield, Rugs and the growth on a broken Barrier",
+    "forgotten:juleth": "her first Spot, the Round Start Spot and the Telling Off",
+    "forgotten:juleth_2": "two Spots, Vulnerable on a sprung Spot and the Telling Off",
+    "forgotten:juleth_3": "Spots that never fade, their burst and the Telling Off",
+    "forgotten:professor": "the Notebook, the study and the Lab Bench move",
+    "forgotten:drystan_2": "Evelune's return, the Lesson growth and cheaper Lessons",
     "expansion1:hrimgard": "the colossus's burial needs its count, its floor of 3 and its awake form (Thyra, 2026-12-07)",
     "expansion1:hrimgard_awake": "the burial and the two-part win (Thyra, 2026-12-07)",
     "expansion1:chime": "names the six blessings a Chime can give (Celandine, 2026-12-07)",

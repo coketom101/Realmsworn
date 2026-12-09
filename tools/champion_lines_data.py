@@ -300,7 +300,19 @@ _H = {
     "gorrow": ("Last train home. All aboard.", "Next stop: nowhere."),
 }
 
-for _pack, _rows in [("beyond", _B), ("expansion1", _E), ("hellbreak", _H)]:
+# ---------- The Forgotten One ----------
+_F = {
+    "emberlyn": ("Stay close, you two. I'll be right here.", "Look at you both. Such brave boys."),
+    "tamlin": ("I'm sure we can sort this out nicely.", "Okay. Okay. Deep breaths. I've got this."),
+    "tad": ("Pass me the tape. I've got an idea.", "We're gonna need a bigger garage!"),
+    "jalena": ("I'll say it once more, nicely.", "I told you. I always tell you."),
+    "jarek": ("Behind me, everyone. I've got you.", "Nobody gets past me. Not tonight."),
+    "juleth": ("Shoes off. I mean it.", "Spotless. As it should be."),
+    "professor": ("Fascinating. Let me write that down.", "The formula is complete."),
+    "drystan": ("Right, class. Today's lesson: courage.", "She's ready. I always knew she would be."),
+}
+
+for _pack, _rows in [("beyond", _B), ("expansion1", _E), ("hellbreak", _H), ("forgotten", _F)]:
     for _k, _v in _rows.items():
         LINES["%s:champ_%s" % (_pack, _k)] = _v
 

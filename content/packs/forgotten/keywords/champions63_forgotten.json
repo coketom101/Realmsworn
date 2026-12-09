@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "forgotten:shy",
+      "name": "Shy",
+      "text": "I can't attack.",
+      "ai_value": -0.2,
+      "board_fx": "runes",
+      "no_attack": true
+    },
+    {
+      "id": "forgotten:devoted",
+      "name": "Devoted",
+      "text": "Devoted N: I have +N|+N.",
+      "stacking": true,
+      "ai_value": 1.0,
+      "board_fx": "sparks",
+      "stat_per_stack": {
+        "power": 1,
+        "health": 1
+      }
+    },
+    {
+      "id": "forgotten:insisted",
+      "name": "Insisted",
+      "text": "Insisted N: Round Start: I take N damage.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": {
+                "stacks": "forgotten:insisted"
+              }
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "harmful": true,
+      "ai_value": -1.0,
+      "board_fx": "chains"
+    }
+  ]
+}

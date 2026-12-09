@@ -143,6 +143,13 @@ PLACES = {
         "demon hunt in the streets, fast driving riff rock with industrial drums and stabbing organ, 150 bpm",
         "rooftop duel in a thunderstorm, aggressive syncopated guitar riffs, double-kick drums and choir hits, 160 bpm",
         "demon lord boss, crushing down-tuned guitars, full pipe organ and huge dark choir, menacing and grand, 120 bpm"),
+    "The Forgotten One": ("the_forgotten_one",
+        "a cosy modern town at dusk, family homes with warm lit windows; acoustic guitar, upright piano, pizzicato "
+        "strings, soft brushed drums, glockenspiel and a warm small orchestra",
+        "quiet streets at dusk with lights coming on, gentle fingerpicked acoustic guitar and soft piano, homely and warm, 84 bpm",
+        "playful family squabble, bouncy pizzicato strings, hand claps and upbeat acoustic strumming, cheeky and bright, 128 bpm",
+        "board game night gets heated, driving folk-rock with stomping drums, fiddle runs and piano stabs, 140 bpm",
+        "last game of the night showdown, big warm orchestra with pounding timpani, choir and soaring strings, heroic and homely, 118 bpm"),
     # ---- Astralab packs ----
     "Reign of Torment": ("reign_of_torment",
         "cruel tyrant's black iron realm; low choir, organ, distorted cellos, chains and metal percussion, violet darkness",

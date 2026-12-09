@@ -82,7 +82,7 @@ func test_final_forms_are_stronger_and_explained():
 		check(not l3.has("level_up"), pair[1] + " is the last form")
 		names[l3["name"]] = names.get(l3["name"], 0) + 1
 	for n in names:
-		check(names[n] == 1 or n == "Oren, Every Face" or n == "Rosalind, the Whole Song", "final form name used once: " + n)
+		check(names[n] == 1 or n == "Oren, Every Face" or n == "Rosalind, the Whole Song" or n == "Tam and Grim, at Peace", "final form name used once: " + n)
 	completed = true
 
 # Each levelled form becomes its final form once its counter is reached (on the board, with no other help).

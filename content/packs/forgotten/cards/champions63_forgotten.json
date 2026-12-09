@@ -1,0 +1,4832 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "forgotten:emberlyn",
+      "name": "Emberlyn Hushwood",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "forgotten:shy"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:shadow"
+            },
+            {
+              "op": "summon",
+              "card": "forgotten:phoenix"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "forgotten:devoted",
+              "amount": 1,
+              "with_subtype": "dog",
+              "count_as": "devotion",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "subtype_count": "dog"
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "protects",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon Shadow and Phoenix. Round Start: Your dogs gain 1 Devoted Everywhere. When I take damage: Deal 1 to the strongest enemy for each dog. Level up: Your dogs gained 6 Devoted.",
+      "level_up": {
+        "counter": "devotion",
+        "at_least": 6,
+        "into": "forgotten:emberlyn_2"
+      },
+      "subtypes": [
+        "kin"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:emberlyn_2",
+      "name": "Emberlyn, Brave Heart",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "forgotten:shy"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "forgotten:devoted",
+              "amount": 2,
+              "with_subtype": "dog",
+              "count_as": "devotion",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "mul": [
+                  2,
+                  {
+                    "subtype_count": "dog"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "protects",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:shadow"
+            },
+            {
+              "op": "summon",
+              "card": "forgotten:phoenix"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "dog"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your dogs gain 2 Devoted Everywhere. When I take damage: Deal 2 to the strongest enemy for each dog. If you have no dogs, summon Shadow and Phoenix at Round End. Level up: Your dogs gained 16 Devoted.",
+      "level_up": {
+        "counter": "devotion",
+        "at_least": 16,
+        "into": "forgotten:emberlyn_3"
+      },
+      "subtypes": [
+        "kin"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:emberlyn_3",
+      "name": "Emberlyn, Pack Leader",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "forgotten:shy",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "forgotten:devoted",
+              "amount": 3,
+              "with_subtype": "dog",
+              "count_as": "devotion",
+              "everywhere": true
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "challenger",
+              "duration": "round",
+              "with_subtype": "dog"
+            }
+          ]
+        },
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "mul": [
+                  3,
+                  {
+                    "subtype_count": "dog"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "protects",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:shadow"
+            },
+            {
+              "op": "summon",
+              "card": "forgotten:phoenix"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "dog"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your dogs gain 3 Devoted Everywhere and Challenger this round. When I take damage: Deal 3 to the strongest enemy for each dog. Round End: If you have no dogs, summon Shadow and Phoenix.",
+      "subtypes": [
+        "kin"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:shadow",
+      "name": "Shadow",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "quick_attack",
+        "elusive"
+      ],
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "dog"
+      ],
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:phoenix",
+      "name": "Phoenix",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "tough",
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:phoenix"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "text": "Last Breath: Summon a Phoenix (once a game).",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "dog"
+      ],
+      "token": true,
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:big_hug",
+      "name": "Big Hug",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "forgotten:devoted",
+          "amount": 2
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        }
+      ],
+      "text": "Give an ally 2 Devoted and grant it Barrier this round.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:belly_rubs",
+      "name": "Belly Rubs",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "all_allies",
+          "amount": 3
+        },
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "forgotten:devoted",
+          "amount": 1,
+          "with_subtype": "dog",
+          "count_as": "devotion",
+          "everywhere": true
+        }
+      ],
+      "text": "Heal your allies 3. Your dogs gain 1 Devoted Everywhere.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:cosy_blanket",
+      "name": "Cosy Blanket",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "spellshield",
+          "duration": "permanent",
+          "with_subtype": "dog",
+          "everywhere": true
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent",
+          "with_subtype": "dog",
+          "everywhere": true
+        }
+      ],
+      "text": "Grant your dogs Everywhere SpellShield and +0|+2.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:treat_jar",
+      "name": "Treat Jar",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "dog"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Draw 1. If you have 2 dogs, draw 1 more.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:dog_walker",
+      "name": "Dog Walker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "forgotten:devoted",
+              "amount": 1,
+              "with_subtype": "dog",
+              "count_as": "devotion",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your dogs gain 1 Devoted Everywhere.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:garden_gate",
+      "name": "Garden Gate",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "forgotten:devoted",
+              "amount": 1,
+              "with_subtype": "dog",
+              "count_as": "devotion"
+            },
+            {
+              "op": "heal",
+              "target": "ally_champions",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your weakest dog gains 1 Devoted. Heal your champion 2.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:park_regular",
+      "name": "Park Regular",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "dog"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: If you have a dog, grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:walkies",
+      "name": "Walkies!",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_allies",
+          "keyword": "forgotten:devoted",
+          "amount": 2,
+          "with_subtype": "dog",
+          "count_as": "devotion",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "dog"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "everywhere": true
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:shadow"
+            },
+            {
+              "op": "summon",
+              "card": "forgotten:phoenix"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "dog"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "If you have a dog, your dogs gain 2 Devoted Everywhere. If you have no dogs, summon Shadow and Phoenix.",
+      "champion_spell_of": "forgotten:emberlyn",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:rescue_pup",
+      "name": "Rescue Pup",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "forgotten:devoted",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give me 1 Devoted.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "dog"
+      ],
+      "support_of": "forgotten:champ_emberlyn",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:groomer",
+      "name": "Dog Groomer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "forgotten:devoted",
+              "amount": 1,
+              "with_subtype": "dog",
+              "count_as": "devotion",
+              "everywhere": true
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "dog",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your dogs gain 1 Devoted Everywhere and +0|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_emberlyn",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:good_boy",
+      "name": "Good Boy!",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "forgotten:devoted",
+          "amount": 1,
+          "with_subtype": "dog"
+        }
+      ],
+      "text": "Grant an ally +2|+1. If it's a dog, give it 1 Devoted too.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_emberlyn",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:loyal_hound",
+      "name": "Loyal Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "dog"
+      ],
+      "support_of": "forgotten:champ_emberlyn",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:fetch",
+      "name": "Fetch!",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": {
+            "stat": "power",
+            "of": "chosen"
+          }
+        }
+      ],
+      "text": "Deal damage equal to an ally's Power to an enemy.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_emberlyn",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:pet_shop_owner",
+      "name": "Pet Shop Owner",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:rescue_pup"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Rescue Pup.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_emberlyn",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:stay_close",
+      "name": "Stay Close",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "barrier",
+          "duration": "round",
+          "with_subtype": "dog"
+        }
+      ],
+      "text": "Grant your allies +0|+2 and your dogs Barrier this round.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_emberlyn",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:sleepy_dachshund",
+      "name": "Sleepy Dachshund",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "forgotten:devoted",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give me 1 Devoted.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "dog"
+      ],
+      "support_of": "forgotten:champ_emberlyn",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:tamlin",
+      "name": "Tamlin Hearthwell",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "annoyed",
+              "amount": 1
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "forgotten:grimlin",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "annoyed"
+                  },
+                  "op": ">=",
+                  "right": 2
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "stat": "power",
+                "of": "self"
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "annoyed"
+                  },
+                  "op": ">=",
+                  "right": 2
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "tam_snaps",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "annoyed"
+                  },
+                  "op": ">=",
+                  "right": 2
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "annoyed",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "annoyed"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "annoyed"
+                  },
+                  "op": ">=",
+                  "right": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another ally, grant it +0|+1. When the enemy plays 2 cards, I snap into Grimlin and strike the strongest enemy. Level up: Snap 3 times.",
+      "level_up": {
+        "counter": "tam_snaps",
+        "at_least": 3,
+        "into": "forgotten:tamlin_2"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:grimlin",
+      "name": "Grimlin",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "forgotten:tamlin"
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "annoyed",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "annoyed"
+                  },
+                  -1
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Round End: I calm down into Tamlin. Heal your allies 2 and draw 1. Level up: Snap 3 times.",
+      "level_up": {
+        "counter": "tam_snaps",
+        "at_least": 3,
+        "into": "forgotten:grimlin_2"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:tamlin_2",
+      "name": "Tamlin, the Loremaster",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "annoyed",
+              "amount": 1
+            },
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "forgotten:grimlin_2",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "annoyed"
+                  },
+                  "op": ">=",
+                  "right": 2
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "stat": "power",
+                "of": "self"
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "annoyed"
+                  },
+                  "op": ">=",
+                  "right": 2
+                },
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "annoyed"
+                  },
+                  "op": ">=",
+                  "right": 2
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "tam_snaps",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "annoyed"
+                  },
+                  "op": ">=",
+                  "right": 2
+                }
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "annoyed",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "annoyed"
+                  },
+                  -1
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "annoyed"
+                  },
+                  "op": ">=",
+                  "right": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another ally, grant it +1|+1. When the enemy plays 2 cards, I snap into Grimlin Unleashed. Level up: Snap 7 times.",
+      "level_up": {
+        "counter": "tam_snaps",
+        "at_least": 7,
+        "into": "forgotten:tamlin_3"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:grimlin_2",
+      "name": "Grimlin Unleashed",
+      "type": "unit",
+      "cost": 3,
+      "power": 8,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "overwhelm",
+        "fury"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "forgotten:tamlin_2"
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "annoyed",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "annoyed"
+                  },
+                  -1
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When I attack: Grant me +1|+1. Round End: I calm down into Tamlin. Heal your allies 2 and draw 1. Level up: Snap 7 times.",
+      "level_up": {
+        "counter": "tam_snaps",
+        "at_least": 7,
+        "into": "forgotten:tamlin_3"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:tamlin_3",
+      "name": "Tam and Grim, at Peace",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you summon another ally, grant it +1|+1. When the enemy plays a card: Deal 2 to the strongest enemy and grant me +1|+0.",
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:character_sheet",
+      "name": "Character Sheet",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "annoyed",
+          "amount": 1
+        }
+      ],
+      "text": "Draw 1. Tamlin's Patience runs out 1 play sooner.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:comic_shop_haul",
+      "name": "Comic Shop Haul",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "buff_hand",
+          "cards": "hand_units",
+          "power": 1,
+          "health": 1
+        }
+      ],
+      "text": "Draw 2. Grant the units in your hand +1|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:rage_quit",
+      "name": "Rage Quit",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "add_counter",
+          "counter": "annoyed",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 3 to an enemy. Tamlin's Patience runs out 1 play sooner.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:apology_cake",
+      "name": "Apology Cake",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "all_allies",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Heal your allies 3 and grant them +0|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:board_game_buddy",
+      "name": "Board Game Buddy",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your champions Everywhere +0|+2.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:convention_cosplayer",
+      "name": "Convention Cosplayer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When the enemy plays a card: Grant me +1|+0 this round.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:patient_roommate",
+      "name": "Patient Roommate",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "annoyed",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Tamlin's Patience runs out 1 play sooner.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:deep_breath",
+      "name": "Deep Breath",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "ally_champions",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "everywhere": true
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "annoyed",
+          "amount": 1
+        }
+      ],
+      "text": "Grant your champions Everywhere +1|+1 and draw 1. Tamlin's Patience runs out 1 play sooner.",
+      "champion_spell_of": "forgotten:tamlin",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:game_night_host",
+      "name": "Game Night Host",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_hand"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw 1 if the enemy has 2+ cards in hand.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_tamlin",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:count_to_ten",
+      "name": "Count to Ten",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +2|+2 this round.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_tamlin",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:loyal_best_mate",
+      "name": "Loyal Best Mate",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your champions Everywhere +1|+0.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_tamlin",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:tantrum",
+      "name": "Tantrum",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 2 to all enemies.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_tamlin",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:dungeon_master",
+      "name": "Dungeon Master",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When the enemy plays a card: Grant your weakest ally +0|+1.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_tamlin",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:sorry_note",
+      "name": "Sorry Note",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Heal an ally 3 and draw 1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_tamlin",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:rules_lawyer",
+      "name": "Rules Lawyer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "When the enemy plays a spell: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_tamlin",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:red_mist",
+      "name": "Red Mist",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 5,
+      "keywords": [
+        "overwhelm"
+      ],
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_tamlin",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:tad",
+      "name": "Tad Hearthwell",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and Round Start: Build a random Gizmo. Level up: You've built 4 Gizmos.",
+      "level_up": {
+        "counter": "gizmos",
+        "at_least": 4,
+        "into": "forgotten:tad_2"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:tad_2",
+      "name": "Tad, Chief Engineer",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            },
+            {
+              "op": "fuse",
+              "host": [
+                "forgotten:tad_2"
+              ],
+              "partner": "forgotten:evander"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            },
+            {
+              "op": "fuse",
+              "host": [
+                "forgotten:tad_2"
+              ],
+              "partner": "forgotten:evander"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and Round Start: Build 2 random Gizmos, then Evander joins me if he's here. Level up: Evander joins me.",
+      "level_up": {
+        "counter": "fused",
+        "at_least": 1,
+        "into": "forgotten:megabuild"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:megabuild",
+      "name": "The Hearthwell Megabuild",
+      "type": "unit",
+      "cost": 2,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 2,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 0,
+                    "health": 3,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "scout",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "fury",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "designs",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "gizmo"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gizmo"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Build 2 random Gizmos. When you summon a Gizmo, paint a random Design on it and grant your Gizmos +1|+1.",
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:evander",
+      "name": "Evander Hearthwell",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 2,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 0,
+                    "health": 3,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "scout",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "fury",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "designs",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gizmo"
+            }
+          ]
+        },
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "transform",
+              "target": "self",
+              "card": "forgotten:evander_2",
+              "keep": true
+            }
+          ]
+        }
+      ],
+      "text": "When you summon a Gizmo, paint a random Design on it. When Tad levels up, I grow into Evander, Art Director.",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:evander_2",
+      "name": "Evander, Art Director",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 2,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 0,
+                    "health": 3,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "scout",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "fury",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "designs",
+              "amount": 1
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 2,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 0,
+                    "health": 3,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "spellshield",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "scout",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "event_unit",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "event_unit",
+                    "keyword": "fury",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "designs",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gizmo"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon a Gizmo, paint 2 random Designs on it.",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:bottle_rocket",
+      "name": "Bottle Rocket",
+      "type": "unit",
+      "cost": 1,
+      "power": 3,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "gizmo"
+      ],
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:cardboard_tank",
+      "name": "Cardboard Tank",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "gizmo"
+      ],
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:windup_bot",
+      "name": "Wind-Up Bot",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant me +1|+1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "gizmo"
+      ],
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:spare_parts_box",
+      "name": "Spare Parts Box",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:bottle_rocket"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:cardboard_tank"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:windup_bot"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "gizmos",
+          "amount": 1
+        }
+      ],
+      "text": "Build a random Gizmo.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:sketchbook",
+      "name": "Sketchbook",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 2,
+                "health": 0,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "quick_attack",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 0,
+                "health": 3,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "tough",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "spellshield",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 1,
+                "health": 0,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "scout",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "fury",
+                "duration": "permanent"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "designs",
+          "amount": 1
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 2,
+                "health": 0,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "quick_attack",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 0,
+                "health": 3,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "tough",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "spellshield",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 1,
+                "health": 0,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "scout",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "fury",
+                "duration": "permanent"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "designs",
+          "amount": 1
+        }
+      ],
+      "text": "Paint 2 random Designs on an ally.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:duct_tape",
+      "name": "Duct Tape",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "tough",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+2 and Tough.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:garage_workshop",
+      "name": "Garage Workshop",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gizmo"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon a Gizmo, grant it +1|+1.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:remote_control",
+      "name": "Remote Control",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "round",
+          "with_subtype": "gizmo"
+        }
+      ],
+      "text": "Grant your Gizmos +2|+1 this round.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:science_fair_kid",
+      "name": "Science Fair Kid",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Build a random Gizmo.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:weekend_project",
+      "name": "Weekend Project",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:bottle_rocket"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:cardboard_tank"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:windup_bot"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "gizmos",
+          "amount": 1
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:bottle_rocket"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:cardboard_tank"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:windup_bot"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "gizmos",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "gizmo",
+          "everywhere": true
+        }
+      ],
+      "text": "Build 2 random Gizmos. Grant your Gizmos Everywhere +1|+1.",
+      "champion_spell_of": "forgotten:tad",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:scrap_collector",
+      "name": "Scrap Collector",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Build a random Gizmo.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_tad",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:glue_gun",
+      "name": "Glue Gun",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent",
+          "with_subtype": "gizmo",
+          "everywhere": true
+        }
+      ],
+      "text": "Grant your Gizmos Everywhere +0|+2.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_tad",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:model_maker",
+      "name": "Model Maker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gizmo"
+            }
+          ]
+        }
+      ],
+      "text": "When you summon a Gizmo, grant it +1|+0.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_tad",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:instruction_manual",
+      "name": "Instruction Manual",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:bottle_rocket"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:cardboard_tank"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:windup_bot"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "gizmos",
+          "amount": 1
+        }
+      ],
+      "text": "Draw 1. Build a random Gizmo.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_tad",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:tin_robot",
+      "name": "Tin Robot",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "gizmo",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Grant your Gizmos Everywhere +1|+0.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "gizmo"
+      ],
+      "support_of": "forgotten:champ_tad",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:paint_splatter",
+      "name": "Paint Splatter",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 2,
+                "health": 0,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "quick_attack",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 0,
+                "health": 3,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "tough",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "spellshield",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 1,
+                "health": 0,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "scout",
+                "duration": "permanent"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "chosen",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "chosen",
+                "keyword": "fury",
+                "duration": "permanent"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "designs",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        }
+      ],
+      "text": "Paint a random Design on an ally. Deal 1 to all enemies.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_tad",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:big_brother_helper",
+      "name": "Big Kid Helper",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Build 2 random Gizmos.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_tad",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:prototype",
+      "name": "Prototype",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:bottle_rocket"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:cardboard_tank"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:windup_bot"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "gizmos",
+          "amount": 1
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 2,
+                "health": 0,
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "quick_attack",
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 0,
+                "health": 3,
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "tough",
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "spellshield",
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 0,
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "scout",
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "fury",
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "designs",
+          "amount": 1
+        },
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 2,
+                "health": 0,
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "quick_attack",
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 0,
+                "health": 3,
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "tough",
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "spellshield",
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 0,
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "scout",
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              }
+            ],
+            [
+              {
+                "op": "buff",
+                "target": "all_allies",
+                "power": 1,
+                "health": 1,
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              },
+              {
+                "op": "grant_keyword",
+                "target": "all_allies",
+                "keyword": "fury",
+                "duration": "permanent",
+                "with_subtype": "gizmo"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "designs",
+          "amount": 1
+        }
+      ],
+      "text": "Build a random Gizmo and paint 2 random Designs on your Gizmos.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_tad",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:jalena",
+      "name": "Jalena Goldcrest",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "insists",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "forgotten:insisted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 2 to the strongest enemy and give it 1 Insisted. Level up: 2 Insisted enemies died.",
+      "level_up": {
+        "counter": "insists",
+        "at_least": 2,
+        "into": "forgotten:jalena_2"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:jalena_2",
+      "name": "Jalena, Unshakeable",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:luxury",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "insists",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "forgotten:insisted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and Round Start: Deal 2 to the strongest enemy and give it 1 Insisted. Round Start: Your Luxuries cost 1 less. Level up: 5 Insisted enemies died.",
+      "level_up": {
+        "counter": "insists",
+        "at_least": 5,
+        "into": "forgotten:jalena_3"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:jalena_3",
+      "name": "Jalena, First Class",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:luxury",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "insists",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "forgotten:insisted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give every enemy 1 Insisted and deal 2 to the strongest. Your Luxuries cost 1 less. When an Insisted enemy dies, grant me +1|+1.",
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:designer_handbag",
+      "name": "Designer Handbag",
+      "type": "equipment",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Give the strongest enemy 2 Insisted.",
+      "subtypes": [
+        "luxury"
+      ],
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:silk_scarf",
+      "name": "Silk Scarf",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "spellshield"
+      ],
+      "text": "",
+      "subtypes": [
+        "luxury"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:statement_heels",
+      "name": "Statement Heels",
+      "type": "equipment",
+      "cost": 2,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "text": "",
+      "subtypes": [
+        "luxury"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:diamond_earrings",
+      "name": "Diamond Earrings",
+      "type": "equipment",
+      "cost": 2,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Draw 1.",
+      "subtypes": [
+        "luxury"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:holiday",
+      "name": "Holiday",
+      "type": "landmark",
+      "cost": 3,
+      "countdown": 2,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 5
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Countdown 2: Heal your allies 5 and grant them +2|+2.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:make_a_point",
+      "name": "Make a Point",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "forgotten:insisted",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 2 to an enemy and give it 2 Insisted.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:personal_shopper",
+      "name": "Personal Shopper",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_subtype:luxury",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your Luxuries in hand cost 1 less.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:final_word",
+      "name": "Final Word",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "forgotten:insisted",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Stun an enemy and give it 2 Insisted. Draw 1.",
+      "champion_spell_of": "forgotten:jalena",
+      "rarity": "epic",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:stubborn_neighbour",
+      "name": "Stubborn Neighbour",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Insisted.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_jalena",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:strongly_worded_letter",
+      "name": "Strongly Worded Letter",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "forgotten:insisted",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Give an enemy 2 Insisted. Draw 1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_jalena",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:gold_watch",
+      "name": "Gold Watch",
+      "type": "equipment",
+      "cost": 2,
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Gain 2 spell mana.",
+      "subtypes": [
+        "luxury"
+      ],
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_jalena",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:concierge",
+      "name": "Concierge",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1,
+              "subtype": "luxury"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Draw a Luxury.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_jalena",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:speak_to_the_manager",
+      "name": "Speak to the Manager",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "forgotten:insisted",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 3 to an enemy. If it survives, give it 2 Insisted.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_jalena",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:travel_agent",
+      "name": "Travel Agent",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "advance_countdown",
+              "target": "all_ally_landmarks",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Insisted. Advance your landmarks' Countdowns by 1.",
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_jalena",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:lady_who_lunches",
+      "name": "Lady Who Lunches",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your equipped allies +1|+1.",
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "support_of": "forgotten:champ_jalena",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:pearl_necklace",
+      "name": "Pearl Necklace",
+      "type": "equipment",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Heal your allies 2.",
+      "subtypes": [
+        "luxury"
+      ],
+      "rarity": "rare",
+      "region": "The Forgotten One",
+      "support_of": "forgotten:champ_jalena",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:corgi_next_door",
+      "name": "Corgi Next Door",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "forgotten:devoted",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give me 1 Devoted.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "dog"
+      ],
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:cup_of_tea",
+      "name": "Cup of Tea",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Heal an ally 3 and grant it +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "moon",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:comic_collector",
+      "name": "Comic Collector",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "text": "When the enemy plays a spell: Grant me +1|+1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:dice_roll",
+      "name": "Dice Roll",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "random": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 1 to 3 damage to an enemy, then 2 more.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "horns",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:cardboard_knight",
+      "name": "Cardboard Knight",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "subtypes": [
+        "kin",
+        "gizmo"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:weekend_tinkering",
+      "name": "Weekend Tinkering",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "choose_random",
+          "options": [
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:bottle_rocket"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:cardboard_tank"
+              }
+            ],
+            [
+              {
+                "op": "summon",
+                "card": "forgotten:windup_bot"
+              }
+            ]
+          ]
+        },
+        {
+          "op": "add_counter",
+          "counter": "gizmos",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Build a random Gizmo. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "gear",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:costume_jewellery",
+      "name": "Costume Jewellery",
+      "type": "equipment",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When equipped: Grant the wielder +0|+1.",
+      "subtypes": [
+        "luxury"
+      ],
+      "general": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:insist_politely",
+      "name": "Insist Politely",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "forgotten:insisted",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to an enemy and give it 2 Insisted. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    }
+  ]
+}

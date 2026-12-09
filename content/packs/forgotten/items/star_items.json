@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "forgotten:sig_drystan",
+      "name": "Stick of Chalk",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "forgotten:champ_drystan",
+      "archetype": "star_signature",
+      "text": "+1|+2, Challenger and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "challenger",
+        "regeneration"
+      ]
+    },
+    {
+      "id": "forgotten:sig_emberlyn",
+      "name": "Matching Collars",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "forgotten:champ_emberlyn",
+      "archetype": "star_signature",
+      "text": "+1|+2, Tough and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough",
+        "regeneration"
+      ]
+    },
+    {
+      "id": "forgotten:sig_jalena",
+      "name": "Gold Signet Ring",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "forgotten:champ_jalena",
+      "archetype": "star_signature",
+      "text": "+2|+2, SpellShield and Tough.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "spellshield",
+        "tough"
+      ]
+    },
+    {
+      "id": "forgotten:sig_jarek",
+      "name": "Knee-Kicker",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "forgotten:champ_jarek",
+      "archetype": "star_signature",
+      "text": "+2|+2, Tough and Regeneration.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "tough",
+        "regeneration"
+      ]
+    },
+    {
+      "id": "forgotten:sig_juleth",
+      "name": "Yellow Rubber Gloves",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "forgotten:champ_juleth",
+      "archetype": "star_signature",
+      "text": "+1|+3, SpellShield and Tough.",
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "spellshield",
+        "tough"
+      ]
+    },
+    {
+      "id": "forgotten:sig_professor",
+      "name": "Cracked Reading Glasses",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "forgotten:champ_professor",
+      "archetype": "star_signature",
+      "text": "+1|+2, SpellShield and Regeneration.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "spellshield",
+        "regeneration"
+      ]
+    },
+    {
+      "id": "forgotten:sig_tad",
+      "name": "Lucky Goggles",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "forgotten:champ_tad",
+      "archetype": "star_signature",
+      "text": "+2|+1, Quick Attack and Fury.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack",
+        "fury"
+      ]
+    },
+    {
+      "id": "forgotten:sig_tamlin",
+      "name": "Lucky Twenty-Sided Die",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "forgotten:champ_tamlin",
+      "archetype": "star_signature",
+      "text": "+2|+1, Overwhelm and Regeneration.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "overwhelm",
+        "regeneration"
+      ]
+    }
+  ]
+}

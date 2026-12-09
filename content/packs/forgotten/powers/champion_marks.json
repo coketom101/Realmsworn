@@ -1,0 +1,535 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "forgotten:power_mark_emberlyn",
+   "name": "Mark of the Quiet Heart",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a dog, heal your champions 2 and draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "ally_champions",
+       "amount": 2
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "dog"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_tamlin",
+   "name": "Mark of the Earnest",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon another ally, if the enemy has 3+ cards in hand, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_is_other"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemy_hand"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_tad",
+   "name": "Mark of the Workshop",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you've built 3 Gizmos this game, draw 2 (once a game).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "gizmo"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "counter": "gizmos"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_jalena",
+   "name": "Mark of the Unshakeable",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Deal 1 to every Insisted enemy.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1,
+       "with_keyword": "forgotten:insisted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_jarek",
+   "name": "Mark of the Welcome Mat",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Rug springs under an ally, heal your champion 2.",
+   "abilities": [
+    {
+     "trigger": "spot_springs",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "ally_champions",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_ally"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_juleth",
+   "name": "Mark of the Mistress",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an enemy attacks, Frostbite it if it's on a Spot.",
+   "abilities": [
+    {
+     "trigger": "enemy_attacks",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "event_unit"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "any",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "forgotten:wet_floor"
+        },
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "forgotten:bleach"
+        },
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "forgotten:polish"
+        },
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "forgotten:dust_sheet"
+        },
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "forgotten:tidy_away"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_professor",
+   "name": "Mark of the Chemist",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Antidote kills a unit, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "forgotten:antidote"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_drystan",
+   "name": "Mark of the Teacher",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon Evelune, teach her +1|+1 Everywhere for this adventure.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true,
+       "scope": "adventure"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "torchbearer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_emberlyn_6",
+   "name": "Mark of the Pack Leader",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a dog attacks, it gains 1 Devoted.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "event_unit",
+       "keyword": "forgotten:devoted",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "dog"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_tamlin_6",
+   "name": "Mark of the Bus Shelter",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When the enemy plays a unit, deal 1 to it.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "event_unit",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_tad_6",
+   "name": "Mark of the Megabuild",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Gizmo attacks, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "gizmo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_jalena_6",
+   "name": "Mark of First Class",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you equip your champion, grant it Barrier this round and +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "barrier",
+       "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_jarek_6",
+   "name": "Mark of the Head of the House",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally's Barrier breaks, deal 2 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_barrier_breaks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_juleth_6",
+   "name": "Mark of House Rules",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your Spot springs, mark another random Spot.",
+   "abilities": [
+    {
+     "trigger": "spot_springs",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:wet_floor"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:bleach"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:polish"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:dust_sheet"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:tidy_away"
+         }
+        ]
+       ]
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_unit_is_ally"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_professor_6",
+   "name": "Mark of the Grand Formula",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: If your Notebook has 6+ keywords, grant your allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "notebook"
+       },
+       "op": ">=",
+       "right": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten:power_mark_drystan_6",
+   "name": "Mark of the Torch",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant Evelune Everywhere Overwhelm and +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "overwhelm",
+       "duration": "permanent",
+       "with_subtype": "torchbearer",
+       "everywhere": true
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "torchbearer",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

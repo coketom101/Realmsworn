@@ -779,6 +779,30 @@
   "champ:expansion1:wynn": [
    "ai/champ_expansion1_wynn.ogg"
   ],
+  "champ:forgotten:drystan": [
+   "ai/champ_forgotten_drystan.ogg"
+  ],
+  "champ:forgotten:emberlyn": [
+   "ai/champ_forgotten_emberlyn.ogg"
+  ],
+  "champ:forgotten:jalena": [
+   "ai/champ_forgotten_jalena.ogg"
+  ],
+  "champ:forgotten:jarek": [
+   "ai/champ_forgotten_jarek.ogg"
+  ],
+  "champ:forgotten:juleth": [
+   "ai/champ_forgotten_juleth.ogg"
+  ],
+  "champ:forgotten:professor": [
+   "ai/champ_forgotten_professor.ogg"
+  ],
+  "champ:forgotten:tad": [
+   "ai/champ_forgotten_tad.ogg"
+  ],
+  "champ:forgotten:tamlin": [
+   "ai/champ_forgotten_tamlin.ogg"
+  ],
   "champ:hellbreak:ambrose": [
    "ai/champ_hellbreak_ambrose.ogg"
   ],
@@ -1577,6 +1601,48 @@
   "kw:fleeting": [
    "ai/kw_fleeting.ogg"
   ],
+  "kw:forgotten:antidote": [
+   "ai/kw_forgotten_antidote.ogg"
+  ],
+  "kw:forgotten:bleach": [
+   "ai/kw_forgotten_bleach.ogg"
+  ],
+  "kw:forgotten:devoted": [
+   "ai/kw_forgotten_devoted.ogg"
+  ],
+  "kw:forgotten:doormat": [
+   "ai/kw_forgotten_doormat.ogg"
+  ],
+  "kw:forgotten:dust_sheet": [
+   "ai/kw_forgotten_dust_sheet.ogg"
+  ],
+  "kw:forgotten:hearth_rug": [
+   "ai/kw_forgotten_hearth_rug.ogg"
+  ],
+  "kw:forgotten:insisted": [
+   "ai/kw_forgotten_insisted.ogg"
+  ],
+  "kw:forgotten:lab_bench": [
+   "ai/kw_forgotten_lab_bench.ogg"
+  ],
+  "kw:forgotten:polish": [
+   "ai/kw_forgotten_polish.ogg"
+  ],
+  "kw:forgotten:shy": [
+   "ai/kw_forgotten_shy.ogg"
+  ],
+  "kw:forgotten:thick_pile": [
+   "ai/kw_forgotten_thick_pile.ogg"
+  ],
+  "kw:forgotten:tidy_away": [
+   "ai/kw_forgotten_tidy_away.ogg"
+  ],
+  "kw:forgotten:underlay": [
+   "ai/kw_forgotten_underlay.ogg"
+  ],
+  "kw:forgotten:wet_floor": [
+   "ai/kw_forgotten_wet_floor.ogg"
+  ],
   "kw:formidable": [
    "ai/kw_formidable.ogg"
   ],
@@ -1906,6 +1972,9 @@
   ],
   "theme:the final revelation": [
    "ai/theme_the_final_revelation.ogg"
+  ],
+  "theme:the forgotten one": [
+   "ai/theme_the_forgotten_one.ogg"
   ],
   "theme:the gaslit veil": [
    "ai/theme_the_gaslit_veil.ogg"

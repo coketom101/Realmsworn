@@ -1,0 +1,10 @@
+{
+  "id": "forgotten",
+  "name": "The Forgotten One",
+  "version": "1",
+  "author": "Realmsworn",
+  "description": "A modern-day town the Realms left off every map, whose people woke one rainy night with powers shaped by who they already were. Eight original champions: a shy girl and her two dachshunds, a kind man with a temper, two young inventors, the persistent one, the floor fitter, the cleaner, the chemist and the teacher. Original characters and art made for the game.",
+  "dependencies": [
+    "base"
+  ]
+}

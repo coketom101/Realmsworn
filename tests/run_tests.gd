@@ -5494,17 +5494,19 @@ func test_music_library_picks_tracks():
 		seen.append(lib.track_for({"slot": "battle"}))
 	check(seen.slice(0, battle.size()) == battle and seen[-1] == battle[0], "battles rotate through the pool, then start over")
 	var frost = db.adventures["base:adv_frostmere"]
-	check(lib.track_for({"slot": "map", "adventure": frost}) == "base:music_region_frost", "Frostmere's map plays the frost track")
-	check(lib.track_for({"slot": "map", "adventure": db.adventures["base:adv_ashen_road"]}) == "base:music_region_war", "an adventure can be named by a regional track")
-	check(lib.track_for({"slot": "map", "adventure": db.adventures["base:adv_rift_below"]}) == "base:music_region_depths", "The Rift's map plays the depths track")
+	check(lib.track_for({"slot": "map", "adventure": frost}) == "base:music_ai_frostmere_map", "Frostmere's map plays its own track")
+	db.music["t:named"] = {"id": "t:named", "file": "core/menu_main.ogg", "adventures": ["base:adv_ashen_road"]}
+	check(lib.track_for({"slot": "map", "adventure": db.adventures["base:adv_ashen_road"]}) == "t:named", "an adventure can be named by a regional track")
+	db.music.erase("t:named")
+	check(lib.track_for({"slot": "map", "adventure": db.adventures["base:adv_rift_below"]}) == "base:music_ai_hollowfen_map", "The Rift's map borrows Hollowfen's music")
 	check(lib.pool("map").has(lib.track_for({"slot": "map", "adventure": {"id": "t:nowhere", "region": "Nowhere"}})), "an adventure without a regional track uses the map pool")
-	var own = {"id": "t:adv", "region": "Frostmere", "music": {"map": "base:music_region_desert", "boss": ["base:music_boss_fall_of_nightmares"]}}
-	check(lib.track_for({"slot": "map", "adventure": own}) == "base:music_region_desert", "an adventure's own map music wins over its region")
+	var own = {"id": "t:adv", "region": "Frostmere", "music": {"map": "base:music_map_treasure_hunter", "boss": ["base:music_boss_fall_of_nightmares"]}}
+	check(lib.track_for({"slot": "map", "adventure": own}) == "base:music_map_treasure_hunter", "an adventure's own map music wins over its region")
 	check(lib.track_for({"slot": "boss", "adventure": own}) == "base:music_boss_fall_of_nightmares", "an adventure picks its boss music")
-	var tagged = {"id": "t:adv2", "music": {"region": "haunted"}}
-	var h1 = lib.track_for({"slot": "map", "adventure": tagged})
-	var h2 = lib.track_for({"slot": "map", "adventure": tagged})
-	check(h1 == "base:music_region_haunted" and h2 == "base:music_region_dark_shrine", "a region tag picks that region's tracks, in turn")
+	var tagged = {"id": "t:adv2", "music": {"region": "iron dominion"}}
+	var h1 = lib.track_for({"slot": "battle", "adventure": tagged})
+	var h2 = lib.track_for({"slot": "battle", "adventure": tagged})
+	check(h1 == "base:music_ai_iron_dominion_battle_a" and h2 == "base:music_ai_iron_dominion_battle_b", "a region tag picks that region's tracks, in turn")
 	check(lib.track_for({"slot": "battle", "node": {"music": "base:music_shop"}}) == "base:music_shop", "a node can name its track")
 	check(lib.pool("boss").has(lib.track_for({"slot": "battle", "encounter": {"music": "boss"}})), "an encounter can ask for the boss pool")
 	check(lib.track_for({"slot": "battle", "encounter": {"music": "base:music_missing"}}) != "", "unknown music falls back to the pool")
@@ -5582,7 +5584,7 @@ func test_music_follows_the_screens():
 	ui.music.stinger_done()
 	ui.start_adventure("base:adv_frostmere", "base:starter_orla", 77)
 	ui.update_music()
-	check(ui.music.current_track == "base:music_region_frost" and ui.music.current_key == "map:base:adv_frostmere", "Frostmere's map plays the frost track")
+	check(ui.music.current_track == "base:music_ai_frostmere_map" and ui.music.current_key == "map:base:adv_frostmere", "Frostmere's map plays its own track")
 	ui.run.state["status"] = "shop"
 	ui.update_music()
 	check(ui.music_lib.pool("shop").has(ui.music.current_track), "the shop has its own music")

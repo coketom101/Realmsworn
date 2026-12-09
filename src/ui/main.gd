@@ -2256,16 +2256,19 @@ func backdrop_context() -> Dictionary:
 		return {"screen": "map", "adventure": adv}
 	return {"screen": "menu"}
 
-# The enemy champion's region (else your champion's), for battles outside adventures.
+# The enemy champion's region (else your champion's), for battles outside adventures. The region is the champion
+# entry's (MusicLibrary.card_region): most champion cards carry none, so until 2.6.2 battles against base, Worlds
+# Beyond and Astralab champions played the general battle music and paintings.
 func _battle_region() -> String:
+	var lib = music_lib if music_lib != null else MusicLibrary.new(db)
 	for side in [FOE, ME]:
 		var p = game.players[side]
 		for zone in ["board", "hand", "deck"]:
 			for c in p.get(zone, []):
 				var id = str(c.get("card", "")) if c is Dictionary else str(c)
-				var data = db.cards.get(CardDB.base_of(id), {})
-				if data.get("champion", false) and str(data.get("region", "")) != "":
-					return str(data["region"])
+				var r = lib.card_region(id)
+				if r != "":
+					return r
 	return ""
 
 # What should play now: {key, ctx (for MusicLibrary.track_for), wait (true: let a stinger finish first)}.

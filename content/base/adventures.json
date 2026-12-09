@@ -5,6 +5,9 @@
       "id": "base:adv_ashen_road",
       "name": "The Ashen Road",
       "difficulty": 1,
+      "music": {
+        "region": "Iron Dominion"
+      },
       "stop_tiers": false,
       "description": "A first adventure: a starting power, an ally, shops, healers, a mid-boss and the Iron Warden at the end of a long road.",
       "any_champion": true,

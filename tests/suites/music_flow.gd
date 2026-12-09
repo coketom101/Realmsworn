@@ -85,7 +85,7 @@ func test_every_screen_and_stop_has_music():
 	for st in ["map", "reward", "shop", "healer", "event", "trader", "removal", "defeated", "draft", "chapter", "won", "lost"]:
 		ui.run.state["status"] = st
 		hear.call("run " + st)
-	check(heard["run map"] == "base:music_region_frost", "Frostmere's map plays its own music")
+	check(heard["run map"] == "base:music_ai_frostmere_map", "Frostmere's map plays its own music")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.free()
 	completed = true

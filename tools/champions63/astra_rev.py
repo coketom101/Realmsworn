@@ -145,9 +145,11 @@ ch.star_motif = "an open hand letting a stone fall that turns into a star"
 ch.relic_look = "a simple gold crown lying abandoned on a white stone step, starlight on it"
 
 # =====================================================================================================================
-# 41. Null, the Unmaker: Unmake. Obliterate enemies outright (no Last Breath, no revival); every card unmade feeds Void.
+# 41. Null, the Unmaker: Unmake. Obliterate enemies outright (no Last Breath, no revival); every card unmade adds a Void
+# Shard (counter "void"). The Unmaking (level 1, rework 2026-12-09, Thomas): every 3 Void Shards, enemies everywhere get
+# -1|-0, so more of them fall under Unmake's Power limits. Every Void payoff counts in steps of 3.
 # =====================================================================================================================
-B.keyword("unmake", "Unmake", "Unmade cards are obliterated: no Last Breath, no revival. Each adds Void.",
+B.keyword("unmake", "Unmake", "Unmade cards are obliterated: no Last Breath, no revival. Each adds a Void Shard.",
           glyph="a black circle swallowing a fading card", look="hush", ai_value=0.6)
 UM = V + "unmake"
 VOID = C("void")
@@ -158,71 +160,84 @@ def unmake(t, void=1, **kw):
 
 
 SMALL = lambda n: cmp({"stat": "power", "of": "weakest_enemy_follower"}, "<=", n)
+# How many steps of 3 Void Shards a counter_added event passed (0 for other counters).
+STEPS = {"counter_steps": "void", "every": 3}
+STEPPED = cmp(STEPS, ">=", 1)
+PER3 = {"div": [VOID, 3]}
+
+
+def shrink(p, h):
+    """Enemies everywhere (board, hand, deck, later summons) lose p|h per 3 Void Shards just gathered."""
+    return op("buff", target="all_enemies", power={"mul": [STEPS, -p]} if p else 0,
+              health={"mul": [STEPS, -h]} if h else 0, duration="permanent", everywhere=True)
+
+
 ch = B.champion("null", "Null, the Unmaker", "Unmaker", FR, "the Space Between Stars",
                 "Null is the silence after the last word of the last prophecy. It does not destroy things. It makes it so "
                 "they never were, and keeps the empty places they leave behind.",
                 "control", ["removal", "alt_win"], "intermediate", ["removal"], "voidborn", "eye")
 ch.short = "Null"
 B.form("null", "Null", 4, 3, 5, [UM],
-       "When summoned: Unmake the weakest enemy follower if it has 2 or less Power. Level up: You've Unmade 4 cards.",
-       [ab("on_summon", unmake("weakest_enemy_follower"), cond=SMALL(2))],
+       "When summoned: Unmake the weakest enemy follower if it has 3 or less Power. Level up: You've Unmade 4 cards.",
+       [ab("on_summon", unmake("weakest_enemy_follower"), cond=SMALL(3))],
        "a tall robed figure whose face is a perfect black void, one hand erasing a star from the sky",
        level_up=lu("unmade", 4, "null_2"))
 B.form("null_2", "Null, the Widening Dark", 4, 4, 6, [UM],
-       "Round Start: Unmake the weakest enemy follower if it has 2 or less Power. Grant me +1|+1 for each 4 Void. "
+       "Round Start: Unmake the weakest enemy follower if it has 3 or less Power. Grant me +1|+1 for each 3 Void Shards. "
        "Level up: You've Unmade 9 cards.",
-       [rs(unmake("weakest_enemy_follower"), cond=SMALL(2)), rs(perm("self", {"div": [VOID, 4]}, {"div": [VOID, 4]}))],
+       [rs(unmake("weakest_enemy_follower"), cond=SMALL(3)), rs(perm("self", PER3, PER3))],
        "floating in a cathedral whose walls are dissolving into black nothing, motes of light vanishing around it",
        level_up=lu("unmade", 9, "null_3"))
 B.form("null_3", "Null, the Last Silence", 4, 7, 8, [UM],
-       "Round Start: Unmake the weakest enemy follower if it has 4 or less Power. Your Voidborn have +1|+1 for each 5 Void.",
+       "Round Start: Unmake the weakest enemy follower if it has 4 or less Power. Your Voidborn have +1|+1 for each 3 Void "
+       "Shards.",
        [rs(unmake("weakest_enemy_follower"), cond=SMALL(4)),
-        rs(with_sub(temp("all_allies", {"div": [VOID, 5]}, {"div": [VOID, 5]}), "voidborn"))],
+        rs(with_sub(temp("all_allies", PER3, PER3), "voidborn"))],
        "a vast void-shaped silhouette swallowing a galaxy, a single pale eye opening in the black")
-B.unit("void_mote", "Void Mote", 1, 1, 2, [], "When summoned: Add 1 Void.", [ab("on_summon", ctr("void"))], "common",
+B.unit("void_mote", "Void Mote", 1, 1, 2, [], "When summoned: Add 1 Void Shard.", [ab("on_summon", ctr("void"))], "common",
        "a small floating sphere of perfect black with a pale rim of light")
 B.spell("into_nothing", "Into Nothing", 3, "fast", "Unmake an enemy follower with 3 or less Power.",
         [op("obliterate", target="chosen", max_power=3), ctr("void", 2), ctr("unmade")],
         "common", "a soldier dissolving into black dust from the feet up", target="enemy_unit", kw=[UM])
-B.unit("voidspawn", "Voidspawn", 3, 2, 2, [], "When summoned: Grant me +1|+1 for each 3 Void.",
-       [ab("on_summon", perm("self", {"div": [VOID, 3]}, {"div": [VOID, 3]}))], "common",
+B.unit("voidspawn", "Voidspawn", 3, 2, 2, [], "When summoned: Grant me +1|+1 for each 3 Void Shards.",
+       [ab("on_summon", perm("self", PER3, PER3))], "common",
        "a crawling thing of black glass and starlight hatching from an empty space")
 B.spell("unwrite", "Unwrite", 2, "burst", "Unmake the top card of the enemy deck. Draw 1.",
         [op("mill", amount=1, side="enemy"), ctr("void"), ctr("unmade"), draw(1)], "common",
         "a page of a prophecy book going blank as the ink lifts off it", kw=[UM])
-B.unit("hollow_star", "Hollow Star", 5, 4, 6, [UM], "When summoned: Unmake the weakest enemy follower with 3 or less Power.",
-       [ab("on_summon", unmake("weakest_enemy_follower"), cond=SMALL(3))], "rare",
+B.unit("hollow_star", "Hollow Star", 5, 4, 6, [UM], "When summoned: Unmake the weakest enemy follower with 4 or less Power.",
+       [ab("on_summon", unmake("weakest_enemy_follower"), cond=SMALL(4))], "rare",
        "a dead star with a black hole where its heart should be")
-B.landmark("edge_of_creation", "Edge of Creation", 2, "Round Start: Add 1 Void and grant your strongest ally +1|+0.",
+B.landmark("edge_of_creation", "Edge of Creation", 2, "Round Start: Add 1 Void Shard and grant your strongest ally +1|+0.",
            [rs(ctr("void"), perm("strongest_ally", 1, 0))], "rare",
            "the edge of the world where the stars simply stop and black nothing begins")
-B.spell("erasure", "Erasure", 6, "slow", "Unmake every enemy follower with 2 or less Power.",
-        [op("obliterate", target="all_enemies", max_power=2), ctr("void", 3), ctr("unmade", 2)], "epic",
+B.spell("erasure", "Erasure", 6, "slow", "Unmake every enemy follower with 3 or less Power.",
+        [op("obliterate", target="all_enemies", max_power=3), ctr("void", 3), ctr("unmade", 2)], "epic",
         "a wave of black silence sweeping across a battlefield, leaving no trace of the soldiers", kw=[UM])
-B.champion_spell("unmaking_word", "Unmaking Word", 4, "slow", "Unmake an enemy follower. Add 1 more Void.",
+B.champion_spell("unmaking_word", "Unmaking Word", 4, "slow", "Unmake an enemy follower. Add 1 more Void Shard.",
                  unmake("chosen", 2),
                  "the void-faced figure speaking a single word as a knight unravels into nothing",
                  target="enemy_unit", kw=[UM])
-B.unit("silence_acolyte", "Silence Acolyte", 2, 2, 2, [], "When summoned: Add 1 Void. Grant me +1|+1 if you have 4 Void.",
-       [ab("on_summon", ctr("void")), ab("on_summon", perm("self", 1, 1), cond=at_least("void", 4))], "common",
+B.unit("silence_acolyte", "Silence Acolyte", 2, 2, 2, [], "When summoned: Add 1 Void Shard. Grant me +1|+1 if you have 3 Void Shards.",
+       [ab("on_summon", ctr("void")), ab("on_summon", perm("self", 1, 1), cond=at_least("void", 3))], "common",
        "a hooded acolyte with sewn-shut lips holding a candle with a black flame", support=True)
-B.spell("fade", "Fade", 1, "burst", "Grant an enemy -3|-0 this round. Add 1 Void.", [temp("chosen", -3, 0), ctr("void")],
+B.spell("fade", "Fade", 1, "burst", "Grant an enemy -3|-0 this round. Add 1 Void Shard.", [temp("chosen", -3, 0), ctr("void")],
         "common", "a soldier's outline flickering and growing transparent", target="enemy_unit", support=True)
-B.unit("event_horizon", "Event Horizon", 4, 3, 5, [], "When an enemy dies, add 1 Void.",
+B.unit("event_horizon", "Event Horizon", 4, 3, 5, [], "When an enemy dies, add 1 Void Shard.",
        [ab("enemy_dies", ctr("void"))], "rare", "a swirling ring of light around a perfect black centre", support=True)
-B.unit("null_knight", "Null Knight", 4, 4, 4, ["spellshield"], "When summoned: Grant me +1|+1 for each 4 Void.",
-       [ab("on_summon", perm("self", {"div": [VOID, 4]}, {"div": [VOID, 4]}))], "common",
+B.unit("null_knight", "Null Knight", 4, 4, 4, ["spellshield"], "When summoned: Grant me +1|+1 for each 3 Void Shards.",
+       [ab("on_summon", perm("self", PER3, PER3))], "common",
        "a knight in armour of black glass with nothing inside the helm", support=True)
 B.spell("gone_without_trace", "Gone Without Trace", 4, "fast", "Unmake an enemy follower with 4 or less Power.",
         [op("obliterate", target="chosen", max_power=4), ctr("void", 2), ctr("unmade")], "rare",
         "an empty suit of armour clattering to the ground", target="enemy_unit", kw=[UM], support=True)
-B.landmark("void_well", "Void Well", 2, "Round Start: Add 1 Void. Draw 1 if you have 6 Void.",
+B.landmark("void_well", "Void Well", 2, "Round Start: Add 1 Void Shard. Draw 1 if you have 6 Void Shards.",
            [rs(ctr("void")), rs(draw(1), cond=at_least("void", 6))], "rare",
            "a stone well with no bottom and no reflection", support=True)
 B.unit("abyssal_maw", "Abyssal Maw", 6, 6, 6, [UM], "When summoned: Unmake the weakest enemy follower.",
        [ab("on_summon", unmake("weakest_enemy_follower"), cond=HAS_ENEMY)], "epic",
        "a huge circular mouth opening in empty space, ringed with pale teeth", support=True)
-B.unit("quiet_one", "The Quiet One", 3, 3, 3, ["elusive"], "When I strike the enemy Nexus: Add 2 Void.",
+B.unit("quiet_one", "The Quiet One", 3, 3, 3, ["elusive"], "When I strike the enemy Nexus: Add 2 Void Shards.",
        [ab("on_nexus_strike", ctr("void", 2))], "common", "a faceless figure walking silently through a wall",
        support=True)
 B.unit("void_gazer", "Void Gazer", 2, 2, 3, [], "When summoned: Grant your strongest ally +1|+0.",
@@ -232,30 +247,34 @@ B.spell("unravel", "Unravel", 2, "fast", "Deal 3 to an enemy follower.", [dmg("c
 ch.deck = {V + "null": 2, V + "unmaking_word": 2, V + "void_mote": 2, V + "into_nothing": 2, V + "voidspawn": 2,
            V + "unwrite": 2, V + "hollow_star": 2, V + "edge_of_creation": 2, V + "silence_acolyte": 2, V + "fade": 2}
 ch.reward_cards = [V + "erasure", V + "event_horizon", V + "abyssal_maw"]
+ch.innate = [{"id": V + "power_the_unmaking", "name": "The Unmaking", "rarity": "rare",
+              "text": "For every 3 Void Shards you gather, give enemies Everywhere -1|-0.",
+              "abilities": [ab("counter_added", shrink(1, 0), cond=STEPPED)]}]
 ch.stars = {
-    1: S("Empty Places", "Game Start: Add 1 Unmade toward my level-up and 2 Void. Round Start: Add 1 Void.",
+    1: S("Empty Places", "Game Start: Add 1 Unmade toward my level-up and 2 Void Shards. Round Start: Add 1 Void Shard.",
          gs(ctr("unmade", 1), ctr("void", 2)), rs(ctr("void"))),
     2: S("A Quiet Start", "Game Start: Gain 1 mana gem and create a Fade in hand.", gs(gem(), create(V + "fade"))),
-    3: S("Empty Places III", "Game Start: Add 2 Unmade toward my level-up and 4 Void. Round Start: Add 1 Void and grant "
-                             "your allies +1|+0.",
+    3: S("Empty Places III", "Game Start: Add 2 Unmade toward my level-up and 4 Void Shards. Round Start: Add 1 Void "
+                             "Shard and grant your allies +1|+0.",
          gs(ctr("unmade", 2), ctr("void", 4)), rs(ctr("void"), perm("all_allies", 1, 0))),
-    4: S("Nothing Returns", "When an enemy dies, add 1 Void and grant your champions +1|+0.",
+    4: S("Nothing Returns", "When an enemy dies, add 1 Void Shard and grant your champions +1|+0.",
          ab("enemy_dies", ctr("void"), perm("ally_champions", 1, 0))),
-    5: S("Children of the Void", "When you summon a Voidborn, grant it +1|+1 for each 5 Void.",
-         ab("ally_summoned", perm("event_unit", {"div": [VOID, 5]}, {"div": [VOID, 5]}), cond=sub_is("voidborn"))),
-    6: S("The Last Silence", "Round End: Unmake the strongest enemy follower if you have 12 or more Void.",
-         re_(unmake("strongest_enemy_follower"), cond=at_least("void", 12))),
+    5: S("Children of the Void", "When you summon a Voidborn, grant it +1|+1 for each 3 Void Shards.",
+         ab("ally_summoned", perm("event_unit", PER3, PER3), cond=sub_is("voidborn"))),
+    6: S("The Last Silence", "The Unmaking takes Health too: for every 3 Void Shards you gather, also give enemies "
+                             "Everywhere -0|-1.",
+         ab("counter_added", shrink(0, 1), cond=STEPPED)),
 }
 ch.sig = ("Null's Black Mirror", 1, 2, ["spellshield"])
-ch.relic = ("Shard of Nothing", "Round Start: Grant your champions +1|+1 for each 6 Void.",
-            [rs(perm("ally_champions", {"div": [VOID, 6]}, {"div": [VOID, 6]}), cond=at_least("void", 6))])
+ch.relic = ("Shard of Nothing", "For every 3 Void Shards you gather, grant your champions Everywhere +1|+1.",
+            [ab("counter_added", perm("ally_champions", STEPS, STEPS, everywhere=True), cond=STEPPED)])
 ch.mark3 = ("Mark of the Space Between", "Look long enough, and the stars go out.",
-            "When you summon an ally, add 1 Void.", [ab("ally_summoned", ctr("void"))])
+            "When you summon an ally, add 1 Void Shard.", [ab("ally_summoned", ctr("void"))])
 ch.mark6 = ("Mark of the Unmaker", "It was never here. You only thought it was.",
-            "Round Start: Deal damage equal to Void divided by 3 to the strongest enemy follower.",
-            [rs(dmg("strongest_enemy_follower", {"div": [VOID, 3]}), cond=at_least("void", 3))])
+            "Round Start: Deal 1 to the strongest enemy follower for each 3 Void Shards.",
+            [rs(dmg("strongest_enemy_follower", PER3), cond=at_least("void", 3))])
 ch.item = dict(slug="shard_of_unmaking", name="Shard of Unmaking", rarity="rare", slots=["unit"],
-               text="When summoned: Add 2 Void.", look="a shard of black glass that reflects nothing", arch="removal",
+               text="When summoned: Add 2 Void Shards.", look="a shard of black glass that reflects nothing", arch="removal",
                abilities=[ab("on_summon", ctr("void", 2))])
 ch.level_items = [(V + "void_mote", "base:item_padded_vest", "Your Void Motes start with Padded Vest (+0|+3)"),
                   (V + "unwrite", "base:item_thrift_rune", "Your Unwrites start with Thrift Rune (cost 1 less)"),

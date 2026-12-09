@@ -1336,6 +1336,7 @@
             "enemy_discards",
             "hex_bursts",
             "chime_rung",
+            "counter_added",
             "balloon_pops",
             "on_spot",
             "spot_springs",
@@ -2111,6 +2112,13 @@
             "hand_distinct": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "counter_steps": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "every": {
+              "$ref": "#/$defs/value"
             }
           },
           "additionalProperties": false

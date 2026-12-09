@@ -180,7 +180,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Game Start: Add 2 Unmade toward my level-up and 4 Void. Round Start: Add 1 Void and grant your allies +1|+0.",
+      "text": "Game Start: Add 2 Unmade toward my level-up and 4 Void Shards. Round Start: Add 1 Void Shard and grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -241,26 +241,39 @@
     },
     {
       "id": "astra_rev:star_null_3",
-      "name": "Void Hunger",
+      "name": "Into the Hollow",
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Round End: If you have 6 or more Void, deal 2 to the strongest enemy.",
+      "text": "Round End: Unmake the weakest enemy follower if it has 1 or less Power.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
-              "op": "damage",
-              "target": "strongest_enemy",
-              "amount": 2
+              "op": "obliterate",
+              "target": "weakest_enemy_follower"
+            },
+            {
+              "op": "add_counter",
+              "counter": "void",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "unmade",
+              "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "counter_at_least",
-              "counter": "void",
-              "value": 6
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "weakest_enemy_follower"
+              },
+              "op": "<=",
+              "right": 1
             },
             {
               "type": "compare",
@@ -280,7 +293,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "When an enemy dies, add 1 Void and grant your champions +1|+0.",
+      "text": "When an enemy dies, add 1 Void Shard and grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -307,7 +320,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Null carries Null's Black Mirror (+1|+2, SpellShield). When you summon a Voidborn, grant it +1|+1 for each 5 Void.",
+      "text": "Null carries Null's Black Mirror (+1|+2, SpellShield). When you summon a Voidborn, grant it +1|+1 for each 3 Void Shards.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -320,7 +333,7 @@
                   {
                     "counter": "void"
                   },
-                  5
+                  3
                 ]
               },
               "health": {
@@ -328,7 +341,7 @@
                   {
                     "counter": "void"
                   },
-                  5
+                  3
                 ]
               },
               "duration": "permanent"
@@ -349,31 +362,77 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Round End: Unmake the strongest enemy follower if you have 12 or more Void.",
+      "text": "The Unmaking takes Health too: for every 3 Void Shards you gather, also give enemies Everywhere -0|-1.",
       "abilities": [
         {
-          "trigger": "round_end",
+          "trigger": "counter_added",
           "effects": [
             {
-              "op": "obliterate",
-              "target": "strongest_enemy_follower"
-            },
-            {
-              "op": "add_counter",
-              "counter": "void",
-              "amount": 1
-            },
-            {
-              "op": "add_counter",
-              "counter": "unmade",
-              "amount": 1
+              "op": "buff",
+              "target": "all_enemies",
+              "power": 0,
+              "health": {
+                "mul": [
+                  {
+                    "counter_steps": "void",
+                    "every": 3
+                  },
+                  -1
+                ]
+              },
+              "duration": "permanent",
+              "everywhere": true
             }
           ],
           "conditions": [
             {
-              "type": "counter_at_least",
-              "counter": "void",
-              "value": 12
+              "type": "compare",
+              "left": {
+                "counter_steps": "void",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "astra_rev:power_the_unmaking",
+      "name": "The Unmaking",
+      "rarity": "rare",
+      "text": "For every 3 Void Shards you gather, give enemies Everywhere -1|-0.",
+      "abilities": [
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": {
+                "mul": [
+                  {
+                    "counter_steps": "void",
+                    "every": 3
+                  },
+                  -1
+                ]
+              },
+              "health": 0,
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "void",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

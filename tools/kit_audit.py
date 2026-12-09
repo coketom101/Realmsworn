@@ -247,6 +247,8 @@ def hooks_of(db, entry, follow_tokens=True):
                     h.cards.add(v)
             if isinstance(x.get("counter"), str):
                 h.counters.add(x["counter"])
+            if isinstance(x.get("counter_steps"), str):
+                h.counters.add(x["counter_steps"])
             if isinstance(x.get("count"), str) and x["count"] not in GENERIC_COUNTS:
                 h.counters.add("count:" + x["count"])
                 if x["count"] == "dead_allies":
@@ -339,7 +341,7 @@ def _counters(x, out=None):
     out = set() if out is None else out
     if isinstance(x, dict):
         for key, v in x.items():
-            if key == "counter" and isinstance(v, str):
+            if key in ("counter", "counter_steps") and isinstance(v, str):
                 out.add(v)
             else:
                 _counters(v, out)

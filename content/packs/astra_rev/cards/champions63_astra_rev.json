@@ -753,12 +753,12 @@
                 "of": "weakest_enemy_follower"
               },
               "op": "<=",
-              "right": 2
+              "right": 3
             }
           ]
         }
       ],
-      "text": "When summoned: Unmake the weakest enemy follower if it has 2 or less Power. Level up: You've Unmade 4 cards.",
+      "text": "When summoned: Unmake the weakest enemy follower if it has 3 or less Power. Level up: You've Unmade 4 cards.",
       "level_up": {
         "counter": "unmade",
         "at_least": 4,
@@ -811,7 +811,7 @@
                 "of": "weakest_enemy_follower"
               },
               "op": "<=",
-              "right": 2
+              "right": 3
             }
           ]
         },
@@ -826,7 +826,7 @@
                   {
                     "counter": "void"
                   },
-                  4
+                  3
                 ]
               },
               "health": {
@@ -834,7 +834,7 @@
                   {
                     "counter": "void"
                   },
-                  4
+                  3
                 ]
               },
               "duration": "permanent"
@@ -842,7 +842,7 @@
           ]
         }
       ],
-      "text": "Round Start: Unmake the weakest enemy follower if it has 2 or less Power. Grant me +1|+1 for each 4 Void. Level up: You've Unmade 9 cards.",
+      "text": "Round Start: Unmake the weakest enemy follower if it has 3 or less Power. Grant me +1|+1 for each 3 Void Shards. Level up: You've Unmade 9 cards.",
       "level_up": {
         "counter": "unmade",
         "at_least": 9,
@@ -910,7 +910,7 @@
                   {
                     "counter": "void"
                   },
-                  5
+                  3
                 ]
               },
               "health": {
@@ -918,7 +918,7 @@
                   {
                     "counter": "void"
                   },
-                  5
+                  3
                 ]
               },
               "duration": "round",
@@ -927,7 +927,7 @@
           ]
         }
       ],
-      "text": "Round Start: Unmake the weakest enemy follower if it has 4 or less Power. Your Voidborn have +1|+1 for each 5 Void.",
+      "text": "Round Start: Unmake the weakest enemy follower if it has 4 or less Power. Your Voidborn have +1|+1 for each 3 Void Shards.",
       "subtypes": [
         "voidborn"
       ],
@@ -955,7 +955,7 @@
           ]
         }
       ],
-      "text": "When summoned: Add 1 Void.",
+      "text": "When summoned: Add 1 Void Shard.",
       "rarity": "common",
       "subtypes": [
         "voidborn"
@@ -1034,7 +1034,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each 3 Void.",
+      "text": "When summoned: Grant me +1|+1 for each 3 Void Shards.",
       "rarity": "common",
       "subtypes": [
         "voidborn"
@@ -1118,12 +1118,12 @@
                 "of": "weakest_enemy_follower"
               },
               "op": "<=",
-              "right": 3
+              "right": 4
             }
           ]
         }
       ],
-      "text": "When summoned: Unmake the weakest enemy follower with 3 or less Power.",
+      "text": "When summoned: Unmake the weakest enemy follower with 4 or less Power.",
       "rarity": "rare",
       "subtypes": [
         "voidborn"
@@ -1157,7 +1157,7 @@
           ]
         }
       ],
-      "text": "Round Start: Add 1 Void and grant your strongest ally +1|+0.",
+      "text": "Round Start: Add 1 Void Shard and grant your strongest ally +1|+0.",
       "rarity": "rare",
       "art": {
         "motif": "eye",
@@ -1177,7 +1177,7 @@
         {
           "op": "obliterate",
           "target": "all_enemies",
-          "max_power": 2
+          "max_power": 3
         },
         {
           "op": "add_counter",
@@ -1190,7 +1190,7 @@
           "amount": 2
         }
       ],
-      "text": "Unmake every enemy follower with 2 or less Power.",
+      "text": "Unmake every enemy follower with 3 or less Power.",
       "rarity": "epic",
       "art": {
         "motif": "eye",
@@ -1223,7 +1223,7 @@
           "amount": 1
         }
       ],
-      "text": "Unmake an enemy follower. Add 1 more Void.",
+      "text": "Unmake an enemy follower. Add 1 more Void Shard.",
       "champion_spell_of": "astra_rev:null",
       "rarity": "epic",
       "art": {
@@ -1264,12 +1264,12 @@
             {
               "type": "counter_at_least",
               "counter": "void",
-              "value": 4
+              "value": 3
             }
           ]
         }
       ],
-      "text": "When summoned: Add 1 Void. Grant me +1|+1 if you have 4 Void.",
+      "text": "When summoned: Add 1 Void Shard. Grant me +1|+1 if you have 3 Void Shards.",
       "rarity": "common",
       "subtypes": [
         "voidborn"
@@ -1301,7 +1301,7 @@
           "amount": 1
         }
       ],
-      "text": "Grant an enemy -3|-0 this round. Add 1 Void.",
+      "text": "Grant an enemy -3|-0 this round. Add 1 Void Shard.",
       "rarity": "common",
       "support_of": "astra_rev:champ_null",
       "art": {
@@ -1328,7 +1328,7 @@
           ]
         }
       ],
-      "text": "When an enemy dies, add 1 Void.",
+      "text": "When an enemy dies, add 1 Void Shard.",
       "rarity": "rare",
       "subtypes": [
         "voidborn"
@@ -1361,7 +1361,7 @@
                   {
                     "counter": "void"
                   },
-                  4
+                  3
                 ]
               },
               "health": {
@@ -1369,7 +1369,7 @@
                   {
                     "counter": "void"
                   },
-                  4
+                  3
                 ]
               },
               "duration": "permanent"
@@ -1377,7 +1377,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each 4 Void.",
+      "text": "When summoned: Grant me +1|+1 for each 3 Void Shards.",
       "rarity": "common",
       "subtypes": [
         "voidborn"
@@ -1456,7 +1456,7 @@
           ]
         }
       ],
-      "text": "Round Start: Add 1 Void. Draw 1 if you have 6 Void.",
+      "text": "Round Start: Add 1 Void Shard. Draw 1 if you have 6 Void Shards.",
       "rarity": "rare",
       "support_of": "astra_rev:champ_null",
       "art": {
@@ -1538,7 +1538,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus: Add 2 Void.",
+      "text": "When I strike the enemy Nexus: Add 2 Void Shards.",
       "rarity": "common",
       "subtypes": [
         "voidborn"

@@ -2971,6 +2971,11 @@ func won_duel(p, uid):
 func _count(p, key, n):
 	players[p]["counters"][key] = players[p]["counters"].get(key, 0) + n
 
+# Trigger counter_added (op add_counter going up; Null's Void Shards): event_counter, amount, event_from, event_to.
+# Value {"counter_steps": name, "every": N} reads how many multiples of N it passed.
+func counter_added(p, key, before, n):
+	_broadcast(p, "counter_added", {"event_counter": key, "amount": n, "event_from": before, "event_to": before + n})
+
 func _check_deaths():
 	for p in range(2):
 		for u in players[p]["board"].duplicate():

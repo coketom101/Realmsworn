@@ -36,29 +36,21 @@
       "id": "astra_rev:relic_shard_of_nothing",
       "name": "Shard of Nothing",
       "rarity": "epic",
-      "text": "Null only. Round Start: Grant your champions Everywhere +1|+1 for each 6 Void.",
+      "text": "Null only. For every 3 Void Shards you gather, grant your champions Everywhere +1|+1.",
       "abilities": [
         {
-          "trigger": "round_start",
+          "trigger": "counter_added",
           "effects": [
             {
               "op": "buff",
               "target": "ally_champions",
               "power": {
-                "div": [
-                  {
-                    "counter": "void"
-                  },
-                  6
-                ]
+                "counter_steps": "void",
+                "every": 3
               },
               "health": {
-                "div": [
-                  {
-                    "counter": "void"
-                  },
-                  6
-                ]
+                "counter_steps": "void",
+                "every": 3
               },
               "duration": "permanent",
               "everywhere": true
@@ -66,9 +58,13 @@
           ],
           "conditions": [
             {
-              "type": "counter_at_least",
-              "counter": "void",
-              "value": 6
+              "type": "compare",
+              "left": {
+                "counter_steps": "void",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

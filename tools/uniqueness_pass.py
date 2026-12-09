@@ -23,7 +23,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from relic_designs.dsl import (A, RS, RE, dmg, heal, buff, rbuff, kw, rkw, stacks, draw, create, summon, refill,  # noqa: E402
-                               frost, stun, advance, cost, hand_buff, gold, stat, has_kw, card_type, card_sub, is_champ)
+                               frost, stun, advance, cost, hand_buff, gold, stat, has_kw, card_type, card_sub, is_champ, counter)
 
 ALL = "all_allies"
 
@@ -207,8 +207,8 @@ REWRITES = {
         abilities=[RS(rkw("strongest_ally", "elusive"), buff("strongest_ally", 1, 1))]),
     "astra_rev:item_void_shard": W(
         "When summoned: Deal 2 to the strongest enemy.",
-        "When summoned: Deal 2 to the strongest enemy and 1 to the enemy Nexus.",
-        abilities=[A("on_summon", dmg("strongest_enemy", 2), dmg("enemy_nexus", 1))]),
+        "When summoned: Deal 2 to the strongest enemy and 1 to the enemy Nexus. Add 1 Void Shard.",
+        abilities=[A("on_summon", dmg("strongest_enemy", 2), dmg("enemy_nexus", 1), counter("void", 1))]),
     "astra_rev:item_ash_urn": W("Petrify.", "+0|+2 and Petrify.", health=2),
     "astra_rev:item_gestation_pod": W("Gestate.", "+1|+1 and Gestate.", power=1, health=1),
     "astra_rev:item_balance_weight": W("Tough. +0|+2.", "+0|+4 and Tough.", health=4),

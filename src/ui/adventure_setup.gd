@@ -920,6 +920,7 @@ func set_look(champ, slot, id):
 
 # ---------- one screen: the Options tab (curses and a duo partner) ----------
 func _options_tab(body):
+	_power_section(body)
 	_testing_section(body)
 	var won = int(ui.profile.get("adventures", {}).get("won", 0))
 	plan["curses"] = RunExtras.valid_curses(db(), plan.get("curses", []), won)
@@ -966,6 +967,27 @@ func _options_tab(body):
 	all.sort_custom(func(a, b): return str(db().champions[a]["name"]) < str(db().champions[b]["name"]))
 	for champ in all:
 		LazyList.slot(flow2, Vector2(132, 184 + 22), _partner_pick.bind(champ, second))
+
+# Options > Power: the quick switch between Balanced and Power Fantasy (power dials; every dial in Settings).
+func _power_section(body):
+	body.add_child(UITheme.SectionTitle.new("Power", ui.power_preset_name()))
+	var line = ui._add_label(body, "Balanced: fair fights that last several rounds, so you have to attack and plan to win, for 25% more XP and gold. Power Fantasy: mighty champions and cards. You can switch any time; each dial is in Settings > Gameplay.", 12, UITheme.DIM)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var row = HFlowContainer.new()
+	row.name = "SetupPower"
+	row.add_theme_constant_override("h_separation", 8)
+	body.add_child(row)
+	var bal = ui.is_balanced()
+	var b1 = UITheme.chip(ui._add_button(row, "Balanced", _set_power.bind(true)), bal)
+	b1.name = "SetupPowerBalanced"
+	var b2 = UITheme.chip(ui._add_button(row, ui.power_preset_name() if not bal else "Power Fantasy", _set_power.bind(false)), not bal)
+	b2.name = "SetupPowerFantasy"
+
+func _set_power(balanced):
+	if balanced != ui.is_balanced():
+		ui.toggle_balanced()
+	ui.sfx("click")
+	show()
 
 # Options > Testing: the way into (and out of) the testing profile from this page.
 func _testing_section(body):

@@ -1,7 +1,9 @@
 extends RefCounted
+const PowerDials = preload("res://src/engine/power_dials.gd")
 # Player settings: defaults, allowed values, checks and old-save migration. Pure data and functions (tested);
 # main.apply_settings() applies them and menu_screens.show_settings() edits them. Settings live in the profile
 # (profile["settings"]), so they are saved with it and come back on the next start.
+# Power dials (power_preset, power_dials) are read and changed through src/engine/power_dials.gd.
 #
 # Older saves used "fullscreen" (bool) and "colour_safe" (bool); migrate() turns them into "window_mode" and
 # "colour_mode" and keeps the old keys in step, so older builds reading the same save still see them.
@@ -155,6 +157,8 @@ static func migrate(settings) -> Dictionary:
 	# The light 3D battle board (lit, tilted and 3D table looks, 2.5) is gone (Thomas, 2026-12-08: it ran poorly on
 	# his phone and PC, "performance is king"): the flat board is the only one, so the old choice is dropped.
 	settings.erase("board_style")
+	# Power dials (2026-12-09): the old Power Fantasy level + Enemy strength become a preset that plays the same.
+	PowerDials.migrate(settings)
 	sync_legacy(settings)
 	return settings
 

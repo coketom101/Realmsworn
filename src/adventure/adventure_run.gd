@@ -849,11 +849,14 @@ func encounter_config():
 	var level = state.get("combat", {}).get("power_fantasy", state.get("power_fantasy", ""))
 	# Enemy strength: frozen per battle the same way (main.start_run_battle); 1.0 = as printed.
 	var strength = float(state.get("combat", {}).get("enemy_strength", state.get("enemy_strength", 1.0)))
+	# Power dials (src/engine/power_dials.gd): frozen per battle the same way; a battle without them (saved before
+	# the dials, or the classic settings) keeps its Power Fantasy level.
+	var dials = state.get("combat", {}).get("power_dials", state.get("power_dials", {}))
 	# Rules version: frozen per battle the same way (main.start_run_battle); missing = 1 for a battle saved part-way
 	# before versioning, the current rules for one not started yet (sims drive runs without main).
 	var cmb = state.get("combat", {})
 	var rules_now = int(cmb.get("rules", 1 if not cmb.get("history", []).is_empty() else CombatRules.RULES))
-	return {"rules": rules_now, "enemy_strength": strength, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
+	return {"rules": rules_now, "enemy_strength": strength, "power_dials": dials if typeof(dials) == TYPE_DICTIONARY else {}, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "trial": trial, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),

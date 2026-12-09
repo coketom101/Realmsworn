@@ -8,6 +8,7 @@ const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
+const PowerDials = preload("res://src/engine/power_dials.gd")
 
 const TABS = [["gameplay", "Gameplay"], ["display", "Display"], ["sound", "Sound"], ["accessibility", "Accessibility"], ["controls", "Controls"], ["updates", "Updates"], ["saves", "Saves"]]
 const SPEEDS = {"slow": "Slow", "normal": "Normal", "fast": "Fast"}
@@ -163,36 +164,78 @@ func _slider(v, key, label, test_sound = ""):
 		slider.drag_ended.connect(func(_c): ui.sound.play(test_sound))
 	return slider
 
+# Power dials (src/engine/power_dials.gd): presets, then one row per dial. A battle in progress keeps its numbers.
+func _power_section(v):
+	var st = settings()
+	var now = PowerDials.choice(ui.db, st)
+	UITheme.caption(ui._add_label(v, "POWER", 13))
+	_hint(v, "How strong each part of the game is. Balanced: fair fights that last several rounds, so you have to attack and plan to win (pays 25% more XP and gold). Power Fantasy: the game as it has always played. Change it any time; it applies from the next battle.")
+	var grid = GridContainer.new()
+	grid.name = "PowerPresets"
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	v.add_child(grid)
+	for pre in PowerDials.presets(ui.db):
+		var on = now["preset"] == pre["id"]
+		var pb = Button.new()
+		pb.name = "Preset_" + str(pre["id"]).get_slice(":", 1)
+		pb.toggle_mode = true
+		pb.button_pressed = on
+		pb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		pb.text = "%s\n%s" % [pre.get("name", pre["id"]), pre.get("description", "")]
+		pb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		UITheme.chip(pb, on)
+		pb.custom_minimum_size = Vector2(360, 96)
+		pb.pressed.connect(func():
+			PowerDials.set_preset(settings(), pre["id"])
+			_save_power())
+		grid.add_child(pb)
+	if now["preset"] == PowerDials.CUSTOM:
+		_hint(v, "Custom: your own mix of the dials below.")
+	if now["preset"] == PowerDials.CLASSIC:
+		_power_classic(v)
+		return
+	for d in PowerDials.dials(ui.db):
+		var row = _row(v, str(d.get("name", d["id"])))
+		row.name = "Dial_" + str(d["id"]).get_slice(":", 1)
+		row.tooltip_text = str(d.get("description", ""))
+		var flow = HFlowContainer.new()
+		flow.add_theme_constant_override("h_separation", 6)
+		flow.add_theme_constant_override("v_separation", 6)
+		flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(flow)
+		var picked = str(now["steps"].get(d["id"], ""))
+		for stp in PowerDials.steps(d):
+			var b = ui._add_button(flow, str(stp.get("name", stp["id"])), func():
+				PowerDials.set_dial(ui.db, settings(), d["id"], stp["id"])
+				_save_power())
+			b.name = "Step_" + str(stp["id"])
+			b.tooltip_text = str(stp.get("description", ""))
+			UITheme.chip(b, picked == str(stp["id"]))
+
+# The settings from before the dials (an old save that chose Normal, or another enemy strength): kept as they were
+# until a preset is picked.
+func _power_classic(v):
+	_hint(v, "Classic: your Power Fantasy level and enemy strength from before the dials. Pick a preset above to use the dials.")
+	var pf_now = ui.power_fantasy()
+	var levels = []
+	for id in PowerFantasy.ordered(ui.db):
+		levels.append([id, str(ui.db.power_levels[id].get("name", id))])
+	_choices(v, "Power level", "power_fantasy", levels, pf_now)
+	_choices(v, "Enemy cards", "enemy_strength", SettingsModel.CHOICES["enemy_strength"])
+
+func _save_power():
+	ui.save_profile()
+	menus.show_settings()
+
 # ---------- tabs ----------
 func _gameplay(v):
 	var st = settings()
 	_tutorial_section(v)
 	UITheme.caption(ui._add_label(v, "GIRLFRIEND MODE ♥", 13))
 	_toggle(v, "girlfriend_mode", "Girlfriend mode", "A cosy way to play. Posy cheers you on in battle and gives hints when you are stuck (tap her any time). Your Nexus survives one killing blow per adventure battle, shops are half price, battles pay double gold, healers heal more, runs pay double XP, playable cards glow pink, beaten enemies pop into hearts and battles play softer music. Silly achievements included.").name = "GirlfriendMode"
-	UITheme.caption(ui._add_label(v, "POWER FANTASY", 13))
-	_hint(v, "How mighty your champions and their cards are in adventures and encounters. Enemies grow too, so fights stay a challenge. A battle in progress keeps its level.")
-	var pf_grid = GridContainer.new()
-	pf_grid.columns = 2
-	pf_grid.add_theme_constant_override("h_separation", 12)
-	pf_grid.add_theme_constant_override("v_separation", 12)
-	v.add_child(pf_grid)
-	var pf_now = ui.power_fantasy()
-	for id in PowerFantasy.ordered(ui.db):
-		var lvl = ui.db.power_levels[id]
-		var pb = Button.new()
-		pb.toggle_mode = true
-		pb.button_pressed = id == pf_now
-		pb.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		pb.text = "%s\n%s" % [lvl.get("name", id), PowerFantasy.summary(ui.db, id)]
-		pb.tooltip_text = lvl.get("description", "")
-		pb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		UITheme.chip(pb, id == pf_now)
-		pb.custom_minimum_size = Vector2(360, 96)
-		pb.pressed.connect(menus.set_setting.bind("power_fantasy", id))
-		pf_grid.add_child(pb)
-	UITheme.caption(ui._add_label(v, "ENEMY STRENGTH", 13))
-	_hint(v, "A power modifier on every enemy card: their units' Power and Health and their damage, healing and buffs. On top of the Power Fantasy level. A battle in progress keeps its strength.")
-	_choices(v, "Enemy cards", "enemy_strength", SettingsModel.CHOICES["enemy_strength"])
+	_power_section(v)
 	UITheme.caption(ui._add_label(v, "POWER OFFERS", 13))
 	_hint(v, "How often adventure power offers lean towards your champion. Balanced: the first power fits your champion's own plan half the time, the second fits its style half the time, the third is anyone's. More focused leans most of the time; More random rarely.")
 	_choices(v, "Power offers", "power_offers", SettingsModel.CHOICES["power_offers"])

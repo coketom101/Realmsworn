@@ -714,6 +714,17 @@ func show_map():
 		var row = HBoxContainer.new()
 		row.alignment = BoxContainer.ALIGNMENT_END
 		foot.add_child(row)
+		# the quick power switch (power dials, Thomas 2026-12-09: Balanced any time, from the next battle on)
+		var pw = ui._add_button(row, "POWER: " + ui.power_preset_name().to_upper(), func():
+			ui.toggle_balanced()
+			show_map())
+		pw.name = "MapPowerSwitch"
+		pw.flat = true
+		pw.focus_mode = Control.FOCUS_NONE
+		pw.tooltip_text = "Tap to switch between Balanced (fair fights, +25% XP and gold) and Power Fantasy, from the next battle on. More choices in Settings > Gameplay."
+		pw.add_theme_font_size_override("font_size", UITheme.fs(12))
+		pw.add_theme_color_override("font_color", UITheme.GOLD_DIM)
+		pw.custom_minimum_size = Vector2(150, 44 if UITheme.touch else 26)
 		var ab = ui._add_button(row, "ABANDON RUN", ui.ask_abandon_run)
 		ab.name = "MapAbandonRun"
 		ab.flat = true

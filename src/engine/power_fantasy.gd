@@ -42,10 +42,29 @@ static func side(db, level_id, side_name, override = {}, mult = {}) -> Dictionar
 	var lvl = {}
 	if typeof(level_id) == TYPE_STRING and level_id != "" and db != null and db.power_levels.has(level_id):
 		lvl = db.power_levels[level_id]
-	var src = lvl.get(side_name, {}).duplicate(true)
+	return side_from(lvl.get("id", ""), lvl.get("name", ""), lvl.get(side_name, {}), override, mult)
+
+# The same from a side block itself (power dials, src/engine/power_dials.gd, freeze their blocks into battles).
+# Dial blocks may also carry "by" {source kind: effect multiplier} and "stats_by" {item kind: stat multiplier}
+# (Combat.effect_amount, Combat.base_stat); "by" follows the side's effects multiplier like "effects" does.
+static func side_from(level_id, level_name, block, override = {}, mult = {}) -> Dictionary:
+	var src = block.duplicate(true) if typeof(block) == TYPE_DICTIONARY else {}
 	if typeof(override) == TYPE_DICTIONARY:
 		src.merge(override, true)
-	var out = {"level": lvl.get("id", ""), "name": lvl.get("name", "")}
+	var out = {"level": level_id, "name": level_name}
+	var by = src.get("by")
+	if typeof(by) == TYPE_DICTIONARY:
+		var me = float(mult.get("effects", 1.0)) if typeof(mult) == TYPE_DICTIONARY else 1.0
+		var scaled = {}
+		for k in by:
+			scaled[str(k)] = clamp(float(by[k]) * me, LIMITS[0], LIMITS[1])
+		out["by"] = scaled
+	var sb = src.get("stats_by")
+	if typeof(sb) == TYPE_DICTIONARY:
+		var stats_by = {}
+		for k in sb:
+			stats_by[str(k)] = clamp(float(sb[k]), LIMITS[0], LIMITS[1])
+		out["stats_by"] = stats_by
 	for k in NUMBERS:
 		var m = float(mult.get(k, 1.0)) if typeof(mult) == TYPE_DICTIONARY else 1.0
 		out[k] = clamp(float(src.get(k, NUMBERS[k])) * m, LIMITS[0], LIMITS[1])

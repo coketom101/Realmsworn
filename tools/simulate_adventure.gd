@@ -55,6 +55,25 @@ func _initialize():
 		if a.begins_with("enemy="):
 			var ev = a.substr(6)
 			enemy_strength = float(ev) if ev.is_valid_float() else load("res://src/engine/power_fantasy.gd").enemy_strength(ev)
+	# dials=balanced (or power_fantasy, heroic, mythic, a preset id) plays with those power dials (power_dials.gd);
+	# dial_<name>=<step> moves one dial on top (e.g. dials=balanced dial_stars=power_fantasy dial_enemies=hard).
+	var dials = {}
+	var PowerDials = load("res://src/engine/power_dials.gd")
+	for a in args:
+		if a.begins_with("dials="):
+			var pid = a.substr(6)
+			if not pid.contains(":"):
+				pid = "base:preset_" + pid
+			if not db.power_dials.has(pid):
+				printerr("Unknown power dial preset: " + pid)
+				quit(1)
+				return
+			var st = {"power_preset": pid}
+			for b in args:
+				if b.begins_with("dial_") and b.contains("="):
+					st = PowerDials.set_dial(db, st, "base:" + b.get_slice("=", 0), b.get_slice("=", 1))
+			dials = PowerDials.resolve(db, PowerDials.choice(db, st))
+			print("power dials: %s (%s)" % [dials.get("name", ""), PowerDials.describe(db, dials.get("steps", {}))])
 	var adv_id = args[1] if args.size() > 1 and args[1].contains(":") else db.adventures.keys()[0]
 	var level = 1
 	for a in args:
@@ -210,6 +229,8 @@ func _initialize():
 				print("curses taken: %s (heat %d)" % [str(run.state["curses"]), run.heat()])
 			run.state["power_fantasy"] = power
 			run.state["enemy_strength"] = enemy_strength
+			if not dials.is_empty():
+				run.state["power_dials"] = dials
 			var guard = 0
 			while not run.is_over() and guard < (400 if kind == "endless" else 200):
 				guard += 1

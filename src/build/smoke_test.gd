@@ -122,6 +122,13 @@ func _check_audio(main):
 		var want_here = status == "ready"
 		check("pack sounds", named.size() > 0 and named.all(func(x): return x == want_here),
 			"music pack %s, %d of %d keyword/region sounds here" % [status, named.count(true), named.size()])
+	elif not main.MusicPack.split() and main.sound != null:
+		# everything inside the build (the PC default since 2026-12-09): the keyword/region sounds are in the .pck
+		var named = []
+		for f in main.sound.ai_files_for("kw:deep") + main.sound.ai_files_for("theme:frostmere"):
+			named.append(ResourceLoader.exists("res://assets/sfx/" + str(f)))
+		check("inside sounds", named.size() > 0 and named.all(func(x): return x),
+			"%d of %d keyword/region sounds in the build" % [named.count(true), named.size()])
 
 func _check_saves(main):
 	var path = ProjectSettings.globalize_path(main.save_root)

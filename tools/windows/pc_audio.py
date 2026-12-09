@@ -17,6 +17,9 @@ tools/windows/build_windows.sh runs this:
       filters for the Windows preset), audio_id.txt, and prints a summary
   python tools/windows/pc_audio.py exclude <export_presets.cfg> <excludes.txt>
       adds the filters to the "Windows Desktop" preset's exclude_filter (the build puts the file back afterwards)
+  python tools/windows/pc_audio.py retired <project dir> <out excludes.txt>
+      AUDIO=inside (the default since 2026-12-09): export filters for the retired tracks only, so the one zip holds
+      every other track and sound
   python tools/windows/pc_audio.py manifest <pack.pck> <work dir> <version> <url base> <out music_pack.json>
       res://music_pack.json for src/content/music_pack.gd: the pack's id, exact SHA-256, size and download address
 """
@@ -104,6 +107,11 @@ def plan(project):
             excludes.append("%s/%s*" % (SFX_AI, s))
     return {"pack": pack, "drop": drop, "excludes": excludes,
             "keep_music": sorted(KEEP_MUSIC & set(folders))}
+
+
+def retired_excludes(project):
+    """Export filters that leave out only the retired tracks (and their .import files)."""
+    return ["%s/%s*" % (MUSIC, r) for r in sorted(set(retired_files(os.path.abspath(project))))]
 
 
 def _fnmatch(path, pattern):
@@ -203,6 +211,13 @@ def main(argv):
               % (len(music), _size(project, music) / 1e6, len(p["pack"]) - len(music),
                  _size(project, [x for x in p["pack"] if x not in music]) / 1e6, len(p["drop"]),
                  _size(project, p["drop"]) / 1e6))
+        return 0
+    if len(argv) == 3 and argv[0] == "retired":
+        ex = retired_excludes(argv[1])
+        with open(argv[2], "w", newline="\n") as fh:
+            fh.write("\n".join(ex) + "\n")
+        print("PC audio: every track and sound inside the build; %d retired tracks left out (%.1f MB)"
+              % (len(ex), _size(os.path.abspath(argv[1]), ["res://%s/%s" % (MUSIC, r) for r in retired_files(os.path.abspath(argv[1]))]) / 1e6))
         return 0
     if len(argv) == 3 and argv[0] == "exclude":
         with open(argv[2]) as fh:

@@ -1,8 +1,8 @@
 name: Release
 
-# Publishes a GitHub Release (tag v<version>) with the Windows zip, the PC card art (realmsworn-<version>-pc-art.zip)
-# and the PC music and sounds pack (realmsworn-<version>-pc-audio.pck), which the Windows game downloads from this
-# release's page (after an update only the changed pictures, as byte ranges of the art zip), the Android APK, the
+# Publishes a GitHub Release (tag v<version>) with the Windows zip (every picture, track and sound inside since
+# 2026-12-09; builds with ART=split/AUDIO=split would add realmsworn-<version>-pc-art.zip and -pc-audio.pck), the
+# Android APK, the
 # phone card art pack (realmsworn-<version>-phone-art.pck) and the phone music pack
 # (realmsworn-<version>-phone-music.pck), which the APK downloads from this release's page, as downloads, so the game
 # can be fetched straight from a phone or PC browser at github.com/<owner>/<repo>/releases.
@@ -88,9 +88,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # The PC pictures ship as they are in git (build_windows.sh PC_ART=copy); Pillow is only for PC_ART=webp
-      # (tools/windows/pc_art.py). Pinned for that case: an update fetches only pictures whose bytes changed, and another
-      # Pillow (libwebp) could change every picture's bytes at once.
+      # The PC pictures are WebP made by tools/windows/pc_art.py (build_windows.sh PC_ART=webp). Pinned: another
+      # Pillow (libwebp) could change every picture's bytes at once (and the in-game update re-sends changed files).
       - run: pip install pillow==13.0.0
       - name: Build
         run: tools/windows/build_windows.sh ~/godot/godot build
@@ -101,7 +100,7 @@ jobs:
             build/realmsworn-*-windows.zip
             build/realmsworn-*-pc-art.zip
             build/realmsworn-*-pc-audio.pck
-          if-no-files-found: error
+          if-no-files-found: error   # (the zip is always there; the two PC packs only with ART/AUDIO=split)
           retention-days: 3
 
   android:
@@ -191,7 +190,7 @@ jobs:
         run: |
           Get-ChildItem dist -Filter *-windows.zip | ForEach-Object { Expand-Archive $_.FullName -DestinationPath unzipped }
           $game = (Get-ChildItem unzipped -Directory | Select-Object -First 1).FullName
-          # Store copies carry every picture (the card art zip's art/ goes beside the exe; they never download it)
+          # Store copies carry every picture (in the zip since 2026-12-09; a split build's art zip goes beside the exe)
           Get-ChildItem dist -Filter *-pc-art.zip | ForEach-Object { tar -xf $_.FullName -C $game }
           # Store copies never download: they carry the music and sounds pack beside the exe (installed at first start)
           Get-ChildItem dist -Filter *-pc-audio.pck | ForEach-Object { Copy-Item $_.FullName $game }

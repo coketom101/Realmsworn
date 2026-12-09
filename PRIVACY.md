@@ -23,14 +23,11 @@ music and sounds) when you ask it to, and all of that comes from GitHub, where t
   Android's own installer, which asks you to confirm.
 - **Card pictures on Android.** Only when you choose Download, the Android version fetches its card picture pack from
   the same release page.
-- **Music and sounds.** The Android version and the Windows download fetch their music (and, on Windows, the
-  keyword, region and champion sounds) from the same release page when you choose Download. On Windows it is
-  also fetched without asking right after you updated the game, when the update brings newer music or you had the
-  music before, so an update does not leave the game quieter.
-- **Card art on Windows.** The Windows download fetches its card pictures from the same release page when you
-  choose Download. After an update the game compares the pictures you have with the new version's list and fetches
-  only the changed ones (parts of the same file), without asking. Nothing about you or your pictures is sent: the
-  requests name only the file and which bytes of it.
+- **Music on Android.** Only when you choose Download, the Android version fetches its music pack from the same
+  release page.
+- **Windows.** After version 2.6.2 the Windows download carries every picture, track and sound inside it, so it
+  fetches nothing apart from the update check and an update you ask for. (Versions 2.6 to 2.6.2 fetched their card
+  pictures and music from the release page; the new version removes those downloaded copies.)
 
 As with visiting any website, GitHub sees your device's internet address when these requests reach it, under
 GitHub's own privacy statement. Realmsworn receives nothing from these requests and runs no server of its own.

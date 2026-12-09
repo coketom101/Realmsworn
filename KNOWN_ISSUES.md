@@ -609,3 +609,9 @@
 - Difficulty tiers start at 1.0 everywhere (no change) until phase 5 tunes them; tier numbers apply to every preset, Power Fantasy included, only once you change them.
 - Custom dial choices pay no reward bonus (only the Balanced preset pays +25%).
 - The Enemies dial raises the AI level only on its Hard (Normal) and Brutal (Hard) steps; the setting still decides when it is higher. Balanced leaves it alone: with Normal AI the first sims fell from 76% to 42% of max-star Ashen Road runs won.
+
+## Memory use and PC art inside the zip (2026-12-09)
+- Memory is measured in the cloud with a CPU graphics driver (tools/memory_walk.gd), not on Thomas's PC or phone. On a PC with its own graphics card the picture part sits in video memory, so Task Manager shows less than the RSS numbers in PROGRESS.md.
+- The content database (~106 MB for all packs) is the largest single part left; switching packs off in the Mods screen is the only way to make it smaller today.
+- Going back to a screen whose letters were trimmed draws its letters again on the first frame (a few milliseconds).
+- The first update from 2.6.x downloads the whole ~0.75 GB zip once (the pictures are new WebP files); the old art download is then removed.

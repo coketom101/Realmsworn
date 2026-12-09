@@ -51,6 +51,21 @@ static func tidy(spec) -> String:
 		return ""
 	return folder.path_join(keep)
 
+# A build that carries this kind inside (no manifest): removes an installed pack and its record, so it is never
+# mounted over the newer files the build has (PC music and sounds back in the zip, 2026-12-09). Returns true if one
+# was there.
+static func forget(spec) -> bool:
+	var folder = str(spec["folder"])
+	var had = false
+	for f in DirAccess.get_files_at(folder):
+		if f.begins_with(spec["prefix"]) and (f.ends_with(".pck") or f.ends_with(".part")):
+			DirAccess.remove_absolute(folder.path_join(f))
+			had = true
+	if FileAccess.file_exists(record_path(spec)):
+		DirAccess.remove_absolute(record_path(spec))
+		had = true
+	return had
+
 # Checks a pack file (a finished download, or one the player picked) against the build's SHA-256, copies it into the
 # folder and mounts it with `mount` (a Callable(path) -> bool). Returns {"ok": bool, "error": text}. `move` deletes
 # the source afterwards (downloads). `mounted` is the pack mounted now, which is never overwritten.

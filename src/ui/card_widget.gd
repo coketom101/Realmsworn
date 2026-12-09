@@ -1476,6 +1476,16 @@ static var art_cache_limit = {"thumb": 420, "small": 300, "large": 80, "full": 4
 # pictures, and a phone's graphics share its memory. Pictures dropped here come back from user://art_thumbs.
 const PC_ART_CACHE = {"thumb": 420, "small": 300, "large": 80, "full": 40}
 const PHONE_ART_CACHE = {"thumb": 300, "small": 120, "large": 24, "full": 8}
+# On top of the counts, every tier together stays under a memory budget (2026-12-09, Thomas: "the amount of ram usage
+# is too high"): the counts above let the cache reach ~520 MB of decoded pictures on PC and a walk through the lists
+# and one battle held 112 MB. Pictures on screen keep their own reference (_shown_tex, the _held_art meta), so the
+# budget only decides how many off-screen pictures wait for a revisit; those come back from user://art_thumbs on a
+# worker thread. Decoded pictures cost width x height x 4 bytes on the graphics side, which phones and PCs with
+# integrated graphics take from the same memory.
+const PC_ART_CACHE_MB = 64.0
+const PHONE_ART_CACHE_MB = 32.0
+static var art_cache_mb = PC_ART_CACHE_MB
+static var _art_bytes = 0
 static var art_budget_usec = 6000   # 0 = no limit (screenshots)
 static var async_art = true         # decode on worker threads when on screen (tests turn it off)
 static var thumb_cache = true       # save shrunk copies under THUMB_DIR
@@ -1550,11 +1560,33 @@ static func card_texture(path, width, budget = false) -> Variant:
 	return tex
 
 static func _store(key, tex):
+	if _art.has(key):
+		_art_bytes -= _bytes_of(_art[key])
 	_art[key] = tex
+	_art_bytes += _bytes_of(tex)
 	var tier = key.get_slice("|", 0)
 	var same_tier = _art.keys().filter(func(k): return k.begins_with(tier + "|"))
 	for i in range(same_tier.size() - int(art_cache_limit.get(tier, 300))):
-		_art.erase(same_tier[i])
+		_drop(same_tier[i])
+	# the memory budget: the least recently used pictures go first, whatever their tier (never the one just stored)
+	var budget = int(art_cache_mb * 1048576.0)
+	if _art_bytes > budget:
+		for k in _art.keys():
+			if _art_bytes <= budget or k == key:
+				break
+			_drop(k)
+
+static func _drop(key):
+	if _art.has(key):
+		_art_bytes -= _bytes_of(_art[key])
+		_art.erase(key)
+
+static func _bytes_of(tex) -> int:
+	return tex.get_width() * tex.get_height() * 4 if tex is Texture2D else 0
+
+# Decoded pictures held by the cache, in MB (tools/memory_walk.gd, tests).
+static func art_cache_used_mb() -> float:
+	return _art_bytes / 1048576.0
 
 static func _shrink(img: Image, tier) -> Image:
 	var w = tier_width(tier)
@@ -1564,6 +1596,7 @@ static func _shrink(img: Image, tier) -> Image:
 
 static func clear_art_cache():
 	_art.clear()
+	_art_bytes = 0
 	_focus_thumbs.clear()
 	_focus_rows.clear()
 	_focus.clear()

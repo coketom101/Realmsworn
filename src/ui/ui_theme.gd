@@ -110,6 +110,26 @@ static func display(weight = 700, spacing = 1) -> Variant:
 	_fonts[key] = v
 	return v
 
+# The display face keeps a picture sheet of its letters for every weight, letter spacing and size it has drawn (each
+# FontVariation spacing is its own cache in Godot, and every size starts a new sheet of at least 256x256). Over the
+# menus, lists and a battle that came to ~410 sheets and ~80 MB in memory, plus the same again on the graphics side
+# (2026-12-09, Thomas: "the amount of ram usage is too high"). A new screen trims them once past the limit: the
+# letters the new screen shows are drawn again on its first frame (a few milliseconds), and the rest are let go.
+# (A signed-distance font would keep one sheet per weight, but it drew small text heavier and lost word spaces.)
+const FONT_SIZE_CACHE_LIMIT = 120
+static func trim_font_cache(limit = FONT_SIZE_CACHE_LIMIT) -> bool:
+	var f = _fonts.get("base")
+	if not f is FontFile:
+		return false
+	var n = 0
+	for c in range(f.get_cache_count()):
+		n += f.get_size_cache_list(c).size()
+	if n <= limit:
+		return false
+	for c in range(f.get_cache_count()):
+		f.clear_size_cache(c)
+	return true
+
 static func _base_font() -> Variant:
 	if _fonts.has("base"):
 		return _fonts["base"]

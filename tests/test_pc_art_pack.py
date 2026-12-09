@@ -84,9 +84,10 @@ def test_build_release_and_store_carry_the_art():
     assert "-Filter *-windows.zip" in rel and "*-pc-art.zip" in rel   # the Store copy gets every picture
     assert "pillow==" in rel
     ci = _read(".github/workflows/build-windows.yml")
-    assert "name: pc-art" in ci and "SMOKE pc art matches: ok" in ci and "pillow==" in ci
-    store = ci[ci.index("store-package:"):]
-    assert "name: pc-art" in store and "tar -xf" in store   # the MSIX test package carries every picture
+    # since 2026-12-09 the zip carries every picture (ART=inside); ART=split still makes the download
+    assert "ART=${ART:-inside}" in build
+    assert "SMOKE art pictures: ok" in ci and "SMOKE art loads: ok" in ci and "pillow==" in ci
+    assert "PcArt.drop_download()" in _read("src/ui/main.gd")   # an older version's download is let go
     ignore = _read(".gitignore")
     assert "/pc_art.json" in ignore and "/pc_art_index.json" in ignore
     # the asset name the game asks for is the one the build writes

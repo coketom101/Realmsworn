@@ -4067,3 +4067,7 @@ Thomas (on his phone, 2.5): "tabs in tabs in tabs"; then sent PoC screenshots, "
 - Kits are full strength like the standard roster; balance only through the power dials (Balanced sheet re-run: tools/card_sheet.py).
 - Extras: crest, four region pictures, world-map place, adventure "Family Games Night" (difficulty 6) with five foes, 8 relics, 10 powers, boss/champion lines, ElevenLabs music (map, battle A/B, boss) and 23 sounds, painted effects. Art $8.94 (ledger openai_run/forgotten_ledger.jsonl).
 - Engine words: EFFECT_ENGINE.md "The Forgotten One". Tests tests/suites/forgotten_engine.gd.
+
+## Release 2.6.2 (2026-12-09)
+- Hotfix: main.VERSION and project.godot config/version 2.6.2, notes in docs/releases/2.6.2.md. Holds PR 279 (The Forgotten One pack, Thomas asked to ship it before the balance changes) and the power dials PRs 276-278 (Power Fantasy stays the default and plays as before).
+- The new pack's music lives in assets/music/ai, so the phone-music and pc-audio packs change (they re-download once); the art packs change too (new pictures).

@@ -691,6 +691,31 @@
     "gain": 0.28
    }
   },
+  "the forgotten one": {
+   "name": "The Forgotten One",
+   "voice": "pluck",
+   "scale": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11
+   ],
+   "root": 60,
+   "accent": {
+    "v": "wood",
+    "root": 67,
+    "notes": [
+     0,
+     4
+    ],
+    "gap": 0.09,
+    "len": 0.25,
+    "gain": 0.28
+   }
+  },
   "reign of torment": {
    "name": "Reign of Torment",
    "voice": "dark",
@@ -3427,6 +3452,163 @@
    ],
    "gap": 0.09,
    "len": 0.3,
+   "gain": 0.4
+  },
+  "forgotten:antidote": {
+   "v": "chime",
+   "root": 74,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:bleach": {
+   "v": "pluck",
+   "root": 71,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:devoted": {
+   "v": "glass",
+   "root": 71,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:doormat": {
+   "v": "glass",
+   "root": 72,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:dust_sheet": {
+   "v": "ice",
+   "root": 74,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:hearth_rug": {
+   "v": "pluck",
+   "root": 76,
+   "notes": [
+    0,
+    4
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:insisted": {
+   "v": "chime",
+   "root": 66,
+   "notes": [
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:lab_bench": {
+   "v": "bell",
+   "root": 67,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:polish": {
+   "v": "bell",
+   "root": 80,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:shy": {
+   "v": "glass",
+   "root": 74,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:thick_pile": {
+   "v": "metal",
+   "root": 64,
+   "notes": [
+    12,
+    7,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:tidy_away": {
+   "v": "glass",
+   "root": 77,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:underlay": {
+   "v": "pluck",
+   "root": 80,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "forgotten:wet_floor": {
+   "v": "chime",
+   "root": 68,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
    "gain": 0.4
   },
   "formidable": {
@@ -6286,6 +6468,78 @@
     23
    ]
   },
+  "forgotten:drystan": {
+   "theme": "the forgotten one",
+   "notes": [
+    0,
+    4,
+    7,
+    19
+   ]
+  },
+  "forgotten:emberlyn": {
+   "theme": "the forgotten one",
+   "notes": [
+    2,
+    2,
+    21,
+    28
+   ]
+  },
+  "forgotten:jalena": {
+   "theme": "the forgotten one",
+   "notes": [
+    5,
+    5,
+    16,
+    23
+   ]
+  },
+  "forgotten:jarek": {
+   "theme": "the forgotten one",
+   "notes": [
+    0,
+    4,
+    14,
+    12
+   ]
+  },
+  "forgotten:juleth": {
+   "theme": "the forgotten one",
+   "notes": [
+    0,
+    5,
+    7,
+    17
+   ]
+  },
+  "forgotten:professor": {
+   "theme": "the forgotten one",
+   "notes": [
+    0,
+    4,
+    9,
+    21
+   ]
+  },
+  "forgotten:tad": {
+   "theme": "the forgotten one",
+   "notes": [
+    5,
+    14,
+    16,
+    23
+   ]
+  },
+  "forgotten:tamlin": {
+   "theme": "the forgotten one",
+   "notes": [
+    0,
+    11,
+    21,
+    14
+   ]
+  },
   "hellbreak:ambrose": {
    "theme": "the hellbreak",
    "notes": [
@@ -6892,6 +7146,22 @@
   "expansion1:wrack_3": "expansion1:wrack",
   "expansion1:wynn_2": "expansion1:wynn",
   "expansion1:wynn_3": "expansion1:wynn",
+  "forgotten:drystan_2": "forgotten:drystan",
+  "forgotten:drystan_3": "forgotten:drystan",
+  "forgotten:emberlyn_2": "forgotten:emberlyn",
+  "forgotten:emberlyn_3": "forgotten:emberlyn",
+  "forgotten:jalena_2": "forgotten:jalena",
+  "forgotten:jalena_3": "forgotten:jalena",
+  "forgotten:jarek_2": "forgotten:jarek",
+  "forgotten:jarek_3": "forgotten:jarek",
+  "forgotten:juleth_2": "forgotten:juleth",
+  "forgotten:juleth_3": "forgotten:juleth",
+  "forgotten:megabuild": "forgotten:tad",
+  "forgotten:professor_2": "forgotten:professor",
+  "forgotten:professor_3": "forgotten:professor",
+  "forgotten:tad_2": "forgotten:tad",
+  "forgotten:tamlin_2": "forgotten:tamlin",
+  "forgotten:tamlin_3": "forgotten:tamlin",
   "hellbreak:ambrose_2": "hellbreak:ambrose",
   "hellbreak:ambrose_3": "hellbreak:ambrose",
   "hellbreak:bridget_2": "hellbreak:bridget",

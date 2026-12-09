@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "forgotten:underlay",
+      "name": "Underlay",
+      "text": "A Rug. When I step on it: +0|+2.",
+      "abilities": [
+        {
+          "trigger": "on_spot",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.5,
+      "board_fx": "runes"
+    },
+    {
+      "id": "forgotten:thick_pile",
+      "name": "Thick Pile",
+      "text": "A Rug. When I step on it: Tough.",
+      "abilities": [
+        {
+          "trigger": "on_spot",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "runes"
+    },
+    {
+      "id": "forgotten:doormat",
+      "name": "Doormat",
+      "text": "A Rug. Round End: Heal me 2.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.4,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "forgotten:hearth_rug",
+      "name": "Hearth Rug",
+      "text": "A Rug. When I step on it: +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_spot",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "heat"
+    },
+    {
+      "id": "forgotten:wet_floor",
+      "name": "Wet Floor",
+      "text": "A Spot. When I step on it: I'm Stunned.",
+      "abilities": [
+        {
+          "trigger": "on_spot",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "harmful": true,
+      "ai_value": -0.8,
+      "board_fx": "water"
+    },
+    {
+      "id": "forgotten:bleach",
+      "name": "Bleach",
+      "text": "A Spot. Round End: I get -1|-1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": -1,
+              "health": -1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "harmful": true,
+      "ai_value": -1.0,
+      "board_fx": "frost"
+    },
+    {
+      "id": "forgotten:polish",
+      "name": "Polish",
+      "text": "A Spot. When I step on it: I can't block.",
+      "abilities": [
+        {
+          "trigger": "on_spot",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "cant_block",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "harmful": true,
+      "ai_value": -0.7,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "forgotten:dust_sheet",
+      "name": "Dust Sheet",
+      "text": "A Spot. Round Start: I'm Frostbitten.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "harmful": true,
+      "ai_value": -0.8,
+      "board_fx": "frost"
+    },
+    {
+      "id": "forgotten:tidy_away",
+      "name": "Tidy Away",
+      "text": "A Spot. Round End: If I have 2 or less Power, I'm Recalled.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "recall",
+              "target": "self"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "self"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "harmful": true,
+      "ai_value": -0.8,
+      "board_fx": "wind"
+    },
+    {
+      "id": "forgotten:antidote",
+      "name": "Antidote",
+      "text": "When I fight, my foe loses every keyword in your Notebook.",
+      "ai_value": 0.9,
+      "board_fx": "runes",
+      "antidote": true
+    },
+    {
+      "id": "forgotten:lab_bench",
+      "name": "Lab Bench",
+      "text": "While I'm on the board, you have my move: once a round, pay its cost to use it at once.",
+      "ai_value": 0.0,
+      "board_fx": "runes"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "journeys": [
+    {
+      "id": "forgotten:journey_emberlyn",
+      "name": "The Journey of Emberlyn Hushwood",
+      "champion": "forgotten:champ_emberlyn",
+      "story": [
+        {
+          "name": "Rainy Walk",
+          "intro": "Emberlyn only wanted a quiet walk, but something is growling in the fog of {adventure}.",
+          "outro": "Shadow and Phoenix chased it off and came back muddy and very pleased with themselves."
+        },
+        {
+          "name": "Lost Lead",
+          "intro": "Phoenix slipped his lead and ran into {adventure}. Emberlyn has to go after him.",
+          "outro": "She found him sitting on a monster, wagging his tail. Nobody was more surprised than the monster."
+        },
+        {
+          "name": "Out of the Comfort Zone",
+          "intro": "Emberlyn has never been to {adventure}. The dogs think she should go.",
+          "outro": "It was loud and scary and she did it anyway. Then she went home and had a very long bath."
+        },
+        {
+          "name": "Pack Leader",
+          "intro": "Everyone in {adventure} is afraid. Emberlyn isn't the bravest, but her dogs are.",
+          "outro": "Three of them came home: one quiet girl and two dogs who would follow her anywhere."
+        }
+      ]
+    },
+    {
+      "id": "forgotten:journey_tamlin",
+      "name": "The Journey of Tamlin Hearthwell",
+      "champion": "forgotten:champ_tamlin",
+      "story": [
+        {
+          "name": "Game Night",
+          "intro": "Game night is ruined: something from {adventure} stole the dice. Tamlin will politely ask for them back.",
+          "outro": "He asked politely twice. The third time, Grimlin asked. They got the dice back."
+        },
+        {
+          "name": "Helping Hand",
+          "intro": "Tamlin offered to help everyone in {adventure} at once. He may have offered too much.",
+          "outro": "He helped everyone, snapped twice and apologised to a lamp post. A good day, all things considered."
+        },
+        {
+          "name": "The Limit",
+          "intro": "Something in {adventure} keeps pushing Tamlin's buttons, on purpose.",
+          "outro": "It found the last button. It will not be pushing any more buttons."
+        },
+        {
+          "name": "At Peace",
+          "intro": "Tamlin wants to stop being afraid of the angry half of himself. The answer is in {adventure}.",
+          "outro": "He stopped fighting it and sat down with it instead. Both halves came home together."
+        }
+      ]
+    },
+    {
+      "id": "forgotten:journey_tad",
+      "name": "The Journey of Tad Hearthwell",
+      "champion": "forgotten:champ_tad",
+      "story": [
+        {
+          "name": "Science Fair",
+          "intro": "The science fair is tomorrow and the best spare parts are in {adventure}.",
+          "outro": "They came back with a wagon full of parts and a robot that may have followed them home."
+        },
+        {
+          "name": "Paint Job",
+          "intro": "Evander wants to paint a mural, but the only wall big enough is in {adventure}.",
+          "outro": "The mural was huge. The monsters who saw it all agreed it was very good."
+        },
+        {
+          "name": "Runaway Robot",
+          "intro": "One of Tad's Gizmos wandered off into {adventure}. It was the one with the rocket.",
+          "outro": "They found it, fixed it and gave it racing stripes. It hasn't run away since."
+        },
+        {
+          "name": "The Megabuild",
+          "intro": "The brothers have a plan for something enormous. All the parts are in {adventure}.",
+          "outro": "Nobody believed two boys could build it. Everyone in the street believes it now."
+        }
+      ]
+    },
+    {
+      "id": "forgotten:journey_jalena",
+      "name": "The Journey of Jalena Goldcrest",
+      "champion": "forgotten:champ_jalena",
+      "story": [
+        {
+          "name": "Refund",
+          "intro": "A shop in {adventure} won't give Jalena her refund. That was a mistake.",
+          "outro": "She got the refund, a voucher and a written apology from the shop's resident monster."
+        },
+        {
+          "name": "Holiday Plans",
+          "intro": "Jalena has a holiday booked, and something in {adventure} is in the way of the airport.",
+          "outro": "She made her flight. The thing in the way did not make it."
+        },
+        {
+          "name": "Never Wrong",
+          "intro": "Everyone in {adventure} says Jalena is wrong. She has never been wrong.",
+          "outro": "She was right, and she made sure everyone heard it twice."
+        },
+        {
+          "name": "First Class",
+          "intro": "Only one seat is left in first class, and the ticket is somewhere in {adventure}.",
+          "outro": "She found the ticket. The view from first class was every bit as good as she knew it would be."
+        }
+      ]
+    },
+    {
+      "id": "forgotten:journey_jarek",
+      "name": "The Journey of Jarek Hearthwell",
+      "champion": "forgotten:champ_jarek",
+      "story": [
+        {
+          "name": "Big Job",
+          "intro": "Jarek has a whole house to carpet before Sunday, and the carpet roll is stuck in {adventure}.",
+          "outro": "The carpet went down on time. Nobody asked about the claw marks on the underlay."
+        },
+        {
+          "name": "Safe at Home",
+          "intro": "Something from {adventure} is sniffing round the family's front door.",
+          "outro": "It never got past the doormat. Jarek made sure of that."
+        },
+        {
+          "name": "Family Day Out",
+          "intro": "The boys wanted a day out. They picked {adventure}. Jarek is going first.",
+          "outro": "Everyone came home safe, tired and happy. That's all Jarek ever wanted."
+        },
+        {
+          "name": "Hearth Warden",
+          "intro": "The whole town needs keeping safe tonight, and the trouble starts in {adventure}.",
+          "outro": "By morning every house in the street had a new rug and the lights were on."
+        }
+      ]
+    },
+    {
+      "id": "forgotten:journey_juleth",
+      "name": "The Journey of Juleth Hearthwell",
+      "champion": "forgotten:champ_juleth",
+      "story": [
+        {
+          "name": "Muddy Boots",
+          "intro": "Someone walked mud all the way from {adventure} into Juleth's hall.",
+          "outro": "She followed the footprints back, and gave the owner a telling off they'll never forget."
+        },
+        {
+          "name": "Spring Clean",
+          "intro": "It's spring, and {adventure} is the dirtiest place Juleth has ever seen.",
+          "outro": "It is now the cleanest. The monsters who lived there have moved somewhere messier."
+        },
+        {
+          "name": "Speaking Her Mind",
+          "intro": "The mayor of {adventure} said something Juleth didn't like.",
+          "outro": "She told him exactly what she thought. He agreed with all of it by the end."
+        },
+        {
+          "name": "House Rules",
+          "intro": "Something has moved into {adventure} and isn't wiping its feet.",
+          "outro": "It slipped on the Wet Floor, landed on the Bleach and was Tidied Away before it stood up."
+        }
+      ]
+    },
+    {
+      "id": "forgotten:journey_professor",
+      "name": "The Journey of Professor Halloran Hearthwell",
+      "champion": "forgotten:champ_professor",
+      "story": [
+        {
+          "name": "Field Notes",
+          "intro": "Strange creatures are crawling out of {adventure}. The Professor wants to study them.",
+          "outro": "He filled a whole notebook, then brewed something that sent them all back where they came from."
+        },
+        {
+          "name": "The Formula",
+          "intro": "A rival scientist in {adventure} claims to have a better formula.",
+          "outro": "It wasn't better. The Professor explained why, at length, with diagrams."
+        },
+        {
+          "name": "Lab Accident",
+          "intro": "Something escaped from a laboratory in {adventure}. It's learning fast.",
+          "outro": "It learned fast. The Professor learned faster."
+        },
+        {
+          "name": "Grand Formula",
+          "intro": "Every trick in the Realms is on show in {adventure}. The Professor brings a pencil.",
+          "outro": "He wrote them all down, and the last page of the Notebook finally said: solved."
+        }
+      ]
+    },
+    {
+      "id": "forgotten:journey_drystan",
+      "name": "The Journey of Drystan Fairweather",
+      "champion": "forgotten:champ_drystan",
+      "story": [
+        {
+          "name": "First Day",
+          "intro": "Evelune's first day at school, and the school bus has gone missing in {adventure}.",
+          "outro": "They found the bus. Evelune told everyone at school she rode a monster there."
+        },
+        {
+          "name": "After Hours",
+          "intro": "Drystan's classroom is haunted by something from {adventure}. It wants a lesson.",
+          "outro": "It got one: about manners. It now waits politely outside the door."
+        },
+        {
+          "name": "Growing Up",
+          "intro": "Evelune wants to go to {adventure} by herself. Drystan wants to go with her.",
+          "outro": "He let her lead. He only stepped in once, and she pretended not to notice."
+        },
+        {
+          "name": "Passing the Torch",
+          "intro": "The last lesson Drystan has to teach is waiting at the end of {adventure}.",
+          "outro": "He handed her the torch at the top of the hill. She carried it all the way home."
+        }
+      ]
+    }
+  ]
+}

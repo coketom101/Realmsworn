@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "forgotten:champ_jarek",
+      "name": "Jarek Hearthwell",
+      "card": "forgotten:jarek",
+      "region": "The Forgotten One",
+      "homeland": "a family home with brand-new carpets",
+      "description": "Jarek fits floors for a living: carpets, underlay, the lot. At home, his whole job is keeping his family safe and comfortable. Nothing gets past him to the people he loves, and every room he walks into ends up a little warmer.",
+      "playstyle": "midrange",
+      "themes": [
+        "defence",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "forgotten:starter_jarek",
+      "progression": "base:default_levels",
+      "signature_relic": "forgotten:relic_roll_of_underlay",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "forgotten:protective_uncle",
+        "forgotten:spare_key"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:apprentice_fitter",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Apprentice Fitters start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "forgotten:van_full_of_tools"
+            ]
+          },
+          "text": "Add a Van Full of Tools to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:measure_twice",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Measure Twices start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "forgotten:relic_roll_of_underlay"
+            ]
+          },
+          "text": "Unlock the Roll of Underlay relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:family_friend",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Family Friends start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:jarek",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:carpet_offcut",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Carpet Offcuts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:weekend_handyman",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Weekend Handymen start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "forgotten:van_full_of_tools",
+        "forgotten:sunday_roast",
+        "forgotten:protective_uncle"
+      ]
+    },
+    {
+      "id": "forgotten:champ_juleth",
+      "name": "Juleth Hearthwell",
+      "card": "forgotten:juleth",
+      "region": "The Forgotten One",
+      "homeland": "a spotless house with a polished floor",
+      "description": "Juleth keeps the cleanest house in the street and has never once been afraid to say what she thinks. Walk across her floor in muddy boots and you will hear about it. Better still, you will slip.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "defence"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "forgotten:starter_juleth",
+      "progression": "base:default_levels",
+      "signature_relic": "forgotten:relic_bottomless_bucket",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "forgotten:laundry_lady",
+        "forgotten:sharp_tongue"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:house_proud_neighbour",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your House-Proud Neighbours start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "forgotten:spring_clean"
+            ]
+          },
+          "text": "Add a Spring Clean to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:withering_look",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Withering Looks start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "forgotten:relic_bottomless_bucket"
+            ]
+          },
+          "text": "Unlock the Bottomless Bucket relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:cleaning_crew",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Cleaning Crews start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:juleth",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:elbow_grease",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Elbow Greases start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:strict_aunt",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Strict Aunts start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "forgotten:spring_clean",
+        "forgotten:laundry_lady",
+        "forgotten:polish_the_floor"
+      ]
+    },
+    {
+      "id": "forgotten:champ_professor",
+      "name": "Professor Halloran Hearthwell",
+      "card": "forgotten:professor",
+      "region": "The Forgotten One",
+      "homeland": "a study lined with tall bookshelves",
+      "description": "The Professor is the cleverest man in the family and a chemical engineer to his fingertips. He watches every enemy, writes down every trick they have in his Notebook, then brews something that takes those tricks away and hands them to his own side instead.",
+      "playstyle": "control",
+      "themes": [
+        "engine",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "forgotten:starter_professor",
+      "progression": "base:default_levels",
+      "signature_relic": "forgotten:relic_battered_field_notebook",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "forgotten:absent_minded_genius",
+        "forgotten:eureka"
+      ],
+      "level_rewards": [
+        {
+          "level": 1,
+          "reward": {
+            "powers": [
+              "forgotten:power_field_notes"
+            ]
+          },
+          "text": "Game Start: Open your Notebook. Every keyword on an enemy that comes into play is written in it."
+        },
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:lab_assistant",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Lab Assistants start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "forgotten:home_laboratory"
+            ]
+          },
+          "text": "Add a Home Laboratory to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:litmus_test",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Litmus Tests start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "forgotten:relic_battered_field_notebook"
+            ]
+          },
+          "text": "Unlock the Battered Field Notebook relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:research_fellow",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Research Fellows start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:professor",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:catalyst",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Catalysts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:bookworm",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Bookworms start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "forgotten:home_laboratory",
+        "forgotten:absent_minded_genius",
+        "forgotten:eureka"
+      ]
+    },
+    {
+      "id": "forgotten:champ_drystan",
+      "name": "Drystan Fairweather",
+      "card": "forgotten:drystan",
+      "region": "The Forgotten One",
+      "homeland": "a classroom after hours",
+      "description": "Drystan teaches by day and raises his daughter by himself the rest of the time. His best lessons were never on the timetable: be brave, be kind, never give up. Every one of them sticks, and one day she will carry the torch further than he ever could.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "engine"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "forgotten:starter_drystan",
+      "progression": "base:default_levels",
+      "signature_relic": "forgotten:relic_hand_drawn_card",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "forgotten:head_teacher",
+        "forgotten:report_card"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:teaching_assistant",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Teaching Assistants start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "forgotten:head_teacher"
+            ]
+          },
+          "text": "Add a Head Teacher to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:lesson_courage",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Lessons: Courage start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "forgotten:relic_hand_drawn_card"
+            ]
+          },
+          "text": "Unlock the Hand-Drawn Card relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:school_crossing_warden",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Crossing Wardens start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:drystan",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:lesson_stand_tall",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Lessons: Stand Tall start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:gold_star",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Gold Stars start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_spells"
+      ],
+      "reward_cards": [
+        "forgotten:head_teacher",
+        "forgotten:report_card",
+        "forgotten:lesson_speak_up"
+      ]
+    }
+  ]
+}

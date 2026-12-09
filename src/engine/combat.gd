@@ -775,7 +775,14 @@ func can_attack(p):
 	return false
 
 func can_be_attacker(u):
-	return not u["stunned"] and not has_kw(u, "immobile")
+	return not u["stunned"] and not has_kw(u, "immobile") and not _no_attack(u)
+
+# Shy (The Forgotten One): a keyword with "no_attack": true keeps its unit from attacking (it can still block).
+func _no_attack(u) -> bool:
+	for kw in keywords_of(u):
+		if db.keywords.get(kw, {}).get("no_attack", false):
+			return true
+	return false
 
 func can_block(blocker, attacker):
 	if blocker["stunned"] or has_kw(blocker, "immobile") or has_kw(blocker, "cant_block"):

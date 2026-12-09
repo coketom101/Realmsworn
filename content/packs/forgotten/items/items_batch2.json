@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "forgotten:item_squeaky_bone",
+      "name": "Squeaky Bone",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1. When summoned: Your dogs gain 1 Devoted Everywhere.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "forgotten:devoted",
+              "amount": 1,
+              "with_subtype": "dog",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "forgotten:champ_emberlyn"
+      ]
+    },
+    {
+      "id": "forgotten:item_graphic_tee",
+      "name": "Rage-Proof Tee",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1. When the enemy plays a card: Grant me +1|+0 this round.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "forgotten:champ_tamlin"
+      ]
+    },
+    {
+      "id": "forgotten:item_felt_tip_pens",
+      "name": "Felt-Tip Pens",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "+1|+1. When summoned: Build a random Gizmo.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket",
+                    "with_subtype": "gizmo"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank",
+                    "with_subtype": "gizmo"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot",
+                    "with_subtype": "gizmo"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "forgotten:champ_tad"
+      ]
+    },
+    {
+      "id": "forgotten:item_gold_bangle",
+      "name": "Gold Bangle",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "removal",
+      "text": "+1|+1. When summoned: Deal 1 to the strongest enemy and make it Insisted 2.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "forgotten:champ_jalena"
+      ]
+    },
+    {
+      "id": "forgotten:item_carpet_knife",
+      "name": "Fitter's Knife",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+1|+2. When summoned: Lay a random Rug under me.",
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "self",
+                    "keyword": "forgotten:underlay"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "self",
+                    "keyword": "forgotten:thick_pile"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "self",
+                    "keyword": "forgotten:doormat"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "target": "self",
+                    "keyword": "forgotten:hearth_rug"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "forgotten:champ_jarek"
+      ]
+    },
+    {
+      "id": "forgotten:item_feather_duster",
+      "name": "Feather Duster",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "+1|+1. When summoned: Mark a random Spot.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:wet_floor"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:bleach"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:polish"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:dust_sheet"
+                  }
+                ],
+                [
+                  {
+                    "op": "mark_spot",
+                    "side": "enemy",
+                    "at": "next_empty",
+                    "keyword": "forgotten:tidy_away"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "forgotten:champ_juleth"
+      ]
+    },
+    {
+      "id": "forgotten:item_glowing_flask",
+      "name": "Glowing Flask",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "+1|+1. Antidote.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "forgotten:antidote"
+      ],
+      "champions": [
+        "forgotten:champ_professor"
+      ]
+    },
+    {
+      "id": "forgotten:item_school_lanyard",
+      "name": "School Lanyard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1. When you teach a Lesson: Grant me +1|+0.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "forgotten:champ_drystan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "forgotten:champ_emberlyn",
+      "name": "Emberlyn Hushwood",
+      "card": "forgotten:emberlyn",
+      "region": "The Forgotten One",
+      "homeland": "a quiet flat full of dog beds",
+      "description": "Emberlyn never goes looking for trouble. She stays where it is warm and safe, with a cup of tea and her two little dachshunds. Shadow and Phoenix, on the other hand, will fight anything that comes near her, and they get braver every day she keeps them close.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "defence"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "forgotten:starter_emberlyn",
+      "progression": "base:default_levels",
+      "signature_relic": "forgotten:relic_twin_dog_tags",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "forgotten:pet_shop_owner",
+        "forgotten:stay_close"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:dog_walker",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Dog Walkers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "forgotten:garden_gate"
+            ]
+          },
+          "text": "Add a Garden Gate to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:treat_jar",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Treat Jars start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "forgotten:relic_twin_dog_tags"
+            ]
+          },
+          "text": "Unlock the Twin Dog Tags relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:park_regular",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Park Regulars start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:emberlyn",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:big_hug",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Big Hugs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:groomer",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Dog Groomers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "forgotten:garden_gate",
+        "forgotten:good_boy",
+        "forgotten:stay_close"
+      ]
+    },
+    {
+      "id": "forgotten:champ_tamlin",
+      "name": "Tamlin Hearthwell",
+      "card": "forgotten:tamlin",
+      "region": "The Forgotten One",
+      "homeland": "a cluttered bedroom of comics and board games",
+      "description": "Tamlin tries his very best to look after everyone. He remembers birthdays, carries spare plasters and says sorry for things that weren't his fault. But everyone has a limit, and when he reaches his, something big and red and very loud takes his place for a little while.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "forgotten:starter_tamlin",
+      "progression": "base:default_levels",
+      "signature_relic": "forgotten:relic_worn_dice_bag",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "forgotten:red_mist",
+        "forgotten:tantrum"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:board_game_buddy",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Board Game Buddies start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "forgotten:comic_shop_haul"
+            ]
+          },
+          "text": "Add a Comic Shop Haul to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:character_sheet",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Character Sheets start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "forgotten:relic_worn_dice_bag"
+            ]
+          },
+          "text": "Unlock the Worn Dice Bag relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:convention_cosplayer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Convention Cosplayers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:tamlin",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:rage_quit",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rage Quits start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:loyal_best_mate",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Loyal Best Mates start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "forgotten:comic_shop_haul",
+        "forgotten:tantrum",
+        "forgotten:red_mist"
+      ]
+    },
+    {
+      "id": "forgotten:champ_tad",
+      "name": "Tad Hearthwell",
+      "card": "forgotten:tad",
+      "region": "The Forgotten One",
+      "homeland": "a garage workshop full of spare parts",
+      "description": "Tad is the younger brother and he builds things: rockets out of bottles, tanks out of boxes, robots out of anything with a spring in it. His big brother Evander paints them so they look amazing. Together, one weekend, they built something nobody in the street will ever forget.",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "forgotten:starter_tad",
+      "progression": "base:default_levels",
+      "signature_relic": "forgotten:relic_brothers_toolbox",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "forgotten:big_brother_helper",
+        "forgotten:prototype"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:science_fair_kid",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Science Fair Kids start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "forgotten:garage_workshop"
+            ]
+          },
+          "text": "Add a Garage Workshop to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:spare_parts_box",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Spare Parts Boxes start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "forgotten:relic_brothers_toolbox"
+            ]
+          },
+          "text": "Unlock the Brothers' Toolbox relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:evander",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Evanders start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:tad",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:sketchbook",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Sketchbooks start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:scrap_collector",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Scrap Collectors start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "forgotten:garage_workshop",
+        "forgotten:big_brother_helper",
+        "forgotten:prototype"
+      ]
+    },
+    {
+      "id": "forgotten:champ_jalena",
+      "name": "Jalena Goldcrest",
+      "card": "forgotten:jalena",
+      "region": "The Forgotten One",
+      "homeland": "a tidy flat full of shopping bags",
+      "description": "Jalena never takes no for an answer. She makes her point, and if you don't listen, she makes it again, and again, until you do. She also has very expensive taste, and she has earned every bit of it, thank you very much.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "equipment"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "forgotten:starter_jalena",
+      "progression": "base:default_levels",
+      "signature_relic": "forgotten:relic_platinum_loyalty_card",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "forgotten:lady_who_lunches",
+        "forgotten:pearl_necklace"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:personal_shopper",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Personal Shoppers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "forgotten:holiday"
+            ]
+          },
+          "text": "Add a Holiday to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:make_a_point",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Make a Points start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "forgotten:relic_platinum_loyalty_card"
+            ]
+          },
+          "text": "Unlock the Platinum Loyalty Card relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:stubborn_neighbour",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Stubborn Neighbours start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:jalena",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:designer_handbag",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Designer Handbags start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "forgotten:diamond_earrings",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Diamond Earrings start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_equipment"
+      ],
+      "reward_cards": [
+        "forgotten:holiday",
+        "forgotten:speak_to_the_manager",
+        "forgotten:pearl_necklace"
+      ]
+    }
+  ]
+}

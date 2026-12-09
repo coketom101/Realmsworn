@@ -104,7 +104,9 @@ STACKS = {"bloom": 2.0, "wither": 2.0, "ember": 0.8, "brood": 1.5, "sunder": 0.8
           # (the host takes 1 each Round End)
           "debt": 1.5, "infused": 1.8,
           # Ruin (Kragmaw, 2026-12-08): each stack kills the weakest enemy follower on every attack
-          "ruin": 4.0}
+          "ruin": 4.0,
+          # The Forgotten One (2026-12-09): Devoted is +1|+1 for good; Insisted deals 1 each Round Start for good
+          "devoted": 2.0, "insisted": 1.8}
 STACK_DEFAULT = 1.0
 CREW_OFF = 0.8               # per Crew taken off your siege engines (Hilde)
 MELT = 1.3                   # per Thaw melted on your Sleepers (Thyra): a giant wakes a round sooner

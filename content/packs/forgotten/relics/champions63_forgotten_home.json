@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "forgotten:relic_roll_of_underlay",
+      "name": "Roll of Underlay",
+      "rarity": "epic",
+      "text": "Jarek only. Round Start: Lay an Underlay under your weakest ally.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "target": "weakest_ally",
+              "keyword": "forgotten:underlay"
+            }
+          ]
+        }
+      ],
+      "champion": "forgotten:champ_jarek"
+    },
+    {
+      "id": "forgotten:relic_bottomless_bucket",
+      "name": "Bottomless Bucket",
+      "rarity": "epic",
+      "text": "Juleth only. Round Start: Mark a Wet Floor. When an enemy steps on your Spot, deal 1 to it.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "mark_spot",
+              "side": "enemy",
+              "at": "next_empty",
+              "keyword": "forgotten:wet_floor"
+            }
+          ]
+        },
+        {
+          "trigger": "spot_springs",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_ally"
+              }
+            }
+          ]
+        }
+      ],
+      "champion": "forgotten:champ_juleth"
+    },
+    {
+      "id": "forgotten:relic_battered_field_notebook",
+      "name": "Battered Field Notebook",
+      "rarity": "epic",
+      "text": "the Professor only. When you summon a follower, grant it Antidote (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "forgotten:antidote",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
+        }
+      ],
+      "champion": "forgotten:champ_professor"
+    },
+    {
+      "id": "forgotten:relic_hand_drawn_card",
+      "name": "Hand-Drawn Card",
+      "rarity": "epic",
+      "text": "Drystan only. When you teach a Lesson, grant your champions +1|+1 and heal your allies 1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lesson"
+            }
+          ]
+        }
+      ],
+      "champion": "forgotten:champ_drystan"
+    }
+  ]
+}

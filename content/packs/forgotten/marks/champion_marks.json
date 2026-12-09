@@ -1,0 +1,197 @@
+{
+ "schema_version": 1,
+ "marks": [
+  {
+   "id": "forgotten:mark_emberlyn",
+   "name": "Mark of the Quiet Heart",
+   "champion": "forgotten:champ_emberlyn",
+   "power": "forgotten:power_mark_emberlyn",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She doesn't need to be loud. They are loud for her."
+  },
+  {
+   "id": "forgotten:mark_tamlin",
+   "name": "Mark of the Earnest",
+   "champion": "forgotten:champ_tamlin",
+   "power": "forgotten:power_mark_tamlin",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He means well. He always means well."
+  },
+  {
+   "id": "forgotten:mark_tad",
+   "name": "Mark of the Workshop",
+   "champion": "forgotten:champ_tad",
+   "power": "forgotten:power_mark_tad",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Measure once. Tape twice."
+  },
+  {
+   "id": "forgotten:mark_jalena",
+   "name": "Mark of the Unshakeable",
+   "champion": "forgotten:champ_jalena",
+   "power": "forgotten:power_mark_jalena",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She said it once. She'll say it again."
+  },
+  {
+   "id": "forgotten:mark_jarek",
+   "name": "Mark of the Welcome Mat",
+   "champion": "forgotten:champ_jarek",
+   "power": "forgotten:power_mark_jarek",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Wipe your feet."
+  },
+  {
+   "id": "forgotten:mark_juleth",
+   "name": "Mark of the Mistress",
+   "champion": "forgotten:champ_juleth",
+   "power": "forgotten:power_mark_juleth",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She saw that."
+  },
+  {
+   "id": "forgotten:mark_professor",
+   "name": "Mark of the Chemist",
+   "champion": "forgotten:champ_professor",
+   "power": "forgotten:power_mark_professor",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every trick written down. Every trick undone."
+  },
+  {
+   "id": "forgotten:mark_drystan",
+   "name": "Mark of the Teacher",
+   "champion": "forgotten:champ_drystan",
+   "power": "forgotten:power_mark_drystan",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The best lessons aren't on the timetable."
+  },
+  {
+   "id": "forgotten:mark_emberlyn_6",
+   "name": "Mark of the Pack Leader",
+   "champion": "forgotten:champ_emberlyn",
+   "power": "forgotten:power_mark_emberlyn_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Two small dogs. One very big heart."
+  },
+  {
+   "id": "forgotten:mark_tamlin_6",
+   "name": "Mark of the Bus Shelter",
+   "champion": "forgotten:champ_tamlin",
+   "power": "forgotten:power_mark_tamlin_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "He said sorry afterwards. The bus shelter did not accept."
+  },
+  {
+   "id": "forgotten:mark_tad_6",
+   "name": "Mark of the Megabuild",
+   "champion": "forgotten:champ_tad",
+   "power": "forgotten:power_mark_tad_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Two brothers, one very big robot."
+  },
+  {
+   "id": "forgotten:mark_jalena_6",
+   "name": "Mark of First Class",
+   "champion": "forgotten:champ_jalena",
+   "power": "forgotten:power_mark_jalena_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Only the best. Always."
+  },
+  {
+   "id": "forgotten:mark_jarek_6",
+   "name": "Mark of the Head of the House",
+   "champion": "forgotten:champ_jarek",
+   "power": "forgotten:power_mark_jarek_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nothing gets past him. Nothing."
+  },
+  {
+   "id": "forgotten:mark_juleth_6",
+   "name": "Mark of House Rules",
+   "champion": "forgotten:champ_juleth",
+   "power": "forgotten:power_mark_juleth_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Her house. Her rules."
+  },
+  {
+   "id": "forgotten:mark_professor_6",
+   "name": "Mark of the Grand Formula",
+   "champion": "forgotten:champ_professor",
+   "power": "forgotten:power_mark_professor_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Simple, once you know the answer."
+  },
+  {
+   "id": "forgotten:mark_drystan_6",
+   "name": "Mark of the Torch",
+   "champion": "forgotten:champ_drystan",
+   "power": "forgotten:power_mark_drystan_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One day she'll carry it further than he ever could."
+  }
+ ]
+}

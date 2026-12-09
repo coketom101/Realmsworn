@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "subtypes": [
+    {
+      "id": "kin",
+      "name": "Kin",
+      "plural": "Kin",
+      "regions": [
+        "The Forgotten One"
+      ],
+      "text": "The people of the Forgotten One, and the ones they love."
+    },
+    {
+      "id": "household",
+      "name": "Household",
+      "plural": "Household",
+      "regions": [
+        "The Forgotten One"
+      ],
+      "text": "The family under one roof: the carpet fitter, his partner and the two boys."
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "plural": "Dogs",
+      "regions": [
+        "The Forgotten One"
+      ],
+      "text": "Loyal little dogs who are braver than their size."
+    },
+    {
+      "id": "gizmo",
+      "name": "Gizmo",
+      "plural": "Gizmos",
+      "regions": [
+        "The Forgotten One"
+      ],
+      "text": "Homemade machines of cardboard, tape and spare parts."
+    },
+    {
+      "id": "luxury",
+      "name": "Luxury",
+      "plural": "Luxuries",
+      "regions": [
+        "The Forgotten One"
+      ],
+      "text": "Expensive, glittering things."
+    },
+    {
+      "id": "lesson",
+      "name": "Lesson",
+      "plural": "Lessons",
+      "regions": [
+        "The Forgotten One"
+      ],
+      "text": "Lessons about life, taught after hours."
+    },
+    {
+      "id": "torchbearer",
+      "name": "Torchbearer",
+      "plural": "Torchbearers",
+      "regions": [
+        "The Forgotten One"
+      ],
+      "text": "The girl who grows up to carry the torch."
+    }
+  ]
+}

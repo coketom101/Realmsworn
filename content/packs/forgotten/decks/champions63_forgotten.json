@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "forgotten:starter_emberlyn",
+      "name": "The Quiet Heart (starter)",
+      "champion": "forgotten:emberlyn",
+      "format": "starter",
+      "cards": {
+        "forgotten:emberlyn": 2,
+        "forgotten:walkies": 2,
+        "forgotten:big_hug": 2,
+        "forgotten:belly_rubs": 2,
+        "forgotten:treat_jar": 2,
+        "forgotten:dog_walker": 2,
+        "forgotten:park_regular": 2,
+        "forgotten:cosy_blanket": 2,
+        "forgotten:rescue_pup": 2,
+        "forgotten:groomer": 2
+      }
+    },
+    {
+      "id": "forgotten:starter_tamlin",
+      "name": "The Earnest (starter)",
+      "champion": "forgotten:tamlin",
+      "format": "starter",
+      "cards": {
+        "forgotten:tamlin": 2,
+        "forgotten:deep_breath": 2,
+        "forgotten:character_sheet": 2,
+        "forgotten:rage_quit": 2,
+        "forgotten:board_game_buddy": 2,
+        "forgotten:convention_cosplayer": 2,
+        "forgotten:patient_roommate": 2,
+        "forgotten:apology_cake": 2,
+        "forgotten:game_night_host": 2,
+        "forgotten:loyal_best_mate": 2
+      }
+    },
+    {
+      "id": "forgotten:starter_tad",
+      "name": "The Workshop Brothers (starter)",
+      "champion": "forgotten:tad",
+      "format": "starter",
+      "cards": {
+        "forgotten:tad": 2,
+        "forgotten:weekend_project": 2,
+        "forgotten:evander": 2,
+        "forgotten:spare_parts_box": 2,
+        "forgotten:sketchbook": 2,
+        "forgotten:duct_tape": 2,
+        "forgotten:science_fair_kid": 2,
+        "forgotten:remote_control": 2,
+        "forgotten:scrap_collector": 2,
+        "forgotten:glue_gun": 2
+      }
+    },
+    {
+      "id": "forgotten:starter_jalena",
+      "name": "The Unshakeable (starter)",
+      "champion": "forgotten:jalena",
+      "format": "starter",
+      "cards": {
+        "forgotten:jalena": 2,
+        "forgotten:final_word": 2,
+        "forgotten:make_a_point": 2,
+        "forgotten:designer_handbag": 2,
+        "forgotten:silk_scarf": 2,
+        "forgotten:statement_heels": 2,
+        "forgotten:personal_shopper": 2,
+        "forgotten:diamond_earrings": 2,
+        "forgotten:stubborn_neighbour": 2,
+        "forgotten:strongly_worded_letter": 2
+      }
+    }
+  ]
+}

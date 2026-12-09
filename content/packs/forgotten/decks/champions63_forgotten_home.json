@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "forgotten:starter_jarek",
+      "name": "Head of the House (starter)",
+      "champion": "forgotten:jarek",
+      "format": "starter",
+      "cards": {
+        "forgotten:jarek": 2,
+        "forgotten:fitted_wall_to_wall": 2,
+        "forgotten:carpet_offcut": 2,
+        "forgotten:gripper_rod": 2,
+        "forgotten:measure_twice": 2,
+        "forgotten:apprentice_fitter": 2,
+        "forgotten:family_friend": 2,
+        "forgotten:evander": 2,
+        "forgotten:house_guard_dog": 2,
+        "forgotten:weekend_handyman": 2
+      }
+    },
+    {
+      "id": "forgotten:starter_juleth",
+      "name": "Mistress of the House (starter)",
+      "champion": "forgotten:juleth",
+      "format": "starter",
+      "cards": {
+        "forgotten:juleth": 2,
+        "forgotten:deep_clean": 2,
+        "forgotten:elbow_grease": 2,
+        "forgotten:not_on_my_carpet": 2,
+        "forgotten:withering_look": 2,
+        "forgotten:spot_check": 2,
+        "forgotten:house_proud_neighbour": 2,
+        "forgotten:cleaning_crew": 2,
+        "forgotten:mop_and_bucket": 2,
+        "forgotten:strict_aunt": 2
+      }
+    },
+    {
+      "id": "forgotten:starter_professor",
+      "name": "The Chemist (starter)",
+      "champion": "forgotten:professor",
+      "format": "starter",
+      "cards": {
+        "forgotten:professor": 2,
+        "forgotten:titration": 2,
+        "forgotten:lab_assistant": 2,
+        "forgotten:litmus_test": 2,
+        "forgotten:catalyst": 2,
+        "forgotten:safety_goggles": 2,
+        "forgotten:research_fellow": 2,
+        "forgotten:peer_review": 2,
+        "forgotten:bookworm": 2,
+        "forgotten:hypothesis": 2
+      }
+    },
+    {
+      "id": "forgotten:starter_drystan",
+      "name": "Passing the Torch (starter)",
+      "champion": "forgotten:drystan",
+      "format": "starter",
+      "cards": {
+        "forgotten:drystan": 2,
+        "forgotten:parents_evening": 2,
+        "forgotten:lesson_courage": 2,
+        "forgotten:lesson_kindness": 2,
+        "forgotten:lesson_patience": 2,
+        "forgotten:lesson_stand_tall": 2,
+        "forgotten:teaching_assistant": 2,
+        "forgotten:lesson_never_give_up": 2,
+        "forgotten:school_crossing_warden": 2,
+        "forgotten:gold_star": 2
+      }
+    }
+  ]
+}

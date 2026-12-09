@@ -140,7 +140,7 @@ func _reward_page(scenario):
 		_covered(scenario + " after SELECT")
 		check(JSON.stringify(ui.run.state.get("offer", {})) != memo["offer"] or ui.run.state["status"] != memo["status"], "%s: SELECT took it (status %s)" % [scenario, ui.run.state["status"]]), 20)
 
-func _shop() -> Variant:
+func _shop():
 	_then(func():
 		ui.screenshot_setup("shop")
 		memo["gold"] = int(ui.run.state.get("gold", 0))
@@ -148,11 +148,12 @@ func _shop() -> Variant:
 		ui.show_run(), 20)
 	_shot("shop_0")
 	_tap(func():
+		var found = null
 		for w in ui.screen_root.find_children("Ware*", "VBoxContainer", true, false):
-			if w.get_parent().name == "Wares" and w.is_visible_in_tree():
+			if found == null and w.get_parent().name == "Wares" and w.is_visible_in_tree():
 				var cw = w.find_children("*", "Control", true, false).filter(func(x): return x.get_class() == "Control" and x.has_signal("pressed") and x.is_visible_in_tree())
-				return cw[0] if not cw.is_empty() else w
-		return null, "shop first ware")
+				found = cw[0] if not cw.is_empty() else w
+		return found, "shop first ware")
 	_shot("shop_1_tapped")
 	_then(func():
 		_covered("shop after a tap on a ware")

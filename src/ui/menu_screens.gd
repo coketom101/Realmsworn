@@ -2366,7 +2366,6 @@ func _keyword_tile(parent, kw):
 
 # ---------- Relics tab: slots, the relic picker, saved builds and the inventory ----------
 var relic_pick_slot = -1    # the slot whose relic picker is open (-1: none)
-var relic_pick_focus = ""   # the relic shown in the picker's detail panel
 var relic_picker = null     # the open picker panel (tests read it)
 
 func _relic_tab(body, id):
@@ -2485,8 +2484,11 @@ func _relic_face(parent, rid, faded = false):
 	t.custom_minimum_size.x = 150
 	return row
 
-# The relic picker: every relic this slot can take as a picture tile. Tapping (or hovering on PC) a tile shows
-# its full effect, rarity and set in the panel above the tiles; "Equip" puts it in the slot.
+# The relic picker: every relic this slot can take, as a grid of cards that each show the relic's picture, name,
+# rarity and full text. One tap or click equips it (Thomas, 2026-12-09: the old picker showed the hovered relic in a
+# panel above the tiles, so moving the mouse up to its Equip button passed over other tiles and changed the relic,
+# and the panel's height changed with each text and moved the tiles). Nothing here changes on hover; the cards keep
+# their order and size, and a relic in another slot moves (or swaps) into this one.
 func _relic_picker(body, id, slot):
 	var panel = PanelContainer.new()
 	panel.name = "RelicPicker"
@@ -2496,63 +2498,94 @@ func _relic_picker(body, id, slot):
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
-	var current = prog().loadout(id)[slot]
-	var choices = []
-	for rid in _sorted_relics(_relic_ids()):
-		if rid == current or prog().why_cannot_equip(id, slot, rid) == "" or prog().why_cannot_equip(id, slot, rid) == "That relic is already equipped.":
-			choices.append(rid)
+	var choices = relic_choices(id, slot)
 	v.add_child(UITheme.SectionTitle.new("Choose a relic for slot %d" % (slot + 1), "%d owned" % choices.size()))
 	if choices.is_empty():
 		ui._add_label(v, "No relics to choose from yet. Bosses and some rewards give relics.", 13, UITheme.DIM)
 		return
-	if not choices.has(relic_pick_focus):
-		relic_pick_focus = current if current != "" else choices[0]
-	var detail = VBoxContainer.new()
-	detail.name = "RelicDetail"
-	v.add_child(detail)
-	ui._add_label(v, "Tap a relic to read what it does.", 11, UITheme.FAINT)
-	var flow = HFlowContainer.new()
-	flow.name = "RelicChoices"
-	flow.add_theme_constant_override("h_separation", 10)
-	flow.add_theme_constant_override("v_separation", 10)
-	v.add_child(flow)
-	var tiles = {}
+	ui._add_label(v, "%s a relic to put it in slot %d." % ["Tap" if TouchInput.is_touch() else "Click", slot + 1], 12, UITheme.DIM)
+	var current = prog().loadout(id)[slot]
+	var builds = []
 	for rid in choices:
-		tiles[rid] = _relic_tile(flow, id, slot, rid, current, detail, tiles)
-	_relic_detail(detail, id, slot, relic_pick_focus, current, tiles)
+		builds.append(_relic_choice.bind(id, slot, rid, current))
+	# a LazyList grid: the sandbox owns every relic (hundreds), so only the cards near the screen are built
+	if v.is_inside_tree():
+		LazyList.grid(v, relic_card_size(), builds, Vector2(10, 10))
+	else:
+		var flow = HFlowContainer.new()
+		flow.name = "RelicChoices"
+		flow.add_theme_constant_override("h_separation", 10)
+		flow.add_theme_constant_override("v_separation", 10)
+		v.add_child(flow)
+		LazyList.grid(flow, relic_card_size(), builds)
 
-# One relic tile: picture with a rarity-coloured frame and the name under it.
-func _relic_tile(flow, id, slot, rid, current, detail, tiles):
+# The relics a slot's picker lists, in a fixed order (rarity, then name): the one in the slot, relics it can take
+# and relics in another slot (picking one of those moves it here).
+func relic_choices(id, slot) -> Array:
+	var current = prog().loadout(id)[slot]
+	var out = []
+	for rid in _sorted_relics(_relic_ids()):
+		var why = prog().why_cannot_equip(id, slot, rid)
+		if rid == current or why == "" or (why == "That relic is already equipped." and _can_move_relic(id, slot, rid)):
+			out.append(rid)
+	return out
+
+static func relic_card_size() -> Vector2:
+	return Vector2(340, 138) if UITheme.phone_pages else Vector2(320, 112)
+
+# One relic card of the picker: the whole card is the button.
+func _relic_choice(cell, id, slot, rid, current):
 	var r = db().ability_source(prog().ranked_relic(rid))
 	var b = Button.new()
 	b.name = "RelicChoice_" + rid.replace(":", "_")
 	b.set_meta("ref_source", prog().ranked_relic(rid))
-	b.custom_minimum_size = Vector2(104, 128)
+	b.custom_minimum_size = relic_card_size()
+	b.clip_contents = true
 	b.tooltip_text = "%s (%s)\n%s" % [r["name"], str(r.get("rarity", "common")).capitalize(), r["text"]]
-	flow.add_child(b)
+	cell.add_child(b)
 	var colour = RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT)
-	_style_tile(b, colour, rid == relic_pick_focus)
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_KEEP_SIZE, 6)
-	b.add_child(v)
-	var c = CenterContainer.new()
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(c)
-	var icon = _relic_icon(c, rid, 64)
+	_style_tile(b, colour, rid == current)
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
+	b.add_child(row)
+	var icon = _relic_icon(row, rid, 64 if UITheme.phone_pages else 56)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var n = ui._add_label(v, str(r["name"]), 11, colour)
-	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	n.max_lines_visible = 2
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(col)
+	var name = ui._add_label(col, str(r["name"]), 13)
+	UITheme.heading(name, 13, colour, 1, 700)
+	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name.clip_text = true
+	var sub = str(r.get("rarity", "common")).capitalize()
+	var rank = prog().relic_rank(rid)
+	if rank > 1:
+		sub += "  -  level %d" % rank
+	var sub_colour = UITheme.DIM
+	var from = prog().loadout(id).find(rid)
 	if rid == current:
-		var tag = ui._add_label(v, "EQUIPPED", 9, UITheme.GOLD)
-		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.pressed.connect(focus_relic.bind(id, slot, rid, detail, tiles))
-	b.mouse_entered.connect(func(): if not TouchInput.is_touch(): focus_relic(id, slot, rid, detail, tiles))
+		sub += "  -  EQUIPPED"
+		sub_colour = UITheme.GOLD
+	elif from >= 0 and from != slot:
+		sub += "  -  in slot %d" % (from + 1)
+		sub_colour = UITheme.GOLD_DIM
+	var sl = ui._add_label(col, sub, 11, sub_colour)
+	sl.name = "RelicChoiceState"
+	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t = ui._add_label(col, str(r["text"]), 12, UITheme.TEXT)
+	t.name = "RelicChoiceText"
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.max_lines_visible = 3
+	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	t.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	for l in [name, t]:
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.pressed.connect(pick_relic.bind(id, slot, rid))
 	return b
 
 func _style_tile(b, colour, chosen):
@@ -2564,62 +2597,61 @@ func _style_tile(b, colour, chosen):
 	b.add_theme_stylebox_override("hover", h)
 	b.add_theme_stylebox_override("hover_pressed", h)
 
-# Show one relic in the picker's detail panel (no page rebuild, so the list stays where it was scrolled).
-func focus_relic(id, slot, rid, detail, tiles):
-	if not is_instance_valid(detail):
-		return
-	relic_pick_focus = rid
-	for k in tiles:
-		if is_instance_valid(tiles[k]):
-			_style_tile(tiles[k], RARITY_COLORS.get(db().relics[k].get("rarity", "common"), UITheme.TEXT), k == rid)
-	_relic_detail(detail, id, slot, rid, prog().loadout(id)[slot], tiles)
-
-func _relic_detail(detail, id, slot, rid, current, _tiles):
-	for k in detail.get_children():
-		detail.remove_child(k)
-		k.queue_free()
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	detail.add_child(row)
-	_relic_icon(row, rid, 96)
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 4)
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(col)
-	var r = db().ability_source(prog().ranked_relic(rid))
-	var colour = RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT)
-	var name = ui._add_label(col, str(r["name"]).to_upper(), 18)
-	name.name = "RelicDetailName"
-	UITheme.heading(name, 18, colour, 2, 800)
-	var rank = prog().relic_rank(rid)
-	var sub = str(r.get("rarity", "common")).capitalize() + " relic" + ("  -  level %d of %d" % [rank, prog().max_relic_rank()] if rank > 1 else "")
-	var only = str(db().relics[rid].get("champion", ""))
-	if only != "" and db().champions.has(only):
-		sub += "  -  %s only" % db().champions[only]["name"].get_slice(",", 0)
-	ui._add_label(col, sub, 12, UITheme.DIM)
-	var t = ui._add_label(col, str(r["text"]), 14, UITheme.TEXT)
-	t.name = "RelicDetailText"
-	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var sets = RelicSets.describe(db(), rid)
-	if sets != "":
-		var sl = ui._add_label(col, sets, 12, UITheme.GOLD_DIM)
-		sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var brow = HBoxContainer.new()
-	brow.add_theme_constant_override("separation", 10)
-	col.add_child(brow)
-	var why = prog().why_cannot_equip(id, slot, rid)
-	if rid == current:
-		ui._add_label(brow, "In slot %d now." % (slot + 1), 13, UITheme.GOLD)
+# Would `rid`, equipped in another slot, be allowed here once it leaves that slot?
+func _can_move_relic(id, slot, rid) -> bool:
+	var from = prog().loadout(id).find(rid)
+	if from < 0 or from == slot:
+		return false
+	var saved = prog().profile["loadouts"]
+	var had = saved.has(id)
+	var keep = saved.get(id, []).duplicate()
+	prog().equip_relic(id, from, "")
+	var ok = prog().why_cannot_equip(id, slot, rid) == ""
+	if had:
+		saved[id] = keep
 	else:
-		var eq = UITheme.primary(ui._add_button(brow, "Equip in slot %d" % (slot + 1), _on_relic_set.bind(id, slot, rid)))
-		eq.name = "EquipRelic"
-		eq.disabled = why != ""
-		if why != "":
-			ui._add_label(brow, why, 12, UITheme.FAINT).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		saved.erase(id)
+	return ok
+
+# A tap on a relic card: equip it in the slot and close the picker. A relic from another slot moves here, and the
+# relic this slot held goes to that slot when it may. Tapping the relic already in the slot just closes the picker.
+func pick_relic(id, slot, rid):
+	_show_relic_slot(slot)
+	var before = prog().loadout(id)
+	if rid != before[slot]:
+		var from = before.find(rid)
+		if from >= 0 and from != slot and prog().why_cannot_equip(id, slot, rid) != "" and _can_move_relic(id, slot, rid):
+			prog().equip_relic(id, from, "")
+			prog().equip_relic(id, slot, rid)
+			if before[slot] != "":
+				prog().equip_relic(id, from, before[slot])
+			ui.saves.save(ui.PROFILE, ui.profile)
+			relic_pick_slot = -1
+			ui.message = ""
+			ui.sfx("equip")
+			MenuFx.relic_set(ui, slot)
+			refresh_champion(id)
+		else:
+			_on_relic_set(id, slot, rid)
+	else:
+		relic_pick_slot = -1
+		refresh_champion(id)
+
+# Before the picker closes: when the slot's panel is scrolled up out of view (a pick far down a long list), scroll
+# the list up to it, so the page that is rebuilt next (it keeps the scroll place) shows the slot with its new relic.
+func _show_relic_slot(slot):
+	var sc = detail_scroll
+	if not is_instance_valid(sc) or not sc.is_inside_tree():
+		return
+	var panel = sc.find_child("RelicSlot%d" % slot, true, false)
+	if panel == null:
+		return
+	var top = panel.global_position.y - sc.global_position.y
+	if top < 0 or top + panel.size.y > sc.size.y:
+		sc.scroll_vertical = int(max(0.0, sc.scroll_vertical + top - 60))
 
 func _on_relic_slot(id, slot):
 	relic_pick_slot = -1 if relic_pick_slot == slot else slot
-	relic_pick_focus = ""
 	refresh_champion(id)
 	if relic_pick_slot >= 0:
 		_scroll_to(detail_scroll, relic_picker)

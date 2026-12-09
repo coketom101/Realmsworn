@@ -71,7 +71,7 @@ func test_champion_page_shows_gameplan_and_icons():
 	ui.menus.champion_tab = "gameplan"
 	completed = true
 
-func test_relic_picker_shows_effects_before_equipping():
+func test_relic_picker_equips_on_tap():
 	var ui = make_ui(6)
 	for rid in ["base:relic_whetstone", "base:relic_ember_coal", "base:relic_old_tome"]:
 		ui.progression.grant_relic(rid)
@@ -84,21 +84,32 @@ func test_relic_picker_shows_effects_before_equipping():
 	var picker = _find(ui, "RelicPicker")
 	check(picker != null and ui.menus.relic_pick_slot == 0, "choosing a slot opens the picker")
 	var tile = _find(ui, "RelicChoice_base_relic_ember_coal")
-	check(tile != null and tile.find_child("RelicIcon", true, false) != null, "relics are picture tiles")
+	check(tile != null and tile.find_child("RelicIcon", true, false) != null, "relics are picture cards")
 	# (the shared test profile may already own a copy: a duplicate is a free level, so read the owned level's text)
 	var shown = ui.db.relics[ui.progression.ranked_relic("base:relic_ember_coal")]["text"]
 	check(tile.tooltip_text.contains(shown), "hover shows the full effect")
+	var text = tile.find_child("RelicChoiceText", true, false)
+	check(text != null and text.text == shown, "each card shows what the relic does, no tap or hover needed")
+	check(_find(ui, "EquipRelic") == null, "no separate Equip step")
+	var order = ui.menus.relic_choices(CHAMP, 0)
+	tile.mouse_entered.emit()
+	check(ui.menus.relic_choices(CHAMP, 0) == order and ui.progression.loadout(CHAMP)[0] == "", "hovering changes nothing")
 	tile.pressed.emit()
-	var text = _find(ui, "RelicDetailText")
-	check(ui.menus.relic_pick_focus == "base:relic_ember_coal" and text != null and text.text == shown,
-		"tapping a relic shows what it does")
-	check(ui.progression.loadout(CHAMP)[0] == "", "looking does not equip")
-	var eq = _find(ui, "EquipRelic")
-	check(eq != null and not eq.disabled, "equip button")
-	eq.pressed.emit()
-	check(ui.progression.loadout(CHAMP)[0] == "base:relic_ember_coal", "equipped from the picker")
+	check(ui.progression.loadout(CHAMP)[0] == "base:relic_ember_coal", "one tap equips it")
 	check(ui.menus.relic_pick_slot == -1 and _find(ui, "RelicPicker") == null, "the picker closes after equipping")
 	check(_find(ui, "RelicSlot0").find_child("RelicFace", true, false) != null, "the slot shows the relic's picture and text")
+	if ui.progression.loadout(CHAMP).size() > 1:
+		# a relic in another slot is listed (marked) and moves over; the slot's old relic swaps back
+		_find(ui, "ChooseRelic1").pressed.emit()
+		_find(ui, "RelicChoice_base_relic_old_tome").pressed.emit()
+		_find(ui, "ChooseRelic1").pressed.emit()
+		var moved = _find(ui, "RelicChoice_base_relic_ember_coal")
+		check(moved != null and moved.find_child("RelicChoiceState", true, false).text.contains("in slot 1"), "relics in another slot say where they are")
+		moved.pressed.emit()
+		check(ui.progression.loadout(CHAMP)[1] == "base:relic_ember_coal" and ui.progression.loadout(CHAMP)[0] == "base:relic_old_tome",
+			"picking a relic from another slot swaps the two")
+		ui.progression.equip_relic(CHAMP, 1, "")
+		ui.menus.show_champions(CHAMP)
 	_find(ui, "RemoveRelic0").pressed.emit()
 	check(ui.progression.loadout(CHAMP)[0] == "", "remove empties the slot")
 	check(_find(ui, "Inventory_base_relic_old_tome") != null and _find(ui, "Inventory_base_relic_old_tome").find_child("RelicIcon", true, false) != null,

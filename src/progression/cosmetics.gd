@@ -12,7 +12,7 @@ extends RefCounted
 # What you wear lives in profile["cosmetics"] = {"equipped": {slot: id}, "seen": [ids shown as owned],
 # "adopted": [pets adopted with treats], "champions": {champion id: {slot: id}}}.
 # Looks per champion (Thomas, 2026-12-08): a champion may wear its own card back, board, Nexus style and pet (the
-# setup page's Looks tab). `champion` names the champion the game is showing now (main sets it from the adventure
+# champion page's Looks section). `champion` names the champion the game is showing now (main sets it from the adventure
 # run); equipped()/look() use that champion's own choice when it has one and it is still owned, else your usual one.
 const TREATS = "pet_treats"
 const FILE = "res://assets/cosmetics/cosmetics.json"

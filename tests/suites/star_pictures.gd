@@ -39,15 +39,14 @@ func test_star_map_draws_pictures():
 	check(stars == 6 and pictured == 6, "all six main stars show their picture (%d of %d)" % [pictured, stars])
 	completed = true
 
-func test_setup_stars_tab_shows_pictures():
+func test_constellation_shows_star_pictures():
 	var ui = make_ui(63)
 	ui.saves.save("star_pics", ui.saves.new_profile("star_pics"))
 	ui.use_profile("star_pics")
-	ui.menus.open_setup("base:adv_ashen_road", "", "beyond:champ_quorra", "")
-	ui.menus.setup.set_tab("stars")
+	ui.menus.show_constellation("beyond:champ_quorra")
 	var pics = 0
 	for n in _all(ui.screen_root, []):
 		if n.name == "StarPicture" and n is TextureRect and n.texture != null:
 			pics += 1
-	check(pics >= 6, "the Stars tab shows a picture for each main star (%d)" % pics)
+	check(pics >= 1, "the star map's detail panel shows the chosen star's picture (%d)" % pics)
 	completed = true

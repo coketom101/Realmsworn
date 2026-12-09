@@ -6395,10 +6395,10 @@ func screenshot_setup(scenario):
 					break
 			show_run()
 			open_run_viewer("deck" if scenario == "run_viewer" else scenario.trim_prefix("run_viewer_"))
-		"adventure_setup", "setup_stars", "setup_journey", "setup_deck", "setup_champion", "setup_adventure_tab", "setup_looks", "setup_options":   # the page after picking a champion (src/ui/adventure_setup.gd)
+		"adventure_setup", "setup_journey", "setup_champion", "setup_adventure_tab", "setup_options":   # the page after picking a champion (src/ui/adventure_setup.gd)
 			saves.delete_run(PROFILE)
-			var tabs = {"adventure_setup": "relics", "setup_stars": "stars", "setup_journey": "adventure", "setup_deck": "deck",
-				"setup_champion": "champion", "setup_adventure_tab": "relics", "setup_looks": "looks", "setup_options": "options"}
+			var tabs = {"adventure_setup": "relics", "setup_journey": "adventure",
+				"setup_champion": "champion", "setup_adventure_tab": "relics", "setup_options": "options"}
 			menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", tabs[scenario])
 			if scenario == "setup_adventure_tab":
 				menus.setup.set_tab("adventure")

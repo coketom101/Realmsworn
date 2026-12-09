@@ -22,8 +22,10 @@ const StatIcon = preload("res://src/ui/stat_icon.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 
-const TABS = [["champion", "Champion"], ["adventure", "Adventure"], ["relics", "Relics"], ["stars", "Stars"], ["marks", "Mark"],
-	["looks", "Looks"], ["deck", "Deck"], ["gameplan", "Plan"], ["options", "Options"]]
+# PoC (2026-12-08, Thomas: "tabs in tabs in tabs"): this page holds only what an adventure needs. Stars, Marks,
+# looks, the starting deck and the plan live on the champion page (its row "Champion page" opens it).
+const TABS = [["champion", "Champion"], ["adventure", "Adventure"], ["relics", "Relics"], ["options", "Options"]]
+const SideNav = preload("res://src/ui/side_nav.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
@@ -43,8 +45,6 @@ var plan = {}
 var tab = "relics"
 var body_scroll = null   # the tab body's scroll list (tests read it)
 var picker = null        # AdventurePicker (the paged adventure choice)
-var tab_strip = null     # phones: the tab row's sideways scroll list
-var _tab_scroll = 0
 var bench = null         # TestBenchTab (the TEST tab, testing profile only)
 
 func _init(menu_screens):
@@ -76,7 +76,7 @@ func open(adventure_id, mode_id, champ, second = "", curses = [], from = "champi
 func open_home():
 	var champ = last_champion()
 	if champ == "":
-		show_champion_first()
+		menus.show_champion_first()   # the world map asks for a champion first
 		return
 	open_champion(champ, "home", "champion")
 
@@ -157,8 +157,6 @@ func show():
 	if not tabs_for().any(func(t): return t[0] == tab):
 		tab = "relics"   # e.g. the Test tab after leaving the testing profile
 	var keep = body_scroll.scroll_vertical if ui.screen == "adventure_setup" and is_instance_valid(body_scroll) else 0
-	_tab_scroll = tab_strip.scroll_horizontal if ui.screen == "adventure_setup" and is_instance_valid(tab_strip) else 0
-	tab_strip = null
 	ui.screen = "adventure_setup"
 	menus.selected_champion = id
 	var page = menus._header(title() + ("  -  TESTING" if testing() else "  -  Get ready"), true, back)
@@ -182,33 +180,25 @@ func show():
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 8)
 	right_panel.add_child(right)
-	# phones: one row of tabs that scrolls sideways (wrapped rows took a third of the panel's height)
-	var tabs = HBoxContainer.new() if UITheme.phone_pages else HFlowContainer.new()
-	tabs.name = "SetupTabs"
-	tabs.add_theme_constant_override("h_separation", 4)
-	tabs.add_theme_constant_override("separation", 2)
-	if UITheme.phone_pages:
-		var strip = ScrollContainer.new()
-		strip.name = "SetupTabStrip"
-		strip.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		strip.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-		strip.custom_minimum_size.y = 58
-		right.add_child(strip)
-		strip.add_child(tabs)
-		tab_strip = strip
-	else:
-		right.add_child(tabs)
+	# a section list down the left of the panel, like the champion page and the hubs (PoC), instead of a tab strip
+	var split = HBoxContainer.new()
+	split.name = "SetupSplit"
+	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	split.add_theme_constant_override("separation", 10)
+	right.add_child(split)
+	var entries = []
 	for t in tabs_for():
-		var b = UITheme.tab(ui._add_button(tabs, t[1], set_tab.bind(t[0])), tab == t[0])
-		b.name = "SetupTab_" + t[0]
-		b.custom_minimum_size = Vector2(0, 56 if UITheme.phone_pages else 38)
-		# nine tabs in one row: a little smaller than other pages' tabs, closer together
-		b.add_theme_font_size_override("font_size", UITheme.fs(13))
-		for st in ["normal", "pressed", "disabled", "focus", "hover", "hover_pressed"]:
-			var sb = b.get_theme_stylebox(st).duplicate()
-			sb.content_margin_left = 8
-			sb.content_margin_right = 8
-			b.add_theme_stylebox_override(st, sb)
+		entries.append({"id": t[0], "title": t[1], "call": set_tab.bind(t[0]), "name": "SetupTab_" + t[0]})
+	var nav = SideNav.build(ui, split, entries, tab)
+	nav["nav"].name = "SetupTabs"
+	nav["nav"].custom_minimum_size.x = 196.0 if UITheme.phone_pages else 190.0
+	var page_b = SideNav.row(ui, nav["foot"], "Champion page", false, open_champion_page)
+	page_b.name = "SetupChampionPage"
+	page_b.tooltip_text = "Stars, Marks, looks, the starting deck and how this champion plays"
+	right = VBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	split.add_child(right)
 	var scroll = ScrollContainer.new()
 	scroll.name = "SetupBody"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -225,32 +215,16 @@ func show():
 			_champion_tab(body, id)
 		"adventure":
 			_adventure_tab(body, id)
-		"looks":
-			_looks_tab(body, id)
 		"options":
 			_options_tab(body)
 		"test":
 			if bench == null:
 				bench = TestBenchTab.new(self)
 			bench.draw(body, id)
-		"stars":
-			_stars_tab(body, id)
-		"marks":
-			menus._marks_tab(body, id)
-		"gameplan":
-			menus._gameplan_tab(body, id)
-		"deck":
-			menus.starting_deck_view(body, id, Vector2(108, 150))
 		_:
 			menus._relic_tab(body, id)
 	_footer(col)
 	menus._restore_scroll(scroll, keep)
-	if is_instance_valid(tab_strip) and tab_strip.is_inside_tree():
-		var sx = _tab_scroll
-		var strip = tab_strip
-		strip.get_tree().process_frame.connect(func():
-			if is_instance_valid(strip):
-				strip.scroll_horizontal = sx, CONNECT_ONE_SHOT)
 	ui.render_count += 1
 	ui.page_tours().on_page("adventure_setup")   # the page tour's box (new players get it once by themselves)
 
@@ -296,6 +270,12 @@ func _switch_profile(name, start_tab):
 	menus.relic_pick_slot = -1
 	show()
 
+# The champion page (stars, Marks, looks, deck, plan); its Back comes back here.
+func open_champion_page():
+	menus.champion_back = show
+	menus.champion_tab = "gameplan"
+	menus.show_champions(champion())
+
 func set_tab(t):
 	if t == "adventure":
 		plan["seen_choice"] = true
@@ -312,7 +292,7 @@ func back():
 	elif plan.get("from", "") == "home":
 		menus.show_menu()
 	elif plan.get("from", "") == "journeys":
-		show_champion_first()
+		menus.show_champion_first()
 	elif plan.get("from", "") == "champion_page":
 		menus.show_champions(champion())
 	elif plan.get("second", "") != "":
@@ -567,96 +547,6 @@ func embark():
 	else:
 		ui.start_adventure(plan["adventure"], id, -1, second, curses, tier)
 
-# ---------- Stars: the constellation variant and every star as a row (phones have no hover) ----------
-func _stars_tab(body, id):
-	var ids = prog().constellations_for(id)
-	var cur = prog().active_constellation(id)
-	if ids.is_empty() or cur == "":
-		ui._add_label(body, "This champion has no constellation yet.", 13, UITheme.DIM)
-		return
-	if ids.size() > 1:
-		UITheme.caption(ui._add_label(body, "CONSTELLATION VARIANT", 12))
-		var vrow = HFlowContainer.new()
-		vrow.name = "Variants"
-		vrow.add_theme_constant_override("h_separation", 8)
-		vrow.add_theme_constant_override("v_separation", 6)
-		body.add_child(vrow)
-		for cid in ids:
-			var b = UITheme.tab(ui._add_button(vrow, str(db().constellations[cid]["name"]), set_variant.bind(cid)), cid == cur)
-			b.name = "Variant_" + cid.replace(":", "_")
-			b.custom_minimum_size.y = 38
-	var head = HBoxContainer.new()
-	head.add_theme_constant_override("separation", 12)
-	body.add_child(head)
-	UITheme.heading(ui._add_label(head, str(db().constellations[cur]["name"]).to_upper(), 15), 15, UITheme.GOLD_BRIGHT, 1, 700).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var map = ui._add_button(head, "Open star map", open_constellation)
-	map.name = "OpenStarMap"
-	ui._add_label(body, menus._currency_line(id), 12, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var nodes = db().constellations[cur]["nodes"].duplicate()
-	# main stars first (1 to 6), then the bonus stars
-	nodes.sort_custom(func(a, b): return [0 if a["kind"] == "star" else 1, int(a.get("star", 9)), str(a["id"])] < [0 if b["kind"] == "star" else 1, int(b.get("star", 9)), str(b["id"])])
-	for n in nodes:
-		_star_row(body, id, cur, n)
-
-func _star_row(body, id, const_id, n):
-	var open = prog().node_unlocked(const_id, n["id"])
-	var why = prog().why_cannot_unlock(const_id, n["id"])
-	var row = HBoxContainer.new()
-	row.name = "Star_" + str(n["id"])
-	row.add_theme_constant_override("separation", 12)
-	body.add_child(row)
-	var pic = menus.star_picture(n)
-	var icon
-	if pic != null:
-		# the star power's own picture (a drawn star when it has none), dimmed until the star is unlocked
-		icon = TextureRect.new()
-		icon.name = "StarPicture"
-		icon.texture = pic
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(56, 56)
-		icon.modulate = Color.WHITE if open else (Color(0.85, 0.85, 0.9) if why == "" else Color(0.45, 0.45, 0.5))
-	else:
-		icon = StatIcon.make("star", 26, UITheme.GOLD if open else (UITheme.TEXT if why == "" else UITheme.FAINT))
-	icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	row.add_child(icon)
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 2)
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(col)
-	UITheme.heading(ui._add_label(col, str(n["name"]), 14), 14, UITheme.GOLD if open else (UITheme.TEXT if why == "" else UITheme.DIM), 1, 700)
-	var parts = str(menus._star_text(const_id, n)).split("\n\n")
-	var text = "\n".join(PackedStringArray(Array(parts).slice(1)))
-	var l = ui._add_label(col, text, 12, UITheme.TEXT if open or why == "" else UITheme.FAINT)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	if not open and why == "":
-		var b = UITheme.primary(ui._add_button(row, "Unlock", unlock_star.bind(const_id, n["id"])))
-		b.name = "Unlock_" + str(n["id"])
-		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		b.custom_minimum_size = Vector2(110, 40)
-
-func set_variant(const_id):
-	prog().set_active_constellation(champion(), const_id)
-	ui.saves.save(ui.PROFILE, ui.profile)
-	show()
-
-func unlock_star(const_id, node_id):
-	var why = prog().why_cannot_unlock(const_id, node_id)
-	ui.message = why
-	if why != "":
-		ui.sfx("deny")
-	if why == "":
-		prog().unlock_node(const_id, node_id)
-		ui.saves.save(ui.PROFILE, ui.profile)
-		ui.sfx("star")
-		ui.message = "Unlocked " + prog().const_node(const_id, node_id)["name"] + "."
-		MenuFx.star_unlocked(ui, node_id)
-	show()
-
-# The full star map; its Back comes here.
-func open_constellation():
-	menus.show_constellation(champion(), show)
-
 # Picks an adventure; when it is the champion's next open Journey leg, the run counts as that leg. `redraw` false:
 # the caller (the picker) redraws its own page.
 func choose_adventure(aid, redraw = true):
@@ -686,78 +576,6 @@ func choose_leg(index, redraw = true):
 	if redraw:
 		show()
 
-# ---------- champion first: the BY CHAMPION tab of the adventure list (where Play goes) ----------
-func show_champion_first():
-	ui.screen = "journey_champions"
-	var page = menus._header("Choose an adventure")
-	ui.message = ""
-	menus._adventure_tabs(page, "journeys")
-	UITheme.caption(ui._add_label(page, "CHOOSE A CHAMPION, THEN ITS JOURNEY OR ANY ADVENTURE", 13))
-	var all = db().champions.keys()
-	# champions you can play first, then by name
-	all.sort_custom(func(a, b): return [0 if prog().is_unlocked(a) else 1, str(db().champions[a]["name"])] < [0 if prog().is_unlocked(b) else 1, str(db().champions[b]["name"])])
-	var flow = HFlowContainer.new()
-	flow.name = "JourneyChampions"
-	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	flow.add_theme_constant_override("h_separation", 16)
-	flow.add_theme_constant_override("v_separation", 12)
-	var count = menus._champion_filter_bar(page, all, _fill_journey_champions.bind(flow, all))
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	page.add_child(scroll)
-	scroll.add_child(flow)
-	journey_count = count
-	_fill_journey_champions(flow, all)
-	ui.render_count += 1
-
-var journey_count = null
-var journey_flow = null   # tests read it
-
-func _fill_journey_champions(flow, all):
-	if not is_instance_valid(flow):
-		return
-	journey_flow = flow
-	for k in flow.get_children():
-		flow.remove_child(k)
-		k.queue_free()
-	var ids = menus.shown_champions(all)
-	if journey_count != null:
-		menus._count_line(journey_count, ids.size(), all.size())
-	for champ in ids:
-		LazyList.slot(flow, Vector2(132, 184 + 40), _journey_champion_card.bind(champ))
-	if ids.is_empty():
-		ui._add_label(flow, "No champion matches. Clear the search or filters.", 13, UITheme.DIM)
-
-func _journey_champion_card(slot, champ):
-	var why = prog().why_locked(champ)
-	var c = db().champions[champ]
-	var holder = VBoxContainer.new()
-	holder.add_theme_constant_override("separation", 2)
-	slot.add_child(holder)
-	# the same portrait as the adventure champion choice; the full card opens with the card view
-	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "").with_region(str(c.get("region", "")))
-	menus.prestige_portrait(w, champ)
-	w.name = "JourneyPick_" + champ.replace(":", "_")
-	w.set_meta("zoom_card", c["card"])
-	w.pressed.connect(open_champion.bind(champ, "journeys"))
-	holder.add_child(w)
-	var legs = Journeys.new(db(), prog()).legs(champ)
-	var done = legs.filter(func(l): return l["done"]).size()
-	w.tooltip_text = (why if why != "" else "Set out with %s: its Journey or any adventure" % c["name"])
-	var line = "LOCKED" if why != "" else ("JOURNEY DONE" if done >= legs.size() and not legs.is_empty() else "LEGS %d / %d" % [done, legs.size()])
-	var lv = ui._add_label(holder, line, 11)
-	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
-	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var nl = ui._add_label(holder, ("Next: " + next_leg(champ).get("name", "")) if why == "" and not next_leg(champ).is_empty() else "", 10, UITheme.DIM)
-	nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	nl.custom_minimum_size.x = 132
-	nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	nl.max_lines_visible = 2
-
-# ---------- one screen: the Champion tab ----------
-# Every champion as a portrait (with the champion page's search and filters); tapping one makes it the run's champion
-# here, keeping the chosen adventure when the new champion may take it.
 var pick_flow = null   # the champion portraits (tests read it)
 var pick_count = null
 
@@ -950,7 +768,7 @@ func _adventure_tile(slot, aid, champ):
 		tile.disabled = true
 	slot.add_child(tile)
 
-# ---------- one screen: the Looks tab (cosmetics per champion) ----------
+# ---------- Looks (cosmetics per champion), drawn on the champion page's Looks section ----------
 # The champion's own card back, board theme, Nexus style and pet (Thomas, 2026-12-08: "applied to champion instead, to
 # choose different card backs, board colours and pets"). "Usual" follows Quests > Cosmetics; locked looks say how to
 # unlock them; a champion's own pet joins its adventures with its perk.

@@ -15,6 +15,7 @@ var step = 0
 var failures = 0
 var chosen = ""
 var swipe_from = -1
+var looks_open = false
 
 func _initialize():
 	var nums = []
@@ -143,25 +144,22 @@ func _process(_delta):
 	wait_until = frame + 12
 	match step:
 		0:
+			# PoC (2026-12-08): adventures start from the painted world map; More options opens the setup page
 			ui.saves.delete_run(ui.PROFILE)
-			ui.menus.show_adventures()
+			ui.menus.world_map().open()
 		1:
-			shot("1_adventures")
-			tap("Adventure_base_adv_ashen_road")
+			check(ui.screen == "world_map", "the world map opens (%s)" % ui.screen)
+			if find("MoreOptions") == null:
+				tap("JourneyTile")   # the next Journey leg opens the place's side panel
+				return false
+			shot("1_world_map")
+			tap("MoreOptions")
 		2:
-			check(ui.screen == "adventure_champions", "the tile opens the champion choice (%s)" % ui.screen)
-			shot("2_champions")
-			# the first unlocked champion fully on screen
-			var screen = ui.get_viewport().get_visible_rect()
-			var pick = ""
-			for n in _all(ui):
-				if n is Control and str(n.name).begins_with("Portrait_") and n.is_visible_in_tree() and not n.locked and screen.encloses(n.get_global_rect()):
-					pick = str(n.name)
-					break
-			check(pick != "", "an unlocked champion is on screen")
-			tap(pick)
+			check(ui.screen == "adventure_setup", "More options opens the setup page (%s)" % ui.screen)
+			shot("2_options")
+			tap("SetupTab_relics")
 		3:
-			check(ui.screen == "adventure_setup", "the champion opens the setup page (%s)" % ui.screen)
+			check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "relics", "the Relics section opens (%s)" % ui.screen)
 			shot("3_setup")
 			tap("Embark")
 		4:
@@ -176,7 +174,13 @@ func _process(_delta):
 		6:
 			tap("HomeTilePlay" if find("HomeTilePlay") != null else "Menu_adventures")
 		7:
-			check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "champion", "Adventure opens the one-screen page on its Champion tab (%s)" % ui.screen)
+			if ui.screen == "world_map":
+				tap("MoreOptions" if find("MoreOptions") != null else "JourneyTile")   # Play opens the world map; its More options is the one-screen page
+				return false
+			if ui.screen == "adventure_setup" and ui.menus.setup.tab != "champion":
+				tap("SetupTab_champion")
+				return false
+			check(ui.screen == "adventure_setup" and ui.menus.setup.tab == "champion", "Play, More options and Champion give the one-screen page's Champion section (%s)" % ui.screen)
 			shot("5_one_screen")
 			var screen = ui.get_viewport().get_visible_rect()
 			chosen = ""
@@ -215,9 +219,15 @@ func _process(_delta):
 				if "ChooseAdv_" + aid.replace(":", "_") == chosen:
 					want = aid
 			check(ui.screen == "adventure_setup" and ui.menus.setup.plan["adventure"] == want, "the tap chooses that adventure on the same page (%s)" % want)
-			tap("SetupTab_looks")
+			# looks live on the champion page since the PoC pass (2026-12-08); the setup page links to it
+			tap("SetupChampionPage")
 		12:
-			check(ui.menus.setup.tab == "looks", "the Looks tab opens (%s)" % ui.menus.setup.tab)
+			if not looks_open:
+				looks_open = true
+				check(ui.screen == "champion", "Champion page opens the champion's page (%s)" % ui.screen)
+				tap("ChampionSection_looks")
+				return false
+			check(ui.menus.champion_tab == "looks", "the Looks section opens (%s)" % ui.menus.champion_tab)
 			shot("8_looks_tab")
 			chosen = ""
 			for n in _all(ui):
@@ -232,6 +242,14 @@ func _process(_delta):
 			var champ = ui.menus.setup.champion()
 			var slot = str(cos.items.get(chosen, {}).get("slot", ""))
 			check(cos.champion_choice(champ, slot) == chosen, "the champion wears its own %s (%s)" % [slot, chosen])
+			if ui.screen == "champion":
+				var backs = _all(ui).filter(func(n): return n is Button and n.has_meta("back") and n.is_visible_in_tree() and not n.is_queued_for_deletion())
+				check(not backs.is_empty(), "the champion page has a Back")
+				if not backs.is_empty():
+					backs[-1].name = "ChampionPageBack"
+					tap("ChampionPageBack")
+				return false
+			check(ui.screen == "adventure_setup", "Back returns to the setup page (%s)" % ui.screen)
 			tap("Embark")
 		14:
 			shot("9_after_embark")
@@ -246,7 +264,7 @@ func _process(_delta):
 			shot("10_run_end")
 			tap("EndRunAdventures")
 		16:
-			check(ui.run == null and ui.screen == "adventure_setup", "Start a new adventure goes back to the one-screen page (%s)" % ui.screen)
+			check(ui.run == null and ui.screen == "world_map", "Start a new adventure goes back to the world map (%s)" % ui.screen)
 			print("adventure start check: %d failures" % failures)
 			quit(1 if failures > 0 else 0)
 	step += 1

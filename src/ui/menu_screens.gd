@@ -816,75 +816,15 @@ func _relic_count():
 	return n
 
 # ---------- adventure selection ----------
-# The list shows every adventure with its difficulty, region and lock; picking one opens the champion choice.
+# PoC (2026-12-08): adventures are chosen on the painted world map (src/ui/world_map.gd); the old picture list and
+# its By champion / Adventures / Modes tabs are gone. Callers that still say "the adventure list" land on the map.
 func show_adventures():
-	ui.screen = "adventures"
-	var page = _header("Choose an adventure")
-	_adventure_tabs(page, "adventures")
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	page.add_child(scroll)
-	# a grid of picture tiles, three across: click one to choose a champion for it
-	var list = GridContainer.new()
-	list.columns = 3
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("h_separation", 14)
-	list.add_theme_constant_override("v_separation", 14)
-	scroll.add_child(list)
-	for id in adventure_order():
-		var adv = db().adventures[id]
-		var why = prog().why_adventure_locked(id)
-		var diff = int(adv.get("difficulty", 1))
-		var done = int(ui.profile["adventures"]["completed"].get(id, 0))
-		var tile = ArtTile.new()
-		tile.name = "Adventure_" + id.replace(":", "_")
-		tile.custom_minimum_size = Vector2(392, 220)
-		tile.stars = diff
-		tile.star_total = max(3, diff)
-		tile.locked_reason = why
-		if adv.get("nightmare", false):
-			tile.tag = "NIGHTMARE"
-			tile.tag_color = Color(1.0, 0.45, 0.5)
-			tile.title_color = Color(1.0, 0.62, 0.62)
-		elif adv.has("region"):
-			tile.tag = str(adv["region"])
-		var count = "%d champions can go" % db().adventure_champions(adv).size()
-		var record = "Completed %d time(s)" % done if done > 0 else "Not completed yet"
-		var secret_total = adv.get("nodes", []).filter(func(n): return n.get("type", "") == "boss" and n.has("secret")).size()
-		if secret_total > 0:
-			record += "  -  secret bosses %d of %d" % [min(secret_total, prog().secrets_beaten(id).size()), secret_total]
-		if prog().best_heat(id) > 0:
-			record += "  -  best heat %d" % prog().best_heat(id)
-		tile.setup(adv["name"].to_upper(), [adv.get("description", ""), "%s  -  %s" % [record, count]], ArtFolder.find("adventures", id))
-		tile.tooltip_text = adv.get("description", "") if why == "" else "Locked: " + why
-		if why == "":
-			tile.pressed.connect(show_adventure_champions.bind(id))
-			tile.pressed.connect(ui._click)
-		else:
-			tile.disabled = true
-		list.add_child(tile)
-	ui.render_count += 1
-
-func _adventure_tabs(page, active):
-	var tabs = HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 6)
-	page.add_child(tabs)
-	# champion first is where Play goes; the adventure list and the modes stay beside it
-	var j = UITheme.tab(ui._add_button(tabs, "By champion", show_champion_first), active == "journeys")
-	j.name = "JourneysTab"
-	j.custom_minimum_size = Vector2(170, 36)
-	j.tooltip_text = "Champion first: choose a champion, then its Journey or any adventure"
-	UITheme.tab(ui._add_button(tabs, "Adventures", show_adventures), active == "adventures").custom_minimum_size = Vector2(170, 36)
-	UITheme.tab(ui._add_button(tabs, "Modes", show_modes), active == "modes").custom_minimum_size = Vector2(170, 36)
+	world_map().open()
 
 # Adventure on the home menu (and "Start a new adventure"): the Adventures page (painted world map) on the champion
 # played last (src/ui/world_map.gd).
 func show_champion_first():
 	world_map().open()
-
-func show_journey_champions():
-	show_champion_first()
 
 # ---------- game modes ----------
 const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "monthly": "relic", "boss_rush": "landmark", "endless": "equipment",
@@ -901,8 +841,7 @@ static func mode_picture(m) -> String:
 
 func show_modes():
 	ui.screen = "modes"
-	var page = _header("Choose an adventure")
-	_adventure_tabs(page, "modes")
+	var page = _header("Game modes", true, show_champion_first)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -1851,7 +1790,7 @@ func _level_section(body, id):
 		if got:
 			ui._add_label(r, "✓", 16, Color("#7fd08a")).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
-# A champion's starting deck as cards (champion page Starting deck tab, adventure setup Deck tab): a count line,
+# A champion's starting deck as cards (the champion page's Starting deck section): a count line,
 # then every card once with how many copies, cheapest first. Cards gained from stars and levels are counted in.
 # Click (or tap) a card to see it full size.
 func starting_deck_view(body, id, card_size = Vector2(96, 132)):

@@ -224,6 +224,11 @@ func load_user_pack(dir_path, prefix = "") -> Array:
 # Derived cards are built on demand (materialize) and never saved as content; a run's deck stores the ids.
 const ITEM_SEP = "@"
 const MAX_ITEMS = 3
+# Items the champion's own progression builds into a card (the 5-star signature item, bonus-star items) do not take
+# one of its MAX_ITEMS places (2026-12-09, Thomas: champion item stops always picked the support champion, because a
+# max-star champion card was already full). A card holds at most MAX_ITEMS + MAX_FREE_ITEMS items in all.
+const FREE_ITEM_ARCHETYPES = ["star_signature", "bonus_star"]
+const MAX_FREE_ITEMS = 3
 
 # Content card ids only (no derived cards with items), for pickers and lists.
 # Kept while the card table keeps its size (derived cards join it as they are made, which changes the size).
@@ -272,6 +277,16 @@ static func items_on(id):
 	var parts = strip_mods(id).split(ITEM_SEP)
 	parts.remove_at(0)
 	return Array(parts)
+
+# True for an item that does not take one of a card's MAX_ITEMS places (FREE_ITEM_ARCHETYPES; prestige tier
+# versions "<item id>^<tier>" follow their item).
+func free_item(item_id) -> bool:
+	var it = items.get(item_id, items.get(Prestige.base_of(item_id), {}))
+	return FREE_ITEM_ARCHETYPES.has(str(it.get("archetype", "")))
+
+# The items on a card that take one of its MAX_ITEMS places.
+func counted_items(card_id) -> Array:
+	return items_on(card_id).filter(func(it): return not free_item(it))
 
 # ---------- Knots (Tessaly) ----------
 # A Knot is a derived spell made from 2-3 plain hand cards: "knot:<id>+<id>". It costs their total minus 2, plays its
@@ -412,7 +427,7 @@ func why_no_item(card_id, item_id):
 	var have = items_on(card_id)
 	if have.has(item_id):
 		return "already has " + item["name"]
-	if have.size() >= MAX_ITEMS:
+	if have.size() >= MAX_ITEMS + MAX_FREE_ITEMS or (not free_item(item_id) and counted_items(card_id).size() >= MAX_ITEMS):
 		return "a card holds at most %d items" % MAX_ITEMS
 	return ""
 
@@ -495,7 +510,7 @@ func materialize(id):
 	if not cards.has(base_id):
 		return false
 	var list = items_on(id)
-	if list.is_empty() or list.size() > MAX_ITEMS:
+	if list.is_empty() or list.size() > MAX_ITEMS + MAX_FREE_ITEMS:
 		return false
 	var core = core_of(id)
 	if not materialize(core):

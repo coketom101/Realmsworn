@@ -1968,7 +1968,9 @@ func _rarity(kind, id):
 
 # Item offers are pairs: an item and the deck card it would go on ({"item", "index", "card"}).
 # Each offer picks a different card where it can, and only items that fit some card in the deck.
-# target "champion" offers only items for the run's champion cards (yours and your supports').
+# target "champion" offers only items for the run's champion cards (yours and your supports'); the first offer goes on
+# your own champion whenever an item fits it (2026-12-09, Thomas: these stops nearly always offered the support's card;
+# a random card of 1 + supports champions gave the main champion 1 offer in 2-3, and none once its card was full).
 func _roll_item_offers(count, pool_name, target = ""):
 	var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
 	var candidates = []
@@ -1977,16 +1979,26 @@ func _roll_item_offers(count, pool_name, target = ""):
 			candidates.append(id)
 	var out = []
 	var used_cards = []
+	var main_card = str(state.get("champion", "")) if target == "champion" else ""
 	while out.size() < count and not candidates.is_empty():
-		var pick = _weighted_item(candidates, weights)
+		var lean = main_card != "" and out.is_empty()
+		var on_main = candidates.filter(func(id): return _main_target(id, target, main_card) >= 0) if lean else []
+		var pick = _weighted_item(on_main if not on_main.is_empty() else candidates, weights)
 		candidates.erase(pick)
 		var targets = item_targets(pick, target)
 		var fresh = targets.filter(func(i): return not used_cards.has(db.base_of(state["deck"][i])))
 		var pool = fresh if not fresh.is_empty() else targets
-		var index = pool[rng.next_int(pool.size())]
+		var index = _main_target(pick, target, main_card) if not on_main.is_empty() else pool[rng.next_int(pool.size())]
 		used_cards.append(db.base_of(state["deck"][index]))
 		out.append({"item": pick, "index": index, "card": state["deck"][index]})
 	return out
+
+# The deck position of the main champion's card among the item's targets (-1 when it cannot take the item).
+func _main_target(item_id, target, main_card) -> int:
+	for i in item_targets(item_id, target):
+		if db.base_of(state["deck"][i]) == main_card:
+			return i
+	return -1
 
 # Deck positions that can take this item (one per distinct card, first copy).
 func item_targets(item_id, target = ""):
@@ -2001,7 +2013,7 @@ func item_targets(item_id, target = ""):
 			continue
 		# Power dials (items_per_card): on the lower steps a card takes at most this many items.
 		var cap = dial_rule("items_per_card")
-		if cap != null and db.items_on(id).size() >= int(cap):
+		if cap != null and db.counted_items(id).size() >= int(cap):
 			continue
 		if db.why_no_item(id, item_id) == "":
 			out.append(i)

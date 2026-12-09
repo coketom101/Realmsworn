@@ -254,11 +254,31 @@ func run_rule(key):
 	var n = curse_run(key)
 	if state.get("girlfriend", false):   # Girlfriend mode: half-price shops, double gold, bigger heals
 		n += int(GirlfriendMode.RUN_BONUS.get(key, 0))
+	var from_powers = 0
 	for pw in state.get("powers", []) + pet_powers():
 		var r = db.powers.get(pw, {}).get("run", {})
 		if typeof(r) == TYPE_DICTIONARY:
-			n += int(r.get(key, 0))
-	return n
+			from_powers += int(r.get(key, 0))
+	# Power dials (run_bonus): the bonuses powers give the run shrink on the lower steps. A price change is a
+	# bonus when it is negative (cheaper shops), so the size is scaled either way; curses and Girlfriend mode stay.
+	var rb = dial_rule("run_bonus")
+	if rb != null and from_powers != 0:
+		from_powers = int(round(from_powers * float(rb)))
+	return n + from_powers
+
+# A power dial rule lever for the run (power_dials.gd "rules"): state["power_dials"] is the run's current dial
+# block, kept in step with the settings by main (set_power_dials), so changes apply from the next reward or shop.
+func dial_rule(key, default = null):
+	var d = state.get("power_dials", {})
+	var r = d.get("player", {}).get("rules") if typeof(d) == TYPE_DICTIONARY else null
+	return r.get(key, default) if typeof(r) == TYPE_DICTIONARY else default
+
+# The settings' dial block (main.power_dials()); {} = the classic settings.
+func set_power_dials(block):
+	if typeof(block) == TYPE_DICTIONARY and not block.is_empty():
+		state["power_dials"] = block.duplicate(true)
+	else:
+		state.erase("power_dials")
 
 # The run's pet perk (src/progression/pets.gd): a power held beside the others, never offered, never lost.
 func pet_powers() -> Array:
@@ -851,7 +871,8 @@ func encounter_config():
 	var strength = float(state.get("combat", {}).get("enemy_strength", state.get("enemy_strength", 1.0)))
 	# Power dials (src/engine/power_dials.gd): frozen per battle the same way; a battle without them (saved before
 	# the dials, or the classic settings) keeps its Power Fantasy level.
-	var dials = state.get("combat", {}).get("power_dials", state.get("power_dials", {}))
+	# Only a battle not started yet (no frozen Power Fantasy level) may take the run's current dials.
+	var dials = state.get("combat", {}).get("power_dials", {} if state.get("combat", {}).has("power_fantasy") else state.get("power_dials", {}))
 	# Rules version: frozen per battle the same way (main.start_run_battle); missing = 1 for a battle saved part-way
 	# before versioning, the current rules for one not started yet (sims drive runs without main).
 	var cmb = state.get("combat", {})
@@ -1200,6 +1221,12 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		state["persist"] = persist.duplicate(true)
 	if not state.has("persist"):
 		state["persist"] = {"counters": {}, "uses": {}}
+	# Power dials: a preset's reward_bonus (Balanced +25%) adds to the gold this win pays and to the run's XP
+	# (stats "dial_bonus": the bonuses of the battles won, Progression.apply_run averages it over the wins).
+	var dial_bonus = 0.0
+	var frozen = state.get("combat", {}).get("power_dials", {})
+	if typeof(frozen) == TYPE_DICTIONARY:
+		dial_bonus = max(0.0, float(frozen.get("reward_bonus", 0.0)))
 	# Gold won in battle (op gain_gold) is paid only for a win.
 	var gold_won = int(state["persist"]["counters"].get("gold_won", 0))
 	state["persist"]["counters"].erase("gold_won")
@@ -1291,6 +1318,14 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	# PoC's reward page says "You also receive +N gold": everything this win paid (stop reward, bounties, trials,
 	# flawless, curses, powers), kept on the first choice it offers
 	var won_gold = int(state["gold"]) - gold_before
+	if dial_bonus > 0.0:
+		state["stats"]["dial_bonus"] = float(state["stats"].get("dial_bonus", 0.0)) + dial_bonus
+		var extra = int(round(won_gold * dial_bonus))
+		if extra > 0:
+			state["gold"] += extra
+			state["stats"]["gold_earned"] += extra
+			won_gold += extra
+			_log("Power settings bonus: %d gold" % extra)
 	if won_gold > 0 and typeof(state.get("offer")) == TYPE_DICTIONARY and not state["offer"].is_empty():
 		state["offer"]["gold_won"] = won_gold
 	return true
@@ -1779,6 +1814,10 @@ func power_weight(id, weights):
 			w *= BUCKET_TIMES
 	if p.get("boss_offer", false):
 		w *= BOSS_OFFER_TIMES if boss_offer_now() else BOSS_OFFER_ELSEWHERE
+	# Power dials (legendary_weight): legendary powers come up less often on the lower steps.
+	var lw = dial_rule("legendary_weight")
+	if lw != null and str(p.get("rarity", "")) == "legendary":
+		w *= float(lw)
 	if w <= 0.0:
 		return 0
 	return max(1, int(round(w * 100.0)))
@@ -1951,6 +1990,10 @@ func item_targets(item_id, target = ""):
 			continue
 		seen[id] = true
 		if target == "champion" and not db.cards.get(db.base_of(id), {}).get("champion", false):
+			continue
+		# Power dials (items_per_card): on the lower steps a card takes at most this many items.
+		var cap = dial_rule("items_per_card")
+		if cap != null and db.items_on(id).size() >= int(cap):
 			continue
 		if db.why_no_item(id, item_id) == "":
 			out.append(i)
@@ -2372,7 +2415,8 @@ func _star_item_card(card_id):
 
 # Items on one card go on every copy (reward profile "item_scope"; the default is "all_copies").
 func items_on_all_copies() -> bool:
-	return str(state.get("item_scope", "all_copies")) == "all_copies"
+	# Power dials (item_scope "card"): on the lowest step a new item goes on the one copy you picked.
+	return str(dial_rule("item_scope", state.get("item_scope", "all_copies"))) == "all_copies"
 
 # The items the deck's copies of a card wear: those of the copy with the most items (first such copy). Trader
 # burdens stay on the copy that came with one.
@@ -2436,6 +2480,10 @@ func roll_unit_item(card_id, salt = "") -> String:
 	if fits.is_empty():
 		return ""
 	var want = int(RARITY_RANK.get(str(c.get("rarity", "common")), 0))
+	# Power dials (unit_item_rarity): on the lower steps only units of this rarity or above arrive with an item.
+	var floor_rarity = dial_rule("unit_item_rarity")
+	if floor_rarity != null and want < int(RARITY_RANK.get(str(floor_rarity), 0)):
+		return ""
 	var order = [want]
 	for r in range(want - 1, -1, -1):
 		order.append(r)

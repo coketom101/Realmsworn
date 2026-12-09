@@ -10,6 +10,19 @@ extends RefCounted
 #   effects_star, effects_power, effects_relic, effects_item   effect numbers from star powers (and items stars give),
 #                                                              adventure powers (Marks, pets...), relics, card items
 #   stats_item, stats_star_item                                 the Power/Health card items add (relative to unit stats)
+# A side block may hold "rules": rule levers that change how things work rather than their numbers (Phase 2; read by
+# Combat.dial_rule in battle and AdventureRun.dial_rule in the run). Only steps below Power Fantasy carry rules:
+#   gems_round_star, gems_round_power  mana gems a star power (or an adventure power / relic) gives before this round
+#                                      arrive at its Round Start instead
+#   counters_star                      multiplier on the counts star powers add (the 1-/3-star level-up head starts)
+#   run_bonus                          multiplier on the shop price, healing, gold and reward-choice bonuses that
+#                                      adventure powers and relics give the run (AdventureRun.run_rule)
+#   unit_item_rarity                   reward and shop units arrive with an item only from this rarity up
+#   star_cards_round                   star powers draw or create at most this many cards a round
+#   relic_ascended (false)             Ascended relics play at the rank below (their effects fire once)
+#   legendary_weight                   multiplier on how often legendary adventure powers are offered
+#   items_per_card, item_scope         reward items: at most this many on a card; "card" = only on the copy picked
+#   ai_level (Enemies dial)            the lowest AI level the dial's battles play at (main.ai_level)
 # resolve() folds the chosen steps into one frozen block per side; a battle takes it as config "power_dials"
 # (Combat.setup), and it is frozen per battle in run.state.combat like the Power Fantasy level, so changing the
 # dials (any time) applies from the next battle and saved battles replay with their own numbers. Battles saved
@@ -110,6 +123,7 @@ static func resolve(db, picked_choice) -> Dictionary:
 		return {}
 	var picked = picked_choice.get("steps", {})
 	var src = {"player": {}, "enemy": {}}
+	var rules = {"player": {}, "enemy": {}}
 	var strength = 1.0
 	for d in dials(db):
 		var st = step(d, picked.get(d["id"], ""))
@@ -118,7 +132,12 @@ static func resolve(db, picked_choice) -> Dictionary:
 		var side_name = str(d.get("side", "player"))
 		var block = st.get(side_name, {})
 		if typeof(block) == TYPE_DICTIONARY:
-			src[side_name].merge(block.duplicate(true), true)
+			var b = block.duplicate(true)
+			# Rule levers (Phase 2): each dial owns its own rule keys, so they add up instead of replacing each other.
+			if typeof(b.get("rules")) == TYPE_DICTIONARY:
+				rules[side_name].merge(b["rules"], true)
+			b.erase("rules")
+			src[side_name].merge(b, true)
 		if side_name == "enemy":
 			strength = float(st.get("strength", 1.0))
 	# Per-source effect and item-stat numbers become "by" and "stats_by" (Combat.effect_amount, Combat.base_stat).
@@ -135,6 +154,9 @@ static func resolve(db, picked_choice) -> Dictionary:
 			player.erase(k)
 	if not stats_by.is_empty():
 		player["stats_by"] = stats_by
+	for side_name in rules:
+		if not rules[side_name].is_empty():
+			src[side_name]["rules"] = rules[side_name]
 	var preset = str(picked_choice.get("preset", CUSTOM))
 	var entry = db.power_dials.get(preset, {})
 	return {"preset": preset, "name": str(entry.get("name", "Custom")), "steps": picked.duplicate(),

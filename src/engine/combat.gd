@@ -6,6 +6,7 @@ const Effects = preload("res://src/engine/effects.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
+const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const MAX_BOARD = 6
 const MAX_HAND = 10
 const MAX_GEMS = 10
@@ -130,6 +131,8 @@ func setup(config):
 			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")), "everywhere": [],
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0)))})
 	sandbox = config.get("sandbox", false)
+	for p in range(2):
+		_dial_relics(p)
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
 	# Power Fantasy keyword rules (rules 4): a level can make one side's keywords stronger (power_levels.json).
 	if rules >= KW_RULES:
@@ -3433,6 +3436,65 @@ func _level_up(u, into, path = ""):
 func pf(p):
 	return players[p].get("pf", PowerFantasy.plain()) if p >= 0 and p < players.size() else PowerFantasy.plain()
 
+# A power dial rule lever of this side (power_dials.gd "rules"), or `default` when the dials set none.
+func dial_rule(p, key, default = null):
+	var r = pf(p).get("rules")
+	return r.get(key, default) if typeof(r) == TYPE_DICTIONARY else default
+
+# Power dials (star_cards_round): how many cards star powers may still draw or create this round (-1 = no limit);
+# use(): count one. Star powers hold the champion's engine, so on the lower steps they add at most this many a round.
+func star_cards_left(p) -> int:
+	var cap = dial_rule(p, "star_cards_round")
+	if cap == null:
+		return -1
+	return max(0, int(cap) - int(players[p]["counters"].get("dial_star_cards_round", 0)))
+
+func use_star_card(p):
+	players[p]["counters"]["dial_star_cards_round"] = int(players[p]["counters"].get("dial_star_cards_round", 0)) + 1
+
+# Power dials (relic_ascended false): Ascended relics (rank 10) play at the rank below, so they fire once.
+func _dial_relics(p):
+	if dial_rule(p, "relic_ascended", true):
+		return
+	var rr = db.relic_rank_rules if not db.relic_rank_rules.is_empty() else RelicRanks.DEFAULT_RULES
+	var at = int(rr.get("ascend_rank", RelicRanks.DEFAULT_RULES["ascend_rank"]))
+	var list = players[p]["powers"]
+	for i in range(list.size()):
+		var id = str(list[i])
+		if id.contains(RelicRanks.SEP) and RelicRanks.is_ascended(rr, RelicRanks.rank_of(id)):
+			var lower = RelicRanks.ranked_id(id, at - 1)
+			if db.ability_source(lower) != null:
+				list[i] = lower
+
+# Power dials (gems_round_star / gems_round_power): a mana gem a star power or adventure power gives before that round
+# waits and arrives at that Round Start. Returns true when it was held back.
+func hold_gems(p, amount, source) -> bool:
+	if amount <= 0 or source == "card" or source == "item":
+		return false
+	var at = int(dial_rule(p, "gems_round_star" if source == "star" else "gems_round_power", 0))
+	if at <= 1 or round_num >= at:
+		return false
+	var pending = players[p].get("pending_gems", [])
+	pending.append([at, amount])
+	players[p]["pending_gems"] = pending
+	_log("%s: %d mana gem%s held until Round %d (power settings)" % [players[p].get("name", "Player"), amount, "" if amount == 1 else "s", at])
+	return true
+
+func _give_pending_gems(pl):
+	var pending = pl.get("pending_gems", [])
+	if pending.is_empty():
+		return
+	var keep = []
+	for e in pending:
+		if int(e[0]) <= round_num:
+			pl["gems"] = min(MAX_GEMS, pl["gems"] + int(e[1]))
+		else:
+			keep.append(e)
+	if keep.is_empty():
+		pl.erase("pending_gems")
+	else:
+		pl["pending_gems"] = keep
+
 # The stat multiplier a side applies to a card: champion_stats for champions, unit_stats for the rest.
 func stat_mult(p, card_id):
 	var s = pf(p)
@@ -3716,13 +3778,14 @@ func _start_round():
 	for p in range(2):
 		var pl = players[p]
 		pl["gems"] = min(MAX_GEMS, pl["gems"] + 1)
+		_give_pending_gems(pl)
 		pl["mana"] = pl["gems"]
 		pl["attack_token"] = p == attacker
 		pl["scout_used"] = false
 		pl["equip_locked"] = {}
 		for key in pl["uses"]:
 			pl["uses"][key]["round"] = 0
-		for key in ["cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round", "chimes_rung_round", "countdowns_round"]:
+		for key in ["dial_star_cards_round", "cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round", "chimes_rung_round", "countdowns_round"]:
 			pl["counters"].erase(key)
 		pl.erase("saga")
 		pl["song_last"] = pl.get("song", [])

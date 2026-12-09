@@ -4071,3 +4071,8 @@ Thomas (on his phone, 2.5): "tabs in tabs in tabs"; then sent PoC screenshots, "
 ## Release 2.6.2 (2026-12-09)
 - Hotfix: main.VERSION and project.godot config/version 2.6.2, notes in docs/releases/2.6.2.md. Holds PR 279 (The Forgotten One pack, Thomas asked to ship it before the balance changes) and the power dials PRs 276-278 (Power Fantasy stays the default and plays as before).
 - The new pack's music lives in assets/music/ai, so the phone-music and pc-audio packs change (they re-download once); the art packs change too (new pictures).
+
+## Relic picking: one tap equips (2026-12-09, Thomas)
+- Thomas found relics hard to pick: on PC hovering a tile showed that relic in the panel above, so moving the mouse up to Equip passed over other tiles and changed the relic, and the panel's height changed with each text and moved the tiles.
+- The picker (menus._relic_picker, also on the adventure options page) is now a grid of relic cards (picture, name, rarity, full text, "EQUIPPED" / "in slot N"); one tap or click equips the relic and closes the picker, a relic from another slot moves here and the two slots swap. Nothing changes on hover; the order is fixed (rarity, then name). It is a LazyList grid, so the sandbox's hundreds of relics stay light. After a pick far down the list the page scrolls back to the slot.
+- Check: tools/relic_pick_check.gd -- <w> <h> [touch] [phone] (real clicks/taps with 60 relics; 0 failures at 1920x1080, 1280x720, 2400x1080 touch and phone). Test tests/suites/champion_clarity.gd test_relic_picker_equips_on_tap.

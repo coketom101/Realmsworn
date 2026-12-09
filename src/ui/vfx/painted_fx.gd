@@ -155,18 +155,47 @@ static func check() -> Array:
 
 # ---------- pictures ----------
 
+# Paintings stay loaded for the next effect that needs them, up to a memory budget (2026-12-09, Thomas: "the amount
+# of ram usage is too high"): the cache never let a painting go, and one battle left 66 MB of them (the 1024 px sheets
+# cost 4 MB each); every champion and keyword has its own painting, so long play kept growing it. The least recently
+# used go first. An effect still playing keeps its own reference, so dropping one here never cuts an effect short.
+const PC_CACHE_MB = 48.0
+const PHONE_CACHE_MB = 24.0
+static var cache_mb = PC_CACHE_MB
+static var _tex_bytes = 0
+
 static func texture(id) -> Texture2D:
 	id = str(id)
 	if _tex.has(id) and is_instance_valid(_tex[id]):
-		return _tex[id]
+		var hit = _tex[id]
+		_tex.erase(id)   # most recently used last
+		_tex[id] = hit
+		return hit
 	var t = null
 	if painted(id):
 		t = load(element_path(id))
 	if t == null:
 		var fb = id if BUILTINS.has(id) else str(library().get("elements", {}).get(id, {}).get("fallback", "soft"))
 		t = _builtin(fb)
+	if _tex.has(id):
+		_tex_bytes -= _bytes(_tex[id])
 	_tex[id] = t
+	_tex_bytes += _bytes(t)
+	var budget = int(cache_mb * 1048576.0)
+	if _tex_bytes > budget:
+		for k in _tex.keys():
+			if _tex_bytes <= budget or k == id:
+				break
+			_tex_bytes -= _bytes(_tex[k])
+			_tex.erase(k)
 	return t
+
+static func _bytes(t) -> int:
+	return t.get_width() * t.get_height() * 4 if t is Texture2D and is_instance_valid(t) else 0
+
+# Paintings held by the cache, in MB (tools/memory_walk.gd, tests).
+static func cache_used_mb() -> float:
+	return _tex_bytes / 1048576.0
 
 # Code-made stand-ins, white light on black (the shaders tint them).
 static func _builtin(kind) -> Texture2D:

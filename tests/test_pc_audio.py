@@ -105,4 +105,7 @@ def test_build_release_and_store_carry_the_pack():
     assert "-pc-audio.pck | ForEach-Object { Copy-Item" in release   # the Store package carries it
     assert "sha256sum realmsworn-* > SHA256SUMS.txt" in release       # and the checksum list covers it
     ci = _read(".github/workflows/build-windows.yml")
-    assert "SMOKE pack sounds: ok music pack missing" in ci and "SMOKE pack sounds: ok music pack ready" in ci
+    # since 2026-12-09 the PC zip carries every track and sound (AUDIO=inside); the smoke test checks they are there
+    assert "AUDIO=${AUDIO:-inside}" in build and "pc_audio.py retired" in build
+    assert "SMOKE inside sounds: ok" in ci
+    assert "PhonePack.forget(spec())" in _read("src/content/music_pack.gd")   # an old download never covers them

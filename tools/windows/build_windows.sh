@@ -13,6 +13,12 @@
 # build carries res://pc_art.json + res://pc_art_index.json so the game can download it and, after an update, fetch
 # only the pictures that changed (src/content/pc_art.gd). The pictures must come out byte-identical from build to
 # build for that: keep Pillow pinned in the workflows. ART=inside ships every picture in the zip as before.
+# One download again (2026-12-09, Thomas: "i want the art to be allready in the game instand of be spared it should
+# not be a 1 gig to download images"; he chose "Sharp"): ART=inside and AUDIO=inside are the defaults, and the
+# pictures are WebP at q80 shrunk to PC_ART_WIDTHS (cards 528 px, powers/relics/items 384; the big screen pictures
+# keep their size): the art takes ~0.6 GB instead of 1.35 GB and the zip ~0.75 GB with all music and sounds. Only the
+# retired music tracks are left out. A game that downloaded the art or the audio pack lets them go at start-up
+# (PcArt.drop_download, MusicPack.mount_installed). ART=split / AUDIO=split still make the separate downloads.
 set -euo pipefail
 GODOT="${1:-godot}"
 OUT="${2:-build}"
@@ -25,10 +31,10 @@ if [ "$VERSION" != "$PROJECT_VERSION" ]; then
 fi
 NAME="realmsworn-${VERSION}-windows"
 DIR="$OUT/$NAME"
-AUDIO=${AUDIO:-split}
+AUDIO=${AUDIO:-inside}
 [ -f src/content/music_pack.gd ] || AUDIO=inside
 case "$AUDIO" in split|inside) ;; *) echo "AUDIO must be split or inside" >&2; exit 1 ;; esac
-ART=${ART:-split}
+ART=${ART:-inside}
 [ -f src/content/pc_art.gd ] || ART=inside
 case "$ART" in split|inside) ;; *) echo "ART must be split or inside" >&2; exit 1 ;; esac
 AZIP="$OUT/realmsworn-${VERSION}-pc-art.zip"
@@ -48,6 +54,9 @@ trap restore EXIT
 if [ "$AUDIO" = split ]; then
   "$PY" tools/windows/pc_audio.py plan . "$WORK"
   "$PY" tools/windows/pc_audio.py exclude export_presets.cfg "$WORK/excludes.txt"
+else
+  "$PY" tools/windows/pc_audio.py retired . "$WORK/excludes.txt"
+  "$PY" tools/windows/pc_audio.py exclude export_presets.cfg "$WORK/excludes.txt"
 fi
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
 if [ "$AUDIO" = split ]; then
@@ -61,11 +70,15 @@ if [ "$AUDIO" = split ]; then
   fi
   "$PY" tools/windows/pc_audio.py manifest "$APCK" "$WORK" "$VERSION" "$URL_BASE" music_pack.json
 fi
-# Every art kind ArtFolder reads (cards, relics, powers, items, adventures, keywords, ...), as they are in git
-# (2026-12-08, Thomas: "on pc the quality of the images are not good, can we raise them back to higher quality").
-# PC_ART=webp saves the JPEG pictures as same-size WebP q80 instead (tools/windows/pc_art.py, needs Pillow; about
-# two thirds of the bytes, 2.4 to 2.6 shipped that, but a second lossy pass: ~2 dB below the git JPEG), and
-# PC_ART_WIDTHS=cards:576,powers:400 would also scale kinds down.
+# Every art kind ArtFolder reads (cards, relics, powers, items, adventures, keywords, ...). PC_ART=copy ships them
+# as they are in git (2.6's art download did: 1.35 GB). PC_ART=webp (the default inside the zip) saves the JPEG
+# pictures as WebP q80 (tools/windows/pc_art.py, needs Pillow), scaled down to PC_ART_WIDTHS. Card pictures are
+# drawn at most ~350 px wide outside the full card view, which draws ~680 px at 1080p: 528 px looked the same side
+# by side (/mnt/project-files/pc-art-size). Lanczos shrink, so no grain.
+if [ "$ART" = inside ]; then
+  PC_ART=${PC_ART:-webp}
+  PC_ART_WIDTHS=${PC_ART_WIDTHS-cards:528,powers:384,relics:384,items:384}
+fi
 if [ "${PC_ART:-copy}" = "copy" ]; then
   mkdir -p "$DIR/art"
   cp art/README.txt "$DIR/art/"

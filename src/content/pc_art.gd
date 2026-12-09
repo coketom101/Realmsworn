@@ -101,6 +101,49 @@ static func status() -> String:
 		return "unchecked" if has_pictures(target_dir()) else "missing"
 	return "ready" if str(rec.get("art_id", "")) == str(manifest().get("art_id", "")) else "outdated"
 
+# Back to pictures inside the Windows zip (2026-12-09, Thomas: "i want the art to be allready in the game ... it
+# should not be a 1 gig to download images"): a build without res://pc_art.json carries every picture beside the
+# .exe, so a download an older version installed is let go at start-up. In user://art_pack it would come first
+# (ArtFolder.roots) and keep showing old pictures, and it is ~1.35 GB of disk: the folder is removed. Beside the .exe
+# only downloaded pictures that the build now ships under another name (a .jpg next to the new .webp, which
+# ArtFolder would pick first) are removed; the in-game updater already moves those aside, this covers a zip
+# unpacked by hand. Pictures the player dropped in are never touched (only the record's files). Returns how many
+# pictures were removed.
+static func drop_download() -> int:
+	if split() or _store_build():
+		return 0
+	var rec = record()
+	if rec.is_empty():
+		return 0
+	var dir = str(rec.get("dir", ""))
+	var n = 0
+	for rel in rec.get("files", {}):
+		var path = dir.path_join(str(rel))
+		if not FileAccess.file_exists(path):
+			continue
+		if dir == FALLBACK_DIR or _has_twin(path):
+			if DirAccess.remove_absolute(path) == OK:
+				n += 1
+	if dir == FALLBACK_DIR:
+		_remove_empty_dirs(FALLBACK_DIR)
+	DirAccess.remove_absolute(record_path())
+	_record = {}
+	return n
+
+static func _has_twin(path) -> bool:
+	var stem = str(path).get_basename()
+	for ext in ["png", "jpg", "jpeg", "webp"]:
+		var other = stem + "." + ext
+		if other != str(path) and FileAccess.file_exists(other):
+			return true
+	return false
+
+static func _remove_empty_dirs(dir) -> void:
+	for sub in DirAccess.get_directories_at(dir):
+		_remove_empty_dirs(str(dir).path_join(sub))
+	if DirAccess.get_files_at(dir).is_empty() and DirAccess.get_directories_at(dir).is_empty():
+		DirAccess.remove_absolute(dir)
+
 # Whether a folder already holds pictures of the kinds the download carries (not just keyword icons).
 static func has_pictures(dir) -> bool:
 	for kind in ["cards", "powers", "relics"]:

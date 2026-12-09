@@ -70,7 +70,10 @@ def test_build_script_uses_it():
     assert "tools/windows/pc_art.py" in release, "the release job builds older refs with this workflow's scripts"
 
 
-def test_pc_build_ships_the_git_pictures_by_default():
-    """2026-12-08, Thomas: PC pictures looked poor; the WebP q80 copy was a second lossy pass over the git JPEGs."""
+def test_pc_zip_carries_sharp_pictures_by_default():
+    """2026-12-09, Thomas: the art inside the game, not a 1 GB download; he chose "Sharp" (cards 528 px). PC_ART=copy
+    (the git JPEGs, 2.6's download) is still there for a split build."""
     text = open(os.path.join(ROOT, "tools", "windows", "build_windows.sh"), encoding="utf-8").read()
     assert '"${PC_ART:-copy}" = "copy"' in text
+    assert "PC_ART=${PC_ART:-webp}" in text
+    assert "PC_ART_WIDTHS=${PC_ART_WIDTHS-cards:528,powers:384,relics:384,items:384}" in text

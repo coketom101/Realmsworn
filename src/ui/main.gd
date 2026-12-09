@@ -233,6 +233,7 @@ func _ready():
 	# (only for the real save folders; tests point save_root/packs_root elsewhere).
 	if save_root == "user://profiles" and packs_root == "user://packs":
 		UserDirMigration.migrate(UserDirMigration.old_dir(), OS.get_user_data_dir())
+		PcArt.drop_download()   # PC builds with the pictures inside let go of an older version's art download
 		ArtPack.mount_installed()   # phones: the card art pack downloaded beside the APK
 		MusicPack.mount_installed()   # and the music pack (before the music library is made)
 	UITheme.touch = TouchInput.is_touch()
@@ -1147,6 +1148,8 @@ func apply_settings():
 	CardWidget.lane_text = SettingsModel.value(settings, "lane_text")
 	CardShine.level = SettingsModel.value(settings, "card_motion")
 	CardWidget.art_cache_limit = CardWidget.PHONE_ART_CACHE if TouchInput.is_phone() else CardWidget.PC_ART_CACHE
+	CardWidget.art_cache_mb = CardWidget.PHONE_ART_CACHE_MB if TouchInput.is_phone() else CardWidget.PC_ART_CACHE_MB
+	BattleFx.Painted.cache_mb = BattleFx.Painted.PHONE_CACHE_MB if TouchInput.is_phone() else BattleFx.Painted.PC_CACHE_MB
 	var painted = SettingsModel.value(settings, "painted_fx")
 	BattleFx.Painted.quality = ("light" if TouchInput.is_phone() else "full") if painted == "auto" else painted
 	if UITheme.reduced_motion and BattleFx.Painted.quality == "full":
@@ -2324,6 +2327,7 @@ func _clear_screen():
 	for child in screen_root.get_children():
 		child.hide()
 		child.queue_free()
+	UITheme.trim_font_cache()   # letter sheets of sizes the old screens used (memory, ui_theme.gd)
 	_fade_in.call_deferred()
 
 # A new screen fades in over a fifth of a second. Battle refreshes (same screen) and Reduce motion do not fade.

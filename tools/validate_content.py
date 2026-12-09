@@ -888,6 +888,13 @@ def validate_power_dials(entries, keyword_ids):
                     for kw in v.get("keywords", []):
                         if kw not in keyword_ids:
                             errs.append(f"{sid}: unknown keyword {kw}")
+                elif k == "card_sheet" and side == "player":
+                    sheet = next((e for e in entries if e.get("id") == v and isinstance(e.get("sheet"), dict)), None)
+                    if sheet is None:
+                        errs.append(f"{sid}: card_sheet {v} is not a power_dials sheet entry")
+                elif k == "sheet_weight" and side == "player":
+                    if not isinstance(v, (int, float)) or not 0 <= v <= 1:
+                        errs.append(f"{sid}: sheet_weight must be a number from 0 to 1")
                 elif k == "rules":
                     # rule levers: each rule key belongs to one dial only, like the numbers
                     if not isinstance(v, dict):
@@ -911,6 +918,25 @@ def validate_power_dials(entries, keyword_ids):
         if "steps" in e:
             continue
         pid = e.get("id", "?")
+        if isinstance(e.get("tiers"), list):
+            # difficulty tiers: [{id, name, min, max, nightmare}]
+            seen = set()
+            for t in e["tiers"]:
+                if not isinstance(t, dict) or not t.get("id") or not t.get("name") or t["id"] in seen:
+                    errs.append(f"{pid}: every tier needs a unique id and a name")
+                    continue
+                seen.add(t["id"])
+                if not (isinstance(t.get("min"), int) and isinstance(t.get("max"), int) and 0 <= t["min"] <= t["max"] <= 10):
+                    errs.append(f"{pid}: tier {t['id']} needs min <= max, 0-10")
+            continue
+        if isinstance(e.get("sheet"), dict):
+            # a card sheet (tools/card_sheet.py): {card id: {power, health, effects}}
+            for cid, row in e["sheet"].items():
+                if not isinstance(row, dict) or any(k not in ("power", "health", "effects") for k in row):
+                    errs.append(f"{pid}: sheet row {cid} may hold only power, health and effects")
+                elif "effects" in row and not (isinstance(row["effects"], (int, float)) and 0.1 <= row["effects"] <= 2):
+                    errs.append(f"{pid}: sheet row {cid} effects must be 0.1-2")
+            continue
         if not isinstance(e.get("preset"), dict):
             errs.append(f"{pid}: a power_dials entry needs steps (a dial) or preset (a preset)")
             continue

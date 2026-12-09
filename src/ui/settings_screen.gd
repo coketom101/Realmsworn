@@ -213,6 +213,86 @@ func _power_section(v):
 			b.name = "Step_" + str(stp["id"])
 			b.tooltip_text = str(stp.get("description", ""))
 			UITheme.chip(b, picked == str(stp["id"]))
+	_power_advanced(v)
+	_power_tiers(v)
+
+# Advanced numbers (phase 4): every number behind each dial, set by hand. Changing one makes the choice Custom.
+func _power_advanced(v):
+	var open = bool(ui.get_meta("power_advanced_open", false))
+	var tb = ui._add_button(v, ("▾ " if open else "▸ ") + "ADVANCED NUMBERS", func():
+		ui.set_meta("power_advanced_open", not bool(ui.get_meta("power_advanced_open", false)))
+		menus.show_settings())
+	tb.name = "PowerAdvanced"
+	UITheme.chip(tb, open)
+	if not open:
+		return
+	_hint(v, "Set any number behind a dial yourself (x1 = as printed). Changing one turns your choice into Custom.")
+	var st = settings()
+	for d in PowerDials.dials(ui.db):
+		UITheme.caption(ui._add_label(v, str(d.get("name", d["id"])).to_upper(), 12))
+		for pair in PowerDials.dial_numbers(ui.db, st, d):
+			var info = PowerDials.NUMBER_INFO[pair[0]]
+			var did = d["id"]
+			var key = pair[0]
+			_stepper(v, "Num_%s_%s" % [str(did).get_slice(":", 1), key], str(info[0]), pair[1], float(info[3]), func(nv):
+				PowerDials.set_number(ui.db, settings(), did, key, nv)
+				_save_power())
+		var did2 = d["id"]
+		if PowerDials.choice(ui.db, st).get("overrides", {}).has(did2):
+			ui._add_button(v, "Reset " + str(d.get("name", "")), func():
+				PowerDials.reset_numbers(settings(), did2)
+				_save_power()).name = "Reset_" + str(did2).get_slice(":", 1)
+
+# Difficulty tiers (phase 4, Thomas: multipliers for health, starting mana, keywords, power and extras per difficulty).
+func _power_tiers(v):
+	var tiers = PowerDials.tiers(ui.db)
+	if tiers.is_empty():
+		return
+	var open = bool(ui.get_meta("power_tiers_open", false))
+	var tb = ui._add_button(v, ("▾ " if open else "▸ ") + "DIFFICULTY TIERS", func():
+		ui.set_meta("power_tiers_open", not bool(ui.get_meta("power_tiers_open", false)))
+		menus.show_settings())
+	tb.name = "PowerTiers"
+	UITheme.chip(tb, open)
+	if not open:
+		return
+	_hint(v, "Extra numbers for adventures of one difficulty, on top of the dials and any preset. For example: Nightmares 9-10 with enemy Nexus x1.5 and +1 enemy starting mana.")
+	var st = settings()
+	var now = str(ui.get_meta("power_tier", tiers[0]["id"]))
+	var flow = HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	v.add_child(flow)
+	for t in tiers:
+		var tid = str(t["id"])
+		var set_here = st.get("power_tiers", {}).has(tid)
+		var b = ui._add_button(flow, str(t.get("name", tid)) + (" •" if set_here else ""), func():
+			ui.set_meta("power_tier", tid)
+			menus.show_settings())
+		b.name = "Tier_" + tid
+		UITheme.chip(b, tid == now)
+	for pair in PowerDials.tier_numbers(st, now):
+		var info = PowerDials.TIER_INFO[pair[0]]
+		var key = pair[0]
+		_stepper(v, "TierNum_" + key, str(info[0]), pair[1], float(info[3]), func(nv):
+			PowerDials.set_tier_number(settings(), now, key, nv)
+			_save_power(), int(info[3]) == info[3] and float(info[3]) >= 1.0)
+
+# A number with - and + buttons. whole: show it as a whole number (+1) rather than a multiplier (x1.20).
+func _stepper(v, node_name, label, value, step, on_change, whole = false):
+	var row = _row(v, label)
+	row.name = node_name
+	var minus = ui._add_button(row, "−", func(): on_change.call(value - step))
+	minus.name = "Minus"
+	minus.custom_minimum_size.x = 56
+	var shown = ui._add_label(row, ("+%d" % int(value)) if whole else ("x%.2f" % value), 14)
+	shown.name = "Value"
+	shown.custom_minimum_size.x = 64
+	shown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var plus = ui._add_button(row, "+", func(): on_change.call(value + step))
+	plus.name = "Plus"
+	plus.custom_minimum_size.x = 56
+	return row
 
 # The settings from before the dials (an old save that chose Normal, or another enemy strength): kept as they were
 # until a preset is picked.

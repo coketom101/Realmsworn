@@ -133,6 +133,8 @@ func setup(config):
 	sandbox = config.get("sandbox", false)
 	for p in range(2):
 		_dial_relics(p)
+		# Power dials difficulty tier: starting mana gems (the first Round Start adds one more as usual).
+		players[p]["gems"] = int(players[p]["pf"].get("start_gems", 0))
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
 	# Power Fantasy keyword rules (rules 4): a level can make one side's keywords stronger (power_levels.json).
 	if rules >= KW_RULES:
@@ -1030,7 +1032,7 @@ func _cast(item):
 		t = _check_target(item, c, target_spec(c), t)
 		if t == -1:
 			return
-	var ctx = {"player": item["player"], "source": -1, "target": nexus_target(t), "spell": true}
+	var ctx = {"player": item["player"], "source": -1, "target": nexus_target(t), "spell": true, "sheet_card": str(item["card"])}
 	if many.size() > 1:
 		ctx["targets"] = many.map(func(x): return nexus_target(x))
 	fx.append({"t": "cast", "p": item["player"], "card": item["card"], "target": t})
@@ -2859,7 +2861,7 @@ func _free_play(p, id):
 			place_landmark(p, id)
 		"spell":
 			fx.append({"t": "cast", "p": p, "card": id, "target": -1})
-			Effects.run_list(self, cd.get("effects", []), {"player": p, "source": -1, "spell": true})
+			Effects.run_list(self, cd.get("effects", []), {"player": p, "source": -1, "spell": true, "sheet_card": str(id)})
 			_count(p, "spells_cast", 1)
 		_:
 			create_in_hand(p, id)
@@ -3516,7 +3518,7 @@ func _restat(u, from_id, into):
 func base_stat(p, card_id, key, extra = 0) -> int:
 	var c = card(card_id)
 	var mult = stat_mult(p, card_id)
-	var n = int(c.get(key, 0)) + int(extra)
+	var n = int(c.get(key, 0)) + int(extra) + sheet_stat(p, card_id, key)
 	var sb = pf(p).get("stats_by")
 	var parts = c.get("item_stats", {})
 	if typeof(sb) != TYPE_DICTIONARY or sb.is_empty() or parts.is_empty():
@@ -3529,13 +3531,60 @@ func base_stat(p, card_id, key, extra = 0) -> int:
 		out += PowerFantasy.scale(part, mult * float(sb.get(db.item_kind(item_id), 1.0)))
 	return PowerFantasy.scale(n, mult) + out
 
+# Power dials card sheet (Cards dial "card_sheet", "sheet_weight"; tools/card_sheet.py): a side's per-card numbers.
+# Returns the sheet entry of a card ({} when the side has no sheet or the card is not on it).
+func sheet_entry(p, card_id) -> Dictionary:
+	var s = pf(p)
+	var sid = str(s.get("card_sheet", ""))
+	if sid == "":
+		return {}
+	var sheet = db.power_dials.get(sid, {}).get("sheet", {})
+	var e = sheet.get(db.core_of(str(card_id)), {})
+	return e if typeof(e) == TYPE_DICTIONARY else {}
+
+# How much the sheet moves a card's printed Power or Health (sheet_weight of the way from printed to the sheet).
+func sheet_stat(p, card_id, key) -> int:
+	var e = sheet_entry(p, card_id)
+	if not e.has(key):
+		return 0
+	var printed = int(db.cards.get(db.core_of(str(card_id)), {}).get(key, 0))
+	return int(round(float(pf(p).get("sheet_weight", 1.0)) * (int(e[key]) - printed)))
+
+# The sheet's multiplier on a card's own effect numbers (spells, and units' abilities), 1.0 when none.
+func sheet_effects(p, ctx) -> float:
+	if str(pf(p).get("card_sheet", "")) == "":
+		return 1.0
+	var cid = str(ctx.get("sheet_card", ""))
+	if cid == "":
+		var u = find_unit(ctx.get("source", -1)) if typeof(ctx.get("source", -1)) == TYPE_INT and int(ctx.get("source", -1)) >= 0 else null
+		cid = str(u["card"]) if u != null else ""
+	if cid == "":
+		return 1.0
+	var e = sheet_entry(p, cid)
+	if not e.has("effects"):
+		return 1.0
+	return 1.0 + float(pf(p).get("sheet_weight", 1.0)) * (float(e["effects"]) - 1.0)
+
+# The multiplier effect_amount uses for this context (for card text, src/ui/dial_text.gd).
+func effect_amount_mult(p, ctx = {}) -> float:
+	var s = pf(p)
+	var by = s.get("by")
+	if typeof(by) == TYPE_DICTIONARY:
+		var src = effect_source(ctx)
+		return float(by.get(src, s["effects"])) * (sheet_effects(p, ctx) if src == "card" else 1.0)
+	return float(s["effects"]) * (float(s["power_effects"]) if ctx.get("power", "") != "" else 1.0)
+
 # A number in one of a side's effects (damage, healing, buffs); powers and relics also get power_effects.
 # With power dials the side has "by" {card, star, power, relic, item}: each source has its own multiplier.
 func effect_amount(p, n, ctx = {}):
 	var s = pf(p)
 	var by = s.get("by")
 	if typeof(by) == TYPE_DICTIONARY:
-		return PowerFantasy.scale(n, float(by.get(effect_source(ctx), s["effects"])))
+		var src = effect_source(ctx)
+		var m = float(by.get(src, s["effects"]))
+		if src == "card":
+			m *= sheet_effects(p, ctx)
+		return PowerFantasy.scale(n, m)
 	var mult = s["effects"] * (s["power_effects"] if ctx.get("power", "") != "" else 1.0)
 	return PowerFantasy.scale(n, mult)
 
@@ -3556,7 +3605,7 @@ func shown_stats(p, card_id):
 	var plain = db.strip_mods(card_id)
 	var mods = db.mods_of(card_id) if plain != card_id else {"p": 0, "h": 0}
 	var ew = everywhere_bonus(p, card_id)
-	if typeof(pf(p).get("stats_by")) != TYPE_DICTIONARY:
+	if typeof(pf(p).get("stats_by")) != TYPE_DICTIONARY and str(pf(p).get("card_sheet", "")) == "":
 		var mult = stat_mult(p, plain)
 		return [max(0, PowerFantasy.scale(int(c.get("power", 0)), mult) + ew["power"]),
 			max(1, PowerFantasy.scale(int(c.get("health", 0)), mult) + ew["health"])]

@@ -2254,6 +2254,18 @@
           },
           "description": "Optional. Spells/cards it fits: enemy_target (picks an enemy or any unit), ally_target, damage (deals damage)."
         },
+        "min_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Optional. The card's printed cost must be at least this (big-card items: 6)."
+        },
+        "max_cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Optional. The card's printed cost must be at most this."
+        },
         "champions": {
           "type": "array",
           "items": {

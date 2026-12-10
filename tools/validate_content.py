@@ -725,6 +725,8 @@ def validate_items(items, cards, champ_ids):
             errs.append(f"{where}: countdown changes fit landmark items only")
         if it.get("champion") and it["champion"] not in champ_ids:
             errs.append(f"{where}: unknown champion {it['champion']}")
+        if it.get("min_cost", 0) > it.get("max_cost", 99):
+            errs.append(f"{where}: min_cost is more than max_cost")
     return errs
 
 def validate_item_refs(item_ids, items_by_id, cards, champions, constellations, adventures, encounters):

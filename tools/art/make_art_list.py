@@ -723,6 +723,13 @@ if os.path.exists(_ITEM_LOOKS_FILE):
         for _k, _v in json.load(_f).items():
             OBJECT_LOOKS.setdefault(_k, _v)
 
+# Big-card items (tools/items_big_cards.py writes big_item_looks.json).
+_BIG_ITEM_LOOKS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "big_item_looks.json")
+if os.path.exists(_BIG_ITEM_LOOKS_FILE):
+    with open(_BIG_ITEM_LOOKS_FILE, encoding="utf-8") as _f:
+        for _k, _v in json.load(_f).items():
+            OBJECT_LOOKS.setdefault(_k, _v)
+
 MOTIF_CUES = {
     "horns": "horned beast mask motif", "sun": "radiant sunlight", "blade": "gleaming blades", "banner": "war banners",
     "eye": "a great watching eye", "helix": "alchemical vats and glass tubes", "flame": "embers and fire", "snowflake": "ice and snow",

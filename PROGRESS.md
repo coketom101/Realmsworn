@@ -4181,3 +4181,20 @@ Sims: `tools/balance_sweep.py` with `forms only=<the eight>`, Nightmare Ashen Ro
 - Settings > Gameplay "Rule seasons" (rule_seasons, on by default) turns them off; never on the sandbox profile, guided runs or game modes. Only the real game gets seasons (main.seasons_live, null = owns_window()), so tests and tools stay the same whatever the date.
 - The Adventures world map shows a SeasonTile (name, days left, text and next season on hover; tap opens Settings > Gameplay).
 - Tests tests/suites/rule_seasons.gd, tests/test_seasons.py.
+## Big-card items and the item cost-band check (2026-12-10, patch-notes research idea 5)
+- Card items may name a cost band: `min_cost` / `max_cost` on the card's printed cost (CardDB._item_fit, schema, both validators). Item offers already only show items some deck card can take, so a band item turns up once the deck holds such a card.
+- tools/items_big_cards.py writes 12 big-card items (content/base/items/big_cards.json, archetype big_cards, min_cost 6; Lightened Load needs 7+): Quaking Tread, Giant's Tithe, Thunder Crown, Warhost Bell, Mountain Root, Lightened Load, Avalanche Spur, Elder Bulwark, Hearth of Titans (champions), and the spell items Deep Well Sigil, Landslide Rune, Sage's Margin. Icons: tools/art/big_item_looks.json (OpenAI low, $0.30).
+- tools/item_cost_bands.py reports, per cost band, the player cards and the offerable items that fit units and spells (`--check` in tests/test_item_cost_bands.py). Finding: spells have few general items (16 per band; most spell items need a target or damage). Report at the time:
+```
+band   kind    cards  items  made for it
+0-2    unit     1049    439            0
+0-2    spell    1001     16            0
+3-4    unit      879    439            0
+3-4    spell     567     16            0
+5-5    unit      173    439            0
+5-5    spell      78     16            0
+6+     unit      125    447            8
+6+     spell      39     20            4
+```
+- The report also lists plain stat items with no cost band (13 of 614 offerable items, all +2|+2 or smaller), so no stat item needed a band.
+- Tests tests/suites/big_card_items.gd.

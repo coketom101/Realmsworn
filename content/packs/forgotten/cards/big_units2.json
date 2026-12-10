@@ -1,0 +1,126 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "forgotten:farm_shire_horse",
+   "name": "Shire Horse",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 9,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  },
+  {
+   "id": "forgotten:family_reunion",
+   "name": "The Whole Family",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies +1|+1. Draw 1.",
+   "rarity": "epic",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin",
+    "household"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  },
+  {
+   "id": "forgotten:old_lighthouse_keeper",
+   "name": "Lighthouse Keeper",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Heal all allies 2.",
+   "rarity": "rare",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  },
+  {
+   "id": "forgotten:allotment_giant",
+   "name": "Allotment Gardener",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "event_unit",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When an ally survives damage, heal it 2.",
+   "rarity": "common",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  }
+ ]
+}

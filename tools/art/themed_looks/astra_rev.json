@@ -158,7 +158,10 @@
   "still_monk": "a void monk sitting perfectly still in an empty hall",
   "entropy_touch": "a hand of shadow withering a flower",
   "monolith_guard": "a towering black monolith with a single glowing eye",
-  "cold_stars": "dying stars fading out one by one in a black sky"
+  "cold_stars": "dying stars fading out one by one in a black sky",
+  "void_leviathan": "a colossal eyeless leviathan swimming through a starless void, small worlds in its wake",
+  "herald_of_the_last_hour": "a herald with a trumpet of black glass announcing a crack splitting the sky",
+  "riftborn_sentinel": "a sentinel of violet crystal standing in a glowing rift, spells bending toward it"
  },
  "relics": {
   "relic_cosmic_egg": "a glowing golden egg with a swirling nebula visible through its translucent shell",

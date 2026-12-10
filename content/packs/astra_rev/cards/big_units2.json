@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "astra_rev:void_leviathan",
+   "name": "Void Leviathan",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 10,
+   "keywords": [
+    "elusive"
+   ],
+   "rarity": "common",
+   "region": "The Final Revelation",
+   "subtypes": [
+    "voidborn"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 230
+   }
+  },
+  {
+   "id": "astra_rev:herald_of_the_last_hour",
+   "name": "Herald of the Last Hour",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2
+      },
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 2. Deal 2 to all enemies.",
+   "rarity": "epic",
+   "region": "The Final Revelation",
+   "subtypes": [
+    "herald"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 230
+   }
+  },
+  {
+   "id": "astra_rev:riftborn_sentinel",
+   "name": "Riftborn Sentinel",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "spellshield"
+   ],
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, I get +1|+1.",
+   "rarity": "rare",
+   "region": "The Final Revelation",
+   "subtypes": [
+    "voidborn"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 230
+   }
+  }
+ ]
+}

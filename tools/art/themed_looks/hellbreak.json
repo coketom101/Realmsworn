@@ -316,7 +316,15 @@
     "pit_gaoler": "a demon jailer swinging a chain hook that snares a fleeing figure in hellfire",
     "silver_cross_paladin": "a holy demon hunter with a silver greatsword glowing white, cutting through a horde",
     "sinbound_colossus": "a colossal demon bound in glowing runic chains, pulling them taut",
-    "night_market_broker": "a sharp-suited demon broker in a neon night market, offering a glowing contract"
+    "night_market_broker": "a sharp-suited demon broker in a neon night market, offering a glowing contract",
+    "cinder_ogre": "a horned cinder ogre dragging a burning lamppost down a rain-slick alley",
+    "abyssal_gatehound": "a three-eyed hellhound with smoking jaws straining at a broken chain",
+    "archfiend_of_the_pit": "a winged archfiend rising out of a burning manhole, shadows stretching across the street",
+    "relic_hunter_matron": "a stern older hunter opening a long case of blessed weapons in a church basement",
+    "hellfire_gunslinger": "a hunter in a red coat firing two pistols that trail hellfire across a rooftop",
+    "chain_warden_demon": "a demon warden whipping glowing chains around two struggling figures",
+    "familiar_swarmlord": "a large winged familiar with smaller imps nesting in its horns",
+    "grand_exorcist": "an exorcist in a white collar raising a burning book as demons scatter"
   },
   "relics": {
     "relic_lucky_bottle_cap": "a bent bottle cap on a leather cord with a tiny glowing demon eye in its centre",

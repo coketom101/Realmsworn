@@ -1,0 +1,2368 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:iron_bastion_walker",
+   "name": "Iron Bastion Walker",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 11,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:legion_standard_bearer",
+   "name": "Legion Standard-Bearer",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "challenger"
+   ],
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:dominion_war_engineer",
+   "name": "Dominion War Engineer",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:legion_soldier"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "construct",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Legion Soldier. Grant your Constructs Everywhere +1|+1.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier",
+    "inventor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:high_tribune",
+   "name": "High Tribune",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 1. Grant your other allies +1|+1.",
+   "rarity": "epic",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:ram_of_the_ninth",
+   "name": "Ram of the Ninth",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 7,
+   "keywords": [
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Nexus Strike: Deal 2 to all enemies.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:legion_armourer",
+   "name": "Legion Armourer",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "soldier",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Soldiers Everywhere +1|+0.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:iron_cavalry_charge",
+   "name": "Iron Cavalry Wedge",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 8,
+   "keywords": [
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "attacking_allies",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Grant your other attacking allies +2|+0 this round.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "knight"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:bulwark_general",
+   "name": "Bulwark General",
+   "type": "unit",
+   "cost": 8,
+   "power": 6,
+   "health": 10,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies Tough.",
+   "rarity": "epic",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier",
+    "knight"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:siege_mortar_team",
+   "name": "Siege Mortar Team",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Deal 2 to the enemy Nexus.",
+   "rarity": "rare",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "soldier",
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:grey_lancer_veteran",
+   "name": "Grey Lancer Veteran",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 5,
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, I get +1|+2.",
+   "rarity": "common",
+   "region": "Iron Dominion",
+   "subtypes": [
+    "knight"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "banner",
+    "hue": 30
+   }
+  },
+  {
+   "id": "base:glacier_mammoth_herd",
+   "name": "Glacier Bull",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 11,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "Frostmere",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:rimeborn_shieldwall",
+   "name": "Rimeborn Shieldwall",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 9,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "Frostmere",
+   "subtypes": [
+    "rimeborn"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:frost_giant_chieftain",
+   "name": "Frost Giant Chieftain",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "all_enemies"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Frostbite all enemies.",
+   "rarity": "epic",
+   "region": "Frostmere",
+   "subtypes": [
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:winter_hunt_leader",
+   "name": "Winter Hunt Leader",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "beast",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Beasts Everywhere +2|+1.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "subtypes": [
+    "rimeborn",
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:avalanche_caller",
+   "name": "Avalanche Caller",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      },
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to all enemies. Frostbite the strongest enemy.",
+   "rarity": "epic",
+   "region": "Frostmere",
+   "subtypes": [
+    "witch"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:tundra_yeti_brute",
+   "name": "Tundra Yeti",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, I get +2|+0.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:hoarfrost_jarl",
+   "name": "Hoarfrost Jarl",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "rimeborn",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Rimeborn Everywhere +1|+1.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "subtypes": [
+    "rimeborn"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:icebound_leviathan",
+   "name": "Icebound Leviathan",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 11,
+   "abilities": [
+    {
+     "trigger": "on_block",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "event_unit"
+      }
+     ]
+    }
+   ],
+   "text": "Block: Frostbite the attacker.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:rime_saga_singer",
+   "name": "Saga Singer of the Rime",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2
+      },
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 2. Your units in hand get +1|+1.",
+   "rarity": "rare",
+   "region": "Frostmere",
+   "subtypes": [
+    "rimeborn"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:glacial_warlord",
+   "name": "Glacial Warlord",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Frostbite the weakest enemy.",
+   "rarity": "common",
+   "region": "Frostmere",
+   "subtypes": [
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "snowflake",
+    "hue": 200
+   }
+  },
+  {
+   "id": "base:brass_siege_golem",
+   "name": "Brass Siege Golem",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 9,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:armoured_aerostat",
+   "name": "Armoured Aerostat",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "elusive"
+   ],
+   "rarity": "common",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:chief_artificer",
+   "name": "Chief Artificer",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:lab_drone",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon two Lab Drones.",
+   "rarity": "epic",
+   "region": "Gearhaven",
+   "subtypes": [
+    "inventor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:piston_breaker",
+   "name": "Piston Breaker",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: I get +2|+0 this round.",
+   "rarity": "common",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:tinkerers_guildmaster",
+   "name": "Guildmaster of Tinkerers",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 2,
+       "health": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your units in hand get +2|+1.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "subtypes": [
+    "inventor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:arc_furnace_engine",
+   "name": "Arc Furnace Engine",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 3
+      },
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 3 to the strongest enemy and 1 to all other enemies.",
+   "rarity": "epic",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:clockwork_regulator",
+   "name": "Clockwork Regulator",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally survives damage, grant it +1|+0.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:dirigible_bomber",
+   "name": "Dirigible Bomber",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 8,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Nexus Strike: Deal 1 to all enemies.",
+   "rarity": "rare",
+   "region": "Gearhaven",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "gear",
+    "hue": 45
+   }
+  },
+  {
+   "id": "base:comet_stag",
+   "name": "Comet Stag",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "keywords": [
+    "elusive"
+   ],
+   "rarity": "common",
+   "region": "Starweald",
+   "subtypes": [
+    "celestial",
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:moonstone_colossus",
+   "name": "Moonstone Colossus",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 11,
+   "keywords": [
+    "barrier"
+   ],
+   "rarity": "common",
+   "region": "Starweald",
+   "subtypes": [
+    "construct",
+    "celestial"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:grand_astrologer",
+   "name": "Grand Astrologer",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2
+      },
+      {
+       "op": "refill_mana",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 2. Refill 2 mana.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "subtypes": [
+    "mage"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:starfall_abbot",
+   "name": "Abbot of Falling Stars",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "monk"
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, grant your other Monks +1|+0.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "subtypes": [
+    "monk"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:eclipse_guardian",
+   "name": "Eclipse Guardian",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "keywords": [
+    "spellshield"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Heal all allies 2.",
+   "rarity": "rare",
+   "region": "Starweald",
+   "subtypes": [
+    "celestial"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:nebula_dragon",
+   "name": "Nebula Dragon",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 8,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to all enemies.",
+   "rarity": "epic",
+   "region": "Starweald",
+   "subtypes": [
+    "celestial",
+    "drake"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:orbit_keeper",
+   "name": "Keeper of Orbits",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the two strongest enemies.",
+   "rarity": "epic",
+   "region": "Starweald",
+   "subtypes": [
+    "mage"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:silverleaf_monk",
+   "name": "Silverleaf Grandmaster",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, draw 1.",
+   "rarity": "common",
+   "region": "Starweald",
+   "subtypes": [
+    "monk"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 245
+   }
+  },
+  {
+   "id": "base:blood_arena_titan",
+   "name": "Blood Arena Titan",
+   "type": "unit",
+   "cost": 8,
+   "power": 10,
+   "health": 9,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "gladiator"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:crimson_war_rhino",
+   "name": "Crimson War Rhino",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "challenger"
+   ],
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:sanguine_high_priest",
+   "name": "Sanguine High Priest",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "strongest_enemy",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Drain 3 from the strongest enemy.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "bloodsworn",
+    "mage"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:champion_of_a_hundred_bouts",
+   "name": "Veteran of a Hundred Bouts",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "self",
+       "keyword": "quick_attack",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, I get +2|+0 and Quick Attack.",
+   "rarity": "epic",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "gladiator"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:crimson_sentinel",
+   "name": "Crimson Sentinel",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 8,
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, I get +1|+1.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "bloodsworn"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:arena_beastmaster",
+   "name": "Arena Beastmaster",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "beast",
+       "everywhere": true
+      },
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "gladiator",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Beasts and Gladiators Everywhere +1|+1.",
+   "rarity": "rare",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "gladiator"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:bloodrite_berserker",
+   "name": "Bloodrite Berserker",
+   "type": "unit",
+   "cost": 6,
+   "power": 8,
+   "health": 5,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to me.",
+   "rarity": "common",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "bloodsworn"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:crimson_empress",
+   "name": "Crimson Empress",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 3
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Heal all allies 3. Grant them +2|+0.",
+   "rarity": "epic",
+   "region": "Crimson Reach",
+   "subtypes": [
+    "bloodsworn"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "blade",
+    "hue": 355
+   }
+  },
+  {
+   "id": "base:thornback_behemoth",
+   "name": "Thornback Behemoth",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 10,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "Thornwild",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:old_growth_sentinel",
+   "name": "Old Growth Sentinel",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 10,
+   "keywords": [
+    "regeneration"
+   ],
+   "rarity": "common",
+   "region": "Thornwild",
+   "subtypes": [
+    "treant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:thistling_grandmother",
+   "name": "Thistling Grandmother",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:thistling",
+       "count": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon three Thistlings.",
+   "rarity": "epic",
+   "region": "Thornwild",
+   "subtypes": [
+    "thistling"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:great_bear_of_the_wild",
+   "name": "Great Bear of the Wild",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 7,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 0,
+       "health": 3,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: I get +0|+3 this round.",
+   "rarity": "common",
+   "region": "Thornwild",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:rootking",
+   "name": "Rootking",
+   "type": "unit",
+   "cost": 8,
+   "power": 6,
+   "health": 9,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "treant",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Treants Everywhere +1|+1.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "subtypes": [
+    "treant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:wildwood_huntmaster",
+   "name": "Wildwood Huntmaster",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 3 to the strongest enemy.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "subtypes": [
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:primal_stag_lord",
+   "name": "Primal Stag Lord",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "beast",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Beasts Everywhere +2|+2.",
+   "rarity": "epic",
+   "region": "Thornwild",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:bramble_warden",
+   "name": "Bramble Warden",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 9,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When an ally blocks, deal 1 to all enemies.",
+   "rarity": "rare",
+   "region": "Thornwild",
+   "subtypes": [
+    "treant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 105
+   }
+  },
+  {
+   "id": "base:reef_titan",
+   "name": "Reef Titan",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 11,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "Saltspire",
+   "subtypes": [
+    "deepkin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:storm_galleon",
+   "name": "Storm Galleon",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 8,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate",
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:tidecaller_matriarch",
+   "name": "Tidecaller Matriarch",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "recall",
+       "target": "weakest_enemy"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Recall the weakest enemy. Draw 1.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "subtypes": [
+    "deepkin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:powder_keg_captain",
+   "name": "Powder Keg Captain",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Deal 2 to the enemy Nexus.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:abyssal_maw",
+   "name": "Trench Maw",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 8,
+   "keywords": [
+    "fearsome"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "self",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, heal me 3.",
+   "rarity": "epic",
+   "region": "Saltspire",
+   "subtypes": [
+    "deepkin",
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:smugglers_admiral",
+   "name": "Smugglers' Admiral",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "pirate",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Pirates Everywhere +2|+2.",
+   "rarity": "epic",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:harpoon_whaler",
+   "name": "Harpoon Whaler",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 4
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 4 to the strongest enemy.",
+   "rarity": "common",
+   "region": "Saltspire",
+   "subtypes": [
+    "pirate"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:maelstrom_serpent",
+   "name": "Maelstrom Serpent",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Deal 1 to all enemies.",
+   "rarity": "rare",
+   "region": "Saltspire",
+   "subtypes": [
+    "deepkin",
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "wave",
+    "hue": 190
+   }
+  },
+  {
+   "id": "base:fen_drowned_giant",
+   "name": "Drowned Giant",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 10,
+   "keywords": [
+    "fearsome"
+   ],
+   "rarity": "common",
+   "region": "Hollowfen",
+   "subtypes": [
+    "wraith",
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:mire_hulk",
+   "name": "Mire Hulk",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 8,
+   "keywords": [
+    "regeneration"
+   ],
+   "rarity": "common",
+   "region": "Hollowfen",
+   "subtypes": [
+    "elemental"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:coven_mother",
+   "name": "Coven Mother",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to all enemies. Heal your Nexus 2.",
+   "rarity": "epic",
+   "region": "Hollowfen",
+   "subtypes": [
+    "witch"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:grave_tide_reaper",
+   "name": "Grave-Tide Reaper",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, revive your most recently dead ally.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "subtypes": [
+    "wraith"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:swamp_hydra",
+   "name": "Swamp Hydra",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 9,
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Deal 1 to all enemies.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:hollow_choir",
+   "name": "Fen Choir",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Drain 1 from all enemies.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "subtypes": [
+    "wraith"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:bogwitch_crone",
+   "name": "Bog Crone",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "silence",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Silence the strongest enemy. Draw 1.",
+   "rarity": "common",
+   "region": "Hollowfen",
+   "subtypes": [
+    "witch"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:broodheart_matron",
+   "name": "Broodheart Matron",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:broodling",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon two Broodlings.",
+   "rarity": "rare",
+   "region": "Hollowfen",
+   "subtypes": [
+    "broodling",
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "skull",
+    "hue": 275
+   }
+  },
+  {
+   "id": "base:anvilback_tortoise",
+   "name": "Anvilback Tortoise",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 12,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "Cinderholt",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:magma_brute",
+   "name": "Slagfist Brute",
+   "type": "unit",
+   "cost": 6,
+   "power": 8,
+   "health": 6,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "Cinderholt",
+   "subtypes": [
+    "elemental"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:forge_lord",
+   "name": "Forge Lord",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies +2|+2.",
+   "rarity": "epic",
+   "region": "Cinderholt",
+   "subtypes": [
+    "smith",
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:ember_drake_matriarch",
+   "name": "Ember Drake Matriarch",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Deal 2 to the strongest enemy.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "subtypes": [
+    "drake"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:cinder_golem_foreman",
+   "name": "Cinder Golem Foreman",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
+      }
+     ]
+    }
+   ],
+   "text": "When you summon a Construct, grant it +2|+0.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "subtypes": [
+    "construct",
+    "smith"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:volcano_heart",
+   "name": "Heart of the Volcano",
+   "type": "unit",
+   "cost": 8,
+   "power": 6,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 1 to all enemies and the enemy Nexus.",
+   "rarity": "epic",
+   "region": "Cinderholt",
+   "subtypes": [
+    "elemental"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  },
+  {
+   "id": "base:runesmith_master",
+   "name": "Master Runesmith",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "smith",
+       "everywhere": true
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Smiths Everywhere +2|+1. Draw 1.",
+   "rarity": "rare",
+   "region": "Cinderholt",
+   "subtypes": [
+    "smith"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "anvil",
+    "hue": 18
+   }
+  }
+ ]
+}

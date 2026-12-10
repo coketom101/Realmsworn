@@ -1,0 +1,178 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "astra_torment:spiked_executioner",
+   "name": "Spiked Executioner",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 8,
+   "keywords": [
+    "fearsome"
+   ],
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:pain_choir_conductor",
+   "name": "Conductor of the Pain Choir",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Deal 1 to all enemies and your Nexus.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:rack_master",
+   "name": "Rack Master",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the strongest enemy. I get +2|+0.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:scourge_hound_pack",
+   "name": "Scourge Hound Pack",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "self",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Deal 1 to all enemies and 1 to me.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "beast",
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:tyrant_of_thorns",
+   "name": "Tyrant of Thorns",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 8,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 3
+      },
+      {
+       "op": "damage",
+       "target": "other_allies",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 3 to all other units.",
+   "rarity": "epic",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  }
+ ]
+}

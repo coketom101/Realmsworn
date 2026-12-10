@@ -277,7 +277,11 @@
   "wyrm_keeper": "an old clan keeper with a staff of dragon bone, tending a sleeping wyrm",
   "wyrmfang_spear": "a long spear tipped with a curved dragon fang",
   "elder_stormdrake": "an ancient storm drake with lightning running along its wings, circling a mountain peak",
-  "clanmother_of_wings": "a grey-braided clan matriarch astride a huge drake, rallying riders on a cliff at dawn"
+  "clanmother_of_wings": "a grey-braided clan matriarch astride a huge drake, rallying riders on a cliff at dawn",
+  "greatwing_broodsire": "a vast grey drake broodsire with tattered wings perched on a mountain eyrie",
+  "whelp_nursery_keeper": "a clan rider in a fur cloak carrying two baby drakes out of a warm nest cave",
+  "skyclan_warlord": "a warlord on a huge black drake leading a wing of riders through storm clouds",
+  "emberhide_drake": "a red-scaled drake with smouldering hide breathing a wide sheet of embers"
  },
  "relics": {
   "relic_aerie_crown": "a crown of black iron spikes shaped like folded dragon wings",

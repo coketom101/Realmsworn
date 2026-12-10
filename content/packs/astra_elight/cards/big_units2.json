@@ -1,0 +1,177 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "astra_elight:lightforged_warhost",
+   "name": "Lightforged Warhost",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 10,
+   "keywords": [
+    "barrier"
+   ],
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:cathedral_guardian",
+   "name": "Cathedral Guardian",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 9,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "event_unit",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When an ally blocks, heal it 3.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:grand_pilgrimage",
+   "name": "Grand Pilgrimage",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "pilgrim",
+       "everywhere": true
+      },
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "templar",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Pilgrims and Templars Everywhere +1|+1.",
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "pilgrim"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:sunlance_paladin",
+   "name": "Sunlance Paladin",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, heal your Nexus 3.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar",
+    "knight"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:eternal_archon",
+   "name": "Eternal Archon",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Heal all allies 2 and grant them +1|+0.",
+   "rarity": "epic",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "celestial"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  }
+ ]
+}

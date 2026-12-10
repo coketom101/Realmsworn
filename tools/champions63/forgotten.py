@@ -51,22 +51,22 @@ ch = B.champion("emberlyn", "Emberlyn Hushwood", "The Quiet Heart", FO, "a quiet
                 "midrange", ["growth", "defence"], "beginner", ["empower", "bulwark"], "kin", "moon")
 B.form("emberlyn", "Emberlyn Hushwood", 3, 2, 5, [SHY],
        "When summoned: Summon Shadow and Phoenix. Round Start: Your dogs gain 1 Devoted. When I take damage: Deal 1 "
-       "to the strongest enemy for each dog. Level up: Your dogs gained 6 Devoted.",
+       "to the strongest enemy for each dog. Level up: Your dogs gained 4 Devoted.",
        [ab("on_summon", *BOTH_DOGS), rs(DOGS_GAIN(1)),
         ab("on_damaged", dmg("strongest_enemy", {"subtype_count": "dog"}), ctr("protects"), cond=HAS_ENEMY)],
        "a shy young woman with shoulder-length auburn-brown hair under a wide sun hat, round dark glasses, a white tee "
        "and crossbody bag, holding the leads of a black-and-tan dachshund and a golden long-haired dachshund",
-       level_up=lu("devotion", 6, "emberlyn_2"))
+       level_up=lu("devotion", 4, "emberlyn_2"))
 B.form("emberlyn_2", "Emberlyn, Brave Heart", 3, 3, 6, [SHY],
        "Round Start: Your dogs gain 2 Devoted. When I take damage: Deal 2 to the strongest enemy for each dog. If you "
-       "have no dogs, summon Shadow and Phoenix at Round End. Level up: Your dogs gained 16 Devoted.",
+       "have no dogs, summon Shadow and Phoenix at Round End. Level up: Your dogs gained 12 Devoted.",
        [rs(DOGS_GAIN(2)),
         ab("on_damaged", dmg("strongest_enemy", {"mul": [2, {"subtype_count": "dog"}]}), ctr("protects"),
            cond=HAS_ENEMY),
         re_(*BOTH_DOGS, cond=no_sub("dog"))],
        "the shy young woman in the sun hat standing a little taller in a park, both dachshunds puffed up and barking "
        "in front of her, warm light around them",
-       level_up=lu("devotion", 16, "emberlyn_3"))
+       level_up=lu("devotion", 12, "emberlyn_3"))
 B.form("emberlyn_3", "Emberlyn, Pack Leader", 3, 4, 8, [SHY, "tough"],
        "Round Start: Your dogs gain 3 Devoted and Challenger this round. When I take damage: Deal 3 to the strongest "
        "enemy for each dog. Round End: If you have no dogs, summon Shadow and Phoenix.",
@@ -202,7 +202,9 @@ def snap(into, extra=()):
 
 
 def calm(into):
-    return re_(op("transform", target="self", card=X + into), heal("all_allies", 2), draw(1), reset("annoyed"))
+    # 2026-12-10: the draw stops when the deck runs low (he decked himself out at Nightmare) and he heals the Nexus.
+    return re_(op("transform", target="self", card=X + into), heal("all_allies", 2), heal("own_nexus", 2),
+               when(draw(1), cmp(N("deck"), ">=", 8)), reset("annoyed"))
 
 
 KIND = ab("ally_summoned", perm("event_unit", 0, 1), cond=OTHER)
@@ -211,35 +213,35 @@ ch = B.champion("tamlin", "Tamlin Hearthwell", "The Earnest", FO, "a cluttered b
                 "says sorry for things that weren't his fault. But everyone has a limit, and when he reaches his, "
                 "something big and red and very loud takes his place for a little while.",
                 "midrange", ["growth", "removal"], "intermediate", ["empower", "removal"], "household", "horns")
-B.form("tamlin", "Tamlin Hearthwell", 3, 3, 4, [],
+B.form("tamlin", "Tamlin Hearthwell", 3, 4, 5, [],
        "When you summon another ally, grant it +0|+1. When the enemy plays 2 cards, I snap into Grimlin and strike "
-       "the strongest enemy. Level up: Snap 3 times.",
+       "the strongest enemy. Level up: Snap 2 times.",
        [KIND, snap("grimlin")],
        "a kind nerdy young man with short ash-brown hair, a black graphic tee with an original dice print and jeans, "
        "a sheepish grin, holding a stack of comics",
-       level_up=lu("tam_snaps", 3, "tamlin_2"))
-B.form("grimlin", "Grimlin", 3, 6, 4, ["overwhelm"],
-       "Round End: I calm down into Tamlin. Heal your allies 2 and draw 1. Level up: Snap 3 times.",
+       level_up=lu("tam_snaps", 2, "tamlin_2"))
+B.form("grimlin", "Grimlin", 3, 7, 5, ["overwhelm"],
+       "Round End: I calm down into Tamlin. Heal your allies and your Nexus 2, and draw 1 while your deck has 8+ cards. Level up: Snap 2 times.",
        [calm("tamlin")],
        "the same young man grown huge and hulking, glowing red eyes, a stormy red aura and a torn graphic tee, comic "
        "rather than scary, roaring",
-       level_up=lu("tam_snaps", 3, "grimlin_2"))
-B.form("tamlin_2", "Tamlin, the Loremaster", 3, 4, 5, [],
+       level_up=lu("tam_snaps", 2, "grimlin_2"))
+B.form("tamlin_2", "Tamlin, the Loremaster", 3, 5, 6, [],
        "When you summon another ally, grant it +1|+1. When the enemy plays 2 cards, I snap into Grimlin Unleashed. "
-       "Level up: Snap 7 times.",
+       "Level up: Snap 5 times.",
        [ab("ally_summoned", perm("event_unit", 1, 1), cond=OTHER),
         snap("grimlin_2", [dmg("all_enemies", 1)])],
        "the kind nerdy young man in a library of comics and rulebooks, glasses glinting, explaining something "
        "excitedly with a glowing open book",
-       level_up=lu("tam_snaps", 7, "tamlin_3"))
-B.form("grimlin_2", "Grimlin Unleashed", 3, 8, 5, ["overwhelm", "fury"],
-       "When I attack: Grant me +1|+1. Round End: I calm down into Tamlin. Heal your allies 2 and draw 1. Level up: "
-       "Snap 7 times.",
+       level_up=lu("tam_snaps", 5, "tamlin_3"))
+B.form("grimlin_2", "Grimlin Unleashed", 3, 9, 6, ["overwhelm", "fury"],
+       "When I attack: Grant me +1|+1. Round End: I calm down into Tamlin. Heal your allies and your Nexus 2, and draw 1 while your deck has 8+ cards. Level up: "
+       "Snap 5 times.",
        [ab("on_attack", perm("self", 1, 1)), calm("tamlin_2")],
        "a towering red-skinned rage giant with a torn graphic tee and glowing red eyes, smashing a bus shelter in "
        "the rain, comic and over the top",
-       level_up=lu("tam_snaps", 7, "tamlin_3"))
-B.form("tamlin_3", "Tam and Grim, at Peace", 3, 7, 7, ["overwhelm"],
+       level_up=lu("tam_snaps", 5, "tamlin_3"))
+B.form("tamlin_3", "Tam and Grim, at Peace", 3, 8, 8, ["overwhelm"],
        "When you summon another ally, grant it +1|+1. When the enemy plays a card: Deal 2 to the strongest enemy and "
        "grant me +1|+0.",
        [ab("ally_summoned", perm("event_unit", 1, 1), cond=OTHER),
@@ -362,6 +364,9 @@ def design(t="event_unit"):
 
 
 PAINT = ab("ally_summoned", *design(), cond=sub_is("gizmo"))
+# Tad, level 2: Evander joins him every time (2026-12-10 buff: he used to join only if already on the board, 1% of battles).
+FUSE = op("fuse", host=[X + "tad_2"], partner=X + "evander")
+JOIN = [FUSE, when(summon(X + "evander"), cond("champion_on_board", card=X + "tad_2")), FUSE]
 ch = B.champion("tad", "Tad Hearthwell", "The Workshop Brothers", FO, "a garage workshop full of spare parts",
                 "Tad is the younger brother and he builds things: rockets out of bottles, tanks out of boxes, robots "
                 "out of anything with a spring in it. His big brother Evander paints them so they look amazing. "
@@ -375,10 +380,10 @@ B.form("tad", "Tad Hearthwell", 2, 2, 3, [],
        "a little cardboard robot at his feet",
        level_up=lu("gizmos", 4, "tad_2"))
 B.form("tad_2", "Tad, Chief Engineer", 2, 3, 4, [],
-       "When summoned and Round Start: Build 2 random Gizmos, then Evander joins me if he's here. Level up: Evander "
-       "joins me.",
-       [ab("on_summon", *BUILD, *BUILD, op("fuse", host=[X + "tad_2"], partner=X + "evander")),
-        rs(*BUILD, *BUILD, op("fuse", host=[X + "tad_2"], partner=X + "evander"))],
+       "When I arrive (summoned or levelled up) and Round Start: Build 2 random Gizmos. Then Evander joins me "
+       "(summoned if he's not here). Level up: Evander joins me.",
+       [ab("on_summon", *BUILD, *BUILD, *JOIN), rs(*BUILD, *BUILD, *JOIN),
+        ab("champion_levels_up", *BUILD, *BUILD, *JOIN, cond=cond("event_card_is", card=X + "tad_2"))],
        "the young fair-haired boy inventor in storybook style on a stepladder, goggles down, welding sparks flying, a "
        "row of homemade robots waiting",
        level_up=lu("fused", 1, "megabuild"))
@@ -508,32 +513,34 @@ ch.relic_look = "a dented red metal toolbox covered in stickers and paint splatt
 # 4. Jalena Goldcrest: Insisted. Her point lands sooner or later; she loves Luxuries and Holidays.
 # =====================================================================================================================
 POINT = lambda n, k=1: [dmg("strongest_enemy", n), stacks("strongest_enemy", INSIST, k)]
-LANDED = ab("enemy_dies", ctr("insists"), cond=cond("event_unit_has_stacks", keyword=INSIST, value=1))
+# 2026-12-10 buff: her point lands on the enemy Nexus too.
+LANDED = ab("enemy_dies", ctr("insists"), dmg("enemy_nexus", 2), cond=cond("event_unit_has_stacks", keyword=INSIST, value=1))
 ch = B.champion("jalena", "Jalena Goldcrest", "The Unshakeable", FO, "a tidy flat full of shopping bags",
                 "Jalena never takes no for an answer. She makes her point, and if you don't listen, she makes it "
                 "again, and again, until you do. She also has very expensive taste, and she has earned every bit of "
                 "it, thank you very much.",
                 "control", ["removal", "equipment"], "intermediate", ["removal", "equipment"], "household", "crown")
-B.form("jalena", "Jalena Goldcrest", 4, 5, 6, [],
-       "When summoned: Deal 2 to the strongest enemy and give it 1 Insisted. Level up: 2 Insisted enemies died.",
-       [ab("on_summon", *POINT(2), cond=HAS_ENEMY), LANDED],
+B.form("jalena", "Jalena Goldcrest", 3, 5, 6, [],
+       "When summoned and Round Start: Deal 2 to the strongest enemy and give it 1 Insisted. When an Insisted enemy "
+       "dies, deal 2 to the enemy Nexus. Level up: 2 Insisted enemies died.",
+       [ab("on_summon", *POINT(2), cond=HAS_ENEMY), rs(*POINT(2), cond=HAS_ENEMY), LANDED],
        "a determined young woman with long black hair with a plum sheen, a black cardigan, gold jewellery and a "
        "designer handbag, one finger raised to make her point",
        level_up=lu("insists", 2, "jalena_2"))
-B.form("jalena_2", "Jalena, Unshakeable", 4, 6, 7, [],
-       "When summoned and Round Start: Deal 2 to the strongest enemy and give it 1 Insisted. Round Start: Your "
-       "Luxuries cost 1 less. Level up: 5 Insisted enemies died.",
-       [ab("on_summon", *POINT(2), cond=HAS_ENEMY), rs(*POINT(2), cond=HAS_ENEMY),
+B.form("jalena_2", "Jalena, Unshakeable", 3, 7, 8, [],
+       "When summoned and Round Start: Deal 3 to the strongest enemy and give it 1 Insisted. Your Luxuries cost 1 "
+       "less. When an Insisted enemy dies, deal 2 to the enemy Nexus. Level up: 4 Insisted enemies died.",
+       [ab("on_summon", *POINT(3), cond=HAS_ENEMY), rs(*POINT(3), cond=HAS_ENEMY),
         rs(op("reduce_cost", cards="hand_subtype:luxury", amount=1)), LANDED],
        "the determined young woman with plum-black hair striding through a rainy street, gold jewellery glinting, "
        "an umbrella like a sceptre, nobody standing in her way",
-       level_up=lu("insists", 5, "jalena_3"))
-B.form("jalena_3", "Jalena, First Class", 4, 7, 7, ["spellshield"],
-       "Round Start: Give every enemy 1 Insisted and deal 2 to the strongest. Your Luxuries cost 1 less. When an "
-       "Insisted enemy dies, grant me +1|+1.",
-       [rs(stacks("all_enemies", INSIST, 1), dmg("strongest_enemy", 2), cond=HAS_ENEMY),
+       level_up=lu("insists", 4, "jalena_3"))
+B.form("jalena_3", "Jalena, First Class", 3, 8, 8, ["spellshield", "overwhelm"],
+       "Round Start: Give every enemy 1 Insisted and deal 3 to the strongest. Your Luxuries cost 1 less. When an "
+       "Insisted enemy dies, grant me +1|+1 and deal 2 to the enemy Nexus.",
+       [rs(stacks("all_enemies", INSIST, 1), dmg("strongest_enemy", 3), cond=HAS_ENEMY),
         rs(op("reduce_cost", cards="hand_subtype:luxury", amount=1)),
-        ab("enemy_dies", perm("self", 1, 1), ctr("insists"),
+        ab("enemy_dies", perm("self", 1, 1), ctr("insists"), dmg("enemy_nexus", 2),
            cond=cond("event_unit_has_stacks", keyword=INSIST, value=1))],
        "the young woman with plum-black hair relaxing in a first-class seat above the clouds, gold everywhere, a glass "
        "of something sparkling, utterly unbothered")

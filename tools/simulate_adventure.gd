@@ -318,7 +318,11 @@ func _initialize():
 						for f in g.fx:
 							if f.get("t", "") == "level_up" and f.get("p", -1) == 0:
 								var to = db.base_of(str(f["card"]))
-								if to.ends_with("_3") or to.ends_with("_l3") or to.ends_with("_4"):
+								# a second level-up: into a final form, or out of a form that is itself a levelled form
+								# (Tad's Megabuild has no _3 name)
+								var from = db.base_of(str(f.get("from", "")))
+								var levelled = from != "" and db.champion_root(from) != "" and db.champion_root(from) != from
+								if levelled or to.ends_with("_3") or to.ends_with("_l3") or to.ends_with("_4"):
 									seconds += 1
 								else:
 									firsts += 1

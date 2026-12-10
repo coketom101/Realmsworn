@@ -45,7 +45,7 @@
     {
       "id": "forgotten:doormat",
       "name": "Doormat",
-      "text": "A Rug. Round End: Heal me 2.",
+      "text": "A Rug. Round End: Heal me 2 and your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -54,6 +54,11 @@
               "op": "heal",
               "target": "self",
               "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }

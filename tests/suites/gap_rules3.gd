@@ -233,13 +233,14 @@ func test_deck_view_sections():
 	check(by["deck"]["cards"] == [["base:recruit", 2], ["base:spark", 1], ["base:bolt", 1]], "your deck grouped, cheapest first: %s" % str(by["deck"]["cards"]))
 	check(str(by["deck"]["title"]).contains("4 LEFT"), "with how many are left")
 	check(by["played"]["cards"] == [["base:recruit", 1]], "what you played")
-	check(str(by["enemy_played"]["note"]).contains("1 cards left"), "the enemy deck shows only its size")
+	check(str(by["enemy_deck"]["note"]).contains("1 cards left") and by["enemy_deck"]["cards"].is_empty(), "the enemy deck shows only its size")
 	for x in s:
 		check(not x["cards"].any(func(pair): return pair[0] == "base:echo_scribe"), "the enemy's deck contents stay hidden (%s)" % x["key"])
 	var u = g.players[0]["board"][0]
 	u["doomed"] = true
 	g._settle()
-	check(DeckViewer.sections(g, 0)[2]["cards"] == [["base:recruit", 1]], "a fallen unit shows in your graveyard")
+	var fallen = DeckViewer.sections(g, 0).filter(func(x): return x["key"] == "fallen")
+	check(fallen.size() == 1 and fallen[0]["cards"] == [["base:recruit", 1]], "a fallen unit shows in your graveyard")
 	completed = true
 
 func test_deck_view_panel_opens_from_the_pile():

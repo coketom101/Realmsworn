@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "anchor": 1795996800,
+  "days": 14,
+  "seasons": [
+    {"id": "banners", "name": "Season of Banners", "text": "Your attackers strike harder; enemy units grow tougher each round. Gold rewards are 10% bigger.",
+     "player_powers": ["base:power_warlords_banner"], "enemy_powers": ["base:power_thick_hide"], "run": {"gold_percent": 10}},
+    {"id": "frost", "name": "Season of Frost", "text": "Costly enemy units arrive Frostbitten; enemy bosses and foes call up a Wisp each round.",
+     "player_powers": ["base:power_rime_toll"], "enemy_powers": ["base:power_wardens_call"]},
+    {"id": "echoes", "name": "Season of Echoes", "text": "Your first spell each round is cast again; enemy units arrive a little bigger.",
+     "player_powers": ["base:power_mirrored_script"], "enemy_powers": ["base:nightmare_vigor"]},
+    {"id": "plenty", "name": "Season of Plenty", "text": "Every won battle pays gold and heals your Nexus, and shops are 15% cheaper; enemy units grow tougher each round.",
+     "player_powers": ["base:power_fortunes_favour"], "enemy_powers": ["base:power_thick_hide"], "run": {"price_percent": -15}},
+    {"id": "heroes", "name": "Season of Heroes", "text": "Your champions are +2|+2 everywhere; enemy units arrive a little bigger.",
+     "player_powers": ["base:power_chosen_ones"], "enemy_powers": ["base:nightmare_vigor"]},
+    {"id": "long_road", "name": "Season of the Long Road", "text": "Rewards that let you choose show one more option and gold rewards are 15% bigger; enemies chip your Nexus each round.",
+     "player_powers": ["base:power_wide_roads"], "enemy_powers": ["base:boss_gatekeeper"], "run": {"gold_percent": 15}},
+    {"id": "whims", "name": "Season of Whims", "text": "At each Round End something good happens at random; enemies call up a Wisp each round.",
+     "player_powers": ["base:power_wheel_of_whims"], "enemy_powers": ["base:power_wardens_call"]},
+    {"id": "iron", "name": "Season of Iron", "text": "Your allies that cost 5 or more arrive Tough and bigger; enemy units grow tougher each round.",
+     "player_powers": ["base:power_titans_footing"], "enemy_powers": ["base:power_thick_hide"]}
+  ]
+}

@@ -374,6 +374,7 @@ func _gameplay(v):
 			["lane_text", "Rules text on fighting units", "Attacking and blocking units show their full art; with this on, a short rules text is laid over the picture too. Hovering (or a long press) always shows the whole card."],
 			["stop_preview", "Battle details before going in", "Tapping a battle stop on the adventure map first shows who waits there, with a button to go in. Off: the battle starts at once (hold a finger on a stop, or right-click it, to see its details first)."],
 			["speech_bubbles", "Speech bubbles", "Bosses say a line when the battle opens, when their Nexus falls to half and when it ends; your champions speak when you play them and when they level up."],
+			["rule_seasons", "Rule seasons", "Every two weeks a new season rule joins every adventure you start: a power for you and one for the enemies (the Adventures map shows this season). Off: adventures play without it. A run keeps the season it started in."],
 			["take_back", "Take back in adventures", "One-step Take back of your last move in adventure battles, before the enemy answers it and only if it revealed nothing (no draws or random results)."],
 			["undo_in_runs", "Full undo in adventures", "Allow unlimited Undo and Redo in adventure battles too, like free battles. Replaces Take back."]]:
 		var row = _row(v, opt[1])

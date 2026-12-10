@@ -1,11 +1,13 @@
 """Cuts the Realmsworn trailer from the game's own pieces: frames recorded from the real game (tools/trailer/record.gd),
 the champion card art in art/cards, the painted backgrounds and maps, the logo (tools/art/logo/make_logo.py), the
-Cinzel font and the game's own music and sound effects. Nothing here is drawn by AI.
+Cinzel font and the game's own music and sound effects. Nothing new is painted or generated for it.
 
-  python tools/trailer/make_trailer.py <clips dir> <out.mp4> [--cut full|social] [--logo <dir>] [--hq <art dir>]
+  python tools/trailer/make_trailer.py <clips dir> <out.mp4> [--cut full|social|dogs|teach] [--logo <dir>] [--hq <art dir>]
         [--music <file>] [--from S --to S] [--stills <dir>]
 
-Recording: tools/trailer/record_all.sh <clips dir>. Champion list: python tools/trailer/roster.py > champions.json.
+Recording: tools/trailer/record_all.sh <clips dir> (the dogs and teach cuts: tools/trailer/record_forgotten.gd,
+one run per shot, summon, attack, rise, level, round / teach_summon, teach_level, teach_attack, into their own clips dir;
+music music_the_forgotten_one_battle_b / _a). Champion list: python tools/trailer/roster.py > champions.json.
 Logo at trailer size: python tools/trailer/logo.py <dir>.
 <clips dir> holds one folder of numbered frames per shot (record.gd writes them: <dir>/<shot>/f0000.jpg ...).
 --logo is a folder with emblem.png, wordmark.png and wordmark_tag.png drawn by make_logo.py at trailer size.
@@ -277,12 +279,13 @@ def framed_card(card_id, height=900):
 
 class Champion(Seg):
 	"""A champion reveal: blurred art behind, the card art framed in gold on one side, name and realm on the other."""
-	def __init__(self, start, dur, card_id, side="right", height=900, fast=False, **kw):
+	def __init__(self, start, dur, card_id, side="right", height=900, fast=False, name=None, region=None, extra=(), **kw):
 		super().__init__(start, dur, **kw)
 		self.card, self.side, self.height, self.fast = card_id, side, height, fast
 		info = CHAMPS.get(card_id, {})
-		self.name = info.get("name", card_id).upper()
-		self.region = info.get("region", "")
+		self.name = (name or info.get("name", card_id)).upper()
+		self.region = region or info.get("region", "")
+		self.extra = extra   # short lines under the realm (keywords, what the card does)
 
 	def draw(self, t):
 		k = t / self.dur
@@ -290,13 +293,14 @@ class Champion(Seg):
 		dx = int(lerp(0, 120, k)) if self.side == "right" else int(lerp(120, 0, k))
 		frame = shade(bg.crop((dx, 34, dx + W, 34 + H)), 0.42 * vignette(0.5)).convert("RGBA")
 		card = framed_card(self.card, self.height)
-		settle = 0.35 if self.fast else 0.8
+		f = min(1.0, self.dur / 0.75) if self.fast else 1.0   # shorter shots settle sooner
+		settle = 0.35 * f if self.fast else 0.8
 		s = lerp(1.06, 1.0, ease_out(t / settle)) * lerp(1.0, 1.025, k)
 		cx = 1330 if self.side == "right" else 590
 		slide = (1 - ease_out(t / settle)) * (60 if self.side == "right" else -60)
 		put(frame, card, cx + slide, H / 2 + 8, 1.0, s)
 		tx = 160 if self.side == "right" else 1010
-		ta = ease_out((t - (0.05 if self.fast else 0.25)) / (0.25 if self.fast else 0.5))
+		ta = ease_out((t - (0.05 * f if self.fast else 0.25)) / (0.25 * f if self.fast else 0.5))
 		drift = (1 - ta) * 40
 		size = 74 if len(self.name) <= 16 else (60 if len(self.name) <= 22 else 50)
 		parts = split_name(self.name, size)
@@ -307,14 +311,19 @@ class Champion(Seg):
 		crest = region_crest(self.region)
 		rl = text_layer(self.region.upper(), 30, "Regular", 0.22, style=(232, 220, 196))
 		ry = y + 30
-		ra = ease_out((t - (0.12 if self.fast else 0.45)) / 0.35)
+		ra = ease_out((t - (0.12 * f if self.fast else 0.45)) / (0.35 * f))
 		if crest is not None:
 			put(frame, crest, tx + 36 - drift, ry, ra)
 			put_left(frame, rl, tx + 60 - drift, ry, ra)
 		else:
 			put_left(frame, rl, tx - 14 - drift, ry, ra)
-		line = Image.new("RGBA", (int(520 * ease_out((t - 0.1) / 0.6)) + 1, 2), region_colour(self.region) + (220,))
+		line = Image.new("RGBA", (int(520 * ease_out((t - 0.1 * f) / (0.6 * f))) + 1, 2), region_colour(self.region) + (220,))
 		put_left(frame, line, tx + 10 - drift, y - size * 0.45, ra)
+		ey = ry + 74
+		for i, e in enumerate(self.extra):
+			ea = ease_out((t - 0.55 - 0.25 * i) / 0.35)
+			put_left(frame, text_layer(e, 40, "Bold", 0.12, style=(250, 232, 170)), tx - 14 - drift * 0.5, ey, ea)
+			ey += 62
 		return frame.convert("RGB")
 
 
@@ -524,9 +533,13 @@ def bar(n):
 	return DROP + n * BAR
 
 
+# Packs the trailer never shows (Thomas, 2026-12-10: keep The Forgotten One family out of the trailer).
+SKIP_PACKS = ("forgotten:",)
+
+
 def roster_cards():
 	cards = [c["card"] for c in json.load(open(ARGS.roster))] if ARGS.roster else list(CHAMPS)
-	return cards
+	return [c for c in cards if not c.startswith(SKIP_PACKS)]
 
 
 def full_cut():
@@ -546,16 +559,21 @@ def full_cut():
 	S.append(Logo(17.5, 6.5, bg=bgs / "menu.jpg", tag=True, fade_in=0.9, fade_out=0.35))
 	sfx += [("sfx_vs_whoosh", 9.3, 0.35), ("sfx_vs_whoosh", 12.0, 0.35), ("sfx_vs_whoosh", 14.6, 0.35),
 		("sfx_gong", 17.6, 0.55), ("sfx_star", 18.3, 0.5)]
-	# --- champion montage (24-33 s, on the half bars)
-	mont = ["beyond:thorvaxis", "beyond:juno", "beyond:saphiri", "beyond:wren", "beyond:velorrun", "beyond:tilda",
-		"astra_torment:torment_king", "hellbreak:sol", "beyond:ommu", "forgotten:juleth", "beyond:hinako", "expansion1:isveig"]
+	# --- champion montage (24-33 s): one striking champion from each realm and set, eight on the half bars,
+	# then eight more twice as fast on the quarter bars
+	mont = ["beyond:thorvaxis", "beyond:hinako", "beyond:kessa", "beyond:tsubaki", "beyond:juno", "beyond:nefrekka",
+		"astra_torment:torment_king", "hellbreak:sol",
+		"beyond:tilda", "beyond:ommu", "beyond:grimwald", "beyond:silas", "expansion1:sabine", "expansion1:odran",
+		"astra_rev:rev_eternus", "expansion1:isveig"]
+	t = DROP
 	for i, c in enumerate(mont):
-		t = DROP + i * 0.75
-		S.append(Champion(t, 0.75, c, side="right" if i % 2 == 0 else "left", height=920, fast=True))
+		d = 0.75 if i < 8 else 0.375
+		S.append(Champion(t, d, c, side="right" if i % 2 == 0 else "left", height=920, fast=True))
+		if i:
+			sfx.append(("sfx_flip_%d" % (1 + i % 2), t, 0.45 if i < 8 else 0.35))
+		t += d
 	O.append(Flash(DROP, 0.4, 0.9))
 	sfx += [("sfx_vs_impact", DROP, 0.9)]
-	for i in range(1, len(mont)):
-		sfx.append(("sfx_flip_%d" % (1 + i % 2), DROP + i * 0.75, 0.45))
 	# --- the whole roster (33-36 s)
 	cards = roster_cards()
 	S.append(Mosaic(bar(6), 3.05, cards, "expansion1:isveig", fade_out=0.25))
@@ -583,7 +601,7 @@ def full_cut():
 	sfx += [("sfx_overkill", b + 15.9, 0.8), ("sfx_victory", b + 16.6, 0.6)]
 	# --- adventure (54-63 s)
 	a = bar(20)
-	S.append(Clip(a, 3.0, "world_map_beyond", 20, zoom=(1.0, 1.18), at=((0.5, 0.5), (0.6, 0.55)), fade_in=0.2))
+	S.append(Clip(a, 3.0, "world_map_beyond", 20, zoom=(1.14, 1.26), at=((0.5, 0.42), (0.58, 0.44)), fade_in=0.2))   # framed above The Forgotten One
 	O.append(Caption(a + 0.15, 2.8, "CHOOSE YOUR ROAD", "Adventures across every realm"))
 	sfx.append(("sfx_map_move_1", a + 0.2, 0.6))
 	S.append(Clip(a + 3.0, 1.5, "map_progress", 20, zoom=(1.2, 1.35), at=((0.4, 0.55), (0.55, 0.55))))
@@ -628,7 +646,7 @@ def social_cut():
 	m0 = 30.0   # the music starts at 30 s into the theme
 	S.append(Champion(0.0, 1.5, "base:veyra", side="right", fast=True, fade_in=0.2))
 	O.append(Flash(0.0, 0.4, 0.6))
-	cards = ["beyond:thorvaxis", "beyond:juno", "astra_torment:torment_king", "beyond:saphiri", "hellbreak:sol", "beyond:tilda"]
+	cards = ["beyond:thorvaxis", "beyond:hinako", "astra_torment:torment_king", "beyond:kessa", "hellbreak:sol", "beyond:tilda"]
 	for i, ccard in enumerate(cards):
 		S.append(Champion(1.5 + i * 0.75, 0.75, ccard, side="left" if i % 2 == 0 else "right", height=920, fast=True))
 		sfx.append(("sfx_flip_%d" % (1 + i % 2), 1.5 + i * 0.75, 0.45))
@@ -643,7 +661,7 @@ def social_cut():
 	O.append(Caption(10.6, 1.3, "LEVEL UP"))
 	O.append(Caption(12.1, 1.3, "BEAT THE BOSS"))
 	sfx += [("sfx_vs_impact", 8.25, 0.7), ("sfx_level_up", 10.6, 0.7), ("sfx_vs_impact", 12.1, 0.7), ("sfx_overkill", 14.3, 0.8), ("sfx_victory", 15.0, 0.6)]
-	S.append(Clip(16.5, 2.25, "world_map_beyond", 20, zoom=(1.0, 1.15), at=((0.5, 0.5), (0.6, 0.55))))
+	S.append(Clip(16.5, 2.25, "world_map_beyond", 20, zoom=(1.14, 1.24), at=((0.5, 0.42), (0.58, 0.44))))
 	O.append(Caption(16.6, 2.0, "%d REALMS TO EXPLORE" % 24))
 	S.append(Cards(18.75, 2.25, bgs / "nightmare.jpg", ["FREE", "PC AND ANDROID"], [0.05, 0.8], fade_out=0.3))
 	sfx += [("sfx_vs_impact", 18.8, 0.55), ("sfx_vs_impact", 19.55, 0.55)]
@@ -652,6 +670,91 @@ def social_cut():
 	O.append(Fade(24.3, 1.2))
 	sfx.append(("sfx_gong", 21.0, 0.5))
 	return S, O, sfx, 25.5, (m0, m0 + 25.5, 23.5)
+
+
+def dogs_cut():
+	"""About 30 s on Emberlyn Hushwood and her dogs Shadow and Phoenix (The Forgotten One). The clips come from
+	tools/trailer/record_forgotten.gd; music: the set's own battle theme (the_forgotten_one_battle_b, 47-77 s, whose
+	last six seconds are its outro, under the end card)."""
+	S, O, sfx = [], [], []
+	bgs = ROOT / "art/backgrounds"
+	realm = "The Forgotten One"
+	# --- hook and the three cards (0-9.6 s)
+	S.append(Still(0.0, 2.6, ROOT / "art/regions/forgotten_one_2.jpg", zoom=(1.15, 1.03), dim=0.7, fade_in=0.8, fade_out=0.4))
+	O.append(Title(0.3, 2.1, "EVERY HERO NEEDS A PACK", size=84))
+	S.append(Champion(2.4, 2.4, "forgotten:shadow", side="right", name="Shadow", region=realm, extra=["QUICK ATTACK", "ELUSIVE"], fade_in=0.3, fade_out=0.3))
+	S.append(Champion(4.8, 2.4, "forgotten:phoenix", side="left", name="Phoenix", region=realm, extra=["TOUGH", "RISES AGAIN"], fade_in=0.3, fade_out=0.3))
+	S.append(Champion(7.2, 2.4, "forgotten:emberlyn", side="right", extra=["BRINGS BOTH DOGS", "TO EVERY FIGHT"], fade_in=0.3, fade_out=0.3))
+	sfx += [("sfx_vs_whoosh", 2.35, 0.45), ("sfx_flip_1", 4.75, 0.5), ("sfx_vs_whoosh", 7.15, 0.45), ("sfx_champ_forgotten_emberlyn", 7.3, 0.6)]
+	# --- in battle (9.6-22.8 s)
+	S.append(Clip(9.6, 3.0, "summon", 14, zoom=(1.45, 1.6), at=((0.47, 0.72), (0.47, 0.74)), fade_in=0.15))
+	O.append(Caption(9.75, 2.8, "SHE NEVER FIGHTS ALONE", "Play Emberlyn and both dogs join in"))
+	sfx += [("sfx_vs_impact", 10.2, 0.6), ("sfx_flip_2", 10.8, 0.45)]
+	S.append(Clip(12.6, 1.8, "rise", 50, zoom=(1.4, 1.5), at=((0.42, 0.5), (0.4, 0.48))))
+	O.append(Caption(12.7, 1.6, "SHADOW SLIPS PAST", "Elusive: nothing can block him"))
+	sfx += [("sfx_attack_2", 12.9, 0.6), ("sfx_hit_2", 13.4, 0.55)]
+	S.append(Clip(14.4, 2.4, "rise", 72, zoom=(1.35, 1.45), at=((0.55, 0.55), (0.52, 0.62))))
+	O.append(Caption(14.5, 2.2, "PHOENIX COMES BACK", "Last Breath: she rises again"))
+	sfx += [("sfx_clash_1", 14.5, 0.6), ("sfx_rise", 15.3, 0.6)]
+	S.append(Clip(16.8, 2.1, "round", 22, zoom=(1.45, 1.55), at=((0.47, 0.55), (0.47, 0.68))))
+	O.append(Caption(16.9, 1.9, "DEVOTED EVERY ROUND", "The dogs grow stronger everywhere"))
+	sfx += [("sfx_kw_forgotten_devoted", 17.2, 0.6)]
+	S.append(Clip(18.9, 1.8, "level", 146, zoom=(1.45, 1.55), at=((0.45, 0.74), (0.45, 0.72))))
+	sfx.append(("sfx_level_up", 19.4, 0.7))
+	S.append(Forms(20.7, 3.9, ["forgotten:emberlyn", "forgotten:emberlyn_2", "forgotten:emberlyn_3"], ["LEVEL 1", "BRAVE HEART", "PACK LEADER"]))
+	O.append(Caption(19.0, 4.2, "LEVEL UP TOGETHER", "The bigger the bond, the stronger she gets"))
+	sfx += [("sfx_level_up", 22.0, 0.5), ("sfx_star", 23.3, 0.5)]
+	# --- end card (24.6-30 s)
+	O.append(Flash(24.6, 0.3, 0.6))
+	S.append(Logo(24.6, 5.4, bg=ROOT / "art/regions/forgotten_one_1.jpg", tag=False, fade_in=0.3,
+		lines=[("EMBERLYN, SHADOW AND PHOENIX", 44, (250, 232, 170)), ("THE FORGOTTEN ONE, FREE IN REALMSWORN", 30, (230, 220, 200)),
+			("github.com/coketom101/Realmsworn/releases", 28, (210, 200, 180))]))
+	O.append(Fade(28.8, 1.2))
+	sfx.append(("sfx_gong", 24.6, 0.5))
+	return S, O, sfx, 30.0, (47.0, 77.0, 28.4)
+
+
+def teach_cut():
+	"""About 30 s on Drystan Fairweather and his daughter Evelune (The Forgotten One): Lessons, growing up together,
+	both level-up ladders and Evelune's Torchbearer attack. Clips from tools/trailer/record_forgotten.gd (teach_*);
+	music: the set's other battle theme (the_forgotten_one_battle_a, 50-80 s)."""
+	S, O, sfx = [], [], []
+	realm = "The Forgotten One"
+	# --- hook and the two cards (0-7.0 s)
+	S.append(Still(0.0, 2.4, ROOT / "art/regions/forgotten_one_3.jpg", zoom=(1.15, 1.03), dim=0.7, fade_in=0.8, fade_out=0.4))
+	O.append(Title(0.3, 1.9, "A TEACHER AND HIS DAUGHTER", size=80))
+	S.append(Champion(2.2, 2.4, "forgotten:drystan", side="right", extra=["TEACHES LESSONS", "GROWS WITH EVERY ONE"], fade_in=0.3, fade_out=0.3))
+	S.append(Champion(4.6, 2.4, "forgotten:evelune", side="left", name="Evelune", region=realm, extra=["COMES WITH HER DAD", "GROWS UP AS HE LEVELS"], fade_in=0.3, fade_out=0.3))
+	sfx += [("sfx_vs_whoosh", 2.15, 0.45), ("sfx_champ_forgotten_drystan", 2.3, 0.6), ("sfx_flip_1", 4.55, 0.5)]
+	# --- in battle (7.0-14.4 s)
+	S.append(Clip(7.0, 2.4, "teach_summon", 16, zoom=(1.45, 1.6), at=((0.47, 0.7), (0.47, 0.72)), fade_in=0.15))
+	O.append(Caption(7.15, 2.2, "HE NEVER COMES ALONE", "Play Drystan and Evelune joins him"))
+	sfx += [("sfx_vs_impact", 7.3, 0.6), ("sfx_summon_2", 7.7, 0.45)]
+	S.append(Clip(9.4, 2.8, "teach_level", 22, zoom=(1.3, 1.45), at=((0.5, 0.55), (0.42, 0.68))))
+	O.append(Caption(9.5, 2.6, "TEACH A LESSON", "Evelune keeps each new keyword for the whole adventure"))
+	sfx += [("sfx_spell_slow", 9.5, 0.55), ("sfx_buff", 10.4, 0.55), ("sfx_level_up", 11.15, 0.6)]
+	S.append(Champion(12.2, 2.2, "forgotten:lesson_courage", side="right", name="Lesson: Courage", region=realm, extra=["SEVEN LESSONS", "EACH ONE STAYS FOR GOOD"], fade_in=0.3, fade_out=0.3))
+	sfx += [("sfx_vs_whoosh", 12.15, 0.4), ("sfx_book", 12.4, 0.5)]
+	# --- growing up (14.4-22.4 s)
+	S.append(Clip(14.4, 2.4, "teach_level", 158, zoom=(1.35, 1.5), at=((0.5, 0.6), (0.45, 0.72))))
+	O.append(Caption(14.5, 2.2, "LEVEL UP TOGETHER", "When he levels up, she grows up"))
+	sfx += [("sfx_spell_slow", 14.6, 0.5), ("sfx_level_up", 16.1, 0.7)]
+	S.append(Forms(16.8, 2.8, ["forgotten:drystan", "forgotten:drystan_2", "forgotten:drystan_3"], ["LEVEL 1", "HEAD OF YEAR", "THE OLD HAND"]))
+	S.append(Forms(19.6, 2.8, ["forgotten:evelune", "forgotten:evelune_2", "forgotten:evelune_3"], ["LITTLE EVELUNE", "THE STUDENT", "TORCHBEARER"]))
+	O.append(Caption(19.7, 2.6, "SHE GROWS UP", "and keeps everything she has learned"))
+	sfx += [("sfx_star", 17.7, 0.45), ("sfx_star", 18.6, 0.45), ("sfx_flip_2", 19.6, 0.45), ("sfx_star", 20.5, 0.45), ("sfx_level_up", 21.4, 0.5)]
+	# --- the payoff (22.4-25.0 s)
+	S.append(Clip(22.4, 2.6, "teach_attack", 22, speed=1.35, zoom=(1.3, 1.15), at=((0.42, 0.55), (0.48, 0.5))))
+	O.append(Caption(22.5, 2.4, "SHE CARRIES THE TORCH", "Every ally grows when she attacks"))
+	sfx += [("sfx_attack_2", 22.5, 0.6), ("sfx_clash_1", 23.6, 0.6), ("sfx_overkill", 24.2, 0.6)]
+	# --- end card (25.0-30 s)
+	O.append(Flash(25.0, 0.3, 0.6))
+	S.append(Logo(25.0, 5.0, bg=ROOT / "art/regions/forgotten_one_4.jpg", tag=False, fade_in=0.3,
+		lines=[("DRYSTAN AND EVELUNE", 44, (250, 232, 170)), ("THE FORGOTTEN ONE, FREE IN REALMSWORN", 30, (230, 220, 200)),
+			("github.com/coketom101/Realmsworn/releases", 28, (210, 200, 180))]))
+	O.append(Fade(28.8, 1.2))
+	sfx.append(("sfx_gong", 25.0, 0.5))
+	return S, O, sfx, 30.0, (50.0, 80.0, 28.4)
 
 
 # ----------------------------------------------------------------------------------------------------- render
@@ -724,7 +827,7 @@ def main():
 	ap = argparse.ArgumentParser()
 	ap.add_argument("clips")
 	ap.add_argument("out")
-	ap.add_argument("--cut", default="full", choices=["full", "social"])
+	ap.add_argument("--cut", default="full", choices=["full", "social", "dogs", "teach"])
 	ap.add_argument("--logo", required=True)
 	ap.add_argument("--hq")
 	ap.add_argument("--roster", help="champions json (card, name, region) listing the whole roster")
@@ -737,7 +840,7 @@ def main():
 	if ARGS.roster:
 		for c in json.load(open(ARGS.roster)):
 			CHAMPS[c["card"]] = c
-	segs, overlays, sfx, length, music_win = full_cut() if ARGS.cut == "full" else social_cut()
+	segs, overlays, sfx, length, music_win = {"full": full_cut, "social": social_cut, "dogs": dogs_cut, "teach": teach_cut}[ARGS.cut]()
 	stills = None
 	if ARGS.stills:
 		os.makedirs(ARGS.stills, exist_ok=True)

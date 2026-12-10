@@ -24,7 +24,8 @@ B.keyword("underlay", "Underlay", "A Rug. When I step on it: +0|+2.", [ab("on_sp
           glyph="a thick foam underlay roll", look="runes", ai_value=0.5)
 B.keyword("thick_pile", "Thick Pile", "A Rug. When I step on it: Tough.", [ab("on_spot", grant("self", "tough"))],
           glyph="a deep shaggy carpet tuft", look="runes", ai_value=0.6)
-B.keyword("doormat", "Doormat", "A Rug. Round End: Heal me 2.", [ab("round_end", heal("self", 2))],
+B.keyword("doormat", "Doormat", "A Rug. Round End: Heal me 2 and your Nexus 1.",
+          [ab("round_end", heal("self", 2), heal("own_nexus", 1))],
           glyph="a welcome doormat with a heart", look="sparks", ai_value=0.4)
 B.keyword("hearth_rug", "Hearth Rug", "A Rug. When I step on it: +1|+1.", [ab("on_spot", perm("self", 1, 1))],
           glyph="a round rug in front of a glowing fireplace", look="heat", ai_value=0.6)
@@ -45,6 +46,10 @@ B.keyword("antidote", "Antidote", "When I fight, my foe loses every keyword in y
 B.keywords[-1]["antidote"] = True
 
 SHIELD = rs(grant("weakest_other_ally", "barrier", "round"))
+# 2026-12-10 buff: Jarek's own Round Start shield counts toward his level-up too (the enemy AI rarely breaks Barriers,
+# so a level-up on broken Barriers alone came in 40% / 10% of battles).
+OTHERS = cmp(N("allies"), ">=", 2)
+SHIELD_JAREK = rs(grant("weakest_other_ally", "barrier", "round"), ctr("shields"), cond=OTHERS)
 
 # =====================================================================================================================
 # 5. Jarek Hearthwell: lays Rugs (Spots on your board) under his family and shields them.
@@ -54,26 +59,27 @@ ch = B.champion("jarek", "Jarek Hearthwell", "Head of the House", FO, "a family 
                 "family safe and comfortable. Nothing gets past him to the people he loves, and every room he walks "
                 "into ends up a little warmer.",
                 "midrange", ["defence", "growth"], "beginner", ["bulwark", "empower"], "household", "anvil")
-B.form("jarek", "Jarek Hearthwell", 4, 3, 7, ["tough"],
+B.form("jarek", "Jarek Hearthwell", 4, 4, 8, ["tough"],
        "When summoned: Lay a random Rug under each other ally. Round Start: Grant your weakest other ally Barrier "
-       "this round. When an ally's Barrier breaks: Grant me +0|+1. Level up: Barriers broke 3 times.",
-       [ab("on_summon", rug_under("other_allies")), SHIELD,
+       "this round. When an ally's Barrier breaks: Grant me +0|+1. Level up: 3 Shields (Barriers I grant or that "
+       "break).",
+       [ab("on_summon", rug_under("other_allies")), SHIELD_JAREK,
         ab("ally_barrier_breaks", perm("self", 0, 1), ctr("shields"))],
        "a broad bearded man with short dark hair in work trousers with knee pads, a carpet roll over one shoulder, "
        "standing in a doorway",
        level_up=lu("shields", 3, "jarek_2"))
-B.form("jarek_2", "Jarek, Head of the House", 4, 4, 8, ["tough"],
-       "Round Start: Grant your weakest other ally Barrier this round. Round End: Lay a random Rug under each other "
-       "ally. When an ally's Barrier breaks: Grant it +1|+1. Level up: Barriers broke 7 times.",
-       [SHIELD, re_(rug_under("other_allies")),
+B.form("jarek_2", "Jarek, Head of the House", 4, 6, 9, ["tough", "overwhelm", "titanic"],
+       "Round Start: Grant your other allies Barrier this round. Round End: Lay a random Rug under each other ally. "
+       "When an ally's Barrier breaks: Grant it +1|+1. Level up: 6 Shields.",
+       [rs(grant("other_allies", "barrier", "round"), ctr("shields"), cond=OTHERS), re_(rug_under("other_allies")),
         ab("ally_barrier_breaks", perm("event_unit", 1, 1), ctr("shields"))],
        "the broad bearded floor fitter kneeling to stretch a new carpet across a family living room, a warm glow "
        "spreading from it",
-       level_up=lu("shields", 7, "jarek_3"))
-B.form("jarek_3", "Jarek, Hearth Warden", 4, 6, 10, ["tough", "regeneration"],
-       "Round Start: Grant your other allies Barrier this round. Round End: Lay a random Rug under each ally and "
-       "grant your Household allies +1|+1.",
-       [rs(grant("other_allies", "barrier", "round")),
+       level_up=lu("shields", 6, "jarek_3"))
+B.form("jarek_3", "Jarek, Hearth Warden", 4, 8, 11, ["tough", "regeneration", "overwhelm", "titanic"],
+       "Round Start: Grant your other allies Barrier and Overwhelm this round. Round End: Lay a random Rug under each "
+       "ally and grant your Household allies +1|+1.",
+       [rs(grant("other_allies", "barrier", "round"), grant("other_allies", "overwhelm", "round")),
         re_(rug_under("all_allies"), perm("all_allies", 1, 1, with_subtype="household"))],
        "the bearded floor fitter as a calm giant guardian standing before a glowing family home at night, a "
        "carpet like a cape")
@@ -128,18 +134,21 @@ ch.deck = {X + "jarek": 2, X + "fitted_wall_to_wall": 2, X + "carpet_offcut": 2,
 ch.reward_cards = [X + "van_full_of_tools", X + "sunday_roast", X + "protective_uncle"]
 ch.stars = {
     1: S("Off-Cuts", "Game Start: Add 1 Shield toward my level-up. When you summon an ally, lay an Underlay under "
-                     "it.",
-         gs(ctr("shields")), ab("ally_summoned", op("mark_spot", target="event_unit", keyword=UNDERLAY))),
+                     "it and grant it Barrier this round.",
+         gs(ctr("shields")), ab("ally_summoned", op("mark_spot", target="event_unit", keyword=UNDERLAY),
+                                grant("event_unit", "barrier", "round"))),
     2: S("Trade Discount", "Game Start: Gain 1 mana gem and create a Carpet Offcut in hand.",
          gs(gem(), create(X + "carpet_offcut"))),
-    3: S("Thick Pile Throughout", "When you summon an ally, lay a Thick Pile under it and grant it +1|+0.",
-         ab("ally_summoned", op("mark_spot", target="event_unit", keyword=THICK_PILE), perm("event_unit", 1, 0))),
-    4: S("Nobody Touches Them", "Round Start: Grant your Household allies Barrier this round.",
-         rs(grant("all_allies", "barrier", "round", with_subtype="household"))),
-    5: S("Warm Floors", "When a Rug springs under an ally, grant your other allies +1|+0.",
-         ab("spot_springs", perm("all_allies", 1, 0), cond=cond("event_unit_is_ally"))),
-    6: S("Home Is Where the Rug Is", "When an ally's Barrier breaks, grant your allies +1|+1 and heal them 1.",
-         ab("ally_barrier_breaks", perm("all_allies", 1, 1), heal("all_allies", 1))),
+    3: S("Thick Pile Throughout", "When you summon an ally, lay a Thick Pile under it and grant it +2|+1.",
+         ab("ally_summoned", op("mark_spot", target="event_unit", keyword=THICK_PILE), perm("event_unit", 2, 1))),
+    4: S("Nobody Touches Them", "Round Start: Grant your allies Barrier this round and heal your Nexus 2.",
+         rs(grant("all_allies", "barrier", "round"), heal("own_nexus", 2))),
+    5: S("Warm Floors", "When a Rug springs under an ally, grant it +1|+1 and Overwhelm and your other allies +1|+0.",
+         ab("spot_springs", perm("event_unit", 1, 1), grant("event_unit", "overwhelm"), perm("all_allies", 1, 0),
+            cond=cond("event_unit_is_ally"))),
+    6: S("Home Is Where the Rug Is", "When an ally's Barrier breaks, grant your allies +2|+1, heal them 1 and heal "
+                                     "your Nexus 1.",
+         ab("ally_barrier_breaks", perm("all_allies", 2, 1), heal("all_allies", 1), heal("own_nexus", 1))),
 }
 ch.sig = ("Knee-Kicker", 2, 2, ["tough", "regeneration"])
 ch.relic = ("Roll of Underlay", "Round Start: Lay an Underlay under your weakest ally.",
@@ -180,14 +189,14 @@ ch = B.champion("juleth", "Juleth Hearthwell", "Mistress of the House", FO, "a s
                 "Juleth keeps the cleanest house in the street and has never once been afraid to say what she thinks. "
                 "Walk across her floor in muddy boots and you will hear about it. Better still, you will slip.",
                 "control", ["removal", "defence"], "intermediate", ["lockdown", "removal"], "household", "eye")
-B.form("juleth", "Juleth Hearthwell", 3, 3, 5, [],
+B.form("juleth", "Juleth Hearthwell", 3, 4, 5, [],
        "When summoned: Mark a Wet Floor on the enemy's next empty spot. Round Start: Mark a random Spot. When an "
        "enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 3 times.",
        [ab("on_summon", spot(WET_FLOOR)), rs(random_spot()), TELL_OFF],
        "a sharp-eyed woman with windswept auburn-red hair, a long purple wool coat and a patterned magenta scarf, "
        "yellow rubber gloves and a feather duster held like a wand",
        level_up=lu("spots_sprung", 3, "juleth_2"))
-B.form("juleth_2", "Juleth, Spotless", 3, 3, 6, [],
+B.form("juleth_2", "Juleth, Spotless", 3, 5, 7, [],
        "Round Start: Mark 2 random Spots. When an enemy steps on your Spot, it's Vulnerable this round. When an enemy "
        "attacks, give it -1|-0 this round. Level up: Your Spots sprang 8 times.",
        [rs(random_spot(), random_spot()),
@@ -196,7 +205,7 @@ B.form("juleth_2", "Juleth, Spotless", 3, 3, 6, [],
        "the auburn-haired woman in the purple coat sweeping a gleaming floor that shines like ice, a feather duster "
        "trailing sparkles",
        level_up=lu("spots_sprung", 8, "juleth_3"))
-B.form("juleth_3", "Juleth, House Rules", 3, 5, 7, ["spellshield"],
+B.form("juleth_3", "Juleth, House Rules", 3, 7, 8, ["spellshield", "overwhelm"],
        "When summoned: Your Spots never fade. Round Start: Mark 2 random Spots. When an enemy steps on your Spot, "
        "deal 1 to every enemy. When an enemy attacks, give it -2|-0 this round.",
        [ab("on_summon", ctr("spots_keep")), rs(random_spot(), random_spot()),
@@ -305,19 +314,25 @@ ch.relic_look = "a bright plastic bucket brimming with glowing suds"
 # 7. Professor Edric Hearthwell: writes enemy keywords in his Notebook; Lab Bench gives them to followers.
 # =====================================================================================================================
 NOTEBOOK = N("notebook")
+# 2026-12-10 buff: every bench also cleanses (Frostbite foes used to stall him into decking out).
+CURE = op("cleanse", target="all_allies")
+FUMES = lambda n: dmg("all_enemies", n)   # 2026-12-10 buff: something always bubbles over on the bench
 BENCH = {
     "professor": {"name": "Lab Bench", "cost": 1, "text": "Grant your strongest follower a keyword from your Notebook "
-                                                          "and +1|+1.",
+                                                          "and +1|+1. Cleanse your allies.",
                   "effects": [op("grant_studied", target="strongest_ally_follower", count=1),
-                              perm("strongest_ally_follower", 1, 1)]},
+                              perm("strongest_ally_follower", 1, 1), CURE]},
     "professor_2": {"name": "Lab Bench", "cost": 1, "text": "Grant your strongest follower 2 keywords from your "
-                                                            "Notebook, Antidote and +1|+1.",
+                                                            "Notebook, Antidote, Overwhelm and +1|+1. Cleanse your allies.",
                     "effects": [op("grant_studied", target="strongest_ally_follower", count=2),
-                                grant("strongest_ally_follower", ANTIDOTE), perm("strongest_ally_follower", 1, 1)]},
+                                grant("strongest_ally_follower", ANTIDOTE),
+                                grant("strongest_ally_follower", "overwhelm"), perm("strongest_ally_follower", 1, 1),
+                                CURE]},
     "professor_3": {"name": "Grand Formula", "cost": 1, "text": "Grant your followers a keyword from your Notebook, "
-                                                                "Antidote and +1|+1.",
+                                                                "Antidote, Overwhelm and +1|+1. Cleanse your allies.",
                     "effects": [op("grant_studied", target="all_allies", count=1),
-                                grant("all_allies", ANTIDOTE), perm("all_allies", 1, 1)]},
+                                grant("all_allies", ANTIDOTE), grant("all_allies", "overwhelm"),
+                                perm("all_allies", 1, 1), CURE]},
 }
 ch = B.champion("professor", "Professor Edric Hearthwell", "The Chemist", FO, "a study lined with tall bookshelves",
                 "The Professor is the cleverest man in the family and a chemical engineer to his fingertips. He "
@@ -328,24 +343,26 @@ ch.short = "the Professor"
 MOVE_KW = B.keyword("lab_bench", "Lab Bench",
                     "While I'm on the board, you have my move: once a round, pay its cost to use it at once.",
                     glyph="a lab bench with a bubbling flask and a notebook", look="runes", ai_value=0.0)
-B.form("professor", "Professor Edric Hearthwell", 4, 5, 7, [MOVE_KW],
-       "Enemy keywords go in your Notebook. When summoned: Study every enemy. Signature Move, Lab Bench (1 mana): "
-       "Grant your strongest follower a Notebook keyword and +1|+1. Level up: 4 Notebook keywords.",
-       [ab("on_summon", op("study", target="all_enemies"))],
+B.form("professor", "Professor Edric Hearthwell", 3, 5, 7, [MOVE_KW],
+       "Enemy keywords go in your Notebook. When summoned: Study every enemy and summon a Lab Assistant. Round "
+       "Start: Deal 1 to all enemies. "
+       "Signature Move, Lab Bench (1 mana): Grant your strongest follower a Notebook keyword and +1|+1. Cleanse your allies. Level "
+       "up: 3 Notebook keywords.",
+       [ab("on_summon", op("study", target="all_enemies"), summon(X + "lab_assistant")), rs(FUMES(1), cond=HAS_ENEMY)],
        "an elderly professor with grey hair and glasses in a brown knit cardigan, in an armchair before tall "
        "bookshelves, holding up a glowing flask",
-       level_up=lu("studied", 4, "professor_2"))
-B.form("professor_2", "Professor Hearthwell, Senior Chemist", 4, 6, 8, [MOVE_KW],
-       "Round Start: Study every enemy. Signature Move, Lab Bench (1 mana): Grant your strongest follower 2 Notebook "
-       "keywords, Antidote and +1|+1. Level up: 7 Notebook keywords.",
-       [rs(op("study", target="all_enemies"))],
+       level_up=lu("studied", 3, "professor_2"))
+B.form("professor_2", "Professor Hearthwell, Senior Chemist", 3, 7, 8, [MOVE_KW, "overwhelm"],
+       "Round Start: Study every enemy and deal 1 to all of them. Signature Move, Lab Bench (1 mana): Grant your strongest follower 2 "
+       "Notebook keywords, Antidote, Overwhelm and +1|+1. Cleanse your allies. Level up: 6 Notebook keywords.",
+       [rs(op("study", target="all_enemies")), rs(FUMES(1), cond=HAS_ENEMY)],
        "the grey-haired professor in glasses and a knit cardigan at a lab bench of bubbling glassware, a notebook "
        "full of glowing symbols open beside him",
-       level_up=lu("studied", 7, "professor_3"))
-B.form("professor_3", "Professor Hearthwell, Grand Formula", 4, 7, 9, [MOVE_KW, ANTIDOTE],
-       "Round Start: Study every enemy and grant your followers Antidote. Signature Move, Grand Formula (1 mana): "
-       "Grant your allies a Notebook keyword, Antidote and +1|+1.",
-       [rs(op("study", target="all_enemies"), grant("all_allies", ANTIDOTE))],
+       level_up=lu("studied", 6, "professor_3"))
+B.form("professor_3", "Professor Hearthwell, Grand Formula", 3, 8, 10, [MOVE_KW, ANTIDOTE, "overwhelm"],
+       "Round Start: Study every enemy, deal 2 to all of them and grant your followers Antidote. Signature Move, Grand "
+       "Formula (1 mana): Grant your allies a Notebook keyword, Antidote, Overwhelm and +1|+1. Cleanse them.",
+       [rs(op("study", target="all_enemies"), grant("all_allies", ANTIDOTE)), rs(FUMES(2), cond=HAS_ENEMY)],
        "the grey-haired professor in his cardigan raising a flask that pours out a swirling galaxy of glowing "
        "formulas, books flying open around him")
 for c in B.cards:
@@ -418,21 +435,22 @@ ch.reward_cards = [X + "home_laboratory", X + "litmus_test", X + "eureka", X + "
 ch.stars = {
     1: S("Field Journal", "Game Start: Add 1 Notebook keyword toward my level-up... Study every enemy when you "
                           "summon a follower.",
-         ab("ally_summoned", op("study", target="all_enemies"), cond=OTHER)),
+         ab("ally_summoned", op("study", target="all_enemies"), perm("event_unit", 1, 1), cond=OTHER)),
     2: S("Pocket Protector", "Game Start: Gain 1 mana gem and create a Litmus Test in hand.",
          gs(gem(), create(X + "litmus_test"))),
-    3: S("Controlled Experiment", "When you summon a follower, grant it a Notebook keyword.",
-         ab("ally_summoned", op("grant_studied", target="event_unit", count=1), cond=OTHER)),
-    4: S("Peer-Reviewed", "When you summon a follower, grant it Antidote.",
-         ab("ally_summoned", grant("event_unit", ANTIDOTE), cond=OTHER)),
-    5: S("Applied Science", "Round Start: Grant your followers +1|+0 for each 3 Notebook keywords, up to 3.",
-         rs(perm("all_allies", {"min": [{"div": [NOTEBOOK, 3]}, 3]}, 0))),
-    6: S("Breakthrough", "Round Start: Grant every ally a Notebook keyword. Your allies have Antidote.",
-         rs(op("grant_studied", target="all_allies", count=1), grant("all_allies", ANTIDOTE))),
+    3: S("Controlled Experiment", "When you summon a follower, grant it a Notebook keyword and Overwhelm.",
+         ab("ally_summoned", op("grant_studied", target="event_unit", count=1), grant("event_unit", "overwhelm"),
+            cond=OTHER)),
+    4: S("Peer-Reviewed", "When you summon a follower, grant it Antidote. Round Start: Cleanse your allies.",
+         ab("ally_summoned", grant("event_unit", ANTIDOTE), cond=OTHER), rs(op("cleanse", target="all_allies"))),
+    5: S("Applied Science", "Round Start: Grant your followers +1|+1 for each 2 Notebook keywords, up to 4.",
+         rs(perm("all_allies", {"min": [{"div": [NOTEBOOK, 2]}, 4]}, {"min": [{"div": [NOTEBOOK, 2]}, 4]}))),
+    6: S("Breakthrough", "Round Start: Grant every ally a Notebook keyword and +1|+1. Your allies have Antidote.",
+         rs(op("grant_studied", target="all_allies", count=1), perm("all_allies", 1, 1), grant("all_allies", ANTIDOTE))),
 }
 for n, row in ch.stars.items():
     if n == 1:
-        row.text = "When you summon a follower, study every enemy."
+        row.text = "When you summon a follower, study every enemy and grant the follower +1|+1."
 ch.sig = ("Cracked Reading Glasses", 1, 2, ["spellshield", "regeneration"])
 ch.relic = ("Battered Field Notebook", "Game Start: Study every enemy... When you summon a follower, grant it Antidote "
                                        "(once a round).",
@@ -486,6 +504,11 @@ def lesson(key, name, cost, kw, p, h, look, extra_text="", extra=()):
 
 B_KW_NAMES = {"challenger": "Challenger", "lifesteal": "Lifesteal", "regeneration": "Regeneration", "tough": "Tough",
               "fearsome": "Fearsome", "elusive": "Elusive", "deathless": "Deathless", "quick_attack": "Quick Attack"}
+# Drystan, level 3 (2026-12-10 buff): a new Lesson in hand instead of a draw, so his 0-cost Lessons no longer run the
+# deck out by round 5.
+NEW_LESSON = op("choose_random", options=[[create(X + k)] for k in
+                                          ("lesson_courage", "lesson_kindness", "lesson_patience", "lesson_stand_tall",
+                                           "lesson_never_give_up")])
 GROW = lambda into: ab("champion_levels_up", op("transform", target="self", card=X + into, keep=True))
 ch = B.champion("drystan", "Drystan Fairweather", "Passing the Torch", FO, "a classroom after hours",
                 "Drystan teaches by day and spends every evening teaching his daughter too. His best lessons "
@@ -506,11 +529,11 @@ B.form("drystan_2", "Drystan, Head of Year", 3, 4, 5, [],
         rs(op("reduce_cost", cards="hand_subtype:lesson", amount=1))],
        "the ginger-bearded teacher in tweed walking a corridor of lockers with a stack of marking, a proud smile",
        level_up=lu("lessons", 6, "drystan_3"))
-B.form("drystan_3", "Drystan, the Old Hand", 3, 6, 6, [],
-       "When summoned: Summon Evelune if she isn't here. When you teach a Lesson: Grant me and Evelune +2|+2 and draw "
-       "1. Round Start: Your Lessons cost 1 less.",
+B.form("drystan_3", "Drystan, the Old Hand", 3, 7, 7, ["overwhelm"],
+       "When summoned: Summon Evelune if she isn't here. When you teach a Lesson: Grant me and Evelune +2|+2 and "
+       "create a random Lesson in hand. Round Start: Your Lessons cost 1 less.",
        [ab("on_summon", summon(EVE3), cond=no_sub(TORCH)),
-        ab("spell_cast", perm("self", 2, 2), perm("all_allies", 2, 2, with_subtype=TORCH), draw(1),
+        ab("spell_cast", perm("self", 2, 2), perm("all_allies", 2, 2, with_subtype=TORCH), NEW_LESSON,
            cond=sub_is("lesson")),
         rs(op("reduce_cost", cards="hand_subtype:lesson", amount=1))],
        "the ginger-bearded teacher, a little greyer, handing a glowing lantern-torch to his grown-up daughter at "
@@ -523,7 +546,7 @@ B.unit("evelune_2", "Evelune, the Student", 3, 3, 3, [],
        "When your champion levels up, I grow up and keep everything I've learned.", [GROW("evelune_3")], "rare",
        "a brown-haired schoolgirl with a school bag and a book, walking to school in autumn leaves, storybook style",
        subtypes=["kin", TORCH], token=True)
-B.unit("evelune_3", "Evelune Fairweather, Torchbearer", 5, 6, 6, [], "When I attack: Grant your allies +1|+1.",
+B.unit("evelune_3", "Evelune Fairweather, Torchbearer", 5, 6, 6, ["overwhelm"], "When I attack: Grant your allies +1|+1.",
        [ab("on_attack", perm("other_allies", 1, 1))], "epic",
        "a brown-haired young woman in a long coat carrying a glowing lantern-torch up a hill at dawn",
        subtypes=["kin", TORCH], token=True)

@@ -68,10 +68,10 @@
           ]
         }
       ],
-      "text": "When summoned: Summon Shadow and Phoenix. Round Start: Your dogs gain 1 Devoted Everywhere. When I take damage: Deal 1 to the strongest enemy for each dog. Level up: Your dogs gained 6 Devoted.",
+      "text": "When summoned: Summon Shadow and Phoenix. Round Start: Your dogs gain 1 Devoted Everywhere. When I take damage: Deal 1 to the strongest enemy for each dog. Level up: Your dogs gained 4 Devoted.",
       "level_up": {
         "counter": "devotion",
-        "at_least": 6,
+        "at_least": 4,
         "into": "forgotten:emberlyn_2"
       },
       "subtypes": [
@@ -166,10 +166,10 @@
           ]
         }
       ],
-      "text": "Round Start: Your dogs gain 2 Devoted Everywhere. When I take damage: Deal 2 to the strongest enemy for each dog. If you have no dogs, summon Shadow and Phoenix at Round End. Level up: Your dogs gained 16 Devoted.",
+      "text": "Round Start: Your dogs gain 2 Devoted Everywhere. When I take damage: Deal 2 to the strongest enemy for each dog. If you have no dogs, summon Shadow and Phoenix at Round End. Level up: Your dogs gained 12 Devoted.",
       "level_up": {
         "counter": "devotion",
-        "at_least": 16,
+        "at_least": 12,
         "into": "forgotten:emberlyn_3"
       },
       "subtypes": [
@@ -896,8 +896,8 @@
       "name": "Tamlin Hearthwell",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "champion": true,
       "abilities": [
         {
@@ -1006,10 +1006,10 @@
           ]
         }
       ],
-      "text": "When you summon another ally, grant it +0|+1. When the enemy plays 2 cards, I snap into Grimlin and strike the strongest enemy. Level up: Snap 3 times.",
+      "text": "When you summon another ally, grant it +0|+1. When the enemy plays 2 cards, I snap into Grimlin and strike the strongest enemy. Level up: Snap 2 times.",
       "level_up": {
         "counter": "tam_snaps",
-        "at_least": 3,
+        "at_least": 2,
         "into": "forgotten:tamlin_2"
       },
       "subtypes": [
@@ -1027,8 +1027,8 @@
       "name": "Grimlin",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 4,
+      "power": 7,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1049,8 +1049,23 @@
               "amount": 2
             },
             {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
               "op": "draw",
-              "amount": 1
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">=",
+                  "right": 8
+                }
+              ]
             },
             {
               "op": "add_counter",
@@ -1067,10 +1082,10 @@
           ]
         }
       ],
-      "text": "Round End: I calm down into Tamlin. Heal your allies 2 and draw 1. Level up: Snap 3 times.",
+      "text": "Round End: I calm down into Tamlin. Heal your allies and your Nexus 2, and draw 1 while your deck has 8+ cards. Level up: Snap 2 times.",
       "level_up": {
         "counter": "tam_snaps",
-        "at_least": 3,
+        "at_least": 2,
         "into": "forgotten:grimlin_2"
       },
       "subtypes": [
@@ -1088,8 +1103,8 @@
       "name": "Tamlin, the Loremaster",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "champion": true,
       "token": true,
       "abilities": [
@@ -1214,10 +1229,10 @@
           ]
         }
       ],
-      "text": "When you summon another ally, grant it +1|+1. When the enemy plays 2 cards, I snap into Grimlin Unleashed. Level up: Snap 7 times.",
+      "text": "When you summon another ally, grant it +1|+1. When the enemy plays 2 cards, I snap into Grimlin Unleashed. Level up: Snap 5 times.",
       "level_up": {
         "counter": "tam_snaps",
-        "at_least": 7,
+        "at_least": 5,
         "into": "forgotten:tamlin_3"
       },
       "subtypes": [
@@ -1235,8 +1250,8 @@
       "name": "Grimlin Unleashed",
       "type": "unit",
       "cost": 3,
-      "power": 8,
-      "health": 5,
+      "power": 9,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1270,8 +1285,23 @@
               "amount": 2
             },
             {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
               "op": "draw",
-              "amount": 1
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "deck"
+                  },
+                  "op": ">=",
+                  "right": 8
+                }
+              ]
             },
             {
               "op": "add_counter",
@@ -1288,10 +1318,10 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+1. Round End: I calm down into Tamlin. Heal your allies 2 and draw 1. Level up: Snap 7 times.",
+      "text": "When I attack: Grant me +1|+1. Round End: I calm down into Tamlin. Heal your allies and your Nexus 2, and draw 1 while your deck has 8+ cards. Level up: Snap 5 times.",
       "level_up": {
         "counter": "tam_snaps",
-        "at_least": 7,
+        "at_least": 5,
         "into": "forgotten:tamlin_3"
       },
       "subtypes": [
@@ -1309,8 +1339,8 @@
       "name": "Tam and Grim, at Peace",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 7,
+      "power": 8,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2016,6 +2046,23 @@
                 "forgotten:tad_2"
               ],
               "partner": "forgotten:evander"
+            },
+            {
+              "op": "summon",
+              "card": "forgotten:evander",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "forgotten:tad_2"
+                }
+              ]
+            },
+            {
+              "op": "fuse",
+              "host": [
+                "forgotten:tad_2"
+              ],
+              "partner": "forgotten:evander"
             }
           ]
         },
@@ -2084,11 +2131,119 @@
                 "forgotten:tad_2"
               ],
               "partner": "forgotten:evander"
+            },
+            {
+              "op": "summon",
+              "card": "forgotten:evander",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "forgotten:tad_2"
+                }
+              ]
+            },
+            {
+              "op": "fuse",
+              "host": [
+                "forgotten:tad_2"
+              ],
+              "partner": "forgotten:evander"
+            }
+          ]
+        },
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            },
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:bottle_rocket"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:cardboard_tank"
+                  }
+                ],
+                [
+                  {
+                    "op": "summon",
+                    "card": "forgotten:windup_bot"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "gizmos",
+              "amount": 1
+            },
+            {
+              "op": "fuse",
+              "host": [
+                "forgotten:tad_2"
+              ],
+              "partner": "forgotten:evander"
+            },
+            {
+              "op": "summon",
+              "card": "forgotten:evander",
+              "conditions": [
+                {
+                  "type": "champion_on_board",
+                  "card": "forgotten:tad_2"
+                }
+              ]
+            },
+            {
+              "op": "fuse",
+              "host": [
+                "forgotten:tad_2"
+              ],
+              "partner": "forgotten:evander"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "forgotten:tad_2"
             }
           ]
         }
       ],
-      "text": "When summoned and Round Start: Build 2 random Gizmos, then Evander joins me if he's here. Level up: Evander joins me.",
+      "text": "When I arrive (summoned or levelled up) and Round Start: Build 2 random Gizmos. Then Evander joins me (summoned if he's not here). Level up: Evander joins me.",
       "level_up": {
         "counter": "fused",
         "at_least": 1,
@@ -3789,80 +3944,10 @@
       "id": "forgotten:jalena",
       "name": "Jalena Goldcrest",
       "type": "unit",
-      "cost": 4,
+      "cost": 3,
       "power": 5,
       "health": 6,
       "champion": true,
-      "abilities": [
-        {
-          "trigger": "on_summon",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "strongest_enemy",
-              "amount": 2
-            },
-            {
-              "op": "add_stacks",
-              "target": "strongest_enemy",
-              "keyword": "forgotten:insisted",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "enemies"
-              },
-              "op": ">=",
-              "right": 1
-            }
-          ]
-        },
-        {
-          "trigger": "enemy_dies",
-          "effects": [
-            {
-              "op": "add_counter",
-              "counter": "insists",
-              "amount": 1
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_stacks",
-              "keyword": "forgotten:insisted",
-              "value": 1
-            }
-          ]
-        }
-      ],
-      "text": "When summoned: Deal 2 to the strongest enemy and give it 1 Insisted. Level up: 2 Insisted enemies died.",
-      "level_up": {
-        "counter": "insists",
-        "at_least": 2,
-        "into": "forgotten:jalena_2"
-      },
-      "subtypes": [
-        "kin",
-        "household"
-      ],
-      "region": "The Forgotten One",
-      "art": {
-        "motif": "crown",
-        "hue": 35
-      }
-    },
-    {
-      "id": "forgotten:jalena_2",
-      "name": "Jalena, Unshakeable",
-      "type": "unit",
-      "cost": 4,
-      "power": 6,
-      "health": 7,
-      "champion": true,
-      "token": true,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3897,6 +3982,107 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "insists",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_stacks",
+              "keyword": "forgotten:insisted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and Round Start: Deal 2 to the strongest enemy and give it 1 Insisted. When an Insisted enemy dies, deal 2 to the enemy Nexus. Level up: 2 Insisted enemies died.",
+      "level_up": {
+        "counter": "insists",
+        "at_least": 2,
+        "into": "forgotten:jalena_2"
+      },
+      "subtypes": [
+        "kin",
+        "household"
+      ],
+      "region": "The Forgotten One",
+      "art": {
+        "motif": "crown",
+        "hue": 35
+      }
+    },
+    {
+      "id": "forgotten:jalena_2",
+      "name": "Jalena, Unshakeable",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            },
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "forgotten:insisted",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
             },
             {
               "op": "add_stacks",
@@ -3933,6 +4119,11 @@
               "op": "add_counter",
               "counter": "insists",
               "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
             }
           ],
           "conditions": [
@@ -3944,10 +4135,10 @@
           ]
         }
       ],
-      "text": "When summoned and Round Start: Deal 2 to the strongest enemy and give it 1 Insisted. Round Start: Your Luxuries cost 1 less. Level up: 5 Insisted enemies died.",
+      "text": "When summoned and Round Start: Deal 3 to the strongest enemy and give it 1 Insisted. Your Luxuries cost 1 less. When an Insisted enemy dies, deal 2 to the enemy Nexus. Level up: 4 Insisted enemies died.",
       "level_up": {
         "counter": "insists",
-        "at_least": 5,
+        "at_least": 4,
         "into": "forgotten:jalena_3"
       },
       "subtypes": [
@@ -3964,13 +4155,14 @@
       "id": "forgotten:jalena_3",
       "name": "Jalena, First Class",
       "type": "unit",
-      "cost": 4,
-      "power": 7,
-      "health": 7,
+      "cost": 3,
+      "power": 8,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
-        "spellshield"
+        "spellshield",
+        "overwhelm"
       ],
       "abilities": [
         {
@@ -3985,7 +4177,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -4023,6 +4215,11 @@
               "op": "add_counter",
               "counter": "insists",
               "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
             }
           ],
           "conditions": [
@@ -4034,7 +4231,7 @@
           ]
         }
       ],
-      "text": "Round Start: Give every enemy 1 Insisted and deal 2 to the strongest. Your Luxuries cost 1 less. When an Insisted enemy dies, grant me +1|+1.",
+      "text": "Round Start: Give every enemy 1 Insisted and deal 3 to the strongest. Your Luxuries cost 1 less. When an Insisted enemy dies, grant me +1|+1 and deal 2 to the enemy Nexus.",
       "subtypes": [
         "kin",
         "household"

@@ -66,6 +66,13 @@ LONG_OK = {
     "forgotten:juleth_3": "Spots that never fade, their burst and the Telling Off",
     "forgotten:professor": "the Notebook, the study and the Lab Bench move",
     "forgotten:drystan_2": "Evelune's return, the Lesson growth and cheaper Lessons",
+    # 2026-12-10 buffs (thread "Strengthen The Forgotten One champions"): each form gained a line
+    "forgotten:jalena": "her Round Start point, the Nexus hit when an Insisted enemy dies and the level-up",
+    "forgotten:jalena_2": "her harder point, cheaper Luxuries, the Nexus hit and the level-up",
+    "forgotten:jalena_3": "Insisted on every enemy, cheaper Luxuries and growth plus a Nexus hit on a death",
+    "forgotten:professor_2": "the study, the Round Start damage, the Lab Bench move and the level-up",
+    "forgotten:professor_3": "the study, the Round Start damage, Antidote and the Grand Formula move",
+    "forgotten:drystan_3": "Evelune's return, the Lesson growth with a new Lesson and cheaper Lessons",
     "expansion1:hrimgard": "the colossus's burial needs its count, its floor of 3 and its awake form (Thyra, 2026-12-07)",
     "expansion1:hrimgard_awake": "the burial and the two-part win (Thyra, 2026-12-07)",
     "expansion1:chime": "names the six blessings a Chime can give (Celandine, 2026-12-07)",

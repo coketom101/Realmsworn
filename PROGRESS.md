@@ -4340,5 +4340,6 @@ band   kind    cards  items  made for it
 - tools/treasures_batch2.py now also writes six treasures for each of those packs (content/packs/<pack>/cards/treasures_batch2.json, looks tools/art/themed_looks/treasures_<pack>.json), each a different playstyle: 158 treasures in 25 regions/sets plus 8 regionless. Hellbreak's gear treasure is an Arm (equipment subtype). The script now refuses art motifs outside Vocab.ART_MOTIFS (the Godot pack loader refuses them, validate_content does not).
 - 18 OpenAI pictures, medium, $0.63 (ledger /mnt/project-files/art/openai_run/treasures3_ledger.jsonl). Phone art pack: about +0.2 MB (about 9.5 kB a card picture at 184 px), so roughly 97.9 MB, still under 100.
 - Tests: tests/suites/treasures.gd counts 158 treasures and 26 homes; every treasure plays at level 1 and 10.
+
 ## Monthly button with a run saved (2026-12-10)
 - Thomas: the Monthly button seemed to go to the wrong page. Game modes > Monthly Trial > Choose champion opened the right page, but picking a champion while another adventure was saved dropped you on the home page with one line of text. main.run_in_progress_stop() now keeps the page and opens a RunInProgress panel (CONTINUE IT opens the saved run, STAY keeps the page) for every mode and adventure start, and Game modes shows a RunInProgressNotice with Continue it. Tests: tests/suites/monthly_button.gd.

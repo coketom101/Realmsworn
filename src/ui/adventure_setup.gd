@@ -181,12 +181,18 @@ func show():
 	var col = menus.centred_column(page, 1240.0)
 	col.custom_minimum_size.x = clamp(ui._content_w() - 20.0, 600.0, 1240.0)   # as wide as Play local's column
 	col.add_theme_constant_override("separation", 12)
+	# upright (600 wide): one column; the sections strip (Champion, Adventure, Relics, Options) holds what the
+	# left panel shows, so that panel is left out
+	var upright = menus.upright_pages()
+	if upright:
+		col.custom_minimum_size.x = 0
 	var cols = HBoxContainer.new()
 	cols.name = "SetupColumns"
 	cols.add_theme_constant_override("separation", 14)
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(cols)
-	_champion_column(cols, id)
+	if not upright:
+		_champion_column(cols, id)
 	var right_panel = PanelContainer.new()
 	right_panel.name = "SetupLoadout"
 	right_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -196,7 +202,7 @@ func show():
 	right.add_theme_constant_override("separation", 8)
 	right_panel.add_child(right)
 	# a section list down the left of the panel, like the champion page and the hubs (PoC), instead of a tab strip
-	var split = HBoxContainer.new()
+	var split = HBoxContainer.new() if not upright else VBoxContainer.new()
 	split.name = "SetupSplit"
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	split.add_theme_constant_override("separation", 10)
@@ -206,7 +212,7 @@ func show():
 		entries.append({"id": t[0], "title": t[1], "call": set_tab.bind(t[0]), "name": "SetupTab_" + t[0]})
 	var nav = SideNav.build(ui, split, entries, tab)
 	nav["nav"].name = "SetupTabs"
-	nav["nav"].custom_minimum_size.x = 196.0 if UITheme.phone_pages else 190.0
+	nav["nav"].custom_minimum_size.x = (196.0 if UITheme.phone_pages else 190.0) if not upright else 0.0
 	var page_b = SideNav.row(ui, nav["foot"], "Champion page", false, open_champion_page)
 	page_b.name = "SetupChampionPage"
 	page_b.tooltip_text = "Stars, Marks, looks, the starting deck and how this champion plays"
@@ -476,8 +482,22 @@ func _footer(page):
 	page.add_child(bar)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
-	bar.add_child(row)
-	var line = ui._add_label(row, summary(), 13, UITheme.TEXT)
+	var upright = menus.upright_pages()
+	var line_box = row
+	if upright:   # 600 wide: the summary over a row of buttons that share the width
+		var stack = VBoxContainer.new()
+		stack.add_theme_constant_override("separation", 6)
+		bar.add_child(stack)
+		line_box = stack
+		row = HFlowContainer.new()
+		row.add_theme_constant_override("h_separation", 8)
+		row.add_theme_constant_override("v_separation", 6)
+		stack.add_child(row)
+	else:
+		bar.add_child(row)
+	var line = ui._add_label(line_box, summary(), 13, UITheme.TEXT)
+	if upright:
+		line_box.move_child(line, 0)
 	line.name = "SetupSummary"
 	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -499,6 +519,11 @@ func _footer(page):
 	go.custom_minimum_size = Vector2(220, 50)
 	go.disabled = why != ""
 	go.tooltip_text = why if why != "" else "Set out with these relics and stars"
+	if upright:
+		for b in [row.get_node_or_null("ChooseAdventure"), go]:
+			if b != null:
+				b.custom_minimum_size.x = 0
+				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 # Prestige adventure tier (src/progression/prestige.gd): Normal up to the champion's own tier. Hidden until the
 # champion has prestiged; modes build their own maps and keep Normal.
@@ -676,8 +701,10 @@ const LEG_TILE = Vector2(220, 250)
 const ADV_TILE = Vector2(300, 170)
 
 func _adventure_tab(body, champ):
-	var tools_row = HBoxContainer.new()
+	var tools_row = HBoxContainer.new() if not menus.upright_pages() else HFlowContainer.new()
 	tools_row.add_theme_constant_override("separation", 10)
+	tools_row.add_theme_constant_override("h_separation", 8)
+	tools_row.add_theme_constant_override("v_separation", 6)
 	body.add_child(tools_row)
 	var pages = ui._add_button(tools_row, "Full-screen pictures", open_picker)
 	pages.name = "OpenPicturePages"
@@ -687,6 +714,7 @@ func _adventure_tab(body, champ):
 	modes.tooltip_text = "Endless, boss rush, drafts, daily and weekly runs (each picks its own champions)"
 	var hint = ui._add_label(tools_row, "Tap a picture to choose it.", 12, UITheme.FAINT)
 	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hint.visible = not menus.upright_pages()
 	var j = Journeys.new(db(), prog())
 	var legs = j.legs(champ)
 	var pick = AdventurePicker.new(self)
@@ -735,6 +763,8 @@ func _adventure_tab(body, champ):
 # Journey legs side by side in one row when they fit (never narrower than 150).
 # The width inside the right panel's scroll list (the page column less the left panel, gaps, margins and scroll bar).
 func _right_room() -> float:
+	if menus.upright_pages():   # upright: one column the page's width
+		return menus.page_w() - 40.0
 	var col = clamp(ui._content_w() - 20.0, 600.0, 1240.0)
 	return col - min(LEFT_W, max(300.0, ui._content_w() * 0.32)) - 14.0 - 48.0
 

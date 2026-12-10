@@ -641,3 +641,7 @@
 ## The Void War (2026-12-10)
 - Balanced power setting: the 15 Void War champions win 25% of Ashen Road runs at level 30 with all stars (base roster 56%, Hellbreak + Forgotten 39%). Power Fantasy is fine (100%). Battles there run long (round 8.8); Vael'Kor and Sythrix rarely level up. Not tuned yet.
 - The Void War has three of its four ElevenLabs tracks: the second battle track is planned after the 7 Jan credit reset (battles there play the one battle track until then).
+
+## Upright phone layout (2026-12-10)
+- Not tried on a real phone yet: the screen turning (Settings > Display "Screen"), the safe area of a phone held upright (camera hole at the top) and one-handed reach were checked only in the cloud at 1080x2400 and 1080x1920.
+- The making and testing tools (Codex, deckbuilder, Play local, simulation, tournaments, library details) have no upright arrangement: upright they widen the canvas for that page, so their letters are smaller there.

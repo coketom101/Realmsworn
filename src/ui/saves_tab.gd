@@ -35,18 +35,18 @@ func build(v):
 	if pending != null:
 		_confirm_box(v)
 		return
-	var row = screen._row(v, "Export")
+	var row = screen._button_row(v, "Export")
 	UITheme.primary(ui._add_button(row, "Save to file", pick_export_file)).name = "SaveExportFile"
 	ui._add_button(row, "Copy as code", copy_code).name = "SaveExportCode"
 	screen._hint(v, "The code is the same save as one long line of text: paste it into a note or a message to yourself, then use Paste code on the other device. Big saves are easier as a file.")
-	row = screen._row(v, "Import")
+	row = screen._button_row(v, "Import")
 	UITheme.primary(ui._add_button(row, "Open a save file", pick_import_file)).name = "SaveImportFile"
 	ui._add_button(row, "Paste code", paste_code).name = "SaveImportCode"
 	var backups = SaveTransfer.backups(ui.saves, ui.PROFILE)
 	if not backups.is_empty():
-		row = screen._row(v, "Undo")
+		row = screen._button_row(v, "Undo")
 		ui._add_button(row, "Undo last import", undo_import).name = "SaveUndoImport"
-		screen._hint(row, "Puts back the progress this device had before the last import (%s)." % _when(SaveTransfer.backup_time(backups[0], ui.PROFILE)))
+		screen._hint(row if not (row is HFlowContainer) else v, "Puts back the progress this device had before the last import (%s)." % _when(SaveTransfer.backup_time(backups[0], ui.PROFILE)))
 	if ui.PROFILE == "sandbox":
 		screen._hint(v, "You are in the sandbox: export and import here move the sandbox profile, not your normal progress.")
 

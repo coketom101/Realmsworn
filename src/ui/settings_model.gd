@@ -18,6 +18,7 @@ const CHOICES = {
 	"max_fps": [["auto", "Automatic"], [30, "30"], [60, "60"], [120, "120"], [144, "144"], [0, "No limit"]],
 	"touch_layout": [["auto", "Automatic"], ["on", "Always"], ["off", "Never"]],
 	"ui_layout": [["auto", "Automatic"], ["phone", "Phone"], ["pc", "PC"]],
+	"screen_turn": [["sideways", "Sideways"], ["upright", "Upright"], ["turn", "Turn with the phone"]],
 	"long_press": [["short", "Short"], ["normal", "Normal"], ["long", "Long"]],
 	"edge_margin": [["auto", "Automatic"], ["off", "None"], ["small", "Small"], ["medium", "Medium"], ["large", "Large"]],
 	"enemy_strength": [["much_weaker", "Much weaker (70%)"], ["weaker", "Weaker (85%)"], ["printed", "As printed"]],
@@ -27,6 +28,7 @@ const CHOICES = {
 	"hand_tap": [["details", "Show the full card"], ["play", "Play the card"]],
 	"sound_style": [["new", "New"], ["classic", "Classic"]],
 	"power_offers": [["wild", "More random"], ["mixed", "Balanced"], ["focused", "More focused"]],
+	"answer_window": [["auto", "When I can answer"], ["always", "Always wait for me"], ["off", "Don't wait"]],
 }
 
 const DEFAULTS = {
@@ -38,8 +40,8 @@ const DEFAULTS = {
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto",
 	"update_check": true, "hand_tap": "details", "stop_preview": true,
-	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true,
-	"speech_bubbles": true, "rule_seasons": true, "story_events": true,
+	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "screen_turn": "sideways", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true,
+	"speech_bubbles": true, "rule_seasons": true, "story_events": true, "answer_window": "auto",
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -69,11 +71,11 @@ const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
 # Which settings each tab of the Settings screen resets with "Restore defaults".
 const TAB_KEYS = {
 	"sound": ["master_volume", "sfx_volume", "music_volume", "muted", "sound_style", "pet_sounds"],
-	"display": ["ui_layout", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "painted_fx", "painted_pets"],
+	"display": ["ui_layout", "screen_turn", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "painted_fx", "painted_pets"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text", "stop_preview", "speech_bubbles", "rule_seasons", "story_events", "power_offers", "girlfriend_mode"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "answer_window", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text", "stop_preview", "speech_bubbles", "rule_seasons", "story_events", "power_offers", "girlfriend_mode"],
 }
 
 static func default_of(key) -> Variant:
@@ -249,6 +251,16 @@ static func phone_on(settings, device_is_phone) -> bool:
 		"pc":
 			return false
 	return bool(device_is_phone)
+
+# The upright phone layout (Thomas, 2026-12-10: play one-handed): Settings > Display "Screen" turns a phone's
+# screen upright (portrait), sideways (landscape, the old way) or with the phone. Upright pages and battles are laid
+# out on a canvas PHONE_HEIGHT wide (TouchInput.layout_size), so letters stay as big as sideways. It needs the phone
+# layout; with the PC layout the screen stays sideways. On a PC with the phone layout the window's shape decides
+# (a window taller than wide is upright), which is how the tools check it.
+static func screen_orientation(settings, phone_layout) -> String:
+	if not phone_layout:
+		return "sideways"
+	return str(value(settings, "screen_turn"))
 
 # Screen edge margins, in layout pixels: [left, top, right, bottom].
 # Phones draw under camera holes and rounded corners in full screen, and the battle HUD sits right at the edges

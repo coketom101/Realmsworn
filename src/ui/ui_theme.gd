@@ -89,6 +89,7 @@ static func fs(size) -> int:
 static var phone = false   # the phone layout (SettingsModel.phone_on): pages on a smaller canvas, bigger letters and buttons
 static var phone_pages = false   # ...and the screen now is a page (not a battle or a making tool, which keep the PC canvas)
 static var phone_battle = false   # a battle shown with the phone layout on (PC table, bigger small print and controls)
+static var upright = false   # the phone layout on a screen taller than wide (main.fit_canvas): pages and the battle are 600 wide
 const PHONE_BATTLE_MIN_TEXT = 12.0
 const PHONE_TEXT = 1.12    # SettingsModel.PHONE_TEXT (a test keeps them equal)
 const PHONE_MIN_TEXT = 15.0
@@ -441,6 +442,13 @@ static func heading(label, font_size = 28, color = GOLD, spacing = 3, weight = 7
 	label.add_theme_color_override("font_color", color)
 	if label is Label:
 		label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	return label
+
+# The upright phone layout (600 wide): a heading that would widen the page takes a second line instead.
+static func upright_wrap(label):
+	if upright and phone_pages and label is Label:
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size.x = max(label.custom_minimum_size.x, 1.0)
 	return label
 
 # Small spaced caps label used above groups ("MODE", "COST", "FACTION").

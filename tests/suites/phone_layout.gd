@@ -169,13 +169,12 @@ func test_phone_pages_that_needed_their_own_arrangement():
 	ui.menus.show_tutorials()
 	check(_last(ui, "LessonScroll") != null, "the lessons scroll")
 	ui.menus.show_codex()
-	var filters = _last(ui, "CodexFilters")
-	check(filters != null and not filters.visible, "Codex: the filters fold away")
-	check(_last(ui, "CodexFiltersToggle") != null, "behind a Filters button")
+	check(_last(ui, "CodexDrawer") == null, "Codex: the filters fold away")
+	check(_last(ui, "CodexToggle") != null, "behind a Filters button")
 	_reset(ui)
 	# The tutorial page scrolls on PC too since the redo (lessons plus page tours), so check the Codex instead.
 	ui.menus.show_codex()
-	check(_page(ui).find_child("CodexFiltersToggle", true, false) == null, "the PC pages are unchanged")
+	check(_page(ui).find_child("CodexSearch", true, false) != null, "the PC Codex has its search box")
 	ui.free()
 	completed = true
 

@@ -101,6 +101,9 @@ func db():
 func _layout(title, drawer = false):
 	ui._clear_screen()
 	drawer_mode = drawer and not run().state.has("guided")
+	var upright = UITheme.upright and UITheme.phone_pages
+	if upright and not run().state.has("guided"):
+		drawer_mode = true   # upright (600 wide): the run panel is always a drawer over the page
 	stop_preview = null
 	var page = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 10)
@@ -117,16 +120,16 @@ func _layout(title, drawer = false):
 	if not run().is_over():
 		var back = ui._add_button(top, "Back", ui.show_menu)
 		UITheme.back(back)
-		back.text = "<  SAVE & QUIT"
-		back.custom_minimum_size.x = 150
+		back.text = "<  SAVE & QUIT" if not upright else "<  QUIT"
+		back.custom_minimum_size.x = 150 if not upright else 0
 		back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	else:
 		# a finished run: Back ends it (rewards are already applied) and goes to the adventure list, to start another
 		var done = ui._add_button(top, "Back", ui.end_run_to_adventures)
 		done.name = "EndRunBack"
 		UITheme.back(done)
-		done.text = "<  ADVENTURES"
-		done.custom_minimum_size.x = 150
+		done.text = "<  ADVENTURES" if not upright else "<  DONE"
+		done.custom_minimum_size.x = 150 if not upright else 0
 		done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_title_prestige(top)
 	var titles = VBoxContainer.new()
@@ -138,7 +141,8 @@ func _layout(title, drawer = false):
 		# tier first: a full bar trims the end of this line
 		adv_name = "%s PRESTIGE  \u00b7  %s" % [Prestige.tier_name(run().prestige_tier()).to_upper(), adv_name]
 	var bar_name = UITheme.caption(ui._add_label(titles, adv_name, 12))
-	var bar_title = UITheme.heading(ui._add_label(titles, title.to_upper(), 26), 26, UITheme.GOLD, 5, 700)
+	var title_fs = 26 if not upright else 20
+	var bar_title = UITheme.heading(ui._add_label(titles, title.to_upper(), title_fs), title_fs, UITheme.GOLD, 5 if not upright else 2, 700)
 	var pills = []
 	# PoC (2026-12-08): the champion chip with the run's numbers sits at the bottom left of every run page
 	var with_chip = bar_pills and not run().is_over()
@@ -147,8 +151,8 @@ func _layout(title, drawer = false):
 			["REVIVES", str(int(s.get("revives", 0))), Color("#9ff0c0")], ["REROLLS", str(int(s.get("rerolls", 0))), Color("#9fd8f0")]]:
 		if UITheme.phone and pill[0] in ["REVIVES", "REROLLS"] and pill[1] == "0":
 			continue   # phones: no room for empty counts beside the bigger letters (the title would end in "...")
-		if not bar_pills or with_chip:
-			continue   # the map and every page of a run in progress show these in the champion chip instead
+		if not bar_pills or with_chip or upright:
+			continue   # (upright: a finished run's page lists its numbers itself)   # the map and every page of a run in progress show these in the champion chip instead
 		pills.append(_pill(top, pill[0], pill[1], pill[2]))
 	if drawer_mode:
 		var tog = UITheme.primary(ui._add_button(top, "DECK", toggle_drawer))
@@ -161,8 +165,8 @@ func _layout(title, drawer = false):
 		tog.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		tog.tooltip_text = "Your deck, powers and relics, and the details of whatever you hover."
 	_fit_title_bar(strip, top, [bar_name, bar_title], pills)
-	var columns = HBoxContainer.new()
-	columns.add_theme_constant_override("separation", 14)
+	var columns = HBoxContainer.new() if not upright else VBoxContainer.new()   # (upright guided runs: the guide above)
+	columns.add_theme_constant_override("separation", 14 if not upright else 8)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(columns)
 	# The page's own column sits in a scroll list that fills the room beside the run panel. Screens are sized to
@@ -174,6 +178,7 @@ func _layout(title, drawer = false):
 	var page_side = VBoxContainer.new()
 	page_side.name = "PageSide"
 	page_side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page_side.size_flags_vertical = Control.SIZE_EXPAND_FILL   # (upright: the columns are a VBox)
 	page_side.add_theme_constant_override("separation", 10)
 	columns.add_child(page_side)
 	var page_scroll = ScrollContainer.new()
@@ -181,9 +186,9 @@ func _layout(title, drawer = false):
 	page_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	page_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page_side.add_child(page_scroll)
-	var foot_row = HBoxContainer.new()
+	var foot_row = HBoxContainer.new() if not upright else VBoxContainer.new()   # (upright: the chip over the buttons)
 	foot_row.name = "PageFooterRow"
-	foot_row.add_theme_constant_override("separation", 14)
+	foot_row.add_theme_constant_override("separation", 14 if not upright else 6)
 	foot_row.visible = with_chip
 	page_side.add_child(foot_row)
 	if with_chip:
@@ -231,6 +236,9 @@ func _layout(title, drawer = false):
 		holder.add_child(side_panel)
 	else:
 		columns.add_child(side_panel)
+		if upright:   # the guide's tip above the page, as wide as the screen, its run list in a short box
+			side_panel.custom_minimum_size = Vector2(0, 440)
+			columns.move_child(side_panel, 0)
 	var side = VBoxContainer.new()
 	side.add_theme_constant_override("separation", 6)
 	side_panel.add_child(side)
@@ -1220,8 +1228,10 @@ func show_reward():
 	var title_size = 22 if UITheme.phone else 30   # phones: the choices need the height more than the title
 	var big = ui._add_label(box, kinds.get(offer["kind"], "Choose a reward").to_upper(), title_size)
 	big.name = "RewardTitle"
-	UITheme.heading(big, title_size, UITheme.GOLD_BRIGHT, 6, 700)
+	UITheme.heading(big, title_size, UITheme.GOLD_BRIGHT, 6 if not UITheme.upright else 2, 700)
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if UITheme.upright:   # 600 wide: a long title takes two lines
+		big.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 14 if UITheme.phone else 17, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if int(offer.get("gold_won", 0)) > 0:
@@ -1248,7 +1258,12 @@ func show_reward():
 	if font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
 		room.y -= 28   # the prompt takes a second line
 	var base = RewardFeel.MEDALLION if RewardFeel.uses_medallion(offer["kind"]) else REWARD_CARD
-	reward_grow = RewardFeel.grow(offer["kind"], offer["options"].size(), room, base)
+	if _reward_grid(offer) > 0:   # upright: two (or one) a row, each with its share of the width and height
+		var per_row = _reward_grid(offer)
+		var rows = ceili(offer["options"].size() / float(per_row))
+		reward_grow = RewardFeel.grow(offer["kind"], per_row, Vector2(room.x, (room.y - 12.0 * (rows - 1)) / rows), base)
+	else:
+		reward_grow = RewardFeel.grow(offer["kind"], offer["options"].size(), room, base)
 	# the phone canvas draws everything a third bigger, so a reward may shrink further there and still read as well
 	var fit = _fit_row(func(scale, wrap): return _build_reward_row(main, offer, scale, wrap), room, REWARD_SCALE_MIN * (0.8 if UITheme.phone else 1.0))
 	reward_scale = fit[1]
@@ -1278,6 +1293,11 @@ func show_reward():
 	var sk = ui._add_button(skip_row, "Skip", _on_reward.bind(-1))
 	sk.custom_minimum_size.x = 120
 	sk.flat = true
+	if UITheme.upright and UITheme.phone_pages:   # 600 wide: the three share the row
+		skip_row.add_theme_constant_override("separation", 8)
+		sel.custom_minimum_size.x = 170
+		rb.custom_minimum_size.x = 130
+		sk.custom_minimum_size.x = 80
 	if ui.girlfriend_on() and not offer["options"].is_empty():   # Girlfriend mode: Posy picks for you
 		var pick = ui._add_button(skip_row, "Pick for me ♥", pick_for_me)
 		pick.name = "PickForMe"
@@ -1309,10 +1329,25 @@ func reward_room() -> Vector2:
 	return Vector2(max(w, 200.0), max(h, 200.0))
 
 # The row of choices of a reward at `scale`; the cards that the reveal flips are left in _reward_faces.
+# Upright (600 wide): three or four choices sit two a row in a grid (a row of four was a strip of tiny
+# medallions with one line of words each); 0 = one row as before.
+func _reward_grid(offer) -> int:
+	if not (UITheme.upright and UITheme.phone_pages):
+		return 0
+	if offer["kind"] in ["champion", "upgrade"] and offer["options"].size() >= 2:
+		return 1   # (support champions and upgrades with their versions are wide: one a row)
+	return 2 if offer["options"].size() >= 3 else 0
+
 func _build_reward_row(parent, offer, scale, wrap):
 	var row = HFlowContainer.new() if wrap else HBoxContainer.new()
+	if _reward_grid(offer) > 0:
+		row = GridContainer.new()
+		row.columns = _reward_grid(offer)
+		row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		wrap = true   # (the h_ and v_separation below)
+	else:
+		row.alignment = FlowContainer.ALIGNMENT_CENTER if wrap else BoxContainer.ALIGNMENT_CENTER
 	row.name = "RewardRow"
-	row.alignment = FlowContainer.ALIGNMENT_CENTER if wrap else BoxContainer.ALIGNMENT_CENTER
 	var gap = 34
 	if offer["kind"] == "champion":
 		gap = 16
@@ -1701,7 +1736,7 @@ func show_draft():
 	main.add_child(gap)
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 34)
+	row.add_theme_constant_override("separation", 34 if not (UITheme.upright and UITheme.phone_pages) else 12)
 	main.add_child(row)
 	var hint = run().draft_suggest()
 	for i in range(d["options"].size()):
@@ -2382,12 +2417,15 @@ func _scene(main, title, text, kind, scene = "", backdrop = false):
 	panel.name = "ScenePanel"
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
 	main.add_child(panel)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 24)
+	var upright = UITheme.upright and UITheme.phone_pages
+	var row = HBoxContainer.new() if not upright else VBoxContainer.new()   # upright: the picture above the words
+	row.add_theme_constant_override("separation", 24 if not upright else 10)
 	panel.add_child(row)
 	var art = ui.CardWidget.new()
 	art.name = "SceneArt"
-	art.custom_minimum_size = Vector2(400, 266)
+	art.custom_minimum_size = Vector2(400, 266) if not upright else Vector2(400, 220)
+	if upright:
+		art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	art.size = art.custom_minimum_size
 	art.setup({"art_only": true, "id": title, "kind": kind, "art_file": picture})
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2396,7 +2434,9 @@ func _scene(main, title, text, kind, scene = "", backdrop = false):
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 10)
 	row.add_child(col)
-	UITheme.heading(ui._add_label(col, title.to_upper(), 26), 26, UITheme.GOLD, 4, 700)
+	var st = UITheme.heading(ui._add_label(col, title.to_upper(), 26), 26 if not upright else 22, UITheme.GOLD, 4 if not upright else 2, 700)
+	if upright:
+		st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var t = ui._add_label(col, text, 16)
 	t.custom_minimum_size.x = 300
 	var gap = Control.new()
@@ -2696,14 +2736,17 @@ func show_end():
 	info.add_theme_constant_override("separation", 8)
 	hero.add_child(info)
 	UITheme.caption(ui._add_label(info, run().adventure()["name"].to_upper(), 13))
-	UITheme.heading(ui._add_label(info, "VICTORY" if won else "DEFEAT", 40), 40, UITheme.GOLD_BRIGHT if won else Color("#e07a7a"), 8, 800)
+	UITheme.heading(ui._add_label(info, "VICTORY" if won else "DEFEAT", 40), 40 if not UITheme.upright else 32, UITheme.GOLD_BRIGHT if won else Color("#e07a7a"), 8 if not UITheme.upright else 4, 800)
 	ui._add_label(info, "You completed the adventure!" if won else "Your adventure has ended.", 16, ui.PROMPT_COLOR)
 	if has_champ and not result.is_empty():
 		var xp = xp_bar_plan(int(result.get("xp", 0)), result.get("levels", []), ui.progression.level(champ), ui.progression.xp_progress(champ))
 		var lrow = HBoxContainer.new()
 		lrow.add_theme_constant_override("separation", 14)
 		info.add_child(lrow)
-		UITheme.heading(ui._add_label(lrow, "%s  -  LEVEL %d" % [db().champions[champ]["name"].to_upper(), xp["level"]], 20), 20, Color.WHITE, 2, 800)
+		var lname = UITheme.heading(ui._add_label(lrow, "%s  -  LEVEL %d" % [db().champions[champ]["name"].to_upper(), xp["level"]], 20), 20, Color.WHITE, 2, 800)
+		if UITheme.upright and phone:   # 600 wide: the name takes two lines beside the card
+			lname.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			lname.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var gained = ui._add_label(lrow, "+%d XP" % int(result.get("xp", 0)), 16, UITheme.GOLD_BRIGHT)
 		gained.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		# PoC feel part 6: the bar fills through every level reached, with a LEVEL UP flash at each, and the XP counts up
@@ -2798,6 +2841,12 @@ func show_end():
 	var again = UITheme.primary(ui._add_button(foot, "Start a new adventure", ui.end_run_to_adventures))
 	again.name = "EndRunAdventures"
 	again.custom_minimum_size = Vector2(280, 46)
+	if UITheme.upright and UITheme.phone_pages:   # 600 wide: the three share the row
+		for b in foot.get_children():
+			b.custom_minimum_size.x = 0
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		again.text = "New adventure"
+		foot.add_theme_constant_override("separation", 6)
 	ui.render_count += 1
 
 
@@ -2944,9 +2993,10 @@ func _result_chip(parent, tag, text, colour):
 	UITheme.heading(t, 11, colour, 2, 800)
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var l = ui._add_label(h, text, 13)
-	if text.length() > 70:
+	var upright = UITheme.upright and UITheme.phone_pages
+	if text.length() > (70 if not upright else 40):
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.custom_minimum_size.x = 380   # fits the results hero at the 1280 layout
+		l.custom_minimum_size.x = 380 if not upright else 240   # fits the results hero at the 1280 layout (upright: 600)
 	else:
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	return chip

@@ -106,12 +106,24 @@ static func layout_size(screen, tall = -1) -> Vector2i:
 	var w = max(1, screen.x)
 	var h = max(1, screen.y)
 	var height = base_height if tall <= 0 else tall
+	if upright_canvas(screen, height):
+		# the upright phone layout (Settings > Display "Screen"): the short side gets the phone canvas's
+		# size, so letters and buttons show as big as on the phone held sideways, and the page grows downwards
+		return Vector2i(height, int(round(height * float(h) / w)))
 	var min_w = int(round(height * float(BASE_SIZE.x) / BASE_SIZE.y))
 	var width = int(round(height * float(w) / h))
 	if width < min_w:
 		width = min_w
 		height = int(round(width * float(h) / w))
 	return Vector2i(width, height)
+
+# The upright phone layout: a screen taller than wide with the phone layout on (main sets upright_ok; tools that
+# force a phone get it too) and the phone canvas (pages and the phone board; the PC-canvas making tools keep the
+# old fit, 1280 wide). The page is then base_height wide and as tall as the screen's shape gives.
+static var upright_ok = false
+static func upright_canvas(screen, tall = -1) -> bool:
+	var height = base_height if tall <= 0 else tall
+	return screen.y > screen.x and (upright_ok or force_phone == true) and height < BASE_SIZE.y
 
 func fit_window(win):
 	var screen = DisplayServer.screen_get_size()

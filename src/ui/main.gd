@@ -59,6 +59,7 @@ const TableSurface = preload("res://src/ui/table_surface.gd")
 const FrameAccents = preload("res://src/ui/frame_accents.gd")   # faction card borders (The Void War)
 const SpotMarks = preload("res://src/ui/spot_marks.gd")   # Spots/Rugs on board positions (The Forgotten One)
 const StackView = preload("res://src/ui/stack_view.gd")
+const AnswerWindow = preload("res://src/ui/answer_window.gd")
 const TableMoments = preload("res://src/ui/table_moments.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const MULLIGAN_DIM = Color(1, 1, 1, 0.38)
@@ -110,7 +111,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "2.6.3"
+const VERSION = "2.6.4"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -131,7 +132,10 @@ var screen = "menu":
 		var was = screen
 		screen = v
 		if PC_CANVAS.has(was) != PC_CANVAS.has(v) or (was == "combat") != (v == "combat"):
+			_screen_changing = true
 			fit_canvas()   # the phone layout: battles and making tools on the 800 canvas, pages on the bigger phone one
+			_screen_changing = false
+var _screen_changing = false   # fit_canvas runs for a new screen, which is about to be drawn anyway
 var map_zoom = 1.0   # the adventure map's zoom (MapPan), kept from stop to stop while the game runs
 var map_last = {}    # {"key": adventure and seed, "offset": where the map was}: the next map glides on from there
 var encounter_id = ""
@@ -159,7 +163,8 @@ var studio = null
 var background
 var show_log = false
 var board_history_open = false   # the History panel in battle (board_history.gd)
-var deck_view_open = false   # the deck and graveyard panel in battle (deck_viewer.gd; tap a deck pile)
+var deck_view_open = false   # the deck and discard panel in battle (deck_viewer.gd; tap a deck pile)
+var deck_view_tab = "draw"   # its open tab: draw, discard or enemy
 var board_log = []         # what happened on the board this battle, oldest first (BoardHistory.entries; UI only)
 var board_game = null      # the Combat board_log was recorded from
 var board_seen = 0         # game.fx entries already recorded
@@ -990,6 +995,7 @@ func start_config(enc, seed_value = -1):
 	plates_lit = [false, false]
 	tokens_seen = [false, false]
 	deck_view_open = false
+	deck_view_tab = "draw"
 	ME = 0
 	FOE = 1
 	ai_enabled = not enc.get("hotseat", false)
@@ -1271,6 +1277,8 @@ func apply_settings():
 	var ui_scale = SettingsModel.ui_text_scale(settings)
 	var touch_now = SettingsModel.touch_on(settings, TouchInput.is_touch())
 	var phone_now = SettingsModel.phone_on(settings, TouchInput.is_phone())
+	TouchInput.upright_ok = phone_now
+	_apply_orientation(settings, phone_now)
 	if not is_equal_approx(ui_scale, UITheme.ui_scale) or touch_now != UITheme.touch or phone_now != UITheme.phone:
 		UITheme.ui_scale = ui_scale
 		UITheme.touch = touch_now
@@ -1438,19 +1446,84 @@ func fit_canvas():
 	var shape = Vector2i(win.size)
 	if OS.has_feature("mobile"):
 		shape = DisplayServer.screen_get_size()
-		if shape.x < shape.y:
-			shape = Vector2i(shape.y, shape.x)   # the game runs in landscape
+		var turn = SettingsModel.screen_orientation(profile.get("settings", {}) if profile != null else {}, UITheme.phone)
+		if turn == "turn":
+			shape = Vector2i(win.size)   # the window follows the phone (sensor): its shape says which way up it is
+		elif (shape.x < shape.y) != (turn == "upright"):
+			shape = Vector2i(shape.y, shape.x)   # sideways (landscape) or upright (portrait), as Settings > Display asks
 	elif not UITheme.phone:
+		_set_upright(false)
 		if owns_window():
 			fit_window_shape()
 		elif win.content_scale_size != Vector2i.ZERO:
 			win.content_scale_size = TouchInput.layout_size(shape)
 		return
 	var want = TouchInput.layout_size(shape)
+	if upright_widen > want.x and TouchInput.upright_canvas(shape) and screen != "combat":
+		want = Vector2i(upright_widen, int(round(upright_widen * float(shape.y) / max(1, shape.x))))
 	win.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	if win.content_scale_size != want:
 		win.content_scale_size = want
 	layout_size = want
+	_set_upright(UITheme.phone and TouchInput.upright_canvas(shape))
+
+# The upright phone layout (Settings > Display "Screen", UITheme.upright): pages and the battle are drawn on a canvas
+# 600 wide and as tall as the screen allows. Turning the screen while a page shows draws that page again for its new
+# shape (a new screen is drawn anyway).
+func _set_upright(on):
+	if on == UITheme.upright:
+		return
+	UITheme.upright = on
+	if not _screen_changing and is_inside_tree():
+		_redraw_turned.call_deferred()
+
+# Android: turn the screen as Settings > Display "Screen" asks (sideways = landscape, upright = portrait, turn = with
+# the phone). A PC window keeps its shape: with the phone layout a window taller than wide is upright.
+var _orientation_applied = ""
+func _apply_orientation(settings, phone_now):
+	var turn = SettingsModel.screen_orientation(settings, phone_now)
+	if turn == _orientation_applied or not OS.has_feature("mobile"):
+		return
+	_orientation_applied = turn
+	var to = {"sideways": DisplayServer.SCREEN_SENSOR_LANDSCAPE, "upright": DisplayServer.SCREEN_SENSOR_PORTRAIT,
+		"turn": DisplayServer.SCREEN_SENSOR}.get(turn, DisplayServer.SCREEN_SENSOR_LANDSCAPE)
+	DisplayServer.screen_set_orientation(to)
+	if is_inside_tree():
+		fit_canvas.call_deferred()
+
+# The screen turned (or the window changed shape) under a page: draw what shows again for the new shape.
+func _redraw_turned():
+	if profile == null or screen_root == null:
+		return
+	match screen:
+		"combat":
+			if game != null:
+				_refresh()
+		"adventure":
+			if run != null:
+				show_run()
+		"settings":
+			menus.show_settings()
+			if menus.settings_screen != null:
+				menus.settings_screen.set_tab("display")
+		"menu":
+			menus.show_menu()
+		"champion":
+			menus.show_champions(menus.selected_champion)
+		"world_map":
+			menus.world_map().show()
+		"adventure_setup":
+			menus.adventure_setup().show()
+		"constellation":
+			menus.show_constellation(menus.selected_champion)
+		"quests":
+			menus.show_quests()
+		"modes":
+			menus.show_modes()
+		"tutorials":
+			menus.show_tutorials()
+		_:
+			pass   # other pages fit their new shape the next time they are drawn
 
 # F11 or Alt+Enter: between full screen and a window (PC only). The choice is saved like the one in Settings.
 static func is_fullscreen_key(event) -> bool:
@@ -1760,6 +1833,7 @@ func _advance():
 	var paced = _paced()
 	var ai_due = false      # the enemy moves next: its timer starts once this move's animations are planned (_refresh)
 	var block_due = false   # the same for the pause after the enemy blocks
+	var answer_due = false  # and for the look at an enemy spell you can't answer (answer_window.gd)
 	# The AI acts until it is your move; with Auto pass on, moves where you can do nothing are passed for you.
 	while guard < 120:
 		guard += 1
@@ -1781,6 +1855,11 @@ func _advance():
 				# the enemy has just blocked: hold the fight in the lanes for a beat so you see who blocks whom
 				block_pause_step = game.history.size()
 				block_due = true
+				break
+			if paced and answer_pause_due():
+				# an enemy spell you can't answer: it stands on the stack for a beat before it lands (answer_window.gd)
+				answer_pause_step = game.history.size()
+				answer_due = true
 				break
 			if not game.apply({"type": "pass", "player": ME}):
 				break
@@ -1815,6 +1894,8 @@ func _advance():
 		get_tree().create_timer(enemy_wait()).timeout.connect(_ai_step.bind(ai_token))
 	if block_due:
 		get_tree().create_timer(max(BLOCK_PAUSE / battle_speed(), fx_left())).timeout.connect(_after_block_pause.bind(game, block_pause_step))
+	if answer_due:
+		get_tree().create_timer(max(AnswerWindow.ANSWER_PAUSE / battle_speed(), fx_left() + READ_BEAT / battle_speed())).timeout.connect(_after_block_pause.bind(game, answer_pause_step))
 	if won_run_battle:
 		_queue_auto_continue()
 
@@ -1830,6 +1911,21 @@ func block_pause_due():
 	if block_pause_step == game.history.size() or effects_level() == "off":
 		return false
 	return game.attacks.any(func(a): return a["blocker"] != -1)
+
+# The answer window (answer_window.gd; Settings > Gameplay "Answer window": auto, always or off).
+var answer_pause_step = -1
+
+func answer_window_mode() -> String:
+	return str(SettingsModel.value(profile.get("settings", {}), "answer_window"))
+
+# Whether Auto pass should first show the enemy's spell on the stack for a beat: you can't answer it (else Auto pass
+# would not pass at all), the mode is "auto" and battle effects are on. Once per move.
+func answer_pause_due():
+	if game == null or game.stack.is_empty() or answer_window_mode() != "auto" or effects_level() == "off":
+		return false
+	if answer_pause_step == game.history.size():
+		return false
+	return AnswerWindow.state(game, ME).get("kind", "") == "spell"
 
 func _after_block_pause(for_game, step):
 	if not is_same(game, for_game) or screen != "combat" or game.history.size() != step:
@@ -2151,6 +2247,9 @@ func _auto_pass_due():
 		return false
 	if game.phase == "block" and game.stack.is_empty() and game.attacking_player != ME:
 		return false
+	# Answer window "always": every enemy spell, attack and block waits for you (answer_window.gd)
+	if answer_window_mode() == "always" and not AnswerWindow.state(game, ME).is_empty():
+		return false
 	if game.can_attack(ME):
 		return false
 	for a in game.legal_actions(ME):
@@ -2447,6 +2546,28 @@ func _clear_screen():
 		child.queue_free()
 	UITheme.trim_font_cache()   # letter sheets of sizes the old screens used (memory, ui_theme.gd)
 	_fade_in.call_deferred()
+	if upright_widen != 0 and screen != _widen_screen:
+		upright_widen = 0   # a new screen starts on the upright canvas again
+		fit_canvas()
+	if UITheme.upright and screen != "combat" and is_inside_tree():
+		_widen_serial += 1
+		_widen_upright.call_deferred(_widen_serial)
+
+# The upright layout's safety net: a page still wider than the 600 canvas (a dense making or statistics page that
+# has no upright arrangement of its own) gets a wider canvas, so it shows whole, smaller, instead of running off
+# the side of the screen. The same screen drawn again keeps it; a new screen starts at 600 again.
+var upright_widen = 0
+var _widen_screen = ""
+var _widen_serial = 0
+func _widen_upright(serial):
+	await get_tree().process_frame
+	if serial != _widen_serial or not UITheme.upright or screen == "combat" or screen_root == null:
+		return
+	var need = int(ceil(screen_root.get_combined_minimum_size().x))
+	if need > layout_size.x + 1:
+		upright_widen = need
+		_widen_screen = screen
+		fit_canvas()
 
 # A new screen fades in over a fifth of a second. Battle refreshes (same screen) and Reduce motion do not fade.
 var _faded_screen = ""
@@ -2643,26 +2764,10 @@ func _refresh():
 	layout.add_theme_constant_override("separation", 4)
 	screen_root.add_child(layout)
 	_top_bar(layout)
-	var cols = HBoxContainer.new()
-	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cols.add_theme_constant_override("separation", 10)
-	layout.add_child(cols)
-	if game.sandbox and show_tools:
-		_tools_drawer(cols)
-	var left = VBoxContainer.new()
-	left.custom_minimum_size.x = LEFT_W
-	cols.add_child(left)
-	var table = VBoxContainer.new()
-	table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	table.add_theme_constant_override("separation", TABLE_SEP)
-	cols.add_child(table)
-	var right = VBoxContainer.new()
-	right.custom_minimum_size.x = RIGHT_W
-	right.add_theme_constant_override("separation", 6)
-	cols.add_child(right)
-	_build_left(left)
-	_build_table(table)
-	_build_right(right)
+	if UITheme.upright:
+		_build_upright(layout)   # the upright phone layout: one column, enemy on top, your side under your thumb
+	else:
+		_build_columns(layout)
 	# the framed table under it all (PoC layout): shelves, the slate field in its frame, the gold centre bar
 	var bt = BattleTable.new().setup(table_parts, UITheme.phone_battle, plate_acting(ME))
 	screen_root.add_child(bt)
@@ -2684,13 +2789,151 @@ func _refresh():
 		intro = {}
 	render_count += 1
 
+# The sideways battle: the side columns (menu, Nexus gems, your deck and plate | the enemy's deck, mana and the
+# dial) either side of the table, the hand under the table.
+func _build_columns(layout):
+	var cols = HBoxContainer.new()
+	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cols.add_theme_constant_override("separation", 10)
+	layout.add_child(cols)
+	if game.sandbox and show_tools:
+		_tools_drawer(cols)
+	var left = VBoxContainer.new()
+	left.custom_minimum_size.x = LEFT_W
+	cols.add_child(left)
+	var table = VBoxContainer.new()
+	table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	table.add_theme_constant_override("separation", TABLE_SEP)
+	cols.add_child(table)
+	var right = VBoxContainer.new()
+	right.custom_minimum_size.x = RIGHT_W
+	right.add_theme_constant_override("separation", 6)
+	cols.add_child(right)
+	_build_left(left)
+	_build_table(table)
+	_build_right(right)
+
+# The upright battle (Thomas, 2026-12-10: one-handed play on a phone held tall): one column, 600 wide.
+#   top bar:    the enemy's name plate, chips, AUTO PASS, skip and speed
+#   enemy row:  the menu icons over the enemy's deck | the enemy's Nexus gem and mana
+#   (any height a tall screen has to spare, so everything you touch stays low, near your thumb)
+#   the table:  the enemy's hand, back row and lane, the centre line, your lane and back row, then your hand
+#   your row:   your Nexus gem, deck and plate | your mana, the prompt and the small buttons | the dial and your
+#               champions' level-up progress
+const UPRIGHT_TABLE = {"enemy_hand": 18, "back": 92, "lane": 118, "gap": 3, "sep": 0,
+		"board_card": Vector2(113, 82), "lane_card": Vector2(173, 108)}
+const UPRIGHT_RING = 104.0
+const UPRIGHT_ORB_W = 150
+func _build_upright(layout):
+	var foe = HBoxContainer.new()
+	foe.name = "UprightFoe"
+	foe.add_theme_constant_override("separation", 6)
+	layout.add_child(foe)
+	var tools = VBoxContainer.new()
+	tools.add_theme_constant_override("separation", 2)
+	foe.add_child(tools)
+	var menu_row = HBoxContainer.new()
+	menu_row.name = "BattleMenuRow"
+	menu_row.add_theme_constant_override("separation", 4)
+	tools.add_child(menu_row)
+	BattleMenu.bar_left(self, menu_row)
+	_deck_pile(tools, FOE)
+	var gap = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	foe.add_child(gap)
+	var foe_orb = _nexus_orb(FOE)
+	foe_orb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foe.add_child(foe_orb)
+	var foe_mana = _mana_row(FOE)
+	foe_mana.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foe.add_child(foe_mana)
+	var room = Control.new()
+	room.name = "UprightRoom"
+	room.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layout.add_child(room)
+	var table = VBoxContainer.new()
+	table.name = "UprightTable"
+	table.add_theme_constant_override("separation", TABLE_SEP)
+	layout.add_child(table)
+	_build_table(table)
+	var mine = HBoxContainer.new()
+	mine.name = "UprightMine"
+	mine.add_theme_constant_override("separation", 8)
+	layout.add_child(mine)
+	var a = VBoxContainer.new()
+	a.add_theme_constant_override("separation", 2)
+	mine.add_child(a)
+	a.add_child(_nexus_orb(ME))
+	_deck_pile(a, ME)
+	var b = VBoxContainer.new()
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.add_theme_constant_override("separation", 2)
+	mine.add_child(b)
+	b.add_child(_mana_row(ME))
+	var text_w = _content_w() - UPRIGHT_ORB_W - UPRIGHT_RING - 16 - 8
+	_prompt_block(b, text_w, PHONE_PROMPT_H)
+	var plate_gap = Control.new()
+	plate_gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	plate_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(plate_gap)
+	_side_plate(b, ME)
+	var c = VBoxContainer.new()
+	c.add_theme_constant_override("separation", 2)
+	mine.add_child(c)
+	var holder = CenterContainer.new()
+	c.add_child(holder)
+	holder.add_child(_pass_ring(UPRIGHT_RING))
+	var tracker = ChampionTracker.new().setup(game, ME)   # your champions' level-up progress
+	tracker.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	c.add_child(tracker)
+
+# The round button (the dial): its words and what pressing it does come from _primary().
+func _pass_ring(ring_d) -> Control:
+	var p = _primary()
+	var ring = PassRing.new()
+	pass_ring_widget = ring
+	ring.setup(p[0], p[1] != null and game.error == "", p[2], game.round_num)
+	ring.custom_minimum_size = Vector2(ring_d, ring_d)
+	if p[1] != null:
+		ring.pressed.connect(func(): sfx("dial"))
+		ring.pressed.connect(p[1])
+	return ring
+
+# The prompt for your move, the spells waiting and the small buttons (Select all, Clear...), `width` wide.
+func _prompt_block(box, width, max_h):
+	var prompt = _add_label(box, _prompt(), 13, PROMPT_COLOR)
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt.custom_minimum_size.x = width
+	fit_prompt(prompt, width, max_h)
+	prompt_label = prompt
+	var stack_text = _stack_line()
+	if stack_text.strip_edges() != "":
+		var st = _add_label(box, stack_text, 11, Color(0.75, 0.65, 1.0))
+		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		st.custom_minimum_size.x = width
+	var controls = HFlowContainer.new()
+	controls.name = "BattleControls"
+	controls.alignment = FlowContainer.ALIGNMENT_CENTER
+	controls.add_theme_constant_override("h_separation", 6)
+	controls.add_theme_constant_override("v_separation", 6)
+	controls.custom_minimum_size.x = width
+	box.add_child(controls)
+	_build_controls(controls)
+	return controls
+
 # Width inside the screen margins: 1252 on the 1280-wide layout, more on wide phones (TouchInput.layout_size).
 func _content_w():
 	var least = 960.0 if UITheme.phone_battle else 1280.0   # the phone board is laid out 600 tall (at least 960 wide)
+	if UITheme.upright:
+		least = float(SettingsModel.PHONE_HEIGHT)   # the upright layout: 600 wide
 	var w = size.x if is_inside_tree() and size.x >= least else least
 	return w - edge_margins[0] - edge_margins[2]
 
 func _table_w():
+	if UITheme.upright:
+		return _content_w()
 	return _content_w() - LEFT_W - RIGHT_W - 20 - ((TOOLS_W + 10) if game != null and game.sandbox and show_tools else 0)
 
 func _bar_button(parent, text, callback):
@@ -3140,6 +3383,8 @@ func _build_left(box):
 # The phone board with a bigger Screen edge space (Medium, Large) has no slack under the side columns: the Nexus
 # orbs and the dial sit up to 24 px above the centre line instead of pushing the page past the screen.
 func _side_lift() -> int:
+	if UITheme.upright:
+		return 0
 	return min(_extra_edge_height(), 24) if UITheme.phone_battle else 0
 
 func _spacer(box, h):
@@ -3356,6 +3601,8 @@ const PHONE_RING = 112.0     # the phone board's round button (132 on the PC tab
 const PHONE_PROMPT_H = 58    # ...and three prompt lines under it instead of four
 func _table_dims():
 	var d = PHONE_TABLE if UITheme.phone_battle else PC_TABLE
+	if UITheme.upright and UITheme.phone_battle:
+		d = UPRIGHT_TABLE
 	ENEMY_HAND_H = d["enemy_hand"]
 	BACK_H = d["back"]
 	LANE_H = d["lane"]
@@ -3363,8 +3610,32 @@ func _table_dims():
 	TABLE_SEP = d["sep"]
 	BOARD_CARD = d["board_card"]
 	LANE_CARD = d["lane_card"]
+	if UITheme.upright and UITheme.phone_battle:
+		_grow_upright_table()
 	CENTRE_Y = ENEMY_HAND_H + BACK_H + BAND_GAP + LANE_H + 1
 	TABLE_H = CENTRE_Y + 1 + LANE_H + BAND_GAP + BACK_H
+
+# A taller screen than 16:9 upright gives its spare height to the table (a shorter one, or a bigger Screen edge
+# space, takes it from the table): lanes and back rows grow, and their cards
+# with them (the bars, your hand and the dial keep their size). UPRIGHT_REST is the height of everything but the table.
+const UPRIGHT_REST = 600.0
+const UPRIGHT_GROW = {"lane": 48.0, "back": 30.0}   # the most each band grows
+func _grow_upright_table():
+	if not is_inside_tree() or size.y <= 0:
+		return
+	var table = ENEMY_HAND_H + 10 + 2 * (BACK_H + BAND_GAP + LANE_H) + 2
+	var spare = size.y - edge_margins[1] - edge_margins[3] - UPRIGHT_REST - table
+	if spare == 0:
+		return
+	var lane = min(UPRIGHT_GROW["lane"], floor(spare * 0.3))
+	var back = min(UPRIGHT_GROW["back"], floor(spare * 0.2))
+	if spare < 0:   # a short screen or a big Screen edge space: the bands give up some height instead
+		lane = -min(24.0, ceil(-spare * 0.3))
+		back = -min(14.0, ceil(-spare * 0.2))
+	LANE_H += int(lane)
+	BACK_H += int(back)
+	LANE_CARD = (LANE_CARD * (LANE_H - 10) / (LANE_CARD.y)).floor()
+	BOARD_CARD = (BOARD_CARD * (BACK_H - 10) / (BOARD_CARD.y)).floor()
 
 var table_parts = {}   # the table's bands and centre line, for the framed table drawn under them (battle_table.gd)
 func _build_table(box):
@@ -3554,7 +3825,19 @@ func _deck_pile(box, side):
 	UITheme.heading(count, 28, Color.WHITE, 0, 800)
 	var facts = _add_label(col, "deck  -  hand %d" % pl["hand"].size(), 11, UITheme.DIM)
 	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
-	row.tooltip_text = "%s deck: %d card(s). Hand: %d. Tap to see your deck and graveyard." % ["Enemy" if side == FOE else "Your", pl["deck"].size(), pl["hand"].size()]
+	row.tooltip_text = "%s deck: %d card(s). Hand: %d. Tap to see %s." % ["Enemy" if side == FOE else "Your", pl["deck"].size(), pl["hand"].size(),
+		"the enemy's discard pile" if side == FOE else "your draw pile and discard pile"]
+	# the discard pile's size under the pile: tap it to open the discard tab
+	var gone = DeckViewer.discard_size(pl)
+	if gone > 0:
+		var dl = _add_label(col, "discard %d" % gone, 11, UITheme.DIM)
+		dl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		dl.name = "DiscardCount%d" % side
+		dl.mouse_filter = Control.MOUSE_FILTER_STOP
+		dl.gui_input.connect(func(ev):
+			if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
+				dl.accept_event()
+				toggle_deck_view("discard" if side == ME else "enemy"))
 	# cards that matter while they wait in the deck (Chimes, Charges, Hexes you planted...): how many are left
 	_pile_line(row, col, SeededCards.parts(db, pl["deck"], side == ME), Color(1.0, 0.86, 0.45), "Seeded%d" % side, "In the deck now")
 	# your champions' own numbers (Worship, Releases, Wyrm feasts...): src/content/playstyle_counters.gd. Never the
@@ -3565,7 +3848,7 @@ func _deck_pile(box, side):
 	row.mouse_filter = Control.MOUSE_FILTER_STOP
 	row.gui_input.connect(func(ev):
 		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
-			toggle_deck_view())
+			toggle_deck_view("draw" if side == ME else "enemy"))
 
 # One small line beside a deck pile: as many parts as fit the left column (PILE_TEXT_W), all of them in the tooltip.
 const PILE_TEXT_W = LEFT_W - 52
@@ -3609,6 +3892,10 @@ func _build_overlays():
 	if not game.stack.is_empty():
 		stack_view = StackView.new().setup(self, game, ME)   # spells waiting, as cards (the aim layer draws their arrows)
 		overlay.add_child(stack_view)
+	# the answer window: what the enemy is doing and whether you hold an answer (answer_window.gd)
+	var answer = AnswerWindow.state(game, ME) if not watching and tutorial == null else {}
+	if not answer.is_empty():
+		overlay.add_child(AnswerWindow.new().setup(self, answer))
 	inspect_panel = Control.new()
 	inspect_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inspect_panel.visible = false
@@ -3622,7 +3909,7 @@ func _build_overlays():
 		hp.custom_minimum_size = hp.size
 		overlay.add_child(hp)
 	if deck_view_open:
-		var dv = DeckViewer.panel(self, game, ME)
+		var dv = DeckViewer.panel(self, game, ME, deck_view_tab)
 		dv.position = Vector2(_content_w() - DeckViewer.PANEL_W - 4, 44)
 		dv.size = Vector2(DeckViewer.PANEL_W, max(300.0, screen_root.size.y - 150.0))
 		dv.custom_minimum_size = dv.size
@@ -3667,6 +3954,8 @@ func _build_overlays():
 			result["feats"] += end_feats
 		# (the overlay sits inside the screen's edge margins: the veil reaches out over them to the screen's edges)
 		var full = Vector2(max(1280.0, size.x), max(600.0, size.y)) if is_inside_tree() else Vector2(1280, 800)
+		if UITheme.upright:
+			full = size if is_inside_tree() and size.x > 0 else Vector2(600, 1067)   # (upright: 600 wide)
 		var area = Rect2(Vector2(-edge_margins[0], -edge_margins[1]), full)
 		var banner = TableMoments.ResultScreen.new().setup(result, area, result_actions())
 		banner.on_feat = note_feat
@@ -3820,7 +4109,10 @@ func choice_layout(n: int, room: float) -> Dictionary:
 		var k = max(0.55, (room - 40.0 - max(0, n - 1) * CHOICE_GAP) / (n * size.x))
 		size = (size * k).floor()
 		need = n * size.x + max(0, n - 1) * CHOICE_GAP
-	return {"card": size, "width": need, "left": (room - need) / 2.0, "top": CHOICE_MID_Y - size.y / 2.0}
+	var mid = CHOICE_MID_Y
+	if UITheme.upright:
+		mid = (self.size.y if is_inside_tree() and self.size.y > 0 else 1067.0) * 0.45   # (upright: the middle of the screen)
+	return {"card": size, "width": need, "left": (room - need) / 2.0, "top": mid - size.y / 2.0}
 
 func _choice_panel(overlay):
 	var ch = game.choices[0]
@@ -4039,11 +4331,21 @@ func toggle_board_history():
 	sfx("click")
 	_refresh()
 
-# The deck and graveyard panel (deck_viewer.gd): opened by tapping either deck pile.
-func toggle_deck_view():
-	deck_view_open = not deck_view_open
+# The deck and discard panel (deck_viewer.gd): opened by tapping either deck pile, your discard count or the
+# cards icon on the battle bar. `tab` opens it on that tab (a second tap on the same place closes it).
+func toggle_deck_view(tab = ""):
+	if tab != "" and deck_view_open and tab != deck_view_tab:
+		deck_view_tab = tab   # already open on another tab: switch to the one asked for
+	else:
+		deck_view_open = not deck_view_open
+		if tab != "":
+			deck_view_tab = tab
 	board_history_open = false
 	sfx("click")
+	_refresh()
+
+func set_deck_view_tab(tab):
+	deck_view_tab = tab
 	_refresh()
 
 func _on_toggle_log():
@@ -5362,13 +5664,13 @@ func _fill_lane(row, side, pairs):
 	if pairs.is_empty():
 		var hint = ""
 		if side == ME and not watching and game.priority == ME and game.phase == "main" and game.can_attack(ME) and selected_hand == -1:
-			hint = "DRAG UNITS HERE TO ATTACK"
+			hint = "DRAG UNITS HERE" if UITheme.upright else "DRAG UNITS HERE TO ATTACK"   # (upright: 600 wide)
 		if hint != "":
 			var l = _add_label(row, hint, 11)
 			UITheme.heading(l, 11, Color(UITheme.FAINT, 0.55), 5, 600)
 			# one press sends every unit that can attack into the lane (the A key does the same)
 			if game.players[ME]["board"].any(func(u): return game.can_be_attacker(u)):
-				var all = _bar_button(row, "\u2694  Attack with all", _on_select_all)
+				var all = _bar_button(row, "\u2694  Attack all" if UITheme.upright else "\u2694  Attack with all", _on_select_all)
 				all.name = "AttackAll"
 				all.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				UITheme.primary(all)
@@ -5458,7 +5760,12 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 const HAND_REST_Y = 10.0   # top of a resting hand card inside the hand strip
 const HAND_LIFT = 108.0    # how far a hovered hand card rises (far enough to show it whole)
 const HAND_LIFT_TOUCH = 118.0   # the phone hand sits lower: its lifted card rises further, to show whole
+const UPRIGHT_HAND_FOOT = 12.0   # below the whole hand card in the upright layout (room for it to sink)
+const UPRIGHT_TURN_DOWN = 8.0
+const UPRIGHT_HAND_LIFT = 24.0  # ...where a card under the finger only rises a little (it shows whole already)
 func _hand_lift() -> float:
+	if UITheme.upright:
+		return UPRIGHT_HAND_LIFT
 	if UITheme.phone_battle:   # the phone board: just far enough to show the whole card
 		return PHONE_HAND_CARD.y - (PHONE_HAND_STRIP - HAND_REST_Y) + 8.0
 	return HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT
@@ -5525,9 +5832,10 @@ func _pointer_on_hand(holder) -> bool:
 func hand_turn_offset() -> float:
 	if game == null or game.phase == "mulligan":
 		return 0.0
+	var down = UPRIGHT_TURN_DOWN if UITheme.upright else HAND_TURN_DOWN   # (upright: your row sits just under the hand)
 	if game.phase == "over" or watching:
-		return HAND_TURN_DOWN
-	return -HAND_TURN_UP if game.priority == ME else HAND_TURN_DOWN
+		return down
+	return -HAND_TURN_UP if game.priority == ME else down
 
 # How much taller the top and bottom margins are than the Automatic edge space gives (Settings > Display "Screen
 # edge space" Medium or Large, or a phone's own safe area): the battle page takes it out of the hand strip.
@@ -5551,6 +5859,10 @@ func _fill_hand(box):
 	holder.custom_minimum_size = Vector2(0, max(HAND_STRIP_MIN - (8 if UITheme.phone_battle else 0), strip_h - _extra_edge_height()))
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	if UITheme.upright:
+		# upright: the hand lies whole under the table (the screen has the height), your row goes under it
+		holder.custom_minimum_size.y = PHONE_HAND_CARD.y + HAND_REST_Y + UPRIGHT_HAND_FOOT
+		holder.size_flags_vertical = Control.SIZE_FILL
 	box.add_child(holder)
 	# the hand stays risen through a redraw while the pointer is still on it (the old strip is laid out; the new is not yet)
 	var keep_peek = hand_peek_on and _pointer_on_hand(hand_holder)
@@ -5625,8 +5937,9 @@ func _fill_hand(box):
 			w.add_child(TableMoments.SwapMark.new())   # a clear mark on each card going back
 		if edge_marks and (i == 0 or i == n - 1):
 			w.add_child(_edge_mark(card_size, i == 0))   # Edgeplay: these two are the edges of your hand
-		if game.phase != "mulligan":
-			# the part above the screen's edge names the card (hidden while it is lifted and shows whole)
+		if game.phase != "mulligan" and not (UITheme.upright and step >= card_size.x * 0.8):
+			# the part above the screen's edge names the card (hidden while it is lifted and shows whole); the
+			# upright hand shows whole, so only a crowded one (cards mostly under the next) gets the name ribbons
 			var peek = HandPeek.new().setup(info, card_size, step + 4.0 if i < n - 1 else -1.0)
 			w.add_child(peek)
 	hand_turn_shift = hand_turn_offset()
@@ -6536,6 +6849,49 @@ func screenshot_setup(scenario):
 			game.priority = FOE
 			ai_enabled = false
 			_refresh()
+		"respond":
+			# the answer window: the enemy's bolt waits on the stack and you hold a spell that can answer it
+			profile["settings"]["enemy_pace"] = "instant"
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			game.phase = "main"
+			var mine = game.summon(ME, "base:recruit")
+			game.summon(FOE, "base:recruit")
+			game.events.clear()
+			game.players[ME]["hand"].append("base:spark")
+			game.players[ME]["mana"] = 5
+			game.stack.append({"player": FOE, "card": "base:bolt", "target": mine["uid"], "targets": [mine["uid"]]})
+			game.priority = ME
+			ai_enabled = false
+			_refresh()
+		"respond_attack":
+			# the answer window when the enemy attacks: block, or answer with a spell first
+			profile["settings"]["enemy_pace"] = "instant"
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			game.phase = "main"
+			game.summon(ME, "base:recruit")
+			var att = game.summon(FOE, "base:recruit")
+			var att2 = game.summon(FOE, "base:recruit")
+			game.events.clear()
+			game.players[ME]["hand"].append("base:spark")
+			game.players[ME]["mana"] = 5
+			game.attacks = [{"attacker": att["uid"], "blocker": -1, "was_blocked": false}, {"attacker": att2["uid"], "blocker": -1, "was_blocked": false}]
+			game.attacking_player = FOE
+			game.phase = "block"
+			game.priority = ME
+			ai_enabled = false
+			_refresh()
+		"deck_view", "deck_view_discard", "deck_view_enemy":
+			# the deck and discard panel on one of its tabs, with a few cards in both discard piles
+			profile["settings"]["enemy_pace"] = "instant"
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			for pair in [[ME, "base:spark", "cast"], [ME, "base:bolt", "cast"], [ME, "base:recruit", "discard"], [FOE, "base:bolt", "cast"], [FOE, "base:spark", "mill"]]:
+				game.to_grave(pair[0], pair[1], pair[2])
+			game.players[ME]["dead"].append("base:recruit")
+			game.players[FOE]["dead"].append("base:recruit")
+			toggle_deck_view({"deck_view": "draw", "deck_view_discard": "discard", "deck_view_enemy": "enemy"}[scenario])
 		"battle_menu":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()

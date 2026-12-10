@@ -8,7 +8,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const PHONE_ICON = Vector2(50, 36)   # on the phone board's 600 canvas (about 67x48 on the PC scale)
 
-# A round icon button drawn in code: "gear", "undo" or "skip".
+# A round icon button drawn in code: "gear", "undo", "history", "cards" or "skip".
 class IconButton extends Button:
 	var kind = "gear"
 
@@ -57,6 +57,14 @@ class IconButton extends Button:
 				draw_arc(c + Vector2(s * 0.1, s * 0.1), s * 0.72, PI * 1.05, PI * 2.35, 20, ink, 2.2, true)
 				var tip = c + Vector2(-s * 0.62, s * 0.06)
 				draw_colored_polygon(PackedVector2Array([tip + Vector2(-s * 0.36, -s * 0.18), tip + Vector2(s * 0.34, -s * 0.30), tip + Vector2(0.0, s * 0.40)]), ink)
+			"cards":
+				# two cards fanned, the front one with a pip
+				for k in range(2):
+					var off = Vector2(-s * 0.28 + k * s * 0.42, -s * 0.12 + k * s * 0.16)
+					var rect = Rect2(c + off - Vector2(s * 0.42, s * 0.6), Vector2(s * 0.84, s * 1.2))
+					draw_rect(rect, Color("#070d26"), true)
+					draw_rect(rect, ink, false, 1.8)
+				draw_circle(c + Vector2(s * 0.14, s * 0.04), s * 0.16, ink)
 			"skip":
 				for k in range(2):
 					var x = c.x - s * 0.75 + k * s * 0.7
@@ -82,6 +90,11 @@ static func bar_left(host, bar):
 	hb.name = "HistoryButton"
 	hb.pressed.connect(host.toggle_board_history)
 	bar.add_child(hb)
+	# Deck & discard: your draw pile (sorted, never in draw order) and both discard piles (deck_viewer.gd).
+	var db_button = IconButton.new().setup("cards", "Deck & discard: what is left to draw and what is gone")
+	db_button.name = "DeckViewButton"
+	db_button.pressed.connect(host.toggle_deck_view.bind(""))
+	bar.add_child(db_button)
 
 # The right end of the battle bar: Skip (only while there is something to skip) and the battle speed.
 static func bar_right(host, bar):

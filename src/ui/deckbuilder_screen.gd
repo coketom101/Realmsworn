@@ -10,6 +10,7 @@ const StudioModel = preload("res://src/studio/studio_model.gd")
 const Validator = preload("res://src/content/validator.gd")
 const DeckBanner = preload("res://src/ui/deck_banner.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const FilterBar = preload("res://src/ui/filter_bar.gd")
 
 const POOL_MAX = 150
 const POOL_CARD = Vector2(118, 165)
@@ -19,7 +20,9 @@ var ui
 var editing = ""            # deck id being edited ("" = the deck list); a new deck has no id until saved
 var is_new = false
 var rules = null            # DeckRules for the deck being edited
-var filters = {"text": "", "costs": [], "kinds": [], "regions": []}
+var filters = {"text": "", "costs": [], "kinds": [], "regions": [], "rarities": [], "keywords": []}
+var bar = null              # the pool's filter bar (src/ui/filter_bar.gd)
+var _pool_box = null        # the pool's cards, refilled as you type
 var note = ""
 var code = ""               # last exported deck code (shown so it can be copied)
 var import_text = ""
@@ -32,6 +35,8 @@ var _badges = {}            # card id -> Label on its pool card
 
 func _init(main_ui):
 	ui = main_ui
+	bar = FilterBar.new(ui, filters, refresh, refresh_pool)
+	bar.name_prefix = "Pool"
 
 # The studio's model when the studio is open (so both edit the same pack), else our own.
 func model():
@@ -267,26 +272,31 @@ func _pool(body):
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left.add_theme_constant_override("separation", 6)
 	body.add_child(left)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 4)
-	left.add_child(row)
-	var find = LineEdit.new()
-	find.placeholder_text = "Search cards"
-	find.text = filters["text"]
-	find.clear_button_enabled = true
-	find.custom_minimum_size = Vector2(220, 0)
-	find.text_submitted.connect(func(t): filters["text"] = t; refresh())
-	find.text_changed.connect(func(t): if t == "": filters["text"] = ""; refresh())
-	row.add_child(find)
-	for k in KIND_CHIPS:
-		_chip(row, k[1], filters["kinds"].has(k[0]), toggle.bind("kinds", k[0]))
-	var costs = HBoxContainer.new()
-	costs.add_theme_constant_override("separation", 4)
-	left.add_child(costs)
-	UITheme.caption(ui._add_label(costs, "COST", 12))
-	for i in range(8):
-		_chip(costs, "7+" if i == 7 else str(i), filters["costs"].has(i), toggle.bind("costs", i))
-	_region_chips(left)
+	bar.filters = filters
+	var kinds = KIND_CHIPS.map(func(k): return k[0])
+	var others = _lib_filters()
+	others["keywords"] = []
+	bar.build(left, {"costs": true, "kinds": kinds, "rarities": ["common", "rare", "epic", "legendary"], "regions": pool_regions(),
+		"keywords": func(): return lib().keyword_counts(lib().filtered(others).filter(func(id): return rules.in_pool(id))),
+		"placeholder": "Search cards", "quick": ["costs"]})
+	_pool_box = VBoxContainer.new()
+	_pool_box.name = "PoolCards"
+	_pool_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_pool_box.add_theme_constant_override("separation", 6)
+	left.add_child(_pool_box)
+	_fill_pool(_pool_box)
+
+# Typing in the search box: only the pool's cards are drawn again (the box keeps its focus).
+func refresh_pool():
+	if _pool_box == null or not is_instance_valid(_pool_box):
+		refresh()
+		return
+	for c in _pool_box.get_children():
+		_pool_box.remove_child(c)
+		c.queue_free()
+	_fill_pool(_pool_box)
+
+func _fill_pool(left):
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -317,6 +327,8 @@ func _pool(body):
 		w.add_child(badge)
 		_badges[id] = badge
 		_set_badge(id)
+	if ids.is_empty():
+		ui._add_label(flow, "No cards match. Try fewer words or take a filter off.", 13, UITheme.DIM)
 	if ids.size() > POOL_MAX:
 		ui._add_label(left, "Showing %d of %d cards. Search or filter to find the rest." % [POOL_MAX, ids.size()], 12, UITheme.DIM)
 
@@ -334,15 +346,20 @@ func _set_badge(id):
 		var n = rules.copies(id)
 		_badges[id].text = "" if n == 0 else "x%d" % n
 
+# The card library this pool filters (one per database, shared with the Cards screen).
+func lib():
+	return CardLibrary.shared(ui.db)
+
+func _lib_filters() -> Dictionary:
+	return {"text": filters["text"], "costs": filters["costs"], "kinds": filters["kinds"], "regions": filters.get("regions", []),
+		"rarities": filters.get("rarities", []), "keywords": filters.get("keywords", []), "collectible": "collectible"}
+
 func pool_filtered():
-	var lib = CardLibrary.new(ui.db)
-	var f = {"text": filters["text"], "costs": filters["costs"], "kinds": filters["kinds"],
-		"regions": filters.get("regions", []), "collectible": "collectible"}
-	return lib.filtered(f).filter(func(id): return rules.in_pool(id))
+	return lib().filtered(_lib_filters()).filter(func(id): return rules.in_pool(id))
 
 # The regions of the cards this deck may hold, in name order (the region chips).
 func pool_regions() -> Array:
-	var lib = CardLibrary.new(ui.db)
+	var lib = lib()
 	var seen = {}
 	for id in lib.filtered({"collectible": "collectible"}):
 		if rules.in_pool(id):
@@ -351,27 +368,6 @@ func pool_regions() -> Array:
 	out.sort()
 	return out
 
-# A row of crest chips, one per region in the pool: tap to show only those regions' cards (tap again to clear).
-func _region_chips(parent):
-	var regions = pool_regions()
-	if regions.size() < 2:
-		return
-	var flow = HFlowContainer.new()
-	flow.name = "RegionChips"
-	flow.add_theme_constant_override("h_separation", 4)
-	flow.add_theme_constant_override("v_separation", 4)
-	parent.add_child(flow)
-	UITheme.caption(ui._add_label(flow, "REGION", 12))
-	for r in regions:
-		var b = _chip(flow, "", filters.get("regions", []).has(r), toggle.bind("regions", r))
-		b.name = "Region_" + RegionIcon.slug_of(r)
-		b.icon = RegionIcon.texture(r)
-		b.tooltip_text = r
-		b.custom_minimum_size = Vector2(34, 30)
-		RegionIcon.size_icons(b, 22)
-
-# astralab's deck column: CARDS n/40 on top, the list as picture strips, then the deck's numbers
-# (count of each card type, regions, and the cost curve) and the buttons.
 func _deck_panel():
 	for c in _deck_holder.get_children():
 		c.queue_free()
@@ -579,6 +575,14 @@ func toggle(key, value):
 		filters[key].erase(value)
 	else:
 		filters[key].append(value)
+	refresh()
+
+# tools/filter_shot.gd: type a search and pick a keyword as a player would, and open the drawer.
+func filter_shot(text, kw, open_drawer):
+	filters["text"] = text
+	if kw != "":
+		filters["keywords"] = [kw]
+	bar.open = open_drawer
 	refresh()
 
 func _start_editing(id, deck, fresh):

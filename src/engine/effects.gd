@@ -779,6 +779,7 @@ static func _run(c, effect, ctx, depth = 0):
 				if c.players[side]["deck"].size() <= leave or c.players[side]["deck"].is_empty():
 					break
 				var milled = c.players[side]["deck"].pop_back() if bottom else c.players[side]["deck"].pop_front()
+				c.to_grave(side, milled, "bury" if bottom else "mill")
 				c.fx.append({"t": "cards", "how": "bury" if bottom else "mill", "p": side, "card": c.db.strip_mods(milled)})   # UI only
 				if bottom:
 					c._count(p, "cards_buried", 1)

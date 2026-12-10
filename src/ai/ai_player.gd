@@ -1691,7 +1691,7 @@ func _score_op(c, p, e, target, depth, source):
 				return -1.0
 			return max(0.5, float(c.card(str(e["card"])).get("cost", 0)) - float(e.get("total", 0)) + 2.0)
 		"amalgam":
-			return 0.0 if c.players[p]["dead"].size() < 2 else 3.0 * float(w["board"])
+			return 0.0 if c.players[p]["dead"].size() < (1 if c.rules_at_least(c.SPILL_RULES) else 2) else 3.0 * float(w["board"])
 		"bide":
 			return 0.6 * float(c.card(str(e.get("card", ""))).get("cost", 0)) if c.db.cards.has(str(e.get("card", ""))) else 0.0
 		"spillover":

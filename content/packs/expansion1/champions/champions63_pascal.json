@@ -114,6 +114,16 @@
             ]
           },
           "text": "Your Sea Shantys start with Insight Rune"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:harbour_fiddler",
+              "expansion1:harbour_fiddler"
+            ]
+          },
+          "text": "Add 2 Harbour Fiddlers to the starting deck"
         }
       ],
       "synergies": [

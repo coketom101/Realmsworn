@@ -35,7 +35,7 @@ ch = B.champion("mabyn", "Mabyn Pagewright", "Star-Scribe", SW, "the Lantern Lib
                 "Mabyn copies the stories the stars tell at night into books that never close. Whatever she writes "
                 "down starts to happen, one chapter at a time, and she has learned to write very fast.",
                 "midrange", ["engine", "growth"], "intermediate", ["landmarks", "engine"], "mage", "lantern")
-B.form("mabyn", "Mabyn Pagewright", 3, 3, 5, [CHRONICLE, RIPEN_KW],
+B.form("mabyn", "Mabyn Pagewright", 3, 4, 6, [CHRONICLE, RIPEN_KW],
        "When summoned: Create a random Chronicle. Round Start: If you have a landmark, Ripen. Level up: 2 of your "
        "Chronicles have reached their Final Chapter.",
        [ab("on_summon", one_of(X + "tale_of_the_wandering_star", X + "ballad_of_twin_moons",
@@ -43,12 +43,12 @@ B.form("mabyn", "Mabyn Pagewright", 3, 3, 5, [CHRONICLE, RIPEN_KW],
         rs(ripen(), cond=cmp({"count": "landmarks"}, ">=", 1))],
        "a young woman scribe in midnight-blue robes writing in a glowing book, quill trailing starlight",
        level_up=lu("chronicles", 2, "mabyn_2"))
-B.form("mabyn_2", "Mabyn, Keeper of Tales", 3, 4, 6, [CHRONICLE, RIPEN_KW],
+B.form("mabyn_2", "Mabyn, Keeper of Tales", 3, 5, 7, [CHRONICLE, RIPEN_KW],
        "When summoned and Round Start: Ripen. Level up: You have Ripened 6 times.",
        [ab("on_summon", ripen()), rs(ripen())],
        "the young woman scribe standing in a circular library where the books float open around her, stars pouring out",
        level_up=lu("ripens", 6, "mabyn_3"))
-B.form("mabyn_3", "Mabyn, the Last Page", 3, 6, 8, [CHRONICLE, RIPEN_KW],
+B.form("mabyn_3", "Mabyn, the Last Page", 3, 7, 9, [CHRONICLE, RIPEN_KW],
        "When summoned: Create a random Chronicle. Round Start: Ripen twice. When a Chronicle of yours ends: Grant all "
        "allies +1|+1.",
        [ab("on_summon", one_of(X + "tale_of_the_wandering_star", X + "ballad_of_twin_moons",
@@ -73,9 +73,9 @@ chronicle("chronicle_of_the_falling_sky", "Chronicle of the Falling Sky", 4, [dm
 chronicle("epic_of_the_first_dawn", "Epic of the First Dawn", 6, [summon(X + "dawn_herald")], "Summon a Dawn Herald.",
           [draw(2)], "Draw 2.", [summon(X + "the_first_dawn")], "Summon The First Dawn.", "epic",
           "a golden illuminated page with a sunrise breaking out of it in real light")
-B.unit("starwatcher", "Starwatcher", 3, 4, 4, [], "", [], "common",
+B.unit("starwatcher", "Starwatcher", 3, 5, 5, [], "", [], "common",
        "a robed watcher with a brass telescope on a tower roof", token=True, subtypes=["celestial"])
-B.unit("moon_acolyte", "Moon Acolyte", 1, 2, 3, [], "", [], "common",
+B.unit("moon_acolyte", "Moon Acolyte", 1, 3, 4, [], "", [], "common",
        "a young acolyte holding a silver lantern shaped like a crescent moon", token=True, subtypes=["acolyte"])
 B.unit("dawn_herald", "Dawn Herald", 3, 4, 4, ["barrier"], "", [], "common",
        "a herald in golden armour with a sunburst shield", token=True, subtypes=["celestial"])
@@ -83,16 +83,16 @@ B.unit("the_first_dawn", "The First Dawn", 8, 9, 9, ["overwhelm"], "", [], "epic
        "a giant made of morning light striding over the hills", token=True, subtypes=["celestial"])
 
 # own cards
-B.unit("pagewrights_apprentice", "Pagewright's Apprentice", 1, 2, 3, [RIPEN_KW], "When summoned: Ripen.",
+B.unit("pagewrights_apprentice", "Pagewright's Apprentice", 1, 3, 4, [RIPEN_KW], "When summoned: Ripen.",
        [ab("on_summon", ripen())], "common", "an apprentice scribe with ink on her nose carrying a stack of books")
-B.unit("ink_seer", "Ink Seer", 2, 3, 4, [], "Round End: If you have a landmark, draw 1.",
+B.unit("ink_seer", "Ink Seer", 2, 4, 5, [], "Round End: If you have a landmark, draw 1.",
        [re_(draw(1), cond=cmp({"count": "landmarks"}, ">=", 1))], "common",
        "a blind seer reading a book by running her fingers over glowing ink")
 B.spell("turn_the_page", "Turn the Page", 1, "burst", "Ripen.", [ripen()], "common",
         "a hand turning a page as stars spill out of the book", kw=[RIPEN_KW])
 B.spell("fast_forward", "Fast Forward", 3, "fast", "Ripen twice. Draw 1.", [ripen(2), draw(1)], "rare",
         "pages of a book flipping by in a blur of light and wind", kw=[RIPEN_KW])
-B.unit("gloaming_scribe", "Gloaming Scribe", 3, 3, 5, [],
+B.unit("gloaming_scribe", "Gloaming Scribe", 3, 4, 6, [],
        "When summoned: Create a random Chronicle.",
        [ab("on_summon", one_of(X + "tale_of_the_wandering_star", X + "ballad_of_twin_moons",
                                X + "chronicle_of_the_falling_sky"))], "rare",
@@ -107,7 +107,7 @@ B.champion_spell("write_the_ending", "Write the Ending", 3, "slow", "Ripen twice
                  "a scribe's quill writing 'The End' in glowing letters as a story comes true behind her")
 
 # support cards (8)
-B.unit("archive_moth", "Archive Moth", 1, 2, 2, [RIPEN_KW], "Last Breath: Ripen.",
+B.unit("archive_moth", "Archive Moth", 1, 3, 3, [RIPEN_KW], "Last Breath: Ripen.",
        [ab("on_death", ripen())], "common", "a pale moth with page-print wings fluttering from a book",
        support=True, subtypes=["beast"])
 B.unit("lantern_scholar", "Lantern Scholar", 2, 3, 3, [], "When summoned: Create a Turn the Page.",
@@ -115,11 +115,11 @@ B.unit("lantern_scholar", "Lantern Scholar", 2, 3, 3, [], "When summoned: Create
        "a scholar with a lantern on a pole walking between bookshelves at night", support=True)
 B.landmark("star_ledger", "Star Ledger", 3, "Round Start: Ripen.", [rs(ripen())], "rare",
            "a huge ledger open on a lectern under an open roof, recording the stars", support=True, kw=[RIPEN_KW])
-B.unit("patient_reader", "Patient Reader", 3, 4, 4, [],
+B.unit("patient_reader", "Patient Reader", 3, 5, 5, [],
        "Round Start: If you have a landmark, grant me +1|+1.",
        [rs(perm("self", 1, 1), cond=cmp({"count": "landmarks"}, ">=", 1))], "common",
        "an old reader asleep in an armchair with a book on his chest, stars circling above", support=True)
-B.unit("bookbinder", "Bookbinder", 4, 4, 6, [RIPEN_KW], "When summoned: Ripen twice.",
+B.unit("bookbinder", "Bookbinder", 4, 5, 7, [RIPEN_KW], "When summoned: Ripen twice.",
        [ab("on_summon", ripen(2))], "rare", "a bookbinder stitching a glowing book shut with silver thread",
        support=True)
 B.spell("prologue", "Prologue", 2, "slow", "Create a random Chronicle. Draw 1.",
@@ -134,7 +134,7 @@ B.unit("tome_warden", "Tome Warden", 5, 5, 6, [],
        "epic", "an armoured guardian holding a chained tome, standing at the library gate", support=True)
 
 ch.deck = {X + "mabyn": 2, X + "write_the_ending": 2, X + "tale_of_the_wandering_star": 2,
-           X + "ballad_of_twin_moons": 2, X + "pagewrights_apprentice": 2, X + "ink_seer": 2, X + "turn_the_page": 2,
+           X + "ballad_of_twin_moons": 2, X + "pagewrights_apprentice": 2, X + "ink_seer": 2, X + "bookbinder": 2,
            X + "gloaming_scribe": 2, X + "archive_moth": 2, X + "patient_reader": 2}
 ch.reward_cards = [X + "chronicle_of_the_falling_sky", X + "fast_forward", X + "bound_folio_golem"]
 
@@ -171,7 +171,7 @@ ch.item = dict(slug="ink_of_ages", name="Ink of Ages", rarity="rare", slots=["un
                text="When summoned: Ripen.", look="a small crystal inkwell full of swirling starlit ink",
                arch="landmarks", abilities=[ab("on_summon", ripen())])
 ch.level_items = level_items(("ink_seer", "Ink Seer", VEST), ("pagewrights_apprentice", "Pagewright's Apprentice", WHET),
-                             ("patient_reader", "Patient Reader", WHET), ("turn_the_page", "Turn the Page", INSIGHT),
+                             ("patient_reader", "Patient Reader", WHET), ("bookbinder", "Bookbinder", WHET),
                              ("archive_moth", "Archive Moth", VEST))
 ch.story = [("The Unfinished Saga", "A saga about {adventure} stops half way, and the people in it are stuck.",
              "Mabyn wrote them a better middle and a much better ending. They thanked her and walked out of the book."),

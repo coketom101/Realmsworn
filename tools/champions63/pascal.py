@@ -26,7 +26,7 @@ def reprise(less=0, count=1, pick="last"):
 
 
 REPRISE = B.keyword("reprise", "Reprise",
-                    "Reprise: A spell you cast this battle comes back to your hand as a Fleeting copy. Each cast comes "
+                    "Reprise: A spell you cast this battle (not a Reprise spell) comes back to your hand as a Fleeting copy. Each cast comes "
                     "back only once, but the copy's own cast can be Reprised again.",
                     glyph="a lute with a looping golden ribbon of notes circling back to it", look="sparks",
                     ai_value=0.5)
@@ -35,17 +35,17 @@ ch = B.champion("pascal", "Pascal Brightbow", "the Encore", SS, "the harbour tav
                 "Pascal plays the harbour taverns every night, and no tune he plays is ever really over. Shout for an "
                 "encore and he will give you one, and another, and another, until the whole tide is singing it.",
                 "combo", ["spells", "engine"], "intermediate", ["spells", "engine"], "pirate", "wave")
-B.form("pascal", "Pascal Brightbow", 3, 2, 3, [REPRISE],
-       "When summoned: Reprise your last spell. Level up: You have Reprised 3 spells.",
-       [ab("on_summon", reprise())],
+B.form("pascal", "Pascal Brightbow", 3, 3, 4, [REPRISE],
+       "When summoned: Reprise your last spell, costing 1 less. Level up: You have Reprised 3 spells.",
+       [ab("on_summon", reprise(1))],
        "a grinning bard in a sea-blue coat with a battered lute, standing on a tavern table",
        level_up=lu("reprises", 3, "pascal_2"))
-B.form("pascal_2", "Pascal, Twice-Encored", 3, 3, 4, [REPRISE],
+B.form("pascal_2", "Pascal, Twice-Encored", 3, 4, 5, [REPRISE],
        "When summoned and Round Start: Reprise your last spell, costing 1 less. Level up: You have Reprised 7 spells.",
        [ab("on_summon", reprise(1)), rs(reprise(1))],
        "the bard playing on a harbour wall as the waves leap up in time to his song",
        level_up=lu("reprises", 7, "pascal_3"))
-B.form("pascal_3", "Pascal, Maestro of the Tides", 3, 5, 6, [REPRISE, "elusive"],
+B.form("pascal_3", "Pascal, Maestro of the Tides", 3, 6, 7, [REPRISE, "elusive"],
        "Round Start: Reprise your last 2 spells, costing 1 less. When you cast a spell: Grant me +1|+0.",
        [rs(reprise(1, 2)), ab("spell_cast", perm("self", 1, 0))],
        "the bard on the prow of a ship conducting a storm, the sea rising in a great wave behind him")
@@ -57,12 +57,12 @@ B.spell("shout_for_more", "Shout for More", 2, "fast", "Reprise your last spell,
         "common", "a bard bowing deep as the crowd throws flowers and shouts for more", kw=[REPRISE])
 B.spell("tidal_refrain", "Tidal Refrain", 3, "slow", "Deal 1 to all enemies.", storm([dmg("all_enemies", 1)]),
         "rare", "a wave curling over a beach in the shape of a giant musical note", kw=[STORM])
-B.unit("harbour_fiddler", "Harbour Fiddler", 2, 2, 3, [], "When you cast a spell: Grant me +1|+0.",
+B.unit("harbour_fiddler", "Harbour Fiddler", 2, 3, 4, [], "When you cast a spell: Grant me +1|+0.",
        [ab("spell_cast", perm("self", 1, 0))], "common",
        "an old fiddler sitting on a barrel at the harbour, gulls dancing around him")
-B.unit("choir_of_gulls", "Choir of Gulls", 3, 2, 3, [REPRISE], "When summoned: Reprise your last spell.",
+B.unit("choir_of_gulls", "Choir of Gulls", 3, 3, 4, [REPRISE], "When summoned: Reprise your last spell.",
        [ab("on_summon", reprise())], "common", "a flock of gulls singing on a ship's rigging", subtypes=["beast"])
-B.spell("wave_crash", "Wave Crash", 2, "fast", "Deal 2 to an enemy.", storm([dmg("chosen", 2)], cap=2), "common",
+B.spell("wave_crash", "Wave Crash", 2, "fast", "Deal 3 to an enemy.", storm([dmg("chosen", 3)], cap=2), "common",
         "a huge wave crashing over a rocky pier onto a pirate", target="enemy_unit", kw=[STORM])
 B.landmark("lighthouse_stage", "Lighthouse Stage", 3, "Round Start: Reprise your last spell.",
            [rs(reprise())], "rare", "a little wooden stage built on the gallery of a lighthouse, lanterns strung up",
@@ -78,12 +78,12 @@ B.champion_spell("one_more_time", "One More Time!", 2, "fast", "Reprise your las
                  "a harbour crowd on its feet cheering as a bard raises his lute high")
 
 # support cards (8)
-B.unit("deckhand_drummer", "Deckhand Drummer", 1, 2, 2, [], "When you cast a spell: Grant me +1|+0 this round.",
+B.unit("deckhand_drummer", "Deckhand Drummer", 1, 3, 3, [], "When you cast a spell: Grant me +1|+0 this round.",
        [ab("spell_cast", temp("self", 1, 0))], "common", "a young deckhand drumming on an upturned bucket",
        support=True)
-B.unit("tavern_tenor", "Tavern Tenor", 2, 2, 3, [REPRISE], "Last Breath: Reprise your last spell.",
+B.unit("tavern_tenor", "Tavern Tenor", 2, 3, 4, [REPRISE], "Last Breath: Reprise your last spell.",
        [ab("on_death", reprise())], "common", "a round-bellied tenor singing with a tankard raised", support=True)
-B.spell("salt_spray", "Salt Spray", 1, "burst", "Deal 1 to an enemy.", storm([dmg("chosen", 1)]), "common",
+B.spell("salt_spray", "Salt Spray", 1, "burst", "Deal 2 to an enemy.", storm([dmg("chosen", 2)]), "common",
         "a burst of stinging salt spray blasting off the rocks", target="enemy_unit", support=True, kw=[STORM])
 B.spell("rousing_shanty", "Rousing Shanty", 3, "slow", "Grant all allies +1|+0.", storm([perm("all_allies", 1, 0)]),
         "rare", "a whole harbour singing together as ships cast off", support=True, kw=[STORM])

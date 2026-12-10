@@ -6,8 +6,8 @@
       "name": "Ondine Vatwright",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "expansion1:amalgam"
@@ -24,10 +24,10 @@
           ]
         }
       ],
-      "text": "When summoned: Amalgam 2. Level up: You've made 2 Amalgams.",
+      "text": "When summoned: Amalgam 2. Level up: You've made an Amalgam.",
       "level_up": {
         "counter": "amalgams",
-        "at_least": 2,
+        "at_least": 1,
         "into": "expansion1:ondine_2"
       },
       "subtypes": [
@@ -44,8 +44,8 @@
       "name": "Ondine, Mistress of the Vat",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -63,10 +63,10 @@
           ]
         }
       ],
-      "text": "Round Start: Amalgam 2. Level up: You've made 4 Amalgams.",
+      "text": "Round Start: Amalgam 2. Level up: You've made 3 Amalgams.",
       "level_up": {
         "counter": "amalgams",
-        "at_least": 4,
+        "at_least": 3,
         "into": "expansion1:ondine_3"
       },
       "subtypes": [
@@ -83,8 +83,8 @@
       "name": "Ondine, the Vat-Mother",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -143,8 +143,8 @@
       "name": "Vat Rat",
       "type": "unit",
       "cost": 1,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "rarity": "common",
       "region": "Gearhaven",
       "subtypes": [
@@ -160,8 +160,8 @@
       "name": "Willing Subject",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_death",
@@ -189,8 +189,8 @@
       "name": "Spare-Parts Golem",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 3,
+      "power": 5,
+      "health": 4,
       "keywords": [
         "tough"
       ],
@@ -221,8 +221,8 @@
       "name": "Acid Spitter",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "quick_attack"
       ],
@@ -443,8 +443,8 @@
       "name": "Stitched Hound",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 3,
+      "power": 5,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_death",
@@ -636,8 +636,8 @@
       "name": "Vat Intern",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_death",

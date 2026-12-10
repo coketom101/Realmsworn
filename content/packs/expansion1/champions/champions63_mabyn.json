@@ -96,12 +96,12 @@
           "reward": {
             "items": [
               {
-                "card": "expansion1:turn_the_page",
-                "item": "base:item_insight_rune"
+                "card": "expansion1:bookbinder",
+                "item": "base:item_whetstone"
               }
             ]
           },
-          "text": "Your Turn the Pages start with Insight Rune"
+          "text": "Your Bookbinders start with Whetstone (+2|+0)"
         },
         {
           "level": 24,

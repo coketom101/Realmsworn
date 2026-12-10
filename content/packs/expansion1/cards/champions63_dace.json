@@ -31,10 +31,10 @@
           ]
         }
       ],
-      "text": "Edgeplay: When summoned: Grant the cards at the edges of your hand +1|+1. Level up: You've played 6 cards from an edge of your hand.",
+      "text": "Edgeplay: When summoned: Grant the cards at the edges of your hand +1|+1. Level up: You've played 5 cards from an edge of your hand.",
       "level_up": {
         "counter": "edge_plays",
-        "at_least": 6,
+        "at_least": 5,
         "into": "expansion1:dace_2"
       },
       "subtypes": [
@@ -76,10 +76,10 @@
           ]
         }
       ],
-      "text": "When you play a card from an edge of your hand: Deal 1 to the weakest enemy. Level up: You've played 14 cards from an edge of your hand.",
+      "text": "When you play a card from an edge of your hand: Deal 1 to the weakest enemy. Level up: You've played 10 cards from an edge of your hand.",
       "level_up": {
         "counter": "edge_plays",
-        "at_least": 14,
+        "at_least": 10,
         "into": "expansion1:dace_3"
       },
       "subtypes": [

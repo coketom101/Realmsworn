@@ -123,7 +123,7 @@ func test_five_different_key_shards_win():
 func test_reprise_discount_counter_makes_copies_cheaper():
 	var gm = game()
 	gm.players[0]["counters"]["reprise_discount"] = 1
-	gm.players[0]["spent_spells"] = [X + "shout_for_more"]
+	gm.players[0]["spent_spells"] = [X + "wave_crash"]   # rules 6: Reprise spells such as Shout for More never come back
 	Effects.run_list(gm, [{"op": "reprise", "pick": "last"}], {"player": 0, "source": -1})
 	check(gm.players[0]["hand"].size() == 1, "a copy came back")
 	if gm.players[0]["hand"].size() == 1:

@@ -6,8 +6,8 @@
       "name": "Pascal Brightbow",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "champion": true,
       "keywords": [
         "expansion1:reprise"
@@ -18,12 +18,13 @@
           "effects": [
             {
               "op": "reprise",
-              "pick": "last"
+              "pick": "last",
+              "amount": 1
             }
           ]
         }
       ],
-      "text": "When summoned: Reprise your last spell. Level up: You have Reprised 3 spells.",
+      "text": "When summoned: Reprise your last spell, costing 1 less. Level up: You have Reprised 3 spells.",
       "level_up": {
         "counter": "reprises",
         "at_least": 3,
@@ -43,8 +44,8 @@
       "name": "Pascal, Twice-Encored",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -92,8 +93,8 @@
       "name": "Pascal, Maestro of the Tides",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -257,8 +258,8 @@
       "name": "Harbour Fiddler",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -289,8 +290,8 @@
       "name": "Choir of Gulls",
       "type": "unit",
       "cost": 3,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "expansion1:reprise"
       ],
@@ -330,7 +331,7 @@
         {
           "op": "damage",
           "target": "chosen",
-          "amount": 2
+          "amount": 3
         },
         {
           "op": "repeat",
@@ -346,12 +347,12 @@
             {
               "op": "damage",
               "target": "chosen",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
       ],
-      "text": "Deal 2 to an enemy.",
+      "text": "Deal 3 to an enemy.",
       "rarity": "common",
       "region": "Saltspire",
       "art": {
@@ -474,8 +475,8 @@
       "name": "Deckhand Drummer",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -507,8 +508,8 @@
       "name": "Tavern Tenor",
       "type": "unit",
       "cost": 2,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "expansion1:reprise"
       ],
@@ -549,7 +550,7 @@
         {
           "op": "damage",
           "target": "chosen",
-          "amount": 1
+          "amount": 2
         },
         {
           "op": "repeat",
@@ -565,12 +566,12 @@
             {
               "op": "damage",
               "target": "chosen",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
       ],
-      "text": "Deal 1 to an enemy.",
+      "text": "Deal 2 to an enemy.",
       "rarity": "common",
       "region": "Saltspire",
       "support_of": "expansion1:champ_pascal",

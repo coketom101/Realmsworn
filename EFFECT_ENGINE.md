@@ -461,7 +461,8 @@ Broad ideas from other card games rebuilt under our own names and rules (tools/c
   many other copies of itself (Power and Health add up), becomes its card's `coalesce_into` if any; counter
   `coalesced`, trigger `ally_coalesces`.
 - Op `reprise {pick, count, amount}` (Pascal): a spell you cast this battle (players.spent_spells) returns as a
-  Fleeting copy costing amount less; counter `reprise_discount` adds to the discount.
+  Fleeting copy costing amount less; counter `reprise_discount` adds to the discount. Rules 6 (Combat.SPILL_RULES):
+  spells that Reprise are passed over, so free copies can no longer loop through the deck.
 - Trigger `on_strike_unit` (Bane, Sorrel): the unit struck an enemy unit (event_unit is the struck unit).
 - Values `{"countdown": ...}` and `{"hand_distinct": subtype}` (Halja's five Key Shards).
 - Op `fuse {host: [card ids], partner}` (Partners, Orsolya and Imre): your ally whose base card is in host takes in
@@ -470,13 +471,16 @@ Broad ideas from other card games rebuilt under our own names and rules (tools/c
 - Op `harmonize {total, card}` (Aurick): your cheapest followers until their costs reach total are obliterated and
   `card` is summoned; nothing happens if they fall short. Counter `harmonized`.
 - Op `amalgam {count, card}` (Ondine): the newest `count` followers in your graveyard come back as one `card` with
-  their summed Power and Health and printed (non-stacking) keywords. Counter `amalgams`.
+  their summed Power and Health and printed (non-stacking) keywords. Counter `amalgams`. Rules 6: one fallen follower
+  is enough (it takes up to `count`); before, fewer than `count` did nothing.
 - Op `bide {card, rounds}` (Wilmot): the card waits that many Round Starts (players.biding), then goes off for free
   (units summoned, landmarks placed, spell effects run; Combat._free_play). Counter `bided`.
 - Op `spillover {below, count?}` (Ivo): a random non-champion deck card costing less than below is played for free
-  (a spell that needs a target goes to hand). Counter `spillovers`.
+  (a spell that needs a target goes to hand). Counter `spillovers`. Rules 6: a copy is played and the deck card
+  stays (before, it left the deck), and cards that Spill over themselves are not picked (no endless chain).
 - Card field `surge: N` (Ivo): when played, if you can pay N more, you do and condition `surged` is true for its
-  effects. Counter `surges`. Card field `shoulder: N` (Hilde): costs 1 less per ally on your board, up to N
+  effects. Counter `surges`. A play action with `"surge": false` skips the extra cost (the battle bar's SURGE chip,
+  main.surge_off); missing means true, so older saved moves replay the same. Card field `shoulder: N` (Hilde): costs 1 less per ally on your board, up to N
   (Combat.play_cost).
 - Edgeplay (Dace): condition `played_from_edge` (the card was the leftmost or rightmost in hand); hand cards
   `hand_edges`. Counter `edge_plays`.

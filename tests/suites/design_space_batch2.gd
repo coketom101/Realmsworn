@@ -89,14 +89,13 @@ func test_harmonize_amalgam_bide():
 	play(gm, [X + "call_and_answer"])
 	check(names(gm) == [X + "shanty_crew"], "two Tenors harmonized into a Shanty Crew: %s" % str(names(gm)))
 	var g2 = game()
+	# rules 6: Amalgam 3 takes what is there (tests/suites/design_space_fixes.gd has the older rule)
 	g2.players[0]["dead"] = [X + "vat_rat", X + "acid_spitter"]
 	play(g2, [X + "into_the_vat"])
-	check(names(g2).is_empty(), "Amalgam 3 with only 2 dead: nothing")
-	g2.players[0]["dead"].append(X + "vat_rat")
-	play(g2, [X + "into_the_vat"])
-	check(names(g2) == [X + "vat_amalgam"], "three dead became one")
+	check(names(g2) == [X + "vat_amalgam"], "Amalgam 3 with 2 dead: the two became one")
 	var pw = func(id): return int(g2.card(X + id).get("power", 0))
-	check(g2.power_of(g2.players[0]["board"][0]) == pw.call("vat_amalgam") + 2 * pw.call("vat_rat") + pw.call("acid_spitter"), "with all their Power")
+	check(g2.power_of(g2.players[0]["board"][0]) == pw.call("vat_amalgam") + pw.call("vat_rat") + pw.call("acid_spitter"), "with all their Power")
+	check(g2.players[0]["dead"].is_empty(), "the graveyard is used up")
 	var g3 = game()
 	play(g3, [X + "wait_for_it"])
 	g3._start_round()
@@ -111,7 +110,7 @@ func test_surge_and_spill_over():
 	gm.players[0]["mana"] = 6
 	play(gm, [X + "boiler_knight"])
 	check(gm.players[0]["mana"] == 0, "Surge paid 2 more (%d left)" % gm.players[0]["mana"])
-	check(names(gm).size() == 2 and gm.players[0]["deck"].is_empty(), "the Surge spilled a recruit out of the deck")
+	check(names(gm).size() == 2 and gm.players[0]["deck"].size() == 1, "the Surge spilled a copy of the recruit; the deck keeps it")
 	var g2 = game()
 	g2.players[0]["deck"] = ["base:recruit"]
 	g2.players[0]["mana"] = 4

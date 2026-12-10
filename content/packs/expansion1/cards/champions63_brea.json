@@ -88,11 +88,16 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
             }
           ]
         }
       ],
-      "text": "Round Start: Set a random Snare. When a Snare springs: Grant me +1|+1. Level up: 5 of your Snares have sprung.",
+      "text": "Round Start: Set a random Snare. When a Snare springs: Grant me +1|+1 and deal 1 to the enemy Nexus. Level up: 5 of your Snares have sprung.",
       "level_up": {
         "counter": "snares_sprung",
         "at_least": 5,
@@ -179,11 +184,16 @@
               "op": "damage",
               "target": "all_enemies",
               "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
             }
           ]
         }
       ],
-      "text": "Round Start: Set 2 random Snares. When a Snare springs: Deal 1 to all enemies.",
+      "text": "Round Start: Set 2 random Snares. When a Snare springs: Deal 1 to all enemies and 2 to the enemy Nexus.",
       "subtypes": [
         "witch"
       ],
@@ -328,8 +338,8 @@
       "name": "Reed Lurker",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "abilities": [
         {
           "trigger": "snare_sprung",
@@ -360,8 +370,8 @@
       "name": "Trapper's Apprentice",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 3,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -459,8 +469,8 @@
       "name": "Bog Hound",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "quick_attack"
       ],
@@ -526,8 +536,8 @@
       "name": "Marsh Watcher",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 4,
+      "power": 3,
+      "health": 5,
       "abilities": [
         {
           "trigger": "snare_sprung",
@@ -587,8 +597,8 @@
       "name": "Snare-Setter",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 4,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",

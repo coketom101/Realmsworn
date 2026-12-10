@@ -1024,7 +1024,7 @@ func is_midboss(n):
 # easy to go through a Nightmare with any champion"): higher Nexus per stop type (NEXUS_MULT), more growth per thing
 # held, and enemy strength from powers held (THREAT) in every adventure, a harder one (NIGHTMARE_THREAT) in
 # Nightmares. Battles that started before it (saved mid-battle) keep version 1: state combat "enemy_tuning".
-const ENEMY_TUNING = 4
+const ENEMY_TUNING = 5
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the
@@ -1056,6 +1056,14 @@ const NIGHTMARE_THREAT = {"start": 2.0, "per": 5.0, "max": 1.2, "stats": 0.58, "
 # "enemy_scaling_from" {"4": ...} in their content (Crown 62%, Ashen 68%), outside prestige runs ("prestige": false:
 # with it Bronze and Silver own-tier Crown fell from about 65% to 47%). Keep enemy effect numbers ("effects")
 # under the next rounding step: at 1.75x a printed 2 becomes 4 and Crown fell from 72% to 33% in one step.
+# Version 5 (10 Dec 2026, docs/balance/nightmare_opening_2026-12-10.md): in a Nightmare the Nexus growth from your
+# strength comes in over your first wins. The first battle is fought with the bare 20-card starting deck, but a
+# max-star champion's star and level powers already grew that enemy's Nexus by 120-150%, so slower decks ran out of
+# cards there (Nightmare Ashen Road: 157 of 188 deck-out losses at its first stop). The growth is capped at
+# "ramp_start" percent before your first win and "ramp_per_win" more per win after it, until the normal "max".
+# Enemy stats, effects, gems and powers stay as they were (the Nightmare threat is all there from the first stop).
+# An adventure can change both numbers (enemy_scaling or enemy_scaling_from); prestige runs keep their old tuning.
+const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
 
 func enemy_scaling():
 	var tuning = enemy_tuning()
@@ -1068,6 +1076,8 @@ func enemy_scaling():
 		out["stats_from_powers"] = ((NIGHTMARE_THREAT if tuning >= 3 else NIGHTMARE_THREAT_V2) if nightmare else THREAT).duplicate()
 	elif nightmare:
 		out["stats_from_powers"] = STATS_FROM_POWERS.duplicate()
+	if nightmare and tuning >= 5 and prestige_tier() <= 0:
+		out.merge(NIGHTMARE_RAMP)
 	_merge_scaling(out, adv.get("enemy_scaling", {}), v2)
 	# "enemy_scaling_from": {"<tuning>": {...}} changes that apply only from that enemy rules version on, so a battle
 	# saved before the change replays with the numbers it started with (feel pass, ENEMY_TUNING 4).
@@ -1127,7 +1137,10 @@ func enemy_scaling_percent():
 	var sc = enemy_scaling()
 	var pct = float(sc["per_power"]) * state.get("powers", []).size() + float(sc["per_support"]) * state.get("supports", []).size() \
 		+ float(sc["per_item"]) * run_items()
-	return clamp(pct, 0.0, max(0.0, float(sc["max"])))
+	var top = max(0.0, float(sc["max"]))
+	if sc.has("ramp_start"):   # Nightmares from enemy rules 5: the growth comes in over your first wins
+		top = min(top, max(0.0, float(sc["ramp_start"]) + float(sc.get("ramp_per_win", 0)) * int(state.get("stats", {}).get("wins", 0))))
+	return clamp(pct, 0.0, top)
 
 # The enemy's Nexus at a stop before the growth from your strength: the authored Nexus (plus a mutator's), times the
 # stop type's multiplier. `foe` is the enemy block in use (an event fight's own enemy counts as an encounter).

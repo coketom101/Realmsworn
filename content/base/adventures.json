@@ -11250,6 +11250,11 @@
             "stats": 1.15,
             "effects": 0.6
           }
+        },
+        "5": {
+          "prestige": false,
+          "ramp_start": 0,
+          "ramp_per_win": 100
         }
       }
     }

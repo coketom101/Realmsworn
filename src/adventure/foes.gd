@@ -20,6 +20,11 @@ extends RefCounted
 const Rng = preload("res://src/engine/rng.gd")
 
 const STOP_TYPES = ["encounter", "elite"]
+# A Nightmare's opening battles (the battle stops you can reach before any other battle: Nightmare Ashen Road's
+# forced first fight) are fought with the bare starting deck, so they never roll a slow foe of these personalities:
+# a control or defensive foe there (Hollow Archive's mill, Glacier Court's Frostbite and Stun every round) walled slow
+# decks until they ran out of cards (10 Dec 2026, docs/balance/nightmare_opening_2026-12-10.md). Later stops roll them.
+const SLOW_PERSONALITIES = ["control", "defensive"]
 const AUTHORED_WEIGHT = 2
 const REGION_WEIGHT = 3
 const NIGHTMARE_TIER_BONUS = 3
@@ -93,11 +98,13 @@ func rollable(adv, n) -> bool:
 	return typeof(e) == TYPE_DICTIONARY and not e.get("fixed", false) and not e.has("foe_rolled")
 
 # The foe a stop meets ("" = its own authored enemy). `seed_text` makes the roll differ per run and floor.
-func roll(adv, n, seed_text) -> String:
+func roll(adv, n, seed_text, opening = false) -> String:
 	var named = str(n.get("enemy", {}).get("foe", ""))
 	if named != "":
 		return named if db.foes.has(named) else ""
 	var ids = pool(adv, n["type"])
+	if opening:
+		ids = ids.filter(func(id): return not SLOW_PERSONALITIES.has(str(db.foes[id].get("personality", "midrange"))))
 	if ids.is_empty():
 		return ""
 	var total = AUTHORED_WEIGHT
@@ -113,6 +120,26 @@ func roll(adv, n, seed_text) -> String:
 		if pick < 0:
 			return id
 	return ""
+
+# Ids of the battle stops reachable from the adventure's start without passing another battle stop.
+static func opening_stops(adv, nodes) -> Array:
+	var by_id = {}
+	for n in nodes:
+		by_id[str(n.get("id", ""))] = n
+	var seen = {}
+	var out = []
+	var todo = adv.get("start", {}).get("nodes", []).duplicate()
+	while not todo.is_empty():
+		var id = str(todo.pop_front())
+		if seen.has(id) or not by_id.has(id):
+			continue
+		seen[id] = true
+		var n = by_id[id]
+		if typeof(n.get("enemy", null)) == TYPE_DICTIONARY:
+			out.append(id)
+			continue
+		todo.append_array(n.get("next", []))
+	return out
 
 # The stop's enemy block with the foe in it: the foe's deck, AI and starting state, the stop's Nexus, effect,
 # loot, items and powers (the foe's powers first).
@@ -157,10 +184,11 @@ func playable(enemy) -> Dictionary:
 # Rolls every rollable stop of `nodes` (changed in place). Returns how many stops met a foe.
 func cast(adv, nodes, seed_text) -> int:
 	var n_cast = 0
+	var first = opening_stops(adv, nodes) if adv.get("nightmare", false) else []
 	for n in nodes:
 		if not rollable(adv, n):
 			continue
-		var id = roll(adv, n, seed_text)
+		var id = roll(adv, n, seed_text, first.has(n.get("id", "")))
 		if id == "":
 			continue
 		n["enemy"] = enemy_with(n["enemy"], id)

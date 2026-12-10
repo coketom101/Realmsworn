@@ -23,6 +23,7 @@ CHAMP = re.compile(r"^(\S+:\S+).*: won (\d+)/(\d+)")
 DECKED = re.compile(r"^battles lost (\d+), by running out of cards (\d+)")
 FORMS = re.compile(r"^\s+(\S+:\S+) level-ups: first in (\d+) of (\d+) battles, second in (\d+)")
 FAST = re.compile(r"^fast wins (\S+) (\d+) (\d+)")
+DECKED_AT = re.compile(r"^decked at (\S+) (\d+)")
 ROUNDS = re.compile(r"^rounds (\S+)\s+won\s+(\d+) battles: average round ([\d.]+) \(longest (\d+)\), enemy Nexus at start ([\d.]+), by round 3 (\d+), round 8\+ (\d+), Nexus lost (\d+)")
 
 
@@ -72,6 +73,7 @@ def add_up(outs):
     rounds = {}
     lost = decked = 0
     fast = {}
+    decked_at = {}
     for out in outs:
         for line in out.splitlines():
             m = FAST.match(line)
@@ -81,6 +83,9 @@ def add_up(outs):
             if m:
                 lost += int(m.group(1))
                 decked += int(m.group(2))
+            m = DECKED_AT.match(line)
+            if m:
+                decked_at[m.group(1)] = decked_at.get(m.group(1), 0) + int(m.group(2))
             m = FORMS.match(line)
             if m:
                 forms[m.group(1)] = [int(m.group(2)), int(m.group(3)), int(m.group(4))]
@@ -102,7 +107,7 @@ def add_up(outs):
                 r["long"] += int(m.group(7))
                 r["lost"] += int(m.group(8))
     return {"won": won, "played": played, "champs": champs, "forms": forms, "rounds": rounds, "lost": lost,
-            "decked": decked, "fast": fast}
+            "decked": decked, "fast": fast, "decked_at": decked_at}
 
 
 def report(adv, extra, res, dump=None):
@@ -114,6 +119,9 @@ def report(adv, extra, res, dump=None):
         print("  %-9s %5d battles won: round %.1f (longest %d), enemy Nexus %.0f, by round 3 %.0f%%, 8+ rounds %.0f%%, your Nexus lost %.1f"
               % (k, r["n"], r["rounds"] / n, r["max"], r["nexus"] / n, 100.0 * r["short"] / n, 100.0 * r["long"] / n, r["lost"] / n))
     print("  battles lost %d, %d of them by running out of cards" % (lost, decked))
+    decked_at = res.get("decked_at", {})
+    if decked_at:
+        print("  out of cards at: " + ", ".join("%s %d" % kv for kv in sorted(decked_at.items(), key=lambda kv: -kv[1])))
     champs.sort()
     if dump:
         with open(dump, "w", encoding="utf-8") as f:

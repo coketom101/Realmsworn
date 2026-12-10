@@ -122,7 +122,7 @@ func test_balanced_scales_each_source_on_its_own():
 	check(bal.effect_amount(0, 10, ctxs["star"]) == 6, "Balanced stars: x0.6")
 	check(bal.effect_amount(0, 10, ctxs["relic"]) == 6, "Balanced relics: x0.6")
 	check(bal.effect_amount(0, 10, ctxs["item"]) == 6, "Balanced items: x0.6")
-	check(bal.players[0]["nexus"] == 20 and pf.players[0]["nexus"] == 30, "Nexus: printed at Balanced, x1.5 at Power Fantasy")
+	check(bal.players[0]["nexus"] == 26 and pf.players[0]["nexus"] == 30, "Nexus: x1.3 at Balanced (phase 5), x1.5 at Power Fantasy")
 	check(bal.players[1]["nexus"] == 20 and pf.players[1]["nexus"] == 16, "enemy Nexus: printed at Balanced, x0.8 at Power Fantasy")
 	completed = true
 

@@ -1,8 +1,8 @@
 """Runs tools/simulate_adventure.gd split over several Godot processes and adds the results up.
 
-python tools/balance_sweep.py <adventure_id> [runs] [jobs=4] [dump=<file.json>] [any simulate_adventure.gd args ...]
+python tools/balance_sweep.py <adventure_id> [runs] [jobs=4] [sample=N] [dump=<file.json>] [any simulate_adventure.gd args ...]
 
-dump= writes each champion's wins and runs as JSON (for comparing groups of champions); add "forms" to also dump
+sample=N plays every N-th champion only (quicker checks). dump= writes each champion's wins and runs as JSON (for comparing groups of champions); add "forms" to also dump
 how often each champion levelled up (battles with a first level-up, battles played, battles with a second).
 
 Prints won/played over all champions, the champions that lost most, and the "rounds" lines summed over every part
@@ -22,14 +22,24 @@ GODOT = os.environ.get("GODOT", "godot")
 CHAMP = re.compile(r"^(\S+:\S+).*: won (\d+)/(\d+)")
 DECKED = re.compile(r"^battles lost (\d+), by running out of cards (\d+)")
 FORMS = re.compile(r"^\s+(\S+:\S+) level-ups: first in (\d+) of (\d+) battles, second in (\d+)")
+FAST = re.compile(r"^fast wins (\S+) (\d+) (\d+)")
 ROUNDS = re.compile(r"^rounds (\S+)\s+won\s+(\d+) battles: average round ([\d.]+) \(longest (\d+)\), enemy Nexus at start ([\d.]+), by round 3 (\d+), round 8\+ (\d+), Nexus lost (\d+)")
 
 
-def run_part(adv, runs, extra, part, jobs):
+def run_part(adv, runs, extra, part, parts):
     env = dict(os.environ, XDG_DATA_HOME=tempfile.mkdtemp(prefix="sweep"))
     cmd = [GODOT, "--headless", "--path", ROOT, "-s", "tools/simulate_adventure.gd", "--", str(runs), adv, "rounds",
-           "shard=%d/%d" % (part, jobs)] + extra
+           "shard=%d/%d" % (part, parts)] + extra
     return subprocess.run(cmd, capture_output=True, text=True, env=env).stdout
+
+
+def sweep(adv, runs, extra, jobs=4, sample=1):
+    """Runs the sweep and returns the added-up numbers (used by tools/balance_loop.py).
+    sample=N plays every N-th champion only (parts 1..jobs of jobs*N)."""
+    parts = jobs * max(1, sample)
+    with ThreadPoolExecutor(jobs) as pool:
+        outs = list(pool.map(lambda p: run_part(adv, runs, extra, p, parts), range(1, jobs + 1)))
+    return add_up(outs)
 
 
 def main():
@@ -37,6 +47,7 @@ def main():
     adv = args[0]
     runs = int(args[1]) if len(args) > 1 and args[1].isdigit() else 2
     jobs = 4
+    sample = 1
     dump = None
     extra = []
     for a in args[1:]:
@@ -44,19 +55,28 @@ def main():
             continue
         if a.startswith("jobs="):
             jobs = int(a[5:])
+        elif a.startswith("sample="):
+            sample = int(a[7:])
         elif a.startswith("dump="):
             dump = a[5:]
         else:
             extra.append(a)
-    with ThreadPoolExecutor(jobs) as pool:
-        outs = list(pool.map(lambda p: run_part(adv, runs, extra, p, jobs), range(1, jobs + 1)))
+    r = sweep(adv, runs, extra, jobs, sample)
+    report(adv, extra, r, dump)
+
+
+def add_up(outs):
     won = played = 0
     champs = []
     forms = {}
     rounds = {}
     lost = decked = 0
+    fast = {}
     for out in outs:
         for line in out.splitlines():
+            m = FAST.match(line)
+            if m:
+                fast[m.group(1)] = [int(m.group(2)), int(m.group(3))]
             m = DECKED.match(line)
             if m:
                 lost += int(m.group(1))
@@ -81,6 +101,13 @@ def main():
                 r["short"] += int(m.group(6))
                 r["long"] += int(m.group(7))
                 r["lost"] += int(m.group(8))
+    return {"won": won, "played": played, "champs": champs, "forms": forms, "rounds": rounds, "lost": lost,
+            "decked": decked, "fast": fast}
+
+
+def report(adv, extra, res, dump=None):
+    won, played, champs, forms, rounds = res["won"], res["played"], res["champs"], res["forms"], res["rounds"]
+    lost, decked = res["lost"], res["decked"]
     print("%s %s: won %d/%d (%.1f%%) over %d champions" % (adv, " ".join(extra), won, played, 100.0 * won / max(1, played), len(champs)))
     for k, r in sorted(rounds.items()):
         n = max(1, r["n"])
@@ -92,6 +119,9 @@ def main():
         with open(dump, "w", encoding="utf-8") as f:
             # [wins, runs] plus, with the "forms" argument, [battles with a first level-up, battles, with a second]
             json.dump({c[2]: [c[0], c[1]] + forms.get(c[2], []) for c in champs}, f, indent=1, sort_keys=True)
+    fast = sorted(res.get("fast", {}).items(), key=lambda kv: -kv[1][0])[:12]
+    if fast:
+        print("  won by round 3 (enemy Nexus still up): " + ", ".join("%s %d (%d)" % (c.split(":")[1], v[0], v[1]) for c, v in fast))
     weakest = [c for c in champs if c[0] < c[1]][:8]
     if weakest:
         print("  most losses: " + ", ".join("%s %d/%d" % (c[2].split(":")[1], c[0], c[1]) for c in weakest))

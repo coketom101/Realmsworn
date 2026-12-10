@@ -14,6 +14,7 @@ extends RefCounted
 # tabs choose the champion (Champion) and the Journey leg or adventure (Adventure) in place, and set everything else
 # a run takes: relics and treasure, stars, Mark, the champion's own looks (card back, board, Nexus, pet; Looks),
 # the deck, and curses and a duo partner (Options). The paged picture choice is still one tap away.
+const PowerDials = preload("res://src/engine/power_dials.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
@@ -982,6 +983,11 @@ func _power_section(body):
 	b1.name = "SetupPowerBalanced"
 	var b2 = UITheme.chip(ui._add_button(row, ui.power_preset_name() if not bal else "Power Fantasy", _set_power.bind(false)), not bal)
 	b2.name = "SetupPowerFantasy"
+	var now = PowerDials.choice(db(), ui.profile.get("settings", {}))
+	if now["preset"] != PowerDials.CLASSIC:   # every dial's step, so a Custom choice is readable here too
+		var dials = ui._add_label(body, PowerDials.describe(db(), now.get("steps", {})), 11, UITheme.DIM)
+		dials.name = "SetupPowerDials"
+		dials.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _set_power(balanced):
 	if balanced != ui.is_balanced():

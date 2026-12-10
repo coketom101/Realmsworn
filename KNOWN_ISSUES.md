@@ -611,8 +611,8 @@
 - World map pins are placed by hand in assets/maps/world_maps.json; a new region or set without a place fails tests/suites/poc_menus.gd.
 
 ## Power dials (2026-12-09)
-- Balanced numbers are untuned first guesses until the balance loop (phase 5) runs. Card text shows dialled numbers for Deal/Heal/Drain and +P|+H only; other numbers in text (counts, costs) stay as printed.
-- Difficulty tiers start at 1.0 everywhere (no change) until phase 5 tunes them; tier numbers apply to every preset, Power Fantasy included, only once you change them.
+- Balanced numbers come from the balance loop's sims (tools/balance_loop.py, the AI on Easy playing both sides with every champion at level 30 and max stars), not from people playing; the targets in tools/balance_targets.json are first guesses at "fair but winnable". Fast Nexus-damage champions (Ottoline, Vosk, Tilda, Dagny, Seren) still win about 3-4% of Balanced battles by Round 3. Card text shows dialled numbers for Deal/Heal/Drain and +P|+H only; other numbers in text (counts, costs) stay as printed.
+- The DIFFICULTY TIERS panel starts at 1.0 everywhere; the Balanced steps carry their own per-tier numbers on top (Power Fantasy has none). Panel numbers apply to every preset, Power Fantasy included, only once you change them.
 - Custom dial choices pay no reward bonus (only the Balanced preset pays +25%).
 - The Enemies dial raises the AI level only on its Hard (Normal) and Brutal (Hard) steps; the setting still decides when it is higher. Balanced leaves it alone: with Normal AI the first sims fell from 76% to 42% of max-star Ashen Road runs won.
 

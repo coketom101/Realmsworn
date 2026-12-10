@@ -793,7 +793,9 @@ func _on_battle_done():
 	var node_type = ""
 	if run.current_node() != null:
 		node_type = str(run.current_node().get("type", ""))
-	RunRecap.add_battle(run.state, RunRecap.battle_summary(game, ME, battle_name, node_type))
+	var frozen = run.state.get("combat", {}).get("power_dials", {})
+	var power = str(frozen.get("name", "")) if typeof(frozen) == TYPE_DICTIONARY else ""
+	RunRecap.add_battle(run.state, RunRecap.battle_summary(game, ME, battle_name, node_type, power))
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 else 0
 	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
 	save_run()

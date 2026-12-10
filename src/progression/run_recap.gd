@@ -8,7 +8,8 @@ const MAX_BATTLES = 80
 const MAX_HIGHLIGHTS = 5
 
 # One finished battle, from side `me`'s point of view. node_type: normal, elite, miniboss, boss ("" if unknown).
-static func battle_summary(game, me, name, node_type = "") -> Dictionary:
+# power: the name of the power setting the battle was frozen with (power dials: "Balanced", "Power Fantasy", "Custom"; "" = none).
+static func battle_summary(game, me, name, node_type = "", power = "") -> Dictionary:
 	var mine = game.players[me]
 	var foe = game.players[1 - me]
 	var k = mine.get("counters", {})
@@ -19,7 +20,8 @@ static func battle_summary(game, me, name, node_type = "") -> Dictionary:
 		"dealt": int(foe.get("nexus_lost", 0)), "taken": int(mine.get("nexus_lost", 0)),
 		"best_hit": int(foe.get("biggest_hit", 0)), "cards": int(k.get("cards_played", 0)),
 		"spells": int(k.get("spells_cast", 0)), "levelups": int(k.get("champion_levelups", 0)),
-		"kills": int(k.get("enemies_died", 0)), "strikes": int(k.get("nexus_strikes", 0)), "plays": plays}
+		"kills": int(k.get("enemies_died", 0)), "strikes": int(k.get("nexus_strikes", 0)), "plays": plays,
+		"power": str(power)}
 
 # Adds a battle summary to the run (oldest first; very long runs such as Endless keep the newest MAX_BATTLES).
 static func add_battle(state, summary) -> void:
@@ -119,6 +121,15 @@ static func powers_picked(state, db) -> Array:
 		out.append({"id": str(id), "name": str(pw.get("name", id)), "rarity": str(pw.get("rarity", "")), "text": str(pw.get("text", ""))})
 	return out
 
+# The power settings the run's battles were played on, in the order first used (power dials; [] before the dials).
+static func power_names(state) -> Array:
+	var out = []
+	for b in battles(state):
+		var n = str(b.get("power", ""))
+		if n != "" and not out.has(n):
+			out.append(n)
+	return out
+
 # The compact entry the run history keeps. status: the run's status ("won", "lost") or "abandoned".
 static func history_entry(state, db, time, status = "") -> Dictionary:
 	var st = status if status != "" else str(state.get("status", ""))
@@ -146,4 +157,5 @@ static func history_entry(state, db, time, status = "") -> Dictionary:
 		"heat": int(state.get("heat", 0)), "floor": int(state.get("floor", 0)), "nexus": int(state.get("nexus", 0)),
 		"max_nexus": int(state.get("max_nexus", 0)), "stats": state.get("stats", {}).duplicate(true), "totals": totals(state),
 		"highlights": highlights(state, db), "powers": powers_picked(state, db), "relics": relics, "battles": compact,
+		"power": power_names(state),
 		"xp": int(state.get("result", {}).get("xp", state.get("xp", 0)))}

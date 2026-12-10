@@ -1,0 +1,127 @@
+{
+  "about": "Targets for the Balanced power setting (Thomas, 2026-12-09). tools/balance_loop.py runs each scenario with tools/balance_sweep.py and checks its numbers. Ranges are [low, high] and inclusive. Power Fantasy is never tuned by this loop.",
+  "common_args": [
+    "level=30",
+    "stars",
+    "enemy_ai=easy",
+    "dials=balanced"
+  ],
+  "scenarios": [
+    {
+      "id": "normal_max_stars",
+      "name": "Normal adventure, max stars",
+      "adventure": "base:adv_ashen_road",
+      "runs": 1,
+      "sample": 2,
+      "targets": {
+        "win_rate": [
+          75,
+          90
+        ],
+        "avg_round": [
+          7,
+          9
+        ],
+        "by_round_3": [
+          0,
+          3
+        ],
+        "deck_outs": [
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "id": "mid_max_stars",
+      "name": "5-star adventure, max stars",
+      "adventure": "base:adv_crown_of_ash",
+      "runs": 1,
+      "sample": 3,
+      "targets": {
+        "win_rate": [
+          70,
+          90
+        ],
+        "avg_round": [
+          7,
+          9
+        ],
+        "by_round_3": [
+          0,
+          3
+        ],
+        "deck_outs": [
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "id": "nightmare_8",
+      "name": "Nightmare 8, max stars",
+      "adventure": "base:adv_nightmare_ashen_road",
+      "runs": 1,
+      "sample": 3,
+      "targets": {
+        "win_rate": [
+          55,
+          75
+        ],
+        "avg_round": [
+          7,
+          10
+        ],
+        "by_round_3": [
+          0,
+          3
+        ],
+        "deck_outs": [
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "id": "hardest",
+      "name": "Hardest Nightmare, max stars",
+      "adventure": "base:adv_nightmare_crown",
+      "runs": 1,
+      "sample": 1,
+      "targets": {
+        "win_rate": [
+          50,
+          60
+        ],
+        "avg_round": [
+          7,
+          10
+        ],
+        "by_round_3": [
+          0,
+          3
+        ],
+        "deck_outs": [
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "id": "passive",
+      "name": "A player who does nothing",
+      "adventure": "base:adv_ashen_road",
+      "runs": 1,
+      "sample": 4,
+      "args": [
+        "player_ai=passive"
+      ],
+      "targets": {
+        "win_rate": [
+          0,
+          10
+        ]
+      }
+    }
+  ]
+}

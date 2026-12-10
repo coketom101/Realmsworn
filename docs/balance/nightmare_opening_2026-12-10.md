@@ -43,7 +43,24 @@ Tried first: ramp 50 + 25 per win (first-battle deck-outs in the sample 63 -> 46
 | 12-seed sample before | 259/408 | 89 | 63 |
 | 12-seed sample after (shipped, +50 per win) | 270/408 | 56 | 38 |
 
-CROWN_RESULTS
+In the whole-roster run the ramp was still +25 per win; the shipped +50 gave the same deck-out numbers in the sample
+with later battles a little harder, so expect about 74-75%.
+
+## The Crown of Ash
+
+The Nightmare Crown of Ash had the same wall at its two opening battles (a1/a2, both reachable from the start): its
+stops already start at 10 x 2.2 + 6 = 28 Nexus, so even 50% growth left 42. Its content now sets
+`enemy_scaling_from {"5": {"ramp_start": 0, "ramp_per_win": 100, "prestige": false}}`: no growth before the first
+win (28, near Ashen Road's opening 28-29), 100% after one, the full 150% after two (its mid-boss c1 comes after one).
+
+| Nightmare Crown of Ash, max stars, 12-seed sample | runs won | deck-out losses | at a1/a2 |
+|---|---|---|---|
+| before | 245/408 (60.0%) | 147 | 127 |
+| shared ramp only (50 / +50) | 248/408 | 116 | 93 |
+| shipped (0 / +100) | 263/408 (64.5%) | 86 | 58 |
+
+The other Nightmares (Hollowfen, Gauntlet, the pack Nightmares) take the shared ramp; their first battles start at
+7-10 authored Nexus, below Ashen Road's.
 
 The first-battle deck-outs left are a few champions that burn through their own 20-card deck by round 4-10 against
 any foe (sample: Hollowmaw, Jalena, Thale, Cyrene, Teodric, Nyx, Rhoswen, Sabine, Morel); that is the champions'

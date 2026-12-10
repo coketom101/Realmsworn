@@ -70,3 +70,18 @@ func test_an_adventure_can_change_the_ramp():
 	check(is_equal_approx(run.enemy_scaling_percent(), min(15.0 * float(sc["per_power"]), float(sc["max"]))), "a ramp at the cap turns it off")
 	adv["enemy_scaling_from"].erase("5")
 	completed = true
+
+func test_the_crown_opens_on_its_own_nexus():
+	# The Crown of Ash's stops already start higher (x2.2 + 6), so its opening battles take no growth at all; that
+	# puts them near Nightmare Ashen Road's opening Nexus.
+	var crown = _battle("base:adv_nightmare_crown", "a1")
+	var base = crown.enemy_base_nexus(crown.node("a1"))
+	check(crown.enemy_scaling_percent() == 0.0 and int(crown.encounter_config()["enemy"]["nexus"]) == base, "Crown first battle: %d Nexus, no growth" % base)
+	crown.state["stats"]["wins"] = 1
+	check(is_equal_approx(crown.enemy_scaling_percent(), 100.0), "one win later it grows again")
+	var ashen = _battle(ADV, "a1")
+	var ashen_nexus = int(ashen.encounter_config()["enemy"]["nexus"])
+	check(abs(ashen_nexus - base) <= 4, "close to Ashen Road's first battle (%d)" % ashen_nexus)
+	var old = _battle("base:adv_nightmare_crown", "a1", 4)
+	check(int(old.encounter_config()["enemy"]["nexus"]) > base, "a battle saved under rules 4 keeps its grown Nexus")
+	completed = true

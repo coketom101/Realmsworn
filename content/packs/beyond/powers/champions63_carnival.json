@@ -96,7 +96,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "When you summon a Balloon, grant it Challenger.",
+      "text": "When you summon a Balloon, grant it Challenger. When a Balloon pops, create a Fleeting copy of the card it copied.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -112,6 +112,16 @@
             {
               "type": "event_card_subtype",
               "subtype": "balloon"
+            }
+          ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "copy_to_hand",
+              "count": 1,
+              "fleeting": true
             }
           ]
         }

@@ -4395,3 +4395,6 @@ band   kind    cards  items  made for it
 - Identity items: item field `adds_subtypes` (CardDB._apply_item; schema, Godot validator) makes a unit a Knight, Beast, Pirate, Wraith, Smith, Mage or Soldier too, each with a rule of its own; Patchwork Heraldry adds four.
 - Spell and landmark items: Encore Ribbon (costs 1 more, the spell happens twice), Tithe Glyph, Cornerstone Rune, Beacon Brazier.
 - Tests tests/suites/distinct_items.gd.
+
+## 4-star verbs (2026-12-10, uniqueness report direction 5)
+- The plainest 4-stars only handed each summoned ally a keyword. tools/star_tools.py `_verbs()` keeps that and adds a verb from the report's menu: Oswin (Threshold: Deep turns on with 5 more cards left), Hadda (Double: Tough blocks 1 more), Dain (Threshold: 3+ allies, Rivalry allies +1|+1 each Round Start), Lumen Rae (Double: every Hype gain is 1 more), Moxie (Copy: a popped Balloon leaves a Fleeting copy of its card), Tiko and Mother Caldera (Reach: the keyword goes Everywhere, hand and deck too). Never weaker. Tests in tests/suites/star_tools.gd.

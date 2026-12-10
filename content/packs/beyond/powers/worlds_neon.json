@@ -1536,7 +1536,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "When you summon an ally, give it 2 Hype.",
+   "text": "When you summon an ally, give it 2 Hype. Whenever an ally gains Hype, it gains 1 more.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1546,6 +1546,17 @@
        "target": "event_unit",
        "keyword": "beyond:hype",
        "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "beyond:hype",
+       "rule": "stacks",
+       "amount": 1
       }
      ]
     }

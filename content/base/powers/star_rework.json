@@ -3393,7 +3393,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oswin",
-      "text": "When you summon an ally, grant it Deep.",
+      "text": "When you summon an ally, grant it Deep. Deep turns on with 5 more cards left in your deck.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -3403,6 +3403,17 @@
               "target": "event_unit",
               "keyword": "deep",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "deep",
+              "rule": "threshold",
+              "amount": 5
             }
           ]
         }

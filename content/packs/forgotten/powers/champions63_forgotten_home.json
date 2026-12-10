@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jarek",
-      "text": "Game Start: Add 1 Shield toward my level-up. When you summon an ally, lay an Underlay under it.",
+      "text": "Game Start: Add 1 Shield toward my level-up. When you summon an ally, lay an Underlay under it and grant it Barrier this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -26,6 +26,12 @@
               "op": "mark_spot",
               "target": "event_unit",
               "keyword": "forgotten:underlay"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "barrier",
+              "duration": "round"
             }
           ]
         }
@@ -60,7 +66,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jarek",
-      "text": "When you summon an ally, lay a Thick Pile under it and grant it +1|+0.",
+      "text": "When you summon an ally, lay a Thick Pile under it and grant it +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -73,8 +79,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 0,
+              "power": 2,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -87,7 +93,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jarek",
-      "text": "Round Start: Grant your Household allies Barrier this round.",
+      "text": "Round Start: Grant your allies Barrier this round and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -96,8 +102,12 @@
               "op": "grant_keyword",
               "target": "all_allies",
               "keyword": "barrier",
-              "duration": "round",
-              "with_subtype": "household"
+              "duration": "round"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
             }
           ]
         }
@@ -109,11 +119,24 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jarek",
-      "text": "Jarek carries Knee-Kicker (+2|+2, Tough, Regeneration). When a Rug springs under an ally, grant your other allies +1|+0.",
+      "text": "Jarek carries Knee-Kicker (+2|+2, Tough, Regeneration). When a Rug springs under an ally, grant it +1|+1 and Overwhelm and your other allies +1|+0.",
       "abilities": [
         {
           "trigger": "spot_springs",
           "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
             {
               "op": "buff",
               "target": "all_allies",
@@ -136,7 +159,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jarek",
-      "text": "When an ally's Barrier breaks, grant your allies +1|+1 and heal them 1.",
+      "text": "When an ally's Barrier breaks, grant your allies +2|+1, heal them 1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_barrier_breaks",
@@ -144,13 +167,18 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 1,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "all_allies",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 1
             }
           ]
@@ -361,7 +389,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_professor",
-      "text": "When you summon a follower, study every enemy.",
+      "text": "When you summon a follower, study every enemy and grant the follower +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -369,6 +397,13 @@
             {
               "op": "study",
               "target": "all_enemies"
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -408,7 +443,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_professor",
-      "text": "When you summon a follower, grant it a Notebook keyword.",
+      "text": "When you summon a follower, grant it a Notebook keyword and Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -417,6 +452,12 @@
               "op": "grant_studied",
               "target": "event_unit",
               "count": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -433,7 +474,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_professor",
-      "text": "When you summon a follower, grant it Antidote.",
+      "text": "When you summon a follower, grant it Antidote. Round Start: Cleanse your allies.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -450,6 +491,15 @@
               "type": "event_is_other"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "cleanse",
+              "target": "all_allies"
+            }
+          ]
         }
       ]
     },
@@ -459,7 +509,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_professor",
-      "text": "the Professor carries Cracked Reading Glasses (+1|+2, SpellShield, Regeneration). Round Start: Grant your followers +1|+0 for each 3 Notebook keywords, up to 3.",
+      "text": "the Professor carries Cracked Reading Glasses (+1|+2, SpellShield, Regeneration). Round Start: Grant your followers +1|+1 for each 2 Notebook keywords, up to 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -474,13 +524,25 @@
                       {
                         "count": "notebook"
                       },
-                      3
+                      2
                     ]
                   },
-                  3
+                  4
                 ]
               },
-              "health": 0,
+              "health": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "count": "notebook"
+                      },
+                      2
+                    ]
+                  },
+                  4
+                ]
+              },
               "duration": "permanent"
             }
           ]
@@ -493,7 +555,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_professor",
-      "text": "Round Start: Grant every ally a Notebook keyword. Your allies have Antidote.",
+      "text": "Round Start: Grant every ally a Notebook keyword and +1|+1. Your allies have Antidote.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -502,6 +564,13 @@
               "op": "grant_studied",
               "target": "all_allies",
               "count": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             },
             {
               "op": "grant_keyword",

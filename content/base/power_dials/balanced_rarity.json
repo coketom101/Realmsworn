@@ -1,0 +1,41 @@
+{
+ "schema_version": 1,
+ "power_dials": [
+  {
+   "id": "base:sheet_balanced_rarity",
+   "name": "Balanced power rarities",
+   "description": "Universal adventure powers offered at another rarity on the lower steps of the Adventure powers dial (rule rarity_sheet). Written by tools/rarity_check.py from tools/power_sim.gd at the Balanced dials; Power Fantasy keeps every printed rarity.",
+   "rarities": {
+    "base:power_ancestor_bell": "epic",
+    "base:power_callused_hands": "rare",
+    "base:power_chaos_wake": "epic",
+    "base:power_dice_of_war": "epic",
+    "base:power_exposed_weakness": "epic",
+    "base:power_fog_cloak": "epic",
+    "base:power_forge_breath": "epic",
+    "base:power_gamblers_coin": "epic",
+    "base:power_gleaming_aegis": "epic",
+    "base:power_jesters_luck": "rare",
+    "base:power_lantern_ward": "epic",
+    "base:power_late_bloom": "epic",
+    "base:power_lone_lantern": "rare",
+    "base:power_lucky_star": "rare",
+    "base:power_marked_prey": "epic",
+    "base:power_moss_poultice": "rare",
+    "base:power_nesting_straw": "epic",
+    "base:power_overgrown_garden": "epic",
+    "base:power_packrats_pouch": "rare",
+    "base:power_rivals_mark": "epic",
+    "base:power_roll_call_bell": "rare",
+    "base:power_rune_lattice": "rare",
+    "base:power_seed_packet": "rare",
+    "base:power_storm_omen": "epic",
+    "base:power_sunken_hymn": "epic",
+    "base:power_trampling_hooves": "rare",
+    "base:power_verdant_pulse": "epic",
+    "base:power_warm_springs": "epic",
+    "base:power_wild_gift": "epic"
+   }
+  }
+ ]
+}

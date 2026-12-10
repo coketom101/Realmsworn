@@ -4198,3 +4198,8 @@ band   kind    cards  items  made for it
 ```
 - The report also lists plain stat items with no cost band (13 of 614 offerable items, all +2|+2 or smaller), so no stat item needed a band.
 - Tests tests/suites/big_card_items.gd.
+## Rarity check of adventure powers (2026-12-10, patch-notes research idea 6)
+- Riot's balance patches move a power's rarity before they touch its numbers. tools/power_sim.gd takes `dials=<preset>` now, and tools/rarity_check.py reads its csv rows (one per shard), ranks every general universal power inside its rarity by its win-rate change and moves clear outliers one rarity (at least the next rarity's median and 6 points over its own). Legendaries never move; powers that ask for a deck or lean on a synergy only move up (the sim plays them on champions they don't fit).
+- The moves are a power dials rarity sheet, content/base/power_dials/balanced_rarity.json (base:sheet_balanced_rarity), named by the new rule `rarity_sheet` on the Balanced step of the Adventure powers dial. AdventureRun.power_rarity reads it for offer weights, "rare or better" offers, comeback offers and shop prices. Power Fantasy offers are unchanged.
+- First run (Balanced, 237 powers x 48 games): 29 moved up (10 common -> rare, 19 rare -> epic), none down; report docs/balance/rarity_check_2026-12-10.md. Re-run after power batches: three power_sim shards with `universal dials=balanced csv=...`, then rarity_check.py.
+- Tests tests/suites/rarity_sheet.gd, tests/test_rarity_check.py.

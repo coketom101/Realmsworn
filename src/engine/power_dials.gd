@@ -27,6 +27,8 @@ extends RefCounted
 #   star_cards_round                   star powers draw or create at most this many cards a round
 #   relic_ascended (false)             Ascended relics play at the rank below (their effects fire once)
 #   legendary_weight                   multiplier on how often legendary adventure powers are offered
+#   rarity_sheet                       a power_dials entry with "rarities" {power id: rarity}: powers are offered at
+#                                      that rarity (AdventureRun.power_rarity; tools/rarity_check.py writes it)
 #   items_per_card, item_scope         reward items: at most this many on a card; "card" = only on the copy picked
 #   ai_level (Enemies dial)            the lowest AI level the dial's battles play at (main.ai_level)
 # resolve() folds the chosen steps into one frozen block per side; a battle takes it as config "power_dials"

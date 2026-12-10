@@ -859,6 +859,7 @@ DIAL_RULES = {
     "star_cards_round": lambda v: isinstance(v, int) and 0 <= v <= 10,
     "relic_ascended": lambda v: isinstance(v, bool),
     "legendary_weight": lambda v: isinstance(v, (int, float)) and 0 <= v <= 10,
+    "rarity_sheet": lambda v: isinstance(v, str) and ":" in v,
     "items_per_card": lambda v: isinstance(v, int) and 1 <= v <= 20,
     "item_scope": lambda v: v in ("card", "all_copies"),
     "ai_level": lambda v: v in ("easy", "normal", "hard"),
@@ -927,6 +928,8 @@ def validate_power_dials(entries, keyword_ids):
                             errs.append(f"{sid}: unknown rule {rk} (known: {', '.join(sorted(DIAL_RULES))})")
                         elif not DIAL_RULES[rk](rv):
                             errs.append(f"{sid}: rule {rk} has a bad value {rv!r}")
+                        elif rk == "rarity_sheet" and not any(x.get("id") == rv and isinstance(x.get("rarities"), dict) for x in entries):
+                            errs.append(f"{sid}: rarity_sheet {rv} is not a power_dials rarity sheet entry")
                         elif owner.setdefault((side, "rules." + rk), did) != did:
                             errs.append(f"{sid}: rule {rk} already belongs to {owner[(side, 'rules.' + rk)]}")
                     continue
@@ -950,6 +953,12 @@ def validate_power_dials(entries, keyword_ids):
                 seen.add(t["id"])
                 if not (isinstance(t.get("min"), int) and isinstance(t.get("max"), int) and 0 <= t["min"] <= t["max"] <= 10):
                     errs.append(f"{pid}: tier {t['id']} needs min <= max, 0-10")
+            continue
+        if isinstance(e.get("rarities"), dict):
+            # a power rarity sheet (tools/rarity_check.py): {power id: rarity}, read by the rule rarity_sheet
+            for rid, r in e["rarities"].items():
+                if r not in ("common", "rare", "epic", "legendary"):
+                    errs.append(f"{pid}: rarity of {rid} must be common, rare, epic or legendary")
             continue
         if isinstance(e.get("sheet"), dict):
             # a card sheet (tools/card_sheet.py): {card id: {power, health, effects}}

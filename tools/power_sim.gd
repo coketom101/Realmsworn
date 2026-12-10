@@ -13,6 +13,8 @@ extends SceneTree
 #   fit=path: a JSON {power id: [champion ids]}: play only those powers, each with its own champions (synergy powers
 #     measured where they fit)
 #   csv=path: also write one row per power (id, rarity, win, delta, rounds, games, errors) for merging shards
+#   dials=<preset>: play both sides with those power dials (power_dials.gd; balanced, power_fantasy, ... or a preset
+#     id), resolved for the normal adventures' tier, as simulate_adventure.gd does (the rarity check, 2026-12-10)
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -42,6 +44,7 @@ const COMBOS = [
 
 var db
 var foes = []
+var dials = {}   # the resolved power dial block of dials=<preset> ({} = the classic settings)
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -74,6 +77,16 @@ func _initialize():
 		var problems = preload("res://src/packs/pack_manager.gd").new("user://power_sim_packs", "res://content/packs").load_into(db)
 		if not problems.is_empty():
 			print("PACK PROBLEMS ", problems.slice(0, 3))
+	for a in args:
+		if a.begins_with("dials="):
+			var PowerDials = load("res://src/engine/power_dials.gd")
+			var pid = a.substr(6) if a.substr(6).contains(":") else "base:preset_" + a.substr(6)
+			if not db.power_dials.has(pid):
+				printerr("Unknown power dial preset: " + pid)
+				quit(1)
+				return
+			dials = PowerDials.resolve(db, PowerDials.choice(db, {"power_preset": pid}), PowerDials.tier_for(db, db.adventures.get("base:adv_ashen_road", {})))
+			print("power dials: %s (%s)" % [dials.get("name", ""), PowerDials.describe(db, dials.get("steps", {}))])
 	_collect_foes(["base:adv_ashen_road", "base:adv_frostmere", "base:adv_undercity", "base:adv_rift_below", "base:adv_crown_of_ash"])
 	var roster = db.champions.keys()
 	roster.sort()
@@ -206,7 +219,10 @@ func _play(champ, powers, battles):
 	for i in range(battles):
 		var foe = foes[(i * 7 + champ.length()) % foes.size()].duplicate(true)
 		var g = Combat.new(db, 1000 + i * 31)
-		g.setup({"player": {"deck": deck, "nexus": 20, "powers": powers.duplicate()}, "enemy": foe, "rules": Combat.RULES})
+		var cfg = {"player": {"deck": deck, "nexus": 20, "powers": powers.duplicate()}, "enemy": foe, "rules": Combat.RULES}
+		if not dials.is_empty():
+			cfg["power_dials"] = dials
+		g.setup(cfg)
 		var bots = [AIPlayer.new("midrange"), AIPlayer.new(foe.get("personality", "midrange"), foe.get("ai_level", "normal"))]
 		var steps = 0
 		while g.phase != "over" and g.error == "" and steps < 3000:

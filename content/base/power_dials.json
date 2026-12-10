@@ -271,7 +271,8 @@
        "run_bonus": 0.5,
        "relic_ascended": false,
        "legendary_weight": 0.5,
-       "wake_round_power": 3
+       "wake_round_power": 3,
+       "rarity_sheet": "base:sheet_balanced_rarity"
       }
      }
     },

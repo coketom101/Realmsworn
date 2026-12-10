@@ -15,6 +15,7 @@ const SERVICES = ["reroll", "revive", "heal", "max_nexus", "power", "item", "sel
 	"trade_power", "burden_ware"]
 const DECK_SERVICES = ["sell_card", "cut_card", "copy_card"]
 const RARITY_UP = {"common": "rare", "rare": "epic", "epic": "legendary", "legendary": "legendary"}
+const MIN_MAX_NEXUS = 10   # a story event's max_nexus cost never takes maximum Nexus health below this
 const BURDEN = "burden"   # item archetype of drawback items (sold cheap by some traders, never offered elsewhere)
 
 var run
@@ -195,12 +196,18 @@ func _can_pay(cost) -> String:
 		return "Not enough gold."
 	if int(cost.get("nexus", 0)) > 0 and run.state["nexus"] <= int(cost.get("nexus", 0)):
 		return "That would destroy your Nexus."
+	# Story events: maximum Nexus health given up for good (never below MIN_MAX_NEXUS).
+	if int(cost.get("max_nexus", 0)) > 0 and int(run.state["max_nexus"]) - int(cost["max_nexus"]) < MIN_MAX_NEXUS:
+		return "Your Nexus is too worn for that."
 	return ""
 
 func _pay(cost):
 	run.state["gold"] -= int(cost.get("gold", 0))
 	run.state["nexus"] -= int(cost.get("nexus", 0))
 	run.state["stats"]["damage_taken"] += int(cost.get("nexus", 0))
+	if int(cost.get("max_nexus", 0)) > 0:
+		run.state["max_nexus"] = max(MIN_MAX_NEXUS, int(run.state["max_nexus"]) - int(cost["max_nexus"]))
+		run.state["nexus"] = clamp(int(run.state["nexus"]), 1, int(run.state["max_nexus"]))
 
 # The gold a card sells for: "pays" plus "pays_per_cost" for each mana it costs (all copies with "all_copies").
 func sell_value(s, deck_index) -> int:
@@ -341,6 +348,10 @@ func why_not_option(option) -> String:
 	var why = _can_pay(cost)
 	if why != "":
 		return why
+	# A pact (reward "curse") is closed when the run already carries that curse.
+	var pact = str(option.get("reward", {}).get("curse", "")) if typeof(option.get("reward")) == TYPE_DICTIONARY else ""
+	if pact != "" and (run.state.get("curses", []).has(pact) or not run.db.curses.has(pact)):
+		return "You already carry that curse."
 	var req = option.get("requires", {})
 	if typeof(req) != TYPE_DICTIONARY:
 		return ""
@@ -362,6 +373,12 @@ func why_not_option(option) -> String:
 		return str(req.get("hint", "Something earlier on the road opens this."))
 	if req.has("no_flag") and _has_flag(str(req["no_flag"])):
 		return "You already chose otherwise."
+	if req.has("wins") and int(run.state.get("stats", {}).get("wins", 0)) < int(req["wins"]):
+		return "Win %d battles on this road first." % int(req["wins"])
+	if req.has("hurt") and int(run.state["max_nexus"]) - int(run.state["nexus"]) < int(req["hurt"]):
+		return "Only for the wounded (%d Nexus health missing)." % int(req["hurt"])
+	if req.has("deck") and run.state["deck"].size() < int(req["deck"]):
+		return "Needs a deck of %d cards." % int(req["deck"])
 	if req.has("guest_stars") and GuestStars.pool(run).is_empty():
 		return "No guest star fits your road right now."
 	return ""

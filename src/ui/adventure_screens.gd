@@ -2366,6 +2366,9 @@ static func scene_id(n) -> String:
 # The picture file for a scene id, falling back to the stop type's picture ("event" for an unknown event), or "".
 static func scene_file(id, fallback = "") -> String:
 	var hit = ArtFolder.find("scenes", id) if str(id) != "" else ""
+	# "region:<slug>_<n>": one of the regional paintings (art/regions), which story events reuse as their scene.
+	if str(id).begins_with("region:"):
+		hit = ArtFolder.find("regions", str(id).substr(7))
 	if hit == "" and fallback != "":
 		hit = ArtFolder.find("scenes", fallback)
 	return hit
@@ -2464,8 +2467,12 @@ func _on_heal():
 func show_event():
 	var parts = _layout("Event", true)
 	var main = parts[0]
-	var n = run().current_node()
-	var box = _scene(main, n.get("name", "Event"), n["event"].get("text", ""), "landmark", scene_id(n), true)
+	# A story stop or road moment (src/adventure/stories.gd) shows the event the story deck dealt.
+	var ev = run().current_event()
+	var title = str(ev.get("name", "Event"))
+	if ev.get("road", false):
+		title = "On the road: " + title
+	var box = _scene(main, title, str(ev.get("event", {}).get("text", "")), "landmark", scene_id(ev), true)
 	var options = run().event_options()
 	for i in range(options.size()):
 		var why = run().why_cannot_pick(i)

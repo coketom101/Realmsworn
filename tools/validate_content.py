@@ -18,7 +18,10 @@ SECRET_KEYS = {"elites", "gold", "powers", "nexus", "visited", "flags", "hint", 
 STOP_TIERS = {"common", "rare", "epic"}
 TRADER_SERVICES = {"reroll", "revive", "heal", "max_nexus", "power", "item", "sell_card", "cut_card", "copy_card",
                    "trade_power", "burden_ware"}
-EVENT_REQUIRES = {"gold", "powers", "nexus", "region", "champion", "relic", "flag", "no_flag", "hint", "guest_stars"}
+EVENT_REQUIRES = {"gold", "powers", "nexus", "region", "champion", "relic", "flag", "no_flag", "hint", "guest_stars",
+                  "wins", "hurt", "deck"}
+STORY_EVENT_FIELDS = {"weight", "road", "road_only", "after", "min_wins", "story"}  # src/adventure/stories.gd
+BASE_CURSES = set()  # filled by validate_pack from content/base/curses.json (pacts: reward "curse")
 RARITIES = {"common", "rare", "epic", "legendary"}
 COMBAT_NODES = {"encounter", "elite", "boss"}
 
@@ -309,7 +312,7 @@ def validate_constellation(con, cards, power_ids, relic_ids, champ_ids):
 def validate_reward(r, where, cards, power_ids, pools):
     errs = []
     allowed = {"gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity",
-               "target", "support_items", "then", "versions"}
+               "target", "support_items", "then", "versions", "revives", "rerolls", "remove", "curse"}
     errs += [f"{where}: unknown reward field {k}" for k in r if k not in allowed]
     if r.get("target", "") not in ("", "champion"):
         errs.append(f"{where}: target must be champion")
@@ -317,6 +320,10 @@ def validate_reward(r, where, cards, power_ids, pools):
         errs.append(f"{where}: versions must be 1 to 3")
     if "support_items" in r and r["support_items"] not in (0, 1, 2, 3):
         errs.append(f"{where}: support_items must be 0 to 3")
+    if "remove" in r and (r["remove"] not in (1, 2, 3, 4, 5) or "then" in r):
+        errs.append(f"{where}: remove must be 1 to 5 and the last step (no then)")
+    if "curse" in r and BASE_CURSES and r["curse"] not in BASE_CURSES:
+        errs.append(f"{where}: unknown curse {r['curse']}")
     if "then" in r:
         if not isinstance(r["then"], dict):
             errs.append(f"{where}: then must be a reward object")
@@ -337,13 +344,13 @@ def validate_reward(r, where, cards, power_ids, pools):
 def validate_event_option(o, where, cards, deck_ids, power_ids, pools):
     """An event option and its wayfarer extras (src/adventure/wayfarers.gd): requires, outcomes, fight, flags."""
     errs = validate_reward(o.get("reward", {}), where, cards, power_ids, pools)
-    errs += [f"{where}: bad cost {k}" for k in o.get("cost", {}) if k not in ("gold", "nexus")]
+    errs += [f"{where}: bad cost {k}" for k in o.get("cost", {}) if k not in ("gold", "nexus", "max_nexus")]
     errs += [f"{where}: unknown requirement {k}" for k in o.get("requires", {}) if k not in EVENT_REQUIRES]
     if not isinstance(o.get("flags", []), list):
         errs.append(f"{where}: flags must be a list")
     for j, oc in enumerate(o.get("outcomes", [])):
         errs += validate_reward(oc.get("reward", {}), f"{where} outcome {j}", cards, power_ids, pools)
-        errs += [f"{where} outcome {j}: bad cost {k}" for k in oc.get("cost", {}) if k not in ("gold", "nexus")]
+        errs += [f"{where} outcome {j}: bad cost {k}" for k in oc.get("cost", {}) if k not in ("gold", "nexus", "max_nexus")]
         if not isinstance(oc.get("weight", 1), int) or not 0 <= oc.get("weight", 1) <= 1000:
             errs.append(f"{where} outcome {j}: weight must be 0 to 1000")
     if "fight" in o:
@@ -390,6 +397,15 @@ def validate_stops(stops, cards, deck_ids, power_ids, items=()):
             if any(s.get("service") == "burden_ware" for s in e.get("services", [])) and not any(i.get("archetype") == "burden" for i in items):
                 errs.append(f"{sid}: burden wares need items with archetype burden")
         elif kind == "event":
+            if not 0 <= int(e.get("weight", 10)) <= 1000:
+                errs.append(f"{sid}: weight must be 0 to 1000")
+            if not 0 <= int(e.get("min_wins", 0)) <= 99:
+                errs.append(f"{sid}: min_wins must be 0 to 99")
+            errs += [f"{sid}: {k} must be true or false" for k in ("road", "road_only", "story") if k in e and not isinstance(e[k], bool)]
+            if e.get("road_only") and not e.get("road"):
+                errs.append(f"{sid}: a road_only event needs road: true")
+            if e.get("road") and any("fight" in o for o in e.get("event", {}).get("options", [])):
+                errs.append(f"{sid}: road moments never start fights")
             opts = e.get("event", {}).get("options", [])
             if not opts:
                 errs.append(f"{sid}: event needs options")
@@ -1324,6 +1340,8 @@ def validate_foes(foes, cards, deck_ids, power_ids):
 
 def validate_pack(pack):
     opt = lambda k: load(pack, k)[k] if content_files(pack, k) else []
+    if not BASE_CURSES:
+        BASE_CURSES.update(c["id"] for c in load(ROOT / "content/base", "curses")["curses"])
     errors = validate(load(pack, "cards"), *(load(pack, k)[k] for k in ("decks", "powers", "encounters")),
                       opt("adventures"), opt("relics"), opt("champions"), opt("progression"), opt("constellations"), opt("economy"))
     cards = {c["id"]: c for c in load(pack, "cards")["cards"]}

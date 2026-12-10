@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "stops": [
+    {
+      "id": "base:event_wandering_star",
+      "kind": "event",
+      "name": "The Wandering Star",
+      "region": "Starweald",
+      "description": "A fallen star hums in the grass. Other champions' oaths still glow inside it.",
+      "event": {
+        "text": "A fallen star hums in the grass. Other champions' oaths still glow inside it, and it will lend one for a price.",
+        "art": "event",
+        "options": [
+          {
+            "label": "Pay 90 gold: take another champion's star power",
+            "cost": {
+              "gold": 90
+            },
+            "requires": {
+              "guest_stars": true
+            },
+            "reward": {
+              "choose": "power",
+              "pool": "guest_stars",
+              "count": 3
+            }
+          },
+          {
+            "label": "Pay 5 Nexus health: take one of two star powers",
+            "cost": {
+              "nexus": 5
+            },
+            "requires": {
+              "guest_stars": true
+            },
+            "reward": {
+              "choose": "power",
+              "pool": "guest_stars",
+              "count": 2
+            }
+          },
+          {
+            "label": "Rest in its light (heal 6)",
+            "reward": {
+              "heal": 6
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

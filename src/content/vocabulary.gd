@@ -268,7 +268,7 @@ const STOP_KINDS = ["tiers", "trader", "event"]
 const STOP_TIERS = ["common", "rare", "epic"]
 const TRADER_SERVICES = ["reroll", "revive", "heal", "max_nexus", "power", "item", "sell_card", "cut_card", "copy_card",
 	"trade_power", "burden_ware"]
-const EVENT_REQUIRES = ["gold", "powers", "nexus", "region", "champion", "relic", "flag", "no_flag", "hint"]
+const EVENT_REQUIRES = ["gold", "powers", "nexus", "region", "champion", "relic", "flag", "no_flag", "hint", "guest_stars"]
 const AI_LEVELS = ["easy", "normal", "hard"]
 const QUEST_PERIODS = ["daily", "weekly", "monthly", "achievement"]
 # What quests and achievements count, from finished adventures (Goals.run_stats).

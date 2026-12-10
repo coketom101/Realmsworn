@@ -1469,7 +1469,7 @@ func _reward(r, w, extra, pools):
 		_err(w + ": min_rarity must be common, rare, epic or legendary")
 	if r.has("copies") and not _int_range(r["copies"], 1, 3):
 		_err(w + ": copies must be 1 to 3")
-	if r.get("pool", "") != "" and not pools.has(r["pool"]):
+	if r.get("pool", "") != "" and not pools.has(r["pool"]) and r["pool"] != "guest_stars":   # built-in pool (guest_stars.gd)
 		_err("%s: unknown pool %s" % [w, r["pool"]])
 	if not Vocab.REWARD_TARGETS.has(r.get("target", "")):
 		_err(w + ": target must be champion")

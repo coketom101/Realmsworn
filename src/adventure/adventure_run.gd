@@ -17,6 +17,7 @@ const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
+const GuestStars = preload("res://src/adventure/guest_stars.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
@@ -153,6 +154,7 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	else:
 		state["map_nodes"] = adv.get("nodes", [])   # the run keeps its own map (see adventure())
 	cast_foes()
+	GuestStars.place(self)   # one event stop may become the Wandering Star (guest stars)
 	_relic_start_bonuses()
 	# Bonus-star run effects (src/progression/star_effects.gd): items on gained cards and support champions, perks.
 	if not bonuses.get("acquire_items", []).is_empty():
@@ -638,6 +640,12 @@ func _grant(reward):
 			count = max(2, count + run_rule("reward_options"))   # curse Narrow Roads, powers such as Wide Roads
 		count += perk({"card": "card_options", "power": "power_options", "item": "item_options", "champion": "support_options"}.get(choose, ""))
 		var options = _roll_choices(choose, count, reward.get("pool", ""), [], reward.get("min_rarity", ""), target)
+		# Guest stars: now and then the last slot of a normal power offer is another champion's star power.
+		if choose == "power" and reward.get("pool", "") == "" and reward.get("min_rarity", "") == "" \
+				and not options.is_empty() and not state.has("comeback_rarity"):
+			var guest = GuestStars.offer_slot(self, options)
+			if guest != "":
+				options[options.size() - 1] = guest
 		if not options.is_empty():
 			state["status"] = "reward"
 			state["offer"] = {"kind": choose, "options": options, "count": count,
@@ -1720,6 +1728,8 @@ func _pool(kind, pool_name):
 		return out
 	if kind == "power" and pool_name == Oaths.POOL:
 		return Oaths.pool(self)
+	if kind == "power" and pool_name == GuestStars.POOL:
+		return GuestStars.pool(self)
 	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):
 		# Powers marked "universal" join every adventure's power pool (packs' powers too).
 		var out = pools.get(key, []).duplicate()
@@ -1795,8 +1805,8 @@ func why_no_power(id):
 		champs = champs + [p["champion"]]
 	if not champs.is_empty():
 		var mine = run_champions()
-		if not champs.any(func(c): return mine.has(c)):
-			return "for another champion"
+		if not champs.any(func(c): return mine.has(c)) and not GuestStars.is_portable_id(db, id):
+			return "for another champion"   # portable stars arrive only through the guest-star pool
 	for x in p.get("excludes", []):
 		if holds_power(x):
 			return "excluded by " + db.powers.get(x, {}).get("name", x)

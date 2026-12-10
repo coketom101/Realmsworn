@@ -18,7 +18,7 @@ SECRET_KEYS = {"elites", "gold", "powers", "nexus", "visited", "flags", "hint", 
 STOP_TIERS = {"common", "rare", "epic"}
 TRADER_SERVICES = {"reroll", "revive", "heal", "max_nexus", "power", "item", "sell_card", "cut_card", "copy_card",
                    "trade_power", "burden_ware"}
-EVENT_REQUIRES = {"gold", "powers", "nexus", "region", "champion", "relic", "flag", "no_flag", "hint"}
+EVENT_REQUIRES = {"gold", "powers", "nexus", "region", "champion", "relic", "flag", "no_flag", "hint", "guest_stars"}
 RARITIES = {"common", "rare", "epic", "legendary"}
 COMBAT_NODES = {"encounter", "elite", "boss"}
 
@@ -330,7 +330,7 @@ def validate_reward(r, where, cards, power_ids, pools):
         errs.append(f"{where}: min_rarity must be common, rare, epic or legendary")
     if "copies" in r and r["copies"] not in (1, 2, 3):
         errs.append(f"{where}: copies must be 1 to 3")
-    if r.get("pool") and r["pool"] not in pools:
+    if r.get("pool") and r["pool"] not in pools and r["pool"] != "guest_stars":  # built-in pool (guest_stars.gd)
         errs.append(f"{where}: unknown pool {r['pool']}")
     return errs
 

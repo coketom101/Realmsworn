@@ -7,6 +7,7 @@ extends RefCounted
 # State stays JSON-safe inside AdventureRun.state. `run` is the AdventureRun that owns this helper.
 const Rng = preload("res://src/engine/rng.gd")
 const AdventureStructure = preload("res://src/adventure/adventure_structure.gd")
+const GuestStars = preload("res://src/adventure/guest_stars.gd")
 
 const TIERS = ["common", "rare", "epic"]
 const TIER_RANK = {"common": 0, "rare": 1, "epic": 2}
@@ -361,6 +362,8 @@ func why_not_option(option) -> String:
 		return str(req.get("hint", "Something earlier on the road opens this."))
 	if req.has("no_flag") and _has_flag(str(req["no_flag"])):
 		return "You already chose otherwise."
+	if req.has("guest_stars") and GuestStars.pool(run).is_empty():
+		return "No guest star fits your road right now."
 	return ""
 
 # Picks an option: pays its cost, sets its flags, then rolls one of its "outcomes" (or uses the option itself) and

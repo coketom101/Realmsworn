@@ -31,16 +31,16 @@ B.form("cyrene", "Cyrene Stillword", 3, 3, 5, [UNWEAVE],
        "a stern grey-haired woman judge in black and silver robes holding a quill like a blade, a glowing thread cut "
        "in two before her", level_up=lu("unwoven", 3, "cyrene_2"))
 B.form("cyrene_2", "Cyrene, Reader of Spells", 3, 4, 6, [UNWEAVE],
-       "Round Start: Create a Fleeting Snip the Thread in hand. When you cast a spell: Deal 1 to the strongest enemy. "
-       "Level up: You've Unwoven or Silenced 7 times.",
-       [rs(create(X + "snip_the_thread", fleeting=True)), ab("spell_cast", dmg("strongest_enemy", 1))],
+       "Round Start: Create a Fleeting Snip the Thread in hand. When you cast a spell: Deal 1 to the strongest enemy "
+       "and the enemy Nexus. Level up: 7 Unweaves or Silences.",
+       [rs(create(X + "snip_the_thread", fleeting=True)), ab("spell_cast", dmg("strongest_enemy", 1), dmg("enemy_nexus", 1))],
        "the judge reading a scroll of burning spells and striking them out one by one",
        level_up=lu("unwoven", 7, "cyrene_3"))
 B.form("cyrene_3", "Cyrene, the Last Word", 3, 6, 8, [UNWEAVE, "spellshield"],
        "Round Start: Create a Fleeting Unweave in hand and Silence the strongest enemy. When you cast a spell: Deal "
-       "1 to all enemies.",
+       "1 to all enemies and the enemy Nexus.",
        [rs(create(X + "unweave_spell", fleeting=True), op("silence", target="strongest_enemy")),
-        ab("spell_cast", dmg("all_enemies", 1))],
+        ab("spell_cast", dmg("all_enemies", 1), dmg("enemy_nexus", 1))],
        "the judge standing in a vast silent hall as every spell in the air unravels into loose glowing threads")
 
 # own cards

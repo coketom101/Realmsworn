@@ -611,3 +611,10 @@ censers('hellbreak:champ_vaultmaw', ['hellbreak:coin_eyed_clerk', 'hellbreak:deb
 censers('hellbreak:champ_harrow', ['hellbreak:bloodhound', 'hellbreak:park_ranger', 'hellbreak:taxidermist', 'hellbreak:thorn_stalker'])
 censers('hellbreak:champ_cressida', ['hellbreak:failed_experiment', 'hellbreak:lab_orderly', 'hellbreak:night_nurse', 'hellbreak:test_subject'])
 censers('expansion1:champ_celandine', ['expansion1:chime_hanger', 'expansion1:choir_novice', 'expansion1:glassblower', 'expansion1:glasswind_sentinel', 'expansion1:stair_pilgrim'])
+
+# Design-space champions re-check (2026-12-10, Thomas): the ones that ran out of cards in long max-star Nightmare
+# battles get two more of their own units at level 18 (their card and form buffs live in tools/champions63/<name>.py).
+level_reward("expansion1:champ_brea", 18, ["expansion1:reed_lurker"] * 2, "Add 2 Reed Lurkers to the starting deck")
+level_reward("expansion1:champ_raskol", 18, ["expansion1:valley_herder"] * 2, "Add 2 Valley Herders to the starting deck")
+level_reward("expansion1:champ_ivo", 18, ["expansion1:shield_engineer"] * 2, "Add 2 Shield Engineers to the starting deck")
+level_reward("expansion1:champ_pascal", 18, ["expansion1:harbour_fiddler"] * 2, "Add 2 Harbour Fiddlers to the starting deck")

@@ -13,7 +13,7 @@ SURGE = B.keyword("surge", "Surge",
                   "Surge N: When you play me, if you have the mana, you pay N more and my Surge effect happens too.",
                   glyph="a pressure gauge with its needle swinging into the red", look="sparks", ai_value=0.0)
 SPILL = B.keyword("spillover", "Spill Over",
-                  "Spill over N: A random card that costs less than N leaves your deck and is played for free. "
+                  "Spill over N: A copy of a random card in your deck that costs less than N is played for free. "
                   "Champions never spill.", glyph="a brass cup overflowing with glowing liquid", look="streaks",
                   ai_value=0.0)
 
@@ -55,13 +55,13 @@ for c in B.cards:   # B.form takes no extra fields: every form Surges 2
         c["surge"] = 2
 
 # own cards
-surge_unit("steam_recruit", "Steam Recruit", 1, 3, 4, [], 1, "Surge 1: When summoned, gain +2|+1.",
+surge_unit("steam_recruit", "Steam Recruit", 1, 4, 5, [], 1, "Surge 1: When summoned, gain +2|+1.",
            [ab("on_summon", perm("self", 2, 1), cond=SURGED)], "common",
            "a young soldier in a dented brass helmet with a tiny boiler on her back", subtypes=["soldier"])
 surge_unit("boiler_knight", "Boiler Knight", 4, 6, 7, [], 2, "Surge 2: When summoned, spill over 4.",
            [ab("on_summon", spill(4), cond=SURGED)], "rare",
            "a knight in heavy steam armour with a smoking chimney on his helmet", subtypes=["knight"])
-surge_unit("pressure_trooper", "Pressure Trooper", 2, 4, 4, [], 1, "Surge 1: When summoned, draw 1.",
+surge_unit("pressure_trooper", "Pressure Trooper", 2, 5, 5, [], 1, "Surge 1: When summoned, draw 1.",
            [ab("on_summon", draw(1), cond=SURGED)], "common",
            "a trooper with a pressure gauge on his chest, needle near the red", subtypes=["soldier"])
 B.spell("red_line_rush", "Red-Line Rush", 2, "fast", "Grant an ally +2|+2 this round. Surge 2: Make it permanent and grant "
@@ -75,7 +75,7 @@ B.spell("gauge_check", "Gauge Check", 1, "burst", "Draw 1. Surge 1: Draw 1 more.
         "common", "a gloved finger tapping a brass gauge", kw=[SURGE], surge=1)
 B.landmark("boiler_fort", "Boiler Fort", 4, "Round Start: Spill over 3.", [rs(spill(3))], "rare",
            "a squat iron fort covered in chimneys and pipes, steam pouring out", kw=[SPILL])
-surge_unit("shield_engineer", "Shield Engineer", 3, 4, 6, ["tough"], 1, "Surge 1: When summoned, grant all allies "
+surge_unit("shield_engineer", "Shield Engineer", 3, 5, 7, ["tough"], 1, "Surge 1: When summoned, grant all allies "
            "+0|+1.", [ab("on_summon", perm("all_allies", 0, 1), cond=SURGED)], "common",
            "an engineer bolting a steel plate onto a comrade's shield", subtypes=["soldier"])
 B.champion_spell("full_steam", "Full Pressure", 3, "slow", "Spill over 4. Surge 2: Create an Ivo in hand.",
@@ -83,10 +83,10 @@ B.champion_spell("full_steam", "Full Pressure", 3, "slow", "Spill over 4. Surge 
                  "a brass knight bursting out of a cloud of steam at a charge", kw=[SURGE, SPILL], surge=2)
 
 # support cards (8)
-surge_unit("valve_page", "Valve Page", 1, 4, 3, [], 1, "Surge 1: When summoned, gain Quick Attack.",
+surge_unit("valve_page", "Valve Page", 1, 5, 4, [], 1, "Surge 1: When summoned, gain Quick Attack.",
            [ab("on_summon", grant("self", "quick_attack"), cond=SURGED)], "common",
            "a young page turning a big brass valve wheel", support=True, subtypes=["soldier"])
-surge_unit("piston_lancer", "Piston Lancer", 3, 5, 5, [], 2, "Surge 2: When summoned, gain +2|+2 and Overwhelm.",
+surge_unit("piston_lancer", "Piston Lancer", 3, 6, 6, [], 2, "Surge 2: When summoned, gain +2|+2 and Overwhelm.",
            [ab("on_summon", perm("self", 2, 2), grant("self", "overwhelm"), cond=SURGED)], "common",
            "a lancer with a piston-driven lance, steam shooting out behind", support=True, subtypes=["knight"])
 B.spell("stoke", "Stoke the Boiler", 1, "burst", "Gain 1 spell mana. Draw 1.", [op("gain_spell_mana", amount=1), draw(1)],

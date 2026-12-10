@@ -25,26 +25,27 @@ ch = B.champion("kragmaw", "Kragmaw the Ruinous", "the Ruinous", CR, "the broken
                 "Kragmaw was a siege beast that outlived its masters, its war and its city. It wanders the Crimson "
                 "Reach now, and wherever it walks, the small things in its path are simply gone.",
                 "aggro", ["removal", "growth"], "beginner", ["removal", "assault"], "giant", "skull")
-B.form("kragmaw", "Kragmaw the Ruinous", 5, 6, 6, [RUIN, "overwhelm"],
-       "Level up: Ruin has destroyed 4 enemies.", [],
+B.form("kragmaw", "Kragmaw the Ruinous", 4, 6, 6, [RUIN, "overwhelm"],
+       "When summoned: Kill the weakest enemy follower. Level up: Ruin has destroyed 3 enemies.",
+       [ab("on_summon", op("kill", target="weakest_enemy_follower"))],
        "a colossal horned siege beast with broken chains on its legs, stone crumbling under its feet",
-       level_up=lu("ruined", 4, "kragmaw_2"))
-B.form("kragmaw_2", "Kragmaw, the Unmaker", 5, 8, 8, [RUIN, "overwhelm"],
-       "Round Start: Give me 1 Ruin. Level up: Ruin has destroyed 9 enemies.", [rs(give_ruin("self"))],
+       level_up=lu("ruined", 3, "kragmaw_2"))
+B.form("kragmaw_2", "Kragmaw, the Unmaker", 4, 8, 8, [RUIN, "overwhelm"],
+       "Round Start: Give me 1 Ruin. Level up: Ruin has destroyed 6 enemies.", [rs(give_ruin("self"))],
        "the siege beast tearing through a stone wall, the masonry turning to dust around it",
-       level_up=lu("ruined", 9, "kragmaw_3"))
+       level_up=lu("ruined", 6, "kragmaw_3"))
 B.cards[-1]["stacks"] = {RUIN: 2}
-B.form("kragmaw_3", "Kragmaw, World-Ender", 5, 10, 10, [RUIN, "overwhelm", "fearsome"],
+B.form("kragmaw_3", "Kragmaw, World-Ender", 4, 10, 10, [RUIN, "overwhelm", "fearsome"],
        "Round Start: Give me 1 Ruin. When I attack: Give other attacking allies 1 Ruin.",
        [rs(give_ruin("self")), ab("on_attack", give_ruin("attacking_allies"))],
        "the siege beast standing on the ruins of a whole city under a blood-red sky")
 B.cards[-1]["stacks"] = {RUIN: 3}
 
 # own cards
-B.unit("ruinsworn_cultist", "Ruinsworn Cultist", 1, 2, 2, [], "Last Breath: Give your strongest ally 1 Ruin.",
+B.unit("ruinsworn_cultist", "Ruinsworn Cultist", 1, 3, 3, [], "Last Breath: Give your strongest ally 1 Ruin.",
        [ab("on_death", give_ruin("strongest_ally"))], "common",
        "a hooded cultist in red rags kneeling before a crumbling idol", subtypes=["bloodsworn"])
-B.unit("rubble_gnasher", "Rubble Gnasher", 4, 4, 4, [RUIN], "", [], "common",
+B.unit("rubble_gnasher", "Rubble Gnasher", 4, 5, 5, [RUIN], "", [], "common",
        "a squat beast with jaws like a quarry, chewing on a broken pillar", stacks={X + "ruin": 1},
        subtypes=["beast"])
 B.unit("ruinous_brute", "Ruinous Brute", 5, 5, 6, [RUIN, "overwhelm"], "", [], "rare",
@@ -61,10 +62,10 @@ B.spell("crumbling_earth", "Crumbling Earth", 3, "slow", "Kill the weakest enemy
 B.landmark("doom_drums", "Doom Drums", 3, "Round Start: Grant your allies with Ruin +1|+1.",
            [rs(perm("all_allies", 1, 1, with_keyword=RUIN))], "rare",
            "huge war drums of stretched red hide beaten by cultists on a ruined wall")
-B.unit("herald_of_ruin", "Herald of Ruin", 3, 3, 4, [], "When summoned: Give your strongest other ally 1 Ruin.",
+B.unit("herald_of_ruin", "Herald of Ruin", 3, 4, 5, [], "When summoned: Give your strongest other ally 1 Ruin.",
        [ab("on_summon", give_ruin("strongest_other_ally"))], "common",
        "a gaunt herald blowing a cracked horn from a toppled watchtower", subtypes=["bloodsworn"])
-B.unit("causeway_stalker", "Causeway Stalker", 3, 4, 3, ["quick_attack"],
+B.unit("causeway_stalker", "Causeway Stalker", 3, 5, 4, ["quick_attack"],
        "When an enemy dies: Grant me +1|+0.", [ab("enemy_dies", perm("self", 1, 0))], "common",
        "a lean red hound slinking through broken causeway stones", subtypes=["beast"])
 B.champion_spell("call_of_ruin", "Call of Ruin", 4, "slow", "Give an ally 2 Ruin and +2|+2.",
@@ -73,7 +74,7 @@ B.champion_spell("call_of_ruin", "Call of Ruin", 4, "slow", "Give an ally 2 Ruin
                  target="ally_unit")
 
 # support cards (8)
-B.unit("rubble_crow", "Rubble Crow", 2, 3, 4, [], "When an enemy dies: Grant me +1|+0.",
+B.unit("rubble_crow", "Rubble Crow", 2, 4, 5, [], "When an enemy dies: Grant me +1|+0.",
        [ab("enemy_dies", perm("self", 1, 0))], "common", "a carrion bird with an iron beak picking at old bones",
        support=True, subtypes=["beast"])
 B.unit("wasteland_raider", "Wasteland Raider", 4, 4, 4, [RUIN, "quick_attack"], "", [], "rare",
@@ -100,7 +101,7 @@ B.unit("gorge_tyrant", "Gorge Tyrant", 6, 7, 7, [RUIN, "fearsome"], "", [], "epi
        support=True, subtypes=["beast"])
 
 ch.deck = {X + "kragmaw": 2, X + "call_of_ruin": 2, X + "ruinsworn_cultist": 2, X + "herald_of_ruin": 2,
-           X + "causeway_stalker": 2, X + "taste_of_ruin": 2, X + "rubble_gnasher": 2, X + "crumbling_earth": 2,
+           X + "causeway_stalker": 2, X + "cave_in": 2, X + "rubble_gnasher": 2, X + "crumbling_earth": 2,
            X + "rubble_crow": 2, X + "hollow_out": 2}
 ch.reward_cards = [X + "ruinous_brute", X + "bone_grinder", X + "doom_drums"]
 

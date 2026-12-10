@@ -63,9 +63,12 @@ const VOLLEY_CARD = "base:volley_blade"
 # masks and stances), checked when anything enters the board, not only when it is played; while it is in play every
 # other copy in hand AND deck stands in as its champion spell, and they come back as the champion (in the form it last
 # had in play, so levelled) once it leaves play (_one_in_play).
-const RULES = 5
+# Rules 6 (2026-12-10, Thomas: fix the design-space champions): Reprise never brings back a spell that Reprises (a
+# free copy of One More Time used to draw the whole deck), and Spillover plays a copy, leaving the deck card in place.
+const RULES = 6
 const KW_RULES = 4
 const ONE_RULES = 5
+const SPILL_RULES = 6
 var rules = RULES
 const CHAMPION_ECHO = "base:champion_echo"   # what a spare copy becomes when its champion has no champion spell yet
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
@@ -846,7 +849,7 @@ func apply(action):
 		"mulligan":
 			ok = _mulligan(p, action.get("indices", []))
 		"play":
-			ok = _play(p, action.get("index", -1), action.get("target", -1), action.get("targets", []), action.get("replace", -1))
+			ok = _play(p, action.get("index", -1), action.get("target", -1), action.get("targets", []), action.get("replace", -1), bool(action.get("surge", true)))
 		"attack":
 			ok = _attack(p, action.get("attackers", []))
 		"block":
@@ -902,7 +905,8 @@ func _pay(p, c):
 		cost -= from_bank
 	pl["mana"] -= cost
 
-func _play(p, index, target, targets = [], replace = -1):
+# surge false: a Surge card is played without its extra cost (the player turned Surge off in the battle bar).
+func _play(p, index, target, targets = [], replace = -1, surge = true):
 	if not can_play(p, index, replace):
 		return false
 	var id = players[p]["hand"][index]
@@ -936,7 +940,7 @@ func _play(p, index, target, targets = [], replace = -1):
 	if players[p]["edge_play"]:
 		_count(p, "edge_plays", 1)
 	players[p]["surged"] = false
-	if c.has("surge"):
+	if c.has("surge") and surge:
 		var extra = {"type": c["type"], "cost": int(c["surge"])}
 		if can_afford(p, extra):
 			_pay(p, extra)
@@ -2820,7 +2824,8 @@ func amalgam(p, count, card_id) -> bool:
 			parts.append(i)
 		if parts.size() >= count:
 			break
-	if parts.size() < count or not db.cards.has(card_id) or not has_room(p):
+	# rules 6: one fallen follower is enough (it takes up to `count`); Ondine used to wait rounds for the second
+	if parts.size() < (1 if rules_at_least(SPILL_RULES) else count) or parts.is_empty() or not db.cards.has(card_id) or not has_room(p):
 		return false
 	var p_sum = 0
 	var h_sum = 0
@@ -2901,20 +2906,24 @@ func unweave(p, max_cost = 99) -> bool:
 		return true
 	return false
 
-# Spillover (Ivo): a random non-champion card in your deck that costs less than `below` leaves it and is played for
-# free (spells that need a target go to your hand instead). Counter spillovers.
+# Spillover (Ivo): a random non-champion card in your deck that costs less than `below` is played for free (before
+# rules 6 it left the deck; now a copy is played and it stays) (spells that need a target go to your hand instead). Counter spillovers.
 func spillover(p, below) -> bool:
 	var deck = players[p]["deck"]
 	var options = []
 	for i in range(deck.size()):
 		var cd = card(db.strip_mods(str(deck[i])))
 		if not cd.get("champion", false) and int(cd.get("cost", 0)) < below:
+			# rules 6: the deck card stays, so a card that Spills over itself would spill again and again
+			if rules_at_least(SPILL_RULES) and _spills(db.strip_mods(str(deck[i]))):
+				continue
 			options.append(i)
 	if options.is_empty():
 		return false
 	var i = options[rng.next_int(options.size())]
 	var id = str(deck[i])
-	deck.remove_at(i)
+	if not rules_at_least(SPILL_RULES):
+		deck.remove_at(i)   # rules 6: a copy is played and the deck card stays (Ivo used to run out of cards)
 	_count(p, "spillovers", 1)
 	var cd = card(db.strip_mods(id))
 	if cd.get("type", "") == "spell" and needs_target(cd):
@@ -2938,6 +2947,10 @@ func reprise(p, pick = "last", less = 0) -> bool:
 	var spent = players[p].get("spent_spells", [])
 	if spent.is_empty() or players[p]["hand"].size() >= MAX_HAND:
 		return false
+	if rules_at_least(SPILL_RULES):
+		spent = spent.filter(func(sid): return not _reprises(sid))
+		if spent.is_empty():
+			return false
 	var i = spent.size() - 1
 	match pick:
 		"costliest":
@@ -2947,11 +2960,29 @@ func reprise(p, pick = "last", less = 0) -> bool:
 		"random":
 			i = rng.next_int(spent.size())
 	var id = spent[i]
-	spent.remove_at(i)
+	if rules_at_least(SPILL_RULES):
+		var all_spent = players[p]["spent_spells"]
+		all_spent.remove_at(all_spent.rfind(id))
+	else:
+		spent.remove_at(i)
 	var copy_id = id if less <= 0 else db.with_mods(id, -less)
 	create_in_hand(p, copy_id if copy_id != "" else id, true)
 	_count(p, "reprises", 1)
 	return true
+
+var _spill_cards = {}   # card id -> whether it Spills over itself (a cache of content facts, not battle state)
+
+func _spills(id) -> bool:
+	if not _spill_cards.has(id):
+		_spill_cards[id] = JSON.stringify(card(id)).contains("\"spillover\"")
+	return _spill_cards[id]
+
+# A spell whose own effects Reprise (rules 6: Reprise passes over these, so copies never loop).
+func _reprises(id) -> bool:
+	for e in card(id).get("effects", []):
+		if str(e.get("op", "")) == "reprise":
+			return true
+	return false
 
 # Op duel: the fighter on side p killed its target (counter duels_won, trigger ally_wins_duel with the winner).
 # Op distort onto self/unit (Annis): a unit that just became a copy acts as if summoned (its own and its items'

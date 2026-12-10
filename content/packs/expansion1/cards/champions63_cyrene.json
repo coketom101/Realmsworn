@@ -68,11 +68,16 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
             }
           ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Snip the Thread in hand. When you cast a spell: Deal 1 to the strongest enemy. Level up: You've Unwoven or Silenced 7 times.",
+      "text": "Round Start: Create a Fleeting Snip the Thread in hand. When you cast a spell: Deal 1 to the strongest enemy and the enemy Nexus. Level up: 7 Unweaves or Silences.",
       "level_up": {
         "counter": "unwoven",
         "at_least": 7,
@@ -122,11 +127,16 @@
               "op": "damage",
               "target": "all_enemies",
               "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
             }
           ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Unweave in hand and Silence the strongest enemy. When you cast a spell: Deal 1 to all enemies.",
+      "text": "Round Start: Create a Fleeting Unweave in hand and Silence the strongest enemy. When you cast a spell: Deal 1 to all enemies and the enemy Nexus.",
       "subtypes": [
         "mage"
       ],

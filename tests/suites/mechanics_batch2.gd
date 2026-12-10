@@ -79,7 +79,8 @@ func test_spillover_plays_a_cheaper_card_from_the_deck():
 	var gm = game()
 	gm.players[0]["deck"] = ["base:recruit"]
 	run(gm, [{"op": "spillover", "below": 9}])
-	check(gm.players[0]["deck"].is_empty() and gm.players[0]["board"].size() == 1, "the unit came out for free")
+	# rules 6: a copy comes out and the deck card stays (tests/suites/design_space_fixes.gd has the older rule)
+	check(gm.players[0]["deck"].size() == 1 and gm.players[0]["board"].size() == 1, "the unit came out for free")
 	completed = true
 
 func test_edge_surge_shoulder_and_terrain():

@@ -10,7 +10,7 @@ DEAD2 = cmp({"count": "dead_allies"}, ">=", 2)
 
 AMALGAM = B.keyword("amalgam", "Amalgam",
                     "Amalgam N: Your last N dead followers climb out of the graveyard as one Vat Amalgam with all "
-                    "their Power, Health and keywords. With fewer than N, nothing happens.",
+                    "their Power, Health and keywords. One dead follower is enough.",
                     glyph="a bubbling glass vat with several shadows merging inside", look="bubble", ai_value=0.0)
 
 
@@ -22,17 +22,17 @@ ch = B.champion("ondine", "Ondine Vatwright", "The Vat-Mother", GH, "the bubblin
                 "Ondine never wastes anything, least of all a fallen soldier. Whatever breaks on her side of the "
                 "battle goes into the vat, and whatever climbs out of the vat is bigger than everything that went "
                 "in.", "combo", ["death", "growth"], "expert", ["death", "giants"], "inventor", "helix")
-B.form("ondine", "Ondine Vatwright", 3, 3, 5, [AMALGAM],
-       "When summoned: Amalgam 2. Level up: You've made 2 Amalgams.",
+B.form("ondine", "Ondine Vatwright", 3, 4, 6, [AMALGAM],
+       "When summoned: Amalgam 2. Level up: You've made an Amalgam.",
        [ab("on_summon", amalg(2))],
        "a small woman in rubber gloves and a leather apron beside a huge bubbling glass vat, goggles on her head",
-       level_up=lu("amalgams", 2, "ondine_2"))
-B.form("ondine_2", "Ondine, Mistress of the Vat", 3, 4, 6, [AMALGAM],
-       "Round Start: Amalgam 2. Level up: You've made 4 Amalgams.",
+       level_up=lu("amalgams", 1, "ondine_2"))
+B.form("ondine_2", "Ondine, Mistress of the Vat", 3, 5, 7, [AMALGAM],
+       "Round Start: Amalgam 2. Level up: You've made 3 Amalgams.",
        [rs(amalg(2))],
        "the alchemist pulling a lever as a hulking stitched creature climbs out of a vat of green liquid",
-       level_up=lu("amalgams", 4, "ondine_3"))
-B.form("ondine_3", "Ondine, the Vat-Mother", 3, 6, 8, [AMALGAM, "regeneration"],
+       level_up=lu("amalgams", 3, "ondine_3"))
+B.form("ondine_3", "Ondine, the Vat-Mother", 3, 7, 9, [AMALGAM, "regeneration"],
        "Round Start: Amalgam 2, then grant your strongest ally +2|+2.",
        [rs(amalg(2), perm("strongest_ally", 2, 2))],
        "the alchemist standing on a catwalk above a whole hall of vats, giant creatures rising from every one")
@@ -42,14 +42,14 @@ B.unit("vat_amalgam", "Vat Amalgam", 2, 2, 2, [], "", [], "rare",
        token=True, subtypes=["construct"])
 
 # own cards
-B.unit("vat_rat", "Vat Rat", 1, 3, 3, [], "", [], "common", "a scruffy rat with a brass tail and glowing green eyes",
+B.unit("vat_rat", "Vat Rat", 1, 4, 4, [], "", [], "common", "a scruffy rat with a brass tail and glowing green eyes",
        subtypes=["vermin"])
-B.unit("willing_subject", "Willing Subject", 1, 2, 3, [], "Last Breath: Draw 1.", [ab("on_death", draw(1))],
+B.unit("willing_subject", "Willing Subject", 1, 3, 4, [], "Last Breath: Draw 1.", [ab("on_death", draw(1))],
        "common", "a nervous young man in a hospital gown holding a numbered tag", subtypes=["inventor"])
-B.unit("spare_parts_golem", "Spare-Parts Golem", 3, 4, 3, ["tough"], "Last Breath: Summon a Vat Rat.",
+B.unit("spare_parts_golem", "Spare-Parts Golem", 3, 5, 4, ["tough"], "Last Breath: Summon a Vat Rat.",
        [ab("on_death", summon(X + "vat_rat"))], "common",
        "a lopsided golem bolted together from old pipes and armour", subtypes=["construct"])
-B.unit("acid_spitter", "Acid Spitter", 2, 3, 3, ["quick_attack"], "", [], "common",
+B.unit("acid_spitter", "Acid Spitter", 2, 4, 4, ["quick_attack"], "", [], "common",
        "a frog-like creature with a brass jaw dripping green acid", subtypes=["construct"])
 B.spell("into_the_vat", "Into the Vat", 3, "slow", "Amalgam 3.", [amalg(3)], "common",
         "three shadows tumbling into a vat of glowing green liquid", kw=[AMALGAM])
@@ -71,7 +71,7 @@ B.champion_spell("best_of_both", "Best of Both", 3, "slow", "Summon a Vat Rat. A
 # support cards (8)
 B.unit("lab_leech", "Lab Leech", 1, 3, 3, ["lifesteal"], "", [], "common",
        "a fat glowing leech in a jar, pressed against the glass", support=True, subtypes=["vermin"])
-B.unit("stitched_hound", "Stitched Hound", 2, 4, 3, [], "Last Breath: Create a Vat Rat in hand.",
+B.unit("stitched_hound", "Stitched Hound", 2, 5, 4, [], "Last Breath: Create a Vat Rat in hand.",
        [ab("on_death", create(X + "vat_rat"))], "common", "a dog stitched from three dogs, wagging two tails",
        support=True, subtypes=["construct"])
 B.unit("brass_carapace", "Brass Carapace", 3, 2, 6, ["tough"], "Last Breath: Amalgam 2.",
@@ -89,7 +89,7 @@ B.landmark("drain_pipes", "Drain Pipes", 1, "When an ally dies: Grant your stron
 B.unit("chimera_prototype", "Chimera Prototype", 5, 6, 6, ["overwhelm"], "When summoned: Amalgam 2.",
        [ab("on_summon", amalg(2))], "epic", "a lion-goat-serpent creature of brass and flesh on an operating table",
        support=True, subtypes=["construct"])
-B.unit("vat_intern", "Vat Intern", 2, 3, 3, [], "Last Breath: Summon a Lab Leech.",
+B.unit("vat_intern", "Vat Intern", 2, 4, 4, [], "Last Breath: Summon a Lab Leech.",
        [ab("on_death", summon(X + "lab_leech"))], "common", "a terrified intern holding a clipboard and a mop",
        support=True, subtypes=["inventor"])
 

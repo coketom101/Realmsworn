@@ -114,6 +114,16 @@
             ]
           },
           "text": "Your Hex Tripwires start with Insight Rune"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:reed_lurker",
+              "expansion1:reed_lurker"
+            ]
+          },
+          "text": "Add 2 Reed Lurkers to the starting deck"
         }
       ],
       "synergies": [

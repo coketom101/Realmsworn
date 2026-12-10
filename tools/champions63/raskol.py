@@ -38,15 +38,15 @@ B.form("raskol", "Raskol Deepfield", 3, 5, 7, [],
        "a towering clean-shaven giant with grey granite skin and ice crystals growing from his shoulders, in a long leather surveyor's coat, planting a carved stone marker into frozen ground",
        level_up=lu("terrain_rounds", 3, "raskol_2"))
 B.form("raskol_2", "Raskol, Shaper of Valleys", 3, 6, 8, ["tough"],
-       "Round Start: If you have a landmark, grant all allies +1|+0. Otherwise create a random Terrain in hand. Level "
-       "up: Your Terrains have lasted 7 rounds.",
-       [rs(when(perm("all_allies", 1, 0), HAS_LAND), when(random_terrain(), cmp({"count": "landmarks"}, "<", 1)))],
+       "Round Start: With a landmark, grant all allies +1|+0 and deal 1 to the enemy Nexus. Otherwise create a random "
+       "Terrain in hand. Level up: Terrains have lasted 7 rounds.",
+       [rs(when(perm("all_allies", 1, 0), HAS_LAND), when(dmg("enemy_nexus", 1), HAS_LAND), when(random_terrain(), cmp({"count": "landmarks"}, "<", 1)))],
        "the granite-skinned giant in the surveyor's coat pressing a carved stone marker down, a whole valley cracking open into ice and stone",
        level_up=lu("terrain_rounds", 7, "raskol_3"))
 B.form("raskol_3", "Raskol, the Living Mountain", 3, 8, 10, ["tough"],
-       "Round Start: If you have a landmark, grant all allies +1|+1 and deal 1 to all enemies. Otherwise create a "
-       "random Terrain in hand.",
-       [rs(when(perm("all_allies", 1, 1), HAS_LAND), when(dmg("all_enemies", 1), HAS_LAND),
+       "Round Start: If you have a landmark, grant all allies +1|+1, deal 1 to all enemies and 2 to the enemy Nexus. "
+       "Otherwise create a random Terrain in hand.",
+       [rs(when(perm("all_allies", 1, 1), HAS_LAND), when(dmg("all_enemies", 1), HAS_LAND), when(dmg("enemy_nexus", 2), HAS_LAND),
            when(random_terrain(), cmp({"count": "landmarks"}, "<", 1)))],
        "the granite-skinned giant grown as tall as a mountain, crystal ice spires on his shoulders, unrolling the land like a map in his footsteps")
 
@@ -62,10 +62,10 @@ terrain("mammoth_plains", "Mammoth Plains", 5, "Summon a Tusked Calf.", [summon(
         "a wide snowy plain with a herd of woolly mammoths on the horizon")
 B.unit("tusked_calf", "Tusked Calf", 2, 4, 5, ["tough"], "", [], "common",
        "a young woolly mammoth calf with short tusks", token=True, subtypes=["beast"])
-B.unit("rime_surveyor", "Rime Surveyor", 2, 4, 4, [], "When summoned: Create a random Terrain in hand.",
+B.unit("rime_surveyor", "Rime Surveyor", 2, 5, 5, [], "When summoned: Create a random Terrain in hand.",
        [ab("on_summon", random_terrain())], "common", "a surveyor in furs with a brass rod and map of the ice",
        subtypes=["rimeborn"])
-B.unit("tundra_strider", "Tundra Strider", 4, 6, 7, [], "When summoned: If you have a landmark, gain +2|+2.",
+B.unit("tundra_strider", "Tundra Strider", 4, 7, 8, [], "When summoned: If you have a landmark, gain +2|+2.",
        [ab("on_summon", when(perm("self", 2, 2), HAS_LAND))], "common",
        "a long-legged frost giant striding across a snowfield", subtypes=["giant"])
 B.spell("shift_the_ground", "Shift the Ground", 2, "slow", "Create a random Terrain in hand. Draw 1.",
@@ -84,10 +84,10 @@ terrain("pine_ridge", "Pine Ridge", 2, "Grant your strongest ally +1|+1.", [perm
 terrain("frozen_lake", "Frozen Lake", 3, "Frostbite the weakest enemy and draw 1.",
         [op("frostbite", target="weakest_enemy"), draw(1)], "rare",
         "a huge frozen lake, smooth as glass, with things moving beneath the ice", support=True)
-B.unit("snow_hare_scout", "Snow Hare Scout", 1, 3, 4, [], "When summoned: If you have a landmark, draw 1.",
+B.unit("snow_hare_scout", "Snow Hare Scout", 1, 4, 5, [], "When summoned: If you have a landmark, draw 1.",
        [ab("on_summon", when(draw(1), HAS_LAND))], "common", "a brown-and-white hare mid-leap across a frozen river, a tiny red scarf fluttering",
        support=True, subtypes=["beast"])
-B.unit("valley_herder", "Valley Herder", 3, 4, 6, [], "When summoned: Summon a Tusked Calf.",
+B.unit("valley_herder", "Valley Herder", 3, 5, 7, [], "When summoned: Summon a Tusked Calf.",
        [ab("on_summon", summon(X + "tusked_calf"))], "common",
        "a herder in thick furs leading a mammoth calf on a rope", support=True, subtypes=["rimeborn"])
 B.spell("lay_of_the_land", "Lay of the Land", 1, "burst", "Grant all allies +1|+0 this round. If you have a "
@@ -103,7 +103,7 @@ B.unit("ice_cartographer", "Ice Cartographer", 2, 4, 5, [], "Round Start: If you
        "an old mapmaker scratching lines on a sheet of ice with a knife", support=True, subtypes=["rimeborn"])
 
 ch.deck = {X + "raskol": 2, X + "stamp_the_earth": 2, X + "frozen_tundra": 2, X + "glacier_field": 2,
-           X + "hot_springs": 2, X + "rime_surveyor": 2, X + "tundra_strider": 2, X + "shift_the_ground": 2,
+           X + "hot_springs": 2, X + "rime_surveyor": 2, X + "tundra_strider": 2, X + "ice_cartographer": 2,
            X + "snow_hare_scout": 2, X + "valley_herder": 2}
 ch.reward_cards = [X + "blizzard_pass", X + "mammoth_plains", X + "glacier_warden"]
 
@@ -137,8 +137,8 @@ ch.item = dict(slug="surveyors_rod", name="Surveyor's Rod", rarity="rare", slots
                text="When summoned: If you have a landmark, gain +1|+2.", look="a brass surveying rod frosted with rime",
                arch="landmarks", abilities=[ab("on_summon", when(perm("self", 1, 2), HAS_LAND))])
 ch.level_items = level_items(("rime_surveyor", "Rime Surveyor", VEST), ("tundra_strider", "Tundra Strider", WHET),
-                             ("snow_hare_scout", "Snow Hare Scout", VEST), ("shift_the_ground", "Shift the Ground",
-                                                                             THRIFT),
+                             ("snow_hare_scout", "Snow Hare Scout", VEST), ("ice_cartographer", "Ice Cartographer",
+                                                                             WHET),
                              ("valley_herder", "Valley Herder", WHET))
 ch.story = [("The Wrong Valley", "The army waiting in {adventure} chose the ground for the battle.",
              "Raskol stamped twice. They were standing on a frozen lake."),

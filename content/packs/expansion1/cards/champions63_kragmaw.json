@@ -5,7 +5,7 @@
       "id": "expansion1:kragmaw",
       "name": "Kragmaw the Ruinous",
       "type": "unit",
-      "cost": 5,
+      "cost": 4,
       "power": 6,
       "health": 6,
       "champion": true,
@@ -13,10 +13,21 @@
         "expansion1:ruin",
         "overwhelm"
       ],
-      "text": "Level up: Ruin has destroyed 4 enemies.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "weakest_enemy_follower"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Kill the weakest enemy follower. Level up: Ruin has destroyed 3 enemies.",
       "level_up": {
         "counter": "ruined",
-        "at_least": 4,
+        "at_least": 3,
         "into": "expansion1:kragmaw_2"
       },
       "subtypes": [
@@ -32,7 +43,7 @@
       "id": "expansion1:kragmaw_2",
       "name": "Kragmaw, the Unmaker",
       "type": "unit",
-      "cost": 5,
+      "cost": 4,
       "power": 8,
       "health": 8,
       "champion": true,
@@ -54,10 +65,10 @@
           ]
         }
       ],
-      "text": "Round Start: Give me 1 Ruin. Level up: Ruin has destroyed 9 enemies.",
+      "text": "Round Start: Give me 1 Ruin. Level up: Ruin has destroyed 6 enemies.",
       "level_up": {
         "counter": "ruined",
-        "at_least": 9,
+        "at_least": 6,
         "into": "expansion1:kragmaw_3"
       },
       "subtypes": [
@@ -76,7 +87,7 @@
       "id": "expansion1:kragmaw_3",
       "name": "Kragmaw, World-Ender",
       "type": "unit",
-      "cost": 5,
+      "cost": 4,
       "power": 10,
       "health": 10,
       "champion": true,
@@ -128,8 +139,8 @@
       "name": "Ruinsworn Cultist",
       "type": "unit",
       "cost": 1,
-      "power": 2,
-      "health": 2,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_death",
@@ -159,8 +170,8 @@
       "name": "Rubble Gnasher",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "expansion1:ruin"
       ],
@@ -318,8 +329,8 @@
       "name": "Herald of Ruin",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -349,8 +360,8 @@
       "name": "Causeway Stalker",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 3,
+      "power": 5,
+      "health": 4,
       "keywords": [
         "quick_attack"
       ],
@@ -415,8 +426,8 @@
       "name": "Rubble Crow",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "abilities": [
         {
           "trigger": "enemy_dies",

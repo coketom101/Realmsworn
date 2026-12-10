@@ -444,6 +444,47 @@ static func _random_one(c, ids):
 
 # Op discord: enemies of side p strike each other. Counter discord_double (Mirror Law) makes the fighter strike twice;
 # a kill counts discord_kills and fires discord_kill (event_card: the dead unit's card, event_unit: the fighter).
+# create with improve_*: the held copy (same base card) gets better instead of a new one arriving. True when one was
+# held (then nothing is created). The cost only goes down while the card costs more than 0.
+static func _improve_held(c, p, effect, ctx):
+	if not (effect.has("improve_cost") or effect.has("improve_power") or effect.has("improve_health")):
+		return false
+	var base = c.db.base_of(str(effect["card"]))
+	var hand = c.players[p]["hand"]
+	for i in range(hand.size()):
+		if c.db.base_of(hand[i]) != base:
+			continue
+		var cost = value(c, effect.get("improve_cost", 0), ctx)
+		if cost < 0:
+			cost = -min(-cost, int(c.card(hand[i]).get("cost", 0)))
+		var is_unit = c.card(hand[i]).get("type", "") == "unit"
+		var pw = value(c, effect.get("improve_power", 0), ctx) if is_unit else 0
+		var hp = value(c, effect.get("improve_health", 0), ctx) if is_unit else 0
+		c.change_hand_card(p, i, cost, pw, hp)
+		return true
+	return false
+
+# summon with improve_*: your copies of that unit on the board grow instead of a new one arriving. True when there was one.
+static func _improve_present(c, p, effect, ctx):
+	if not (effect.has("improve_power") or effect.has("improve_health")):
+		return false
+	var base = c.db.base_of(str(effect["card"]))
+	var found = false
+	for u in c.players[p]["board"].duplicate():
+		if c.db.base_of(u["card"]) != base or u.get("doomed", false):
+			continue
+		found = true
+		var pw = value(c, effect.get("improve_power", 0), ctx)
+		var hp = value(c, effect.get("improve_health", 0), ctx)
+		run(c, {"op": "buff", "target": "event_unit", "power": pw, "health": hp, "duration": "permanent"},
+			_with_event(ctx, u["uid"]))
+	return found
+
+static func _with_event(ctx, uid):
+	var out = ctx.duplicate()
+	out["event_unit"] = uid
+	return out
+
 static func _discord(c, p, fighter_spec, ctx):
 	var alive = func(uid):
 		var o = c.find_unit(uid)
@@ -607,6 +648,10 @@ static func _run(c, effect, ctx, depth = 0):
 					who = 1 - p
 				"fewer":
 					who = 1 - p if c.players[1 - p]["board"].size() < c.players[p]["board"].size() else p
+			# improve_power / improve_health (2-star tools): when your side already has that unit, each copy there
+			# grows instead and nothing new is summoned.
+			if who == p and _improve_present(c, p, effect, ctx):
+				return
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				# a landmark card is placed (it takes a board slot like a unit)
 				if c.db.cards.has(c.db.strip_mods(str(effect["card"]))) and c.card(c.db.strip_mods(str(effect["card"])))["type"] == "landmark":
@@ -617,6 +662,11 @@ static func _run(c, effect, ctx, depth = 0):
 					ctx["summoned"] = su["uid"]   # target "summoned": the unit this list just summoned (Knotted bonuses)
 		"create":
 			# fleeting: the copies arrive Fleeting (they leave the hand at Round End if not played).
+			# improve_cost / improve_power / improve_health (2-star tools, 2026-12-10): when you already hold a copy
+			# of the card, that copy gets better instead (cost down while it costs more than 0, stats up) and no new
+			# copy is made, so a recurring maker never clogs the hand.
+			if _improve_held(c, p, effect, ctx):
+				return
 			var star_left = c.star_cards_left(p) if c.effect_source(ctx) == "star" else -1
 			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
 				if star_left == 0:

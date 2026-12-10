@@ -38,7 +38,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "Game Start: Gain 1 mana gem and create a Star-Seed in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Star-Seed, or your Star-Seed in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -46,10 +46,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_rev:star_seed"
+              "card": "astra_rev:star_seed",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -465,7 +472,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Game Start: Gain 1 mana gem and summon an Hourwatch Sentinel.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Hourwatch Sentinel, or grant your Hourwatch Sentinel on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -473,10 +480,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "astra_rev:hourwatch_sentinel"
+              "card": "astra_rev:hourwatch_sentinel",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -637,7 +651,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "Game Start: Gain 1 mana gem and create a Turn the Sky in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Turn the Sky, or your Turn the Sky in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -645,10 +659,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_rev:turn_the_sky"
+              "card": "astra_rev:turn_the_sky",
+              "improve_cost": -1
             }
           ]
         }
@@ -803,7 +823,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Game Start: Gain 1 mana gem and summon a Stillness Warden.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stillness Warden, or grant your Stillness Warden on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -811,10 +831,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "astra_rev:stillness_warden"
+              "card": "astra_rev:stillness_warden",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

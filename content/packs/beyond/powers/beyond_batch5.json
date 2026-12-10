@@ -37,7 +37,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Game Start: Gain 1 mana gem and create a Royal Decree in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Royal Decree, or your Royal Decree in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -45,10 +45,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:royal_decree"
+              "card": "beyond:royal_decree",
+              "improve_cost": -1
             }
           ]
         }
@@ -214,7 +220,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Game Start: Gain 1 mana gem and create a Linen Wrappings in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Linen Wrappings, or your Linen Wrappings in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -222,10 +228,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:linen_wrappings"
+              "card": "beyond:linen_wrappings",
+              "improve_cost": -1
             }
           ]
         }
@@ -382,7 +394,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Game Start: Gain 1 mana gem and create a Dawn of Wings in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Dawn of Wings, or your Dawn of Wings in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -390,10 +402,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:dawn_of_wings"
+              "card": "beyond:dawn_of_wings",
+              "improve_cost": -1
             }
           ]
         }

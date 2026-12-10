@@ -65,7 +65,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_celestine",
-      "text": "Game Start: Gain 1 mana gem and create a Holy Oil in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Holy Oil, or your Holy Oil in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -73,10 +73,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_elight:holy_oil"
+              "card": "astra_elight:holy_oil",
+              "improve_cost": -1
             }
           ]
         }

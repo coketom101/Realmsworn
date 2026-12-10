@@ -44,7 +44,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Game Start: Gain 1 mana gem and create a Final Lament in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Final Lament, or your Final Lament in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -52,10 +52,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:final_lament"
+              "card": "beyond:final_lament",
+              "improve_cost": -1
             }
           ]
         }
@@ -236,7 +242,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_lucan",
-      "text": "Game Start: Gain 1 mana gem and create a Holy Water in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Holy Water, or your Holy Water in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -244,10 +250,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:holy_water"
+              "card": "beyond:holy_water",
+              "improve_cost": -1
             }
           ]
         }
@@ -432,7 +444,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "Game Start: Gain 1 mana gem and create a Peck the Eyes in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Peck, or your Peck in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -440,10 +452,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:peck_the_eyes"
+              "card": "beyond:peck_the_eyes",
+              "improve_cost": -1
             }
           ]
         }
@@ -597,7 +615,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Game Start: Gain 1 mana gem and summon a Stone Imp.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stone Imp, or grant your Stone Imp on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -605,10 +623,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "beyond:stone_imp"
+              "card": "beyond:stone_imp",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

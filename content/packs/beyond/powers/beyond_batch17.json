@@ -68,7 +68,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hekau",
-      "text": "Game Start: Gain 1 mana gem and create an Answer Wrongly in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Answer Wrongly, or your Answer Wrongly in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -76,10 +76,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:answer_wrongly"
+              "card": "beyond:answer_wrongly",
+              "improve_cost": -1
             }
           ]
         }
@@ -235,7 +241,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "Game Start: Gain 1 mana gem and summon an Hour Watcher.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Watcher of the Hours, or grant your Watcher of the Hours on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -243,10 +249,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "beyond:hour_watcher"
+              "card": "beyond:hour_watcher",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -424,7 +437,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "Game Start: Gain 1 mana gem and create a Nine Lives in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nine Lives, or your Nine Lives in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -432,10 +445,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:nine_lives"
+              "card": "beyond:nine_lives",
+              "improve_cost": -1
             }
           ]
         }

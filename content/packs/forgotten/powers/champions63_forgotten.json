@@ -44,7 +44,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_emberlyn",
-      "text": "Game Start: Gain 1 mana gem and create a Big Hug in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Big Hug, or your Big Hug in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -52,10 +52,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "forgotten:big_hug"
+              "card": "forgotten:big_hug",
+              "improve_cost": -1
             }
           ]
         }
@@ -229,7 +235,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tamlin",
-      "text": "Game Start: Gain 1 mana gem and create a Character Sheet in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Character Sheet, or your Character Sheet in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -237,10 +243,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "forgotten:character_sheet"
+              "card": "forgotten:character_sheet",
+              "improve_cost": -1
             }
           ]
         }
@@ -401,7 +413,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tad",
-      "text": "Game Start: Gain 1 mana gem and create a Spare Parts Box in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spare Parts Box, or your Spare Parts Box in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -409,10 +421,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "forgotten:spare_parts_box"
+              "card": "forgotten:spare_parts_box",
+              "improve_cost": -1
             }
           ]
         }
@@ -686,7 +704,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jalena",
-      "text": "Game Start: Gain 1 mana gem and create a Silk Scarf in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Silk Scarf, or your Silk Scarf in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -694,10 +712,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "forgotten:silk_scarf"
+              "card": "forgotten:silk_scarf",
+              "improve_cost": -1
             }
           ]
         }

@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Game Start: Gain 1 mana gem and create a Tuning Shard in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tuning Shard, or your Tuning Shard in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -51,10 +51,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:tuning_shard"
+              "card": "beyond:tuning_shard",
+              "improve_cost": -1
             }
           ]
         }
@@ -218,7 +224,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_quorra",
-      "text": "Game Start: Gain 1 mana gem and create a Specimen Jar in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Specimen Jar, or your Specimen Jar in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -226,10 +232,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:specimen_jar"
+              "card": "beyond:specimen_jar",
+              "improve_cost": -1
             }
           ]
         }
@@ -583,7 +595,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nnel",
-      "text": "Game Start: Gain 1 mana gem and create a Rapid Evolution in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rapid Evolution, or your Rapid Evolution in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -591,10 +603,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:rapid_evolution"
+              "card": "beyond:rapid_evolution",
+              "improve_cost": -1
             }
           ]
         }
@@ -1195,7 +1213,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "Game Start: Gain 1 mana gem and summon a Rain Ronin.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Rain Ronin, or grant your Rain Ronin on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1203,10 +1221,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "beyond:rain_ronin"
+              "card": "beyond:rain_ronin",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -1358,7 +1383,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "Game Start: Gain 1 mana gem and create a Wind Through the Garden in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wind Through the Garden, or your Wind Through the Garden in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1366,10 +1391,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:wind_through_the_garden"
+              "card": "beyond:wind_through_the_garden",
+              "improve_cost": -1
             }
           ]
         }
@@ -1545,7 +1576,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "Game Start: Gain 1 mana gem and create a Vanishing Smoke in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Vanishing Smoke, or your Vanishing Smoke in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1553,10 +1584,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:vanishing_smoke"
+              "card": "beyond:vanishing_smoke",
+              "improve_cost": -1
             }
           ]
         }
@@ -1768,7 +1805,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Game Start: Gain 1 mana gem and create a Binding Circle in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Binding Circle, or your Binding Circle in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1776,10 +1813,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:binding_circle"
+              "card": "beyond:binding_circle",
+              "improve_cost": -1
             }
           ]
         }
@@ -1926,7 +1969,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Game Start: Gain 1 mana gem and create a Rooftop Promise in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rooftop Promise, or your Rooftop Promise in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1934,10 +1977,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:rooftop_promise"
+              "card": "beyond:rooftop_promise",
+              "improve_cost": -1
             }
           ]
         }
@@ -2152,7 +2201,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Game Start: Gain 1 mana gem and create a Light Signal in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Light Signal, or your Light Signal in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2160,10 +2209,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:light_signal"
+              "card": "beyond:light_signal",
+              "improve_cost": -1
             }
           ]
         }

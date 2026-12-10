@@ -48,7 +48,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Game Start: Gain 1 mana gem and create a Reload in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Reload, or your Reload in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -56,10 +56,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:reload"
+              "card": "beyond:reload",
+              "improve_cost": -1
             }
           ]
         }
@@ -199,7 +205,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Gain 1 mana gem and create a Tin-Star Deputy in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tin-Star Deputy, or your Tin-Star Deputy in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -207,10 +213,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:tin_star_deputy"
+              "card": "beyond:tin_star_deputy",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -391,7 +404,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "Game Start: Gain 1 mana gem and create a Travelling Barker in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Travelling Barker, or your Travelling Barker in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -399,10 +412,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:travelling_barker"
+              "card": "beyond:travelling_barker",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

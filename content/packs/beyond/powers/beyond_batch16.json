@@ -44,7 +44,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mereku",
-      "text": "Game Start: Gain 1 mana gem and create an Embalmer Apprentice in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Embalmer's Apprentice, or your Embalmer's Apprentice in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -52,10 +52,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:embalmer_apprentice"
+              "card": "beyond:embalmer_apprentice",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -230,7 +237,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ashenti",
-      "text": "Game Start: Gain 1 mana gem and summon a Sand Wraith.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Sand Wraith, or grant your Sand Wraith on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -238,10 +245,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "beyond:sand_wraith"
+              "card": "beyond:sand_wraith",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -415,7 +429,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nebkhet",
-      "text": "Game Start: Gain 1 mana gem and summon a Little Obelisk.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Little Obelisk, or grant your Little Obelisk on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -423,10 +437,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "beyond:little_obelisk"
+              "card": "beyond:little_obelisk",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -606,7 +627,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_saphiri",
-      "text": "Game Start: Gain 1 mana gem and create a Sun Acolyte in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sun Acolyte, or your Sun Acolyte in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -614,10 +635,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:sun_acolyte"
+              "card": "beyond:sun_acolyte",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

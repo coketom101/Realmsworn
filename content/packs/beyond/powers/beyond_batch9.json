@@ -57,7 +57,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Game Start: Gain 1 mana gem and summon a Fox Kit.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Fox Kit, or grant your Fox Kit on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -65,10 +65,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "beyond:fox_kit"
+              "card": "beyond:fox_kit",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -250,7 +257,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "Game Start: Gain 1 mana gem and create a Whisked Matcha in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Whisked Matcha, or your Whisked Matcha in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -258,10 +265,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:whisked_matcha"
+              "card": "beyond:whisked_matcha",
+              "improve_cost": -1
             }
           ]
         }
@@ -458,7 +471,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Game Start: Gain 1 mana gem and create a Careful Cut in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Careful Cut, or your Careful Cut in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -466,10 +479,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:careful_cut"
+              "card": "beyond:careful_cut",
+              "improve_cost": -1
             }
           ]
         }

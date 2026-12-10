@@ -77,7 +77,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_vexis",
-      "text": "Game Start: Gain 1 mana gem and create a Rusted Fetters in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rusted Fetters, or your Rusted Fetters in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -85,10 +85,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_torment:rusted_fetters"
+              "card": "astra_torment:rusted_fetters",
+              "improve_cost": -1
             }
           ]
         }
@@ -313,7 +319,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "Game Start: Gain 1 mana gem and create a Blood Offering in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Blood Offering, or your Blood Offering in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -321,10 +327,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_torment:blood_offering"
+              "card": "astra_torment:blood_offering",
+              "improve_cost": -1
             }
           ]
         }
@@ -505,7 +517,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_seratha",
-      "text": "Game Start: Gain 1 mana gem and create a Miasma in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Miasma, or your Miasma in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -513,10 +525,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_torment:miasma"
+              "card": "astra_torment:miasma",
+              "improve_cost": -1
             }
           ]
         }
@@ -699,7 +717,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "Game Start: Gain 1 mana gem and create a Shadow Jackal in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shadow Jackal, or your Shadow Jackal in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -707,10 +725,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_torment:shadow_jackal"
+              "card": "astra_torment:shadow_jackal",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

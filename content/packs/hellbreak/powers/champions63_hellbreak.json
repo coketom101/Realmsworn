@@ -44,7 +44,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "Game Start: Gain 1 mana gem and create a Pick of the Pile in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Pick of the Pile, or your Pick of the Pile in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -52,10 +52,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "hellbreak:pick_of_the_pile"
+              "card": "hellbreak:pick_of_the_pile",
+              "improve_cost": -1
             }
           ]
         }
@@ -235,7 +241,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_ambrose",
-      "text": "Game Start: Gain 1 mana gem and create a Read the Clockwork in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Read the Clockwork, or your Read the Clockwork in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -243,10 +249,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "hellbreak:read_the_clockwork"
+              "card": "hellbreak:read_the_clockwork",
+              "improve_cost": -1
             }
           ]
         }
@@ -770,7 +782,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Game Start: Gain 1 mana gem and create a Chain Javelin in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Chain Javelin, or your Chain Javelin in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -778,10 +790,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "hellbreak:chain_javelin"
+              "card": "hellbreak:chain_javelin",
+              "improve_cost": -1
             }
           ]
         }

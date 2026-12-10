@@ -32,7 +32,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Game Start: Gain 1 mana gem and create a Long Fuse in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Long Fuse, or your Long Fuse in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -40,10 +40,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:light_the_fuse"
+              "card": "expansion1:light_the_fuse",
+              "improve_cost": -1
             }
           ]
         }

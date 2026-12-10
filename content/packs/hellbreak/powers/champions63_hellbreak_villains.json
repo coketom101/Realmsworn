@@ -48,7 +48,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_vaultmaw",
-      "text": "Game Start: Gain 1 mana gem and create a Small Print Clause in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Small Print Clause, or your Small Print Clause in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -56,10 +56,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "hellbreak:fine_print"
+              "card": "hellbreak:fine_print",
+              "improve_cost": -1
             }
           ]
         }
@@ -235,7 +241,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_cressida",
-      "text": "Game Start: Gain 1 mana gem and create a Syringe Volley in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Syringe Volley, or your Syringe Volley in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -243,10 +249,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "hellbreak:syringe_volley"
+              "card": "hellbreak:syringe_volley",
+              "improve_cost": -1
             }
           ]
         }
@@ -396,7 +408,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_harrow",
-      "text": "Game Start: Gain 1 mana gem and create an Old Snare in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Old Snare, or your Old Snare in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -404,10 +416,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "hellbreak:old_snare"
+              "card": "hellbreak:old_snare",
+              "improve_cost": -1
             }
           ]
         }
@@ -588,7 +606,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_velvetine",
-      "text": "Game Start: Gain 1 mana gem and create a Last Song in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Last Song, or your Last Song in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -596,10 +614,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "hellbreak:last_song"
+              "card": "hellbreak:last_song",
+              "improve_cost": -1
             }
           ]
         }
@@ -758,7 +782,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_gorrow",
-      "text": "Game Start: Gain 1 mana gem and create a Coupling in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coupling, or your Coupling in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -766,10 +790,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "hellbreak:coupling"
+              "card": "hellbreak:coupling",
+              "improve_cost": -1
             }
           ]
         }

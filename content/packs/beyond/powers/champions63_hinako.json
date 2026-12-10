@@ -57,7 +57,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "Game Start: Gain 1 mana gem and create a Bento for Two in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bento for Two, or your Bento for Two in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -65,10 +65,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:bento_for_two"
+              "card": "beyond:bento_for_two",
+              "improve_cost": -1
             }
           ]
         }

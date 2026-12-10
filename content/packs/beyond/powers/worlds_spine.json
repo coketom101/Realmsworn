@@ -41,7 +41,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "Game Start: Gain 1 mana gem and summon a Pebble Sprite.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Pebble Sprite, or grant your Pebble Sprite on the board +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -49,10 +49,17 @@
       {
        "op": "gain_gem",
        "amount": 1
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
       {
        "op": "summon",
-       "card": "beyond:pebble_sprite"
+       "card": "beyond:pebble_sprite",
+       "improve_power": 1,
+       "improve_health": 1
       }
      ]
     }
@@ -252,7 +259,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "Game Start: Gain 1 mana gem and create a Static Charge in hand.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Static Charge, or your Static Charge in hand costs 1 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -260,10 +267,16 @@
       {
        "op": "gain_gem",
        "amount": 1
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
       {
        "op": "create",
-       "card": "beyond:static_charge"
+       "card": "beyond:static_charge",
+       "improve_cost": -1
       }
      ]
     }
@@ -433,7 +446,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "Game Start: Gain 1 mana gem and create a Shatterpoint in hand.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Splitstone, or your Splitstone in hand costs 1 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -441,10 +454,16 @@
       {
        "op": "gain_gem",
        "amount": 1
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
       {
        "op": "create",
-       "card": "beyond:splitstone"
+       "card": "beyond:splitstone",
+       "improve_cost": -1
       }
      ]
     }
@@ -601,7 +620,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Gain 1 mana gem and summon a Titan Calf.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Titan Calf, or grant your Titan Calf on the board +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -609,10 +628,17 @@
       {
        "op": "gain_gem",
        "amount": 1
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
       {
        "op": "summon",
-       "card": "beyond:titan_calf"
+       "card": "beyond:titan_calf",
+       "improve_power": 1,
+       "improve_health": 1
       }
      ]
     }
@@ -805,7 +831,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_uvvu",
-   "text": "Game Start: Gain 1 mana gem and summon a Glowworm Lure.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Glowworm Lure, or grant your Glowworm Lure on the board +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -813,10 +839,17 @@
       {
        "op": "gain_gem",
        "amount": 1
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
       {
        "op": "summon",
-       "card": "beyond:glowworm_lure"
+       "card": "beyond:glowworm_lure",
+       "improve_power": 1,
+       "improve_health": 1
       }
      ]
     }
@@ -1201,7 +1234,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brunhar",
-   "text": "Game Start: Gain 1 mana gem and summon a Stampede Calf.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stampede Calf, or grant your Stampede Calf on the board +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1209,10 +1242,17 @@
       {
        "op": "gain_gem",
        "amount": 1
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
       {
        "op": "summon",
-       "card": "beyond:stampede_calf"
+       "card": "beyond:stampede_calf",
+       "improve_power": 1,
+       "improve_health": 1
       }
      ]
     }
@@ -1376,7 +1416,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_gaurok",
-   "text": "Game Start: Gain 1 mana gem and summon an Ash Hound.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon an Ash Hound, or grant your Ash Hound on the board +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1384,10 +1424,17 @@
       {
        "op": "gain_gem",
        "amount": 1
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
       {
        "op": "summon",
-       "card": "beyond:ash_hound"
+       "card": "beyond:ash_hound",
+       "improve_power": 1,
+       "improve_health": 1
       }
      ]
     }
@@ -1538,7 +1585,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Game Start: Gain 1 mana gem and summon a Sprout Titan.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Sprout Titan, or grant your Sprout Titan on the board +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1546,10 +1593,17 @@
       {
        "op": "gain_gem",
        "amount": 1
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
       {
        "op": "summon",
-       "card": "beyond:sprout_titan"
+       "card": "beyond:sprout_titan",
+       "improve_power": 1,
+       "improve_health": 1
       }
      ]
     }
@@ -1699,7 +1753,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Game Start: Gain 1 mana gem and summon a Scaffold Crew.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Ridge Crew, or grant your Ridge Crew on the board +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1707,10 +1761,17 @@
       {
        "op": "gain_gem",
        "amount": 1
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
       {
        "op": "summon",
-       "card": "beyond:ridge_crew"
+       "card": "beyond:ridge_crew",
+       "improve_power": 1,
+       "improve_health": 1
       }
      ]
     }

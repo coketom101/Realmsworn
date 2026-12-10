@@ -40,7 +40,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Game Start: Gain 1 mana gem and create an Ancient Prayer in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Ancient Prayer, or your Ancient Prayer in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,10 +48,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_rev:rev_prayer"
+              "card": "astra_rev:rev_prayer",
+              "improve_cost": -1
             }
           ]
         }

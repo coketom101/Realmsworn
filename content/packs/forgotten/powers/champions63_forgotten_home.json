@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jarek",
-      "text": "Game Start: Gain 1 mana gem and create a Carpet Offcut in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Carpet Offcut, or your Carpet Offcut in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -51,10 +51,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "forgotten:carpet_offcut"
+              "card": "forgotten:carpet_offcut",
+              "improve_cost": -1
             }
           ]
         }
@@ -217,7 +223,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_juleth",
-      "text": "Game Start: Gain 1 mana gem and create a Spot Check in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spot Check, or your Spot Check in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -225,10 +231,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "forgotten:spot_check"
+              "card": "forgotten:spot_check",
+              "improve_cost": -1
             }
           ]
         }
@@ -420,7 +432,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_professor",
-      "text": "Game Start: Gain 1 mana gem and create a Litmus Test in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Litmus Test, or your Litmus Test in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -428,10 +440,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "forgotten:litmus_test"
+              "card": "forgotten:litmus_test",
+              "improve_cost": -1
             }
           ]
         }

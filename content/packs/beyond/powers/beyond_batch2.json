@@ -54,7 +54,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Game Start: Gain 1 mana gem and create a Spore Lance in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spore Lance, or your Spore Lance in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -62,10 +62,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:spore_lance"
+              "card": "beyond:spore_lance",
+              "improve_cost": -1
             }
           ]
         }
@@ -233,7 +239,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Game Start: Gain 1 mana gem and create a Thrown Gauntlet in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Thrown Gauntlet, or your Thrown Gauntlet in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -241,10 +247,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:thrown_gauntlet"
+              "card": "beyond:thrown_gauntlet",
+              "improve_cost": -1
             }
           ]
         }
@@ -424,7 +436,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "Game Start: Gain 1 mana gem and create a Knight's Leap in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Knight's Leap, or your Knight's Leap in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -432,10 +444,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:knights_leap"
+              "card": "beyond:knights_leap",
+              "improve_cost": -1
             }
           ]
         }

@@ -1024,6 +1024,15 @@
           "items": {
             "$ref": "#/$defs/effect"
           }
+        },
+        "improve_cost": {
+          "$ref": "#/$defs/value"
+        },
+        "improve_power": {
+          "$ref": "#/$defs/value"
+        },
+        "improve_health": {
+          "$ref": "#/$defs/value"
         }
       },
       "allOf": [

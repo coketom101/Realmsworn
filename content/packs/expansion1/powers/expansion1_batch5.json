@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Gain 1 mana gem and create a Bog Gift in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bog Gift, or your Bog Gift in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -51,10 +51,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:bog_gift"
+              "card": "expansion1:bog_gift",
+              "improve_cost": -1
             }
           ]
         }
@@ -238,7 +244,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Game Start: Gain 1 mana gem and create a Glass Gaze in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glass Gaze, or your Glass Gaze in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -246,10 +252,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:glass_gaze"
+              "card": "expansion1:glass_gaze",
+              "improve_cost": -1
             }
           ]
         }

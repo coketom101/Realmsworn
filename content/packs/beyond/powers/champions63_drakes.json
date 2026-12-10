@@ -49,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "Game Start: Gain 1 mana gem and create a Clutch of Eggs in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Clutch of Eggs, or your Clutch of Eggs in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -57,10 +57,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:clutch_of_eggs"
+              "card": "beyond:clutch_of_eggs",
+              "improve_cost": -1
             }
           ]
         }
@@ -222,7 +228,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "Game Start: Gain 1 mana gem and create a Fledgling Rider in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fledgling Rider, or your Fledgling Rider in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -230,10 +236,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:fledgling_rider"
+              "card": "beyond:fledgling_rider",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -381,7 +394,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "Game Start: Gain 1 mana gem and create a Wake the Ancients in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wake the Ancients, or your Wake the Ancients in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -389,10 +402,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:wake_the_ancients"
+              "card": "beyond:wake_the_ancients",
+              "improve_cost": -1
             }
           ]
         }
@@ -632,7 +651,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "Game Start: Gain 1 mana gem and create a Clan Whelp in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Clan Whelp, or your Clan Whelp in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -640,10 +659,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:clan_whelp"
+              "card": "beyond:clan_whelp",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -863,7 +889,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Game Start: Gain 1 mana gem and create a Gold Rush in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Gold Rush, or your Gold Rush in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -871,10 +897,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:gold_rush"
+              "card": "beyond:gold_rush",
+              "improve_cost": -1
             }
           ]
         }
@@ -1060,7 +1092,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "Game Start: Gain 1 mana gem and create a Kindle the Flame in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kindle the Flame, or your Kindle the Flame in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1068,10 +1100,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:kindle_the_flame"
+              "card": "beyond:kindle_the_flame",
+              "improve_cost": -1
             }
           ]
         }
@@ -1231,7 +1269,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "Game Start: Gain 1 mana gem and create a Sky Lift in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sky Lift, or your Sky Lift in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1239,10 +1277,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:sky_lift"
+              "card": "beyond:sky_lift",
+              "improve_cost": -1
             }
           ]
         }
@@ -1422,7 +1466,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Game Start: Gain 1 mana gem and create a Wyrmfang Spear in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wyrmfang Spear, or your Wyrmfang Spear in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1430,10 +1474,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:wyrmfang_spear"
+              "card": "beyond:wyrmfang_spear",
+              "improve_cost": -1
             }
           ]
         }
@@ -1591,7 +1641,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "Game Start: Gain 1 mana gem and create a Mimic Hatchling in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mimic Hatchling, or your Mimic Hatchling in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1599,10 +1649,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:mimic_hatchling"
+              "card": "beyond:mimic_hatchling",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -1777,7 +1834,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Gain 1 mana gem and create a Shed the Skin in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shed the Skin, or your Shed the Skin in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1785,10 +1842,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:shed_the_skin"
+              "card": "beyond:shed_the_skin",
+              "improve_cost": -1
             }
           ]
         }

@@ -1,0 +1,72 @@
+{
+ "schema_version": 1,
+ "stops": [
+  {
+   "id": "hellbreak:story_pawn_shop",
+   "kind": "event",
+   "name": "The All-Night Pawn Shop",
+   "region": "The Hellbreak",
+   "description": "A neon sign flickers OPEN. Behind the counter, a demon with reading glasses buys and sells.",
+   "story": true,
+   "event": {
+    "text": "A neon sign flickers OPEN. Behind the counter, a demon with reading glasses buys and sells.",
+    "art": "region:hellbreak_2",
+    "options": [
+     {
+      "label": "Pawn a card (remove a card, 30 gold)",
+      "reward": {
+       "gold": 30,
+       "remove": 1
+      }
+     },
+     {
+      "label": "Buy a hellforged trinket (35 gold: a relic)",
+      "reward": {
+       "choose": "relic",
+       "count": 3
+      },
+      "cost": {
+       "gold": 35
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "hellbreak:story_road_hellcrack",
+   "kind": "event",
+   "name": "A Crack in the Street",
+   "region": "The Hellbreak",
+   "description": "Fire breathes up through a crack in the asphalt where the demon fell.",
+   "story": true,
+   "event": {
+    "text": "Fire breathes up through a crack in the asphalt where the demon fell.",
+    "art": "region:hellbreak_3",
+    "options": [
+     {
+      "label": "Reach in (lose 3 Nexus health: an epic power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "epic"
+      },
+      "cost": {
+       "nexus": 3
+      }
+     },
+     {
+      "label": "Kick a manhole cover over it (heal 4)",
+      "reward": {
+       "heal": 4
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  }
+ ]
+}

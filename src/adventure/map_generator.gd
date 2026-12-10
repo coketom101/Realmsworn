@@ -186,14 +186,15 @@ func _has_traders():
 			return true
 	return false
 
-# Library events (stops.json, kind "event") join the events of the loaded adventures.
+# Library events (stops.json, kind "event") join the events of the loaded adventures (story-only events stay out).
 func _library_events():
 	var out = []
 	var ids = db.stops.keys()
 	ids.sort()
 	for id in ids:
 		var e = db.stops[id]
-		if e.get("kind", "") == "event":
+		# Story events ("story": true, src/adventure/stories.gd) are dealt on arrival, never copied into a map.
+		if e.get("kind", "") == "event" and not e.get("story", false):
 			out.append({"name": e.get("name", "Event"), "description": e.get("description", ""), "event": e["event"]})
 	return out
 

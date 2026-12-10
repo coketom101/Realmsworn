@@ -1,0 +1,2502 @@
+{
+ "schema_version": 1,
+ "stops": [
+  {
+   "id": "base:story_reach_blood_oath",
+   "kind": "event",
+   "name": "The Blood Oath Stone",
+   "region": "Crimson Reach",
+   "description": "A stone streaked with old oaths. Swear on it and the Reach remembers you, for better or worse.",
+   "story": true,
+   "event": {
+    "text": "A stone streaked with old oaths. Swear on it and the Reach remembers you, for better or worse.",
+    "art": "region:crimson_reach_2",
+    "options": [
+     {
+      "label": "Swear to win (take the curse Stubborn Foes: an epic power, more pay at the end)",
+      "reward": {
+       "curse": "base:curse_stubborn_foes",
+       "choose": "power",
+       "min_rarity": "epic"
+      }
+     },
+     {
+      "label": "Swear to endure (lose 2 maximum Nexus health: a rare relic)",
+      "reward": {
+       "choose": "relic",
+       "count": 3
+      },
+      "cost": {
+       "max_nexus": 2
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "min_wins": 1
+  },
+  {
+   "id": "base:story_reach_pit_fighter",
+   "kind": "event",
+   "name": "The Retired Pit Fighter",
+   "region": "Crimson Reach",
+   "description": "A scarred old fighter sits by the road, sharpening a blade he no longer needs.",
+   "story": true,
+   "event": {
+    "text": "A scarred old fighter sits by the road, sharpening a blade he no longer needs.",
+    "art": "region:crimson_reach_3",
+    "options": [
+     {
+      "label": "Ask him to teach you (upgrade a card)",
+      "reward": {
+       "choose": "upgrade",
+       "count": 3
+      }
+     },
+     {
+      "label": "Buy his blade (30 gold: an item for your champion)",
+      "reward": {
+       "choose": "item",
+       "target": "champion",
+       "count": 3
+      },
+      "cost": {
+       "gold": 30
+      }
+     },
+     {
+      "label": "Share your water (heal 6)",
+      "reward": {
+       "heal": 6
+      }
+     }
+    ]
+   },
+   "road": true
+  },
+  {
+   "id": "base:story_reach_red_market",
+   "kind": "event",
+   "name": "The Red Market",
+   "region": "Crimson Reach",
+   "description": "Stalls of iron and blood-red silk. Everything here was won in a fight, and is sold like it.",
+   "story": true,
+   "event": {
+    "text": "Stalls of iron and blood-red silk. Everything here was won in a fight, and is sold like it.",
+    "art": "region:crimson_reach_1",
+    "options": [
+     {
+      "label": "Haggle (25 gold: choose a card, two copies)",
+      "reward": {
+       "choose": "card",
+       "count": 4
+      },
+      "cost": {
+       "gold": 25
+      }
+     },
+     {
+      "label": "Bet on the evening bout (20 gold)",
+      "cost": {
+       "gold": 20
+      },
+      "outcomes": [
+       {
+        "weight": 55,
+        "label": "win 60 gold",
+        "text": "Your fighter stands last.",
+        "reward": {
+         "gold": 60
+        }
+       },
+       {
+        "weight": 45,
+        "label": "lose it",
+        "text": "Your fighter falls in the second round.",
+        "reward": {}
+       }
+      ]
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_dominion_conscription",
+   "kind": "event",
+   "name": "The Conscription Post",
+   "region": "Iron Dominion",
+   "description": "A Dominion officer counts heads at a checkpoint. Every head counted is a soldier for the march.",
+   "story": true,
+   "event": {
+    "text": "A Dominion officer counts heads at a checkpoint. Every head counted is a soldier for the march.",
+    "art": "region:iron_dominion_1",
+    "options": [
+     {
+      "label": "Lend them your banner (a support champion joins you)",
+      "reward": {
+       "choose": "champion",
+       "count": 2
+      }
+     },
+     {
+      "label": "Bribe your way through (40 gold: a rare power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "rare"
+      },
+      "cost": {
+       "gold": 40
+      }
+     },
+     {
+      "label": "Show your papers (15 gold for your trouble)",
+      "reward": {
+       "gold": 15
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_dominion_war_college",
+   "kind": "event",
+   "name": "The War College",
+   "region": "Iron Dominion",
+   "description": "Old generals argue over a sand table. They will teach anyone who has already won a battle.",
+   "story": true,
+   "event": {
+    "text": "Old generals argue over a sand table. They will teach anyone who has already won a battle.",
+    "art": "region:iron_dominion_3",
+    "options": [
+     {
+      "label": "Take the strategy course (needs 2 wins: choose a power)",
+      "reward": {
+       "choose": "power",
+       "count": 4
+      },
+      "requires": {
+       "wins": 2
+      }
+     },
+     {
+      "label": "Sell them your maps (25 gold)",
+      "reward": {
+       "gold": 25
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "min_wins": 1
+  },
+  {
+   "id": "base:story_dominion_iron_tithe",
+   "kind": "event",
+   "name": "The Iron Tithe",
+   "region": "Iron Dominion",
+   "description": "A tax collector in black iron demands a tithe of every traveller: coin, or blood.",
+   "story": true,
+   "event": {
+    "text": "A tax collector in black iron demands a tithe of every traveller: coin, or blood.",
+    "art": "region:iron_dominion_2",
+    "options": [
+     {
+      "label": "Pay in coin (30 gold: he stamps your pass, +1 reroll)",
+      "reward": {
+       "rerolls": 1
+      },
+      "cost": {
+       "gold": 30
+      }
+     },
+     {
+      "label": "Pay in blood (lose 4 Nexus health: an item)",
+      "reward": {
+       "choose": "item",
+       "count": 3
+      },
+      "cost": {
+       "nexus": 4
+      }
+     },
+     {
+      "label": "Refuse (a battle for 50 gold and a rare relic)",
+      "fight": {
+       "name": "The Tithe Guard",
+       "enemy": {
+        "cards": [
+         "base:orders_from_above",
+         "base:orders_from_above",
+         "base:orders_from_above",
+         "base:sworn_second",
+         "base:sworn_second",
+         "base:sworn_second",
+         "base:dueling_sabre",
+         "base:dueling_sabre",
+         "base:dueling_sabre",
+         "base:duelist",
+         "base:duelist",
+         "base:duelist",
+         "base:lance_charge",
+         "base:lance_charge",
+         "base:lance_charge",
+         "base:legion_provisioner",
+         "base:legion_provisioner",
+         "base:legion_provisioner",
+         "base:veil_squire",
+         "base:veil_squire",
+         "base:veil_squire",
+         "base:iron_standard",
+         "base:thornback_boar",
+         "base:warren_matriarch"
+        ],
+        "nexus": 12,
+        "personality": "aggressive"
+       },
+       "reward": {
+        "gold": 50,
+        "choose": "relic",
+        "count": 2
+       }
+      }
+     },
+     {
+      "label": "Hide in a turnip cart (sneak past, nothing lost)",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_frost_sleeping_giant",
+   "kind": "event",
+   "name": "The Sleeping Giant",
+   "region": "Frostmere",
+   "description": "A frost giant sleeps under the snow, a sack of plunder tucked under one enormous arm.",
+   "story": true,
+   "event": {
+    "text": "A frost giant sleeps under the snow, a sack of plunder tucked under one enormous arm.",
+    "art": "region:frostmere_2",
+    "options": [
+     {
+      "label": "Tiptoe in for the sack (lose 3 Nexus health)",
+      "cost": {
+       "nexus": 3
+      },
+      "outcomes": [
+       {
+        "weight": 65,
+        "label": "a relic",
+        "text": "You slip the sack free.",
+        "reward": {
+         "choose": "relic",
+         "count": 3
+        }
+       },
+       {
+        "weight": 35,
+        "label": "60 gold",
+        "text": "Only coins, but a lot of them.",
+        "reward": {
+         "gold": 60
+        }
+       }
+      ]
+     },
+     {
+      "label": "Wake him (a battle for an epic power)",
+      "fight": {
+       "name": "The Woken Giant",
+       "enemy": {
+        "cards": [
+         "base:oath_renewed",
+         "base:oath_renewed",
+         "base:oath_renewed",
+         "base:kilnmother",
+         "base:kilnmother",
+         "base:kilnmother",
+         "base:stonewright",
+         "base:stonewright",
+         "base:stonewright",
+         "base:thornback_boar",
+         "base:thornback_boar",
+         "base:thornback_boar",
+         "base:undying_watchman",
+         "base:undying_watchman",
+         "base:undying_watchman",
+         "base:warcry",
+         "base:warcry",
+         "base:warcry",
+         "base:anvilback_guardian",
+         "base:anvilback_guardian",
+         "base:brute",
+         "base:brute",
+         "base:glacier_ox",
+         "base:warren_matriarch"
+        ],
+        "nexus": 14,
+        "personality": "midrange"
+       },
+       "reward": {
+        "choose": "power",
+        "min_rarity": "epic"
+       }
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_frost_ice_mirror",
+   "kind": "event",
+   "name": "The Ice Mirror",
+   "region": "Frostmere",
+   "description": "A lake frozen smooth as glass shows you a stronger version of yourself.",
+   "story": true,
+   "event": {
+    "text": "A lake frozen smooth as glass shows you a stronger version of yourself.",
+    "art": "region:frostmere_4",
+    "options": [
+     {
+      "label": "Step through (lose 2 maximum Nexus health: upgrade two cards)",
+      "reward": {
+       "choose": "upgrade",
+       "count": 3,
+       "then": {
+        "choose": "upgrade",
+        "count": 3
+       }
+      },
+      "cost": {
+       "max_nexus": 2
+      }
+     },
+     {
+      "label": "Break the ice (remove a card)",
+      "reward": {
+       "remove": 1
+      }
+     },
+     {
+      "label": "Admire it (heal 5)",
+      "reward": {
+       "heal": 5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_frost_hearth_hall",
+   "kind": "event",
+   "name": "The Hearth Hall",
+   "region": "Frostmere",
+   "description": "A longhouse with the doors thrown open and a fire roaring. Strangers are guests until morning.",
+   "story": true,
+   "event": {
+    "text": "A longhouse with the doors thrown open and a fire roaring. Strangers are guests until morning.",
+    "art": "region:frostmere_1",
+    "options": [
+     {
+      "label": "Rest by the fire (heal 10)",
+      "reward": {
+       "heal": 10
+      }
+     },
+     {
+      "label": "Trade stories (a card, and 10 gold)",
+      "reward": {
+       "gold": 10,
+       "choose": "card"
+      }
+     },
+     {
+      "label": "Drink with the hunters (+3 maximum Nexus health)",
+      "reward": {
+       "max_nexus": 3
+      }
+     }
+    ]
+   },
+   "road": true
+  },
+  {
+   "id": "base:story_gear_patent_office",
+   "kind": "event",
+   "name": "The Patent Office",
+   "region": "Gearhaven",
+   "description": "A clerk buried in blueprints offers to register your deck as an invention, for a fee.",
+   "story": true,
+   "event": {
+    "text": "A clerk buried in blueprints offers to register your deck as an invention, for a fee.",
+    "art": "region:gearhaven_3",
+    "options": [
+     {
+      "label": "File a patent (35 gold: choose an item, then another)",
+      "reward": {
+       "choose": "item",
+       "count": 3,
+       "then": {
+        "choose": "item",
+        "count": 3
+       }
+      },
+      "cost": {
+       "gold": 35
+      }
+     },
+     {
+      "label": "Sell a blueprint (remove a card, 20 gold)",
+      "reward": {
+       "gold": 20,
+       "remove": 1
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_gear_runaway_automaton",
+   "kind": "event",
+   "name": "The Runaway Automaton",
+   "region": "Gearhaven",
+   "description": "A little brass automaton has lost its maker. It follows you, clicking hopefully.",
+   "story": true,
+   "event": {
+    "text": "A little brass automaton has lost its maker. It follows you, clicking hopefully.",
+    "art": "region:gearhaven_1",
+    "options": [
+     {
+      "label": "Open it up (lose 2 Nexus health)",
+      "cost": {
+       "nexus": 2
+      },
+      "outcomes": [
+       {
+        "weight": 60,
+        "label": "a rare power",
+        "text": "A tiny power core hums inside.",
+        "reward": {
+         "choose": "power",
+         "min_rarity": "rare"
+        }
+       },
+       {
+        "weight": 40,
+        "label": "spare parts",
+        "text": "Just springs and gears. Useful ones.",
+        "reward": {
+         "choose": "item",
+         "count": 2
+        }
+       }
+      ]
+     },
+     {
+      "label": "Keep it (it sorts your deck: choose a card, two copies)",
+      "reward": {
+       "choose": "card",
+       "count": 3
+      }
+     },
+     {
+      "label": "Return it to the guild (35 gold)",
+      "reward": {
+       "gold": 35
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_gear_steam_baths",
+   "kind": "event",
+   "name": "The Steam Baths",
+   "region": "Gearhaven",
+   "description": "Pipes hiss warm steam into tiled pools. A sign reads: Mechanics bathe free.",
+   "story": true,
+   "event": {
+    "text": "Pipes hiss warm steam into tiled pools. A sign reads: Mechanics bathe free.",
+    "art": "steam_vent",
+    "options": [
+     {
+      "label": "Oil your gear (20 gold: an item for your champion)",
+      "reward": {
+       "choose": "item",
+       "target": "champion",
+       "count": 3
+      },
+      "cost": {
+       "gold": 20
+      }
+     },
+     {
+      "label": "Soak (heal 8)",
+      "reward": {
+       "heal": 8
+      }
+     }
+    ]
+   },
+   "road": true
+  },
+  {
+   "id": "base:story_cinder_ash_prophet",
+   "kind": "event",
+   "name": "The Ash Prophet",
+   "region": "Cinderholt",
+   "description": "A prophet smeared in ash reads the future in cinders. She only reads for those who give something up.",
+   "story": true,
+   "event": {
+    "text": "A prophet smeared in ash reads the future in cinders. She only reads for those who give something up.",
+    "art": "region:cinderholt_2",
+    "options": [
+     {
+      "label": "Burn a card (remove a card: a rare power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "rare",
+       "then": {
+        "remove": 1
+       }
+      }
+     },
+     {
+      "label": "Burn your gold (30 gold: an epic power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "epic"
+      },
+      "cost": {
+       "gold": 30
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_cinder_forge_trial",
+   "kind": "event",
+   "name": "The Forge Trial",
+   "region": "Cinderholt",
+   "description": "The smiths of Cinderholt hand a hammer to every traveller. Strike true and they make you something.",
+   "story": true,
+   "event": {
+    "text": "The smiths of Cinderholt hand a hammer to every traveller. Strike true and they make you something.",
+    "art": "region:cinderholt_3",
+    "options": [
+     {
+      "label": "Swing the hammer",
+      "cost": {},
+      "outcomes": [
+       {
+        "weight": 70,
+        "label": "a forged item",
+        "text": "Clean strike. The smiths cheer.",
+        "reward": {
+         "choose": "item",
+         "count": 3
+        }
+       },
+       {
+        "weight": 30,
+        "label": "a champion's item",
+        "text": "A perfect strike. The master smith takes over.",
+        "reward": {
+         "choose": "item",
+         "target": "champion",
+         "count": 3
+        }
+       }
+      ]
+     },
+     {
+      "label": "Watch and learn (upgrade a card)",
+      "reward": {
+       "choose": "upgrade",
+       "count": 3
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_cinder_lava_crossing",
+   "kind": "event",
+   "name": "The Lava Crossing",
+   "region": "Cinderholt",
+   "description": "The bridge has burned. Stepping stones glow across a river of slow fire.",
+   "story": true,
+   "event": {
+    "text": "The bridge has burned. Stepping stones glow across a river of slow fire.",
+    "art": "region:cinderholt_4",
+    "options": [
+     {
+      "label": "Jump the stones (lose 4 Nexus health: 45 gold found on the far bank)",
+      "reward": {
+       "gold": 45
+      },
+      "cost": {
+       "nexus": 4
+      }
+     },
+     {
+      "label": "Go the long way round (heal 4 on the walk)",
+      "reward": {
+       "heal": 4
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "base:story_fen_bog_witch",
+   "kind": "event",
+   "name": "The Bog Witch's Bargain",
+   "region": "Hollowfen",
+   "description": "A witch stirs a pot that smells of rain and old coins. She wants something living for something lasting.",
+   "story": true,
+   "event": {
+    "text": "A witch stirs a pot that smells of rain and old coins. She wants something living for something lasting.",
+    "art": "region:hollowfen_2",
+    "options": [
+     {
+      "label": "Give her a year (lose 3 maximum Nexus health: an epic relic)",
+      "reward": {
+       "choose": "relic",
+       "count": 3,
+       "min_rarity": "epic"
+      },
+      "cost": {
+       "max_nexus": 3
+      }
+     },
+     {
+      "label": "Give her a secret (take the curse Quick Hands: choose 2 powers)",
+      "reward": {
+       "curse": "base:curse_quick_hands",
+       "choose": "power",
+       "then": {
+        "choose": "power"
+       }
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "min_wins": 1
+  },
+  {
+   "id": "base:story_fen_will_o_wisps",
+   "kind": "event",
+   "name": "The Will-o'-Wisps",
+   "region": "Hollowfen",
+   "description": "Little lights bob over the marsh, leading somewhere. They have never led anyone anywhere good. Probably.",
+   "story": true,
+   "event": {
+    "text": "Little lights bob over the marsh, leading somewhere. They have never led anyone anywhere good. Probably.",
+    "art": "region:hollowfen_1",
+    "options": [
+     {
+      "label": "Follow them",
+      "cost": {},
+      "outcomes": [
+       {
+        "weight": 50,
+        "label": "a hidden hoard",
+        "text": "They lead you to a drowned chest!",
+        "reward": {
+         "gold": 50,
+         "choose": "relic",
+         "count": 2
+        }
+       },
+       {
+        "weight": 50,
+        "label": "deep water",
+        "text": "Cold water to the chest. You crawl out shivering.",
+        "reward": {}
+       }
+      ]
+     },
+     {
+      "label": "Catch one in a jar (a card)",
+      "reward": {
+       "choose": "card"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_fen_frog_court",
+   "kind": "event",
+   "name": "The Frog Court",
+   "region": "Hollowfen",
+   "description": "A court of frogs in reed crowns is holding a trial. The defendant is a very small, very guilty newt.",
+   "story": true,
+   "event": {
+    "text": "A court of frogs in reed crowns is holding a trial. The defendant is a very small, very guilty newt.",
+    "art": "region:hollowfen_3",
+    "options": [
+     {
+      "label": "Speak for the defence (heal 6, the newt thanks you with a card)",
+      "reward": {
+       "heal": 6,
+       "choose": "card"
+      }
+     },
+     {
+      "label": "Speak for the crown (30 gold from the treasury)",
+      "reward": {
+       "gold": 30
+      }
+     }
+    ]
+   },
+   "road": true
+  },
+  {
+   "id": "base:story_salt_message_bottle",
+   "kind": "event",
+   "name": "The Message in a Bottle",
+   "region": "Saltspire",
+   "description": "A bottle washes up with a map inside. The X sits on a rock you can see from here.",
+   "story": true,
+   "event": {
+    "text": "A bottle washes up with a map inside. The X sits on a rock you can see from here.",
+    "art": "region:saltspire_1",
+    "options": [
+     {
+      "label": "Swim for it (lose 3 Nexus health: a rare relic)",
+      "reward": {
+       "choose": "relic",
+       "count": 3
+      },
+      "cost": {
+       "nexus": 3
+      }
+     },
+     {
+      "label": "Sell the map to a sailor (30 gold)",
+      "reward": {
+       "gold": 30
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_salt_mutiny",
+   "kind": "event",
+   "name": "The Mutiny",
+   "region": "Saltspire",
+   "description": "A ship's crew has tied up its captain. Both sides shout for you to settle it.",
+   "story": true,
+   "event": {
+    "text": "A ship's crew has tied up its captain. Both sides shout for you to settle it.",
+    "art": "region:saltspire_2",
+    "options": [
+     {
+      "label": "Side with the captain (a battle: she pays 40 gold and an item)",
+      "fight": {
+       "name": "The Mutineers",
+       "enemy": {
+        "cards": [
+         "base:cannon_volley",
+         "base:cannon_volley",
+         "base:cannon_volley",
+         "base:pearl_diver",
+         "base:pearl_diver",
+         "base:pearl_diver",
+         "base:pit_cur",
+         "base:pit_cur",
+         "base:pit_cur",
+         "base:tide_pool_novice",
+         "base:tide_pool_novice",
+         "base:tide_pool_novice",
+         "base:deckhand_cutthroat",
+         "base:deckhand_cutthroat",
+         "base:deckhand_cutthroat",
+         "base:hammerhand_courier",
+         "base:hammerhand_courier",
+         "base:hammerhand_courier",
+         "base:drowned_bellringer",
+         "base:drowned_bellringer",
+         "base:drowned_bellringer",
+         "base:wash_overboard",
+         "base:line_captain",
+         "base:tidal_wrangler"
+        ],
+        "nexus": 12,
+        "personality": "aggressive"
+       },
+       "reward": {
+        "gold": 40,
+        "choose": "item",
+        "count": 3
+       }
+      }
+     },
+     {
+      "label": "Side with the crew (they share the hold: a card and 20 gold)",
+      "reward": {
+       "gold": 20,
+       "choose": "card"
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_salt_siren_song",
+   "kind": "event",
+   "name": "The Siren's Song",
+   "region": "Saltspire",
+   "description": "A voice drifts over the water, sweet enough to forget the road. It knows your name.",
+   "story": true,
+   "event": {
+    "text": "A voice drifts over the water, sweet enough to forget the road. It knows your name.",
+    "art": "region:saltspire_4",
+    "options": [
+     {
+      "label": "Listen (take the curse Warded Champions: a rare relic and 30 gold)",
+      "reward": {
+       "curse": "base:curse_warded_champions",
+       "gold": 30,
+       "choose": "relic",
+       "count": 3
+      }
+     },
+     {
+      "label": "Stop your ears with wax (+1 reroll)",
+      "reward": {
+       "rerolls": 1
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "min_wins": 1
+  },
+  {
+   "id": "base:story_weald_falling_star",
+   "kind": "event",
+   "name": "The Falling Star",
+   "region": "Starweald",
+   "description": "A star streaks low over the trees and lands somewhere close, still singing.",
+   "story": true,
+   "event": {
+    "text": "A star streaks low over the trees and lands somewhere close, still singing.",
+    "art": "region:starweald_2",
+    "options": [
+     {
+      "label": "Run to the crater (a power)",
+      "reward": {
+       "choose": "power"
+      }
+     },
+     {
+      "label": "Make a wish (heal to full... almost: heal 12)",
+      "reward": {
+       "heal": 12
+      }
+     }
+    ]
+   },
+   "road": true
+  },
+  {
+   "id": "base:story_weald_moon_well",
+   "kind": "event",
+   "name": "The Moon Well",
+   "region": "Starweald",
+   "description": "A well that only fills at night. What you drop in comes back changed.",
+   "story": true,
+   "event": {
+    "text": "A well that only fills at night. What you drop in comes back changed.",
+    "art": "region:starweald_3",
+    "options": [
+     {
+      "label": "Drop in a card (remove a card, then upgrade one)",
+      "reward": {
+       "choose": "upgrade",
+       "count": 3,
+       "then": {
+        "remove": 1
+       }
+      }
+     },
+     {
+      "label": "Drop in a coin (10 gold: +2 maximum Nexus health)",
+      "reward": {
+       "max_nexus": 2
+      },
+      "cost": {
+       "gold": 10
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_weald_star_cartographer",
+   "kind": "event",
+   "name": "The Star Cartographer",
+   "region": "Starweald",
+   "description": "An astronomer maps the sky above the road. Your path, she says, is written there too.",
+   "story": true,
+   "event": {
+    "text": "An astronomer maps the sky above the road. Your path, she says, is written there too.",
+    "art": "region:starweald_1",
+    "options": [
+     {
+      "label": "Ask her to read it (needs 3 powers: an epic power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "epic"
+      },
+      "requires": {
+       "powers": 3
+      }
+     },
+     {
+      "label": "Buy a star chart (20 gold: +1 reroll, +1 revive)",
+      "reward": {
+       "rerolls": 1,
+       "revives": 1
+      },
+      "cost": {
+       "gold": 20
+      }
+     },
+     {
+      "label": "Help her with her charts (a card, two copies)",
+      "reward": {
+       "choose": "card"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_thorn_wolf_mother",
+   "kind": "event",
+   "name": "The Wolf Mother",
+   "region": "Thornwild",
+   "description": "A great grey wolf blocks the path, her cubs behind her. She is not angry. Yet.",
+   "story": true,
+   "event": {
+    "text": "A great grey wolf blocks the path, her cubs behind her. She is not angry. Yet.",
+    "art": "region:thornwild_2",
+    "options": [
+     {
+      "label": "Stand your ground (a battle for a rare power)",
+      "fight": {
+       "name": "The Wolf Mother",
+       "enemy": {
+        "cards": [
+         "base:spend_the_ranks",
+         "base:spend_the_ranks",
+         "base:spend_the_ranks",
+         "base:pit_cur",
+         "base:pit_cur",
+         "base:pit_cur",
+         "base:fog_lamb",
+         "base:fog_lamb",
+         "base:fog_lamb",
+         "base:hammerhand_courier",
+         "base:hammerhand_courier",
+         "base:hammerhand_courier",
+         "base:skirmisher",
+         "base:skirmisher",
+         "base:skirmisher",
+         "base:fen_bargain",
+         "base:hunt_master",
+         "base:hunt_master",
+         "base:hunt_master",
+         "base:molten_charger",
+         "base:slagbreaker",
+         "base:slagbreaker",
+         "base:slagbreaker",
+         "base:thornback_boar"
+        ],
+        "nexus": 12,
+        "personality": "aggressive"
+       },
+       "reward": {
+        "choose": "power",
+        "min_rarity": "rare"
+       }
+      }
+     },
+     {
+      "label": "Toss her your rations (15 gold of food: her cubs bring you a card)",
+      "reward": {
+       "choose": "card"
+      },
+      "cost": {
+       "gold": 15
+      }
+     },
+     {
+      "label": "Kneel and wait (heal 8, she lets you pass)",
+      "reward": {
+       "heal": 8
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_thorn_green_man",
+   "kind": "event",
+   "name": "The Green Man",
+   "region": "Thornwild",
+   "description": "A man made of moss and branches offers to graft something wild onto you.",
+   "story": true,
+   "event": {
+    "text": "A man made of moss and branches offers to graft something wild onto you.",
+    "art": "region:thornwild_3",
+    "options": [
+     {
+      "label": "Accept the graft (+4 maximum Nexus health)",
+      "reward": {
+       "max_nexus": 4
+      }
+     },
+     {
+      "label": "Ask for seeds instead (choose a card, then another)",
+      "reward": {
+       "choose": "card",
+       "then": {
+        "choose": "card"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_thorn_bramble_maze",
+   "kind": "event",
+   "name": "The Bramble Maze",
+   "region": "Thornwild",
+   "description": "The road vanishes into a maze of thorns. Something glitters at its heart.",
+   "story": true,
+   "event": {
+    "text": "The road vanishes into a maze of thorns. Something glitters at its heart.",
+    "art": "region:thornwild_1",
+    "options": [
+     {
+      "label": "Push through (lose 3 Nexus health)",
+      "cost": {
+       "nexus": 3
+      },
+      "outcomes": [
+       {
+        "weight": 60,
+        "label": "a relic",
+        "text": "Torn and scratched, you reach the heart.",
+        "reward": {
+         "choose": "relic",
+         "count": 3
+        }
+       },
+       {
+        "weight": 40,
+        "label": "an item",
+        "text": "Not quite the heart, but a sword on a skeleton.",
+        "reward": {
+         "choose": "item",
+         "count": 3
+        }
+       }
+      ]
+     },
+     {
+      "label": "Cut a path (remove a card)",
+      "reward": {
+       "remove": 1
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_wandering_bard",
+   "kind": "event",
+   "name": "The Wandering Bard",
+   "region": "",
+   "description": "A bard wants to put your journey in a song. He needs a better ending.",
+   "story": true,
+   "event": {
+    "text": "A bard wants to put your journey in a song. He needs a better ending.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Tell him your story (heal 6, +15 gold from the crowd)",
+      "reward": {
+       "heal": 6,
+       "gold": 15
+      }
+     },
+     {
+      "label": "Hire him for the road (30 gold: an epic power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "epic"
+      },
+      "cost": {
+       "gold": 30
+      },
+      "requires": {
+       "wins": 3
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "road": true
+  },
+  {
+   "id": "base:story_crossroads_shrine",
+   "kind": "event",
+   "name": "The Crossroads Shrine",
+   "region": "",
+   "description": "Three paths, three small shrines. Each asks for something different.",
+   "story": true,
+   "event": {
+    "text": "Three paths, three small shrines. Each asks for something different.",
+    "art": "wayside_shrine",
+    "options": [
+     {
+      "label": "The shrine of plenty (choose a card)",
+      "reward": {
+       "choose": "card"
+      }
+     },
+     {
+      "label": "The shrine of mending (heal 8)",
+      "reward": {
+       "heal": 8
+      }
+     },
+     {
+      "label": "The shrine of fortune (20 gold)",
+      "reward": {
+       "gold": 20
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_travelling_tinker",
+   "kind": "event",
+   "name": "The Travelling Tinker",
+   "region": "",
+   "description": "A tinker's cart, pots clanking. She mends anything, even cards.",
+   "story": true,
+   "event": {
+    "text": "A tinker's cart, pots clanking. She mends anything, even cards.",
+    "art": "healer",
+    "options": [
+     {
+      "label": "Mend a card (20 gold: upgrade a card)",
+      "reward": {
+       "choose": "upgrade",
+       "count": 3
+      },
+      "cost": {
+       "gold": 20
+      }
+     },
+     {
+      "label": "Buy a trinket (40 gold: a relic)",
+      "reward": {
+       "choose": "relic",
+       "count": 2
+      },
+      "cost": {
+       "gold": 40
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_deserter",
+   "kind": "event",
+   "name": "The Deserter",
+   "region": "",
+   "description": "A soldier without a banner begs you not to tell anyone you saw her.",
+   "story": true,
+   "event": {
+    "text": "A soldier without a banner begs you not to tell anyone you saw her.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Hire her (25 gold: a support champion joins you)",
+      "reward": {
+       "choose": "champion",
+       "count": 2
+      },
+      "cost": {
+       "gold": 25
+      }
+     },
+     {
+      "label": "Keep her secret (she gives you her charm: an item)",
+      "reward": {
+       "choose": "item",
+       "count": 3
+      }
+     },
+     {
+      "label": "Turn her in (40 gold bounty)",
+      "reward": {
+       "gold": 40
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_abandoned_camp",
+   "kind": "event",
+   "name": "The Abandoned Camp",
+   "region": "",
+   "description": "A camp left in a hurry: a fire still warm, a pot still full, a pack still packed.",
+   "story": true,
+   "event": {
+    "text": "A camp left in a hurry: a fire still warm, a pot still full, a pack still packed.",
+    "art": "healer",
+    "options": [
+     {
+      "label": "Eat and rest (heal 8)",
+      "reward": {
+       "heal": 8
+      }
+     },
+     {
+      "label": "Search the packs (a card and 15 gold)",
+      "reward": {
+       "gold": 15,
+       "choose": "card"
+      }
+     }
+    ]
+   },
+   "road": true
+  },
+  {
+   "id": "base:story_riddle_gate",
+   "kind": "event",
+   "name": "The Riddle Gate",
+   "region": "",
+   "description": "A stone face in a gate asks a riddle. Answer and it opens; fail and it bites.",
+   "story": true,
+   "event": {
+    "text": "A stone face in a gate asks a riddle. Answer and it opens; fail and it bites.",
+    "art": "throne_room_door",
+    "options": [
+     {
+      "label": "Answer it",
+      "cost": {},
+      "outcomes": [
+       {
+        "weight": 60,
+        "label": "it opens",
+        "text": "The gate grinds open on a small vault.",
+        "reward": {
+         "choose": "relic",
+         "count": 3
+        }
+       },
+       {
+        "weight": 40,
+        "label": "it bites",
+        "text": "Wrong. The face bites. Hard.",
+        "reward": {}
+       }
+      ]
+     },
+     {
+      "label": "Pay the toll instead (25 gold: a rare power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "rare"
+      },
+      "cost": {
+       "gold": 25
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_field_hospital",
+   "kind": "event",
+   "name": "The Field Hospital",
+   "region": "",
+   "description": "Tents full of wounded travellers. The surgeons are short of hands.",
+   "story": true,
+   "event": {
+    "text": "Tents full of wounded travellers. The surgeons are short of hands.",
+    "art": "healer",
+    "options": [
+     {
+      "label": "Help with the wounded (heal 6, +1 revive token in thanks)",
+      "reward": {
+       "heal": 6,
+       "revives": 1
+      },
+      "requires": {
+       "wins": 2
+      }
+     },
+     {
+      "label": "Get patched up (only for the wounded, 10 Nexus missing: heal 15)",
+      "reward": {
+       "heal": 15
+      },
+      "requires": {
+       "hurt": 10
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "min_wins": 1
+  },
+  {
+   "id": "base:story_old_well",
+   "kind": "event",
+   "name": "The Wishing Well",
+   "region": "",
+   "description": "Coins glint at the bottom of an old well. Some wishes were bigger than others.",
+   "story": true,
+   "event": {
+    "text": "Coins glint at the bottom of an old well. Some wishes were bigger than others.",
+    "art": "whispering_pit",
+    "options": [
+     {
+      "label": "Toss in 15 gold and wish",
+      "cost": {
+       "gold": 15
+      },
+      "outcomes": [
+       {
+        "weight": 40,
+        "label": "a power",
+        "text": "Something stirs at the bottom.",
+        "reward": {
+         "choose": "power"
+        }
+       },
+       {
+        "weight": 35,
+        "label": "your coin back, twice",
+        "text": "Two coins bob up.",
+        "reward": {
+         "gold": 30
+        }
+       },
+       {
+        "weight": 25,
+        "label": "a card",
+        "text": "A card floats up, dry as bone.",
+        "reward": {
+         "choose": "card"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Fish out a few coins (20 gold)",
+      "reward": {
+       "gold": 20
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_masked_duellist",
+   "kind": "event",
+   "name": "The Masked Duellist",
+   "region": "",
+   "description": "A duellist in a silver mask bows. One battle, no grudges, a prize for the winner.",
+   "story": true,
+   "event": {
+    "text": "A duellist in a silver mask bows. One battle, no grudges, a prize for the winner.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Accept the duel (a battle for a champion's item and 25 gold)",
+      "fight": {
+       "name": "The Masked Duellist",
+       "enemy": {
+        "cards": [
+         "base:second_wind",
+         "base:second_wind",
+         "base:second_wind",
+         "base:hedge_warden",
+         "base:hedge_warden",
+         "base:hedge_warden",
+         "base:scabmail_knight",
+         "base:scabmail_knight",
+         "base:scabmail_knight",
+         "base:shieldbearer",
+         "base:shieldbearer",
+         "base:shieldbearer",
+         "base:spring_warden",
+         "base:spring_warden",
+         "base:spring_warden",
+         "base:stand_together",
+         "base:stand_together",
+         "base:stand_together",
+         "base:watchful_sentry",
+         "base:watchful_sentry",
+         "base:watchful_sentry",
+         "base:glacier_hauler",
+         "base:greyhollow_sentinel",
+         "base:barnacle_brute"
+        ],
+        "nexus": 12,
+        "personality": "defensive"
+       },
+       "reward": {
+        "gold": 25,
+        "choose": "item",
+        "target": "champion",
+        "count": 3
+       }
+      }
+     },
+     {
+      "label": "Bow and decline (she tosses you 10 gold for the courtesy)",
+      "reward": {
+       "gold": 10
+      }
+     }
+    ]
+   },
+   "min_wins": 1
+  },
+  {
+   "id": "base:story_card_sharp",
+   "kind": "event",
+   "name": "The Card Sharp",
+   "region": "",
+   "description": "A grinning card sharp offers to swap one of your cards for one of his. No peeking.",
+   "story": true,
+   "event": {
+    "text": "A grinning card sharp offers to swap one of your cards for one of his. No peeking.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Swap (remove a card, then choose one of four)",
+      "reward": {
+       "choose": "card",
+       "count": 4,
+       "then": {
+        "remove": 1
+       }
+      }
+     },
+     {
+      "label": "Learn his tricks (+2 rerolls)",
+      "reward": {
+       "rerolls": 2
+      },
+      "cost": {
+       "gold": 20
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_pilgrims",
+   "kind": "event",
+   "name": "The Pilgrims",
+   "region": "",
+   "description": "A line of pilgrims walks to a far shrine. They share what little they carry.",
+   "story": true,
+   "event": {
+    "text": "A line of pilgrims walks to a far shrine. They share what little they carry.",
+    "art": "frozen_shrine",
+    "options": [
+     {
+      "label": "Give them 20 gold (they pray for you: a rare power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "rare"
+      },
+      "cost": {
+       "gold": 20
+      }
+     },
+     {
+      "label": "Walk with them a while (heal 6, +2 maximum Nexus health)",
+      "reward": {
+       "heal": 6,
+       "max_nexus": 2
+      }
+     }
+    ]
+   },
+   "road": true
+  },
+  {
+   "id": "base:story_dark_bargain",
+   "kind": "event",
+   "name": "The Stranger at the Fire",
+   "region": "",
+   "description": "A stranger with no shadow sits at your fire. He offers a gift that is not quite a gift.",
+   "story": true,
+   "event": {
+    "text": "A stranger with no shadow sits at your fire. He offers a gift that is not quite a gift.",
+    "art": "whispering_pit",
+    "options": [
+     {
+      "label": "Take his gift (take the curse Iron Skin: a legendary power)",
+      "reward": {
+       "curse": "base:curse_iron_skin",
+       "choose": "power",
+       "min_rarity": "legendary"
+      }
+     },
+     {
+      "label": "Take a smaller gift (take the curse Restless Dead: an epic power and 30 gold)",
+      "reward": {
+       "curse": "base:curse_restless_dead",
+       "gold": 30,
+       "choose": "power",
+       "min_rarity": "epic"
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "min_wins": 2,
+   "weight": 8
+  },
+  {
+   "id": "base:story_torn_map_1",
+   "kind": "event",
+   "name": "A Torn Map",
+   "region": "",
+   "description": "Under a stone you find a third of a map. The rest must be out there somewhere.",
+   "story": true,
+   "event": {
+    "text": "Under a stone you find a third of a map. The rest must be out there somewhere.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Keep the piece (it may lead somewhere, +10 gold)",
+      "reward": {
+       "gold": 10
+      },
+      "flags": [
+       "map_piece_1"
+      ]
+     },
+     {
+      "label": "Use it as kindling (heal 4)",
+      "reward": {
+       "heal": 4
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_torn_map_2",
+   "kind": "event",
+   "name": "The Second Piece",
+   "region": "",
+   "description": "A peddler is selling a scrap of old map. It fits yours exactly.",
+   "story": true,
+   "event": {
+    "text": "A peddler is selling a scrap of old map. It fits yours exactly.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Buy it (15 gold)",
+      "reward": {},
+      "cost": {
+       "gold": 15
+      },
+      "flags": [
+       "map_piece_2"
+      ]
+     },
+     {
+      "label": "Snatch it and run (lose 2 Nexus health)",
+      "reward": {},
+      "cost": {
+       "nexus": 2
+      },
+      "flags": [
+       "map_piece_2"
+      ],
+      "text": "You run. Nobody chases you very far."
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "after": "map_piece_1"
+  },
+  {
+   "id": "base:story_torn_map_3",
+   "kind": "event",
+   "name": "X Marks the Spot",
+   "region": "",
+   "description": "Two pieces of map, one landmark. You dig where the X falls.",
+   "story": true,
+   "event": {
+    "text": "Two pieces of map, one landmark. You dig where the X falls.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Dig (an epic relic and 60 gold)",
+      "reward": {
+       "gold": 60,
+       "choose": "relic",
+       "count": 3,
+       "min_rarity": "epic"
+      },
+      "requires": {
+       "flag": "map_piece_2",
+       "hint": "You need the second piece of the map."
+      }
+     },
+     {
+      "label": "Dig with half a map (a rare power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "rare"
+      }
+     }
+    ]
+   },
+   "after": "map_piece_1"
+  },
+  {
+   "id": "base:story_stray_1",
+   "kind": "event",
+   "name": "The Stray",
+   "region": "",
+   "description": "A thin, clever-eyed stray follows you for a mile, then sits and stares at your pack.",
+   "story": true,
+   "event": {
+    "text": "A thin, clever-eyed stray follows you for a mile, then sits and stares at your pack.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Feed it (5 gold of food)",
+      "reward": {},
+      "cost": {
+       "gold": 5
+      },
+      "flags": [
+       "stray_fed"
+      ],
+      "text": "It eats, licks your hand and trots off into the trees."
+     },
+     {
+      "label": "Shoo it away (+10 gold you save)",
+      "reward": {
+       "gold": 10
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "base:story_stray_2",
+   "kind": "event",
+   "name": "The Stray Returns",
+   "region": "",
+   "description": "The stray is back, tail wagging, something shiny in its mouth.",
+   "story": true,
+   "event": {
+    "text": "The stray is back, tail wagging, something shiny in its mouth.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Take its gift (a relic)",
+      "reward": {
+       "choose": "relic",
+       "count": 2
+      },
+      "flags": [
+       "stray_friend"
+      ]
+     },
+     {
+      "label": "Let it keep the trinket and give it a scratch (heal 6)",
+      "reward": {
+       "heal": 6
+      },
+      "flags": [
+       "stray_friend"
+      ]
+     }
+    ]
+   },
+   "after": "stray_fed",
+   "road": true
+  },
+  {
+   "id": "base:story_stray_3",
+   "kind": "event",
+   "name": "The Pack",
+   "region": "",
+   "description": "Your stray leads a whole pack out of the trees. They have adopted you, and they guard their own.",
+   "story": true,
+   "event": {
+    "text": "Your stray leads a whole pack out of the trees. They have adopted you, and they guard their own.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Run with the pack (+1 revive token, +3 maximum Nexus health)",
+      "reward": {
+       "revives": 1,
+       "max_nexus": 3
+      }
+     },
+     {
+      "label": "Let them hunt for you (50 gold)",
+      "reward": {
+       "gold": 50
+      }
+     }
+    ]
+   },
+   "after": "stray_friend",
+   "road": true
+  },
+  {
+   "id": "base:story_debt_1",
+   "kind": "event",
+   "name": "The Moneylender",
+   "region": "",
+   "description": "A smiling moneylender offers a purse. Pay me back when you can, he says. I will find you.",
+   "story": true,
+   "event": {
+    "text": "A smiling moneylender offers a purse. Pay me back when you can, he says. I will find you.",
+    "art": "throne_room_door",
+    "options": [
+     {
+      "label": "Borrow (60 gold now)",
+      "reward": {
+       "gold": 60
+      },
+      "flags": [
+       "debt_owed"
+      ]
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "min_wins": 1
+  },
+  {
+   "id": "base:story_debt_2",
+   "kind": "event",
+   "name": "The Collector",
+   "region": "",
+   "description": "The moneylender's collector steps out of the shadows. He has found you, as promised.",
+   "story": true,
+   "event": {
+    "text": "The moneylender's collector steps out of the shadows. He has found you, as promised.",
+    "art": "throne_room_door",
+    "options": [
+     {
+      "label": "Pay him back (70 gold: he respects that, +1 reroll)",
+      "reward": {
+       "rerolls": 1
+      },
+      "cost": {
+       "gold": 70
+      },
+      "flags": [
+       "debt_paid"
+      ]
+     },
+     {
+      "label": "Refuse (a battle: win and keep everything, plus his purse)",
+      "fight": {
+       "name": "The Collector",
+       "enemy": {
+        "cards": [
+         "base:deckhand_cutthroat",
+         "base:deckhand_cutthroat",
+         "base:deckhand_cutthroat",
+         "base:gather_the_storm",
+         "base:gather_the_storm",
+         "base:gather_the_storm",
+         "base:gyro_scout",
+         "base:gyro_scout",
+         "base:gyro_scout",
+         "base:night_owl",
+         "base:night_owl",
+         "base:night_owl",
+         "base:feud_hound",
+         "base:feud_hound",
+         "base:feud_hound",
+         "base:magma_hound",
+         "base:magma_hound",
+         "base:magma_hound",
+         "base:molten_charger",
+         "base:tide_warden",
+         "base:wash_overboard",
+         "base:wash_overboard",
+         "base:wash_overboard",
+         "base:deep_leviathan"
+        ],
+        "nexus": 14,
+        "personality": "aggressive"
+       },
+       "reward": {
+        "gold": 40,
+        "choose": "item",
+        "count": 3
+       }
+      }
+     },
+     {
+      "label": "Pay in blood (lose 6 Nexus health)",
+      "reward": {},
+      "cost": {
+       "nexus": 6
+      },
+      "flags": [
+       "debt_paid"
+      ]
+     },
+     {
+      "label": "Slip away into the crowd (keep the gold, lose his trust)",
+      "reward": {}
+     }
+    ]
+   },
+   "after": "debt_owed",
+   "weight": 30
+  },
+  {
+   "id": "base:story_debt_3",
+   "kind": "event",
+   "name": "An Honest Debtor",
+   "region": "",
+   "description": "Word has spread that you pay your debts. A merchant guild offers you their trust, and their stock.",
+   "story": true,
+   "event": {
+    "text": "Word has spread that you pay your debts. A merchant guild offers you their trust, and their stock.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Take their stock (choose a relic of four)",
+      "reward": {
+       "choose": "relic",
+       "count": 4
+      }
+     },
+     {
+      "label": "Take their credit (80 gold)",
+      "reward": {
+       "gold": 80
+      }
+     }
+    ]
+   },
+   "after": "debt_paid"
+  },
+  {
+   "id": "base:story_rival_1",
+   "kind": "event",
+   "name": "The Rival",
+   "region": "",
+   "description": "A young champion blocks the road. They have heard of you, and want to see if the stories are true.",
+   "story": true,
+   "event": {
+    "text": "A young champion blocks the road. They have heard of you, and want to see if the stories are true.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Fight (a battle for a rare power)",
+      "fight": {
+       "name": "The Rival",
+       "enemy": {
+        "cards": [
+         "base:orders_from_above",
+         "base:orders_from_above",
+         "base:orders_from_above",
+         "base:sworn_second",
+         "base:sworn_second",
+         "base:sworn_second",
+         "base:dueling_sabre",
+         "base:dueling_sabre",
+         "base:dueling_sabre",
+         "base:duelist",
+         "base:duelist",
+         "base:duelist",
+         "base:lance_charge",
+         "base:lance_charge",
+         "base:lance_charge",
+         "base:legion_provisioner",
+         "base:legion_provisioner",
+         "base:legion_provisioner",
+         "base:veil_squire",
+         "base:veil_squire",
+         "base:veil_squire",
+         "base:iron_standard",
+         "base:thornback_boar",
+         "base:warren_matriarch"
+        ],
+        "nexus": 12,
+        "personality": "aggressive"
+       },
+       "reward": {
+        "choose": "power",
+        "min_rarity": "rare"
+       }
+      }
+     },
+     {
+      "label": "Wave them off (they swear to find you again)",
+      "reward": {},
+      "flags": [
+       "rival_met"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "base:story_rival_2",
+   "kind": "event",
+   "name": "The Rival Returns",
+   "region": "",
+   "description": "Your rival is back, with new scars and a new deck. This time they will not leave.",
+   "story": true,
+   "event": {
+    "text": "Your rival is back, with new scars and a new deck. This time they will not leave.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Fight (a battle for an epic power and 40 gold)",
+      "fight": {
+       "name": "The Rival, Hardened",
+       "enemy": {
+        "cards": [
+         "base:ashen_second",
+         "base:ashen_second",
+         "base:ashen_second",
+         "base:duelist",
+         "base:duelist",
+         "base:duelist",
+         "base:lance_charge",
+         "base:lance_charge",
+         "base:lance_charge",
+         "base:glacier_shield",
+         "base:glacier_shield",
+         "base:glacier_shield",
+         "base:thornback_boar",
+         "base:thornback_boar",
+         "base:thornback_boar",
+         "base:warcry",
+         "base:warcry",
+         "base:warren_matriarch",
+         "base:warren_matriarch",
+         "base:oathkeeper_knight",
+         "base:oathkeeper_knight",
+         "base:garrison_commander",
+         "base:garrison_commander",
+         "base:shardhide_mammoth"
+        ],
+        "nexus": 15,
+        "personality": "aggressive"
+       },
+       "reward": {
+        "gold": 40,
+        "choose": "power",
+        "min_rarity": "epic"
+       }
+      }
+     },
+     {
+      "label": "Offer a truce (they join you: a support champion)",
+      "reward": {
+       "choose": "champion",
+       "count": 2
+      }
+     }
+    ]
+   },
+   "after": "rival_met",
+   "min_wins": 3
+  },
+  {
+   "id": "base:story_road_spoils",
+   "kind": "event",
+   "name": "Spoils of the Fight",
+   "region": "",
+   "description": "The battle is won. Something useful lies among what the enemy left behind.",
+   "story": true,
+   "event": {
+    "text": "The battle is won. Something useful lies among what the enemy left behind.",
+    "art": "defeat",
+    "options": [
+     {
+      "label": "Search the field (a card)",
+      "reward": {
+       "choose": "card"
+      }
+     },
+     {
+      "label": "Count the purses (20 gold)",
+      "reward": {
+       "gold": 20
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "base:story_road_wounded_foe",
+   "kind": "event",
+   "name": "A Wounded Foe",
+   "region": "",
+   "description": "One of the enemy is still alive, too hurt to run. They look at you and wait.",
+   "story": true,
+   "event": {
+    "text": "One of the enemy is still alive, too hurt to run. They look at you and wait.",
+    "art": "defeat",
+    "options": [
+     {
+      "label": "Spare them (they tell you where their camp hid its gold: 30 gold)",
+      "reward": {
+       "gold": 30
+      }
+     },
+     {
+      "label": "Take their weapon (an item)",
+      "reward": {
+       "choose": "item",
+       "count": 3
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "base:story_road_camp",
+   "kind": "event",
+   "name": "Camp for the Night",
+   "region": "",
+   "description": "Night falls after the fight. Time for a fire, a meal, and a choice of how to spend the evening.",
+   "story": true,
+   "event": {
+    "text": "Night falls after the fight. Time for a fire, a meal, and a choice of how to spend the evening.",
+    "art": "healer",
+    "options": [
+     {
+      "label": "Sleep (heal 8)",
+      "reward": {
+       "heal": 8
+      }
+     },
+     {
+      "label": "Practise by firelight (upgrade a card)",
+      "reward": {
+       "choose": "upgrade",
+       "count": 3
+      }
+     },
+     {
+      "label": "Sort your deck (remove a card)",
+      "reward": {
+       "remove": 1
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "base:story_road_shortcut",
+   "kind": "event",
+   "name": "A Shortcut",
+   "region": "",
+   "description": "A goat track runs straight up the cliff. Faster, if you do not fall.",
+   "story": true,
+   "event": {
+    "text": "A goat track runs straight up the cliff. Faster, if you do not fall.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Climb it (lose 3 Nexus health: 40 gold from a hermit's hidden cache)",
+      "reward": {
+       "gold": 40
+      },
+      "cost": {
+       "nexus": 3
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "base:story_road_peddler",
+   "kind": "event",
+   "name": "A Peddler on the Road",
+   "region": "",
+   "description": "A peddler heard the fighting and came running. Business is business.",
+   "story": true,
+   "event": {
+    "text": "A peddler heard the fighting and came running. Business is business.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Buy something sharp (30 gold: an item)",
+      "reward": {
+       "choose": "item",
+       "count": 3
+      },
+      "cost": {
+       "gold": 30
+      }
+     },
+     {
+      "label": "Buy something warm (10 gold: heal 8)",
+      "reward": {
+       "heal": 8
+      },
+      "cost": {
+       "gold": 10
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "base:story_road_victory_song",
+   "kind": "event",
+   "name": "A Victory Song",
+   "region": "",
+   "description": "Villagers who watched the fight come out singing. They bring bread and a little coin.",
+   "story": true,
+   "event": {
+    "text": "Villagers who watched the fight come out singing. They bring bread and a little coin.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Join the song (heal 6, +10 gold)",
+      "reward": {
+       "heal": 6,
+       "gold": 10
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "base:story_road_lucky_coin",
+   "kind": "event",
+   "name": "A Lucky Coin",
+   "region": "",
+   "description": "A coin lies heads-up in the mud where the enemy fell.",
+   "story": true,
+   "event": {
+    "text": "A coin lies heads-up in the mud where the enemy fell.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Flip it",
+      "cost": {},
+      "outcomes": [
+       {
+        "weight": 50,
+        "label": "heads: 40 gold",
+        "text": "Heads. Your luck holds.",
+        "reward": {
+         "gold": 40
+        }
+       },
+       {
+        "weight": 50,
+        "label": "tails: a reroll",
+        "text": "Tails. A second chance, then.",
+        "reward": {
+         "rerolls": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "Pocket it (10 gold)",
+      "reward": {
+       "gold": 10
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "base:story_road_old_soldier",
+   "kind": "event",
+   "name": "An Old Soldier's Advice",
+   "region": "",
+   "description": "An old soldier watched your battle from the hill. She has notes.",
+   "story": true,
+   "event": {
+    "text": "An old soldier watched your battle from the hill. She has notes.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Listen (remove a card)",
+      "reward": {
+       "remove": 1
+      }
+     },
+     {
+      "label": "Show her your best card (upgrade a card)",
+      "reward": {
+       "choose": "upgrade",
+       "count": 3
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true,
+   "min_wins": 2
+  },
+  {
+   "id": "base:story_road_messenger",
+   "kind": "event",
+   "name": "The Messenger Bird",
+   "region": "",
+   "description": "A bird lands on your shoulder with a message: an ally on the road wants to join you.",
+   "story": true,
+   "event": {
+    "text": "A bird lands on your shoulder with a message: an ally on the road wants to join you.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Send back yes (a support champion joins you)",
+      "reward": {
+       "choose": "champion",
+       "count": 2
+      }
+     },
+     {
+      "label": "Send back gold for their trouble (a card)",
+      "reward": {
+       "choose": "card"
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true,
+   "min_wins": 2,
+   "weight": 6
+  },
+  {
+   "id": "base:story_road_broken_wagon",
+   "kind": "event",
+   "name": "A Broken Wagon",
+   "region": "",
+   "description": "A merchant's wagon has lost a wheel in the ditch. The merchant looks at you hopefully.",
+   "story": true,
+   "event": {
+    "text": "A merchant's wagon has lost a wheel in the ditch. The merchant looks at you hopefully.",
+    "art": "event",
+    "options": [
+     {
+      "label": "Lift it out (lose 2 Nexus health: choose a relic)",
+      "reward": {
+       "choose": "relic",
+       "count": 2
+      },
+      "cost": {
+       "nexus": 2
+      }
+     },
+     {
+      "label": "Point the way to town (10 gold)",
+      "reward": {
+       "gold": 10
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "base:story_road_trophy",
+   "kind": "event",
+   "name": "The Trophy",
+   "region": "",
+   "description": "The enemy leader dropped a banner, a helm, a ring. Take one to remember the day.",
+   "story": true,
+   "event": {
+    "text": "The enemy leader dropped a banner, a helm, a ring. Take one to remember the day.",
+    "art": "defeat",
+    "options": [
+     {
+      "label": "The banner (+2 maximum Nexus health)",
+      "reward": {
+       "max_nexus": 2
+      }
+     },
+     {
+      "label": "The helm (an item for your champion)",
+      "reward": {
+       "choose": "item",
+       "target": "champion",
+       "count": 2
+      }
+     },
+     {
+      "label": "The ring (25 gold)",
+      "reward": {
+       "gold": 25
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true,
+   "min_wins": 1
+  },
+  {
+   "id": "base:story_road_rain",
+   "kind": "event",
+   "name": "Sudden Rain",
+   "region": "",
+   "description": "Rain pours down as the fight ends. A cave, or keep walking?",
+   "story": true,
+   "event": {
+    "text": "Rain pours down as the fight ends. A cave, or keep walking?",
+    "art": "event",
+    "options": [
+     {
+      "label": "Shelter in the cave (heal 6, a card painted on the wall)",
+      "reward": {
+       "heal": 6,
+       "choose": "card"
+      }
+     },
+     {
+      "label": "Walk in the rain (the next stop is closer: +15 gold saved on food)",
+      "reward": {
+       "gold": 15
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  }
+ ]
+}

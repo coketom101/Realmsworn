@@ -504,6 +504,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 			Seasons.apply(run, pending_code.get("season", {}))   # a shared run keeps the sharer's season (and skips the comeback roll)
 	else:
 		run.start(adventure_id, who, seed_value)
+	run.set_stories(stories_on())   # story events (src/adventure/stories.gd)
 	_pay_curses()
 	_stamp_run_code()
 	profile["adventures"]["started"] += 1
@@ -678,6 +679,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	else:
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
+	run.set_stories(stories_on())   # story events (src/adventure/stories.gd)
 	_pay_curses()
 	_stamp_run_code()
 	modes.start_attempt(mode_id, local_now(), who)
@@ -1136,6 +1138,14 @@ func season_on() -> bool:
 	if not (owns_window() if seasons_live == null else bool(seasons_live)):
 		return false
 	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "rule_seasons"))
+
+# Story events (src/adventure/stories.gd): on unless turned off in Settings. Like rule seasons only the real game
+# (or a test/tool that sets stories_live) gets them, so runs that tests, tools and sims start stay as they were.
+var stories_live = null
+func stories_on() -> bool:
+	if not (owns_window() if stories_live == null else bool(stories_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "story_events"))
 
 func girlfriend_on() -> bool:
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "girlfriend_mode"))

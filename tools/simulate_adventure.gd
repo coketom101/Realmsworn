@@ -236,6 +236,8 @@ func _initialize():
 			if adv_tier > 0:
 				gen_opts["prestige"] = adv_tier
 			run.start(target, deck, run_seed, bonuses, relics, kind, gen_opts)
+			if args.has("stories"):
+				run.set_stories(true)   # story events and road moments (src/adventure/stories.gd)
 			if args.has("noloot"):
 				run.state["boss_loot"] = false
 			if seed_value == 1 and run.heat() > 0 and deck == champs[0]:

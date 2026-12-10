@@ -268,7 +268,10 @@ const STOP_KINDS = ["tiers", "trader", "event"]
 const STOP_TIERS = ["common", "rare", "epic"]
 const TRADER_SERVICES = ["reroll", "revive", "heal", "max_nexus", "power", "item", "sell_card", "cut_card", "copy_card",
 	"trade_power", "burden_ware"]
-const EVENT_REQUIRES = ["gold", "powers", "nexus", "region", "champion", "relic", "flag", "no_flag", "hint", "guest_stars"]
+const EVENT_REQUIRES = ["gold", "powers", "nexus", "region", "champion", "relic", "flag", "no_flag", "hint", "guest_stars",
+	"wins", "hurt", "deck"]
+# Library event fields read by the story deck (src/adventure/stories.gd).
+const STORY_EVENT_FIELDS = ["weight", "road", "road_only", "after", "min_wins", "story"]
 const AI_LEVELS = ["easy", "normal", "hard"]
 const QUEST_PERIODS = ["daily", "weekly", "monthly", "achievement"]
 # What quests and achievements count, from finished adventures (Goals.run_stats).
@@ -285,7 +288,7 @@ const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 const REWARD_CHOICES = ["", "card", "power", "relic", "item", "champion", "upgrade"]
 const COMBAT_NODE_TYPES = ["encounter", "elite", "boss"]
 const REWARD_KEYS = ["gold", "heal", "max_nexus", "cards", "powers", "choose", "count", "pool", "copies", "min_rarity",
-	"target", "support_items", "then", "versions"]
+	"target", "support_items", "then", "versions", "revives", "rerolls", "remove", "curse"]
 # Reward "target": which cards an item choice may go on ("" any card, "champion" your champion cards).
 const REWARD_TARGETS = ["", "champion"]
 # Adventure "enemy_scaling" keys (AdventureRun.ENEMY_SCALING): percent of enemy Nexus per power, support, item; cap.

@@ -42,6 +42,10 @@ they are dragged, expensive units hit the board much harder than cheap ones, cha
 | A levelling champion turns on the spot | Done (batch 4): a shadow opens under it as it lifts and turns with it, and a gold ring of force runs along the row as it settles back | BattleFx._flip_lift |
 | Level-up rays appeared before their moment | Fixed (set_parallel right after tween_interval) | BattleFx._rays |
 
+| Every card drags the same whatever it costs | Done (2026-12-10): cheap cards stay under the pointer; dear ones are heaved up (sag, then lift), trail the pointer, swing wider and settle slower, are held lower (closer, darker shadow), drop back into the hand without a bounce and with a thud; pick-up sounds by weight | CardWeight.HOLD, aim_layer._swing, heft_0..3 |
+| Hand hover rise is the same for every card | Done (2026-12-10): 0.22 s for cheap cards to 0.30 s for colossal ones; a dear card's lifted shadow is closer and darker | CardWidget.hand_hover_time |
+| A held card jolts when the hand sinks under it | Fixed (2026-12-10): a card held off the hand is top_level during the drag | aim_layer._lift_out/_lift_in |
+
 ## Still open
 
 - Nothing felt on a real phone yet (the tilt needs a hold on touch; the shadows are drawn, not shaders).

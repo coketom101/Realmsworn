@@ -4,8 +4,9 @@ extends RefCounted
 # A mark lives on a position of a side's back row (Combat.mark_spot; players[side]["spots"]). This draws it there:
 #  - SpotTile: a mark waiting on an empty position stands in the back row where the next unit will land (after the
 #    units, in position order; an unmarked position between two marks is a faint empty outline so the order reads
-#    right). It is a glowing floor tile tinted by what the mark does to the unit that steps on it (HURT violet for
-#    harmful Spots, HELP amber for Rugs and other kind marks) with the mark's keyword icon, its name and SPOT/RUG.
+#    right). It is a glowing floor tile whose rim says what the mark does to the unit that steps on it (HURT violet
+#    for harmful Spots, HELP amber for Rugs and other kind marks); inside it plays the mark's own little scene from
+#    spot_effects.gd (Wet Floor's rippling puddle, Hearth Rug's embers...), with its keyword icon, name and SPOT/RUG.
 #    Hovering it (a tap or long-press on phones) shows the keyword box and which unit it will catch, and draws a
 #    dashed thread from the tile to the champion that lays these marks (to that side's Nexus when none is on the
 #    board). Hovering that champion threads every mark of its side the same way (main.link_spots).
@@ -16,6 +17,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const Fx = preload("res://src/ui/spot_effects.gd")   # the look of each mark (puddle, bubbles, embers...)
 
 const HURT = Color("#c77dff")   # a mark that harms the unit standing on it (Juleth's Spots)
 const HELP = Color("#ffc861")   # a mark that helps it (Jarek's Rugs)
@@ -120,7 +122,8 @@ class Look:
 	# A tinted rounded floor tile with a soft glow; shared by both controls.
 	static func draw_floor(ci: CanvasItem, r: Rect2, col: Color, strength: float, k: String):
 		var box = StyleBoxFlat.new()
-		box.bg_color = Color(col, 0.13 * strength)
+		# a dark floor under a tinted rim and outer glow, so the mark's scene stands out on it
+		box.bg_color = Color(0.025, 0.03, 0.08, 0.92).lerp(col, 0.10 * strength)
 		box.border_color = Color(col, 0.85 * strength)
 		box.set_border_width_all(2)
 		box.set_corner_radius_all(10)
@@ -167,6 +170,12 @@ class SpotTile extends Control:
 	var label = ""
 	var caption = ""
 	var icon = null
+	var style = ""          # spot_effects.gd look ("water", "hearth"...; "" = plain puddle/rug)
+	var look_col = Color.WHITE
+	var phase = 0.35:       # the look's loop position (0..1), tweened while effects are on
+		set(v):
+			phase = v
+			queue_redraw()
 	var linked = false
 	var link_targets = Callable()   # returns the Controls to thread to while hovered
 
@@ -179,6 +188,8 @@ class SpotTile extends Control:
 		col = Look.tint(db, kw)
 		label = str(db.keywords.get(kw, {}).get("name", kw)).to_upper()
 		caption = ("NEXT " if next else "") + ("RUG" if kind == "rug" else "SPOT")
+		style = Fx.style_of(kw)
+		look_col = Fx.colour_of(style, col)
 		var path = ArtFolder.keyword_icon(kw)
 		if path != "":
 			icon = CardWidget.texture(path)
@@ -189,12 +200,16 @@ class SpotTile extends Control:
 			linked = on
 			queue_redraw()
 
+	# Runs the mark's look: its scene loops (ripples, bubbles, embers), still looks just breathe.
 	func pulse():
 		if kw == "" or not is_inside_tree():
 			return
 		var t = create_tween().set_loops()
-		t.tween_property(self, "self_modulate:a", 0.62, 0.9).set_trans(Tween.TRANS_SINE)
-		t.tween_property(self, "self_modulate:a", 1.0, 0.9).set_trans(Tween.TRANS_SINE)
+		if Fx.moves(style):
+			t.tween_property(self, "phase", 1.0, 2.6).from(0.0)
+		else:
+			t.tween_property(self, "self_modulate:a", 0.75, 1.1).set_trans(Tween.TRANS_SINE)
+			t.tween_property(self, "self_modulate:a", 1.0, 1.1).set_trans(Tween.TRANS_SINE)
 
 	func _draw():
 		var r = Rect2(Vector2(3, 3), size - Vector2(6, 6))
@@ -206,13 +221,22 @@ class SpotTile extends Control:
 				draw_dashed_line(pts[i], pts[i + 1], c, 1.0, 6.0)
 			return
 		var strength = 1.35 if linked else 1.0
-		Look.draw_floor(self, r, col, strength, kind)
 		var f = Look.font()
 		var side = min(r.size.x, r.size.y)
-		if icon != null:
-			var s = side * 0.42
-			draw_texture_rect(icon, Rect2(r.get_center() - Vector2(s, s) / 2 - Vector2(0, side * 0.03), Vector2(s, s)), false)
 		var fs = int(clamp(side * 0.1, 8, 13))
+		if style == "":
+			Look.draw_floor(self, r, col, strength, kind)
+			if icon != null:
+				var s = side * 0.42
+				draw_texture_rect(icon, Rect2(r.get_center() - Vector2(s, s) / 2 - Vector2(0, side * 0.03), Vector2(s, s)), false)
+		else:
+			# the rim keeps the hurt/help colour; the mark's own scene plays between the caption and the name
+			Look.draw_floor(self, r, col, strength, "")
+			var scene = r.grow_individual(-4, -(fs + 6), -4, -(fs + 8))
+			Fx.draw(self, scene, style, look_col, phase, f)
+			if icon != null:
+				var s = side * 0.24
+				draw_texture_rect(icon, Rect2(Vector2(r.position.x + 5, r.position.y + fs + 8), Vector2(s, s)), false, Color(1, 1, 1, 0.9))
 		_text(f, caption, r.position.y + fs + 4, fs, Color(col.lightened(0.25), 0.95))
 		_text(f, label, r.end.y - 6, fs, UITheme.TEXT, r.size.x - 8)
 		if linked and link_targets.is_valid():
@@ -238,26 +262,31 @@ class SpotTile extends Control:
 		draw_string_outline(f, Vector2(x, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0, 0, 0, 0.85))
 		draw_string(f, Vector2(x, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, c)
 
-# The glow round the slot of a unit that stands on a mark (drawn behind its card).
+# The glow round the slot of a unit that stands on a mark (drawn behind its card): the rim in the hurt/help colour,
+# the glow in the mark's own colour (spot_effects.gd COLOURS).
 class SpotGlow extends Control:
 	var col = Color.WHITE
 	var kind = ""
+	var style = ""
+	var look_col = Color.WHITE
 
 	func setup(db, kw, slot_size):
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		kind = Look.kind(db, kw)
 		col = Look.tint(db, kw)
+		style = Fx.style_of(kw)
+		look_col = Fx.colour_of(style, col)
 		position = Vector2(-5, -5)
 		size = slot_size + Vector2(10, 10)
 		return self
 
 	func _draw():
 		var box = StyleBoxFlat.new()
-		box.bg_color = Color(col, 0.18)
+		box.bg_color = Color(look_col, 0.2)
 		box.border_color = Color(col, 0.9)
 		box.set_border_width_all(2)
 		box.set_corner_radius_all(12)
-		box.shadow_color = Color(col, 0.5)
+		box.shadow_color = Color(look_col, 0.55)
 		box.shadow_size = 10
 		box.anti_aliasing = true
 		draw_style_box(box, Rect2(Vector2.ZERO, size))

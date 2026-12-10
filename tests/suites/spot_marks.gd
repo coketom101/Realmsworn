@@ -5,6 +5,7 @@ extends "res://tests/suite.gd"
 # champion that laid it (hovering that champion threads all its marks).
 const X = "forgotten:"
 const SpotMarks = preload("res://src/ui/spot_marks.gd")
+const SpotEffects = preload("res://src/ui/spot_effects.gd")
 
 func board_ui(name):
 	var ui = runner.make_studio_ui(name)
@@ -102,4 +103,30 @@ func test_no_marks_no_change():
 	ui._refresh()
 	check(SpotMarks.waiting(gm, ui.FOE).is_empty() and ui.spot_tiles.is_empty(), "no marks: no tiles")
 	check(ui.board_rows[ui.FOE].get_child_count() == 0, "an empty row stays plain table")
+	completed = true
+
+func test_every_mark_has_its_own_look():
+	var ui = board_ui("spots_looks")
+	var db = ui.db
+	var seen = {}
+	var marks = 0
+	for kw in db.keywords:
+		if SpotMarks.kind(db, kw) == "":
+			continue
+		marks += 1
+		var style = SpotEffects.style_of(kw)
+		check(style != "", "%s has a look of its own in spot_effects.gd STYLES" % kw)
+		check(not seen.has(style), "%s does not share its look (%s)" % [kw, style])
+		seen[style] = true
+	check(marks >= 9, "the Forgotten One's Spots and Rugs are all found (%d)" % marks)
+	# a tile plays its mark's look and draws without errors at any phase
+	var gm = ui.game
+	gm.mark_spot(ui.ME, ui.FOE, 0, X + "wet_floor")
+	gm.mark_spot(ui.ME, ui.ME, 0, X + "hearth_rug")
+	ui._refresh()
+	var water = ui.board_rows[ui.FOE].find_child("SpotTile_0", false, false)
+	var hearth = ui.board_rows[ui.ME].find_child("SpotTile_0", false, false)
+	check(water != null and water.style == "water" and SpotEffects.moves("water"), "Wet Floor is a rippling puddle")
+	check(hearth != null and hearth.style == "hearth" and hearth.col == SpotMarks.HELP, "Hearth Rug keeps the amber rim under its embers")
+	check(SpotEffects.style_of("forgotten:doormat") == "mat" and not SpotEffects.moves("mat"), "a still look just breathes")
 	completed = true

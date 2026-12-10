@@ -1,7 +1,9 @@
 extends SceneTree
 # Dev tool: the battle board with Spots and Rugs (The Forgotten One; src/ui/spot_marks.gd). Juleth and Jarek on your
 # side, marks waiting on both back rows, units standing on marks, and (with hover) the panel and thread of one mark.
-# xvfb-run -a godot --path . --audio-driver Dummy -s tools/spot_marks_shot.gd -- <out.png> [WxH] [phone] [hover|hover_champ]
+# xvfb-run -a godot --path . --audio-driver Dummy -s tools/spot_marks_shot.gd -- <out.png> [WxH] [phone] [hover|hover_champ] [all]
+#   video=<dir>: also save frames 20-116 (every 2nd) as <dir>/f_<n>.png for a clip
+#   all: every Spot waiting on the enemy board and every Rug on yours (each mark's own look, spot_effects.gd)
 var ui
 var frames = 0
 var out = "user://spot_marks.png"
@@ -50,6 +52,21 @@ func _process(_delta):
 		gm.priority = ui.ME
 		var me = ui.ME
 		var foe = ui.FOE
+		if args.has("all"):
+			_put(gm, me, X + "jarek")
+			_put(gm, foe, "base:recruit")
+			gm.players[0]["spots"] = []
+			gm.players[1]["spots"] = []
+			var pos = 1
+			for kw in ["wet_floor", "bleach", "polish", "dust_sheet", "tidy_away"]:
+				gm.mark_spot(me, foe, pos, X + kw)
+				pos += 1
+			pos = 1
+			for kw in ["underlay", "thick_pile", "doormat", "hearth_rug"]:
+				gm.mark_spot(me, me, pos, X + kw)
+				pos += 1
+			ui._refresh()
+			return false
 		_put(gm, me, X + "juleth")
 		_put(gm, me, X + "jarek")
 		_put(gm, me, "base:recruit")
@@ -73,10 +90,19 @@ func _process(_delta):
 				var u = ui.game.find_unit(uid)
 				if u != null and str(u["card"]).begins_with(X + "juleth"):
 					ui.unit_widgets[uid].mouse_entered.emit()
+	for a in args:
+		if a.begins_with("video=") and frames >= 20 and frames <= 116 and frames % 2 == 0:
+			root.get_texture().get_image().save_png("%s/f_%03d.png" % [a.substr(6), frames])
 	if frames == 40:
 		load("res://src/ui/card_widget.gd").finish_art()
 	if frames == 44:
 		root.get_texture().get_image().save_png(out)
+		var video = false
+		for a in args:
+			video = video or a.begins_with("video=")
+		if not video:
+			quit()
+	if frames == 118:
 		quit()
 	return false
 

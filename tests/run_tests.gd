@@ -4289,9 +4289,10 @@ func test_batch_simulation():
 	check(r[0]["seed"] == 11 and r[5]["seed"] == 16, "seeds count up from the first seed")
 	var loser_hit = true
 	for x in r:
-		if x["winner"] >= 0 and x["damage"][x["winner"]] < 20:
+		# a win is the loser's whole Nexus (20) in damage, or the loser running out of cards
+		if x["winner"] >= 0 and x["damage"][x["winner"]] < 20 and not x["decked"][1 - x["winner"]]:
 			loser_hit = false
-	check(loser_hit, "the winner dealt the loser's whole Nexus (20) in damage")
+	check(loser_hit, "the winner dealt the loser's whole Nexus (20) in damage, or the loser ran out of cards")
 	check(st["avg_played"][0] > 0 and st["avg_played"][1] > 0, "cards played are counted for both sides")
 	var cards = sim.card_stats(0)
 	check(not cards.is_empty() and cards.all(func(c): return db.cards.has(c["id"]) and c["wins"] <= c["games"] and c["games"] <= 6), "card stats use base card ids")

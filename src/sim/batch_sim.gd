@@ -95,13 +95,15 @@ func _finish(m):
 		winner_side = _seat_side[g.winner]
 	var damage = [0, 0]    # Nexus damage each side dealt
 	var played = [0, 0]
+	var decked = [false, false]   # ran out of cards (a loss without Nexus damage)
 	for seat in range(2):
 		var side = _seat_side[seat]
 		damage[side] = max(0, _start_nexus[1 - seat] - int(g.players[1 - seat]["nexus"]))
 		played[side] = int(g.players[seat]["counters"].get("cards_played", 0))
+		decked[side] = bool(g.players[seat].get("decked", false))
 	m["results"].append({"seed": m["first_seed"] + m["results"].size(), "a_seat": _seat_side.find(0), "winner": winner_side,
 		"rounds": g.round_num, "damage": damage, "played": played, "stalled": g.phase != "over",
-		"cards": [_played[0].keys(), _played[1].keys()]})
+		"decked": decked, "cards": [_played[0].keys(), _played[1].keys()]})
 	_game = null
 	if m["results"].size() >= m["games"]:
 		current += 1

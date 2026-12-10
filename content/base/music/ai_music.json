@@ -1389,6 +1389,50 @@
    ]
   },
   {
+   "id": "base:music_ai_the_void_war_map",
+   "author": "Made for Realmsworn with ElevenLabs",
+   "license": "ElevenLabs",
+   "source_url": "https://elevenlabs.io",
+   "file": "ai/the_void_war_map.ogg",
+   "name": "The Void War: Exploring",
+   "regions": [
+    "The Void War"
+   ],
+   "region_slots": [
+    "map"
+   ],
+   "loop_end": 73.69
+  },
+  {
+   "id": "base:music_ai_the_void_war_battle_a",
+   "author": "Made for Realmsworn with ElevenLabs",
+   "license": "ElevenLabs",
+   "source_url": "https://elevenlabs.io",
+   "file": "ai/the_void_war_battle_a.ogg",
+   "name": "The Void War: Battle I",
+   "regions": [
+    "The Void War"
+   ],
+   "region_slots": [
+    "battle"
+   ]
+  },
+  {
+   "id": "base:music_ai_the_void_war_boss",
+   "author": "Made for Realmsworn with ElevenLabs",
+   "license": "ElevenLabs",
+   "source_url": "https://elevenlabs.io",
+   "file": "ai/the_void_war_boss.ogg",
+   "name": "The Void War: Boss",
+   "regions": [
+    "The Void War"
+   ],
+   "region_slots": [
+    "boss"
+   ],
+   "loop_end": 89.7
+  },
+  {
    "id": "base:music_ai_reign_of_torment_map",
    "author": "Made for Realmsworn with ElevenLabs",
    "license": "ElevenLabs",

@@ -105,6 +105,10 @@
    "icon": "hellbreak",
    "colour": "#a040ff"
   },
+  "The Void War": {
+   "icon": "void_war",
+   "colour": "#5a7cff"
+  },
   "The Forgotten One": {
    "icon": "forgotten_one",
    "colour": "#f2b86a"

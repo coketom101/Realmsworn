@@ -1,0 +1,3906 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "voidwar:ostrag",
+      "name": "Ostrag",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "self",
+                  "keyword": "voidwar:heat",
+                  "amount": {
+                    "event_amount": true
+                  }
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": {
+                    "event_amount": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Damage I take becomes Heat. When I'm struck: Deal 2 to the striker. Level up: 5 Heat gained.",
+      "level_up": {
+        "counter": "heat_gained",
+        "at_least": 5,
+        "into": "voidwar:ostrag_2"
+      },
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:ostrag_2",
+      "name": "Ostrag, Thermal Core",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "self",
+                  "keyword": "voidwar:heat",
+                  "amount": {
+                    "event_amount": true
+                  }
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": {
+                    "event_amount": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": {
+                "stacks": "voidwar:heat"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Damage I take becomes Heat. When I'm struck: Deal my Heat to the striker. Level up: 20 Heat gained.",
+      "level_up": {
+        "counter": "heat_gained",
+        "at_least": 20,
+        "into": "voidwar:ostrag_3"
+      },
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:ostrag_3",
+      "name": "Ostrag, Meltdown Protocol",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "self",
+                  "keyword": "voidwar:heat",
+                  "amount": {
+                    "event_amount": true
+                  }
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": {
+                    "event_amount": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": {
+                "stacks": "voidwar:heat"
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "stacks": "voidwar:heat"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "voidwar:heat"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
+        }
+      ],
+      "text": "Damage I take becomes Heat. When struck: Deal my Heat to the striker. Round End: At 8+, deal it to every enemy.",
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:coolant_flush",
+      "name": "Coolant Flush",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "chosen",
+              "keyword": "voidwar:heat",
+              "amount": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "heat_gained",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "Give an ally 3 Heat.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:provoke_fire",
+      "name": "Draw Their Fire",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "challenger",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 3,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Challenger and +0|+3 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:bulkhead_trooper",
+      "name": "Bulkhead Trooper",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I'm struck: Deal 1 to the striker.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:heat_sink_engineer",
+      "name": "Heat Sink Engineer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "strongest_ally",
+                  "keyword": "voidwar:heat",
+                  "amount": 2
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give your strongest ally 2 Heat.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:thermoplasma_blast",
+      "name": "Thermoplasma Blast",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              3,
+              {
+                "stacks": "voidwar:heat",
+                "of": "strongest_ally"
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Deal 3 to an enemy, plus the Heat of your strongest ally.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:reactive_plating",
+      "name": "Reactive Plating",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "chosen",
+              "keyword": "voidwar:heat",
+              "amount": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "heat_gained",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Give an ally 2 Heat and grant it +0|+2.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:forge_bastion",
+      "name": "Forge Bastion",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "ally_champions",
+              "amount": 1
+            },
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "ally_champions",
+                  "keyword": "voidwar:heat",
+                  "amount": 2,
+                  "everywhere": true
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Deal 1 to your champions and give them Everywhere 2 Heat.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:siege_walker",
+      "name": "Ironclad Siege Walker",
+      "type": "unit",
+      "cost": 6,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:heat",
+              "amount": {
+                "event_amount": true
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When I take damage: Gain that much Heat.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:meltdown_protocol",
+      "name": "Meltdown Protocol",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "spend_stacks",
+          "target": "ally_champions",
+          "keyword": "voidwar:heat",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "spent": true
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Your champions spend their Heat to deal that much to every enemy.",
+      "champion_spell_of": "voidwar:ostrag",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:shield_line_recruit",
+      "name": "Shield Line Recruit",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "ally_champions",
+                  "keyword": "voidwar:heat",
+                  "amount": 1,
+                  "everywhere": true
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give your champions Everywhere 1 Heat.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_ostrag",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:field_medic",
+      "name": "Covenant Field Medic",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "ally_champions",
+              "amount": 2
+            },
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "ally_champions",
+                  "keyword": "voidwar:heat",
+                  "amount": 1,
+                  "everywhere": true
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Heal your champions 2 and give them Everywhere 1 Heat.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_ostrag",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:overcharge",
+      "name": "Overcharge",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "chosen",
+              "keyword": "voidwar:heat",
+              "amount": {
+                "stacks": "voidwar:heat",
+                "of": "chosen"
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "heat_gained",
+              "amount": {
+                "stacks": "voidwar:heat",
+                "of": "chosen"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Double an ally's Heat.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_ostrag",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:heavy_gunner",
+      "name": "Heavy Gunner",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When I'm struck: Deal 2 to the striker.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_ostrag",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:vent_exhaust",
+      "name": "Vent Exhaust",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "spend_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:heat",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "chosen2",
+              "amount": {
+                "spent": true
+              }
+            }
+          ]
+        }
+      ],
+      "text": "An ally spends its Heat to deal that much to an enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_ostrag",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:armour_riveter",
+      "name": "Armour Riveter",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant an ally +0|+3.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_ostrag",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:iron_wall_squad",
+      "name": "Iron Wall Squad",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 7,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "all_allies",
+                  "keyword": "voidwar:heat",
+                  "amount": 1
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give your allies 1 Heat.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_ostrag",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:brace_for_impact",
+      "name": "Brace for Impact",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "tough",
+          "duration": "round"
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "chosen",
+              "keyword": "voidwar:heat",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "heat_gained",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally Tough this round and give it 1 Heat.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_ostrag",
+      "art": {
+        "motif": "anvil",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:lyss",
+      "name": "Lyss",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "champion": true,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:locked_on",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:phantom_decoy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lock On the strongest enemy. Nexus Strike: Summon a Phantom Decoy. Level up: Summon 5 Holograms.",
+      "level_up": {
+        "counter": "holograms",
+        "at_least": 5,
+        "into": "voidwar:lyss_2"
+      },
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:lyss_2",
+      "name": "Lyss, Ghost Signal",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 3,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:locked_on",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:phantom_decoy",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Lock On the strongest enemy. Nexus Strike: Summon 2 Phantom Decoys. Level up: Summon 12 Holograms.",
+      "level_up": {
+        "counter": "holograms",
+        "at_least": 12,
+        "into": "voidwar:lyss_3"
+      },
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:lyss_3",
+      "name": "Lyss, Phantom Legion",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "elusive",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:locked_on",
+              "duration": "permanent"
+            },
+            {
+              "op": "summon",
+              "card": "voidwar:phantom_decoy",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "hologram",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Lock On the strongest enemy and summon 2 Phantom Decoys. Your Holograms have +1|+0 Everywhere.",
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:phantom_decoy",
+      "name": "Phantom Decoy",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "elusive",
+        "ephemeral"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "with_keyword": "voidwar:locked_on"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to each Locked On enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant",
+        "hologram"
+      ],
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:target_painter",
+      "name": "Target Painter",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "voidwar:locked_on",
+          "duration": "permanent"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Lock On an enemy. Draw 1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:optic_recon_drone",
+      "name": "Optic Recon Drone",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:locked_on",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lock On the strongest enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:precision_shot",
+      "name": "Precision Shot",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "with_keyword": "voidwar:locked_on"
+        }
+      ],
+      "text": "Deal 2 to an enemy and 2 to each Locked On enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:mirror_cloak",
+      "name": "Mirror Cloak",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        },
+        {
+          "op": "summon",
+          "card": "voidwar:phantom_decoy"
+        }
+      ],
+      "text": "Grant an ally Elusive this round. Summon a Phantom Decoy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:silent_operative",
+      "name": "Silent Operative",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:locked_on",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Strike: Lock On the strongest enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:holo_ambush",
+      "name": "Holo Ambush",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "voidwar:phantom_decoy",
+          "count": 3
+        }
+      ],
+      "text": "Summon 3 Phantom Decoys.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:overwatch_nest",
+      "name": "Overwatch Nest",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "voidwar:locked_on",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Lock On a random enemy.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:spectre_gunship",
+      "name": "Spectre Gunship",
+      "type": "unit",
+      "cost": 6,
+      "power": 6,
+      "health": 5,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3,
+              "with_keyword": "voidwar:locked_on"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 3 to each Locked On enemy.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:phantom_legion",
+      "name": "Phantom Legion",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "strongest_enemy",
+          "keyword": "voidwar:locked_on",
+          "duration": "permanent"
+        },
+        {
+          "op": "repeat",
+          "times": {
+            "count": "enemies"
+          },
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:phantom_decoy"
+            }
+          ]
+        }
+      ],
+      "text": "Lock On the strongest enemy. Summon a Phantom Decoy per enemy.",
+      "champion_spell_of": "voidwar:lyss",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:spotter",
+      "name": "Covenant Spotter",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "voidwar:locked_on",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Lock On the weakest enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_lyss",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:holo_technician",
+      "name": "Holo Technician",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:phantom_decoy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Phantom Decoy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_lyss",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:cloaked_sniper",
+      "name": "Cloaked Sniper",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "with_keyword": "voidwar:locked_on"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Deal 1 to each Locked On enemy.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_lyss",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:ghost_protocol",
+      "name": "Ghost Protocol",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant your allies Elusive this round.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_lyss",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:smoke_grenade",
+      "name": "Smoke Grenade",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Elusive and +1|+0 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_lyss",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:infiltrator",
+      "name": "Infiltrator",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "elusive",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_lyss",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sniper_volley",
+      "name": "Sniper Volley",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 3,
+          "with_keyword": "voidwar:locked_on"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 3 to each Locked On enemy. Draw 1.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_lyss",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:mark_for_death",
+      "name": "Mark for Death",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "voidwar:locked_on",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -2,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Lock On an enemy and give it -2|-0 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_lyss",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:draxon",
+      "name": "Draxon",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:scrap_drone"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Scrap Drone. Level up: 5 Grafts.",
+      "level_up": {
+        "counter": "grafts",
+        "at_least": 5,
+        "into": "voidwar:draxon_2"
+      },
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:draxon_2",
+      "name": "Draxon, Foundry Master",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:scrap_drone",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon 2 Scrap Drones. When you Graft, grant the receiver +1|+1. Level up: 16 Grafts.",
+      "level_up": {
+        "counter": "grafts",
+        "at_least": 16,
+        "into": "voidwar:draxon_3"
+      },
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:draxon_3",
+      "name": "Draxon, Titan Assembly",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:scrap_drone",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon 2 Scrap Drones. When you Graft, grant the receiver +2|+2 and Overwhelm.",
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:scrap_drone",
+      "name": "Scrap Drone",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "voidwar:linked"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant",
+        "automaton"
+      ],
+      "token": true,
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:welding_arc",
+      "name": "Welding Arc",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "voidwar:linked",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally Linked and +1|+1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:assembly_crane",
+      "name": "Assembly Crane",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:scrap_drone",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon 2 Scrap Drones.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant",
+        "automaton"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:servo_hound",
+      "name": "Servo Hound",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "voidwar:linked"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_other_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your strongest other ally +1|+0.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant",
+        "automaton"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:spare_part_crate",
+      "name": "Spare Part Crate",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "voidwar:scrap_drone",
+          "count": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Summon 2 Scrap Drones. Draw 1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:prototype_walker",
+      "name": "Prototype Walker",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you Graft, I get +1|+0.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant",
+        "automaton"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:rivet_storm",
+      "name": "Rivet Storm",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "subtype_count": "automaton"
+          }
+        }
+      ],
+      "text": "Deal damage to an enemy equal to your Automatons.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:drone_bay",
+      "name": "Drone Bay",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:scrap_drone"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Scrap Drone.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:siege_colossus",
+      "name": "Siege Colossus Mk VII",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:scrap_drone",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon 2 Scrap Drones.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant",
+        "automaton"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:titan_assembly",
+      "name": "Titan Assembly",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "repeat",
+          "times": 3,
+          "effects": [
+            {
+              "op": "graft",
+              "target": "weakest_ally_follower",
+              "into": "strongest_ally"
+            }
+          ]
+        },
+        {
+          "op": "grant_keyword",
+          "target": "strongest_ally",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Graft your 3 weakest followers into your strongest ally. Grant it Overwhelm.",
+      "champion_spell_of": "voidwar:draxon",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:junk_collector",
+      "name": "Junk Collector",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:scrap_drone"
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Summon a Scrap Drone.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_draxon",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:calibration_bot",
+      "name": "Calibration Bot",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "voidwar:linked"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "automaton",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your Automatons Everywhere +0|+1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant",
+        "automaton"
+      ],
+      "support_of": "voidwar:champ_draxon",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:field_fabricator",
+      "name": "Field Fabricator",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:scrap_drone"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Summon a Scrap Drone.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_draxon",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:reinforced_chassis",
+      "name": "Reinforced Chassis",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 3,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +2|+3.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_draxon",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:magnetic_coupling",
+      "name": "Magnetic Coupling",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "targets": [
+        "ally_unit",
+        "ally_unit"
+      ],
+      "effects": [
+        {
+          "op": "graft",
+          "target": "chosen",
+          "into": "chosen2"
+        }
+      ],
+      "text": "Graft an ally into another ally.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_draxon",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:factory_floor",
+      "name": "Factory Floor",
+      "type": "landmark",
+      "cost": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "automaton",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your Automatons Everywhere +1|+1.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_draxon",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:heavy_loader",
+      "name": "Heavy Loader",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "automaton",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your Automatons Everywhere +1|+1.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant",
+        "automaton"
+      ],
+      "support_of": "voidwar:champ_draxon",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:drone_swarm_order",
+      "name": "Drone Swarm Order",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "voidwar:scrap_drone",
+          "count": 3
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent",
+          "with_subtype": "automaton",
+          "everywhere": true
+        }
+      ],
+      "text": "Summon 3 Scrap Drones. Grant them Everywhere +1|+0.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_draxon",
+      "art": {
+        "motif": "gear",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:kaela",
+      "name": "Kaela",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:airspeed",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "voidwar:airspeed"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: I get 1 Airspeed. Attack: With 3+ Airspeed, deal 1 to every enemy. Level up: Cast 6 spells.",
+      "level_up": {
+        "counter": "spells_cast",
+        "at_least": 6,
+        "into": "voidwar:kaela_2"
+      },
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:kaela_2",
+      "name": "Kaela, Afterburner",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "quick_attack",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:airspeed",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "div": [
+                  {
+                    "stacks": "voidwar:airspeed"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: I get 1 Airspeed. Attack: Deal 1 to every enemy per 2 Airspeed. Level up: Cast 15 spells.",
+      "level_up": {
+        "counter": "spells_cast",
+        "at_least": 15,
+        "into": "voidwar:kaela_3"
+      },
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:kaela_3",
+      "name": "Kaela, Atmospheric Collapse",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "quick_attack",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:airspeed",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "div": [
+                  {
+                    "stacks": "voidwar:airspeed"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "voidwar:airspeed"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you cast a spell: I get 2 Airspeed. Attack: Deal 1 to every enemy per 2 Airspeed. At 4+, Rally (once a round).",
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:thruster_burst",
+      "name": "Thruster Burst",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "quick_attack",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Quick Attack and +1|+0 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:barrel_roll",
+      "name": "Barrel Roll",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally Elusive this round. Draw 1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:twin_pistols",
+      "name": "Twin Pistol Volley",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "enemy_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 to an enemy and 1 to another enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:strafing_run",
+      "name": "Strafing Run",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Deal 1 to every enemy. Grant your allies +1|+0 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:jet_wing_cadet",
+      "name": "Jet Wing Cadet",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: I get +1|+0 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sky_lancer",
+      "name": "Sky Lancer",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "voidwar:thruster_burst"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Thruster Burst.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:launch_rail",
+      "name": "Launch Rail",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "voidwar:thruster_burst",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Thruster Burst.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:stormwing_interceptor",
+      "name": "Stormwing Interceptor",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "elusive",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: I get +1|+0 this round.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:atmospheric_collapse",
+      "name": "Atmospheric Collapse",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "ally_champions",
+          "keyword": "voidwar:airspeed",
+          "amount": 3,
+          "everywhere": true
+        },
+        {
+          "op": "rally"
+        }
+      ],
+      "text": "Deal 2 to every enemy. Give your champions Everywhere 3 Airspeed. Rally.",
+      "champion_spell_of": "voidwar:kaela",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:flight_mechanic",
+      "name": "Flight Mechanic",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "voidwar:barrel_roll"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Barrel Roll.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_kaela",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:afterburn",
+      "name": "Afterburn",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally +2|+0 this round. Draw 1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_kaela",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:wingmate",
+      "name": "Wingmate",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: I get +0|+1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_kaela",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:evasive_loop",
+      "name": "Evasive Loop",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Barrier and Elusive this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_kaela",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:air_superiority",
+      "name": "Air Superiority",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "elusive",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant your allies Elusive and +2|+0 this round.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_kaela",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:tracer_rounds",
+      "name": "Tracer Rounds",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "ally_champions",
+          "keyword": "voidwar:airspeed",
+          "amount": 1,
+          "everywhere": true
+        }
+      ],
+      "text": "Deal 2 to an enemy. Give your champions Everywhere 1 Airspeed.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_kaela",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hangar_crew",
+      "name": "Hangar Crew",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "voidwar:barrel_roll",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Barrel Roll.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_kaela",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:dive_bomber",
+      "name": "Dive Bomber",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Attack: Deal 1 to every enemy.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_kaela",
+      "art": {
+        "motif": "blade",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:orion",
+      "name": "Orion",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give the strongest enemy 1 Weighted. Enemy attackers get 1 Weighted. Level up: Give 8 Weighted.",
+      "level_up": {
+        "counter": "weight_given",
+        "at_least": 8,
+        "into": "voidwar:orion_2"
+      },
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:orion_2",
+      "name": "Orion, Singularity Keeper",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give every enemy 1 Weighted. Enemy attackers get 1 Weighted. Level up: Give 20 Weighted.",
+      "level_up": {
+        "counter": "weight_given",
+        "at_least": 20,
+        "into": "voidwar:orion_3"
+      },
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:orion_3",
+      "name": "Orion, Event Horizon",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "all_enemies",
+              "max_power": 0
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give every enemy 1 Weighted. Enemy attackers get 1 Weighted. Round End: Kill each enemy with 0 Power.",
+      "subtypes": [
+        "covenant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:grav_anchor",
+      "name": "Grav Anchor",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "chosen",
+              "keyword": "voidwar:weighted",
+              "amount": 2,
+              "count_as": "weight_given"
+            },
+            {
+              "op": "add_counter",
+              "counter": "weight_given",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Give an enemy 2 Weighted.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:compression_field",
+      "name": "Compression Field",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "all_enemies",
+          "keyword": "voidwar:weighted",
+          "amount": 1,
+          "count_as": "weight_given"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Give every enemy 1 Weighted. Draw 1.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:gravity_lens",
+      "name": "Gravity Lens",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:weighted",
+              "amount": 2,
+              "count_as": "weight_given"
+            },
+            {
+              "op": "add_counter",
+              "counter": "weight_given",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "weakest_enemy",
+          "amount": 2
+        }
+      ],
+      "text": "Give the strongest enemy 2 Weighted. Deal 2 to the weakest enemy.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:warden_sentinel",
+      "name": "Warden Sentinel",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Weighted.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:mass_driver",
+      "name": "Mass Driver",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_strike_unit",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ]
+        }
+      ],
+      "text": "When I strike a unit: Give it 1 Weighted.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:anomaly_well",
+      "name": "Anomaly Well",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "random_enemy",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give a random enemy 1 Weighted.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:crushing_pull",
+      "name": "Crushing Pull",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:weighted",
+          "amount": 1,
+          "count_as": "weight_given"
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              2,
+              {
+                "mul": [
+                  2,
+                  {
+                    "stacks": "voidwar:weighted",
+                    "of": "chosen"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Give an enemy 1 Weighted, then deal 2 plus 2 per Weighted it has.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:graviton_engine",
+      "name": "Graviton Siege Engine",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 8,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give every enemy 1 Weighted.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:event_horizon",
+      "name": "Event Horizon",
+      "type": "spell",
+      "cost": 6,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:weighted",
+              "amount": 2,
+              "count_as": "weight_given"
+            },
+            {
+              "op": "add_counter",
+              "counter": "weight_given",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "op": "kill",
+          "target": "all_enemies",
+          "max_power": 0
+        }
+      ],
+      "text": "Give every enemy 2 Weighted. Then kill each enemy with 0 Power.",
+      "champion_spell_of": "voidwar:orion",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:field_surveyor",
+      "name": "Field Surveyor",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the weakest enemy 1 Weighted.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_orion",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:gravity_grenade",
+      "name": "Gravity Grenade",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:weighted",
+          "amount": 1,
+          "count_as": "weight_given"
+        }
+      ],
+      "text": "Deal 2 to an enemy and give it 1 Weighted.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_orion",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:tether_drone",
+      "name": "Tether Drone",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Give the strongest enemy 1 Weighted.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_orion",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:graviton_shieldbearer",
+      "name": "Graviton Shieldbearer",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_orion",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:inertia_lock",
+      "name": "Inertia Lock",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:weighted",
+          "amount": 1,
+          "count_as": "weight_given"
+        }
+      ],
+      "text": "Stun an enemy and give it 1 Weighted.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_orion",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:orbital_survey",
+      "name": "Orbital Survey",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "add_stacks",
+          "target": "strongest_enemy",
+          "keyword": "voidwar:weighted",
+          "amount": 1,
+          "count_as": "weight_given"
+        }
+      ],
+      "text": "Draw 1. Give the strongest enemy 1 Weighted.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_orion",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hammer_squad",
+      "name": "Gravity Hammer Squad",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_strike_unit",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "event_unit",
+                  "keyword": "voidwar:weighted",
+                  "amount": 2,
+                  "count_as": "weight_given"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "weight_given",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When I strike a unit: Give it 2 Weighted.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_orion",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:collapse_point",
+      "name": "Collapse Point",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "all_enemies",
+          "max_power": 1
+        }
+      ],
+      "text": "Kill each enemy with 1 or less Power.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "covenant"
+      ],
+      "support_of": "voidwar:champ_orion",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    }
+  ]
+}

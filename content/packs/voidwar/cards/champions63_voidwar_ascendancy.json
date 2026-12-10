@@ -1,0 +1,3759 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "voidwar:aethurion",
+      "name": "Aethurion",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:sunblade",
+              "amount": {
+                "min": [
+                  1,
+                  {
+                    "sub": [
+                      6,
+                      {
+                        "stacks": "voidwar:sunblade"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "create",
+              "card": "voidwar:lance_formation",
+              "fleeting": true
+            },
+            {
+              "op": "create",
+              "card": "voidwar:halo_formation",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: I gain 1 Sunblade (max 6). Create a Fleeting Lance and Halo Formation. Level up: 6 Formations.",
+      "level_up": {
+        "counter": "formations",
+        "at_least": 6,
+        "into": "voidwar:aethurion_2"
+      },
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:aethurion_2",
+      "name": "Aethurion, Sunwright",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:sunblade",
+              "amount": {
+                "min": [
+                  1,
+                  {
+                    "sub": [
+                      6,
+                      {
+                        "stacks": "voidwar:sunblade"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "create",
+              "card": "voidwar:lance_formation",
+              "fleeting": true
+            },
+            {
+              "op": "create",
+              "card": "voidwar:halo_formation",
+              "fleeting": true
+            },
+            {
+              "op": "create",
+              "card": "voidwar:corona_formation",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: +1 Sunblade (max 6). Create a Fleeting Lance, Halo and Corona Formation. Level up: 15 Formations.",
+      "level_up": {
+        "counter": "formations",
+        "at_least": 15,
+        "into": "voidwar:aethurion_3"
+      },
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:aethurion_3",
+      "name": "Aethurion, Solar Coronation",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:sunblade",
+              "amount": {
+                "min": [
+                  2,
+                  {
+                    "sub": [
+                      6,
+                      {
+                        "stacks": "voidwar:sunblade"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "create",
+              "card": "voidwar:lance_formation",
+              "fleeting": true
+            },
+            {
+              "op": "create",
+              "card": "voidwar:halo_formation",
+              "fleeting": true
+            },
+            {
+              "op": "create",
+              "card": "voidwar:corona_formation",
+              "fleeting": true
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "formation"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: +2 Sunblades and a Fleeting Lance, Halo and Corona. Formations also deal 1 to the strongest enemy.",
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:lance_formation",
+      "name": "Lance Formation",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              1,
+              {
+                "stacks": "voidwar:sunblade",
+                "of": "ally_champions"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "formations",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to an enemy, plus 1 per Sunblade your champions have.",
+      "subtypes": [
+        "ascendant",
+        "formation"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:halo_formation",
+      "name": "Halo Formation",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "formations",
+          "amount": 1
+        }
+      ],
+      "text": "Grant your allies +0|+2 this round.",
+      "subtypes": [
+        "ascendant",
+        "formation"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:corona_formation",
+      "name": "Corona Formation",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": {
+            "add": [
+              1,
+              {
+                "div": [
+                  {
+                    "stacks": "voidwar:sunblade",
+                    "of": "ally_champions"
+                  },
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "formations",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to every enemy, plus 1 per 3 Sunblades your champions have.",
+      "subtypes": [
+        "ascendant",
+        "formation"
+      ],
+      "rarity": "rare",
+      "region": "The Void War",
+      "token": true,
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:orbiting_shard",
+      "name": "Orbiting Shard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:sunblade",
+              "amount": 1,
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give your champions Everywhere 1 Sunblade.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:solar_acolyte",
+      "name": "Solar Acolyte",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "formation"
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a Formation: I get +1|+1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sunforge_altar",
+      "name": "Sunforge Altar",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "voidwar:lance_formation",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Lance Formation.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:radiant_lancer",
+      "name": "Radiant Lancer",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 2 to an enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:daybreak_ward",
+      "name": "Daybreak Ward",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        },
+        {
+          "op": "add_stacks",
+          "target": "ally_champions",
+          "keyword": "voidwar:sunblade",
+          "amount": 1,
+          "everywhere": true
+        }
+      ],
+      "text": "Grant an ally Barrier this round. Give your champions Everywhere 1 Sunblade.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:corona_flare",
+      "name": "Corona Flare",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "voidwar:sunblade",
+                "of": "ally_champions"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "Deal 1 to every enemy. Draw 1 if your champions have 4+ Sunblades.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:solar_colossus",
+      "name": "Solar Colossus",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 8,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:sunblade",
+              "amount": 1,
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give your champions Everywhere 1 Sunblade.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:solar_coronation",
+      "name": "Solar Coronation",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "ally_champions",
+          "keyword": "voidwar:sunblade",
+          "amount": 3,
+          "everywhere": true
+        },
+        {
+          "op": "create",
+          "card": "voidwar:lance_formation"
+        },
+        {
+          "op": "create",
+          "card": "voidwar:halo_formation"
+        },
+        {
+          "op": "create",
+          "card": "voidwar:corona_formation"
+        }
+      ],
+      "text": "Give your champions Everywhere 3 Sunblades. Create a Lance, Halo and Corona Formation.",
+      "champion_spell_of": "voidwar:aethurion",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:ivory_herald",
+      "name": "Ivory Herald",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "voidwar:halo_formation",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Fleeting Halo Formation.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_aethurion",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:gilded_sentinel",
+      "name": "Gilded Sentinel",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me Barrier this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_aethurion",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:light_weaver",
+      "name": "Light Weaver",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "formation"
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you cast a Formation: Draw 1 (once a round).",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_aethurion",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:solar_flare",
+      "name": "Solar Flare",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "voidwar:sunblade",
+                "of": "ally_champions"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. Deal 2 more if your champions have 4+ Sunblades.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_aethurion",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:crown_of_rays",
+      "name": "Crown of Rays",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_stacks",
+          "target": "ally_champions",
+          "keyword": "voidwar:sunblade",
+          "amount": 2,
+          "everywhere": true
+        }
+      ],
+      "text": "Grant your allies +1|+1. Give your champions Everywhere 2 Sunblades.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_aethurion",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:ascendant_warden",
+      "name": "Ascendant Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally Barrier this round.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_aethurion",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:dawnspear_adept",
+      "name": "Dawnspear Adept",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "voidwar:lance_formation",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Fleeting Lance Formation.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_aethurion",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sunlit_procession",
+      "name": "Sunlit Procession",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "voidwar:orbiting_shard",
+          "count": 2
+        }
+      ],
+      "text": "Summon 2 Orbiting Shards.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_aethurion",
+      "art": {
+        "motif": "sun",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:vaelkor",
+      "name": "Vael'Kor",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "champion": true,
+      "keywords": [
+        "voidwar:riftstep",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:rift"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Open a Rift. Level up: Riftstep strikes 4 times.",
+      "level_up": {
+        "counter": "riftstrikes",
+        "at_least": 4,
+        "into": "voidwar:vaelkor_2"
+      },
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:vaelkor_2",
+      "name": "Vael'Kor, Gatebreaker",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "voidwar:riftstep",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:rift"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Open a Rift. Level up: Riftstep strikes 10 times.",
+      "level_up": {
+        "counter": "riftstrikes",
+        "at_least": 10,
+        "into": "voidwar:vaelkor_3"
+      },
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:vaelkor_3",
+      "name": "Vael'Kor, Fractured Reality",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "voidwar:riftstep",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:rift"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "voidwar:riftstep",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Open a Rift and grant your allies Riftstep.",
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:rift",
+      "name": "Rift",
+      "type": "landmark",
+      "cost": 1,
+      "countdown": 3,
+      "abilities": [
+        {
+          "trigger": "on_countdown",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy_follower",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When my countdown ends: Deal 2 to a random enemy follower.",
+      "subtypes": [
+        "ascendant",
+        "rift"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "token": true,
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:open_rift",
+      "name": "Open Rift",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "voidwar:rift"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Open a Rift. Draw 1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:riftblade_initiate",
+      "name": "Riftblade Initiate",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "voidwar:riftstep"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:fracture_step",
+      "name": "Fracture Step",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "voidwar:riftstep",
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Riftstep and Elusive this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:gate_stalker",
+      "name": "Gate Stalker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "voidwar:riftstep",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:rift"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Open a Rift.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:dimensional_cut",
+      "name": "Dimensional Cut",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "damage",
+          "target": "random_enemy_follower",
+          "amount": 2,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "rift",
+                "in": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Deal 3 to an enemy. If you have a Rift, deal 2 to a random enemy follower too.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:obsidian_gatekeeper",
+      "name": "Obsidian Gatekeeper",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:rift"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "rift",
+                "in": "landmarks"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Open a Rift if you have none.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:collapse_the_gate",
+      "name": "Collapse the Gate",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_landmark",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "destroy_landmark",
+          "target": "chosen"
+        },
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": 4
+        }
+      ],
+      "text": "Destroy your Rift to deal 4 to an enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:riftborne_leviathan",
+      "name": "Riftborne Leviathan",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 6,
+      "keywords": [
+        "voidwar:riftstep",
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:rift"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Open a Rift.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:fractured_reality",
+      "name": "Fractured Reality",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "voidwar:rift",
+          "count": 2
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "voidwar:riftstep",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Open 2 Rifts. Grant your allies Riftstep and +1|+0 this round.",
+      "champion_spell_of": "voidwar:vaelkor",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:rift_scout",
+      "name": "Rift Scout",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "voidwar:riftstep",
+        "elusive"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_vaelkor",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:fold_mage",
+      "name": "Fold Mage",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:rift"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Open a Rift.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_vaelkor",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:echo_gate",
+      "name": "Echo Gate",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "voidwar:riftstep",
+              "duration": "round"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your strongest ally Riftstep this round.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_vaelkor",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:phase_strike",
+      "name": "Phase Strike",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "elusive",
+          "duration": "round",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "rift",
+                "in": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+0 this round. If you have a Rift, grant it Elusive too.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_vaelkor",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:voidwalker_adept",
+      "name": "Voidwalker Adept",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "voidwar:riftstep",
+        "elusive"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_vaelkor",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:gate_sweep",
+      "name": "Gate Sweep",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": {
+            "subtype_count": "rift",
+            "in": "landmarks"
+          }
+        }
+      ],
+      "text": "Deal damage equal to your Rifts to every enemy.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_vaelkor",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:severing_rift",
+      "name": "Severing Rift",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "recall",
+          "target": "chosen",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "rift",
+                "in": "landmarks"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Deal 2 to an enemy. Recall it if you have 2+ Rifts.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_vaelkor",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:rift_sentinel",
+      "name": "Rift Sentinel",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:rift",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Open 2 Rifts.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_vaelkor",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:seralyth",
+      "name": "Seralyth",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:prism_crystal"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grow a Prism. Level up: Cast 5 Refract spells.",
+      "level_up": {
+        "counter": "refractions",
+        "at_least": 5,
+        "into": "voidwar:seralyth_2"
+      },
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:seralyth_2",
+      "name": "Seralyth, Prism Mind",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:prism_crystal"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              },
+              "op": "<",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grow a Prism if you have fewer than 3. Level up: Cast 12 Refract spells.",
+      "level_up": {
+        "counter": "refractions",
+        "at_least": 12,
+        "into": "voidwar:seralyth_3"
+      },
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:seralyth_3",
+      "name": "Seralyth, Infinite Refraction",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:prism_crystal"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              },
+              "op": "<",
+              "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "div": [
+                  {
+                    "subtype_count": "prism",
+                    "in": "landmarks"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grow a Prism if you have fewer than 4. When you cast a spell: Deal 1 to every enemy per 2 Prisms.",
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:prism_crystal",
+      "name": "Prism Crystal",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Deal 1 to a random enemy.",
+      "subtypes": [
+        "ascendant",
+        "prism"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "token": true,
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:mirror_facet",
+      "name": "Mirror Facet",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "keywords": [
+        "voidwar:refract"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        },
+        {
+          "op": "damage",
+          "target": "chosen_neighbours",
+          "amount": {
+            "mul": [
+              1,
+              {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "refractions",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to an enemy and 1 per Prism to the units beside it.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:splitting_beam",
+      "name": "Splitting Beam",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "voidwar:refract"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "chosen_neighbours",
+          "amount": {
+            "mul": [
+              1,
+              {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "refractions",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 to an enemy and 1 per Prism to the units beside it.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:prismatic_lance",
+      "name": "Prismatic Lance",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "keywords": [
+        "voidwar:refract"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 4
+        },
+        {
+          "op": "damage",
+          "target": "chosen_neighbours",
+          "amount": {
+            "mul": [
+              2,
+              {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "refractions",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 4 to an enemy and 2 per Prism to the units beside it.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:grow_crystal",
+      "name": "Grow Crystal",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "voidwar:prism_crystal"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grow a Prism. Draw 1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:turquoise_seer",
+      "name": "Turquoise Seer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:prism_crystal"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grow a Prism.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:crystal_choir",
+      "name": "Crystal Choir",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "ally_champions",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Heal your champions 1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:shardstorm",
+      "name": "Shardstorm",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "keywords": [
+        "voidwar:refract"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": {
+            "add": [
+              1,
+              {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "refractions",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 1 to every enemy, plus 1 per Prism.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:prism_colossus",
+      "name": "Prism Colossus",
+      "type": "unit",
+      "cost": 6,
+      "power": 5,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you cast a spell: Deal 1 to a random enemy.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:infinite_refraction",
+      "name": "Infinite Refraction",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "keywords": [
+        "voidwar:refract"
+      ],
+      "effects": [
+        {
+          "op": "summon",
+          "card": "voidwar:prism_crystal",
+          "count": 2
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": {
+            "subtype_count": "prism",
+            "in": "landmarks"
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "refractions",
+          "amount": 1
+        }
+      ],
+      "text": "Grow 2 Prisms. Then deal 1 to every enemy per Prism.",
+      "champion_spell_of": "voidwar:seralyth",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:shard_apprentice",
+      "name": "Shard Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "voidwar:mirror_facet"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create a Mirror Facet.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_seralyth",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:lightwell",
+      "name": "Lightwell",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "voidwar:mirror_facet",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Fleeting Mirror Facet.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_seralyth",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:glimmer_sage",
+      "name": "Glimmer Sage",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Draw 1 if you have 2+ Prisms.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_seralyth",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:facet_burst",
+      "name": "Facet Burst",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "voidwar:refract"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "damage",
+          "target": "chosen_neighbours",
+          "amount": {
+            "mul": [
+              1,
+              {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "refractions",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 3 to an enemy and 1 per Prism to the units beside it.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_seralyth",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:crystal_warden",
+      "name": "Crystal Warden",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:prism_crystal"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grow a Prism.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_seralyth",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:echoing_chorus",
+      "name": "Echoing Chorus",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "summon",
+          "card": "voidwar:prism_crystal"
+        }
+      ],
+      "text": "Draw 2. Grow a Prism.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_seralyth",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:oracle_guard",
+      "name": "Oracle Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to a random enemy per Prism.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_seralyth",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:prism_wall",
+      "name": "Prism Wall",
+      "type": "spell",
+      "cost": 3,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "round"
+        },
+        {
+          "op": "summon",
+          "card": "voidwar:prism_crystal"
+        }
+      ],
+      "text": "Grant your allies +0|+2 this round. Grow a Prism.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_seralyth",
+      "art": {
+        "motif": "mirror",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:malzareth",
+      "name": "Mal'Zareth",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "voidwar:ward"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_barrier_break",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When my Barrier breaks: I get +2|+1. Level up: Break 3 Wards.",
+      "level_up": {
+        "counter": "wards_broken",
+        "at_least": 3,
+        "into": "voidwar:malzareth_2"
+      },
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      },
+      "stacks": {
+        "voidwar:ward": 3
+      }
+    },
+    {
+      "id": "voidwar:malzareth_2",
+      "name": "Mal'Zareth, Unsealed",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "voidwar:ward",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_barrier_break",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When my Barrier breaks: I get +2|+1 and deal 2 to every enemy. Level up: Break 6 Wards.",
+      "level_up": {
+        "counter": "wards_broken",
+        "at_least": 6,
+        "into": "voidwar:malzareth_3"
+      },
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      },
+      "stacks": {
+        "voidwar:ward": 2
+      }
+    },
+    {
+      "id": "voidwar:malzareth_3",
+      "name": "Mal'Zareth, Ascendant Ruin",
+      "type": "unit",
+      "cost": 4,
+      "power": 9,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "overwhelm",
+        "fury"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: I take 2 damage. Attack: Deal 2 to every enemy.",
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:break_the_seal",
+      "name": "Break the Seal",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:ward",
+          "amount": -1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 3,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "An ally loses 1 Ward. Grant it +3|+2.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:fractured_acolyte",
+      "name": "Fractured Acolyte",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "voidwar:ward"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_barrier_break",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When my Barrier breaks: I get +2|+0.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hierarch_ward",
+      "name": "Ward of the Hierarch",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:ward",
+          "amount": 1
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "barrier",
+          "duration": "round"
+        }
+      ],
+      "text": "Give an ally 1 Ward and Barrier this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:crimson_zealot",
+      "name": "Crimson Zealot",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally's Barrier breaks: I get +1|+1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:ruinous_cleave",
+      "name": "Ruinous Cleave",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              2,
+              {
+                "min": [
+                  {
+                    "counter": "wards_broken"
+                  },
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Deal 2 to an enemy, plus 1 per Ward you broke this battle (up to 4).",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:penance_field",
+      "name": "Penance Field",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "voidwar:ward",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give your weakest ally 1 Ward.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:shatterfall",
+      "name": "Shatterfall",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": {
+            "add": [
+              1,
+              {
+                "div": [
+                  {
+                    "counter": "wards_broken"
+                  },
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Deal 1 to every enemy, plus 1 per 2 Wards you broke this battle.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:ruin_colossus",
+      "name": "Ruin Colossus",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 6,
+      "keywords": [
+        "voidwar:ward",
+        "fury"
+      ],
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      },
+      "stacks": {
+        "voidwar:ward": 2
+      }
+    },
+    {
+      "id": "voidwar:ascendant_ruin",
+      "name": "Ascendant Ruin",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "spend_stacks",
+          "target": "ally_champions",
+          "keyword": "voidwar:ward",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": {
+                "mul": [
+                  2,
+                  {
+                    "spent": true
+                  }
+                ]
+              },
+              "health": {
+                "spent": true
+              },
+              "duration": "permanent",
+              "everywhere": true
+            },
+            {
+              "op": "add_counter",
+              "counter": "wards_broken",
+              "amount": {
+                "spent": true
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Your champions lose all their Wards and get +2|+1 Everywhere for each.",
+      "champion_spell_of": "voidwar:malzareth",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:seal_keeper",
+      "name": "Seal Keeper",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "voidwar:ward"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_malzareth",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:blood_choir",
+      "name": "Blood Choir",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When an ally's Barrier breaks: Draw 1 (once a round).",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_malzareth",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:zealous_initiate",
+      "name": "Zealous Initiate",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "fury"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_malzareth",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:reckless_vow",
+      "name": "Reckless Vow",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 3,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "overwhelm",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +3|+0 and Overwhelm this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_malzareth",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:crimson_bulwark",
+      "name": "Crimson Bulwark",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 6,
+      "keywords": [
+        "voidwar:ward",
+        "tough"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_malzareth",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      },
+      "stacks": {
+        "voidwar:ward": 2
+      }
+    },
+    {
+      "id": "voidwar:last_seal",
+      "name": "Last Seal",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:ward",
+          "amount": 2
+        },
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        }
+      ],
+      "text": "Give an ally 2 Ward and heal it 3.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_malzareth",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:shattered_hierophant",
+      "name": "Shattered Hierophant",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "voidwar:ward"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_barrier_break",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When my Barrier breaks: Deal 3 to the strongest enemy.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_malzareth",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:broken_vow",
+      "name": "Broken Vow",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 2 to an ally and 3 to an enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_malzareth",
+      "art": {
+        "motif": "crown",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:chronvel",
+      "name": "Chron'Vel",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally attacks: Record it. Level up: 4 Replays.",
+      "level_up": {
+        "counter": "replays",
+        "at_least": 4,
+        "into": "voidwar:chronvel_2"
+      },
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:chronvel_2",
+      "name": "Chron'Vel, Keeper of Hours",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When an ally attacks: Record it. Round Start: Record your strongest ally. Level up: 12 Replays.",
+      "level_up": {
+        "counter": "replays",
+        "at_least": 12,
+        "into": "voidwar:chronvel_3"
+      },
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:chronvel_3",
+      "name": "Chron'Vel, Temporal Paradox",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "echo",
+              "trigger": "on_summon",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "voidwar:chronvel_3"
+            }
+          ],
+          "restriction": {
+            "per_game": 1
+          }
+        }
+      ],
+      "text": "When an ally attacks, Record it. Round Start: Record your allies. From now on, When summoned effects happen twice.",
+      "subtypes": [
+        "ascendant"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:moment_recorder",
+      "name": "Moment Recorder",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_other_ally",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Record your strongest other ally.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:rewind_pulse",
+      "name": "Rewind Pulse",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 3
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "voidwar:recorded",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Heal an ally 3 and Record it.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:echo_of_yesterday",
+      "name": "Echo of Yesterday",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "revive",
+          "count": 1
+        },
+        {
+          "op": "grant_keyword",
+          "target": "summoned",
+          "keyword": "voidwar:recorded",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Revive your most recently dead ally and Record it.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:bronze_sentinel",
+      "name": "Bronze Sentinel",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "voidwar:recorded"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sundial_shrine",
+      "name": "Sundial Shrine",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Record your strongest ally.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:paradox_loop",
+      "name": "Paradox Loop",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "voidwar:recorded",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Record your allies.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:second_hand",
+      "name": "Second Hand",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "voidwar:recorded",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +1|+1 and Record it.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:clockwork_titan",
+      "name": "Celestial Clockwork Titan",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Record your allies.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:temporal_paradox",
+      "name": "Temporal Paradox",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "voidwar:recorded",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Record your allies and grant them +1|+1.",
+      "champion_spell_of": "voidwar:chronvel",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hour_acolyte",
+      "name": "Hour Acolyte",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Record your champions.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_chronvel",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:bronze_chronicler",
+      "name": "Bronze Chronicler",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "attacks_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Draw 1 if an ally attacked this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_chronvel",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:stilled_moment",
+      "name": "Stilled Moment",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Stun an enemy. Draw 1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_chronvel",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:deep_blue_archivist",
+      "name": "Deep Blue Archivist",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Record your weakest ally.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_chronvel",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:echoing_strike",
+      "name": "Echoing Strike",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen2",
+          "amount": {
+            "stat": "power",
+            "of": "chosen"
+          }
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "voidwar:recorded",
+          "duration": "permanent"
+        }
+      ],
+      "text": "An ally deals its Power to an enemy. Record the ally.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_chronvel",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:celestial_gear",
+      "name": "Celestial Gear",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "voidwar:recorded"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your Recorded allies +1|+0 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_chronvel",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:loop_sentinel",
+      "name": "Loop Sentinel",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 6,
+      "keywords": [
+        "voidwar:recorded"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Strike: Record me.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_chronvel",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:rewind",
+      "name": "Rewind",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "recall",
+          "target": "chosen"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Recall an ally. Draw 1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "ascendant"
+      ],
+      "support_of": "voidwar:champ_chronvel",
+      "art": {
+        "motif": "spiral",
+        "hue": 220
+      }
+    }
+  ]
+}

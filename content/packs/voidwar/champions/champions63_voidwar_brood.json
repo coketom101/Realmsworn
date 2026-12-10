@@ -1,0 +1,636 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "voidwar:champ_vorath",
+      "name": "Vorath",
+      "card": "voidwar:vorath",
+      "region": "The Void War",
+      "homeland": "the deep hive-moons of the Abyssal Brood",
+      "description": "Vorath is the Brood's apex predator: a beast of black plated chitin and red bioluminescent veins that eats what it kills and keeps what it eats. Every victim leaves something behind inside it - a faster leg, a harder shell, a hungrier mouth - and it has never stopped growing.",
+      "playstyle": "aggro",
+      "themes": [
+        "growth",
+        "removal"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "voidwar:starter_vorath",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_devourers_gland",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:carnage_brute",
+        "voidwar:hunting_pack"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:brood_ravager",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Brood Ravagers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:feeding_grounds"
+            ]
+          },
+          "text": "Add a Feeding Grounds to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:feeding_frenzy",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Feeding Frenzies start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_devourers_gland"
+            ]
+          },
+          "text": "Unlock the Devourer's Gland relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:chitin_stalker",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Chitin Stalkers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:vorath",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:devour",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Devours start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:abyssal_leviathan",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Abyssal Leviathans start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_empower",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "voidwar:feeding_grounds",
+        "voidwar:primal_mutation",
+        "voidwar:carnage_brute"
+      ]
+    },
+    {
+      "id": "voidwar:champ_xyra",
+      "name": "Xyra",
+      "card": "voidwar:xyra",
+      "region": "The Void War",
+      "homeland": "the fungal jungle-worlds of the Abyssal Brood",
+      "description": "Xyra does not fight. She plants. A drift of her spores settles on an army and for a while nothing happens - and then everything blooms at once. Her elegant shape of teal and violet growths moves through the cloud untouched; it is, after all, her garden.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "death"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "voidwar:starter_xyra",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_spore_censer",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:fungal_behemoth",
+        "voidwar:toxic_drift"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:creeping_mold",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Creeping Molds start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:mycelium_grove"
+            ]
+          },
+          "text": "Add a Mycelium Grove to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:spore_cloud",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Spore Clouds start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_spore_censer"
+            ]
+          },
+          "text": "Unlock the Spore Censer relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:spore_carrier",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Spore Carriers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:xyra",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:rot_bloom",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rot Blooms start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:spore_hive",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Spore Hives start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_removal",
+        "base:syn_lockdown",
+        "base:syn_death"
+      ],
+      "reward_cards": [
+        "voidwar:mycelium_grove",
+        "voidwar:toxic_drift",
+        "voidwar:fungal_behemoth"
+      ]
+    },
+    {
+      "id": "voidwar:champ_gorvax",
+      "name": "Gorvax",
+      "card": "voidwar:gorvax",
+      "region": "The Void War",
+      "homeland": "the siege-hives of the Abyssal Brood",
+      "description": "Gorvax is a walking siege wall the size of a hill. Its plated shell is thick enough to stop a cannon, and every plate that cracks off doesn't fall: it scuttles away on legs of its own, swollen with acid, looking for something to burst against.",
+      "playstyle": "midrange",
+      "themes": [
+        "defence",
+        "swarm"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "voidwar:starter_gorvax",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_shed_shell_fragment",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:husk_spawner",
+        "voidwar:acid_blood"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:chitin_guard",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Chitin Guards start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:molting_chamber"
+            ]
+          },
+          "text": "Add a Molting Chamber to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:harden_shell",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Harden Shells start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_shed_shell_fragment"
+            ]
+          },
+          "text": "Unlock the Shed Shell Fragment relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:acid_thrower",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Acid Throwers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:gorvax",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:molt",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Molts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:siege_beast",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Brood Siege Beasts start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_swarm",
+        "base:syn_death"
+      ],
+      "reward_cards": [
+        "voidwar:molting_chamber",
+        "voidwar:husk_swarm",
+        "voidwar:husk_spawner"
+      ]
+    },
+    {
+      "id": "voidwar:champ_nethryx",
+      "name": "Nethryx",
+      "card": "voidwar:nethryx",
+      "region": "The Void War",
+      "homeland": "the thinking deep of the Abyssal Brood",
+      "description": "Nethryx is the Brood's mind - a pale, many-eyed presence wrapped in floating neural tendrils that speaks to every creature of the swarm at once. It can speak to enemies too. For a little while, they listen. Some of them never stop.",
+      "playstyle": "tempo",
+      "themes": [
+        "removal",
+        "swarm"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "voidwar:starter_nethryx",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_synaptic_lattice",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:thrall_herder",
+        "voidwar:collective_will"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:psionic_grub",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Psionic Grubs start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:hive_node"
+            ]
+          },
+          "text": "Add a Hive Node to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:mind_tendril",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Mind Tendrils start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_synaptic_lattice"
+            ]
+          },
+          "text": "Unlock the Synaptic Lattice relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:synapse_drone",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Synapse Drones start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:nethryx",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:mind_spike",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Mind Spikes start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:neural_leviathan",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Neural Leviathans start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_thievery",
+        "base:syn_swarm",
+        "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "voidwar:hive_node",
+        "voidwar:hive_chorus",
+        "voidwar:collective_will"
+      ]
+    },
+    {
+      "id": "voidwar:champ_sythrix",
+      "name": "Sythrix",
+      "card": "voidwar:sythrix",
+      "region": "The Void War",
+      "homeland": "the evolution pits of the Abyssal Brood",
+      "description": "Sythrix is what the Brood spent ten thousand years trying to make: a creature that becomes the answer to whatever it faces. Its sleek silver-black body ripples and re-forms mid-fight - spines for a brawler, a null-shell for a spellcaster, claws for a hunter - and every shape it takes, it keeps.",
+      "playstyle": "midrange",
+      "themes": [
+        "growth",
+        "defence"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "voidwar:starter_sythrix",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_adaptive_core",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:perfected_drone",
+        "voidwar:adaptive_swarm"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:adaptive_spawn",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Adaptive Spawns start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:genetic_archive"
+            ]
+          },
+          "text": "Add a Genetic Archive to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:mimic_shell",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Mimic Shells start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_adaptive_core"
+            ]
+          },
+          "text": "Unlock the Adaptive Core relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:spined_hunter",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Spined Hunters start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:sythrix",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:counter_evolve",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Counter-Evolves start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:apex_adaptoid",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Apex Adaptoids start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_bulwark",
+        "base:syn_assault"
+      ],
+      "reward_cards": [
+        "voidwar:genetic_archive",
+        "voidwar:evolution_burst",
+        "voidwar:adaptive_swarm",
+        "voidwar:hardening_pulse"
+      ]
+    }
+  ]
+}

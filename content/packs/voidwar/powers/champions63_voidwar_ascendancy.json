@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "voidwar:star_aethurion_1",
+      "name": "First Light Orbit",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_aethurion",
+      "text": "Game Start: Add 2 Formations toward my level-up. When you cast a Formation, heal your champions 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "formations",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "ally_champions",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "formation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_aethurion_2",
+      "name": "Dawn Reliquary",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_aethurion",
+      "text": "Game Start: Gain 1 mana gem and create a Daybreak Ward in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:daybreak_ward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_aethurion_3",
+      "name": "Second Orbit",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_aethurion",
+      "text": "Round Start: Give your champions Everywhere 1 Sunblade.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:sunblade",
+              "amount": 1,
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_aethurion_4",
+      "name": "Weightless Formations",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_aethurion",
+      "text": "When you create a Formation, reduce its cost by 1.",
+      "abilities": [
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "formation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_aethurion_5",
+      "name": "Choir of Blades",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_aethurion",
+      "text": "Aethurion carries Ring of Six Suns (+2|+3, SpellShield). When you cast a Formation, grant your allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "formation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_aethurion_6",
+      "name": "Six-Blade Crown",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_aethurion",
+      "text": "Round End: Deal 1 to every enemy for each 2 Sunblades your champions have.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "div": [
+                  {
+                    "stacks": "voidwar:sunblade",
+                    "of": "ally_champions"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vaelkor_1",
+      "name": "Thin Places",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vaelkor",
+      "text": "Game Start: Add 2 Riftstrikes toward my level-up and open a Rift.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "riftstrikes",
+              "amount": 2
+            },
+            {
+              "op": "summon",
+              "card": "voidwar:rift"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vaelkor_2",
+      "name": "Folded Map",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vaelkor",
+      "text": "Game Start: Gain 1 mana gem and create an Open Rift in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:open_rift"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vaelkor_3",
+      "name": "Hungry Gates",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vaelkor",
+      "text": "When a Rift's countdown ends, deal 2 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "rift"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vaelkor_4",
+      "name": "Every Door at Once",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vaelkor",
+      "text": "Round Start: If you have 2+ Rifts, grant your allies Riftstep this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "voidwar:riftstep",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "rift",
+                "in": "landmarks"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vaelkor_5",
+      "name": "Through the Fold",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vaelkor",
+      "text": "Vael'Kor carries Obsidian Rift Circlet (+2|+0, Elusive, Quick Attack). Round Start: Grant your allies +1|+0 this round for each Rift.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "subtype_count": "rift",
+                "in": "landmarks"
+              },
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vaelkor_6",
+      "name": "Reality Unmade",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vaelkor",
+      "text": "When an ally attacks with 2+ Rifts open, it deals its Power to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "stat": "power",
+                "of": "event_unit"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "rift",
+                "in": "landmarks"
+              },
+              "op": ">=",
+              "right": 2
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_seralyth_1",
+      "name": "Seed Crystal",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_seralyth",
+      "text": "Game Start: Add 2 Refract spells toward my level-up and grow a Prism.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "refractions",
+              "amount": 2
+            },
+            {
+              "op": "summon",
+              "card": "voidwar:prism_crystal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_seralyth_2",
+      "name": "Polished Facets",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_seralyth",
+      "text": "Game Start: Gain 1 mana gem and create a Mirror Facet in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:mirror_facet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_seralyth_3",
+      "name": "Resonance",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_seralyth",
+      "text": "Round End: Deal 1 to the strongest enemy for each Prism you have.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_seralyth_4",
+      "name": "Crystal Garden",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_seralyth",
+      "text": "Round Start: Grow a Prism if you have fewer than 3.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:prism_crystal"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "prism",
+                "in": "landmarks"
+              },
+              "op": "<",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_seralyth_5",
+      "name": "Lit From Within",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_seralyth",
+      "text": "Seralyth carries Turquoise Prism Diadem (+1|+4, SpellShield). When you cast a spell, grant your allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_seralyth_6",
+      "name": "Endless Facets",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_seralyth",
+      "text": "Game Start: Your spells deal double damage this battle.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "spells",
+              "rule": "double",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_malzareth_1",
+      "name": "Cracked Seal",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_malzareth",
+      "text": "Game Start: Add 1 broken Ward toward my level-up. Round Start: Give your weakest ally 1 Ward.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wards_broken",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "voidwar:ward",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_malzareth_2",
+      "name": "Hierarch's Reliquary",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_malzareth",
+      "text": "Game Start: Gain 1 mana gem and create a Ward of the Hierarch in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:hierarch_ward"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_malzareth_3",
+      "name": "Sevenfold Sigil",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_malzareth",
+      "text": "Round Start: Give your champions without Ward Everywhere 2 Ward.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:ward",
+              "amount": 2,
+              "without_keyword": "voidwar:ward",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_malzareth_4",
+      "name": "Glass Altar",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_malzareth",
+      "text": "When an ally's Barrier breaks, it deals its Power to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "stat": "power",
+                "of": "event_unit"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_malzareth_5",
+      "name": "Shared Ruin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_malzareth",
+      "text": "Mal'Zareth carries Shattered Halo Greatblade (+3|+1, Overwhelm). When an ally's Barrier breaks, grant your allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_malzareth_6",
+      "name": "Ruin Unbound",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_malzareth",
+      "text": "When your champion's Barrier breaks, deal 3 to every enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_barrier_breaks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_chronvel_1",
+      "name": "First Record",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_chronvel",
+      "text": "Game Start: Add 2 Replays toward my level-up. Round Start: Record your champions.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "replays",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_chronvel_2",
+      "name": "Pocket Orrery",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_chronvel",
+      "text": "Game Start: Gain 1 mana gem and create a Second Hand in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:second_hand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_chronvel_3",
+      "name": "Long Memory",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_chronvel",
+      "text": "Round End: Record your strongest ally.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_chronvel_4",
+      "name": "Echo Chamber",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_chronvel",
+      "text": "When a Recorded ally dies, draw 1 and Record your strongest ally.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "voidwar:recorded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_chronvel_5",
+      "name": "Synchronised Hours",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_chronvel",
+      "text": "Chron'Vel carries Bronze Orrery Mantle (+1|+2, Tough). Round Start: Grant your Recorded allies Everywhere +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "voidwar:recorded",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_chronvel_6",
+      "name": "Paradox Engine",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_chronvel",
+      "text": "Round End: Record your allies.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

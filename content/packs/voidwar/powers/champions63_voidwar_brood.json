@@ -1,0 +1,957 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "voidwar:star_vorath_1",
+      "name": "First Taste",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vorath",
+      "text": "Game Start: Add 1 mutation toward my level-up. When you summon a Gorge ally, give it a random mutation.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "voidwar:gorge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vorath_2",
+      "name": "Larder",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vorath",
+      "text": "Game Start: Gain 1 mana gem and create a Feeding Frenzy in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:feeding_frenzy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vorath_3",
+      "name": "Bloodscent",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vorath",
+      "text": "Round Start: Grant your strongest ally Gorge.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "voidwar:gorge",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vorath_4",
+      "name": "Pack Instinct",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vorath",
+      "text": "Round Start: Grant your allies with Gorge Everywhere Quick Attack.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "permanent",
+              "with_keyword": "voidwar:gorge",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vorath_5",
+      "name": "Brood Feast",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vorath",
+      "text": "Vorath carries Red-Veined Mandibles (+2|+1, Regeneration). When you summon an ally, grant it Gorge.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "voidwar:gorge",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_vorath_6",
+      "name": "Apex Predator",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_vorath",
+      "text": "When an ally kills a unit, it gets +2|+2 and a random mutation.",
+      "abilities": [
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_xyra_1",
+      "name": "Fruiting Body",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_xyra",
+      "text": "Game Start: Add 3 Spores toward my level-up. When an ally dies, give a random enemy 1 Spores.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spores_spread",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "random_enemy",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_xyra_2",
+      "name": "Spore Pouch",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_xyra",
+      "text": "Game Start: Gain 1 mana gem and create a Spore Cloud in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:spore_cloud"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_xyra_3",
+      "name": "Choking Haze",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_xyra",
+      "text": "Round End: Give the strongest enemy 2 Spores.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "strongest_enemy",
+                  "keyword": "voidwar:spores",
+                  "amount": 2,
+                  "count_as": "spores_spread"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "spores_spread",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_xyra_4",
+      "name": "Withering Air",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_xyra",
+      "text": "Round Start: Enemies with Spores are Vulnerable.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "vulnerable",
+              "duration": "round",
+              "with_keyword": "voidwar:spores"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_xyra_5",
+      "name": "Sporecloud Escort",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_xyra",
+      "text": "Xyra carries Crown of Glowing Caps (+0|+3, SpellShield, Regeneration). When you summon an ally, give a random enemy 1 Spores.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "random_enemy",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_xyra_6",
+      "name": "Extinction Event",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_xyra",
+      "text": "Round Start: Give every enemy 2 Spores.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "all_enemies",
+                  "keyword": "voidwar:spores",
+                  "amount": 2,
+                  "count_as": "spores_spread"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "spores_spread",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_gorvax_1",
+      "name": "Thick Hide",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_gorvax",
+      "text": "Game Start: Add 2 Carapace shed toward my level-up. Round End: Give your weakest ally 2 Carapace.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "carapace_shed",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_ally",
+              "keyword": "voidwar:carapace",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_gorvax_2",
+      "name": "Shell Cache",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_gorvax",
+      "text": "Game Start: Gain 1 mana gem and create a Harden Shell in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:harden_shell"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_gorvax_3",
+      "name": "Husk Brood",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_gorvax",
+      "text": "Round End: Summon a Volatile Husk.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:volatile_husk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_gorvax_4",
+      "name": "Shared Shell",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_gorvax",
+      "text": "Round Start: Give every ally 1 Carapace.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "voidwar:carapace",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_gorvax_5",
+      "name": "Acid Rush",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_gorvax",
+      "text": "Gorvax carries Grey-Green Bulwark Plate (+0|+4, Tough, Regeneration). When you summon a Husk, grant it +2|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "husk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_gorvax_6",
+      "name": "Cataclysm Brood",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_gorvax",
+      "text": "When a Husk dies, deal 1 to every enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "husk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_nethryx_1",
+      "name": "Seed Thought",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_nethryx",
+      "text": "Game Start: Add 1 Assimilation toward my level-up. When you take a unit, grant it +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "units_stolen",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_nethryx_2",
+      "name": "Neural Cache",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_nethryx",
+      "text": "Game Start: Gain 1 mana gem and create a Mind Tendril in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:mind_tendril"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_nethryx_3",
+      "name": "Shared Will",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_nethryx",
+      "text": "When you take a unit, grant your other allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_nethryx_4",
+      "name": "Borrowed Fury",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_nethryx",
+      "text": "When you take a unit, it gets Quick Attack and Challenger this round.",
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "quick_attack",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "challenger",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_nethryx_5",
+      "name": "Hive Escort",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_nethryx",
+      "text": "Nethryx carries Violet Neural Crown (+1|+2, SpellShield). When you summon a champion, summon a Neural Specialist.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:neural_specialist"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_nethryx_6",
+      "name": "One Mind",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_nethryx",
+      "text": "Round Start: Assimilate every enemy with 2 or less Power this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "all_enemies",
+              "until": "round_end",
+              "mark": "voidwar:assimilated",
+              "max_power": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_sythrix_1",
+      "name": "Primal Instinct",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_sythrix",
+      "text": "Game Start: Add 1 toward each of my Trials. When the enemy plays a unit, grant your champions +1|+0.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_null",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "sythrix_spine",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "sythrix_hunter",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_sythrix_2",
+      "name": "Mimic Gland",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_sythrix",
+      "text": "Game Start: Gain 1 mana gem and create a Mimic Shell in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:mimic_shell"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_sythrix_3",
+      "name": "Thorned Hide",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_sythrix",
+      "text": "Round Start: Your strongest ally gets Reactive, and SpellShield this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "voidwar:reactive",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "spellshield",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_sythrix_4",
+      "name": "Adaptive Brood",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_sythrix",
+      "text": "Round Start: Grant your allies Reactive.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "voidwar:reactive",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_sythrix_5",
+      "name": "Hardened by Pain",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_sythrix",
+      "text": "Sythrix carries Iridescent Gene Spine (+1|+1, Tough, SpellShield). When an ally survives damage, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_sythrix_6",
+      "name": "Perfect Organism",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_sythrix",
+      "text": "Round Start: Grant your champions SpellShield, Tough and Quick Attack this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "spellshield",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "tough",
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "quick_attack",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

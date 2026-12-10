@@ -711,6 +711,27 @@ def forgotten():
     ]
 
 
+def voidwar():
+    V = "The Void War"
+    return [
+        event("voidwar", "derelict_cruiser", "The Derelict Cruiser", V,
+              "A dead warship drifts past the front, its hangar doors open and its lights still blinking.",
+              [opt("Strip the armoury (lose 4 Nexus health: an epic relic)", {"choose": "relic", "min_rarity": "epic"},
+                   cost={"nexus": 4}),
+               opt("Salvage the fuel cells (35 gold)", {"gold": 35}),
+               opt("Patch your hull in its med bay (heal 8)", {"heal": 8})], region_art(V, 2)),
+        event("voidwar", "truce_beacon", "A Truce Beacon", V,
+              "Three faction flags hang on one beacon. For one hour, nobody fires.",
+              [opt("Trade with all three sides (a power)", {"choose": "power"}),
+               opt("Rest under the truce (heal 10)", {"heal": 10})], region_art(V, 3)),
+        event("voidwar", "road_falling_wreck", "Falling Wreckage", V,
+              "Burning debris from a battle high above streaks down around your path.",
+              [opt("Dive for the cargo pod (lose 3 Nexus health: 40 gold)", {"gold": 40}, cost={"nexus": 3}),
+               opt("Take cover and wait it out (heal 5)", {"heal": 5})], region_art(V, 4), road=True,
+              road_only=True),
+    ]
+
+
 def _strip(events):
     for e in events:
         e.pop("flags_note", None)
@@ -724,7 +745,8 @@ def files():
     out = {CONTENT / "base/stops/events_batch2.json": base,
            CONTENT / "packs/beyond/stops/events_batch2.json": beyond,
            CONTENT / "packs/hellbreak/stops/events_batch2.json": _strip(hellbreak()),
-           CONTENT / "packs/forgotten/stops/events_batch2.json": _strip(forgotten())}
+           CONTENT / "packs/forgotten/stops/events_batch2.json": _strip(forgotten()),
+           CONTENT / "packs/voidwar/stops/events_batch2.json": _strip(voidwar())}
     for pack in ("astra_elight", "astra_rev", "astra_torment"):
         out[CONTENT / ("packs/%s/stops/events_batch2.json" % pack)] = [e for e in astra if e["id"].startswith(pack + ":")]
     return out

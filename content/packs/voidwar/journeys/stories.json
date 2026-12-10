@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "journeys": [
+    {
+      "id": "voidwar:journey_aethurion",
+      "name": "The Journey of Aethurion",
+      "champion": "voidwar:champ_aethurion",
+      "story": [
+        {
+          "name": "The Honour Guard",
+          "intro": "An Ascendant temple in {adventure} has gone dark. Aethurion is sent to relight it.",
+          "outro": "He relit it. The light reached three moons."
+        },
+        {
+          "name": "A Dead Star's Blade",
+          "intro": "One of Aethurion's six blades was forged from a star that died in {adventure}. It is calling him back.",
+          "outro": "He let the blade sing over its old home, then took it with him."
+        },
+        {
+          "name": "The Conductor",
+          "intro": "The battle in {adventure} is a mess of noise. Aethurion brings order.",
+          "outro": "Six blades, one song. The noise stopped."
+        },
+        {
+          "name": "Solar Coronation",
+          "intro": "The Ascendancy crowns its guardians in {adventure}, under a sun that has not risen in an age.",
+          "outro": "It rose for him."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_vaelkor",
+      "name": "The Journey of Vael'Kor",
+      "champion": "voidwar:champ_vaelkor",
+      "story": [
+        {
+          "name": "A Door in the Air",
+          "intro": "The enemy's commanders hide deep in {adventure}. Vael'Kor doesn't need to walk there.",
+          "outro": "It opened a door behind them. They never turned round."
+        },
+        {
+          "name": "The Folded Road",
+          "intro": "An Ascendant pilgrim is lost in the folded corridors of {adventure}.",
+          "outro": "Vael'Kor found every fold of the road and walked the pilgrim home in a single step."
+        },
+        {
+          "name": "Unsettled",
+          "intro": "Something in {adventure} has learned to open Rifts too. Vael'Kor goes to see who taught it.",
+          "outro": "It had taught itself. Vael'Kor closed the lesson."
+        },
+        {
+          "name": "Fractured Reality",
+          "intro": "The last fortress of {adventure} sits behind walls no army can cross.",
+          "outro": "Vael'Kor cracked the sky above it like a mirror. The army walked in through the pieces."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_seralyth",
+      "name": "The Journey of Seralyth",
+      "champion": "voidwar:champ_seralyth",
+      "story": [
+        {
+          "name": "A Chord of Light",
+          "intro": "Seralyth heard a wrong note from {adventure}. She has come to find it.",
+          "outro": "She found it, and moved one crystal. The song is right again."
+        },
+        {
+          "name": "Glass Garden",
+          "intro": "The crystal gardens of {adventure} are being smashed. Seralyth grows them back.",
+          "outro": "They grew back faster than they could be broken."
+        },
+        {
+          "name": "The Unseen Future",
+          "intro": "Seralyth has seen something in {adventure} she won't talk about.",
+          "outro": "She changed it. She still won't talk about it."
+        },
+        {
+          "name": "Infinite Refraction",
+          "intro": "The enemy in {adventure} hides behind a wall of mirrors. Seralyth is better at mirrors.",
+          "outro": "Every one of them pointed back at the enemy."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_malzareth",
+      "name": "The Journey of Mal'Zareth",
+      "champion": "voidwar:champ_malzareth",
+      "story": [
+        {
+          "name": "The First Seal",
+          "intro": "The Ascendancy sent a tribunal to {adventure} to judge Mal'Zareth. He went to meet it.",
+          "outro": "He broke one seal in front of them. The tribunal adjourned."
+        },
+        {
+          "name": "Faithful Few",
+          "intro": "Mal'Zareth's last followers are trapped in {adventure}.",
+          "outro": "He broke another seal to reach them. They cheered, and then they prayed."
+        },
+        {
+          "name": "What Was Sealed",
+          "intro": "Something sealed away in {adventure} shares Mal'Zareth's name.",
+          "outro": "It was the part of him he locked up first. He let it out."
+        },
+        {
+          "name": "Ascendant Ruin",
+          "intro": "The war that broke him ends in {adventure}. So do the last seals.",
+          "outro": "He won. The cathedral did not survive it. Neither did the seals."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_chronvel",
+      "name": "The Journey of Chron'Vel",
+      "champion": "voidwar:champ_chronvel",
+      "story": [
+        {
+          "name": "The First Memory",
+          "intro": "Chron'Vel has forgotten something that happened in {adventure}. It never forgets.",
+          "outro": "It remembered. Then it made it happen again, properly this time."
+        },
+        {
+          "name": "Second Time Round",
+          "intro": "The Ascendancy lost a battle in {adventure} a thousand years ago.",
+          "outro": "Chron'Vel replayed it. This time they won."
+        },
+        {
+          "name": "A Stopped Clock",
+          "intro": "Time has stopped in {adventure}. Chron'Vel is the only one who noticed.",
+          "outro": "It wound the clock and let time out, one second at a time."
+        },
+        {
+          "name": "Temporal Paradox",
+          "intro": "The end of the war is in {adventure}. Chron'Vel has seen it twice.",
+          "outro": "The third time, it changed the ending."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_vorath",
+      "name": "The Journey of Vorath",
+      "champion": "voidwar:champ_vorath",
+      "story": [
+        {
+          "name": "The First Hunt",
+          "intro": "Something in {adventure} has been eating the patrols. Vorath wants to meet it.",
+          "outro": "Vorath met it. Now Vorath has its claws."
+        },
+        {
+          "name": "Bigger Prey",
+          "intro": "The war machines in {adventure} are made of steel. Vorath has never tasted steel.",
+          "outro": "It liked the taste."
+        },
+        {
+          "name": "The Moult",
+          "intro": "Vorath has outgrown its shell. It needs somewhere quiet in {adventure} to shed it.",
+          "outro": "Nothing in {adventure} was quiet once the new shell hardened."
+        },
+        {
+          "name": "Apex Metamorphosis",
+          "intro": "The deepest hive-moon of {adventure} holds the oldest predator of the Brood. Only one of them leaves.",
+          "outro": "Vorath left. It walks a little differently now."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_xyra",
+      "name": "The Journey of Xyra",
+      "champion": "voidwar:champ_xyra",
+      "story": [
+        {
+          "name": "Planting Season",
+          "intro": "The soil of {adventure} is rich and quiet. Xyra means to change one of those.",
+          "outro": "{adventure} is not quiet any more."
+        },
+        {
+          "name": "The Patient Bloom",
+          "intro": "An Iron Covenant fortress in {adventure} has held out for a year. Xyra only needs a week.",
+          "outro": "She took six days. The seventh she spent admiring it."
+        },
+        {
+          "name": "A Rival Garden",
+          "intro": "Something else is growing in {adventure}, and it is not hers.",
+          "outro": "It is hers now."
+        },
+        {
+          "name": "Extinction Bloom",
+          "intro": "The whole of {adventure} lies under one sky. Xyra intends to fill it.",
+          "outro": "The sky was teal for a month. Then everything grew back - hers."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_gorvax",
+      "name": "The Journey of Gorvax",
+      "champion": "voidwar:champ_gorvax",
+      "story": [
+        {
+          "name": "The Hill That Moved",
+          "intro": "Scouts in {adventure} mapped a hill on Tuesday. On Wednesday it was gone.",
+          "outro": "They found it on Thursday, sitting on their camp."
+        },
+        {
+          "name": "Siege Season",
+          "intro": "The Covenant has built a wall across {adventure}. Gorvax has never met a wall it liked.",
+          "outro": "It liked this one even less after it walked through it."
+        },
+        {
+          "name": "Moulting Ground",
+          "intro": "Gorvax's shell has grown too heavy. It needs the warm sands of {adventure}.",
+          "outro": "The new shell is lighter. The old one is still walking around {adventure}, bursting."
+        },
+        {
+          "name": "Carapace Cataclysm",
+          "intro": "The Ascendancy's crystal citadel in {adventure} has never been breached.",
+          "outro": "Gorvax shed every plate at its gate at once."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_nethryx",
+      "name": "The Journey of Nethryx",
+      "champion": "voidwar:champ_nethryx",
+      "story": [
+        {
+          "name": "A Quiet Word",
+          "intro": "A Covenant squad in {adventure} has stopped answering its radio. It is listening to something else.",
+          "outro": "The squad answers Nethryx now."
+        },
+        {
+          "name": "The Thinking Deep",
+          "intro": "The Brood's oldest minds sleep under {adventure}. Nethryx goes down to hear them.",
+          "outro": "It came back knowing a hundred new voices."
+        },
+        {
+          "name": "Two Voices",
+          "intro": "An Ascendant oracle in {adventure} can hear Nethryx too, and is talking back.",
+          "outro": "The oracle is very quiet now."
+        },
+        {
+          "name": "The Endless Mind",
+          "intro": "Every army in {adventure} has its own commander. Nethryx would like to be all of them.",
+          "outro": "For one long afternoon, it was."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_sythrix",
+      "name": "The Journey of Sythrix",
+      "champion": "voidwar:champ_sythrix",
+      "story": [
+        {
+          "name": "The Pit",
+          "intro": "Sythrix was born in the evolution pits of {adventure}. Every other creature there was its teacher.",
+          "outro": "Sythrix climbed out alone. It had learned everything."
+        },
+        {
+          "name": "A Spellcaster's Answer",
+          "intro": "Ascendant mages in {adventure} burn every Brood creature they see.",
+          "outro": "Sythrix grew a shell their fire slid off."
+        },
+        {
+          "name": "A Brawler's Answer",
+          "intro": "The Covenant's heaviest armour holds the pass in {adventure}.",
+          "outro": "Every punch it threw drove a spine into its own hand."
+        },
+        {
+          "name": "Perfect Adaptation",
+          "intro": "In {adventure} wait the three armies Sythrix has not yet answered.",
+          "outro": "It answered all three at once."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_ostrag",
+      "name": "The Journey of Ostrag",
+      "champion": "voidwar:champ_ostrag",
+      "story": [
+        {
+          "name": "Still Burning",
+          "intro": "A patrol in {adventure} found something glowing under the rubble. It stood up.",
+          "outro": "Ostrag walked out of {adventure} with the patrol behind him, every one of them alive."
+        },
+        {
+          "name": "Draw Their Fire",
+          "intro": "The column is pinned down in {adventure}. Somebody has to walk into the guns.",
+          "outro": "He walked in. The guns stopped. The column moved on."
+        },
+        {
+          "name": "Pressure Valve",
+          "intro": "The reactor in Ostrag's chest is running too hot. {adventure} is the only place cold enough to vent it.",
+          "outro": "He vented it on the enemy. The engineers called it a success."
+        },
+        {
+          "name": "Meltdown Protocol",
+          "intro": "The last fortress of {adventure} has never fallen. Ostrag means to stand at its gate until it does.",
+          "outro": "The gate melted first."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_lyss",
+      "name": "The Journey of Lyss",
+      "champion": "voidwar:champ_lyss",
+      "story": [
+        {
+          "name": "Cold Contact",
+          "intro": "A warlord in {adventure} has a price on Lyss's head. She would like to discuss it.",
+          "outro": "The discussion was short. The price was withdrawn."
+        },
+        {
+          "name": "Five Shadows",
+          "intro": "{adventure} is full of watchers. Lyss needs them to watch the wrong Lyss.",
+          "outro": "They watched all four wrong ones. The fifth walked straight through."
+        },
+        {
+          "name": "Signal Lost",
+          "intro": "A Covenant squad went quiet in {adventure}. Lyss goes in alone to find out why.",
+          "outro": "She brought every one of them back, and left a mark on whoever took them."
+        },
+        {
+          "name": "Phantom Legion",
+          "intro": "The enemy commander in {adventure} has never been seen. Lyss has seen her now.",
+          "outro": "One shot. A hundred holograms took the bow."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_draxon",
+      "name": "The Journey of Draxon",
+      "champion": "voidwar:champ_draxon",
+      "story": [
+        {
+          "name": "Salvage Run",
+          "intro": "There's a wrecked warship in {adventure}. Draxon wants every bolt of it.",
+          "outro": "He got every bolt. Some of them are now a very large dog."
+        },
+        {
+          "name": "Field Repairs",
+          "intro": "The army's walkers are falling apart in {adventure}. Draxon has a better idea.",
+          "outro": "He rebuilt them mid-battle, out of the enemy's walkers."
+        },
+        {
+          "name": "The Big One",
+          "intro": "Draxon has drawn something enormous. The only foundry big enough is in {adventure}.",
+          "outro": "It stood up. Then it kept standing up for quite a while."
+        },
+        {
+          "name": "Titan Assembly",
+          "intro": "The last stronghold of {adventure} is a mountain of armour. So is Draxon's titan.",
+          "outro": "Two mountains walked into each other. One walked out."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_kaela",
+      "name": "The Journey of Kaela",
+      "champion": "voidwar:champ_kaela",
+      "story": [
+        {
+          "name": "Twelfth Grounding",
+          "intro": "Command grounded Kaela again. The trouble in {adventure} didn't wait for the paperwork.",
+          "outro": "She was back before the paperwork. Nobody filed it."
+        },
+        {
+          "name": "Faster Than Light Fire",
+          "intro": "{adventure} has the thickest flak in the war. Kaela wants to see how thick.",
+          "outro": "Not thick enough."
+        },
+        {
+          "name": "Wingmates",
+          "intro": "A cadet squadron is lost over {adventure}. Kaela flies in to lead them out.",
+          "outro": "She led them out at a speed they will be telling their grandchildren about."
+        },
+        {
+          "name": "Atmospheric Collapse",
+          "intro": "The enemy fortress in {adventure} floats above the storm. Kaela goes over it.",
+          "outro": "Then she came straight down. The storm came with her."
+        }
+      ]
+    },
+    {
+      "id": "voidwar:journey_orion",
+      "name": "The Journey of Orion",
+      "champion": "voidwar:champ_orion",
+      "story": [
+        {
+          "name": "Heavy Air",
+          "intro": "The enemy charge across {adventure} is too fast to stop. Orion makes it heavier.",
+          "outro": "The charge became a crawl, and then a very polite surrender."
+        },
+        {
+          "name": "Lens Calibration",
+          "intro": "Orion's gravity lens is drifting. The anomaly in {adventure} can recalibrate it, or swallow him.",
+          "outro": "It recalibrated. He thanked it."
+        },
+        {
+          "name": "Weight of Command",
+          "intro": "A Covenant general wants Orion's lens for a weapon. The test site is {adventure}.",
+          "outro": "Orion ran the test himself. The general has asked for a different job."
+        },
+        {
+          "name": "Event Horizon",
+          "intro": "Something in {adventure} is falling into a black hole. Orion is going in to stop it.",
+          "outro": "He stopped it at the edge, and let the enemy fall instead."
+        }
+      ]
+    }
+  ]
+}

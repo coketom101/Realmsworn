@@ -674,7 +674,7 @@ def place_art(generated="/mnt/project-files/art/generated/backgrounds"):
         entry = {"id": bid, "title": spec["name"], "artist": "Made for this game (OpenAI image model)", "year": "2026",
                  "license": "Original", "source_url": "", "prompt_csv": "tools/art/art_list/pack_adventures.csv",
                  "adventures": [spec["id"]]}
-        if pack in ("beyond", "hellbreak", "forgotten"):
+        if pack in ("beyond", "hellbreak", "forgotten", "voidwar"):
             entry["regions"] = [spec["region"]]
         manifest["backgrounds"] = [b for b in manifest["backgrounds"] if b["id"] != bid] + [entry]
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

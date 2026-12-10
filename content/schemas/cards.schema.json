@@ -2098,6 +2098,7 @@
               "enum": [
                 "board",
                 "enemies",
+                "landmarks",
                 "hand",
                 "deck",
                 "dead"

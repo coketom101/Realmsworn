@@ -9462,6 +9462,388 @@
     "hellbreak:wisecrack_bouncer": {
      "power": 2,
      "health": 3
+    },
+    "voidwar:abyssal_leviathan": {
+     "power": 6,
+     "health": 6
+    },
+    "voidwar:acid_blood": {
+     "effects": 0.76
+    },
+    "voidwar:acid_thrower": {
+     "power": 2,
+     "health": 2
+    },
+    "voidwar:adaptive_instinct": {
+     "effects": 0.71
+    },
+    "voidwar:adaptive_swarm": {
+     "effects": 0.65
+    },
+    "voidwar:air_superiority": {
+     "effects": 0.61
+    },
+    "voidwar:apex_adaptoid": {
+     "power": 6,
+     "health": 6
+    },
+    "voidwar:armour_riveter": {
+     "power": 3,
+     "health": 3
+    },
+    "voidwar:armoured_grub": {
+     "power": 2,
+     "health": 2
+    },
+    "voidwar:ascendant_warden": {
+     "power": 3,
+     "health": 4
+    },
+    "voidwar:assembly_crane": {
+     "power": 2,
+     "health": 2
+    },
+    "voidwar:atmospheric_collapse": {
+     "effects": 0.73
+    },
+    "voidwar:barrel_roll": {
+     "effects": 0.6
+    },
+    "voidwar:bone_plating": {
+     "effects": 0.89
+    },
+    "voidwar:brace_for_impact": {
+     "effects": 0.86
+    },
+    "voidwar:broken_vow": {
+     "effects": 0.73
+    },
+    "voidwar:brood_juggernaut": {
+     "power": 4,
+     "health": 5
+    },
+    "voidwar:carapace_cataclysm": {
+     "effects": 0.62
+    },
+    "voidwar:chameleon_stalker": {
+     "power": 2,
+     "health": 2
+    },
+    "voidwar:chitin_guard": {
+     "power": 2,
+     "health": 3
+    },
+    "voidwar:cloaked_sniper": {
+     "power": 2,
+     "health": 3,
+     "effects": 0.86
+    },
+    "voidwar:clockwork_titan": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.95
+    },
+    "voidwar:collapse_point": {
+     "effects": 0.6
+    },
+    "voidwar:counter_evolve": {
+     "effects": 0.73
+    },
+    "voidwar:creeping_mold": {
+     "power": 2,
+     "health": 2
+    },
+    "voidwar:crimson_bulwark": {
+     "power": 2,
+     "health": 4
+    },
+    "voidwar:crown_of_rays": {
+     "effects": 0.91
+    },
+    "voidwar:deep_blue_archivist": {
+     "power": 3,
+     "health": 3,
+     "effects": 0.95
+    },
+    "voidwar:dive_bomber": {
+     "power": 2,
+     "health": 3,
+     "effects": 0.95
+    },
+    "voidwar:drone_bay": {
+     "effects": 0.64
+    },
+    "voidwar:drone_swarm_order": {
+     "effects": 0.67
+    },
+    "voidwar:echo_gate": {
+     "effects": 0.66
+    },
+    "voidwar:echo_of_yesterday": {
+     "effects": 0.77
+    },
+    "voidwar:echoing_strike": {
+     "effects": 0.82
+    },
+    "voidwar:evasive_loop": {
+     "effects": 0.69
+    },
+    "voidwar:event_horizon": {
+     "effects": 0.6
+    },
+    "voidwar:extinction_bloom": {
+     "effects": 0.7
+    },
+    "voidwar:factory_floor": {
+     "effects": 0.6
+    },
+    "voidwar:feeding_grounds": {
+     "effects": 0.6
+    },
+    "voidwar:field_fabricator": {
+     "power": 2,
+     "health": 3
+    },
+    "voidwar:field_medic": {
+     "power": 2,
+     "health": 2
+    },
+    "voidwar:flight_mechanic": {
+     "effects": 0.86
+    },
+    "voidwar:fracture_step": {
+     "effects": 0.6
+    },
+    "voidwar:fractured_acolyte": {
+     "power": 1,
+     "health": 2
+    },
+    "voidwar:fractured_reality": {
+     "effects": 0.67
+    },
+    "voidwar:fungal_behemoth": {
+     "power": 4,
+     "health": 5
+    },
+    "voidwar:fungal_sentinel": {
+     "power": 3,
+     "health": 4
+    },
+    "voidwar:gate_stalker": {
+     "power": 2,
+     "health": 2
+    },
+    "voidwar:gate_sweep": {
+     "effects": 0.75
+    },
+    "voidwar:genetic_archive": {
+     "effects": 0.6
+    },
+    "voidwar:ghost_protocol": {
+     "effects": 0.6
+    },
+    "voidwar:gilded_sentinel": {
+     "power": 2,
+     "health": 3
+    },
+    "voidwar:graviton_engine": {
+     "power": 6,
+     "health": 7
+    },
+    "voidwar:hangar_crew": {
+     "power": 2,
+     "health": 2,
+     "effects": 0.76
+    },
+    "voidwar:heat_sink_engineer": {
+     "power": 2,
+     "health": 3
+    },
+    "voidwar:heavy_loader": {
+     "power": 4,
+     "health": 4
+    },
+    "voidwar:hive_pulse": {
+     "effects": 0.8
+    },
+    "voidwar:hive_sentinel": {
+     "power": 3,
+     "health": 4,
+     "effects": 0.7
+    },
+    "voidwar:holo_ambush": {
+     "effects": 0.6
+    },
+    "voidwar:holo_technician": {
+     "power": 1,
+     "health": 2,
+     "effects": 0.75
+    },
+    "voidwar:hour_acolyte": {
+     "effects": 0.83
+    },
+    "voidwar:hunting_pack": {
+     "effects": 0.6
+    },
+    "voidwar:husk_spawner": {
+     "power": 2,
+     "health": 3,
+     "effects": 0.93
+    },
+    "voidwar:infinite_refraction": {
+     "effects": 0.62
+    },
+    "voidwar:iron_wall_squad": {
+     "power": 4,
+     "health": 5
+    },
+    "voidwar:living_wall": {
+     "power": 2,
+     "health": 5
+    },
+    "voidwar:loop_sentinel": {
+     "power": 3,
+     "health": 4
+    },
+    "voidwar:meltdown_protocol": {
+     "effects": 0.62
+    },
+    "voidwar:mimic_shell": {
+     "effects": 0.77
+    },
+    "voidwar:mind_spike": {
+     "effects": 0.6
+    },
+    "voidwar:mirror_cloak": {
+     "effects": 0.6
+    },
+    "voidwar:molt": {
+     "effects": 0.8
+    },
+    "voidwar:molting_chamber": {
+     "effects": 0.6
+    },
+    "voidwar:neural_leviathan": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.72
+    },
+    "voidwar:optic_recon_drone": {
+     "power": 1,
+     "health": 2
+    },
+    "voidwar:oracle_guard": {
+     "power": 2,
+     "health": 2
+    },
+    "voidwar:perfect_adaptation": {
+     "effects": 0.78
+    },
+    "voidwar:perfected_drone": {
+     "power": 4,
+     "health": 5
+    },
+    "voidwar:phantom_legion": {
+     "effects": 0.6
+    },
+    "voidwar:precision_shot": {
+     "effects": 0.66
+    },
+    "voidwar:provoke_fire": {
+     "effects": 0.78
+    },
+    "voidwar:psi_brute": {
+     "power": 3,
+     "health": 3,
+     "effects": 0.86
+    },
+    "voidwar:reinforced_chassis": {
+     "effects": 0.8
+    },
+    "voidwar:rewind": {
+     "effects": 0.8
+    },
+    "voidwar:riftborne_leviathan": {
+     "power": 5,
+     "health": 6
+    },
+    "voidwar:rot_bloom": {
+     "effects": 0.62
+    },
+    "voidwar:ruin_colossus": {
+     "power": 6,
+     "health": 6
+    },
+    "voidwar:second_hand": {
+     "effects": 0.6
+    },
+    "voidwar:sever": {
+     "effects": 0.6
+    },
+    "voidwar:shattered_hierophant": {
+     "power": 4,
+     "health": 5
+    },
+    "voidwar:shell_mother": {
+     "power": 3,
+     "health": 3
+    },
+    "voidwar:shield_line_recruit": {
+     "power": 2,
+     "health": 2
+    },
+    "voidwar:siege_beast": {
+     "power": 5,
+     "health": 6
+    },
+    "voidwar:siege_colossus": {
+     "power": 5,
+     "health": 6
+    },
+    "voidwar:siege_walker": {
+     "power": 5,
+     "health": 6
+    },
+    "voidwar:smoke_grenade": {
+     "effects": 0.64
+    },
+    "voidwar:sniper_volley": {
+     "effects": 0.61
+    },
+    "voidwar:solar_coronation": {
+     "effects": 0.69
+    },
+    "voidwar:spare_part_crate": {
+     "effects": 0.63
+    },
+    "voidwar:spectre_gunship": {
+     "power": 4,
+     "health": 4,
+     "effects": 0.78
+    },
+    "voidwar:spore_carrier": {
+     "power": 2,
+     "health": 2
+    },
+    "voidwar:spore_hive": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.9
+    },
+    "voidwar:sunlit_procession": {
+     "effects": 0.6
+    },
+    "voidwar:target_painter": {
+     "effects": 0.82
+    },
+    "voidwar:temporal_paradox": {
+     "effects": 0.61
+    },
+    "voidwar:titan_assembly": {
+     "effects": 0.74
+    },
+    "voidwar:welding_arc": {
+     "effects": 0.82
     }
    }
   }

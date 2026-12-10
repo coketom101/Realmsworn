@@ -1,0 +1,365 @@
+{
+ "schema_version": 1,
+ "marks": [
+  {
+   "id": "voidwar:mark_aethurion",
+   "name": "Mark of the Solar Ascendant",
+   "champion": "voidwar:champ_aethurion",
+   "power": "voidwar:power_mark_aethurion",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He has never needed to hold a blade."
+  },
+  {
+   "id": "voidwar:mark_vaelkor",
+   "name": "Mark of the Riftwalker",
+   "champion": "voidwar:champ_vaelkor",
+   "power": "voidwar:power_mark_vaelkor",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Distance is a suggestion."
+  },
+  {
+   "id": "voidwar:mark_seralyth",
+   "name": "Mark of the Crystal Oracle",
+   "champion": "voidwar:champ_seralyth",
+   "power": "voidwar:power_mark_seralyth",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "She heard it before it happened."
+  },
+  {
+   "id": "voidwar:mark_malzareth",
+   "name": "Mark of the Broken Hierarch",
+   "champion": "voidwar:champ_malzareth",
+   "power": "voidwar:power_mark_malzareth",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Seven seals. Seven promises. All of them broken."
+  },
+  {
+   "id": "voidwar:mark_chronvel",
+   "name": "Mark of the Eternal Mind",
+   "champion": "voidwar:champ_chronvel",
+   "power": "voidwar:power_mark_chronvel",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "What happened once can happen again."
+  },
+  {
+   "id": "voidwar:mark_vorath",
+   "name": "Mark of the Red Maw",
+   "champion": "voidwar:champ_vorath",
+   "power": "voidwar:power_mark_vorath",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It eats what it kills, and keeps what it eats."
+  },
+  {
+   "id": "voidwar:mark_xyra",
+   "name": "Mark of the Spore Queen",
+   "champion": "voidwar:champ_xyra",
+   "power": "voidwar:power_mark_xyra",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nothing happens for a while. Then everything blooms."
+  },
+  {
+   "id": "voidwar:mark_gorvax",
+   "name": "Mark of the Living Fortress",
+   "champion": "voidwar:champ_gorvax",
+   "power": "voidwar:power_mark_gorvax",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Every plate that falls gets up again."
+  },
+  {
+   "id": "voidwar:mark_nethryx",
+   "name": "Mark of the Thinking Deep",
+   "champion": "voidwar:champ_nethryx",
+   "power": "voidwar:power_mark_nethryx",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "For a little while, they listen."
+  },
+  {
+   "id": "voidwar:mark_sythrix",
+   "name": "Mark of Adaptation",
+   "champion": "voidwar:champ_sythrix",
+   "power": "voidwar:power_mark_sythrix",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It becomes the answer to whatever it faces."
+  },
+  {
+   "id": "voidwar:mark_ostrag",
+   "name": "Mark of the Revenant",
+   "champion": "voidwar:champ_ostrag",
+   "power": "voidwar:power_mark_ostrag",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "They buried him in a reactor. He kept it."
+  },
+  {
+   "id": "voidwar:mark_lyss",
+   "name": "Mark of the Phantom",
+   "champion": "voidwar:champ_lyss",
+   "power": "voidwar:power_mark_lyss",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Five of her. Only one is real. It doesn't matter which."
+  },
+  {
+   "id": "voidwar:mark_draxon",
+   "name": "Mark of the Architect",
+   "champion": "voidwar:champ_draxon",
+   "power": "voidwar:power_mark_draxon",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Nothing is finished. Everything is a part."
+  },
+  {
+   "id": "voidwar:mark_kaela",
+   "name": "Mark of the Skybreaker",
+   "champion": "voidwar:champ_kaela",
+   "power": "voidwar:power_mark_kaela",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Grounded eleven times. Caught never."
+  },
+  {
+   "id": "voidwar:mark_orion",
+   "name": "Mark of the Heavy Sky",
+   "champion": "voidwar:champ_orion",
+   "power": "voidwar:power_mark_orion",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He is very polite. The floor is not."
+  },
+  {
+   "id": "voidwar:mark_aethurion_6",
+   "name": "Mark of the Coronation",
+   "champion": "voidwar:champ_aethurion",
+   "power": "voidwar:power_mark_aethurion_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Six suns, one crown."
+  },
+  {
+   "id": "voidwar:mark_vaelkor_6",
+   "name": "Mark of the Fractured Sky",
+   "champion": "voidwar:champ_vaelkor",
+   "power": "voidwar:power_mark_vaelkor_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The sky cracked, and something stepped through."
+  },
+  {
+   "id": "voidwar:mark_seralyth_6",
+   "name": "Mark of Infinite Light",
+   "champion": "voidwar:champ_seralyth",
+   "power": "voidwar:power_mark_seralyth_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "One beam. A thousand paths."
+  },
+  {
+   "id": "voidwar:mark_malzareth_6",
+   "name": "Mark of Ascendant Ruin",
+   "champion": "voidwar:champ_malzareth",
+   "power": "voidwar:power_mark_malzareth_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "His followers prayed he would stop."
+  },
+  {
+   "id": "voidwar:mark_chronvel_6",
+   "name": "Mark of the Paradox",
+   "champion": "voidwar:champ_chronvel",
+   "power": "voidwar:power_mark_chronvel_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The battle happened twice. It ended the same way both times."
+  },
+  {
+   "id": "voidwar:mark_vorath_6",
+   "name": "Mark of the Apex",
+   "champion": "voidwar:champ_vorath",
+   "power": "voidwar:power_mark_vorath_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nothing that hunts it lives long enough to learn."
+  },
+  {
+   "id": "voidwar:mark_xyra_6",
+   "name": "Mark of the Garden",
+   "champion": "voidwar:champ_xyra",
+   "power": "voidwar:power_mark_xyra_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "It is, after all, her garden."
+  },
+  {
+   "id": "voidwar:mark_gorvax_6",
+   "name": "Mark of the Siege Hive",
+   "champion": "voidwar:champ_gorvax",
+   "power": "voidwar:power_mark_gorvax_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Walls do not usually walk. These do."
+  },
+  {
+   "id": "voidwar:mark_nethryx_6",
+   "name": "Mark of the Endless Mind",
+   "champion": "voidwar:champ_nethryx",
+   "power": "voidwar:power_mark_nethryx_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Some of them never stop listening."
+  },
+  {
+   "id": "voidwar:mark_sythrix_6",
+   "name": "Mark of Perfection",
+   "champion": "voidwar:champ_sythrix",
+   "power": "voidwar:power_mark_sythrix_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Every shape it takes, it keeps."
+  },
+  {
+   "id": "voidwar:mark_ostrag_6",
+   "name": "Mark of the Slag Tide",
+   "champion": "voidwar:champ_ostrag",
+   "power": "voidwar:power_mark_ostrag_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The ground melts where he has stood."
+  },
+  {
+   "id": "voidwar:mark_lyss_6",
+   "name": "Mark of the Silent Name",
+   "champion": "voidwar:champ_lyss",
+   "power": "voidwar:power_mark_lyss_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The target never hears the shot."
+  },
+  {
+   "id": "voidwar:mark_draxon_6",
+   "name": "Mark of the Foundry",
+   "champion": "voidwar:champ_draxon",
+   "power": "voidwar:power_mark_draxon_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nine years, and the machine is nearly done."
+  },
+  {
+   "id": "voidwar:mark_kaela_6",
+   "name": "Mark of the Sound Barrier",
+   "champion": "voidwar:champ_kaela",
+   "power": "voidwar:power_mark_kaela_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "You hear her after she has gone."
+  },
+  {
+   "id": "voidwar:mark_orion_6",
+   "name": "Mark of the Gravity Warden",
+   "champion": "voidwar:champ_orion",
+   "power": "voidwar:power_mark_orion_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Nothing comes back. Not even the light."
+  }
+ ]
+}

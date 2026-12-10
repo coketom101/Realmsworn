@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "voidwar:sunblade",
+      "name": "Sunblade",
+      "text": "Sunblade N: N solar blades orbit me (max 6). Formations fly them.",
+      "stacking": true,
+      "ai_value": 0.6,
+      "board_fx": "halo"
+    },
+    {
+      "id": "voidwar:riftstep",
+      "name": "Riftstep",
+      "text": "When I attack: If you have a Rift, I deal my Power to a random enemy follower.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy_follower",
+              "amount": {
+                "stat": "power",
+                "of": "self"
+              }
+            },
+            {
+              "op": "add_counter",
+              "counter": "riftstrikes",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "rift",
+                "in": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "shadow"
+    },
+    {
+      "id": "voidwar:refract",
+      "name": "Refract",
+      "text": "This spell splits past its target into the units beside it.",
+      "ai_value": 0.2,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "voidwar:ward",
+      "name": "Ward",
+      "text": "Ward N: Round Start: I get Barrier this round. When my Barrier breaks, I lose 1 Ward.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "on_barrier_break",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:ward",
+              "amount": -1
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "ai_value": 1.2,
+      "board_fx": "ward",
+      "loss_counter": "wards_broken"
+    },
+    {
+      "id": "voidwar:recorded",
+      "name": "Recorded",
+      "text": "Round Start: I strike the strongest enemy again, then lose Recorded.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "stat": "power",
+                "of": "self"
+              }
+            },
+            {
+              "op": "remove_keyword",
+              "target": "self",
+              "keyword": "voidwar:recorded"
+            },
+            {
+              "op": "add_counter",
+              "counter": "replays",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "runes"
+    }
+  ]
+}

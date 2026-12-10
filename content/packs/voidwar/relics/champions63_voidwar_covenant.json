@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "voidwar:relic_cracked_reactor_core",
+      "name": "Cracked Reactor Core",
+      "rarity": "epic",
+      "text": "Ostrag only. When your champion survives damage, give it 2 more Heat.",
+      "abilities": [
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "event_unit",
+                  "keyword": "voidwar:heat",
+                  "amount": 2
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": 2
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_ostrag"
+    },
+    {
+      "id": "voidwar:relic_phantom_rifle_scope",
+      "name": "Phantom Rifle Scope",
+      "rarity": "epic",
+      "text": "Lyss only. Round Start: Lock On the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:locked_on",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_lyss"
+    },
+    {
+      "id": "voidwar:relic_master_blueprint",
+      "name": "Master Blueprint",
+      "rarity": "epic",
+      "text": "Draxon only. When you summon an Automaton, grant it +1|+0.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "automaton"
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_draxon"
+    },
+    {
+      "id": "voidwar:relic_twin_pistol_holster",
+      "name": "Twin Pistol Holster",
+      "rarity": "epic",
+      "text": "Kaela only. When you cast your second spell in a round, give your champions 2 Airspeed.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:airspeed",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_kaela"
+    },
+    {
+      "id": "voidwar:relic_pocket_singularity",
+      "name": "Pocket Singularity",
+      "rarity": "epic",
+      "text": "Orion only. Round Start: Give the weakest enemy 1 Weighted. Draw 1 if every enemy has some.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_orion"
+    }
+  ]
+}

@@ -2720,6 +2720,156 @@
    "level": [
     "Nobody remembers coming in. Nobody leaves."
    ]
+  },
+  "voidwar:aethurion": {
+   "champion": "voidwar:champ_aethurion",
+   "name": "Aethurion",
+   "play": [
+    "Six blades. One song."
+   ],
+   "level": [
+    "The sun rises for the honour guard."
+   ]
+  },
+  "voidwar:chronvel": {
+   "champion": "voidwar:champ_chronvel",
+   "name": "Chron'Vel",
+   "play": [
+    "This has happened before."
+   ],
+   "level": [
+    "And it will happen again. And again."
+   ]
+  },
+  "voidwar:draxon": {
+   "champion": "voidwar:champ_draxon",
+   "name": "Draxon",
+   "play": [
+    "Bring me the scrap. I'll bring you a war machine."
+   ],
+   "level": [
+    "Assembly complete. Stand clear."
+   ]
+  },
+  "voidwar:gorvax": {
+   "champion": "voidwar:champ_gorvax",
+   "name": "Gorvax",
+   "play": [
+    "Hit the wall. The wall hits back."
+   ],
+   "level": [
+    "Every plate is a soldier."
+   ]
+  },
+  "voidwar:kaela": {
+   "champion": "voidwar:champ_kaela",
+   "name": "Kaela",
+   "play": [
+    "Wings out. Let's move."
+   ],
+   "level": [
+    "Faster than the sky!"
+   ]
+  },
+  "voidwar:lyss": {
+   "champion": "voidwar:champ_lyss",
+   "name": "Lyss",
+   "play": [
+    "You won't see me. You'll see five of me."
+   ],
+   "level": [
+    "Target confirmed. Every target."
+   ]
+  },
+  "voidwar:malzareth": {
+   "champion": "voidwar:champ_malzareth",
+   "name": "Mal'Zareth",
+   "play": [
+    "Break the seals. I don't need them."
+   ],
+   "level": [
+    "No more promises. Only ruin."
+   ]
+  },
+  "voidwar:nethryx": {
+   "champion": "voidwar:champ_nethryx",
+   "name": "Nethryx",
+   "play": [
+    "Listen. Just for a moment."
+   ],
+   "level": [
+    "We are all one mind now."
+   ]
+  },
+  "voidwar:orion": {
+   "champion": "voidwar:champ_orion",
+   "name": "Orion",
+   "play": [
+    "Everything falls eventually."
+   ],
+   "level": [
+    "Nothing leaves the horizon."
+   ]
+  },
+  "voidwar:ostrag": {
+   "champion": "voidwar:champ_ostrag",
+   "name": "Ostrag",
+   "play": [
+    "Hit me. Go on. I'm keeping score."
+   ],
+   "level": [
+    "Reactor's open. Stand back."
+   ]
+  },
+  "voidwar:seralyth": {
+   "champion": "voidwar:champ_seralyth",
+   "name": "Seralyth",
+   "play": [
+    "Every spell has a second edge."
+   ],
+   "level": [
+    "The crystals see everything now."
+   ]
+  },
+  "voidwar:sythrix": {
+   "champion": "voidwar:champ_sythrix",
+   "name": "Sythrix",
+   "play": [
+    "Show me what you are."
+   ],
+   "level": [
+    "I am the answer."
+   ]
+  },
+  "voidwar:vaelkor": {
+   "champion": "voidwar:champ_vaelkor",
+   "name": "Vael'Kor",
+   "play": [
+    "The door is already open."
+   ],
+   "level": [
+    "I was never where you looked."
+   ]
+  },
+  "voidwar:vorath": {
+   "champion": "voidwar:champ_vorath",
+   "name": "Vorath",
+   "play": [
+    "Hungry."
+   ],
+   "level": [
+    "Everything I eat makes me more."
+   ]
+  },
+  "voidwar:xyra": {
+   "champion": "voidwar:champ_xyra",
+   "name": "Xyra",
+   "play": [
+    "Breathe deep."
+   ],
+   "level": [
+    "My garden is in bloom."
+   ]
   }
  }
 }

@@ -67,7 +67,7 @@ static func _kw_name(db, id) -> String:
 	return db.keywords[id]["name"] if db.keywords.has(id) else _extra("keywords", id)
 
 # How a subtype count names its place (Effects.subtype_count "in").
-const SUBTYPE_PLACES = {"board": "allies", "enemies": "enemies", "hand": "cards in hand", "deck": "cards in deck", "dead": "allies that died"}
+const SUBTYPE_PLACES = {"board": "allies", "enemies": "enemies", "landmarks": "landmarks", "hand": "cards in hand", "deck": "cards in deck", "dead": "allies that died"}
 
 static func _subtype_name(db, sub) -> String:
 	var e = db.subtypes.get(str(sub), {}) if db != null else {}

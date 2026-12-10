@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "voidwar:champ_aethurion",
+      "name": "Aethurion",
+      "card": "voidwar:aethurion",
+      "region": "The Void War",
+      "homeland": "a sun-temple ship of the Astral Ascendancy",
+      "description": "Aethurion has led the Ascendancy's honour guard for four thousand years. Six solar blades circle him, each forged from the light of a dead star, and he moves them the way a conductor moves an orchestra: a spear, a shield, a crown of fire. He has never needed to hold one.",
+      "playstyle": "control",
+      "themes": [
+        "spells",
+        "defence"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "voidwar:starter_aethurion",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_orrery_of_dead_stars",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:ascendant_warden",
+        "voidwar:crown_of_rays"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:orbiting_shard",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Orbiting Shards start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:sunforge_altar"
+            ]
+          },
+          "text": "Add a Sunforge Altar to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:daybreak_ward",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Daybreak Wards start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_orrery_of_dead_stars"
+            ]
+          },
+          "text": "Unlock the Orrery of Dead Stars relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:solar_acolyte",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Solar Acolytes start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:aethurion",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:corona_flare",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Corona Flares start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:solar_colossus",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Solar Colossi start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_bulwark",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "voidwar:sunforge_altar",
+        "voidwar:crown_of_rays",
+        "voidwar:solar_flare"
+      ]
+    },
+    {
+      "id": "voidwar:champ_vaelkor",
+      "name": "Vael'Kor",
+      "card": "voidwar:vaelkor",
+      "region": "The Void War",
+      "homeland": "the folded corridors between Ascendant stars",
+      "description": "Vael'Kor is the Ascendancy's quiet blade: obsidian armour cracked with violet light, limbs a little too long, a face that never quite settles. Where it walks the air tears open, and an enemy on the far side of the field learns too late that distance is a suggestion.",
+      "playstyle": "aggro",
+      "themes": [
+        "evasion",
+        "removal"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "voidwar:starter_vaelkor",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_fractured_keystone",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:rift_sentinel",
+        "voidwar:echo_gate"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:riftblade_initiate",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Riftblade Initiates start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:obsidian_gatekeeper"
+            ]
+          },
+          "text": "Add a Obsidian Gatekeeper to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:open_rift",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Open Rifts start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_fractured_keystone"
+            ]
+          },
+          "text": "Unlock the Fractured Keystone relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:gate_stalker",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Gate Stalkers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:vaelkor",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:dimensional_cut",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Dimensional Cuts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:riftborne_leviathan",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Riftborne Leviathans start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_evasion",
+        "base:syn_removal",
+        "base:syn_assault"
+      ],
+      "reward_cards": [
+        "voidwar:obsidian_gatekeeper",
+        "voidwar:collapse_the_gate",
+        "voidwar:echo_gate"
+      ]
+    },
+    {
+      "id": "voidwar:champ_seralyth",
+      "name": "Seralyth",
+      "card": "voidwar:seralyth",
+      "region": "The Void War",
+      "homeland": "a singing crystal garden of the Ascendancy",
+      "description": "Seralyth hears the future as a chord of light. Turquoise crystals grow wherever she stands and hum along with her, and every spell she casts goes through them first: split, bent, sharpened, sent somewhere nobody expected. She rarely says what she has seen. She just moves the crystals.",
+      "playstyle": "control",
+      "themes": [
+        "spells",
+        "removal"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "voidwar:starter_seralyth",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_oracles_lens",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:oracle_guard",
+        "voidwar:lightwell"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:turquoise_seer",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Turquoise Seers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:prismatic_lance"
+            ]
+          },
+          "text": "Add a Prismatic Lance to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:grow_crystal",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Grow Crystals start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_oracles_lens"
+            ]
+          },
+          "text": "Unlock the Oracle's Lens relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:crystal_choir",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Crystal Choirs start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:seralyth",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:splitting_beam",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Splitting Beams start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:prism_colossus",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Prism Colossi start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_removal",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "voidwar:prismatic_lance",
+        "voidwar:shardstorm",
+        "voidwar:lightwell"
+      ]
+    },
+    {
+      "id": "voidwar:champ_malzareth",
+      "name": "Mal'Zareth",
+      "card": "voidwar:malzareth",
+      "region": "The Void War",
+      "homeland": "a shattered cathedral-ship of the Ascendancy",
+      "description": "Mal'Zareth was the Ascendancy's high priest until he broke his own vows to win a war. The seven seals that held his power in check are cracking one by one, and every crack makes him stronger. His followers pray he stops before the last one. He has no intention of stopping.",
+      "playstyle": "aggro",
+      "themes": [
+        "growth",
+        "defence"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "voidwar:starter_malzareth",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_fractured_seal_stone",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:shattered_hierophant",
+        "voidwar:broken_vow"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:fractured_acolyte",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Fractured Acolytes start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:penance_field"
+            ]
+          },
+          "text": "Add a Penance Field to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:break_the_seal",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Break the Seals start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_fractured_seal_stone"
+            ]
+          },
+          "text": "Unlock the Fractured Seal Stone relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:crimson_zealot",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Crimson Zealots start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:malzareth",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:ruinous_cleave",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Ruinous Cleaves start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:ruin_colossus",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Ruin Colossi start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_empower",
+        "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "voidwar:penance_field",
+        "voidwar:shatterfall",
+        "voidwar:blood_choir"
+      ]
+    },
+    {
+      "id": "voidwar:champ_chronvel",
+      "name": "Chron'Vel",
+      "card": "voidwar:chronvel",
+      "region": "The Void War",
+      "homeland": "an observatory at the end of time",
+      "description": "Chron'Vel is older than the Ascendancy, older perhaps than the stars it was born under. Bronze rings of celestial clockwork turn around its pale body, and every one of them is a memory. What happened once can happen again, if Chron'Vel decides it should. It usually decides it should.",
+      "playstyle": "combo",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "voidwar:starter_chronvel",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_celestial_hourglass",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:loop_sentinel",
+        "voidwar:rewind"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:moment_recorder",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Moment Recorders start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:echo_of_yesterday"
+            ]
+          },
+          "text": "Add a Echo of Yesterday to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:second_hand",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Second Hands start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_celestial_hourglass"
+            ]
+          },
+          "text": "Unlock the Celestial Hourglass relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:bronze_sentinel",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bronze Sentinels start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:chronvel",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:rewind_pulse",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Rewind Pulses start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:clockwork_titan",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Clockwork Titans start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_assault",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "voidwar:echo_of_yesterday",
+        "voidwar:sundial_shrine",
+        "voidwar:paradox_loop"
+      ]
+    }
+  ]
+}

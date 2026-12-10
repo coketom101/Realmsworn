@@ -399,6 +399,10 @@ SETS = {
         "intro": ["Nobody remembers this town. Nobody will remember you.", "You're a long way off the map."],
         "phase": ["The lights are going out, street by street."], "defeat": ["Somebody... remembered..."],
         "win": ["Forgotten. Like the rest."]},
+    "The Void War": {
+        "intro": ["Three armies on this world. You picked the wrong one.", "Nobody leaves the Void War. Not even {name}."],
+        "phase": ["All fronts: advance!"], "defeat": ["The front line... holds..."],
+        "win": ["Another name for the war memorial."]},
     "Order of the Eternal Light": {
         "intro": ["The Light judges you. I am its hand.", "Kneel and be cleansed."],
         "phase": ["Radiance, descend!"], "defeat": ["The Light... forgives..."], "win": ["Purified."]},

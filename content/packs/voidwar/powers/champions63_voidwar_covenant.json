@@ -1,0 +1,884 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "voidwar:star_ostrag_1",
+      "name": "Pilot Light",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_ostrag",
+      "text": "Game Start: Add 3 Heat toward my level-up. When an enemy attacks, give your champions 1 Heat.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "heat_gained",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "ally_champions",
+                  "keyword": "voidwar:heat",
+                  "amount": 1
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_ostrag_2",
+      "name": "Coolant Reserve",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_ostrag",
+      "text": "Game Start: Gain 1 mana gem and create a Coolant Flush in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:coolant_flush"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_ostrag_3",
+      "name": "Furnace Heart",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_ostrag",
+      "text": "When an ally blocks, your champions gain 2 Heat.",
+      "abilities": [
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "ally_champions",
+                  "keyword": "voidwar:heat",
+                  "amount": 2
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_ostrag_4",
+      "name": "Heat-Hardened",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_ostrag",
+      "text": "Round Start: Grant your allies with Heat Everywhere Tough.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "permanent",
+              "with_keyword": "voidwar:heat",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_ostrag_5",
+      "name": "Thermal Convoy",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_ostrag",
+      "text": "Ostrag carries Crimson Reactor Gauntlet (+3|+2, Overwhelm). When you summon an ally, give it 2 Heat.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "event_unit",
+                  "keyword": "voidwar:heat",
+                  "amount": 2
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "heat_gained",
+                  "amount": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_ostrag_6",
+      "name": "Reactor Unbound",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_ostrag",
+      "text": "Round End: Your champions spend their Heat to deal that much to every enemy.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "spend_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:heat",
+              "effects": [
+                {
+                  "op": "damage",
+                  "target": "all_enemies",
+                  "amount": {
+                    "spent": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_lyss_1",
+      "name": "Quiet Entry",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_lyss",
+      "text": "Game Start: Add 2 Holograms toward my level-up. When you summon a Hologram, Lock On the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "holograms",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:locked_on",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hologram"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_lyss_2",
+      "name": "Recon Cache",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_lyss",
+      "text": "Game Start: Gain 1 mana gem and create a Target Painter in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:target_painter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_lyss_3",
+      "name": "Ghost Duplicate",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_lyss",
+      "text": "When your champion strikes the enemy Nexus, summon 2 Phantom Decoys.",
+      "abilities": [
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:phantom_decoy",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_lyss_4",
+      "name": "Signal Relay",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_lyss",
+      "text": "When a Hologram dies, Lock On the strongest enemy and draw 1 if it was your last.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:locked_on",
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "subtype_count": "hologram"
+                  },
+                  "op": "<",
+                  "right": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hologram"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_lyss_5",
+      "name": "Holo Mesh",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_lyss",
+      "text": "Lyss carries Violet Optic Visor (+2|+1, Quick Attack). When you summon a Hologram, grant your other allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hologram"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_lyss_6",
+      "name": "Legion Protocol",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_lyss",
+      "text": "Round Start: Summon 2 Phantom Decoys and grant your Holograms +2|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:phantom_decoy",
+              "count": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "hologram"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:power_phantom_count",
+      "name": "Phantom Count",
+      "rarity": "rare",
+      "text": "When you summon a Hologram, it counts toward Lyss's level-up.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "holograms",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hologram"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_draxon_1",
+      "name": "Workshop Ready",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_draxon",
+      "text": "Game Start: Add 2 Grafts toward my level-up. When you summon an Automaton, grant it +0|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "grafts",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "automaton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_draxon_2",
+      "name": "Parts Bin",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_draxon",
+      "text": "Game Start: Gain 1 mana gem and create a Welding Arc in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:welding_arc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_draxon_3",
+      "name": "Overtime Shift",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_draxon",
+      "text": "Round End: Summon a Scrap Drone.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:scrap_drone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_draxon_4",
+      "name": "Load-Bearing Frame",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_draxon",
+      "text": "When you Graft, grant the receiver Tough.",
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_draxon_5",
+      "name": "Assembly Line",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_draxon",
+      "text": "Draxon carries Amber Servo Rig (+1|+3, Tough). Round Start: Grant your Automatons Everywhere +1|+1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "automaton",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_draxon_6",
+      "name": "Titan Protocol",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_draxon",
+      "text": "When you Graft, the receiver deals its Power to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "stat": "power",
+                "of": "event_unit"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_kaela_1",
+      "name": "Preflight Check",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_kaela",
+      "text": "Game Start: Add 2 spells toward my level-up. Your first spell each round gives your champions 1 Airspeed.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spells_cast",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:airspeed",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_kaela_2",
+      "name": "Fuel Pod",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_kaela",
+      "text": "Game Start: Gain 1 mana gem and create a Thruster Burst in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:thruster_burst"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_kaela_3",
+      "name": "Slipstream",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_kaela",
+      "text": "When you cast a spell, give your champions 1 Airspeed.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:airspeed",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_kaela_4",
+      "name": "Sonic Strafe",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_kaela",
+      "text": "When your champion attacks, it deals its Airspeed to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": {
+                "stacks": "voidwar:airspeed",
+                "of": "event_unit"
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_kaela_5",
+      "name": "Squadron Tempo",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_kaela",
+      "text": "Kaela carries Cobalt Propulsion Wings (+1|+1, Elusive). When you cast a spell, grant your Quick Attack allies +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "quick_attack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_kaela_6",
+      "name": "Breaking the Sky",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_kaela",
+      "text": "Round Start: Give your champions Everywhere 3 Airspeed and Double Attack this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:airspeed",
+              "amount": 3,
+              "everywhere": true
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "double_attack",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_orion_1",
+      "name": "Calibrated Lens",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_orion",
+      "text": "Game Start: Add 3 Weighted toward my level-up. When you summon an ally, give the weakest enemy 1 Weighted.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "weight_given",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_orion_2",
+      "name": "Field Ballast",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_orion",
+      "text": "Game Start: Gain 1 mana gem and create a Grav Anchor in hand.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "create",
+              "card": "voidwar:grav_anchor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_orion_3",
+      "name": "Pressure Well",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_orion",
+      "text": "Round End: Give every enemy 1 Weighted.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_orion_4",
+      "name": "Dead Weight",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_orion",
+      "text": "Round Start: Stun each enemy with 1 or less Power.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies",
+              "max_power": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_orion_5",
+      "name": "Anchored Line",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_orion",
+      "text": "Orion carries Emerald Graviton Lance (+2|+2, Challenger). When an enemy attacks, grant your allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voidwar:star_orion_6",
+      "name": "The Horizon Closes",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "voidwar:champ_orion",
+      "text": "Round End: Kill each enemy with 0 Power.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "all_enemies",
+              "max_power": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

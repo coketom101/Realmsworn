@@ -925,6 +925,50 @@
    "note": "The Forgotten One boss"
   },
   {
+   "id": "the_void_war_map",
+   "kind": "music",
+   "seconds": 75,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Void War",
+   "use": "map",
+   "prompt": "Original instrumental exploring the adventure map music for a dark fantasy card adventure game, in the land of the void war: a war between three alien powers in deep space; huge synth pads, pulsing analogue bass, taiko and industrial percussion, soaring choir and brass, crystalline bells and wet organic drones. Drifting past a burning fleet in the dark, slow vast synth pads, distant brass swells and soft crystal bells, 70 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Void War map"
+  },
+  {
+   "id": "the_void_war_battle_a",
+   "kind": "music",
+   "seconds": 80,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Void War",
+   "use": "battle_a",
+   "prompt": "Original instrumental battle music for a dark fantasy card adventure game, in the land of the void war: a war between three alien powers in deep space; huge synth pads, pulsing analogue bass, taiko and industrial percussion, soaring choir and brass, crystalline bells and wet organic drones. Front-line battle in orbit, driving pulsing synth bass, taiko and snare hits, heroic brass stabs, 132 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Void War battle_a"
+  },
+  {
+   "id": "the_void_war_battle_b",
+   "kind": "music",
+   "seconds": 80,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Void War",
+   "use": "battle_b",
+   "prompt": "Original instrumental battle music for a dark fantasy card adventure game, in the land of the void war: a war between three alien powers in deep space; huge synth pads, pulsing analogue bass, taiko and industrial percussion, soaring choir and brass, crystalline bells and wet organic drones. Boarding action in a crippled warship, fast arpeggiated synths, metallic industrial drums and choir hits, 146 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Void War battle_b"
+  },
+  {
+   "id": "the_void_war_boss",
+   "kind": "music",
+   "seconds": 90,
+   "mode": "loop",
+   "model": "music_v1",
+   "place": "The Void War",
+   "use": "boss",
+   "prompt": "Original instrumental boss battle music for a dark fantasy card adventure game, in the land of the void war: a war between three alien powers in deep space; huge synth pads, pulsing analogue bass, taiko and industrial percussion, soaring choir and brass, crystalline bells and wet organic drones. The hive mind awakens boss, colossal choir, deepest brass, throbbing organic drones and thunderous drums, 112 bpm. Strong memorable motif, polished game soundtrack mix. Seamless loop, no vocals, no lyrics.",
+   "note": "The Void War boss"
+  },
+  {
    "id": "reign_of_torment_map",
    "kind": "music",
    "seconds": 75,

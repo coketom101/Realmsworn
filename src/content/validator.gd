@@ -1727,8 +1727,8 @@ func _value(v, depth):
 		"subtype_count":
 			if typeof(v["subtype_count"]) != TYPE_STRING or not _subtype_name(v["subtype_count"]):
 				_err("subtype_count needs a subtype (a lowercase word)")
-			if v.has("in") and not v["in"] in ["board", "enemies", "hand", "deck", "dead"]:
-				_err("subtype_count in must be board, enemies, hand, deck or dead")
+			if v.has("in") and not v["in"] in ["board", "enemies", "landmarks", "hand", "deck", "dead"]:
+				_err("subtype_count in must be board, enemies, landmarks, hand, deck or dead")
 		"region_count":
 			if typeof(v["region_count"]) != TYPE_STRING or str(v["region_count"]) == "":
 				_err("region_count needs a region name")

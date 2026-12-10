@@ -638,6 +638,10 @@
 - Puzzles are generated, not hand-made: the enemy Nexus is the best damage 100 random lines found, so a cleverer line than the stored one may exist (the puzzle is then easier than its stars say). Difficulty stars are an estimate from the random search.
 - The stored winning line depends on the normal AI's blocks: an AI change can break a puzzle's line (tests/suites/puzzles.gd catches it; re-run tools/puzzle_gen.gd for that champion).
 
+## The Void War (2026-12-10)
+- Balanced power setting: the 15 Void War champions win 25% of Ashen Road runs at level 30 with all stars (base roster 56%, Hellbreak + Forgotten 39%). Power Fantasy is fine (100%). Battles there run long (round 8.8); Vael'Kor and Sythrix rarely level up. Not tuned yet.
+- The Void War has three of its four ElevenLabs tracks: the second battle track is planned after the 7 Jan credit reset (battles there play the one battle track until then).
+
 ## Upright phone layout (2026-12-10)
 - Not tried on a real phone yet: the screen turning (Settings > Display "Screen"), the safe area of a phone held upright (camera hole at the top) and one-handed reach were checked only in the cloud at 1080x2400 and 1080x1920.
 - The making and testing tools (Codex, deckbuilder, Play local, simulation, tournaments, library details) have no upright arrangement: upright they widen the canvas for that page, so their letters are smaller there.

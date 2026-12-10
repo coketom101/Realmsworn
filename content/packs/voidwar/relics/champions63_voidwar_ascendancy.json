@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "voidwar:relic_orrery_of_dead_stars",
+      "name": "Orrery of Dead Stars",
+      "rarity": "epic",
+      "text": "Aethurion only. Round Start: Create a Fleeting Corona Formation.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "voidwar:corona_formation",
+              "fleeting": true
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_aethurion"
+    },
+    {
+      "id": "voidwar:relic_fractured_keystone",
+      "name": "Fractured Keystone",
+      "rarity": "epic",
+      "text": "Vael'Kor only. Round Start: Open a Rift if you have none.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:rift"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "rift",
+                "in": "landmarks"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_vaelkor"
+    },
+    {
+      "id": "voidwar:relic_oracles_lens",
+      "name": "Oracle's Lens",
+      "rarity": "epic",
+      "text": "Seralyth only. When you cast your first spell each round, grow a Prism.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:prism_crystal"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_seralyth"
+    },
+    {
+      "id": "voidwar:relic_fractured_seal_stone",
+      "name": "Fractured Seal Stone",
+      "rarity": "epic",
+      "text": "Mal'Zareth only. Round Start: Grant your allies with Ward +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "voidwar:ward"
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_malzareth"
+    },
+    {
+      "id": "voidwar:relic_celestial_hourglass",
+      "name": "Celestial Hourglass",
+      "rarity": "epic",
+      "text": "Chron'Vel only. When you summon an ally, Record it (once a round).",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_chronvel"
+    }
+  ]
+}

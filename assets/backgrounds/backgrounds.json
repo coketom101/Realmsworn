@@ -560,6 +560,21 @@
       "regions": [
         "The Forgotten One"
       ]
+    },
+    {
+      "id": "voidwar_the_shattered_front",
+      "title": "The Shattered Front",
+      "artist": "Made for this game (OpenAI image model)",
+      "year": "2026",
+      "license": "Original",
+      "source_url": "",
+      "prompt_csv": "tools/art/art_list/pack_adventures.csv",
+      "adventures": [
+        "voidwar:adv_the_shattered_front"
+      ],
+      "regions": [
+        "The Void War"
+      ]
     }
   ]
 }

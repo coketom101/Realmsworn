@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "voidwar:gorge",
+      "name": "Gorge",
+      "text": "When I kill a unit: I get +1|+1 and a random mutation.",
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ai_value": 1.0,
+      "board_fx": "bloodglow"
+    },
+    {
+      "id": "voidwar:spores",
+      "name": "Spores",
+      "text": "Spores N: Round End: I take 1. At 3+ Spores, I bloom: take 3 more and lose them all.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 3
+            },
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:spores",
+              "amount": {
+                "mul": [
+                  {
+                    "stacks": "voidwar:spores"
+                  },
+                  -1
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "voidwar:spores"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "harmful": true,
+      "ai_value": -1.2,
+      "board_fx": "decay"
+    },
+    {
+      "id": "voidwar:carapace",
+      "name": "Carapace",
+      "text": "Carapace N: When I take damage, I shed 1 Carapace and summon a Volatile Husk.",
+      "abilities": [
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:carapace",
+              "amount": -1
+            },
+            {
+              "op": "summon",
+              "card": "voidwar:volatile_husk"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "voidwar:carapace"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "ai_value": 1.0,
+      "board_fx": "bulwark",
+      "loss_counter": "carapace_shed"
+    },
+    {
+      "id": "voidwar:assimilated",
+      "name": "Assimilated",
+      "text": "A mind the Hive borrowed this round. When I die: Summon a Neural Specialist.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:neural_specialist"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.4,
+      "board_fx": "veins"
+    },
+    {
+      "id": "voidwar:reactive",
+      "name": "Reactive",
+      "text": "When I survive damage: I get +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.6,
+      "board_fx": "thorns"
+    }
+  ]
+}

@@ -548,5 +548,20 @@
   "hellbreak:item_static_ring": "a silver ring crackling with violet static",
   "hellbreak:item_steel_syringe": "a heavy steel syringe with a violet glowing barrel",
   "hellbreak:item_tracer_round": "a single glowing red rifle round with a demon rune etched on its casing",
-  "hellbreak:item_velvet_glove": "a long black velvet opera glove with a red moth on it"
+  "hellbreak:item_velvet_glove": "a long black velvet opera glove with a red moth on it",
+  "voidwar:item_afterburner_jets": "a pair of compact cobalt jet thrusters with blue flame at the nozzles",
+  "voidwar:item_chitin_plate": "a thick grey-green chitin plate with amber cracks",
+  "voidwar:item_chrono_band": "a bronze wrist band with a tiny deep-blue clock face whose hands run backwards",
+  "voidwar:item_cracked_aegis": "a round golden shield-seal with a red crack running through it",
+  "voidwar:item_focusing_shard": "a small turquoise crystal shard in a silver setting, a beam of light bending through it",
+  "voidwar:item_graviton_coil": "a coil of graphite wire wrapped around a tiny emerald sphere that bends the light",
+  "voidwar:item_holo_emitter": "a palm-sized white disc projector throwing a small violet hologram of a soldier",
+  "voidwar:item_mutagen_gland": "a glowing iridescent gland pulsing inside a silver-black membrane",
+  "voidwar:item_neural_spike": "a pale bone spike with violet glowing nerve threads wrapped round it",
+  "voidwar:item_orbit_shard": "a small golden crystal blade orbiting a glowing ivory bead",
+  "voidwar:item_phase_blade": "a curved glass blade with violet cracks of light running through it",
+  "voidwar:item_serrated_mandibles": "a pair of black serrated chitin mandibles glowing red at the tips",
+  "voidwar:item_slag_plating": "a thick armour plate of cooled black slag with glowing orange cracks",
+  "voidwar:item_spare_servo": "a spare amber servo motor with a coupling cable coiled around it",
+  "voidwar:item_spore_sacs": "a cluster of glowing teal spore sacs on a fungal stalk"
 }

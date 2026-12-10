@@ -192,6 +192,12 @@ REGIONS = {
         '<path d="M8 82 L30 80 L38 88 L50 80 L62 90 L72 80 L92 84 L92 94 L8 94Z" %s/>'
         '<path d="M50 34 L44 50 L54 56 L46 72" stroke="#000" stroke-width="6" fill="none" stroke-linecap="round" '
         'stroke-linejoin="round" opacity="0.6"/>' % (W, W)),
+    # a world at war in the void: a planet split by a jagged crack, three shards flying off (the three factions)
+    "The Void War": ("#5a7cff",
+        '<circle cx="46" cy="54" r="32" %s/>'
+        '<path d="M30 26 L44 46 L36 56 L52 70 L46 86" stroke="#000" stroke-width="6" fill="none" '
+        'stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>'
+        '<path d="M74 8 L90 14 L82 26Z M84 34 L96 40 L86 48Z M68 2 L76 4 L72 12Z" %s/>' % (W, W)),
     # the town the Realms forgot: a lit front window under a house roof
     "The Forgotten One": ("#f2b86a",
         '<path d="M50 8 L92 46 L80 46 L80 90 L20 90 L20 46 L8 46Z" %s/>'
@@ -262,6 +268,7 @@ PAINT = {
     "The Hollow Carnival": ("violet", "a striped circus big-top tent with a small pennant on its peak"),
     "The Hellbreak": ("violet hellfire", "a flame bursting up through a cracked city street"),
     "The Forgotten One": ("warm amber", "a house roof over a single warmly lit front window"),
+    "The Void War": ("cobalt blue", "a round planet split by a jagged crack with three small shards flying off it"),
     "Neon Verge": ("electric cyan", "a square microchip with circuit traces running out from all four sides"),
     "The Worldspine": ("weathered stone", "a jagged mountain peak with a closed sleeping eye carved into its face"),
     "Reign of Torment": ("dark crimson", "a crown of sharp thorn spikes on a heavy band"),

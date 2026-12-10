@@ -4365,6 +4365,11 @@
       "colour": "#f0a040",
       "spell": "spell_holy_sheet"
     },
+    "The Void War": {
+      "element": "sig_stars",
+      "colour": "#5a7cff",
+      "spell": "spell_tech_sheet"
+    },
     "Neon Verge": {
       "element": "sig_neon",
       "colour": "#30e8ff",

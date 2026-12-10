@@ -14,7 +14,7 @@ const MAX_DEPTH = 8
 #   {"stacks": keyword, "of": target (default "self")} | {"spent": true} (stacks spent by spend_stacks)
 #   {"stat": "cost", "of": target} (a unit's card cost) | {"stat": "equipped", "of": target} (1 if it carries equipment) | {"event_cost": true} (cost of the event card)
 #   {"nexus_max": "own"|"enemy"} | {"event_amount": true} | {"mod": [a, b]} (a modulo b, never negative)
-#   {"subtype_count": id, "in": "board"|"enemies"|"hand"|"deck"|"dead"} (your cards of a subtype; default your board)
+#   {"subtype_count": id, "in": "board"|"enemies"|"landmarks"|"hand"|"deck"|"dead"} (your cards of a subtype; default your board)
 #   {"region_count": region name, "in": "board"|"hand"|"deck"|"dead"} (your cards that print that region)
 #   {"add": [...]} {"mul": [...]} {"sub": [a, b]} {"div": [a, b]} {"min": [...]} {"max": [...]}
 static func value(c, v, ctx, depth = 0) -> int:
@@ -150,6 +150,11 @@ static func subtype_count(c, sub, where, p):
 		"board", "enemies":
 			for u in c.players[p if where == "board" else 1 - p]["board"]:
 				if c.has_subtype(u, sub):
+					n += 1
+		"landmarks":
+			# The Void War: your landmarks of a subtype (Vael'Kor's Rifts, Seralyth's Prisms).
+			for lm in c.players[p]["landmarks"]:
+				if c.db.materialize(lm["card"]) and c.card(lm["card"]).get("subtypes", []).has(sub):
 					n += 1
 		"hand", "deck", "dead":
 			for id in c.players[p][where]:

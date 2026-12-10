@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "subtypes": [
+    {
+      "id": "covenant",
+      "name": "Iron Covenant",
+      "plural": "Iron Covenant",
+      "regions": [
+        "The Void War"
+      ],
+      "text": "The human war-machine of the Void War: powered armour, industrial weapons and soldiers who never stop."
+    },
+    {
+      "id": "ascendant",
+      "name": "Ascendant",
+      "plural": "Ascendants",
+      "regions": [
+        "The Void War"
+      ],
+      "text": "The Astral Ascendancy: an ancient alien people of crystal, light and mind."
+    },
+    {
+      "id": "brood",
+      "name": "Brood",
+      "plural": "Brood",
+      "regions": [
+        "The Void War"
+      ],
+      "text": "The Abyssal Brood: living swarms that change shape to win."
+    },
+    {
+      "id": "automaton",
+      "name": "Automaton",
+      "plural": "Automatons",
+      "regions": [
+        "The Void War"
+      ],
+      "text": "Draxon's drones and the war machines they build."
+    },
+    {
+      "id": "hologram",
+      "name": "Hologram",
+      "plural": "Holograms",
+      "regions": [
+        "The Void War"
+      ],
+      "text": "Light-made decoys that fight like the real thing."
+    },
+    {
+      "id": "rift",
+      "name": "Rift",
+      "plural": "Rifts",
+      "regions": [
+        "The Void War"
+      ],
+      "text": "Torn doorways between two places at once."
+    },
+    {
+      "id": "prism",
+      "name": "Prism",
+      "plural": "Prisms",
+      "regions": [
+        "The Void War"
+      ],
+      "text": "Floating crystals that split and bend light."
+    },
+    {
+      "id": "husk",
+      "name": "Husk",
+      "plural": "Husks",
+      "regions": [
+        "The Void War"
+      ],
+      "text": "Shed armour plates that come alive and burst."
+    },
+    {
+      "id": "thrall",
+      "name": "Neural Thrall",
+      "plural": "Neural Thralls",
+      "regions": [
+        "The Void War"
+      ],
+      "text": "Minds the Brood took and gave a new shape."
+    },
+    {
+      "id": "formation",
+      "name": "Formation",
+      "plural": "Formations",
+      "regions": [
+        "The Void War"
+      ],
+      "text": "The patterns Aethurion's six blades fly in."
+    }
+  ]
+}

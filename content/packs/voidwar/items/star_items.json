@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "voidwar:sig_aethurion",
+      "name": "Ring of Six Suns",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_aethurion",
+      "archetype": "star_signature",
+      "text": "+2|+3 and SpellShield.",
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "voidwar:sig_chronvel",
+      "name": "Bronze Orrery Mantle",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_chronvel",
+      "archetype": "star_signature",
+      "text": "+1|+2 and Tough.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "voidwar:sig_draxon",
+      "name": "Amber Servo Rig",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_draxon",
+      "archetype": "star_signature",
+      "text": "+1|+3 and Tough.",
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ]
+    },
+    {
+      "id": "voidwar:sig_gorvax",
+      "name": "Grey-Green Bulwark Plate",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_gorvax",
+      "archetype": "star_signature",
+      "text": "+0|+4, Tough and Regeneration.",
+      "health": 4,
+      "keywords": [
+        "tough",
+        "regeneration"
+      ]
+    },
+    {
+      "id": "voidwar:sig_kaela",
+      "name": "Cobalt Propulsion Wings",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_kaela",
+      "archetype": "star_signature",
+      "text": "+1|+1 and Elusive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "elusive"
+      ]
+    },
+    {
+      "id": "voidwar:sig_lyss",
+      "name": "Violet Optic Visor",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_lyss",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Quick Attack.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "voidwar:sig_malzareth",
+      "name": "Shattered Halo Greatblade",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_malzareth",
+      "archetype": "star_signature",
+      "text": "+3|+1 and Overwhelm.",
+      "power": 3,
+      "health": 1,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "voidwar:sig_nethryx",
+      "name": "Violet Neural Crown",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_nethryx",
+      "archetype": "star_signature",
+      "text": "+1|+2 and SpellShield.",
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "voidwar:sig_orion",
+      "name": "Emerald Graviton Lance",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_orion",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Challenger.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "challenger"
+      ]
+    },
+    {
+      "id": "voidwar:sig_ostrag",
+      "name": "Crimson Reactor Gauntlet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_ostrag",
+      "archetype": "star_signature",
+      "text": "+3|+2 and Overwhelm.",
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "overwhelm"
+      ]
+    },
+    {
+      "id": "voidwar:sig_seralyth",
+      "name": "Turquoise Prism Diadem",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_seralyth",
+      "archetype": "star_signature",
+      "text": "+1|+4 and SpellShield.",
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "voidwar:sig_sythrix",
+      "name": "Iridescent Gene Spine",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_sythrix",
+      "archetype": "star_signature",
+      "text": "+1|+1, Tough and SpellShield.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "tough",
+        "spellshield"
+      ]
+    },
+    {
+      "id": "voidwar:sig_vaelkor",
+      "name": "Obsidian Rift Circlet",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_vaelkor",
+      "archetype": "star_signature",
+      "text": "+2|+0, Elusive and Quick Attack.",
+      "power": 2,
+      "keywords": [
+        "elusive",
+        "quick_attack"
+      ]
+    },
+    {
+      "id": "voidwar:sig_vorath",
+      "name": "Red-Veined Mandibles",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_vorath",
+      "archetype": "star_signature",
+      "text": "+2|+1 and Regeneration.",
+      "power": 2,
+      "health": 1,
+      "keywords": [
+        "regeneration"
+      ]
+    },
+    {
+      "id": "voidwar:sig_xyra",
+      "name": "Crown of Glowing Caps",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "voidwar:champ_xyra",
+      "archetype": "star_signature",
+      "text": "+0|+3, SpellShield and Regeneration.",
+      "health": 3,
+      "keywords": [
+        "spellshield",
+        "regeneration"
+      ]
+    }
+  ]
+}

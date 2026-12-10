@@ -76,6 +76,7 @@ ALLOW = {
     "beyond:galvanic_battery": "a Spare Parts engine: every ally death feeds the champion's resource (1 mana)",
     "astra_rev:final_toll": "deals the round number to the enemy Nexus: 7-10 when it is cast; the scorer guesses 3",
     "astra_rev:turnabout": "swaps Power and Health on every unit: a board-wide swing the scorer cannot rate",
+    "voidwar:hive_convergence": "Nethryx's spell borrows every enemy with 3 or less Power (2-4 units); the scorer counts one",
     "astra_rev:hour_is_late": "Vaeth's spell deals the round number to a unit, usually 4-8; the scorer guesses 3",
 }
 
@@ -94,6 +95,10 @@ KEYWORDS = {
     # effects carry the value (Regalia, Fealty, Chronicle, Ripen, Key Shard, Reprise)
     "bane": 4.5, "coalesce": 1.5, "regalia": 0.0, "fealty": 0.0, "chronicle": 0.0, "ripen": 0.0, "key_shard": 0.0,
     "reprise": 0.0,
+    # The Void War (2026-12-10): Locked On marks a target for the Holograms; Riftstep and Recorded are second strikes;
+    # Gorge grows on kills; Reactive grows when hit; Linked/Assimilated/Refract are markers the cards pay for
+    "locked_on": 1.0, "riftstep": 2.0, "recorded": 2.0, "gorge": 2.0, "reactive": 1.5, "linked": 0.5,
+    "assimilated": 0.5, "refract": 1.0,
     # markers or drawbacks
     "last_breath": 0.0, "ephemeral": -2.0, "cant_block": -1.0, "vulnerable": -1.0, "immobile": -1.5,
 }
@@ -106,7 +111,12 @@ STACKS = {"bloom": 2.0, "wither": 2.0, "ember": 0.8, "brood": 1.5, "sunder": 0.8
           # Ruin (Kragmaw, 2026-12-08): each stack kills the weakest enemy follower on every attack
           "ruin": 4.0,
           # The Forgotten One (2026-12-09): Devoted is +1|+1 for good; Insisted deals 1 each Round Start for good
-          "devoted": 2.0, "insisted": 1.8}
+          "devoted": 2.0, "insisted": 1.8,
+          # The Void War (2026-12-10): Heat +1|+0 (half kept each round, paid out by Meltdowns), Airspeed +1|+0 for the
+          # round, Weighted -1|-0 for good and Stunned at 3, Sunblades feed Formations, Ward is a Barrier every round,
+          # Spores burn every Round End and bloom for 3, Carapace sheds a Volatile Husk per hit
+          "heat": 1.0, "airspeed": 0.6, "weighted": 1.6, "sunblade": 1.2, "ward": 1.8, "spores": 1.6,
+          "carapace": 1.5}
 STACK_DEFAULT = 1.0
 CREW_OFF = 0.8               # per Crew taken off your siege engines (Hilde)
 MELT = 1.3                   # per Thaw melted on your Sleepers (Thyra): a giant wakes a round sooner
@@ -158,7 +168,7 @@ HARMFUL = {"damage", "kill", "stun", "frostbite", "silence", "capture", "toss"}
 UNRATED_OPS = {"win_game", "gain_power", "gambit", "masquerade", "knot", "din", "set_stats", "talisman", "outfit"}
 
 # ---------------------------------------------------------------- content
-ID_RE = re.compile(r'"((?:base|expansion1|beyond|hellbreak|custom|astra_\w+):[A-Za-z0-9_\-]+)"')
+ID_RE = re.compile(r'"((?:base|expansion1|beyond|hellbreak|voidwar|custom|astra_\w+):[A-Za-z0-9_\-]+)"')
 
 
 def files(root, kind):

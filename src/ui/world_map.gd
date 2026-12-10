@@ -14,6 +14,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const WorldMaps = preload("res://src/content/world_maps.gd")
 const WorldMapView = preload("res://src/ui/world_map_view.gd")
+const MapPan = preload("res://src/ui/map_pan.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const Seasons = preload("res://src/adventure/seasons.gd")
@@ -87,8 +88,20 @@ func show():
 	var page = menus._header("Adventures", true, back)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_theme_constant_override("separation", 0)
-	_map_tabs(page.get_node("TitleBar").get_child(0), shown)
-	_run_code_button(page.get_node("TitleBar").get_child(0))
+	if menus.upright_pages():   # upright (600 wide): the map tabs and RUN CODE get a strip of their own
+		var strip = ScrollContainer.new()
+		strip.name = "WorldMapTabStrip"
+		strip.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		strip.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		page.add_child(strip)
+		var srow = HBoxContainer.new()
+		srow.add_theme_constant_override("separation", 6)
+		strip.add_child(srow)
+		_map_tabs(srow, shown)
+		_run_code_button(srow)
+	else:
+		_map_tabs(page.get_node("TitleBar").get_child(0), shown)
+		_run_code_button(page.get_node("TitleBar").get_child(0))
 	var area = Control.new()
 	area.name = "WorldMapArea"
 	area.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -98,9 +111,12 @@ func show():
 	var m = WorldMaps.map_of(map_id)
 	view = WorldMapView.new().setup(ArtFolder.find("maps", str(m.get("art", ""))))
 	view.name = "WorldMapView"
-	view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	view.inset_left = SIDE_W + 16.0
-	area.add_child(view)
+	if menus.upright_pages():
+		_upright_map(area)
+	else:
+		view.set_anchors_preset(Control.PRESET_FULL_RECT)
+		area.add_child(view)
 	var leg_adv = _leg_adventure()
 	for p in m.get("places", []):
 		if not g.has(p["id"]):
@@ -120,6 +136,10 @@ func show():
 		view.add_pin(pin, Vector2(float(p["x"]), float(p["y"])))
 	_side(area, g)
 	_champion_chip(area)
+	if menus.upright_pages():
+		for t in area.get_node("WorldMapSide").get_children():
+			t.custom_minimum_size = Vector2(0, UPRIGHT_TILE_H)
+			t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if place_id != "":
 		_panel(area, g)
 		menus._restore_scroll(panel_scroll, keep)
@@ -163,15 +183,60 @@ func set_map(mid):
 	ui.sfx("click")
 	show()
 
+# Upright (600 wide): the side tiles are a row above the map and the champion chip sits under it; the picture
+# fills the height between them and is wider than the screen, so a finger drag moves it sideways (MapPan, as the
+# adventure map). A 600 px wide picture put the nine region pins on top of each other.
+const UPRIGHT_MAP_FOOT = 166.0   # the champion chip under the map
+const UPRIGHT_MAP_PAD = 90.0     # room left and right of the picture, for the pins on its edges
+func _upright_map(area):
+	var pan = MapPan.new()
+	pan.name = "WorldMapPan"
+	pan.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pan.offset_top = UPRIGHT_TILE_H + 20.0
+	pan.offset_bottom = -UPRIGHT_MAP_FOOT
+	area.add_child(pan)
+	view.inset_left = UPRIGHT_MAP_PAD
+	view.inset_right = UPRIGHT_MAP_PAD
+	var h = 560.0
+	pan.set_content(view, upright_extent(h))
+	pan.focus_on(upright_extent(h) / 2.0)
+	pan.resized.connect(func():
+		if pan.size.y > 1 and not is_equal_approx(pan.extent.y, pan.size.y):
+			var ext = upright_extent(pan.size.y)
+			pan.extent = ext
+			view.custom_minimum_size = ext
+			view.size = ext
+			pan.focus_on(_upright_focus(ext)))
+
+# The map's size at a height: the picture's 3:2 at that height, plus the pads.
+static func upright_extent(h) -> Vector2:
+	return Vector2(round(h * 1.5 + UPRIGHT_MAP_PAD * 2.0), round(h))
+
+# Where the upright map opens: on the chosen place, else the Journey's next place, else the middle.
+func _upright_focus(ext) -> Vector2:
+	for p in view.pins:
+		if is_instance_valid(p[0]) and (p[0].chosen or p[0].glow):
+			var r = view.picture_rect(Vector2(1536, 1024))
+			return r.position + r.size * p[1]
+	return ext / 2.0
+
 # ---------- the left side: Journey, Game modes, adventures with no pin ----------
+const UPRIGHT_TILE_H = 96.0
 func _side(area, g):
-	var col = VBoxContainer.new()
+	var upright = menus.upright_pages()
+	var col = VBoxContainer.new() if not upright else HBoxContainer.new()
 	col.name = "WorldMapSide"
 	col.position = Vector2(12, 12)
 	col.custom_minimum_size.x = SIDE_W
-	col.add_theme_constant_override("separation", 10)
+	col.add_theme_constant_override("separation", 10 if not upright else 8)
 	area.add_child(col)
 	var tile_h = 104.0 if UITheme.phone_pages else 116.0
+	if upright:   # a row across the top: the tiles share the width
+		col.set_anchors_preset(Control.PRESET_TOP_WIDE)
+		col.offset_left = 8
+		col.offset_right = -8
+		col.offset_top = 10
+		tile_h = UPRIGHT_TILE_H   # (show() then lets the tiles share the row's width)
 	var j = Journeys.new(db(), prog())
 	var legs = j.legs(champ)
 	if not legs.is_empty():
@@ -350,6 +415,13 @@ func _panel(area, g):
 	panel.offset_right = 0
 	panel.offset_top = 0
 	panel.offset_bottom = 0
+	if menus.upright_pages():   # upright: a sheet over the lower part of the map, the screen's width
+		panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+		panel.anchor_top = 0.42
+		panel.offset_left = 0
+		panel.offset_right = 0
+		panel.offset_top = 0
+		panel.offset_bottom = 0
 	area.add_child(panel)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)

@@ -172,16 +172,19 @@ static func pill(row, text, callback, chosen = false, tip = "") -> Button:
 	b.focus_mode = Control.FOCUS_NONE
 	b.set_meta("compact", true)
 	var h = 60 if UITheme.phone_pages else 42
+	var upright = UITheme.phone_pages and UITheme.upright   # (upright: the pills wrap under the wordmark)
+	if upright:
+		h = 50
 	b.custom_minimum_size = Vector2(0, h)
 	var f = UITheme.display(700, 3)
 	if f != null:
 		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", 15 if UITheme.phone_pages else UITheme.fs(14))
+	b.add_theme_font_size_override("font_size", (13 if upright else 15) if UITheme.phone_pages else UITheme.fs(14))
 	for st in ["normal", "hover", "pressed"]:
 		var on = chosen or st != "normal"
 		var box = UITheme.glow_box(Color(0.10, 0.08, 0.03, 0.92) if chosen else Color(0.03, 0.05, 0.15, 0.80), Color(UITheme.GOLD, 0.95 if on else 0.45),
 			Color(UITheme.GOLD, 0.25 if on else 0.0), 1, h / 2, 6 if on else 0)
-		box.content_margin_left = 14 if UITheme.phone_pages else 16
+		box.content_margin_left = (12 if upright else 14) if UITheme.phone_pages else 16
 		box.content_margin_right = box.content_margin_left
 		b.add_theme_stylebox_override(st, box)
 	b.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT if chosen else UITheme.TEXT)

@@ -52,6 +52,7 @@ static func show(ui):
 	var gained = int(result.get("xp", 0))
 	ui._clear_screen()
 	var phone = UITheme.phone_pages
+	var upright = phone and UITheme.upright   # 600 wide: the two columns stacked, the buttons in two rows
 	var page = Control.new()
 	page.name = "XpResults"
 	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -59,13 +60,16 @@ static func show(ui):
 	var shade = Shade.new()
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	page.add_child(shade)
-	var cols = HBoxContainer.new()
+	var cols = HBoxContainer.new() if not upright else VBoxContainer.new()
+	cols.name = "XpColumns"
 	cols.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cols.offset_left = 40 if not phone else 16
 	cols.offset_right = -40 if not phone else -16
 	cols.offset_top = 30 if not phone else 12
-	cols.offset_bottom = -110 if not phone else -84
-	cols.add_theme_constant_override("separation", 40 if not phone else 18)
+	cols.offset_bottom = -110 if not phone else (-84 if not upright else -146)
+	cols.add_theme_constant_override("separation", 40 if not phone else (18 if not upright else 10))
+	if upright:
+		cols.alignment = BoxContainer.ALIGNMENT_CENTER
 	page.add_child(cols)
 	# left: the portrait, EXPERIENCE EARNED and its parts
 	var left = VBoxContainer.new()
@@ -78,7 +82,7 @@ static func show(ui):
 	var portrait = Portrait.new()
 	portrait.name = "XpPortrait"
 	portrait.art_file = art
-	var pd = 170.0 if not phone else 110.0
+	var pd = 170.0 if not phone else (110.0 if not upright else 96.0)
 	portrait.custom_minimum_size = Vector2(pd, pd)
 	portrait.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	left.add_child(portrait)
@@ -186,25 +190,42 @@ static func show(ui):
 	foot.offset_bottom = -24 if not phone else -12
 	page.add_child(foot)
 	var h = 56
-	var home = ui._add_button(foot, "Main menu", ui.end_run)
+	var row_box = foot
+	if upright:
+		# the ways on in two rows: Start a new adventure across the bottom, Main menu and Play again above it
+		var stack = VBoxContainer.new()
+		stack.add_theme_constant_override("separation", 8)
+		stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		foot.offset_left = 16
+		foot.offset_right = -16
+		foot.offset_top = -138
+		foot.add_child(stack)
+		row_box = HBoxContainer.new()
+		row_box.add_theme_constant_override("separation", 10)
+		stack.add_child(row_box)
+	var home = ui._add_button(row_box, "Main menu", ui.end_run)
 	home.name = "EndRunMenu"
 	home.custom_minimum_size = Vector2(190 if not phone else 160, h)
 	if not ui.play_again_plan().is_empty():
-		var same = ui._add_button(foot, "Play again", ui.end_run_play_again)
+		var same = ui._add_button(row_box, "Play again", ui.end_run_play_again)
 		same.name = "EndRunPlayAgain"
 		same.custom_minimum_size = Vector2(200 if not phone else 170, h)
 		same.tooltip_text = "The same adventure with the same champion"
 	var code = str(run.state.get("share_code", ""))
 	if code != "":   # the run's shareable code (src/adventure/run_code.gd)
-		var share = ui._add_button(foot, "Copy run code", func(): pass)
+		var share = ui._add_button(row_box, "Copy run code" if not upright else "Copy code", func(): pass)
 		share.name = "EndRunCopyCode"
 		share.custom_minimum_size = Vector2(200 if not phone else 170, h)
 		share.tooltip_text = "Copy %s: a friend who pastes it plays this same run." % code
 		share.pressed.connect(func(): RunCodePanel.copy(ui, code, share))
-	var go = UITheme.primary(ui._add_button(foot, "Start a new adventure", ui.end_run_to_adventures))
+	var go = UITheme.primary(ui._add_button(foot if not upright else row_box.get_parent(), "Start a new adventure", ui.end_run_to_adventures))
 	go.name = "EndRunAdventures"
 	go.set_meta("back", true)   # the back gesture moves on too
 	go.custom_minimum_size = Vector2(300 if not phone else 260, h)
+	if upright:
+		for b in row_box.get_children() + [go]:
+			b.custom_minimum_size.x = 0
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ui.render_count += 1
 	return page
 

@@ -134,7 +134,8 @@ func _process(_delta):
 			ui.start_game("base:enc_hours", 7)
 			ui._on_confirm_mulligan()
 			if OS.get_cmdline_user_args().has("phone"):
-				check(ui.UITheme.phone_battle and ui.get_global_rect().size.y == 600, "the phone board on its 600 canvas (%s)" % str(ui.get_global_rect().size))
+				var short_side = min(ui.get_global_rect().size.x, ui.get_global_rect().size.y)   # (upright: 600 wide)
+				check(ui.UITheme.phone_battle and short_side == 600, "the phone board on its 600 canvas (%s)" % str(ui.get_global_rect().size))
 			var gm = ui.game
 			for p in range(2):
 				gm.players[p]["board"].clear()

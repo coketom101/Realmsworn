@@ -215,6 +215,11 @@ func _chips_row(top):
 		var b = UITheme.tab(ui._add_button(bar, c[1], jump.bind(c[0])), on)
 		b.name = "PickerJump_" + c[0]
 		b.custom_minimum_size = Vector2(150, 36)
+		if UITheme.upright and UITheme.phone_pages:   # 600 wide: the three share the row
+			b.custom_minimum_size.x = 0
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if UITheme.upright and UITheme.phone_pages:
+		return   # (no room for the swipe hint; the dots and arrows say it)
 	var fill = Control.new()
 	fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(fill)
@@ -246,6 +251,9 @@ func _journey_page(area, champ):
 	var title = ui._add_label(head, str(t.get("name", "Journey")).to_upper(), 18)
 	UITheme.heading(title, 18, UITheme.GOLD, 3, 800)
 	title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	if UITheme.upright and UITheme.phone_pages:
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var done = legs.filter(func(l): return l["done"]).size()
 	var count = ui._add_label(head, "%d of %d legs done" % [done, legs.size()], 13, UITheme.GOLD_DIM)
 	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -253,7 +261,13 @@ func _journey_page(area, champ):
 	var line = ui._add_label(box, "Each leg is an adventure told in %s's own story; the first clear pays its reward." % db().champions[champ]["name"], 12, UITheme.DIM)
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	line.max_lines_visible = 1
+	var upright = UITheme.upright and UITheme.phone_pages
 	var row = HBoxContainer.new()
+	if upright:   # 600 wide: the legs two by two
+		row = GridContainer.new()
+		row.columns = 2
+		row.add_theme_constant_override("h_separation", int(GAP))
+		row.add_theme_constant_override("v_separation", int(GAP))
 	row.name = "JourneyLegs"
 	row.add_theme_constant_override("separation", int(GAP))
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -265,7 +279,7 @@ func _journey_page(area, champ):
 		tile.name = "ChooseLeg%d" % leg["index"]
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		tile.custom_minimum_size = Vector2(150, 200)
+		tile.custom_minimum_size = Vector2(150, 200) if not upright else Vector2(100, 160)
 		var diff = int(adv.get("difficulty", 1))
 		tile.stars = diff
 		tile.star_total = max(3, diff)

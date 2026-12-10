@@ -10,6 +10,7 @@ const RegionIcon = preload("res://src/ui/region_icon.gd")
 var art_file = ""
 var inset_left = 0.0
 var inset_right = 0.0
+var inset_top = 0.0   # (the upright layout: the side tiles are a row above the map)
 var pins = []   # [[Pin, Vector2 fraction]]
 
 func setup(picture: String) -> Control:
@@ -26,7 +27,7 @@ func add_pin(pin: Control, at: Vector2):
 
 # Where the whole picture is drawn: as big as fits the room between the insets, centred there.
 func picture_rect(tex_size: Vector2) -> Rect2:
-	var room = Rect2(inset_left, 0, max(1.0, size.x - inset_left - inset_right), max(1.0, size.y))
+	var room = Rect2(inset_left, inset_top, max(1.0, size.x - inset_left - inset_right), max(1.0, size.y - inset_top))
 	var ts = tex_size if tex_size.x > 0 else Vector2(1536, 1024)
 	var k = min(room.size.x / ts.x, room.size.y / ts.y)
 	var s = ts * k

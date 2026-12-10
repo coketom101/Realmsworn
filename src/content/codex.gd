@@ -89,11 +89,17 @@ func count(kind) -> int:
 			return db.powers.keys().filter(func(id): return not db.powers[id].get("token", false) and not str(id).contains("^")).size()
 	return entries(kind).size()
 
-# filters: {text, sets: [], regions: [], rarities: []}; every word of the text must appear somewhere.
+# filters: {text, sets: [], regions: [], rarities: [], keywords: []}; every word of the text must appear somewhere;
+# keywords: the entry prints or grants one of them (entry_keywords).
 func filtered(kind, filters = {}) -> Array:
 	var words = str(filters.get("text", "")).to_lower().split(" ", false)
+	var kws = filters.get("keywords", [])
 	var out = []
 	for e in entries(kind):
+		if not kws.is_empty():
+			var own = entry_keywords(kind, e["id"])
+			if not kws.any(func(k): return own.has(k)):
+				continue
 		if not filters.get("sets", []).is_empty() and not filters["sets"].has(e["set"]):
 			continue
 		if not filters.get("regions", []).is_empty() and not filters["regions"].has(e["region"]):
@@ -107,6 +113,45 @@ func filtered(kind, filters = {}) -> Array:
 				break
 		if ok:
 			out.append(e)
+	return out
+
+# The keywords an entry prints or grants: a card's (CardLibrary.keywords_of), a champion's card's, a relic's or a
+# power's (CardLibrary.entry_keywords), a keyword itself; made on first use.
+var _entry_kw = {}
+
+func entry_keywords(kind, id) -> Array:
+	var key = kind + "|" + str(id)
+	if not _entry_kw.has(key):
+		var out = []
+		match kind:
+			"cards":
+				out = CardLibrary.shared(db).keywords_of(id)   # shared with the Cards screen (main thread only)
+			"champions":
+				out = CardLibrary.shared(db).keywords_of(str(db.champions.get(id, {}).get("card", "")))
+			"keywords":
+				out = [id]
+			"relics":
+				out = CardLibrary.entry_keywords(db, db.relics.get(id, {}))
+			"powers":
+				out = CardLibrary.entry_keywords(db, db.powers.get(id, {}))
+		_entry_kw[key] = out
+	return _entry_kw[key]
+
+# [[keyword id, count], ...] over the entries these filters leave (its own keyword pick aside), most first.
+func keyword_counts(kind, filters = {}) -> Array:
+	if kind in ["bosses", "regions", "keywords"]:
+		return []
+	var f = filters.duplicate()
+	f["keywords"] = []
+	var counts = {}
+	for e in filtered(kind, f):
+		for k in entry_keywords(kind, e["id"]):
+			if db.keywords.has(k):
+				counts[k] = counts.get(k, 0) + 1
+	var out = []
+	for k in counts:
+		out.append([k, counts[k]])
+	out.sort_custom(func(a, b): return a[1] > b[1] if a[1] != b[1] else str(db.keywords[a[0]].get("name", a[0])) < str(db.keywords[b[0]].get("name", b[0])))
 	return out
 
 # The values each filter can take in this kind, in a stable order: {sets, regions, rarities}.

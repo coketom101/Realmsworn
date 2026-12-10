@@ -14,6 +14,7 @@ const Updater = preload("res://src/update/updater.gd")
 const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
+const EntryFilter = preload("res://src/content/entry_filter.gd")
 # Screens loaded the first time they open, so start-up does not compile them (see main.gd STUDIO_SCREEN).
 const SIM_SCREEN = "res://src/ui/sim_screen.gd"
 const TOURNAMENT_SCREEN = "res://src/ui/tournament_screen.gd"
@@ -2520,19 +2521,63 @@ func _relic_picker(body, id, slot):
 		ui._add_label(v, "No relics to choose from yet. Bosses and some rewards give relics.", 13, UITheme.DIM)
 		return
 	ui._add_label(v, "%s a relic to put it in slot %d." % ["Tap" if TouchInput.is_touch() else "Click", slot + 1], 12, UITheme.DIM)
+	# many relics: a search box and rarity/keyword filters (src/ui/filter_bar.gd), typing refills only the cards
+	var entries = relic_entries(choices)
+	if choices.size() > RELIC_FILTER_FROM:
+		if relic_bar == null:
+			relic_bar = load("res://src/ui/filter_bar.gd").new(ui, {"text": "", "rarities": [], "keywords": []}, func(): refresh_champion(id), _fill_relic_grid)
+			relic_bar.name_prefix = "Relic"
+		relic_bar.changed = func(): refresh_champion(id)
+		relic_bar.build(v, {"rarities": EntryFilter.rarities(entries), "keywords": func(): return EntryFilter.keyword_counts(db(), entries),
+			"placeholder": "Search relics", "drawer_h": 200})
+	var grid = VBoxContainer.new()
+	grid.name = "RelicGrid"
+	v.add_child(grid)
+	relic_grid = [grid, id, slot, entries]
+	_fill_relic_grid()
+
+const RELIC_FILTER_FROM = 8   # the picker gets its filter bar from this many relics
+var relic_bar = null          # the relic picker's FilterBar (kept while the page redraws)
+var relic_grid = []           # [grid box, champion, slot, entries] of the open picker, refilled as you type
+
+# The picker's relics as filter entries {id, rid, name, text, rarity, kind} (ranked relics read as their level).
+func relic_entries(choices) -> Array:
+	var out = []
+	for rid in choices:
+		var r = db().ability_source(prog().ranked_relic(rid))
+		if r == null:
+			continue
+		out.append({"id": rid, "name": str(r.get("name", rid)), "text": str(r.get("text", "")), "rarity": str(r.get("rarity", "common")), "kind": "relic"})
+	return out
+
+func _fill_relic_grid():
+	if relic_grid.is_empty() or not is_instance_valid(relic_grid[0]):
+		return
+	var box = relic_grid[0]
+	for c in box.get_children():
+		box.remove_child(c)
+		c.queue_free()
+	var id = relic_grid[1]
+	var slot = relic_grid[2]
+	var shown = relic_grid[3]
+	if relic_bar != null and relic_grid[3].size() > RELIC_FILTER_FROM:
+		shown = EntryFilter.filter(db(), shown, relic_bar.filters)
+	if shown.is_empty():
+		ui._add_label(box, "No relic matches. Try fewer words or take a filter off.", 13, UITheme.DIM)
+		return
 	var current = prog().loadout(id)[slot]
 	var builds = []
-	for rid in choices:
-		builds.append(_relic_choice.bind(id, slot, rid, current))
+	for e in shown:
+		builds.append(_relic_choice.bind(id, slot, e["id"], current))
 	# a LazyList grid: the sandbox owns every relic (hundreds), so only the cards near the screen are built
-	if v.is_inside_tree():
-		LazyList.grid(v, relic_card_size(), builds, Vector2(10, 10))
+	if box.is_inside_tree():
+		LazyList.grid(box, relic_card_size(), builds, Vector2(10, 10))
 	else:
 		var flow = HFlowContainer.new()
 		flow.name = "RelicChoices"
 		flow.add_theme_constant_override("h_separation", 10)
 		flow.add_theme_constant_override("v_separation", 10)
-		v.add_child(flow)
+		box.add_child(flow)
 		LazyList.grid(flow, relic_card_size(), builds)
 
 # The relics a slot's picker lists, in a fixed order (rarity, then name): the one in the slot, relics it can take

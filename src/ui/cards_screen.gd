@@ -10,6 +10,7 @@ const CardLibrary = preload("res://src/content/card_library.gd")
 const DeckbuilderScreen = preload("res://src/ui/deckbuilder_screen.gd")
 const CardForms = preload("res://src/content/card_forms.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const FilterBar = preload("res://src/ui/filter_bar.gd")
 
 const SIZES = [160, 200, 240, 300]
 const GROUPS = [["kind", "Frame"], ["region", "Region"], ["cost", "Cost"], ["none", "None"]]
@@ -18,7 +19,8 @@ const MAX_SHOWN = 400   # most cards built at once; on screen cards build as the
 
 var ui
 var lib = null
-var filters = {"text": "", "costs": [], "regions": [], "kinds": [], "rarities": [], "sets": [], "keyword": "", "collectible": "all"}
+var filters = CardLibrary.blank()
+var bar = null           # the filter bar (src/ui/filter_bar.gd): search, chips, keyword icons
 var group_by = "kind"
 var card_w = 200
 var board_frames = false   # astralab's "Board frames": each card's board tile under it
@@ -29,16 +31,20 @@ var tab = "library"      # "library" or "decks" (the deckbuilder)
 var decks = null
 
 var lib_cards = -1
+var _right = null        # the results column, refilled as you type
 
 func _init(main_ui):
 	ui = main_ui
+	bar = FilterBar.new(ui, filters, show, refresh_results)
+	bar.name_prefix = "Cards"
 
 func show():
 	ui.screen = "cards"
 	# one library per content database: typing in the search box rebuilds the screen, not the card order
 	if lib == null or not is_same(lib.db, ui.db) or lib_cards != ui.db.cards.size():
-		lib = CardLibrary.new(ui.db)
+		lib = CardLibrary.shared(ui.db)
 		lib_cards = ui.db.cards.size()
+	bar.filters = filters
 	var page = ui.menus.hub_page("Collection", "collection", "cards", tab)
 	if tab == "decks":
 		if decks == null:
@@ -50,13 +56,31 @@ func show():
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 14)
 	page.add_child(body)
-	_filter_panel(body)
-	_results(body)
+	if UITheme.phone_pages:
+		# phone layout: the search and a FILTERS drawer sit above the cards, so the cards keep the width
+		var col = VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_theme_constant_override("separation", 6)
+		body.add_child(col)
+		bar.build(col, filter_choices())
+		_results(col)
+	else:
+		_filter_panel(body)
+		_results(body)
 	if opened != "" and ui.db.cards.has(opened):
 		_details_panel(body)
 	ui.render_count += 1
 
 # ---------- filters ----------
+# What each filter offers, from the loaded content; keywords from the cards the other filters leave, most common first.
+func filter_choices() -> Dictionary:
+	var others = filters.duplicate(true)
+	others["keywords"] = []
+	others["keyword"] = ""
+	return {"costs": true, "kinds": CardLibrary.KINDS, "rarities": CardLibrary.RARITY_ORDER, "regions": lib.region_names(),
+		"sets": lib.set_ids().map(func(s): return [s, _set_name(s)]), "collectible": true,
+		"keywords": func(): return lib.keyword_counts_for(others), "placeholder": "Search names, text and keywords"}
+
 func _filter_panel(body):
 	var panel = PanelContainer.new()
 	panel.custom_minimum_size = Vector2(290, 0)
@@ -68,55 +92,8 @@ func _filter_panel(body):
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 6)
 	scroll.add_child(v)
-	_search = LineEdit.new()
-	_search.placeholder_text = "Search"
-	_search.tooltip_text = "Search names, text and keywords"
-	_search.text = filters["text"]
-	_search.clear_button_enabled = true
-	_search.text_submitted.connect(set_text)
-	_search.text_changed.connect(func(t): if t == "": set_text(""))
-	v.add_child(_search)
-	_chips(v, "COST", "costs", range(8).map(func(i): return [i, "7+" if i == 7 else str(i)]))
-	_chips(v, "REGION", "regions", lib.region_names().map(func(r): return [r, r]))
-	_chips(v, "TYPE", "kinds", CardLibrary.KINDS.map(func(k): return [k, CardLibrary.KIND_NAMES[k]]))
-	_chips(v, "RARITY", "rarities", CardLibrary.RARITY_ORDER.map(func(r): return [r, RARITY_NAMES[r]]))
-	_chips(v, "SET", "sets", lib.set_ids().map(func(s): return [s, _set_name(s)]))
-	UITheme.caption(ui._add_label(v, "KEYWORD", 13))
-	var kw = OptionButton.new()
-	kw.add_theme_font_override("font", ThemeDB.fallback_font)
-	kw.add_item("Any")
-	var kws = lib.keyword_ids()
-	for i in range(kws.size()):
-		kw.add_item(str(ui.db.keywords.get(kws[i], {}).get("name", kws[i])))
-		if kws[i] == filters["keyword"]:
-			kw.select(i + 1)
-	kw.item_selected.connect(func(i): set_keyword("" if i == 0 else kws[i - 1]))
-	v.add_child(kw)
-	UITheme.caption(ui._add_label(v, "COLLECTIBLE", 13))
-	var crow = HFlowContainer.new()
-	v.add_child(crow)
-	for opt in [["all", "All"], ["collectible", "Collectible"], ["other", "Tokens"]]:
-		var b = ui._add_button(crow, opt[1], set_collectible.bind(opt[0]))
-		_small(b)
-		UITheme.chip(b, filters["collectible"] == opt[0])
-	var reset = ui._add_button(v, "Clear filters", clear_filters)
-	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_small(reset)
-	UITheme.chip(reset, false)
-
-func _chips(v, title, key, options):
-	UITheme.caption(ui._add_label(v, title, 13))
-	var flow = HFlowContainer.new()
-	flow.add_theme_constant_override("h_separation", 4)
-	flow.add_theme_constant_override("v_separation", 4)
-	v.add_child(flow)
-	for opt in options:
-		var b = ui._add_button(flow, str(opt[1]), toggle.bind(key, opt[0]))
-		_small(b)
-		UITheme.chip(b, filters[key].has(opt[0]))
-		if key == "regions" and RegionIcon.has_icon(opt[0]):
-			b.icon = RegionIcon.texture(opt[0])
-			RegionIcon.size_icons(b, 18)
+	bar.build(v, filter_choices(), true)
+	_search = bar.search_box
 
 func _small(b):
 	b.custom_minimum_size = Vector2(0, 26)
@@ -137,9 +114,26 @@ func _set_name(s):
 # ---------- results ----------
 func _results(body):
 	var right = VBoxContainer.new()
+	right.name = "CardResults"
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 8)
 	body.add_child(right)
+	_right = right
+	_fill_results(right)
+
+# Typing in the search box: only the cards are drawn again (the box keeps its focus and the phone keyboard).
+func refresh_results():
+	if _right == null or not is_instance_valid(_right):
+		show()
+		return
+	for c in _right.get_children():
+		_right.remove_child(c)
+		c.queue_free()
+	_fill_results(_right)
+	ui.render_count += 1
+
+func _fill_results(right):
 	# phones: the bar wraps (with the details panel open it was wider than the page)
 	var bar = HFlowContainer.new() if UITheme.phone_pages else HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 6)
@@ -319,7 +313,7 @@ func _details_panel(body):
 	for k in kws:
 		var kb = ui._add_button(kflow, str(ui.db.keywords.get(k, {}).get("name", k)), set_keyword.bind(k))
 		_small(kb)
-		UITheme.chip(kb, filters["keyword"] == k)
+		UITheme.chip(kb, filters["keywords"].has(k))
 		kb.tooltip_text = str(ui.db.keywords.get(k, {}).get("text", ""))
 	UITheme.caption(ui._add_label(inner, "STATS", 13))
 	var facts = [{"champion": "Champion", "unit": "Unit", "spell": "Spell", "landmark": "Landmark", "equipment": "Equipment"}.get(lib.kind_of(opened), "")]
@@ -349,8 +343,13 @@ func set_text(t):
 	filters["text"] = t
 	show()
 
+# The keyword chips in a card's details: tap to filter by that keyword (tap again to take it off).
 func set_keyword(kw):
-	filters["keyword"] = kw
+	filters["keyword"] = ""
+	if kw == "" or filters["keywords"].has(kw):
+		filters["keywords"].erase(kw)
+	else:
+		filters["keywords"].append(kw)
 	show()
 
 func set_collectible(v):
@@ -370,7 +369,15 @@ func set_size(w):
 	show()
 
 func clear_filters():
-	filters = {"text": "", "costs": [], "regions": [], "kinds": [], "rarities": [], "sets": [], "keyword": "", "collectible": "all"}
+	filters = CardLibrary.blank()
+	show()
+
+# tools/filter_shot.gd: type a search and pick a keyword as a player would, and open the drawer.
+func filter_shot(text, kw, open_drawer):
+	filters["text"] = text
+	if kw != "":
+		filters["keywords"] = [kw]
+	bar.open = open_drawer
 	show()
 
 func open(id):

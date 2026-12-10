@@ -82,6 +82,10 @@ const GAMBIT_CALLS = ["base:call_attack", "base:call_spell", "base:call_unit", "
 var din = -1   # the shared Din meter (Wenna); -1 while the Wyrm has not stirred this battle
 var season = -1   # the Wheel of seasons (Almer): -1 until started, then 0 Spring, 1 Summer, 2 Autumn, 3 Winter
 const SEASONS = ["Spring", "Summer", "Autumn", "Winter"]
+# Puzzles (src/content/puzzles.gd, config "round_limit"): when Round End of this round passes with no winner, the
+# enemy wins (0 = no limit). A side with "draw_safe" draws nothing from an empty deck instead of losing, and a side
+# with "hand_exact" starts with exactly its "hand" (no opening draw up to 4).
+var round_limit = 0
 var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
@@ -99,7 +103,7 @@ func kw_buffs_on() -> bool:
 # A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
-	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia"]
+	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia", "round_limit"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -138,7 +142,10 @@ func setup(config):
 			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")), "everywhere": [],
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0)))})
 	sandbox = config.get("sandbox", false)
+	round_limit = max(0, int(config.get("round_limit", 0)))
 	for p in range(2):
+		if config["player" if p == 0 else "enemy"].get("draw_safe", false):
+			players[p]["draw_safe"] = true
 		_dial_relics(p)
 		# Power dials deck_refill and (rules 7) the adventure's spare deck: the starting deck, for one refill (draw_card).
 		var refill = int(dial_rule(p, "deck_refill", 0))
@@ -182,8 +189,9 @@ func setup(config):
 					summon(p, id)
 				elif c["type"] == "landmark":
 					place_landmark(p, id)
-		for i in range(max(0, 4 - pl["hand"].size())):
-			draw_card(p, true)
+		if not s.get("hand_exact", false):
+			for i in range(max(0, 4 - pl["hand"].size())):
+				draw_card(p, true)
 	events = []   # a starting board does not trigger Summon abilities
 
 # Encounter card items: [{card, item}] puts the item on every copy of that card in the deck.
@@ -1735,7 +1743,7 @@ func draw_card(p, quiet = false, wanted = ""):
 		pl["deck"] = back.slice(0, int(pl.get("refill_count", dial_rule(p, "deck_refill", 0))))
 		_log("P%d: the deck ran dry - %d cards from the starting deck return" % [p, pl["deck"].size()])
 	if pl["deck"].is_empty():
-		if wanted == "":
+		if wanted == "" and not pl.get("draw_safe", false):
 			pl["decked"] = true
 		return
 	var at = 0
@@ -4023,6 +4031,8 @@ func _end_round():
 			u["frozen"] = false
 			u["stunned"] = false
 	_check_winner()
+	if phase != "over" and round_limit > 0 and round_num >= round_limit:
+		declare_winner(1, "the puzzle's last round ended")
 	if phase != "over":
 		_start_round()
 

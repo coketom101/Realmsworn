@@ -634,3 +634,6 @@
 - The picture thumbnail cache (user://art_thumbs, CardWidget.THUMB_DIR) has no size limit on disk: about 30 kB per picture per size, 32 MB after one walk through the lists; a player who opens every list could reach several hundred MB over time. Worth a cap (oldest first) before low-storage phones run into it.
 ## Nightmare opening battles (2026-12-10)
 - A few champions still run out of cards in a Nightmare's first battle against any foe, because their own draw and toss engines burn the 20-card starting deck by round 4-10 (sims: Hollowmaw, Jalena, Thale, Cyrene, Teodric, Nyx, Rhoswen, Sabine, Morel). That is a champion fix (buffs only), not an adventure one. docs/balance/nightmare_opening_2026-12-10.md.
+## Champion puzzles (2026-12-10)
+- Puzzles are generated, not hand-made: the enemy Nexus is the best damage 100 random lines found, so a cleverer line than the stored one may exist (the puzzle is then easier than its stars say). Difficulty stars are an estimate from the random search.
+- The stored winning line depends on the normal AI's blocks: an AI change can break a puzzle's line (tests/suites/puzzles.gd catches it; re-run tools/puzzle_gen.gd for that champion).

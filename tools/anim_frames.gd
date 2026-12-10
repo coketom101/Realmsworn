@@ -39,8 +39,8 @@ func _initialize():
 	if args.size() > 2 and args[2] == "volley":
 		# a Volley's blades flying into the enemy Nexus, then a spell's bolts to every enemy
 		scenario = "fx_juice"
-		triggers = {12: 12, 40: 13, 110: 14}
-		last = 200
+		triggers = {12: 12, 90: 13, 170: 14}
+		last = 260
 	if args.size() > 2 and args[2] == "effects":
 		# a recall, a deck burn and a discard, then a seize and an Invert (each flying from your unit)
 		scenario = "fx_juice"

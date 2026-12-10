@@ -6,8 +6,8 @@
       "name": "Mabyn Pagewright",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "keywords": [
         "expansion1:chronicle",
@@ -22,19 +22,19 @@
               "options": [
                 [
                   {
-                    "op": "create",
+                    "op": "summon",
                     "card": "expansion1:tale_of_the_wandering_star"
                   }
                 ],
                 [
                   {
-                    "op": "create",
+                    "op": "summon",
                     "card": "expansion1:ballad_of_twin_moons"
                   }
                 ],
                 [
                   {
-                    "op": "create",
+                    "op": "summon",
                     "card": "expansion1:chronicle_of_the_falling_sky"
                   }
                 ]
@@ -62,7 +62,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Chronicle. Round Start: With a landmark, Ripen. Level up: 2 Chronicles finish.",
+      "text": "When summoned: Plant a random Chronicle. Round Start: With a landmark, Ripen. Level up: 2 Chronicles finish.",
       "level_up": {
         "counter": "chronicles",
         "at_least": 2,
@@ -82,8 +82,8 @@
       "name": "Mabyn, Keeper of Tales",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -110,10 +110,10 @@
           ]
         }
       ],
-      "text": "When summoned and Round Start: Ripen. Level up: You have Ripened 6 times.",
+      "text": "When summoned and Round Start: Ripen. Level up: You have Ripened 4 times.",
       "level_up": {
         "counter": "ripens",
-        "at_least": 6,
+        "at_least": 4,
         "into": "expansion1:mabyn_3"
       },
       "subtypes": [
@@ -130,8 +130,8 @@
       "name": "Mabyn, the Last Page",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 9,
+      "power": 8,
+      "health": 10,
       "champion": true,
       "token": true,
       "keywords": [
@@ -147,19 +147,19 @@
               "options": [
                 [
                   {
-                    "op": "create",
+                    "op": "summon",
                     "card": "expansion1:tale_of_the_wandering_star"
                   }
                 ],
                 [
                   {
-                    "op": "create",
+                    "op": "summon",
                     "card": "expansion1:ballad_of_twin_moons"
                   }
                 ],
                 [
                   {
-                    "op": "create",
+                    "op": "summon",
                     "card": "expansion1:chronicle_of_the_falling_sky"
                   }
                 ]
@@ -182,8 +182,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -195,7 +195,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Chronicle. Round Start: Ripen twice. A Chronicle ends: Allies +1|+1.",
+      "text": "When summoned: Plant a random Chronicle. Round Start: Ripen twice. A Chronicle ends: Allies +2|+2.",
       "subtypes": [
         "mage"
       ],
@@ -219,8 +219,8 @@
           "trigger": "on_summon",
           "effects": [
             {
-              "op": "draw",
-              "amount": 1
+              "op": "summon",
+              "card": "expansion1:moon_acolyte"
             }
           ]
         },
@@ -261,7 +261,7 @@
           ]
         }
       ],
-      "text": "Chapter I: Draw 1. II: Strongest ally +2|+2. Final Chapter: Summon a Starwatcher.",
+      "text": "Chapter I: Summon a Moon Acolyte. II: Strongest ally +2|+2. Final Chapter: Summon a Starwatcher.",
       "subtypes": [
         "chronicle"
       ],
@@ -287,7 +287,8 @@
           "effects": [
             {
               "op": "summon",
-              "card": "expansion1:moon_acolyte"
+              "card": "expansion1:moon_acolyte",
+              "count": 2
             }
           ]
         },
@@ -298,7 +299,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -319,8 +320,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -331,7 +332,7 @@
           ]
         }
       ],
-      "text": "Chapter I: Summon a Moon Acolyte. II: Allies +1|+0. Final Chapter: Allies +1|+1.",
+      "text": "Chapter I: Summon 2 Moon Acolytes. II: Allies +1|+1. Final Chapter: Allies +2|+2.",
       "subtypes": [
         "chronicle"
       ],
@@ -358,7 +359,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -388,7 +389,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "add_counter",
@@ -398,7 +399,7 @@
           ]
         }
       ],
-      "text": "Chapter I: 1 to all enemies. II: 2 to the strongest. Final Chapter: 2 to all enemies.",
+      "text": "Chapter I: 2 to all enemies. II: 2 to the strongest. Final Chapter: 3 to all enemies.",
       "subtypes": [
         "chronicle"
       ],
@@ -478,8 +479,8 @@
       "name": "Starwatcher",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -497,7 +498,7 @@
       "type": "unit",
       "cost": 1,
       "power": 3,
-      "health": 4,
+      "health": 5,
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [

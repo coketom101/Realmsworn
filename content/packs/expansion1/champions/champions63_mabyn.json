@@ -114,6 +114,16 @@
             ]
           },
           "text": "Your Archive Moths start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:patient_reader",
+              "expansion1:patient_reader"
+            ]
+          },
+          "text": "Add 2 Patient Readers to the starting deck"
         }
       ],
       "synergies": [

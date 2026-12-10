@@ -6367,7 +6367,7 @@
      "effects": 0.7
     },
     "expansion1:chronicle_of_the_falling_sky": {
-     "effects": 0.7
+     "effects": 0.6
     },
     "expansion1:cinder_priest": {
      "power": 2,
@@ -6720,9 +6720,6 @@
     "expansion1:five_fold_ward": {
      "effects": 0.6
     },
-    "expansion1:fivefold_ward": {
-     "effects": 0.73
-    },
     "expansion1:fjord_chorus": {
      "power": 3,
      "health": 3,
@@ -6884,7 +6881,7 @@
     "expansion1:gloaming_scribe": {
      "power": 3,
      "health": 4,
-     "effects": 0.73
+     "effects": 0.7
     },
     "expansion1:gloom_cap": {
      "power": 1,

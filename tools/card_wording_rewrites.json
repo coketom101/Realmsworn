@@ -2509,8 +2509,9 @@
   "why": "puts back the action keyword the 2026-12-06 pass dropped (rule R6)"
  },
  "expansion1:tale_of_the_wandering_star": {
-  "old": "Chapter I: Draw 1. Chapter II: Grant your strongest ally +2|+2. Final Chapter: Summon a Starwatcher.",
-  "new": "Chapter I: Draw 1. II: Strongest ally +2|+2. Final Chapter: Summon a Starwatcher."
+  "old": "Chapter I: Summon a Moon Acolyte. Chapter II: Grant your strongest ally +2|+2. Final Chapter: Summon a Starwatcher.",
+  "new": "Chapter I: Summon a Moon Acolyte. II: Strongest ally +2|+2. Final Chapter: Summon a Starwatcher.",
+  "long": "three Chronicle chapters, each needed (Mabyn rework 2026-12-10)"
  },
  "expansion1:talisman": {
   "old": [

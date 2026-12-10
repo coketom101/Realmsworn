@@ -18,6 +18,8 @@ extends RefCounted
 #                                      Start abilities go off at its Round Start (Combat._fire_powers)
 #   alt_win_round                      (Champions) an alternative win (op win_game) before this round waits and lands
 #                                      at its Round Start, unless the battle ends first
+#   nexus_win_round                    (Champions) before this round the enemy Nexus holds at 1 instead of falling
+#                                      (Combat.damage_nexus), so a burst of damage can't win a Balanced battle by then
 #   deck_refill                        (Cards) the first time the deck runs dry, this many cards from the starting deck
 #                                      are shuffled back in once (Combat.draw_card), instead of losing to an empty deck
 #   counters_star                      multiplier on the counts star powers add (the 1-/3-star level-up head starts)

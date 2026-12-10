@@ -2,6 +2,9 @@
 chapters (Chapter I when played, Chapter II at the next Round Start while the countdown shows 2, the Final Chapter when
 the countdown ends; value {"countdown": "self"}), and Ripen (op ripen: stacks +1, countdowns advance 1, champions on
 the board move 1 closer to levelling up). Engine: tests/suites/mechanics_batch1.gd."""
+# 2026-12-10: Mabyn's rework/level-up change is a patch list in tools/champion_buffs_list.py (applied after build.py
+# by tools/champion_buffs.py in run_chain.sh); this file keeps the original kit.
+
 from champions63.core import Batch, S, ab, op, when, cond, cmp, C, perm, temp, grant, dmg, draw, create, summon, ctr
 from champions63.x20_extras import X, gs, rs, re_, gem, lu, one_of, level_items, VEST, WHET, INSIGHT, THRIFT
 

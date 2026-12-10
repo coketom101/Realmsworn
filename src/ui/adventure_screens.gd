@@ -2005,6 +2005,13 @@ func power_info(id):
 	if p.has("vow_of"):
 		return {"id": id, "name": p["name"], "kind": "champion", "type": "power", "text": p["text"],
 			"subtitle": "Vow (a kept Oath)", "art_file": ArtFolder.find("powers", id)}
+	if typeof(p.get("quest")) == TYPE_DICTIONARY:   # a quest relic and what it becomes (AdventureRun._quest_relics)
+		var done_v = db().relics.get(str(p["quest"].get("becomes", "")), {})
+		var got = run().quest_progress(id) if run() != null else []
+		return {"id": id, "name": p["name"], "kind": "spell", "type": "power",
+			"text": "%s\n\nBecomes %s: %s" % [p["text"], done_v.get("name", "?"), done_v.get("text", "")],
+			"subtitle": "Quest relic, %d of %d" % got if got.size() == 2 else "Quest relic",
+			"art_file": ArtFolder.find("relics", id)}
 	var guest = guest_star_of(id)
 	if guest != "":   # another champion's star power (src/adventure/guest_stars.gd)
 		return {"id": id, "name": p["name"], "kind": "champion", "type": "power", "text": p["text"],

@@ -176,6 +176,56 @@ RELICS = [
      "Round Start: Grant all allies +1|+0 this round, then deal 1 to your Nexus.",
      {"abilities": [ab("round_start", buff("all_allies", 1, 0, "round"), dmg("own_nexus", 1))]},
      "price", "a contract scorched at the edges, signed in glowing ember"),
+    # ---- quest relics (direction 11): a small relic that turns into its finished version for the rest of the run ----
+    ("unproven_blade", "Unproven Blade", "rare",
+     "Quest: Win 3 battles. Game Start: Grant your champions +1|+0.",
+     {"quest": {"goal": "wins", "count": 3, "becomes": "base:relic_proven_blade"},
+      "abilities": [ab("game_start", buff("ally_champions", 1, 0))]},
+     "quest", "a plain unadorned sword with a blank, unmarked blade"),
+    ("untested_shield", "Untested Shield", "rare",
+     "Quest: 2 flawless wins. Round Start: Grant your weakest ally +0|+1.",
+     {"quest": {"goal": "flawless", "count": 2, "becomes": "base:relic_unbroken_aegis"},
+      "abilities": [ab("round_start", buff("weakest_ally", 0, 1))]},
+     "quest", "a fresh round shield with clean, unscratched paint"),
+    ("hunters_tally", "Hunter's Tally", "rare",
+     "Quest: Win 2 elite battles. Game Start: Create a random unit costing 2 or less in hand.",
+     {"quest": {"goal": "elite", "count": 2, "becomes": "base:relic_hunters_trophy_wall"},
+      "abilities": [ab("game_start", op("conjure", card_type="unit", max_cost=2))]},
+     "quest", "a carved stick with two empty notches waiting to be cut"),
+    ("usurpers_signet", "Usurper's Signet", "epic",
+     "Quest: Win a boss battle. Round End: Heal your Nexus 1.",
+     {"quest": {"goal": "boss", "count": 1, "becomes": "base:relic_usurpers_crown"},
+      "abilities": [ab("round_end", heal("own_nexus", 1))]},
+     "quest", "a stolen signet ring on a broken chain"),
+    ("wanderers_boots", "Wanderer's Boots", "rare",
+     "Quest: Win 5 battles. Round Start: If you hold 1 card or fewer, draw 1.",
+     {"quest": {"goal": "wins", "count": 5, "becomes": "base:relic_seven_league_boots"},
+      "abilities": [ab("round_start", op("draw", amount=1), cond={"type": "compare", "left": {"count": "hand"}, "op": "<=", "right": 1})]},
+     "quest", "a pair of worn travel boots caked in road dust"),
+]
+
+# Finished quest relics: never offered at random, only reached by finishing the quest above.
+QUEST_DONE = [
+    ("proven_blade", "Proven Blade", "epic",
+     "Game Start: Grant your champions +2|+1 and Quick Attack.",
+     {"abilities": [ab("game_start", buff("ally_champions", 2, 1), kw("ally_champions", "quick_attack"))]},
+     "a sword etched with the names of three victories, glowing"),
+    ("unbroken_aegis", "Unbroken Aegis", "epic",
+     "Round Start: Grant your weakest ally +0|+2 and Barrier this round.",
+     {"abilities": [ab("round_start", buff("weakest_ally", 0, 2), kw("weakest_ally", "barrier", "round"))]},
+     "a gleaming shield wrapped in a ring of pale light"),
+    ("hunters_trophy_wall", "Hunter's Trophy Wall", "epic",
+     "Round Start: Create a random unit costing 3 or less in hand.",
+     {"abilities": [ab("round_start", op("conjure", card_type="unit", max_cost=3))]},
+     "a lodge wall hung with antlers, fangs and painted shields"),
+    ("usurpers_crown", "Usurper's Crown", "epic",
+     "Game Start: Gain 1 mana gem and grant your champions +1|+1. Round End: Heal your Nexus 2.",
+     {"abilities": [ab("game_start", op("gain_gem", amount=1), buff("ally_champions", 1, 1)), ab("round_end", heal("own_nexus", 2))]},
+     "a toppled king's crown resting on a new throne"),
+    ("seven_league_boots", "Seven-League Boots", "epic",
+     "Round Start: If you hold 3 cards or fewer, draw 1.",
+     {"abilities": [ab("round_start", op("draw", amount=1), cond={"type": "compare", "left": {"count": "hand"}, "op": "<=", "right": 3})]},
+     "winged boots striding over a whole mountain range in one step"),
 ]
 
 
@@ -192,6 +242,12 @@ def build():
         r = {"id": rid, "name": name, "rarity": rarity, "text": text, "archetype": arch, "universal": True}
         r.update(fields)
         r.setdefault("abilities", [])
+        relics.append(everywhere_pass.convert(r, "relics"))
+        looks[rid] = look
+    for key, name, rarity, text, fields, look in QUEST_DONE:
+        rid = "base:relic_" + key
+        r = {"id": rid, "name": name, "rarity": rarity, "text": text, "archetype": "quest", "universal": False}
+        r.update(fields)
         relics.append(everywhere_pass.convert(r, "relics"))
         looks[rid] = look
     return {"schema_version": 1, "items": items}, {"schema_version": 1, "relics": relics}, looks

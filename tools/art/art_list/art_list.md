@@ -1,6 +1,6 @@
 # Art list
 
-11612 pictures: 6336 cards, 749 relics, 3491 powers, 995 items, 41 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+11622 pictures: 6336 cards, 759 relics, 3491 powers, 995 items, 41 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -2526,8 +2526,12 @@
   fantasy object illustration of a magical relic: a woven basket cradle full of glistening amber eggs, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hourglass of Ages** (relic) - `art/relics/base--relic_hourglass_of_ages.png`
   fantasy object illustration of a magical relic: a towering hourglass of gold and obsidian with galaxies instead of sand, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hunter's Tally** (relic) - `art/relics/base--relic_hunters_tally.png`
+  fantasy object illustration of a magical relic: a carved stick with two empty notches waiting to be cut, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hunter's Trophy** (relic) - `art/relics/base--relic_hunters_trophy.png`
   fantasy object illustration of a magical relic: a carved wooden plaque with a stag skull and a pair of crossed hunting spears, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hunter's Trophy Wall** (relic) - `art/relics/base--relic_hunters_trophy_wall.png`
+  fantasy object illustration of a magical relic: a lodge wall hung with antlers, fangs and painted shields, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Inkwell of Sparks** (relic) - `art/relics/base--relic_inkwell_of_sparks.png`
   fantasy object illustration of a magical relic: a brass inkwell with crackling blue sparks leaping out of the ink, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ironbark Heart** (relic) - `art/relics/base--relic_ironbark_heart.png`
@@ -2604,6 +2608,8 @@
   fantasy object illustration of a magical relic: a cracked black bell dripping green-black ichor, a crow feather tied to its clapper, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Prism Ward** (relic) - `art/relics/base--relic_prism_ward.png`
   fantasy object illustration of a magical relic: a faceted crystal prism throwing rainbow shield-shapes of light, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Proven Blade** (relic) - `art/relics/base--relic_proven_blade.png`
+  fantasy object illustration of a magical relic: a sword etched with the names of three victories, glowing, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quartermaster's Key** (relic) - `art/relics/base--relic_quartermasters_key.png`
   fantasy object illustration of a magical relic: a large iron key with a tag stamped with an anvil, hanging from a ring of smaller keys, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quilled Mantle** (relic) - `art/relics/base--relic_quilled_mantle.png`
@@ -2654,6 +2660,8 @@
   fantasy object illustration of a magical relic: a short beeswax candle with a sparking violet flame, a quill stuck in the wax, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Seed Satchel** (relic) - `art/relics/base--relic_seed_satchel.png`
   fantasy object illustration of a magical relic: a cloth satchel spilling glowing green seeds that sprout as they fall, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Seven-League Boots** (relic) - `art/relics/base--relic_seven_league_boots.png`
+  fantasy object illustration of a magical relic: winged boots striding over a whole mountain range in one step, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shepherd's Bell** (relic) - `art/relics/base--relic_shepherds_bell.png`
   fantasy object illustration of a magical relic: a small dented sheep bell on a leather strap, wisps of pale fog spilling out of it, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Shrouded Lens** (relic) - `art/relics/base--relic_shrouded_lens.png`
@@ -2728,10 +2736,22 @@
   fantasy object illustration of a magical relic called tyrant's seal, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Unbound Index** (relic) - `art/relics/base--relic_unbound_index.png`
   fantasy object illustration of a magical relic: a thick book whose spine has burst, loose pages flying out and dissolving into dust, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Unbroken Aegis** (relic) - `art/relics/base--relic_unbroken_aegis.png`
+  fantasy object illustration of a magical relic: a gleaming shield wrapped in a ring of pale light, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Unproven Blade** (relic) - `art/relics/base--relic_unproven_blade.png`
+  fantasy object illustration of a magical relic: a plain unadorned sword with a blank, unmarked blade, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Untested Shield** (relic) - `art/relics/base--relic_untested_shield.png`
+  fantasy object illustration of a magical relic: a fresh round shield with clean, unscratched paint, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Usurper's Crown** (relic) - `art/relics/base--relic_usurpers_crown.png`
+  fantasy object illustration of a magical relic: a toppled king's crown resting on a new throne, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Usurper's Signet** (relic) - `art/relics/base--relic_usurpers_signet.png`
+  fantasy object illustration of a magical relic: a stolen signet ring on a broken chain, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Vanguard Horn** (relic) - `art/relics/base--relic_vanguard_horn.png`
   fantasy object illustration of a magical relic: a long brass war horn with a red and gold banner hanging from it, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Vat Core** (relic) - `art/relics/base--relic_vat_core.png`
   fantasy object illustration of a magical relic called vat core, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Wanderer's Boots** (relic) - `art/relics/base--relic_wanderers_boots.png`
+  fantasy object illustration of a magical relic: a pair of worn travel boots caked in road dust, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **War Chest** (relic) - `art/relics/base--relic_war_chest.png`
   fantasy object illustration of a magical relic: an iron-banded chest overflowing with coin, its lock smashed, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **War Drum of Legions** (relic) - `art/relics/base--relic_war_drum_of_legions.png`

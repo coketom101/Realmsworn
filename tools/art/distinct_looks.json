@@ -30,5 +30,15 @@
   "base:relic_bounty_writ": "a nailed-up bounty poster with a wax seal and gold coins",
   "base:relic_war_chest": "an iron-banded chest overflowing with coin, its lock smashed",
   "base:relic_cracked_crown": "a golden crown split down the middle, still glowing",
-  "base:relic_ember_pact": "a contract scorched at the edges, signed in glowing ember"
+  "base:relic_ember_pact": "a contract scorched at the edges, signed in glowing ember",
+  "base:relic_unproven_blade": "a plain unadorned sword with a blank, unmarked blade",
+  "base:relic_untested_shield": "a fresh round shield with clean, unscratched paint",
+  "base:relic_hunters_tally": "a carved stick with two empty notches waiting to be cut",
+  "base:relic_usurpers_signet": "a stolen signet ring on a broken chain",
+  "base:relic_wanderers_boots": "a pair of worn travel boots caked in road dust",
+  "base:relic_proven_blade": "a sword etched with the names of three victories, glowing",
+  "base:relic_unbroken_aegis": "a gleaming shield wrapped in a ring of pale light",
+  "base:relic_hunters_trophy_wall": "a lodge wall hung with antlers, fangs and painted shields",
+  "base:relic_usurpers_crown": "a toppled king's crown resting on a new throne",
+  "base:relic_seven_league_boots": "winged boots striding over a whole mountain range in one step"
 }

@@ -156,6 +156,11 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
         for a in r["abilities"]:
             sub("ability", a, r["id"])
             refs(a.get("effects", []), r["id"], None)
+    for r in relics:  # quest relics (AdventureRun._quest_relics)
+        q = r.get("quest")
+        if q is not None and (not isinstance(q, dict) or q.get("goal", "wins") not in ("wins", "flawless", "elite", "boss")
+                              or not (isinstance(q.get("count", 1), int) and 1 <= q.get("count", 1) <= 9) or q.get("becomes") not in relic_ids):
+            errors.append(f"{r['id']}: quest needs {{goal: wins, flawless, elite or boss, count: 1 to 9, becomes: a known relic}}")
     templates = {}
     for t in progression:
         templates[t["id"]] = t

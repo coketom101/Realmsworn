@@ -682,6 +682,11 @@ func _power_rules(p, extra):
 			_err("oath needs {becomes: a known power, wins: 1 to 9}")
 	if p.has("vow_of") and not _has(null, p["vow_of"], extra, "powers"):
 		_err("vow_of names an unknown power")
+	# Quest relics (AdventureRun._quest_relics): {"goal": wins/flawless/elite/boss, "count": 1-9, "becomes": <relic id>}.
+	if p.has("quest"):
+		var q = p["quest"]
+		if typeof(q) != TYPE_DICTIONARY or not str(q.get("goal", "wins")) in ["wins", "flawless", "elite", "boss"] or not _int_range(q.get("count", 1), 1, 9) or not _has(null, q.get("becomes", ""), extra, "relics"):
+			_err("quest needs {goal: wins, flawless, elite or boss, count: 1 to 9, becomes: a known relic}")
 	for key in ["on_gain", "after_win", "start_bonus", "after_elite", "after_boss"]:
 		if p.has(key):
 			if typeof(p[key]) != TYPE_DICTIONARY:

@@ -4394,6 +4394,7 @@ band   kind    cards  items  made for it
 - Map relics: relic fields `run`, `after_elite` and `after_boss` now work like a power's (AdventureRun.run_rule, finish_combat); each map relic also has a battle half.
 - Identity items: item field `adds_subtypes` (CardDB._apply_item; schema, Godot validator) makes a unit a Knight, Beast, Pirate, Wraith, Smith, Mage or Soldier too, each with a rule of its own; Patchwork Heraldry adds four.
 - Spell and landmark items: Encore Ribbon (costs 1 more, the spell happens twice), Tithe Glyph, Cornerstone Rune, Beacon Brazier.
+- Quest relics (direction 11): relic field `quest` {goal, count, becomes}; five quest relics (Unproven Blade, Untested Shield, Hunter's Tally, Usurper's Signet, Wanderer's Boots) turn into finished epic versions for the rest of the run (AdventureRun._quest_relics, quest_progress; the hover panel shows "Quest relic, n of m" and the finished text). 10 more icons ($0.25).
 - Tests tests/suites/distinct_items.gd.
 
 ## 4-star verbs (2026-12-10, uniqueness report direction 5)

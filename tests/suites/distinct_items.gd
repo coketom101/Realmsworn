@@ -61,3 +61,33 @@ func test_price_items_carry_their_price():
 	check(int(d.cards[yoke]["cost"]) == int(d.cards["base:recruit"]["cost"]) + 3, "Titan's Yoke costs 3 more")
 	check(d.why_no_item("base:champ_veyra", "base:item_titans_yoke") != "", "the Yoke never goes on a champion")
 	completed = true
+
+# Quest relics (direction 11): a relic with "quest" counts the wins that meet its goal and turns into its finished
+# version at the last one; a levelled one keeps its level.
+func test_quest_relics_finish_and_turn():
+	var run = AdventureRun.new(db)
+	run.start(ADV, CHAMP, 5)
+	run.state["relics"].append("base:relic_unproven_blade")
+	run.state["relics"].append("base:relic_hunters_tally")
+	run.state["relics"].append("base:relic_untested_shield+3")
+	check(run.quest_progress("base:relic_unproven_blade") == [0, 3], "a fresh quest is 0 of 3")
+	var fight = _stop(run, "encounter")
+	for i in range(3):
+		run.state["node"] = fight
+		run.state["status"] = "combat"
+		# Nexus ends lower: a win, but not flawless.
+		run.finish_combat(0, int(run.state["nexus"]) - 1)
+		if i == 1:
+			check(run.quest_progress("base:relic_unproven_blade") == [2, 3], "two wins counted")
+	check(run.state["relics"].has("base:relic_proven_blade"), "the Blade is Proven after 3 wins")
+	check(not run.state["relics"].has("base:relic_unproven_blade"), "the unproven one is gone")
+	check(run.state["relics"].has("base:relic_hunters_tally"), "plain wins do not count for an elite quest")
+	check(run.quest_progress("base:relic_hunters_tally") == [0, 2], "the Tally waits for elites")
+	check(run.state["relics"].has("base:relic_untested_shield+3"), "wins that were not flawless do not count")
+	for i in range(2):
+		run.state["node"] = fight
+		run.state["status"] = "combat"
+		run.finish_combat(0, int(run.state["nexus"]))
+	check(run.state["relics"].has("base:relic_unbroken_aegis+3"), "two flawless wins: the Aegis, still level 3")
+	check(db.ability_source("base:relic_unbroken_aegis+3") != null, "the levelled finished relic builds")
+	completed = true

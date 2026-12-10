@@ -288,7 +288,13 @@
     "sleepwalker": "a sleepwalker in a nightgown drifting between the tents, eyes closed",
     "yawn": "a huge painted mouth on a sideshow banner caught mid-yawn",
     "fire_breather": "a sideshow performer spraying a cone of fire into the night",
-    "ignite": "a dropped torch catching on a tent rope"
+    "ignite": "a dropped torch catching on a tent rope",
+    "big_top_strongman": "an enormous moustached strongman in a striped leotard lifting a wagon over his head under a tattered big top",
+    "ringmaster_of_ruin": "a gaunt ringmaster in a moth-eaten tailcoat cracking a whip as the spotlights swing toward him",
+    "carousel_colossus": "a giant carousel walking on its painted horses' legs across a moonlit fairground",
+    "tightrope_titan": "a towering stilt-walker balancing on a high wire between two crooked circus poles",
+    "jack_in_the_box_giant": "a huge grinning jack-in-the-box springing out of a cracked crate in a burst of confetti",
+    "elephant_of_the_grand_parade": "a great painted circus elephant in a jewelled headdress leading a ghostly night parade"
   },
   "relics": {
     "relic_bundle_of_strings": "a bundle of frayed balloon strings tied with a brass ring",

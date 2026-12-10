@@ -156,7 +156,10 @@
   "block_apprentice": "a young executioner sharpening a heavy axe",
   "sentencing": "a judge's gavel striking down in a dark court",
   "grim_headsman": "a towering hooded headsman on a scaffold",
-  "public_execution": "a crowd gathered before a scaffold at dawn"
+  "public_execution": "a crowd gathered before a scaffold at dawn",
+  "agony_engine": "a monstrous spiked torture engine of iron and bone rolling through a burning wasteland",
+  "torment_warlord": "a warlord in barbed armour raising a flail as screams rise around him",
+  "flayed_titan": "a raw-muscled titan wrapped in chains, roaring as wounds close with red light"
  },
  "relics": {
   "relic_vial_of_tears": "a small crystal vial filled with glowing violet tears, sealed with black wax and a silver thorn",

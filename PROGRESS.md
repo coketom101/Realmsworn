@@ -4222,3 +4222,8 @@ band   kind    cards  items  made for it
   Autumn Harvest had lost theirs in the 2026-12-06 pass.
 - Tools that write entries put the same words in (card_wording.reword); everywhere_pass keeps its own length guard so
   no effect changes; champion_buffs accepts the rewritten texts. Pictures: /mnt/project-files/screenshots/card-text/.
+## Big units batch 1 (2026-12-10, Riot curve check follow-up)
+- The Riot curve check found cards costing 6+ were about 6% of our player units against 19% of the original game's followers. Thomas chose to lift each region to about 12% first, plus The Hollow Carnival (it had none) and two for The Drake Clans.
+- `tools/big_units_batch1.py` writes 107 reward-pool units costing 6-8 (`content/<pack>/cards/big_units1.json` in base, beyond, hellbreak, forgotten, astra_elight and astra_torment). 21 of them are plain big bodies (keywords only). The rest have one simple effect. Every card scores 1.0-1.46 on card_curve.
+- After the script, everywhere_pass.py and uncap_pass.py ran on the new files. The JSON is the source of truth: re-running the script undoes those passes, so run both again afterwards.
+- Pictures: 107 low-quality OpenAI cards ($2.04, ledger openai_run/big_units_ledger.jsonl). The Balanced card sheet was refreshed (tools/card_sheet.py). Big units are now 10.3% of player units, and region-less pack cards dilute the share.

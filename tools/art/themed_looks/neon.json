@@ -173,7 +173,13 @@
   "chrome_upgrade": "a gleaming new chrome arm being lowered by a robotic crane onto a patient in a clean white clinic",
   "citywide_blackout": "the whole neon skyline of a megacity going dark block by block, one last sign flickering out",
   "noodle_cook": "a cook with four chrome arms tossing noodles at a steaming street stall under a neon dragon sign",
-  "data_heist": "a runner downloading glowing files from a vault of floating data cubes before the alarms go off"
+  "data_heist": "a runner downloading glowing files from a vault of floating data cubes before the alarms go off",
+  "arcology_warframe": "a giant armoured warframe mech stomping between neon megatowers in the rain",
+  "netrunner_overlord": "a netrunner in a throne of cables jacking into a glowing city grid, eyes full of code",
+  "chrome_enforcer": "a chrome-plated cyborg enforcer cracking his neck under a flickering neon sign",
+  "drone_carrier": "a hovering drone carrier launching a swarm of small attack drones over a neon street",
+  "synth_diva": "a synthetic pop idol singing on a holographic stage as the crowd's lights rise",
+  "megacorp_titan": "a corporate titan mech bearing a glowing logo-less sigil, firing a beam over the skyline"
  },
  "style": "paint",
  "theme": "cyberpunk megacity theme of an invented future city, rain-slick streets, towering chrome arcologies, glowing neon signs in magenta and cyan, holographic adverts, cables and steam",

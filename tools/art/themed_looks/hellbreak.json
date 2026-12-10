@@ -306,7 +306,17 @@
     "club_moth": "a swirl of crimson moths around a neon club sign",
     "spotlight": "a red spotlight pinning a demon in place on stage",
     "rail_rat": "a rat-like demon riding a sparking rail",
-    "signal_failure": "a broken red signal light flickering over a dark tunnel"
+    "signal_failure": "a broken red signal light flickering over a dark tunnel",
+    "brimstone_juggernaut": "a towering horned fiend of cracked brimstone stomping down a rain-soaked neon street, fire in its cracks",
+    "gatewarden_hulk": "a hulking demon in chains guarding a burning gate in an alley, arms crossed",
+    "hellmouth_tyrant": "a crowned demon tyrant rising out of a fiery crack in a city street, shockwave of flame",
+    "veteran_demon_hunter": "a scarred veteran hunter in a long coat reloading twin pistols over a smoking demon",
+    "hunters_lodge_elder": "a grizzled elder hunter handing out blessed blades in a candle-lit backroom bar",
+    "infernal_familiar_queen": "a winged demon familiar queen splitting into a glowing twin above a rooftop",
+    "pit_gaoler": "a demon jailer swinging a chain hook that snares a fleeing figure in hellfire",
+    "silver_cross_paladin": "a holy demon hunter with a silver greatsword glowing white, cutting through a horde",
+    "sinbound_colossus": "a colossal demon bound in glowing runic chains, pulling them taut",
+    "night_market_broker": "a sharp-suited demon broker in a neon night market, offering a glowing contract"
   },
   "relics": {
     "relic_lucky_bottle_cap": "a bent bottle cap on a leather cord with a tiny glowing demon eye in its centre",

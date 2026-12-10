@@ -1,0 +1,103 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "astra_elight:radiant_bastion",
+   "name": "Radiant Bastion",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 11,
+   "keywords": [
+    "tough",
+    "barrier"
+   ],
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:pilgrim_host",
+   "name": "Host of Pilgrims",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 3
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Heal all allies 3 and grant them +1|+1.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "pilgrim"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:dawnbringer_seraph",
+   "name": "Dawnbringer Seraph",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 8,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Nexus Strike: Heal your Nexus 3 and draw 1.",
+   "rarity": "epic",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  }
+ ]
+}

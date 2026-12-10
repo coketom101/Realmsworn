@@ -156,7 +156,10 @@
   "standard_page": "a young page holding a tall battle banner",
   "stand_your_ground": "soldiers locking shields in a muddy trench",
   "old_siege_veteran": "a scarred veteran charging with a broken banner",
-  "unbroken": "a battered banner still standing on a hill at dawn"
+  "unbroken": "a battered banner still standing on a hill at dawn",
+  "radiant_bastion": "a towering radiant templar in gold plate holding a great shield of light",
+  "pilgrim_host": "a great procession of pilgrims with lanterns climbing toward a shining cathedral",
+  "dawnbringer_seraph": "a six-winged seraph descending at dawn, light spilling over an army below"
  },
  "relics": {
   "relic_ampulla": "a small golden ampulla flask of holy oil with a jewelled stopper, glowing softly",

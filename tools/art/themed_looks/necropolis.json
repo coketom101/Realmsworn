@@ -211,7 +211,10 @@
   "dung_roller": "a large beetle rolling a golden ball across the sand",
   "swarm_rises": "glowing scarabs crawling out of the sand at dawn",
   "beetle_queen": "a giant golden scarab queen in a temple chamber",
-  "golden_shell": "scarabs with shells turning to pure gold"
+  "golden_shell": "scarabs with shells turning to pure gold",
+  "colossus_of_the_sands": "a gigantic sandstone colossus with a gold headdress waking beside a buried tomb",
+  "tomb_king_reborn": "a mummified king in gold rising from a sarcophagus as wrapped servants stir",
+  "sun_barge_guardian": "a falcon-headed guardian on a golden barge sailing a river of light"
  },
  "relics": {
   "relic_jar_lid": "a gilded jar lid shaped like a stylised falcon head, a little golden light shining from beneath it",

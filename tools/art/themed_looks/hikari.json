@@ -253,7 +253,11 @@
   "mirror_practice": "a student copying the stance of her reflection in a tall dojo mirror, both glowing faintly",
   "pilgrim_choir": "a school choir in robes singing on the shrine steps at dusk, lanterns in their hands",
   "paper_omamori": "a little paper good-luck charm in a silk pouch, glowing softly",
-  "lantern_bearer": "an academy student carrying a paper lantern up a dark stairway"
+  "lantern_bearer": "an academy student carrying a paper lantern up a dark stairway",
+  "student_council_mecha": "a towering white-and-gold school mecha with a student council crest, standing over the school roof",
+  "transfer_student_legend": "a confident new student striding through the school gate as blossoms swirl around her",
+  "school_festival_colossus": "a giant festival float mecha decorated with lanterns and paper streamers at a night festival",
+  "headmistress_of_hikari": "a stern elegant headmistress in a long coat on the school balcony at sunset"
  },
  "relics": {
   "relic_wardens_bookmark": "a long silk bookmark with a brass key charm and a glowing brush-written seal mark",

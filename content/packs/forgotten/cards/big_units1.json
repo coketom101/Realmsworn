@@ -1,0 +1,200 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "forgotten:great_wolfhound",
+   "name": "Great Wolfhound",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "challenger"
+   ],
+   "rarity": "common",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin",
+    "dog"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  },
+  {
+   "id": "forgotten:old_family_oak",
+   "name": "The Family Oak",
+   "type": "unit",
+   "cost": 8,
+   "power": 6,
+   "health": 11,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your other allies +1|+1.",
+   "rarity": "epic",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin",
+    "household"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  },
+  {
+   "id": "forgotten:grandmother_of_the_street",
+   "name": "Matriarch of the Street",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 3
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Heal all allies 3. Draw 1.",
+   "rarity": "rare",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  },
+  {
+   "id": "forgotten:workshop_contraption",
+   "name": "Garage Contraption",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies Barrier this round.",
+   "rarity": "rare",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin",
+    "gizmo"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  },
+  {
+   "id": "forgotten:hearth_keeper",
+   "name": "Hearth Keeper",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Heal your Nexus 2.",
+   "rarity": "common",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin",
+    "household"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  },
+  {
+   "id": "forgotten:neighbourhood_watch",
+   "name": "Neighbourhood Watch",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 10,
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally survives damage, grant it +1|+1.",
+   "rarity": "rare",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  }
+ ]
+}

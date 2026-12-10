@@ -1,6 +1,7 @@
 extends RefCounted
 # Adventure screens: map, rewards, shop, healer, events and the end of a run.
 # Like the combat screen, these only read the run state and call AdventureRun methods.
+const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
@@ -451,6 +452,8 @@ func _build_sidebar(side):
 		for id in s["curses"]:
 			texts.append("%s: %s" % [db().curses.get(id, {}).get("name", id), db().curses.get(id, {}).get("text", "")])
 		_hover(cl, "\n".join(PackedStringArray(texts)))
+	if str(s.get("share_code", "")) != "":   # the run's shareable code (src/adventure/run_code.gd)
+		RunCodePanel.code_row(ui, side, s["share_code"])
 	var owned = s["powers"] + s.get("relics", [])
 	side.add_child(UITheme.SectionTitle.new("Powers and relics", str(owned.size()) if not owned.is_empty() else ""))
 	if owned.is_empty():

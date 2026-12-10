@@ -4,6 +4,7 @@ extends RefCounted
 # The rules live in src/progression/run_history.gd and src/progression/run_recap.gd.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
+const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 
 const RESULTS = [["", "All runs"], ["won", "Won"], ["lost", "Lost"], ["abandoned", "Abandoned"]]
 
@@ -154,6 +155,8 @@ func _recap(v, r):
 		UITheme.caption(ui._add_label(v, sec[0], 12))
 		var text = ui._add_label(v, "\n".join(PackedStringArray(sec[1])) if sec[0] in ["BATTLES", "BEST PLAYS"] else ", ".join(PackedStringArray(sec[1])), 13, UITheme.TEXT)
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if str(r.get("code", "")) != "":   # play it again, or send it to a friend (src/adventure/run_code.gd)
+		RunCodePanel.code_row(ui, v, r["code"])
 
 func _champ_art(card_id):
 	var box = Control.new()

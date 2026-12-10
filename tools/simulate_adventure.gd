@@ -332,7 +332,9 @@ func _initialize():
 						first_battles += 1 if firsts + seconds > 0 else 0
 						second_battles += 1 if seconds > 0 else 0
 					"reward":
-						run.choose_reward(0)
+						# Oaths are optional: sims skip them unless `oaths` is given (keeps balance baselines).
+						var oath_offer = str(run.state["offer"].get("pool", "")) == "oaths"
+						run.choose_reward(-1 if oath_offer and not args.has("oaths") else 0)
 					"defeated":
 						run.use_revive()
 					"draft":

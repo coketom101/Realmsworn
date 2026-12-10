@@ -15,10 +15,10 @@
         "beyond:nine_tailed_matron": 2,
         "beyond:shrine_of_lanterns": 1,
         "beyond:foxfire_bloom": 1,
-        "beyond:fox_lantern": 1,
         "beyond:lantern_festival": 1,
         "beyond:nine_tail_elder": 1,
-        "beyond:wisp_trail": 1
+        "beyond:wisp_trail": 1,
+        "beyond:great_tengu": 1
       }
     },
     {
@@ -36,9 +36,9 @@
         "beyond:tea_house": 1,
         "beyond:the_long_ceremony": 1,
         "beyond:garden_guardian": 1,
-        "beyond:quiet_moment": 1,
         "beyond:still_pond": 1,
-        "beyond:tea_attendant": 1
+        "beyond:tea_attendant": 1,
+        "beyond:shogun_of_the_tides": 1
       }
     },
     {
@@ -55,9 +55,9 @@
         "beyond:master_gardener": 2,
         "beyond:moss_garden": 1,
         "beyond:thousand_year_tree": 1,
-        "beyond:bonsai_keeper": 1,
         "beyond:careful_trim": 1,
-        "beyond:grove_elder": 1
+        "beyond:grove_elder": 1,
+        "beyond:shogun_of_the_tides": 1
       }
     }
   ]

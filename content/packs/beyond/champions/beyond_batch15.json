@@ -119,6 +119,9 @@
       "synergies": [
         "base:syn_death",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "beyond:banshee_queen"
       ]
     },
     {
@@ -239,6 +242,9 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_healing"
+      ],
+      "reward_cards": [
+        "beyond:chapel_acolyte"
       ]
     },
     {
@@ -359,6 +365,9 @@
       "synergies": [
         "base:syn_death",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "beyond:murder_of_crows"
       ]
     },
     {
@@ -479,6 +488,9 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:gargoyle_pup"
       ]
     }
   ]

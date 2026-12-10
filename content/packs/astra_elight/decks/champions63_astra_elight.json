@@ -16,7 +16,8 @@
         "astra_elight:death_knell": 2,
         "astra_elight:bell_choir_martyr": 2,
         "astra_elight:candle_bearer": 2,
-        "astra_elight:ring_for_the_fallen": 2
+        "astra_elight:ring_for_the_fallen": 1,
+        "astra_elight:grand_pilgrimage": 1
       }
     },
     {
@@ -34,7 +35,8 @@
         "astra_elight:blessing_of_the_anvil": 2,
         "astra_elight:saints_hammer": 2,
         "astra_elight:abbey_squire": 2,
-        "astra_elight:temper_the_blade": 2
+        "astra_elight:temper_the_blade": 1,
+        "astra_elight:grand_pilgrimage": 1
       }
     },
     {
@@ -47,12 +49,13 @@
         "astra_elight:crescendo": 2,
         "astra_elight:choir_novice": 2,
         "astra_elight:cantor_of_the_order": 2,
-        "astra_elight:chorister_knight": 2,
+        "astra_elight:chorister_knight": 1,
         "astra_elight:antiphon": 2,
         "astra_elight:organ_master": 2,
         "astra_elight:rising_note": 2,
         "astra_elight:canticle": 2,
-        "astra_elight:psalm_of_steel": 2
+        "astra_elight:psalm_of_steel": 2,
+        "astra_elight:grand_pilgrimage": 1
       }
     },
     {
@@ -70,7 +73,8 @@
         "astra_elight:night_patrol": 2,
         "astra_elight:light_the_way": 2,
         "astra_elight:torch_runner": 2,
-        "astra_elight:shieldbearer_of_dawn": 2
+        "astra_elight:shieldbearer_of_dawn": 1,
+        "astra_elight:radiant_bastion": 1
       }
     }
   ]

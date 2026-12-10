@@ -14,9 +14,10 @@
         "expansion1:nesting_hare": 2,
         "expansion1:burrow_badger": 2,
         "expansion1:lullaby_of_kin": 2,
-        "expansion1:pine_kit": 2,
+        "expansion1:pine_kit": 1,
         "expansion1:kin_caller": 2,
-        "expansion1:grown_together": 2
+        "expansion1:grown_together": 2,
+        "expansion1:antler_matriarch": 1
       }
     }
   ]

@@ -8,13 +8,14 @@
       "format": "enemy",
       "cards": {
         "base:aldous": 2,
-        "base:chill": 2,
+        "base:chill": 3,
         "base:greyward_pilgrim": 3,
-        "base:duskmarrow_collector": 3,
+        "base:duskmarrow_collector": 1,
+        "base:rift_fiend": 1,
         "base:last_coin": 3,
         "base:mourning_knight": 3,
-        "base:rift_fiend": 3,
-        "base:gloomsworn_reaver": 3
+        "base:gloomsworn_reaver": 3,
+        "base:bloodbound_warlord": 3
       }
     },
     {
@@ -24,13 +25,13 @@
       "format": "enemy",
       "cards": {
         "base:anselm": 2,
-        "base:turning_tide": 2,
+        "base:chill": 1,
         "base:dockside_recruiter": 3,
         "base:tide_pilot": 3,
         "base:salt_cache": 3,
         "base:homeward": 3,
         "base:scribe": 3,
-        "base:sink_the_past": 2
+        "base:dread_admiral": 3
       }
     },
     {
@@ -56,13 +57,12 @@
       "format": "enemy",
       "cards": {
         "base:caius": 2,
-        "base:rift_fiend": 3,
         "base:glassblower": 3,
         "base:shatterlight": 3,
         "base:facet_ward": 3,
-        "base:chant_of_echoes": 1,
-        "base:chill": 2,
-        "base:prism_volley": 3
+        "base:chill": 3,
+        "base:prism_volley": 3,
+        "base:comet_monk": 3
       }
     },
     {
@@ -72,7 +72,7 @@
       "format": "enemy",
       "cards": {
         "base:corvin": 2,
-        "base:bone_wisp": 3,
+        "base:bone_wisp": 2,
         "base:lantern_keeper": 3,
         "base:soul_harvest": 2,
         "base:mourner": 3,
@@ -80,7 +80,8 @@
         "base:bog_lantern": 2,
         "base:barrow_wight": 1,
         "base:corpse_lantern_bearer": 1,
-        "base:fen_bargain": 2
+        "base:fen_bargain": 2,
+        "base:hag_of_the_drowned_wood": 1
       }
     },
     {
@@ -94,8 +95,8 @@
         "base:chill": 3,
         "base:sentinels_ward": 3,
         "base:cairn_echo": 3,
-        "base:hailstone_slinger": 3,
-        "base:last_on_the_pass": 3
+        "base:shield_of_rime": 3,
+        "base:hoarfrost_jarl": 3
       }
     },
     {
@@ -105,13 +106,13 @@
       "format": "enemy",
       "cards": {
         "base:gorm": 2,
-        "base:gluttonous_grub": 1,
-        "base:rift_fiend": 2,
         "base:feast": 3,
         "base:wisp_caller": 3,
         "base:rot_hound": 3,
         "base:witherroot_crawler": 3,
-        "base:bog_glutton": 3
+        "base:bog_glutton": 3,
+        "base:swamp_hydra": 1,
+        "base:reedback_colossus": 2
       }
     },
     {
@@ -121,14 +122,15 @@
       "format": "enemy",
       "cards": {
         "base:grask": 2,
-        "base:steppe_hound": 2,
+        "base:steppe_hound": 1,
         "base:scarred_veteran": 3,
         "base:war_howl": 3,
         "base:trial_pit": 1,
         "base:blood_tithe": 3,
         "base:veincut_initiate": 2,
         "base:bloodmad_thrall": 1,
-        "base:blood_frenzy": 3
+        "base:blood_frenzy": 3,
+        "base:crimson_sentinel": 1
       }
     },
     {
@@ -138,16 +140,17 @@
       "format": "enemy",
       "cards": {
         "base:hesper": 2,
-        "base:catch_the_bolt": 3,
-        "base:storm_kite": 3,
+        "base:catch_the_bolt": 2,
+        "base:storm_kite": 2,
         "base:chill": 3,
         "base:gather_the_storm": 2,
         "base:lightning_rod_keeper": 1,
-        "base:static_jar": 1,
+        "base:static_jar": 2,
         "base:storm_eel": 3,
         "base:thunderhead": 1,
         "base:copper_rod": 1,
-        "base:lamp_warden": 1
+        "base:lamp_warden": 1,
+        "base:maelstrom_serpent": 1
       }
     },
     {
@@ -174,12 +177,12 @@
       "cards": {
         "base:ilse": 2,
         "base:bellrope_acolyte": 3,
-        "base:sunrise_vigil": 3,
+        "base:sunrise_vigil": 1,
         "base:forward_march": 3,
         "base:guiding_star": 3,
         "base:star_touched_acolyte": 3,
-        "base:larks_call": 2,
-        "base:split_light": 1
+        "base:larks_call": 3,
+        "base:starfall_abbot": 2
       }
     },
     {
@@ -209,7 +212,8 @@
         "base:echo_scribe": 3,
         "base:spark": 3,
         "base:gear_sprite": 3,
-        "base:echoing_word": 3
+        "base:echoing_word": 2,
+        "base:silverleaf_monk": 1
       }
     },
     {
@@ -252,11 +256,12 @@
       "cards": {
         "base:mordaunt": 2,
         "base:fog_lamb": 3,
-        "base:rift_fiend": 3,
-        "base:fog_lullaby": 3,
+        "base:fog_lullaby": 2,
+        "base:blot_out": 1,
         "base:chill": 3,
         "base:spectral_hound": 3,
-        "base:crescendo": 3
+        "base:crescendo": 3,
+        "base:fen_drowned_giant": 3
       }
     },
     {
@@ -268,10 +273,10 @@
         "base:nerra": 2,
         "base:powder_imp": 3,
         "base:broadside": 3,
+        "base:unbroken_promise": 2,
         "base:deckhand_cutthroat": 3,
         "base:smugglers_cove": 3,
         "base:tidecallers_summons": 1,
-        "base:sink_the_past": 2,
         "base:reef_cutthroat": 3
       }
     },
@@ -302,11 +307,12 @@
         "base:charm": 1,
         "base:demolish": 1,
         "base:hammerhand_courier": 3,
-        "base:kiln_guard": 3,
+        "base:kiln_guard": 2,
         "base:tempered_duelist": 1,
         "base:tempering_call": 2,
         "base:anvil_sentinel": 1,
-        "base:arm_the_line": 1
+        "base:arm_the_line": 1,
+        "base:runesmith_master": 1
       }
     },
     {
@@ -322,7 +328,7 @@
         "base:abyss_lurker": 3,
         "base:clear_the_clutter": 3,
         "base:abyssal_diver": 3,
-        "base:wash_overboard": 1
+        "base:deep_leviathan": 1
       }
     },
     {
@@ -335,9 +341,10 @@
         "base:kindling_acolyte": 3,
         "base:pyre_offering": 3,
         "base:flicker_moth": 3,
-        "base:bone_wisp": 3,
+        "base:bone_wisp": 2,
         "base:kindle_the_vault": 3,
-        "base:spark_whelp": 3
+        "base:spark_whelp": 3,
+        "base:cinder_golem_foreman": 1
       }
     },
     {
@@ -366,11 +373,10 @@
         "base:sorvane": 2,
         "base:dominion_recruiter": 3,
         "base:spend_the_ranks": 3,
-        "base:unbroken_promise": 3,
         "base:sworn_second": 3,
-        "base:shieldwall_recruit": 2,
-        "base:siege_ballista": 1,
-        "base:twin_blade_adept": 3
+        "base:shieldwall_recruit": 3,
+        "base:gauntlet_thrown": 3,
+        "base:reedback_colossus": 3
       }
     },
     {
@@ -380,14 +386,15 @@
       "format": "enemy",
       "cards": {
         "base:tamsin": 2,
-        "base:gear_sprite": 3,
+        "base:gear_sprite": 2,
         "base:overclock": 2,
         "base:tinker_bench": 2,
         "base:spark": 3,
         "base:shardwright": 3,
         "base:formula_student": 1,
         "base:brass_turret": 2,
-        "base:wind_the_mainspring": 2
+        "base:wind_the_mainspring": 2,
+        "base:grand_inventor_hall": 1
       }
     },
     {
@@ -397,12 +404,12 @@
       "format": "enemy",
       "cards": {
         "base:tibbet": 2,
-        "base:sky_monk": 3,
         "base:whistle_up": 3,
         "base:thicket_elder": 3,
         "base:forward_march": 3,
         "base:bramble_shrew": 3,
-        "base:hedge_wisp": 3
+        "base:hedge_wisp": 3,
+        "base:steelsworn_breaker": 3
       }
     },
     {
@@ -417,8 +424,8 @@
         "base:forward_march": 3,
         "base:tavern_brawler": 3,
         "base:dominion_drummer": 3,
-        "base:orders_from_above": 3,
-        "base:form_the_line": 3
+        "base:form_the_line": 3,
+        "base:reedback_colossus": 3
       }
     },
     {
@@ -446,11 +453,11 @@
         "base:velzhar": 2,
         "base:rift_fiend": 3,
         "base:rift_touch": 3,
-        "base:ashen_lance": 3,
         "base:rift_gate": 3,
         "base:blight_leech": 1,
         "base:rotfly_swarm": 2,
-        "base:night_terrors": 3
+        "base:night_terrors": 3,
+        "base:wraith_lord": 3
       }
     },
     {
@@ -462,11 +469,11 @@
         "base:vesna": 2,
         "base:burn_the_notes": 3,
         "base:ashreader": 2,
-        "base:unbroken_promise": 2,
+        "base:unbroken_promise": 3,
         "base:cinder_hound": 3,
-        "base:chill": 3,
         "base:ash_scrounger": 3,
-        "base:ash_ledger": 3
+        "base:ash_ledger": 3,
+        "base:reedback_colossus": 2
       }
     },
     {
@@ -492,13 +499,14 @@
       "format": "enemy",
       "cards": {
         "base:ysolde": 2,
-        "base:rime_thrall": 2,
+        "base:rime_thrall": 1,
         "base:rime_lance": 2,
         "base:snowbound_seer": 2,
         "base:chill": 3,
         "base:scribe": 3,
         "base:rimeling": 3,
-        "base:rime_vigil": 3
+        "base:rime_vigil": 3,
+        "base:hoarfrost_jarl": 1
       }
     }
   ]

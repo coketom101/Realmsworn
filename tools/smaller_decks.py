@@ -7,7 +7,7 @@ champion's rewards (champion field "reward_cards": they join the card pool of it
                                             cards alone pass TARGET stays over it)
 
 What stays: every champion card copy and every champion spell copy, and any card the champion's own cards or
-entry name (level-up and ability references). What goes first: copies of the cards with the most copies; among
+entry name (level-up and ability references), and one big unit (cost 6-8, tools/starter_big_units.py). What goes first: copies of the cards with the most copies; among
 those, cards many starting decks share (generic cards) before the champion's own, then the weaker card (card
 curve ratio). Every card keeps one copy while that is enough; only then are whole cards cut, generic first.
 Re-run it after anything that rewrites starting decks (roster/expansion/beyond batches, tools/import_astralab.gd,
@@ -23,6 +23,7 @@ import sys
 import card_curve
 
 TARGET = 20
+BIG = (6, 8)   # one unit of this cost stays in every deck (tools/starter_big_units.py)
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(os.path.dirname(HERE), "content")
 
@@ -93,6 +94,11 @@ def plan():
         ids_in({k: v for k, v in ch.items() if k not in ("starter_deck", "support_cards", "reward_cards")}, keep)
         fixed = {cid for cid in deck if db.cards.get(cid, {}).get("champion") or db.cards.get(cid, {}).get("champion_spell_of")
                  or cid in keep}
+        # the deck's big unit stays too (tools/starter_big_units.py, 2026-12-10, Thomas: one big unit per deck)
+        big = [cid for cid in deck if db.cards.get(cid, {}).get("type") == "unit" and not db.cards[cid].get("champion")
+               and BIG[0] <= db.cards[cid].get("cost", 0) <= BIG[1]]
+        if big:
+            fixed.add(max(big, key=lambda cid: (db.cards[cid].get("cost", 0), cid)))
 
         def weight(cid):
             # higher = cut first: generic (shared by many decks) before own, weaker before stronger

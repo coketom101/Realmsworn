@@ -15,8 +15,9 @@
         "expansion1:fog_lookout": 2,
         "expansion1:lift_the_veil": 2,
         "expansion1:grey_cabin_boy": 2,
-        "expansion1:silent_harpooner": 2,
-        "expansion1:false_colours": 2
+        "expansion1:silent_harpooner": 1,
+        "expansion1:false_colours": 2,
+        "base:maelstrom_serpent": 1
       }
     }
   ]

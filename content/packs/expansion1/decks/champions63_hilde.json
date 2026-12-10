@@ -16,7 +16,8 @@
         "expansion1:all_hands": 2,
         "expansion1:oiled_gears": 2,
         "expansion1:apprentice_wright": 2,
-        "expansion1:shield_crew": 2
+        "expansion1:shield_crew": 1,
+        "base:clockwork_juggernaut": 1
       }
     }
   ]

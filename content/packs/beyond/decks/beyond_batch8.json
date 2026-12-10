@@ -16,7 +16,7 @@
         "beyond:inkstone_hermitage": 1,
         "beyond:living_scroll": 1,
         "beyond:ink_flood_scroll": 1,
-        "beyond:ink_wisp": 1
+        "beyond:dragon_of_the_bay": 1
       }
     },
     {
@@ -36,7 +36,7 @@
         "beyond:drum_student": 1,
         "beyond:oni_taiko": 1,
         "beyond:thunder_roll": 1,
-        "beyond:war_rhythm": 1
+        "beyond:shogun_of_the_tides": 1
       }
     },
     {
@@ -53,8 +53,8 @@
         "beyond:wind_monk": 2,
         "beyond:gale_shrine": 1,
         "beyond:great_typhoon": 1,
-        "beyond:storm_monk": 1,
-        "beyond:tailwind": 1
+        "beyond:tailwind": 1,
+        "beyond:great_tengu": 1
       }
     }
   ]

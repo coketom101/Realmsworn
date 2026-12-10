@@ -9,12 +9,13 @@
    "cards": {
     "beyond:juno": 2,
     "beyond:system_crash": 2,
-    "beyond:script_kiddie": 3,
+    "beyond:script_kiddie": 2,
     "beyond:ghost_proxy": 3,
     "beyond:zero_day": 3,
     "beyond:ice_breaker": 3,
     "beyond:relay_tower": 2,
-    "beyond:chrome_phantom": 2
+    "beyond:chrome_phantom": 2,
+    "beyond:ghost_in_the_grid": 1
    }
   },
   {
@@ -27,10 +28,11 @@
     "beyond:redline_punch": 2,
     "beyond:pit_fighter": 3,
     "beyond:chrome_bruiser": 3,
-    "beyond:coolant_shot": 3,
+    "beyond:coolant_shot": 2,
     "beyond:pain_dampener": 3,
     "beyond:arena_hydraulics": 2,
-    "beyond:steel_juggernaut": 2
+    "beyond:steel_juggernaut": 2,
+    "beyond:arcology_warframe": 1
    }
   },
   {
@@ -58,11 +60,12 @@
     "beyond:ines": 2,
     "beyond:emergency_surgery": 2,
     "beyond:street_medic": 3,
-    "beyond:clinic_orderly": 3,
+    "beyond:clinic_orderly": 2,
     "beyond:black_market_ware": 3,
     "beyond:full_conversion": 2,
     "beyond:chrome_mercenary": 3,
-    "beyond:back_alley_clinic": 2
+    "beyond:back_alley_clinic": 2,
+    "beyond:synth_choir": 1
    }
   },
   {
@@ -90,11 +93,12 @@
     "beyond:ozzie": 2,
     "beyond:launch_codes": 2,
     "beyond:scout_drone": 3,
-    "beyond:buzzer_drone": 3,
+    "beyond:buzzer_drone": 2,
     "beyond:repair_drone": 3,
     "beyond:drone_swarm": 3,
     "beyond:drone_hangar": 2,
-    "beyond:gunship_drone": 2
+    "beyond:gunship_drone": 2,
+    "beyond:carrier_drone": 1
    }
   },
   {
@@ -105,12 +109,13 @@
    "cards": {
     "beyond:kaz": 2,
     "beyond:smash_and_dash": 2,
-    "beyond:wheelman": 3,
+    "beyond:wheelman": 2,
     "beyond:bike_courier": 3,
     "beyond:nitro_boost": 3,
     "beyond:street_racer": 3,
     "beyond:neon_raceway": 2,
-    "beyond:armoured_hauler": 2
+    "beyond:armoured_hauler": 2,
+    "beyond:ghost_in_the_grid": 1
    }
   },
   {
@@ -121,12 +126,13 @@
    "cards": {
     "beyond:lumen": 2,
     "beyond:sold_out_show": 2,
-    "beyond:backup_dancer": 3,
+    "beyond:backup_dancer": 2,
     "beyond:hologram_fan": 3,
     "beyond:encore": 3,
     "beyond:light_show": 2,
     "beyond:stage_manager": 3,
-    "beyond:superfan_mob": 2
+    "beyond:superfan_mob": 2,
+    "beyond:megacorp_titan": 1
    }
   },
   {
@@ -157,8 +163,9 @@
     "beyond:worm_drone": 3,
     "beyond:code_injection": 3,
     "beyond:botnet_farm": 2,
-    "beyond:ransomware": 3,
-    "beyond:black_ice": 2
+    "beyond:ransomware": 2,
+    "beyond:black_ice": 2,
+    "beyond:ghost_in_the_grid": 1
    }
   }
  ]

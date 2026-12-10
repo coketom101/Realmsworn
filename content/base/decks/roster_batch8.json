@@ -12,10 +12,11 @@
         "base:greyward_pilgrim": 3,
         "base:duskmarrow_collector": 2,
         "base:last_coin": 3,
-        "base:mourning_knight": 3,
+        "base:mourning_knight": 2,
         "base:steppe_hound": 2,
         "base:gloomsworn_reaver": 2,
-        "base:ferrymans_due": 2
+        "base:ferrymans_due": 2,
+        "base:bloodbound_warlord": 1
       }
     },
     {
@@ -25,14 +26,15 @@
       "format": "starter",
       "cards": {
         "base:mordaunt": 2,
-        "base:fog_lamb": 3,
+        "base:fog_lamb": 2,
         "base:moor_hound": 3,
         "base:shepherds_crook": 1,
         "base:fog_lullaby": 3,
         "base:chill": 2,
         "base:gloomcaller": 2,
         "base:spectral_hound": 2,
-        "base:shepherds_warning": 2
+        "base:shepherds_warning": 2,
+        "base:fen_drowned_giant": 1
       }
     },
     {
@@ -45,10 +47,11 @@
         "base:pawn_ticket": 3,
         "base:keepsake_peddler": 3,
         "base:rainy_day_fund": 3,
-        "base:scribe": 3,
+        "base:scribe": 2,
         "base:magpie_fence": 3,
         "base:brine_swimmer": 2,
-        "base:call_in_favours": 2
+        "base:call_in_favours": 2,
+        "base:dread_admiral": 1
       }
     },
     {
@@ -61,10 +64,11 @@
         "base:loose_thread": 3,
         "base:pattern_apprentice": 3,
         "base:dream_weft": 3,
-        "base:echo_novice": 3,
+        "base:echo_novice": 2,
         "base:tinker_apprentice": 3,
         "base:chain_spark": 2,
-        "base:unravel_and_reweave": 2
+        "base:unravel_and_reweave": 2,
+        "base:chief_artificer": 1
       }
     }
   ]

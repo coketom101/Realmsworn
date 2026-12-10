@@ -121,7 +121,8 @@
         "base:syn_swarm"
       ],
       "reward_cards": [
-        "base:bolt"
+        "base:bolt",
+        "beyond:ink_wisp"
       ]
     },
     {
@@ -243,7 +244,8 @@
         "base:syn_assault"
       ],
       "reward_cards": [
-        "beyond:war_drum_bearer"
+        "beyond:war_drum_bearer",
+        "beyond:war_rhythm"
       ]
     },
     {
@@ -364,6 +366,9 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_evasion"
+      ],
+      "reward_cards": [
+        "beyond:storm_monk"
       ]
     }
   ]

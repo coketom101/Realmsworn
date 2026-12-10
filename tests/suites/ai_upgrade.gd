@@ -310,10 +310,16 @@ func test_normal_and_boss_use_only_public_information():
 	completed = true
 
 func test_new_ai_beats_the_old_ai():
-	var r = Versus.duel(db, func(): return AIPlayer.new("midrange", "normal"), func(): return LegacyAI.new("midrange", "normal"), 80, 500)
+	# 20-card starting decks (overhaul) leave less room to outplay: the margin was 8+ with the old 25-40 card decks.
+	# One run of 80 games swings a lot (2026-12-10: a big unit in every starting deck moved seeds 500-579 from +19 to
+	# 0 while 900, 1300 and 1700 stayed at +15 to +22), so four spread-out runs are added up.
+	var r = {"a": 0, "b": 0, "illegal": 0}
+	for first in [500, 900, 1300, 1700]:
+		var part = Versus.duel(db, func(): return AIPlayer.new("midrange", "normal"), func(): return LegacyAI.new("midrange", "normal"), 80, first)
+		for k in r:
+			r[k] += part[k]
 	check(r["illegal"] == 0, "no illegal moves")
-	# 20-card starting decks (overhaul) leave less room to outplay: the margin was 8+ with the old 25-40 card decks
-	check(r["a"] > r["b"] + 5, "new Normal beats old Normal: %d - %d" % [r["a"], r["b"]])
+	check(r["a"] > r["b"] + 20, "new Normal beats old Normal over 320 games: %d - %d" % [r["a"], r["b"]])
 	var e = Versus.duel(db, func(): return AIPlayer.new("midrange", "easy"), func(): return AIPlayer.new("midrange", "normal"), 30, 700)
 	check(e["a"] < e["b"], "Easy still loses to Normal: %d - %d" % [e["a"], e["b"]])
 	completed = true

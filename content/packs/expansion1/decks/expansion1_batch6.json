@@ -16,9 +16,9 @@
         "expansion1:wake_the_wyrm": 2,
         "expansion1:hush_sentry": 1,
         "expansion1:quiet_steps": 1,
-        "expansion1:rouse_the_wyrm": 1,
         "expansion1:silent_scout": 1,
-        "expansion1:snowfield_decoy": 1
+        "expansion1:snowfield_decoy": 1,
+        "base:hoarfrost_wyrm": 1
       }
     },
     {
@@ -34,10 +34,11 @@
         "expansion1:called_shot": 1,
         "expansion1:pike_sergeant": 3,
         "expansion1:double_bluff": 2,
-        "expansion1:checkmate": 2,
+        "expansion1:checkmate": 1,
         "expansion1:decoy_captain": 1,
         "expansion1:hunch": 1,
-        "expansion1:war_planner": 1
+        "expansion1:war_planner": 1,
+        "base:warhorse_paladin": 1
       }
     }
   ]

@@ -534,7 +534,8 @@
         "base:syn_assault"
       ],
       "reward_cards": [
-        "base:garrison_commander"
+        "base:garrison_commander",
+        "expansion1:militia_captain"
       ]
     }
   ]

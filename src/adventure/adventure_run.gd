@@ -2019,7 +2019,8 @@ func _rarity(kind, id):
 	return db.ability_source(id).get("rarity", "common")
 
 # Item offers are pairs: an item and the deck card it would go on ({"item", "index", "card"}).
-# Each offer picks a different card where it can, and only items that fit some card in the deck.
+# Each offer picks a different card where it can (an item that fits only cards already offered is passed over while
+# another item fits a fresh card), and only items that fit some card in the deck.
 # target "champion" offers only items for the run's champion cards (yours and your supports'); the first offer goes on
 # your own champion whenever an item fits it (2026-12-09, Thomas: these stops nearly always offered the support's card;
 # a random card of 1 + supports champions gave the main champion 1 offer in 2-3, and none once its card was full).
@@ -2039,11 +2040,19 @@ func _roll_item_offers(count, pool_name, target = ""):
 		candidates.erase(pick)
 		var targets = item_targets(pick, target)
 		var fresh = targets.filter(func(i): return not used_cards.has(db.base_of(state["deck"][i])))
+		if fresh.is_empty() and on_main.is_empty() and candidates.any(func(id): return _has_fresh_target(id, target, used_cards)):
+			continue   # it fits only cards already offered (an item for big cards and one big card): offer another item
 		var pool = fresh if not fresh.is_empty() else targets
 		var index = _main_target(pick, target, main_card) if not on_main.is_empty() else pool[rng.next_int(pool.size())]
 		used_cards.append(db.base_of(state["deck"][index]))
 		out.append({"item": pick, "index": index, "card": state["deck"][index]})
 	return out
+
+func _has_fresh_target(item_id, target, used_cards) -> bool:
+	for i in item_targets(item_id, target):
+		if not used_cards.has(db.base_of(state["deck"][i])):
+			return true
+	return false
 
 # The deck position of the main champion's card among the item's targets (-1 when it cannot take the item).
 func _main_target(item_id, target, main_card) -> int:

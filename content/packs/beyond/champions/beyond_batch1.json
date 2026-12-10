@@ -715,6 +715,9 @@
       "synergies": [
         "base:syn_evasion",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "beyond:hidden_blades"
       ]
     },
     {

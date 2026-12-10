@@ -14,10 +14,11 @@
         "beyond:grey_attendant": 2,
         "beyond:archive_of_worlds": 1,
         "beyond:total_comprehension": 1,
-        "beyond:archive_curator": 2,
+        "beyond:archive_curator": 1,
         "beyond:dissect_tactics": 1,
         "beyond:field_xenologist": 1,
-        "beyond:probe_mind": 1
+        "beyond:probe_mind": 1,
+        "beyond:mothership_keeper": 1
       }
     },
     {
@@ -34,10 +35,11 @@
         "beyond:pheromone_call": 2,
         "beyond:brood_spire": 1,
         "beyond:swarm_mind": 1,
-        "beyond:brood_overseer": 2,
+        "beyond:brood_overseer": 1,
         "beyond:hive_call": 1,
         "beyond:needle_drone": 1,
-        "beyond:plated_drone": 1
+        "beyond:plated_drone": 1,
+        "beyond:void_drone_swarmlord": 1
       }
     },
     {
@@ -53,10 +55,11 @@
         "beyond:choir_of_light": 2,
         "beyond:pillar_of_dawn": 1,
         "beyond:apotheosis": 1,
-        "beyond:dawn_acolyte": 2,
+        "beyond:dawn_acolyte": 1,
         "beyond:lift_the_worthy": 1,
         "beyond:radiant_choir": 1,
-        "beyond:starlit_ascent": 1
+        "beyond:starlit_ascent": 1,
+        "beyond:mothership_keeper": 1
       }
     }
   ]

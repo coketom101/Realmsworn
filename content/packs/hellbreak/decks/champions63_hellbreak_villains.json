@@ -16,7 +16,8 @@
         "hellbreak:gilded_contract": 2,
         "hellbreak:vault_guardian": 2,
         "hellbreak:coin_eyed_clerk": 2,
-        "hellbreak:late_fee": 2
+        "hellbreak:late_fee": 1,
+        "hellbreak:gatewarden_hulk": 1
       }
     },
     {
@@ -34,7 +35,8 @@
         "hellbreak:containment_breach": 2,
         "hellbreak:bloodwork_lab": 2,
         "hellbreak:night_nurse": 2,
-        "hellbreak:booster_shot": 2
+        "hellbreak:booster_shot": 1,
+        "hellbreak:brimstone_juggernaut": 1
       }
     },
     {
@@ -52,7 +54,8 @@
         "hellbreak:trap_line": 2,
         "hellbreak:thorn_stalker": 2,
         "hellbreak:park_ranger": 2,
-        "hellbreak:tracking": 2
+        "hellbreak:tracking": 1,
+        "hellbreak:veteran_demon_hunter": 1
       }
     },
     {
@@ -70,7 +73,8 @@
         "hellbreak:one_more_song": 2,
         "hellbreak:dance_floor_fiend": 2,
         "hellbreak:cigarette_girl": 2,
-        "hellbreak:call_and_response": 2
+        "hellbreak:call_and_response": 1,
+        "hellbreak:infernal_familiar_queen": 1
       }
     },
     {
@@ -85,10 +89,11 @@
         "hellbreak:freight_car": 2,
         "hellbreak:third_rail": 2,
         "hellbreak:signal_box": 2,
-        "hellbreak:track_worker": 2,
+        "hellbreak:track_worker": 1,
         "hellbreak:full_steam": 2,
         "hellbreak:ticket_inspector": 2,
-        "hellbreak:coupling": 2
+        "hellbreak:coupling": 2,
+        "hellbreak:gatewarden_hulk": 1
       }
     }
   ]

@@ -15,8 +15,9 @@
         "expansion1:circle_of_salt": 2,
         "expansion1:bog_hag": 2,
         "expansion1:ninefold_chant": 2,
-        "expansion1:bog_lantern": 2,
-        "expansion1:whispered_verse": 2
+        "expansion1:bog_lantern": 1,
+        "expansion1:whispered_verse": 2,
+        "base:mire_lich": 1
       }
     },
     {
@@ -34,7 +35,8 @@
         "expansion1:marginalia": 2,
         "expansion1:erasure": 2,
         "expansion1:quill_imp": 2,
-        "expansion1:ink_footnote": 2
+        "expansion1:ink_footnote": 1,
+        "base:broodheart_matron": 1
       }
     },
     {
@@ -50,9 +52,10 @@
         "expansion1:salt_warden": 2,
         "expansion1:high_tide": 2,
         "expansion1:coral_guardian": 2,
-        "expansion1:sea_spray": 2,
+        "expansion1:sea_spray": 1,
         "expansion1:harbour_nurse": 2,
-        "expansion1:rising_water": 2
+        "expansion1:rising_water": 2,
+        "expansion1:reef_colossus": 1
       }
     },
     {
@@ -67,10 +70,11 @@
         "expansion1:bell_ringer": 2,
         "expansion1:salvage": 2,
         "expansion1:undertow": 2,
-        "expansion1:wreck_diver": 2,
+        "expansion1:wreck_diver": 1,
         "expansion1:tidal_haul": 2,
         "expansion1:barnacle_brute": 2,
-        "expansion1:flotsam_and_jetsam": 2
+        "expansion1:flotsam_and_jetsam": 2,
+        "base:reefback_kraken": 1
       }
     }
   ]

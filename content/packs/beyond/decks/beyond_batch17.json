@@ -15,8 +15,8 @@
         "beyond:great_sphinx": 2,
         "beyond:hall_of_riddles": 1,
         "beyond:the_last_riddle": 1,
-        "beyond:ancient_answer": 1,
-        "beyond:oracle_sphinx": 1
+        "beyond:oracle_sphinx": 1,
+        "beyond:colossus_of_the_sands": 1
       }
     },
     {
@@ -33,8 +33,8 @@
         "beyond:star_barge_rower": 2,
         "beyond:hall_of_hours": 1,
         "beyond:the_twelfth_hour": 1,
-        "beyond:final_hour": 1,
-        "beyond:hourglass_watcher": 1
+        "beyond:hourglass_watcher": 1,
+        "beyond:dune_colossus": 1
       }
     },
     {
@@ -52,7 +52,7 @@
         "beyond:cat_shrine": 1,
         "beyond:the_night_hunt": 1,
         "beyond:cats_grace": 1,
-        "beyond:lioness_guard": 1
+        "beyond:dune_colossus": 1
       }
     }
   ]

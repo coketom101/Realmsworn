@@ -32,9 +32,10 @@
         "expansion1:honeycomb": 2,
         "expansion1:village_dog": 2,
         "expansion1:thicket_guard": 2,
-        "expansion1:hedge_path": 2,
+        "expansion1:hedge_path": 1,
         "expansion1:burrow_kit": 2,
-        "expansion1:acorn_cache": 2
+        "expansion1:acorn_cache": 2,
+        "base:primal_stag_lord": 1
       }
     },
     {
@@ -48,11 +49,12 @@
         "expansion1:puffball": 2,
         "expansion1:mycelium_crawler": 2,
         "expansion1:toadstool_guard": 2,
-        "expansion1:rot_feeder": 2,
+        "expansion1:rot_feeder": 1,
         "expansion1:spore_cloud": 2,
         "expansion1:shelf_fungus_knight": 2,
         "expansion1:gloom_cap": 2,
-        "expansion1:rich_compost": 2
+        "expansion1:rich_compost": 2,
+        "expansion1:rotwood_hulk": 1
       }
     }
   ]

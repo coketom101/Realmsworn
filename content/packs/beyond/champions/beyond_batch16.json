@@ -119,6 +119,9 @@
       "synergies": [
         "base:syn_death",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "beyond:canopic_jar_bearer"
       ]
     },
     {
@@ -238,6 +241,9 @@
       "synergies": [
         "base:syn_evasion",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "beyond:blinding_storm"
       ]
     },
     {
@@ -358,6 +364,9 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:raise_pillar"
       ]
     },
     {
@@ -480,7 +489,8 @@
       ],
       "reward_cards": [
         "base:bolt",
-        "beyond:noon_blaze"
+        "beyond:noon_blaze",
+        "beyond:ray_of_ra"
       ]
     }
   ]

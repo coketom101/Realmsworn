@@ -15,8 +15,9 @@
         "forgotten:dog_walker": 2,
         "forgotten:park_regular": 2,
         "forgotten:cosy_blanket": 2,
-        "forgotten:rescue_pup": 2,
-        "forgotten:groomer": 2
+        "forgotten:rescue_pup": 1,
+        "forgotten:groomer": 2,
+        "forgotten:old_family_oak": 1
       }
     },
     {
@@ -33,8 +34,9 @@
         "forgotten:convention_cosplayer": 2,
         "forgotten:patient_roommate": 2,
         "forgotten:apology_cake": 2,
-        "forgotten:game_night_host": 2,
-        "forgotten:loyal_best_mate": 2
+        "forgotten:game_night_host": 1,
+        "forgotten:loyal_best_mate": 2,
+        "forgotten:family_reunion": 1
       }
     },
     {
@@ -50,9 +52,10 @@
         "forgotten:sketchbook": 2,
         "forgotten:duct_tape": 2,
         "forgotten:science_fair_kid": 2,
-        "forgotten:remote_control": 2,
+        "forgotten:remote_control": 1,
         "forgotten:scrap_collector": 2,
-        "forgotten:glue_gun": 2
+        "forgotten:glue_gun": 2,
+        "forgotten:old_family_oak": 1
       }
     },
     {
@@ -66,11 +69,12 @@
         "forgotten:make_a_point": 2,
         "forgotten:designer_handbag": 2,
         "forgotten:lady_who_lunches": 2,
-        "forgotten:concierge": 2,
+        "forgotten:concierge": 1,
         "forgotten:personal_shopper": 2,
         "forgotten:diamond_earrings": 2,
         "forgotten:stubborn_neighbour": 2,
-        "forgotten:strongly_worded_letter": 2
+        "forgotten:strongly_worded_letter": 2,
+        "forgotten:old_family_oak": 1
       }
     }
   ]

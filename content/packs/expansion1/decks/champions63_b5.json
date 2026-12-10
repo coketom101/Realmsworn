@@ -15,8 +15,9 @@
         "expansion1:sky_reading": 2,
         "expansion1:storm_acolyte": 2,
         "expansion1:cloud_herald": 2,
-        "expansion1:rain_dancer": 2,
-        "expansion1:squall": 2
+        "expansion1:rain_dancer": 1,
+        "expansion1:squall": 2,
+        "base:starlit_guardian": 1
       }
     },
     {
@@ -34,7 +35,8 @@
         "expansion1:star_chart": 2,
         "expansion1:falling_star": 2,
         "expansion1:moon_moth": 2,
-        "expansion1:astral_guide": 2
+        "expansion1:astral_guide": 1,
+        "base:nebula_dragon": 1
       }
     },
     {
@@ -52,7 +54,8 @@
         "expansion1:silver_glimpse": 2,
         "expansion1:brother_of_the_gate": 2,
         "expansion1:silver_acolyte": 2,
-        "expansion1:turn_aside": 2
+        "expansion1:turn_aside": 1,
+        "base:starlit_guardian": 1
       }
     }
   ]

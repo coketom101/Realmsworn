@@ -361,7 +361,8 @@
         "base:syn_engine"
       ],
       "reward_cards": [
-        "base:bolt"
+        "base:bolt",
+        "beyond:double_dose"
       ]
     }
   ]

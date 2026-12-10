@@ -133,7 +133,8 @@
         "base:syn_engine"
       ],
       "reward_cards": [
-        "base:greyhollow_sentinel"
+        "base:greyhollow_sentinel",
+        "expansion1:debt_collector"
       ]
     },
     {
@@ -267,7 +268,8 @@
         "base:syn_death"
       ],
       "reward_cards": [
-        "base:greyhollow_sentinel"
+        "base:greyhollow_sentinel",
+        "expansion1:kiln_tutor"
       ]
     },
     {

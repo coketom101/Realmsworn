@@ -118,6 +118,9 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "beyond:duelist_mae"
       ]
     },
     {
@@ -237,6 +240,9 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "beyond:herd_bull"
       ]
     },
     {
@@ -356,6 +362,9 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "beyond:pit_viper"
       ]
     },
     {

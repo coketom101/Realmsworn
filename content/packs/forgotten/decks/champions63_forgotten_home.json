@@ -14,9 +14,10 @@
         "forgotten:measure_twice": 2,
         "forgotten:apprentice_fitter": 2,
         "forgotten:family_friend": 2,
-        "forgotten:evander": 2,
+        "forgotten:evander": 1,
         "forgotten:house_guard_dog": 2,
-        "forgotten:weekend_handyman": 2
+        "forgotten:weekend_handyman": 2,
+        "forgotten:old_family_oak": 1
       }
     },
     {
@@ -28,13 +29,14 @@
         "forgotten:juleth": 2,
         "forgotten:deep_clean": 2,
         "forgotten:elbow_grease": 2,
-        "forgotten:not_on_my_carpet": 2,
+        "forgotten:not_on_my_carpet": 1,
         "forgotten:withering_look": 2,
         "forgotten:laundry_lady": 2,
         "forgotten:house_proud_neighbour": 2,
         "forgotten:cleaning_crew": 2,
         "forgotten:caretaker": 2,
-        "forgotten:strict_aunt": 2
+        "forgotten:strict_aunt": 2,
+        "forgotten:great_wolfhound": 1
       }
     },
     {
@@ -48,11 +50,12 @@
         "forgotten:lab_assistant": 2,
         "forgotten:grad_student": 2,
         "forgotten:catalyst": 2,
-        "forgotten:absent_minded_genius": 2,
+        "forgotten:absent_minded_genius": 1,
         "forgotten:research_fellow": 2,
         "forgotten:peer_review": 2,
         "forgotten:bookworm": 2,
-        "forgotten:hypothesis": 2
+        "forgotten:hypothesis": 2,
+        "forgotten:old_family_oak": 1
       }
     },
     {
@@ -70,7 +73,8 @@
         "forgotten:teaching_assistant": 2,
         "forgotten:lesson_never_give_up": 2,
         "forgotten:school_crossing_warden": 2,
-        "forgotten:gold_star": 2
+        "forgotten:gold_star": 1,
+        "forgotten:old_family_oak": 1
       }
     }
   ]

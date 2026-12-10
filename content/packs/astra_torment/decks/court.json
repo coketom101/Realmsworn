@@ -9,12 +9,13 @@
       "cards": {
         "astra_torment:sorrowyn": 3,
         "astra_torment:mourning_maid": 3,
-        "astra_torment:tear_collector": 3,
+        "astra_torment:tear_collector": 2,
         "astra_torment:veiled_weeper": 3,
         "astra_torment:grief_hound": 2,
         "astra_torment:sorrows_grasp": 3,
         "astra_torment:empty_hands": 2,
-        "astra_torment:weep": 1
+        "astra_torment:weep": 1,
+        "astra_torment:agony_engine": 1
       }
     },
     {
@@ -26,12 +27,13 @@
         "astra_torment:casimir": 3,
         "astra_torment:marionette": 3,
         "astra_torment:hollow_jester": 3,
-        "astra_torment:crowd_pleaser": 3,
+        "astra_torment:crowd_pleaser": 2,
         "astra_torment:sever": 3,
         "astra_torment:velvet_curtain": 1,
         "astra_torment:ringmaster_of_chains": 2,
         "astra_torment:curtain_call": 1,
-        "astra_torment:dance_puppet": 1
+        "astra_torment:dance_puppet": 1,
+        "astra_torment:tyrant_of_thorns": 1
       }
     },
     {
@@ -42,12 +44,13 @@
       "cards": {
         "astra_torment:ysgarde": 3,
         "astra_torment:spiteful_page": 3,
-        "astra_torment:bitter_courtier": 3,
+        "astra_torment:bitter_courtier": 2,
         "astra_torment:thorn_crowned_guard": 3,
         "astra_torment:vengeful_knight": 2,
         "astra_torment:open_the_gates": 3,
         "astra_torment:blood_price": 3,
-        "astra_torment:grudge": 1
+        "astra_torment:grudge": 1,
+        "astra_torment:tyrant_of_thorns": 1
       }
     },
     {
@@ -61,9 +64,10 @@
         "astra_torment:hags_familiar": 3,
         "astra_torment:witch_light": 3,
         "astra_torment:crow_of_omens": 3,
-        "astra_torment:evil_eye": 3,
+        "astra_torment:evil_eye": 2,
         "astra_torment:coven_matron": 2,
-        "astra_torment:brew_of_ill_luck": 1
+        "astra_torment:brew_of_ill_luck": 1,
+        "astra_torment:rack_master": 1
       }
     },
     {
@@ -76,10 +80,11 @@
         "astra_torment:axe_apprentice": 3,
         "astra_torment:cell_torturer": 3,
         "astra_torment:notched_axe": 3,
-        "astra_torment:death_sentence": 3,
+        "astra_torment:death_sentence": 2,
         "astra_torment:headsmans_guard": 3,
         "astra_torment:hooded_brute": 2,
-        "astra_torment:the_block": 1
+        "astra_torment:the_block": 1,
+        "astra_torment:scourge_hound_pack": 1
       }
     }
   ]

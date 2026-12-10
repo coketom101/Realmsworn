@@ -10,11 +10,12 @@
     "beyond:ommu": 2,
     "beyond:the_mountain_wakes": 2,
     "beyond:moss_giant": 3,
-    "beyond:pebble_sprite": 3,
+    "beyond:pebble_sprite": 2,
     "beyond:sleeping_hill": 3,
     "beyond:awakening_tremor": 3,
     "beyond:cradle_of_moss": 2,
-    "beyond:stone_slumberer": 2
+    "beyond:stone_slumberer": 2,
+    "beyond:deepstone_smith": 1
    }
   },
   {
@@ -26,11 +27,12 @@
     "beyond:hrafa": 2,
     "beyond:thunder_stride": 2,
     "beyond:gale_runner": 3,
-    "beyond:storm_eagle": 3,
+    "beyond:storm_eagle": 2,
     "beyond:thunderhoof_giant": 3,
     "beyond:static_charge": 3,
     "beyond:thunder_drum": 2,
-    "beyond:cloud_strider": 2
+    "beyond:cloud_strider": 2,
+    "beyond:skyquake_titan": 1
    }
   },
   {
@@ -42,11 +44,12 @@
     "beyond:grenna": 2,
     "beyond:shattering_blow": 2,
     "beyond:basalt_golem": 3,
-    "beyond:shard_thrower": 3,
+    "beyond:shard_thrower": 2,
     "beyond:cracked_colossus": 3,
     "beyond:splitstone": 3,
     "beyond:shard_quarry": 2,
-    "beyond:rockslide_titan": 2
+    "beyond:rockslide_titan": 2,
+    "beyond:broken_mountain": 1
    }
   },
   {
@@ -90,11 +93,12 @@
     "beyond:ragna": 2,
     "beyond:skybreaker_throw": 2,
     "beyond:rock_tosser": 3,
-    "beyond:mountain_sling": 3,
+    "beyond:mountain_sling": 2,
     "beyond:hill_giant": 3,
     "beyond:avalanche": 2,
     "beyond:boulder_field": 2,
-    "beyond:boulder": 3
+    "beyond:boulder": 3,
+    "beyond:titan_of_the_quarries": 1
    }
   },
   {
@@ -123,10 +127,11 @@
     "beyond:mountain_bellow": 2,
     "beyond:ash_hound": 3,
     "beyond:echoing_crag": 3,
-    "beyond:magma_herald": 3,
+    "beyond:magma_herald": 2,
     "beyond:ash_howl": 3,
     "beyond:caldera": 2,
-    "beyond:lava_titan": 2
+    "beyond:lava_titan": 2,
+    "beyond:deepstone_smith": 1
    }
   },
   {
@@ -137,12 +142,13 @@
    "cards": {
     "beyond:tiko": 2,
     "beyond:big_day": 2,
-    "beyond:sprout_titan": 3,
+    "beyond:sprout_titan": 2,
     "beyond:titan_youngster": 3,
     "beyond:big_step": 3,
     "beyond:playmate_giant": 3,
     "beyond:crater_playground": 2,
-    "beyond:growing_guardian": 2
+    "beyond:growing_guardian": 2,
+    "beyond:deepstone_smith": 1
    }
   },
   {
@@ -156,9 +162,10 @@
     "beyond:ridge_crew": 3,
     "beyond:crane_ox": 3,
     "beyond:chisel_and_chain": 3,
-    "beyond:titan_arm": 3,
+    "beyond:titan_arm": 2,
     "beyond:titan_forge": 2,
-    "beyond:colossus_frame": 2
+    "beyond:colossus_frame": 2,
+    "beyond:walking_fortress": 1
    }
   }
  ]

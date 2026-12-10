@@ -15,8 +15,9 @@
         "expansion1:thread_warden": 2,
         "expansion1:stilled_tongue": 2,
         "expansion1:silent_clerk": 2,
-        "expansion1:objection": 2,
-        "expansion1:bailiff": 2
+        "expansion1:objection": 1,
+        "expansion1:bailiff": 2,
+        "expansion1:high_justice": 1
       }
     }
   ]

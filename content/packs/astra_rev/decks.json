@@ -4,12 +4,13 @@
       "cards": {
         "astra_rev:rev_disciple": 3,
         "astra_rev:rev_eternus": 3,
-        "astra_rev:rev_guardian": 3,
+        "astra_rev:rev_guardian": 2,
         "astra_rev:rev_keeper": 3,
         "astra_rev:rev_prayer": 3,
         "astra_rev:rev_prophet": 2,
         "astra_rev:rev_protection": 2,
-        "astra_rev:herald_of_the_end": 2
+        "astra_rev:herald_of_the_end": 2,
+        "astra_rev:riftborn_sentinel": 1
       },
       "champion": "astra_rev:rev_eternus",
       "id": "astra_rev:deck",

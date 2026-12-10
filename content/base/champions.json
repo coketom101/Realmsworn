@@ -121,7 +121,8 @@
       "reward_cards": [
         "base:lash_matron",
         "base:marrow_drinker",
-        "base:mourner"
+        "base:mourner",
+        "base:red_vow_penitent"
       ]
     },
     {
@@ -369,7 +370,8 @@
       "reward_cards": [
         "base:grudgeholder",
         "base:leech",
-        "base:sandpit_veteran"
+        "base:sandpit_veteran",
+        "base:pit_spotter"
       ]
     },
     {
@@ -861,7 +863,8 @@
       ],
       "reward_cards": [
         "base:brine_swimmer",
-        "base:reef_runner"
+        "base:reef_runner",
+        "base:high_tide_raid"
       ]
     },
     {
@@ -984,7 +987,8 @@
       "reward_cards": [
         "base:constellation_seer",
         "base:guiding_star",
-        "base:leech"
+        "base:leech",
+        "base:hundred_palms"
       ]
     },
     {
@@ -1233,7 +1237,8 @@
         "base:barrow_wight",
         "base:leech",
         "base:wisp_caller",
-        "base:witherroot_crawler"
+        "base:witherroot_crawler",
+        "base:fattening_feast"
       ]
     },
     {
@@ -1357,7 +1362,8 @@
       ],
       "reward_cards": [
         "base:mourner",
-        "base:war_camp"
+        "base:war_camp",
+        "base:legion_tribune"
       ]
     },
     {
@@ -2475,7 +2481,8 @@
       "reward_cards": [
         "base:brute",
         "base:rubble_golem",
-        "base:strip_for_parts"
+        "base:strip_for_parts",
+        "base:scrap_diver"
       ]
     },
     {
@@ -2597,7 +2604,8 @@
       "reward_cards": [
         "base:overgrowth",
         "base:thornback_boar",
-        "base:wild_stampede"
+        "base:wild_stampede",
+        "base:greatantler_stag"
       ]
     },
     {

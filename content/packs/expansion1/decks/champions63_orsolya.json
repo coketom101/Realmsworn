@@ -16,7 +16,8 @@
         "expansion1:side_by_side": 2,
         "expansion1:call_for_help": 2,
         "expansion1:bellows_crone": 2,
-        "expansion1:coal_runner": 2
+        "expansion1:coal_runner": 1,
+        "base:runesmith_master": 1
       }
     }
   ]

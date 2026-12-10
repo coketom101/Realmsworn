@@ -15,8 +15,9 @@
         "expansion1:gallery_guard": 2,
         "expansion1:travelling_exhibit": 2,
         "expansion1:museum_automaton": 2,
-        "expansion1:velvet_rope_usher": 2,
-        "expansion1:appraisal": 2
+        "expansion1:velvet_rope_usher": 1,
+        "expansion1:appraisal": 2,
+        "base:vermin_swarm_engine": 1
       }
     },
     {
@@ -30,11 +31,12 @@
         "expansion1:sprocket_mk1": 2,
         "expansion1:gear_hound": 2,
         "expansion1:steam_walker": 2,
-        "expansion1:iron_tinker": 2,
+        "expansion1:iron_tinker": 1,
         "expansion1:blueprint": 2,
         "expansion1:test_run": 2,
         "expansion1:cog_squire": 2,
-        "expansion1:scrap_collector": 2
+        "expansion1:scrap_collector": 2,
+        "base:steam_titan_prototype": 1
       }
     },
     {

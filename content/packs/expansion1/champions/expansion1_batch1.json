@@ -143,7 +143,8 @@
       ],
       "reward_cards": [
         "base:bolt",
-        "base:scribe"
+        "base:scribe",
+        "expansion1:lucky_throw"
       ]
     },
     {
@@ -420,7 +421,8 @@
         "base:bolt",
         "base:scribe",
         "expansion1:ash_seal",
-        "expansion1:doorframe_golem"
+        "expansion1:doorframe_golem",
+        "expansion1:doorward"
       ]
     }
   ]

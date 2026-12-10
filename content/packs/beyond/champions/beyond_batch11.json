@@ -120,7 +120,8 @@
         "base:syn_removal"
       ],
       "reward_cards": [
-        "beyond:stern_lecture"
+        "beyond:stern_lecture",
+        "beyond:school_rules"
       ]
     },
     {
@@ -241,6 +242,9 @@
       "synergies": [
         "base:syn_lockdown",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "beyond:mind_push"
       ]
     },
     {
@@ -361,6 +365,9 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:council_clerk"
       ]
     }
   ]

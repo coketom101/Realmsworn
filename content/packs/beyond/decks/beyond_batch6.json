@@ -14,10 +14,11 @@
         "beyond:tidal_lurker": 2,
         "beyond:accretion_ring": 1,
         "beyond:singularity": 1,
-        "beyond:collapse": 2,
+        "beyond:collapse": 1,
         "beyond:gravity_well": 1,
         "beyond:orbit_keeper": 1,
-        "beyond:tidal_pull": 1
+        "beyond:tidal_pull": 1,
+        "beyond:mothership_keeper": 1
       }
     },
     {
@@ -52,10 +53,11 @@
         "beyond:prime_specimen": 2,
         "beyond:cloning_vats": 1,
         "beyond:the_hundredfold": 1,
-        "beyond:hundred_hands": 2,
+        "beyond:hundred_hands": 1,
         "beyond:mirror_serum": 1,
         "beyond:stable_clone": 1,
-        "beyond:vat_attendant": 1
+        "beyond:vat_attendant": 1,
+        "beyond:mothership_keeper": 1
       }
     }
   ]

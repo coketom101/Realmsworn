@@ -14,10 +14,11 @@
         "expansion1:masters_seal": 3,
         "expansion1:quartermasters_crate": 1,
         "expansion1:final_fitting": 2,
-        "expansion1:armoury_sergeant": 2,
+        "expansion1:armoury_sergeant": 1,
         "expansion1:fitting_apprentice": 2,
         "expansion1:full_kit": 1,
-        "expansion1:whetstone": 1
+        "expansion1:whetstone": 1,
+        "base:tinkerers_guildmaster": 1
       }
     },
     {
@@ -33,10 +34,11 @@
         "expansion1:hedge_charmwife": 2,
         "expansion1:lucky_streak": 1,
         "expansion1:lucky_hem": 2,
-        "expansion1:charm_seller": 2,
+        "expansion1:charm_seller": 1,
         "expansion1:fortune_crone": 2,
         "expansion1:lucky_find": 1,
-        "expansion1:rabbit_foot": 1
+        "expansion1:rabbit_foot": 1,
+        "base:bogwitch_crone": 1
       }
     }
   ]

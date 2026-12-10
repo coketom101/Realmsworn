@@ -10,12 +10,13 @@
         "base:hollis": 2,
         "base:waymarker_stone": 2,
         "base:masons_apprentice": 3,
-        "base:scaffold_crew": 3,
+        "base:scaffold_crew": 2,
         "base:foundation_rite": 2,
         "base:beacon_spire": 2,
         "base:acolyte": 2,
         "base:root_warden": 2,
-        "base:lay_the_road": 2
+        "base:lay_the_road": 2,
+        "base:rootking": 1
       }
     },
     {
@@ -30,8 +31,9 @@
         "base:kindled_script": 2,
         "base:cinder_hound": 3,
         "base:rummage": 3,
-        "base:ash_scrounger": 3,
-        "base:ash_ledger": 2
+        "base:ash_scrounger": 2,
+        "base:ash_ledger": 2,
+        "base:emberheart_wyrm": 1
       }
     },
     {
@@ -42,13 +44,14 @@
       "cards": {
         "base:caius": 2,
         "base:glint_dart": 3,
-        "base:lens_adept": 3,
+        "base:lens_adept": 2,
         "base:glassblower": 2,
         "base:shatterlight": 2,
         "base:facet_ward": 1,
         "base:chant_of_echoes": 2,
         "base:mirror_sprite": 3,
-        "base:prism_volley": 2
+        "base:prism_volley": 2,
+        "base:comet_monk": 1
       }
     },
     {
@@ -62,9 +65,10 @@
         "base:whistle_up": 3,
         "base:thicket_elder": 2,
         "base:forward_march": 2,
-        "base:bramble_shrew": 3,
+        "base:bramble_shrew": 2,
         "base:hedge_wisp": 3,
-        "base:burrow_chorus": 2
+        "base:burrow_chorus": 2,
+        "base:thistling_grandmother": 1
       }
     }
   ]

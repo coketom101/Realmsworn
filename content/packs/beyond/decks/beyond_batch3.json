@@ -12,12 +12,13 @@
         "beyond:reload": 3,
         "beyond:ash_plains_sharpshooter": 2,
         "beyond:ammunition_wagon": 1,
-        "beyond:fan_the_hammer": 2,
+        "beyond:fan_the_hammer": 1,
         "beyond:dead_mans_volley": 1,
         "beyond:ammo_crate": 2,
         "beyond:gatling_crew": 2,
         "beyond:gun_hand": 1,
-        "beyond:reload_fast": 1
+        "beyond:reload_fast": 1,
+        "beyond:outlaw_king": 1
       }
     },
     {
@@ -30,13 +31,14 @@
         "beyond:wanted_poster": 3,
         "beyond:tin_star_deputy": 3,
         "beyond:bounty_hunter": 3,
-        "beyond:dead_or_alive": 2,
+        "beyond:dead_or_alive": 1,
         "beyond:marshals_office": 1,
         "beyond:posse_ride": 1,
         "beyond:collect_reward": 2,
         "beyond:dead_or_alive_2": 1,
         "beyond:poster_boy": 1,
-        "beyond:tracker_hound": 1
+        "beyond:tracker_hound": 1,
+        "beyond:iron_horse_marshal": 1
       }
     },
     {
@@ -53,10 +55,10 @@
         "beyond:medicine_wagon": 1,
         "beyond:miracle_cure": 1,
         "base:bolt": 1,
-        "beyond:double_dose": 1,
         "beyond:miracle_brew": 1,
         "beyond:tonic_peddler": 1,
-        "beyond:tonic_taster": 1
+        "beyond:tonic_taster": 1,
+        "beyond:outlaw_king": 1
       }
     }
   ]

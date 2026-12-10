@@ -14,9 +14,10 @@
         "expansion1:firework_rocket": 2,
         "expansion1:sticky_charge": 2,
         "expansion1:twincog_charge": 2,
-        "expansion1:sapper_apprentice": 2,
+        "expansion1:sapper_apprentice": 1,
         "expansion1:short_wick": 2,
-        "expansion1:blast_warden": 2
+        "expansion1:blast_warden": 2,
+        "base:clockwork_juggernaut": 1
       }
     }
   ]

@@ -2,13 +2,14 @@
   "decks": [
     {
       "cards": {
-        "astra_torment:torment_acolyte": 3,
+        "astra_torment:torment_acolyte": 2,
         "astra_torment:torment_chains": 3,
         "astra_torment:torment_collector": 3,
         "astra_torment:torment_decision": 3,
         "astra_torment:torment_king": 3,
         "astra_torment:torment_warden": 3,
-        "astra_torment:sentence_of_thorns": 2
+        "astra_torment:sentence_of_thorns": 2,
+        "astra_torment:agony_engine": 1
       },
       "champion": "astra_torment:torment_king",
       "id": "astra_torment:deck",

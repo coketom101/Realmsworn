@@ -10,11 +10,12 @@
         "base:maren": 2,
         "base:poultice": 3,
         "base:spring_warden": 3,
-        "base:bathhouse_orderly": 3,
+        "base:bathhouse_orderly": 2,
         "base:warm_meal": 2,
         "base:dew_sprite": 3,
         "base:shared_supper": 2,
-        "base:spring_flood": 2
+        "base:spring_flood": 2,
+        "base:primal_stag_lord": 1
       }
     },
     {
@@ -26,11 +27,12 @@
         "base:anselm": 2,
         "base:turning_tide": 3,
         "base:dockside_recruiter": 3,
-        "base:tide_pilot": 3,
+        "base:tide_pilot": 2,
         "base:salt_cache": 3,
         "base:homeward": 2,
         "base:scribe": 3,
-        "base:flood_tide": 2
+        "base:flood_tide": 2,
+        "base:dread_admiral": 1
       }
     },
     {
@@ -41,12 +43,13 @@
       "cards": {
         "base:oswin": 2,
         "base:tidecell_novice": 3,
-        "base:drowned_choir": 3,
+        "base:drowned_choir": 2,
         "base:sunken_toll": 3,
         "base:abyss_lurker": 3,
         "base:clear_the_clutter": 3,
         "base:abyssal_diver": 2,
-        "base:bell_under_the_sea": 2
+        "base:bell_under_the_sea": 2,
+        "base:deep_leviathan": 1
       }
     }
   ]

@@ -16,7 +16,8 @@
         "expansion1:trapper_apprentice": 2,
         "expansion1:bog_hound": 2,
         "expansion1:marsh_watcher": 2,
-        "expansion1:snare_setter": 2
+        "expansion1:snare_setter": 1,
+        "base:hollow_choir": 1
       }
     }
   ]

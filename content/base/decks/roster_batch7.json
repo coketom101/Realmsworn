@@ -11,10 +11,11 @@
         "base:summit_horn": 3,
         "base:cairn_oath": 3,
         "base:sentinels_ward": 2,
-        "base:cairn_echo": 3,
+        "base:cairn_echo": 2,
         "base:roll_call": 3,
         "base:cairn_keeper": 2,
-        "base:last_on_the_pass": 2
+        "base:last_on_the_pass": 2,
+        "base:hoarfrost_jarl": 1
       }
     },
     {
@@ -26,12 +27,13 @@
         "base:ilse": 2,
         "base:matins_novice": 3,
         "base:sunrise_charge": 3,
-        "base:bellrope_acolyte": 3,
+        "base:bellrope_acolyte": 2,
         "base:sunrise_vigil": 1,
         "base:forward_march": 2,
         "base:guiding_star": 2,
         "base:star_touched_acolyte": 2,
-        "base:larks_call": 2
+        "base:larks_call": 2,
+        "base:starfall_abbot": 1
       }
     },
     {

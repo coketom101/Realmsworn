@@ -15,9 +15,9 @@
         "expansion1:settle_accounts": 2,
         "base:ash_guard": 2,
         "expansion1:read_the_small_print": 2,
-        "expansion1:debt_collector": 1,
         "expansion1:fine_print": 1,
-        "expansion1:market_witch": 1
+        "expansion1:market_witch": 1,
+        "base:plague_toll_ringer": 1
       }
     },
     {
@@ -36,7 +36,7 @@
         "expansion1:borrowed_face": 2,
         "expansion1:glazed_guardian": 1,
         "expansion1:hard_lesson": 1,
-        "expansion1:kiln_tutor": 1
+        "base:anvil_of_the_deep": 1
       }
     },
     {

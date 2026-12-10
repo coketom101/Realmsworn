@@ -568,8 +568,8 @@ def _scaling_errors(aid, label, block):
                 if k2 not in ("start", "per", "max", "stats", "effects", "gems") or not isinstance(v2, (int, float)) or not 0 <= v2 <= 20:
                     errs.append(f"{aid}: {label} {k} {k2} must be start, per, max, stats, effects or gems, 0 to 20")
             continue
-        if k not in ("per_power", "per_support", "per_item", "max") or not isinstance(v, (int, float)) or not 0 <= v <= 200:
-            errs.append(f"{aid}: {label} {k} must be per_power, per_support, per_item or max, 0 to 200")
+        if k not in ("per_power", "per_support", "per_item", "max", "ramp_start", "ramp_per_win") or not isinstance(v, (int, float)) or not 0 <= v <= 200:
+            errs.append(f"{aid}: {label} {k} must be per_power, per_support, per_item, max, ramp_start or ramp_per_win, 0 to 200")
     return errs
 
 

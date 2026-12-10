@@ -158,6 +158,7 @@ func _initialize():
 	var fast_wins = {}
 	var lost_battles = 0
 	var decked_losses = 0
+	var decked_at = {}   # stop id -> battles lost there by running out of cards
 	for deck in champs:
 		floors = 0
 		var won = 0
@@ -284,8 +285,10 @@ func _initialize():
 							if g.winner != 0:
 								lost_battles += 1
 								decked_losses += 1 if g.players[0]["decked"] else 0
+								if g.players[0]["decked"]:
+									decked_at[str(run.state["node"])] = int(decked_at.get(str(run.state["node"]), 0)) + 1
 							if g.winner != 0 and verbose:
-								print("  lost %s round %d: nexus %d decked %s" % [run.state["node"], g.round_num, g.players[0]["nexus"], g.players[0]["decked"]])
+								print("  lost %s round %d: nexus %d decked %s, enemy Nexus %d of %d, enemy %s, enemy deck left %d, effect %s" % [run.state["node"], g.round_num, g.players[0]["nexus"], g.players[0]["decked"], g.players[1]["nexus"], int(cfg["enemy"]["nexus"]), str(run.current_node()["enemy"].get("foe", cfg["enemy"].get("deck", "list"))), g.players[1]["deck"].size(), str(cfg.get("node_effect", ""))])
 								if args.has("lostlog"):   # -v lostlog: the lost battle's whole log (why a deck ran out, what hit)
 									for line in g.log_lines:
 										print("    | " + str(line))
@@ -357,6 +360,8 @@ func _initialize():
 		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	if args.has("rounds"):
 		print("battles lost %d, by running out of cards %d" % [lost_battles, decked_losses])
+		for stop in decked_at:
+			print("decked at %s %d" % [stop, decked_at[stop]])
 		for k in round_stats:
 			var rs = round_stats[k]
 			print("rounds %-9s won %4d battles: average round %.1f (longest %d), enemy Nexus at start %.1f, by round 3 %d, round 8+ %d, Nexus lost %d" % [k, rs["n"], float(rs["rounds"]) / max(1, rs["n"]), rs["max"], float(rs["nexus"]) / max(1, rs["n"]), rs.get("short", 0), rs.get("long", 0), rs.get("lost", 0)])

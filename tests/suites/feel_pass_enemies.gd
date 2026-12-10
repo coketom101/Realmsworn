@@ -44,7 +44,10 @@ func test_version_4_raises_the_two_easiest_top_nightmares():
 	# The other Nightmares are unchanged.
 	var g_new = _battle("base:adv_nightmare_gauntlet")
 	var g_old = _battle("base:adv_nightmare_gauntlet", 3)
-	check(g_new.enemy_scaling() == g_old.enemy_scaling(), "the Ninefold Gauntlet keeps its numbers")
+	var g_sc = g_new.enemy_scaling()
+	for k in AdventureRun.NIGHTMARE_RAMP:   # version 5 adds the Nightmare growth ramp everywhere (nightmare_opening.gd)
+		g_sc.erase(k)
+	check(g_sc == g_old.enemy_scaling(), "the Ninefold Gauntlet keeps its numbers")
 	completed = true
 
 func test_enemy_scaling_from_applies_in_version_order():

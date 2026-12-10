@@ -11,6 +11,9 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const CardForms = preload("res://src/content/card_forms.gd")
+const CardLibrary = preload("res://src/content/card_library.gd")
+const FilterBar = preload("res://src/ui/filter_bar.gd")
+const EntryFilter = preload("res://src/content/entry_filter.gd")
 
 const TABS = ["champion", "deck", "powers", "items"]
 const DECK_CARD = Vector2(150, 210)
@@ -28,6 +31,9 @@ var tab = "deck"
 var body = null       # ScrollContainer holding the open tab
 var tab_buttons = {}
 var data = {}
+var bars = {}         # tab -> its FilterBar (search, keyword icons, cost/type/rarity chips): deck, powers, items
+var bar_holder = null # where the open tab's filter bar sits, above `body`
+var shown = []        # what the open tab lists after its filters (tests read it)
 
 # The run as viewer sections: {champions: [card ids], deck: [{id, copies}], powers: [{id, name, text, rarity, kind,
 # copies, art}], items: [{item, name, text, rarity, art, card, copies}]}.
@@ -81,6 +87,13 @@ static func sections(db, state) -> Dictionary:
 				break
 	return {"champions": champs, "champion_id": champ_id, "deck": deck, "powers": powers, "items": items}
 
+# The entries of the powers or items tab that pass these filters (rules in src/content/entry_filter.gd).
+static func filter_entries(db, list, f) -> Array:
+	return EntryFilter.filter(db, list, f)
+
+static func entry_keyword_counts(db, list) -> Array:
+	return EntryFilter.keyword_counts(db, list)
+
 static func tab_title(name, d) -> String:
 	match name:
 		"champion":
@@ -131,6 +144,9 @@ func open(main_ui, first_tab = "deck"):
 		var b = ui._add_button(tabs, tab_title(t, data), show_tab.bind(t))
 		b.name = "RunTab_" + t
 		tab_buttons[t] = b
+	bar_holder = VBoxContainer.new()
+	bar_holder.name = "RunViewerFilters"
+	col.add_child(bar_holder)
 	body = ScrollContainer.new()
 	body.name = "RunViewerScroll"
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -157,11 +173,20 @@ func show_tab(t):
 	tab = t
 	for k in tab_buttons:
 		UITheme.tab(tab_buttons[k], k == t)
+	for c in bar_holder.get_children():
+		bar_holder.remove_child(c)
+		c.queue_free()
+	if t != "champion":
+		_filter_bar(t)
+	body.scroll_vertical = 0
+	fill_tab()
+
+# The open tab's list again (typing in its search box keeps the box and its focus).
+func fill_tab():
 	for c in body.get_children():
 		body.remove_child(c)
 		c.queue_free()
-	body.scroll_vertical = 0
-	match t:
+	match tab:
 		"champion":
 			_champion_tab()
 		"deck":
@@ -170,6 +195,65 @@ func show_tab(t):
 			_tiles_tab(data["powers"], "No powers or relics yet.")
 		"items":
 			_tiles_tab(data["items"], "No items on your cards yet. Item stops and some rewards put them on cards.")
+
+func _filter_bar(t):
+	if not bars.has(t):
+		var f = CardLibrary.blank() if t == "deck" else {"text": "", "rarities": [], "kinds": [], "keywords": []}
+		bars[t] = FilterBar.new(ui, f, func(): show_tab(tab), fill_tab)
+		bars[t].name_prefix = "Run" + t.capitalize()
+	var bar = bars[t]
+	var choices = {}
+	if t == "deck":
+		var lib = CardLibrary.shared(ui.db)
+		var ids = data["deck"].map(func(r): return r["id"])
+		var regions = {}
+		var kinds = []
+		for id in ids:
+			regions[lib.region_of(id)] = true
+			if not kinds.has(lib.kind_of(id)):
+				kinds.append(lib.kind_of(id))
+		var rl = regions.keys()
+		rl.sort()
+		var others = bar.filters.duplicate(true)
+		others["keywords"] = []
+		choices = {"costs": true, "kinds": CardLibrary.KINDS.filter(func(k): return kinds.has(k)), "regions": rl,
+			"rarities": ["common", "rare", "epic", "legendary"], "keywords": func(): return lib.keyword_counts(ids.filter(func(id): return lib.matches(id, others))),
+			"placeholder": "Search your deck", "quick": ["costs"], "drawer_h": 200}
+	else:
+		var list = data[t]
+		var rar = []
+		var kinds = []
+		for e in list:
+			if not rar.has(str(e.get("rarity", "common"))):
+				rar.append(str(e.get("rarity", "common")))
+			var k = "item" if e.has("item") else str(e.get("kind", "power"))
+			if not kinds.has(k):
+				kinds.append(k)
+		var order = ["common", "rare", "epic", "legendary"]
+		rar.sort_custom(func(a, b): return order.find(a) < order.find(b))
+		choices = {"rarities": rar, "kinds": kinds, "keywords": func(): return entry_keyword_counts(ui.db, list),
+			"placeholder": "Search your powers and relics" if t == "powers" else "Search your items", "drawer_h": 200}
+	bar.build(bar_holder, choices)
+
+# The entries of a list tab after its filter bar.
+func _visible(t, list) -> Array:
+	if not bars.has(t):
+		return list
+	if t == "deck":
+		var lib = CardLibrary.shared(ui.db)
+		var f = bars[t].filters
+		return list.filter(func(r): return lib.matches(r["id"], f))
+	return filter_entries(ui.db, list, bars[t].filters)
+
+# tools/filter_shot.gd: type a search and pick a keyword as a player would, and open the drawer.
+func filter_shot(text, kw, open_drawer):
+	if not bars.has(tab):
+		return
+	bars[tab].filters["text"] = text
+	if kw != "":
+		bars[tab].filters["keywords"] = [kw]
+	bars[tab].open = open_drawer
+	show_tab(tab)
 
 func _flow() -> HFlowContainer:
 	var f = HFlowContainer.new()
@@ -252,7 +336,11 @@ func _deck_tab():
 		return
 	var card_size = DECK_CARD_TOUCH if UITheme.touch else DECK_CARD
 	var cell = card_size + Vector2(0, 22)
-	for row in data["deck"]:
+	var rows = _visible("deck", data["deck"])
+	shown = rows.map(func(r): return r["id"])
+	if rows.is_empty():
+		ui._add_label(f, "No cards in your deck match. Try fewer words or take a filter off.", 14, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_OFF
+	for row in rows:
 		var id = row["id"]
 		var copies = int(row["copies"])
 		LazyList.slot(f, cell, func(parent): _deck_cell(parent, id, copies, card_size))
@@ -275,7 +363,11 @@ func _tiles_tab(list, empty_text):
 	if list.is_empty():
 		ui._add_label(f, empty_text, 14, UITheme.DIM)
 		return
-	for entry in list:
+	var picked = _visible(tab, list)
+	shown = picked.map(func(e): return str(e.get("item", e.get("id", ""))))
+	if picked.is_empty():
+		ui._add_label(f, "Nothing here matches. Try fewer words or take a filter off.", 14, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_OFF
+	for entry in picked:
 		_tile(f, entry)
 
 # A power, relic or item: its picture, name in its rarity's colour, what it is and its whole text. Items also say

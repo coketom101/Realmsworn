@@ -6,6 +6,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Codex = preload("res://src/content/codex.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const FilterBar = preload("res://src/ui/filter_bar.gd")
 
 const MAX_ROWS = 150
 const RARITY_NAMES = {"common": "Common", "rare": "Rare", "epic": "Epic", "legendary": "Legendary", "champion": "Champion",
@@ -14,7 +15,8 @@ const RARITY_NAMES = {"common": "Common", "rare": "Rare", "epic": "Epic", "legen
 var ui
 var codex = null
 var kind = "cards"
-var filters = {"text": "", "sets": [], "regions": [], "rarities": []}
+var filters = {"text": "", "sets": [], "regions": [], "rarities": [], "keywords": []}
+var bar = null          # search, FILTERS drawer (set, rarity, region crests, keyword icons): src/ui/filter_bar.gd
 var selected = {}       # kind -> entry id shown on the right
 var shown = []          # entry ids the list shows, in order (tests read it)
 var history = []        # [kind, id] pairs opened through "See also", for Back
@@ -22,10 +24,16 @@ var _list = null
 var _detail = null
 var _count = null
 var _db_seen = null     # the database the codex was built for (rebuilt when content reloads)
-var filters_open = false  # phone layout: the filter chips are shown
 
 func _init(main_ui):
 	ui = main_ui
+	bar = FilterBar.new(ui, filters, show, _refill)
+	bar.name_prefix = "Codex"
+
+func _refill():
+	if _list != null and is_instance_valid(_list):
+		_fill_list()
+		_fill_detail()
 
 # Building the Codex's reverse index takes about a second on a PC (more on a phone), so the home menu starts it on
 # a worker thread a few seconds after it opens (prewarm); the first visit then only picks it up.
@@ -122,52 +130,11 @@ func _left(body):
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
-	var search = LineEdit.new()
-	search.name = "CodexSearch"
-	search.placeholder_text = "Search names, rules and lore"
-	search.text = filters["text"]
-	search.clear_button_enabled = true
-	search.text_changed.connect(set_text)
-	var holder = v
-	if UITheme.phone_pages:
-		# Phone layout: the filters fold away behind a FILTERS button beside the search, so the list keeps its room.
-		var top = HBoxContainer.new()
-		top.add_theme_constant_override("separation", 6)
-		v.add_child(top)
-		search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		top.add_child(search)
-		var on = filters["sets"].size() + filters["rarities"].size() + filters["regions"].size()
-		var fb = ui._add_button(top, "Filters" + (" (%d)" % on if on > 0 else ""), func(): filters_open = not filters_open; show())
-		fb.name = "CodexFiltersToggle"
-		UITheme.chip(fb, filters_open)
-		holder = VBoxContainer.new()
-		holder.name = "CodexFilters"
-		holder.add_theme_constant_override("separation", 6)
-		holder.visible = filters_open
-		v.add_child(holder)
-	else:
-		v.add_child(search)
+	# the search box, a FILTERS drawer (set, rarity, region crests and keyword icons) and the filters that are on
 	var f = codex.facets(kind)
-	if f["sets"].size() > 1:
-		_chips(holder, "sets", f["sets"].map(func(s): return [s, codex.pack_name(s)]))
-	if f["rarities"].size() > 1:
-		_chips(holder, "rarities", f["rarities"].map(func(r): return [r, RARITY_NAMES.get(r, str(r).capitalize())]))
-	if f["regions"].size() > 1:
-		var pick = OptionButton.new()
-		pick.name = "RegionPick"
-		pick.add_theme_font_override("font", ThemeDB.fallback_font)
-		pick.add_item("Every region")
-		RegionIcon.size_icons(pick, UITheme.fs(20))
-		for i in range(f["regions"].size()):
-			var crest = RegionIcon.texture(f["regions"][i])
-			if crest != null:
-				pick.add_icon_item(crest, f["regions"][i])
-			else:
-				pick.add_item(f["regions"][i])
-			if filters["regions"].has(f["regions"][i]):
-				pick.select(i + 1)
-		pick.item_selected.connect(func(i): set_region("" if i == 0 else f["regions"][i - 1]))
-		holder.add_child(pick)
+	bar.filters = filters
+	bar.build(v, {"sets": f["sets"].map(func(s): return [s, codex.pack_name(s)]), "rarities": f["rarities"], "regions": f["regions"],
+		"keywords": func(): return codex.keyword_counts(kind, filters), "placeholder": "Search names, rules and lore"})
 	_count = ui._add_label(v, "", 12, UITheme.DIM)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -178,15 +145,6 @@ func _left(body):
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list.add_theme_constant_override("separation", 2)
 	scroll.add_child(_list)
-
-func _chips(v, key, options):
-	var flow = HFlowContainer.new()
-	flow.add_theme_constant_override("h_separation", 4)
-	flow.add_theme_constant_override("v_separation", 4)
-	v.add_child(flow)
-	for opt in options:
-		var b = ui._add_button(flow, str(opt[1]), toggle.bind(key, opt[0]))
-		UITheme.chip(b, filters[key].has(opt[0]))
 
 func _fill_list():
 	for c in _list.get_children():
@@ -374,15 +332,21 @@ func _picture(parent, e):
 # ---------- actions ----------
 func set_kind(k):
 	kind = k
-	filters = {"text": filters["text"], "sets": [], "regions": [], "rarities": []}
+	filters = {"text": filters["text"], "sets": [], "regions": [], "rarities": [], "keywords": []}
 	history = []
 	show()
 
 func set_text(t):
 	filters["text"] = t
-	if _list != null and is_instance_valid(_list):
-		_fill_list()
-		_fill_detail()
+	_refill()
+
+# tools/filter_shot.gd: type a search and pick a keyword as a player would, and open the drawer.
+func filter_shot(text, kw, open_drawer):
+	filters["text"] = text
+	if kw != "":
+		filters["keywords"] = [kw]
+	bar.open = open_drawer
+	show()
 
 func set_region(r):
 	filters["regions"] = [] if r == "" else [r]
@@ -412,7 +376,7 @@ func follow(k, id):
 	history.append([kind, selected.get(kind, "")])
 	if k != kind or not codex.filtered(k, filters).any(func(e): return e["id"] == id):
 		kind = k
-		filters = {"text": "", "sets": [], "regions": [], "rarities": []}
+		filters = {"text": "", "sets": [], "regions": [], "rarities": [], "keywords": []}
 	selected[k] = id
 	show()
 
@@ -423,5 +387,5 @@ func go_back():
 	kind = last[0]
 	selected[kind] = last[1]
 	if not codex.filtered(kind, filters).any(func(e): return e["id"] == last[1]):
-		filters = {"text": "", "sets": [], "regions": [], "rarities": []}
+		filters = {"text": "", "sets": [], "regions": [], "rarities": [], "keywords": []}
 	show()

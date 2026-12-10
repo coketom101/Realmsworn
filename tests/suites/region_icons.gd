@@ -76,7 +76,7 @@ func test_library_region_chips_and_headers():
 	var stack = [ui.screen_root]
 	while not stack.is_empty():
 		var n = stack.pop_back()
-		if n is Button and n.icon != null and RegionIcon.has_icon(n.text):
+		if n is Button and n.icon != null and RegionIcon.has_icon(n.tooltip_text):
 			chips += 1
 		stack.append_array(n.get_children())
 	check(chips >= 9, "region chips wear their crests (%d)" % chips)
@@ -96,7 +96,9 @@ func test_deckbuilder_region_chips_filter_the_pool():
 	d.refresh()
 	var regions = d.pool_regions()
 	check(regions.has("Crimson Reach") and regions.size() >= 2, "the pool spans regions (%s)" % str(regions.slice(0, 4)))
-	check(_named(ui.screen_root, "RegionChips") != null, "the deckbuilder shows crest chips")
+	d.bar.toggle_open()   # the crest chips live in the pool's FILTERS drawer (src/ui/filter_bar.gd)
+	var crest_chip = _named(ui.screen_root, "PoolRegion_" + RegionIcon.slug_of("Crimson Reach"))
+	check(crest_chip is Button and crest_chip.icon != null, "the deckbuilder shows crest chips")
 	var all = d.pool_filtered().size()
 	d.toggle("regions", "Crimson Reach")
 	var only = d.pool_filtered()

@@ -179,7 +179,14 @@
   "chrome_enforcer": "a chrome-plated cyborg enforcer cracking his neck under a flickering neon sign",
   "drone_carrier": "a hovering drone carrier launching a swarm of small attack drones over a neon street",
   "synth_diva": "a synthetic pop idol singing on a holographic stage as the crowd's lights rise",
-  "megacorp_titan": "a corporate titan mech bearing a glowing logo-less sigil, firing a beam over the skyline"
+  "megacorp_titan": "a corporate titan mech bearing a glowing logo-less sigil, firing a beam over the skyline",
+  "street_samurai_boss": "a cyborg crime boss with a glowing blade arm under a rain-soaked neon sign",
+  "hive_server": "a towering server stack with drones docking in glowing ports along its sides",
+  "orbital_strike_relay": "a rooftop relay dish calling down a white beam from orbit onto the street",
+  "synth_choir": "a row of glowing synthetic singers harmonising on a holographic stage",
+  "blacksite_juggernaut": "a hulking cyborg juggernaut tearing through a lab door, cables trailing from its spine",
+  "ghost_in_the_grid": "a translucent netrunner made of light code stepping out of a wall of screens",
+  "suppression_mech": "a heavy armoured enforcer mech with a glowing shield wall advancing down a neon-lit street"
  },
  "style": "paint",
  "theme": "cyberpunk megacity theme of an invented future city, rain-slick streets, towering chrome arcologies, glowing neon signs in magenta and cyan, holographic adverts, cables and steam",

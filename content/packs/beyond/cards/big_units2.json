@@ -1,0 +1,857 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "beyond:mountain_back_titan",
+   "name": "Mountain-Back Titan",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 11,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:spine_ridge_ox",
+   "name": "Ridge Ox",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:titan_caller",
+   "name": "Titan Caller",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2,
+       "subtype": "titan"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 2 Titans.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "acolyte"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:rockslide_giant",
+   "name": "Rockslide Giant",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to all enemies.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:deepstone_smith",
+   "name": "Deepstone Smith",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "titan",
+       "everywhere": true
+      },
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "giant",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Titans and Giants Everywhere +1|+1.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "smith"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:storm_crown_elemental",
+   "name": "Storm-Crown Elemental",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 2 to the strongest enemy.",
+   "rarity": "rare",
+   "region": "The Worldspine",
+   "subtypes": [
+    "elemental"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:titan_herdmother",
+   "name": "Titan Herdmother",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 10,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies +1|+2.",
+   "rarity": "epic",
+   "region": "The Worldspine",
+   "subtypes": [
+    "titan",
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:avalanche_ram",
+   "name": "Scree Ram",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Grant me +2|+0 this round.",
+   "rarity": "common",
+   "region": "The Worldspine",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "claw",
+    "hue": 95
+   }
+  },
+  {
+   "id": "beyond:suppression_mech",
+   "name": "Suppression Mech",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 9,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "mecha"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "helix",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:street_samurai_boss",
+   "name": "Street Boss",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_strike_unit",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When I strike a unit, draw 1.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "helix",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:hive_server",
+   "name": "Hive Server",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "drone",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Drones Everywhere +1|+1.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "construct",
+    "drone"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "helix",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:orbital_strike_relay",
+   "name": "Orbital Strike Relay",
+   "type": "unit",
+   "cost": 8,
+   "power": 6,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 4
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 4 to the strongest enemy and 2 to the enemy Nexus.",
+   "rarity": "epic",
+   "region": "Neon Verge",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "helix",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:synth_choir",
+   "name": "Synth Choir",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 1
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your units in hand get +1|+1. Draw 1.",
+   "rarity": "common",
+   "region": "Neon Verge",
+   "subtypes": [
+    "synth"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "helix",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:blacksite_juggernaut",
+   "name": "Blacksite Juggernaut",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 9,
+   "keywords": [
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, grant me +1|+1.",
+   "rarity": "rare",
+   "region": "Neon Verge",
+   "subtypes": [
+    "cyborg"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "helix",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:ghost_in_the_grid",
+   "name": "Ghost in the Grid",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "silence",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "stun",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Silence the strongest enemy and Stun the weakest enemy.",
+   "rarity": "epic",
+   "region": "Neon Verge",
+   "subtypes": [
+    "netrunner"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "helix",
+    "hue": 290
+   }
+  },
+  {
+   "id": "beyond:funhouse_golem",
+   "name": "Funhouse Golem",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 10,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "toy"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:fire_eater_giant",
+   "name": "Fire-Eater Giant",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "performer"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:lion_tamers_pride",
+   "name": "Lion Tamer's Pride",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "beast",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Beasts Everywhere +2|+2.",
+   "rarity": "rare",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "performer",
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:hall_of_mirrors_keeper",
+   "name": "Keeper of the Mirror Hall",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create_copy",
+       "target": "strongest_other_ally"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a copy of your strongest other ally in hand.",
+   "rarity": "epic",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "performer"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:cannonball_daredevil",
+   "name": "Cannonball Daredevil",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 5,
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 3 to the enemy Nexus.",
+   "rarity": "common",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "performer"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:calliope_colossus",
+   "name": "Calliope Colossus",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "performer",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Performers Everywhere +1|+1.",
+   "rarity": "epic",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "toy"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:ghost_trapeze_troupe",
+   "name": "Ghost Trapeze Troupe",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I strike the enemy Nexus: Grant your other allies +1|+0.",
+   "rarity": "rare",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "performer"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:ticket_booth_mimic",
+   "name": "Ticket Booth Mimic",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_block",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "event_unit",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When I block: Deal 2 to the attacker.",
+   "rarity": "rare",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "toy"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:greatwing_broodsire",
+   "name": "Greatwing Broodsire",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 8,
+   "keywords": [
+    "elusive"
+   ],
+   "rarity": "common",
+   "region": "The Drake Clans",
+   "subtypes": [
+    "drake"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "flame",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:whelp_nursery_keeper",
+   "name": "Eyrie Nurse",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:ember_whelp",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon two Ember Whelps.",
+   "rarity": "rare",
+   "region": "The Drake Clans",
+   "subtypes": [
+    "rider"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "flame",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:skyclan_warlord",
+   "name": "Skyclan Warlord",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "attacking_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Grant your other attacking allies +2|+1 this round.",
+   "rarity": "epic",
+   "region": "The Drake Clans",
+   "subtypes": [
+    "rider"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "flame",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:emberhide_drake",
+   "name": "Emberhide Drake",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      },
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to the strongest enemy and 1 to all other enemies.",
+   "rarity": "common",
+   "region": "The Drake Clans",
+   "subtypes": [
+    "drake"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "flame",
+    "hue": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "hellbreak:cinder_ogre",
+   "name": "Cinder Ogre",
+   "type": "unit",
+   "cost": 7,
+   "power": 9,
+   "health": 8,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "fiend"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:abyssal_gatehound",
+   "name": "Abyssal Gatehound",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "keywords": [
+    "challenger"
+   ],
+   "rarity": "common",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "fiend"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:archfiend_of_the_pit",
+   "name": "Archfiend of the Pit",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 9,
+   "keywords": [
+    "fearsome"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 3
+      },
+      {
+       "op": "damage",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 3 to the strongest enemy and 2 to your Nexus.",
+   "rarity": "epic",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "fiend"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:relic_hunter_matron",
+   "name": "Relic-Hunter Matron",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2,
+       "subtype": "hunter"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 2 Hunters.",
+   "rarity": "rare",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:hellfire_gunslinger",
+   "name": "Hellfire Gunslinger",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I attack: Deal 1 to all enemies.",
+   "rarity": "rare",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:chain_warden_demon",
+   "name": "Hellchain Warden",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the two strongest enemies.",
+   "rarity": "rare",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "fiend"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:familiar_swarmlord",
+   "name": "Familiar Broodlord",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "familiar"
+      }
+     ]
+    }
+   ],
+   "text": "When you summon a Familiar, grant it +2|+2.",
+   "rarity": "rare",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "familiar"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:grand_exorcist",
+   "name": "Grand Exorcist",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 8,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to all enemies. Heal your Nexus 3.",
+   "rarity": "epic",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  }
+ ]
+}

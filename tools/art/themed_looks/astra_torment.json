@@ -159,7 +159,12 @@
   "public_execution": "a crowd gathered before a scaffold at dawn",
   "agony_engine": "a monstrous spiked torture engine of iron and bone rolling through a burning wasteland",
   "torment_warlord": "a warlord in barbed armour raising a flail as screams rise around him",
-  "flayed_titan": "a raw-muscled titan wrapped in chains, roaring as wounds close with red light"
+  "flayed_titan": "a raw-muscled titan wrapped in chains, roaring as wounds close with red light",
+  "spiked_executioner": "a hooded executioner in barbed armour leaning on a huge jagged axe",
+  "pain_choir_conductor": "a gaunt conductor waving a bone baton before a choir of chained screaming figures",
+  "rack_master": "a brutish tormentor cranking a great wheel in a dungeon lit by braziers",
+  "scourge_hound_pack": "a pack of flayed hounds in spiked collars bounding through a burning field",
+  "tyrant_of_thorns": "a tyrant on a throne of black thorns as barbs burst from the ground around him"
  },
  "relics": {
   "relic_vial_of_tears": "a small crystal vial filled with glowing violet tears, sealed with black wax and a silver thorn",

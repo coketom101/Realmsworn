@@ -171,7 +171,15 @@
   "mountain_toss": "a boulder the size of a cottage flying over a valley toward a tower",
   "ground_quake": "the ground of a plain splitting open in a jagged glowing line, soldiers tumbling",
   "the_titans_rise": "two titans climbing out of the earth at sunrise, mountains splitting open around them",
-  "pass_warden": "a hooded keeper standing at a narrow mountain pass, a huge titan resting behind her like a wall"
+  "pass_warden": "a hooded keeper standing at a narrow mountain pass, a huge titan resting behind her like a wall",
+  "mountain_back_titan": "a titan so large a pine forest grows on its back, walking slowly through low clouds",
+  "spine_ridge_ox": "a giant shaggy ox with stone horns climbing a cliff path in the mountains",
+  "titan_caller": "an acolyte blowing a great stone horn as distant titans turn their heads",
+  "rockslide_giant": "a giant pushing a whole cliff face down onto an army in the pass below",
+  "deepstone_smith": "a smith working at an anvil carved into a titan's knuckle",
+  "storm_crown_elemental": "an elemental of thunderclouds wrapped around a mountain peak, lightning in its crown",
+  "titan_herdmother": "a great mother titan with small titans walking in her shadow across a valley",
+  "avalanche_ram": "a mountain ram the size of a house charging down a slope in a cloud of snow"
  },
  "style": "paint",
  "theme": "mythic land of sleeping titans theme, mountains that are giants' backs, colossal stone faces in cliffs, storm clouds around peaks, mossy ruins, tiny villages for scale, warm dawn and storm light",

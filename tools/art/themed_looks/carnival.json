@@ -294,7 +294,15 @@
     "carousel_colossus": "a giant carousel walking on its painted horses' legs across a moonlit fairground",
     "tightrope_titan": "a towering stilt-walker balancing on a high wire between two crooked circus poles",
     "jack_in_the_box_giant": "a huge grinning jack-in-the-box springing out of a cracked crate in a burst of confetti",
-    "elephant_of_the_grand_parade": "a great painted circus elephant in a jewelled headdress leading a ghostly night parade"
+    "elephant_of_the_grand_parade": "a great painted circus elephant in a jewelled headdress leading a ghostly night parade",
+    "funhouse_golem": "a towering golem made of a crooked funhouse with mirror eyes and a slide for a tongue",
+    "fire_eater_giant": "a giant fire-eater breathing a huge plume of flame over a dark fairground crowd",
+    "lion_tamers_pride": "a lion tamer in a tattered red coat with three great maned lions circling her",
+    "hall_of_mirrors_keeper": "a pale keeper in a hall of warped mirrors, many reflections stepping out of the glass",
+    "cannonball_daredevil": "a daredevil in a striped helmet blasting out of a huge painted circus cannon",
+    "calliope_colossus": "a giant walking steam calliope with brass pipes blasting a wheezing tune",
+    "ghost_trapeze_troupe": "a troupe of ghostly trapeze artists swinging high under a torn big-top canvas",
+    "ticket_booth_mimic": "a painted ticket booth with a toothy grin snapping open its shutter at a passer-by"
   },
   "relics": {
     "relic_bundle_of_strings": "a bundle of frayed balloon strings tied with a brass ring",

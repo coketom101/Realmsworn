@@ -159,7 +159,12 @@
   "unbroken": "a battered banner still standing on a hill at dawn",
   "radiant_bastion": "a towering radiant templar in gold plate holding a great shield of light",
   "pilgrim_host": "a great procession of pilgrims with lanterns climbing toward a shining cathedral",
-  "dawnbringer_seraph": "a six-winged seraph descending at dawn, light spilling over an army below"
+  "dawnbringer_seraph": "a six-winged seraph descending at dawn, light spilling over an army below",
+  "lightforged_warhost": "a host of golden templars marching shoulder to shoulder, shields blazing with light",
+  "cathedral_guardian": "a towering stone-and-gold guardian stepping down from a cathedral facade",
+  "grand_pilgrimage": "a long line of pilgrims with banners crossing a golden plain at dawn",
+  "sunlance_paladin": "a paladin on a white horse driving a lance of sunlight through a dark foe",
+  "eternal_archon": "a radiant archon with a halo of turning rings hovering above a kneeling army"
  },
  "relics": {
   "relic_ampulla": "a small golden ampulla flask of holy oil with a jewelled stopper, glowing softly",

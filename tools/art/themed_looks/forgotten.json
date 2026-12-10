@@ -239,7 +239,11 @@
     "grandmother_of_the_street": "a kind elderly woman with a shawl and lantern stepping out onto a rainy street to call everyone in",
     "workshop_contraption": "a huge homemade contraption of bicycle wheels and lamps whirring in a lit garage",
     "hearth_keeper": "a broad cheerful figure stoking a big fireplace in a cosy living room on a stormy night",
-    "neighbourhood_watch": "a crowd of neighbours with torches and umbrellas gathered under a streetlamp, ready to help"
+    "neighbourhood_watch": "a crowd of neighbours with torches and umbrellas gathered under a streetlamp, ready to help",
+    "farm_shire_horse": "a huge gentle shire horse with feathered hooves standing by a farm gate in morning mist",
+    "family_reunion": "a big family crowded round a long table in a warm kitchen, laughing over dinner",
+    "old_lighthouse_keeper": "an old keeper climbing the spiral stair of a lighthouse with a lantern on a stormy night",
+    "allotment_giant": "a tall gardener in wellies leaning on a spade among giant vegetables at dusk"
   },
   "relics": {
     "relic_twin_dog_tags": "two small engraved dog tags on one silver ring, one black and one gold",

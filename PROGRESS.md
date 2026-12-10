@@ -4334,3 +4334,9 @@ band   kind    cards  items  made for it
 
 ## Release 2.6.5 (2026-12-10)
 - main.VERSION and project.godot config/version 2.6.5, notes in docs/releases/2.6.5.md (with the SYSTEM_REQUIREMENTS.md "For release notes" block). Holds PR 318, The Void War pack (15 champions, The Shattered Front adventure, music and sounds). Phone cards were already cut to 184 px in PR 318 (art pack about 97.7 MB).
+
+## Treasures for the newest packs (2026-12-10)
+- Thomas asked again for treasures as a carried collection with levels to 10; that system shipped in 2.4 (PR 204). The gap: The Hellbreak, The Forgotten One and The Void War came later and had no treasures, so their bosses handed out random ones from elsewhere.
+- tools/treasures_batch2.py now also writes six treasures for each of those packs (content/packs/<pack>/cards/treasures_batch2.json, looks tools/art/themed_looks/treasures_<pack>.json), each a different playstyle: 158 treasures in 25 regions/sets plus 8 regionless. Hellbreak's gear treasure is an Arm (equipment subtype). The script now refuses art motifs outside Vocab.ART_MOTIFS (the Godot pack loader refuses them, validate_content does not).
+- 18 OpenAI pictures, medium, $0.63 (ledger /mnt/project-files/art/openai_run/treasures3_ledger.jsonl). Phone art pack: about +0.2 MB (about 9.5 kB a card picture at 184 px), so roughly 97.9 MB, still under 100.
+- Tests: tests/suites/treasures.gd counts 158 treasures and 26 homes; every treasure plays at level 1 and 10.

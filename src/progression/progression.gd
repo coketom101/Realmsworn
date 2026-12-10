@@ -1068,6 +1068,12 @@ func apply_run(run_state):
 		# First victory with this champion in this adventure (economy "first_win"; not for modes or random maps).
 		if won and int(h.get("won", 0)) == 0 and not run_state.has("generated") and not eco.get("first_win", {}).is_empty():
 			result["first_win"] = _first_win(champ, run_state, eco)
+		# Reward slots (2026-12-10): the first `count` different champions to win an adventure each fill one of its
+		# slots and are paid the slot reward on top of the first-win reward (economy "reward_slots").
+		if won and int(h.get("won", 0)) == 0 and not run_state.has("generated"):
+			var slot = _reward_slot(champ, run_state["adventure"], eco)
+			if not slot.is_empty():
+				result["reward_slot"] = slot
 		# Comeback boon: a run lost before winning more than max_wins battles gives the next run a free power choice.
 		var cb = eco.get("comeback", {})
 		if not won and not cb.is_empty() and int(run_state.get("stats", {}).get("wins", 0)) <= int(cb.get("max_wins", 0)):
@@ -1125,6 +1131,37 @@ func _first_win(champ, run_state, eco) -> Dictionary:
 			gain(champ, name, amount)
 			out[name] = amount
 	return out
+
+# ---------- reward slots (economy "reward_slots": {count, rewards}) ----------
+# The champions that have won this adventure (the ones who filled its slots, and any after), by name order.
+func adventure_winners(adv_id) -> Array:
+	var out = []
+	for champ in profile.get("champions", {}):
+		var h = profile["champions"][champ].get("adventures", {}).get(adv_id, {}) if typeof(profile["champions"][champ]) == TYPE_DICTIONARY else {}
+		if typeof(h) == TYPE_DICTIONARY and int(h.get("won", 0)) > 0 and db.champions.has(champ):
+			out.append(champ)
+	out.sort_custom(func(a, b): return str(db.champions[a]["name"]) < str(db.champions[b]["name"]))
+	return out
+
+# {"used", "count"} of an adventure's reward slots ({"used": n, "count": 0} when the reward profile has none).
+func reward_slots(adv_id) -> Dictionary:
+	var count = int(economy().get("reward_slots", {}).get("count", 0))
+	return {"used": min(adventure_winners(adv_id).size(), count) if count > 0 else adventure_winners(adv_id).size(), "count": count}
+
+# Pays a slot when one is still free (call before this champion's win is recorded).
+func _reward_slot(champ, adv_id, eco) -> Dictionary:
+	var rs = eco.get("reward_slots", {})
+	var count = int(rs.get("count", 0))
+	var used = adventure_winners(adv_id).filter(func(c): return c != champ).size()
+	if count <= 0 or used >= count:
+		return {}
+	var paid = {}
+	for name in rs.get("rewards", {}):
+		var amount = int(rs["rewards"][name]) * int(eco.get("multiplier", 1))
+		if amount > 0:
+			gain(champ, name, amount)
+			paid[name] = amount
+	return {"slot": used + 1, "count": count, "rewards": paid}
 
 # Takes the champion's comeback boon if it has one (main.start_adventure offers it once): the economy's
 # "comeback" block, or {} when there is none.

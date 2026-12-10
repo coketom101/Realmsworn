@@ -375,6 +375,20 @@ func _economy(e, extra):
 				_bundle(e["first_win"][k], "first_win " + k, extra, false)
 			else:
 				_err("first_win has rewards and per_difficulty")
+	# Reward slots per adventure (progression.gd _reward_slot): the first `count` champions to win it pay `rewards`.
+	if e.has("reward_slots"):
+		var rs = e["reward_slots"]
+		if typeof(rs) != TYPE_DICTIONARY:
+			_err("reward_slots must be an object")
+		else:
+			for k in rs:
+				if k == "count":
+					if not _int_range(rs[k], 0, 100):
+						_err("reward_slots count must be 0 to 100")
+				elif k == "rewards":
+					_bundle(rs[k], "reward_slots rewards", extra, false)
+				else:
+					_err("reward_slots has count and rewards")
 	if typeof(e.get("comeback", {})) == TYPE_DICTIONARY:
 		var cb = e.get("comeback", {})
 		for k in cb:
@@ -432,7 +446,7 @@ func _economy(e, extra):
 	for key in e:
 		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards",
 				"relic_upgrades", "treasure_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health", "flawless", "curses",
-				"prestige"]:
+				"prestige", "reward_slots"]:
 			_err("unknown field " + str(key))
 
 func _quest(q, extra):

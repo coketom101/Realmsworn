@@ -2835,6 +2835,9 @@ func result_lines(result, state, won) -> Array:
 		out.append(["TREASURE LEVELS", "Won again, so it gained a free level: %s." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
 	if not result.get("first_win", {}).is_empty():
 		out.append(["FIRST VICTORY", "First victory here with this champion: " + _bundle_text(result["first_win"]), UITheme.GOLD_BRIGHT])
+	if not result.get("reward_slot", {}).is_empty():
+		var rs = result["reward_slot"]
+		out.append(["REWARD SLOT", "Reward %d of %d for this adventure: %s" % [int(rs["slot"]), int(rs["count"]), _bundle_text(rs.get("rewards", {}))], UITheme.GOLD_BRIGHT])
 	if not result.get("journey", {}).is_empty():
 		var j = result["journey"]
 		var got = _bundle_text(j.get("currencies", {}))

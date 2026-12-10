@@ -549,7 +549,7 @@
         "per_difficulty": {
           "gemstones": 20
         }
-      },
+      }, "reward_slots": {"count": 10, "rewards": {"wild_fragments": 3, "gemstones": 15}},
       "comeback": {
         "max_wins": 0,
         "count": 3,
@@ -1163,7 +1163,7 @@
         "per_difficulty": {
           "gemstones": 20
         }
-      },
+      }, "reward_slots": {"count": 10, "rewards": {"wild_fragments": 3, "gemstones": 15}},
       "comeback": {
         "max_wins": 0,
         "count": 3,

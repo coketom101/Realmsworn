@@ -1,0 +1,70 @@
+{
+ "schema_version": 1,
+ "stops": [
+  {
+   "id": "astra_rev:story_last_prophecy",
+   "kind": "event",
+   "name": "The Last Prophecy",
+   "region": "The Final Revelation",
+   "description": "A prophet counts down to the end of all things. He offers to show you your part in it.",
+   "story": true,
+   "event": {
+    "text": "A prophet counts down to the end of all things. He offers to show you your part in it.",
+    "art": "region:final_revelation_2",
+    "options": [
+     {
+      "label": "Look (take the curse Early Embers: a legendary power)",
+      "reward": {
+       "curse": "base:curse_early_embers",
+       "choose": "power",
+       "min_rarity": "legendary"
+      }
+     },
+     {
+      "label": "Ask only for today (a card, two copies)",
+      "reward": {
+       "choose": "card"
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "min_wins": 2
+  },
+  {
+   "id": "astra_rev:story_road_omen",
+   "kind": "event",
+   "name": "An Omen",
+   "region": "The Final Revelation",
+   "description": "The sky splits for a moment after the battle, and something looks back.",
+   "story": true,
+   "event": {
+    "text": "The sky splits for a moment after the battle, and something looks back.",
+    "art": "region:final_revelation_3",
+    "options": [
+     {
+      "label": "Look back (an epic power, lose 3 Nexus health)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "epic"
+      },
+      "cost": {
+       "nexus": 3
+      }
+     },
+     {
+      "label": "Look away (+1 reroll)",
+      "reward": {
+       "rerolls": 1
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  }
+ ]
+}

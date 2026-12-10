@@ -1259,7 +1259,7 @@ func _event_option(o, w, extra, pools):
 		for k in req:
 			if not Vocab.EVENT_REQUIRES.has(k):
 				_err("%s: unknown requirement %s" % [w, k])
-			elif k in ["gold", "powers", "nexus"] and not _int_range(req[k], 0, 999):
+			elif k in ["gold", "powers", "nexus", "wins", "hurt", "deck"] and not _int_range(req[k], 0, 999):
 				_err("%s: requires %s must be 0 to 999" % [w, k])
 			elif k == "champion" and not _has(null, str(req[k]), extra, "champions"):
 				_err("%s: requires unknown champion %s" % [w, str(req[k])])
@@ -1304,7 +1304,7 @@ func _cost(c, w):
 		_err(w + ": cost must be an object")
 		return
 	for k in c:
-		if not k in ["gold", "nexus"] or not _int_range(c[k], 0, 999):
+		if not k in ["gold", "nexus", "max_nexus"] or not _int_range(c[k], 0, 999):
 			_err("%s: bad cost %s" % [w, k])
 
 # Trader services (src/adventure/wayfarers.gd).
@@ -1456,6 +1456,18 @@ func _stop(e, extra):
 			if e.has("weight") and not _int_range(e["weight"], 0, 1000):
 				_err("weight must be 0 to 1000")
 		"event":
+			# Story deck fields (src/adventure/stories.gd).
+			if e.has("weight") and not _int_range(e["weight"], 0, 1000):
+				_err("weight must be 0 to 1000")
+			if e.has("min_wins") and not _int_range(e["min_wins"], 0, 99):
+				_err("min_wins must be 0 to 99")
+			for k in ["road", "road_only", "story"]:
+				if e.has(k) and typeof(e[k]) != TYPE_BOOL:
+					_err(k + " must be true or false")
+			if e.has("after") and typeof(e["after"]) != TYPE_STRING:
+				_err("after must be a flag name")
+			if e.get("road_only", false) and not e.get("road", false):
+				_err("a road_only event needs road: true")
 			var ev = e.get("event", {})
 			var opts = ev.get("options", []) if typeof(ev) == TYPE_DICTIONARY else []
 			if typeof(opts) != TYPE_ARRAY or opts.is_empty():
@@ -1498,9 +1510,13 @@ func _reward(r, w, extra, pools):
 			_err(w + ": then must be a reward object")
 		else:
 			_reward(r["then"], w + " then", extra, pools)
-	for k in ["gold", "heal", "max_nexus", "count"]:
+	for k in ["gold", "heal", "max_nexus", "count", "revives", "rerolls"]:
 		if r.has(k) and not _int_range(r[k], 0, 999):
 			_err("%s: %s must be 0 to 999" % [w, k])
+	if r.has("remove") and (not _int_range(r["remove"], 1, 5) or r.has("then")):
+		_err(w + ": remove must be 1 to 5 and the last step (no then)")
+	if r.has("curse") and not _has(null, str(r["curse"]), extra, "curses"):
+		_err("%s: unknown curse %s" % [w, str(r["curse"])])
 
 func _abilities(list, extra):
 	if typeof(list) != TYPE_ARRAY:

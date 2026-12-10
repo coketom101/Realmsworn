@@ -4252,3 +4252,14 @@ band   kind    cards  items  made for it
 - **Mabyn rework** (patches in tools/champion_buffs_list.py, applied by champion_buffs.py over the champions63 kit): her summon plants a random Chronicle (Chapter I happens at once) instead of creating one in hand; Tale of the Wandering Star's Chapter I summons a Moon Acolyte (was Draw 1), Ballad summons 2 Acolytes and its chapters give +1|+1 / +2|+2, Falling Sky deals 2 / 3 to all enemies; Moon Acolyte 3|5, Starwatcher 6|6; forms 5|7, 6|8, 8|10; second level-up at 4 Ripens (was 6); final form's Chronicle payoff +2|+2; level 18 adds 2 Patient Readers. Max-star Nightmare Ashen Road: 1/12 -> 16/24 runs won.
 - **Halja:** her second level-up counts with 2 different Key Shards held at Round End (was 3). Final form reached in 12 of 137 max-star Nightmare battles (was 0; she mostly wins with the Key before playing herself) and 24 of 53 fresh battles (was 20).
 - Tests: tests/suites/spare_deck_and_nexus_hold.gd; design_space_batch1's Chronicle test follows the new Chapter I.
+## Story events and road moments (2026-12-10, Thomas: "more events and mid-run choices")
+- Event stops deal a different event on every journey (src/adventure/stories.gd): on the map they read "A Story
+  Awaits" and the event is dealt on arrival from a story deck that fits the adventure's region and the run's champions,
+  with four story threads whose later parts follow flags (torn map, the stray, the moneylender's debt, the rival).
+- Road moments: a normal battle win opens a short event 30% of the time (at most 3 a floor, never two battles running).
+- New choices: pacts (take a curse for a strong power; heat pays at the end), give up maximum Nexus health, free card
+  removals, revive tokens, rerolls, options for the wounded or for runs with enough wins.
+- 92 new original events (tools/events_batch2.py): every base region, every Worlds Beyond set, the Astralab packs,
+  Hellbreak and The Forgotten One. No new art: events reuse the regional paintings.
+- Setting Settings > Gameplay "Story events" (on). Tests tests/suites/story_events.gd (every option of every event is
+  picked), tests/test_events_batch2.py. Sims are unchanged unless `stories` is passed to tools/simulate_adventure.gd.

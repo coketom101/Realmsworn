@@ -13,7 +13,7 @@ extends RefCounted
 #   4-6    champion id           (same)
 #   7-10   run seed (31 bits)
 #   11     season (4 bits: 0 none, else index + 1 in assets/seasons/seasons.json) | curse count (4 bits)
-#   12     preset (4 bits: 0 classic, 1 custom, 2 + index of PowerDials.presets) | offer style (2 bits) | Girlfriend mode (1 bit) | 0
+#   12     preset (4 bits: 0 classic, 1 custom, 2 + index of PowerDials.presets) | offer style (2 bits) | Girlfriend mode (1 bit) | story events (1 bit)
 #   13     one byte of the MD5 of the other battle settings (setup_of "rest")
 #   14     one byte of the MD5 of the loaded content (CardDB.content_key)
 #   then   partner id (3 bytes) when the partner bit is set, then each curse id (3 bytes)
@@ -64,7 +64,8 @@ static func for_run(db, state, setup) -> String:
 	return make(db, {"kind": "mode" if mode_id != "" else "adventure", "id": mode_id if mode_id != "" else str(state["adventure"]),
 		"champion": str(state["champion_id"]), "seed": int(state.get("seed", 0)), "second": partner,
 		"curses": state.get("curses", []), "prestige": int(state.get("prestige", 0)),
-		"season": season_index(state.get("season", {})), "setup": setup, "content": str(db.content_key)})
+		"season": season_index(state.get("season", {})), "setup": setup, "content": str(db.content_key),
+		"stories": bool(state.get("stories", false))})
 
 # 0 for no season, else its place in the season list + 1.
 static func season_index(season) -> int:
@@ -89,7 +90,7 @@ static func make(db, f: Dictionary) -> String:
 	for shift in [24, 16, 8, 0]:
 		b.append((seed_value >> shift) & 0xff)
 	b.append((clamp(int(f.get("season", 0)), 0, 15) << 4) | min(curses.size(), 15))
-	b.append(setup_byte(db, setup))
+	b.append(setup_byte(db, setup) | (1 if f.get("stories", false) else 0))   # story events (src/adventure/stories.gd) deal from the seed too
 	b.append(str(setup.get("rest", "")).md5_buffer()[0])
 	b.append(str(f.get("content", "")).md5_buffer()[0])
 	if second != "":
@@ -201,7 +202,7 @@ static func parse(text) -> Dictionary:
 	return {"error": "", "kind": "mode" if ((b[0] >> 4) & 1) == 1 else "adventure", "prestige": (b[0] >> 1) & 7,
 		"id": b.slice(1, 4), "champion": b.slice(4, 7), "partner": partner, "curses": curses,
 		"seed": (b[7] << 24) | (b[8] << 16) | (b[9] << 8) | b[10], "season": b[11] >> 4,
-		"setup_byte": b[12], "rest": b[13], "content": b[14], "code": pretty(t.substr(0, int(ceil(size * 8 / 5.0))))}
+		"setup_byte": b[12] & 0xfe, "stories": (b[12] & 1) == 1, "rest": b[13], "content": b[14], "code": pretty(t.substr(0, int(ceil(size * 8 / 5.0))))}
 
 # A parsed code turned into loaded ids: {"error": "", "kind", "id", "champion", "second", "curses", "prestige", "seed",
 # "season" (the season Dictionary a run carries, or {}), "setup_byte", "rest", "content", "code"}.
@@ -262,6 +263,8 @@ static func lines(db, info, mine_setup) -> Array:
 		out.append("Prestige tier %d" % int(info["prestige"]))
 	if not info.get("season", {}).is_empty():
 		out.append("Season: " + str(info["season"].get("name", "")))
+	if info.get("stories", false):
+		out.append("Story events: on")
 	out.append("Played on: " + setup_name(db, int(info.get("setup_byte", 0))))
 	return out
 

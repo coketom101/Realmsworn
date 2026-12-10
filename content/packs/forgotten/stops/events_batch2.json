@@ -1,0 +1,66 @@
+{
+ "schema_version": 1,
+ "stops": [
+  {
+   "id": "forgotten:story_games_night",
+   "kind": "event",
+   "name": "Games Night",
+   "region": "The Forgotten One",
+   "description": "A kitchen table, a board game left mid-turn, and a pot of tea still warm. Someone saved you a seat.",
+   "story": true,
+   "event": {
+    "text": "A kitchen table, a board game left mid-turn, and a pot of tea still warm. Someone saved you a seat.",
+    "art": "region:forgotten_one_2",
+    "options": [
+     {
+      "label": "Finish the game (a power)",
+      "reward": {
+       "choose": "power"
+      }
+     },
+     {
+      "label": "Make more tea (heal 10)",
+      "reward": {
+       "heal": 10
+      }
+     },
+     {
+      "label": "Raid the biscuit tin (20 gold of change from under it)",
+      "reward": {
+       "gold": 20
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "forgotten:story_road_walk_home",
+   "kind": "event",
+   "name": "The Walk Home",
+   "region": "The Forgotten One",
+   "description": "Streetlights, cold air and two dogs pulling at their leads, keen to get home.",
+   "story": true,
+   "event": {
+    "text": "Streetlights, cold air and two dogs pulling at their leads, keen to get home.",
+    "art": "region:forgotten_one_3",
+    "options": [
+     {
+      "label": "Let the dogs lead (heal 6, they find a lost wallet: 15 gold)",
+      "reward": {
+       "heal": 6,
+       "gold": 15
+      }
+     },
+     {
+      "label": "Take the long way (+2 maximum Nexus health)",
+      "reward": {
+       "max_nexus": 2
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  }
+ ]
+}

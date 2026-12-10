@@ -8,7 +8,7 @@ const MenuFx = preload("res://src/ui/menu_fx.gd")
 const Ladder = preload("res://src/adventure/ladder.gd")
 const HomeParts = preload("res://src/ui/home_parts.gd")
 const SideNav = preload("res://src/ui/side_nav.gd")
-const BATTLES_TABS = [["local", "Play local"], ["sim", "Simulation"], ["tournament", "Tournament"], ["history", "History"], ["runs", "Runs"], ["set", "Set battles"]]
+const BATTLES_TABS = [["local", "Play local"], ["puzzles", "Puzzles"], ["sim", "Simulation"], ["tournament", "Tournament"], ["history", "History"], ["runs", "Runs"], ["set", "Set battles"]]
 const GameInfo = preload("res://src/game_info.gd")
 const Updater = preload("res://src/update/updater.gd")
 const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
@@ -19,6 +19,7 @@ const SIM_SCREEN = "res://src/ui/sim_screen.gd"
 const TOURNAMENT_SCREEN = "res://src/ui/tournament_screen.gd"
 const CODEX_SCREEN = "res://src/ui/codex_screen.gd"
 const HISTORY_SCREEN = "res://src/ui/history_screen.gd"
+const PUZZLES_SCREEN = "res://src/ui/puzzles_screen.gd"
 const RUN_HISTORY_SCREEN = "res://src/ui/run_history_screen.gd"
 const COSMETICS_SCREEN = "res://src/ui/cosmetics_screen.gd"
 const PETS_SCREEN = "res://src/ui/pets_screen.gd"
@@ -516,7 +517,7 @@ func menu_plan() -> Array:
 				{"key": "treasures", "title": "TREASURES", "tip": "The Treasure Vault: every treasure you won from bosses, and where they level up to 10"},
 				{"key": "codex", "title": "CODEX", "tip": "Every card, keyword, relic, power, boss and region, with lore and where to find each one"},
 				{"key": "cache", "title": "WEEKLY CACHE", "tip": "The Weekly Cache: it fills as you play this week and opens when the week turns over"}]},
-		{"key": "battles", "title": "BATTLES", "tip": "Play local, simulation, tournaments, history of past battles, set battles"},
+		{"key": "battles", "title": "BATTLES", "tip": "Play local, champion puzzles, simulation, tournaments, history of past battles, set battles"},
 		{"key": "create", "title": "CREATE", "caption": "Studio, Sandbox, Packs" + (("  -  %d installed" % n) if n > 0 else ""),
 			"tip": "Make your own content, test anything in the sandbox, and manage content packs",
 			"kids": [{"key": "studio", "title": "STUDIO", "tip": "Make your own cards, powers, relics, decks, battles and champions"},
@@ -3118,6 +3119,7 @@ var battles_tab = "local"
 var local = null
 var sim_screen = null
 var history_screen = null
+var puzzles_screen = null
 var run_history_screen = null
 var tournament_screen = null
 
@@ -3147,6 +3149,12 @@ func show_battles():
 		if local == null:
 			local = LocalScreen.new(ui)
 		local.show(page)
+		ui.render_count += 1
+		return
+	if battles_tab == "puzzles":
+		if puzzles_screen == null:
+			puzzles_screen = load(PUZZLES_SCREEN).new(ui)
+		puzzles_screen.show(centred_column(page))
 		ui.render_count += 1
 		return
 	if battles_tab == "history":

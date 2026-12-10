@@ -1,0 +1,10 @@
+{
+  "id": "voidwar",
+  "name": "The Void War",
+  "version": "1",
+  "author": "Realmsworn",
+  "description": "A three-sided war at the edge of the known stars. Fifteen original champions: the Iron Covenant's powered-armour soldiers, the Astral Ascendancy's crystal aliens and the Abyssal Brood's evolving swarms. Original characters and art made for the game.",
+  "dependencies": [
+    "base"
+  ]
+}

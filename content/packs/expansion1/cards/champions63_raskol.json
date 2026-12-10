@@ -94,6 +94,21 @@
               ]
             },
             {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
               "op": "choose_random",
               "options": [
                 [
@@ -135,7 +150,7 @@
           ]
         }
       ],
-      "text": "Round Start: If you have a landmark, grant all allies +1|+0. Otherwise create a random Terrain in hand. Level up: Your Terrains have lasted 7 rounds.",
+      "text": "Round Start: With a landmark, grant all allies +1|+0 and deal 1 to the enemy Nexus. Otherwise create a random Terrain in hand. Level up: Terrains have lasted 7 rounds.",
       "level_up": {
         "counter": "terrain_rounds",
         "at_least": 7,
@@ -199,6 +214,21 @@
               ]
             },
             {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "landmarks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
               "op": "choose_random",
               "options": [
                 [
@@ -240,7 +270,7 @@
           ]
         }
       ],
-      "text": "Round Start: If you have a landmark, grant all allies +1|+1 and deal 1 to all enemies. Otherwise create a random Terrain in hand.",
+      "text": "Round Start: If you have a landmark, grant all allies +1|+1, deal 1 to all enemies and 2 to the enemy Nexus. Otherwise create a random Terrain in hand.",
       "subtypes": [
         "giant"
       ],
@@ -456,8 +486,8 @@
       "name": "Rime Surveyor",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -510,8 +540,8 @@
       "name": "Tundra Strider",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 7,
+      "power": 7,
+      "health": 8,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -783,8 +813,8 @@
       "name": "Snow Hare Scout",
       "type": "unit",
       "cost": 1,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -823,8 +853,8 @@
       "name": "Valley Herder",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "abilities": [
         {
           "trigger": "on_summon",

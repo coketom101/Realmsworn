@@ -14,8 +14,8 @@ MOVE = B.keyword("signature_move", "Signature Move",
                  glyph="an open palm with a ring of motion lines around it", look="wind", ai_value=0.0)
 
 MOVES = {
-    "ilyo": {"name": "Palm Strike", "cost": 1, "text": "Deal 1 to the strongest enemy. Grant Ilyo +1|+0.",
-             "effects": [dmg("strongest_enemy", 1), perm("self", 1, 0)]},
+    "ilyo": {"name": "Palm Strike", "cost": 1, "text": "Deal 2 to the strongest enemy. Grant Ilyo +1|+0.",
+             "effects": [dmg("strongest_enemy", 2), perm("self", 1, 0)]},
     "ilyo_2": {"name": "Flowing Palm", "cost": 1, "text": "Deal 2 to the strongest enemy. Grant Ilyo +1|+1.",
                "effects": [dmg("strongest_enemy", 2), perm("self", 1, 1)]},
     "ilyo_3": {"name": "Thousand Palms", "cost": 2,
@@ -27,17 +27,17 @@ ch = B.champion("ilyo", "Master Ilyo Stillwater", "The Still Palm", SW, "the mou
                 "Master Ilyo has taught the same move for sixty years. It looks like nothing: an open palm, a single "
                 "step. Students laugh at it once. Then they spend the rest of their lives practising it.",
                 "tempo", ["growth", "removal"], "beginner", ["empower", "removal"], "monk", "sun")
-B.form("ilyo", "Master Ilyo Stillwater", 3, 3, 5, [MOVE],
-       "Signature Move, Palm Strike (1 mana): Deal 1 to the strongest enemy. Grant me +1|+0. Level up: You've used "
+B.form("ilyo", "Master Ilyo Stillwater", 3, 4, 6, [MOVE],
+       "Signature Move, Palm Strike (1 mana): Deal 2 to the strongest enemy. Grant me +1|+0. Level up: You've used "
        "your move 2 times.", [],
        "a small wiry old master with a long white topknot and a drooping white moustache, in a sleeveless rust-red training gi, balanced on one foot on a wooden post above a misty river",
        level_up=lu("moves", 2, "ilyo_2"))
-B.form("ilyo_2", "Ilyo, the Flowing Palm", 3, 4, 6, [MOVE],
+B.form("ilyo_2", "Ilyo, the Flowing Palm", 3, 5, 7, [MOVE],
        "Signature Move, Flowing Palm (1 mana): Deal 2 to the strongest enemy. Grant me +1|+1. Level up: You've used "
-       "your move 5 times.", [],
+       "your move 4 times.", [],
        "the wiry old master with the white topknot and rust-red gi striking with one palm, a ripple of air flattening the river reeds",
-       level_up=lu("moves", 5, "ilyo_3"))
-B.form("ilyo_3", "Ilyo, the Still Palm", 3, 6, 8, [MOVE, "elusive"],
+       level_up=lu("moves", 4, "ilyo_3"))
+B.form("ilyo_3", "Ilyo, the Still Palm", 3, 7, 9, [MOVE, "elusive"],
        "Signature Move, Thousand Palms (2 mana): Deal 2 to all enemies. Grant me +1|+1 and your other allies "
        "+1|+0.", [],
        "the wiry old master with the white topknot and rust-red gi standing on the water itself as a thousand glowing palm prints fill the air, stars above")
@@ -47,13 +47,13 @@ for c in B.cards:   # B.form takes no extra fields: each form carries its own mo
         c["move"] = MOVES[key]
 
 # own cards
-B.unit("temple_novice", "Temple Novice", 1, 2, 3, [], "When your champion uses its Signature Move: Grant me +1|+1.",
+B.unit("temple_novice", "Temple Novice", 1, 3, 4, [], "When your champion uses its Signature Move: Grant me +1|+1.",
        [ab(MOVED, perm("self", 1, 1))], "common", "a young novice monk with a shaved head copying a master's stance",
        subtypes=["monk"])
-B.unit("still_water_disciple", "Still-Water Disciple", 2, 3, 4, [],
+B.unit("still_water_disciple", "Still-Water Disciple", 2, 4, 5, [],
        "When your champion uses its Signature Move: Draw 1.", [ab(MOVED, draw(1), per_round=1)], "common",
        "a disciple balancing on one foot on a stone in a still pond", subtypes=["monk"])
-B.unit("temple_bell_ringer", "Temple Bell Ringer", 2, 4, 3, [], "When summoned: Grant your champions +1|+0.",
+B.unit("temple_bell_ringer", "Temple Bell Ringer", 2, 5, 4, [], "When summoned: Grant your champions +1|+0.",
        [ab("on_summon", perm("ally_champions", 1, 0))], "common",
        "a monk swinging a log to ring a huge bronze temple bell", subtypes=["monk"])
 B.spell("centre_yourself", "Centre Yourself", 2, "burst", "Grant your champions +1|+1. Draw 1.",
@@ -77,10 +77,10 @@ B.champion_spell("the_open_palm", "The Open Palm", 2, "burst",
                  "an open palm stopping a falling blade in mid-air, a ring of light spreading out")
 
 # support cards (8)
-B.unit("practice_dummy", "Practice Dummy", 1, 1, 5, ["tough"], "When your champion uses its Signature Move: Grant "
+B.unit("practice_dummy", "Practice Dummy", 1, 2, 6, ["tough"], "When your champion uses its Signature Move: Grant "
        "me +1|+0.", [ab(MOVED, perm("self", 1, 0))], "common",
        "a battered straw training dummy in a dojo yard", support=True, subtypes=["construct"])
-B.unit("tea_master", "Tea Master", 2, 3, 4, [], "When your champion uses its Signature Move: Heal it 2.",
+B.unit("tea_master", "Tea Master", 2, 4, 5, [], "When your champion uses its Signature Move: Heal it 2.",
        [ab(MOVED, op("heal", target="event_unit", amount=2))], "common",
        "an old monk pouring tea with perfect stillness", support=True, subtypes=["monk"])
 B.spell("form_practice", "Form Practice", 1, "burst", "Grant an ally +2|+1. Draw 1.",
@@ -92,7 +92,7 @@ B.spell("deflecting_palm", "Deflecting Palm", 2, "fast", "Grant an ally Barrier 
 B.landmark("stone_garden", "Stone Garden", 1, "Round Start: Grant your champions +1|+0.",
            [rs(perm("ally_champions", 1, 0))], "common", "a raked stone garden around three mossy boulders",
            support=True)
-B.unit("senior_student", "Senior Student", 3, 4, 4, [], "When your champion uses its Signature Move: Grant me "
+B.unit("senior_student", "Senior Student", 3, 5, 5, [], "When your champion uses its Signature Move: Grant me "
        "+1|+1.", [ab(MOVED, perm("self", 1, 1))], "common", "a confident young monk in a black belt and grey robes",
        support=True, subtypes=["monk"])
 B.unit("mountain_hermit", "Mountain Hermit", 4, 4, 6, [], "When summoned: Draw 1. Grant your champions +1|+1.",
@@ -103,7 +103,7 @@ B.spell("perfect_form", "Perfect Form", 4, "slow", "Grant all allies +1|+1. Gran
         "a whole dojo moving in one perfect motion under the stars", support=True)
 
 ch.deck = {X + "ilyo": 2, X + "the_open_palm": 2, X + "temple_novice": 2, X + "still_water_disciple": 2,
-           X + "temple_bell_ringer": 2, X + "centre_yourself": 2, X + "rising_kick": 2, X + "tea_master": 2,
+           X + "temple_bell_ringer": 2, X + "practice_dummy": 2, X + "rising_kick": 2, X + "tea_master": 2,
            X + "form_practice": 2, X + "senior_student": 2}
 ch.reward_cards = [X + "one_more_lesson", X + "quiet_star_dojo", X + "wandering_master"]
 
@@ -138,7 +138,7 @@ ch.item = dict(slug="dojo_sash", name="Dojo Sash", rarity="rare", slots=["unit"]
 ch.level_items = level_items(("temple_novice", "Temple Novice", VEST), ("still_water_disciple", "Still-Water Disciple",
                                                                        WHET),
                              ("temple_bell_ringer", "Temple Bell Ringer", VEST), ("rising_kick", "Rising Kick", THRIFT),
-                             ("centre_yourself", "Centre Yourself", INSIGHT))
+                             ("practice_dummy", "Practice Dummy", WHET))
 ch.story = [("The Rude Student", "A loud young fighter in {adventure} wants to test the old master.",
              "Ilyo raised one palm. The fighter is his student now. He sweeps the dojo."),
             ("The Bandit Pass", "Bandits hold the mountain pass of {adventure}.",

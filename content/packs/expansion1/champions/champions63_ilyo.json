@@ -108,12 +108,12 @@
           "reward": {
             "items": [
               {
-                "card": "expansion1:centre_yourself",
-                "item": "base:item_insight_rune"
+                "card": "expansion1:practice_dummy",
+                "item": "base:item_whetstone"
               }
             ]
           },
-          "text": "Your Centre Yourselfs start with Insight Rune"
+          "text": "Your Practice Dummys start with Whetstone (+2|+0)"
         }
       ],
       "synergies": [

@@ -38,15 +38,15 @@ ch.innate = [{"id": X + "power_the_fivefold_key", "name": "The Fivefold Key", "r
                             ab("card_created", *WIN, cond=cmp(HELD, ">=", NEED)),
                             re_(*WIN, cond=cmp(HELD, ">=", NEED))]}]
 B.form("halja", "Halja Fivefold", 4, 3, 6, [KEYSHARD],
-       "When summoned: Draw a Key Shard. Round End: If you hold 3 different Key Shards, count it. Level up: Counted "
+       "When summoned: Draw a Key Shard. Round End: If you hold 2 different Key Shards, count it. Level up: Counted "
        "once.",
-       [ab("on_summon", seek()), re_(ctr("halja_three"), cond=held(3))],
+       [ab("on_summon", seek()), re_(ctr("halja_three"), cond=held(2))],
        "a stout middle-aged woman vault-warden with short black hair, a dark red quilted coat and a heavy iron key-ring belt, holding one glowing shard of a broken key",
        level_up=lu("halja_three", 1, "halja_2"))
 B.form("halja_2", "Halja, Keeper of Four", 4, 4, 7, [KEYSHARD, "tough"],
-       "When summoned and Round Start: Draw a Key Shard. Round End: If you hold 4 different Key Shards, count it. "
+       "When summoned and Round Start: Draw a Key Shard. Round End: If you hold 3 different Key Shards, count it. "
        "Level up: Counted once.",
-       [ab("on_summon", seek()), rs(seek()), re_(ctr("halja_four"), cond=held(4))],
+       [ab("on_summon", seek()), rs(seek()), re_(ctr("halja_four"), cond=held(3))],
        "the black-haired vault-warden in her dark red quilted coat in a frozen vault, four glowing key shards floating around her hands",
        level_up=lu("halja_four", 1, "halja_3"))
 B.form("halja_3", "Halja, the Fivefold Key", 4, 5, 9, [KEYSHARD, "tough"],

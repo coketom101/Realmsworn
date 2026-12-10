@@ -114,6 +114,16 @@
             ]
           },
           "text": "Your Valve Pages start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:shield_engineer",
+              "expansion1:shield_engineer"
+            ]
+          },
+          "text": "Add 2 Shield Engineers to the starting deck"
         }
       ],
       "synergies": [

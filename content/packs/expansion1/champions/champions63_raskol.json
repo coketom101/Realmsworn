@@ -96,12 +96,12 @@
           "reward": {
             "items": [
               {
-                "card": "expansion1:shift_the_ground",
-                "item": "base:item_thrift_rune"
+                "card": "expansion1:ice_cartographer",
+                "item": "base:item_whetstone"
               }
             ]
           },
-          "text": "Your Shift the Grounds start with Thrift Rune (cost 1 less)"
+          "text": "Your Ice Cartographers start with Whetstone (+2|+0)"
         },
         {
           "level": 24,
@@ -114,6 +114,16 @@
             ]
           },
           "text": "Your Valley Herders start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:valley_herder",
+              "expansion1:valley_herder"
+            ]
+          },
+          "text": "Add 2 Valley Herders to the starting deck"
         }
       ],
       "synergies": [

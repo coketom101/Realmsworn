@@ -27,17 +27,17 @@ ch = B.champion("dace", "Dace Edgewise", "The Knife-Dealer", CR, "the gambling p
                 "edge of the fan: the card nobody expects, the blade nobody saw coming.",
                 "tempo", ["evasion", "engine"], "expert", ["assault", "engine"], "gladiator", "blade")
 B.form("dace", "Dace Edgewise", 3, 3, 3, ["quick_attack", EDGEPLAY],
-       "Edgeplay: When summoned, grant the cards at the edges of your hand +1|+1. Level up: You've played 6 cards "
+       "Edgeplay: When summoned, grant the cards at the edges of your hand +1|+1. Level up: You've played 5 cards "
        "from an edge of your hand.",
        [ab("on_play", edge_hand(1, 1), cond=EDGE)],
        "a lean young man in a red waistcoat fanning out cards in one hand and knives in the other, smirking",
-       level_up=lu("edge_plays", 6, "dace_2"))
+       level_up=lu("edge_plays", 5, "dace_2"))
 B.form("dace_2", "Dace, Edge Dancer", 3, 4, 4, ["quick_attack", EDGEPLAY],
-       "When you play a card from an edge of your hand: Deal 1 to the weakest enemy. Level up: You've played 14 "
+       "When you play a card from an edge of your hand: Deal 1 to the weakest enemy. Level up: You've played 10 "
        "cards from an edge of your hand.",
        [ab("card_played", dmg("weakest_enemy", 1), cond=EDGE)],
        "the card-dealer spinning on one heel, a fan of knives flying from his fingers",
-       level_up=lu("edge_plays", 14, "dace_3"))
+       level_up=lu("edge_plays", 10, "dace_3"))
 B.form("dace_3", "Dace, the Knife's Edge", 3, 6, 6, ["quick_attack", "overwhelm", EDGEPLAY],
        "When you play a card from an edge of your hand: Deal 2 to the weakest enemy and grant the cards at the edges "
        "of your hand +1|+0.",

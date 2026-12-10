@@ -591,9 +591,15 @@
 - A full download needs about twice the art's size free on disk for a moment (the zip, then the pictures).
 ## Design-space champions (2026-12-08)
 - Signature Move is untargeted on purpose (its effects pick their own targets) and only shows as a top-bar chip; there
-  is no drag-to-target move yet. Snares and Veiled units show their real card to the player who set them only through
-  the unit's subtitle and the battle log; a set Snare has no face-down card picture on the board yet.
-- Surge pays its extra cost automatically whenever the mana is there; there is no way to decline it.
+  is no drag-to-target move yet. Veiled units show their real card to the player who set them only through the unit's
+  subtitle and the battle log. Set Snares show as a count in the battle bar (SnareChip: yours named on hover/tap, the
+  enemy's hidden), not yet as face-down cards on the board (2026-12-10).
+- Surge is on by default; the battle bar's SURGE chip turns it off for your next plays (it stays off until pressed
+  again, also in later battles of the session). The AI always surges when it can.
+- 2026-12-10 re-check: at Nightmare with all stars Mabyn (about 1 of 12 runs), Kragmaw, Pascal, Ondine and Raskol
+  (4-5 of 12) still win less than the base roster (about 9 of 12), although each wins 67-84% of Play local games
+  against the 40 base champions. Halja's second level-up stays rare with the AI (it casts its Key Shards instead of
+  holding them); a player who holds them levels her as written. docs/balance/design_space_recheck_2026-12-10.md.
 - Sims of the 20 are in docs/balance (or the PR); champions are only ever buffed.
 
 ## Sharper PC pictures (2026-12-08)

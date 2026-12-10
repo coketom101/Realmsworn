@@ -172,8 +172,8 @@
       "name": "Steam Recruit",
       "type": "unit",
       "cost": 1,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "expansion1:surge"
       ],
@@ -251,8 +251,8 @@
       "name": "Pressure Trooper",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "expansion1:surge"
       ],
@@ -434,8 +434,8 @@
       "name": "Shield Engineer",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "keywords": [
         "expansion1:surge",
         "tough"
@@ -511,8 +511,8 @@
       "name": "Valve Page",
       "type": "unit",
       "cost": 1,
-      "power": 4,
-      "health": 3,
+      "power": 5,
+      "health": 4,
       "keywords": [
         "expansion1:surge"
       ],
@@ -552,8 +552,8 @@
       "name": "Piston Lancer",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "keywords": [
         "expansion1:surge"
       ],

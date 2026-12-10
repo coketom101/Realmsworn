@@ -11,7 +11,7 @@
     {
       "id": "expansion1:spillover",
       "name": "Spill Over",
-      "text": "Spill over N: A random card that costs less than N leaves your deck and is played for free. Champions never spill.",
+      "text": "Spill over N: A copy of a random card in your deck that costs less than N is played for free. Champions never spill.",
       "ai_value": 0.0,
       "board_fx": "streaks"
     }

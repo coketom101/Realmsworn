@@ -4,7 +4,7 @@
     {
       "id": "expansion1:reprise",
       "name": "Reprise",
-      "text": "Reprise: A spell you cast this battle comes back to your hand as a Fleeting copy. Each cast comes back only once, but the copy's own cast can be Reprised again.",
+      "text": "Reprise: A spell you cast this battle (not a Reprise spell) comes back to your hand as a Fleeting copy. Each cast comes back only once, but the copy's own cast can be Reprised again.",
       "ai_value": 0.5,
       "board_fx": "sparks"
     }

@@ -181,6 +181,7 @@ var intro = {}           # {names, decks}: a "vs" splash shown once when a local
 var history = null       # MatchHistory of the current profile
 var run_history = null   # RunHistory of the current profile (finished and abandoned adventure runs)
 var watching = false     # true while a battle from the match history is being played back
+var surge_off = false    # the battle bar's SURGE chip turned off: your Surge cards are played without their extra cost
 var skip_pending = false # Skip: the paced enemy moves run at once until it is your move
 var show_tools = false
 var show_state = false
@@ -2157,6 +2158,9 @@ func _sounds_from_changes():
 func _do(action):
 	if watching:
 		return
+	if surge_off and action.get("type", "") == "play" and int(action.get("player", -1)) == ME:
+		action = action.duplicate()
+		action["surge"] = false   # Combat._play skips the extra Surge cost
 	redo_stack = []
 	undo_mark = UndoGuard.mark(game, ME)
 	play_origin = {}
@@ -2644,6 +2648,8 @@ func _top_bar(box):
 	_din_chip(rest)
 	_gambit_chip(rest)
 	_move_chip(rest)
+	_surge_chip(rest)
+	_snare_chip(rest)
 	_season_chip(rest)
 	_song_chip(rest)
 	if game.sandbox:
@@ -2751,6 +2757,107 @@ func _move_chip(bar) -> Variant:
 	chip.pressed.connect(func(): _do({"type": "move", "player": ME}))
 	bar.add_child(chip)
 	return chip
+
+# Surge (Ivo): while a card in your hand has Surge, a chip in the top bar says whether its extra cost is paid when
+# you play it; press it to turn Surge off (keep the mana) or on again. Off adds "surge": false to your play actions.
+func _surge_chip(bar) -> Variant:
+	if game == null or watching:
+		return null
+	var any = false
+	for id in game.players[ME]["hand"]:
+		if game.card(id).has("surge"):
+			any = true
+			break
+	if not any:
+		return null
+	var chip = Button.new()
+	chip.name = "SurgeChip"
+	chip.text = "SURGE: OFF" if surge_off else "SURGE: ON"
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, not surge_off)
+	chip.add_theme_color_override("font_color", UITheme.FAINT if surge_off else UITheme.GOLD)
+	var text = ("Surge is off: your Surge cards are played without their extra cost, and without their Surge bonus. Press to turn it on."
+		if surge_off else "Surge is on: your Surge cards pay their extra cost for their bonus whenever you have the mana. Press to turn it off.")
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(func():
+		surge_off = not surge_off
+		_refresh())
+	bar.add_child(chip)
+	return chip
+
+# Snares (Brea): the Snares each side has set, as a chip in the top bar. Yours are named on hover or tap; the
+# enemy's only show how many there are (which ones stay hidden until they spring).
+func _snare_chip(bar) -> Variant:
+	if game == null:
+		return null
+	var mine = game.players[ME].get("snares", [])
+	var theirs = game.players[FOE].get("snares", [])
+	if mine.is_empty() and theirs.is_empty():
+		return null
+	var parts = []
+	if not mine.is_empty():
+		parts.append("YOUR SNARES %d" % mine.size())
+	if not theirs.is_empty():
+		parts.append("ENEMY SNARES %d" % theirs.size())
+	var chip = Button.new()
+	chip.name = "SnareChip"
+	chip.text = " / ".join(PackedStringArray(parts))
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(0.62, 0.85, 0.5))
+	var lines = []
+	for id in mine:
+		lines.append("%s: %s" % [game.card(id).get("name", ""), str(game.card(id).get("text", "")).replace("Snare: ", "")])
+	var text = "Snares are set face down and spring by themselves."
+	if not lines.is_empty():
+		text += "\nYour Snares:\n" + "\n".join(PackedStringArray(lines))
+	if not theirs.is_empty():
+		text += "\nThe enemy has %d hidden Snare%s." % [theirs.size(), "" if theirs.size() == 1 else "s"]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(_on_inspect.bind(text))
+	chip.pressed.connect(_on_inspect.bind(text))
+	bar.add_child(chip)
+	return chip
+
+# A gold bar down the outer side of an edge card and an EDGE tag at its top corner (Edgeplay hint).
+func _edge_mark(size, left) -> Control:
+	var box = Control.new()
+	box.name = "EdgeMark"
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.size = size
+	var bar = ColorRect.new()
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.color = Color(UITheme.GOLD, 0.85)
+	bar.size = Vector2(4, size.y - 16)
+	bar.position = Vector2(-3 if left else size.x - 1, 8)
+	box.add_child(bar)
+	var tag = Label.new()
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.text = "EDGE"
+	tag.add_theme_font_size_override("font_size", 11)
+	tag.add_theme_color_override("font_color", UITheme.GOLD)
+	tag.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	tag.add_theme_constant_override("outline_size", 4)
+	tag.position = Vector2(4 if left else size.x - 34, -16)
+	box.add_child(tag)
+	return box
+
+# Edgeplay (Dace): true when a card of yours in hand or on the board cares which hand cards sit at the edges.
+func _edgeplay_matters() -> bool:
+	if game == null:
+		return false
+	var ids = game.players[ME]["hand"].duplicate()
+	for u in game.players[ME]["board"]:
+		ids.append(u.get("card", ""))
+	for id in ids:
+		var cd = game.card(id)
+		for kw in cd.get("keywords", []):
+			if str(kw).ends_with("edgeplay"):
+				return true
+		if JSON.stringify(cd.get("abilities", [])).contains("played_from_edge"):
+			return true
+	return false
 
 # Enemy intent (src/ui/enemy_intent.gd): what the enemy's powers do at this Round End, at the next Round Start and
 # when its Nexus falls to half, as an amber chip in the top bar; hover or tap lists them all.
@@ -5276,6 +5383,7 @@ func _fill_hand(box):
 	var total = card_size.x + step * max(0, n - 1)
 	var left = max(0.0, (avail - total) / 2.0)
 	var mid = (n - 1) / 2.0
+	var edge_marks = game.phase != "mulligan" and n >= 1 and _edgeplay_matters()
 	for i in range(n):
 		var id = hand[i]
 		var mark = "none"
@@ -5314,6 +5422,8 @@ func _fill_hand(box):
 			w.dim = true
 		if game.phase == "mulligan" and mulligan_pick.has(i):
 			w.add_child(TableMoments.SwapMark.new())   # a clear mark on each card going back
+		if edge_marks and (i == 0 or i == n - 1):
+			w.add_child(_edge_mark(card_size, i == 0))   # Edgeplay: these two are the edges of your hand
 		if game.phase != "mulligan":
 			# the part above the screen's edge names the card (hidden while it is lifted and shows whole)
 			var peek = HandPeek.new().setup(info, card_size, step + 4.0 if i < n - 1 else -1.0)

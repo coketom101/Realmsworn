@@ -142,7 +142,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus: Deal 2 to all enemies.",
+   "text": "Nexus Strike: Deal 2 to all enemies.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "subtypes": [
@@ -213,7 +213,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant your other attacking allies +2|+0 this round.",
+   "text": "Attack: Grant your other attacking allies +2|+0 this round.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "subtypes": [
@@ -317,7 +317,7 @@
      ]
     }
    ],
-   "text": "When I kill a unit, grant me +1|+2.",
+   "text": "When I kill a unit, I get +1|+2.",
    "rarity": "common",
    "region": "Iron Dominion",
    "subtypes": [
@@ -496,7 +496,7 @@
      ]
     }
    ],
-   "text": "When I survive damage, grant me +2|+0.",
+   "text": "When I survive damage, I get +2|+0.",
    "rarity": "common",
    "region": "Frostmere",
    "subtypes": [
@@ -561,7 +561,7 @@
      ]
     }
    ],
-   "text": "When I block: Frostbite the attacker.",
+   "text": "Block: Frostbite the attacker.",
    "rarity": "rare",
    "region": "Frostmere",
    "subtypes": [
@@ -630,7 +630,7 @@
      ]
     }
    ],
-   "text": "When I attack: Frostbite the weakest enemy.",
+   "text": "Attack: Frostbite the weakest enemy.",
    "rarity": "common",
    "region": "Frostmere",
    "subtypes": [
@@ -736,7 +736,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant me +2|+0 this round.",
+   "text": "Attack: I get +2|+0 this round.",
    "rarity": "common",
    "region": "Gearhaven",
    "subtypes": [
@@ -871,7 +871,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus: Deal 1 to all enemies.",
+   "text": "Nexus Strike: Deal 1 to all enemies.",
    "rarity": "rare",
    "region": "Gearhaven",
    "subtypes": [
@@ -1238,7 +1238,7 @@
      ]
     }
    ],
-   "text": "When I kill a unit, grant me +2|+0 and Quick Attack.",
+   "text": "When I kill a unit, I get +2|+0 and Quick Attack.",
    "rarity": "epic",
    "region": "Crimson Reach",
    "subtypes": [
@@ -1274,7 +1274,7 @@
      ]
     }
    ],
-   "text": "When an ally dies, grant me +1|+1.",
+   "text": "When an ally dies, I get +1|+1.",
    "rarity": "common",
    "region": "Crimson Reach",
    "subtypes": [
@@ -1499,7 +1499,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant me +0|+3 this round.",
+   "text": "Attack: I get +0|+3 this round.",
    "rarity": "common",
    "region": "Thornwild",
    "subtypes": [
@@ -1748,7 +1748,7 @@
      ]
     }
    ],
-   "text": "When I attack: Deal 2 to the enemy Nexus.",
+   "text": "Attack: Deal 2 to the enemy Nexus.",
    "rarity": "rare",
    "region": "Saltspire",
    "subtypes": [
@@ -2030,7 +2030,7 @@
      ]
     }
    ],
-   "text": "When I attack: Deal 1 to all enemies.",
+   "text": "Attack: Deal 1 to all enemies.",
    "rarity": "rare",
    "region": "Hollowfen",
    "subtypes": [
@@ -2237,7 +2237,7 @@
      ]
     }
    ],
-   "text": "When I attack: Deal 2 to the strongest enemy.",
+   "text": "Attack: Deal 2 to the strongest enemy.",
    "rarity": "rare",
    "region": "Cinderholt",
    "subtypes": [

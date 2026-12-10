@@ -83,7 +83,7 @@
      ]
     }
    ],
-   "text": "When summoned: Stun the strongest enemy. Grant me +2|+0.",
+   "text": "When summoned: Stun the strongest enemy. I get +2|+0.",
    "rarity": "common",
    "region": "Reign of Torment",
    "subtypes": [
@@ -122,7 +122,7 @@
      ]
     }
    ],
-   "text": "When I attack: Deal 1 to all enemies and 1 to me.",
+   "text": "Attack: Deal 1 to all enemies and 1 to me.",
    "rarity": "rare",
    "region": "Reign of Torment",
    "subtypes": [

@@ -238,7 +238,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant me +2|+0 this round.",
+   "text": "Attack: I get +2|+0 this round.",
    "rarity": "common",
    "region": "The Worldspine",
    "subtypes": [
@@ -439,7 +439,7 @@
      ]
     }
    ],
-   "text": "When I survive damage, grant me +1|+1.",
+   "text": "When I survive damage, I get +1|+1.",
    "rarity": "rare",
    "region": "Neon Verge",
    "subtypes": [
@@ -584,7 +584,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a copy of your strongest other ally in hand.",
+   "text": "When summoned: Create a copy of your strongest other ally.",
    "rarity": "epic",
    "region": "The Hollow Carnival",
    "subtypes": [
@@ -689,7 +689,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus: Grant your other allies +1|+0.",
+   "text": "Nexus Strike: Grant your other allies +1|+0.",
    "rarity": "rare",
    "region": "The Hollow Carnival",
    "subtypes": [
@@ -720,7 +720,7 @@
      ]
     }
    ],
-   "text": "When I block: Deal 2 to the attacker.",
+   "text": "Block: Deal 2 to the attacker.",
    "rarity": "rare",
    "region": "The Hollow Carnival",
    "subtypes": [
@@ -805,7 +805,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant your other attacking allies +2|+1 this round.",
+   "text": "Attack: Grant your other attacking allies +2|+1 this round.",
    "rarity": "epic",
    "region": "The Drake Clans",
    "subtypes": [

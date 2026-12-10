@@ -130,7 +130,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "Game Start: Gain 1 mana gem and create a Blood Toll in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Blood Toll, or your Blood Toll in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -138,10 +138,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_torment:torment_toll"
+              "card": "astra_torment:torment_toll",
+              "improve_cost": -1
             }
           ]
         }

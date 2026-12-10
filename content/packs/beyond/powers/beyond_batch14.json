@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Game Start: Gain 1 mana gem and create a Seamstress in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Midnight Seamstress, or your Midnight Seamstress in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -51,10 +51,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:seamstress"
+              "card": "beyond:seamstress",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -231,7 +238,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Game Start: Gain 1 mana gem and create a Magnifying Glass in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Magnifying Glass, or your Magnifying Glass in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -239,10 +246,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:magnifying_glass"
+              "card": "beyond:magnifying_glass",
+              "improve_cost": -1
             }
           ]
         }
@@ -429,7 +442,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Game Start: Gain 1 mana gem and create a Silver Scratch in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Silver Scratch, or your Silver Scratch in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -437,10 +450,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:silver_scratch"
+              "card": "beyond:silver_scratch",
+              "improve_cost": -1
             }
           ]
         }

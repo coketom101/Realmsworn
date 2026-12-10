@@ -47,7 +47,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tessaly",
-      "text": "Game Start: Gain 1 mana gem and create a Bowline Drill in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bowline Drill, or your Bowline Drill in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -55,10 +55,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:bowline_drill"
+              "card": "expansion1:bowline_drill",
+              "improve_cost": -1
             }
           ]
         }
@@ -194,7 +200,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabine",
-      "text": "Game Start: Gain 1 mana gem and create a Gilded Mask in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Gilded Mask, or your Gilded Mask in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -202,10 +208,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:gilded_mask"
+              "card": "expansion1:gilded_mask",
+              "improve_cost": -1
             }
           ]
         }

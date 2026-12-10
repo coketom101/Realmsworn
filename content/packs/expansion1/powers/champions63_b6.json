@@ -32,7 +32,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Game Start: Gain 1 mana gem and create a Bark Wall in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bark Wall, or your Bark Wall in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -40,10 +40,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:bark_wall"
+              "card": "expansion1:bark_wall",
+              "improve_cost": -1
             }
           ]
         }
@@ -235,7 +241,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Game Start: Gain 1 mana gem and create a Honeycomb in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Honeycomb, or your Honeycomb in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -243,10 +249,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:honeycomb"
+              "card": "expansion1:honeycomb",
+              "improve_cost": -1
             }
           ]
         }
@@ -426,7 +438,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Game Start: Gain 1 mana gem and create a Puffball in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Puffball, or your Puffball in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -434,10 +446,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:puffball"
+              "card": "expansion1:puffball",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

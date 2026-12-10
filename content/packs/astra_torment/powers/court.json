@@ -227,7 +227,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_casimir",
-      "text": "Game Start: Gain 1 mana gem and create a Marionette in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Marionette, or your Marionette in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -235,10 +235,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_torment:marionette"
+              "card": "astra_torment:marionette",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -769,7 +776,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Game Start: Gain 1 mana gem and summon a Headsman's Guard.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Headsman's Guard, or grant your Headsman's Guard on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -777,10 +784,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "astra_torment:headsmans_guard"
+              "card": "astra_torment:headsmans_guard",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

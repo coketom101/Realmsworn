@@ -50,7 +50,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Game Start: Gain 1 mana gem and create a Rapid Fire in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rapid Fire, or your Rapid Fire in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -58,10 +58,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:rapid_fire"
+              "card": "beyond:rapid_fire",
+              "improve_cost": -1
             }
           ]
         }
@@ -269,7 +275,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "Game Start: Gain 1 mana gem and create a Spur On in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spur On, or your Spur On in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -277,10 +283,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:spur_on"
+              "card": "beyond:spur_on",
+              "improve_cost": -1
             }
           ]
         }
@@ -448,7 +460,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "Game Start: Gain 1 mana gem and summon a Rattler.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Rattler, or grant your Rattler on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -456,10 +468,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "beyond:rattler"
+              "card": "beyond:rattler",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -641,7 +660,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "Game Start: Gain 1 mana gem and create a Golden Spike in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Golden Spike, or your Golden Spike in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -649,10 +668,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:golden_spike"
+              "card": "beyond:golden_spike",
+              "improve_cost": -1
             }
           ]
         }

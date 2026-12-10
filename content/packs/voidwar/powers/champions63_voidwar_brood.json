@@ -101,7 +101,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Game Start: Gain 1 mana gem and create a Feeding Frenzy in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Feeding Frenzy, or your Feeding Frenzy in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -109,10 +109,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:feeding_frenzy"
+              "card": "voidwar:feeding_frenzy",
+              "improve_cost": -1
             }
           ]
         }
@@ -316,7 +322,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Game Start: Gain 1 mana gem and create a Spore Cloud in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spore Cloud, or your Spore Cloud in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -324,10 +330,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:spore_cloud"
+              "card": "voidwar:spore_cloud",
+              "improve_cost": -1
             }
           ]
         }
@@ -508,7 +520,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Game Start: Gain 1 mana gem and create a Harden Shell in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Harden Shell, or your Harden Shell in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -516,10 +528,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:harden_shell"
+              "card": "voidwar:harden_shell",
+              "improve_cost": -1
             }
           ]
         }
@@ -657,7 +675,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "Game Start: Gain 1 mana gem and create a Mind Tendril in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mind Tendril, or your Mind Tendril in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -665,10 +683,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:mind_tendril"
+              "card": "voidwar:mind_tendril",
+              "improve_cost": -1
             }
           ]
         }
@@ -833,7 +857,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Game Start: Gain 1 mana gem and create a Mimic Shell in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mimic Shell, or your Mimic Shell in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -841,10 +865,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:mimic_shell"
+              "card": "voidwar:mimic_shell",
+              "improve_cost": -1
             }
           ]
         }

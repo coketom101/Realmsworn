@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Game Start: Gain 1 mana gem and summon a Warband Drummer.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Warband Drummer, or grant your Warband Drummer on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -51,10 +51,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "expansion1:warband_drummer"
+              "card": "expansion1:warband_drummer",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -189,7 +196,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_almer",
-      "text": "Game Start: Gain 1 mana gem and summon a Spring Sower.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Spring Sower, or grant your Spring Sower on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -197,10 +204,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "expansion1:spring_sower"
+              "card": "expansion1:spring_sower",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

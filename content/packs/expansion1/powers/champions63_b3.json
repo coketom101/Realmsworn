@@ -50,7 +50,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "Game Start: Gain 1 mana gem and create an Ember Line in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Ember Line, or your Ember Line in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -58,10 +58,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:ember_line"
+              "card": "expansion1:ember_line",
+              "improve_cost": -1
             }
           ]
         }
@@ -225,7 +231,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Game Start: Gain 1 mana gem and create a Glaze in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glaze, or your Glaze in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -233,10 +239,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:glaze"
+              "card": "expansion1:glaze",
+              "improve_cost": -1
             }
           ]
         }
@@ -426,7 +438,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Game Start: Gain 1 mana gem and create an Obsidian Skin in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Obsidian Skin, or your Obsidian Skin in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -434,10 +446,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:obsidian_skin"
+              "card": "expansion1:obsidian_skin",
+              "improve_cost": -1
             }
           ]
         }
@@ -577,7 +595,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "Game Start: Gain 1 mana gem and create a Tempered Axe in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tempered Axe, or your Tempered Axe in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -585,10 +603,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:tempered_axe"
+              "card": "expansion1:tempered_axe",
+              "improve_cost": -1
             }
           ]
         }
@@ -735,7 +759,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "Game Start: Gain 1 mana gem and create a Hot Shrapnel in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hot Shrapnel, or your Hot Shrapnel in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -743,10 +767,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:hot_shrapnel"
+              "card": "expansion1:hot_shrapnel",
+              "improve_cost": -1
             }
           ]
         }

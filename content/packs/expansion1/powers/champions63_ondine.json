@@ -31,7 +31,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Game Start: Gain 1 mana gem and create a Willing Subject in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Willing Subject, or your Willing Subject in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -39,10 +39,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:willing_subject"
+              "card": "expansion1:willing_subject",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

@@ -361,6 +361,8 @@ def designs():
             unique(out[cid], u)
     import star_openers  # step 2 of the uniqueness work: 1-/3-star openers with an engine of their own
     star_openers.apply(out)
+    import star_tools  # direction 4 of the uniqueness report: 2-stars that come back and improve instead of stacking
+    star_tools.apply(out)
     return out
 
 

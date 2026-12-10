@@ -31,7 +31,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "Game Start: Gain 1 mana gem and create a Turn the Page in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Turn the Page, or your Turn the Page in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -39,10 +39,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:turn_the_page"
+              "card": "expansion1:turn_the_page",
+              "improve_cost": -1
             }
           ]
         }

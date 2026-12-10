@@ -87,7 +87,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_celandine",
-      "text": "Game Start: Gain 1 mana gem and create a Toll the Hour in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Toll the Hour, or your Toll the Hour in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -95,10 +95,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:toll_the_hour"
+              "card": "expansion1:toll_the_hour",
+              "improve_cost": -1
             }
           ]
         }

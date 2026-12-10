@@ -59,7 +59,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Game Start: Gain 1 mana gem and create a Last Rites in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Last Rites, or your Last Rites in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -67,10 +67,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_elight:last_rites"
+              "card": "astra_elight:last_rites",
+              "improve_cost": -1
             }
           ]
         }
@@ -428,7 +434,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Game Start: Gain 1 mana gem and create a Canticle in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Canticle, or your Canticle in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -436,10 +442,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_elight:canticle"
+              "card": "astra_elight:canticle",
+              "improve_cost": -1
             }
           ]
         }
@@ -632,7 +644,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Game Start: Gain 1 mana gem and create a Kindle in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kindle, or your Kindle in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -640,10 +652,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_elight:kindle"
+              "card": "astra_elight:kindle",
+              "improve_cost": -1
             }
           ]
         }

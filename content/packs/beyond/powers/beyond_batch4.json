@@ -51,7 +51,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Game Start: Gain 1 mana gem and create a Velvet Kiss in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Velvet Kiss, or your Velvet Kiss in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -59,10 +59,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:velvet_kiss"
+              "card": "beyond:velvet_kiss",
+              "improve_cost": -1
             }
           ]
         }
@@ -239,7 +245,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Gain 1 mana gem and create a Planchette in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Planchette, or your Planchette in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -247,10 +253,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:planchette"
+              "card": "beyond:planchette",
+              "improve_cost": -1
             }
           ]
         }
@@ -451,7 +463,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Game Start: Gain 1 mana gem and create a Lightning Rod in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lightning Rod, or your Lightning Rod in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -459,10 +471,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:lightning_rod"
+              "card": "beyond:lightning_rod",
+              "improve_cost": -1
             }
           ]
         }

@@ -32,7 +32,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Game Start: Gain 1 mana gem and create an Elk Ward in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Elk Ward, or your Elk Ward in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -40,10 +40,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:elk_ward"
+              "card": "expansion1:elk_ward",
+              "improve_cost": -1
             }
           ]
         }

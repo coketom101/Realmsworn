@@ -42,7 +42,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_isveig",
-      "text": "Game Start: Gain 1 mana gem and create an Ice Shackles in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Ice Shackles, or your Ice Shackles in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -50,10 +50,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:ice_shackles"
+              "card": "expansion1:ice_shackles",
+              "improve_cost": -1
             }
           ]
         }
@@ -207,7 +213,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brynja",
-      "text": "Game Start: Gain 1 mana gem and create a Hero Song in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hero Song, or your Hero Song in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -215,10 +221,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:hero_song"
+              "card": "expansion1:hero_song",
+              "improve_cost": -1
             }
           ]
         }
@@ -600,7 +612,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Game Start: Gain 1 mana gem and create a Hibernate in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hibernate, or your Hibernate in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -608,10 +620,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:hibernate"
+              "card": "expansion1:hibernate",
+              "improve_cost": -1
             }
           ]
         }
@@ -772,7 +790,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "Game Start: Gain 1 mana gem and create a Glimpse in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glimpse, or your Glimpse in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -780,10 +798,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:glimpse"
+              "card": "expansion1:glimpse",
+              "improve_cost": -1
             }
           ]
         }

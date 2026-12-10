@@ -36,7 +36,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Game Start: Gain 1 mana gem and create a Squeaky Twister in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Squeaky Twister, or your Squeaky Twister in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -44,10 +44,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:squeaky_twister"
+              "card": "beyond:squeaky_twister",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -189,7 +196,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_corvo",
-      "text": "Game Start: Gain 1 mana gem and create a Balloon Barker in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Balloon Barker, or your Balloon Barker in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -197,10 +204,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:balloon_seller"
+              "card": "beyond:balloon_seller",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -354,7 +368,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_zell",
-      "text": "Game Start: Gain 1 mana gem and create a Cross My Palm in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Cross My Palm, or your Cross My Palm in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -362,10 +376,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:cross_my_palm"
+              "card": "beyond:cross_my_palm",
+              "improve_cost": -1
             }
           ]
         }
@@ -557,7 +577,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "Game Start: Gain 1 mana gem and create a Barbell Boy in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Barbell Boy, or your Barbell Boy in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -565,10 +585,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:barbell_boy"
+              "card": "beyond:barbell_boy",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -710,7 +737,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "Game Start: Gain 1 mana gem and create a Flick in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Flick, or your Flick in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -718,10 +745,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:flick"
+              "card": "beyond:flick",
+              "improve_cost": -1
             }
           ]
         }
@@ -931,7 +964,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Game Start: Gain 1 mana gem and create a Wind Down in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wind Down, or your Wind Down in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -939,10 +972,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:wind_down"
+              "card": "beyond:wind_down",
+              "improve_cost": -1
             }
           ]
         }
@@ -1136,7 +1175,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tilda",
-      "text": "Game Start: Gain 1 mana gem and create a Tumbling Twin in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tumbling Twin, or your Tumbling Twin in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1144,10 +1183,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:tumbling_twin"
+              "card": "beyond:tumbling_twin",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -1316,7 +1362,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "Game Start: Gain 1 mana gem and create a Menagerie Hand in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Menagerie Hand, or your Menagerie Hand in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1324,10 +1370,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:menagerie_hand"
+              "card": "beyond:menagerie_hand",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -1478,7 +1531,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "Game Start: Gain 1 mana gem and create a Hush in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hush, or your Hush in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1486,10 +1539,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:hush"
+              "card": "beyond:hush",
+              "improve_cost": -1
             }
           ]
         }
@@ -1695,7 +1754,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Game Start: Gain 1 mana gem and create a Lamp Oil in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lamp Oil, or your Lamp Oil in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1703,10 +1762,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:lamp_oil"
+              "card": "beyond:lamp_oil",
+              "improve_cost": -1
             }
           ]
         }

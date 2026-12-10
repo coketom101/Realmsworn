@@ -48,7 +48,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_ostrag",
-      "text": "Game Start: Gain 1 mana gem and create a Coolant Flush in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Flush, or your Coolant Flush in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -56,10 +56,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:coolant_flush"
+              "card": "voidwar:coolant_flush",
+              "improve_cost": -1
             }
           ]
         }
@@ -230,7 +236,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_lyss",
-      "text": "Game Start: Gain 1 mana gem and create a Target Painter in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Target Painter, or your Target Painter in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -238,10 +244,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:target_painter"
+              "card": "voidwar:target_painter",
+              "improve_cost": -1
             }
           ]
         }
@@ -445,7 +457,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_draxon",
-      "text": "Game Start: Gain 1 mana gem and create a Welding Arc in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Welding Arc, or your Welding Arc in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -453,10 +465,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:welding_arc"
+              "card": "voidwar:welding_arc",
+              "improve_cost": -1
             }
           ]
         }
@@ -606,7 +624,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_kaela",
-      "text": "Game Start: Gain 1 mana gem and create a Thruster Burst in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Thruster Burst, or your Thruster Burst in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -614,10 +632,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:thruster_burst"
+              "card": "voidwar:thruster_burst",
+              "improve_cost": -1
             }
           ]
         }
@@ -779,7 +803,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_orion",
-      "text": "Game Start: Gain 1 mana gem and create a Grav Anchor in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Grav Anchor, or your Grav Anchor in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -787,10 +811,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:grav_anchor"
+              "card": "voidwar:grav_anchor",
+              "improve_cost": -1
             }
           ]
         }

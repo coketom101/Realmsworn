@@ -40,7 +40,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "Game Start: Gain 1 mana gem and create a Splash of Ink in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Splash of Ink, or your Splash of Ink in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,10 +48,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:splash_of_ink"
+              "card": "beyond:splash_of_ink",
+              "improve_cost": -1
             }
           ]
         }
@@ -213,7 +219,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Game Start: Gain 1 mana gem and create a Rolling Thunder in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rolling Thunder, or your Rolling Thunder in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -221,10 +227,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:rolling_thunder"
+              "card": "beyond:rolling_thunder",
+              "improve_cost": -1
             }
           ]
         }
@@ -366,7 +378,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "Game Start: Gain 1 mana gem and create an Updraft in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Updraft, or your Updraft in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -374,10 +386,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:updraft"
+              "card": "beyond:updraft",
+              "improve_cost": -1
             }
           ]
         }

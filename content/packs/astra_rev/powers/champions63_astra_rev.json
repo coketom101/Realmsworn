@@ -49,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Game Start: Gain 1 mana gem and create a Shed the Weight in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shed the Weight, or your Shed the Weight in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -57,10 +57,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_rev:shed_the_weight"
+              "card": "astra_rev:shed_the_weight",
+              "improve_cost": -1
             }
           ]
         }
@@ -222,7 +228,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Game Start: Gain 1 mana gem and create a Fade in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fade, or your Fade in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -230,10 +236,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_rev:fade"
+              "card": "astra_rev:fade",
+              "improve_cost": -1
             }
           ]
         }
@@ -476,7 +488,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Game Start: Gain 1 mana gem and create a Remember Me in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Remember Me, or your Remember Me in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -484,10 +496,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_rev:remember_me"
+              "card": "astra_rev:remember_me",
+              "improve_cost": -1
             }
           ]
         }
@@ -645,7 +663,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Game Start: Gain 1 mana gem and create an Even Footing in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Even Footing, or your Even Footing in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -653,10 +671,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "astra_rev:even_footing"
+              "card": "astra_rev:even_footing",
+              "improve_cost": -1
             }
           ]
         }

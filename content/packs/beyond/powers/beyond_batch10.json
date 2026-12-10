@@ -49,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_koharu",
-      "text": "Game Start: Gain 1 mana gem and create a Quick Pass in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Quick Pass, or your Quick Pass in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -57,10 +57,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:quick_pass"
+              "card": "beyond:quick_pass",
+              "improve_cost": -1
             }
           ]
         }
@@ -260,7 +266,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takumi",
-      "text": "Game Start: Gain 1 mana gem and create a Cadet Pilot in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Cadet Pilot, or your Cadet Pilot in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -268,10 +274,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:cadet_pilot"
+              "card": "beyond:cadet_pilot",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -423,7 +436,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "Game Start: Gain 1 mana gem and create an Hourglass Flip in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hourglass Flip, or your Hourglass Flip in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -431,10 +444,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:hourglass_flip"
+              "card": "beyond:hourglass_flip",
+              "improve_cost": -1
             }
           ]
         }

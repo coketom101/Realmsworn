@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Game Start: Gain 1 mana gem and create a Loaded Bone in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Loaded Bone, or your Loaded Bone in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,10 +15,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:loaded_bone"
+              "card": "expansion1:loaded_bone",
+              "improve_cost": -1
             }
           ]
         }
@@ -99,7 +105,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_twins",
-      "text": "Game Start: Gain 1 mana gem and summon a Twinholt Shieldmaiden.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Twinholt Shieldmaiden, or grant your Twinholt Shieldmaiden on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -107,10 +113,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "expansion1:twinholt_shieldmaiden"
+              "card": "expansion1:twinholt_shieldmaiden",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -470,7 +483,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Game Start: Gain 1 mana gem and create a Settle Accounts in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Settle Accounts, or your Settle Accounts in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -478,10 +491,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:settle_accounts"
+              "card": "expansion1:settle_accounts",
+              "improve_cost": -1
             }
           ]
         }
@@ -584,7 +603,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_nim",
-      "text": "Game Start: Gain 1 mana gem and create a Kiln Lesson in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kiln Lesson, or your Kiln Lesson in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -592,10 +611,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:kiln_lesson"
+              "card": "expansion1:kiln_lesson",
+              "improve_cost": -1
             }
           ]
         }
@@ -844,7 +869,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Game Start: Gain 1 mana gem and summon a Budding Sapling.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Budding Sapling, or grant your Budding Sapling on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -852,10 +877,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "expansion1:budding_sapling"
+              "card": "expansion1:budding_sapling",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -910,7 +942,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dagny",
-      "text": "Game Start: Gain 1 mana gem and summon a Steppe Outrider.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Steppe Outrider, or grant your Steppe Outrider on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -918,10 +950,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "expansion1:steppe_outrider"
+              "card": "expansion1:steppe_outrider",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -986,7 +1025,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_quenna",
-      "text": "Game Start: Gain 1 mana gem and create a Wanted Poster in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wanted Poster, or your Wanted Poster in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -994,10 +1033,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:wanted_poster"
+              "card": "expansion1:wanted_poster",
+              "improve_cost": -1
             }
           ]
         }
@@ -1068,7 +1113,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_juniper",
-      "text": "Game Start: Gain 1 mana gem and create a Clockspring in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Clockspring, or your Clockspring in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1076,10 +1121,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:clockspring"
+              "card": "expansion1:clockspring",
+              "improve_cost": -1
             }
           ]
         }
@@ -1209,7 +1260,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_seren",
-      "text": "Game Start: Gain 1 mana gem and create a Mirror Lake Form in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mirror Lake Form, or your Mirror Lake Form in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1217,10 +1268,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:mirror_lake_form"
+              "card": "expansion1:mirror_lake_form",
+              "improve_cost": -1
             }
           ]
         }
@@ -1281,7 +1338,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brannoc",
-      "text": "Game Start: Gain 1 mana gem and create a Stoke in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Stoke, or your Stoke in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1289,10 +1346,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "base:stoke"
+              "card": "base:stoke",
+              "improve_cost": -1
             }
           ]
         }
@@ -1348,7 +1411,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_oriel",
-      "text": "Game Start: Gain 1 mana gem and create a Seedling Sprite in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Seedling Sprite, or your Seedling Sprite in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1356,10 +1419,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "base:seedling_sprite"
+              "card": "base:seedling_sprite",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -1414,7 +1484,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dain",
-      "text": "Game Start: Gain 1 mana gem and summon a Bitter Contender.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Bitter Contender, or grant your Bitter Contender on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1422,10 +1492,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "base:bitter_contender"
+              "card": "base:bitter_contender",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -1480,7 +1557,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vessa",
-      "text": "Game Start: Gain 1 mana gem and summon a Broodling.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Broodling, or grant your Broodling on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1488,10 +1565,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "base:broodling"
+              "card": "base:broodling",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -1565,7 +1649,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hallam",
-      "text": "Game Start: Gain 1 mana gem and summon an Oathsworn Page.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon an Oathsworn Page, or grant your Oathsworn Page on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1573,10 +1657,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "base:oathsworn_page"
+              "card": "base:oathsworn_page",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

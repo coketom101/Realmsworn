@@ -952,7 +952,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Game Start: Gain 1 mana gem and summon a Lab Drone.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Lab Drone, or grant your Lab Drone on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -960,10 +960,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "base:lab_drone"
+              "card": "base:lab_drone",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -1191,7 +1198,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "Game Start: Gain 1 mana gem and create a Hearthsteel Hammer in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hearthsteel Hammer, or your Hearthsteel Hammer in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1199,10 +1206,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "base:hearthsteel_hammer"
+              "card": "base:hearthsteel_hammer",
+              "improve_cost": -1
             }
           ]
         }
@@ -1357,7 +1370,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_lio",
-      "text": "Game Start: Gain 1 mana gem and create a Chant of Echoes in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Chant of Echoes, or your Chant of Echoes in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1365,10 +1378,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "base:chant_of_echoes"
+              "card": "base:chant_of_echoes",
+              "improve_cost": -1
             }
           ]
         }
@@ -1423,7 +1442,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "Game Start: Gain 1 mana gem and summon a Watchful Sentry.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Watchful Sentry, or grant your Watchful Sentry on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1431,10 +1450,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "base:watchful_sentry"
+              "card": "base:watchful_sentry",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -1500,7 +1526,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "Game Start: Gain 1 mana gem and summon a Banner Squire.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Banner Squire, or grant your Banner Squire on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1508,10 +1534,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "base:banner_squire"
+              "card": "base:banner_squire",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -1595,7 +1628,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "Game Start: Gain 1 mana gem and create a Rummage in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rummage, or your Rummage in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1603,10 +1636,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "base:rummage"
+              "card": "base:rummage",
+              "improve_cost": -1
             }
           ]
         }
@@ -1666,7 +1705,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "Game Start: Gain 1 mana gem and create a Wear Every Face in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wear Every Face, or your Wear Every Face in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1674,10 +1713,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "base:wear_every_face"
+              "card": "base:wear_every_face",
+              "improve_cost": -1
             }
           ]
         }
@@ -1763,7 +1808,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_brisa",
-      "text": "Game Start: Gain 1 mana gem and create a Warm Meal in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Warm Meal, or your Warm Meal in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1771,10 +1816,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "base:warm_meal"
+              "card": "base:warm_meal",
+              "improve_cost": -1
             }
           ]
         }
@@ -1908,7 +1959,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Game Start: Gain 1 mana gem and summon a Kindling Acolyte.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Kindling Acolyte, or grant your Kindling Acolyte on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1916,10 +1967,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "base:kindling_acolyte"
+              "card": "base:kindling_acolyte",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -2566,7 +2624,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "Game Start: Gain 1 mana gem and create a Lark's Call in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lark's Call, or your Lark's Call in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2574,10 +2632,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "base:larks_call"
+              "card": "base:larks_call",
+              "improve_cost": -1
             }
           ]
         }

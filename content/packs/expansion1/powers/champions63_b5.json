@@ -392,7 +392,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "Game Start: Gain 1 mana gem and create a Silver Glimpse in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Silver Glimpse, or your Silver Glimpse in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -400,10 +400,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "expansion1:silver_glimpse"
+              "card": "expansion1:silver_glimpse",
+              "improve_cost": -1
             }
           ]
         }

@@ -37,7 +37,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Game Start: Gain 1 mana gem and create a Sample Capsule in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sample Capsule, or your Sample Capsule in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -45,10 +45,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:sample_capsule"
+              "card": "beyond:sample_capsule",
+              "improve_cost": -1
             }
           ]
         }
@@ -243,7 +249,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "Game Start: Gain 1 mana gem and summon a Carapace Drone.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Carapace Drone, or grant your Carapace Drone on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -251,10 +257,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "beyond:carapace_drone"
+              "card": "beyond:carapace_drone",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -446,7 +459,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Game Start: Gain 1 mana gem and create a Lift Up in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lift Up, or your Lift Up in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -454,10 +467,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:lift_up"
+              "card": "beyond:lift_up",
+              "improve_cost": -1
             }
           ]
         }

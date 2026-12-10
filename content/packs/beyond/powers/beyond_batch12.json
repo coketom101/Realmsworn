@@ -37,7 +37,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ezra",
-      "text": "Game Start: Gain 1 mana gem and create an Iron Bars in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Iron Bars, or your Iron Bars in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -45,10 +45,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:iron_bars"
+              "card": "beyond:iron_bars",
+              "improve_cost": -1
             }
           ]
         }
@@ -257,7 +263,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Game Start: Gain 1 mana gem and create a Powder Monkey in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Powder Monkey, or your Powder Monkey in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -265,10 +271,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:powder_monkey"
+              "card": "beyond:powder_monkey",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -455,7 +468,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_jed",
-      "text": "Game Start: Gain 1 mana gem and create a Claim Staker in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Claim Staker, or your Claim Staker in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -463,10 +476,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:claim_staker"
+              "card": "beyond:claim_staker",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

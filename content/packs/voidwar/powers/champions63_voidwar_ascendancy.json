@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_aethurion",
-      "text": "Game Start: Gain 1 mana gem and create a Daybreak Ward in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Daybreak Ward, or your Daybreak Ward in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -51,10 +51,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:daybreak_ward"
+              "card": "voidwar:daybreak_ward",
+              "improve_cost": -1
             }
           ]
         }
@@ -194,7 +200,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vaelkor",
-      "text": "Game Start: Gain 1 mana gem and create an Open Rift in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Open Rift, or your Open Rift in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -202,10 +208,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:open_rift"
+              "card": "voidwar:open_rift",
+              "improve_cost": -1
             }
           ]
         }
@@ -374,7 +386,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_seralyth",
-      "text": "Game Start: Gain 1 mana gem and create a Mirror Facet in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mirror Facet, or your Mirror Facet in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -382,10 +394,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:mirror_facet"
+              "card": "voidwar:mirror_facet",
+              "improve_cost": -1
             }
           ]
         }
@@ -534,7 +552,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_malzareth",
-      "text": "Game Start: Gain 1 mana gem and create a Ward of the Hierarch in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Ward of the Hierarch, or your Ward of the Hierarch in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -542,10 +560,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:hierarch_ward"
+              "card": "voidwar:hierarch_ward",
+              "improve_cost": -1
             }
           ]
         }
@@ -691,7 +715,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_chronvel",
-      "text": "Game Start: Gain 1 mana gem and create a Second Hand in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Second Hand, or your Second Hand in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -699,10 +723,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "voidwar:second_hand"
+              "card": "voidwar:second_hand",
+              "improve_cost": -1
             }
           ]
         }

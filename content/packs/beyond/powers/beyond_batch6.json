@@ -79,7 +79,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_velorrun",
-      "text": "Game Start: Gain 1 mana gem and create an Event Horizon in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Event Horizon, or your Event Horizon in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -87,10 +87,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:event_horizon"
+              "card": "beyond:event_horizon",
+              "improve_cost": -1
             }
           ]
         }
@@ -270,7 +276,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Game Start: Gain 1 mana gem and summon a Void Larva.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Void Larva, or grant your Void Larva on the board +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -278,10 +284,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "summon",
-              "card": "beyond:void_larva"
+              "card": "beyond:void_larva",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -509,7 +522,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "Game Start: Gain 1 mana gem and create a Growth Serum in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Growth Serum, or your Growth Serum in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -517,10 +530,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:growth_serum"
+              "card": "beyond:growth_serum",
+              "improve_cost": -1
             }
           ]
         }

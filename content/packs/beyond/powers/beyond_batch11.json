@@ -59,7 +59,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ayame",
-      "text": "Game Start: Gain 1 mana gem and create a Hall Monitor in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hall Monitor, or your Hall Monitor in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -67,10 +67,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:hall_monitor"
+              "card": "beyond:hall_monitor",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }
@@ -246,7 +253,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "Game Start: Gain 1 mana gem and create a Mind over Matter in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mind over Matter, or your Mind over Matter in hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -254,10 +261,16 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:mind_over_matter"
+              "card": "beyond:mind_over_matter",
+              "improve_cost": -1
             }
           ]
         }
@@ -436,7 +449,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Game Start: Gain 1 mana gem and create a Council Secretary in hand.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Council Secretary, or your Council Secretary in hand gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -444,10 +457,17 @@
             {
               "op": "gain_gem",
               "amount": 1
-            },
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
             {
               "op": "create",
-              "card": "beyond:council_secretary"
+              "card": "beyond:council_secretary",
+              "improve_power": 1,
+              "improve_health": 1
             }
           ]
         }

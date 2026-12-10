@@ -1,0 +1,782 @@
+{
+ "schema_version": 1,
+ "deck_bonds": [
+  {
+   "id": "base:bond_tough",
+   "name": "Tough Bond",
+   "keyword": "tough",
+   "text": "Build your deck around Tough cards.",
+   "tiers": [
+    {
+     "count": 4,
+     "text": "Your Tough allies have Everywhere +0|+2.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 0,
+         "health": 2,
+         "duration": "permanent",
+         "with_keyword": "tough",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 8,
+     "text": "When a Tough ally survives damage, grant it +1|+0.",
+     "abilities": [
+      {
+       "trigger": "ally_survives_damage",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "tough"
+        }
+       ],
+       "effects": [
+        {
+         "op": "buff",
+         "target": "event_unit",
+         "power": 1,
+         "health": 0,
+         "duration": "permanent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 12,
+     "text": "Round Start: Grant your Tough allies +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "tough"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bond_elusive",
+   "name": "Elusive Bond",
+   "keyword": "elusive",
+   "text": "Build your deck around Elusive cards.",
+   "tiers": [
+    {
+     "count": 4,
+     "text": "Your Elusive allies have Everywhere +1|+0.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 0,
+         "duration": "permanent",
+         "with_keyword": "elusive",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 8,
+     "text": "Once a round, when an Elusive ally strikes the enemy Nexus, draw 1.",
+     "abilities": [
+      {
+       "trigger": "ally_strikes_nexus",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "elusive"
+        }
+       ],
+       "effects": [
+        {
+         "op": "draw",
+         "amount": 1
+        }
+       ],
+       "restriction": {
+        "per_round": 1
+       }
+      }
+     ]
+    },
+    {
+     "count": 12,
+     "text": "Round Start: Grant your Elusive allies +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "elusive"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bond_overwhelm",
+   "name": "Overwhelm Bond",
+   "keyword": "overwhelm",
+   "text": "Build your deck around Overwhelm cards.",
+   "tiers": [
+    {
+     "count": 4,
+     "text": "Your Overwhelm allies have Everywhere +1|+0.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 0,
+         "duration": "permanent",
+         "with_keyword": "overwhelm",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 8,
+     "text": "When an Overwhelm ally attacks, grant it +2|+0 this round.",
+     "abilities": [
+      {
+       "trigger": "ally_attacks",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "overwhelm"
+        }
+       ],
+       "effects": [
+        {
+         "op": "buff",
+         "target": "event_unit",
+         "power": 2,
+         "health": 0,
+         "duration": "round"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 12,
+     "text": "Round Start: Grant your Overwhelm allies +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "overwhelm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bond_challenger",
+   "name": "Challenger Bond",
+   "keyword": "challenger",
+   "text": "Build your deck around Challenger cards.",
+   "tiers": [
+    {
+     "count": 4,
+     "text": "Your Challenger allies have Everywhere +1|+1.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "challenger",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 8,
+     "text": "Once a round, when a Challenger ally attacks, grant it Barrier this round.",
+     "abilities": [
+      {
+       "trigger": "ally_attacks",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "challenger"
+        }
+       ],
+       "effects": [
+        {
+         "op": "grant_keyword",
+         "target": "event_unit",
+         "keyword": "barrier",
+         "duration": "round"
+        }
+       ],
+       "restriction": {
+        "per_round": 1
+       }
+      }
+     ]
+    },
+    {
+     "count": 12,
+     "text": "Round Start: Grant your Challenger allies +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "challenger"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bond_quick_attack",
+   "name": "Quick Attack Bond",
+   "keyword": "quick_attack",
+   "text": "Build your deck around Quick Attack cards.",
+   "tiers": [
+    {
+     "count": 4,
+     "text": "Your Quick Attack allies have Everywhere +1|+0.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 0,
+         "duration": "permanent",
+         "with_keyword": "quick_attack",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 8,
+     "text": "When a Quick Attack ally strikes the enemy Nexus, deal 1 to the enemy Nexus.",
+     "abilities": [
+      {
+       "trigger": "ally_strikes_nexus",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "quick_attack"
+        }
+       ],
+       "effects": [
+        {
+         "op": "damage",
+         "target": "enemy_nexus",
+         "amount": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 12,
+     "text": "Round Start: Grant your Quick Attack allies +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "quick_attack"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bond_fearsome",
+   "name": "Fearsome Bond",
+   "keyword": "fearsome",
+   "text": "Build your deck around Fearsome cards.",
+   "tiers": [
+    {
+     "count": 4,
+     "text": "Your Fearsome allies have Everywhere +1|+0.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 0,
+         "duration": "permanent",
+         "with_keyword": "fearsome",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 8,
+     "text": "Once a round, when a Fearsome ally attacks, give the strongest enemy -2|-0 this round.",
+     "abilities": [
+      {
+       "trigger": "ally_attacks",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "fearsome"
+        }
+       ],
+       "effects": [
+        {
+         "op": "buff",
+         "target": "strongest_enemy",
+         "power": -2,
+         "health": 0,
+         "duration": "round"
+        }
+       ],
+       "restriction": {
+        "per_round": 1
+       }
+      }
+     ]
+    },
+    {
+     "count": 12,
+     "text": "Round Start: Grant your Fearsome allies +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "fearsome"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bond_lifesteal",
+   "name": "Lifesteal Bond",
+   "keyword": "lifesteal",
+   "text": "Build your deck around Lifesteal cards.",
+   "tiers": [
+    {
+     "count": 4,
+     "text": "Your Lifesteal allies have Everywhere +1|+0.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 0,
+         "duration": "permanent",
+         "with_keyword": "lifesteal",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 8,
+     "text": "When a Lifesteal ally strikes the enemy Nexus, grant it +1|+1.",
+     "abilities": [
+      {
+       "trigger": "ally_strikes_nexus",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "lifesteal"
+        }
+       ],
+       "effects": [
+        {
+         "op": "buff",
+         "target": "event_unit",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 12,
+     "text": "Round Start: Grant your Lifesteal allies +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "lifesteal"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bond_regeneration",
+   "name": "Regeneration Bond",
+   "keyword": "regeneration",
+   "text": "Build your deck around Regeneration cards.",
+   "tiers": [
+    {
+     "count": 4,
+     "text": "Your Regeneration allies have Everywhere +0|+2.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 0,
+         "health": 2,
+         "duration": "permanent",
+         "with_keyword": "regeneration",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 8,
+     "text": "When a Regeneration ally blocks, grant it +1|+1.",
+     "abilities": [
+      {
+       "trigger": "ally_blocks",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "regeneration"
+        }
+       ],
+       "effects": [
+        {
+         "op": "buff",
+         "target": "event_unit",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 12,
+     "text": "Round Start: Grant your Regeneration allies +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "regeneration"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bond_barrier",
+   "name": "Barrier Bond",
+   "keyword": "barrier",
+   "text": "Build your deck around Barrier cards.",
+   "tiers": [
+    {
+     "count": 4,
+     "text": "Your Barrier allies have Everywhere +1|+1.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "barrier",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 8,
+     "text": "Round Start: Grant your weakest ally Barrier this round.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "grant_keyword",
+         "target": "weakest_ally",
+         "keyword": "barrier",
+         "duration": "round"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 12,
+     "text": "Round Start: Grant your Barrier allies +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "barrier"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bond_scout",
+   "name": "Scout Bond",
+   "keyword": "scout",
+   "text": "Build your deck around Scout cards.",
+   "tiers": [
+    {
+     "count": 4,
+     "text": "Your Scout allies have Everywhere +1|+0.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 0,
+         "duration": "permanent",
+         "with_keyword": "scout",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 8,
+     "text": "Once a round, when a Scout ally attacks, draw 1.",
+     "abilities": [
+      {
+       "trigger": "ally_attacks",
+       "conditions": [
+        {
+         "type": "event_unit_has_keyword",
+         "keyword": "scout"
+        }
+       ],
+       "effects": [
+        {
+         "op": "draw",
+         "amount": 1
+        }
+       ],
+       "restriction": {
+        "per_round": 1
+       }
+      }
+     ]
+    },
+    {
+     "count": 12,
+     "text": "Round Start: Grant your Scout allies +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_keyword": "scout"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base:bond_kin",
+   "name": "Kinship",
+   "subtype": "*",
+   "text": "Build your deck around one kind of unit (any subtype).",
+   "tiers": [
+    {
+     "count": 12,
+     "text": "Your {plural} have Everywhere +1|+0.",
+     "abilities": [
+      {
+       "trigger": "game_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 0,
+         "duration": "permanent",
+         "with_subtype": "{subtype}",
+         "everywhere": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 18,
+     "text": "When you summon {a_name}, grant it +1|+1.",
+     "abilities": [
+      {
+       "trigger": "ally_summoned",
+       "conditions": [
+        {
+         "type": "event_card_subtype",
+         "subtype": "{subtype}"
+        }
+       ],
+       "effects": [
+        {
+         "op": "buff",
+         "target": "event_unit",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "count": 24,
+     "text": "Round Start: Grant your {plural} +1|+1.",
+     "abilities": [
+      {
+       "trigger": "round_start",
+       "effects": [
+        {
+         "op": "buff",
+         "target": "all_allies",
+         "power": 1,
+         "health": 1,
+         "duration": "permanent",
+         "with_subtype": "{subtype}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

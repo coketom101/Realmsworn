@@ -11,6 +11,7 @@ const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
+const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
@@ -927,6 +928,12 @@ func encounter_config():
 	for pw in mut.get("player_powers", []) + pet_powers() + season_powers():
 		if not player_powers.has(pw):
 			player_powers.append(pw)
+	# Deck Bonds (src/content/deck_bonds.gd): only in a battle that froze them on (main.start_run_battle, setting
+	# "deck_bonds"), so battles saved before them and sims that never set it replay as they were.
+	if bool(state.get("combat", {}).get("bonds", false)):
+		for pw in DeckBonds.bonus_powers(db, state["deck"]):
+			if not player_powers.has(pw):
+				player_powers.append(pw)
 	# Power Fantasy: the level frozen into this battle when it started (main.start_run_battle), else the run's.
 	var level = state.get("combat", {}).get("power_fantasy", state.get("power_fantasy", ""))
 	# Enemy strength: frozen per battle the same way (main.start_run_battle); 1.0 = as printed.

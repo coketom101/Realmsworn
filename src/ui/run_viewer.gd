@@ -9,6 +9,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
+const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const CardForms = preload("res://src/content/card_forms.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
@@ -78,6 +79,14 @@ static func sections(db, state) -> Dictionary:
 		var sp = db.powers.get(pw, {})
 		powers.append({"id": pw, "name": str(sp.get("name", pw)), "text": str(sp.get("text", "")), "rarity": "legendary", "kind": "set bonus",
 			"copies": 1, "art": ArtFolder.find("powers", pw)})
+	# Deck Bonds the deck has turned on (src/content/deck_bonds.gd).
+	if not state.has("guided"):
+		for pw in DeckBonds.bonus_powers(db, state.get("deck", [])):
+			var bp = db.ability_source(pw)
+			if bp == null:
+				continue
+			powers.append({"id": pw, "name": str(bp.get("name", pw)), "text": str(bp.get("text", "")), "rarity": str(bp.get("rarity", "common")),
+				"kind": "deck bond", "copies": 1, "art": ""})
 	var champ_id = str(state.get("champion_id", ""))
 	if not db.champions.has(champ_id) and not champs.is_empty():
 		champ_id = ""

@@ -56,6 +56,7 @@ const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleMenu = preload("res://src/ui/battle_menu.gd")
 const ConfirmPanel = preload("res://src/ui/confirm_panel.gd")
 const TableSurface = preload("res://src/ui/table_surface.gd")
+const SpotMarks = preload("res://src/ui/spot_marks.gd")   # Spots/Rugs on board positions (The Forgotten One)
 const StackView = preload("res://src/ui/stack_view.gd")
 const TableMoments = preload("res://src/ui/table_moments.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
@@ -2505,6 +2506,7 @@ func _refresh():
 	hand_widgets = []
 	choice_widgets = []
 	target_widgets = {}
+	spot_tiles = []
 	# The old screen stays on top until the new one has been laid out and its animations have taken hold,
 	# so nothing jumps for a frame (dead units vanishing, survivors in their new slots).
 	var stale = null
@@ -4659,15 +4661,73 @@ func _fill_board(row, side, pairs = []):
 	var pl = game.players[side]
 	var in_lane = _lane_units(side, pairs)
 	var units = pl["board"].filter(func(u): return not in_lane.has(u["uid"]))
-	var n = units.size() + pl["landmarks"].size()
+	var marks = SpotMarks.waiting(game, side)   # Spots/Rugs waiting on empty positions (spot_marks.gd)
+	var n = units.size() + marks.size() + pl["landmarks"].size()
 	if n == 0:
 		return   # an empty row is plain table (no placeholder words)
 	var size = board_card_size(n)
 	row.add_theme_constant_override("separation", 10 if size == BOARD_CARD else 4)
 	for u in units:
-		_unit_slot(row, u, side, size, true)
+		var slot = _unit_slot(row, u, side, size, true)
+		var kw = SpotMarks.under(game, side, u)
+		if kw != "":
+			var glow = SpotMarks.SpotGlow.new().setup(db, kw, size)
+			glow.name = "SpotGlow"
+			slot.add_child(glow)
+			slot.move_child(glow, 0)   # behind the card
+	for m in marks:
+		_spot_tile(row, m, side, size, m["pos"] == pl["board"].size())
 	for l in pl["landmarks"]:
 		_landmark_card(row, l, side, size)
+
+# Spots and Rugs (The Forgotten One): a mark waiting on an empty position of a back row, where the next unit lands.
+# Hovering it (a tap or long-press on phones) explains it and threads it to the champion that lays the marks.
+var spot_tiles = []   # [[SpotTile, side], ...] on the board now
+
+func _spot_tile(row, mark, side, size, next):
+	var tile = SpotMarks.SpotTile.new().setup(db, mark, next)
+	tile.name = "SpotTile_%d" % int(mark["pos"])
+	tile.custom_minimum_size = size
+	tile.size = size
+	row.add_child(tile)
+	if mark["kw"] == "":
+		return tile
+	spot_tiles.append([tile, side])
+	var by = int(mark.get("by", 1 - side))
+	tile.set_meta("by", by)
+	tile.link_targets = func(): return _spot_makers(by, "own" if by == side else "enemy")
+	var detail = SpotMarks.detail(db, mark, side, ME)
+	var info = {"keyword_ids": [mark["kw"]]}
+	tile.mouse_entered.connect(func():
+		_show_inspect(detail, tile, info)
+		tile.set_linked(true))
+	tile.mouse_exited.connect(func():
+		_hide_inspect()
+		tile.set_linked(false))
+	if effects_level() == "full" and not UITheme.reduced_motion:
+		tile.pulse()
+	return tile
+
+# The widgets a mark of player `by` threads to: that side's champions on the board that lay marks there ("enemy" or
+# "own" positions, SpotMarks.is_maker), else its Nexus.
+func _spot_makers(by, where = "") -> Array:
+	var out = []
+	for u in game.players[by]["board"]:
+		if SpotMarks.is_maker(db, u["card"], where) and is_instance_valid(unit_widgets.get(u["uid"])):
+			out.append(unit_widgets[u["uid"]])
+	if out.is_empty() and nexus_widgets.size() > by and is_instance_valid(nexus_widgets[by]):
+		out.append(nexus_widgets[by])
+	return out
+
+# Hovering a mark-laying champion threads every mark of the kind it lays that its side laid (Juleth: the enemy's
+# Spots, Jarek: your Rugs).
+func link_spots(by, on, card_id = ""):
+	for e in spot_tiles:
+		var t = e[0]
+		if not is_instance_valid(t) or int(t.get_meta("by", -1)) != by:
+			continue
+		if card_id == "" or SpotMarks.is_maker(db, card_id, "own" if e[1] == by else "enemy"):
+			t.set_linked(on)
 
 # Units of this side standing in the lane for the fight in pairs.
 func _lane_units(side, pairs):
@@ -4699,6 +4759,9 @@ func _unit_slot(parent, u, side, card_size, compact, lane = false):
 	target_widgets[u["uid"]] = w
 	if side == ME:
 		w.gui_input.connect(_on_unit_input.bind(u["uid"], side, w))
+	if SpotMarks.is_maker(db, u["card"]):
+		w.mouse_entered.connect(link_spots.bind(side, true, u["card"]))
+		w.mouse_exited.connect(link_spots.bind(side, false, u["card"]))
 	if not lane and effects_level() == "full" and not UITheme.reduced_motion and is_inside_tree():
 		var data = db.cards.get(db.base_of(u["card"]), {})
 		CardWeight.breathe(slot, int(u["uid"]), CardWeight.tier(int(data.get("cost", 0)), bool(data.get("champion", false))))

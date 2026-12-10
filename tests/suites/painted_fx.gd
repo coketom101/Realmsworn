@@ -40,7 +40,7 @@ func test_painted_elements_have_prompts_and_fit():
 		for f in dir.get_files():
 			if f.ends_with(".webp"):
 				var id = f.get_basename()
-				var generated = id.begins_with("lvl_") or id.begins_with("kwp_") or id.begins_with("fxp_")
+				var generated = id.begins_with("lvl_") or id.begins_with("kwp_") or id.begins_with("fxp_") or id.begins_with("spotp_")
 				check(generated or Painted.library()["elements"].has(id), "%s is listed in vfx.json" % id)
 				total += FileAccess.get_file_as_bytes("res://assets/vfx/elements/" + f).size()
 				var imp = FileAccess.get_file_as_string("res://assets/vfx/elements/" + f + ".import")

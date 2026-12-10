@@ -19,6 +19,7 @@ const KIND_NAMES = {"champion": "Champions", "unit": "Units", "spell": "Spells",
 const SECTION_TITLES = {"costs": "COST", "kinds": "TYPE", "rarities": "RARITY", "regions": "REGION", "sets": "SET", "keywords": "KEYWORDS",
 	"collectible": "COLLECTIBLE"}
 const ORDER = ["costs", "kinds", "keywords", "regions", "rarities", "sets", "collectible"]
+const DRAWER_ORDER = ["keywords", "costs", "kinds", "regions", "rarities", "sets", "collectible"]   # the drawer opens on keywords
 
 var ui
 var filters = {}
@@ -193,7 +194,7 @@ func build(parent, choices, side = false) -> Control:
 		inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		inner.add_theme_constant_override("separation", 6)
 		scroll.add_child(inner)
-		for key in ORDER:
+		for key in DRAWER_ORDER:
 			if _has(choices, key) and (UITheme.phone_pages or not choices.get("quick", []).has(key)):
 				_section(inner, key, choices)
 		# no taller than its chips need (a short drawer for a few chips), at most `most`, scrolling past that

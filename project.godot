@@ -9,6 +9,7 @@ config/version="2.6.2"
 run/main_scene="res://src/ui/main.tscn"
 config/features=PackedStringArray("4.2")
 config/quit_on_go_back=false
+config/project_settings_override="user://graphics.cfg"
 config/icon="res://assets/icon.png"
 config/windows_native_icon="res://assets/icon.ico"
 
@@ -20,4 +21,5 @@ window/handheld/orientation=4
 
 [rendering]
 
+rendering_device/staging_buffer/max_size_mb=32
 textures/vram_compression/import_etc2_astc=true

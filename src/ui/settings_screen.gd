@@ -9,6 +9,7 @@ const SettingsModel = preload("res://src/ui/settings_model.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
+const GraphicsEngine = preload("res://src/ui/graphics_engine.gd")
 
 const TABS = [["gameplay", "Gameplay"], ["display", "Display"], ["sound", "Sound"], ["accessibility", "Accessibility"], ["controls", "Controls"], ["updates", "Updates"], ["saves", "Saves"]]
 const SPEEDS = {"slow": "Slow", "normal": "Normal", "fast": "Fast"}
@@ -132,6 +133,25 @@ func _choices(v, label, key, choices, current = null):
 	for c in list:
 		UITheme.chip(ui._add_button(flow, c[1], menus.set_setting.bind(key, c[0])), str(now) == str(c[0]))
 	return row
+
+# Settings > Display "Graphics engine": kept in user://graphics.cfg (src/ui/graphics_engine.gd), not the profile,
+# because Godot picks the renderer before the game starts; it applies on the next start.
+func _graphics_engine(v):
+	var row = _row(v, "Graphics engine")
+	row.name = "GraphicsEngineRow"
+	var flow = HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(flow)
+	var now = GraphicsEngine.chosen()
+	for c in GraphicsEngine.CHOICES:
+		var b = ui._add_button(flow, c[1], func():
+			GraphicsEngine.choose(c[0])
+			menus.show_settings())
+		b.name = "GraphicsEngine_" + c[0]
+		UITheme.chip(b, now == c[0])
+	_hint(v, GraphicsEngine.note(now, GraphicsEngine.running()))
 
 func _toggle(v, key, label, hint, inverted = false):
 	var row = _row(v, label)
@@ -415,6 +435,7 @@ func _display(v):
 	_toggle(v, "vsync", "Vertical sync", "Matches frames to the screen, so moving cards do not tear.")
 	_choices(v, "Frame rate limit", "max_fps", SettingsModel.CHOICES["max_fps"])
 	_hint(v, "A lower limit saves battery and keeps laptops and phones cooler. Automatic draws at most 60 frames a second on phones and follows vertical sync on a PC.")
+	_graphics_engine(v)
 	UITheme.caption(ui._add_label(v, "ART", 13))
 	var counts = ArtFolder.count()
 	var total = 0

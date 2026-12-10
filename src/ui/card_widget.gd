@@ -1636,6 +1636,37 @@ static func _thumb_write(path, tier, img: Image):
 		f.store_buffer(bytes)
 		f.close()
 
+# The saved thumbnails are capped on disk (2026-12-10, specs check: the folder had no limit and every update that
+# changes picture stamps (a new version on phones, a new art pack) starts a fresh set beside the old one). At start-up
+# the real game trims the folder on a worker thread: when it holds more than the budget, the oldest files go until
+# it is under THUMB_TRIM_TO of it. A trimmed thumbnail is made again from the picture the next time it shows.
+const PC_THUMB_MB = 400.0
+const PHONE_THUMB_MB = 200.0
+const THUMB_TRIM_TO = 0.8
+# Returns [files removed, MB left]. dir and budget are parameters for tests.
+static func trim_thumbs(budget_mb: float, dir = THUMB_DIR) -> Array:
+	var files = []
+	var total = 0
+	for name in DirAccess.get_files_at(dir):
+		if not name.ends_with(".img"):
+			continue
+		var p = dir.path_join(name)
+		var size = FileAccess.get_size(p)
+		files.append([FileAccess.get_modified_time(p), name, size])
+		total += size
+	var budget = int(budget_mb * 1048576.0)
+	var removed = 0
+	if total > budget:
+		files.sort()   # oldest first (names break ties, so the order is the same every time)
+		var goal = int(budget * THUMB_TRIM_TO)
+		for f in files:
+			if total <= goal:
+				break
+			if DirAccess.remove_absolute(dir.path_join(f[1])) == OK:
+				total -= f[2]
+				removed += 1
+	return [removed, total / 1048576.0]
+
 static func _thumb_exists(path, tier) -> bool:
 	return thumb_cache and FileAccess.file_exists(_thumb_path(path, tier))
 

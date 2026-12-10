@@ -238,7 +238,7 @@
 - The first Codex visit still builds the reverse index (~180 ms of its ~380 ms on desktop); later visits are quick.
 - Quests opens in ~100 ms; every battle move still rebuilds the whole battle screen (11-12 ms median on desktop,
   most of it making card widgets and the hand). Start-up is still mostly script compiling (~1 s on desktop).
-- user://art_thumbs grows with every card picture seen (about 25-60 KB each); it is never pruned yet.
+- user://art_thumbs grows with every card picture seen (about 25-60 KB each); since 2026-12-10 it is trimmed at start to 400 MB on PC / 200 MB on phones, oldest first.
 - Big card previews decode on a worker thread: the first time a card is hovered its picture can appear a frame or two late.
 - The speed-ups were measured headless on a desktop CPU only; nobody has timed them on a phone yet.
 - tests/run_tests.gd runs every test inside _initialize, so nodes queued for deletion are never freed: the run holds
@@ -623,5 +623,10 @@
 - The first update from 2.6.x downloads the whole ~0.75 GB zip once (the pictures are new WebP files); the old art download is then removed.
 
 ## System requirements check (2026-12-10)
-- SYSTEM_REQUIREMENTS.md is measured in the cloud only (software Vulkan/OpenGL, server CPU). Not yet seen on real hardware: frame rates on a minimum PC or phone, the OpenGL fallback on a real pre-2015 graphics card or an Android 7/8 phone, and memory on a real phone (estimated 1.0-1.2 GB).
-- The picture thumbnail cache (user://art_thumbs, CardWidget.THUMB_DIR) has no size limit on disk: about 30 kB per picture per size, 32 MB after one walk through the lists; a player who opens every list could reach several hundred MB over time. Worth a cap (oldest first) before low-storage phones run into it.
+- SYSTEM_REQUIREMENTS.md is measured in the cloud only (software Vulkan/OpenGL, server CPU). Not yet seen on real hardware: frame rates on a minimum PC or phone, the OpenGL fallback on a real pre-2015 graphics card or an Android 7/8 phone, and memory on a real phone (estimated 0.9-1.1 GB).
+
+## Weaker phones: memory and the light renderer (2026-12-10)
+- Phone memory is measured in the cloud with lavapipe (a CPU Vulkan driver), which itself adds about 0.3 GB at engine start; a real phone's driver costs differ. Nothing was measured on a real phone.
+- Light (OpenGL) matched Vulkan in every cloud check (look, effects, frame cost on a CPU rasteriser), but only a real phone shows which is faster on its GPU. The default stays Standard (Vulkan) until Thomas has tried Light on his phone.
+- A new Graphics engine choice takes effect on the next start. If a phone cannot start with the chosen engine, deleting the game's data folder (or clearing app data) removes user://graphics.cfg.
+- Trimming saved thumbnails removes the oldest ones first; a trimmed thumbnail is made again from the picture the next time it shows (a short decode, no download).

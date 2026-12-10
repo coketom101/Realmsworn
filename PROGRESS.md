@@ -4114,6 +4114,11 @@ Thomas: Juleth's and Jarek's marked board positions showed nothing on the table,
 - The bright pictures then looked stuck on, so Thomas chose "blend in": a waiting mark is a shallow carved card slot in the table (darker inside, shadowed top/left edge, faint lit lip, thin violet/amber rim) with the painting inside it, greyed and darkened a little by the shader so it reads as part of the board.
 - Tests tests/suites/spot_marks.gd; screenshots tools/spot_marks_shot.gd (PC 1920x1080 and phone 2400x1080; `all` shows every mark, `video=<dir>` saves frames).
 
+## System requirements (2026-12-10, Thomas: "what are the specs to run this game")
+- SYSTEM_REQUIREMENTS.md (linked from README): minimum and recommended specs for Windows and Android, what was measured and what is estimated, and a block for release notes.
+- Measured on main 4de0dca2: peak RSS 1.40 GB PC (7 battles in a row, levels off after 4), 1.41 GB phone layout (4 battles), 0.52 GB headless; software-renderer frame times (PC Forward+ median 37.9 ms, phone Mobile 42.4 ms, Compatibility 64 ms); start-up about 2 s and 11-14 ms per battle move on one server core. The OpenGL (Compatibility) fallback draws menu, battle, shop, map and cards correctly.
+- tools/memory_walk.gd: `battles=N` plays N more whole battles; `phone` works again (the profile is set once main is ready) and uses the phone cache budgets (TouchInput.force_phone).
+
 ## Card-game champions re-check (2026-12-10, Thomas)
 - Thomas asked to check the 20 champions built on 8 Dec from broad Magic/Hearthstone/Yu-Gi-Oh-style mechanics. Sims (docs/balance/design_space_recheck_2026-12-10.md): fine in fresh adventures (68%, same as the 40 base champions), weak at Nightmare with all stars (59% vs 74%). Causes: Pascal's free One More Time copies drew his whole deck, Spillover emptied Ivo's deck, slow starters died by round 2-4 (Mabyn, Kragmaw, Ilyo, Ondine), control champions with no finisher ran out of cards (Raskol, Brea, Cyrene).
 - Battle rules 6 (Combat.SPILL_RULES; older saved battles keep their rules): Reprise passes over Reprise spells, Spillover plays a copy and leaves the deck card, Amalgam works with one fallen follower. Thomas chose "weak ones plus level-ups and hints".

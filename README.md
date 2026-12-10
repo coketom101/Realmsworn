@@ -10,6 +10,8 @@ Music: 28 CC0 tracks from OpenGameArt by Joth, RandomMind, cynicmusic, nene, Ump
 
 Sound effects: CC0 packs from OpenGameArt by Kenney, rubberduck, JaggedStone, StarNinjas, lentikula and untamedpixels (collection). List: assets/sfx/CREDITS.md and the Credits screen.
 
+System requirements (Windows PC and Android, measured and estimated): [SYSTEM_REQUIREMENTS.md](SYSTEM_REQUIREMENTS.md).
+
 ## Run (Windows)
 Ready-made build: unzip `realmsworn-<version>-windows.zip` and run `Realmsworn.exe` (see "HOW TO RUN.txt" inside; no Godot needed).
 

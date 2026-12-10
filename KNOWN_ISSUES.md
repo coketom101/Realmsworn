@@ -621,3 +621,7 @@
 - The content database (~106 MB for all packs) is the largest single part left; switching packs off in the Mods screen is the only way to make it smaller today.
 - Going back to a screen whose letters were trimmed draws its letters again on the first frame (a few milliseconds).
 - The first update from 2.6.x downloads the whole ~0.75 GB zip once (the pictures are new WebP files); the old art download is then removed.
+
+## System requirements check (2026-12-10)
+- SYSTEM_REQUIREMENTS.md is measured in the cloud only (software Vulkan/OpenGL, server CPU). Not yet seen on real hardware: frame rates on a minimum PC or phone, the OpenGL fallback on a real pre-2015 graphics card or an Android 7/8 phone, and memory on a real phone (estimated 1.0-1.2 GB).
+- The picture thumbnail cache (user://art_thumbs, CardWidget.THUMB_DIR) has no size limit on disk: about 30 kB per picture per size, 32 MB after one walk through the lists; a player who opens every list could reach several hundred MB over time. Worth a cap (oldest first) before low-storage phones run into it.

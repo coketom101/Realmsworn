@@ -20,15 +20,20 @@ func _initialize():
 	var view = Vector2i(1920, 1080)
 	for a in OS.get_cmdline_user_args():
 		if a == "phone":
+			# a real phone: phone caches (art, painted effects), phone layout, its pixels (as tools/frame_check.gd)
 			view = Vector2i(2400, 1080)
 			TouchInput.force = true
 			TouchInput.force_phone = true   # phone memory budgets (card art and painted effect caches), as on Android
+			TouchInput.base_height = load("res://src/ui/settings_model.gd").PHONE_HEIGHT
 		elif a.begins_with("out="):
 			out_file = a.substr(4)
 		elif "x" in a and a.get_slice("x", 0).is_valid_int():
 			view = Vector2i(int(a.get_slice("x", 0)), int(a.get_slice("x", 1)))
 	DisplayServer.window_set_size(view)
 	root.size = view
+	if TouchInput.force_phone == true:
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+		root.content_scale_size = TouchInput.layout_size(view)
 	step("engine up (before the game)")
 	var exp = OS.get_environment("FONT_EXPERIMENT")
 	if exp != "":
@@ -139,6 +144,23 @@ func census():
 	if deff is FontFile:
 		print("census: default font ", font_mb(deff))
 	print("census: sounds made in code %s  sound files %s" % [audio_mb(ui.sound._cache), audio_mb(ui.sound._streams)])
+	# the biggest pictures on screen now (TextureRects, sprites, shader pictures): what to shrink next
+	var seen = {}
+	for n in root.find_children("*", "", true, false):
+		for prop in ["texture", "texture_normal", "icon"]:
+			if prop in n and n.get(prop) is Texture2D:
+				seen[n.get(prop).get_rid()] = [n.get(prop), n.name]
+		if n is CanvasItem and n.material is ShaderMaterial:
+			for u in n.material.shader.get_shader_uniform_list():
+				var t = n.material.get_shader_parameter(u.name)
+				if t is Texture2D:
+					seen[t.get_rid()] = [t, n.name + "." + u.name]
+	var shown = seen.values()
+	shown.sort_custom(func(x, y): return x[0].get_width() * x[0].get_height() > y[0].get_width() * y[0].get_height())
+	var total = shown.reduce(func(m, x): return m + x[0].get_width() * x[0].get_height() * 4, 0)
+	print("census: %d pictures on screen, %.1f MB as RGBA; biggest:" % [shown.size(), total / 1048576.0])
+	for x in shown.slice(0, 10):
+		print("   %6.1f MB  %dx%d  %s %s" % [x[0].get_width() * x[0].get_height() * 4 / 1048576.0, x[0].get_width(), x[0].get_height(), x[1], x[0].resource_path])
 	var before = Performance.get_monitor(Performance.MEMORY_STATIC)
 	var old = ui.db
 	ui.reload_content()

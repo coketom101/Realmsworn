@@ -364,6 +364,9 @@ func _start_updater():
 		if screen == "menu" or screen == "settings":
 			menus.refresh_update_box())
 	updater.startup(SettingsModel.value(profile.get("settings", {}), "update_check"))
+	# keep the saved picture thumbnails within their disk budget (CardWidget.trim_thumbs), away from the main thread
+	var thumb_mb = CardWidget.PHONE_THUMB_MB if TouchInput.is_phone() else CardWidget.PC_THUMB_MB
+	WorkerThreadPool.add_task(func(): CardWidget.trim_thumbs(thumb_mb))
 	var started = false
 	if _auto_music_download(MusicPack.status(), MusicPack.auto_update(), before, VERSION) and start_music_download():
 		started = true

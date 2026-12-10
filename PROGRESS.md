@@ -4142,3 +4142,10 @@ Sims: `tools/balance_sweep.py` with `forms only=<the eight>`, Nightmare Ashen Ro
 - tools/simulate_adventure.gd `forms`: a level-up out of a form that is itself a levelled form now counts as a second level-up (Tad's Megabuild has no `_3` name and was never counted).
 - Balanced card sheet: tools/card_sheet.py re-run, no change (champion forms and tokens belong to the Champions dial).
 - Tests: tests/suites/forgotten_buffs.gd.
+
+## Weaker phones: memory and a light renderer (2026-12-10, Thomas)
+- Phone memory measured for the first time: tools/memory_walk.gd's `phone` mode read a setting that no longer existed and used PC cache sizes; it now sets up a real phone (phone caches, phone canvas at 2400x1080) and runs on the Mobile (Vulkan) renderer through lavapipe in about 3 minutes, and lists the biggest pictures on screen at the end.
+- Found and fixed: Godot's renderer upload buffer (staging buffer, default 128 MB) held about 115 MB on a phone screen. Capped at 32 MB in project.godot: phone walk peak RSS 1.29 GB -> 1.05 GB (end of walk 1.27 -> 1.04), 15-screen median frame 50.8 -> 48.1 ms (noise level, not slower).
+- Saved thumbnails (user://art_thumbs) had no disk limit and gained a fresh set with every phone update; the game now trims them at start on a worker thread (phone 200 MB, PC 400 MB, oldest first, down to 80%).
+- Compatibility (OpenGL) renderer compared with Mobile (Vulkan) on the phone layout: same look on all 15 walk screens (differences only from saved state), painted level-ups, burning deaths, bent-air rings, keyword sigils and living cards match frame by frame; memory peak 0.93 GB vs 1.29 GB (1.05 after the buffer cap); frame cost equal on the cloud's CPU rasteriser (50.0 vs 50.8 ms median), which cannot tell how a real phone GPU does.
+- New Settings > Display "Graphics engine": Standard (Vulkan) or Light (OpenGL), applied on the next start (user://graphics.cfg, src/ui/graphics_engine.gd). Default unchanged until Thomas tries Light on his phone. Tests tests/suites/phone_memory.gd.

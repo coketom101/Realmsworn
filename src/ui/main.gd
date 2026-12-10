@@ -74,6 +74,7 @@ const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const EnemyIntent = preload("res://src/ui/enemy_intent.gd")
+const Puzzles = preload("res://src/content/puzzles.gd")
 const Cheerleader = preload("res://src/ui/cheerleader.gd")
 const Pets = preload("res://src/progression/pets.gd")
 const BattlePet = preload("res://src/ui/battle_pet.gd")
@@ -1002,6 +1003,8 @@ func start_config(enc, seed_value = -1):
 	battle_config = enc
 	battle_effect = ""
 	battle_trial = ""
+	if seed_value < 0 and enc.has("puzzle_seed"):
+		seed_value = int(enc["puzzle_seed"])   # a puzzle always plays its own seed (Restart and TRY AGAIN too)
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	seed_used = seed_value
@@ -1787,14 +1790,17 @@ func _advance():
 	if game.phase == "over" and not recorded:
 		recorded = true
 		won_run_battle = run != null and game.winner == ME and not watching
-		if not game.sandbox and ai_enabled and tutorial == null:
+		if battle_config.has("puzzle"):
+			Puzzles.note_try(profile, battle_config["puzzle"], game.winner == ME)
+			saves.save(PROFILE, profile)
+		elif not game.sandbox and ai_enabled and tutorial == null:
 			if game.winner == 0:
 				profile["wins"] += 1
 			elif game.winner == 1:
 				profile["losses"] += 1
 			_record_battle_goals()
 			saves.save(PROFILE, profile)
-		if not watching and tutorial == null:
+		if not watching and tutorial == null and not battle_config.has("puzzle"):
 			_record_match()
 		if not watching and battle_config.get("source", "") == "tournament":
 			menus.tournament().battle_over(battle_config, game.winner)
@@ -2751,6 +2757,7 @@ func _top_bar(box):
 	_effect_chip(rest)
 	_intent_chip(rest)
 	_trial_chip(rest)
+	_puzzle_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)
 	_move_chip(rest)
@@ -3012,6 +3019,79 @@ func _trial_chip(bar) -> Variant:
 	chip.set_meta("ref_source", battle_trial)
 	bar.add_child(chip)
 	return chip
+
+# ---------- puzzles (src/content/puzzles.gd) ----------
+# Battles > Puzzles: a set board per champion; win before this round ends.
+func show_puzzles():
+	menus.battles_tab = "puzzles"
+	menus.show_battles()
+
+func start_puzzle(id):
+	var pz = Puzzles.find(id)
+	if pz == null or not Puzzles.playable(db, pz):
+		show_puzzles()
+		return
+	var cfg = Puzzles.config(pz)
+	cfg["puzzle_seed"] = int(pz.get("seed", 1))
+	start_config(cfg, int(pz.get("seed", 1)))
+
+# The next unsolved puzzle after this one (in the list's order), or "" when every one is solved.
+func next_puzzle() -> String:
+	var list = Puzzles.available(db)
+	var at = -1
+	for i in range(list.size()):
+		if list[i]["id"] == battle_config.get("puzzle", ""):
+			at = i
+	for k in range(1, list.size() + 1):
+		var pz = list[(at + k) % list.size()]
+		if not Puzzles.is_solved(profile, pz["id"]):
+			return pz["id"]
+	return ""
+
+# The hint for where you are: the next move of the winning line while your moves so far follow it.
+func puzzle_hint() -> String:
+	var pz = Puzzles.find(battle_config.get("puzzle", ""))
+	if pz == null or game == null:
+		return ""
+	var steps = pz.get("steps", [])
+	var line = pz.get("solution", [])
+	var mine = game.history.filter(func(a): return int(a.get("player", -1)) == ME and a.get("type", "") != "mulligan")
+	var on_line = mine.size() <= line.size()
+	for i in range(min(mine.size(), line.size())):
+		if JSON.stringify(mine[i]) != JSON.stringify(line[i]):
+			on_line = false
+	if not on_line:
+		return "You have left the winning line. Open the menu and Restart, then start with: %s." % str(steps[0] if not steps.is_empty() else "")
+	if mine.size() >= steps.size():
+		return "Finish the round: pass."
+	return "Next: %s." % str(steps[mine.size()])
+
+# The puzzle's goal as a chip in the top bar; pressing it shows the next move (and counts a hint).
+func _puzzle_chip(bar) -> Variant:
+	if not battle_config.has("puzzle") or game == null:
+		return null
+	var pz = Puzzles.find(battle_config["puzzle"])
+	if pz == null:
+		return null
+	var chip = Button.new()
+	chip.name = "PuzzleChip"
+	chip.text = "PUZZLE: WIN THIS ROUND  •  HINT"
+	chip.focus_mode = Control.FOCUS_NONE
+	UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color("#9fe0ff"))
+	var goal = "Puzzle: %s\nBring the enemy Nexus to 0 before this round ends. The enemy can only block.\nPress for a hint." % str(pz.get("name", ""))
+	chip.tooltip_text = goal
+	chip.mouse_entered.connect(_on_inspect.bind(goal))
+	chip.pressed.connect(_on_puzzle_hint)
+	bar.add_child(chip)
+	return chip
+
+func _on_puzzle_hint():
+	if not battle_config.has("puzzle"):
+		return
+	Puzzles.note_hint(profile, battle_config["puzzle"])
+	save_profile()
+	_on_inspect("Hint\n" + puzzle_hint())
 
 func _effect_chip(bar) -> Variant:
 	var src = db.ability_source(battle_effect) if battle_effect != "" else null
@@ -4801,6 +4881,11 @@ func _primary():
 			return ["CONTINUE" if game.winner == ME else "RESULTS", _on_battle_done, true]
 		if battle_config.get("source", "") == "tournament":
 			return ["BRACKET", show_tournament, true]
+		if battle_config.has("puzzle"):
+			var next = next_puzzle()
+			if game.winner == ME and next != "":
+				return ["NEXT PUZZLE", start_puzzle.bind(next), true]
+			return ["TRY AGAIN", start_puzzle.bind(battle_config["puzzle"]), game.winner != ME]
 		return ["AGAIN", start_config.bind(battle_config), false]
 	if game.phase == "mulligan":
 		return ["READY" if mulligan_pick.is_empty() else "SWAP %d" % mulligan_pick.size(), _on_confirm_mulligan, true]
@@ -4838,6 +4923,10 @@ func result_actions() -> Array:
 	if watching or run == null:
 		if not watching and studio != null and (battle_name.begins_with("Playtest") or encounter_id.begins_with("custom:")):
 			out.append(["BACK TO STUDIO", show_studio, false])
+		if not watching and battle_config.has("puzzle"):
+			if game.winner == ME:
+				out.append(["TRY AGAIN", start_puzzle.bind(battle_config["puzzle"]), false])
+			out.append(["PUZZLES", show_puzzles, false])
 		out.append(["MAIN MENU", show_menu, false])
 	return out
 
@@ -4850,6 +4939,8 @@ func _build_controls(box):
 		if run == null:
 			if studio != null and (battle_name.begins_with("Playtest") or encounter_id.begins_with("custom:")):
 				_bar_button(box, "Back to studio", show_studio)
+			if battle_config.has("puzzle"):
+				_bar_button(box, "Puzzles", show_puzzles)
 			_bar_button(box, "Main menu", show_menu)
 		return
 	if game.phase == "mulligan" or game.priority != ME or selected_hand != -1 or _my_choice():
@@ -6822,6 +6913,12 @@ func screenshot_setup(scenario):
 				for i in range(int(replay_queue.size() * 0.6)):
 					game.apply(replay_queue.pop_front())
 				_refresh()
+		"puzzles":
+			show_puzzles()
+		"puzzle_battle":
+			var list = Puzzles.available(db)
+			if not list.is_empty():
+				start_puzzle(list[0]["id"])
 		"deckbuilder", "deckbuilder_edit":
 			show_cards()
 			cards_ui.set_tab("decks")

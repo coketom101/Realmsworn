@@ -16,6 +16,7 @@ const Synergies = preload("res://src/content/synergies.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
+const Oaths = preload("res://src/adventure/oaths.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
@@ -1247,6 +1248,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state["persist"]["counters"].erase("gold_won")
 	if winner != 0:
 		state["combat"] = {}
+		Oaths.on_loss(self)   # a sworn Oath breaks: its harm stays (src/adventure/oaths.gd)
 		# A revive token restarts this battle (new shuffle, same Nexus as before it) instead of ending the run;
 		# in a world adventure a checkpoint can take the run back to the start of the chapter.
 		if int(state.get("revives", 0)) > 0 or can_restore_checkpoint_after_loss():
@@ -1272,6 +1274,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 					state["secret_bosses"] = state.get("secret_bosses", []) + [won_node["id"]]
 	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
 	state["stats"]["wins"] += 1
+	Oaths.on_win(self)   # a sworn Oath counts the win and turns into its Vow at the last one
 	# Curses pay extra gold for every battle won (economy "curses" gold_per_win_per_heat; main sets it).
 	if int(state.get("curse_gold", 0)) > 0:
 		state["gold"] += int(state["curse_gold"])
@@ -1329,6 +1332,9 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		reward = _with_loot_choice(reward)
 	if not event_fight and legendary_relic_stop(current_node()):
 		reward = _with_tail(reward, {"choose": "relic", "min_rarity": "legendary", "count": LEGENDARY_OFFER})
+	# Oaths: after an elite or a boss that is not the last stop, you may swear one (or skip).
+	if not event_fight and Oaths.offer_here(self, current_node()):
+		reward = _with_tail(reward, {"choose": "power", "pool": Oaths.POOL, "count": Oaths.OFFER})
 	_grant(reward)
 	# PoC's reward page says "You also receive +N gold": everything this win paid (stop reward, bounties, trials,
 	# flawless, curses, powers), kept on the first choice it offers
@@ -1712,6 +1718,8 @@ func _pool(kind, pool_name):
 				out.append(id)
 				seen[id] = true
 		return out
+	if kind == "power" and pool_name == Oaths.POOL:
+		return Oaths.pool(self)
 	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):
 		# Powers marked "universal" join every adventure's power pool (packs' powers too).
 		var out = pools.get(key, []).duplicate()
@@ -2594,6 +2602,7 @@ func _add_power(power_id):
 	var copies = power_copies(power_id)
 	_log("Gained power: " + p.get("name", power_id) + ("" if copies < 2 else " (x%d)" % copies))
 	_power_bonus(p.get("on_gain", {}))
+	Oaths.swear(self, power_id)   # only Oaths (src/adventure/oaths.gd)
 
 # ---------- shop ----------
 func _make_shop(cfg, mult = 1.0):

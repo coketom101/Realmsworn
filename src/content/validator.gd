@@ -647,6 +647,13 @@ func _power_rules(p, extra):
 					_err("unknown synergy bucket " + str(b))
 	if p.has("boss_offer") and typeof(p["boss_offer"]) != TYPE_BOOL:
 		_err("boss_offer must be true or false")
+	# Oaths (src/adventure/oaths.gd): {"becomes": <power id>, "wins": 1-9}; a Vow names its Oath in vow_of.
+	if p.has("oath"):
+		var o = p["oath"]
+		if typeof(o) != TYPE_DICTIONARY or not _has(null, o.get("becomes", ""), extra, "powers") or not _int_range(o.get("wins", 3), 1, 9):
+			_err("oath needs {becomes: a known power, wins: 1 to 9}")
+	if p.has("vow_of") and not _has(null, p["vow_of"], extra, "powers"):
+		_err("vow_of names an unknown power")
 	for key in ["on_gain", "after_win", "start_bonus", "after_elite", "after_boss"]:
 		if p.has(key):
 			if typeof(p[key]) != TYPE_DICTIONARY:

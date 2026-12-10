@@ -1,0 +1,413 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:oath_embers",
+   "name": "Oath of Embers",
+   "rarity": "epic",
+   "archetype": "oath",
+   "text": "Oath. Game Start: Deal 4 to your Nexus. Win 3 battles to turn this into Ember Vow.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "own_nexus",
+       "amount": 4
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": ">=",
+       "right": 9
+      }
+     ]
+    }
+   ],
+   "oath": {
+    "becomes": "base:vow_embers",
+    "wins": 3
+   }
+  },
+  {
+   "id": "base:vow_embers",
+   "name": "Ember Vow",
+   "rarity": "legendary",
+   "archetype": "oath",
+   "text": "Round Start: Deal 1 to all enemies. When an enemy dies, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "vow_of": "base:oath_embers"
+  },
+  {
+   "id": "base:oath_empty_purse",
+   "name": "Oath of the Empty Purse",
+   "rarity": "epic",
+   "archetype": "oath",
+   "text": "Oath. Shop and trader prices are 50% higher. Win 3 battles to turn this into Golden Vow.",
+   "abilities": [],
+   "oath": {
+    "becomes": "base:vow_empty_purse",
+    "wins": 3
+   },
+   "run": {
+    "price_percent": 50
+   }
+  },
+  {
+   "id": "base:vow_empty_purse",
+   "name": "Golden Vow",
+   "rarity": "legendary",
+   "archetype": "oath",
+   "text": "Prices are 30% lower and battles pay 30% more gold. Game Start: Gain 1 mana gem.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "vow_of": "base:oath_empty_purse",
+   "run": {
+    "price_percent": -30,
+    "gold_percent": 30
+   }
+  },
+  {
+   "id": "base:oath_scars",
+   "name": "Oath of Scars",
+   "rarity": "epic",
+   "archetype": "oath",
+   "text": "Oath. Healers heal half as much. Win 3 battles to turn this into Unbroken Vow.",
+   "abilities": [],
+   "oath": {
+    "becomes": "base:vow_scars",
+    "wins": 3
+   },
+   "run": {
+    "heal_percent": -50
+   }
+  },
+  {
+   "id": "base:vow_scars",
+   "name": "Unbroken Vow",
+   "rarity": "legendary",
+   "archetype": "oath",
+   "text": "Healers heal twice as much. Round End: Heal all allies 3 and your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 3
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "vow_of": "base:oath_scars",
+   "run": {
+    "heal_percent": 100
+   }
+  },
+  {
+   "id": "base:oath_hunted",
+   "name": "Oath of the Hunted",
+   "rarity": "epic",
+   "archetype": "oath",
+   "text": "Oath. Round Start: Grant the strongest enemy +2|+0 this round. Win 3 battles to turn this into Huntmaster's Vow.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "oath": {
+    "becomes": "base:vow_hunted",
+    "wins": 3
+   }
+  },
+  {
+   "id": "base:vow_hunted",
+   "name": "Huntmaster's Vow",
+   "rarity": "legendary",
+   "archetype": "oath",
+   "text": "Round Start: Deal 3 to the strongest enemy, then grant your strongest ally +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 3
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "vow_of": "base:oath_hunted"
+  },
+  {
+   "id": "base:oath_closed_doors",
+   "name": "Oath of Closed Doors",
+   "rarity": "epic",
+   "archetype": "oath",
+   "text": "Oath. Reward choices show one option fewer. Win 3 battles to turn this into Open Doors Vow.",
+   "abilities": [],
+   "oath": {
+    "becomes": "base:vow_closed_doors",
+    "wins": 3
+   },
+   "run": {
+    "reward_options": -1
+   }
+  },
+  {
+   "id": "base:vow_closed_doors",
+   "name": "Open Doors Vow",
+   "rarity": "legendary",
+   "archetype": "oath",
+   "text": "Reward choices show one more option. Round Start: Draw 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "vow_of": "base:oath_closed_doors",
+   "run": {
+    "reward_options": 1
+   }
+  },
+  {
+   "id": "base:oath_blood",
+   "name": "Oath of Blood",
+   "rarity": "epic",
+   "archetype": "oath",
+   "text": "Oath. When an ally dies, deal 1 to your Nexus. Win 3 battles to turn this into Blood Vow.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ],
+   "oath": {
+    "becomes": "base:vow_blood",
+    "wins": 3
+   }
+  },
+  {
+   "id": "base:vow_blood",
+   "name": "Blood Vow",
+   "rarity": "legendary",
+   "archetype": "oath",
+   "text": "When an ally dies, deal 2 to the enemy Nexus and grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "vow_of": "base:oath_blood"
+  },
+  {
+   "id": "base:oath_dull_blades",
+   "name": "Oath of Dull Blades",
+   "rarity": "epic",
+   "archetype": "oath",
+   "text": "Oath. When you summon an ally, it gets -1|-0. Win 3 battles to turn this into Iron Vow.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": -1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "oath": {
+    "becomes": "base:vow_dull_blades",
+    "wins": 3
+   }
+  },
+  {
+   "id": "base:vow_dull_blades",
+   "name": "Iron Vow",
+   "rarity": "legendary",
+   "archetype": "oath",
+   "text": "When you summon an ally, grant it +1|+2 and Tough.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "vow_of": "base:oath_dull_blades"
+  },
+  {
+   "id": "base:oath_long_night",
+   "name": "Oath of the Long Night",
+   "rarity": "epic",
+   "archetype": "oath",
+   "text": "Oath. Round End: Deal 1 to your Nexus. Win 3 battles to turn this into Dawn Vow.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "nexus": "own"
+       },
+       "op": ">=",
+       "right": 3
+      }
+     ]
+    }
+   ],
+   "oath": {
+    "becomes": "base:vow_long_night",
+    "wins": 3
+   }
+  },
+  {
+   "id": "base:vow_long_night",
+   "name": "Dawn Vow",
+   "rarity": "legendary",
+   "archetype": "oath",
+   "text": "Round Start: Refill 2 mana. Round End: Heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "refill_mana",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "vow_of": "base:oath_long_night"
+  }
+ ]
+}

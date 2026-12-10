@@ -1,6 +1,7 @@
 extends RefCounted
 # Adventure screens: map, rewards, shop, healer, events and the end of a run.
 # Like the combat screen, these only read the run state and call AdventureRun methods.
+const Oaths = preload("res://src/adventure/oaths.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
@@ -1857,6 +1858,16 @@ func item_icon(parent, item_id, side) -> Variant:
 
 func power_info(id):
 	var p = db().ability_source(id)
+	if typeof(p.get("oath")) == TYPE_DICTIONARY:   # an Oath and the Vow it turns into (src/adventure/oaths.gd)
+		var vow = db().powers.get(str(p["oath"].get("becomes", "")), {})
+		var done = Oaths.progress(run(), id) if run() != null else ""
+		return {"id": id, "name": p["name"], "kind": "champion", "type": "power",
+			"text": "%s\n\nVow: %s" % [p["text"], vow.get("text", "")],
+			"subtitle": "Oath, " + (done if done != "" else "keep it for %d wins" % Oaths.wins_needed(db(), id)),
+			"art_file": ArtFolder.find("powers", id)}
+	if p.has("vow_of"):
+		return {"id": id, "name": p["name"], "kind": "champion", "type": "power", "text": p["text"],
+			"subtitle": "Vow (a kept Oath)", "art_file": ArtFolder.find("powers", id)}
 	return {"id": id, "name": p["name"], "kind": "champion" if p.get("rarity", "") in ["epic", "legendary"] else "spell",
 		"type": "power", "text": p["text"], "subtitle": p.get("rarity", "common").capitalize() + (" relic" if db().relics.has(id) else (" %s power" % db().champions[p["champion"]]["name"].get_slice(",", 0) if p.has("champion") and db().champions.has(p["champion"]) and p.get("kind", "") != "star_power" else " power")),
 		"art_file": ArtFolder.find("relics" if db().relics.has(id) else "powers", id)}

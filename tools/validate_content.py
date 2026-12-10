@@ -235,6 +235,12 @@ def check_power_rules(p, power_ids):
         errs.append(f"{where}: synergies must be a list of bucket ids")
     if "boss_offer" in p and not isinstance(p["boss_offer"], bool):
         errs.append(f"{where}: boss_offer must be true or false")
+    if "oath" in p:  # Oaths (src/adventure/oaths.gd)
+        o = p["oath"]
+        if not isinstance(o, dict) or o.get("becomes") not in power_ids or not (isinstance(o.get("wins", 3), int) and 1 <= o.get("wins", 3) <= 9):
+            errs.append(f"{where}: oath needs {{becomes: a known power, wins: 1 to 9}}")
+    if "vow_of" in p and p["vow_of"] not in power_ids:
+        errs.append(f"{where}: vow_of names an unknown power")
     for key in ("on_gain", "after_win", "after_elite", "after_boss"):
         for k, v in p.get(key, {}).items():
             if k not in POWER_BONUS_KEYS or not isinstance(v, int):

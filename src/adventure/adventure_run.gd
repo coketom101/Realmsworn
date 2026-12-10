@@ -303,6 +303,11 @@ func run_rule(key):
 		var r = db.powers.get(pw, {}).get("run", {})
 		if typeof(r) == TYPE_DICTIONARY:
 			from_powers += int(r.get(key, 0))
+	# Map relics (uniqueness direction 8): a relic's "run" block adds the same way.
+	for rid in state.get("relics", []):
+		var rr = db.relics.get(rid, {}).get("run", {})
+		if typeof(rr) == TYPE_DICTIONARY:
+			from_powers += int(rr.get(key, 0))
 	# Power dials (run_bonus): the bonuses powers give the run shrink on the lower steps. A price change is a
 	# bonus when it is negative (cheaper shops), so the size is scaled either way; curses and Girlfriend mode stay.
 	var rb = dial_rule("run_bonus")
@@ -1482,6 +1487,9 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	for rid in state.get("relics", []):
 		if db.relics.has(rid):
 			_power_bonus(db.relics[rid].get("after_win", {}))
+			# map relics (uniqueness direction 8, 2026-12-10): after_elite / after_boss work as on powers
+			if won_type in ["elite", "boss"]:
+				_power_bonus(db.relics[rid].get("after_" + won_type, {}))
 	# Outfit (Gilda): the best ladder item each card wore stays on one copy of it for the rest of the adventure.
 	var kept = state["persist"].get("outfit", {})
 	for base_id in kept:

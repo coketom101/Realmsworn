@@ -580,8 +580,12 @@ func _item(it, extra):
 			_err("subtypes fit unit or champion items only")
 	for key in it:
 		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype", "ladder", "upgrades_to", "image",
-				"subtypes", "fits", "champions", "requires", "synergy", "weight", "min_cost", "max_cost"]:
+				"subtypes", "fits", "champions", "requires", "synergy", "weight", "min_cost", "max_cost", "adds_subtypes"]:
 			_err("unknown field " + str(key))
+	if typeof(it.get("adds_subtypes", [])) != TYPE_ARRAY:
+		_err("adds_subtypes must be a list")
+	elif not it.get("adds_subtypes", []).is_empty() and not (slots.has("unit") or slots.has("champion")):
+		_err("adds_subtypes fits unit or champion items only")
 	if int(it.get("min_cost", 0)) > int(it.get("max_cost", 99)):
 		_err("min_cost is more than max_cost")
 

@@ -4388,3 +4388,10 @@ band   kind    cards  items  made for it
 - Patches in tools/champion_buffs_list.py ("The Void War"; tools/champion_buffs.py applies them): base forms cost 2 (Gorvax 3, stats unchanged), levelled forms +1|+1, every level-up target about a third lower, each starting deck holds 3 champion copies (16 other decks already do); to make room 12 decks trade a 3-4 cost card for one copy of a cheap card of their own plan (the traded card joins the champion's reward_cards) and Gorvax, Nethryx and Seralyth keep one copy of their dearest card. Champion spells stay at two copies (tests/suites/champion_spells_all.gd). card_sheet.py re-run; the 15 puzzles were made again (tools/puzzle_gen.gd only=..., spliced into puzzles.json).
 - Result (16 runs each): Balanced 114/240 (48%; Vorath 16/16, Draxon 13, Ostrag and Aethurion 10; lowest Vael'Kor 2, Gorvax 3, Lyss 3). Power Fantasy (dials=power_fantasy, 4 runs): 60/60 before, 59/60 after.
 
+## Distinct items and relics, batch 1 (2026-12-10, uniqueness report directions 7-10)
+- tools/distinct_batch1.py writes 22 base items (content/base/items/distinct_items.json) and 10 universal relics (content/base/relics/distinct_relics.json), icon looks in tools/art/distinct_looks.json (32 OpenAI low icons, $0.81).
+- Price and payoff: strong pieces with a cost (Glass Cleaver +4|+0 Can't Block, Featherweight Oath costs 3 less but Ephemeral, Titan's Yoke +5|+5 costs 3 more, Rushed Ink, Overwound Heart, War Chest, Cracked Crown...).
+- Map relics: relic fields `run`, `after_elite` and `after_boss` now work like a power's (AdventureRun.run_rule, finish_combat); each map relic also has a battle half.
+- Identity items: item field `adds_subtypes` (CardDB._apply_item; schema, Godot validator) makes a unit a Knight, Beast, Pirate, Wraith, Smith, Mage or Soldier too, each with a rule of its own; Patchwork Heraldry adds four.
+- Spell and landmark items: Encore Ribbon (costs 1 more, the spell happens twice), Tithe Glyph, Cornerstone Rune, Beacon Brazier.
+- Tests tests/suites/distinct_items.gd.

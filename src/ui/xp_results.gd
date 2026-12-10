@@ -11,6 +11,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const RewardFeel = preload("res://src/ui/reward_feel.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
+const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 
 # True when a finished run ends on this page: it paid champion XP (and the old summary was not reached already).
 static func wanted(run) -> bool:
@@ -193,6 +194,13 @@ static func show(ui):
 		same.name = "EndRunPlayAgain"
 		same.custom_minimum_size = Vector2(200 if not phone else 170, h)
 		same.tooltip_text = "The same adventure with the same champion"
+	var code = str(run.state.get("share_code", ""))
+	if code != "":   # the run's shareable code (src/adventure/run_code.gd)
+		var share = ui._add_button(foot, "Copy run code", func(): pass)
+		share.name = "EndRunCopyCode"
+		share.custom_minimum_size = Vector2(200 if not phone else 170, h)
+		share.tooltip_text = "Copy %s: a friend who pastes it plays this same run." % code
+		share.pressed.connect(func(): RunCodePanel.copy(ui, code, share))
 	var go = UITheme.primary(ui._add_button(foot, "Start a new adventure", ui.end_run_to_adventures))
 	go.name = "EndRunAdventures"
 	go.set_meta("back", true)   # the back gesture moves on too

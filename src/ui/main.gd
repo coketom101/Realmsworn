@@ -103,6 +103,7 @@ const Updater = preload("res://src/update/updater.gd")
 const UpdateService = preload("res://src/update/update_service.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const Seasons = preload("res://src/adventure/seasons.gd")
+const RunCode = preload("res://src/adventure/run_code.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -495,12 +496,16 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		if int(prestige) > 0:
 			extras["prestige"] = int(prestige)   # prestige adventure tier (src/progression/prestige.gd)
 		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who), who), progression.equipped_relics(who), "", extras)
-		run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
-		if season_on():
-			Seasons.apply(run, Seasons.current(db, local_now()))   # the two-week rule season (src/adventure/seasons.gd)
+		if pending_code.is_empty():
+			run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
+			if season_on():
+				Seasons.apply(run, Seasons.current(db, local_now()))   # the two-week rule season (src/adventure/seasons.gd)
+		else:
+			Seasons.apply(run, pending_code.get("season", {}))   # a shared run keeps the sharer's season (and skips the comeback roll)
 	else:
 		run.start(adventure_id, who, seed_value)
 	_pay_curses()
+	_stamp_run_code()
 	profile["adventures"]["started"] += 1
 	run.state["item_scope"] = str(progression.economy().get("item_scope", "all_copies"))   # items on one card or every copy
 	run.state["revive_full"] = bool(progression.economy().get("revive_full_health", false))
@@ -508,6 +513,79 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	saves.save(PROFILE, profile)
 	save_run()
 	show_run()
+
+# ---------- shareable run codes (src/adventure/run_code.gd) ----------
+var pending_code = {}   # the code being started (RunCode.read), only while start_adventure/start_mode run
+var copied_code = ""    # the last code a COPY button copied (tests and headless runs have no clipboard)
+var run_code_panel = null
+
+# The box where a friend's code is typed or pasted (src/ui/run_code_panel.gd).
+func open_run_code(text = ""):
+	if run_code_panel == null:
+		run_code_panel = load("res://src/ui/run_code_panel.gd").new(self)
+	run_code_panel.open(text)
+
+# The code of the run that just started, kept on the run (the run panel and the end page show it).
+func _stamp_run_code():
+	if run == null:
+		return
+	var code = RunCode.for_run(db, run.state, RunCode.setup_of(db, profile.get("settings", {})))
+	if code != "":
+		run.state["share_code"] = code
+	if not pending_code.is_empty():
+		run.state["from_code"] = str(pending_code.get("code", ""))
+
+func run_code_setup() -> Dictionary:
+	return RunCode.setup_of(db, profile.get("settings", {}))
+
+# A typed or pasted code read against what this game has loaded and this profile has unlocked:
+# {"info": RunCode.read result, "why": "" when it can start now, else the reason}.
+func check_run_code(text) -> Dictionary:
+	var info = RunCode.read(db, text)
+	if info["error"] != "":
+		return {"info": info, "why": info["error"]}
+	return {"info": info, "why": _why_not_code(info)}
+
+func _why_not_code(info) -> String:
+	var who = info["champion"]
+	if saves.load_run(PROFILE) != null:
+		return "Finish or abandon your current adventure first."
+	if not progression.is_unlocked(who):
+		return "%s: %s" % [db.champions[who]["name"], progression.why_locked(who)]
+	var why = _why_not_partner(who, info["second"])
+	if why != "":
+		return why
+	if info["kind"] == "mode":
+		why = modes.why_locked(info["id"], local_now())
+		if why == "" and db.modes[info["id"]].get("kind", "") == "double" and info["second"] == "":
+			why = "Choose two different champions."
+	else:
+		why = progression.why_adventure_locked(info["id"])
+		if why == "" and not db.adventure_champions(db.adventures[info["id"]]).has(who):
+			why = "That champion can't take this adventure."
+	if why != "":
+		return why
+	why = progression.why_no_prestige_run(who, info["prestige"])
+	if why != "":
+		return why
+	if RunExtras.valid_curses(db, info["curses"], int(profile.get("adventures", {}).get("won", 0))).size() != info["curses"].size():
+		return "This run took curses you haven't unlocked yet. Win more adventures to unlock them."
+	return ""
+
+# Starts the run a code describes. false (with `message` set) when it can't start.
+func start_from_code(text) -> bool:
+	var c = check_run_code(text)
+	if c["why"] != "":
+		message = c["why"]
+		return false
+	var info = c["info"]
+	pending_code = info
+	if info["kind"] == "mode":
+		start_mode(info["id"], info["champion"], info["seed"], info["second"], info["curses"])
+	else:
+		start_adventure(info["id"], info["champion"], info["seed"], info["second"], info["curses"], info["prestige"])
+	pending_code = {}
+	return run != null and run.state.get("from_code", "") == info["code"]
 
 # Starts a champion journey leg (src/progression/journeys.gd): its adventure, marked so a win completes the leg.
 func start_journey(champ_id, index, seed_value = -1, second = "", curses = [], prestige = 0):
@@ -572,7 +650,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 		menus.show_modes()
 		return
 	var kind = db.modes[mode_id].get("kind", "random")
-	if why == "" and db.champions.has(who) and not mode_champions(mode_id).has(who):
+	if why == "" and db.champions.has(who) and pending_code.is_empty() and not mode_champions(mode_id).has(who):
 		why = "%s has no climbs left on this month's ladder." % db.champions[who]["name"] if kind == "ladder" else "That champion is not offered in this mode right now."
 	if why == "" and kind == "double":
 		if not db.champions.has(second) or second == who:
@@ -601,6 +679,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
 	_pay_curses()
+	_stamp_run_code()
 	modes.start_attempt(mode_id, local_now(), who)
 	profile["adventures"]["started"] += 1
 	run.state["item_scope"] = str(progression.economy().get("item_scope", "all_copies"))   # items on one card or every copy
@@ -6520,10 +6599,14 @@ func screenshot_setup(scenario):
 			saves.delete_run(PROFILE)
 			menus.menu_group = "collection" if scenario == "home_collection" else ""
 			menus.show_menu()
-		"world_map", "world_map_panel", "world_map_beyond":
+		"world_map", "world_map_panel", "world_map_beyond", "run_code":
 			progression.add_xp("base:champ_veyra", 2500)
 			profile["last_champion"] = "base:champ_veyra"
+			saves.delete_run(PROFILE) if scenario == "run_code" else null
 			menus.world_map().open("base:champ_veyra")
+			if scenario == "run_code":   # the shared-run box with a code pasted (src/ui/run_code_panel.gd)
+				open_run_code(RunCode.make(db, {"kind": "adventure", "id": "base:adv_ashen_road", "champion": "base:champ_veyra",
+					"seed": 424242, "setup": run_code_setup(), "content": db.content_key}))
 			if scenario == "world_map_panel":
 				menus.world_map().open_place("crimson_reach")
 			elif scenario == "world_map_beyond":

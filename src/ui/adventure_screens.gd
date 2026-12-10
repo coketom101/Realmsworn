@@ -101,6 +101,9 @@ func db():
 func _layout(title, drawer = false):
 	ui._clear_screen()
 	drawer_mode = drawer and not run().state.has("guided")
+	var upright = UITheme.upright and UITheme.phone_pages
+	if upright and not run().state.has("guided"):
+		drawer_mode = true   # upright (600 wide): the run panel is always a drawer over the page
 	stop_preview = null
 	var page = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 10)
@@ -161,8 +164,8 @@ func _layout(title, drawer = false):
 		tog.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		tog.tooltip_text = "Your deck, powers and relics, and the details of whatever you hover."
 	_fit_title_bar(strip, top, [bar_name, bar_title], pills)
-	var columns = HBoxContainer.new()
-	columns.add_theme_constant_override("separation", 14)
+	var columns = HBoxContainer.new() if not upright else VBoxContainer.new()   # (upright guided runs: the guide above)
+	columns.add_theme_constant_override("separation", 14 if not upright else 8)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(columns)
 	# The page's own column sits in a scroll list that fills the room beside the run panel. Screens are sized to
@@ -181,9 +184,9 @@ func _layout(title, drawer = false):
 	page_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	page_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page_side.add_child(page_scroll)
-	var foot_row = HBoxContainer.new()
+	var foot_row = HBoxContainer.new() if not upright else VBoxContainer.new()   # (upright: the chip over the buttons)
 	foot_row.name = "PageFooterRow"
-	foot_row.add_theme_constant_override("separation", 14)
+	foot_row.add_theme_constant_override("separation", 14 if not upright else 6)
 	foot_row.visible = with_chip
 	page_side.add_child(foot_row)
 	if with_chip:
@@ -231,6 +234,9 @@ func _layout(title, drawer = false):
 		holder.add_child(side_panel)
 	else:
 		columns.add_child(side_panel)
+		if upright:   # the guide's tip above the page, as wide as the screen
+			side_panel.custom_minimum_size.x = 0
+			columns.move_child(side_panel, 0)
 	var side = VBoxContainer.new()
 	side.add_theme_constant_override("separation", 6)
 	side_panel.add_child(side)

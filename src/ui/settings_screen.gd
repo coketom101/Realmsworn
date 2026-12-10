@@ -111,7 +111,11 @@ func _row(v, label):
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	v.add_child(row)
-	ui._add_label(row, label, 14).custom_minimum_size.x = 240
+	var l = ui._add_label(row, label, 14)
+	l.custom_minimum_size.x = 240
+	if UITheme.upright and UITheme.phone_pages:   # (upright, 600 wide: a narrower label that wraps)
+		l.custom_minimum_size.x = 140
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return row
 
 func _hint(parent, text):

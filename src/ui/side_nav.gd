@@ -16,6 +16,8 @@ const PHONE_NAV_W = 184
 # Builds the list in `parent` and returns {"nav": the panel, "list": the rows' column, "foot": a column under the
 # rows for a page's own buttons (Restore defaults...)}.
 static func build(ui, parent, entries, active, active_kid = "") -> Dictionary:
+	if UITheme.upright and UITheme.phone_pages:
+		return _strip(ui, parent, entries, active, active_kid)
 	var panel = PanelContainer.new()
 	panel.name = "SideNav"
 	panel.custom_minimum_size.x = PHONE_NAV_W if UITheme.phone_pages else NAV_W
@@ -59,6 +61,63 @@ static func build(ui, parent, entries, active, active_kid = "") -> Dictionary:
 	foot.add_theme_constant_override("separation", 6)
 	col.add_child(foot)
 	return {"nav": panel, "list": list, "foot": foot}
+
+# The upright phone layout (600 wide): the same rows in a strip across the top of the page that scrolls sideways
+# (a finger drag), the open section's parts in a second strip under it, and the foot (a page's own buttons) after
+# them. Same names and words as the column, so tools and tests find the rows either way.
+static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
+	var panel = PanelContainer.new()
+	panel.name = "SideNav"
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.015, 0.02, 0.07, 0.72)
+	sb.border_color = Color(UITheme.GOLD, 0.28)
+	sb.border_width_bottom = 1
+	sb.content_margin_left = 4
+	sb.content_margin_right = 4
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 4
+	panel.add_theme_stylebox_override("panel", sb)
+	parent.add_child(panel)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 4)
+	panel.add_child(col)
+	var kids = []
+	var list = _strip_row(col, "SideNavScroll", "SideNavList")
+	for e in entries:
+		var on = str(e["id"]) == str(active)
+		var b = row(ui, list, str(e["title"]), on, e["call"], false)
+		b.name = str(e.get("name", "Section_" + str(e["id"])))
+		b.clip_text = false
+		if e.has("tip"):
+			b.tooltip_text = str(e["tip"])
+		if on:
+			kids = e.get("kids", [])
+	if not kids.is_empty():
+		var kid_list = _strip_row(col, "SideNavKidScroll", "SideNavKids")
+		for k in kids:
+			var kb = row(ui, kid_list, str(k["title"]), str(k["id"]) == str(active_kid), k["call"], true)
+			kb.name = str(k.get("name", "SectionKid_" + str(k["id"])))
+			kb.clip_text = false
+			if k.has("tip"):
+				kb.tooltip_text = str(k["tip"])
+	var foot = HFlowContainer.new()
+	foot.name = "SideNavFoot"
+	foot.add_theme_constant_override("h_separation", 6)
+	foot.add_theme_constant_override("v_separation", 6)
+	col.add_child(foot)
+	return {"nav": panel, "list": list, "foot": foot}
+
+static func _strip_row(col, scroll_name, list_name) -> HBoxContainer:
+	var scroll = ScrollContainer.new()
+	scroll.name = scroll_name
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	col.add_child(scroll)
+	var list = HBoxContainer.new()
+	list.name = list_name
+	list.add_theme_constant_override("separation", 2)
+	scroll.add_child(list)
+	return list
 
 # One row: a flat, left-aligned button in the display face; the open one is gold with a gold bar on its left.
 static func row(ui, parent, text, on, callback, kid = false) -> Button:

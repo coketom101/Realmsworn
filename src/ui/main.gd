@@ -1458,6 +1458,8 @@ func fit_canvas():
 			win.content_scale_size = TouchInput.layout_size(shape)
 		return
 	var want = TouchInput.layout_size(shape)
+	if upright_widen > want.x and TouchInput.upright_canvas(shape) and screen != "combat":
+		want = Vector2i(upright_widen, int(round(upright_widen * float(shape.y) / max(1, shape.x))))
 	win.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	if win.content_scale_size != want:
 		win.content_scale_size = want
@@ -2530,6 +2532,28 @@ func _clear_screen():
 		child.queue_free()
 	UITheme.trim_font_cache()   # letter sheets of sizes the old screens used (memory, ui_theme.gd)
 	_fade_in.call_deferred()
+	if upright_widen != 0 and screen != _widen_screen:
+		upright_widen = 0   # a new screen starts on the upright canvas again
+		fit_canvas()
+	if UITheme.upright and screen != "combat" and is_inside_tree():
+		_widen_serial += 1
+		_widen_upright.call_deferred(_widen_serial)
+
+# The upright layout's safety net: a page still wider than the 600 canvas (a dense making or statistics page that
+# has no upright arrangement of its own) gets a wider canvas, so it shows whole, smaller, instead of running off
+# the side of the screen. The same screen drawn again keeps it; a new screen starts at 600 again.
+var upright_widen = 0
+var _widen_screen = ""
+var _widen_serial = 0
+func _widen_upright(serial):
+	await get_tree().process_frame
+	if serial != _widen_serial or not UITheme.upright or screen == "combat" or screen_root == null:
+		return
+	var need = int(ceil(screen_root.get_combined_minimum_size().x))
+	if need > layout_size.x + 1:
+		upright_widen = need
+		_widen_screen = screen
+		fit_canvas()
 
 # A new screen fades in over a fifth of a second. Battle refreshes (same screen) and Reduce motion do not fade.
 var _faded_screen = ""

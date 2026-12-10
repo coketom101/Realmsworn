@@ -1,14 +1,16 @@
 extends SceneTree
-# Dev tool: records the Shadow and Phoenix trailer shots (Emberlyn Hushwood's dogs, The Forgotten One pack) as numbered
-# JPEG frames, the same way tools/trailer/record.gd records the main trailer's shots.
+# Dev tool: records The Forgotten One's champion trailer shots as numbered JPEG frames, the same way
+# tools/trailer/record.gd records the main trailer's shots.
 #   xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --audio-driver Dummy --fixed-fps 30 \
-#     -s tools/trailer/record_dogs.gd -- <shot> <frames dir>
+#     -s tools/trailer/record_forgotten.gd -- <shot> <frames dir>
+# Emberlyn Hushwood and her dogs Shadow and Phoenix:
 # Shots: summon (Emberlyn played, the dogs run in), attack (Shadow slips past, Phoenix falls and rises again),
 # level (Emberlyn levels up twice beside her dogs), protect (Emberlyn is hit and her dogs answer), round (Devoted
 # grows on every dog at Round Start), rise (Phoenix falls to a huge blocker and her Last Breath brings her back). Each is a real battle (Combat), moved on with the same actions the player makes.
 const ME = 0
 const FOE = 1
-const LAST = {"summon": 200, "attack": 260, "level": 270, "protect": 200, "round": 230, "rise": 260}
+const LAST = {"summon": 200, "attack": 260, "level": 270, "protect": 200, "round": 230, "rise": 260,
+	"teach_summon": 200, "teach_lesson": 200, "teach_level": 300, "teach_attack": 280}
 var ui
 var frames = 0
 var shot_name = "summon"
@@ -45,7 +47,13 @@ func _setup():
 	for p in range(2):
 		g.players[p]["board"] = []
 		g.players[p]["hand"] = g.players[p]["hand"].slice(0, 3)
-	var mine = [] if shot_name == "summon" else ["forgotten:shadow", "forgotten:emberlyn", "forgotten:phoenix"]
+	var mine = ["forgotten:shadow", "forgotten:emberlyn", "forgotten:phoenix"]
+	if shot_name in ["summon", "teach_summon"]:
+		mine = []
+	elif shot_name in ["teach_lesson", "teach_level"]:
+		mine = ["forgotten:drystan", "forgotten:evelune"]
+	elif shot_name == "teach_attack":
+		mine = ["forgotten:drystan_3", "forgotten:evelune_3"]
 	for id in mine:
 		uids[id] = g.summon(ME, id)["uid"]
 	var foes = ["base:recruit", "base:brute", "base:troll"] if not shot_name in ["attack", "rise"] else ["base:brute", "base:recruit"]
@@ -105,6 +113,29 @@ func _step():
 				_play("base:spark", uids["forgotten:emberlyn"])
 		"round":
 			if frames == 20:
+				ui._do({"type": "pass", "player": ME})
+		"teach_summon":
+			if frames == 24:
+				_play("forgotten:drystan")
+		"teach_lesson":
+			if frames == 24:
+				_play("forgotten:lesson_courage")
+			if frames == 110:
+				_play("forgotten:lesson_kindness")
+		"teach_level":
+			if frames == 24:
+				g.players[ME]["counters"]["lessons"] = 2
+				_play("forgotten:lesson_courage")
+			if frames == 160:
+				g.players[ME]["counters"]["lessons"] = 5
+				_play("forgotten:lesson_stand_tall")
+		"teach_attack":
+			if frames == 20:
+				ui._do({"type": "attack", "player": ME, "attackers": [{"attacker": uids["forgotten:drystan_3"]}, {"attacker": uids["forgotten:evelune_3"]}]})
+			if frames == 30 and g.phase == "block":
+				g.apply({"type": "block", "player": FOE, "blocks": {uids["forgotten:evelune_3"]: uids["base:recruit"], uids["forgotten:drystan_3"]: uids["base:brute"]}})
+				ui._refresh()
+			if frames == 90:
 				ui._do({"type": "pass", "player": ME})
 
 func _process(_delta):

@@ -2,11 +2,12 @@
 the champion card art in art/cards, the painted backgrounds and maps, the logo (tools/art/logo/make_logo.py), the
 Cinzel font and the game's own music and sound effects. Nothing new is painted or generated for it.
 
-  python tools/trailer/make_trailer.py <clips dir> <out.mp4> [--cut full|social|dogs] [--logo <dir>] [--hq <art dir>]
+  python tools/trailer/make_trailer.py <clips dir> <out.mp4> [--cut full|social|dogs|teach] [--logo <dir>] [--hq <art dir>]
         [--music <file>] [--from S --to S] [--stills <dir>]
 
-Recording: tools/trailer/record_all.sh <clips dir> (the dogs cut: tools/trailer/record_dogs.gd, one run per shot
-summon, attack, rise, level, round, into its own clips dir; music music_the_forgotten_one_battle_b). Champion list: python tools/trailer/roster.py > champions.json.
+Recording: tools/trailer/record_all.sh <clips dir> (the dogs and teach cuts: tools/trailer/record_forgotten.gd,
+one run per shot, summon, attack, rise, level, round / teach_summon, teach_level, teach_attack, into their own clips dir;
+music music_the_forgotten_one_battle_b / _a). Champion list: python tools/trailer/roster.py > champions.json.
 Logo at trailer size: python tools/trailer/logo.py <dir>.
 <clips dir> holds one folder of numbered frames per shot (record.gd writes them: <dir>/<shot>/f0000.jpg ...).
 --logo is a folder with emblem.png, wordmark.png and wordmark_tag.png drawn by make_logo.py at trailer size.
@@ -673,7 +674,7 @@ def social_cut():
 
 def dogs_cut():
 	"""About 30 s on Emberlyn Hushwood and her dogs Shadow and Phoenix (The Forgotten One). The clips come from
-	tools/trailer/record_dogs.gd; music: the set's own battle theme (the_forgotten_one_battle_b, 47-77 s, whose
+	tools/trailer/record_forgotten.gd; music: the set's own battle theme (the_forgotten_one_battle_b, 47-77 s, whose
 	last six seconds are its outro, under the end card)."""
 	S, O, sfx = [], [], []
 	bgs = ROOT / "art/backgrounds"
@@ -711,6 +712,49 @@ def dogs_cut():
 	O.append(Fade(28.8, 1.2))
 	sfx.append(("sfx_gong", 24.6, 0.5))
 	return S, O, sfx, 30.0, (47.0, 77.0, 28.4)
+
+
+def teach_cut():
+	"""About 30 s on Drystan Fairweather and his daughter Evelune (The Forgotten One): Lessons, growing up together,
+	both level-up ladders and Evelune's Torchbearer attack. Clips from tools/trailer/record_forgotten.gd (teach_*);
+	music: the set's other battle theme (the_forgotten_one_battle_a, 50-80 s)."""
+	S, O, sfx = [], [], []
+	realm = "The Forgotten One"
+	# --- hook and the two cards (0-7.0 s)
+	S.append(Still(0.0, 2.4, ROOT / "art/regions/forgotten_one_3.jpg", zoom=(1.15, 1.03), dim=0.7, fade_in=0.8, fade_out=0.4))
+	O.append(Title(0.3, 1.9, "A TEACHER AND HIS DAUGHTER", size=80))
+	S.append(Champion(2.2, 2.4, "forgotten:drystan", side="right", extra=["TEACHES LESSONS", "GROWS WITH EVERY ONE"], fade_in=0.3, fade_out=0.3))
+	S.append(Champion(4.6, 2.4, "forgotten:evelune", side="left", name="Evelune", region=realm, extra=["COMES WITH HER DAD", "GROWS UP AS HE LEVELS"], fade_in=0.3, fade_out=0.3))
+	sfx += [("sfx_vs_whoosh", 2.15, 0.45), ("sfx_champ_forgotten_drystan", 2.3, 0.6), ("sfx_flip_1", 4.55, 0.5)]
+	# --- in battle (7.0-14.4 s)
+	S.append(Clip(7.0, 2.4, "teach_summon", 16, zoom=(1.45, 1.6), at=((0.47, 0.7), (0.47, 0.72)), fade_in=0.15))
+	O.append(Caption(7.15, 2.2, "HE NEVER COMES ALONE", "Play Drystan and Evelune joins him"))
+	sfx += [("sfx_vs_impact", 7.3, 0.6), ("sfx_summon_2", 7.7, 0.45)]
+	S.append(Clip(9.4, 2.8, "teach_level", 22, zoom=(1.3, 1.45), at=((0.5, 0.55), (0.42, 0.68))))
+	O.append(Caption(9.5, 2.6, "TEACH A LESSON", "Evelune keeps each new keyword for the whole adventure"))
+	sfx += [("sfx_spell_slow", 9.5, 0.55), ("sfx_buff", 10.4, 0.55), ("sfx_level_up", 11.15, 0.6)]
+	S.append(Champion(12.2, 2.2, "forgotten:lesson_courage", side="right", name="Lesson: Courage", region=realm, extra=["SEVEN LESSONS", "EACH ONE STAYS FOR GOOD"], fade_in=0.3, fade_out=0.3))
+	sfx += [("sfx_vs_whoosh", 12.15, 0.4), ("sfx_book", 12.4, 0.5)]
+	# --- growing up (14.4-22.4 s)
+	S.append(Clip(14.4, 2.4, "teach_level", 158, zoom=(1.35, 1.5), at=((0.5, 0.6), (0.45, 0.72))))
+	O.append(Caption(14.5, 2.2, "LEVEL UP TOGETHER", "When he levels up, she grows up"))
+	sfx += [("sfx_spell_slow", 14.6, 0.5), ("sfx_level_up", 16.1, 0.7)]
+	S.append(Forms(16.8, 2.8, ["forgotten:drystan", "forgotten:drystan_2", "forgotten:drystan_3"], ["LEVEL 1", "HEAD OF YEAR", "THE OLD HAND"]))
+	S.append(Forms(19.6, 2.8, ["forgotten:evelune", "forgotten:evelune_2", "forgotten:evelune_3"], ["LITTLE EVELUNE", "THE STUDENT", "TORCHBEARER"]))
+	O.append(Caption(19.7, 2.6, "SHE GROWS UP", "and keeps everything she has learned"))
+	sfx += [("sfx_star", 17.7, 0.45), ("sfx_star", 18.6, 0.45), ("sfx_flip_2", 19.6, 0.45), ("sfx_star", 20.5, 0.45), ("sfx_level_up", 21.4, 0.5)]
+	# --- the payoff (22.4-25.0 s)
+	S.append(Clip(22.4, 2.6, "teach_attack", 22, speed=1.35, zoom=(1.3, 1.15), at=((0.42, 0.55), (0.48, 0.5))))
+	O.append(Caption(22.5, 2.4, "SHE CARRIES THE TORCH", "Every ally grows when she attacks"))
+	sfx += [("sfx_attack_2", 22.5, 0.6), ("sfx_clash_1", 23.6, 0.6), ("sfx_overkill", 24.2, 0.6)]
+	# --- end card (25.0-30 s)
+	O.append(Flash(25.0, 0.3, 0.6))
+	S.append(Logo(25.0, 5.0, bg=ROOT / "art/regions/forgotten_one_4.jpg", tag=False, fade_in=0.3,
+		lines=[("DRYSTAN AND EVELUNE", 44, (250, 232, 170)), ("THE FORGOTTEN ONE, FREE IN REALMSWORN", 30, (230, 220, 200)),
+			("github.com/coketom101/Realmsworn/releases", 28, (210, 200, 180))]))
+	O.append(Fade(28.8, 1.2))
+	sfx.append(("sfx_gong", 25.0, 0.5))
+	return S, O, sfx, 30.0, (50.0, 80.0, 28.4)
 
 
 # ----------------------------------------------------------------------------------------------------- render
@@ -783,7 +827,7 @@ def main():
 	ap = argparse.ArgumentParser()
 	ap.add_argument("clips")
 	ap.add_argument("out")
-	ap.add_argument("--cut", default="full", choices=["full", "social", "dogs"])
+	ap.add_argument("--cut", default="full", choices=["full", "social", "dogs", "teach"])
 	ap.add_argument("--logo", required=True)
 	ap.add_argument("--hq")
 	ap.add_argument("--roster", help="champions json (card, name, region) listing the whole roster")
@@ -796,7 +840,7 @@ def main():
 	if ARGS.roster:
 		for c in json.load(open(ARGS.roster)):
 			CHAMPS[c["card"]] = c
-	segs, overlays, sfx, length, music_win = {"full": full_cut, "social": social_cut, "dogs": dogs_cut}[ARGS.cut]()
+	segs, overlays, sfx, length, music_win = {"full": full_cut, "social": social_cut, "dogs": dogs_cut, "teach": teach_cut}[ARGS.cut]()
 	stills = None
 	if ARGS.stills:
 		os.makedirs(ARGS.stills, exist_ok=True)

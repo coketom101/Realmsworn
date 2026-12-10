@@ -119,8 +119,39 @@ class Look:
 		var f = UITheme.display(700, 1)
 		return f if f != null else ThemeDB.fallback_font
 
+	# Adds the aura and the painting behind `owner_ctl`, centred on `centre`, the painting `side` px square.
+	static func lay_floor(owner_ctl: Control, centre: Vector2, side: float, painting, col, look_col, angle_deg) -> Array:
+		var aura = FloorAura.new()
+		aura.name = "FloorAura"
+		aura.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		aura.show_behind_parent = true
+		aura.col = col
+		aura.look_col = look_col
+		aura.size = Vector2(side, side) * 1.1
+		aura.position = centre - aura.size / 2.0
+		owner_ctl.add_child(aura)
+		var paint = null
+		if painting != null:
+			paint = FloorPaint.new()
+			paint.name = "FloorPaint"
+			paint.show_behind_parent = true
+			paint.painting = painting
+			var m = ShaderMaterial.new()
+			m.shader = FLOOR_SHADER
+			paint.material = m
+			paint.size = Vector2(side, side)
+			paint.position = centre - paint.size / 2.0
+			paint.pivot_offset = paint.size / 2.0
+			paint.rotation = deg_to_rad(angle_deg)
+			owner_ctl.add_child(paint)
+		return [aura, paint]
+
+	# A small turn per mark and position (-4..4 degrees), so a row of marks lies a little unevenly.
+	static func tilt(kw, pos) -> float:
+		return float(abs(hash(str(kw)) + int(pos) * 37) % 9) - 4.0
+
 	# A tinted rounded floor tile with a soft glow; shared by both controls.
-	static func draw_floor(ci: CanvasItem, r: Rect2, col: Color, strength: float, k: String):
+	static func draw_floor(ci: CanvasItem, r: Rect2, col: Color, strength: float, k: String, boxed = true):
 		var box = StyleBoxFlat.new()
 		# a dark floor under a tinted rim and outer glow, so the mark's scene stands out on it
 		box.bg_color = Color(0.025, 0.03, 0.08, 0.92).lerp(col, 0.10 * strength)
@@ -130,7 +161,8 @@ class Look:
 		box.shadow_color = Color(col, 0.45 * strength)
 		box.shadow_size = 9
 		box.anti_aliasing = true
-		ci.draw_style_box(box, r)
+		if boxed:
+			ci.draw_style_box(box, r)
 		var c = r.get_center()
 		if k == "rug":
 			# a little woven rug: an inner frame, stripes and a fringe top and bottom
@@ -162,29 +194,87 @@ class Look:
 			ci.draw_polyline(pts, Color(col, 0.55 * strength), 1.5, true)
 			ci.draw_arc(c, rad * 0.55, 0, TAU, 28, Color(col, 0.35 * strength), 1.0, true)
 
-# A mark waiting on an empty position (or, with kw "", an unmarked position between two marks).
+# The floor under a mark (Thomas, 2026-12-10: "can they feel more natural on board"): no card frame or words, just
+# the mark lying on the table. FloorAura is the soft contact shadow and the faint hurt/help glow on the table;
+# FloorPaint is the painting with its black made see-through and its edges faded round (spot_floor.gdshader), turned a
+# few degrees so a row of marks doesn't look stamped. Both sit behind the control that owns them.
+const FLOOR_SHADER = preload("res://src/ui/spot_floor.gdshader")
+
+class FloorAura extends Control:
+	var col = Color.WHITE
+	var look_col = Color.WHITE
+	var strength = 1.0
+	var spread = 0.5         # radius of the glow as a share of the control's width
+
+	static var _soft = null   # one shared radial fade, white in the middle
+
+	static func soft() -> Texture2D:
+		if _soft == null:
+			var g = Gradient.new()
+			g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+			g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.55), Color(1, 1, 1, 0)])
+			var t = GradientTexture2D.new()
+			t.gradient = g
+			t.fill = GradientTexture2D.FILL_RADIAL
+			t.fill_from = Vector2(0.5, 0.5)
+			t.fill_to = Vector2(1.0, 0.5)
+			t.width = 64
+			t.height = 64
+			_soft = t
+		return _soft
+
+	func _draw():
+		# a soft contact shadow, then a faint glow in the hurt/help colour, both squashed flat like the floor
+		var c = size / 2.0
+		var w = size.x * spread * 2.0
+		var r = Rect2(c - Vector2(w, w * 0.8) / 2.0, Vector2(w, w * 0.8))
+		draw_texture_rect(soft(), r.grow(-w * 0.06), false, Color(0, 0, 0, 0.42))
+		draw_texture_rect(soft(), r, false, Color(col.lerp(look_col, 0.4), 0.16 * strength))
+
+class FloorPaint extends Control:
+	var painting = null
+
+	func _ready():
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw():
+		if painting != null:
+			draw_texture_rect(painting, Rect2(Vector2.ZERO, size), false)
+
+# A mark waiting on an empty position (or, with kw "", an unmarked position between two marks, which shows nothing).
 class SpotTile extends Control:
 	var kw = ""
 	var kind = ""
 	var col = Color.WHITE
 	var label = ""
-	var caption = ""
+	var caption = ""        # kept for the hover box and tests; nothing is written on the table
+	var next = false
+	var pos = 0
 	var icon = null
 	var style = ""          # spot_effects.gd look ("water", "hearth"...; "" = plain puddle/rug)
 	var look_col = Color.WHITE
-	var painting = null     # the look's painting (spot_effects.gd painting), drawn under the moving parts
+	var painting = null     # the look's painting (spot_effects.gd painting), laid under the moving parts
+	var aura = null
+	var paint = null
 	var phase = 0.35:       # the look's loop position (0..1), tweened while effects are on
 		set(v):
 			phase = v
 			queue_redraw()
+	var breath = 1.0:       # a still look's slow breathing (painting alpha)
+		set(v):
+			breath = v
+			if paint != null and is_instance_valid(paint):
+				paint.modulate.a = v
 	var linked = false
 	var link_targets = Callable()   # returns the Controls to thread to while hovered
 
-	func setup(db, mark, next):
+	func setup(db, mark, is_next):
 		kw = str(mark.get("kw", ""))
 		mouse_filter = Control.MOUSE_FILTER_PASS if kw != "" else Control.MOUSE_FILTER_IGNORE
 		if kw == "":
 			return self
+		next = is_next
+		pos = int(mark.get("pos", 0))
 		kind = Look.kind(db, kw)
 		col = Look.tint(db, kw)
 		label = str(db.keywords.get(kw, {}).get("name", kw)).to_upper()
@@ -195,11 +285,36 @@ class SpotTile extends Control:
 		var path = ArtFolder.keyword_icon(kw)
 		if path != "":
 			icon = CardWidget.texture(path)
+		resized.connect(_lay)
 		return self
+
+	func _ready():
+		_lay()
+
+	func _lay():
+		for c in [aura, paint]:
+			if c != null and is_instance_valid(c):
+				c.queue_free()
+		aura = null
+		paint = null
+		if kw == "" or size.x <= 0:
+			return
+		var parts = Look.lay_floor(self, size / 2.0, max(size.x, size.y) * 1.12, painting, col, look_col, Look.tilt(kw, pos))
+		aura = parts[0]
+		paint = parts[1]
+		_light()
+
+	func _light():
+		if aura != null:
+			aura.strength = (1.8 if linked else 1.0) * (1.4 if next else 1.0)
+			aura.queue_redraw()
+		if paint != null:
+			paint.modulate = Color(1.25, 1.25, 1.25, breath) if linked else Color(1, 1, 1, breath)
 
 	func set_linked(on):
 		if linked != on:
 			linked = on
+			_light()
 			queue_redraw()
 
 	# Runs the mark's look: its scene loops (ripples, bubbles, embers), still looks just breathe.
@@ -209,45 +324,26 @@ class SpotTile extends Control:
 		var t = create_tween().set_loops()
 		if Fx.moves(style):
 			t.tween_property(self, "phase", 1.0, 2.6).from(0.0)
+		elif painting != null:
+			# the tween stays on the tile: the painting under it is laid again when the tile is resized
+			t.tween_property(self, "breath", 0.8, 1.4).set_trans(Tween.TRANS_SINE)
+			t.tween_property(self, "breath", 1.0, 1.4).set_trans(Tween.TRANS_SINE)
 		else:
 			t.tween_property(self, "self_modulate:a", 0.75, 1.1).set_trans(Tween.TRANS_SINE)
 			t.tween_property(self, "self_modulate:a", 1.0, 1.1).set_trans(Tween.TRANS_SINE)
 
 	func _draw():
-		var r = Rect2(Vector2(3, 3), size - Vector2(6, 6))
 		if kw == "":
-			# an empty position between two marks: a faint dashed outline, so the marks' order reads right
-			var c = Color(UITheme.FAINT, 0.45)
-			var pts = [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y), r.position]
-			for i in range(4):
-				draw_dashed_line(pts[i], pts[i + 1], c, 1.0, 6.0)
 			return
+		var r = Rect2(Vector2(3, 3), size - Vector2(6, 6))
 		var strength = 1.35 if linked else 1.0
 		var f = Look.font()
 		var side = min(r.size.x, r.size.y)
-		var fs = int(clamp(side * 0.1, 8, 13))
 		if style == "":
-			Look.draw_floor(self, r, col, strength, kind)
-			if icon != null:
-				var s = side * 0.42
-				draw_texture_rect(icon, Rect2(r.get_center() - Vector2(s, s) / 2 - Vector2(0, side * 0.03), Vector2(s, s)), false)
+			Look.draw_floor(self, r, col, strength, kind, false)
 		else:
-			# the rim keeps the hurt/help colour; the mark's own scene plays between the caption and the name
-			Look.draw_floor(self, r, col, strength, "")
-			var scene = r.grow_individual(-4, -(fs + 6), -4, -(fs + 8))
-			if painting != null:
-				# the painting fades to black at its edges, so it is drawn a little larger than the scene, square
-				var s = max(scene.size.x, scene.size.y) * 1.08
-				var pr = Rect2(scene.get_center() - Vector2(s, s) / 2.0, Vector2(s, s))
-				pr = pr.intersection(r.grow(-2))
-				var side_p = min(pr.size.x, pr.size.y)
-				draw_texture_rect(painting, Rect2(pr.get_center() - Vector2(side_p, side_p) / 2.0, Vector2(side_p, side_p)), false)
-			Fx.draw(self, scene, style, look_col, phase, f, painting != null)
-			if icon != null:
-				var s = side * 0.24
-				draw_texture_rect(icon, Rect2(Vector2(r.position.x + 5, r.position.y + fs + 8), Vector2(s, s)), false, Color(1, 1, 1, 0.9))
-		_text(f, caption, r.position.y + fs + 4, fs, Color(col.lightened(0.25), 0.95))
-		_text(f, label, r.end.y - 6, fs, UITheme.TEXT, r.size.x - 8)
+			# the moving parts of the look (ripples, bubbles, embers...) over the painting on the floor
+			Fx.draw(self, r.grow_individual(-4, -6, -4, -6), style, look_col, phase, f, painting != null)
 		if linked and link_targets.is_valid():
 			var inv = get_global_transform().affine_inverse()
 			var from = r.get_center()
@@ -262,22 +358,15 @@ class SpotTile extends Control:
 				draw_circle(b, 4.0, col)
 				draw_arc(b, 9.0, 0, TAU, 20, Color(col, 0.6), 1.5, true)
 
-	func _text(f, t, y, fs, c, max_w = -1.0):
-		var w = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		if max_w > 0 and w > max_w:
-			fs = max(7, int(fs * max_w / w))
-			w = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var x = (size.x - w) / 2.0
-		draw_string_outline(f, Vector2(x, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0, 0, 0, 0.85))
-		draw_string(f, Vector2(x, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, c)
-
-# The glow round the slot of a unit that stands on a mark (drawn behind its card): the rim in the hurt/help colour,
-# the glow in the mark's own colour (spot_effects.gd COLOURS).
+# The mark under a unit that stands on one (behind its card): the same painting and floor glow, a little bigger than
+# the card so it shows round its edges, as if the unit stood on the rug or in the puddle.
 class SpotGlow extends Control:
 	var col = Color.WHITE
 	var kind = ""
 	var style = ""
 	var look_col = Color.WHITE
+	var painting = null
+	var angle = 0.0
 
 	func setup(db, kw, slot_size):
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -285,26 +374,15 @@ class SpotGlow extends Control:
 		col = Look.tint(db, kw)
 		style = Fx.style_of(kw)
 		look_col = Fx.colour_of(style, col)
+		painting = Fx.painting(style)
+		angle = Look.tilt(kw, 0)
 		position = Vector2(-5, -5)
 		size = slot_size + Vector2(10, 10)
+		var parts = Look.lay_floor(self, size / 2.0, max(size.x, size.y) * 1.25, painting, col, look_col, angle)
+		parts[0].strength = 1.6
 		return self
 
 	func _draw():
-		var box = StyleBoxFlat.new()
-		box.bg_color = Color(look_col, 0.2)
-		box.border_color = Color(col, 0.9)
-		box.set_border_width_all(2)
-		box.set_corner_radius_all(12)
-		box.shadow_color = Color(look_col, 0.55)
-		box.shadow_size = 10
-		box.anti_aliasing = true
-		draw_style_box(box, Rect2(Vector2.ZERO, size))
-		# little corner ticks, so the floor mark reads even where the card covers the middle
-		var l = 10.0
-		var c = Color(col.lightened(0.3), 0.95)
-		for corner in [Vector2(0, 0), Vector2(size.x, 0), Vector2(0, size.y), size]:
-			var sx = 1.0 if corner.x == 0 else -1.0
-			var sy = 1.0 if corner.y == 0 else -1.0
-			var p = corner + Vector2(sx * 2, sy * 2)
-			draw_line(p, p + Vector2(sx * l, 0), c, 2.0)
-			draw_line(p, p + Vector2(0, sy * l), c, 2.0)
+		if painting == null:
+			# no painting: the plain puddle or rug of its kind peeks out round the card
+			Look.draw_floor(self, Rect2(Vector2.ZERO, size).grow(-2), col, 1.0, kind, false)

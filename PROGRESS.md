@@ -4156,3 +4156,6 @@ Sims: `tools/balance_sweep.py` with `forms only=<the eight>`, Nightmare Ashen Ro
 - Sims (all 272 champions, level 30, all stars, Story, weaker enemies): Nightmare Ashen Road 70.4% -> about 75% of runs won, deck-out losses 188 -> 60, at the first battle 157 -> 27. Report docs/balance/nightmare_opening_2026-12-10.md. balance_sweep.py now prints deck-out losses per stop.
 - The Nightmare Crown of Ash had the same wall at its two opening battles; its content takes no growth before the first win (enemy_scaling_from "5": ramp_start 0, ramp_per_win 100): 12-seed sample 60.0% -> 64.5% won, deck-outs 147 -> 86 (127 -> 58 at the opening battles).
 - Tests tests/suites/nightmare_opening.gd.
+
+## Release 2.6.3 (2026-12-10)
+- main.VERSION and project.godot config/version 2.6.3, notes in docs/releases/2.6.3.md (with the SYSTEM_REQUIREMENTS.md "For release notes" block). Holds PRs 281-292: one-tap relic picking, champion item offers, region music, Null rework, memory cut with PC art/music/sounds back inside the Windows zip (no pc-art.zip or pc-audio.pck on the release any more: five files), Spot and Rug board marks, card-game champion fixes (rules 6), Forgotten One buffs, system requirements, power dials phases 5-6 (Balanced tuned), phone memory and the Light graphics engine, Nightmare opening fix (enemy rules 5).

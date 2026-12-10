@@ -19930,38 +19930,39 @@
 			"id": "puzzle_expansion1_champ_mabyn",
 			"champion": "expansion1:champ_mabyn",
 			"name": "Mabyn Pagewright: Last Light",
-			"seed": 1006.0,
-			"rules": 6.0,
+			"seed": 1005.0,
+			"rules": 7.0,
 			"player": {
 				"gems": 8.0,
-				"spell_mana": 2.0,
+				"spell_mana": 1.0,
 				"nexus": 10.0,
 				"board": [
-					"expansion1:mabyn_2",
-					"expansion1:bookbinder"
+					"expansion1:mabyn"
 				],
 				"hand": [
 					"expansion1:write_the_ending",
-					"expansion1:tale_of_the_wandering_star",
 					"expansion1:ballad_of_twin_moons",
-					"expansion1:archive_moth",
-					"expansion1:ink_seer"
+					"expansion1:tale_of_the_wandering_star",
+					"base:starweaver_sentinel",
+					"expansion1:archive_moth"
 				],
 				"cards": []
 			},
 			"enemy": {
 				"gems": 1.0,
-				"nexus": 21.0,
+				"nexus": 15.0,
 				"board": [
-					"base:road_crier"
+					"base:crimson_war_rhino",
+					"base:skirmisher",
+					"base:reed_stalker"
 				],
 				"cards": [
-					"base:colossus",
-					"base:colossus",
-					"base:colossus",
-					"base:colossus",
-					"base:colossus",
-					"base:colossus"
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
 				]
 			},
 			"difficulty": 3.0,
@@ -19974,11 +19975,6 @@
 				{
 					"type": "play",
 					"player": 0.0,
-					"index": 3.0
-				},
-				{
-					"type": "play",
-					"player": 0.0,
 					"index": 1.0
 				},
 				{
@@ -19987,23 +19983,31 @@
 					"index": 0.0
 				},
 				{
+					"type": "play",
+					"player": 0.0,
+					"index": 1.0
+				},
+				{
 					"type": "attack",
 					"player": 0.0,
 					"attackers": [
 						{
-							"attacker": 1.0
+							"attacker": 11.0
 						},
 						{
-							"attacker": 2.0
-						},
-						{
-							"attacker": 5.0
+							"attacker": 10.0
 						},
 						{
 							"attacker": 7.0
 						},
 						{
-							"attacker": 8.0
+							"attacker": 1.0
+						},
+						{
+							"attacker": 6.0
+						},
+						{
+							"attacker": 9.0
 						}
 					]
 				},
@@ -20013,11 +20017,11 @@
 				}
 			],
 			"steps": [
-				"Play Tale of the Wandering Star",
-				"Play Ink Seer",
 				"Play Ballad of the Twin Moons",
+				"Play Tale of the Wandering Star",
 				"Play Write the Ending",
-				"Attack with Mabyn, Keeper of Tales, Bookbinder, Ink Seer, Moon Acolyte, Starwatcher",
+				"Play Archive Moth",
+				"Attack with Archive Moth, Starwatcher, Moon Acolyte, Mabyn, Keeper of Tales, Moon Acolyte, Moon Acolyte",
 				"Pass to let it resolve"
 			]
 		},

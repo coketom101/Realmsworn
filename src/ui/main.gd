@@ -469,9 +469,7 @@ func show_menu():
 func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [], prestige = 0):
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
-	if saves.load_run(PROFILE) != null:
-		message = "Finish or abandon your current adventure first."
-		show_menu()
+	if run_in_progress_stop():
 		return
 	if db.champions.has(who) and not progression.is_unlocked(who):
 		message = progression.why_locked(who)
@@ -646,9 +644,7 @@ func _pay_curses():
 func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
-	if saves.load_run(PROFILE) != null:
-		message = "Finish or abandon your current adventure first."
-		show_menu()
+	if run_in_progress_stop():
 		return
 	var why = modes.why_locked(mode_id, local_now())
 	if why == "" and db.champions.has(who) and not progression.is_unlocked(who):
@@ -697,6 +693,29 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	saves.save(PROFILE, profile)
 	save_run()
 	show_run()
+
+# Starting an adventure or a mode while a run is saved: stay on this page (the champion choice of Monthly Trial,
+# Weekly Gauntlet...) and ask, instead of dropping the player on the home page with a line of text (2.6.5, Thomas:
+# the Monthly button "went to the wrong page"). CONTINUE IT opens the saved run, STAY keeps the page.
+# Returns true when a run is in progress (nothing new may start).
+func run_in_progress_stop() -> bool:
+	var saved = saves.load_run(PROFILE)
+	if saved == null:
+		return false
+	message = "Finish or abandon your current adventure first."
+	var what = saved_run_name(saved)
+	ConfirmPanel.open(self, "RunInProgress", "YOU ARE ON AN ADVENTURE",
+		"%s is still going.\nFinish it or abandon it before you start a new one." % (what if what != "" else "Your adventure"),
+		"CONTINUE IT", "STAY", resume_adventure)
+	return true
+
+# The saved run's adventure or mode name ("" when it has none).
+func saved_run_name(saved) -> String:
+	if typeof(saved) != TYPE_DICTIONARY:
+		return ""
+	if typeof(saved.get("generated")) == TYPE_DICTIONARY:
+		return str(saved["generated"].get("name", ""))
+	return str(db.adventures.get(str(saved.get("adventure", "")), {}).get("name", ""))
 
 func resume_adventure():
 	var saved = saves.load_run(PROFILE)

@@ -9,7 +9,8 @@ const Goals = preload("res://src/progression/goals.gd")
 const Rng = preload("res://src/engine/rng.gd")
 const World = preload("res://src/adventure/world.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
-const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world"]
+const Ladder = preload("res://src/adventure/ladder.gd")
+const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder"]
 
 var db
 var profile
@@ -64,6 +65,8 @@ func why_locked(mode_id, now):
 		return "Win %d adventure%s to unlock (%d so far)." % [need, "" if need == 1 else "s", won]
 	if m.get("kind", "") == "world" and World.chapter_adventure(db, World.make(mode_id, m), 0) == null:
 		return "Its chapters are not loaded."
+	if m.get("kind", "") == "ladder" and Ladder.done(m, Ladder.state(record(mode_id), period_key(mode_id, now))):
+		return "You reached the top of this month's ladder. A new one comes in %d day(s)." % max(1, int(ceil(seconds_left(mode_id, now) / 86400.0)))
 	var limit = int(m.get("attempts", 0))
 	if limit > 0:
 		var r = record(mode_id)
@@ -81,7 +84,10 @@ func build(mode_id, now, random_seed):
 	var m = db.modes[mode_id]
 	var kind = m.get("kind", "")
 	var key = period_key(mode_id, now)
-	var seed_value = (abs(hash(mode_id + ":" + key)) % 0x7fffffff + 1) if key != "" else max(1, int(random_seed))
+	# Ladder runs climb one rung at a time: the rung number joins the seed, so each rung is its own small map.
+	var rung = int(Ladder.state(record(mode_id), key)["rung"]) if kind == "ladder" else -1
+	var seed_text = mode_id + ":" + key + (":rung%d" % rung if rung >= 0 else "")
+	var seed_value = (abs(hash(seed_text)) % 0x7fffffff + 1) if key != "" else max(1, int(random_seed))
 	var rng = Rng.new(seed_value)
 	var opts = {"id": "mode:" + mode_id.get_slice(":", 1), "name": m["name"] + ("  " + key if m.get("seed", "") == "day" else ""),
 		"description": m.get("description", ""), "difficulty": int(m.get("difficulty", 2)), "columns": int(m.get("columns", 7)),
@@ -90,6 +96,10 @@ func build(mode_id, now, random_seed):
 		opts["name"] = m["name"]
 	if m.get("quick", false):   # quick runs: six stops (MapGenerator._quick_layout)
 		opts["quick"] = true
+	if kind == "ladder":   # a starting power and one boss (MapGenerator._ladder_layout), harder up the ladder
+		opts["ladder"] = true
+		opts["name"] = "%s  -  Rung %d" % [m["name"], rung + 1]
+		opts["difficulty"] = Ladder.difficulty(m, rung)
 	if kind == "draft":
 		opts["picks"] = int(m.get("picks", 20))
 		opts["champion_copies"] = int(m.get("champion_copies", 3))
@@ -111,8 +121,13 @@ func build(mode_id, now, random_seed):
 	# A mode can pay its own rewards ({"win": {...}, "loss": {...}}, read by Progression.apply_run).
 	if typeof(m.get("rewards")) == TYPE_DICTIONARY:
 		adv["rewards"] = m["rewards"].duplicate(true)
+	if kind == "ladder":   # the rung's reward (a milestone pays more) and its ramp; finish() reads adv["ladder"]
+		adv["rewards"] = Ladder.rewards(m, rung)
+		adv["ladder"] = {"key": key, "rung": rung}
 	# Rules that every run of this mode has, then the twists the seed picked.
 	_apply_rules(adv, m)
+	if kind == "ladder":
+		_apply_rules(adv, Ladder.rung_rules(m, rung))
 	var twists = []
 	var pool = range(m.get("twists", []).size())
 	rng.shuffle(pool)
@@ -205,6 +220,9 @@ func _nightmare_copy(rng, opts) -> Variant:
 func champion_offers(mode_id, now, candidates):
 	var count = int(db.modes[mode_id].get("champion_offers", 0))
 	var list = candidates.duplicate()
+	if db.modes[mode_id].get("kind", "") == "ladder":   # each champion climbs a few times a month
+		var s = Ladder.state(record(mode_id), period_key(mode_id, now))
+		list = list.filter(func(c): return Ladder.uses_left(db.modes[mode_id], s, c) > 0)
 	list.sort()
 	if count <= 0 or list.size() <= count:
 		return list
@@ -229,10 +247,13 @@ func _pick(rng, pool, count):
 	rng.shuffle(list)
 	return list.slice(0, count)
 
-# Counts an attempt when a mode run starts (daily limits).
-func start_attempt(mode_id, now):
+# Counts an attempt when a mode run starts (daily limits; on the ladder, one of the champion's climbs this month).
+func start_attempt(mode_id, now, champ = ""):
 	var r = record(mode_id)
 	var key = period_key(mode_id, now)
+	if db.modes[mode_id].get("kind", "") == "ladder" and champ != "":
+		var s = Ladder.state(r, key)
+		s["uses"][champ] = int(s["uses"].get(champ, 0)) + 1
 	if r.get("key", "") != key:
 		r["key"] = key
 		r["attempts"] = 0
@@ -252,6 +273,14 @@ func finish(run_state):
 		"champion": run_state.get("champion_id", ""), "second": run_state.get("second_champion", "")}
 	if won:
 		r["wins"] = int(r.get("wins", 0)) + 1
+	# Ladder: a win climbs a rung of the month the run was built in (a run that outlived its month changes nothing).
+	var lad = run_state.get("generated", {}).get("ladder", {}) if typeof(run_state.get("generated")) == TYPE_DICTIONARY else {}
+	var ls = r.get("ladder", {})
+	if not lad.is_empty() and typeof(ls) == TYPE_DICTIONARY and str(ls.get("key", "")) == str(lad.get("key", "")) and int(ls.get("rung", 0)) == int(lad.get("rung", -1)):
+		Ladder.record_result(db.modes[mode_id], ls, won)
+		if Ladder.better(ls, r.get("ladder_best", {})):
+			r["ladder_best"] = {"key": ls["key"], "rung": int(ls["rung"]), "losses": int(ls.get("losses", 0))}
+		result["ladder"] = {"rung": int(ls["rung"]), "losses": int(ls.get("losses", 0)), "milestone": won and Ladder.milestones(db.modes[mode_id]).has(int(ls["rung"]))}
 	var best = r.get("best", {})
 	if best.is_empty() or _score(result) > _score(best):
 		r["best"] = result

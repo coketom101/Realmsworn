@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "modes": [
+    {
+      "id": "base:mode_ladder",
+      "name": "Champion Ladder",
+      "kind": "ladder",
+      "seed": "month",
+      "order": 5,
+      "description": "Forty boss fights that start over on the 1st of each month. Each rung is one starting power and one boss. Every champion may climb three times a month, win or lose: a win takes you up a rung, and rungs 10, 20, 30 and 40 pay extra. The bosses grow tougher as you climb.",
+      "difficulty": 1,
+      "columns": 5,
+      "art": "beyond_spine_climb",
+      "unlock": {"adventures_won": 1},
+      "rungs": 40,
+      "uses": 3,
+      "rung_rewards": {"win": {"stardust": 15, "gemstones": 5, "fragments": 3}, "loss": {"stardust": 3}},
+      "milestones": {
+        "10": {"gemstones": 50, "wild_fragments": 5},
+        "20": {"gemstones": 80, "star_crystals": 1},
+        "30": {"stardust": 200, "nova_crystals": 1},
+        "40": {"gemstones": 200, "wild_fragments": 20, "nova_crystals": 2}
+      },
+      "ramp": {"every": 5, "enemy_nexus": 2, "difficulty_every": 8, "hard_from": 31}
+    }
+  ]
+}

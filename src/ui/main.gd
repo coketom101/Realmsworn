@@ -570,7 +570,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 		return
 	var kind = db.modes[mode_id].get("kind", "random")
 	if why == "" and db.champions.has(who) and not mode_champions(mode_id).has(who):
-		why = "That champion is not offered in this mode right now."
+		why = "%s has no climbs left on this month's ladder." % db.champions[who]["name"] if kind == "ladder" else "That champion is not offered in this mode right now."
 	if why == "" and kind == "double":
 		if not db.champions.has(second) or second == who:
 			why = "Choose two different champions."
@@ -598,7 +598,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
 	_pay_curses()
-	modes.start_attempt(mode_id, local_now())
+	modes.start_attempt(mode_id, local_now(), who)
 	profile["adventures"]["started"] += 1
 	run.state["item_scope"] = str(progression.economy().get("item_scope", "all_copies"))   # items on one card or every copy
 	run.state["revive_full"] = bool(progression.economy().get("revive_full_health", false))

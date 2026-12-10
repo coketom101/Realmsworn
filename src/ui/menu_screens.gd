@@ -5,6 +5,7 @@ const CardLibrary = preload("res://src/content/card_library.gd")
 # Main menu, adventure selection, champion collection (levels, rewards, relic loadouts) and single battles.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
+const Ladder = preload("res://src/adventure/ladder.gd")
 const HomeParts = preload("res://src/ui/home_parts.gd")
 const SideNav = preload("res://src/ui/side_nav.gd")
 const BATTLES_TABS = [["local", "Play local"], ["sim", "Simulation"], ["tournament", "Tournament"], ["history", "History"], ["runs", "Runs"], ["set", "Set battles"]]
@@ -828,12 +829,12 @@ func show_champion_first():
 
 # ---------- game modes ----------
 const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "monthly": "relic", "boss_rush": "landmark", "endless": "equipment",
-	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic", "world": "landmark"}
+	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic", "world": "landmark", "ladder": "champion"}
 
 # A painted picture per mode kind, reused from the screen backgrounds (art/backgrounds/<id>.jpg); a mode can name its own with "art".
 const MODE_PICTURE = {"random": "thornwild", "daily": "starweald", "weekly": "iron_dominion", "monthly": "saltspire",
 	"boss_rush": "cinderholt", "endless": "rift_below", "draft": "hollowfen", "double": "crimson_reach",
-	"nightmare_week": "nightmare", "trial": "frostmere"}
+	"nightmare_week": "nightmare", "trial": "frostmere", "ladder": "beyond_spine_climb"}
 
 static func mode_picture(m) -> String:
 	var id = str(m.get("art", MODE_PICTURE.get(m.get("kind", ""), "menu")))
@@ -886,7 +887,7 @@ func show_modes():
 			"week":
 				tag = "This week's %s, new in %s" % ["Nightmare" if m.get("kind", "") == "nightmare_week" else "map", _duration(ui.modes.seconds_left(id, now))]
 			"month":
-				tag = "This month's trial, new in " + _duration(ui.modes.seconds_left(id, now))
+				tag = "This month's %s, new in %s" % ["ladder" if m.get("kind", "") == "ladder" else "trial", _duration(ui.modes.seconds_left(id, now))]
 		ui._add_label(meta, tag, 13, UITheme.DIM)
 		ui._add_label(col, m.get("description", ""), 14)
 		# World adventures: the chapters in order, the checkpoints and the reward for finishing.
@@ -897,6 +898,13 @@ func show_modes():
 				names.append("%d. %s" % [i + 1, db().adventures.get(aid, {}).get("name", aid)])
 			ui._add_label(col, "Chapters:  " + "   ".join(PackedStringArray(names)), 13, UITheme.GOLD_DIM)
 			ui._add_label(col, "Checkpoints: %d   -   Nexus heals %d between chapters" % [int(m.get("checkpoints", 1)), int(m.get("chapter_heal", 10))], 13, UITheme.DIM)
+		# Champion Ladder: this month's rung, losses and next milestone, and the best month so far.
+		if m.get("kind", "") == "ladder":
+			var ls = Ladder.state(ui.modes.record(id), key)
+			ui._add_label(col, Ladder.summary(m, ls), 13, UITheme.GOLD_DIM).name = "LadderLine"
+			var lb = ui.modes.record(id).get("ladder_best", {})
+			if not lb.is_empty():
+				ui._add_label(col, "Best month: rung %d with %d loss%s (%s)" % [int(lb.get("rung", 0)), int(lb.get("losses", 0)), "" if int(lb.get("losses", 0)) == 1 else "es", str(lb.get("key", ""))], 12, UITheme.DIM)
 		# What this period's seed picked: the Nightmare, the enemy twist and the rule twists.
 		if why == "" and m.get("seed", "") != "":
 			var built = ui.modes.build(id, now, 1)
@@ -1007,7 +1015,8 @@ func adventure_order():
 func show_adventure_champions(adv_id, mode_id = "", first = ""):
 	ui.screen = "adventure_champions"
 	var offers = mode_id != "" and int(db().modes[mode_id].get("champion_offers", 0)) > 0
-	var adv = db().adventures[adv_id] if mode_id == "" else {"name": db().modes[mode_id]["name"], "champions": _sorted(ui.mode_champions(mode_id) if offers else db().champions.keys())}
+	var ladder = mode_id != "" and db().modes[mode_id].get("kind", "") == "ladder"   # only champions with climbs left
+	var adv = db().adventures[adv_id] if mode_id == "" else {"name": db().modes[mode_id]["name"], "champions": _sorted(ui.mode_champions(mode_id) if offers or ladder else db().champions.keys())}
 	var double = mode_id != "" and db().modes[mode_id].get("kind", "") == "double"
 	# A normal adventure with "Travel as a duo" on asks for a partner after the first champion.
 	if mode_id == "" and (duo_on or first != ""):
@@ -1019,6 +1028,8 @@ func show_adventure_champions(adv_id, mode_id = "", first = ""):
 		prompt = "CHOOSE YOUR FIRST CHAMPION" if first == "" else "CHOOSE A SECOND CHAMPION TO JOIN %s" % db().champions[first]["name"].to_upper()
 	elif offers:
 		prompt = "THE ROAD OFFERS %d CHAMPIONS: CHOOSE ONE" % adv["champions"].size()
+	elif ladder:
+		prompt = "CHOOSE A CHAMPION TO CLIMB: EACH CLIMBS %d TIMES A MONTH" % Ladder.cfg(db().modes[mode_id])["uses"]
 	_run_options(page, adv_id, mode_id, first)
 	UITheme.caption(ui._add_label(page, prompt, 13))
 	var all = db().adventure_champions(adv).filter(func(c): return c != first)
@@ -1078,7 +1089,11 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 	w.pressed.connect(go)
 	holder.add_child(w)
 	w.tooltip_text = (("Start as %s" % c["name"]) if why == "" else why) + "\n" + champion_summary(champ)
-	var lv = ui._add_label(holder, ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED", 11)
+	var lv_text = ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED"
+	if why == "" and mode_id != "" and db().modes[mode_id].get("kind", "") == "ladder":
+		var m = db().modes[mode_id]
+		lv_text += "  -  %d LEFT" % Ladder.uses_left(m, Ladder.state(ui.modes.record(mode_id), ui.modes.period_key(mode_id, ui.local_now())), champ)
+	var lv = ui._add_label(holder, lv_text, 11)
 	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
 	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# Choosing a partner: the duo bonus this pair would get (named pairs stand out).

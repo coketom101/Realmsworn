@@ -1007,7 +1007,7 @@ def validate_power_levels(levels, keyword_ids):
                     errs.append(f"{lid} {side}: unknown key {k}")
     return errs
 
-MODE_KINDS = {"random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world"}
+MODE_KINDS = {"random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder"}
 MODE_START_KEYS = {"nexus", "gold", "revives", "rerolls", "powers"}
 MODE_MUTATOR_KEYS = {"enemy_powers", "player_powers", "enemy_nexus", "enemy_items", "ai_level"}
 
@@ -1036,6 +1036,32 @@ def _bundle_errs(where, bundle, relic_ids=None):
         errs += [f"{where}: unknown relic {r}" for r in bundle.get("relics", []) if r not in relic_ids]
     return errs
 
+def validate_ladder(m):
+    """Champion Ladder (kind "ladder", src/adventure/ladder.gd): rungs, climbs per champion, rewards, milestones, ramp."""
+    mid, errs = m.get("id", "?"), []
+    if m.get("seed") != "month":
+        errs.append(f"{mid}: a ladder must have seed month")
+    rungs = m.get("rungs", 40)
+    if not isinstance(rungs, int) or not 5 <= rungs <= 100:
+        errs.append(f"{mid}: rungs must be 5 to 100")
+        rungs = 40
+    if not isinstance(m.get("uses", 3), int) or not 1 <= m.get("uses", 3) <= 10:
+        errs.append(f"{mid}: uses must be 1 to 10")
+    rr = m.get("rung_rewards", {})
+    errs += [f"{mid}: rung_rewards unknown field {k}" for k in rr if k not in ("win", "loss")]
+    for k in ("win", "loss"):
+        errs += _bundle_errs(f"{mid} rung_rewards {k}", rr.get(k, {}))
+    for k, b in m.get("milestones", {}).items():
+        if not k.isdigit() or not 1 <= int(k) <= rungs:
+            errs.append(f"{mid}: milestone {k} must be a rung from 1 to {rungs}")
+        errs += _bundle_errs(f"{mid} milestone {k}", b)
+    ramp = m.get("ramp", {})
+    errs += [f"{mid}: ramp unknown field {k}" for k in ramp if k not in ("every", "enemy_nexus", "difficulty_every", "hard_from")]
+    errs += [f"{mid}: ramp {k} must be a whole number of 0 to 100" for k, v in ramp.items() if not isinstance(v, int) or not 0 <= v <= 100]
+    if "rewards" in m:
+        errs.append(f"{mid}: a ladder pays rung_rewards and milestones, not rewards")
+    return errs
+
 def validate_world(m, adv_ids, relic_ids):
     """World adventures (kind "world", src/adventure/world.gd): chapters, checkpoints and rewards."""
     mid, errs = m.get("id", "?"), []
@@ -1060,6 +1086,8 @@ def validate_modes(modes, power_ids, adv_ids=None, relic_ids=frozenset()):
         mid = m.get("id", "?")
         if m.get("kind") == "world":
             errs += validate_world(m, adv_ids, relic_ids)
+        if m.get("kind") == "ladder":
+            errs += validate_ladder(m)
         if m.get("kind") not in MODE_KINDS:
             errs.append(f"{mid}: unknown kind {m.get('kind')}")
         if not 1 <= int(m.get("difficulty", 2)) <= 5 or not 5 <= int(m.get("columns", 7)) <= 28:

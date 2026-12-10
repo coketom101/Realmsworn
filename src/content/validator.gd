@@ -1379,6 +1379,16 @@ func _curse(c, extra):
 			_err("unlock only knows adventures_won (0-999)")
 	if c.get("mutators", {}).is_empty() and c.get("start", {}).is_empty() and c.get("run", {}).is_empty():
 		_err("a curse needs mutators, start or run changes")
+	for k in ["encounter_effects", "elite_effects", "boss_effects"]:
+		if not _int_range(mut.get(k, 0), 0, 5):
+			_err(k + " must be 0 to 5")
+	# Ascent levels (src/adventure/ascent.gd).
+	if c.has("ascent") and not _int_range(c["ascent"], 1, 99):
+		_err("ascent must be a level from 1 to 99")
+	if c.has("replaces") and (not c.has("ascent") or not _has(null, str(c["replaces"]), extra, "curses")):
+		_err("replaces needs an ascent level and names a known curse")
+	if c.has("first_clear"):
+		_bundle(c["first_clear"], "first_clear", extra, false)
 
 # Champion Marks (src/progression/marks.gd): {id, name, power, stars?, cost?, text?, champion?}.
 func _mark(m, extra):

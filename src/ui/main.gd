@@ -17,6 +17,7 @@ const Goals = preload("res://src/progression/goals.gd")
 const Vault = preload("res://src/progression/vault.gd")
 const Modes = preload("res://src/adventure/modes.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
+const Ascent = preload("res://src/adventure/ascent.gd")
 const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWeight = preload("res://src/ui/card_weight.gd")
@@ -497,7 +498,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_girlfriend(girlfriend_on())
 	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
 	if db.champions.has(who):
-		var extras = _run_extras(second, curses)
+		var extras = _run_extras(second, curses, true)
 		if int(prestige) > 0:
 			extras["prestige"] = int(prestige)   # prestige adventure tier (src/progression/prestige.gd)
 		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who), who), progression.equipped_relics(who), "", extras)
@@ -574,8 +575,11 @@ func _why_not_code(info) -> String:
 	why = progression.why_no_prestige_run(who, info["prestige"])
 	if why != "":
 		return why
-	if RunExtras.valid_curses(db, info["curses"], int(profile.get("adventures", {}).get("won", 0))).size() != info["curses"].size():
+	var parts = Ascent.split(db, info["curses"])
+	if RunExtras.valid_curses(db, parts[1], int(profile.get("adventures", {}).get("won", 0))).size() != parts[1].size():
 		return "This run took curses you haven't unlocked yet. Win more adventures to unlock them."
+	if info["kind"] != "mode" and Ascent.why_not(db, profile, parts[0]) != "":
+		return Ascent.why_not(db, profile, parts[0])
 	return ""
 
 # Starts the run a code describes. false (with `message` set) when it can't start.
@@ -626,19 +630,27 @@ func _why_not_partner(who, second):
 	return ""
 
 # Run options for AdventureRun.start: the partner and the curses the player may take.
-func _run_extras(second, curses):
+# `climb`: whether the run takes an Ascent level (normal adventures only, src/adventure/ascent.gd): the level a code
+# names, else the level chosen on this profile. Ascent level curses in `curses` never count as picked curses.
+func _run_extras(second, curses, climb = false):
 	var out = {}
 	if second != "":
 		out["second"] = second
-	var ok = RunExtras.valid_curses(db, curses, int(profile.get("adventures", {}).get("won", 0)))
+	var parts = Ascent.split(db, curses)
+	var level = 0
+	if climb:
+		level = int(parts[0]) if not pending_code.is_empty() else Ascent.chosen(db, profile)
+		if Ascent.why_not(db, profile, level) != "":
+			level = 0
+	var ok = Ascent.curses_for(db, level) + RunExtras.valid_curses(db, parts[1], int(profile.get("adventures", {}).get("won", 0)))
 	if not ok.is_empty():
 		out["curses"] = ok
 	return out
 
-# Curses pay gold per battle won from the reward profile (economy "curses").
+# Curses pay gold per battle won from the reward profile (economy "curses"; Ascent levels pay less, see Ascent).
 func _pay_curses():
 	if run != null and run.heat() > 0:
-		run.state["curse_gold"] = RunExtras.gold_per_win(run.heat(), progression.economy().get("curses", {}))
+		run.state["curse_gold"] = run.curse_gold_per_win(progression.economy().get("curses", {}))
 
 # Starts a game mode run: the mode builds a generated map (seeded by the date for daily and weekly).
 func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):

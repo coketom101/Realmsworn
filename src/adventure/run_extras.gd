@@ -17,11 +17,15 @@ extends RefCounted
 const DEFAULT_PAY = {"reward_percent_per_heat": 15, "max_reward_percent": 200, "gold_per_win_per_heat": 3}
 const START_KEYS = ["nexus", "gold", "rerolls", "revives"]
 const RUN_KEYS = ["price_percent", "heal_percent", "reward_options"]
-const MUTATOR_KEYS = ["enemy_powers", "player_powers", "enemy_nexus", "ai_level"]
+const MUTATOR_KEYS = ["enemy_powers", "player_powers", "enemy_nexus", "ai_level", "encounter_effects", "elite_effects", "boss_effects"]
+# Ascent levels (src/adventure/ascent.gd) are curses with an "ascent" number; they never show in the curse picker.
+# Extra-effect mutators ("<stop type>_effects": n) give every battle of that stop type n more enemy effects rolled
+# from its effect pool (AdventureRun.extra_enemy_effects).
+const EFFECT_MUTATORS = {"encounter_effects": "encounter", "elite_effects": "elite", "boss_effects": "boss"}
 
 # ---------- curses ----------
 static func curse_ids(db):
-	var ids = db.curses.keys()
+	var ids = db.curses.keys().filter(func(id): return int(db.curses[id].get("ascent", 0)) <= 0)
 	ids.sort_custom(func(a, b): return [int(db.curses[a].get("heat", 1)), str(db.curses[a].get("name", a))] < [int(db.curses[b].get("heat", 1)), str(db.curses[b].get("name", b))])
 	return ids
 
@@ -40,6 +44,10 @@ static func why_not_curse(db, id, chosen, won = 999):
 	var need = int(c.get("unlock", {}).get("adventures_won", 0))
 	if won < need:
 		return "Win %d adventure%s to unlock." % [need, "" if need == 1 else "s"]
+	if int(c.get("ascent", 0)) <= 0:
+		var same = _ascent_overlap(db, c, chosen)
+		if same != "":
+			return "Ascent already adds this (%s)." % same
 	var group = str(c.get("group", ""))
 	if group != "":
 		for other in chosen:
@@ -48,6 +56,19 @@ static func why_not_curse(db, id, chosen, won = 999):
 	for p in c.get("mutators", {}).get("enemy_powers", []) + c.get("mutators", {}).get("player_powers", []):
 		if db.ability_source(p) == null:
 			return "Its power is not loaded."
+	return ""
+
+# The Ascent level among `chosen` that already brings one of this curse's enemy powers or its AI level ("" = none).
+static func _ascent_overlap(db, c, chosen) -> String:
+	var mut = c.get("mutators", {})
+	for other in chosen:
+		var o = db.curses.get(other)
+		if o == null or int(o.get("ascent", 0)) <= 0:
+			continue
+		var om = o.get("mutators", {})
+		var shared = mut.get("enemy_powers", []).any(func(p): return om.get("enemy_powers", []).has(p))
+		if shared or (mut.has("ai_level") and om.has("ai_level")):
+			return str(o.get("name", other))
 	return ""
 
 # The curses of `ids` that can be taken together, in order (unknown, locked or clashing ones are dropped).
@@ -79,7 +100,7 @@ static func merge_mutators(into, mut):
 					if k == "enemy_items" or not list.has(x):
 						list.append(x)
 				have[k] = list
-			"enemy_nexus":
+			"enemy_nexus", "encounter_effects", "elite_effects", "boss_effects":
 				have[k] = int(have.get(k, 0)) + int(mut[k])
 			_:
 				have[k] = mut[k]

@@ -12,7 +12,7 @@ const Rng = preload("res://src/engine/rng.gd")
 const PERIODS = ["daily", "weekly", "monthly"]
 const DAY_NAMES = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 # Stats read from the profile whenever they are shown (levels, stars, unlocks), not counted from play.
-const STATE_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"]
+const STATE_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level"]
 # Stats counted from each battle against the AI: quest stat -> Combat.players[p]["counters"] key.
 const BATTLE_STATS = {"cards_played": "cards_played", "spells_cast": "spells_cast", "champion_levelups": "champion_levelups",
 	"nexus_strikes": "nexus_strikes", "units_destroyed": "enemies_died", "blocks": "blocks"}
@@ -426,6 +426,12 @@ func state_value(q):
 			for m in recs:
 				if db.modes.get(m, {}).get("kind", "") == "endless" and (q.get("mode", "") == "" or q["mode"] == m):
 					best = max(best, int(recs[m].get("best", {}).get("floor", 0)))
+			return best
+		"ascent_level":   # the highest Ascent level won (src/adventure/ascent.gd)
+			var best = 0
+			var rec = profile.get("ascent", {})
+			for lv in (rec.get("cleared", []) if typeof(rec) == TYPE_DICTIONARY and typeof(rec.get("cleared")) == TYPE_ARRAY else []):
+				best = max(best, int(lv))
 			return best
 		"regions_won":
 			var n = 0

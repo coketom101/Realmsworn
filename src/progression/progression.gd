@@ -8,6 +8,7 @@ const World = preload("res://src/adventure/world.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
+const Ascent = preload("res://src/adventure/ascent.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
@@ -1092,6 +1093,17 @@ func apply_run(run_state):
 			result["partner"] = {"champion": partner, "xp": result["xp"] * share / 100}
 			result["partner"]["levels"] = add_xp(partner, result["partner"]["xp"])
 	_record_extras(run_state, won)
+	# The Ascent (src/adventure/ascent.gd): a counted win opens the next level; a level's first clear pays its reward.
+	var climb = Ascent.note_run(db, profile, run_state, won)
+	if not climb.is_empty():
+		var paid = {}
+		for name in climb.get("rewards", {}):
+			var amount = int(climb["rewards"][name]) * int(eco.get("multiplier", 1)) if not eco.is_empty() else int(climb["rewards"][name])
+			if amount > 0:
+				gain(champ, name, amount)
+				paid[name] = amount
+		climb["rewards"] = paid
+		result["ascent"] = climb
 	return result
 
 # Records secret bosses beaten (profile "secrets") and the highest curse heat won per adventure or mode (profile "heat").

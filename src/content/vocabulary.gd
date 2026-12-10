@@ -258,8 +258,9 @@ const MAP_NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", 
 # A secret stop's "secret" conditions (adventure_run.secret_open); "flags" are set by event options, "hint" is text.
 const SECRET_KEYS = ["elites", "gold", "powers", "nexus", "visited", "flags", "hint", "wins", "flawless", "heat", "duo"]
 # Curses and duos (src/adventure/run_extras.gd, content kinds "curses" and "duos").
-const CURSE_FIELDS = ["id", "name", "text", "heat", "group", "mutators", "start", "run", "unlock"]
-const CURSE_MUTATORS = ["enemy_powers", "player_powers", "enemy_nexus", "ai_level"]
+# Ascent levels (src/adventure/ascent.gd) are curses with "ascent" (level), "replaces" (an earlier level) and "first_clear".
+const CURSE_FIELDS = ["id", "name", "text", "heat", "group", "mutators", "start", "run", "unlock", "ascent", "replaces", "first_clear"]
+const CURSE_MUTATORS = ["enemy_powers", "player_powers", "enemy_nexus", "ai_level", "encounter_effects", "elite_effects", "boss_effects"]
 const CURSE_START = ["nexus", "gold", "rerolls", "revives"]
 const CURSE_RUN = ["price_percent", "heal_percent", "reward_options"]
 const DUO_FIELDS = ["id", "name", "text", "champions", "match", "powers", "start", "priority"]
@@ -280,8 +281,8 @@ const GOAL_STATS = ["adventures_played", "adventures_won", "nightmares_won", "ba
 	# counted from every battle against the AI (Goals.BATTLE_STATS) and from other events
 	"cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won", "tournaments_won", "gf_adventures_won", "gf_hearts", "gf_saves", "gf_auto_picks", "gf_hints_taken", "pet_pats", "pets_adopted",
 	# read from the profile when shown, achievements only (Goals.STATE_STATS)
-	"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"]
-const STATE_GOAL_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"]
+	"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level"]
+const STATE_GOAL_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level"]
 # A rotating quest can pick one of these from the period's seed when it starts.
 const QUEST_PICKS = ["champion", "region", "adventure"]
 const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]

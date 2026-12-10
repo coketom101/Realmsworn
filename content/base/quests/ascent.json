@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "quests": [
+    {
+      "id": "base:q_a_ascent5",
+      "name": "Foothills",
+      "text": "Win an adventure at Ascent 5.",
+      "period": "achievement",
+      "stat": "ascent_level",
+      "target": 5,
+      "reward": {
+        "legend_xp": 800,
+        "nova_crystals": 2
+      },
+      "order": 210
+    },
+    {
+      "id": "base:q_a_ascent10",
+      "name": "Above the Clouds",
+      "text": "Win an adventure at Ascent 10.",
+      "period": "achievement",
+      "stat": "ascent_level",
+      "target": 10,
+      "reward": {
+        "legend_xp": 1500,
+        "nova_crystals": 3
+      },
+      "order": 211
+    },
+    {
+      "id": "base:q_a_ascent15",
+      "name": "Thin Air",
+      "text": "Win an adventure at Ascent 15.",
+      "period": "achievement",
+      "stat": "ascent_level",
+      "target": 15,
+      "reward": {
+        "legend_xp": 2500,
+        "nova_crystals": 4
+      },
+      "order": 212
+    },
+    {
+      "id": "base:q_a_ascent20",
+      "name": "The Summit",
+      "text": "Win an adventure at Ascent 20, the top of the Ascent.",
+      "period": "achievement",
+      "stat": "ascent_level",
+      "target": 20,
+      "reward": {
+        "legend_xp": 4000,
+        "nova_crystals": 6
+      },
+      "order": 213
+    }
+  ]
+}

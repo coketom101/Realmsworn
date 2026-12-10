@@ -17,6 +17,10 @@
      "look": {"body": "#0c0a08", "glow": "#3a2a10", "frame": "#f0c050", "sigil": "crown", "lattice": "grid"}},
     {"id": "back_eye", "slot": "card_back", "name": "Watcher's Eye", "text": "An open eye among the stars.", "unlock": {"achievement": "base:q_a_stars12"},
      "look": {"body": "#14081e", "glow": "#5a2a7a", "frame": "#e0a0ff", "sigil": "eye", "lattice": "rings"}},
+    {"id": "back_ascent", "slot": "card_back", "name": "Mountain Pass", "text": "Slate grey with a pale frame and a rising sun: you won at Ascent 5.", "unlock": {"achievement": "base:q_a_ascent5"},
+     "look": {"body": "#14161c", "glow": "#3c4660", "frame": "#cfd8e8", "sigil": "sun", "lattice": "grid"}},
+    {"id": "back_summit", "slot": "card_back", "name": "Summit Crown", "text": "Black and white gold under a crown: you won at Ascent 20, the top of the climb.", "unlock": {"achievement": "base:q_a_ascent20"},
+     "look": {"body": "#08080c", "glow": "#2c2c3c", "frame": "#fff2c0", "sigil": "crown", "lattice": "rings"}},
 
     {"id": "board_night", "slot": "board", "name": "Night Table", "text": "The classic table under a midnight sky.", "unlock": {"default": true},
      "look": {"back_bg": "#080d24", "lane_bg": "#05081a", "mine": "#7387f2", "foe": "#b3668c", "line": "#c8d6ff"}},
@@ -32,6 +36,8 @@
      "look": {"back_bg": "#160624", "lane_bg": "#0a0214", "mine": "#c080ff", "foe": "#ff60a0", "line": "#e8c0ff"}},
     {"id": "board_sweetheart", "slot": "board", "name": "Sweetheart Table", "text": "Rose glass and candy-pink rims. Girlfriend mode lays it out for you.", "unlock": {"achievement": "base:q_gf_date"},
      "look": {"back_bg": "#2a0c22", "lane_bg": "#1a0616", "mine": "#ff8fc8", "foe": "#c79bff", "line": "#ffd0e6"}},
+    {"id": "board_ascent", "slot": "board", "name": "Cloud Line", "text": "A table above the clouds: you won at Ascent 10.", "unlock": {"achievement": "base:q_a_ascent10"},
+     "look": {"back_bg": "#121a2a", "lane_bg": "#0a1020", "mine": "#a8c8f0", "foe": "#c0a0d0", "line": "#f0f4ff"}},
 
     {"id": "nexus_gold", "slot": "nexus", "name": "Sapphire Gem", "text": "The classic Nexus: a cut sapphire in a gold setting.", "unlock": {"default": true},
      "look": {"tint": "#4d9bff", "shape": "gem"}},
@@ -47,6 +53,8 @@
      "look": {"tint": "#c080ff", "shape": "ring"}},
     {"id": "nexus_heart", "slot": "nexus", "name": "Heartlight", "text": "A rosy orb circled by little hearts.", "unlock": {"achievement": "base:q_gf_hearts"},
      "look": {"tint": "#ff8fc8", "shape": "heart"}},
+    {"id": "nexus_ascent", "slot": "nexus", "name": "Thin-Air Crystal", "text": "An icy crystal Nexus: you won at Ascent 15.", "unlock": {"achievement": "base:q_a_ascent15"},
+     "look": {"tint": "#dff0ff", "shape": "crystal"}},
     {"id": "pet_pebble", "slot": "pet", "name": "Pebble", "text": "A penguin chick in a frost-blue scarf. Waddles about, and belly-slides when it gets bored.", "tier": "legendary", "unlock": {"default": true}, "look": {"kind": "pebble", "perk": "base:pet_pebble"}},
     {"id": "pet_ripple", "slot": "pet", "name": "Ripple", "text": "A river otter with a rune-lit stone it never lets go of. Tosses it up to show off.", "tier": "common", "unlock": {"default": true}, "look": {"kind": "ripple", "perk": "base:pet_ripple"}},
     {"id": "pet_harry", "slot": "pet", "name": "Harry", "text": "A golden hamster with cheeks full of seeds. Runs laps in his little wheel when nobody is looking.", "tier": "legendary", "unlock": {"achievement": "base:q_a_cards500"}, "look": {"kind": "harry", "perk": "base:pet_harry"}},

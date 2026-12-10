@@ -2,6 +2,7 @@ extends RefCounted
 # Adventure screens: map, rewards, shop, healer, events and the end of a run.
 # Like the combat screen, these only read the run state and call AdventureRun methods.
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
+const Ascent = preload("res://src/adventure/ascent.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
@@ -453,8 +454,12 @@ func _build_sidebar(side):
 		_hover(dl, str(duo.get("text", "Two champions travel together.")))
 	if not s.get("curses", []).is_empty():
 		var names = []
+		var climb = int(s.get("ascent", 0))
+		if climb > 0:   # the Ascent's level curses read as one entry (src/adventure/ascent.gd)
+			names.append("Ascent %d" % climb)
 		for id in s["curses"]:
-			names.append(db().curses.get(id, {}).get("name", id))
+			if not Ascent.is_level(db(), id):
+				names.append(db().curses.get(id, {}).get("name", id))
 		var cl = ui._add_label(side, "Curses (heat %d): %s" % [int(s.get("heat", 0)), ", ".join(PackedStringArray(names))], 12, Color("#e07a7a"))
 		cl.name = "RunCurses"
 		var texts = []
@@ -2993,6 +2998,11 @@ func result_lines(result, state, won) -> Array:
 		out.append(["TREASURE LEVELS", "Won again, so it gained a free level: %s." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
 	if not result.get("first_win", {}).is_empty():
 		out.append(["FIRST VICTORY", "First victory here with this champion: " + _bundle_text(result["first_win"]), UITheme.GOLD_BRIGHT])
+	if not result.get("ascent", {}).is_empty():   # the Ascent (src/adventure/ascent.gd)
+		var aline = Ascent.result_text(db(), result["ascent"])
+		if not result["ascent"].get("rewards", {}).is_empty():
+			aline += " First-clear reward: %s." % _bundle_text(result["ascent"]["rewards"])
+		out.append(["ASCENT", aline, UITheme.GOLD_BRIGHT])
 	if not result.get("reward_slot", {}).is_empty():
 		var rs = result["reward_slot"]
 		out.append(["REWARD SLOT", "Reward %d of %d for this adventure: %s" % [int(rs["slot"]), int(rs["count"]), _bundle_text(rs.get("rewards", {}))], UITheme.GOLD_BRIGHT])

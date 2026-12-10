@@ -619,7 +619,7 @@
           ]
         }
       ],
-      "text": "When summoned: Start the Wheel, a Wheel Sprout. Round Start: It turns, +1|+1. Spring 2 Sprouts. Summer allies +1|+1. Autumn draw 1. Winter Frostbite the strongest.",
+      "text": "When summoned: Start the Wheel, summon a Wheel Sprout. Round Start: It turns, +1|+1. Spring 2 Sprouts. Summer allies +1|+1. Autumn draw 1. Winter Frostbite the strongest.",
       "champion": true,
       "level_up": {
         "counter": "seasons_turned",

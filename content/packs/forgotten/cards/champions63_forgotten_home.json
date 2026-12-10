@@ -1873,7 +1873,7 @@
           ]
         }
       ],
-      "text": "When summoned: Study all enemies; a Lab Assistant. Round Start: 1 to all enemies. Lab Bench (1): Strongest follower +1|+1, a Notebook keyword; cleanse. Level up: 3 keywords.",
+      "text": "When summoned: Study all enemies, summon a Lab Assistant. Round Start: 1 to all enemies. Lab Bench (1): Cleanse; strongest follower +1|+1, a Notebook keyword. Level up: 3 keywords.",
       "level_up": {
         "counter": "studied",
         "at_least": 3,

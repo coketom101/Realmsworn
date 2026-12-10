@@ -4210,3 +4210,15 @@ band   kind    cards  items  made for it
 ## Riot curve check (2026-12-10, patch-notes research idea 8)
 - `tools/riot_curve_check.py` compares our player units per mana cost with the original game's collectible followers from Riot's public Data Dragon card files (`--fetch` downloads them to ~/.cache/realmsworn/datadragon, outside the repo; dd.b.pvp.net is allowed in the cloud environment). Only per-cost aggregates are written: no Riot card, name, text or stat line is stored.
 - Report docs/balance/riot_curve_check_2026-12-10.md: Riot's textless followers score a median 0.91 of our card_curve line (our curve is close to the original baseline); our player units sit about +31% over it (intended, Power Fantasy untouched); cost 6+ is 6% of our units against 19% of the original's, which backs the big-card items of PR 299. Tests tests/test_riot_curve_check.py (synthetic fixtures).
+
+## Shorter card text (2026-12-10, Thomas: "champion text is getting way too large on cards")
+- Measured how much text the card frame holds (tools/card_text_fit.gd): champions start covering their art at about
+  120 characters. New limits in tools/card_wording.py: cards 90, champions 115, relics/items/powers 100; details and
+  before/after numbers in docs/card_text_length.md (champions over 120: 269 -> 58, the longest 280 -> 180).
+- Short forms reword ~1,300 texts automatically ("Attack:", "Block:", "Strike:", "Nexus Strike:", "I get", "per",
+  "Create a X"); ~630 more were shortened by hand (tools/card_wording_rewrites.json), keeping every part of a kit and
+  what each level-up counts. Hover terms for the new headers, Chime, Talisman and Notebook (card_text.gd TERMS).
+- Only `text` fields changed. Spells whose keyword is what they do keep it (R6): Unweave, Strike from the Record and
+  Autumn Harvest had lost theirs in the 2026-12-06 pass.
+- Tools that write entries put the same words in (card_wording.reword); everywhere_pass keeps its own length guard so
+  no effect changes; champion_buffs accepts the rewritten texts. Pictures: /mnt/project-files/screenshots/card-text/.

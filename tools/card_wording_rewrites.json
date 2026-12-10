@@ -1858,7 +1858,7 @@
    "When summoned: Start the Wheel (Spring; it turns one season each Round Start) and summon a Wheel Sprout. When the Wheel turns, grant me +1|+1. Round Start: Spring: summon two Wheel Sprouts. Summer: grant your allies +1|+1 this round. Autumn: draw 1. Winter: Frostbite the strongest enemy. Level up: the Wheel turns 3 times.",
    "When summoned: Start the Wheel (Spring), summon a Wheel Sprout. Each Round Start it turns, I get +1|+1, then: Spring 2 Sprouts. Summer allies +1|+1. Autumn draw 1. Winter Frostbite the strongest."
   ],
-  "new": "When summoned: Start the Wheel, a Wheel Sprout. Round Start: It turns, +1|+1. Spring 2 Sprouts. Summer allies +1|+1. Autumn draw 1. Winter Frostbite the strongest.",
+  "new": "When summoned: Start the Wheel, summon a Wheel Sprout. Round Start: It turns, +1|+1. Spring 2 Sprouts. Summer allies +1|+1. Autumn draw 1. Winter Frostbite the strongest.",
   "long": "names what each of the four seasons does"
  },
  "expansion1:almer_2": {
@@ -2758,7 +2758,7 @@
  },
  "forgotten:professor": {
   "old": "Enemy keywords go in your Notebook. When summoned: Study every enemy and summon a Lab Assistant. Round Start: Deal 1 to all enemies. Signature Move, Lab Bench (1 mana): Grant your strongest follower a Notebook keyword and +1|+1. Cleanse your allies. Level up: 3 Notebook keywords.",
-  "new": "When summoned: Study all enemies; a Lab Assistant. Round Start: 1 to all enemies. Lab Bench (1): Strongest follower +1|+1, a Notebook keyword; cleanse. Level up: 3 keywords.",
+  "new": "When summoned: Study all enemies, summon a Lab Assistant. Round Start: 1 to all enemies. Lab Bench (1): Cleanse; strongest follower +1|+1, a Notebook keyword. Level up: 3 keywords.",
   "long": "the Notebook, the study and the Lab Bench move"
  },
  "forgotten:professor_2": {

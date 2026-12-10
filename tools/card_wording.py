@@ -40,7 +40,7 @@ KINDS = ("cards", "relics", "items", "powers")
 MAX_LEN = 90             # cards
 MAX_LEN_CHAMPION = 115   # champions and their levelled forms
 MAX_LEN_OTHER = 100      # relics, items and powers (shown on medallion cards and in lists)
-LONG_CAP = 175           # nothing goes past this, not even LONG_OK or a "long" rewrite
+LONG_CAP = 180           # nothing goes past this, not even LONG_OK or a "long" rewrite
 
 # R2: trigger wordings that mean the same as a canonical one
 TRIGGER_FIXES = [

@@ -213,7 +213,12 @@
   "bonsai_keeper": "an old gardener trimming a tiny bonsai tree",
   "careful_trim": "garden shears snipping a twig from a glowing bonsai",
   "grove_elder": "a venerable gardener among ancient pines",
-  "spring_growth": "new green shoots bursting from old pine branches in spring"
+  "spring_growth": "new green shoots bursting from old pine branches in spring",
+  "temple_guardian_oni": "a giant horned oni guardian with an iron club standing at a moonlit shrine gate",
+  "shogun_of_the_tides": "a shogun in lacquered blue armour on a cliff above crashing waves, samurai kneeling below",
+  "great_tengu": "a great winged tengu swooping down from moonlit pines with a feathered fan",
+  "sword_saint": "an elderly sword saint sheathing a katana as cherry petals fall around a fallen foe",
+  "dragon_of_the_bay": "a long serpentine sea dragon rising from a moonlit bay beside a floating torii gate"
  },
  "relics": {
   "relic_rain_worn_tsuba": "a round iron sword guard worn smooth by rain, with a cloud-and-raindrop openwork pattern, beaded with water",

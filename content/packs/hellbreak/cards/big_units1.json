@@ -1,0 +1,344 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "hellbreak:brimstone_juggernaut",
+   "name": "Brimstone Juggernaut",
+   "type": "unit",
+   "cost": 8,
+   "power": 10,
+   "health": 10,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "fiend"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:gatewarden_hulk",
+   "name": "Gatewarden Hulk",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 10,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "fiend"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:hellmouth_tyrant",
+   "name": "Hellmouth Tyrant",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 8,
+   "keywords": [
+    "fearsome"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      },
+      {
+       "op": "damage",
+       "target": "other_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to all other units.",
+   "rarity": "epic",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "fiend"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:veteran_demon_hunter",
+   "name": "Veteran Demon Hunter",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, I get +2|+2.",
+   "rarity": "rare",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:hunters_lodge_elder",
+   "name": "Lodge Elder",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "hunter",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 2. Grant your other Hunters Everywhere +1|+1.",
+   "rarity": "rare",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:infernal_familiar_queen",
+   "name": "Familiar Queen",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 5,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "familiar",
+       "everywhere": true
+      },
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "elusive",
+       "duration": "permanent",
+       "with_subtype": "familiar",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Familiars Everywhere +1|+1 and Elusive.",
+   "rarity": "rare",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "familiar"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:pit_gaoler",
+   "name": "Pit Gaoler",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the strongest enemy. Deal 2 to it.",
+   "rarity": "rare",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "fiend"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:silver_cross_paladin",
+   "name": "Silver Cross Paladin",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_strike_unit",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When I strike a unit, deal 2 to the enemy Nexus.",
+   "rarity": "epic",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:sinbound_colossus",
+   "name": "Sinbound Colossus",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 7,
+   "keywords": [
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an enemy dies, I get +1|+0.",
+   "rarity": "common",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "fiend"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  },
+  {
+   "id": "hellbreak:night_market_broker",
+   "name": "Night Market Broker",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "own_nexus",
+       "amount": 2
+      },
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to your Nexus. Draw 2.",
+   "rarity": "common",
+   "region": "The Hellbreak",
+   "subtypes": [
+    "fiend"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "horns",
+    "hue": 0
+   }
+  }
+ ]
+}

@@ -210,7 +210,10 @@
   "dawn_acolyte": "a glowing alien acolyte lifting a sphere of light over her head",
   "starlit_ascent": "a warrior rising into the sky wrapped in starlight",
   "radiant_choir": "a choir of luminous alien singers floating in a ring of light",
-  "lift_the_worthy": "a hand of light lifting a small warrior up toward the stars"
+  "lift_the_worthy": "a hand of light lifting a small warrior up toward the stars",
+  "hive_titan": "a gigantic chitinous alien titan bursting through a crashed starship hull",
+  "mothership_keeper": "an alien warden in a beam of green light beneath a vast mothership",
+  "void_drone_swarmlord": "an alien swarmlord with drones orbiting its head like a crown"
  },
  "relics": {
   "relic_crater_glass": "a jagged shard of green crater glass humming with starlight, fine rings of sound rippling from it",

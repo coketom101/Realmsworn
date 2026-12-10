@@ -211,7 +211,10 @@
   "bone_collector": "a hunched lab assistant carrying a sack of spare parts",
   "galvanize": "lightning striking a lab table with a twitching creature",
   "stitched_brute": "a huge stitched creature lumbering through a laboratory",
-  "night_harvest": "two grave robbers with shovels and a lantern in a foggy cemetery"
+  "night_harvest": "two grave robbers with shovels and a lantern in a foggy cemetery",
+  "abomination_of_the_morgue": "a stitched giant abomination breaking free of a gaslit morgue table",
+  "banshee_matriarch": "a spectral banshee in tattered lace wailing above foggy cobblestones",
+  "gaslight_inquisitor": "an inquisitor in a top hat with a silver-tipped cane under a hissing gas lamp"
  },
  "relics": {
   "relic_glass_eye": "a single blue glass doll's eye resting on black velvet, a faint green glow in its pupil",

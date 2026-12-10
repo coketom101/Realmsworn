@@ -214,7 +214,11 @@
   "tonic_taster": "a cheerful taster sipping a fizzing potion",
   "double_dose": "two potion bottles clinking together",
   "tonic_peddler": "a travelling peddler with a cart full of colourful bottles",
-  "miracle_brew": "a big copper still bubbling with glowing potions"
+  "miracle_brew": "a big copper still bubbling with glowing potions",
+  "stampede_bull": "a monstrous longhorn bull charging through a dusty frontier town, dust everywhere",
+  "iron_horse_marshal": "a marshal on a steam locomotive's cowcatcher aiming a long rifle across the desert",
+  "outlaw_king": "a grinning outlaw king on a throne of stolen gold crates in a canyon hideout",
+  "crank_gun_wagon": "a covered wagon with a crank gun mounted on the back, racing across the badlands"
  },
  "relics": {
   "relic_sheriffs_star": "a heavy brass six-pointed sheriff's star badge, scratched and polished, gleaming",

@@ -1,6 +1,6 @@
 # Art list
 
-10683 pictures: 5640 cards, 716 relics, 3356 powers, 931 items, 40 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
+10695 pictures: 5640 cards, 716 relics, 3356 powers, 943 items, 40 adventures. Shared negative prompt: `text, letters, words, numbers, watermark, signature, logo, card frame, border, user interface, blurry, low resolution, jpeg artifacts, deformed hands, extra fingers, extra limbs, duplicate, cropped head`
 
 
 ## Cards (generate at 896x1152)
@@ -4496,6 +4496,8 @@
   fantasy object illustration of an enchanted trinket called ashen gauntlet, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Assembly Line** (item) - `art/items/base--item_assembly_line.png`
   fantasy object illustration of an enchanted trinket: a moving brass conveyor belt of small machines, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Avalanche Spur** (item) - `art/items/base--item_big_avalanche_spur.png`
+  fantasy object illustration of an enchanted trinket: a spiked iron spur trailing a stream of blue mana snow, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Balanced** (item) - `art/items/base--upgrade_balanced.png`
   fantasy object illustration of an enchanted trinket: a pair of golden balance scales in perfect level, a small gem on each pan, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Bannerlord's Clasp** (item) - `art/items/base--item_bannerlords_clasp.png`
@@ -4580,6 +4582,8 @@
   fantasy object illustration of an enchanted trinket: a small coin purse spilling stars, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dawn Bell** (item) - `art/items/base--item_dawn_bell.png`
   fantasy object illustration of an enchanted trinket: a small brass bell catching the first light of morning, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Deep Well Sigil** (item) - `art/items/base--item_big_deep_well.png`
+  fantasy object illustration of an enchanted trinket: a deep stone well brimming with glowing blue water, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dread Horns** (item) - `art/items/base--item_dread_horns.png`
   fantasy object illustration of an enchanted trinket: a pair of black ram horns smoking with dark fog, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Dread Mask** (item) - `art/items/base--item_dread_mask.png`
@@ -4610,6 +4614,8 @@
   fantasy object illustration of an enchanted trinket: a single glowing rune-word floating above an open mouth of stone, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Eclipse Diadem** (item) - `art/items/base--item_eclipse_diadem.png`
   fantasy object illustration of an enchanted trinket: a black and gold diadem with an eclipsed sun, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Elder Bulwark** (item) - `art/items/base--item_big_elder_bulwark.png`
+  fantasy object illustration of an enchanted trinket: an ancient tower shield carved with mountain runes, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ember Coal** (item) - `art/items/base--item_ember_coal.png`
   fantasy object illustration of an enchanted trinket: a glowing coal in a little iron cage, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Ember Heart** (item) - `art/items/base--item_ember_heart.png`
@@ -4648,6 +4654,8 @@
   fantasy object illustration of an enchanted trinket: a candle wick burning with a pale green ghostfire, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Giant's Pulse** (item) - `art/items/base--item_giants_pulse.png`
   fantasy object illustration of an enchanted trinket: a large glowing heart-shaped garnet, pulsing with red light, set in rough stone, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Giant's Tithe** (item) - `art/items/base--item_big_giants_tithe.png`
+  fantasy object illustration of an enchanted trinket: a huge iron offering bowl heaped with sealed scrolls, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Gilded Edge** (item) - `art/items/base--item_gilded_edge.png`
   fantasy object illustration of an enchanted trinket: a short blade with a gilded cutting edge, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Glacier Shard** (item) - `art/items/base--item_glacier_shard.png`
@@ -4684,6 +4692,8 @@
   fantasy object illustration of an enchanted trinket: a pair of light leather boots with small swept-back wing shapes on the heels, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hearth Blessing** (item) - `art/items/base--item_hearth_blessing.png`
   fantasy object illustration of an enchanted trinket: a warm clay hearth charm wrapped in a woven ribbon, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Hearth of Titans** (item) - `art/items/base--item_big_hearth_of_titans.png`
+  fantasy object illustration of an enchanted trinket: a giant stone hearth with a warm golden fire, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hearth Ribbon** (item) - `art/items/base--sig_brisa.png`
   fantasy object illustration of an enchanted trinket called hearth ribbon, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Hearthstone Base** (item) - `art/items/base--item_hearthstone_base.png`
@@ -4740,6 +4750,8 @@
   fantasy object illustration of an enchanted trinket: a round glowing rune sigil carved with the image of a glowing seed sprouting a small star, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lamp Glass** (item) - `art/items/base--sig_hesper.png`
   fantasy object illustration of an enchanted trinket called lamp glass, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Landslide Rune** (item) - `art/items/base--item_big_landslide_rune.png`
+  fantasy object illustration of an enchanted trinket: a rune stone splitting as rocks tumble down a slope, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lantern Wick** (item) - `art/items/base--item_lantern_wick.png`
   fantasy object illustration of an enchanted trinket: a long candle wick glowing with a soft blue soul-flame, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lantern Wick** (item) - `art/items/base--sig_sefa.png`
@@ -4768,6 +4780,8 @@
   fantasy object illustration of an enchanted trinket: a fine golden chain with a heart-shaped red gem, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lifeforge Inlay** (item) - `art/items/base--item_lifeforge_inlay.png`
   fantasy object illustration of an enchanted trinket: a ruby inlay set into a sword guard, pulsing like a heart, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Lightened Load** (item) - `art/items/base--item_big_lightened_load.png`
+  fantasy object illustration of an enchanted trinket: a heavy pack whose straps are being cut, feathers drifting out, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lionheart Gorget** (item) - `art/items/base--item_lionheart_gorget.png`
   fantasy object illustration of an enchanted trinket: a steel throat guard with a lion's head, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Lone Oath** (item) - `art/items/base--item_lone_oath.png`
@@ -4798,6 +4812,8 @@
   fantasy object illustration of an enchanted trinket: a mossy flagstone with tiny ferns growing from its cracks, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mountain Brace** (item) - `art/items/base--item_mountain_brace.png`
   fantasy object illustration of an enchanted trinket: a huge stone arm brace, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Mountain Root** (item) - `art/items/base--item_big_mountain_root.png`
+  fantasy object illustration of an enchanted trinket: a gnarled root wrapped around a boulder, glowing green at the heart, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Mountain Seed** (item) - `art/items/base--item_mountain_seed.png`
   fantasy object illustration of an enchanted trinket: a stone seed with a tiny mountain sprouting from it, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Muster Horn** (item) - `art/items/base--item_muster_horn.png`
@@ -4838,6 +4854,8 @@
   fantasy object illustration of an enchanted trinket called prism lens, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Prism Shard** (item) - `art/items/base--item_prism_shard.png`
   fantasy object illustration of an enchanted trinket: a clear crystal prism splitting light into a rainbow fan, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Quaking Tread** (item) - `art/items/base--item_big_quaking_tread.png`
+  fantasy object illustration of an enchanted trinket: a cracked stone boot print with dust rising from a shaking ground, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quartermaster's Mark** (item) - `art/items/base--bonus_item_equipment_unit.png`
   fantasy object illustration of an enchanted trinket: a star-shaped smith's hammer mark, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Quartermaster's Tag** (item) - `art/items/base--item_quartermasters_tag.png`
@@ -4902,6 +4920,8 @@
   fantasy object illustration of an enchanted trinket: a leather scabbard tooled with glowing runes, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Rust** (item) - `art/items/base--item_burden_rust.png`
   fantasy object illustration of an enchanted trinket: a once-fine dagger blade eaten by orange rust, flakes falling onto a wooden table, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Sage's Margin** (item) - `art/items/base--item_big_sages_margin.png`
+  fantasy object illustration of an enchanted trinket: an old book with glowing notes written in its margins, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Sanguine Chalice** (item) - `art/items/base--item_sanguine_chalice.png`
   fantasy object illustration of an enchanted trinket: a gold chalice brimming with glowing red wine, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Scar Ribbon** (item) - `art/items/base--item_scar_ribbon.png`
@@ -5004,6 +5024,8 @@
   fantasy object illustration of an enchanted trinket: a ring of chainmail links bristling with steel thorns, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Thrift Rune** (item) - `art/items/base--item_thrift_rune.png`
   fantasy object illustration of an enchanted trinket called thrift rune, centered on a dark background, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Thunder Crown** (item) - `art/items/base--item_big_thunder_crown.png`
+  fantasy object illustration of an enchanted trinket: a jagged bronze crown crackling with forked lightning, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tidal Rune** (item) - `art/items/base--item_tidal_rune.png`
   fantasy object illustration of an enchanted trinket: a small flat rune stone of sea-green glass with a swirling wave inside, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Tide Compass** (item) - `art/items/base--sig_nerra.png`
@@ -5070,6 +5092,8 @@
   fantasy object illustration of an enchanted trinket: a warden's key ring with a cold blue star, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Warding Rune** (item) - `art/items/base--item_warding_rune.png`
   fantasy object illustration of an enchanted trinket: a gold rune stone circled by a ring of light, centered on a dark background, faint blue glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
+- **Warhost Bell** (item) - `art/items/base--item_big_warhost_bell.png`
+  fantasy object illustration of an enchanted trinket: a great war bell hung from a banner pole, ringing, centered on a dark background, intense purple glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Warren Horn** (item) - `art/items/base--sig_tibbet.png`
   fantasy object illustration of an enchanted trinket called warren horn, centered on a dark background, blazing golden glow, rich painted dark fantasy illustration, digital oil painting, dramatic rim lighting, deep shadows, glowing magical accents, detailed brushwork, cinematic composition, high detail, no text
 - **Watch Lantern** (item) - `art/items/base--item_watch_lantern.png`

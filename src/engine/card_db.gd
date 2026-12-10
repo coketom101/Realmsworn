@@ -433,8 +433,14 @@ func why_no_item(card_id, item_id):
 
 # Item fit rules beyond the slot (items batch 2): `subtypes` (the card must be one of them: "fits Knights") and
 # `fits` (spells: "enemy_target" = it picks an enemy or any unit, so Siege can aim it at the Nexus; "ally_target";
-# "damage" = one of its effects deals damage). "" when the card fits.
+# "damage" = one of its effects deals damage) and a cost band, `min_cost`/`max_cost` on the card's printed cost
+# (big-card items, 2026-12-10). "" when the card fits.
 static func _item_fit(c, item) -> String:
+	var cost = int(c.get("cost", 0))
+	if item.has("min_cost") and cost < int(item["min_cost"]):
+		return "%s only fits cards that cost %d or more" % [item["name"], int(item["min_cost"])]
+	if item.has("max_cost") and cost > int(item["max_cost"]):
+		return "%s only fits cards that cost %d or less" % [item["name"], int(item["max_cost"])]
 	var subs = item.get("subtypes", [])
 	if not subs.is_empty() and not subs.any(func(s): return c.get("subtypes", []).has(s)):
 		return "%s only fits %s" % [item["name"], ", ".join(PackedStringArray(subs))]

@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "base:item_big_quaking_tread",
+      "name": "Quaking Tread",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "big_cards",
+      "text": "When summoned: Deal 2 to all enemies and grant me +2|+0.",
+      "min_cost": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_big_giants_tithe",
+      "name": "Giant's Tithe",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "big_cards",
+      "text": "When summoned: Draw 2 and refill 2 mana.",
+      "min_cost": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            },
+            {
+              "op": "refill_mana",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_big_thunder_crown",
+      "name": "Thunder Crown",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "big_cards",
+      "text": "Overwhelm. When I attack: Stun the strongest enemy.",
+      "min_cost": 6,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_big_warhost_bell",
+      "name": "Warhost Bell",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "big_cards",
+      "text": "When summoned: Rally and grant other allies +1|+1.",
+      "min_cost": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_big_mountain_root",
+      "name": "Mountain Root",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "big_cards",
+      "text": "Tough and Regeneration.",
+      "min_cost": 6,
+      "keywords": [
+        "tough",
+        "regeneration"
+      ]
+    },
+    {
+      "id": "base:item_big_lightened_load",
+      "name": "Lightened Load",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "spell"
+      ],
+      "archetype": "big_cards",
+      "text": "Costs 2 less. Only fits cards that cost 7 or more.",
+      "min_cost": 7,
+      "cost": -2
+    },
+    {
+      "id": "base:item_big_avalanche_spur",
+      "name": "Avalanche Spur",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "big_cards",
+      "text": "When I strike the enemy Nexus: Refill 3 mana.",
+      "min_cost": 6,
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_big_elder_bulwark",
+      "name": "Elder Bulwark",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "big_cards",
+      "text": "When I block: Grant me +2|+4 this round.",
+      "min_cost": 6,
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 4,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_big_hearth_of_titans",
+      "name": "Hearth of Titans",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "big_cards",
+      "text": "When summoned: Heal your Nexus 4 and draw 1.",
+      "min_cost": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_big_deep_well",
+      "name": "Deep Well Sigil",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "big_cards",
+      "text": "Also refill 3 mana.",
+      "min_cost": 6,
+      "effects": [
+        {
+          "op": "refill_mana",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "base:item_big_landslide_rune",
+      "name": "Landslide Rune",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "big_cards",
+      "text": "Also deal 2 to all enemies, then Stun the strongest enemy.",
+      "min_cost": 6,
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "stun",
+          "target": "strongest_enemy"
+        }
+      ]
+    },
+    {
+      "id": "base:item_big_sages_margin",
+      "name": "Sage's Margin",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "big_cards",
+      "text": "Also draw 2 and grant your allies +1|+0 this round.",
+      "min_cost": 6,
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        }
+      ]
+    }
+  ]
+}

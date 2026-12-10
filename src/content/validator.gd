@@ -566,8 +566,10 @@ func _item(it, extra):
 			_err("subtypes fit unit or champion items only")
 	for key in it:
 		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype", "ladder", "upgrades_to", "image",
-				"subtypes", "fits", "champions", "requires", "synergy", "weight"]:
+				"subtypes", "fits", "champions", "requires", "synergy", "weight", "min_cost", "max_cost"]:
 			_err("unknown field " + str(key))
+	if int(it.get("min_cost", 0)) > int(it.get("max_cost", 99)):
+		_err("min_cost is more than max_cost")
 
 # Relics, powers, card items and keywords may name a picture in the pack: "image": "images/<name>.png".
 func _image_field(e):

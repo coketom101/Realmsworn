@@ -600,8 +600,9 @@ ch = B.champion("sythrix", "Sythrix", "Adaptive Perfection", VW, "the evolution 
 B.form("sythrix", "Sythrix", 4, 4, 5, [REACTIVE],
        "Level up: The enemy casts 2 spells, strikes me twice, or plays 2 units. Each grows a different me.",
        [SEEN_SPELL, SEEN_UNIT, SEEN_HIT],
-       "a sleek alien organism of rippling silver-black skin with iridescent blue-green sheen, a long eyeless "
-       "head, limbs that shift between claws and blades mid-motion, standing poised",
+       "a lithe six-legged alien shaped like a mantis crossed with a cuttlefish, smooth skin rippling through "
+       "pearl, teal and gold like a chameleon, a flat wide head ringed by six glowing turquoise eyes, short "
+       "tentacles under its jaw, standing poised",
        level_paths=[path("null", "Nullform", "sythrix_null", 2, "sythrix_null", "The enemy casts 2 spells."),
                     path("spine", "Spineform", "sythrix_spine", 2, "sythrix_spine", "Enemies strike me twice."),
                     path("hunter", "Hunterform", "sythrix_hunter", 2, "sythrix_hunter",
@@ -610,24 +611,27 @@ B.form("sythrix_null", "Sythrix, Nullform", 4, 5, 5, [REACTIVE, "spellshield"],
        "Round Start: Grant me SpellShield. When the enemy casts a spell, I get +1|+1. Level up: 6 adaptations.",
        [rs(grant("self", "spellshield")), ab("enemy_plays", perm("self", 1, 1), ADAPT, cond=spell_type()),
         SEEN_UNIT, SEEN_HIT],
-       "the silver-black organism wrapped in a smooth glassy null-shell that bends light around it, eyeless head "
-       "turned toward a crackling spell",
+       "the pearl-and-teal six-legged mantis-cuttlefish alien wrapped in a smooth glassy shell that bends light "
+       "around it, its six turquoise eyes fixed on a crackling spell",
        level_up=lu("adaptations", 6, "sythrix_3"))
 B.form("sythrix_spine", "Sythrix, Spineform", 4, 5, 6, [REACTIVE, "tough"],
        "When I'm struck: Deal 2 to the striker and I get +0|+1. Level up: 6 adaptations.",
        [ab("on_struck", dmg("event_unit", 2), perm("self", 0, 1), ADAPT), SEEN_SPELL, SEEN_UNIT],
-       "the silver-black organism bristling with long iridescent spines like a sea urchin, braced low",
+       "the pearl-and-teal six-legged mantis-cuttlefish alien bristling with long golden spines like a sea "
+       "urchin, braced low, six turquoise eyes glowing",
        level_up=lu("adaptations", 6, "sythrix_3"))
 B.form("sythrix_hunter", "Sythrix, Hunterform", 4, 6, 4, [REACTIVE, "quick_attack"],
        "When the enemy plays a unit, I get +1|+0. Level up: 6 adaptations.",
        [ab("enemy_plays", perm("self", 1, 0), ADAPT, cond=unit_type()), SEEN_SPELL, SEEN_HIT],
-       "the silver-black organism stretched long and lean with scythe-like forelimbs, mid-pounce",
+       "the pearl-and-teal six-legged mantis-cuttlefish alien stretched lean with two curved forelimbs raised, "
+       "mid-pounce, six turquoise eyes glowing",
        level_up=lu("adaptations", 6, "sythrix_3"))
 B.form("sythrix_3", "Sythrix, Perfect Adaptation", 4, 7, 7, [REACTIVE, "spellshield", "tough", "quick_attack"],
        "Round Start: Grant me SpellShield. When I'm struck: Deal 3 to the striker. When the enemy plays a card: +1|+1.",
        [rs(grant("self", "spellshield")), ab("on_struck", dmg("event_unit", 3)),
         ab("enemy_plays", perm("self", 1, 1))],
-       "a flawless silver-black organism with iridescent spines, a glassy shell and scythe limbs all at once, "
+       "a flawless pearl-and-gold six-legged mantis-cuttlefish alien with golden spines, a glassy shell and "
+       "curved forelimbs all at once, "
        "standing calm in a ring of defeated enemies")
 B.unit("adaptive_spawn", "Adaptive Spawn", 1, 2, 2, [REACTIVE], "", [], "common",
        "a small silver-black blob creature with shifting limbs")
@@ -723,8 +727,8 @@ ch.story = [("The Pit", "Sythrix was born in the evolution pits of {adventure}. 
              "Every punch it threw drove a spine into its own hand."),
             ("Perfect Adaptation", "In {adventure} wait the three armies Sythrix has not yet answered.",
              "It answered all three at once.")]
-ch.look = ("a sleek alien organism of rippling silver-black skin with an iridescent blue-green sheen, a long eyeless "
-           "head, limbs shifting between claws and blades", "a deep evolution pit lit by iridescent glowing pools")
-ch.final_look = "a flawless silver-black organism with spines, a glassy shell and scythe limbs all at once"
+ch.look = ("a lithe six-legged alien shaped like a mantis crossed with a cuttlefish, smooth skin rippling through "
+           "pearl, teal and gold, a flat wide head ringed by six glowing turquoise eyes", "a deep evolution pit lit by iridescent glowing pools")
+ch.final_look = "a flawless pearl-and-gold six-legged alien with spines, a glassy shell and curved forelimbs"
 ch.star_motif = "a silver-black double helix with iridescent spines"
 ch.relic_look = "a glassy iridescent organ core with a silver-black helix inside"

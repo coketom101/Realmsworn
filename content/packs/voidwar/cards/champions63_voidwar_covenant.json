@@ -6,7 +6,7 @@
       "name": "Ostrag",
       "type": "unit",
       "cost": 4,
-      "power": 4,
+      "power": 5,
       "health": 6,
       "champion": true,
       "keywords": [
@@ -49,10 +49,10 @@
           ]
         }
       ],
-      "text": "Damage I take becomes Heat. When I'm struck: Deal 2 to the striker. Level up: 6 Heat gained.",
+      "text": "Damage I take becomes Heat. When I'm struck: Deal 2 to the striker. Level up: 5 Heat gained.",
       "level_up": {
         "counter": "heat_gained",
-        "at_least": 6,
+        "at_least": 5,
         "into": "voidwar:ostrag_2"
       },
       "subtypes": [

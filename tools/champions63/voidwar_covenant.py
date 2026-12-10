@@ -53,12 +53,12 @@ ch = B.champion("ostrag", "Ostrag", "The Iron Revenant", VW, "a scorched forge-s
                 "wears the reactor. Every blow that lands on his black and crimson armour feeds the furnace inside, "
                 "and sooner or later the furnace has to let it out.",
                 "midrange", ["defence", "removal"], "beginner", ["bulwark", "removal", "empower"], COVENANT, "anvil")
-B.form("ostrag", "Ostrag", 4, 4, 6, ["tough"],
-       "Damage I take becomes Heat. When I'm struck: Deal 2 to the striker. Level up: 6 Heat gained.",
+B.form("ostrag", "Ostrag", 4, 5, 6, ["tough"],
+       "Damage I take becomes Heat. When I'm struck: Deal 2 to the striker. Level up: 5 Heat gained.",
        [ab("on_damaged", GAIN_HEAT), ab("on_struck", dmg("event_unit", 2))],
        "a hulking soldier in scorched black and crimson powered armour, bare scarred head, orange heat vents glowing "
        "on the shoulders, a massive barrel cannon on one forearm and an oversized riveted gauntlet on the other",
-       level_up=lu("heat_gained", 6, "ostrag_2"))
+       level_up=lu("heat_gained", 5, "ostrag_2"))
 B.form("ostrag_2", "Ostrag, Thermal Core", 4, 4, 7, ["tough"],
        "Damage I take becomes Heat. When I'm struck: Deal my Heat to the striker. Level up: 20 Heat "
        "gained.",
@@ -133,10 +133,10 @@ B.spell("brace_for_impact", "Brace for Impact", 1, "burst", "Grant an ally Tough
         [grant("chosen", "tough", "round"), HEAT_UP("chosen", 1)], "common",
         "an armoured soldier dropping to one knee behind his gauntlet as a shell bursts", target="ally_unit",
         support=True)
-ch.deck = {X + "ostrag": 2, X + "meltdown_protocol": 2, X + "siege_walker": 2, X + "coolant_flush": 2,
+ch.deck = {X + "ostrag": 2, X + "meltdown_protocol": 2, X + "siege_walker": 2, X + "iron_wall_squad": 2,
            X + "provoke_fire": 2, X + "bulkhead_trooper": 2, X + "heat_sink_engineer": 2,
            X + "thermoplasma_blast": 2, X + "shield_line_recruit": 2, X + "heavy_gunner": 2}
-ch.reward_cards = [X + "forge_bastion", X + "overcharge", X + "brace_for_impact"]
+ch.reward_cards = [X + "forge_bastion", X + "overcharge", X + "brace_for_impact", X + "coolant_flush"]
 ch.stars = {
     1: S("Pilot Light", "Game Start: Add 3 Heat toward my level-up. When an enemy attacks, give your champions 1 Heat.",
          gs(ctr("heat_gained", 3)), ab("enemy_attacks", HEAT_UP("ally_champions", 1))),

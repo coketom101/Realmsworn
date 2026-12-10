@@ -88,14 +88,14 @@
       }
     },
     "sythrix": {
-      "look": "a sleek alien organism of rippling silver-black skin with an iridescent blue-green sheen, a long eyeless head, limbs shifting between claws and blades, a deep evolution pit lit by iridescent glowing pools",
+      "look": "a lithe six-legged alien shaped like a mantis crossed with a cuttlefish, smooth skin rippling through pearl, teal and gold, a flat wide head ringed by six glowing turquoise eyes, a deep evolution pit lit by iridescent glowing pools",
       "own_looks": true,
       "forms": {
-        "sythrix": "one single scene: a sleek alien organism of rippling silver-black skin with iridescent blue-green sheen, a long eyeless head, limbs that shift between claws and blades mid-motion, standing poised",
-        "sythrix_null": "one single scene: the silver-black organism wrapped in a smooth glassy null-shell that bends light around it, eyeless head turned toward a crackling spell",
-        "sythrix_spine": "one single scene: the silver-black organism bristling with long iridescent spines like a sea urchin, braced low",
-        "sythrix_hunter": "one single scene: the silver-black organism stretched long and lean with scythe-like forelimbs, mid-pounce",
-        "sythrix_3": "one single scene: a flawless silver-black organism with iridescent spines, a glassy shell and scythe limbs all at once, standing calm in a ring of defeated enemies"
+        "sythrix": "one single scene: a lithe six-legged alien shaped like a mantis crossed with a cuttlefish, smooth skin rippling through pearl, teal and gold like a chameleon, a flat wide head ringed by six glowing turquoise eyes, short tentacles under its jaw, standing poised",
+        "sythrix_null": "one single scene: the pearl-and-teal six-legged mantis-cuttlefish alien wrapped in a smooth glassy shell that bends light around it, its six turquoise eyes fixed on a crackling spell",
+        "sythrix_spine": "one single scene: the pearl-and-teal six-legged mantis-cuttlefish alien bristling with long golden spines like a sea urchin, braced low, six turquoise eyes glowing",
+        "sythrix_hunter": "one single scene: the pearl-and-teal six-legged mantis-cuttlefish alien stretched lean with two curved forelimbs raised, mid-pounce, six turquoise eyes glowing",
+        "sythrix_3": "one single scene: a flawless pearl-and-gold six-legged mantis-cuttlefish alien with golden spines, a glassy shell and curved forelimbs all at once, standing calm in a ring of defeated enemies"
       }
     },
     "ostrag": {

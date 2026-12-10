@@ -291,7 +291,7 @@ Words added for the fifteen court champions of the Torment, Eternal Light and Re
 - **Unit subtypes**: the list is content kind `subtypes` (content/base/subtypes.json: id, name, plural, regions, text;
   plain lowercase ids shared by every pack, a pack may add its own `subtypes.json`). Engine words:
   `with_subtype` / `without_subtype` on targeted ops (damage, heal, buff, grant_keyword... any op in TARGETED_OPS),
-  value `{"subtype_count": id, "in": "board"|"enemies"|"hand"|"deck"|"dead"}` (default your board),
+  value `{"subtype_count": id, "in": "board"|"enemies"|"hand"|"deck"|"dead"|"landmarks"}` (default your board; "landmarks" counts your landmark row, The Void War's Rifts),
   hand selector `"cards": "hand_subtype:<id>"`, `draw` with `"subtype"` (first card of it in the deck), card field
   `target_subtype` (a unit pick only takes units of that subtype), and the existing `event_card_subtype` condition,
   Recruit and Conjure. `Combat.has_subtype(u, id)`. The studio picks subtypes from a list (param kind "subtype").

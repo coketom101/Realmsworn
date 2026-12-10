@@ -6,6 +6,7 @@ const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const Stories = preload("res://src/adventure/stories.gd")
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const RunCode = preload("res://src/adventure/run_code.gd")
 const ADV = "base:adv_frostmere"
 const CHAMP = "base:champ_veyra"
 
@@ -278,4 +279,15 @@ func test_every_story_event_plays():
 			"The Gilded Necropolis", "The Drake Clans", "The Hollow Carnival", "Neon Verge", "The Worldspine",
 			"Order of the Eternal Light", "The Final Revelation", "Reign of Torment", "The Hellbreak", "The Forgotten One"]:
 		check(regions.has(r), "story events for %s" % (r if r != "" else "any road"))
+	completed = true
+
+# A shared run code carries story events, so the friend's run deals the same stories (src/adventure/run_code.gd).
+func test_run_codes_carry_story_events():
+	var run = _run(41)
+	var code = RunCode.for_run(db, run.state, RunCode.setup_of(db, {}))
+	var info = RunCode.read(db, code)
+	check(info["error"] == "" and info["stories"], "a run with story events says so in its code")
+	check(info["setup_byte"] == RunCode.setup_byte(db, RunCode.setup_of(db, {})), "the settings byte still compares equal")
+	var plain = _run(41, false)
+	check(not RunCode.read(db, RunCode.for_run(db, plain.state, RunCode.setup_of(db, {})))["stories"], "and without them, not")
 	completed = true

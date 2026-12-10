@@ -504,7 +504,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 			Seasons.apply(run, pending_code.get("season", {}))   # a shared run keeps the sharer's season (and skips the comeback roll)
 	else:
 		run.start(adventure_id, who, seed_value)
-	run.set_stories(stories_on())   # story events (src/adventure/stories.gd)
+	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	_pay_curses()
 	_stamp_run_code()
 	profile["adventures"]["started"] += 1
@@ -679,7 +679,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	else:
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
-	run.set_stories(stories_on())   # story events (src/adventure/stories.gd)
+	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	_pay_curses()
 	_stamp_run_code()
 	modes.start_attempt(mode_id, local_now(), who)

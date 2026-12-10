@@ -4331,3 +4331,6 @@ band   kind    cards  items  made for it
 ## Release 2.6.4 (2026-12-10)
 - main.VERSION and project.godot config/version 2.6.4, notes in docs/releases/2.6.4.md (with the SYSTEM_REQUIREMENTS.md "For release notes" block). Holds PRs 294-317 and 319: guest stars, Oaths, Champion Ladder, rule seasons, big-card items, rarity check, reward slots, Riot curve check, 372 big units + one in every starting deck, shorter card text, run codes, champion puzzles, story events, card weight in the hand, readable volley/ability hits, spare deck and weak champion fixes, card filters and search, answer window and deck/discard view, upright phone layout.
 - Phone art pack: the 400 new pictures (+3.8 MB) would have taken it from 97.9 to about 101.7 MB, so tools/android/stage_project.py cards go 200 -> 192 px (-4.1 MB, about 97.6 MB). The next art batch must cut first (cards 184 or quality 0.45).
+
+## Release 2.6.5 (2026-12-10)
+- main.VERSION and project.godot config/version 2.6.5, notes in docs/releases/2.6.5.md (with the SYSTEM_REQUIREMENTS.md "For release notes" block). Holds PR 318, The Void War pack (15 champions, The Shattered Front adventure, music and sounds). Phone cards were already cut to 184 px in PR 318 (art pack about 97.7 MB).

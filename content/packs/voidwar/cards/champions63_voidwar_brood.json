@@ -1,0 +1,4699 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "voidwar:vorath",
+      "name": "Vorath",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "voidwar:gorge"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "duel",
+              "target": "weakest_enemy_follower",
+              "fighter": "self",
+              "on_win": [
+                {
+                  "op": "buff",
+                  "target": "event_unit",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                },
+                {
+                  "op": "sequence",
+                  "effects": [
+                    {
+                      "op": "choose_random",
+                      "options": [
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "quick_attack",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "overwhelm",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "regeneration",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "lifesteal",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "tough",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "challenger",
+                            "duration": "permanent"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "op": "add_counter",
+                      "counter": "mutations",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Devour the weakest enemy follower (I strike it; a kill feeds me). Level up: 3 mutations.",
+      "level_up": {
+        "counter": "mutations",
+        "at_least": 3,
+        "into": "voidwar:vorath_2"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:vorath_2",
+      "name": "Vorath, Apex Strain",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "voidwar:gorge",
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "duel",
+              "target": "weakest_enemy_follower",
+              "fighter": "self",
+              "on_win": [
+                {
+                  "op": "buff",
+                  "target": "event_unit",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                },
+                {
+                  "op": "sequence",
+                  "effects": [
+                    {
+                      "op": "choose_random",
+                      "options": [
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "quick_attack",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "overwhelm",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "regeneration",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "lifesteal",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "tough",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "challenger",
+                            "duration": "permanent"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "op": "add_counter",
+                      "counter": "mutations",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Attack: Devour the weakest enemy follower. Level up: 8 mutations.",
+      "level_up": {
+        "counter": "mutations",
+        "at_least": 8,
+        "into": "voidwar:vorath_3"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:vorath_3",
+      "name": "Vorath, Apex Metamorphosis",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "voidwar:gorge",
+        "regeneration",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "self",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "duel",
+              "target": "weakest_enemy_follower",
+              "fighter": "self",
+              "on_win": [
+                {
+                  "op": "buff",
+                  "target": "event_unit",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                },
+                {
+                  "op": "sequence",
+                  "effects": [
+                    {
+                      "op": "choose_random",
+                      "options": [
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "quick_attack",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "overwhelm",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "regeneration",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "lifesteal",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "tough",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "challenger",
+                            "duration": "permanent"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "op": "add_counter",
+                      "counter": "mutations",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: I get a random mutation. Attack: Devour the weakest enemy follower.",
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:feeding_frenzy",
+      "name": "Feeding Frenzy",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "voidwar:gorge",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +2|+0 and Gorge this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:brood_ravager",
+      "name": "Brood Ravager",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "voidwar:gorge"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:devour",
+      "name": "Devour",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "targets": [
+        "ally_unit",
+        "enemy_unit"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "duel",
+          "target": "chosen2",
+          "fighter": "chosen",
+          "on_win": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "An ally gets +1|+0 this round and strikes an enemy follower. A kill: +1|+1 and a mutation.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:chitin_stalker",
+      "name": "Chitin Stalker",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "voidwar:gorge",
+        "quick_attack"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:feeding_grounds",
+      "name": "Feeding Grounds",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "voidwar:gorge",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your strongest ally gets Gorge. When an ally kills, it gets a mutation.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:primal_mutation",
+      "name": "Primal Mutation",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Give an ally two random mutations.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:abyssal_leviathan",
+      "name": "Abyssal Leviathan",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 7,
+      "keywords": [
+        "voidwar:gorge",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "duel",
+              "target": "weakest_enemy_follower",
+              "fighter": "self",
+              "on_win": [
+                {
+                  "op": "buff",
+                  "target": "event_unit",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                },
+                {
+                  "op": "sequence",
+                  "effects": [
+                    {
+                      "op": "choose_random",
+                      "options": [
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "quick_attack",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "overwhelm",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "regeneration",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "lifesteal",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "tough",
+                            "duration": "permanent"
+                          }
+                        ],
+                        [
+                          {
+                            "op": "grant_keyword",
+                            "target": "event_unit",
+                            "keyword": "challenger",
+                            "duration": "permanent"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "op": "add_counter",
+                      "counter": "mutations",
+                      "amount": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Devour the weakest enemy follower.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:apex_hunt",
+      "name": "Apex Hunt",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "duel",
+          "target": "strongest_enemy_follower",
+          "fighter": "ally_champions",
+          "on_win": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "duel",
+          "target": "weakest_enemy_follower",
+          "fighter": "ally_champions",
+          "on_win": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "event_unit",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Your champion Devours the strongest enemy follower, then the weakest.",
+      "champion_spell_of": "voidwar:vorath",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:brood_larva",
+      "name": "Brood Larva",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "random_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When I die: Grant a random ally +1|+1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_vorath",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:razorclaw_drone",
+      "name": "Razorclaw Drone",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_vorath",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hunting_pack",
+      "name": "Hunting Pack",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "voidwar:gorge",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant your allies +1|+0 and Gorge this round.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_vorath",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:gut_hound",
+      "name": "Gut Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "voidwar:gorge"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your champions Everywhere +1|+0.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_vorath",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:bile_spitter",
+      "name": "Bile Spitter",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Deal 1 to the weakest enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_vorath",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:carnage_brute",
+      "name": "Carnage Brute",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "voidwar:gorge",
+        "overwhelm"
+      ],
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_vorath",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:adaptive_instinct",
+      "name": "Adaptive Instinct",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "regeneration",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "lifesteal",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "chosen",
+                    "keyword": "challenger",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "mutations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Give an ally +1|+1 and a random mutation.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_vorath",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hunger_pangs",
+      "name": "Hunger Pangs",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "quick_attack",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +2|+1 and Quick Attack this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_vorath",
+      "art": {
+        "motif": "claw",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:xyra",
+      "name": "Xyra",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            },
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give the strongest and weakest enemy 1 Spores each. Level up: Spread 8 Spores.",
+      "level_up": {
+        "counter": "spores_spread",
+        "at_least": 8,
+        "into": "voidwar:xyra_2"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:xyra_2",
+      "name": "Xyra, Bloom Mother",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give every enemy 1 Spores. Level up: Spread 20 Spores.",
+      "level_up": {
+        "counter": "spores_spread",
+        "at_least": 20,
+        "into": "voidwar:xyra_3"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:xyra_3",
+      "name": "Xyra, Extinction Bloom",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give every enemy 1 Spores. When an enemy dies, give every enemy 1 Spores.",
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:spore_cloud",
+      "name": "Spore Cloud",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:spores",
+          "amount": 1,
+          "count_as": "spores_spread"
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen_neighbours",
+          "keyword": "voidwar:spores",
+          "amount": 1,
+          "count_as": "spores_spread"
+        }
+      ],
+      "text": "Give an enemy and its neighbours 1 Spores.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:spore_carrier",
+      "name": "Spore Carrier",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ]
+        }
+      ],
+      "text": "When I die: Give every enemy 1 Spores.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:fungal_sentinel",
+      "name": "Fungal Sentinel",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Give the strongest enemy 1 Spores.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:rot_bloom",
+      "name": "Rot Bloom",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2,
+          "with_keyword": "voidwar:spores"
+        }
+      ],
+      "text": "Deal 2 to each enemy with Spores.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:mycelium_grove",
+      "name": "Mycelium Grove",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "random_enemy",
+                  "keyword": "voidwar:spores",
+                  "amount": 2,
+                  "count_as": "spores_spread"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "spores_spread",
+                  "amount": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give a random enemy 2 Spores.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:creeping_mold",
+      "name": "Creeping Mold",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy 1 Spores.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:spore_hive",
+      "name": "Spore Hive",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 8,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give every enemy 1 Spores and heal your allies 1.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:extinction_bloom",
+      "name": "Extinction Bloom",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:spores",
+              "amount": 2,
+              "count_as": "spores_spread"
+            },
+            {
+              "op": "add_counter",
+              "counter": "spores_spread",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1,
+          "with_keyword": "voidwar:spores"
+        }
+      ],
+      "text": "Give every enemy 2 Spores, then deal 1 to each enemy with Spores.",
+      "champion_spell_of": "voidwar:xyra",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:puffball_mite",
+      "name": "Puffball Mite",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "add_stacks",
+                  "target": "random_enemy",
+                  "keyword": "voidwar:spores",
+                  "amount": 2,
+                  "count_as": "spores_spread"
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "spores_spread",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When I die: Give a random enemy 2 Spores.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_xyra",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:spore_lancer",
+      "name": "Spore Lancer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "weakest_enemy",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Attack: Give the weakest enemy 1 Spores.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_xyra",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:bloom_tender",
+      "name": "Bloom Tender",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "voidwar:spores"
+            }
+          ]
+        }
+      ],
+      "text": "When an enemy with Spores dies, draw 1.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_xyra",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:toxic_drift",
+      "name": "Toxic Drift",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "sequence",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:spores",
+              "amount": 2,
+              "count_as": "spores_spread"
+            },
+            {
+              "op": "add_counter",
+              "counter": "spores_spread",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Give every enemy 2 Spores.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_xyra",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:rotting_gas",
+      "name": "Rotting Gas",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:spores",
+          "amount": 1,
+          "count_as": "spores_spread"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": -1,
+          "health": 0,
+          "duration": "round"
+        }
+      ],
+      "text": "Give an enemy 1 Spores and -1|-0 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_xyra",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:fungal_behemoth",
+      "name": "Fungal Behemoth",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give every enemy 1 Spores.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_xyra",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:cordyceps_bloom",
+      "name": "Cordyceps Bloom",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:spores",
+          "amount": {
+            "stacks": "voidwar:spores",
+            "of": "chosen"
+          }
+        }
+      ],
+      "text": "Double an enemy's Spores.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_xyra",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:spore_burrower",
+      "name": "Spore Burrower",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "random_enemy",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Give a random enemy 1 Spores.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_xyra",
+      "art": {
+        "motif": "skull",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:gorvax",
+      "name": "Gorvax",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 7,
+      "champion": true,
+      "keywords": [
+        "tough",
+        "voidwar:carapace"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:carapace",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: I gain 1 Carapace. Level up: Shed 4 Carapace.",
+      "level_up": {
+        "counter": "carapace_shed",
+        "at_least": 4,
+        "into": "voidwar:gorvax_2"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      },
+      "stacks": {
+        "voidwar:carapace": 3
+      }
+    },
+    {
+      "id": "voidwar:gorvax_2",
+      "name": "Gorvax, Shellbreaker",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough",
+        "voidwar:carapace"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:carapace",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: I gain 2 Carapace. Level up: Shed 10 Carapace.",
+      "level_up": {
+        "counter": "carapace_shed",
+        "at_least": 10,
+        "into": "voidwar:gorvax_3"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      },
+      "stacks": {
+        "voidwar:carapace": 4
+      }
+    },
+    {
+      "id": "voidwar:gorvax_3",
+      "name": "Gorvax, Carapace Cataclysm",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "health": 10,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "tough",
+        "challenger",
+        "voidwar:carapace"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:carapace",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:carapace",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "husk"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: I gain 2 Carapace. When a Husk dies, I gain 1 Carapace.",
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      },
+      "stacks": {
+        "voidwar:carapace": 5
+      }
+    },
+    {
+      "id": "voidwar:volatile_husk",
+      "name": "Volatile Husk",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "ephemeral"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I die: Deal 2 to the strongest enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood",
+        "husk"
+      ],
+      "token": true,
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:harden_shell",
+      "name": "Harden Shell",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:carapace",
+          "amount": 2
+        }
+      ],
+      "text": "Give an ally 2 Carapace.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:chitin_guard",
+      "name": "Chitin Guard",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "voidwar:carapace"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      },
+      "stacks": {
+        "voidwar:carapace": 2
+      }
+    },
+    {
+      "id": "voidwar:shell_mother",
+      "name": "Shell Mother",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:carapace",
+              "amount": 1,
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Give your champions Everywhere 1 Carapace.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:molt",
+      "name": "Molt",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:carapace",
+          "amount": -1
+        },
+        {
+          "op": "summon",
+          "card": "voidwar:volatile_husk"
+        }
+      ],
+      "text": "An ally gets +2|+2 and sheds 1 Carapace into a Volatile Husk.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:molting_chamber",
+      "name": "Molting Chamber",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:volatile_husk"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_ally",
+              "keyword": "voidwar:carapace",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "husk"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Summon a Volatile Husk. When one dies, your strongest ally gets 1 Carapace.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:husk_swarm",
+      "name": "Husk Swarm",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "voidwar:volatile_husk",
+          "count": 2
+        },
+        {
+          "op": "add_stacks",
+          "target": "ally_champions",
+          "keyword": "voidwar:carapace",
+          "amount": 1,
+          "everywhere": true
+        }
+      ],
+      "text": "Summon 2 Volatile Husks. Give your champions Everywhere 1 Carapace.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:siege_beast",
+      "name": "Brood Siege Beast",
+      "type": "unit",
+      "cost": 7,
+      "power": 5,
+      "health": 10,
+      "keywords": [
+        "tough",
+        "voidwar:carapace"
+      ],
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      },
+      "stacks": {
+        "voidwar:carapace": 3
+      }
+    },
+    {
+      "id": "voidwar:carapace_cataclysm",
+      "name": "Carapace Cataclysm",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "spend_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:carapace",
+          "effects": [
+            {
+              "op": "repeat",
+              "times": {
+                "spent": true
+              },
+              "effects": [
+                {
+                  "op": "summon",
+                  "card": "voidwar:volatile_husk"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "An ally sheds all its Carapace. Summon a Volatile Husk for each.",
+      "champion_spell_of": "voidwar:gorvax",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:armoured_grub",
+      "name": "Armoured Grub",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "voidwar:carapace"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_gorvax",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:acid_thrower",
+      "name": "Acid Thrower",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:volatile_husk"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Volatile Husk.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_gorvax",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:husk_spawner",
+      "name": "Husk Spawner",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:volatile_husk"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Summon a Volatile Husk.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_gorvax",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:bone_plating",
+      "name": "Bone Plating",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:carapace",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 3,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Give an ally 1 Carapace and +0|+3.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_gorvax",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:living_wall",
+      "name": "Living Wall",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 8,
+      "keywords": [
+        "tough",
+        "voidwar:carapace"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_gorvax",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      },
+      "stacks": {
+        "voidwar:carapace": 2
+      }
+    },
+    {
+      "id": "voidwar:detonate_husks",
+      "name": "Detonate",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "all_allies",
+          "with_subtype": "husk"
+        },
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Kill your Husks. Draw 2.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_gorvax",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:brood_juggernaut",
+      "name": "Brood Juggernaut",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "voidwar:carapace",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give your allies 1 Carapace.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_gorvax",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:acid_blood",
+      "name": "Acid Blood",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "add_stacks",
+          "target": "chosen",
+          "keyword": "voidwar:carapace",
+          "amount": 1
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "tough",
+          "duration": "round"
+        }
+      ],
+      "text": "Give an ally 1 Carapace and Tough this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_gorvax",
+      "art": {
+        "motif": "horns",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:nethryx",
+      "name": "Nethryx",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "health": 5,
+      "champion": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "voidwar:assimilated"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "voidwar:assimilated"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned and Round Start: Assimilate the weakest enemy follower this round. Level up: Assimilate 3.",
+      "level_up": {
+        "counter": "units_stolen",
+        "at_least": 3,
+        "into": "voidwar:nethryx_2"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:nethryx_2",
+      "name": "Nethryx, Overmind",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "voidwar:assimilated"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "voidwar:assimilated"
+            },
+            {
+              "op": "steal_unit",
+              "target": "random_enemy_follower",
+              "until": "round_end",
+              "mark": "voidwar:assimilated",
+              "max_power": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Assimilate the weakest enemy follower and one with 3 or less Power this round. Level up: Assimilate 8.",
+      "level_up": {
+        "counter": "units_stolen",
+        "at_least": 8,
+        "into": "voidwar:nethryx_3"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:nethryx_3",
+      "name": "Nethryx, the Endless Mind",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower"
+            },
+            {
+              "op": "steal_unit",
+              "target": "random_enemy_follower",
+              "until": "round_end",
+              "mark": "voidwar:assimilated",
+              "max_power": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Take the weakest enemy follower for good, and Assimilate one with 3 or less Power this round.",
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:neural_specialist",
+      "name": "Neural Specialist",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "choose_random",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "tough",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "self",
+                    "keyword": "elusive",
+                    "duration": "permanent"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: I get Quick Attack, Tough or Elusive at random.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood",
+        "thrall"
+      ],
+      "token": true,
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:mind_tendril",
+      "name": "Mind Tendril",
+      "type": "spell",
+      "cost": 1,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "steal_unit",
+          "target": "chosen",
+          "until": "round_end",
+          "mark": "voidwar:assimilated",
+          "max_power": 2
+        }
+      ],
+      "text": "Assimilate an enemy with 2 or less Power this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:synapse_drone",
+      "name": "Synapse Drone",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you take a unit: Grant it +1|+0.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:neural_overseer",
+      "name": "Neural Overseer",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "voidwar:assimilated"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Assimilate the weakest enemy follower this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sever",
+      "name": "Sever",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "kill",
+          "target": "chosen"
+        },
+        {
+          "op": "summon",
+          "card": "voidwar:neural_specialist",
+          "count": 2
+        }
+      ],
+      "text": "Kill an ally. Summon 2 Neural Specialists.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hive_node",
+      "name": "Hive Node",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "voidwar:assimilated"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Assimilate the weakest enemy follower this round.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hive_chorus",
+      "name": "Hive Chorus",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "voidwar:neural_specialist",
+          "count": 2
+        }
+      ],
+      "text": "Summon 2 Neural Specialists.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:neural_leviathan",
+      "name": "Neural Leviathan",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 8,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:neural_specialist",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon 2 Neural Specialists.",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hive_convergence",
+      "name": "Hive Convergence",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "steal_unit",
+          "target": "all_enemies",
+          "until": "round_end",
+          "mark": "voidwar:assimilated",
+          "max_power": 3
+        }
+      ],
+      "text": "Assimilate every enemy with 3 or less Power this round.",
+      "champion_spell_of": "voidwar:nethryx",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:psionic_grub",
+      "name": "Psionic Grub",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Give the strongest enemy -1|-0 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_nethryx",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:thrall_herder",
+      "name": "Thrall Herder",
+      "type": "unit",
+      "cost": 3,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
+        }
+      ],
+      "text": "When you take a unit, draw 1 (once a round).",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_nethryx",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:cerebral_leech",
+      "name": "Cerebral Leech",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "until": "round_end",
+              "mark": "voidwar:assimilated"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Strike: Assimilate the weakest enemy follower this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_nethryx",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:mind_spike",
+      "name": "Mind Spike",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "summon",
+          "card": "voidwar:neural_specialist"
+        }
+      ],
+      "text": "Deal 2 to an enemy. Summon a Neural Specialist.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_nethryx",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hive_pulse",
+      "name": "Hive Pulse",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "thrall",
+          "everywhere": true
+        }
+      ],
+      "text": "Grant your Neural Specialists Everywhere +1|+1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_nethryx",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:psi_brute",
+      "name": "Psi Brute",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:neural_specialist"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Neural Specialist.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_nethryx",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:collective_will",
+      "name": "Collective Will",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "steal_unit",
+          "target": "chosen",
+          "until": "round_end",
+          "mark": "voidwar:assimilated"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Assimilate an enemy follower this round. Grant it +2|+2.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_nethryx",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hive_sentinel",
+      "name": "Hive Sentinel",
+      "type": "unit",
+      "cost": 5,
+      "power": 3,
+      "health": 6,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "round",
+              "with_subtype": "thrall"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your Neural Specialists Tough this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_nethryx",
+      "art": {
+        "motif": "eye",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sythrix",
+      "name": "Sythrix",
+      "type": "unit",
+      "cost": 4,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "voidwar:reactive"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_null",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_hunter",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_spine",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Level up: The enemy casts 3 spells, strikes me twice, or plays 3 units. Each grows a different me.",
+      "level_paths": [
+        {
+          "id": "null",
+          "name": "Nullform",
+          "counter": "sythrix_null",
+          "at_least": 3,
+          "into": "voidwar:sythrix_null",
+          "text": "The enemy casts 3 spells."
+        },
+        {
+          "id": "spine",
+          "name": "Spineform",
+          "counter": "sythrix_spine",
+          "at_least": 2,
+          "into": "voidwar:sythrix_spine",
+          "text": "Enemies strike me twice."
+        },
+        {
+          "id": "hunter",
+          "name": "Hunterform",
+          "counter": "sythrix_hunter",
+          "at_least": 3,
+          "into": "voidwar:sythrix_hunter",
+          "text": "The enemy plays 3 units."
+        }
+      ],
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sythrix_null",
+      "name": "Sythrix, Nullform",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "voidwar:reactive",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_hunter",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_spine",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me SpellShield. When the enemy casts a spell, I get +1|+1. Level up: 8 adaptations.",
+      "level_up": {
+        "counter": "adaptations",
+        "at_least": 8,
+        "into": "voidwar:sythrix_3"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sythrix_spine",
+      "name": "Sythrix, Spineform",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "voidwar:reactive",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_null",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_hunter",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        }
+      ],
+      "text": "When I'm struck: Deal 2 to the striker and I get +0|+1. Level up: 8 adaptations.",
+      "level_up": {
+        "counter": "adaptations",
+        "at_least": 8,
+        "into": "voidwar:sythrix_3"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sythrix_hunter",
+      "name": "Sythrix, Hunterform",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 4,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "voidwar:reactive",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_null",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        },
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_spine",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "adaptations",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When the enemy plays a unit, I get +1|+0. Level up: 8 adaptations.",
+      "level_up": {
+        "counter": "adaptations",
+        "at_least": 8,
+        "into": "voidwar:sythrix_3"
+      },
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:sythrix_3",
+      "name": "Sythrix, Perfect Adaptation",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "voidwar:reactive",
+        "spellshield",
+        "tough",
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant me SpellShield. When I'm struck: Deal 3 to the striker. When the enemy plays a card: +1|+1.",
+      "subtypes": [
+        "brood"
+      ],
+      "region": "The Void War",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:adaptive_spawn",
+      "name": "Adaptive Spawn",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 2,
+      "keywords": [
+        "voidwar:reactive"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:mimic_shell",
+      "name": "Mimic Shell",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "spellshield",
+          "duration": "round"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Grant an ally SpellShield this round. Draw 1.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:spined_hunter",
+      "name": "Spined Hunter",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "voidwar:reactive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_struck",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When I'm struck: Deal 1 to the striker.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:evolution_burst",
+      "name": "Evolution Burst",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "voidwar:reactive",
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant an ally +2|+2 and Reactive.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:chameleon_stalker",
+      "name": "Chameleon Stalker",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "voidwar:reactive",
+        "elusive"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:genetic_archive",
+      "name": "Genetic Archive",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "voidwar:reactive",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your weakest ally gets Reactive. When an ally survives damage, it gets +1|+1.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:counter_evolve",
+      "name": "Counter-Evolve",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "tough",
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "voidwar:reactive",
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally Tough and Reactive this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:apex_adaptoid",
+      "name": "Apex Adaptoid",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "voidwar:reactive",
+        "spellshield"
+      ],
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:perfect_adaptation",
+      "name": "Perfect Adaptation",
+      "type": "spell",
+      "cost": 4,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "spellshield",
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "tough",
+          "duration": "round"
+        },
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "quick_attack",
+          "duration": "round"
+        },
+        {
+          "op": "add_counter",
+          "counter": "adaptations",
+          "amount": 2
+        }
+      ],
+      "text": "Grant an ally SpellShield, Tough and Quick Attack this round. Add 2 adaptations.",
+      "champion_spell_of": "voidwar:sythrix",
+      "rarity": "epic",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:larval_mimic",
+      "name": "Larval Mimic",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "voidwar:reactive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your champions Everywhere +1|+0.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_sythrix",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:shellback_grazer",
+      "name": "Shellback Grazer",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "health": 5,
+      "keywords": [
+        "voidwar:reactive"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_sythrix",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:stinger_swarm",
+      "name": "Stinger Swarm",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to the weakest enemy.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_sythrix",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:hardening_pulse",
+      "name": "Hardening Pulse",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 3,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally +1|+3 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_sythrix",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:null_membrane",
+      "name": "Null Membrane",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "chosen",
+          "keyword": "spellshield",
+          "duration": "round"
+        },
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 1,
+          "health": 1,
+          "duration": "round"
+        }
+      ],
+      "text": "Grant an ally SpellShield and +1|+1 this round.",
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_sythrix",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:ambush_predator",
+      "name": "Ambush Predator",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "voidwar:reactive",
+        "elusive"
+      ],
+      "rarity": "common",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_sythrix",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:adaptive_swarm",
+      "name": "Adaptive Swarm",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "voidwar:reactive",
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Grant your allies Reactive and +0|+1.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_sythrix",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    },
+    {
+      "id": "voidwar:perfected_drone",
+      "name": "Perfected Drone",
+      "type": "unit",
+      "cost": 5,
+      "power": 5,
+      "health": 5,
+      "keywords": [
+        "voidwar:reactive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "voidwar:reactive",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant an ally Reactive.",
+      "rarity": "rare",
+      "region": "The Void War",
+      "subtypes": [
+        "brood"
+      ],
+      "support_of": "voidwar:champ_sythrix",
+      "art": {
+        "motif": "helix",
+        "hue": 220
+      }
+    }
+  ]
+}

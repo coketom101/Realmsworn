@@ -1,0 +1,242 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "voidwar:foe_covenant_patrol",
+   "name": "Covenant Patrol",
+   "archetype": "legion",
+   "style": "The Void War: Covenant patrols, Ascendant choirs and Brood swarms fighting over a dead world",
+   "description": "Ten soldiers, one order: hold.",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "voidwar:foe_covenant_patrol"
+   ],
+   "cards": [
+    "voidwar:flight_mechanic",
+    "voidwar:flight_mechanic",
+    "voidwar:flight_mechanic",
+    "voidwar:seal_keeper",
+    "voidwar:seal_keeper",
+    "voidwar:seal_keeper",
+    "voidwar:brood_ravager",
+    "voidwar:brood_ravager",
+    "voidwar:brood_ravager",
+    "voidwar:bulkhead_trooper",
+    "voidwar:bulkhead_trooper",
+    "voidwar:bulkhead_trooper",
+    "voidwar:calibration_bot",
+    "voidwar:calibration_bot",
+    "voidwar:calibration_bot",
+    "voidwar:light_weaver",
+    "voidwar:light_weaver",
+    "voidwar:light_weaver",
+    "voidwar:twin_pistols",
+    "voidwar:twin_pistols",
+    "voidwar:twin_pistols",
+    "voidwar:echo_gate",
+    "voidwar:fungal_sentinel",
+    "voidwar:rot_bloom"
+   ],
+   "regions": [
+    "The Void War"
+   ]
+  },
+  {
+   "id": "voidwar:foe_ascendant_choir",
+   "name": "The Ascendant Choir",
+   "archetype": "legion",
+   "style": "The Void War: Covenant patrols, Ascendant choirs and Brood swarms fighting over a dead world",
+   "description": "They sing, and the light does what it is told.",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "voidwar:foe_ascendant_choir"
+   ],
+   "cards": [
+    "voidwar:bulkhead_trooper",
+    "voidwar:bulkhead_trooper",
+    "voidwar:bulkhead_trooper",
+    "voidwar:devour",
+    "voidwar:devour",
+    "voidwar:devour",
+    "voidwar:fractured_acolyte",
+    "voidwar:fractured_acolyte",
+    "voidwar:fractured_acolyte",
+    "voidwar:orbiting_shard",
+    "voidwar:orbiting_shard",
+    "voidwar:orbiting_shard",
+    "voidwar:servo_hound",
+    "voidwar:servo_hound",
+    "voidwar:servo_hound",
+    "voidwar:spore_carrier",
+    "voidwar:spore_carrier",
+    "voidwar:spore_carrier",
+    "voidwar:echo_gate",
+    "voidwar:echo_gate",
+    "voidwar:hammer_squad",
+    "voidwar:hammer_squad",
+    "voidwar:heavy_loader",
+    "voidwar:titan_assembly"
+   ],
+   "regions": [
+    "The Void War"
+   ]
+  },
+  {
+   "id": "voidwar:foe_brood_tide",
+   "name": "The Brood Tide",
+   "archetype": "legion",
+   "style": "The Void War: Covenant patrols, Ascendant choirs and Brood swarms fighting over a dead world",
+   "description": "It is not the ground that is moving.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "voidwar:foe_brood_tide"
+   ],
+   "cards": [
+    "voidwar:creeping_mold",
+    "voidwar:creeping_mold",
+    "voidwar:creeping_mold",
+    "voidwar:shard_apprentice",
+    "voidwar:shard_apprentice",
+    "voidwar:shard_apprentice",
+    "voidwar:twin_pistols",
+    "voidwar:twin_pistols",
+    "voidwar:twin_pistols",
+    "voidwar:corona_flare",
+    "voidwar:corona_flare",
+    "voidwar:corona_flare",
+    "voidwar:fungal_sentinel",
+    "voidwar:fungal_sentinel",
+    "voidwar:fungal_sentinel",
+    "voidwar:neural_overseer",
+    "voidwar:neural_overseer",
+    "voidwar:neural_overseer",
+    "voidwar:spined_hunter",
+    "voidwar:spined_hunter",
+    "voidwar:spined_hunter",
+    "voidwar:fungal_behemoth",
+    "voidwar:perfected_drone",
+    "voidwar:abyssal_leviathan"
+   ],
+   "regions": [
+    "The Void War"
+   ]
+  },
+  {
+   "id": "voidwar:foe_orbital_battery",
+   "name": "The Orbital Battery",
+   "archetype": "legion",
+   "style": "The Void War: Covenant patrols, Ascendant choirs and Brood swarms fighting over a dead world",
+   "description": "Elite. The sky has guns in it.",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "voidwar:foe_orbital_battery",
+    "voidwar:foe_brood_tide"
+   ],
+   "cards": [
+    "voidwar:psionic_grub",
+    "voidwar:psionic_grub",
+    "voidwar:psionic_grub",
+    "voidwar:shield_line_recruit",
+    "voidwar:shield_line_recruit",
+    "voidwar:shield_line_recruit",
+    "voidwar:target_painter",
+    "voidwar:target_painter",
+    "voidwar:target_painter",
+    "voidwar:brood_ravager",
+    "voidwar:brood_ravager",
+    "voidwar:brood_ravager",
+    "voidwar:fold_mage",
+    "voidwar:fold_mage",
+    "voidwar:fold_mage",
+    "voidwar:splitting_beam",
+    "voidwar:splitting_beam",
+    "voidwar:splitting_beam",
+    "voidwar:chitin_stalker",
+    "voidwar:chitin_stalker",
+    "voidwar:chitin_stalker",
+    "voidwar:perfected_drone",
+    "voidwar:shattered_hierophant",
+    "voidwar:prism_colossus"
+   ],
+   "regions": [
+    "The Void War"
+   ]
+  },
+  {
+   "id": "voidwar:foe_rift_reavers",
+   "name": "The Rift Reavers",
+   "archetype": "legion",
+   "style": "The Void War: Covenant patrols, Ascendant choirs and Brood swarms fighting over a dead world",
+   "description": "Elite. They come through doors that were not there.",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "powers": [
+    "voidwar:foe_rift_reavers",
+    "voidwar:foe_brood_tide"
+   ],
+   "cards": [
+    "voidwar:break_the_seal",
+    "voidwar:break_the_seal",
+    "voidwar:break_the_seal",
+    "voidwar:seal_keeper",
+    "voidwar:seal_keeper",
+    "voidwar:seal_keeper",
+    "voidwar:bulkhead_trooper",
+    "voidwar:bulkhead_trooper",
+    "voidwar:bulkhead_trooper",
+    "voidwar:fractured_acolyte",
+    "voidwar:fractured_acolyte",
+    "voidwar:fractured_acolyte",
+    "voidwar:turquoise_seer",
+    "voidwar:turquoise_seer",
+    "voidwar:turquoise_seer",
+    "voidwar:toxic_drift",
+    "voidwar:toxic_drift",
+    "voidwar:perfected_drone",
+    "voidwar:perfected_drone",
+    "voidwar:rift_sentinel",
+    "voidwar:rift_sentinel",
+    "voidwar:ruin_colossus",
+    "voidwar:ruin_colossus",
+    "voidwar:solar_colossus"
+   ],
+   "regions": [
+    "The Void War"
+   ]
+  }
+ ]
+}

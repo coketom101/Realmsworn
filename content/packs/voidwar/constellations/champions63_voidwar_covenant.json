@@ -1,0 +1,1231 @@
+{
+  "schema_version": 1,
+  "constellations": [
+    {
+      "id": "voidwar:const_ostrag",
+      "name": "The Iron Revenant Path",
+      "champion": "voidwar:champ_ostrag",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Pilot Light",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_ostrag_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Coolant Reserve",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "voidwar:star_ostrag_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Furnace Heart",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_ostrag_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Heat-Hardened",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "voidwar:ostrag",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "voidwar:star_ostrag_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Thermal Convoy",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_ostrag_5"
+            ],
+            "items": [
+              {
+                "card": "voidwar:ostrag",
+                "item": "voidwar:sig_ostrag"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Reactor Unbound",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_ostrag_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "voidwar:meltdown_protocol",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "shop_discount": 25
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_unit"
+              },
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_bulwark"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_midrange"
+            ],
+            "items": [
+              {
+                "card": "voidwar:ostrag",
+                "item": "base:bonus_legend_midrange"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "voidwar:const_lyss",
+      "name": "Phantom Protocol Path",
+      "champion": "voidwar:champ_lyss",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Quiet Entry",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_lyss_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Recon Cache",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "voidwar:star_lyss_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Ghost Duplicate",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_lyss_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Signal Relay",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "voidwar:lyss",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "voidwar:star_lyss_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Holo Mesh",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_lyss_5"
+            ],
+            "items": [
+              {
+                "card": "voidwar:lyss",
+                "item": "voidwar:sig_lyss"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Legion Protocol",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_lyss_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "voidwar:phantom_legion",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "power_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_unit"
+              },
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_evasion"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_tempo"
+            ],
+            "items": [
+              {
+                "card": "voidwar:lyss",
+                "item": "base:bonus_legend_tempo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "voidwar:const_draxon",
+      "name": "The Machine Architect Path",
+      "champion": "voidwar:champ_draxon",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Workshop Ready",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_draxon_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Parts Bin",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "voidwar:star_draxon_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Overtime Shift",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_draxon_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Load-Bearing Frame",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "voidwar:draxon",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "voidwar:star_draxon_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Assembly Line",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_draxon_5"
+            ],
+            "items": [
+              {
+                "card": "voidwar:draxon",
+                "item": "voidwar:sig_draxon"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Titan Protocol",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_draxon_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "voidwar:titan_assembly",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "support_options": 1,
+              "support_item_bonus": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_empower",
+                "item": "base:bonus_item_empower_unit"
+              },
+              {
+                "bucket": "base:syn_empower",
+                "item": "base:bonus_item_empower_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_swarm"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_midrange"
+            ],
+            "items": [
+              {
+                "card": "voidwar:draxon",
+                "item": "base:bonus_legend_midrange"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "voidwar:const_kaela",
+      "name": "Skybreaker Path",
+      "champion": "voidwar:champ_kaela",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Preflight Check",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_kaela_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Fuel Pod",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "voidwar:star_kaela_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Slipstream",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_kaela_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Sonic Strafe",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "voidwar:kaela",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "voidwar:star_kaela_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Squadron Tempo",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_kaela_5"
+            ],
+            "items": [
+              {
+                "card": "voidwar:kaela",
+                "item": "voidwar:sig_kaela"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: Breaking the Sky",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_kaela_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "voidwar:atmospheric_collapse",
+                "item": "base:item_echo_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "card_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_evasion",
+                "item": "base:bonus_item_evasion_unit"
+              },
+              {
+                "bucket": "base:syn_evasion",
+                "item": "base:bonus_item_evasion_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_spells"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_tempo"
+            ],
+            "items": [
+              {
+                "card": "voidwar:kaela",
+                "item": "base:bonus_legend_tempo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "voidwar:const_orion",
+      "name": "The Gravity Warden Path",
+      "champion": "voidwar:champ_orion",
+      "default": true,
+      "nodes": [
+        {
+          "id": "s1",
+          "name": "1 Star: Calibrated Lens",
+          "kind": "star",
+          "star": 1,
+          "x": 0,
+          "y": 1,
+          "requires": [],
+          "cost": {
+            "fragments": 10
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_orion_1"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "name": "2 Stars: Field Ballast",
+          "kind": "star",
+          "star": 2,
+          "x": 1,
+          "y": 1,
+          "requires": [
+            "s1"
+          ],
+          "cost": {
+            "fragments": 25
+          },
+          "effect": {
+            "max_nexus": 2,
+            "powers": [
+              "voidwar:star_orion_2"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "name": "3 Stars: Pressure Well",
+          "kind": "star",
+          "star": 3,
+          "x": 2,
+          "y": 1,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "fragments": 50,
+            "star_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_orion_3"
+            ]
+          },
+          "replaces": "s1"
+        },
+        {
+          "id": "s4",
+          "name": "4 Stars: Dead Weight",
+          "kind": "star",
+          "star": 4,
+          "x": 3,
+          "y": 1,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "fragments": 80,
+            "star_crystals": 2
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "voidwar:orion",
+                "item": "base:item_padded_vest"
+              }
+            ],
+            "powers": [
+              "voidwar:star_orion_4"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "name": "5 Stars: Anchored Line",
+          "kind": "star",
+          "star": 5,
+          "x": 4,
+          "y": 1,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "fragments": 120,
+            "star_crystals": 3
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_orion_5"
+            ],
+            "items": [
+              {
+                "card": "voidwar:orion",
+                "item": "voidwar:sig_orion"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "name": "6 Stars: The Horizon Closes",
+          "kind": "star",
+          "star": 6,
+          "x": 5,
+          "y": 1,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "fragments": 200,
+            "nova_crystals": 1
+          },
+          "effect": {
+            "powers": [
+              "voidwar:star_orion_6"
+            ]
+          }
+        },
+        {
+          "id": "b_blessing",
+          "name": "Blessing Star",
+          "kind": "bonus",
+          "x": 1,
+          "y": 0,
+          "requires": [
+            "s2"
+          ],
+          "cost": {
+            "gemstones": 40
+          },
+          "effect": {
+            "items": [
+              {
+                "card": "voidwar:event_horizon",
+                "item": "base:item_rime_rune"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_bounty",
+          "name": "Bounty Star",
+          "kind": "bonus",
+          "x": 2,
+          "y": 2,
+          "requires": [
+            "s3"
+          ],
+          "cost": {
+            "gemstones": 60
+          },
+          "effect": {
+            "rerolls": 1,
+            "perks": {
+              "power_options": 1
+            }
+          }
+        },
+        {
+          "id": "b_discovery",
+          "name": "Discovery Star",
+          "kind": "bonus",
+          "x": 3,
+          "y": 0,
+          "requires": [
+            "s4"
+          ],
+          "cost": {
+            "gemstones": 80
+          },
+          "effect": {
+            "acquire_items": [
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_unit"
+              },
+              {
+                "bucket": "base:syn_removal",
+                "item": "base:bonus_item_removal_spell"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b_wonder",
+          "name": "Wonder Star",
+          "kind": "bonus",
+          "x": 4,
+          "y": 2,
+          "requires": [
+            "s5"
+          ],
+          "cost": {
+            "gemstones": 100
+          },
+          "effect": {
+            "powers": [
+              "base:bonus_wonder_lockdown"
+            ]
+          }
+        },
+        {
+          "id": "b_legends",
+          "name": "Legend Star",
+          "kind": "bonus",
+          "x": 5,
+          "y": 0,
+          "requires": [
+            "s6"
+          ],
+          "cost": {
+            "gemstones": 150
+          },
+          "effect": {
+            "support_items": [
+              "base:bonus_legend_control"
+            ],
+            "items": [
+              {
+                "card": "voidwar:orion",
+                "item": "base:bonus_legend_control"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

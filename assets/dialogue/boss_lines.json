@@ -1,6 +1,21 @@
 {
  "schema_version": 1,
  "stops": {
+  "Aethurion": {
+   "intro": [
+    "Three armies on this world. You picked the wrong one.",
+    "Nobody leaves the Void War. Not even Aethurion."
+   ],
+   "phase": [
+    "All fronts: advance!"
+   ],
+   "defeat": [
+    "The front line... holds..."
+   ],
+   "win": [
+    "Another name for the war memorial."
+   ]
+  },
   "Almer of the Turning Wheel": {
    "intro": [
     "The Marches have their own rules. I am one of them.",
@@ -901,6 +916,21 @@
     "Thank you, thank you! Same time tomorrow!"
    ]
   },
+  "Nethryx": {
+   "intro": [
+    "Three armies on this world. You picked the wrong one.",
+    "Nobody leaves the Void War. Not even Nethryx."
+   ],
+   "phase": [
+    "All fronts: advance!"
+   ],
+   "defeat": [
+    "The front line... holds..."
+   ],
+   "win": [
+    "Another name for the war memorial."
+   ]
+  },
   "Nyx-7, Every Copy at Once": {
    "intro": [
     "You're in my network now.",
@@ -961,6 +991,21 @@
     "Crushed under stone."
    ]
   },
+  "Ostrag": {
+   "intro": [
+    "Three armies on this world. You picked the wrong one.",
+    "Nobody leaves the Void War. Not even Ostrag."
+   ],
+   "phase": [
+    "All fronts: advance!"
+   ],
+   "defeat": [
+    "The front line... holds..."
+   ],
+   "win": [
+    "Another name for the war memorial."
+   ]
+  },
   "Ourin the Timekeeper": {
    "intro": [
     "You trespass in a royal tomb.",
@@ -989,6 +1034,21 @@
    ],
    "win": [
     "Logged off."
+   ]
+  },
+  "Perfect Adaptation": {
+   "intro": [
+    "Three armies on this world. You picked the wrong one.",
+    "Nobody leaves the Void War. Not even Perfect Adaptation."
+   ],
+   "phase": [
+    "All fronts: advance!"
+   ],
+   "defeat": [
+    "The front line... holds..."
+   ],
+   "win": [
+    "Another name for the war memorial."
    ]
   },
   "Pip and Cinder": {
@@ -2476,6 +2536,21 @@
     "Entombed."
    ]
   },
+  "Vorath": {
+   "intro": [
+    "Three armies on this world. You picked the wrong one.",
+    "Nobody leaves the Void War. Not even Vorath."
+   ],
+   "phase": [
+    "All fronts: advance!"
+   ],
+   "defeat": [
+    "The front line... holds..."
+   ],
+   "win": [
+    "Another name for the war memorial."
+   ]
+  },
   "Vrell of the Hive": {
    "intro": [
     "Your world is small. Ours fell from the stars.",
@@ -2971,6 +3046,21 @@
    ],
    "win": [
     "Specimen collected."
+   ]
+  },
+  "The Void War": {
+   "intro": [
+    "Three armies on this world. You picked the wrong one.",
+    "Nobody leaves the Void War. Not even {name}."
+   ],
+   "phase": [
+    "All fronts: advance!"
+   ],
+   "defeat": [
+    "The front line... holds..."
+   ],
+   "win": [
+    "Another name for the war memorial."
    ]
   },
   "The Worldspine": {

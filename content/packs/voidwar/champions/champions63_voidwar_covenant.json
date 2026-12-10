@@ -1,0 +1,644 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "voidwar:champ_ostrag",
+      "name": "Ostrag",
+      "card": "voidwar:ostrag",
+      "region": "The Void War",
+      "homeland": "a scorched forge-ship of the Iron Covenant",
+      "description": "Ostrag was buried under a collapsed reactor and walked out three days later, still burning. Now he wears the reactor. Every blow that lands on his black and crimson armour feeds the furnace inside, and sooner or later the furnace has to let it out.",
+      "playstyle": "midrange",
+      "themes": [
+        "defence",
+        "removal"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "voidwar:starter_ostrag",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_cracked_reactor_core",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:iron_wall_squad",
+        "voidwar:overcharge"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:bulkhead_trooper",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Bulkhead Troopers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:forge_bastion"
+            ]
+          },
+          "text": "Add a Forge Bastion to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:coolant_flush",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Coolant Flushes start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_cracked_reactor_core"
+            ]
+          },
+          "text": "Unlock the Cracked Reactor Core relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:heat_sink_engineer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Heat Sink Engineers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:ostrag",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:thermoplasma_blast",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Thermoplasma Blasts start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:siege_walker",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Siege Walkers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_removal",
+        "base:syn_empower"
+      ],
+      "reward_cards": [
+        "voidwar:forge_bastion",
+        "voidwar:overcharge",
+        "voidwar:heavy_gunner"
+      ]
+    },
+    {
+      "id": "voidwar:champ_lyss",
+      "name": "Lyss",
+      "card": "voidwar:lyss",
+      "region": "The Void War",
+      "homeland": "a silent recon frigate of the Iron Covenant",
+      "description": "Lyss is the Covenant's ghost. Nobody sees her violet visor until the target is already marked, and by then there are five of her: four made of light, one who never misses. She doesn't fight wars. She ends them, one name at a time.",
+      "playstyle": "tempo",
+      "themes": [
+        "evasion",
+        "removal"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "voidwar:starter_lyss",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_phantom_rifle_scope",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:cloaked_sniper",
+        "voidwar:ghost_protocol"
+      ],
+      "level_rewards": [
+        {
+          "level": 1,
+          "reward": {
+            "powers": [
+              "voidwar:power_phantom_count"
+            ]
+          },
+          "text": "When you summon a Hologram, it counts toward Lyss's level-up."
+        },
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:optic_recon_drone",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Optic Recon Drones start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:holo_ambush"
+            ]
+          },
+          "text": "Add a Holo Ambush to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:target_painter",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Target Painters start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_phantom_rifle_scope"
+            ]
+          },
+          "text": "Unlock the Phantom Rifle Scope relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:silent_operative",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Silent Operatives start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:lyss",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:precision_shot",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Precision Shots start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:spectre_gunship",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Spectre Gunships start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_evasion",
+        "base:syn_removal",
+        "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "voidwar:holo_ambush",
+        "voidwar:overwatch_nest",
+        "voidwar:cloaked_sniper"
+      ]
+    },
+    {
+      "id": "voidwar:champ_draxon",
+      "name": "Draxon",
+      "card": "voidwar:draxon",
+      "region": "The Void War",
+      "homeland": "an orbital foundry of the Iron Covenant",
+      "description": "Draxon hasn't slept in a proper bed in nine years; his exoskeleton rocks him to sleep standing up. His drones never sleep at all. They fly out, find something useful, and bolt themselves onto whatever he is building next. Usually that is something enormous.",
+      "playstyle": "midrange",
+      "themes": [
+        "swarm",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "voidwar:starter_draxon",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_master_blueprint",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:heavy_loader",
+        "voidwar:factory_floor"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:servo_hound",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Servo Hounds start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:drone_bay"
+            ]
+          },
+          "text": "Add a Drone Bay to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:spare_part_crate",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Spare Part Crates start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_master_blueprint"
+            ]
+          },
+          "text": "Unlock the Master Blueprint relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:assembly_crane",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Assembly Cranes start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:draxon",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:welding_arc",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Welding Arcs start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:prototype_walker",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Prototype Walkers start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_swarm",
+        "base:syn_empower",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "voidwar:drone_bay",
+        "voidwar:rivet_storm",
+        "voidwar:field_fabricator"
+      ]
+    },
+    {
+      "id": "voidwar:champ_kaela",
+      "name": "Kaela",
+      "card": "voidwar:kaela",
+      "region": "The Void War",
+      "homeland": "a carrier deck in the upper atmosphere",
+      "description": "Kaela was grounded eleven times for flying too fast. She took that as a list of things to beat. In cobalt flight armour, two energy pistols on her hips and wings that fold like a knife, she chains manoeuvre into manoeuvre until the sky itself can't keep up.",
+      "playstyle": "tempo",
+      "themes": [
+        "spells",
+        "evasion"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "voidwar:starter_kaela",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_twin_pistol_holster",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:dive_bomber",
+        "voidwar:air_superiority"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:jet_wing_cadet",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Jet Wing Cadets start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:strafing_run"
+            ]
+          },
+          "text": "Add a Strafing Run to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:barrel_roll",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Barrel Rolls start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_twin_pistol_holster"
+            ]
+          },
+          "text": "Unlock the Twin Pistol Holster relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:sky_lancer",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Sky Lancers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:kaela",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:twin_pistols",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Twin Pistol Volleys start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:stormwing_interceptor",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Stormwing Interceptors start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_evasion",
+        "base:syn_assault"
+      ],
+      "reward_cards": [
+        "voidwar:strafing_run",
+        "voidwar:launch_rail",
+        "voidwar:evasive_loop"
+      ]
+    },
+    {
+      "id": "voidwar:champ_orion",
+      "name": "Orion",
+      "card": "voidwar:orion",
+      "region": "The Void War",
+      "homeland": "a gravity observatory at the edge of a black hole",
+      "description": "Orion keeps the Covenant's most dangerous experiment strapped to his arm: a gravity lens that can make a soldier weigh as much as a battleship. He is calm, patient and very polite. He has to be. When he loses his temper, the floor goes with it.",
+      "playstyle": "control",
+      "themes": [
+        "removal",
+        "defence"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "voidwar:starter_orion",
+      "progression": "base:default_levels",
+      "signature_relic": "voidwar:relic_pocket_singularity",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "voidwar:hammer_squad",
+        "voidwar:collapse_point"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:warden_sentinel",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Warden Sentinels start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "voidwar:gravity_lens"
+            ]
+          },
+          "text": "Add a Gravity Lens to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:grav_anchor",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Grav Anchors start with Insight Rune (also draw 1)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "voidwar:relic_pocket_singularity"
+            ]
+          },
+          "text": "Unlock the Pocket Singularity relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:mass_driver",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Mass Drivers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:orion",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:crushing_pull",
+                "item": "base:item_thrift_rune"
+              }
+            ]
+          },
+          "text": "Your Crushing Pulls start with Thrift Rune (cost 1 less)"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "voidwar:graviton_engine",
+                "item": "base:item_giants_pulse"
+              }
+            ]
+          },
+          "text": "Your Graviton Siege Engines start with Giant's Pulse (+3|+3 and Regeneration)"
+        }
+      ],
+      "synergies": [
+        "base:syn_lockdown",
+        "base:syn_removal",
+        "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "voidwar:gravity_lens",
+        "voidwar:anomaly_well",
+        "voidwar:collapse_point"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,819 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "voidwar:power_mark_aethurion",
+   "name": "Mark of the Solar Ascendant",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast a Formation, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "formation"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_vaelkor",
+   "name": "Mark of the Riftwalker",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Riftstep kills a unit, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "voidwar:riftstep"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_seralyth",
+   "name": "Mark of the Crystal Oracle",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you cast a spell with 2+ Prisms, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "prism",
+        "in": "landmarks"
+       },
+       "op": ">=",
+       "right": 2
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_malzareth",
+   "name": "Mark of the Broken Hierarch",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally's Barrier breaks, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_barrier_breaks",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_chronvel",
+   "name": "Mark of the Eternal Mind",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Recorded ally attacks, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "voidwar:recorded"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_vorath",
+   "name": "Mark of the Red Maw",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally with Gorge kills a unit, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "voidwar:gorge"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_xyra",
+   "name": "Mark of the Spore Queen",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an enemy with Spores dies, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "voidwar:spores"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_gorvax",
+   "name": "Mark of the Living Fortress",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Husk dies, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "husk"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_nethryx",
+   "name": "Mark of the Thinking Deep",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an Assimilated ally dies, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "voidwar:assimilated"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_sythrix",
+   "name": "Mark of Adaptation",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When the enemy plays a unit, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_ostrag",
+   "name": "Mark of the Revenant",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion survives damage, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_lyss",
+   "name": "Mark of the Phantom",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Hologram, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "hologram"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_draxon",
+   "name": "Mark of the Architect",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Graft, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_grafted",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_kaela",
+   "name": "Mark of the Skybreaker",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion attacks with 3+ Airspeed, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      },
+      {
+       "type": "event_unit_has_stacks",
+       "keyword": "voidwar:airspeed",
+       "value": 3
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_orion",
+   "name": "Mark of the Heavy Sky",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an enemy attacks, draw 1 (once a round).",
+   "abilities": [
+    {
+     "trigger": "enemy_attacks",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_aethurion_6",
+   "name": "Mark of the Coronation",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Give your champions Everywhere 1 Sunblade.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "ally_champions",
+       "keyword": "voidwar:sunblade",
+       "amount": 1,
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_vaelkor_6",
+   "name": "Mark of the Fractured Sky",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally attacks, grant it +1|+0 this round per Rift.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": {
+        "subtype_count": "rift",
+        "in": "landmarks"
+       },
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_seralyth_6",
+   "name": "Mark of Infinite Light",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grow a Prism if you have none.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "voidwar:prism_crystal"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "prism",
+        "in": "landmarks"
+       },
+       "op": "<",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_malzareth_6",
+   "name": "Mark of Ascendant Ruin",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion attacks, grant it Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_chronvel_6",
+   "name": "Mark of the Paradox",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion attacks, Record your allies.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "voidwar:recorded",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_vorath_6",
+   "name": "Mark of the Apex",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion attacks, grant your other allies Gorge this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "voidwar:gorge",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_xyra_6",
+   "name": "Mark of the Garden",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When an ally attacks, give the weakest enemy 1 Spores.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "weakest_enemy",
+       "keyword": "voidwar:spores",
+       "amount": 1,
+       "count_as": "spores_spread"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_gorvax_6",
+   "name": "Mark of the Siege Hive",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion blocks, give it 2 Carapace.",
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "event_unit",
+       "keyword": "voidwar:carapace",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_nethryx_6",
+   "name": "Mark of the Endless Mind",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion attacks, Assimilate the weakest enemy follower this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "steal_unit",
+       "target": "weakest_enemy_follower",
+       "until": "round_end",
+       "mark": "voidwar:assimilated"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_sythrix_6",
+   "name": "Mark of Perfection",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When the enemy casts a spell, your champions get +2|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "spell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_ostrag_6",
+   "name": "Mark of the Slag Tide",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion attacks, give your other allies 2 Heat.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "sequence",
+       "effects": [
+        {
+         "op": "add_stacks",
+         "target": "other_allies",
+         "keyword": "voidwar:heat",
+         "amount": 2
+        },
+        {
+         "op": "add_counter",
+         "counter": "heat_gained",
+         "amount": 2
+        }
+       ]
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_lyss_6",
+   "name": "Mark of the Silent Name",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Hologram dies, deal 1 to each Locked On enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1,
+       "with_keyword": "voidwar:locked_on"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "hologram"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_draxon_6",
+   "name": "Mark of the Foundry",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Grant your Linked allies Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "voidwar:linked",
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_kaela_6",
+   "name": "Mark of the Sound Barrier",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Create a Fleeting Thruster Burst.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "voidwar:thruster_burst",
+       "fleeting": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_mark_orion_6",
+   "name": "Mark of the Gravity Warden",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Give every enemy 1 Weighted.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_enemies",
+       "keyword": "voidwar:weighted",
+       "amount": 1,
+       "count_as": "weight_given"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

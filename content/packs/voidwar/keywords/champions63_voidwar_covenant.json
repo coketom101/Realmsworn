@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "voidwar:heat",
+      "name": "Heat",
+      "text": "Heat N: +N|+0. Round End: I lose half my Heat.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:heat",
+              "amount": {
+                "mul": [
+                  {
+                    "div": [
+                      {
+                        "stacks": "voidwar:heat"
+                      },
+                      2
+                    ]
+                  },
+                  -1
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "ai_value": 0.8,
+      "board_fx": "heat",
+      "stat_per_stack": {
+        "power": 1,
+        "health": 0
+      }
+    },
+    {
+      "id": "voidwar:locked_on",
+      "name": "Locked On",
+      "text": "A target your Holograms and snipers hunt first.",
+      "harmful": true,
+      "ai_value": -0.6,
+      "board_fx": "reticle"
+    },
+    {
+      "id": "voidwar:linked",
+      "name": "Linked",
+      "text": "Round End: I'm grafted into your strongest other ally.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "graft",
+              "target": "self"
+            }
+          ]
+        }
+      ],
+      "ai_value": 0.3,
+      "board_fx": "sparks"
+    },
+    {
+      "id": "voidwar:airspeed",
+      "name": "Airspeed",
+      "text": "Airspeed N: +N|+0. Round End: I lose all my Airspeed.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:airspeed",
+              "amount": {
+                "mul": [
+                  {
+                    "stacks": "voidwar:airspeed"
+                  },
+                  -1
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "ai_value": 0.6,
+      "board_fx": "wind",
+      "stat_per_stack": {
+        "power": 1,
+        "health": 0
+      }
+    },
+    {
+      "id": "voidwar:weighted",
+      "name": "Weighted",
+      "text": "Weighted N: -N|-0. Round Start: With 3+ Weighted, I'm Stunned.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "self"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stacks": "voidwar:weighted"
+              },
+              "op": ">=",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "stacking": true,
+      "harmful": true,
+      "ai_value": -1.0,
+      "board_fx": "chains",
+      "stat_per_stack": {
+        "power": -1,
+        "health": 0
+      }
+    }
+  ]
+}

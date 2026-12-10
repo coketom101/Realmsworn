@@ -17,7 +17,7 @@ B = VBatch("voidwar", "voidwar_ascendancy")
 CHAMP = cond("event_unit_is_champion")
 
 # ------------------------------------------------------------------------------------------------- faction keywords
-B.keyword("sunblade", "Sunblade", "Sunblade N: N solar blades orbit me. Formations fly them.",
+B.keyword("sunblade", "Sunblade", "Sunblade N: N solar blades orbit me (max 6). Formations fly them.",
           glyph="a ring of six small golden blades around a sun", look="halo", stacking=True, ai_value=0.6)
 RIFT_STRIKE = ab("on_attack", dmg("random_enemy_follower", {"stat": "power", "of": "self"}), ctr("riftstrikes"),
                  cond=[cmp(RIFTS, ">=", 1), cmp(N("enemies"), ">=", 1)])
@@ -57,14 +57,14 @@ B.form("aethurion", "Aethurion", 4, 3, 5, [],
        "armour and flowing white fabric, six golden solar blades orbiting him in a slow ring",
        level_up=lu("formations", 6, "aethurion_2"))
 B.form("aethurion_2", "Aethurion, Sunwright", 4, 4, 6, [],
-       "Round Start: I gain 1 Sunblade (max 6). Create a Fleeting Lance, Halo and Corona Formation. Level up: 15 "
+       "Round Start: +1 Sunblade (max 6). Create a Fleeting Lance, Halo and Corona Formation. Level up: 15 "
        "Formations.",
        [rs(GROW(), create(LANCE, fleeting=True), create(HALO, fleeting=True), create(CORONA, fleeting=True))],
        "the ivory and gold alien raising one hand as his six solar blades lock into a spear point aimed ahead",
        level_up=lu("formations", 15, "aethurion_3"))
 B.form("aethurion_3", "Aethurion, Solar Coronation", 4, 5, 7, ["spellshield"],
-       "Round Start: I gain 2 Sunblades (max 6). Create a Fleeting Lance, Halo and Corona Formation. When you cast a "
-       "Formation, deal 1 to the strongest enemy.",
+       "Round Start: +2 Sunblades and a Fleeting Lance, Halo and Corona. Formations also deal 1 to the strongest "
+       "enemy.",
        [rs(GROW(2), create(LANCE, fleeting=True), create(HALO, fleeting=True), create(CORONA, fleeting=True)),
         ab("spell_cast", dmg("strongest_enemy", 1), cond=[sub_is("formation"), HAS_ENEMY])],
        "the ivory and gold alien floating above a battlefield crowned by his six blades blazing like a small sun, "
@@ -81,7 +81,7 @@ B.spell("corona_formation", "Corona Formation", 2, "fast", "Deal 1 to every enem
                                                            "champions have.",
         [dmg("all_enemies", {"add": [1, {"div": [CHAMP_BLADES, 3]}]}), ctr("formations")], "rare",
         "six golden solar blades spiralling outward in a crown of fire over a battlefield", token=True, subtypes=FORM)
-B.unit("orbiting_shard", "Orbiting Shard", 2, 2, 2, [], "When summoned: Give your champions 1 Sunblade.",
+B.unit("orbiting_shard", "Orbiting Shard", 2, 2, 3, [], "When summoned: Give your champions 1 Sunblade.",
        [ab("on_summon", stacks("ally_champions", SUNBLADE, 1))], "common",
        "a floating golden crystal shard trailing light, circling a sun-temple column")
 B.unit("solar_acolyte", "Solar Acolyte", 3, 3, 3, [], "When you cast a Formation: Grant me +1|+1.",
@@ -106,7 +106,7 @@ B.unit("solar_colossus", "Solar Colossus", 7, 6, 8, [], "Round Start: Give your 
        "a colossal ivory and gold statue-like guardian with a sun disc for a face, golden blades orbiting it",
        subtypes=ASC)
 B.champion_spell("solar_coronation", "Solar Coronation", 5, "slow",
-                 "Give your champions 3 Sunblades. Create a Lance, Halo and Corona Formation in hand.",
+                 "Give your champions 3 Sunblades. Create a Lance, Halo and Corona Formation.",
                  [stacks("ally_champions", SUNBLADE, 3), create(LANCE), create(HALO), create(CORONA)],
                  "an ivory and gold alien lifting his arms as six golden blades form a blazing crown above him")
 # support (8)
@@ -192,7 +192,7 @@ ch = B.champion("vaelkor", "Vael'Kor", "The Riftwalker", VW, "the folded corrido
                 "Vael'Kor is the Ascendancy's quiet blade: obsidian armour cracked with violet light, limbs a little "
                 "too long, a face that never quite settles. Where it walks the air tears open, and an enemy on the "
                 "far side of the field learns too late that distance is a suggestion.",
-                "aggro", ["evasion", "removal"], "expert", ["elusive", "removal", "aggro"], ASCENDANT, "mirror")
+                "aggro", ["evasion", "removal"], "expert", ["evasion", "removal", "assault"], ASCENDANT, "mirror")
 B.form("vaelkor", "Vael'Kor", 3, 3, 3, [RIFTSTEP, "elusive"],
        "When summoned: Open a Rift. Level up: Riftstep strikes 4 times.",
        [ab("on_summon", OPEN())],
@@ -405,8 +405,8 @@ ch.stars = {
          gs(ctr("refractions", 2), GROWP())),
     2: S("Polished Facets", "Game Start: Gain 1 mana gem and create a Mirror Facet in hand.",
          gs(gem(), create(X + "mirror_facet"))),
-    3: S("Resonance", "When you cast a spell, grant your champions +1|+0 this round.",
-         ab("spell_cast", temp("ally_champions", 1, 0))),
+    3: S("Resonance", "Round End: Deal 1 to the strongest enemy for each Prism you have.",
+         re_(dmg("strongest_enemy", PRISMS), cond=HAS_ENEMY)),
     4: S("Crystal Garden", "Round Start: Grow a Prism if you have fewer than 3.",
          rs(GROWP(), cond=cmp(PRISMS, "<", 3))),
     5: S("Lit From Within", "When you cast a spell, grant your allies +0|+1.",
@@ -423,8 +423,8 @@ ch.mark3 = ("Mark of the Crystal Oracle", "She heard it before it happened.",
 ch.mark6 = ("Mark of Infinite Light", "One beam. A thousand paths.", "Round Start: Grow a Prism if you have none.",
             [rs(GROWP(), cond=cmp(PRISMS, "<", 1))])
 ch.item = dict(slug="focusing_shard", name="Focusing Shard", rarity="rare", slots=["unit"],
-               text="+0|+1. When you cast a spell, deal 1 to a random enemy.", power=0, health=1,
-               abilities=[ab("spell_cast", dmg("random_enemy", 1), cond=HAS_ENEMY)],
+               text="+1|+1. When summoned: Grow a Prism.", power=1, health=1,
+               abilities=[ab("on_summon", GROWP())],
                look="a small turquoise crystal shard in a silver setting, a beam of light bending through it",
                arch="spells")
 ch.level_items = level_items(("turquoise_seer", "Turquoise Seers", VEST), ("grow_crystal", "Grow Crystals", INSIGHT),
@@ -452,7 +452,7 @@ ch = B.champion("malzareth", "Mal'Zareth", "The Broken Hierarch", VW, "a shatter
                 "Mal'Zareth was the Ascendancy's high priest until he broke his own vows to win a war. The seven "
                 "seals that held his power in check are cracking one by one, and every crack makes him stronger. "
                 "His followers pray he stops before the last one. He has no intention of stopping.",
-                "aggro", ["growth", "defence"], "expert", ["aggro", "empower", "bulwark"], ASCENDANT, "crown")
+                "aggro", ["growth", "defence"], "expert", ["assault", "empower", "bulwark"], ASCENDANT, "crown")
 B.form("malzareth", "Mal'Zareth", 4, 3, 4, [WARD],
        "When my Barrier breaks: Grant me +2|+1. Level up: Break 3 Wards.",
        [ab("on_barrier_break", *BREAK)],
@@ -471,8 +471,8 @@ B.form("malzareth_3", "Mal'Zareth, Ascendant Ruin", 4, 9, 6, ["overwhelm", "fury
        [rs(dmg("self", 2)), ab("on_attack", dmg("all_enemies", 2))],
        "the hierarch with every seal broken, armour split open on red-gold light, swinging the vast floating blade "
        "through a collapsing cathedral")
-B.spell("break_the_seal", "Break the Seal", 1, "burst", "An ally loses 1 Ward. Grant it +3|+1.",
-        [stacks("chosen", WARD, -1), perm("chosen", 3, 1)], "common",
+B.spell("break_the_seal", "Break the Seal", 1, "burst", "An ally loses 1 Ward. Grant it +3|+2.",
+        [stacks("chosen", WARD, -1), perm("chosen", 3, 2)], "common",
         "a golden seal cracking in two with a burst of crimson light", target="ally_unit")
 B.unit("fractured_acolyte", "Fractured Acolyte", 2, 2, 2, [WARD], "When my Barrier breaks: Grant me +2|+0.",
        [ab("on_barrier_break", perm("self", 2, 0))], "common",
@@ -483,7 +483,7 @@ B.spell("hierarch_ward", "Ward of the Hierarch", 2, "burst", "Give an ally 1 War
 B.unit("crimson_zealot", "Crimson Zealot", 3, 3, 3, [], "When an ally's Barrier breaks: Grant me +1|+1.",
        [ab("ally_barrier_breaks", perm("self", 1, 1))], "common",
        "a frenzied alien zealot in crimson and black, eyes burning gold")
-B.spell("ruinous_cleave", "Ruinous Cleave", 3, "fast", "Deal 2 to an enemy, plus 1 for each Ward you broke this "
+B.spell("ruinous_cleave", "Ruinous Cleave", 2, "fast", "Deal 2 to an enemy, plus 1 for each Ward you broke this "
                                                        "battle (up to 4).",
         [dmg("chosen", {"add": [2, {"min": [C("wards_broken"), 4]}]})], "common",
         "a red-gold greatblade cleaving down from the sky", target="enemy_unit")
@@ -509,7 +509,7 @@ B.unit("seal_keeper", "Seal Keeper", 1, 1, 2, [WARD], "", [], "common",
 B.unit("blood_choir", "Blood Choir", 2, 2, 3, [], "When an ally's Barrier breaks: Draw 1 (once a round).",
        [ab("ally_barrier_breaks", draw(1), per_round=1)], "common",
        "a choir of crimson-robed aliens singing over a cracked altar", support=True)
-B.unit("zealous_initiate", "Zealous Initiate", 3, 3, 2, ["fury"], "", [], "common",
+B.unit("zealous_initiate", "Zealous Initiate", 3, 3, 3, ["fury"], "", [], "common",
        "a young alien initiate tearing a golden seal off her own armour", support=True)
 B.spell("reckless_vow", "Reckless Vow", 2, "burst", "Grant an ally +3|+0 and Overwhelm this round.",
         [temp("chosen", 3, 0), grant("chosen", "overwhelm", "round")], "common",
@@ -532,15 +532,15 @@ ch.deck = {X + "malzareth": 2, X + "ascendant_ruin": 2, X + "ruin_colossus": 2, 
            X + "seal_keeper": 2, X + "reckless_vow": 2}
 ch.reward_cards = [X + "penance_field", X + "shatterfall", X + "blood_choir"]
 ch.stars = {
-    1: S("Cracked Seal", "Game Start: Add 1 broken Ward toward my level-up. When an ally's Barrier breaks, grant it "
-                         "+1|+0.",
-         gs(ctr("wards_broken", 1)), ab("ally_barrier_breaks", perm("event_unit", 1, 0))),
+    1: S("Cracked Seal", "Game Start: Add 1 broken Ward toward my level-up. Round Start: Give your weakest ally 1 "
+                         "Ward.",
+         gs(ctr("wards_broken", 1)), rs(stacks("weakest_ally", WARD, 1))),
     2: S("Hierarch's Reliquary", "Game Start: Gain 1 mana gem and create a Ward of the Hierarch in hand.",
          gs(gem(), create(X + "hierarch_ward"))),
-    3: S("Sevenfold Sigil", "When you summon a champion, give it 2 Ward.",
-         ab("ally_summoned", stacks("event_unit", WARD, 2), cond=CHAMP)),
-    4: S("Glass Altar", "When an ally's Barrier breaks, deal 2 to the strongest enemy.",
-         ab("ally_barrier_breaks", dmg("strongest_enemy", 2), cond=HAS_ENEMY)),
+    3: S("Sevenfold Sigil", "Round Start: Give your champions without Ward 2 Ward.",
+         rs(stacks("ally_champions", WARD, 2, without_keyword=WARD))),
+    4: S("Glass Altar", "When an ally's Barrier breaks, it deals its Power to the strongest enemy.",
+         ab("ally_barrier_breaks", dmg("strongest_enemy", {"stat": "power", "of": "event_unit"}), cond=HAS_ENEMY)),
     5: S("Shared Ruin", "When an ally's Barrier breaks, grant your allies +1|+0 this round.",
          ab("ally_barrier_breaks", temp("all_allies", 1, 0))),
     6: S("Ruin Unbound", "When your champion's Barrier breaks, deal 3 to every enemy.",
@@ -583,7 +583,7 @@ ch = B.champion("chronvel", "Chron'Vel", "The Eternal Mind", VW, "an observatory
                 "Chron'Vel is older than the Ascendancy, older perhaps than the stars it was born under. Bronze "
                 "rings of celestial clockwork turn around its pale body, and every one of them is a memory. What "
                 "happened once can happen again, if Chron'Vel decides it should. It usually decides it should.",
-                "combo", ["swarm", "growth"], "expert", ["engine", "aggro", "empower"], ASCENDANT, "spiral")
+                "combo", ["swarm", "growth"], "expert", ["engine", "assault", "empower"], ASCENDANT, "spiral")
 B.form("chronvel", "Chron'Vel", 4, 2, 5, [],
        "When an ally attacks: Record it. Level up: 5 Replays.",
        [ab("ally_attacks", REC("event_unit"))],
@@ -597,8 +597,8 @@ B.form("chronvel_2", "Chron'Vel, Keeper of Hours", 4, 3, 6, [],
        "repeating their strikes around it",
        level_up=lu("replays", 12, "chronvel_3"))
 B.form("chronvel_3", "Chron'Vel, Temporal Paradox", 4, 4, 7, ["spellshield"],
-       "When an ally attacks: Record it. Round Start: Record your allies. When I level up: Your When summoned "
-       "effects happen twice this battle.",
+       "When an ally attacks, Record it. Round Start: Record your allies. From now on, When summoned effects "
+       "happen twice.",
        [ab("ally_attacks", REC("event_unit")), rs(REC("all_allies")),
         ab("champion_levels_up", op("echo", trigger="on_summon", amount=1),
            cond=cond("event_card_is", card=X + "chronvel_3"), per_game=1)],
@@ -635,7 +635,7 @@ B.unit("hour_acolyte", "Hour Acolyte", 1, 1, 2, [], "When summoned: Record your 
 B.unit("bronze_chronicler", "Bronze Chronicler", 2, 2, 3, [], "Round End: Draw 1 if an ally attacked this round.",
        [re_(draw(1), cond=cmp(C("attacks_round"), ">=", 1))], "common",
        "an alien scribe writing on a scroll of bronze foil that rewinds itself", subtypes=ASC, support=True)
-B.spell("stilled_moment", "Stilled Moment", 3, "fast", "Stun an enemy.", [stun("chosen")], "common",
+B.spell("stilled_moment", "Stilled Moment", 3, "fast", "Stun an enemy. Draw 1.", [stun("chosen"), draw(1)], "common",
         "an enemy soldier frozen mid-swing in a sphere of deep-blue still time", target="enemy_unit", support=True)
 B.unit("deep_blue_archivist", "Deep Blue Archivist", 4, 3, 5, [], "Round Start: Record your weakest ally.",
        [rs(REC("weakest_ally"))], "common",
@@ -662,8 +662,8 @@ ch.stars = {
     2: S("Pocket Orrery", "Game Start: Gain 1 mana gem and create a Second Hand in hand.",
          gs(gem(), create(X + "second_hand"))),
     3: S("Long Memory", "Round End: Record your strongest ally.", re_(REC("strongest_ally"))),
-    4: S("Echo Chamber", "Game Start: Your When summoned effects happen twice this battle.",
-         gs(op("echo", trigger="on_summon", amount=1))),
+    4: S("Echo Chamber", "When a Recorded ally dies, draw 1 and Record your strongest ally.",
+         ab("ally_dies", draw(1), REC("strongest_ally"), cond=cond("event_unit_has_keyword", keyword=RECORDED))),
     5: S("Synchronised Hours", "Round Start: Grant your Recorded allies +1|+1.",
          rs(perm("all_allies", 1, 1, with_keyword=RECORDED))),
     6: S("Paradox Engine", "Round End: Record your allies.", re_(REC("all_allies"))),

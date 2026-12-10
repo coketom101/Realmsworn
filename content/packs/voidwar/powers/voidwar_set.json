@@ -1,0 +1,237 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "voidwar:power_orbital_drop",
+   "name": "Orbital Drop",
+   "rarity": "common",
+   "archetype": "voidwar",
+   "universal": true,
+   "synergies": [
+    "base:syn_swarm"
+   ],
+   "text": "Game Start: Summon 2 Scrap Drones.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "voidwar:scrap_drone",
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_holo_screen",
+   "name": "Holo Screen",
+   "rarity": "rare",
+   "archetype": "voidwar",
+   "universal": true,
+   "synergies": [
+    "base:syn_evasion"
+   ],
+   "text": "When you summon a champion, summon a Phantom Decoy.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "voidwar:phantom_decoy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_champion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_crystal_resonance",
+   "name": "Crystal Resonance",
+   "rarity": "rare",
+   "archetype": "voidwar",
+   "universal": true,
+   "synergies": [
+    "base:syn_spells"
+   ],
+   "text": "When you cast a spell, grant your Ascendant allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round",
+       "with_subtype": "ascendant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_hive_spawning",
+   "name": "Hive Spawning",
+   "rarity": "rare",
+   "archetype": "voidwar",
+   "universal": true,
+   "synergies": [
+    "base:syn_death"
+   ],
+   "text": "When an ally dies, summon a Volatile Husk.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "voidwar:volatile_husk"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_card_subtype",
+        "subtype": "husk"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_gravity_well",
+   "name": "Gravity Well",
+   "rarity": "rare",
+   "archetype": "voidwar",
+   "universal": true,
+   "synergies": [
+    "base:syn_lockdown"
+   ],
+   "text": "Round End: Each enemy with Weighted gets 1 more.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_enemies",
+       "keyword": "voidwar:weighted",
+       "amount": 1,
+       "with_keyword": "voidwar:weighted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_three_fronts",
+   "name": "Three Fronts",
+   "rarity": "epic",
+   "archetype": "voidwar",
+   "universal": true,
+   "synergies": [
+    "base:syn_empower"
+   ],
+   "text": "Round Start: If you have an ally of each Void War faction, grant your allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "covenant"
+       },
+       "op": ">=",
+       "right": 1
+      },
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "ascendant"
+       },
+       "op": ">=",
+       "right": 1
+      },
+      {
+       "type": "compare",
+       "left": {
+        "subtype_count": "brood"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_reactor_overcharge",
+   "name": "Reactor Overcharge",
+   "rarity": "common",
+   "archetype": "voidwar",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "Game Start: Give your champions Everywhere 3 Heat.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "ally_champions",
+       "keyword": "voidwar:heat",
+       "amount": 3,
+       "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voidwar:power_total_war",
+   "name": "Total War",
+   "rarity": "legendary",
+   "archetype": "voidwar",
+   "universal": true,
+   "synergies": [
+    "base:syn_assault"
+   ],
+   "text": "Game Start: Buffs and keywords you give allies for a round stay for good.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "buffs",
+       "rule": "stay",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

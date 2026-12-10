@@ -54,21 +54,21 @@ ch = B.champion("ostrag", "Ostrag", "The Iron Revenant", VW, "a scorched forge-s
                 "and sooner or later the furnace has to let it out.",
                 "midrange", ["defence", "removal"], "beginner", ["bulwark", "removal", "empower"], COVENANT, "anvil")
 B.form("ostrag", "Ostrag", 4, 3, 6, ["tough"],
-       "When I take damage: Gain that much Heat. When I'm struck: Deal 1 to the striker. Level up: 8 Heat gained.",
+       "Damage I take becomes Heat. When I'm struck: Deal 1 to the striker. Level up: 8 Heat gained.",
        [ab("on_damaged", GAIN_HEAT), ab("on_struck", dmg("event_unit", 1))],
        "a hulking soldier in scorched black and crimson powered armour, bare scarred head, orange heat vents glowing "
        "on the shoulders, a massive barrel cannon on one forearm and an oversized riveted gauntlet on the other",
        level_up=lu("heat_gained", 8, "ostrag_2"))
 B.form("ostrag_2", "Ostrag, Thermal Core", 4, 4, 7, ["tough"],
-       "When I take damage: Gain that much Heat. When I'm struck: Deal my Heat to the striker. Level up: 20 Heat "
+       "Damage I take becomes Heat. When I'm struck: Deal my Heat to the striker. Level up: 20 Heat "
        "gained.",
        [ab("on_damaged", GAIN_HEAT), ab("on_struck", dmg("event_unit", {"stacks": HEAT}))],
        "the hulking black and crimson armoured soldier with his chest plate open on a white-hot reactor core, heat "
        "haze rolling off him, cannon glowing",
        level_up=lu("heat_gained", 20, "ostrag_3"))
 B.form("ostrag_3", "Ostrag, Meltdown Protocol", 4, 5, 8, ["tough", "overwhelm"],
-       "When I take damage: Gain that much Heat. When I'm struck: Deal my Heat to the striker. Round End: With 8+ "
-       "Heat, deal my Heat to every enemy.",
+       "Damage I take becomes Heat. When struck: Deal my Heat to the striker. Round End: At 8+, deal it to "
+       "every enemy.",
        [ab("on_damaged", GAIN_HEAT), ab("on_struck", dmg("event_unit", {"stacks": HEAT})),
         re_(dmg("all_enemies", {"stacks": HEAT}), cond=stacks_at_least(HEAT, 8))],
        "the armoured soldier in the middle of a reactor meltdown, armour plates glowing cherry red and peeling open, "
@@ -86,7 +86,7 @@ B.unit("bulkhead_trooper", "Bulkhead Trooper", 2, 2, 4, [], "When I'm struck: De
 B.unit("heat_sink_engineer", "Heat Sink Engineer", 3, 3, 3, [], "Round Start: Give your strongest ally 2 Heat.",
        [rs(HEAT_UP("strongest_ally", 2))], "common",
        "an engineer in a heat-proof suit attaching glowing cooling fins to a giant armour suit")
-B.spell("thermoplasma_blast", "Thermoplasma Blast", 3, "slow",
+B.spell("thermoplasma_blast", "Thermoplasma Blast", 2, "slow",
         "Deal 3 to an enemy, plus the Heat of your strongest ally.",
         [dmg("chosen", {"add": [3, {"stacks": HEAT, "of": "strongest_ally"}]})], "rare",
         "a beam of orange thermoplasma roaring from an arm cannon across a ruined street", target="enemy_unit")
@@ -109,17 +109,17 @@ B.champion_spell("meltdown_protocol", "Meltdown Protocol", 4, "slow",
 B.unit("shield_line_recruit", "Shield Line Recruit", 1, 2, 2, [], "When summoned: Give your champions 1 Heat.",
        [ab("on_summon", HEAT_UP("ally_champions", 1))], "common",
        "a nervous young recruit in oversized grey armour gripping a riot shield", support=True)
-B.unit("field_medic", "Covenant Field Medic", 2, 2, 3, [], "Round End: Heal your champions 2.",
-       [re_(heal("ally_champions", 2))], "common",
+B.unit("field_medic", "Covenant Field Medic", 2, 2, 3, [], "Round End: Heal your champions 2 and give them 1 Heat.",
+       [re_(heal("ally_champions", 2), HEAT_UP("ally_champions", 1))], "common",
        "a combat medic in white-striped armour spraying repair foam on a dented chest plate", support=True)
-B.spell("overcharge", "Overcharge", 2, "fast", "Double an ally's Heat.",
+B.spell("overcharge", "Overcharge", 1, "fast", "Double an ally's Heat.",
         [HEAT_UP("chosen", {"stacks": HEAT, "of": "chosen"})], "rare",
         "warning lights flashing red on a reactor gauge as the needle swings past the limit", target="ally_unit",
         support=True)
 B.unit("heavy_gunner", "Heavy Gunner", 4, 4, 5, [], "When I'm struck: Deal 2 to the striker.",
        [ab("on_struck", dmg("event_unit", 2))], "common",
        "a heavy gunner in bulky armour firing a rotary cannon from the hip, shell casings flying", support=True)
-B.spell("vent_exhaust", "Vent Exhaust", 3, "fast", "An ally spends its Heat to deal that much to an enemy.",
+B.spell("vent_exhaust", "Vent Exhaust", 2, "fast", "An ally spends its Heat to deal that much to an enemy.",
         [op("spend_stacks", target="chosen", keyword=HEAT, effects=[dmg("chosen2", {"spent": True})])], "common",
         "a jet of orange exhaust blasting from shoulder vents into an oncoming enemy",
         targets=["ally_unit", "enemy_unit"], support=True)
@@ -142,8 +142,8 @@ ch.stars = {
          gs(ctr("heat_gained", 3)), ab("enemy_attacks", HEAT_UP("ally_champions", 1))),
     2: S("Coolant Reserve", "Game Start: Gain 1 mana gem and create a Coolant Flush in hand.",
          gs(gem(), create(X + "coolant_flush"))),
-    3: S("Furnace Heart", "When an ally survives damage, give it 2 Heat.",
-         ab("ally_survives_damage", HEAT_UP("event_unit", 2))),
+    3: S("Furnace Heart", "When an ally blocks, your champions gain 2 Heat.",
+         ab("ally_blocks", HEAT_UP("ally_champions", 2))),
     4: S("Heat-Hardened", "Round Start: Grant your allies with Heat Tough.",
          rs(grant("all_allies", "tough", with_keyword=HEAT))),
     5: S("Thermal Convoy", "When you summon an ally, give it 2 Heat.",
@@ -151,14 +151,15 @@ ch.stars = {
     6: S("Reactor Unbound", "Round End: Your champions spend their Heat to deal that much to every enemy.",
          re_(op("spend_stacks", target="ally_champions", keyword=HEAT, effects=[dmg("all_enemies", {"spent": True})]))),
 }
-ch.sig = ("Crimson Reactor Gauntlet", 2, 2, ["tough"])
-ch.relic = ("Cracked Reactor Core", "When you summon a champion, give it 4 Heat.",
-            [ab("ally_summoned", HEAT_UP("event_unit", 4), cond=CHAMP)])
+ch.sig = ("Crimson Reactor Gauntlet", 3, 2, ["overwhelm"])
+ch.relic = ("Cracked Reactor Core", "When your champion survives damage, give it 2 more Heat.",
+            [ab("ally_survives_damage", HEAT_UP("event_unit", 2), cond=CHAMP)])
 ch.mark3 = ("Mark of the Revenant", "They buried him in a reactor. He kept it.",
             "When your champion survives damage, draw 1 (once a round).",
             [ab("ally_survives_damage", draw(1), cond=CHAMP, per_round=1)])
 ch.mark6 = ("Mark of the Slag Tide", "The ground melts where he has stood.",
-            "When an ally attacks, give it 1 Heat.", [ab("ally_attacks", stacks("event_unit", HEAT, 1))])
+            "When your champion attacks, give your other allies 2 Heat.",
+            [ab("ally_attacks", HEAT_UP("other_allies", 2), cond=CHAMP)])
 ch.item = dict(slug="slag_plating", name="Slag Plating", rarity="rare", slots=["unit"],
                text="+0|+2. When I take damage, gain 1 Heat.", power=0, health=2,
                abilities=[ab("on_damaged", stacks("self", HEAT, 1))],
@@ -190,7 +191,7 @@ ch = B.champion("lyss", "Lyss", "Phantom Protocol", VW, "a silent recon frigate 
                 "Lyss is the Covenant's ghost. Nobody sees her violet visor until the target is already marked, and "
                 "by then there are five of her: four made of light, one who never misses. She doesn't fight wars. "
                 "She ends them, one name at a time.",
-                "tempo", ["evasion", "removal"], "intermediate", ["elusive", "removal", "swarm"], COVENANT, "eye")
+                "tempo", ["evasion", "removal"], "intermediate", ["evasion", "removal", "swarm"], COVENANT, "eye")
 B.form("lyss", "Lyss", 3, 3, 2, ["elusive"],
        "When summoned: Lock On the strongest enemy. When I strike the enemy Nexus: Summon a Phantom Decoy. "
        "Level up: Summon 5 Holograms.",
@@ -454,23 +455,23 @@ ch = B.champion("kaela", "Kaela", "Skybreaker", VW, "a carrier deck in the upper
                 "Kaela was grounded eleven times for flying too fast. She took that as a list of things to beat. In "
                 "cobalt flight armour, two energy pistols on her hips and wings that fold like a knife, she chains "
                 "manoeuvre into manoeuvre until the sky itself can't keep up.",
-                "tempo", ["spells", "evasion"], "expert", ["spells", "elusive", "aggro"], COVENANT, "blade")
+                "tempo", ["spells", "evasion"], "expert", ["spells", "evasion", "assault"], COVENANT, "blade")
 B.form("kaela", "Kaela", 3, 2, 3, ["quick_attack"],
-       "When you cast a spell: I get 1 Airspeed. When I attack with 3+ Airspeed: Deal 1 to every enemy. "
-       "Level up: Cast 6 spells.",
+       "When you cast a spell: I get 1 Airspeed. Attack: With 3+ Airspeed, deal 1 to every enemy. Level up: "
+       "Cast 6 spells.",
        [ab("spell_cast", SPEED()), ab("on_attack", dmg("all_enemies", 1), cond=stacks_at_least(MOMENTUM, 3))],
        "a young woman in lightweight cobalt and silver flight armour with folded propulsion wings, two energy "
        "pistols with cobalt light on her hips, short silver hair whipped by wind",
        level_up=lu("spells_cast", 6, "kaela_2"))
 B.form("kaela_2", "Kaela, Afterburner", 3, 3, 4, ["quick_attack", "elusive"],
-       "When you cast a spell: I get 1 Airspeed. When I attack: Deal 1 to every enemy for each 2 Airspeed. Level up: "
-       "Cast 15 spells.",
+       "When you cast a spell: I get 1 Airspeed. Attack: Deal 1 to every enemy per 2 Airspeed. Level up: Cast 15 "
+       "spells.",
        [ab("spell_cast", SPEED()), ab("on_attack", dmg("all_enemies", {"div": [{"stacks": MOMENTUM}, 2]}))],
        "the cobalt-armoured flier diving through cloud with wings flared and both pistols firing streaks of light",
        level_up=lu("spells_cast", 15, "kaela_3"))
 B.form("kaela_3", "Kaela, Atmospheric Collapse", 3, 4, 5, ["quick_attack", "elusive"],
-       "When you cast a spell: I get 2 Airspeed. When I attack: Deal 1 to every enemy per 2 Airspeed, then with 4+ "
-       "Airspeed Rally (once a round).",
+       "When you cast a spell: I get 2 Airspeed. Attack: Deal 1 to every enemy per 2 Airspeed. At 4+, Rally "
+       "(once a round).",
        [ab("spell_cast", SPEED(2)), ab("on_attack", dmg("all_enemies", {"div": [{"stacks": MOMENTUM}, 2]})),
         ab("on_attack", rally(), cond=stacks_at_least(MOMENTUM, 4), per_round=1)],
        "the cobalt-armoured flier breaking the sound barrier straight down, a ring of shattered cloud and lightning "
@@ -484,9 +485,10 @@ B.spell("barrel_roll", "Barrel Roll", 1, "burst", "Grant an ally Elusive this ro
 B.spell("twin_pistols", "Twin Pistol Volley", 2, "fast", "Deal 2 to an enemy and 1 to another enemy.",
         [dmg("chosen", 2), dmg("chosen2", 1)], "common",
         "two cobalt energy pistols firing crossing streaks of light", targets=["enemy_unit", "enemy_unit"])
-B.spell("strafing_run", "Strafing Run", 3, "fast", "Deal 1 to every enemy.", [dmg("all_enemies", 1)], "common",
+B.spell("strafing_run", "Strafing Run", 3, "fast", "Deal 1 to every enemy. Grant your allies +1|+0 this round.",
+        [dmg("all_enemies", 1), temp("all_allies", 1, 0)], "common",
         "a line of cobalt pistol shots stitching across an enemy trench from above")
-B.unit("jet_wing_cadet", "Jet Wing Cadet", 2, 2, 2, [], "When you cast a spell: Grant me +1|+0 this round.",
+B.unit("jet_wing_cadet", "Jet Wing Cadet", 2, 2, 3, [], "When you cast a spell: Grant me +1|+0 this round.",
        [ab("spell_cast", temp("self", 1, 0))], "common",
        "an eager flight cadet in a cobalt practice suit, wings half open, grinning")
 B.unit("sky_lancer", "Sky Lancer", 4, 4, 3, ["elusive"], "When summoned: Create a Thruster Burst in hand.",
@@ -518,8 +520,8 @@ B.spell("evasive_loop", "Evasive Loop", 2, "fast", "Grant an ally Barrier and El
 B.spell("air_superiority", "Air Superiority", 5, "slow", "Grant your allies Elusive and +2|+0 this round.",
         [grant("all_allies", "elusive", "round"), temp("all_allies", 2, 0)], "rare",
         "a squadron of cobalt fliers in formation above burning clouds", support=True)
-B.spell("tracer_rounds", "Tracer Rounds", 1, "burst", "Deal 1 to an enemy. Give your champions 1 Airspeed.",
-        [dmg("chosen", 1), stacks("ally_champions", MOMENTUM, 1)], "common",
+B.spell("tracer_rounds", "Tracer Rounds", 1, "burst", "Deal 2 to an enemy. Give your champions 1 Airspeed.",
+        [dmg("chosen", 2), stacks("ally_champions", MOMENTUM, 1)], "common",
         "a short burst of glowing cobalt tracer rounds", target="enemy_unit", support=True)
 B.unit("hangar_crew", "Hangar Crew", 2, 2, 3, [], "Round Start: Create a Fleeting Barrel Roll in hand.",
        [rs(create(X + "barrel_roll", fleeting=True))], "common",
@@ -557,8 +559,8 @@ ch.mark3 = ("Mark of the Skybreaker", "Grounded eleven times. Caught never.",
 ch.mark6 = ("Mark of the Sound Barrier", "You hear her after she has gone.",
             "Round Start: Create a Fleeting Thruster Burst in hand.", [rs(create(X + "thruster_burst", fleeting=True))])
 ch.item = dict(slug="afterburner_jets", name="Afterburner Jets", rarity="rare", slots=["unit"],
-               text="+1|+0. When you cast a spell, grant me +1|+0 this round.", power=1, health=0,
-               abilities=[ab("spell_cast", temp("self", 1, 0))],
+               text="+1|+0. Attack: I get 2 Airspeed.", power=1, health=0,
+               abilities=[ab("on_attack", stacks("self", MOMENTUM, 2))],
                look="a pair of compact cobalt jet thrusters with blue flame at the nozzles", arch="spells")
 ch.level_items = level_items(("jet_wing_cadet", "Jet Wing Cadets", VEST), ("barrel_roll", "Barrel Rolls", INSIGHT),
                              ("sky_lancer", "Sky Lancers", WHET), ("twin_pistols", "Twin Pistol Volleys", THRIFT),
@@ -590,21 +592,20 @@ ch = B.champion("orion", "Orion", "The Gravity Warden", VW, "a gravity observato
                 "When he loses his temper, the floor goes with it.",
                 "control", ["removal", "defence"], "expert", ["lockdown", "removal", "bulwark"], COVENANT, "spiral")
 B.form("orion", "Orion", 4, 3, 5, [],
-       "Round Start: Give the strongest enemy 1 Weighted. When an enemy attacks: Give it 1 Weighted. Level up: Give "
-       "8 Weighted.",
+       "Round Start: Give the strongest enemy 1 Weighted. Enemy attackers get 1 Weighted. Level up: Give 8 "
+       "Weighted.",
        [rs(WEIGH("strongest_enemy"), cond=HAS_ENEMY), ab("enemy_attacks", WEIGH("event_unit"))],
        "a tall composed man in advanced graphite armour with emerald gravity coils at the joints, a heavy "
        "ring-shaped gravity projector on his right arm bending the light around it",
        level_up=lu("weight_given", 8, "orion_2"))
 B.form("orion_2", "Orion, Singularity Keeper", 4, 4, 6, [],
-       "Round Start: Give every enemy 1 Weighted. When an enemy attacks: Give it 1 Weighted. Level up: Give 20 "
-       "Weighted.",
+       "Round Start: Give every enemy 1 Weighted. Enemy attackers get 1 Weighted. Level up: Give 20 Weighted.",
        [rs(WEIGH("all_enemies"), cond=HAS_ENEMY), ab("enemy_attacks", WEIGH("event_unit"))],
        "the graphite-armoured warden holding a small emerald singularity above his palm, rubble floating around him",
        level_up=lu("weight_given", 20, "orion_3"))
 B.form("orion_3", "Orion, Event Horizon", 4, 5, 7, ["tough"],
-       "Round Start: Give every enemy 1 Weighted. When an enemy attacks: Give it 1 Weighted. Round End: Kill each "
-       "enemy with 0 Power.",
+       "Round Start: Give every enemy 1 Weighted. Enemy attackers get 1 Weighted. Round End: Kill each enemy "
+       "with 0 Power.",
        [rs(WEIGH("all_enemies"), cond=HAS_ENEMY), ab("enemy_attacks", WEIGH("event_unit")),
         re_(op("kill", target="all_enemies", max_power=0))],
        "the graphite-armoured warden standing before a vast emerald-rimmed black sphere that swallows the "
@@ -614,10 +615,9 @@ B.spell("grav_anchor", "Grav Anchor", 1, "burst", "Give an enemy 2 Weighted.", [
 B.spell("compression_field", "Compression Field", 3, "slow", "Give every enemy 1 Weighted. Draw 1.",
         [WEIGH("all_enemies"), draw(1)], "rare",
         "an emerald dome of bent space pressing a whole squad to their knees")
-B.spell("gravity_lens", "Gravity Lens", 3, "fast", "The strongest enemy is pulled into another enemy: they strike "
-                                                   "each other.",
-        [op("discord", amount=1)], "rare",
-        "two enemy soldiers dragged into each other by a twisting emerald lens of gravity")
+B.spell("gravity_lens", "Gravity Lens", 3, "fast", "Give the strongest enemy 2 Weighted. Deal 2 to the weakest enemy.",
+        [WEIGH("strongest_enemy", 2), dmg("weakest_enemy", 2)], "rare",
+        "a twisting emerald lens of gravity bending two enemy soldiers towards the ground")
 B.unit("warden_sentinel", "Warden Sentinel", 3, 2, 5, [], "When summoned: Give the strongest enemy 1 Weighted.",
        [ab("on_summon", WEIGH("strongest_enemy"), cond=HAS_ENEMY)], "common",
        "a graphite-armoured guard with an emerald field projector on a tall staff")
@@ -627,8 +627,8 @@ B.unit("mass_driver", "Mass Driver", 4, 4, 4, [], "When I strike a unit: Give it
 B.landmark("anomaly_well", "Anomaly Well", 3, "Round Start: Give a random enemy 1 Weighted.",
            [rs(WEIGH("random_enemy"), cond=HAS_ENEMY)], "rare",
            "a crater where the air bends inward around a tiny floating emerald point")
-B.spell("crushing_pull", "Crushing Pull", 4, "fast", "Deal 2 to an enemy, plus 2 for each Weighted it has.",
-        [dmg("chosen", {"add": [2, {"mul": [2, {"stacks": WEIGHTED, "of": "chosen"}]}]})], "common",
+B.spell("crushing_pull", "Crushing Pull", 3, "fast", "Give an enemy 1 Weighted, then deal 2 plus 2 per Weighted it has.",
+        [WEIGH("chosen"), dmg("chosen", {"add": [2, {"mul": [2, {"stacks": WEIGHTED, "of": "chosen"}]}]})], "common",
         "an armoured enemy crumpling into the floor under an invisible emerald weight", target="enemy_unit")
 B.unit("graviton_engine", "Graviton Siege Engine", 7, 6, 8, [], "When summoned: Give every enemy 1 Weighted.",
        [ab("on_summon", WEIGH("all_enemies"))], "epic",
@@ -641,15 +641,15 @@ B.champion_spell("event_horizon", "Event Horizon", 6, "slow",
 B.unit("field_surveyor", "Field Surveyor", 1, 1, 2, [], "When summoned: Give the weakest enemy 1 Weighted.",
        [ab("on_summon", WEIGH("weakest_enemy"), cond=HAS_ENEMY)], "common",
        "a surveyor with an emerald gravimeter on a tripod", support=True)
-B.spell("gravity_grenade", "Gravity Grenade", 2, "burst", "Deal 1 to an enemy and give it 1 Weighted.",
-        [dmg("chosen", 1), WEIGH("chosen")], "common", "a small grenade bursting into a swirl of emerald force",
+B.spell("gravity_grenade", "Gravity Grenade", 2, "burst", "Deal 2 to an enemy and give it 1 Weighted.",
+        [dmg("chosen", 2), WEIGH("chosen")], "common", "a small grenade bursting into a swirl of emerald force",
         target="enemy_unit", support=True)
 B.unit("tether_drone", "Tether Drone", 2, 2, 2, [], "Round End: Give the strongest enemy 1 Weighted.",
        [re_(WEIGH("strongest_enemy"), cond=HAS_ENEMY)], "common",
        "a small graphite drone trailing an emerald tether beam", support=True)
 B.unit("graviton_shieldbearer", "Graviton Shieldbearer", 3, 2, 6, ["tough"], "", [], "common",
        "a soldier with a shield that bends incoming bullets into a ring around it", support=True)
-B.spell("inertia_lock", "Inertia Lock", 4, "fast", "Stun an enemy and give it 1 Weighted.",
+B.spell("inertia_lock", "Inertia Lock", 3, "fast", "Stun an enemy and give it 1 Weighted.",
         [stun("chosen"), WEIGH("chosen")], "rare", "an enemy frozen mid-stride in an emerald field",
         target="enemy_unit", support=True)
 B.spell("orbital_survey", "Orbital Survey", 2, "slow", "Draw 1. Give the strongest enemy 1 Weighted.",
@@ -682,9 +682,9 @@ ch.stars = {
 ch.sig = ("Emerald Graviton Lance", 2, 2, ["challenger"])
 ch.relic = ("Pocket Singularity", "Round Start: Give the weakest enemy 1 Weighted. Draw 1 if every enemy has some.",
             [rs(WEIGH("weakest_enemy"), cond=HAS_ENEMY)])
-ch.mark3 = ("Mark of the Warden", "He is very polite. The floor is not.",
+ch.mark3 = ("Mark of the Heavy Sky", "He is very polite. The floor is not.",
             "When an enemy attacks, draw 1 (once a round).", [ab("enemy_attacks", draw(1), per_round=1)])
-ch.mark6 = ("Mark of the Event Horizon", "Nothing comes back. Not even the light.",
+ch.mark6 = ("Mark of the Gravity Warden", "Nothing comes back. Not even the light.",
             "Round Start: Give every enemy 1 Weighted.", [rs(WEIGH("all_enemies"))])
 ch.item = dict(slug="graviton_coil", name="Graviton Coil", rarity="rare", slots=["unit"],
                text="+0|+2. When I strike a unit, give it 1 Weighted.", power=0, health=2,

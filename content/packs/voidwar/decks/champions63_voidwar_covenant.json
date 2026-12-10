@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "voidwar:starter_ostrag",
+      "name": "The Iron Revenant (starter)",
+      "champion": "voidwar:ostrag",
+      "format": "starter",
+      "cards": {
+        "voidwar:ostrag": 2,
+        "voidwar:meltdown_protocol": 2,
+        "voidwar:siege_walker": 2,
+        "voidwar:coolant_flush": 2,
+        "voidwar:provoke_fire": 2,
+        "voidwar:bulkhead_trooper": 2,
+        "voidwar:heat_sink_engineer": 2,
+        "voidwar:thermoplasma_blast": 2,
+        "voidwar:shield_line_recruit": 2,
+        "voidwar:brace_for_impact": 2
+      }
+    },
+    {
+      "id": "voidwar:starter_lyss",
+      "name": "Phantom Protocol (starter)",
+      "champion": "voidwar:lyss",
+      "format": "starter",
+      "cards": {
+        "voidwar:lyss": 2,
+        "voidwar:phantom_legion": 2,
+        "voidwar:spectre_gunship": 2,
+        "voidwar:target_painter": 2,
+        "voidwar:optic_recon_drone": 2,
+        "voidwar:precision_shot": 2,
+        "voidwar:mirror_cloak": 2,
+        "voidwar:silent_operative": 2,
+        "voidwar:spotter": 2,
+        "voidwar:holo_technician": 2
+      }
+    },
+    {
+      "id": "voidwar:starter_draxon",
+      "name": "The Machine Architect (starter)",
+      "champion": "voidwar:draxon",
+      "format": "starter",
+      "cards": {
+        "voidwar:draxon": 2,
+        "voidwar:titan_assembly": 2,
+        "voidwar:siege_colossus": 2,
+        "voidwar:welding_arc": 2,
+        "voidwar:assembly_crane": 2,
+        "voidwar:servo_hound": 2,
+        "voidwar:spare_part_crate": 2,
+        "voidwar:prototype_walker": 2,
+        "voidwar:junk_collector": 2,
+        "voidwar:calibration_bot": 2
+      }
+    },
+    {
+      "id": "voidwar:starter_kaela",
+      "name": "Skybreaker (starter)",
+      "champion": "voidwar:kaela",
+      "format": "starter",
+      "cards": {
+        "voidwar:kaela": 2,
+        "voidwar:atmospheric_collapse": 2,
+        "voidwar:stormwing_interceptor": 2,
+        "voidwar:thruster_burst": 2,
+        "voidwar:barrel_roll": 2,
+        "voidwar:twin_pistols": 2,
+        "voidwar:jet_wing_cadet": 2,
+        "voidwar:sky_lancer": 2,
+        "voidwar:tracer_rounds": 2,
+        "voidwar:flight_mechanic": 2
+      }
+    },
+    {
+      "id": "voidwar:starter_orion",
+      "name": "The Gravity Warden (starter)",
+      "champion": "voidwar:orion",
+      "format": "starter",
+      "cards": {
+        "voidwar:orion": 2,
+        "voidwar:event_horizon": 2,
+        "voidwar:graviton_engine": 2,
+        "voidwar:grav_anchor": 2,
+        "voidwar:warden_sentinel": 2,
+        "voidwar:mass_driver": 2,
+        "voidwar:crushing_pull": 2,
+        "voidwar:compression_field": 2,
+        "voidwar:field_surveyor": 2,
+        "voidwar:gravity_grenade": 2
+      }
+    }
+  ]
+}

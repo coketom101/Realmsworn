@@ -364,6 +364,18 @@
     "Kettle on. Doors locked. Ready.",
     "Small town, big hearts, and a very long memory."
    ]
+  },
+  "The Void War": {
+   "lore": "At the edge of the known stars three civilisations met over the same dead world: the Iron Covenant, a human war-machine of powered armour and stubborn soldiers; the Astral Ascendancy, an ancient people of crystal and light who remember everything; and the Abyssal Brood, living swarms that change shape to win. None of them came for peace. None of them can leave.",
+   "unit": [
+    "Hold the line. There is no other line.",
+    "The light remembers. So do we.",
+    "It is not the ground that is moving."
+   ],
+   "spell": [
+    "Three armies, one sky, no retreat.",
+    "Every war here ends the same way: with another one."
+   ]
   }
  },
  "neutral": {

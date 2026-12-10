@@ -716,6 +716,31 @@
     "gain": 0.28
    }
   },
+  "the void war": {
+   "name": "The Void War",
+   "voice": "synth",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "root": 47,
+   "accent": {
+    "v": "metal",
+    "root": 43,
+    "notes": [
+     0,
+     7
+    ],
+    "gap": 0.06,
+    "len": 0.35,
+    "gain": 0.28
+   }
+  },
   "reign of torment": {
    "name": "Reign of Torment",
    "voice": "dark",
@@ -4147,6 +4172,173 @@
    "len": 0.25,
    "gain": 0.4
   },
+  "voidwar:airspeed": {
+   "v": "whoosh",
+   "root": 86,
+   "notes": [
+    0,
+    4
+   ],
+   "gap": 0.09,
+   "len": 0.3,
+   "gain": 0.4
+  },
+  "voidwar:assimilated": {
+   "v": "synth",
+   "root": 74,
+   "notes": [
+    0,
+    7,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:carapace": {
+   "v": "pluck",
+   "root": 81,
+   "notes": [
+    0,
+    5,
+    10
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:gorge": {
+   "v": "bell",
+   "root": 64,
+   "notes": [
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:heat": {
+   "v": "crackle",
+   "root": 59,
+   "notes": [
+    0,
+    2
+   ],
+   "gap": 0.09,
+   "len": 0.5,
+   "gain": 0.4
+  },
+  "voidwar:linked": {
+   "v": "glass",
+   "root": 71,
+   "notes": [
+    0
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:locked_on": {
+   "v": "bell",
+   "root": 79,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:reactive": {
+   "v": "pluck",
+   "root": 72,
+   "notes": [
+    12,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:recorded": {
+   "v": "blade",
+   "root": 78,
+   "notes": [
+    0,
+    3
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:refract": {
+   "v": "glass",
+   "root": 70,
+   "notes": [
+    0,
+    3,
+    7
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:riftstep": {
+   "v": "glass",
+   "root": 69,
+   "notes": [
+    0,
+    5
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:spores": {
+   "v": "pluck",
+   "root": 55,
+   "notes": [
+    5,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:sunblade": {
+   "v": "crackle",
+   "root": 63,
+   "notes": [
+    0,
+    0
+   ],
+   "gap": 0.09,
+   "len": 0.5,
+   "gain": 0.4
+  },
+  "voidwar:ward": {
+   "v": "metal",
+   "root": 49,
+   "notes": [
+    0,
+    4,
+    7
+   ],
+   "gap": 0.09,
+   "len": 0.45,
+   "gain": 0.4
+  },
+  "voidwar:weighted": {
+   "v": "glass",
+   "root": 66,
+   "notes": [
+    0,
+    7
+   ],
+   "gap": 0.06,
+   "len": 0.45,
+   "gain": 0.4
+  },
   "vulnerable": {
    "v": "blade",
    "root": 86,
@@ -6629,6 +6821,141 @@
     17,
     22
    ]
+  },
+  "voidwar:aethurion": {
+   "theme": "the void war",
+   "notes": [
+    3,
+    5,
+    17,
+    24
+   ]
+  },
+  "voidwar:chronvel": {
+   "theme": "the void war",
+   "notes": [
+    0,
+    5,
+    7,
+    22
+   ]
+  },
+  "voidwar:draxon": {
+   "theme": "the void war",
+   "notes": [
+    8,
+    15,
+    20,
+    25
+   ]
+  },
+  "voidwar:gorvax": {
+   "theme": "the void war",
+   "notes": [
+    10,
+    10,
+    17,
+    24
+   ]
+  },
+  "voidwar:kaela": {
+   "theme": "the void war",
+   "notes": [
+    0,
+    5,
+    20,
+    27
+   ]
+  },
+  "voidwar:lyss": {
+   "theme": "the void war",
+   "notes": [
+    5,
+    10,
+    17,
+    22
+   ]
+  },
+  "voidwar:malzareth": {
+   "theme": "the void war",
+   "notes": [
+    0,
+    8,
+    22,
+    27
+   ]
+  },
+  "voidwar:nethryx": {
+   "theme": "the void war",
+   "notes": [
+    0,
+    7,
+    14,
+    15
+   ]
+  },
+  "voidwar:orion": {
+   "theme": "the void war",
+   "notes": [
+    0,
+    7,
+    20,
+    25
+   ]
+  },
+  "voidwar:ostrag": {
+   "theme": "the void war",
+   "notes": [
+    0,
+    3,
+    19,
+    26
+   ]
+  },
+  "voidwar:seralyth": {
+   "theme": "the void war",
+   "notes": [
+    0,
+    8,
+    10,
+    17
+   ]
+  },
+  "voidwar:sythrix": {
+   "theme": "the void war",
+   "notes": [
+    0,
+    8,
+    17,
+    14
+   ]
+  },
+  "voidwar:vaelkor": {
+   "theme": "the void war",
+   "notes": [
+    10,
+    17,
+    12,
+    17
+   ]
+  },
+  "voidwar:vorath": {
+   "theme": "the void war",
+   "notes": [
+    0,
+    8,
+    14,
+    20
+   ]
+  },
+  "voidwar:xyra": {
+   "theme": "the void war",
+   "notes": [
+    0,
+    8,
+    19,
+    24
+   ]
   }
  },
  "forms": {
@@ -7181,7 +7508,39 @@
   "hellbreak:vaultmaw_2": "hellbreak:vaultmaw",
   "hellbreak:vaultmaw_3": "hellbreak:vaultmaw",
   "hellbreak:velvetine_2": "hellbreak:velvetine",
-  "hellbreak:velvetine_3": "hellbreak:velvetine"
+  "hellbreak:velvetine_3": "hellbreak:velvetine",
+  "voidwar:aethurion_2": "voidwar:aethurion",
+  "voidwar:aethurion_3": "voidwar:aethurion",
+  "voidwar:chronvel_2": "voidwar:chronvel",
+  "voidwar:chronvel_3": "voidwar:chronvel",
+  "voidwar:draxon_2": "voidwar:draxon",
+  "voidwar:draxon_3": "voidwar:draxon",
+  "voidwar:gorvax_2": "voidwar:gorvax",
+  "voidwar:gorvax_3": "voidwar:gorvax",
+  "voidwar:kaela_2": "voidwar:kaela",
+  "voidwar:kaela_3": "voidwar:kaela",
+  "voidwar:lyss_2": "voidwar:lyss",
+  "voidwar:lyss_3": "voidwar:lyss",
+  "voidwar:malzareth_2": "voidwar:malzareth",
+  "voidwar:malzareth_3": "voidwar:malzareth",
+  "voidwar:nethryx_2": "voidwar:nethryx",
+  "voidwar:nethryx_3": "voidwar:nethryx",
+  "voidwar:orion_2": "voidwar:orion",
+  "voidwar:orion_3": "voidwar:orion",
+  "voidwar:ostrag_2": "voidwar:ostrag",
+  "voidwar:ostrag_3": "voidwar:ostrag",
+  "voidwar:seralyth_2": "voidwar:seralyth",
+  "voidwar:seralyth_3": "voidwar:seralyth",
+  "voidwar:sythrix_3": "voidwar:sythrix",
+  "voidwar:sythrix_hunter": "voidwar:sythrix",
+  "voidwar:sythrix_null": "voidwar:sythrix",
+  "voidwar:sythrix_spine": "voidwar:sythrix",
+  "voidwar:vaelkor_2": "voidwar:vaelkor",
+  "voidwar:vaelkor_3": "voidwar:vaelkor",
+  "voidwar:vorath_2": "voidwar:vorath",
+  "voidwar:vorath_3": "voidwar:vorath",
+  "voidwar:xyra_2": "voidwar:xyra",
+  "voidwar:xyra_3": "voidwar:xyra"
  },
  "arrive": {
   "shop": "shop_bell",

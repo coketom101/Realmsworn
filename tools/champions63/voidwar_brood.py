@@ -30,23 +30,23 @@ def MUT(t="self"):
 # ------------------------------------------------------------------------------------------------- faction keywords
 B.keyword("gorge", "Gorge", "When I kill a unit: I get +1|+1 and a random mutation.",
           [ab("on_kill", perm("self", 1, 1), MUT())],
-          glyph="a fanged maw closing around a glowing seed", look="claws", ai_value=1.0)
+          glyph="a fanged maw closing around a glowing seed", look="bloodglow", ai_value=1.0)
 SPORE_BLOOM = re_(dmg("self", 3), stacks("self", SPORES, {"mul": [{"stacks": SPORES}, -1]}),
                   cond=stacks_at_least(SPORES, 3))
 B.keyword("spores", "Spores", "Spores N: Round End: I take 1. At 3+ Spores, I bloom: take 3 more and lose them all.",
           [re_(dmg("self", 1)), SPORE_BLOOM],
-          glyph="three round spore pods bursting into a cloud of specks", look="poison", stacking=True, harmful=True,
+          glyph="three round spore pods bursting into a cloud of specks", look="decay", stacking=True, harmful=True,
           ai_value=-1.2)
 B.keyword("carapace", "Carapace", "Carapace N: When I take damage, I shed 1 Carapace and summon a Volatile Husk.",
           [ab("on_damaged", stacks("self", CARAPACE, -1), summon(X + "volatile_husk"),
               cond=stacks_at_least(CARAPACE, 1))],
-          glyph="an armoured shell plate cracking off with a small spark", look="shield", stacking=True,
+          glyph="an armoured shell plate cracking off with a small spark", look="bulwark", stacking=True,
           ai_value=1.0)
 B.keywords[-1]["loss_counter"] = "carapace_shed"
 B.keyword("assimilated", "Assimilated", "A mind the Hive borrowed this round. When I die: Summon a Neural "
                                         "Specialist.",
           [ab("on_death", summon(X + "neural_specialist"))],
-          glyph="a branching nerve web gripping a small skull shape", look="curse", ai_value=0.4)
+          glyph="a branching nerve web gripping a small skull shape", look="veins", ai_value=0.4)
 B.keyword("reactive", "Reactive", "When I survive damage: I get +1|+0.", [ab("on_survive_damage", perm("self", 1, 0))],
           glyph="a ridged scale flaring outward with spines", look="thorns", ai_value=0.6)
 
@@ -84,14 +84,16 @@ B.spell("feeding_frenzy", "Feeding Frenzy", 2, "burst", "Grant an ally +2|+0 and
         "a swarm of small black chitin creatures tearing into a fallen war machine", target="ally_unit")
 B.unit("brood_ravager", "Brood Ravager", 2, 3, 2, [GORGE], "", [], "common",
        "a lean six-legged chitin hunter with red glowing eyes sprinting across ash")
-B.spell("devour", "Devour", 3, "fast", "An ally strikes an enemy follower. On a kill it gets +1|+1 and a mutation.",
-        [DEVOUR("chosen", "chosen2")], "common",
+B.spell("devour", "Devour", 2, "fast",
+        "An ally gets +1|+0 this round and strikes an enemy follower. A kill: +1|+1 and a mutation.",
+        [temp("chosen", 1, 0), DEVOUR("chosen", "chosen2")], "common",
         "a black chitin jaw snapping shut around an armoured soldier in a burst of red light",
         targets=["ally_unit", "enemy_unit"])
 B.unit("chitin_stalker", "Chitin Stalker", 3, 3, 3, [GORGE, "quick_attack"], "", [], "common",
        "a sleek chitin stalker with blade-like forelimbs leaping from a cave mouth")
-B.landmark("feeding_grounds", "Feeding Grounds", 3, "When an ally kills a unit, give it a random mutation.",
-           [ab("ally_kills", MUT("event_unit"))], "rare",
+B.landmark("feeding_grounds", "Feeding Grounds", 3,
+           "Round Start: Your strongest ally gets Gorge. When an ally kills, it gets a mutation.",
+           [rs(grant("strongest_ally", GORGE)), ab("ally_kills", MUT("event_unit"))], "rare",
            "a vast cavern floor of red glowing pools and gnawed armour, hive towers in the gloom")
 B.spell("primal_mutation", "Primal Mutation", 2, "fast", "Give an ally two random mutations.",
         [MUT("chosen"), MUT("chosen")], "rare",
@@ -109,7 +111,7 @@ B.champion_spell("apex_hunt", "Apex Hunt", 4, "slow",
 B.unit("brood_larva", "Brood Larva", 1, 1, 2, [], "When I die: Grant a random ally +1|+1.",
        [ab("on_death", perm("random_ally", 1, 1))], "common",
        "a pale glowing larva wriggling inside a split egg sac", support=True)
-B.unit("razorclaw_drone", "Razorclaw Drone", 2, 2, 2, [], "When summoned: Deal 1 to the weakest enemy.",
+B.unit("razorclaw_drone", "Razorclaw Drone", 2, 3, 2, [], "When summoned: Deal 1 to the weakest enemy.",
        [ab("on_summon", dmg("weakest_enemy", 1), cond=HAS_ENEMY)], "common",
        "a small winged chitin drone with scythe claws diving at prey", support=True)
 B.spell("hunting_pack", "Hunting Pack", 3, "fast", "Grant your allies +1|+0 and Gorge this round.",
@@ -118,13 +120,13 @@ B.spell("hunting_pack", "Hunting Pack", 3, "fast", "Grant your allies +1|+0 and 
 B.unit("gut_hound", "Gut Hound", 3, 3, 3, [GORGE], "When summoned: Grant your champions +1|+0.",
        [ab("on_summon", perm("ally_champions", 1, 0))], "common",
        "a squat armoured chitin hound with a belly glowing red", support=True)
-B.unit("bile_spitter", "Bile Spitter", 2, 2, 1, [], "Round Start: Deal 1 to the weakest enemy.",
+B.unit("bile_spitter", "Bile Spitter", 2, 2, 2, [], "Round Start: Deal 1 to the weakest enemy.",
        [rs(dmg("weakest_enemy", 1), cond=HAS_ENEMY)], "common",
        "a hunched chitin creature spitting a glowing red glob", support=True)
 B.unit("carnage_brute", "Carnage Brute", 5, 5, 5, [GORGE, "overwhelm"], "", [], "rare",
        "a hulking chitin brute smashing through an armoured barricade", support=True)
-B.spell("adaptive_instinct", "Adaptive Instinct", 1, "burst", "Give an ally a random mutation.",
-        [MUT("chosen")], "common", "a chitin limb splitting and reforming into a sharper shape",
+B.spell("adaptive_instinct", "Adaptive Instinct", 1, "burst", "Give an ally +1|+1 and a random mutation.",
+        [perm("chosen", 1, 1), MUT("chosen")], "common", "a chitin limb splitting and reforming into a sharper shape",
         target="ally_unit", support=True)
 B.spell("hunger_pangs", "Hunger Pangs", 2, "burst", "Grant an ally +2|+1 and Quick Attack this round.",
         [temp("chosen", 2, 1), grant("chosen", "quick_attack", "round")], "common",
@@ -134,8 +136,10 @@ ch.deck = {X + "vorath": 2, X + "apex_hunt": 2, X + "abyssal_leviathan": 2, X + 
            X + "razorclaw_drone": 2, X + "hunger_pangs": 2}
 ch.reward_cards = [X + "feeding_grounds", X + "primal_mutation", X + "carnage_brute"]
 ch.stars = {
-    1: S("First Taste", "Game Start: Add 1 mutation toward my level-up. When an ally kills a unit, grant it +1|+1.",
-         gs(ctr("mutations", 1)), ab("ally_kills", perm("event_unit", 1, 1))),
+    1: S("First Taste", "Game Start: Add 1 mutation toward my level-up. When you summon a Gorge ally, give it a "
+                        "random mutation.",
+         gs(ctr("mutations", 1)), ab("ally_summoned", MUT("event_unit"),
+                                     cond=cond("event_unit_has_keyword", keyword=GORGE))),
     2: S("Larder", "Game Start: Gain 1 mana gem and create a Feeding Frenzy in hand.",
          gs(gem(), create(X + "feeding_frenzy"))),
     3: S("Bloodscent", "Round Start: Grant your strongest ally Gorge.", rs(grant("strongest_ally", GORGE))),
@@ -148,7 +152,7 @@ ch.stars = {
 ch.sig = ("Red-Veined Mandibles", 2, 1, ["regeneration"])
 ch.relic = ("Devourer's Gland", "Round Start: Give your strongest ally a random mutation.",
             [rs(MUT("strongest_ally"))])
-ch.mark3 = ("Mark of the Devourer", "It eats what it kills, and keeps what it eats.",
+ch.mark3 = ("Mark of the Red Maw", "It eats what it kills, and keeps what it eats.",
             "When an ally with Gorge kills a unit, draw 1 (once a round).",
             [ab("ally_kills", draw(1), cond=cond("event_unit_has_keyword", keyword=GORGE), per_round=1)])
 ch.mark6 = ("Mark of the Apex", "Nothing that hunts it lives long enough to learn.",
@@ -190,7 +194,7 @@ ch = B.champion("xyra", "Xyra", "The Spore Queen", VW, "the fungal jungle-worlds
                 "Xyra does not fight. She plants. A drift of her spores settles on an army and for a while nothing "
                 "happens - and then everything blooms at once. Her elegant shape of teal and violet growths moves "
                 "through the cloud untouched; it is, after all, her garden.",
-                "control", ["removal", "death"], "intermediate", ["removal", "lockdown", "death"], BROOD, "spore")
+                "control", ["removal", "death"], "intermediate", ["removal", "lockdown", "death"], BROOD, "skull")
 B.form("xyra", "Xyra", 3, 2, 4, [],
        "Round Start: Give the strongest and weakest enemy 1 Spores each. Level up: Spread 8 Spores.",
        [rs(SPORE("strongest_enemy"), SPORE("weakest_enemy"), cond=HAS_ENEMY)],
@@ -274,7 +278,7 @@ ch.stars = {
          ab("ally_summoned", SPORE("random_enemy"), cond=HAS_ENEMY)),
     6: S("Extinction Event", "Round Start: Give every enemy 2 Spores.", rs(SPORE_N("all_enemies", 2), cond=HAS_ENEMY)),
 }
-ch.sig = ("Crown of Glowing Caps", 1, 2, ["spellshield"])
+ch.sig = ("Crown of Glowing Caps", 0, 3, ["spellshield", "regeneration"])
 ch.relic = ("Spore Censer", "When an enemy dies, give a random enemy 1 Spores.",
             [ab("enemy_dies", SPORE("random_enemy"), cond=HAS_ENEMY)])
 ch.mark3 = ("Mark of the Spore Queen", "Nothing happens for a while. Then everything blooms.",
@@ -312,7 +316,7 @@ ch = B.champion("gorvax", "Gorvax", "The Living Fortress", VW, "the siege-hives 
                 "Gorvax is a walking siege wall the size of a hill. Its plated shell is thick enough to stop a "
                 "cannon, and every plate that cracks off doesn't fall: it scuttles away on legs of its own, swollen "
                 "with acid, looking for something to burst against.",
-                "midrange", ["defence", "swarm"], "beginner", ["bulwark", "swarm", "death"], BROOD, "shell")
+                "midrange", ["defence", "swarm"], "beginner", ["bulwark", "swarm", "death"], BROOD, "horns")
 B.form("gorvax", "Gorvax", 5, 3, 7, ["tough", CARAPACE],
        "Round Start: I gain 1 Carapace. Level up: Shed 4 Carapace.",
        [rs(stacks("self", CARAPACE, 1))],
@@ -345,11 +349,12 @@ B.cards[-1]["stacks"] = {CARAPACE: 2}
 B.unit("shell_mother", "Shell Mother", 3, 2, 5, [], "Round Start: Give your champions 1 Carapace.",
        [rs(stacks("ally_champions", CARAPACE, 1))], "common",
        "a broad shelled mother creature with young plates growing on her back")
-B.spell("molt", "Molt", 2, "fast", "An ally sheds 1 Carapace and gets +2|+2.",
-        [stacks("chosen", CARAPACE, -1), perm("chosen", 2, 2)], "common",
+B.spell("molt", "Molt", 2, "fast", "An ally gets +2|+2 and sheds 1 Carapace into a Volatile Husk.",
+        [perm("chosen", 2, 2), stacks("chosen", CARAPACE, -1), summon(HUSK)], "common",
         "a brood creature splitting its old shell and stepping out bigger", target="ally_unit")
-B.landmark("molting_chamber", "Molting Chamber", 3, "When a Husk dies, give your strongest ally 1 Carapace.",
-           [ab("ally_dies", stacks("strongest_ally", CARAPACE, 1), cond=sub_is("husk"))], "rare",
+B.landmark("molting_chamber", "Molting Chamber", 3,
+           "Round Start: Summon a Volatile Husk. When one dies, your strongest ally gets 1 Carapace.",
+           [rs(summon(HUSK)), ab("ally_dies", stacks("strongest_ally", CARAPACE, 1), cond=sub_is("husk"))], "rare",
            "a vaulted organic chamber littered with empty shells, amber light pulsing in the walls")
 B.spell("husk_swarm", "Husk Swarm", 3, "slow", "Summon 2 Volatile Husks. Give your champions 1 Carapace.",
         [summon(HUSK, 2), stacks("ally_champions", CARAPACE, 1)], "rare",
@@ -357,7 +362,7 @@ B.spell("husk_swarm", "Husk Swarm", 3, "slow", "Summon 2 Volatile Husks. Give yo
 B.unit("siege_beast", "Brood Siege Beast", 7, 5, 10, ["tough", CARAPACE], "", [], "epic",
        "a mountain-sized shelled siege beast with a battering-ram head and amber glowing cracks")
 B.cards[-1]["stacks"] = {CARAPACE: 3}
-B.champion_spell("carapace_cataclysm", "Carapace Cataclysm", 4, "slow",
+B.champion_spell("carapace_cataclysm", "Carapace Cataclysm", 3, "slow",
                  "An ally sheds all its Carapace. Summon a Volatile Husk for each.",
                  [op("spend_stacks", target="chosen", keyword=CARAPACE,
                      effects=[op("repeat", times={"spent": True}, effects=[summon(HUSK)])])],
@@ -378,8 +383,8 @@ B.spell("bone_plating", "Bone Plating", 2, "burst", "Give an ally 1 Carapace and
 B.unit("living_wall", "Living Wall", 4, 2, 8, ["tough", CARAPACE], "", [], "common",
        "a wall of living shelled creatures locked together across a canyon", support=True)
 B.cards[-1]["stacks"] = {CARAPACE: 2}
-B.spell("detonate_husks", "Detonate", 2, "fast", "Kill your Husks. Draw 1.",
-        [op("kill", target="all_allies", with_subtype="husk"), draw(1)], "common",
+B.spell("detonate_husks", "Detonate", 2, "fast", "Kill your Husks. Draw 2.",
+        [op("kill", target="all_allies", with_subtype="husk"), draw(2)], "common",
         "a line of acid husks bursting one after another in amber flashes", support=True)
 B.unit("brood_juggernaut", "Brood Juggernaut", 5, 4, 7, [], "When summoned: Give your allies 1 Carapace.",
        [ab("on_summon", stacks("all_allies", CARAPACE, 1))], "rare",
@@ -392,9 +397,9 @@ ch.deck = {X + "gorvax": 2, X + "carapace_cataclysm": 2, X + "siege_beast": 2, X
            X + "acid_thrower": 2, X + "acid_blood": 2}
 ch.reward_cards = [X + "molting_chamber", X + "husk_swarm", X + "husk_spawner"]
 ch.stars = {
-    1: S("Thick Hide", "Game Start: Add 2 Carapace shed toward my level-up. Round Start: Give your champions 1 "
+    1: S("Thick Hide", "Game Start: Add 2 Carapace shed toward my level-up. Round End: Give your weakest ally 2 "
                        "Carapace.",
-         gs(ctr("carapace_shed", 2)), rs(stacks("ally_champions", CARAPACE, 1))),
+         gs(ctr("carapace_shed", 2)), re_(stacks("weakest_ally", CARAPACE, 2))),
     2: S("Shell Cache", "Game Start: Gain 1 mana gem and create a Harden Shell in hand.",
          gs(gem(), create(X + "harden_shell"))),
     3: S("Husk Brood", "Round End: Summon a Volatile Husk.", re_(summon(HUSK))),
@@ -404,7 +409,7 @@ ch.stars = {
     6: S("Cataclysm Brood", "When a Husk dies, deal 1 to every enemy.",
          ab("ally_dies", dmg("all_enemies", 1), cond=sub_is("husk"))),
 }
-ch.sig = ("Grey-Green Bulwark Plate", 1, 3, ["tough"])
+ch.sig = ("Grey-Green Bulwark Plate", 0, 4, ["tough", "regeneration"])
 ch.relic = ("Shed Shell Fragment", "Round Start: If you have no Husk, summon a Volatile Husk.",
             [rs(summon(HUSK), cond=no_sub("husk"))])
 ch.mark3 = ("Mark of the Living Fortress", "Every plate that falls gets up again.",
@@ -443,7 +448,7 @@ ch = B.champion("nethryx", "Nethryx", "The Hive Mind", VW, "the thinking deep of
                 "Nethryx is the Brood's mind - a pale, many-eyed presence wrapped in floating neural tendrils that "
                 "speaks to every creature of the swarm at once. It can speak to enemies too. For a little while, they "
                 "listen. Some of them never stop.",
-                "tempo", ["removal", "swarm"], "expert", ["thievery", "swarm", "lockdown"], BROOD, "mind")
+                "tempo", ["removal", "swarm"], "expert", ["thievery", "swarm", "lockdown"], BROOD, "eye")
 B.form("nethryx", "Nethryx", 4, 2, 5, [],
        "When summoned and Round Start: Assimilate the weakest enemy follower this round. Level up: Assimilate 3.",
        [ab("on_summon", ASSIM("weakest_enemy_follower"), cond=HAS_FOLLOWER),
@@ -471,7 +476,7 @@ B.unit("neural_specialist", "Neural Specialist", 2, 2, 2, [],
                                                                                   "elusive"]]))],
        "common", "a soldier reshaped by the Brood, pale chitin over armour, violet glowing tendrils at the neck",
        subtypes=["thrall"], token=True)
-B.spell("mind_tendril", "Mind Tendril", 2, "fast", "Assimilate an enemy with 2 or less Power this round.",
+B.spell("mind_tendril", "Mind Tendril", 1, "fast", "Assimilate an enemy with 2 or less Power this round.",
         [ASSIM("chosen", max_power=2)], "common",
         "a violet neural tendril wrapping around a soldier's helmet", target="enemy_unit")
 B.unit("synapse_drone", "Synapse Drone", 2, 2, 3, [], "When you take a unit: Grant it +1|+0.",
@@ -492,15 +497,15 @@ B.spell("hive_chorus", "Hive Chorus", 3, "slow", "Summon 2 Neural Specialists.",
 B.unit("neural_leviathan", "Neural Leviathan", 7, 6, 8, [], "When summoned: Summon 2 Neural Specialists.",
        [ab("on_summon", summon(SPEC, 2))], "epic",
        "a giant floating brain-like creature with a forest of violet tendrils hanging beneath it")
-B.champion_spell("hive_convergence", "Hive Convergence", 5, "slow",
-                 "Assimilate every enemy with 2 or less Power this round.",
-                 [ASSIM("all_enemies", max_power=2)],
+B.champion_spell("hive_convergence", "Hive Convergence", 4, "slow",
+                 "Assimilate every enemy with 3 or less Power this round.",
+                 [ASSIM("all_enemies", max_power=3)],
                  "a pale many-eyed alien raising its hands as every small enemy turns towards it with violet eyes")
 # support (8)
-B.unit("psionic_grub", "Psionic Grub", 1, 1, 2, [], "When summoned: Give the strongest enemy -1|-0 this round.",
+B.unit("psionic_grub", "Psionic Grub", 1, 1, 3, [], "When summoned: Give the strongest enemy -1|-0 this round.",
        [ab("on_summon", temp("strongest_enemy", -1, 0), cond=HAS_ENEMY)], "common",
        "a small pale grub with a single glowing violet eye", support=True)
-B.unit("thrall_herder", "Thrall Herder", 3, 2, 3, [], "When you take a unit, draw 1 (once a round).",
+B.unit("thrall_herder", "Thrall Herder", 3, 2, 4, [], "When you take a unit, draw 1 (once a round).",
        [ab("you_steal", draw(1), per_round=1)], "rare",
        "a hunched brood herder leading a line of reshaped soldiers on violet threads", support=True)
 B.unit("cerebral_leech", "Cerebral Leech", 3, 3, 2, [], "When I strike: Assimilate the weakest enemy follower this "
@@ -516,8 +521,8 @@ B.spell("hive_pulse", "Hive Pulse", 2, "burst", "Grant your Neural Specialists +
 B.unit("psi_brute", "Psi Brute", 4, 4, 4, [], "When summoned: Summon a Neural Specialist.",
        [ab("on_summon", summon(SPEC))], "common",
        "a hulking brood brute with a swollen glowing skull", support=True)
-B.spell("collective_will", "Collective Will", 4, "slow", "Assimilate an enemy follower this round. Grant it +2|+0.",
-        [ASSIM("chosen"), perm("chosen", 2, 0)], "rare",
+B.spell("collective_will", "Collective Will", 4, "slow", "Assimilate an enemy follower this round. Grant it +2|+2.",
+        [ASSIM("chosen"), perm("chosen", 2, 2)], "rare",
         "an enemy giant turning slowly round as violet threads tighten on its head", target="enemy_unit",
         support=True)
 B.unit("hive_sentinel", "Hive Sentinel", 5, 3, 6, ["tough"], "Round Start: Grant your Neural Specialists Tough "
@@ -545,8 +550,9 @@ ch.stars = {
 ch.sig = ("Violet Neural Crown", 1, 2, ["spellshield"])
 ch.relic = ("Synaptic Lattice", "When an Assimilated ally dies, summon a Neural Specialist.",
             [ab("ally_dies", summon(SPEC), cond=cond("event_unit_has_keyword", keyword=ASSIMILATED))])
-ch.mark3 = ("Mark of the Hive Mind", "For a little while, they listen.",
-            "When you take a unit, draw 1 (once a round).", [ab("you_steal", draw(1), per_round=1)])
+ch.mark3 = ("Mark of the Thinking Deep", "For a little while, they listen.",
+            "When an Assimilated ally dies, draw 1 (once a round).",
+            [ab("ally_dies", draw(1), cond=cond("event_unit_has_keyword", keyword=ASSIMILATED), per_round=1)])
 ch.mark6 = ("Mark of the Endless Mind", "Some of them never stop listening.",
             "When your champion attacks, Assimilate the weakest enemy follower this round.",
             [ab("ally_attacks", ASSIM("weakest_enemy_follower"), cond=[CHAMP, HAS_FOLLOWER])])
@@ -586,7 +592,7 @@ SEEN_SPELL = ab("enemy_plays", ctr("sythrix_null"), ADAPT, cond=spell_type())
 SEEN_UNIT = ab("enemy_plays", ctr("sythrix_hunter"), ADAPT, cond=unit_type())
 SEEN_HIT = ab("on_struck", ctr("sythrix_spine"), ADAPT)
 ch = B.champion("sythrix", "Sythrix", "Adaptive Perfection", VW, "the evolution pits of the Abyssal Brood",
-                "Sythrix is what the Brood has been trying to make for ten thousand years: a creature that becomes the "
+                "Sythrix is what the Brood spent ten thousand years trying to make: a creature that becomes the "
                 "answer to whatever it faces. Its sleek silver-black body ripples and re-forms mid-fight - spines for "
                 "a brawler, a null-shell for a spellcaster, claws for a hunter - and every shape it takes, it keeps.",
                 "midrange", ["growth", "defence"], "expert", ["empower", "bulwark", "assault"], BROOD, "helix")
@@ -635,8 +641,9 @@ B.spell("evolution_burst", "Evolution Burst", 3, "slow", "Grant an ally +2|+2 an
         "a creature's body rippling and swelling with new silver-black muscle", target="ally_unit")
 B.unit("chameleon_stalker", "Chameleon Stalker", 2, 2, 2, [REACTIVE, "elusive"], "", [], "common",
        "a silver-black stalker blending into a rock wall, only its outline visible")
-B.landmark("genetic_archive", "Genetic Archive", 3, "When an ally survives damage, grant it +0|+1.",
-           [ab("ally_survives_damage", perm("event_unit", 0, 1))], "rare",
+B.landmark("genetic_archive", "Genetic Archive", 2,
+           "Round Start: Your weakest ally gets Reactive. When an ally survives damage, it gets +1|+1.",
+           [rs(grant("weakest_ally", REACTIVE)), ab("ally_survives_damage", perm("event_unit", 1, 1))], "rare",
            "a cavern of glowing glassy pods each holding a different silver-black creature")
 B.spell("counter_evolve", "Counter-Evolve", 2, "fast", "Grant an ally Tough and Reactive this round.",
         [grant("chosen", "tough", "round"), grant("chosen", REACTIVE, "round")], "common",
@@ -655,11 +662,11 @@ B.unit("larval_mimic", "Larval Mimic", 1, 1, 1, [REACTIVE], "When summoned: Gran
        "a tiny silver-black larva copying the shape of a bigger creature", support=True)
 B.unit("shellback_grazer", "Shellback Grazer", 2, 1, 5, [REACTIVE], "", [], "common",
        "a slow silver-black grazer with a thick iridescent shell", support=True)
-B.unit("stinger_swarm", "Stinger Swarm", 3, 2, 2, ["quick_attack"], "When summoned: Deal 1 to the weakest enemy.",
+B.unit("stinger_swarm", "Stinger Swarm", 3, 3, 2, ["quick_attack"], "When summoned: Deal 1 to the weakest enemy.",
        [ab("on_summon", dmg("weakest_enemy", 1), cond=HAS_ENEMY)], "common",
        "a cloud of small silver-black flying stingers", support=True)
-B.spell("hardening_pulse", "Hardening Pulse", 1, "burst", "Grant an ally +0|+3 this round.",
-        [temp("chosen", 0, 3)], "common", "a ripple of hardening scales spreading across a creature's skin",
+B.spell("hardening_pulse", "Hardening Pulse", 1, "burst", "Grant an ally +1|+3 this round.",
+        [temp("chosen", 1, 3)], "common", "a ripple of hardening scales spreading across a creature's skin",
         target="ally_unit", support=True)
 B.spell("null_membrane", "Null Membrane", 2, "fast", "Grant an ally SpellShield and +1|+1 this round.",
         [grant("chosen", "spellshield", "round"), temp("chosen", 1, 1)], "common",
@@ -683,8 +690,8 @@ ch.stars = {
          ab("enemy_plays", perm("ally_champions", 1, 0), cond=unit_type())),
     2: S("Mimic Gland", "Game Start: Gain 1 mana gem and create a Mimic Shell in hand.",
          gs(gem(), create(X + "mimic_shell"))),
-    3: S("Thorned Hide", "Round Start: Grant your Reactive allies +1|+1.",
-         rs(perm("all_allies", 1, 1, with_keyword=REACTIVE))),
+    3: S("Thorned Hide", "Round Start: Your strongest ally gets Reactive, and SpellShield this round.",
+         rs(grant("strongest_ally", REACTIVE), grant("strongest_ally", "spellshield", "round"))),
     4: S("Adaptive Brood", "Round Start: Grant your allies Reactive.", rs(grant("all_allies", REACTIVE))),
     5: S("Hardened by Pain", "When an ally survives damage, grant your champions +1|+1.",
          ab("ally_survives_damage", perm("ally_champions", 1, 1))),
@@ -692,7 +699,7 @@ ch.stars = {
          rs(grant("ally_champions", "spellshield", "round"), grant("ally_champions", "tough", "round"),
             grant("ally_champions", "quick_attack", "round"))),
 }
-ch.sig = ("Iridescent Gene Spine", 1, 2, ["tough"])
+ch.sig = ("Iridescent Gene Spine", 1, 1, ["tough", "spellshield"])
 ch.relic = ("Adaptive Core", "When the enemy casts a spell, grant your champions +1|+1.",
             [ab("enemy_plays", perm("ally_champions", 1, 1), cond=spell_type())])
 ch.mark3 = ("Mark of Adaptation", "It becomes the answer to whatever it faces.",

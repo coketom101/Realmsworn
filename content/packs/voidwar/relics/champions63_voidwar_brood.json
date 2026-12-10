@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "voidwar:relic_devourers_gland",
+      "name": "Devourer's Gland",
+      "rarity": "epic",
+      "text": "Vorath only. Round Start: Give your strongest ally a random mutation.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "sequence",
+              "effects": [
+                {
+                  "op": "choose_random",
+                  "options": [
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "strongest_ally",
+                        "keyword": "quick_attack",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "strongest_ally",
+                        "keyword": "overwhelm",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "strongest_ally",
+                        "keyword": "regeneration",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "strongest_ally",
+                        "keyword": "lifesteal",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "strongest_ally",
+                        "keyword": "tough",
+                        "duration": "permanent"
+                      }
+                    ],
+                    [
+                      {
+                        "op": "grant_keyword",
+                        "target": "strongest_ally",
+                        "keyword": "challenger",
+                        "duration": "permanent"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "op": "add_counter",
+                  "counter": "mutations",
+                  "amount": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_vorath"
+    },
+    {
+      "id": "voidwar:relic_spore_censer",
+      "name": "Spore Censer",
+      "rarity": "epic",
+      "text": "Xyra only. When an enemy dies, give a random enemy 1 Spores.",
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "random_enemy",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_xyra"
+    },
+    {
+      "id": "voidwar:relic_shed_shell_fragment",
+      "name": "Shed Shell Fragment",
+      "rarity": "epic",
+      "text": "Gorvax only. Round Start: If you have no Husk, summon a Volatile Husk.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:volatile_husk"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "husk"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_gorvax"
+    },
+    {
+      "id": "voidwar:relic_synaptic_lattice",
+      "name": "Synaptic Lattice",
+      "rarity": "epic",
+      "text": "Nethryx only. When an Assimilated ally dies, summon a Neural Specialist.",
+      "abilities": [
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:neural_specialist"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "voidwar:assimilated"
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_nethryx"
+    },
+    {
+      "id": "voidwar:relic_adaptive_core",
+      "name": "Adaptive Core",
+      "rarity": "epic",
+      "text": "Sythrix only. When the enemy casts a spell, grant your champions +1|+1.",
+      "abilities": [
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        }
+      ],
+      "champion": "voidwar:champ_sythrix"
+    }
+  ]
+}

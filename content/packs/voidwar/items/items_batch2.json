@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "voidwar:item_orbit_shard",
+      "name": "Orbit Shard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "+1|+1. When summoned: Give your champions Everywhere 1 Sunblade.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "ally_champions",
+              "keyword": "voidwar:sunblade",
+              "amount": 1,
+              "everywhere": true
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "voidwar:champ_aethurion"
+      ]
+    },
+    {
+      "id": "voidwar:item_phase_blade",
+      "name": "Phase Blade",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "aggro",
+      "text": "+1|+0 and Riftstep.",
+      "power": 1,
+      "health": 0,
+      "keywords": [
+        "voidwar:riftstep"
+      ],
+      "champions": [
+        "voidwar:champ_vaelkor"
+      ]
+    },
+    {
+      "id": "voidwar:item_focusing_shard",
+      "name": "Focusing Shard",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "+1|+1. When summoned: Grow a Prism.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:prism_crystal"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "voidwar:champ_seralyth"
+      ]
+    },
+    {
+      "id": "voidwar:item_cracked_aegis",
+      "name": "Cracked Aegis",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "aggro",
+      "text": "+2|+0 and Ward.",
+      "power": 2,
+      "health": 0,
+      "keywords": [
+        "voidwar:ward"
+      ],
+      "champions": [
+        "voidwar:champ_malzareth"
+      ]
+    },
+    {
+      "id": "voidwar:item_chrono_band",
+      "name": "Chrono Band",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "+1|+1. Round Start: Record me.",
+      "power": 1,
+      "health": 1,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "voidwar:recorded",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "voidwar:champ_chronvel"
+      ]
+    },
+    {
+      "id": "voidwar:item_serrated_mandibles",
+      "name": "Serrated Mandibles",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "+1|+0 and Gorge.",
+      "power": 1,
+      "health": 0,
+      "keywords": [
+        "voidwar:gorge"
+      ],
+      "champions": [
+        "voidwar:champ_vorath"
+      ]
+    },
+    {
+      "id": "voidwar:item_spore_sacs",
+      "name": "Spore Sacs",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "death",
+      "text": "+0|+2. When I die: Give every enemy 1 Spores.",
+      "power": 0,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "voidwar:spores",
+              "amount": 1,
+              "count_as": "spores_spread"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "voidwar:champ_xyra"
+      ]
+    },
+    {
+      "id": "voidwar:item_chitin_plate",
+      "name": "Chitin Plate",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2. Round Start: I gain 1 Carapace.",
+      "power": 0,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:carapace",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "voidwar:champ_gorvax"
+      ]
+    },
+    {
+      "id": "voidwar:item_neural_spike",
+      "name": "Neural Spike",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "+1|+0. When I kill a unit: Summon a Neural Specialist.",
+      "power": 1,
+      "health": 0,
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:neural_specialist"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "voidwar:champ_nethryx"
+      ]
+    },
+    {
+      "id": "voidwar:item_mutagen_gland",
+      "name": "Mutagen Gland",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "+1|+1 and Reactive.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "voidwar:reactive"
+      ],
+      "champions": [
+        "voidwar:champ_sythrix"
+      ]
+    },
+    {
+      "id": "voidwar:item_slag_plating",
+      "name": "Slag Plating",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "+0|+2. When I take damage, gain 1 Heat.",
+      "power": 0,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_damaged",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:heat",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "voidwar:champ_ostrag"
+      ]
+    },
+    {
+      "id": "voidwar:item_holo_emitter",
+      "name": "Holo Emitter",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "+1|+0. When summoned: Summon a Phantom Decoy.",
+      "power": 1,
+      "health": 0,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:phantom_decoy"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "voidwar:champ_lyss"
+      ]
+    },
+    {
+      "id": "voidwar:item_spare_servo",
+      "name": "Spare Servo",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "+1|+1 and Linked.",
+      "power": 1,
+      "health": 1,
+      "keywords": [
+        "voidwar:linked"
+      ],
+      "champions": [
+        "voidwar:champ_draxon"
+      ]
+    },
+    {
+      "id": "voidwar:item_afterburner_jets",
+      "name": "Afterburner Jets",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "+1|+0. Attack: I get 2 Airspeed.",
+      "power": 1,
+      "health": 0,
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "self",
+              "keyword": "voidwar:airspeed",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "voidwar:champ_kaela"
+      ]
+    },
+    {
+      "id": "voidwar:item_graviton_coil",
+      "name": "Graviton Coil",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "lockdown",
+      "text": "+0|+2. When I strike a unit, give it 1 Weighted.",
+      "power": 0,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_strike_unit",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "voidwar:weighted",
+              "amount": 1,
+              "count_as": "weight_given"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "voidwar:champ_orion"
+      ]
+    }
+  ]
+}

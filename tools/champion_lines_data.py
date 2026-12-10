@@ -312,7 +312,26 @@ _F = {
     "drystan": ("Right, class. Today's lesson: courage.", "She's ready. I always knew she would be."),
 }
 
-for _pack, _rows in [("beyond", _B), ("expansion1", _E), ("hellbreak", _H), ("forgotten", _F)]:
+# ---------- The Void War ----------
+_V = {
+    "ostrag": ("Hit me. Go on. I'm keeping score.", "Reactor's open. Stand back."),
+    "lyss": ("You won't see me. You'll see five of me.", "Target confirmed. Every target."),
+    "draxon": ("Bring me the scrap. I'll bring you a war machine.", "Assembly complete. Stand clear."),
+    "kaela": ("Wings out. Let's move.", "Faster than the sky!"),
+    "orion": ("Everything falls eventually.", "Nothing leaves the horizon."),
+    "aethurion": ("Six blades. One song.", "The sun rises for the honour guard."),
+    "vaelkor": ("The door is already open.", "I was never where you looked."),
+    "seralyth": ("Every spell has a second edge.", "The crystals see everything now."),
+    "malzareth": ("Break the seals. I don't need them.", "No more promises. Only ruin."),
+    "chronvel": ("This has happened before.", "And it will happen again. And again."),
+    "vorath": ("Hungry.", "Everything I eat makes me more."),
+    "xyra": ("Breathe deep.", "My garden is in bloom."),
+    "gorvax": ("Hit the wall. The wall hits back.", "Every plate is a soldier."),
+    "nethryx": ("Listen. Just for a moment.", "We are all one mind now."),
+    "sythrix": ("Show me what you are.", "I am the answer."),
+}
+
+for _pack, _rows in [("beyond", _B), ("expansion1", _E), ("hellbreak", _H), ("forgotten", _F), ("voidwar", _V)]:
     for _k, _v in _rows.items():
         LINES["%s:champ_%s" % (_pack, _k)] = _v
 

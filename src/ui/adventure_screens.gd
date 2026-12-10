@@ -1868,9 +1868,20 @@ func power_info(id):
 	if p.has("vow_of"):
 		return {"id": id, "name": p["name"], "kind": "champion", "type": "power", "text": p["text"],
 			"subtitle": "Vow (a kept Oath)", "art_file": ArtFolder.find("powers", id)}
+	var guest = guest_star_of(id)
+	if guest != "":   # another champion's star power (src/adventure/guest_stars.gd)
+		return {"id": id, "name": p["name"], "kind": "champion", "type": "power", "text": p["text"],
+			"subtitle": "Guest star from " + guest, "art_file": ArtFolder.find("powers", id)}
 	return {"id": id, "name": p["name"], "kind": "champion" if p.get("rarity", "") in ["epic", "legendary"] else "spell",
 		"type": "power", "text": p["text"], "subtitle": p.get("rarity", "common").capitalize() + (" relic" if db().relics.has(id) else (" %s power" % db().champions[p["champion"]]["name"].get_slice(",", 0) if p.has("champion") and db().champions.has(p["champion"]) and p.get("kind", "") != "star_power" else " power")),
 		"art_file": ArtFolder.find("relics" if db().relics.has(id) else "powers", id)}
+
+# The owner's short name when this power is another champion's star power in this run, else "".
+func guest_star_of(id) -> String:
+	var p = db().powers.get(str(id), {})
+	if p.get("kind", "") != "star_power" or run() == null or run().run_champions().has(str(p.get("champion", ""))):
+		return ""
+	return str(db().champions.get(str(p.get("champion", "")), {}).get("name", "another champion")).get_slice(",", 0)
 
 func power_face(id):
 	var p = db().ability_source(id)

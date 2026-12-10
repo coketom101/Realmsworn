@@ -174,7 +174,20 @@ ELEMENTS = {
 #   lvl_<champion card id>   (":" -> "--")  the champion's emblem motif (tools/art star motifs) in its region's colour
 #   kwp_<keyword id>                         the keyword's icon symbol (keyword_icons GLYPHS / PACK_GLYPHS) as a sigil
 #   fxp_<effect kind>                        one per card-effect look (assets/keyword_anims.json "effects")
-GEN_SIZE = {"lvl_": 384, "kwp_": 256, "fxp_": 256}
+GEN_SIZE = {"lvl_": 384, "kwp_": 256, "fxp_": 256, "spotp_": 256}
+# The Forgotten One's Spots and Rugs (src/ui/spot_effects.gd, 2026-12-10, Thomas chose painted art under the code
+# animation): one small top-down painting per look, drawn inside the mark's board tile.
+SPOT_PAINTINGS = {
+    "water": "A small puddle of clear water on a floor seen from straight above, glossy blue reflections, a few scattered droplets and soft ripples.",
+    "bleach": "A splash of pale mint-green cleaning liquid on a floor seen from straight above, foamy white bubbles and a faint glistening chemical sheen.",
+    "shine": "A small patch of freshly polished golden wooden floorboards seen from straight above, a bright glossy gleam across them and tiny white sparkles.",
+    "sheet": "A pale grey cloth dust sheet lying draped over something low, seen from above, soft folds and wrinkles, faint dust motes floating above it.",
+    "sweep": "A small whirl of swept dust and crumbs spiralling into a neat little pile, seen from straight above, with a faint violet magical glow.",
+    "quilt": "A soft cream quilted carpet underlay pad seen from straight above, puffy padding with neat diamond stitching.",
+    "shag": "A small thick shaggy rug seen from straight above, deep caramel-brown long fluffy pile with soft highlights.",
+    "mat": "A plain bristly brown coir doormat seen from straight above, rough natural fibres and a darker woven border, completely plain with no letters.",
+    "hearth": "A small ornate hearth rug seen from straight above, deep red with a gold patterned border and a central diamond medallion, warm firelight glow and a few floating embers.",
+}
 EFFECT_SYMBOLS = {
     "damage": "a jagged starburst of searing sparks", "drain": "drops of crimson life energy flowing inward to a point",
     "heal": "a softly glowing heart with rising motes", "buff": "a rising diamond of strength with upward rays",
@@ -264,6 +277,8 @@ def generated():
             "A burst of magic showing %s, made of bright %s light with a soft bloom and small %s sparks, seen "
             "flat-on." % (EFFECT_SYMBOLS.get(kind, "a pulsing rune of light"), colour_word(r["col"]),
                           colour_word(r.get("col2", r["col"]))))
+    for look, what in SPOT_PAINTINGS.items():
+        out["spotp_" + look] = ("1024x1024", what)
     return out
 
 

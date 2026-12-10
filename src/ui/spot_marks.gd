@@ -172,6 +172,7 @@ class SpotTile extends Control:
 	var icon = null
 	var style = ""          # spot_effects.gd look ("water", "hearth"...; "" = plain puddle/rug)
 	var look_col = Color.WHITE
+	var painting = null     # the look's painting (spot_effects.gd painting), drawn under the moving parts
 	var phase = 0.35:       # the look's loop position (0..1), tweened while effects are on
 		set(v):
 			phase = v
@@ -190,6 +191,7 @@ class SpotTile extends Control:
 		caption = ("NEXT " if next else "") + ("RUG" if kind == "rug" else "SPOT")
 		style = Fx.style_of(kw)
 		look_col = Fx.colour_of(style, col)
+		painting = Fx.painting(style)
 		var path = ArtFolder.keyword_icon(kw)
 		if path != "":
 			icon = CardWidget.texture(path)
@@ -233,7 +235,14 @@ class SpotTile extends Control:
 			# the rim keeps the hurt/help colour; the mark's own scene plays between the caption and the name
 			Look.draw_floor(self, r, col, strength, "")
 			var scene = r.grow_individual(-4, -(fs + 6), -4, -(fs + 8))
-			Fx.draw(self, scene, style, look_col, phase, f)
+			if painting != null:
+				# the painting fades to black at its edges, so it is drawn a little larger than the scene, square
+				var s = max(scene.size.x, scene.size.y) * 1.08
+				var pr = Rect2(scene.get_center() - Vector2(s, s) / 2.0, Vector2(s, s))
+				pr = pr.intersection(r.grow(-2))
+				var side_p = min(pr.size.x, pr.size.y)
+				draw_texture_rect(painting, Rect2(pr.get_center() - Vector2(side_p, side_p) / 2.0, Vector2(side_p, side_p)), false)
+			Fx.draw(self, scene, style, look_col, phase, f, painting != null)
 			if icon != null:
 				var s = side * 0.24
 				draw_texture_rect(icon, Rect2(Vector2(r.position.x + 5, r.position.y + fs + 8), Vector2(s, s)), false, Color(1, 1, 1, 0.9))

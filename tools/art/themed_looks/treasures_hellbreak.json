@@ -1,0 +1,16 @@
+{
+ "region": "The Hellbreak",
+ "prefix": "hellbreak:",
+ "style": "anime",
+ "theme": "modern-day city at night, rain on asphalt, neon signs and streetlights, violet hellfire leaking from cracks in the street, demon-hunter urban action theme, legendary treasure glow",
+ "object_theme": "modern-day demon-hunter gear, gunmetal, scratched steel and old brass, violet hellfire glow, rain drops",
+ "champions": {},
+ "cards": {
+  "loot_hellforged_greatsword": "a huge two-handed demon-hunter greatsword of black steel with violet hellfire running along cracks in the blade",
+  "loot_midnight_executioner": "a lean demon hunter in a long rain-soaked coat leaping off a neon rooftop, twin blades trailing violet fire",
+  "loot_wild_hunt_horn": "three spectral stags with burning antlers charging down a rain-slick city street at night, a horn blast of violet smoke",
+  "loot_brimstone_verdict": "a glowing brimstone spike nailing a shadowy demon to a cracked city street, sparks and violet fire bursting around it",
+  "loot_abyssal_behemoth": "a colossal horned demon climbing out of a burning crack in a city intersection, towering over the streetlights",
+  "loot_crossroads_contract": "a glowing contract scroll signed in violet fire floating over a lonely crossroads under a flickering streetlight"
+ }
+}

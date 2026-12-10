@@ -1,12 +1,14 @@
 """Treasures batch 2 (2026-12-07, Thomas: treasures collected like relics, more of them, in region/set and playstyle
 categories, one carried per adventure, levels to 10).
 
-Writes 122 new treasure cards (legendary `loot: true` cards that a boss offers after its fight and that live in the
+Writes 140 new treasure cards (legendary `loot: true` cards that a boss offers after its fight and that live in the
 profile's Treasure Vault for good):
   - 4 more for each of the 9 base regions (the 18 batch 1 treasures make 6 each), content/base/cards/treasures_batch2.json
   - 8 regionless ones, one per playstyle, in the same base file
   - 6 for each of the 10 Worlds Beyond sets, content/packs/beyond/cards/treasures_batch2.json
   - 6 for each of the 3 Astralab packs, content/packs/astra_*/cards/treasures_batch2.json
+  - 6 for each of the own packs that came later (2026-12-10): The Hellbreak, The Forgotten One, The Void War,
+    content/packs/<pack>/cards/treasures_batch2.json
 and tags every treasure (old and new) with a `treasure_style` (TreasureLevels.STYLES: aggro, swarm, giants, spells,
 control, defence, gear, schemes), which ties it to the champions' synergy buckets.
 
@@ -85,9 +87,12 @@ def spell(slug, name, cost, speed, effects, text, style, motif, look, target=Non
         c["target"] = target
     return c
 
-def gear(slug, name, cost, p, h, keywords, abilities, text, style, motif, look):
-    return {"slug": slug, "name": name, "type": "equipment", "cost": cost, "power": p, "health": h, "keywords": keywords,
-            "abilities": abilities, "text": text, "style": style, "motif": motif, "look": look}
+def gear(slug, name, cost, p, h, keywords, abilities, text, style, motif, look, subtypes=None):
+    c = {"slug": slug, "name": name, "type": "equipment", "cost": cost, "power": p, "health": h, "keywords": keywords,
+         "abilities": abilities, "text": text, "style": style, "motif": motif, "look": look}
+    if subtypes:
+        c["subtypes"] = subtypes      # Hellbreak Arms
+    return c
 
 def landmark(slug, name, cost, abilities, text, style, motif, look, countdown=None):
     c = {"slug": slug, "name": name, "type": "landmark", "cost": cost, "abilities": abilities, "text": text,
@@ -710,6 +715,98 @@ GROUPS.append(("astra_rev", "The Final Revelation", 310, [
           target="ally_unit"),
 ]))
 
+# ---------- the three newest packs (2026-12-10, Thomas: every region and set keeps its own treasures) ----------
+# The Hellbreak, The Forgotten One and The Void War came after batch 2; six each, each its own playstyle.
+
+GROUPS.append(("hellbreak", "The Hellbreak", 285, [
+    gear("hellforged_greatsword", "The Hellforged Greatsword", 3, 3, 2, ["hellbreak:hellforged", "overwhelm"],
+         [A("on_kill", op("forge", target="self", amount=1), draw(1))],
+         "When the wearer kills a unit, Forge it 1 and draw 1.", "gear", "blade",
+         "a huge two-handed demon-hunter greatsword of black steel with violet hellfire running along cracks in the blade",
+         subtypes=["arm"]),
+    unit("midnight_executioner", "The Midnight Executioner", 4, 5, 3, ["quick_attack", "hellbreak:hotblood"],
+         [A("on_attack", dmg("weakest_enemy", 2))],
+         "When I attack: Deal 2 to the weakest enemy.", "aggro", "blade",
+         "a lean demon hunter in a long rain-soaked coat leaping off a neon rooftop, twin blades trailing violet fire",
+         ["hunter"]),
+    spell("wild_hunt_horn", "The Wild Hunt Horn", 3, "burst",
+          [summon("hellbreak:hunting_stag", 3)],
+          "Summon 3 Hunting Stags.", "swarm", "horns",
+          "three spectral stags with burning antlers charging down a rain-slick city street at night, a horn blast of violet smoke"),
+    spell("brimstone_verdict", "The Brimstone Verdict", 3, "fast",
+          [dmg("chosen", 3), kw("chosen", "hellbreak:pinned")],
+          "Deal 3 to an enemy and give it Pinned.", "control", "flame",
+          "a glowing brimstone spike nailing a shadowy demon to a cracked city street, sparks and violet fire bursting around it",
+          target="enemy_unit"),
+    unit("abyssal_behemoth", "The Abyssal Behemoth", 8, 9, 9, ["overwhelm", "fearsome"],
+         [A("on_summon", dmg("all_enemies", 2))],
+         "When summoned: Deal 2 to all enemies.", "giants", "horns",
+         "a colossal horned demon climbing out of a burning crack in a city intersection, towering over the streetlights",
+         ["fiend"]),
+    landmark("crossroads_contract", "The Crossroads Contract", 3,
+             [A("ally_dies", summon("hellbreak:velvet_moth"), draw(1), per_round=2)],
+             "When an ally dies, summon a Velvet Moth and draw 1. Twice a round.", "schemes", "eye",
+             "a glowing contract scroll signed in violet fire floating over a lonely crossroads under a flickering streetlight"),
+]))
+
+GROUPS.append(("forgotten", "The Forgotten One", 35, [
+    landmark("lamplit_porch", "The Lamplit Porch", 3,
+             [A("round_start", kw("weakest_ally", "barrier", "round"), heal("own_nexus", 2))],
+             "Round Start: Give your weakest ally Barrier this round. Heal your Nexus 2.", "defence", "lantern",
+             "a cosy front porch with a glowing brass lamp and a rocking chair in the drizzle, warm light spilling onto the steps"),
+    spell("garden_shed_workshop", "The Garden Shed Workshop", 3, "burst",
+          [summon("forgotten:windup_bot"), summon("forgotten:bottle_rocket"), summon("forgotten:cardboard_tank")],
+          "Summon a Wind-up Bot, a Bottle Rocket and a Cardboard Tank.", "swarm", "gear",
+          "a cluttered garden shed workbench at night, little home-made gizmos and a cardboard tank whirring to life in lamplight"),
+    spell("midnight_chemistry_set", "The Midnight Chemistry Set", 2, "burst",
+          [op("foresee", amount=2), draw(1), op("gain_spell_mana", amount=2)],
+          "Foresee 2. Draw 1. Gain 2 spell mana.", "spells", "helix",
+          "a kitchen-table chemistry set with bubbling glass flasks glowing gold and blue, steam curling under a reading lamp"),
+    unit("junkyard_colossus", "The Junkyard Colossus", 7, 8, 8, ["overwhelm", "tough"],
+         [A("round_start", buff("self", 2, 2))],
+         "Round Start: I get +2|+2.", "giants", "gear",
+         "a towering robot built from old washing machines, bicycles and garden tools, glowing eyes in a rainy scrapyard",
+         ["gizmo"]),
+    spell("long_rainy_night", "The Long Rainy Night", 3, "slow",
+          [op("frostbite", target="all_enemies"), draw(1)],
+          "Frostbite all enemies. Draw 1.", "control", "moon",
+          "heavy cold rain falling over a sleeping little town at night, every streetlamp haloed in mist, puddles turning to ice"),
+    landmark("unmapped_lane", "The Unmapped Lane", 3,
+             [A("round_end", kw("weakest_ally", "elusive"), buff("weakest_ally", 1, 1))],
+             "Round End: Grant your weakest ally Elusive and +1|+1.", "schemes", "spiral",
+             "a narrow cobbled lane between old houses that fades into mist, a paper map in the gutter with the street missing from it"),
+]))
+
+GROUPS.append(("voidwar", "The Void War", 265, [
+    unit("dropship_vanguard", "The Dropship Vanguard", 3, 4, 3, ["quick_attack"],
+         [A("on_summon", stacks("self", "voidwar:heat", 2))],
+         "When summoned: I get Heat 2.", "aggro", "flame",
+         "a powered-armour soldier dropping from an open dropship hatch with a glowing red-hot rifle, battle flashes below",
+         ["covenant"]),
+    spell("hive_bloom", "The Hive Bloom", 3, "burst",
+          [summon("voidwar:volatile_husk", 3)],
+          "Summon 3 Volatile Husks.", "swarm", "spiral",
+          "a pulsing alien hive pod bursting open on a dark battlefield, glowing husk creatures spilling out under a violet nebula"),
+    spell("prism_of_ascension", "The Prism of Ascension", 2, "burst",
+          [draw(2), op("reduce_cost", cards="hand_spells", amount=1)],
+          "Draw 2. Reduce the cost of the spells in your hand by 1.", "spells", "eye",
+          "a floating crystal prism splitting starlight into a fan of glowing alien glyphs above an ancient crystal altar"),
+    unit("dreadnought_titan", "The Dreadnought Titan", 8, 9, 10, ["overwhelm", "tough"],
+         [A("on_attack", dmg("all_enemies", 2))],
+         "When I attack: Deal 2 to all enemies.", "giants", "gear",
+         "a gigantic walking war machine of riveted iron and smoking cannons striding through a burning space-port",
+         ["covenant"]),
+    gear("crystal_aegis", "The Crystal Aegis", 3, 1, 4, [],
+         [A("on_equip", stacks("self", "voidwar:ward", 3))],
+         "When equipped: Give the wearer Ward 3.", "defence", "eye",
+         "a radiant shield of faceted alien crystal floating in a ring of light, soft violet glow on its edges"),
+    spell("singularity_lance", "The Singularity Lance", 4, "fast",
+          [dmg("chosen", 5), op("stun", target="strongest_enemy")],
+          "Deal 5 to an enemy. Stun the strongest enemy.", "control", "eye",
+          "a beam of black light with a glowing violet rim punching through a warship's hull, debris spiralling into it",
+          target="enemy_unit"),
+]))
+
 LOOK_GROUP = {"base": ("treasures_base", "base:", "legendary treasure, blazing golden glow", "paint"),
               "astra_torment": ("treasures_astra_torment", "astra_torment:", None, None),
               "astra_elight": ("treasures_astra_elight", "astra_elight:", None, None),
@@ -718,13 +815,18 @@ LOOK_GROUP = {"base": ("treasures_base", "base:", "legendary treasure, blazing g
 SET_LOOK_FILES = {"The Starfall": "starfall", "The Moonward Isles": "moonward", "Hikari Academy": "hikari",
                   "The Ashfall Frontier": "ashfall", "The Gaslit Veil": "gaslit", "The Gilded Necropolis": "necropolis",
                   "The Drake Clans": "drakes", "The Hollow Carnival": "carnival", "Neon Verge": "neon", "The Worldspine": "spine"}
-ASTRA_LOOK_FILES = {"astra_torment": "astra_torment", "astra_elight": "astra_elight", "astra_rev": "astra_rev"}
+ASTRA_LOOK_FILES = {"astra_torment": "astra_torment", "astra_elight": "astra_elight", "astra_rev": "astra_rev",
+                    # own packs: the look file has the pack's name
+                    "hellbreak": "hellbreak", "forgotten": "forgotten", "voidwar": "voidwar"}
 
 OUT = {"base": "content/base/cards/treasures_batch2.json",
        "beyond": "content/packs/beyond/cards/treasures_batch2.json",
        "astra_torment": "content/packs/astra_torment/cards/treasures_batch2.json",
        "astra_elight": "content/packs/astra_elight/cards/treasures_batch2.json",
-       "astra_rev": "content/packs/astra_rev/cards/treasures_batch2.json"}
+       "astra_rev": "content/packs/astra_rev/cards/treasures_batch2.json",
+       "hellbreak": "content/packs/hellbreak/cards/treasures_batch2.json",
+       "forgotten": "content/packs/forgotten/cards/treasures_batch2.json",
+       "voidwar": "content/packs/voidwar/cards/treasures_batch2.json"}
 OLD_FILE = "content/base/cards/boss_loot.json"
 LOOKS_DIR = "tools/art/themed_looks"
 
@@ -752,7 +854,7 @@ def _card(pack, region, hue, d):
     c["loot"] = True
     c["treasure_style"] = d["style"]
     c["art"] = {"motif": d["motif"], "hue": hue}
-    if d["type"] == "unit":
+    if d["type"] == "unit" or d.get("subtypes"):
         c["subtypes"] = d["subtypes"]
     return c
 
@@ -796,8 +898,17 @@ def _cards_text(cards):
     return '{\n "schema_version": 1,\n "cards": [\n  ' + lines + "\n ]\n}\n"
 
 
+def _motifs():
+    # The Godot pack loader refuses a card whose art motif is not in Vocab.ART_MOTIFS (validate_content does not check).
+    import re
+    with open(os.path.join(ROOT, "src/content/vocabulary.gd"), encoding="utf-8") as f:
+        m = re.search(r"const ART_MOTIFS = \[(.*?)\]", f.read())
+    return set(re.findall(r'"([a-z_]+)"', m.group(1))) if m else set()
+
+
 def check_designs(files):
     problems = []
+    motifs = _motifs()
     seen = set()
     names = set()
     per_region = {}
@@ -811,6 +922,8 @@ def check_designs(files):
             names.add(c["name"])
             if len(c["text"]) > 120:
                 problems.append("%s text is %d characters" % (c["id"], len(c["text"])))
+            if motifs and c["art"]["motif"] not in motifs:
+                problems.append("%s unknown art motif %s" % (c["id"], c["art"]["motif"]))
             if c["treasure_style"] not in STYLES:
                 problems.append("%s unknown style" % c["id"])
             per_region.setdefault(c.get("region", ""), []).append(c["treasure_style"])

@@ -1,0 +1,16 @@
+{
+ "region": "The Forgotten One",
+ "prefix": "forgotten:",
+ "style": "paint",
+ "theme": "modern-day setting in a dark painted world, a quiet ordinary town at night, drizzle under streetlamps, warm lit windows, soft magical glow, legendary treasure glow",
+ "object_theme": "modern-day household object, warm lamplight, a soft magical glow",
+ "champions": {},
+ "cards": {
+  "loot_lamplit_porch": "a cosy front porch with a glowing brass lamp and a rocking chair in the drizzle, warm light spilling onto the steps",
+  "loot_garden_shed_workshop": "a cluttered garden shed workbench at night, little home-made gizmos and a cardboard tank whirring to life in lamplight",
+  "loot_midnight_chemistry_set": "a kitchen-table chemistry set with bubbling glass flasks glowing gold and blue, steam curling under a reading lamp",
+  "loot_junkyard_colossus": "a towering robot built from old washing machines, bicycles and garden tools, glowing eyes in a rainy scrapyard",
+  "loot_long_rainy_night": "heavy cold rain falling over a sleeping little town at night, every streetlamp haloed in mist, puddles turning to ice",
+  "loot_unmapped_lane": "a narrow cobbled lane between old houses that fades into mist, a paper map in the gutter with the street missing from it"
+ }
+}

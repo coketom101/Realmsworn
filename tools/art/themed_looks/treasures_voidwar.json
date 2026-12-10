@@ -1,0 +1,16 @@
+{
+ "region": "The Void War",
+ "prefix": "voidwar:",
+ "style": "paint",
+ "theme": "far-future science fiction in a dark painted world, a war in deep space, dramatic rim light, smoke and distant battle flashes under a violet nebula, legendary treasure glow",
+ "object_theme": "far-future object of war, dramatic rim light, a soft violet glow",
+ "champions": {},
+ "cards": {
+  "loot_dropship_vanguard": "a powered-armour soldier dropping from an open dropship hatch with a glowing red-hot rifle, battle flashes below",
+  "loot_hive_bloom": "a pulsing alien hive pod bursting open on a dark battlefield, glowing husk creatures spilling out under a violet nebula",
+  "loot_prism_of_ascension": "a floating crystal prism splitting starlight into a fan of glowing alien glyphs above an ancient crystal altar",
+  "loot_dreadnought_titan": "a gigantic walking war machine of riveted iron and smoking cannons striding through a burning space-port",
+  "loot_crystal_aegis": "a radiant shield of faceted alien crystal floating in a ring of light, soft violet glow on its edges",
+  "loot_singularity_lance": "a beam of black light with a glowing violet rim punching through a warship's hull, debris spiralling into it"
+ }
+}

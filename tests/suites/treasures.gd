@@ -203,7 +203,7 @@ func test_vault_builds_the_treasure_list_once():
 	check(not all.any(func(id): return str(id).contains("^") or str(id).contains("@")), "no derived cards in the list")
 	completed = true
 
-# Treasures batch 2 (tools/treasures_batch2.py): 140 treasures over every bundled pack, each with a playstyle, six per
+# Treasures batch 2 (tools/treasures_batch2.py): 158 treasures over every bundled pack, each with a playstyle, six per
 # region or set, and every one (level 1 and level 10) has a legal play on a plain board and lets the round turn over.
 func test_every_treasure_has_a_style_and_a_home():
 	var d = runner.bundled_db()
@@ -219,13 +219,13 @@ func test_every_treasure_has_a_style_and_a_home():
 			no_style.append(id)
 		var r = str(c.get("region", ""))
 		per_region[r] = per_region.get(r, 0) + 1
-	check(total >= 140, "140 treasures (%d)" % total)
+	check(total >= 158, "158 treasures (%d)" % total)
 	check(no_style.is_empty(), "every treasure has a playstyle: " + str(no_style))
 	var thin = []
 	for r in per_region:
 		if per_region[r] < 6:
 			thin.append("%s %d" % [r, per_region[r]])
-	check(thin.is_empty() and per_region.size() >= 23, "six or more in each of 22 regions and sets plus the regionless: " + str(per_region))
+	check(thin.is_empty() and per_region.size() >= 26, "six or more in each of 25 regions and sets plus the regionless: " + str(per_region))
 	completed = true
 
 func test_every_treasure_plays_at_level_one_and_ten():

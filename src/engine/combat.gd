@@ -138,7 +138,7 @@ func setup(config):
 			"max_nexus": PowerFantasy.scale(int(s.get("max_nexus", s.get("nexus", 20))), pf["nexus"]), "pf": pf,
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
-			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "paths": [],
+			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "grave": [], "paths": [],
 			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")), "everywhere": [],
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0)))})
 	sandbox = config.get("sandbox", false)
@@ -1047,6 +1047,7 @@ func _recap_play(p, id):
 
 func _cast(item):
 	var c = card(item["card"])
+	to_grave(item["player"], item["card"], "cast")   # resolved or fizzled, the card has left play
 	var t = item["target"]
 	var many = item.get("targets", [])
 	if many.size() > 1:
@@ -1520,6 +1521,14 @@ func recall(u):
 	_log("%s is recalled" % card(u["card"])["name"])
 	release_captured(u)
 
+# The discard pile (deck_viewer.gd): cards that left play other than fallen units ("dead", which revives read):
+# spells cast, discards, tosses and mills, countered spells and faded Fleeting cards, as {card, how}. Public
+# information on both sides, and read only by the battle's deck view: no rule looks at it.
+func to_grave(p, id, how):
+	if not players[p].has("grave"):
+		players[p]["grave"] = []
+	players[p]["grave"].append({"card": db.strip_mods(str(id)), "how": how})
+
 # Removes a unit with no Last Breath or death triggers.
 func obliterate(u):
 	players[u["owner"]]["board"].erase(u)
@@ -1909,6 +1918,7 @@ func discard(p, amount, pick = "cheapest"):
 						i = k
 		var id = hand[i]
 		hand.remove_at(i)
+		to_grave(p, id, "discard")
 		fx.append({"t": "cards", "how": "discard", "p": p, "card": db.strip_mods(id)})   # UI only (battle_fx.gd)
 		_log("P%d: discarded %s" % [p, card(id)["name"]])
 		_count(p, "cards_discarded", 1)
@@ -1923,6 +1933,7 @@ func toss(p, amount):
 	var done = 0
 	while i >= 0 and done < amount:
 		if not card(deck[i]).get("champion", false):
+			to_grave(p, deck[i], "toss")
 			deck.remove_at(i)
 			done += 1
 		i -= 1
@@ -2939,6 +2950,7 @@ func unweave(p, max_cost = 99) -> bool:
 		if int(cd.get("cost", 0)) > max_cost:
 			return false
 		stack.remove_at(i)
+		to_grave(1 - p, item["card"], "countered")
 		_count(p, "unwoven", 1)
 		fx.append({"t": "cards", "how": "fade", "p": 1 - p, "card": db.strip_mods(str(item["card"]))})
 		_log("%s is unwoven" % cd["name"])
@@ -4073,6 +4085,7 @@ func _fade_fleeting():
 			if db.is_fleeting(hand[i]) or card(hand[i]).get("keywords", []).has("fleeting"):
 				var gone = hand[i]
 				hand.remove_at(i)
+				to_grave(p, gone, "faded")
 				_count(p, "fleeting_faded", 1)
 				fx.append({"t": "cards", "how": "fade", "p": p, "card": db.strip_mods(gone)})   # UI only
 				_log("%s fades from hand" % card(gone)["name"])

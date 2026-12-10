@@ -58,6 +58,7 @@ const ConfirmPanel = preload("res://src/ui/confirm_panel.gd")
 const TableSurface = preload("res://src/ui/table_surface.gd")
 const SpotMarks = preload("res://src/ui/spot_marks.gd")   # Spots/Rugs on board positions (The Forgotten One)
 const StackView = preload("res://src/ui/stack_view.gd")
+const AnswerWindow = preload("res://src/ui/answer_window.gd")
 const TableMoments = preload("res://src/ui/table_moments.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const MULLIGAN_DIM = Color(1, 1, 1, 0.38)
@@ -158,7 +159,8 @@ var studio = null
 var background
 var show_log = false
 var board_history_open = false   # the History panel in battle (board_history.gd)
-var deck_view_open = false   # the deck and graveyard panel in battle (deck_viewer.gd; tap a deck pile)
+var deck_view_open = false   # the deck and discard panel in battle (deck_viewer.gd; tap a deck pile)
+var deck_view_tab = "draw"   # its open tab: draw, discard or enemy
 var board_log = []         # what happened on the board this battle, oldest first (BoardHistory.entries; UI only)
 var board_game = null      # the Combat board_log was recorded from
 var board_seen = 0         # game.fx entries already recorded
@@ -989,6 +991,7 @@ func start_config(enc, seed_value = -1):
 	plates_lit = [false, false]
 	tokens_seen = [false, false]
 	deck_view_open = false
+	deck_view_tab = "draw"
 	ME = 0
 	FOE = 1
 	ai_enabled = not enc.get("hotseat", false)
@@ -1759,6 +1762,7 @@ func _advance():
 	var paced = _paced()
 	var ai_due = false      # the enemy moves next: its timer starts once this move's animations are planned (_refresh)
 	var block_due = false   # the same for the pause after the enemy blocks
+	var answer_due = false  # and for the look at an enemy spell you can't answer (answer_window.gd)
 	# The AI acts until it is your move; with Auto pass on, moves where you can do nothing are passed for you.
 	while guard < 120:
 		guard += 1
@@ -1780,6 +1784,11 @@ func _advance():
 				# the enemy has just blocked: hold the fight in the lanes for a beat so you see who blocks whom
 				block_pause_step = game.history.size()
 				block_due = true
+				break
+			if paced and answer_pause_due():
+				# an enemy spell you can't answer: it stands on the stack for a beat before it lands (answer_window.gd)
+				answer_pause_step = game.history.size()
+				answer_due = true
 				break
 			if not game.apply({"type": "pass", "player": ME}):
 				break
@@ -1814,6 +1823,8 @@ func _advance():
 		get_tree().create_timer(enemy_wait()).timeout.connect(_ai_step.bind(ai_token))
 	if block_due:
 		get_tree().create_timer(max(BLOCK_PAUSE / battle_speed(), fx_left())).timeout.connect(_after_block_pause.bind(game, block_pause_step))
+	if answer_due:
+		get_tree().create_timer(max(AnswerWindow.ANSWER_PAUSE / battle_speed(), fx_left() + READ_BEAT / battle_speed())).timeout.connect(_after_block_pause.bind(game, answer_pause_step))
 	if won_run_battle:
 		_queue_auto_continue()
 
@@ -1829,6 +1840,21 @@ func block_pause_due():
 	if block_pause_step == game.history.size() or effects_level() == "off":
 		return false
 	return game.attacks.any(func(a): return a["blocker"] != -1)
+
+# The answer window (answer_window.gd; Settings > Gameplay "Answer window": auto, always or off).
+var answer_pause_step = -1
+
+func answer_window_mode() -> String:
+	return str(SettingsModel.value(profile.get("settings", {}), "answer_window"))
+
+# Whether Auto pass should first show the enemy's spell on the stack for a beat: you can't answer it (else Auto pass
+# would not pass at all), the mode is "auto" and battle effects are on. Once per move.
+func answer_pause_due():
+	if game == null or game.stack.is_empty() or answer_window_mode() != "auto" or effects_level() == "off":
+		return false
+	if answer_pause_step == game.history.size():
+		return false
+	return AnswerWindow.state(game, ME).get("kind", "") == "spell"
 
 func _after_block_pause(for_game, step):
 	if not is_same(game, for_game) or screen != "combat" or game.history.size() != step:
@@ -2149,6 +2175,9 @@ func _auto_pass_due():
 	if game.phase == "over" or game.phase == "mulligan" or game.priority != ME or not game.choices.is_empty() or game.error != "":
 		return false
 	if game.phase == "block" and game.stack.is_empty() and game.attacking_player != ME:
+		return false
+	# Answer window "always": every enemy spell, attack and block waits for you (answer_window.gd)
+	if answer_window_mode() == "always" and not AnswerWindow.state(game, ME).is_empty():
 		return false
 	if game.can_attack(ME):
 		return false
@@ -3553,7 +3582,19 @@ func _deck_pile(box, side):
 	UITheme.heading(count, 28, Color.WHITE, 0, 800)
 	var facts = _add_label(col, "deck  -  hand %d" % pl["hand"].size(), 11, UITheme.DIM)
 	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
-	row.tooltip_text = "%s deck: %d card(s). Hand: %d. Tap to see your deck and graveyard." % ["Enemy" if side == FOE else "Your", pl["deck"].size(), pl["hand"].size()]
+	row.tooltip_text = "%s deck: %d card(s). Hand: %d. Tap to see %s." % ["Enemy" if side == FOE else "Your", pl["deck"].size(), pl["hand"].size(),
+		"the enemy's discard pile" if side == FOE else "your draw pile and discard pile"]
+	# the discard pile's size under the pile: tap it to open the discard tab
+	var gone = DeckViewer.discard_size(pl)
+	if gone > 0:
+		var dl = _add_label(col, "discard %d" % gone, 11, UITheme.DIM)
+		dl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		dl.name = "DiscardCount%d" % side
+		dl.mouse_filter = Control.MOUSE_FILTER_STOP
+		dl.gui_input.connect(func(ev):
+			if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
+				dl.accept_event()
+				toggle_deck_view("discard" if side == ME else "enemy"))
 	# cards that matter while they wait in the deck (Chimes, Charges, Hexes you planted...): how many are left
 	_pile_line(row, col, SeededCards.parts(db, pl["deck"], side == ME), Color(1.0, 0.86, 0.45), "Seeded%d" % side, "In the deck now")
 	# your champions' own numbers (Worship, Releases, Wyrm feasts...): src/content/playstyle_counters.gd. Never the
@@ -3564,7 +3605,7 @@ func _deck_pile(box, side):
 	row.mouse_filter = Control.MOUSE_FILTER_STOP
 	row.gui_input.connect(func(ev):
 		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
-			toggle_deck_view())
+			toggle_deck_view("draw" if side == ME else "enemy"))
 
 # One small line beside a deck pile: as many parts as fit the left column (PILE_TEXT_W), all of them in the tooltip.
 const PILE_TEXT_W = LEFT_W - 52
@@ -3608,6 +3649,10 @@ func _build_overlays():
 	if not game.stack.is_empty():
 		stack_view = StackView.new().setup(self, game, ME)   # spells waiting, as cards (the aim layer draws their arrows)
 		overlay.add_child(stack_view)
+	# the answer window: what the enemy is doing and whether you hold an answer (answer_window.gd)
+	var answer = AnswerWindow.state(game, ME) if not watching and tutorial == null else {}
+	if not answer.is_empty():
+		overlay.add_child(AnswerWindow.new().setup(self, answer))
 	inspect_panel = Control.new()
 	inspect_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inspect_panel.visible = false
@@ -3621,7 +3666,7 @@ func _build_overlays():
 		hp.custom_minimum_size = hp.size
 		overlay.add_child(hp)
 	if deck_view_open:
-		var dv = DeckViewer.panel(self, game, ME)
+		var dv = DeckViewer.panel(self, game, ME, deck_view_tab)
 		dv.position = Vector2(_content_w() - DeckViewer.PANEL_W - 4, 44)
 		dv.size = Vector2(DeckViewer.PANEL_W, max(300.0, screen_root.size.y - 150.0))
 		dv.custom_minimum_size = dv.size
@@ -4038,11 +4083,21 @@ func toggle_board_history():
 	sfx("click")
 	_refresh()
 
-# The deck and graveyard panel (deck_viewer.gd): opened by tapping either deck pile.
-func toggle_deck_view():
-	deck_view_open = not deck_view_open
+# The deck and discard panel (deck_viewer.gd): opened by tapping either deck pile, your discard count or the
+# cards icon on the battle bar. `tab` opens it on that tab (a second tap on the same place closes it).
+func toggle_deck_view(tab = ""):
+	if tab != "" and deck_view_open and tab != deck_view_tab:
+		deck_view_tab = tab   # already open on another tab: switch to the one asked for
+	else:
+		deck_view_open = not deck_view_open
+		if tab != "":
+			deck_view_tab = tab
 	board_history_open = false
 	sfx("click")
+	_refresh()
+
+func set_deck_view_tab(tab):
+	deck_view_tab = tab
 	_refresh()
 
 func _on_toggle_log():
@@ -6532,6 +6587,49 @@ func screenshot_setup(scenario):
 			game.priority = FOE
 			ai_enabled = false
 			_refresh()
+		"respond":
+			# the answer window: the enemy's bolt waits on the stack and you hold a spell that can answer it
+			profile["settings"]["enemy_pace"] = "instant"
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			game.phase = "main"
+			var mine = game.summon(ME, "base:recruit")
+			game.summon(FOE, "base:recruit")
+			game.events.clear()
+			game.players[ME]["hand"].append("base:spark")
+			game.players[ME]["mana"] = 5
+			game.stack.append({"player": FOE, "card": "base:bolt", "target": mine["uid"], "targets": [mine["uid"]]})
+			game.priority = ME
+			ai_enabled = false
+			_refresh()
+		"respond_attack":
+			# the answer window when the enemy attacks: block, or answer with a spell first
+			profile["settings"]["enemy_pace"] = "instant"
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			game.phase = "main"
+			game.summon(ME, "base:recruit")
+			var att = game.summon(FOE, "base:recruit")
+			var att2 = game.summon(FOE, "base:recruit")
+			game.events.clear()
+			game.players[ME]["hand"].append("base:spark")
+			game.players[ME]["mana"] = 5
+			game.attacks = [{"attacker": att["uid"], "blocker": -1, "was_blocked": false}, {"attacker": att2["uid"], "blocker": -1, "was_blocked": false}]
+			game.attacking_player = FOE
+			game.phase = "block"
+			game.priority = ME
+			ai_enabled = false
+			_refresh()
+		"deck_view", "deck_view_discard", "deck_view_enemy":
+			# the deck and discard panel on one of its tabs, with a few cards in both discard piles
+			profile["settings"]["enemy_pace"] = "instant"
+			start_game("base:enc_hours", 21)
+			_on_confirm_mulligan()
+			for pair in [[ME, "base:spark", "cast"], [ME, "base:bolt", "cast"], [ME, "base:recruit", "discard"], [FOE, "base:bolt", "cast"], [FOE, "base:spark", "mill"]]:
+				game.to_grave(pair[0], pair[1], pair[2])
+			game.players[ME]["dead"].append("base:recruit")
+			game.players[FOE]["dead"].append("base:recruit")
+			toggle_deck_view({"deck_view": "draw", "deck_view_discard": "discard", "deck_view_enemy": "enemy"}[scenario])
 		"battle_menu":
 			start_game("base:enc_hours", 21)
 			_on_confirm_mulligan()

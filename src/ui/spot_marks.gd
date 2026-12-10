@@ -120,15 +120,16 @@ class Look:
 		return f if f != null else ThemeDB.fallback_font
 
 	# Adds the aura and the painting behind `owner_ctl`, centred on `centre`, the painting `side` px square.
-	static func lay_floor(owner_ctl: Control, centre: Vector2, side: float, painting, col, look_col, angle_deg) -> Array:
+	static func lay_floor(owner_ctl: Control, centre: Vector2, side: float, painting, col, look_col, angle_deg, slot = false) -> Array:
 		var aura = FloorAura.new()
 		aura.name = "FloorAura"
 		aura.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		aura.show_behind_parent = true
 		aura.col = col
 		aura.look_col = look_col
-		aura.size = Vector2(side, side) * 1.1
-		aura.position = centre - aura.size / 2.0
+		aura.slot = slot
+		aura.size = owner_ctl.size if slot else Vector2(side, side) * 1.1
+		aura.position = Vector2.ZERO if slot else centre - aura.size / 2.0
 		owner_ctl.add_child(aura)
 		var paint = null
 		if painting != null:
@@ -138,6 +139,9 @@ class Look:
 			paint.painting = painting
 			var m = ShaderMaterial.new()
 			m.shader = FLOOR_SHADER
+			# toned down so it reads as part of the table, not a sticker on it
+			m.set_shader_parameter("saturation", 0.72)
+			m.set_shader_parameter("bright", 0.8)
 			paint.material = m
 			paint.size = Vector2(side, side)
 			paint.position = centre - paint.size / 2.0
@@ -223,13 +227,52 @@ class FloorAura extends Control:
 			_soft = t
 		return _soft
 
+	var slot = false         # true: a carved card position in the table (a waiting mark), else a soft glow
+
 	func _draw():
+		if slot:
+			_slot()
+			return
 		# a soft contact shadow, then a faint glow in the hurt/help colour, both squashed flat like the floor
 		var c = size / 2.0
 		var w = size.x * spread * 2.0
 		var r = Rect2(c - Vector2(w, w * 0.8) / 2.0, Vector2(w, w * 0.8))
 		draw_texture_rect(soft(), r.grow(-w * 0.06), false, Color(0, 0, 0, 0.42))
 		draw_texture_rect(soft(), r, false, Color(col.lerp(look_col, 0.4), 0.16 * strength))
+
+	# A shallow recess carved into the table where a card would stand: darker inside, a shadow along its top and left
+	# edges, a faint lit lip along the bottom and right, and a thin rim in the hurt/help colour.
+	func _slot():
+		var r = Rect2(Vector2(3, 3), size - Vector2(6, 6))
+		var box = StyleBoxFlat.new()
+		box.bg_color = Color(0.0, 0.01, 0.03, 0.30)
+		box.set_corner_radius_all(10)
+		box.anti_aliasing = true
+		draw_style_box(box, r)
+		draw_texture_rect(soft(), r.grow(-r.size.x * 0.08), false, Color(col.lerp(look_col, 0.5), 0.14 * strength))
+		var lip = StyleBoxFlat.new()
+		lip.draw_center = false
+		lip.set_corner_radius_all(10)
+		lip.anti_aliasing = true
+		lip.border_width_top = 2
+		lip.border_width_left = 2
+		lip.border_color = Color(0, 0, 0, 0.45)
+		draw_style_box(lip, r)
+		var lit = StyleBoxFlat.new()
+		lit.draw_center = false
+		lit.set_corner_radius_all(10)
+		lit.anti_aliasing = true
+		lit.border_width_bottom = 1
+		lit.border_width_right = 1
+		lit.border_color = Color(1, 1, 1, 0.07)
+		draw_style_box(lit, r.grow(1))
+		var rim = StyleBoxFlat.new()
+		rim.draw_center = false
+		rim.set_corner_radius_all(10)
+		rim.anti_aliasing = true
+		rim.set_border_width_all(1)
+		rim.border_color = Color(col, 0.42 * strength)
+		draw_style_box(rim, r.grow(-2))
 
 class FloorPaint extends Control:
 	var painting = null
@@ -299,17 +342,17 @@ class SpotTile extends Control:
 		paint = null
 		if kw == "" or size.x <= 0:
 			return
-		var parts = Look.lay_floor(self, size / 2.0, max(size.x, size.y) * 1.12, painting, col, look_col, Look.tilt(kw, pos))
+		var parts = Look.lay_floor(self, size / 2.0, min(size.x, size.y) * 1.0, painting, col, look_col, Look.tilt(kw, pos) * 0.5, true)
 		aura = parts[0]
 		paint = parts[1]
 		_light()
 
 	func _light():
 		if aura != null:
-			aura.strength = (1.8 if linked else 1.0) * (1.4 if next else 1.0)
+			aura.strength = (2.2 if linked else 1.0) * (1.4 if next else 1.0)
 			aura.queue_redraw()
 		if paint != null:
-			paint.modulate = Color(1.25, 1.25, 1.25, breath) if linked else Color(1, 1, 1, breath)
+			paint.modulate = Color(1.3, 1.3, 1.3, breath) if linked else Color(1, 1, 1, breath)
 
 	func set_linked(on):
 		if linked != on:

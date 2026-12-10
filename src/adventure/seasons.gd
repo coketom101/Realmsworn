@@ -32,10 +32,14 @@ static func index_at(now) -> int:
 
 # The season of `now` as a run carries it: only powers that are loaded; {} when there are none.
 static func current(db, now) -> Dictionary:
-	var i = index_at(now)
-	if i < 0:
+	return at(db, index_at(now))
+
+# The season at place `i` in the list as a run carries it ({} when there is none; run codes name seasons this way).
+static func at(db, i) -> Dictionary:
+	var list = data().get("seasons", [])
+	if i < 0 or i >= list.size():
 		return {}
-	var s = data()["seasons"][i]
+	var s = list[i]
 	var out = {"id": str(s.get("id", "")), "name": str(s.get("name", "")), "text": str(s.get("text", "")),
 		"player_powers": s.get("player_powers", []).filter(func(p): return db.powers.has(p)),
 		"enemy_powers": s.get("enemy_powers", []).filter(func(p): return db.powers.has(p)),

@@ -158,4 +158,4 @@ static func history_entry(state, db, time, status = "") -> Dictionary:
 		"max_nexus": int(state.get("max_nexus", 0)), "stats": state.get("stats", {}).duplicate(true), "totals": totals(state),
 		"highlights": highlights(state, db), "powers": powers_picked(state, db), "relics": relics, "battles": compact,
 		"power": power_names(state),
-		"xp": int(state.get("result", {}).get("xp", state.get("xp", 0)))}
+		"xp": int(state.get("result", {}).get("xp", state.get("xp", 0))), "code": str(state.get("share_code", ""))}

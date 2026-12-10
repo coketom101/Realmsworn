@@ -88,6 +88,7 @@ func show():
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_theme_constant_override("separation", 0)
 	_map_tabs(page.get_node("TitleBar").get_child(0), shown)
+	_run_code_button(page.get_node("TitleBar").get_child(0))
 	var area = Control.new()
 	area.name = "WorldMapArea"
 	area.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -144,6 +145,15 @@ func _map_tabs(bar, shown):
 		b.name = "MapTab_" + mid
 		b.custom_minimum_size = Vector2(0, 48 if UITheme.phone_pages else 38)
 		b.set_meta("chip", true)
+
+# Play a friend's shared run (src/ui/run_code_panel.gd).
+func _run_code_button(bar):
+	var b = ui._add_button(bar, "RUN CODE", ui.open_run_code)
+	b.name = "RunCodeOpen"
+	b.custom_minimum_size = Vector2(0, 48 if UITheme.phone_pages else 38)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.set_meta("chip", true)
+	b.tooltip_text = "Play a friend's run from their run code: the same map, offers and battles."
 
 func set_map(mid):
 	if mid == map_id:

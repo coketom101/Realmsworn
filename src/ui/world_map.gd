@@ -87,8 +87,20 @@ func show():
 	var page = menus._header("Adventures", true, back)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_theme_constant_override("separation", 0)
-	_map_tabs(page.get_node("TitleBar").get_child(0), shown)
-	_run_code_button(page.get_node("TitleBar").get_child(0))
+	if menus.upright_pages():   # upright (600 wide): the map tabs and RUN CODE get a strip of their own
+		var strip = ScrollContainer.new()
+		strip.name = "WorldMapTabStrip"
+		strip.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		strip.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		page.add_child(strip)
+		var srow = HBoxContainer.new()
+		srow.add_theme_constant_override("separation", 6)
+		strip.add_child(srow)
+		_map_tabs(srow, shown)
+		_run_code_button(srow)
+	else:
+		_map_tabs(page.get_node("TitleBar").get_child(0), shown)
+		_run_code_button(page.get_node("TitleBar").get_child(0))
 	var area = Control.new()
 	area.name = "WorldMapArea"
 	area.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -100,6 +112,9 @@ func show():
 	view.name = "WorldMapView"
 	view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	view.inset_left = SIDE_W + 16.0
+	if menus.upright_pages():   # upright (600 wide): the side tiles are a row above the map, which gets the width
+		view.inset_left = 0.0
+		view.inset_top = UPRIGHT_TILE_H + 24.0
 	area.add_child(view)
 	var leg_adv = _leg_adventure()
 	for p in m.get("places", []):
@@ -120,6 +135,10 @@ func show():
 		view.add_pin(pin, Vector2(float(p["x"]), float(p["y"])))
 	_side(area, g)
 	_champion_chip(area)
+	if menus.upright_pages():
+		for t in area.get_node("WorldMapSide").get_children():
+			t.custom_minimum_size = Vector2(0, UPRIGHT_TILE_H)
+			t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if place_id != "":
 		_panel(area, g)
 		menus._restore_scroll(panel_scroll, keep)
@@ -164,14 +183,22 @@ func set_map(mid):
 	show()
 
 # ---------- the left side: Journey, Game modes, adventures with no pin ----------
+const UPRIGHT_TILE_H = 96.0
 func _side(area, g):
-	var col = VBoxContainer.new()
+	var upright = menus.upright_pages()
+	var col = VBoxContainer.new() if not upright else HBoxContainer.new()
 	col.name = "WorldMapSide"
 	col.position = Vector2(12, 12)
 	col.custom_minimum_size.x = SIDE_W
-	col.add_theme_constant_override("separation", 10)
+	col.add_theme_constant_override("separation", 10 if not upright else 8)
 	area.add_child(col)
 	var tile_h = 104.0 if UITheme.phone_pages else 116.0
+	if upright:   # a row across the top: the tiles share the width
+		col.set_anchors_preset(Control.PRESET_TOP_WIDE)
+		col.offset_left = 8
+		col.offset_right = -8
+		col.offset_top = 10
+		tile_h = UPRIGHT_TILE_H   # (show() then lets the tiles share the row's width)
 	var j = Journeys.new(db(), prog())
 	var legs = j.legs(champ)
 	if not legs.is_empty():
@@ -350,6 +377,13 @@ func _panel(area, g):
 	panel.offset_right = 0
 	panel.offset_top = 0
 	panel.offset_bottom = 0
+	if menus.upright_pages():   # upright: a sheet over the lower part of the map, the screen's width
+		panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+		panel.anchor_top = 0.42
+		panel.offset_left = 0
+		panel.offset_right = 0
+		panel.offset_top = 0
+		panel.offset_bottom = 0
 	area.add_child(panel)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)

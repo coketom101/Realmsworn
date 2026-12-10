@@ -206,6 +206,9 @@ func analyse():
 	if cuts > 3:
 		print("%-6s %-22s and %d more controls past the window" % ["CUT", list[at], cuts - 3])
 	_text_checks(nodes, vr)
+	# the upright layout's safety net widened the canvas for this page (it shows whole, smaller): name what made it
+	if ui.get("upright_widen") != null and ui.upright_widen > 0 and ui.UITheme.upright:
+		print("%-6s %-22s the page is %d wide on the 600 upright canvas: %s" % ["WIDENED", list[at], ui.upright_widen, _culprit(ui.screen_root)])
 	# the whole screen asks for more room than the window has: name what makes it so large
 	var need = ui.screen_root.get_combined_minimum_size()
 	if need.x > vr.size.x + 2 or need.y > vr.size.y + 2:

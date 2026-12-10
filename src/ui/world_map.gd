@@ -108,8 +108,11 @@ func show():
 		var pr = WorldMaps.progress(ids, ui.profile["adventures"]["completed"])
 		var open_ids = ids.filter(func(a): return prog().why_adventure_locked(a) == "")
 		var region = str(p.get("regions", [""])[0]) if not p.get("regions", []).is_empty() else ""
-		var pin = WorldMapView.Pin.new().setup_pin(p["name"], region, "%d/%d" % pr, open_ids.is_empty())
+		# reward slots (2026-12-10): "claimed of all" first-win slots of the place's adventures, else adventures done
+		var slots = place_slots(ids)
+		var pin = WorldMapView.Pin.new().setup_pin(p["name"], region, ("%d/%d" % [slots["used"], slots["count"]]) if slots["count"] > 0 else ("%d/%d" % pr), open_ids.is_empty())
 		pin.name = "Pin_" + p["id"]
+		pin.tooltip_text = "%s\n%d of %d adventures completed" % [p["name"], pr[0], pr[1]] + (("\n%d of %d rewards claimed (each adventure pays its first %d winning champions)" % [slots["used"], slots["count"], slots["per"]]) if slots["count"] > 0 else "")
 		pin.chosen = p["id"] == place_id
 		pin.glow = leg_adv != "" and ids.has(leg_adv)
 		pin.pressed.connect(open_place.bind(p["id"]))
@@ -388,6 +391,16 @@ func _panel(area, g):
 	go.disabled = why != ""
 	go.tooltip_text = why if why != "" else "Set out with this champion"
 
+# Reward slots of a place's adventures, added up: {used, count, per} (count 0 when the reward profile has none).
+func place_slots(ids) -> Dictionary:
+	var out = {"used": 0, "count": 0, "per": 0}
+	for aid in ids:
+		var rs = prog().reward_slots(aid)
+		out["used"] += int(rs["used"])
+		out["count"] += int(rs["count"])
+		out["per"] = int(rs["count"])
+	return out
+
 func _adventure_row(body, aid):
 	var adv = db().adventures[aid]
 	var why = prog().why_adventure_locked(aid)
@@ -396,6 +409,9 @@ func _adventure_row(body, aid):
 	b.name = "AdvRow_" + aid.replace(":", "_")
 	var diff = int(adv.get("difficulty", 1))
 	var mark = "  ✓" if done > 0 else ""
+	var rs = prog().reward_slots(aid)
+	if int(rs["count"]) > 0:
+		mark += "   %d/%d" % [int(rs["used"]), int(rs["count"])]
 	b.text = "%s%s   %s" % [str(adv["name"]), mark, ("NIGHTMARE %d" % diff) if adv.get("nightmare", false) else "★".repeat(min(diff, 10))]
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.clip_text = true
@@ -435,6 +451,15 @@ func _details(body, aid):
 	lines.append([str(adv.get("description", "")), UITheme.DIM])
 	var done = int(ui.profile["adventures"]["completed"].get(aid, 0))
 	lines.append([("Completed %d time%s" % [done, "" if done == 1 else "s"]) if done > 0 else "Not completed yet", UITheme.TEXT])
+	# Reward slots: how many first-win rewards are left here, and the champions who have won it.
+	var rs = prog().reward_slots(aid)
+	if int(rs["count"]) > 0:
+		var left = int(rs["count"]) - int(rs["used"])
+		lines.append(["REWARDS %d OF %d CLAIMED" % [int(rs["used"]), int(rs["count"])] + (("  -  %d left for new champions" % left) if left > 0 else "  -  all claimed"), UITheme.GOLD if left > 0 else UITheme.DIM])
+	var won_by = prog().adventure_winners(aid)
+	if not won_by.is_empty():
+		var names = won_by.slice(0, 12).map(func(c): return str(db().champions[c]["name"]))
+		lines.append(["Won with: " + ", ".join(PackedStringArray(names)) + ((" and %d more" % (won_by.size() - 12)) if won_by.size() > 12 else ""), UITheme.TEXT])
 	var stars = prog().stars(champ)
 	var want = clamp(int(ceil(diff * 0.6)), 0, 6)
 	if not adv.get("nightmare", false) and want > 0:

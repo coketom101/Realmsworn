@@ -4203,3 +4203,7 @@ band   kind    cards  items  made for it
 - The moves are a power dials rarity sheet, content/base/power_dials/balanced_rarity.json (base:sheet_balanced_rarity), named by the new rule `rarity_sheet` on the Balanced step of the Adventure powers dial. AdventureRun.power_rarity reads it for offer weights, "rare or better" offers, comeback offers and shop prices. Power Fantasy offers are unchanged.
 - First run (Balanced, 237 powers x 48 games): 29 moved up (10 common -> rare, 19 rare -> epic), none down; report docs/balance/rarity_check_2026-12-10.md. Re-run after power batches: three power_sim shards with `universal dials=balanced csv=...`, then rarity_check.py.
 - Tests tests/suites/rarity_sheet.gd, tests/test_rarity_check.py.
+## Reward slots per adventure (2026-12-10, patch-notes research idea 7)
+- Each adventure pays its first ten different winning champions a slot reward (economy "reward_slots" {count, rewards}; 3 wild fragments + 15 gemstones in every economy), on top of the first-win reward. Progression._reward_slot pays it (result["reward_slot"] = {slot, count, rewards}); the end page shows a REWARD SLOT line.
+- The world map shows the slots: each pin reads "claimed/all" for its adventures (tooltip says what the slots are), adventure rows add "n/10", and an adventure's details say "REWARDS n OF 10 CLAIMED" and "Won with:" the champions that have won it (Progression.reward_slots, adventure_winners).
+- Tests tests/suites/reward_slots.gd.

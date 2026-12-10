@@ -203,7 +203,7 @@ class ResultScreen extends Control:
 		buttons = HBoxContainer.new()
 		buttons.name = "ResultButtons"
 		buttons.alignment = BoxContainer.ALIGNMENT_CENTER
-		buttons.add_theme_constant_override("separation", 16)
+		buttons.add_theme_constant_override("separation", 16 if size.x <= 0 or size.x >= 700 else 8)
 		buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(buttons)
 		for a in actions:
@@ -216,6 +216,8 @@ class ResultScreen extends Control:
 				b.remove_meta("back")
 			b.text = str(a[0])
 			b.custom_minimum_size = Vector2(220 if a.size() > 2 and a[2] else 180, 50)
+			if size.x > 0 and size.x < 700:   # the upright phone layout (600 wide): three buttons still fit
+				b.custom_minimum_size.x = 176 if a.size() > 2 and a[2] else 150
 			if a[1] is Callable and a[1].is_valid():
 				b.pressed.connect(a[1])
 			else:

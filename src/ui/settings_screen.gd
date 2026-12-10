@@ -419,6 +419,13 @@ func _display(v):
 	_choices(v, "Layout", "ui_layout", SettingsModel.CHOICES["ui_layout"])
 	_hint(v, "Phone draws menus and adventure pages bigger, with larger letters and buttons made for fingers; PC fits more on a big screen. Automatic picks Phone on phones and tablets (%s)." %
 		("this is one" if ui.TouchInput.is_phone() else "this is not one"))
+	if UITheme.phone:
+		var turn_row = _choices(v, "Screen", "screen_turn", SettingsModel.CHOICES["screen_turn"])
+		turn_row.name = "ScreenTurnRow"
+		if OS.has_feature("mobile"):
+			_hint(v, "Upright holds the phone tall for one hand: the battle stacks the enemy above your side and your hand sits under your thumb. Sideways is the wide table. Turn with the phone follows how you hold it.")
+		else:
+			_hint(v, "On phones: upright (tall) or sideways (wide). On a PC the window's shape decides: a window taller than wide shows the upright layout.")
 	UITheme.caption(ui._add_label(v, "WINDOW", 13))
 	if OS.has_feature("mobile"):
 		_hint(v, "On phones and tablets the game always fills the screen. Text sizes are under Accessibility and touch options under Controls.")

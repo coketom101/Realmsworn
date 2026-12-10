@@ -916,12 +916,13 @@ func show_modes():
 		panel.name = "Mode_" + id.replace(":", "_")
 		panel.add_theme_stylebox_override("panel", UITheme.glass())
 		list.add_child(panel)
-		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 20)
+		var up = upright_pages()   # 600 wide: the picture over the words
+		var row = HBoxContainer.new() if not up else VBoxContainer.new()
+		row.add_theme_constant_override("separation", 20 if not up else 8)
 		panel.add_child(row)
 		var art = ui.CardWidget.new()
 		art.name = "ModeArt"
-		art.custom_minimum_size = Vector2(240, 150)
+		art.custom_minimum_size = Vector2(240, 150) if not up else Vector2(0, 150)
 		art.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		art.setup({"art_only": true, "id": id, "kind": MODE_ART.get(m.get("kind", ""), "unit"), "art_file": mode_picture(m)})
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -931,8 +932,8 @@ func show_modes():
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_theme_constant_override("separation", 5)
 		row.add_child(col)
-		UITheme.heading(ui._add_label(col, m["name"].to_upper(), 24), 24, UITheme.GOLD, 4, 700)
-		var meta = HBoxContainer.new()
+		UITheme.upright_wrap(UITheme.heading(ui._add_label(col, m["name"].to_upper(), 24), 24 if not up else 20, UITheme.GOLD, 4 if not up else 2, 700))
+		var meta = HBoxContainer.new() if not up else HFlowContainer.new()
 		meta.add_theme_constant_override("separation", 14)
 		col.add_child(meta)
 		meta.add_child(StarRow.make(int(m.get("difficulty", 2)), 5))
@@ -1088,7 +1089,7 @@ func show_adventure_champions(adv_id, mode_id = "", first = ""):
 	elif ladder:
 		prompt = "CHOOSE A CHAMPION TO CLIMB: EACH CLIMBS %d TIMES A MONTH" % Ladder.cfg(db().modes[mode_id])["uses"]
 	_run_options(page, adv_id, mode_id, first)
-	UITheme.caption(ui._add_label(page, prompt, 13))
+	UITheme.upright_wrap(UITheme.caption(ui._add_label(page, prompt, 13)))
 	var all = db().adventure_champions(adv).filter(func(c): return c != first)
 	var flow = HFlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1601,7 +1602,7 @@ func _champion_page_upright(page, id, keep_detail):
 		var on = champion_tab == t[0] or (t[0] == "gameplan" and champion_tab in ["journey", "record"])
 		var b = SideNav.row(ui, tabs, t[1], on, _on_champion_tab.bind(id, t[0]), false)
 		b.name = "ChampionSection_" + t[0]
-		b.clip_text = false
+		SideNav.strip_button(b)
 	var scroll = ScrollContainer.new()
 	scroll.name = "ChampionTabScroll"
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1884,7 +1885,7 @@ func _overview_section(body, id):
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
 		p.add_child(v)
 		var big = ui._add_label(v, str(b[0]).to_upper(), 20)
-		UITheme.heading(big, 20, b[2], 3, 700)
+		UITheme.heading(big, 20 if not UITheme.upright else 15, b[2], 3 if not UITheme.upright else 1, 700)
 		big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var small = ui._add_label(v, b[1], 13, UITheme.DIM)
 		small.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1935,7 +1936,7 @@ func _level_section(body, id):
 	var lvl = prog().level(id)
 	var xp = prog().xp_progress(id)
 	var head = ui._add_label(body, ("LEVEL %d OF %d" % [lvl, prog().max_level(id)]) + ("" if xp[1] == 0 else "  -  %d / %d XP to the next level" % [xp[0], xp[1]]), 13)
-	UITheme.heading(head, 13, UITheme.GOLD, 2, 700)
+	UITheme.upright_wrap(UITheme.heading(head, 13, UITheme.GOLD, 2, 700))
 	for e in prog().all_rewards(id):
 		var got = int(e["level"]) <= lvl
 		var r = HBoxContainer.new()
@@ -2115,14 +2116,15 @@ func _journey_tab(body, id):
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(col)
 		var adv_name = db().adventures.get(leg["adventure"], {}).get("name", "?")
-		UITheme.heading(ui._add_label(col, "%s  -  %s" % [leg["name"].to_upper(), adv_name], 14), 14, UITheme.GOLD_BRIGHT if leg["why"] == "" else UITheme.DIM, 1, 700)
+		UITheme.upright_wrap(UITheme.heading(ui._add_label(col, "%s  -  %s" % [leg["name"].to_upper(), adv_name], 14), 14, UITheme.GOLD_BRIGHT if leg["why"] == "" else UITheme.DIM, 1, 700))
 		ui._add_label(col, leg["outro"] if leg["done"] else leg["intro"], 12, UITheme.TEXT if leg["why"] == "" else UITheme.FAINT)
 		ui._add_label(col, "First clear: " + _journey_reward_text(leg["reward"]) + ("" if leg["why"] == "" or leg["done"] else "   (" + leg["why"] + ")"), 12, UITheme.GOLD_DIM)
 		if not leg["done"] and leg["why"] == "":
 			# one way to set out: the Adventures map with this leg chosen and its side panel open (START)
 			var b = UITheme.primary(ui._add_button(row, "Play", open_leg.bind(id, int(leg["index"]))))
 			b.name = "JourneyGetReady%d" % leg["index"]
-			b.custom_minimum_size.x = 140
+			b.custom_minimum_size.x = 140 if not UITheme.upright else 96
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 func open_leg(id, index):
 	world_map().open(id, show_champions.bind(id))
@@ -3045,7 +3047,7 @@ func show_quests():
 	row.add_child(col)
 	var pr = g.legend_progress()
 	var bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(300, 12)
+	bar.custom_minimum_size = Vector2(300 if not upright_pages() else 120, 12)
 	bar.show_percentage = false
 	bar.max_value = max(1, pr[1])
 	bar.value = pr[0] if pr[1] > 0 else 1
@@ -3061,8 +3063,8 @@ func show_quests():
 		UITheme.primary(all_b)
 		all_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ui._add_label(legend_box, "Legend XP comes from every adventure you finish and from quests. Battles, adventures, modes and tournaments all count.", 12, UITheme.FAINT)
-	# Rotating quests
-	var cols = HBoxContainer.new()
+	# Rotating quests (upright, 600 wide: daily, weekly and monthly one under the other)
+	var cols = HBoxContainer.new() if not upright_pages() else VBoxContainer.new()
 	cols.add_theme_constant_override("separation", 14)
 	page.add_child(cols)
 	for period in ["daily", "weekly", "monthly"]:
@@ -3758,7 +3760,7 @@ func show_tutorials():
 		var gp = PanelContainer.new()
 		gp.name = "GuidedAdventure"
 		gp.add_theme_stylebox_override("panel", UITheme.glass(true))
-		gp.custom_minimum_size = Vector2(1214, 0)
+		gp.custom_minimum_size = Vector2(1214, 0) if not upright_pages() else Vector2.ZERO
 		page.add_child(gp)
 		var grow = HBoxContainer.new()
 		grow.add_theme_constant_override("separation", 14)
@@ -3767,7 +3769,7 @@ func show_tutorials():
 		gcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grow.add_child(gcol)
 		UITheme.caption(ui._add_label(gcol, "GUIDED ADVENTURE", 12))
-		UITheme.heading(ui._add_label(gcol, str(g.get("name", "")).to_upper(), 22), 22, UITheme.GOLD, 3, 700)
+		UITheme.upright_wrap(UITheme.heading(ui._add_label(gcol, str(g.get("name", "")).to_upper(), 22), 22, UITheme.GOLD, 3, 700))
 		ui._add_label(gcol, str(g.get("description", "")), 13, UITheme.DIM)
 		var champ = ui.db.champions.get(g.get("champion", ""), {})
 		ui._add_label(gcol, ("You play %s. " % champ["name"] if champ.has("name") else "") + ("Done" if done.has(g["id"]) else "About 15 minutes. Finish it once to keep your first relic."), 12, UITheme.GOOD if done.has(g["id"]) else UITheme.FAINT)
@@ -3779,7 +3781,7 @@ func show_tutorials():
 		gb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		UITheme.caption(ui._add_label(page, "LESSONS", 12))
 	var grid = GridContainer.new()
-	grid.columns = 2
+	grid.columns = 2 if not upright_pages() else 1   # (upright, 600 wide: one lesson a row)
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 14)
 	# the lessons and the page tours scroll under the guided adventure (seven lessons do not fit a page)
@@ -3795,7 +3797,8 @@ func show_tutorials():
 	for i in range(all.size()):
 		var l = all[i]
 		var panel = PanelContainer.new()
-		panel.custom_minimum_size = Vector2(600, 96)
+		panel.custom_minimum_size = Vector2(600, 96) if not upright_pages() else Vector2(0, 96)
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(panel)
 		var row = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 14)
@@ -3824,8 +3827,8 @@ func show_tutorials():
 		for tr in tours:
 			var tp = PanelContainer.new()
 			tp.name = "TourPanel_" + str(tr["id"])
-			tp.custom_minimum_size = Vector2(600, 80)
-			tp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			tp.custom_minimum_size = Vector2(600, 80) if not upright_pages() else Vector2(0, 80)
+			tp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if not upright_pages() else Control.SIZE_FILL
 			lcol.add_child(tp)
 			var trow = HBoxContainer.new()
 			trow.add_theme_constant_override("separation", 14)
@@ -3856,8 +3859,12 @@ func show_constellation(champ_id, back_to = null):
 	selected_champion = champ_id
 	var c = db().champions[champ_id]
 	var page = _header("%s  -  Constellation" % c["name"], true, constellation_back)
-	var row = HBoxContainer.new()
+	var upright = upright_pages()   # 600 wide: the chips wrap, the star details sit under the chart
+	var row = HBoxContainer.new() if not upright else HFlowContainer.new()
 	row.add_theme_constant_override("separation", 10)
+	if upright:
+		row.add_theme_constant_override("h_separation", 8)
+		row.add_theme_constant_override("v_separation", 6)
 	page.add_child(row)
 	var const_id = prog().active_constellation(champ_id)
 	var pick = OptionButton.new()
@@ -3874,9 +3881,10 @@ func show_constellation(champ_id, back_to = null):
 	if pick.disabled:
 		pick.tooltip_text = "Finish or abandon your adventure to switch variants."
 	row.add_child(pick)
-	var spacer = Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(spacer)
+	if not upright:
+		var spacer = Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(spacer)
 	# what you can spend, as chips (the champion's own fragments first)
 	for chip in [["shard", "fragments"], ["shard", "wild_fragments"], ["star", "star_crystals"], ["spark", "nova_crystals"], ["gem", "gemstones"], ["star", "stardust"]]:
 		var amount = prog().currency(prog().currency_key(champ_id, chip[1]))
@@ -3888,9 +3896,9 @@ func show_constellation(champ_id, back_to = null):
 		ui._add_label(page, "This champion has no constellation yet.")
 		ui.render_count += 1
 		return
-	var cols = HBoxContainer.new()
+	var cols = HBoxContainer.new() if not upright else VBoxContainer.new()
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cols.add_theme_constant_override("separation", 14)
+	cols.add_theme_constant_override("separation", 14 if not upright else 8)
 	page.add_child(cols)
 	var nodes = db().constellations[const_id]["nodes"]
 	var states = {}
@@ -3911,9 +3919,9 @@ func show_constellation(champ_id, back_to = null):
 	# the star details: picture, words, cost and the unlock button
 	var detail_panel = PanelContainer.new()
 	detail_panel.name = "StarDetails"
-	detail_panel.custom_minimum_size = Vector2(330, 0)
+	detail_panel.custom_minimum_size = Vector2(330, 0) if not upright else Vector2(0, 250)
 	detail_panel.add_theme_stylebox_override("panel", UITheme.glass())
-	detail_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	detail_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL if not upright else Control.SIZE_FILL
 	var side = VBoxContainer.new()   # the Prestige button (when there is one) sits over the star details
 	side.name = "StarSide"
 	side.add_theme_constant_override("separation", 8)

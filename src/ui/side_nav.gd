@@ -87,7 +87,7 @@ static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
 		var on = str(e["id"]) == str(active)
 		var b = row(ui, list, str(e["title"]), on, e["call"], false)
 		b.name = str(e.get("name", "Section_" + str(e["id"])))
-		b.clip_text = false
+		strip_button(b)
 		if e.has("tip"):
 			b.tooltip_text = str(e["tip"])
 		if on:
@@ -97,7 +97,7 @@ static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
 		for k in kids:
 			var kb = row(ui, kid_list, str(k["title"]), str(k["id"]) == str(active_kid), k["call"], true)
 			kb.name = str(k.get("name", "SectionKid_" + str(k["id"])))
-			kb.clip_text = false
+			strip_button(kb)
 			if k.has("tip"):
 				kb.tooltip_text = str(k["tip"])
 	var foot = HFlowContainer.new()
@@ -118,6 +118,11 @@ static func _strip_row(col, scroll_name, list_name) -> HBoxContainer:
 	list.add_theme_constant_override("separation", 2)
 	scroll.add_child(list)
 	return list
+
+# A strip's buttons are as wide as their words (a row in a sideways strip never trims them).
+static func strip_button(b):
+	b.clip_text = false
+	b.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 
 # One row: a flat, left-aligned button in the display face; the open one is gold with a gold bar on its left.
 static func row(ui, parent, text, on, callback, kid = false) -> Button:

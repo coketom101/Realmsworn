@@ -52,9 +52,11 @@ func show():
 		decks.show(page)
 		ui.render_count += 1
 		return
-	var body = HBoxContainer.new()
+	# upright (600 wide): the filters in a short box over the cards, and a tapped card opens big (card_zoom.gd)
+	var upright = UITheme.upright and UITheme.phone_pages
+	var body = HBoxContainer.new() if not upright else VBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 14)
+	body.add_theme_constant_override("separation", 14 if not upright else 8)
 	page.add_child(body)
 	if UITheme.phone_pages:
 		# phone layout: the search and a FILTERS drawer sit above the cards, so the cards keep the width
@@ -67,7 +69,7 @@ func show():
 	else:
 		_filter_panel(body)
 		_results(body)
-	if opened != "" and ui.db.cards.has(opened):
+	if opened != "" and ui.db.cards.has(opened) and not upright:
 		_details_panel(body)
 	ui.render_count += 1
 
@@ -83,7 +85,7 @@ func filter_choices() -> Dictionary:
 
 func _filter_panel(body):
 	var panel = PanelContainer.new()
-	panel.custom_minimum_size = Vector2(290, 0)
+	panel.custom_minimum_size = Vector2(290, 0) if not (UITheme.upright and UITheme.phone_pages) else Vector2(0, 170)
 	body.add_child(panel)
 	var scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -381,6 +383,9 @@ func filter_shot(text, kw, open_drawer):
 	show()
 
 func open(id):
+	if UITheme.upright and UITheme.phone_pages and ui.db.cards.has(id):
+		ui.open_card_zoom(ui._card_info(id))   # upright: no room for the details panel beside the cards
+		return
 	opened = id
 	show()
 

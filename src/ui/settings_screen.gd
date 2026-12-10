@@ -118,6 +118,22 @@ func _row(v, label):
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return row
 
+# The upright phone layout (600 wide) is showing.
+static func _upright() -> bool:
+	return UITheme.upright and UITheme.phone_pages
+
+# A row of buttons after a row label that wraps under it on an upright phone (600 wide).
+func _button_row(v, label):
+	var row = _row(v, label)
+	if not _upright():
+		return row
+	var flow = HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(flow)
+	return flow
+
 func _hint(parent, text):
 	var l = ui._add_label(parent, text, 12, UITheme.DIM)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -196,7 +212,7 @@ func _power_section(v):
 	_hint(v, "How strong each part of the game is. Balanced: fair fights that last several rounds, so you have to attack and plan to win (pays 25% more XP and gold). Power Fantasy: the game as it has always played. Change it any time; it applies from the next battle.")
 	var grid = GridContainer.new()
 	grid.name = "PowerPresets"
-	grid.columns = 2
+	grid.columns = 2 if not _upright() else 1
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	v.add_child(grid)
@@ -210,7 +226,8 @@ func _power_section(v):
 		pb.text = "%s\n%s" % [pre.get("name", pre["id"]), pre.get("description", "")]
 		pb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		UITheme.chip(pb, on)
-		pb.custom_minimum_size = Vector2(360, 96)
+		pb.custom_minimum_size = Vector2(360, 96) if not _upright() else Vector2(0, 96)
+		pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		pb.pressed.connect(func():
 			PowerDials.set_preset(settings(), pre["id"])
 			_save_power())
@@ -499,6 +516,13 @@ func _accessibility(v):
 	_choices(v, "Colour palette", "colour_mode", SettingsModel.CHOICES["colour_mode"])
 	var mode = val("colour_mode")
 	var row = _row(v, "Preview")
+	if _upright():   # 600 wide: the samples wrap
+		var flow = HFlowContainer.new()
+		flow.add_theme_constant_override("h_separation", 6)
+		flow.add_theme_constant_override("v_separation", 6)
+		flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(flow)
+		row = flow
 	for sample in [["+2|+1", UITheme.good()], ["-2|-0", UITheme.bad()], ["Playable", UITheme.mark_color("playable")],
 			["Target", UITheme.mark_color("target")], ["Attacking", UITheme.mark_color("committed")]]:
 		var chip = PanelContainer.new()
@@ -518,7 +542,7 @@ func _controls(v):
 	UITheme.caption(ui._add_label(v, "KEYBOARD", 13))
 	_hint(v, "Keyboard shortcuts in battle. Click a key to change it, then press the new key (Escape keeps the old one). A key already in use swaps with this one.")
 	var grid = GridContainer.new()
-	grid.columns = 4
+	grid.columns = 4 if not _upright() else 2
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 6)
 	v.add_child(grid)
@@ -527,6 +551,10 @@ func _controls(v):
 		var name = ui._add_label(grid, a[1], 13)
 		name.custom_minimum_size.x = 300
 		name.autowrap_mode = TextServer.AUTOWRAP_OFF
+		if _upright():
+			name.custom_minimum_size.x = 0
+			name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var b = Button.new()
 		b.text = "Press a key..." if ui.key_capture == a[0] else KeyBindings.label(all[a[0]])
 		b.custom_minimum_size = Vector2(140, 30)

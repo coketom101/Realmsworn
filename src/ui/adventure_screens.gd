@@ -120,16 +120,16 @@ func _layout(title, drawer = false):
 	if not run().is_over():
 		var back = ui._add_button(top, "Back", ui.show_menu)
 		UITheme.back(back)
-		back.text = "<  SAVE & QUIT"
-		back.custom_minimum_size.x = 150
+		back.text = "<  SAVE & QUIT" if not upright else "<  QUIT"
+		back.custom_minimum_size.x = 150 if not upright else 0
 		back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	else:
 		# a finished run: Back ends it (rewards are already applied) and goes to the adventure list, to start another
 		var done = ui._add_button(top, "Back", ui.end_run_to_adventures)
 		done.name = "EndRunBack"
 		UITheme.back(done)
-		done.text = "<  ADVENTURES"
-		done.custom_minimum_size.x = 150
+		done.text = "<  ADVENTURES" if not upright else "<  DONE"
+		done.custom_minimum_size.x = 150 if not upright else 0
 		done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_title_prestige(top)
 	var titles = VBoxContainer.new()
@@ -141,7 +141,8 @@ func _layout(title, drawer = false):
 		# tier first: a full bar trims the end of this line
 		adv_name = "%s PRESTIGE  \u00b7  %s" % [Prestige.tier_name(run().prestige_tier()).to_upper(), adv_name]
 	var bar_name = UITheme.caption(ui._add_label(titles, adv_name, 12))
-	var bar_title = UITheme.heading(ui._add_label(titles, title.to_upper(), 26), 26, UITheme.GOLD, 5, 700)
+	var title_fs = 26 if not upright else 20
+	var bar_title = UITheme.heading(ui._add_label(titles, title.to_upper(), title_fs), title_fs, UITheme.GOLD, 5 if not upright else 2, 700)
 	var pills = []
 	# PoC (2026-12-08): the champion chip with the run's numbers sits at the bottom left of every run page
 	var with_chip = bar_pills and not run().is_over()
@@ -150,8 +151,8 @@ func _layout(title, drawer = false):
 			["REVIVES", str(int(s.get("revives", 0))), Color("#9ff0c0")], ["REROLLS", str(int(s.get("rerolls", 0))), Color("#9fd8f0")]]:
 		if UITheme.phone and pill[0] in ["REVIVES", "REROLLS"] and pill[1] == "0":
 			continue   # phones: no room for empty counts beside the bigger letters (the title would end in "...")
-		if not bar_pills or with_chip:
-			continue   # the map and every page of a run in progress show these in the champion chip instead
+		if not bar_pills or with_chip or upright:
+			continue   # (upright: a finished run's page lists its numbers itself)   # the map and every page of a run in progress show these in the champion chip instead
 		pills.append(_pill(top, pill[0], pill[1], pill[2]))
 	if drawer_mode:
 		var tog = UITheme.primary(ui._add_button(top, "DECK", toggle_drawer))
@@ -177,6 +178,7 @@ func _layout(title, drawer = false):
 	var page_side = VBoxContainer.new()
 	page_side.name = "PageSide"
 	page_side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page_side.size_flags_vertical = Control.SIZE_EXPAND_FILL   # (upright: the columns are a VBox)
 	page_side.add_theme_constant_override("separation", 10)
 	columns.add_child(page_side)
 	var page_scroll = ScrollContainer.new()
@@ -1226,8 +1228,10 @@ func show_reward():
 	var title_size = 22 if UITheme.phone else 30   # phones: the choices need the height more than the title
 	var big = ui._add_label(box, kinds.get(offer["kind"], "Choose a reward").to_upper(), title_size)
 	big.name = "RewardTitle"
-	UITheme.heading(big, title_size, UITheme.GOLD_BRIGHT, 6, 700)
+	UITheme.heading(big, title_size, UITheme.GOLD_BRIGHT, 6 if not UITheme.upright else 2, 700)
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if UITheme.upright:   # 600 wide: a long title takes two lines
+		big.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 14 if UITheme.phone else 17, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if int(offer.get("gold_won", 0)) > 0:
@@ -2388,12 +2392,15 @@ func _scene(main, title, text, kind, scene = "", backdrop = false):
 	panel.name = "ScenePanel"
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
 	main.add_child(panel)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 24)
+	var upright = UITheme.upright and UITheme.phone_pages
+	var row = HBoxContainer.new() if not upright else VBoxContainer.new()   # upright: the picture above the words
+	row.add_theme_constant_override("separation", 24 if not upright else 10)
 	panel.add_child(row)
 	var art = ui.CardWidget.new()
 	art.name = "SceneArt"
-	art.custom_minimum_size = Vector2(400, 266)
+	art.custom_minimum_size = Vector2(400, 266) if not upright else Vector2(400, 220)
+	if upright:
+		art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	art.size = art.custom_minimum_size
 	art.setup({"art_only": true, "id": title, "kind": kind, "art_file": picture})
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2402,7 +2409,9 @@ func _scene(main, title, text, kind, scene = "", backdrop = false):
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 10)
 	row.add_child(col)
-	UITheme.heading(ui._add_label(col, title.to_upper(), 26), 26, UITheme.GOLD, 4, 700)
+	var st = UITheme.heading(ui._add_label(col, title.to_upper(), 26), 26 if not upright else 22, UITheme.GOLD, 4 if not upright else 2, 700)
+	if upright:
+		st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var t = ui._add_label(col, text, 16)
 	t.custom_minimum_size.x = 300
 	var gap = Control.new()

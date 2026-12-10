@@ -215,6 +215,11 @@ func _chips_row(top):
 		var b = UITheme.tab(ui._add_button(bar, c[1], jump.bind(c[0])), on)
 		b.name = "PickerJump_" + c[0]
 		b.custom_minimum_size = Vector2(150, 36)
+		if UITheme.upright and UITheme.phone_pages:   # 600 wide: the three share the row
+			b.custom_minimum_size.x = 0
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if UITheme.upright and UITheme.phone_pages:
+		return   # (no room for the swipe hint; the dots and arrows say it)
 	var fill = Control.new()
 	fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(fill)

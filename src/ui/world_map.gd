@@ -14,6 +14,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const WorldMaps = preload("res://src/content/world_maps.gd")
 const WorldMapView = preload("res://src/ui/world_map_view.gd")
+const MapPan = preload("res://src/ui/map_pan.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const Seasons = preload("res://src/adventure/seasons.gd")
@@ -110,12 +111,12 @@ func show():
 	var m = WorldMaps.map_of(map_id)
 	view = WorldMapView.new().setup(ArtFolder.find("maps", str(m.get("art", ""))))
 	view.name = "WorldMapView"
-	view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	view.inset_left = SIDE_W + 16.0
-	if menus.upright_pages():   # upright (600 wide): the side tiles are a row above the map, which gets the width
-		view.inset_left = 0.0
-		view.inset_top = UPRIGHT_TILE_H + 24.0
-	area.add_child(view)
+	if menus.upright_pages():
+		_upright_map(area)
+	else:
+		view.set_anchors_preset(Control.PRESET_FULL_RECT)
+		area.add_child(view)
 	var leg_adv = _leg_adventure()
 	for p in m.get("places", []):
 		if not g.has(p["id"]):
@@ -181,6 +182,43 @@ func set_map(mid):
 	place_id = ""
 	ui.sfx("click")
 	show()
+
+# Upright (600 wide): the side tiles are a row above the map and the champion chip sits under it; the picture
+# fills the height between them and is wider than the screen, so a finger drag moves it sideways (MapPan, as the
+# adventure map). A 600 px wide picture put the nine region pins on top of each other.
+const UPRIGHT_MAP_FOOT = 166.0   # the champion chip under the map
+const UPRIGHT_MAP_PAD = 90.0     # room left and right of the picture, for the pins on its edges
+func _upright_map(area):
+	var pan = MapPan.new()
+	pan.name = "WorldMapPan"
+	pan.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pan.offset_top = UPRIGHT_TILE_H + 20.0
+	pan.offset_bottom = -UPRIGHT_MAP_FOOT
+	area.add_child(pan)
+	view.inset_left = UPRIGHT_MAP_PAD
+	view.inset_right = UPRIGHT_MAP_PAD
+	var h = 560.0
+	pan.set_content(view, upright_extent(h))
+	pan.focus_on(upright_extent(h) / 2.0)
+	pan.resized.connect(func():
+		if pan.size.y > 1 and not is_equal_approx(pan.extent.y, pan.size.y):
+			var ext = upright_extent(pan.size.y)
+			pan.extent = ext
+			view.custom_minimum_size = ext
+			view.size = ext
+			pan.focus_on(_upright_focus(ext)))
+
+# The map's size at a height: the picture's 3:2 at that height, plus the pads.
+static func upright_extent(h) -> Vector2:
+	return Vector2(round(h * 1.5 + UPRIGHT_MAP_PAD * 2.0), round(h))
+
+# Where the upright map opens: on the chosen place, else the Journey's next place, else the middle.
+func _upright_focus(ext) -> Vector2:
+	for p in view.pins:
+		if is_instance_valid(p[0]) and (p[0].chosen or p[0].glow):
+			var r = view.picture_rect(Vector2(1536, 1024))
+			return r.position + r.size * p[1]
+	return ext / 2.0
 
 # ---------- the left side: Journey, Game modes, adventures with no pin ----------
 const UPRIGHT_TILE_H = 96.0

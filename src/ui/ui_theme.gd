@@ -444,6 +444,13 @@ static func heading(label, font_size = 28, color = GOLD, spacing = 3, weight = 7
 		label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	return label
 
+# The upright phone layout (600 wide): a heading that would widen the page takes a second line instead.
+static func upright_wrap(label):
+	if upright and phone_pages and label is Label:
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size.x = max(label.custom_minimum_size.x, 1.0)
+	return label
+
 # Small spaced caps label used above groups ("MODE", "COST", "FACTION").
 static func caption(label, color = GOLD_DIM):
 	return heading(label, 13, color, 2, 700)

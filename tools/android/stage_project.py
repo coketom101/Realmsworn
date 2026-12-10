@@ -58,7 +58,9 @@ LOSSLESS_KINDS = {"keywords"}
 # 2.6.4 (2026-12-10): 372 big units, 12 items and 16 power icons (+3.8 MB) would take 2.6.3's 97.9 MB to about
 # 101.7 MB. Cards 192 save 4.1 MB (all 6,011 card pictures: 59.6 -> 55.5 MB): about 97.6 MB. Next lever: cards 184
 # (another -3.3 MB) or quality 0.45; the next art batch must cut first.
-MOBILE_WIDTH = {"cards": 192, "relics": 240, "powers": 160, "items": 224, "adventures": 960, "backgrounds": 1280,
+# The Void War (2026-12-10): 501 pictures (+3.5 MB) would take 2.6.4's 97.6 MB to about 101.1 MB. Cards 184 save
+# about 3.4 MB: the built pack measured 97.7 MB (11,778 pictures). Next lever: quality 0.45 (about -3 MB more).
+MOBILE_WIDTH = {"cards": 184, "relics": 240, "powers": 160, "items": 224, "adventures": 960, "backgrounds": 1280,
                 "regions": 960, "region_crests": 256, "pets": 768,
                 "maps": 1280}
 WEBP_QUALITY = 50          # Godot's lossy import quality is WEBP_QUALITY / 100

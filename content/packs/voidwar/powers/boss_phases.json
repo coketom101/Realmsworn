@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "voidwar:phase_swarm_remembers",
+      "name": "The Swarm Remembers",
+      "rarity": "legendary",
+      "text": "Second phase. Round End: Revive your latest dead ally.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Nethryx"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

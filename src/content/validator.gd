@@ -663,6 +663,14 @@ func _power_rules(p, extra):
 					_err("unknown synergy bucket " + str(b))
 	if p.has("boss_offer") and typeof(p["boss_offer"]) != TYPE_BOOL:
 		_err("boss_offer must be true or false")
+	# Boss phases (tools/boss_phases.py): "phase": 2 sleeps until the side's Nexus first falls to half; "phase_bosses"
+	# names the final boss stops it belongs to, "phase_pool" puts it in the shared pool (AdventureRun.boss_phase).
+	if p.has("phase") and (not _is_int(p["phase"]) or int(p["phase"]) != 2):
+		_err("phase must be 2 (a boss's second phase)")
+	if p.has("phase_bosses") and (typeof(p["phase_bosses"]) != TYPE_ARRAY or p["phase_bosses"].any(func(b): return typeof(b) != TYPE_STRING)):
+		_err("phase_bosses must be a list of boss stop names")
+	if p.has("phase_pool") and typeof(p["phase_pool"]) != TYPE_BOOL:
+		_err("phase_pool must be true or false")
 	# Oaths (src/adventure/oaths.gd): {"becomes": <power id>, "wins": 1-9}; a Vow names its Oath in vow_of.
 	if p.has("oath"):
 		var o = p["oath"]

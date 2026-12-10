@@ -1,0 +1,762 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "base:phase_warden_unbound",
+      "name": "Warden Unbound",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your champions get +2|+2. Round Start: Summon a Wisp.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Iron Warden"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:wisp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_winter_unending",
+      "name": "Winter Unending",
+      "rarity": "epic",
+      "text": "Second phase. Now: Summon a Rime Thrall. Round Start: Frostbite the strongest enemy.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Rime Matron",
+        "The Pale Sovereign"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:rime_thrall"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_overtime_shift",
+      "name": "Overtime Shift",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your champions get +1|+1 and Tough. Round Start: Summon a Gear Sprite.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Brass Foreman"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:gear_sprite"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_hollow_court",
+      "name": "The Hollow Court",
+      "rarity": "epic",
+      "text": "Second phase. Now: Revive your latest dead ally. When an ally dies, your strongest ally gets +1|+1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Hollow King"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_crown_of_cinders",
+      "name": "Crown of Cinders",
+      "rarity": "legendary",
+      "text": "Second phase. Now: Your champions get +2|+2. Round End: Deal 1 to all enemies.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Ash Tyrant"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_thorns_awaken",
+      "name": "Thorns Awaken",
+      "rarity": "rare",
+      "text": "Second phase. Now: Your allies get Thorns. Round Start: Your weakest ally gets +1|+1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Bramble Warden"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "thorns",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_bell_tolls_twice",
+      "name": "The Bell Tolls Twice",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your allies get +0|+2. Round End: Draw 1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Drowned Bell"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_eye_of_the_storm",
+      "name": "Eye of the Storm",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Gain 1 spell mana and deal 1 to the strongest enemy.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Storm Lantern"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_hunt_begins",
+      "name": "The Hunt Begins",
+      "rarity": "epic",
+      "text": "Second phase. Now: Summon two Spectral Hounds. Allies you summon get Fearsome.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Moor Shepherd"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:spectral_hound",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "fearsome",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_written_in_stars",
+      "name": "Written in the Stars",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Draw 1 and grant your strongest ally Barrier this round.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Star Reader"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_martial_law",
+      "name": "Martial Law",
+      "rarity": "epic",
+      "text": "Second phase. Now: Rally. Allies you summon get +1|+1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Iron Chancellor"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_white_hot_anvil",
+      "name": "White-Hot Anvil",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Your strongest ally gets +2|+0 and Overwhelm.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Forge Sovereign"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_undying_pyre",
+      "name": "Undying Pyre",
+      "rarity": "epic",
+      "text": "Second phase. Now: Revive your latest dead ally. When an ally dies, deal 1 to the strongest enemy.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Unquenched Flame"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_blood_frenzy",
+      "name": "Blood Frenzy",
+      "rarity": "legendary",
+      "text": "Second phase. Now: Your allies get Fury. Round Start: Your strongest ally gets +1|+1 and Overwhelm.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Crimson Champion"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "fury",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_ninth_mask",
+      "name": "The Ninth Mask",
+      "rarity": "legendary",
+      "text": "Second phase. Now: Your champions get +3|+3 and Elusive. Round Start: Your allies get +1|+0.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "The Masked Herald"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "elusive",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_pool_second_wind",
+      "name": "Second Wind",
+      "rarity": "epic",
+      "text": "Second phase. Now: Heal your Nexus 4. Round Start: Your strongest ally gets +1|+1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_pool": true,
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_pool_cornered",
+      "name": "Cornered",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your allies get +2|+0. Round Start: Your strongest ally gets Quick Attack.",
+      "phase": 2,
+      "weight": 0,
+      "phase_pool": true,
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_pool_unbroken",
+      "name": "Unbroken",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your allies get Tough. Round End: Heal your Nexus 2.",
+      "phase": 2,
+      "weight": 0,
+      "phase_pool": true,
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_pool_darkening_sky",
+      "name": "Darkening Sky",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Deal 1 to all enemies.",
+      "phase": 2,
+      "weight": 0,
+      "phase_pool": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_pool_rising_tide",
+      "name": "Rising Tide",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your champions get +2|+2. Round Start: Draw 1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_pool": true,
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_pool_last_stand",
+      "name": "Last Stand",
+      "rarity": "epic",
+      "text": "Second phase. Now: Rally. Round Start: Summon a Wisp.",
+      "phase": 2,
+      "weight": 0,
+      "phase_pool": true,
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:wisp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_pool_cold_resolve",
+      "name": "Cold Resolve",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Frostbite the strongest enemy. Your allies get +0|+1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_pool": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:phase_pool_shattered_crown",
+      "name": "Shattered Crown",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your champions get +2|+2. When an ally dies, your strongest ally gets +1|+0.",
+      "phase": 2,
+      "weight": 0,
+      "phase_pool": true,
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

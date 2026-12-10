@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "beyond:phase_mountain_erupts",
+      "name": "The Mountain Erupts",
+      "rarity": "legendary",
+      "text": "Second phase. Now: Your champions get +2|+2. Round Start: Deal 1 to all enemies.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Thorvaxis the Mountain"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_emergency_session",
+      "name": "Emergency Session",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your allies get +1|+1. Round Start: Summon a Hall Monitor.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "President Reiko"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:hall_monitor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_second_blade",
+      "name": "The Second Blade",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your champions get +1|+1. When an ally attacks, it gets +1|+0 this round.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Hayato Kirisame"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_abduction_beam",
+      "name": "Abduction Beam",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Summon a Probe Drone. Round End: Draw 1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Quorra-Vel"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:probe_drone"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_last_duel_at_dusk",
+      "name": "Last Duel at Dusk",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Deal 2 to the strongest enemy.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Silas Crowe"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_danse_macabre",
+      "name": "Danse Macabre",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Drain 1 from the strongest enemy. Your allies get +1|+0.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Morwen Ashgrave"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "strongest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_eternal_tithe",
+      "name": "Eternal Tithe",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your allies get Tough. Round Start: Heal your Nexus 2.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Vizier Teremun"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_total_lockdown",
+      "name": "Total Lockdown",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Stun the strongest enemy follower.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Warden-77"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy_follower"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_spine_rises",
+      "name": "The Spine Rises",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your champions get +2|+2 and Overwhelm. Round Start: Your allies get +0|+2.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Ommu"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_encore",
+      "name": "Encore! Encore!",
+      "rarity": "epic",
+      "text": "Second phase. Round End: Summon a Balloon of your strongest ally.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Ringmaster Corvo Lurch"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "balloon",
+              "target": "strongest_ally"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_brood_hatches",
+      "name": "The Brood Hatches",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Summon an Ember Whelp.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Broodmother Vashka"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ember_whelp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_moot_unanimous",
+      "name": "The Moot Is Unanimous",
+      "rarity": "legendary",
+      "text": "Second phase. Round Start: Summon a Clan Whelp. Your allies get +1|+0.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Ysra, Voice of the Moot"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:clan_whelp"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_feeding_time",
+      "name": "Feeding Time",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Summon a Laughing Hyena.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Barnaby and the Menagerie"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:laughing_hyena"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_last_verse",
+      "name": "The Last Verse",
+      "rarity": "legendary",
+      "text": "Second phase. Round Start: Stun the strongest enemy.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Calliope, the Last Verse"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_calling_in_favours",
+      "name": "Calling in Favours",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Draw 1 and gain 1 spell mana.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Ines Tamura"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_fork_bomb",
+      "name": "Fork Bomb",
+      "rarity": "legendary",
+      "text": "Second phase. Round Start: Summon two Sync Nodes.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Nyx-7, Every Copy at Once"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:sync_node",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_stampede",
+      "name": "Stampede",
+      "rarity": "epic",
+      "text": "Second phase. Now: Your allies get +1|+0 and Overwhelm. Round Start: Summon a Titan Foal.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Brunhar Ironhoof"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:titan_foal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond:phase_spine_awake",
+      "name": "The Spine Awake",
+      "rarity": "legendary",
+      "text": "Second phase. Round End: Your allies get +1|+1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Kethra, Caller of the Spine"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

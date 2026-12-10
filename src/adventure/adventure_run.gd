@@ -877,6 +877,9 @@ func encounter_config():
 	for pw in prestige_enemy_powers(n, fight):
 		if not enemy_powers.has(pw):
 			enemy_powers.append(pw)
+	var phase = boss_phase(n, fight)
+	if phase != "" and not enemy_powers.has(phase):
+		enemy_powers.append(phase)
 	var trial = str(state["trial"]["power"]) if trial_taken(n) and not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")) else ""
 	if trial != "" and not enemy_powers.has(trial):
 		enemy_powers.append(trial)
@@ -1002,11 +1005,64 @@ func stop_enemy_powers(n) -> Array:
 	var effect = node_effect(n)
 	if effect != "" and not out.any(func(e): return e[0] == effect):
 		out.append([effect, "effect"])
+	var phase = boss_phase(n)
+	if phase != "" and not out.any(func(e): return e[0] == phase):
+		out.append([phase, "phase"])
 	if trial_taken(n):
 		var tp = str(state["trial"]["power"])
 		if not out.any(func(e): return e[0] == tp):
 			out.append([tp, "trial"])
 	return out
+
+# ---------- boss phases ----------
+# Every final boss (the boss that ends a map: fixed, generated, secret or an endless floor's) turns into a second
+# phase the first time its Nexus falls to half (2026-12-10, Thomas): it gets a "phase" power ("phase": 2, written by
+# tools/boss_phases.py) that sleeps until then (Combat._fire_powers) and changes the boss's rules for the rest of the
+# battle. Which one: the stop's enemy "phase" (a power id, or "none"), else the phase power whose "phase_bosses" names
+# the stop, else one from the "phase_pool" powers picked by the boss's name (the same boss always gets the same one).
+# Enemy rules 6 (ENEMY_TUNING): a battle saved part-way before it keeps its old powers.
+const PHASE_TUNING = 6
+var _phase_index = null
+
+func is_final_boss(n) -> bool:
+	return n != null and n.get("type", "") == "boss" and n.get("next", []).is_empty() and not state.has("guided")
+
+func boss_phase(n, fight = {}) -> String:
+	if not is_final_boss(n) or enemy_tuning() < PHASE_TUNING:
+		return ""
+	if typeof(fight) == TYPE_DICTIONARY and fight.has("enemy"):
+		return ""
+	var named = str(n.get("enemy", {}).get("phase", ""))
+	if named == NO_EFFECT:
+		return ""
+	if named != "":
+		return named if db.ability_source(named) != null else ""
+	var idx = phase_index()
+	var name = str(n.get("name", ""))
+	for key in [name, name.split(",")[0].strip_edges()]:
+		if idx["bosses"].has(key):
+			return idx["bosses"][key]
+	var pool = idx["pool"]
+	if pool.is_empty() or name == "":
+		return ""
+	return pool[abs(hash("phase|" + name)) % pool.size()]
+
+# {"bosses": {stop name: power id}, "pool": [power ids]} over the loaded phase powers.
+func phase_index() -> Dictionary:
+	if _phase_index == null:
+		_phase_index = {"bosses": {}, "pool": []}
+		var ids = db.powers.keys()
+		ids.sort()
+		for id in ids:
+			var p = db.powers[id]
+			if int(p.get("phase", 1)) < 2 or str(id).contains("^"):
+				continue
+			for b in p.get("phase_bosses", []):
+				if not _phase_index["bosses"].has(str(b)):
+					_phase_index["bosses"][str(b)] = id
+			if p.get("phase_pool", false):
+				_phase_index["pool"].append(id)
+	return _phase_index
 
 func node_effect(n) -> String:
 	if n == null or not COMBAT_TYPES.has(n.get("type", "")):
@@ -1094,7 +1150,7 @@ func is_midboss(n):
 # easy to go through a Nightmare with any champion"): higher Nexus per stop type (NEXUS_MULT), more growth per thing
 # held, and enemy strength from powers held (THREAT) in every adventure, a harder one (NIGHTMARE_THREAT) in
 # Nightmares. Battles that started before it (saved mid-battle) keep version 1: state combat "enemy_tuning".
-const ENEMY_TUNING = 5
+const ENEMY_TUNING = 6
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the
@@ -1133,6 +1189,7 @@ const NIGHTMARE_THREAT = {"start": 2.0, "per": 5.0, "max": 1.2, "stats": 0.58, "
 # "ramp_start" percent before your first win and "ramp_per_win" more per win after it, until the normal "max".
 # Enemy stats, effects, gems and powers stay as they were (the Nightmare threat is all there from the first stop).
 # An adventure can change both numbers (enemy_scaling or enemy_scaling_from); prestige runs keep their old tuning.
+# Version 6 (10 Dec 2026): final bosses get their second-phase power (boss_phase, PHASE_TUNING).
 # Spare deck (Combat rules 7, 2026-12-10, Thomas: smooth first fights): in every adventure battle, the first time your
 # deck runs dry, this many cards of the deck you started the battle with are shuffled back in once. A 20-card starting
 # deck with a 6-8 cost unit in it ran out in long or draw-heavy first fights and lost them at full health.

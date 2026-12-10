@@ -340,7 +340,7 @@ static func enemy_brief(run, db, n) -> Dictionary:
 		var p = db.ability_source(e[0])
 		var kind_dir = "relics" if db.relics.has(e[0]) else "powers"
 		out["powers"].append({"id": e[0], "name": str(p.get("name", e[0])), "kind": e[1],
-			"text": str(p.get("text", "")).trim_prefix("Enemy effect. ").trim_prefix("Enemy power. ").trim_prefix("Boss power. "),
+			"text": str(p.get("text", "")).trim_prefix("Enemy effect. ").trim_prefix("Enemy power. ").trim_prefix("Boss power. ").trim_prefix("Second phase. "),
 			"art_file": ArtFolder.find(kind_dir, e[0])})
 	return out
 
@@ -486,7 +486,7 @@ static func power_row(p) -> Control:
 	row.add_child(col)
 	var title = Label.new()
 	title.name = "PowerName"
-	title.text = p["name"].to_upper() + ("   STOP EFFECT" if p["kind"] == "effect" else "")
+	title.text = p["name"].to_upper() + {"effect": "   STOP EFFECT", "phase": "   SECOND PHASE"}.get(p["kind"], "")
 	UITheme.heading(title, 15, UITheme.GOLD_BRIGHT, 1, 700)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(title)

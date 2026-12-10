@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:phase_wyrm_awake",
+      "name": "The Wyrm Awake",
+      "rarity": "epic",
+      "text": "Second phase. Now: Frostbite all enemies. Round Start: Your strongest ally gets +2|+2.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Wenna Hushfoot"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: records the battle animations as numbered PNG frames.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley|effects|ability|enemy_play|overkill|weight|reward_take|heavy_death|flow|mulligan]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley|effects|ability|boss|boss_late|enemy_play|overkill|weight|reward_take|heavy_death|flow|mulligan]
 # Sets up the "fx_combat" scenario, then plays a combat, a spell and a summon (main.fx_demo_step), capturing
 # frames in slowed time. frames.txt lists each frame's game-time in ms, for building a GIF at true speed.
 # Extra words after the scenario: speed=2x|3x (battle speed), phone (the phone layout on a 2400x1080 touch screen),
@@ -78,6 +78,11 @@ func _initialize():
 		scenario = "boss_phase"
 		triggers = {}
 		last = 220
+	if args.size() > 2 and args[2] == "boss_late":
+		# the same boss fight, crossing into its second phase once the VS intro has gone: the SECOND PHASE banner
+		scenario = "boss_phase_late"
+		triggers = {170: 30}
+		last = 320
 	if args.size() > 2 and args[2] == "enemy_play":
 		# the enemy plays a unit: shown big in the middle, then it lands in its row
 		triggers = {12: 18}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "astra_elight:phase_dawn_ascendant",
+      "name": "Dawn Ascendant",
+      "rarity": "legendary",
+      "text": "Second phase. Now: Your champions get +2|+2 and Barrier. Round Start: Heal your Nexus 2.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Aurelian the Lightbringer"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

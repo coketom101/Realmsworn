@@ -238,6 +238,13 @@ def check_power_rules(p, power_ids):
         errs.append(f"{where}: synergies must be a list of bucket ids")
     if "boss_offer" in p and not isinstance(p["boss_offer"], bool):
         errs.append(f"{where}: boss_offer must be true or false")
+    # Boss phases (tools/boss_phases.py, AdventureRun.boss_phase).
+    if "phase" in p and p["phase"] != 2:
+        errs.append(f"{where}: phase must be 2 (a boss's second phase)")
+    if "phase_bosses" in p and (not isinstance(p["phase_bosses"], list) or not all(isinstance(b, str) for b in p["phase_bosses"])):
+        errs.append(f"{where}: phase_bosses must be a list of boss stop names")
+    if "phase_pool" in p and not isinstance(p["phase_pool"], bool):
+        errs.append(f"{where}: phase_pool must be true or false")
     if "oath" in p:  # Oaths (src/adventure/oaths.gd)
         o = p["oath"]
         if not isinstance(o, dict) or o.get("becomes") not in power_ids or not (isinstance(o.get("wins", 3), int) and 1 <= o.get("wins", 3) <= 9):

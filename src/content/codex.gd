@@ -263,7 +263,7 @@ func _power_caption(p) -> String:
 		return "Enemy effect"
 	if p.has("set_bonus"):
 		return "Relic set bonus"
-	if ["Enemy power", "Miniboss power", "Boss power", "Elite power", "Nightmare elite", "Nightmare."].any(func(w): return str(p.get("text", "")).begins_with(w)):
+	if ["Enemy power", "Miniboss power", "Boss power", "Second phase", "Elite power", "Nightmare elite", "Nightmare."].any(func(w): return str(p.get("text", "")).begins_with(w)):
 		return "Enemy power"
 	return "%s power" % r
 

@@ -6440,6 +6440,11 @@ func fx_demo_step(n):
 	var pace = playback_speed()
 	profile["settings"]["enemy_pace"] = "instant"
 	match n:
+		30:   # the boss crosses into its second phase (boss_phase scenarios, tools/anim_frames.gd boss/boss_late)
+			game.players[FOE]["nexus"] = game.players[FOE]["max_nexus"] / 2 + 1
+			game.damage_nexus(FOE, 2)
+			game._resolve_events()
+			_refresh()
 		1:
 			_do({"type": "pass", "player": ME})
 		2:
@@ -7490,11 +7495,11 @@ func screenshot_setup(scenario):
 			for n in ["s1", "s2", "s3", "b_blessing"]:
 				progression.unlock_node("base:const_veyra", n)
 			menus.show_constellation("base:champ_veyra")
-		"map_crown", "boss_phase":
+		"map_crown", "boss_phase", "boss_phase_late":
 			saves.delete_run(PROFILE)
 			profile["sandbox"] = true
 			start_adventure("base:adv_crown_of_ash", "base:starter_veyra", 42)
-			if scenario == "boss_phase":
+			if scenario in ["boss_phase", "boss_phase_late"]:
 				# The stop just before the final boss (the road is longer since tools/adventure_length.py).
 				var before = run.adventure()["nodes"].filter(func(n): return n["next"].has("k1") and not n.has("secret"))[0]["id"]
 				run.state["position"] = before
@@ -7502,10 +7507,8 @@ func screenshot_setup(scenario):
 				run.enter("k1")
 				show_run()
 				_on_confirm_mulligan()
-				game.players[FOE]["nexus"] = game.players[FOE]["max_nexus"] / 2 + 1
-				game.damage_nexus(FOE, 2)
-				game._resolve_events()
-				_refresh()
+				if scenario == "boss_phase":
+					fx_demo_step(30)
 		"support_pick", "revive":
 			saves.delete_run(PROFILE)
 			start_adventure("base:adv_ashen_road", "base:champ_veyra", 42)

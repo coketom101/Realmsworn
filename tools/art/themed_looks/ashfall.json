@@ -218,7 +218,17 @@
   "stampede_bull": "a monstrous longhorn bull charging through a dusty frontier town, dust everywhere",
   "iron_horse_marshal": "a marshal on a steam locomotive's cowcatcher aiming a long rifle across the desert",
   "outlaw_king": "a grinning outlaw king on a throne of stolen gold crates in a canyon hideout",
-  "crank_gun_wagon": "a covered wagon with a crank gun mounted on the back, racing across the badlands"
+  "crank_gun_wagon": "a covered wagon with a crank gun mounted on the back, racing across the badlands",
+  "canyon_thunderbird": "a giant thunderbird spreading its wings over a red canyon as a storm rolls in",
+  "dust_storm_bison": "a massive bison charging out of a swirling dust storm on the open prairie",
+  "territorial_governor": "a governor in a frock coat on the steps of a frontier courthouse with deputies behind him",
+  "train_robber_gang": "a gang of masked outlaws on horseback galloping alongside a steam train",
+  "circuit_judge": "a stern circuit judge banging a gavel in a crowded saloon turned courtroom",
+  "prospector_giant": "a huge bearded prospector with a pickaxe and lantern at a mine entrance",
+  "sharpshooter_on_the_ridge": "a sharpshooter lying on a rocky ridge sighting down a long rifle at sunset",
+  "ghost_town_marshal": "a marshal with a silver star walking down the empty street of a ghost town at noon",
+  "cattle_baron": "a cattle baron on a white horse overlooking a vast herd crossing a river",
+  "saloon_brawler": "a burly brawler crashing through saloon doors with a chair in each hand"
  },
  "relics": {
   "relic_sheriffs_star": "a heavy brass six-pointed sheriff's star badge, scratched and polished, gleaming",

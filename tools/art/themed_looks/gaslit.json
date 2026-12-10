@@ -214,7 +214,20 @@
   "night_harvest": "two grave robbers with shovels and a lantern in a foggy cemetery",
   "abomination_of_the_morgue": "a stitched giant abomination breaking free of a gaslit morgue table",
   "banshee_matriarch": "a spectral banshee in tattered lace wailing above foggy cobblestones",
-  "gaslight_inquisitor": "an inquisitor in a top hat with a silver-tipped cane under a hissing gas lamp"
+  "gaslight_inquisitor": "an inquisitor in a top hat with a silver-tipped cane under a hissing gas lamp",
+  "cathedral_gargoyle": "a stone gargoyle cracking free of a gothic cathedral spire in the fog",
+  "moor_hound_alpha": "a huge black hound with glowing eyes standing on a misty moor at night",
+  "grand_medium": "a medium in a veiled hat at a seance table as ghostly lights rise from candles",
+  "crypt_colossus": "a giant made of crypt stones and iron coffin lids rising from a cemetery",
+  "vampire_count": "a pale count in a high-collared cloak on a balcony of a gothic castle under a red moon",
+  "monster_hunter_order": "hunters in long coats with silver lanterns and crossbows advancing through foggy alleys",
+  "headless_rider": "a headless horseman on a black horse riding through a burning pumpkin field",
+  "werewolf_alpha": "a huge grey wolf-man howling on a rooftop under a full moon",
+  "ghost_ship_captain": "a spectral captain at the wheel of a glowing ghost ship sailing through fog",
+  "carrion_flock": "a giant crow with ragged feathers perched on a dead oak, a smaller crow beside her",
+  "asylum_keeper": "a hulking keeper with a ring of keys guarding the iron gate of a foggy asylum",
+  "mourning_statue": "a grieving marble statue of a winged mourner in an overgrown graveyard, ivy over its wings",
+  "mad_inventor_creation": "a towering patchwork giant of stitched canvas and brass fittings lifting a lab table overhead"
  },
  "relics": {
   "relic_glass_eye": "a single blue glass doll's eye resting on black velvet, a faint green glow in its pupil",

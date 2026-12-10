@@ -161,7 +161,10 @@
   "cold_stars": "dying stars fading out one by one in a black sky",
   "void_leviathan": "a colossal eyeless leviathan swimming through a starless void, small worlds in its wake",
   "herald_of_the_last_hour": "a herald with a trumpet of black glass announcing a crack splitting the sky",
-  "riftborn_sentinel": "a sentinel of violet crystal standing in a glowing rift, spells bending toward it"
+  "riftborn_sentinel": "a sentinel of violet crystal standing in a glowing rift, spells bending toward it",
+  "event_horizon_titan": "a titan with a swirling black hole for a chest, light bending around its body",
+  "prophet_of_the_end": "a hooded prophet on a cliff pointing at a cracked sky as a crowd watches",
+  "void_seed_mother": "a dark cosmic mother figure cradling glowing seeds of starlight in the void"
  },
  "relics": {
   "relic_cosmic_egg": "a glowing golden egg with a swirling nebula visible through its translucent shell",

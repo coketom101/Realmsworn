@@ -213,7 +213,17 @@
   "lift_the_worthy": "a hand of light lifting a small warrior up toward the stars",
   "hive_titan": "a gigantic chitinous alien titan bursting through a crashed starship hull",
   "mothership_keeper": "an alien warden in a beam of green light beneath a vast mothership",
-  "void_drone_swarmlord": "an alien swarmlord with drones orbiting its head like a crown"
+  "void_drone_swarmlord": "an alien swarmlord with drones orbiting its head like a crown",
+  "crater_behemoth": "a hulking six-legged alien beast climbing out of a smoking meteor crater",
+  "orbital_sentry_array": "a floating ring-shaped alien sentry drone scanning a ruined city with a green beam",
+  "brood_queen_of_the_wastes": "a vast insectoid alien queen on a nest of glowing eggs inside a cave of resin",
+  "starfall_harvester": "a tall tripod harvester walker sweeping a field with a scanning beam at night",
+  "psionic_overmind": "a giant floating alien brain in a glass dome, waves of violet psychic force rippling out",
+  "graviton_lancer": "an armoured alien warrior firing a gravity lance that bends the air around a target",
+  "symbiote_colossus": "a colossal creature fused with glowing symbiotic tendrils pulsing like veins of light",
+  "drone_carrier_mothership": "a huge flying alien carrier launching a swarm of small drones from its open belly",
+  "star_eater": "a dark cosmic serpent coiling around a dimming star, its scales full of tiny lights",
+  "abductor_saucer": "a silver flying saucer beaming up a startled cow from a farm at midnight"
  },
  "relics": {
   "relic_crater_glass": "a jagged shard of green crater glass humming with starlight, fine rings of sound rippling from it",

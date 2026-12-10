@@ -147,6 +147,10 @@
     "astra_elight:dawnspire_belfry": {
      "effects": 0.74
     },
+    "astra_elight:dawnstone_bastion": {
+     "power": 7,
+     "health": 11
+    },
     "astra_elight:death_knell": {
      "effects": 0.6
     },
@@ -316,6 +320,10 @@
      "health": 3,
      "effects": 0.79
     },
+    "astra_elight:relic_bearer_procession": {
+     "power": 4,
+     "health": 5
+    },
     "astra_elight:reliquary_keeper": {
      "power": 3,
      "health": 3,
@@ -329,6 +337,10 @@
     },
     "astra_elight:saints_march": {
      "effects": 0.93
+    },
+    "astra_elight:seraph_of_judgement": {
+     "power": 5,
+     "health": 6
     },
     "astra_elight:shield_of_dawn": {
      "power": 2,
@@ -345,6 +357,10 @@
      "power": 1,
      "health": 2
     },
+    "astra_elight:shieldwall_of_dawn": {
+     "power": 6,
+     "health": 8
+    },
     "astra_elight:siege_veteran": {
      "power": 3,
      "health": 4,
@@ -359,8 +375,17 @@
      "power": 1,
      "health": 2
     },
+    "astra_elight:sunlit_colossus": {
+     "power": 8,
+     "health": 8
+    },
     "astra_elight:temper_the_blade": {
      "effects": 0.85
+    },
+    "astra_elight:templar_grandmaster": {
+     "power": 6,
+     "health": 6,
+     "effects": 0.96
     },
     "astra_elight:toll_the_great_bell": {
      "effects": 0.86
@@ -488,6 +513,10 @@
     "astra_rev:even_footing": {
      "effects": 0.67
     },
+    "astra_rev:event_horizon_titan": {
+     "power": 8,
+     "health": 9
+    },
     "astra_rev:featherfall": {
      "effects": 0.8
     },
@@ -592,6 +621,11 @@
     "astra_rev:pillar_colossus": {
      "power": 5,
      "health": 5
+    },
+    "astra_rev:prophet_of_the_end": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.9
     },
     "astra_rev:quiet_one": {
      "power": 2,
@@ -801,6 +835,10 @@
      "power": 2,
      "health": 2
     },
+    "astra_rev:void_seed_mother": {
+     "power": 4,
+     "health": 5
+    },
     "astra_rev:void_titan": {
      "power": 6,
      "health": 6,
@@ -966,6 +1004,10 @@
     "astra_torment:heavy_irons": {
      "effects": 0.68
     },
+    "astra_torment:hex_crone_matriarch": {
+     "power": 5,
+     "health": 5
+    },
     "astra_torment:hollow_choir": {
      "power": 6,
      "health": 6
@@ -974,6 +1016,10 @@
      "power": 3,
      "health": 4,
      "effects": 0.83
+    },
+    "astra_torment:iron_maiden_golem": {
+     "power": 8,
+     "health": 8
     },
     "astra_torment:iron_oubliette": {
      "effects": 0.7
@@ -986,6 +1032,10 @@
      "power": 2,
      "health": 3,
      "effects": 0.78
+    },
+    "astra_torment:lord_of_chains": {
+     "power": 6,
+     "health": 7
     },
     "astra_torment:manacle_hound": {
      "effects": 0.71
@@ -1036,6 +1086,10 @@
     },
     "astra_torment:plague_pit": {
      "effects": 0.71
+    },
+    "astra_torment:plague_rat_king": {
+     "power": 5,
+     "health": 6
     },
     "astra_torment:public_execution": {
      "effects": 0.62
@@ -1133,6 +1187,11 @@
      "power": 5,
      "health": 6
     },
+    "astra_torment:torturers_engine": {
+     "power": 6,
+     "health": 6,
+     "effects": 0.94
+    },
     "astra_torment:tyrant_of_thorns": {
      "power": 5,
      "health": 6,
@@ -1161,6 +1220,10 @@
      "power": 3,
      "health": 3,
      "effects": 0.7
+    },
+    "astra_torment:warden_of_screams": {
+     "power": 6,
+     "health": 6
     },
     "base:anvil_oath": {
      "effects": 0.72
@@ -1335,6 +1398,10 @@
      "power": 7,
      "health": 8
     },
+    "base:bog_troll_elder": {
+     "power": 6,
+     "health": 6
+    },
     "base:bogwitch_crone": {
      "power": 5,
      "health": 5
@@ -1413,6 +1480,10 @@
     },
     "base:call_the_burrows": {
      "effects": 0.79
+    },
+    "base:caravan_master": {
+     "power": 4,
+     "health": 5
     },
     "base:carrion_crow": {
      "effects": 0.87
@@ -1560,6 +1631,10 @@
      "health": 5,
      "effects": 0.91
     },
+    "base:dragon_slayer_veteran": {
+     "power": 6,
+     "health": 6
+    },
     "base:dread_admiral": {
      "power": 4,
      "health": 4,
@@ -1703,6 +1778,11 @@
      "effects": 0.72
     },
     "base:forge_lord": {
+     "power": 6,
+     "health": 6,
+     "effects": 0.96
+    },
+    "base:forge_titan": {
      "power": 6,
      "health": 6,
      "effects": 0.96
@@ -1926,6 +2006,11 @@
     "base:herd_the_nightmares": {
      "effects": 0.75
     },
+    "base:hermit_druid": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.95
+    },
     "base:hibernate": {
      "effects": 0.6
     },
@@ -1938,6 +2023,14 @@
     "base:high_tribune": {
      "power": 5,
      "health": 6
+    },
+    "base:highland_warchief": {
+     "power": 6,
+     "health": 6
+    },
+    "base:hill_giant_wanderer": {
+     "power": 8,
+     "health": 8
     },
     "base:hive_tyrant": {
      "power": 3,
@@ -1985,6 +2078,10 @@
      "health": 3,
      "effects": 0.91
     },
+    "base:hydra_of_the_mire": {
+     "power": 7,
+     "health": 7
+    },
     "base:inner_summit": {
      "effects": 0.84
     },
@@ -1998,6 +2095,10 @@
     "base:iron_standard": {
      "power": 3,
      "health": 3
+    },
+    "base:ironbark_behemoth": {
+     "power": 8,
+     "health": 9
     },
     "base:junk_rat": {
      "power": 2,
@@ -2081,6 +2182,10 @@
      "power": 2,
      "health": 3
     },
+    "base:lighthouse_colossus": {
+     "power": 7,
+     "health": 8
+    },
     "base:long_thaw": {
      "effects": 0.74
     },
@@ -2134,6 +2239,10 @@
     "base:matins_novice": {
      "power": 2,
      "health": 2
+    },
+    "base:mercenary_captain": {
+     "power": 5,
+     "health": 5
     },
     "base:meteor_shower": {
      "effects": 0.88
@@ -2255,6 +2364,10 @@
     "base:old_growth_sentinel": {
      "power": 6,
      "health": 9
+    },
+    "base:old_stone_sentinel": {
+     "power": 7,
+     "health": 11
     },
     "base:old_watchtower": {
      "effects": 0.88
@@ -2551,10 +2664,22 @@
      "health": 3,
      "effects": 0.89
     },
+    "base:siege_ogre": {
+     "power": 7,
+     "health": 8
+    },
+    "base:silent_assassin_master": {
+     "power": 4,
+     "health": 5
+    },
     "base:skittering_matron": {
      "power": 2,
      "health": 2,
      "effects": 0.9
+    },
+    "base:sky_whale": {
+     "power": 7,
+     "health": 8
     },
     "base:slag_colossus": {
      "power": 3,
@@ -2636,6 +2761,10 @@
     "base:storm_corsair_captain": {
      "power": 4,
      "health": 4
+    },
+    "base:storm_eagle_lord": {
+     "power": 5,
+     "health": 6
     },
     "base:storm_kite": {
      "power": 2,
@@ -2735,6 +2864,10 @@
      "power": 2,
      "health": 3,
      "effects": 0.8
+    },
+    "base:tournament_grand_champion": {
+     "power": 6,
+     "health": 6
     },
     "base:trench_leviathan": {
      "power": 4,
@@ -2887,8 +3020,16 @@
      "power": 6,
      "health": 7
     },
+    "base:wyvern_matriarch": {
+     "power": 6,
+     "health": 6
+    },
     "beyond:abduction_beam": {
      "effects": 0.88
+    },
+    "beyond:abductor_saucer": {
+     "power": 5,
+     "health": 6
     },
     "beyond:abomination_of_the_morgue": {
      "power": 7,
@@ -3086,6 +3227,10 @@
      "power": 8,
      "health": 8
     },
+    "beyond:big_wheel_titan": {
+     "power": 7,
+     "health": 7
+    },
     "beyond:bike_courier": {
      "power": 1,
      "health": 2,
@@ -3171,6 +3316,11 @@
     },
     "beyond:brood_pool": {
      "effects": 0.6
+    },
+    "beyond:brood_queen_of_the_wastes": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.9
     },
     "beyond:brood_spire": {
      "effects": 0.6
@@ -3269,6 +3419,11 @@
      "health": 3,
      "effects": 0.93
     },
+    "beyond:carrion_flock": {
+     "power": 4,
+     "health": 5,
+     "effects": 0.87
+    },
     "beyond:case_room": {
      "effects": 0.6
     },
@@ -3291,6 +3446,11 @@
     },
     "beyond:cats_grace": {
      "effects": 0.7
+    },
+    "beyond:cattle_baron": {
+     "power": 6,
+     "health": 6,
+     "effects": 0.96
     },
     "beyond:cave_mouth": {
      "power": 3,
@@ -3340,6 +3500,10 @@
      "power": 2,
      "health": 3
     },
+    "beyond:circuit_judge": {
+     "power": 6,
+     "health": 7
+    },
     "beyond:citywide_blackout": {
      "effects": 0.61
     },
@@ -3355,6 +3519,10 @@
      "health": 4,
      "effects": 0.76
     },
+    "beyond:clan_hoardkeeper": {
+     "power": 6,
+     "health": 7
+    },
     "beyond:clan_hunter": {
      "power": 1,
      "health": 2
@@ -3369,6 +3537,11 @@
     "beyond:clan_skirmisher": {
      "power": 1,
      "health": 2
+    },
+    "beyond:clanfather_of_flame": {
+     "power": 6,
+     "health": 6,
+     "effects": 0.96
     },
     "beyond:clanmother_of_wings": {
      "power": 4,
@@ -3535,6 +3708,10 @@
     "beyond:crash_site": {
      "effects": 0.6
     },
+    "beyond:crater_behemoth": {
+     "power": 9,
+     "health": 9
+    },
     "beyond:crater_playground": {
      "effects": 0.64
     },
@@ -3550,6 +3727,10 @@
      "power": 2,
      "health": 3
     },
+    "beyond:crypt_colossus": {
+     "power": 8,
+     "health": 9
+    },
     "beyond:crypt_vigilant": {
      "power": 1,
      "health": 3,
@@ -3562,6 +3743,10 @@
     },
     "beyond:daemon_swarm": {
      "effects": 0.6
+    },
+    "beyond:daimyo_of_the_isles": {
+     "power": 6,
+     "health": 7
     },
     "beyond:data_heist": {
      "effects": 0.6
@@ -3608,6 +3793,10 @@
      "power": 2,
      "health": 3,
      "effects": 0.7
+    },
+    "beyond:delinquent_boss": {
+     "power": 6,
+     "health": 6
     },
     "beyond:demolition_foreman": {
      "power": 3,
@@ -3666,6 +3855,10 @@
     "beyond:drone_carrier": {
      "power": 6,
      "health": 6
+    },
+    "beyond:drone_carrier_mothership": {
+     "power": 7,
+     "health": 8
     },
     "beyond:drone_hangar": {
      "effects": 0.6
@@ -3772,6 +3965,11 @@
     "beyond:eternal_night": {
      "effects": 0.61
     },
+    "beyond:eternal_pharaoh": {
+     "power": 6,
+     "health": 6,
+     "effects": 0.92
+    },
     "beyond:eternal_rest": {
      "effects": 0.6
     },
@@ -3802,6 +4000,10 @@
     },
     "beyond:feeding_time": {
      "effects": 0.8
+    },
+    "beyond:festival_lion_dancer": {
+     "power": 5,
+     "health": 6
     },
     "beyond:festival_mecha": {
      "power": 4,
@@ -3967,6 +4169,10 @@
      "power": 2,
      "health": 2
     },
+    "beyond:ghost_ship_captain": {
+     "power": 6,
+     "health": 6
+    },
     "beyond:gilded_drakeling": {
      "power": 2,
      "health": 3
@@ -3992,6 +4198,15 @@
     },
     "beyond:golden_shell": {
      "effects": 0.6
+    },
+    "beyond:graduation_colossus": {
+     "power": 6,
+     "health": 7
+    },
+    "beyond:grand_medium": {
+     "power": 4,
+     "health": 5,
+     "effects": 0.85
     },
     "beyond:grand_seance": {
      "effects": 0.6
@@ -4107,6 +4322,10 @@
     "beyond:hall_of_hours": {
      "effects": 0.8
     },
+    "beyond:hall_of_puppets": {
+     "power": 6,
+     "health": 6
+    },
     "beyond:hall_of_riddles": {
      "effects": 0.61
     },
@@ -4133,6 +4352,10 @@
     },
     "beyond:haunting_toll": {
      "effects": 0.69
+    },
+    "beyond:headless_rider": {
+     "power": 5,
+     "health": 6
     },
     "beyond:headmistress_of_hikari": {
      "power": 4,
@@ -4165,6 +4388,10 @@
     },
     "beyond:high_noon": {
      "effects": 0.91
+    },
+    "beyond:high_priest_of_sun": {
+     "power": 5,
+     "health": 6
     },
     "beyond:high_wind": {
      "effects": 0.6
@@ -4220,6 +4447,10 @@
     "beyond:holy_water": {
      "effects": 0.72
     },
+    "beyond:homeroom_teacher": {
+     "power": 4,
+     "health": 7
+    },
     "beyond:horn_breaker": {
      "power": 2,
      "health": 3
@@ -4257,6 +4488,10 @@
     "beyond:ink_brush_monk": {
      "power": 2,
      "health": 2
+    },
+    "beyond:ink_dragon": {
+     "power": 6,
+     "health": 6
     },
     "beyond:ink_flood_scroll": {
      "effects": 0.6
@@ -4338,6 +4573,10 @@
     },
     "beyond:kill_zone": {
      "effects": 0.84
+    },
+    "beyond:kitsune_elder": {
+     "power": 5,
+     "health": 6
     },
     "beyond:knife_juggler": {
      "power": 1,
@@ -4456,6 +4695,10 @@
     "beyond:lullaby_of_stone": {
      "effects": 0.64
     },
+    "beyond:mad_inventor_creation": {
+     "power": 6,
+     "health": 7
+    },
     "beyond:magma_whelp": {
      "effects": 0.9
     },
@@ -4524,8 +4767,17 @@
     "beyond:molting_season": {
      "effects": 0.6
     },
+    "beyond:monster_hunter_order": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.87
+    },
     "beyond:moon_gate_shrine": {
      "effects": 0.84
+    },
+    "beyond:moon_rabbit_sage": {
+     "power": 5,
+     "health": 6
     },
     "beyond:moonless_hideout": {
      "effects": 0.77
@@ -4571,6 +4823,14 @@
      "power": 9,
      "health": 9
     },
+    "beyond:mountain_drake_elder": {
+     "power": 9,
+     "health": 9
+    },
+    "beyond:mountain_oni_brute": {
+     "power": 8,
+     "health": 8
+    },
     "beyond:mountain_shaker": {
      "power": 5,
      "health": 5
@@ -4578,9 +4838,18 @@
     "beyond:mournful_song": {
      "effects": 0.88
     },
+    "beyond:mourning_statue": {
+     "power": 6,
+     "health": 8
+    },
     "beyond:mummified_bull": {
      "power": 3,
      "health": 4
+    },
+    "beyond:mummy_lord": {
+     "power": 6,
+     "health": 6,
+     "effects": 0.96
     },
     "beyond:music_box_dancer": {
      "power": 3,
@@ -4903,12 +5172,20 @@
     "beyond:prototype_exoframe": {
      "effects": 0.78
     },
+    "beyond:prototype_super_mecha": {
+     "power": 7,
+     "health": 7
+    },
     "beyond:proud_parent": {
      "power": 5,
      "health": 5
     },
     "beyond:psi_blast": {
      "effects": 0.84
+    },
+    "beyond:psionic_overmind": {
+     "power": 6,
+     "health": 6
     },
     "beyond:psychic_club_head": {
      "power": 2,
@@ -5038,6 +5315,10 @@
      "power": 4,
      "health": 5
     },
+    "beyond:ringmaster_supreme": {
+     "power": 6,
+     "health": 7
+    },
     "beyond:rising_thermals": {
      "effects": 0.6
     },
@@ -5083,6 +5364,10 @@
     },
     "beyond:rooftop_garden": {
      "effects": 0.8
+    },
+    "beyond:rooftop_guardian_mecha": {
+     "power": 8,
+     "health": 10
     },
     "beyond:rooftop_launchpad": {
      "effects": 0.6
@@ -5143,6 +5428,10 @@
      "power": 2,
      "health": 3
     },
+    "beyond:sandstorm_djinn": {
+     "power": 6,
+     "health": 6
+    },
     "beyond:sandstorm_sorceress": {
      "power": 3,
      "health": 3
@@ -5162,6 +5451,10 @@
      "effects": 0.82
     },
     "beyond:school_festival_colossus": {
+     "power": 6,
+     "health": 7
+    },
+    "beyond:science_club_titan": {
      "power": 6,
      "health": 7
     },
@@ -5250,6 +5543,10 @@
      "power": 5,
      "health": 5,
      "effects": 0.88
+    },
+    "beyond:shogunate_general": {
+     "power": 6,
+     "health": 7
     },
     "beyond:showstopper": {
      "effects": 0.65
@@ -5355,6 +5652,10 @@
      "power": 4,
      "health": 4
     },
+    "beyond:sphinx_of_the_gate": {
+     "power": 8,
+     "health": 10
+    },
     "beyond:spine_drone": {
      "effects": 0.75
     },
@@ -5449,6 +5750,10 @@
      "power": 4,
      "health": 4
     },
+    "beyond:star_eater": {
+     "power": 7,
+     "health": 8
+    },
     "beyond:star_grazer": {
      "power": 2,
      "health": 3
@@ -5527,6 +5832,10 @@
      "power": 7,
      "health": 8
     },
+    "beyond:storm_drake_rider": {
+     "power": 5,
+     "health": 6
+    },
     "beyond:storm_monk": {
      "power": 3,
      "health": 3,
@@ -5554,12 +5863,20 @@
      "power": 2,
      "health": 3
     },
+    "beyond:strongman_of_the_midway": {
+     "power": 6,
+     "health": 7
+    },
     "beyond:strongmans_stage": {
      "effects": 0.6
     },
     "beyond:student_council_mecha": {
      "power": 9,
      "health": 9
+    },
+    "beyond:student_council_president": {
+     "power": 5,
+     "health": 6
     },
     "beyond:sun_acolyte": {
      "power": 1,
@@ -5604,6 +5921,10 @@
      "power": 2,
      "health": 3
     },
+    "beyond:symbiote_colossus": {
+     "power": 6,
+     "health": 6
+    },
     "beyond:synth_choir": {
      "power": 4,
      "health": 5
@@ -5637,6 +5958,11 @@
      "power": 4,
      "health": 5
     },
+    "beyond:temple_cat_matriarch": {
+     "power": 4,
+     "health": 5,
+     "effects": 0.95
+    },
     "beyond:temple_guardian_oni": {
      "power": 8,
      "health": 8
@@ -5665,6 +5991,11 @@
     "beyond:tent_rigger": {
      "power": 2,
      "health": 4
+    },
+    "beyond:territorial_governor": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.88
     },
     "beyond:the_big_top": {
      "effects": 0.6
@@ -5782,6 +6113,11 @@
      "power": 2,
      "health": 3
     },
+    "beyond:tomb_architect": {
+     "power": 4,
+     "health": 4,
+     "effects": 0.89
+    },
     "beyond:tomb_guard": {
      "power": 2,
      "health": 3
@@ -5843,11 +6179,20 @@
      "power": 4,
      "health": 4
     },
+    "beyond:train_robber_gang": {
+     "power": 6,
+     "health": 7
+    },
     "beyond:training_frame": {
      "effects": 0.75
     },
     "beyond:transcontinental": {
      "effects": 0.62
+    },
+    "beyond:transfer_mecha_pilot": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.86
     },
     "beyond:transfer_student_legend": {
      "power": 4,
@@ -5886,6 +6231,10 @@
      "health": 5,
      "effects": 0.86
     },
+    "beyond:umibozu": {
+     "power": 7,
+     "health": 7
+    },
     "beyond:unanimous_vote": {
      "effects": 0.6
     },
@@ -5903,6 +6252,10 @@
     },
     "beyond:usher_of_the_ring": {
      "effects": 0.84
+    },
+    "beyond:vampire_count": {
+     "power": 5,
+     "health": 6
     },
     "beyond:vanishing_smoke": {
      "effects": 0.6
@@ -5973,6 +6326,10 @@
     },
     "beyond:weight_rack": {
      "effects": 0.8
+    },
+    "beyond:werewolf_alpha": {
+     "power": 7,
+     "health": 7
     },
     "beyond:whelp_nursery_keeper": {
      "power": 4,
@@ -6061,6 +6418,11 @@
     "expansion1:ancient_oak": {
      "power": 5,
      "health": 5
+    },
+    "expansion1:ancient_tortoise": {
+     "power": 6,
+     "health": 7,
+     "effects": 0.95
     },
     "expansion1:antiquarian": {
      "power": 3,
@@ -6368,6 +6730,11 @@
     },
     "expansion1:chronicle_of_the_falling_sky": {
      "effects": 0.6
+    },
+    "expansion1:cinder_phoenix": {
+     "power": 5,
+     "health": 6,
+     "effects": 0.94
     },
     "expansion1:cinder_priest": {
      "power": 2,
@@ -6769,6 +7136,10 @@
     },
     "expansion1:form_practice": {
      "effects": 0.6
+    },
+    "expansion1:free_company_marshal": {
+     "power": 5,
+     "health": 5
     },
     "expansion1:from_the_edge": {
      "effects": 0.6
@@ -7387,6 +7758,10 @@
     "expansion1:mirror_hex": {
      "effects": 0.67
     },
+    "expansion1:mirror_knight": {
+     "power": 6,
+     "health": 6
+    },
     "expansion1:mirror_lake_guard": {
      "power": 3,
      "health": 4,
@@ -7769,6 +8144,10 @@
     "expansion1:rousing_shanty": {
      "effects": 0.6
     },
+    "expansion1:roving_bard": {
+     "power": 5,
+     "health": 6
+    },
     "expansion1:royal_charge": {
      "effects": 0.74
     },
@@ -8110,6 +8489,10 @@
     "expansion1:star_ledger": {
      "effects": 0.84
     },
+    "expansion1:starwatch_magus": {
+     "power": 5,
+     "health": 6
+    },
     "expansion1:static_charge": {
      "effects": 0.6
     },
@@ -8254,6 +8637,10 @@
     "expansion1:thunder_priest": {
      "power": 3,
      "health": 3
+    },
+    "expansion1:thunder_ram": {
+     "power": 5,
+     "health": 6
     },
     "expansion1:thunderclap": {
      "effects": 0.6
@@ -8472,6 +8859,10 @@
     "expansion1:wasteland_raider": {
      "power": 3,
      "health": 3
+    },
+    "expansion1:watchtower_golem": {
+     "power": 6,
+     "health": 10
     },
     "expansion1:water_cured_spear": {
      "effects": 0.77
@@ -8735,6 +9126,10 @@
     "forgotten:tin_robot": {
      "power": 2,
      "health": 3
+    },
+    "forgotten:village_fete_organiser": {
+     "power": 5,
+     "health": 6
     },
     "forgotten:walkies": {
      "effects": 0.6

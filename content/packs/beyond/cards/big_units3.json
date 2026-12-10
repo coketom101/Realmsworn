@@ -1,0 +1,2460 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "beyond:crater_behemoth",
+   "name": "Crater Behemoth",
+   "type": "unit",
+   "cost": 8,
+   "power": 10,
+   "health": 9,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "The Starfall",
+   "subtypes": [
+    "alien"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "eye",
+    "hue": 170
+   }
+  },
+  {
+   "id": "beyond:orbital_sentry_array",
+   "name": "Orbital Sentry",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 8,
+   "keywords": [
+    "barrier"
+   ],
+   "rarity": "common",
+   "region": "The Starfall",
+   "subtypes": [
+    "drone"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "eye",
+    "hue": 170
+   }
+  },
+  {
+   "id": "beyond:brood_queen_of_the_wastes",
+   "name": "Brood Queen of the Wastes",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:skitterling",
+       "count": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon three Skitterlings.",
+   "rarity": "epic",
+   "region": "The Starfall",
+   "subtypes": [
+    "alien"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "eye",
+    "hue": 170
+   }
+  },
+  {
+   "id": "beyond:starfall_harvester",
+   "name": "Harvester Walker",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, I get +2|+1.",
+   "rarity": "common",
+   "region": "The Starfall",
+   "subtypes": [
+    "drone",
+    "alien"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "eye",
+    "hue": 170
+   }
+  },
+  {
+   "id": "beyond:psionic_overmind",
+   "name": "Psionic Overmind",
+   "type": "unit",
+   "cost": 8,
+   "power": 6,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "all_enemies"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun all enemies.",
+   "rarity": "epic",
+   "region": "The Starfall",
+   "subtypes": [
+    "alien"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "eye",
+    "hue": 170
+   }
+  },
+  {
+   "id": "beyond:graviton_lancer",
+   "name": "Graviton Lancer",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 3 to the strongest enemy.",
+   "rarity": "rare",
+   "region": "The Starfall",
+   "subtypes": [
+    "alien"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "eye",
+    "hue": 170
+   }
+  },
+  {
+   "id": "beyond:symbiote_colossus",
+   "name": "Symbiote Colossus",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 9,
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: I get +1|+1.",
+   "rarity": "rare",
+   "region": "The Starfall",
+   "subtypes": [
+    "alien"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "eye",
+    "hue": 170
+   }
+  },
+  {
+   "id": "beyond:drone_carrier_mothership",
+   "name": "Drone Mothership",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "drone"
+      }
+     ]
+    }
+   ],
+   "text": "When you summon a Drone, grant it +2|+2.",
+   "rarity": "rare",
+   "region": "The Starfall",
+   "subtypes": [
+    "drone"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "eye",
+    "hue": 170
+   }
+  },
+  {
+   "id": "beyond:star_eater",
+   "name": "Star Eater",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 10,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "strongest_enemy",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Drain 3 from the strongest enemy.",
+   "rarity": "epic",
+   "region": "The Starfall",
+   "subtypes": [
+    "alien"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "eye",
+    "hue": 170
+   }
+  },
+  {
+   "id": "beyond:abductor_saucer",
+   "name": "Abductor Saucer",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Nexus Strike: Draw 1.",
+   "rarity": "common",
+   "region": "The Starfall",
+   "subtypes": [
+    "drone"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "eye",
+    "hue": 170
+   }
+  },
+  {
+   "id": "beyond:mountain_oni_brute",
+   "name": "Mountain Oni",
+   "type": "unit",
+   "cost": 7,
+   "power": 9,
+   "health": 8,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "yokai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:ashigaru_vanguard",
+   "name": "Pike Vanguard",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "samurai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:kitsune_elder",
+   "name": "Nine-Tailed Elder",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:petal_spirit",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon two Petal Spirits.",
+   "rarity": "epic",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "yokai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:daimyo_of_the_isles",
+   "name": "Daimyo of the Isles",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "samurai",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Samurai Everywhere +2|+1.",
+   "rarity": "epic",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "samurai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:ronin_blademaster",
+   "name": "Wandering Blademaster",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 5,
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, I get +1|+1.",
+   "rarity": "common",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "samurai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:umibozu",
+   "name": "Sea Giant of the Fog",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 10,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "recall",
+       "target": "weakest_enemy"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Recall the weakest enemy. Draw 1.",
+   "rarity": "rare",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "yokai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:temple_bell_monk",
+   "name": "Great Bell Keeper",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Heal all allies 2.",
+   "rarity": "common",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "samurai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:thunder_drum_giant",
+   "name": "Thunder Drum Giant",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "attacking_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Grant your other attacking allies +1|+0 this round.",
+   "rarity": "rare",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "yokai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:ink_dragon",
+   "name": "Ink-Brush Dragon",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, I get +1|+1.",
+   "rarity": "rare",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "yokai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:shogunate_general",
+   "name": "Lantern-Field General",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 8,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "challenger",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies Challenger.",
+   "rarity": "epic",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "samurai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:moon_rabbit_sage",
+   "name": "Moon Rabbit Sage",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 2.",
+   "rarity": "common",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "yokai"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   }
+  },
+  {
+   "id": "beyond:rooftop_guardian_mecha",
+   "name": "Rooftop Guardian",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 11,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "mecha"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:club_captain_ace",
+   "name": "Kendo Club Ace",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "keywords": [
+    "challenger"
+   ],
+   "rarity": "common",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "student"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:student_council_president",
+   "name": "Council President",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "student",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 1. Grant your other Students Everywhere +1|+1.",
+   "rarity": "epic",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "student"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:sports_festival_anchor",
+   "name": "Relay Anchor",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "attacking_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Grant your other attacking allies +1|+0 this round.",
+   "rarity": "common",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "student"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:science_club_titan",
+   "name": "Science Club Titan",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to all enemies.",
+   "rarity": "epic",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "mecha"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:library_witch",
+   "name": "Library Night Witch",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "text": "When you cast a spell, draw 1. (Once a round.)",
+   "rarity": "rare",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "student"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:transfer_mecha_pilot",
+   "name": "Ace Pilot Transfer",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "mecha",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your Mecha Everywhere +2|+2.",
+   "rarity": "rare",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "student",
+    "mecha"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:homeroom_teacher",
+   "name": "Homeroom Teacher",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "student",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Students Everywhere +1|+0.",
+   "rarity": "common",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "student"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:graduation_colossus",
+   "name": "Graduation Colossus",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Grant your other allies +1|+1.",
+   "rarity": "epic",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "mecha"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:delinquent_boss",
+   "name": "Back-Alley Boss",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the strongest enemy.",
+   "rarity": "rare",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "student"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:festival_lion_dancer",
+   "name": "Festival Lion Troupe",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 1
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your units in hand get +1|+1. Draw 1.",
+   "rarity": "rare",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "student"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:prototype_super_mecha",
+   "name": "Prototype Mecha Zero",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 7,
+   "keywords": [
+    "overwhelm"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Nexus Strike: Draw 1.",
+   "rarity": "common",
+   "region": "Hikari Academy",
+   "subtypes": [
+    "mecha"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 300
+   }
+  },
+  {
+   "id": "beyond:canyon_thunderbird",
+   "name": "Canyon Thunderbird",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 8,
+   "keywords": [
+    "elusive"
+   ],
+   "rarity": "common",
+   "region": "The Ashfall Frontier",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 25
+   }
+  },
+  {
+   "id": "beyond:dust_storm_bison",
+   "name": "Dust-Storm Bison",
+   "type": "unit",
+   "cost": 6,
+   "power": 8,
+   "health": 6,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "The Ashfall Frontier",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 25
+   }
+  },
+  {
+   "id": "beyond:territorial_governor",
+   "name": "Territorial Governor",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "lawman",
+       "everywhere": true
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your Lawmen Everywhere +2|+1. Draw 1.",
+   "rarity": "epic",
+   "region": "The Ashfall Frontier",
+   "subtypes": [
+    "lawman"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 25
+   }
+  },
+  {
+   "id": "beyond:train_robber_gang",
+   "name": "Train-Robber Gang",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "outlaw"
+      }
+     ]
+    }
+   ],
+   "text": "Nexus Strike: Draw 1. Grant your Outlaws +1|+0.",
+   "rarity": "rare",
+   "region": "The Ashfall Frontier",
+   "subtypes": [
+    "outlaw"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 25
+   }
+  },
+  {
+   "id": "beyond:circuit_judge",
+   "name": "Frontier Magistrate",
+   "type": "unit",
+   "cost": 8,
+   "power": 6,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the two strongest enemies.",
+   "rarity": "epic",
+   "region": "The Ashfall Frontier",
+   "subtypes": [
+    "lawman"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 25
+   }
+  },
+  {
+   "id": "beyond:prospector_giant",
+   "name": "Big Prospector",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Heal your Nexus 2.",
+   "rarity": "common",
+   "region": "The Ashfall Frontier",
+   "subtypes": [
+    "outlaw"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 25
+   }
+  },
+  {
+   "id": "beyond:sharpshooter_on_the_ridge",
+   "name": "Ridge Sharpshooter",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Deal 1 to the strongest enemy.",
+   "rarity": "rare",
+   "region": "The Ashfall Frontier",
+   "subtypes": [
+    "lawman"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 25
+   }
+  },
+  {
+   "id": "beyond:ghost_town_marshal",
+   "name": "Ghost Town Marshal",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 8,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, heal your Nexus 3.",
+   "rarity": "rare",
+   "region": "The Ashfall Frontier",
+   "subtypes": [
+    "lawman"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 25
+   }
+  },
+  {
+   "id": "beyond:cattle_baron",
+   "name": "Cattle Baron",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "beast",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Beasts Everywhere +2|+2.",
+   "rarity": "epic",
+   "region": "The Ashfall Frontier",
+   "subtypes": [
+    "outlaw"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 25
+   }
+  },
+  {
+   "id": "beyond:saloon_brawler",
+   "name": "Saloon Brawler",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, I get +2|+0.",
+   "rarity": "common",
+   "region": "The Ashfall Frontier",
+   "subtypes": [
+    "outlaw"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 25
+   }
+  },
+  {
+   "id": "beyond:cathedral_gargoyle",
+   "name": "Cathedral Gargoyle",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 9,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:moor_hound_alpha",
+   "name": "Moorland Black Hound",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "keywords": [
+    "fearsome"
+   ],
+   "rarity": "common",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:grand_medium",
+   "name": "Grand Medium",
+   "type": "unit",
+   "cost": 7,
+   "power": 4,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:weeping_wisp",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon two Weeping Wisps.",
+   "rarity": "rare",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "phantom"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:crypt_colossus",
+   "name": "Crypt Colossus",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 10,
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, I get +1|+1.",
+   "rarity": "rare",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "construct",
+    "phantom"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:vampire_count",
+   "name": "Count of the Veil",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "strongest_enemy",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Drain 3 from the strongest enemy.",
+   "rarity": "epic",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "phantom"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:monster_hunter_order",
+   "name": "Order of the Silver Lamp",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "hunter",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to the strongest enemy. Grant your Hunters Everywhere +1|+1.",
+   "rarity": "rare",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:headless_rider",
+   "name": "Headless Rider",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 6,
+   "keywords": [
+    "fearsome"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Deal 1 to all enemies.",
+   "rarity": "rare",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "phantom"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:werewolf_alpha",
+   "name": "Moonlit Alpha",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 7,
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, I get +2|+0.",
+   "rarity": "common",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:ghost_ship_captain",
+   "name": "Ghost Ship Captain",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 8,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Deal 1 to all enemies.",
+   "rarity": "epic",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "phantom"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:carrion_flock",
+   "name": "Carrion Flockmother",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:carrion_crow"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Carrion Crow.",
+   "rarity": "common",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:asylum_keeper",
+   "name": "Asylum Keeper",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "event_unit",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When an ally blocks, deal 2 to the attacker.",
+   "rarity": "rare",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:mourning_statue",
+   "name": "Mourning Statue",
+   "type": "unit",
+   "cost": 8,
+   "power": 6,
+   "health": 11,
+   "keywords": [
+    "tough"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Heal all allies 2.",
+   "rarity": "rare",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:mad_inventor_creation",
+   "name": "The Professor's Creation",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      },
+      {
+       "op": "damage",
+       "target": "other_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to all other units.",
+   "rarity": "epic",
+   "region": "The Gaslit Veil",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 260
+   }
+  },
+  {
+   "id": "beyond:sphinx_of_the_gate",
+   "name": "Sphinx of the Gate",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 11,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "sentinel"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:dune_crocodile",
+   "name": "Sacred River Crocodile",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "challenger"
+   ],
+   "rarity": "common",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:high_priest_of_sun",
+   "name": "High Priest of the Sun",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Heal all allies 1 and grant them +1|+0.",
+   "rarity": "epic",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "acolyte"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:mummy_lord",
+   "name": "Lord of Wrappings",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Revive your 2 most recently dead allies.",
+   "rarity": "epic",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "mummy"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:scarab_swarm_colossus",
+   "name": "Scarab Swarm Colossus",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, deal 1 to all enemies.",
+   "rarity": "rare",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "vermin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:temple_cat_matriarch",
+   "name": "Temple Cat Matriarch",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:temple_kitten"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Temple Kitten.",
+   "rarity": "common",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:tomb_architect",
+   "name": "Tomb Architect",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "sentinel",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your Sentinels Everywhere +1|+1.",
+   "rarity": "rare",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "acolyte"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:jackal_guard_captain",
+   "name": "Jackal Guard Captain",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "quick_attack"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, draw 1.",
+   "rarity": "rare",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "sentinel"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:sandstorm_djinn",
+   "name": "Sandstorm Spirit",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the strongest enemy.",
+   "rarity": "rare",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "sentinel"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:eternal_pharaoh",
+   "name": "Eternal Pharaoh",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies +1|+1 and Tough.",
+   "rarity": "epic",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "mummy"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:embalmers_guild",
+   "name": "Embalmers' Guild",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, heal your Nexus 2.",
+   "rarity": "common",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "mummy",
+    "acolyte"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:obelisk_warden",
+   "name": "Gilded Obelisk Warden",
+   "type": "unit",
+   "cost": 8,
+   "power": 6,
+   "health": 11,
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally blocks, grant it +1|+1.",
+   "rarity": "rare",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "sentinel"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   }
+  },
+  {
+   "id": "beyond:carousel_stallion",
+   "name": "Carousel Warhorse",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 8,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "toy"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:strongman_of_the_midway",
+   "name": "Midway Strongman",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 0,
+       "health": 3,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: I get +0|+3 this round.",
+   "rarity": "common",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "performer"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:ringmaster_supreme",
+   "name": "Ringmaster of the Hollow Ring",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "performer",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Performers Everywhere +2|+1.",
+   "rarity": "epic",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "performer"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:hall_of_puppets",
+   "name": "Puppet Theatre Giant",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the strongest enemy. Draw 1.",
+   "rarity": "rare",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "toy"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:big_wheel_titan",
+   "name": "Big Wheel Titan",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 10,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Deal 1 to all enemies.",
+   "rarity": "rare",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "toy"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:knife_thrower_duo",
+   "name": "Knife-Thrower Duo",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      },
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to the strongest enemy and 1 to the weakest.",
+   "rarity": "rare",
+   "region": "The Hollow Carnival",
+   "subtypes": [
+    "performer"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "mirror",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:mountain_drake_elder",
+   "name": "Mountain Drake Elder",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 10,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Drake Clans",
+   "subtypes": [
+    "drake"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "flame",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:clan_hoardkeeper",
+   "name": "Clan Hoardkeeper",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 2.",
+   "rarity": "rare",
+   "region": "The Drake Clans",
+   "subtypes": [
+    "drake"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "flame",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:storm_drake_rider",
+   "name": "Storm Drake Rider",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:ember_whelp"
+      }
+     ]
+    }
+   ],
+   "text": "Nexus Strike: Summon an Ember Whelp.",
+   "rarity": "rare",
+   "region": "The Drake Clans",
+   "subtypes": [
+    "rider"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "flame",
+    "hue": 0
+   }
+  },
+  {
+   "id": "beyond:clanfather_of_flame",
+   "name": "Clanfather of Flame",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "drake",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Drakes Everywhere +2|+2.",
+   "rarity": "epic",
+   "region": "The Drake Clans",
+   "subtypes": [
+    "drake"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "flame",
+    "hue": 0
+   }
+  }
+ ]
+}

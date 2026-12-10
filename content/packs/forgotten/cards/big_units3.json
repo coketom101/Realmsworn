@@ -1,0 +1,96 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "forgotten:big_old_sheepdog",
+   "name": "Big Old Sheepdog",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 8,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "dog"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  },
+  {
+   "id": "forgotten:village_fete_organiser",
+   "name": "Village Fete Organiser",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 1
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your units in hand get +1|+1. Draw 1.",
+   "rarity": "rare",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  },
+  {
+   "id": "forgotten:grandfather_clockmaker",
+   "name": "Grandfather Clockmaker",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Grant your other allies +0|+1.",
+   "rarity": "common",
+   "region": "The Forgotten One",
+   "subtypes": [
+    "kin",
+    "household"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "lantern",
+    "hue": 0
+   }
+  }
+ ]
+}

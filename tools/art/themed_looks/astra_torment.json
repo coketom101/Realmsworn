@@ -164,7 +164,15 @@
   "pain_choir_conductor": "a gaunt conductor waving a bone baton before a choir of chained screaming figures",
   "rack_master": "a brutish tormentor cranking a great wheel in a dungeon lit by braziers",
   "scourge_hound_pack": "a pack of flayed hounds in spiked collars bounding through a burning field",
-  "tyrant_of_thorns": "a tyrant on a throne of black thorns as barbs burst from the ground around him"
+  "tyrant_of_thorns": "a tyrant on a throne of black thorns as barbs burst from the ground around him",
+  "iron_maiden_golem": "a hulking golem of black iron covered in hooks and barbs in a torchlit dungeon",
+  "dungeon_brute": "a hooded brute dragging a heavy chain and spiked ball along a dungeon corridor",
+  "plague_rat_king": "a huge crowned rat on a throne of junk in a sewer, rats swarming around it",
+  "warden_of_screams": "a warden in a spiked iron mask locking a cell door in a black dungeon",
+  "hex_crone_matriarch": "an old witch stirring a bubbling black cauldron in a bog, green smoke rising",
+  "lord_of_chains": "a towering lord wrapped in heavy chains, links glowing red hot, in a hall of pillars",
+  "torturers_engine": "a rolling siege engine of spikes and grinding wheels pushed by chained figures",
+  "scourge_knight": "a knight in thorned black plate with a flail riding a skeletal horse"
  },
  "relics": {
   "relic_vial_of_tears": "a small crystal vial filled with glowing violet tears, sealed with black wax and a silver thorn",

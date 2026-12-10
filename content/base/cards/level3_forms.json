@@ -92,7 +92,7 @@
           }
         }
       ],
-      "text": "Round Start: Grant your equipped allies +2|+1. When you equip an ally, grant it Quick Attack; the first time each round, also draw 1.",
+      "text": "Round Start: Equipped allies +2|+1. Equipping an ally grants it Quick Attack; the first each round draws 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -248,7 +248,7 @@
           ]
         }
       ],
-      "text": "Round Start: Frostbite the strongest enemy, advance your landmarks 1. When your countdown ends, deal 2 to each Frostbitten enemy and create a Frost Obelisk.",
+      "text": "Round Start: Frostbite the strongest enemy, advance landmarks 1. Countdown ends: 2 to Frostbitten enemies, create a Frost Obelisk.",
       "champion": true,
       "token": true,
       "art": {
@@ -297,7 +297,7 @@
           ]
         }
       ],
-      "text": "Round Start: Gain 1 spell mana. When you cast a spell, deal 2 to the enemy Nexus and create a Ticking Shard in hand.",
+      "text": "Round Start: Gain 1 spell mana. When you cast a spell, deal 2 to the enemy Nexus, create a Ticking Shard.",
       "champion": true,
       "token": true,
       "art": {
@@ -350,7 +350,7 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0 and heal your Nexus 1. Round End: Revive your 2 most recently dead allies.",
+      "text": "When an ally dies, I get +1|+0 and heal your Nexus 1. Round End: Revive your 2 most recently dead allies.",
       "champion": true,
       "token": true,
       "art": {
@@ -397,7 +397,7 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0. When an enemy dies, summon a Bone Wisp and drain 1 from the enemy Nexus.",
+      "text": "When an ally dies, I get +1|+0. When an enemy dies, summon a Bone Wisp, drain 1 from the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -448,7 +448,7 @@
           }
         }
       ],
-      "text": "When an ally strikes the enemy Nexus, deal 1 more to it. When I strike the enemy Nexus, Rally and grant your other allies Elusive this round. Once per round.",
+      "text": "Allies deal 1 more to the enemy Nexus. Nexus Strike: Rally, others get Elusive this round (once a round).",
       "champion": true,
       "token": true,
       "art": {
@@ -516,7 +516,7 @@
           }
         }
       ],
-      "text": "When I attack: Grant me +1|+0 and add 1 Pride. When I kill a unit, deal 3 to the enemy Nexus and add 2 Pride; the first time each round, also Rally.",
+      "text": "Attack: I get +1|+0, 1 Pride. I kill a unit: 3 to the enemy Nexus, 2 Pride; Rally the first time each round.",
       "champion": true,
       "token": true,
       "art": {
@@ -716,7 +716,7 @@
           }
         }
       ],
-      "text": "Round Start: Foresee 2, then Conjure a spell that costs 4 or less; it costs 2 less. When you Foresee, draw 1 (once per round).",
+      "text": "Round Start: Foresee 2, Conjure a spell costing 4 or less; it costs 2 less. Foreseeing draws 1 (once a round).",
       "champion": true,
       "token": true,
       "art": {
@@ -762,7 +762,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Cast a copy of it (twice per round) and grant me +2|+2 this round.",
+      "text": "When you cast a spell: Cast a copy of it (twice per round) and I get +2|+2 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -821,7 +821,7 @@
           ]
         }
       ],
-      "text": "Support: Grant it +3|+1 and Overwhelm this round. When I attack: Grant other allies +1|+1 this round.",
+      "text": "Support: It gets +3|+1 and Overwhelm this round. Attack: Other allies get +1|+1 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -873,7 +873,7 @@
           }
         }
       ],
-      "text": "When you discard a card, grant me +1|+1 and deal 1 to the enemy Nexus. Twice each round, also draw 1.",
+      "text": "When you discard, I get +1|+1, deal 1 to the enemy Nexus. Twice a round, also draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -945,7 +945,7 @@
           ]
         }
       ],
-      "text": "When I attack: Deal 2 to all enemies. When I hit the enemy Nexus, draw 1 and heal yours 3. When I block: +3|+0 this round. Round Start: Other allies +1|+1 this round.",
+      "text": "Attack: 2 to all enemies. Nexus Strike: Draw 1, heal your Nexus 3. Block: +3|+0. Round Start: Others +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1014,7 +1014,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell on an ally, grant it +2|+2 and Barrier this round and heal your Nexus 1. Round Start: Heal all allies 3 and grant them +0|+1.",
+      "text": "Spell on an ally: +2|+2, Barrier this round, heal your Nexus 1. Round Start: Heal allies 3, they get +0|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1081,7 +1081,7 @@
           ]
         }
       ],
-      "text": "Round Start: The enemy discards the top 2 cards of their deck. When they draw a card, deal 1 to their Nexus. Round End: If their deck is empty, you win.",
+      "text": "Round Start: The enemy discards their top 2 deck cards. They draw: 1 to their Nexus. Round End: Empty deck: you win.",
       "champion": true,
       "token": true,
       "art": {
@@ -1149,7 +1149,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your strongest other ally Deathless. Round End: Revive your 2 most recently dead allies. When an ally is summoned, grant it +1|+1.",
+      "text": "Round Start: Strongest other ally gets Deathless. Round End: Revive your 2 latest dead. Summoned allies +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1226,7 +1226,7 @@
           ]
         }
       ],
-      "text": "When you play a landmark, grant all allies +1|+1 and draw 1. Round End: Deal 2 to the enemy Nexus for each landmark you have.",
+      "text": "When you play a landmark, allies get +1|+1, draw 1. Round End: Deal 2 to the enemy Nexus per landmark.",
       "champion": true,
       "token": true,
       "art": {
@@ -1286,7 +1286,7 @@
           ]
         }
       ],
-      "text": "When you discard a card, deal 2 to the weakest enemy and 1 to the enemy Nexus. Round Start: Discard your cheapest card, then draw 2.",
+      "text": "When you discard, deal 2 to the weakest enemy, 1 to their Nexus. Round Start: Discard your cheapest, draw 2.",
       "champion": true,
       "token": true,
       "art": {
@@ -1324,7 +1324,7 @@
           }
         }
       ],
-      "text": "When you cast a spell, create a copy of it in hand that costs 2 less. Three times per round.",
+      "text": "When you cast a spell, create a copy of it that costs 2 less. Three times per round.",
       "champion": true,
       "token": true,
       "art": {
@@ -1372,7 +1372,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon 3 Thistlings. When I attack: Grant all other allies +2|+1 this round.",
+      "text": "Round Start: Summon 3 Thistlings. Attack: Grant all other allies +2|+1 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -1537,7 +1537,7 @@
           ]
         }
       ],
-      "text": "Sings both parts. When you play a unit, grant it +1|+1. When you cast a spell, deal 1 to all enemies. Chord (unit + spell in a round): Rally and draw 1.",
+      "text": "Units you play get +1|+1. Spells deal 1 to all enemies. Chord (unit + spell in a round): Rally and draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1644,7 +1644,7 @@
           ]
         }
       ],
-      "text": "Round Start: 3 Charge. Spells add 1 Charge and deal 1 to the strongest enemy. Round End: At 8+, deal it all to all enemies, half (max 6) to the enemy Nexus.",
+      "text": "Round Start: 3 Charge. Spells add 1, deal 1 to the strongest enemy. Round End: At 8+, deal it to all enemies, half (max 6) to their Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -1762,7 +1762,7 @@
           ]
         }
       ],
-      "text": "While I'm your only ally: Round Start: +2|+2 and Barrier this round, deal 2 to all enemies and the enemy Nexus. When I attack: Draw 1, deal 2 to the enemy Nexus. When I block: +3|+0 this round.",
+      "text": "Alone: Round Start: +2|+2, Barrier this round, 2 to all enemies and their Nexus. Attack: Draw 1, 2 to their Nexus. Block: +3|+0.",
       "champion": true,
       "token": true,
       "art": {
@@ -1819,7 +1819,7 @@
           ]
         }
       ],
-      "text": "When you play your first card each round, grant all allies +1|+1 this round, draw 1 and reduce the cost of the costliest card in your hand by 1.",
+      "text": "First card you play each round: Allies get +1|+1 this round, draw 1, your costliest card in hand costs 1 less.",
       "champion": true,
       "token": true,
       "art": {
@@ -1890,7 +1890,7 @@
           ]
         }
       ],
-      "text": "Round Start: Reduce the cost of the units in your hand by 1. When you play a unit that costs 6 or more, grant it +2|+2 and Overwhelm.",
+      "text": "Round Start: Units in your hand cost 1 less. When you play a unit costing 6+, grant it +2|+2 and Overwhelm.",
       "champion": true,
       "token": true,
       "art": {
@@ -1948,7 +1948,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your allies Gloom and +1|+0 this round. When an ally with Gloom strikes the enemy Nexus, drain 2 from it.",
+      "text": "Round Start: Allies get Gloom and +1|+0 this round. A Gloom ally striking the enemy Nexus drains 2 from it.",
       "champion": true,
       "token": true,
       "art": {
@@ -2007,7 +2007,7 @@
           ]
         }
       ],
-      "text": "When I attack: Stun the strongest enemy and grant my other allies Fearsome this round. When an ally with Fearsome strikes the enemy Nexus, deal 1 more to it.",
+      "text": "Attack: Stun the strongest enemy; others get Fearsome this round. Fearsome allies deal 1 more to their Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -2109,7 +2109,7 @@
           ]
         }
       ],
-      "text": "Round Start: +1|+0 this round per card in hand (max +8), other allies +1|+0 per 3. When I hit the enemy Nexus, draw 1. Round End: 5+ cards in hand: 1 Hoard; else draw 1.",
+      "text": "Round Start: +1|+0 this round per card in hand (max +8), others +1|+0 per 3. Nexus Strike: Draw 1. Round End: 5+ cards: 1 Hoard, else draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -2156,7 +2156,7 @@
           ]
         }
       ],
-      "text": "When you create a card, reduce its cost by 1. Round Start: Conjure a unit that costs 4 or less and create a Loose Thread in hand.",
+      "text": "Cards you create cost 1 less. Round Start: Conjure a unit that costs 4 or less, create a Loose Thread.",
       "champion": true,
       "token": true,
       "art": {
@@ -2254,7 +2254,7 @@
           ]
         }
       ],
-      "text": "When you summon another ally, grant it +2|+1. Round End: Create a Turning Tide in hand; it costs 0.",
+      "text": "When you summon another ally, grant it +2|+1. Round End: Create a Turning Tide; it costs 0.",
       "champion": true,
       "token": true,
       "art": {
@@ -2322,7 +2322,7 @@
           ]
         }
       ],
-      "text": "Round Start: Toss 2 (not below 8 cards in your deck), then if your deck has 15 or fewer cards, draw 1. When I attack: Grant your other allies +2|+1 this round.",
+      "text": "Round Start: Toss 2 (not below 8 in deck); with 15 or fewer left, draw 1. Attack: Others +2|+1 this round.",
       "champion": true,
       "token": true,
       "art": {

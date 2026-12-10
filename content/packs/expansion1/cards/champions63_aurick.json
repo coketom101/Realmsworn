@@ -71,7 +71,7 @@
           ]
         }
       ],
-      "text": "When summoned: Summon a Cabin Tenor. Round Start: Harmonize 4 into a Sea Chorus. Level up: You've Harmonized 3 times.",
+      "text": "When summoned: Summon a Cabin Tenor. Round Start: Harmonize 4 into a Sea Chorus. Level up: Harmonize 3 times.",
       "level_up": {
         "counter": "harmonized",
         "at_least": 3,
@@ -332,7 +332,7 @@
           "count": 2
         }
       ],
-      "text": "Create 2 Cabin Tenors in hand.",
+      "text": "Create 2 Cabin Tenors.",
       "rarity": "common",
       "region": "Saltspire",
       "art": {
@@ -449,7 +449,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Cabin Tenor in hand.",
+      "text": "When summoned: Create a Cabin Tenor.",
       "rarity": "common",
       "region": "Saltspire",
       "subtypes": [

@@ -5,7 +5,7 @@
       "id": "expansion1:relic_never_closing_book",
       "name": "Never-Closing Book",
       "rarity": "epic",
-      "text": "Mabyn only. Game Start: Create a random Chronicle in hand.",
+      "text": "Mabyn only. Game Start: Create a random Chronicle.",
       "abilities": [
         {
           "trigger": "game_start",

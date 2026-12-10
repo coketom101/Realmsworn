@@ -5,7 +5,7 @@
       "id": "beyond:relic_temple_prayer_bell",
       "name": "Temple Prayer Bell",
       "rarity": "epic",
-      "text": "Hinako only. Game Start: Create a Halo Vow in hand. When she rises: Grant her +1|+1.",
+      "text": "Hinako only. Game Start: Create a Halo Vow. When she rises: Grant her +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",

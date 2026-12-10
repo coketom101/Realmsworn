@@ -144,7 +144,7 @@
    "synergies": [
     "base:syn_engine"
    ],
-   "text": "Game Start: Create two Hoard Coins in hand.",
+   "text": "Game Start: Create two Hoard Coins.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -247,7 +247,7 @@
    "synergies": [
     "base:syn_equipment"
    ],
-   "text": "When an allied Drake dies, create a Drakescale Mail in hand and grant your strongest Drake +1|+1.",
+   "text": "When an allied Drake dies, create a Drakescale Mail and grant your strongest Drake +1|+1.",
    "abilities": [
     {
      "trigger": "ally_dies",

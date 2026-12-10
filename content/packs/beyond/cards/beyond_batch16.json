@@ -133,7 +133,7 @@
         "motif": "sun",
         "hue": 45
       },
-      "text": "When summoned: Create a Canopic Jar in hand.",
+      "text": "When summoned: Create a Canopic Jar.",
       "subtypes": [
         "mummy"
       ]
@@ -176,7 +176,7 @@
       "name": "House of Embalming",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: Create a Canopic Jar in hand.",
+      "text": "Round Start: Create a Canopic Jar.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -199,7 +199,7 @@
       "type": "spell",
       "cost": 4,
       "speed": "slow",
-      "text": "Create two Canopic Jars in hand. Grant your allies +1|+1. Draw 1.",
+      "text": "Create two Canopic Jars. Grant your allies +1|+1. Draw 1.",
       "effects": [
         {
           "op": "create",
@@ -274,7 +274,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Canopic Jar in hand. Level up: you've opened 8 Canopic Jars.",
+      "text": "Round Start: Create a Canopic Jar. Level up: you've opened 8 Canopic Jars.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -330,7 +330,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Canopic Jar in hand. When you open a Canopic Jar, grant me +1|+1.",
+      "text": "Round Start: Create a Canopic Jar. When you open a Canopic Jar, I get +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -556,7 +556,7 @@
           ]
         }
       ],
-      "text": "When I attack: The strongest enemy gets -1|-0. Level up: you've Shrouded 9 enemies.",
+      "text": "Attack: The strongest enemy gets -1|-0. Level up: you've Shrouded 9 enemies.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -969,7 +969,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, grant me +1|+0.",
+      "text": "When you cast a spell, I get +1|+0.",
       "art": {
         "motif": "sun",
         "hue": 55

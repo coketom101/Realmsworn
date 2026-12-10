@@ -112,7 +112,7 @@
           ]
         }
       ],
-      "text": "Round Start: Give all enemies 1 Rime. Round End: If the enemy has no units and no cards in hand, you win. Level up: 14 Frost.",
+      "text": "Round Start: All enemies get 1 Rime. Round End: Enemy has no units and no hand: You win. Level up: 14 Frost.",
       "level_up": {
         "counter": "frost",
         "at_least": 14,
@@ -189,7 +189,7 @@
           ]
         }
       ],
-      "text": "Round Start: Give all enemies 2 Rime. Round End: Deal 2 to each Frostbitten enemy. If the enemy has no units and no cards in hand, you win.",
+      "text": "Round Start: Enemies get 2 Rime. Round End: 2 to Frostbitten enemies. Enemy has no units and no hand: You win.",
       "subtypes": [
         "rimeborn"
       ],
@@ -606,7 +606,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0. Level up: Sing 3 Sagas.",
+      "text": "When you cast a spell: I get +1|+0. Level up: Sing 3 Sagas.",
       "level_up": {
         "counter": "sagas",
         "at_least": 3,
@@ -656,7 +656,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+1. Round Start: Create a Verse of Frost in hand. Level up: Sing 8 Sagas.",
+      "text": "When you cast a spell: I get +1|+1. Round Start: Create a Verse of Frost. Level up: Sing 8 Sagas.",
       "level_up": {
         "counter": "sagas",
         "at_least": 8,
@@ -795,7 +795,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Verse of Frost in hand.",
+      "text": "When summoned: Create a Verse of Frost.",
       "rarity": "rare",
       "region": "Frostmere",
       "subtypes": [
@@ -931,7 +931,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0.",
+      "text": "When you cast a spell: I get +1|+0.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -1024,7 +1024,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+1.",
+      "text": "When you cast a spell: I get +1|+1.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -1177,7 +1177,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Rune in hand. Level up: Carve 3 different Runes.",
+      "text": "When summoned: Create a random Rune. Level up: Carve 3 different Runes.",
       "level_up": {
         "counter": "runes",
         "at_least": 3,
@@ -1246,7 +1246,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a random Rune in hand. Level up: Carve all 5 Runes.",
+      "text": "Round Start: Create a random Rune. Level up: Carve all 5 Runes.",
       "level_up": {
         "counter": "runes",
         "at_least": 5,
@@ -1326,7 +1326,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a random Rune in hand. Grant your strongest ally +1|+1 for each Rune carved.",
+      "text": "Round Start: Create a random Rune. Grant your strongest ally +1|+1 per Rune carved.",
       "subtypes": [
         "rimeborn"
       ],
@@ -1411,7 +1411,7 @@
           ]
         }
       ],
-      "text": "Frostbite an enemy. Deal 1 to it for each Rune carved. Carve Ice.",
+      "text": "Frostbite an enemy. Deal 1 to it per Rune carved. Carve Ice.",
       "rarity": "common",
       "region": "Frostmere",
       "art": {
@@ -1501,7 +1501,7 @@
           ]
         }
       ],
-      "text": "Grant an ally +1|+2, and +1|+1 more for each Rune carved. Carve Iron.",
+      "text": "Grant an ally +1|+2, and +1|+1 more per Rune carved. Carve Iron.",
       "rarity": "common",
       "region": "Frostmere",
       "art": {
@@ -1585,7 +1585,7 @@
           ]
         }
       ],
-      "text": "Deal 2 to an enemy, plus 1 for each Rune carved. Carve Ash.",
+      "text": "Deal 2 to an enemy, plus 1 per Rune carved. Carve Ash.",
       "rarity": "common",
       "region": "Frostmere",
       "art": {
@@ -1671,7 +1671,7 @@
           ]
         }
       ],
-      "text": "Summon a Rune Wolf. Grant it +1|+1 for each Rune carved. Carve Wolf.",
+      "text": "Summon a Rune Wolf. Grant it +1|+1 per Rune carved. Carve Wolf.",
       "rarity": "common",
       "region": "Frostmere",
       "art": {
@@ -1866,7 +1866,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Rune in hand.",
+      "text": "When summoned: Create a random Rune.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -1905,7 +1905,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each Rune carved.",
+      "text": "When summoned: I get +1|+1 per Rune carved.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -1979,7 +1979,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each Rune carved. Create a random Rune in hand.",
+      "text": "When summoned: I get +1|+1 per Rune carved. Create a random Rune.",
       "rarity": "rare",
       "region": "Frostmere",
       "subtypes": [
@@ -2073,7 +2073,7 @@
           "amount": 1
         }
       ],
-      "text": "Create 2 random Runes in hand. They cost 1 less.",
+      "text": "Create 2 random Runes. They cost 1 less.",
       "champion_spell_of": "expansion1:tharald",
       "rarity": "epic",
       "region": "Frostmere",
@@ -2103,7 +2103,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0.",
+      "text": "When you cast a spell: I get +1|+0.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -2223,7 +2223,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a random Rune in hand.",
+      "text": "Round Start: Create a random Rune.",
       "rarity": "epic",
       "region": "Frostmere",
       "support_of": "expansion1:champ_tharald",
@@ -2599,7 +2599,7 @@
           ]
         }
       ],
-      "text": "When summoned: Frostbite me and grant me +0|+2.",
+      "text": "When summoned: Frostbite me and I get +0|+2.",
       "rarity": "epic",
       "region": "Frostmere",
       "subtypes": [
@@ -2838,7 +2838,7 @@
           ]
         }
       ],
-      "text": "Round Start: Foresee 2. If the top card is a unit, grant me +1|+1 and add 1 Augury. With 5 or fewer cards left, shuffle 3 Glimpses into your deck. Level up: 6 Auguries.",
+      "text": "Round Start: Foresee 2. Unit on top: +1|+1, 1 Augury. 5 or fewer cards left: Shuffle in 3 Glimpses. Level up: 6 Auguries.",
       "level_up": {
         "counter": "auguries",
         "at_least": 6,
@@ -2944,7 +2944,7 @@
           ]
         }
       ],
-      "text": "Round Start: Foresee 2. Unit on top: allies get +1|+0. Spell on top: deal 2 to the strongest enemy, Frostbite it. Low deck: shuffle in 3 Glimpses. Level up: 14 Auguries.",
+      "text": "Round Start: Foresee 2. Unit on top: Allies +1|+0. Spell: Frostbite, 2 to the strongest. Low deck: 3 Glimpses. Level up: 14 Auguries.",
       "level_up": {
         "counter": "auguries",
         "at_least": 14,
@@ -3041,7 +3041,7 @@
           ]
         }
       ],
-      "text": "Round Start: Foresee 3. Unit on top: allies get +1|+1. Spell on top: deal 3 to the strongest enemy and Frostbite it. Low deck: shuffle in 3 Glimpses.",
+      "text": "Round Start: Foresee 3. Unit on top: Allies +1|+1. Spell: Frostbite, 3 to the strongest. Low deck: 3 Glimpses.",
       "subtypes": [
         "rimeborn"
       ],
@@ -3086,7 +3086,7 @@
           ]
         }
       ],
-      "text": "When summoned: If the top card of your deck is a unit, grant me +2|+1.",
+      "text": "When summoned: If the top card of your deck is a unit, I get +2|+1.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -3204,7 +3204,7 @@
           ]
         }
       ],
-      "text": "Round Start: If the top card of your deck is a unit, grant me +1|+1. Low deck: shuffle in 2 Glimpses.",
+      "text": "Round Start: If your top card is a unit, I get +1|+1. Low deck: shuffle in 2 Glimpses.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -3675,7 +3675,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0.",
+      "text": "When you cast a spell: I get +1|+0.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Frostmere",

@@ -10,7 +10,7 @@
       ],
       "champion": "astra_elight:champ_aldwin",
       "archetype": "star_signature",
-      "text": "+0|+2 and Tough. When I attack: Grant all attacking allies Barrier.",
+      "text": "+0|+2 and Tough. Attack: Grant all attacking allies Barrier.",
       "health": 2,
       "keywords": [
         "tough"
@@ -38,7 +38,7 @@
       ],
       "champion": "astra_elight:champ_benedikt",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I attack: Grant your Smith allies +1|+1.",
+      "text": "+1|+1 and Tough. Attack: Grant your Smith allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -69,7 +69,7 @@
       ],
       "champion": "astra_elight:champ_celestine",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Grant your Templar allies +1|+0 this round.",
+      "text": "+1|+1 and SpellShield. Attack: Grant your Templar allies +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -100,7 +100,7 @@
       ],
       "champion": "astra_elight:champ_elight_aurelian",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When I attack: Create a Divine Blessing in hand.",
+      "text": "+1|+1 and Lifesteal. Attack: Create a Divine Blessing.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -127,7 +127,7 @@
       ],
       "champion": "astra_elight:champ_halvard",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I attack: If your Nexus is at half health or less, grant me +3|+3 this round.",
+      "text": "+1|+1 and Quick Attack. Attack: If your Nexus is at half health or less, I get +3|+3 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -174,7 +174,7 @@
       ],
       "champion": "astra_elight:champ_lumen",
       "archetype": "star_signature",
-      "text": "+1|+1 and Barrier. When I attack: Advance your Beacons 1.",
+      "text": "+1|+1 and Barrier. Attack: Advance your Beacons 1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -202,7 +202,7 @@
       ],
       "champion": "astra_elight:champ_mirabel",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When I attack: Your Pilgrim allies get +1|+1 this round.",
+      "text": "+1|+1 and Lifesteal. Attack: Your Pilgrim allies get +1|+1 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -233,7 +233,7 @@
       ],
       "champion": "astra_elight:champ_odile",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I block: Grant your Templar allies +0|+2.",
+      "text": "+1|+2 and Tough. Block: Grant your Templar allies +0|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -264,7 +264,7 @@
       ],
       "champion": "astra_elight:champ_seraphine",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When I block: Heal your Nexus 3.",
+      "text": "+1|+1 and Elusive. Block: Heal your Nexus 3.",
       "power": 1,
       "health": 1,
       "keywords": [

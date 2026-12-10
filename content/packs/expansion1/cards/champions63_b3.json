@@ -33,7 +33,7 @@
           ]
         }
       ],
-      "text": "Round End: If you cast 2 or more spells this round, create a Cinder Script in hand. Level up: Cast 6 spells.",
+      "text": "Round End: If you cast 2 or more spells this round, create a Cinder Script. Level up: Cast 6 spells.",
       "level_up": {
         "counter": "spells_cast",
         "at_least": 6,
@@ -91,7 +91,7 @@
           ]
         }
       ],
-      "text": "Round End: If you cast a spell this round, create a Cinder Script. When you cast a spell: Your hand's spells cost 1 less. Level up: Cast 15 spells.",
+      "text": "Round End: If you cast a spell, create a Cinder Script. Spells: Spells in hand cost 1 less. Level up: Cast 15 spells.",
       "level_up": {
         "counter": "spells_cast",
         "at_least": 15,
@@ -152,7 +152,7 @@
           }
         }
       ],
-      "text": "Round End: Create a Cinder Script. When you cast a spell: Your hand's spells cost 1 less. Round Start: Once a game, create The Last Page.",
+      "text": "Round End: Create a Cinder Script. Spells: Spells in hand cost 1 less. Round Start: Once a game, The Last Page.",
       "subtypes": [
         "mage"
       ],
@@ -192,7 +192,7 @@
           }
         }
       ],
-      "text": "Deal 1 to an enemy or the enemy Nexus, plus 1 for every 3 spells you have cast.",
+      "text": "Deal 1 to an enemy or the enemy Nexus, plus 1 per 3 spells you have cast.",
       "rarity": "common",
       "region": "Cinderholt",
       "token": true,
@@ -259,7 +259,7 @@
           }
         }
       ],
-      "text": "Deal 1 to an enemy or the enemy Nexus, plus 1 for every 3 spells you have cast.",
+      "text": "Deal 1 to an enemy or the enemy Nexus, plus 1 per 3 spells you have cast.",
       "rarity": "common",
       "region": "Cinderholt",
       "art": {
@@ -297,7 +297,7 @@
           }
         }
       ],
-      "text": "Deal 3 to an enemy or the enemy Nexus, plus 1 for every 3 spells you have cast.",
+      "text": "Deal 3 to an enemy or the enemy Nexus, plus 1 per 3 spells you have cast.",
       "rarity": "common",
       "region": "Cinderholt",
       "art": {
@@ -351,7 +351,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0.",
+      "text": "When you cast a spell: I get +1|+0.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -380,7 +380,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Cinder Script in hand.",
+      "text": "When summoned: Create a Cinder Script.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -472,7 +472,7 @@
           }
         }
       ],
-      "text": "Deal 4 to every enemy, plus 1 for every 3 spells you have cast.",
+      "text": "Deal 4 to every enemy, plus 1 per 3 spells you have cast.",
       "rarity": "epic",
       "region": "Cinderholt",
       "art": {
@@ -501,7 +501,7 @@
           "card": "expansion1:cinder_script"
         }
       ],
-      "text": "Deal 3 to an enemy or the enemy Nexus. Create a Cinder Script in hand.",
+      "text": "Deal 3 to an enemy or the enemy Nexus. Create a Cinder Script.",
       "champion_spell_of": "expansion1:ignatia",
       "rarity": "epic",
       "region": "Cinderholt",
@@ -531,7 +531,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+1.",
+      "text": "When you cast a spell: I get +1|+1.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -740,7 +740,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant the units in your hand +1|+1. When you summon a Construct, add 1 Golem and grant it +1|+0. Level up: 7 Golems.",
+      "text": "Round Start: Units in hand get +1|+1. You summon a Construct: 1 Golem, it gets +1|+0. Level up: 7 Golems.",
       "level_up": {
         "counter": "golems",
         "at_least": 7,
@@ -1277,7 +1277,7 @@
           ]
         }
       ],
-      "text": "Round End: Erupt: deal 1 to every unit without Fireproof, more each round, up to 3. Grant your Fireproof allies Everywhere +1|+0. Level up: Erupt 6 times.",
+      "text": "Round End: Erupt: 1 to units without Fireproof (+1 a round, max 3). Fireproof allies Everywhere +1|+0. Level up: Erupt 6 times.",
       "level_up": {
         "counter": "eruption",
         "at_least": 6,
@@ -1343,7 +1343,7 @@
           ]
         }
       ],
-      "text": "Round End: Erupt: deal 1 to every unit without Fireproof, more each round, up to 4. Grant your Fireproof allies Everywhere +1|+1.",
+      "text": "Round End: Erupt: Deal 1 to units without Fireproof (+1 a round, max 4). Fireproof allies: Everywhere +1|+1.",
       "subtypes": [
         "elemental"
       ],
@@ -1757,7 +1757,7 @@
           ]
         }
       ],
-      "text": "When you equip an ally: Forge it by 1, plus 1 for every 2 quenches. Level up: Quench 3 times.",
+      "text": "When you equip an ally: Forge it by 1, plus 1 per 2 quenches. Level up: Quench 3 times.",
       "level_up": {
         "counter": "quenches",
         "at_least": 3,
@@ -1817,7 +1817,7 @@
           ]
         }
       ],
-      "text": "When you equip an ally: Forge it by 2, plus 1 for every 2 quenches. Round Start: Create a Rough Blade in hand. Level up: Quench 7 times.",
+      "text": "You equip an ally: Forge it 2, +1 per 2 quenches. Round Start: Create a Rough Blade. Level up: 7 quenches.",
       "level_up": {
         "counter": "quenches",
         "at_least": 7,
@@ -1873,7 +1873,7 @@
           ]
         }
       ],
-      "text": "When you equip an ally: Forge it by 2, plus 1 for each quench. Round Start: Create a Rough Blade in hand.",
+      "text": "When you equip an ally: Forge it by 2, plus 1 per quench. Round Start: Create a Rough Blade.",
       "subtypes": [
         "smith"
       ],
@@ -2057,7 +2057,7 @@
           ]
         }
       ],
-      "text": "When you equip an ally: Grant me +1|+1.",
+      "text": "When you equip an ally: I get +1|+1.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -2086,7 +2086,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Rough Blade in hand.",
+      "text": "When summoned: Create a Rough Blade.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -2151,7 +2151,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Quench in hand.",
+      "text": "When summoned: Create a Quench.",
       "rarity": "rare",
       "region": "Cinderholt",
       "subtypes": [
@@ -2222,7 +2222,7 @@
           "card": "expansion1:rough_blade"
         }
       ],
-      "text": "Quench: An ally deals its Power to an enemy, then its equipment is destroyed. Draw 1. Create a Rough Blade in hand.",
+      "text": "Quench: An ally strikes an enemy and loses its gear. Draw 1, create a Rough Blade.",
       "champion_spell_of": "expansion1:garn",
       "rarity": "epic",
       "region": "Cinderholt",
@@ -2249,7 +2249,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Rough Blade in hand.",
+      "text": "When summoned: Create a Rough Blade.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -2366,7 +2366,7 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Grant me +1|+0. Level up: Smelt 3 Ingots.",
+      "text": "When an enemy dies: I get +1|+0. Level up: Smelt 3 Ingots.",
       "level_up": {
         "counter": "ingots",
         "at_least": 3,
@@ -2416,7 +2416,7 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Grant me +1|+0. Round Start: Create an Ingot in hand. Level up: Smelt 7 Ingots.",
+      "text": "When an enemy dies: I get +1|+0. Round Start: Create an Ingot. Level up: Smelt 7 Ingots.",
       "level_up": {
         "counter": "ingots",
         "at_least": 7,
@@ -2464,7 +2464,7 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Create an Ingot in hand. Round Start: Create an Ingot in hand.",
+      "text": "When an enemy dies: Create an Ingot. Round Start: Create an Ingot.",
       "subtypes": [
         "smith"
       ],
@@ -2641,7 +2641,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create an Ingot in hand.",
+      "text": "When summoned: Create an Ingot.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -2673,7 +2673,7 @@
           ]
         }
       ],
-      "text": "When you equip an ally: Grant me +1|+1.",
+      "text": "When you equip an ally: I get +1|+1.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -2708,7 +2708,7 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Grant me +1|+1.",
+      "text": "When an enemy dies: I get +1|+1.",
       "rarity": "rare",
       "region": "Cinderholt",
       "subtypes": [
@@ -2872,7 +2872,7 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Grant me +1|+0.",
+      "text": "When an enemy dies: I get +1|+0.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -2900,7 +2900,7 @@
           "amount": 1
         }
       ],
-      "text": "Create an Ingot in hand. Draw 1.",
+      "text": "Create an Ingot. Draw 1.",
       "rarity": "common",
       "region": "Cinderholt",
       "support_of": "expansion1:champ_hulda",
@@ -3009,7 +3009,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0.",
+      "text": "When you cast a spell: I get +1|+0.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Cinderholt",
@@ -3223,7 +3223,7 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Grant me +1|+0.",
+      "text": "When an enemy dies: I get +1|+0.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Cinderholt",
@@ -3259,7 +3259,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0.",
+      "text": "When you cast a spell: I get +1|+0.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -3318,7 +3318,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Cinder Script in hand.",
+      "text": "When summoned: Create a Cinder Script.",
       "rarity": "rare",
       "region": "Cinderholt",
       "subtypes": [
@@ -3731,7 +3731,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create an Ingot in hand.",
+      "text": "When summoned: Create an Ingot.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -3815,7 +3815,7 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Grant me +1|+0.",
+      "text": "When an enemy dies: I get +1|+0.",
       "rarity": "rare",
       "region": "Cinderholt",
       "subtypes": [

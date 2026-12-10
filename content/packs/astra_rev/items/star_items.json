@@ -10,7 +10,7 @@
       ],
       "champion": "astra_rev:champ_azrakel",
       "archetype": "star_signature",
-      "text": "+1|+1 and Fearsome. When I attack: Stun the strongest enemy.",
+      "text": "+1|+1 and Fearsome. Attack: Stun the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -47,7 +47,7 @@
       ],
       "champion": "astra_rev:champ_ilyth",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When I attack: Grant the units in your hand +1|+0.",
+      "text": "+1|+2 and Regeneration. Attack: Grant the units in your hand +1|+0.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -76,7 +76,7 @@
       ],
       "champion": "astra_rev:champ_kethra",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I block: If you have fewer units than the enemy, grant me +2|+2.",
+      "text": "+1|+2 and Tough. Block: If you have fewer units than the enemy, I get +2|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -118,7 +118,7 @@
       ],
       "champion": "astra_rev:champ_morvath",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I block: The attacker gets -2|-2 for good.",
+      "text": "+1|+2 and Tough. Block: The attacker gets -2|-2 for good.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -242,7 +242,7 @@
       ],
       "champion": "astra_rev:champ_thessilune",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Swap the Power and Health of the weakest enemy.",
+      "text": "+1|+1 and SpellShield. Attack: Swap the Power and Health of the weakest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -284,7 +284,7 @@
       ],
       "champion": "astra_rev:champ_unburdened",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: The costliest card in your hand costs 2 less.",
+      "text": "+1|+1 and SpellShield. Attack: The costliest card in your hand costs 2 less.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -312,7 +312,7 @@
       ],
       "champion": "astra_rev:champ_vaeth",
       "archetype": "star_signature",
-      "text": "+0|+2 and Tough. When I attack: Deal 1 to all enemies for every 4 rounds played.",
+      "text": "+0|+2 and Tough. Attack: Deal 1 to all enemies per 4 rounds played.",
       "health": 2,
       "keywords": [
         "tough"

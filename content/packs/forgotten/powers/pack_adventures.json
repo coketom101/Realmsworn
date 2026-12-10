@@ -5,7 +5,7 @@
       "id": "forgotten:boss_last_game_of_the_night",
       "name": "The Last Game of the Night",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Grant your allies +1|+1. At half health: Allies get +2|+2 and Tough. Heal 5 Nexus.",
+      "text": "Boss power. Round Start: Allies +1|+1. Half health: Allies +2|+2 and Tough, heal Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",

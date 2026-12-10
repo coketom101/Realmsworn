@@ -398,7 +398,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you cast a spell, create a Fleeting Spark in hand.",
+   "text": "When you cast a spell, create a Fleeting Spark.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -618,7 +618,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant all allies +0|+1 for each landmark you have.",
+   "text": "Round Start: Grant all allies +0|+1 per landmark you have.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -682,7 +682,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you cast a spell that costs 3 or more, create a Fleeting copy of it in hand. Once a round.",
+   "text": "When you cast a spell that costs 3 or more, create a Fleeting copy of it. Once a round.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -798,7 +798,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: If you have 1 or fewer allies, heal your Nexus 2 and grant your champions Everywhere Overwhelm.",
+   "text": "Round Start: With 1 or fewer allies, heal your Nexus 2; champions get Everywhere Overwhelm.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1124,7 +1124,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you equip an ally, every equipped ally gets +1|+1 and Overwhelm, and the strongest enemy takes 2.",
+   "text": "When you equip an ally, equipped allies get +1|+1 and Overwhelm; strongest enemy takes 2.",
    "abilities": [
     {
      "trigger": "ally_equipped",
@@ -1172,7 +1172,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant your strongest ally Challenger and Quick Attack. When an ally kills a unit, grant all allies +1|+0.",
+   "text": "Round Start: Strongest ally gets Challenger and Quick Attack. When an ally kills, allies +1|+0.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1627,7 +1627,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally attacks, grant it Overwhelm this round. When an ally strikes the enemy Nexus, add 1 Command.",
+   "text": "Attacking allies get Overwhelm this round. When an ally strikes the enemy Nexus, add 1 Command.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -1749,7 +1749,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: The enemy discards the top 3 cards of their deck. Round End: If their deck is smaller than yours, draw 1.",
+   "text": "Round Start: The enemy discards their top 3 deck cards. Round End: If their deck is smaller, draw 1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1964,7 +1964,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Deal 1 to all enemies for every 3 Charge you have.",
+   "text": "Round Start: Deal 1 to all enemies per 3 Charge you have.",
    "abilities": [
     {
      "trigger": "round_start",

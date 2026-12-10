@@ -27,7 +27,7 @@
      ]
     }
    ],
-   "text": "When summoned: Your opponent draws 1. Grant me +1|+1.",
+   "text": "When summoned: Your opponent draws 1. I get +1|+1.",
    "rarity": "common",
    "region": "Reign of Torment",
    "subtypes": [
@@ -90,7 +90,7 @@
      ]
     }
    ],
-   "text": "When your opponent plays a card, grant me +1|+0.",
+   "text": "When your opponent plays a card, I get +1|+0.",
    "rarity": "rare",
    "region": "Reign of Torment",
    "subtypes": [
@@ -428,7 +428,7 @@
      ]
     }
    ],
-   "text": "When your Nexus takes damage, grant me +1|+0.",
+   "text": "When your Nexus takes damage, I get +1|+0.",
    "rarity": "rare",
    "region": "Reign of Torment",
    "subtypes": [

@@ -574,7 +574,7 @@
       "id": "base:secret_hollow_crown",
       "name": "Hollow Crown",
       "rarity": "legendary",
-      "text": "Secret boss. Round Start: Grant your strongest ally +1|+1. At half health: Revive your two most recently dead allies.",
+      "text": "Secret boss. Round Start: Strongest ally +1|+1. Half health: Revive your two latest dead allies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -635,7 +635,7 @@
       "id": "base:secret_glass_choir",
       "name": "Glass Choir",
       "rarity": "legendary",
-      "text": "Secret boss. Round Start: Gain 1 spell mana and deal 1 to the enemy Nexus. At half Nexus health: Draw 2.",
+      "text": "Secret boss. Round Start: Gain 1 spell mana, 1 to the enemy Nexus. Half health: Draw 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -667,7 +667,7 @@
       "id": "base:secret_old_tide",
       "name": "The Old Tide",
       "rarity": "legendary",
-      "text": "Secret boss. Round Start: Frostbite the strongest enemy. At half Nexus health: Grant all allies +1|+1.",
+      "text": "Secret boss. Round Start: Frostbite the strongest enemy. Half health: Allies +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",

@@ -70,7 +70,7 @@
           ]
         }
       ],
-      "text": "When summoned: Outfit me with a common item. When an item on me is Honed, grant me +1|+1.",
+      "text": "When summoned: Outfit me with a common item. When an item on me is Honed, I get +1|+1.",
       "art": {
         "motif": "banner",
         "hue": 30
@@ -190,7 +190,7 @@
           ]
         }
       ],
-      "text": "When summoned: Outfit a random ally with a common item. Round Start: Hone 1, then allies get +1|+0 this round per epic or legendary item on your board. Level up: 4 Hones.",
+      "text": "When summoned: Outfit a random ally (common). Round Start: Hone 1; allies +1|+0 per epic+ item. Level up: 4 Hones.",
       "champion": true,
       "level_up": {
         "counter": "hones",
@@ -252,7 +252,7 @@
           ]
         }
       ],
-      "text": "Round Start: Hone 2, then allies get +1|+0 this round per epic or legendary item on your board. When an ally's item turns legendary, allies get +1|+1. Level up: 10 Hones.",
+      "text": "Round Start: Hone 2; allies +1|+0 per epic+ item. An item turns legendary: Allies +1|+1. Level up: 10 Hones.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -274,7 +274,7 @@
       "type": "spell",
       "cost": 0,
       "speed": "burst",
-      "text": "Free when drawn with an ally out; draw another. Roll a rarity: an ally gets +1|+1 and a keyword, up to +4|+4, 3 keywords, Barrier.",
+      "text": "A Talisman is free when drawn with an ally out; draw again. An ally gets a rarity boon.",
       "effects": [
         {
           "op": "talisman"
@@ -442,7 +442,7 @@
           ]
         }
       ],
-      "text": "When summoned: Shuffle 2 Talismans into your deck. Talismans pick me first. When a Talisman rolls rare or better, add 1 Fortune Thread. Level up: 3 Fortune Threads.",
+      "text": "When summoned: Shuffle 2 Talismans (they pick me first) into your deck. Rare+ roll: 1 Fortune Thread. Level up: 3 Threads.",
       "champion": true,
       "talisman_magnet": true,
       "level_up": {
@@ -520,7 +520,7 @@
           ]
         }
       ],
-      "text": "When I level up: 1 Luck; Talismans bless 1 more ally. Round Start: Shuffle in a Talisman (it picks me first). Rare+ rolls: 1 Fortune Thread. Level up: 6 Threads.",
+      "text": "When I level up: 1 Luck; Talismans bless 1 more. Round Start: Shuffle in a Talisman. Rare+ roll: 1 Thread. Level up: 6 Threads.",
       "champion": true,
       "token": true,
       "talisman_magnet": true,
@@ -591,7 +591,7 @@
           ]
         }
       ],
-      "text": "Round Start: Hone 2, Outfit your weakest ally (rare), then allies +1|+1 this round per epic or legendary item on board. When an ally's item turns legendary, allies +1|+1.",
+      "text": "Round Start: Hone 2, Outfit weakest ally (rare); allies +1|+1 per epic+ item. Item turns legendary: Allies +1|+1.",
       "champion": true,
       "token": true,
       "art": {

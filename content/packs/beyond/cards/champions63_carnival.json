@@ -100,7 +100,7 @@
           ]
         }
       ],
-      "text": "When summoned: Summon a Balloon. When you summon another ally, summon a Balloon of it. Level up: 12 Balloons have popped.",
+      "text": "When summoned: Summon a Balloon. You summon another ally: Summon a Balloon of it. Level up: 12 Balloons popped.",
       "level_up": {
         "counter": "pops",
         "at_least": 12,
@@ -177,7 +177,7 @@
           ]
         }
       ],
-      "text": "When summoned: Summon a Balloon. When you summon another ally, summon a Balloon of it. When a Balloon pops, deal 1 to the weakest enemy.",
+      "text": "When summoned: Summon a Balloon. Summon another ally: A Balloon of it. A Balloon pops: 1 to the weakest enemy.",
       "subtypes": [
         "performer"
       ],
@@ -543,7 +543,7 @@
           ]
         }
       ],
-      "text": "When a Balloon pops, grant me +1|+1.",
+      "text": "When a Balloon pops, I get +1|+1.",
       "rarity": "rare",
       "subtypes": [
         "performer"
@@ -608,7 +608,7 @@
           "with_subtype": "balloon"
         }
       ],
-      "text": "Deal 1 to a random enemy for each Balloon you have. Pop them.",
+      "text": "Deal 1 to a random enemy per Balloon you have. Pop them.",
       "rarity": "rare",
       "support_of": "beyond:champ_moxie",
       "art": {
@@ -722,7 +722,7 @@
           ]
         }
       ],
-      "text": "When summoned: Summon 2 Balloons. When 15 Balloons have popped, you win. Level up: 5 Balloons have popped.",
+      "text": "When summoned: Summon 2 Balloons. When 15 Balloons have popped, you win. Level up: 5 Balloons popped.",
       "level_up": {
         "counter": "pops",
         "at_least": 5,
@@ -774,7 +774,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon a Balloon. When 15 Balloons have popped, you win. Level up: 10 Balloons have popped.",
+      "text": "Round Start: Summon a Balloon. When 15 Balloons have popped, you win. Level up: 10 Balloons popped.",
       "level_up": {
         "counter": "pops",
         "at_least": 10,
@@ -839,7 +839,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon 2 Balloons. When a Balloon pops, grant the centre ally +1|+0. When 15 Balloons have popped, you win.",
+      "text": "Round Start: Summon 2 Balloons. When one pops, the centre ally gets +1|+0. When 15 have popped, you win.",
       "subtypes": [
         "performer"
       ],
@@ -958,7 +958,7 @@
           ]
         }
       ],
-      "text": "When a Balloon pops, grant me +1|+0.",
+      "text": "When a Balloon pops, I get +1|+0.",
       "rarity": "rare",
       "subtypes": [
         "performer"
@@ -1252,7 +1252,7 @@
           ]
         }
       ],
-      "text": "When a Balloon pops, grant me +1|+0. When summoned: Summon 2 Balloons.",
+      "text": "When a Balloon pops, I get +1|+0. When summoned: Summon 2 Balloons.",
       "rarity": "epic",
       "subtypes": [
         "performer"
@@ -1484,7 +1484,7 @@
           ]
         }
       ],
-      "text": "Round Start: Plant a random Fortune in the top 3 of the enemy deck. Level up: 8 of your Fortunes have come true.",
+      "text": "Round Start: Plant a random Fortune in the top 3 enemy deck cards. Level up: 8 Fortunes come true.",
       "level_up": {
         "counter": "hexes_burst",
         "at_least": 8,
@@ -1562,7 +1562,7 @@
           ]
         }
       ],
-      "text": "Round Start: Plant 2 random Fortunes in the top 3 of the enemy deck. When a Fortune comes true, deal 1 to the enemy Nexus.",
+      "text": "Round Start: Plant 2 random Fortunes in the enemy's top 3 cards. A Fortune comes true: 1 to their Nexus.",
       "subtypes": [
         "performer"
       ],
@@ -1751,7 +1751,7 @@
           ]
         }
       ],
-      "text": "When a Fortune comes true, grant me +1|+1.",
+      "text": "When a Fortune comes true, I get +1|+1.",
       "rarity": "common",
       "subtypes": [
         "performer"
@@ -2219,7 +2219,7 @@
           ]
         }
       ],
-      "text": "When played: Plant 2 random Fortunes in the enemy deck. When a Fortune comes true, grant all allies +1|+0 this round.",
+      "text": "When played: Plant 2 Fortunes in the enemy deck. When one comes true, allies +1|+0.",
       "rarity": "rare",
       "support_of": "beyond:champ_zell",
       "art": {
@@ -2463,7 +2463,7 @@
           ]
         }
       ],
-      "text": "Round End: Grant me +0|+1.",
+      "text": "Round End: I get +0|+1.",
       "rarity": "common",
       "subtypes": [
         "performer"
@@ -2598,7 +2598,7 @@
           ]
         }
       ],
-      "text": "When I block: Grant me +0|+2.",
+      "text": "Block: I get +0|+2.",
       "rarity": "common",
       "subtypes": [
         "performer"
@@ -2890,7 +2890,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Thrown Knife in hand. Level up: Knives have been thrown 12 times.",
+      "text": "Round Start: Create a Fleeting Thrown Knife. Level up: Knives have been thrown 12 times.",
       "level_up": {
         "counter": "knives",
         "at_least": 12,
@@ -2950,7 +2950,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create 2 Fleeting Thrown Knives in hand. When you cast a spell, deal 1 to a random enemy.",
+      "text": "Round Start: Create 2 Fleeting Thrown Knives. When you cast a spell, deal 1 to a random enemy.",
       "subtypes": [
         "performer"
       ],
@@ -2999,7 +2999,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Thrown Knife in hand.",
+      "text": "When summoned: Create a Thrown Knife.",
       "rarity": "common",
       "subtypes": [
         "performer"
@@ -3084,7 +3084,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, grant me +1|+0 this round.",
+      "text": "When you cast a spell, I get +1|+0 this round.",
       "rarity": "rare",
       "subtypes": [
         "performer"
@@ -3130,7 +3130,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Thrown Knife in hand.",
+      "text": "Round Start: Create a Thrown Knife.",
       "rarity": "epic",
       "art": {
         "motif": "blade",
@@ -3185,7 +3185,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, grant me +0|+1.",
+      "text": "When you cast a spell, I get +0|+1.",
       "rarity": "common",
       "subtypes": [
         "performer"
@@ -3212,7 +3212,7 @@
           "amount": 1
         }
       ],
-      "text": "Create a Thrown Knife in hand. Draw 1.",
+      "text": "Create a Thrown Knife. Draw 1.",
       "rarity": "common",
       "support_of": "beyond:champ_vesper",
       "art": {
@@ -3289,7 +3289,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create 2 Thrown Knives in hand.",
+      "text": "When summoned: Create 2 Thrown Knives.",
       "rarity": "rare",
       "subtypes": [
         "performer"
@@ -3409,7 +3409,7 @@
           ]
         }
       ],
-      "text": "When played: Create 2 Thrown Knives in hand. When you cast your second spell in a round, draw 1.",
+      "text": "When played: Create 2 Thrown Knives. When you cast your second spell in a round, draw 1.",
       "rarity": "rare",
       "support_of": "beyond:champ_vesper",
       "art": {
@@ -3514,7 +3514,7 @@
           ]
         }
       ],
-      "text": "Round Start: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Enemy Toys can't block. Level up: 8 enemies have become Toys.",
+      "text": "Round Start: The weakest enemy with 3 or less Power becomes a Wind-up Toy. Toys can't block. Level up: 8 Toys.",
       "level_up": {
         "counter": "toys",
         "at_least": 8,
@@ -3602,7 +3602,7 @@
           }
         }
       ],
-      "text": "Round Start: Turn the weakest enemy with 4 or less Power into a Wind-up Toy. Enemy Toys can't block. When an enemy Toy dies, draw 1 (once a round).",
+      "text": "Round Start: Weakest enemy with 4 or less Power becomes a Wind-up Toy. Toys can't block. Toy dies: Draw 1 (once a round).",
       "subtypes": [
         "toy"
       ],
@@ -3747,7 +3747,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each enemy Toy.",
+      "text": "When summoned: I get +1|+1 per enemy Toy.",
       "rarity": "rare",
       "subtypes": [
         "toy"
@@ -3857,7 +3857,7 @@
           ]
         }
       ],
-      "text": "When played: Turn the weakest enemy with 3 or less Power into a Wind-up Toy. Round Start: Deal 1 to the weakest enemy.",
+      "text": "When played: Turn the weakest enemy (3 or less Power) into a Toy. Round Start: 1 to it.",
       "rarity": "epic",
       "art": {
         "motif": "gear",
@@ -4232,7 +4232,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant other attackers +1|+0 this round. Level up: Your allies have Leapt 8 times.",
+      "text": "Attack: Grant other attackers +1|+0 this round. Level up: Your allies have Leapt 8 times.",
       "level_up": {
         "counter": "leaps",
         "at_least": 8,
@@ -4280,7 +4280,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant all attackers Leap and +1|+0 this round.",
+      "text": "Attack: Grant all attackers Leap and +1|+0 this round.",
       "subtypes": [
         "performer"
       ],
@@ -4523,7 +4523,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+0 this round.",
+      "text": "Attack: I get +1|+0 this round.",
       "rarity": "common",
       "subtypes": [
         "performer"
@@ -6043,7 +6043,7 @@
           ]
         }
       ],
-      "text": "When I block: Stun the attacker.",
+      "text": "Block: Stun the attacker.",
       "rarity": "common",
       "subtypes": [
         "performer"
@@ -6342,7 +6342,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Lamp Oil in hand.",
+      "text": "When summoned: Create a Lamp Oil.",
       "rarity": "rare",
       "subtypes": [
         "performer"
@@ -6432,7 +6432,7 @@
           ]
         }
       ],
-      "text": "Round End: Deal 1 to the enemy Nexus for each spell you cast this round.",
+      "text": "Round End: Deal 1 to the enemy Nexus per spell you cast this round.",
       "rarity": "epic",
       "art": {
         "motif": "flame",
@@ -6488,7 +6488,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, grant me +1|+0 this round.",
+      "text": "When you cast a spell, I get +1|+0 this round.",
       "rarity": "common",
       "subtypes": [
         "performer"
@@ -6611,7 +6611,7 @@
           ]
         }
       ],
-      "text": "Round End: If you cast 2 or more spells this round, grant me +2|+0.",
+      "text": "Round End: If you cast 2 or more spells this round, I get +2|+0.",
       "rarity": "common",
       "subtypes": [
         "performer"
@@ -6705,7 +6705,7 @@
           ]
         }
       ],
-      "text": "When played: Grant your Swallow allies 2 Swallow. When you cast a spell, grant your Swallow allies +1|+0 this round.",
+      "text": "When played: Swallow allies get 2 Swallow. When you cast a spell, they get +1|+0 a round.",
       "rarity": "rare",
       "support_of": "beyond:champ_gutterlamp",
       "art": {

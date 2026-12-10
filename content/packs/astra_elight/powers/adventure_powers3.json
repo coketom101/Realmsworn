@@ -10,7 +10,7 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "When you summon an ally with 3 or more Power, grant it Judgement (when it attacks, deal 1 to the enemy Nexus).",
+   "text": "Allies you summon with 3+ Power get Judgement (when it attacks, deal 1 to the enemy Nexus).",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -554,7 +554,7 @@
     "base:syn_healing",
     "base:syn_bulwark"
    ],
-   "text": "Each hit on your Nexus is 1 smaller. Round Start: Heal your Nexus 3 and grant all allies Barrier this round.",
+   "text": "Each hit on your Nexus is 1 smaller. Round Start: Heal your Nexus 3; allies get Barrier this round.",
    "abilities": [
     {
      "trigger": "game_start",

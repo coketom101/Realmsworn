@@ -5,7 +5,7 @@
       "id": "expansion1:power_the_table",
       "name": "The Table",
       "rarity": "legendary",
-      "text": "Round End: 21 Fortune: Jackpot, 5 to the enemy Nexus, draw 2, allies +1|+1. Over 21: Bust, pay 2 from your Nexus. Fortune resets.",
+      "text": "Round End: 21 Fortune: Jackpot, 5 to the enemy Nexus, draw 2, allies +1|+1. Over 21: Bust, pay 2. Fortune resets.",
       "abilities": [
         {
           "trigger": "round_end",

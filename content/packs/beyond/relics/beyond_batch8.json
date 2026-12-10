@@ -5,7 +5,7 @@
       "id": "beyond:relic_ink_stone",
       "name": "Grinding Stone",
       "rarity": "epic",
-      "text": "Sumi only. Round Start: Create a Fleeting Flowing Stroke in hand.",
+      "text": "Sumi only. Round Start: Create a Fleeting Flowing Stroke.",
       "abilities": [
         {
           "trigger": "round_start",

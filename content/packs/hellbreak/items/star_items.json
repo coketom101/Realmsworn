@@ -10,7 +10,7 @@
       ],
       "champion": "hellbreak:champ_ambrose",
       "archetype": "star_signature",
-      "text": "+1|+2, Challenger and Fated. When I attack: Foresee 2.",
+      "text": "+1|+2, Challenger and Fated. Attack: Foresee 2.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -38,7 +38,7 @@
       ],
       "champion": "hellbreak:champ_bridget",
       "archetype": "star_signature",
-      "text": "+2|+1, Scout and Impact. When I attack: Grant your allies with Sharpshot +1|+0 this round.",
+      "text": "+2|+1, Scout and Impact. Attack: Grant your allies with Sharpshot +1|+0 this round.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -70,7 +70,7 @@
       ],
       "champion": "hellbreak:champ_cressida",
       "archetype": "star_signature",
-      "text": "+1|+1, Regeneration and Lifesteal. When I attack: Grant your Infused allies +1|+1 this round.",
+      "text": "+1|+1, Regeneration and Lifesteal. Attack: Grant your Infused allies +1|+1 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -102,7 +102,7 @@
       ],
       "champion": "hellbreak:champ_gorrow",
       "archetype": "star_signature",
-      "text": "+2|+3, Overwhelm and Tough. When I attack: Grant me +1|+0 this round for each Graft you've made.",
+      "text": "+2|+3, Overwhelm and Tough. Attack: I get +1|+0 this round per Graft you've made.",
       "power": 2,
       "health": 3,
       "keywords": [
@@ -135,7 +135,7 @@
       ],
       "champion": "hellbreak:champ_harrow",
       "archetype": "star_signature",
-      "text": "+2|+1, Challenger and Overwhelm. When I attack: Deal 2 to every Quarry.",
+      "text": "+2|+1, Challenger and Overwhelm. Attack: Deal 2 to every Quarry.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -165,7 +165,7 @@
       ],
       "champion": "hellbreak:champ_rhea",
       "archetype": "star_signature",
-      "text": "+1|+1, Elusive and Quick Attack. When I attack: Pin the strongest enemy.",
+      "text": "+1|+1, Elusive and Quick Attack. Attack: Pin the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -205,7 +205,7 @@
       ],
       "champion": "hellbreak:champ_sol",
       "archetype": "star_signature",
-      "text": "+2|+0, Fury and Impact. When I strike: Gain 2 Flair.",
+      "text": "+2|+0, Fury and Impact. Strike: Gain 2 Flair.",
       "power": 2,
       "keywords": [
         "fury",
@@ -233,7 +233,7 @@
       ],
       "champion": "hellbreak:champ_teo",
       "archetype": "star_signature",
-      "text": "+2|+0 and Double Attack. When I attack: Gain 2 Flair.",
+      "text": "+2|+0 and Double Attack. Attack: Gain 2 Flair.",
       "power": 2,
       "keywords": [
         "double_attack"
@@ -288,7 +288,7 @@
       ],
       "champion": "hellbreak:champ_velvetine",
       "archetype": "star_signature",
-      "text": "+1|+2, Elusive and Lifesteal. When I attack: Borrow the weakest enemy follower until Round End.",
+      "text": "+1|+2, Elusive and Lifesteal. Attack: Borrow the weakest enemy follower until Round End.",
       "power": 1,
       "health": 2,
       "keywords": [

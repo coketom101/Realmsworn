@@ -85,7 +85,7 @@
           ]
         }
       ],
-      "text": "When summoned: Ring a Chime. Round Start: Ring a Chime. When a Chime rings: I get +1|+1. Level up: 14 Chimes have rung.",
+      "text": "When summoned and Round Start: Ring a Chime. A Chime rings: I get +1|+1. Level up: 14 Chimes rung.",
       "level_up": {
         "counter": "chimes_rung",
         "at_least": 14,
@@ -150,7 +150,7 @@
           ]
         }
       ],
-      "text": "When summoned: Ring a Chime. Round Start: Ring 2 Chimes. When a Chime rings: I get +1|+1 and deal 1 to the enemy Nexus.",
+      "text": "When summoned: Ring a Chime. Round Start: Ring 2 Chimes. A Chime rings: +1|+1, 1 to the enemy Nexus.",
       "subtypes": [
         "monk"
       ],
@@ -287,7 +287,7 @@
           ]
         }
       ],
-      "text": "Rings when drawn and pulls another Chime from your deck to ring too, then you draw again. One at random: strongest ally +2|+2; all allies +0|+1; a random ally gets a random keyword; heal your Nexus 2 and refill 1 mana; deal 2 to a random enemy; or a card in hand costs 1 less.",
+      "text": "A Chime rings when drawn, rings another Chime, then you draw. Does one random boon.",
       "chime": true,
       "chime_pull": 1,
       "rarity": "common",
@@ -585,7 +585,7 @@
           ]
         }
       ],
-      "text": "When a Chime rings: Grant me +1|+0.",
+      "text": "When a Chime rings: I get +1|+0.",
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [

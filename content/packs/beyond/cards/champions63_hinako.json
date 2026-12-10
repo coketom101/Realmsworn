@@ -1529,7 +1529,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me Barrier and receive 3 Divine Gifts (a random keyword, or +2|+2 if I have it). Round End: Add 1 Worship. At 3 Worship, you win.",
+      "text": "Round Start: Barrier and 3 Divine Gifts (a random keyword, or +2|+2). Round End: 1 Worship. 3 Worship: You win.",
       "subtypes": [
         "student"
       ],
@@ -2166,7 +2166,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant Hinako Everywhere +1|+1. If she isn't on the board and no champion is in hand, draw her.",
+      "text": "Round Start: Hinako gets Everywhere +1|+1. If she's not out or in hand, draw her.",
       "rarity": "rare",
       "art": {
         "motif": "sun",
@@ -2925,7 +2925,7 @@
           ]
         }
       ],
-      "text": "Grant Hinako Barrier and SpellShield this round. If she isn't on the board, her cards in hand and deck cost 1 less.",
+      "text": "Hinako gets Barrier and SpellShield this round. If she's not out, her cards cost 1 less.",
       "champion_spell_of": "beyond:hinako",
       "subtypes": [
         "devotion"

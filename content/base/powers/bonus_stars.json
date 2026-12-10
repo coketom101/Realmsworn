@@ -57,7 +57,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Game Start: Gain 1 mana gem. When you summon an ally that costs 5 or more, grant it Overwhelm and +2|+2.",
+   "text": "Game Start: Gain 1 mana gem. Allies you summon that cost 5+ get Overwhelm and +2|+2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -255,7 +255,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Round Start: Grant your strongest ally Elusive this round. Once a round, when an ally strikes the enemy Nexus, draw 1.",
+   "text": "Round Start: Strongest ally gets Elusive this round. First Nexus strike each round: draw 1.",
    "abilities": [
     {
      "trigger": "round_start",

@@ -821,7 +821,7 @@
     "base:syn_swarm",
     "base:syn_empower"
    ],
-   "text": "When you summon a Beast, grant it +1|+1 for each other Beast you have.",
+   "text": "When you summon a Beast, grant it +1|+1 per other Beast you have.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -969,7 +969,7 @@
     "base:syn_spells",
     "base:syn_removal"
    ],
-   "text": "When you cast a spell, deal 1 to the strongest enemy for each Mage you have.",
+   "text": "When you cast a spell, deal 1 to the strongest enemy per Mage you have.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -1349,7 +1349,7 @@
     "base:syn_healing",
     "base:syn_bulwark"
    ],
-   "text": "When you summon an ally with 5 or more Health, grant it Regeneration. Regeneration allies grow +1|+0 each Round End.",
+   "text": "Allies you summon with 5+ Health get Regeneration. Regeneration allies grow +1|+0 each Round End.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1580,7 +1580,7 @@
    "synergies": [
     "base:syn_assault"
    ],
-   "text": "When you summon an ally with Brash, grant it +2|+0. Round Start: Grant your strongest ally Brash this round.",
+   "text": "Brash allies you summon get +2|+0. Round Start: Strongest ally gets Brash this round.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1851,7 +1851,7 @@
     "base:syn_empower",
     "base:syn_assault"
    ],
-   "text": "Each time an ally gains Ember, it gains 1 more. When you summon an ally that costs 3 or more, give it 1 Ember.",
+   "text": "Allies gain 1 more Ember each time. Allies you summon that cost 3+ get 1 Ember.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -2504,7 +2504,7 @@
     "base:syn_lockdown",
     "base:syn_empower"
    ],
-   "text": "When you Frostbite an enemy, grant all allies +0|+1 and your weakest ally +1|+0. (Needs Rime Breath.)",
+   "text": "When you Frostbite an enemy, allies +0|+1 and your weakest +1|+0. (Needs Rime Breath.)",
    "abilities": [
     {
      "trigger": "enemy_frostbitten",
@@ -2542,7 +2542,7 @@
     "base:syn_swarm",
     "base:syn_assault"
    ],
-   "text": "When you summon an ally that costs 1 or less, grant all allies +1|+0 this round. (Needs Little Drums.)",
+   "text": "When you summon an ally that costs 1 or less, allies +1|+0 this round. (Needs Little Drums.)",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2584,7 +2584,7 @@
     "base:syn_spells",
     "base:syn_empower"
    ],
-   "text": "When you cast a spell, grant all allies +1|+0 this round and your weakest ally +0|+1. (Needs Wet Ink.)",
+   "text": "When you cast a spell, allies +1|+0 this round and weakest +0|+1. (Needs Wet Ink.)",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -2637,7 +2637,7 @@
     "base:syn_assault",
     "base:syn_removal"
    ],
-   "text": "When an ally with Challenger attacks, grant it +2|+0 and Barrier this round. (Needs Thrown Gauntlet.)",
+   "text": "When a Challenger ally attacks, it gets +2|+0 and Barrier this round. (Needs Thrown Gauntlet.)",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -2711,7 +2711,7 @@
     "base:syn_healing",
     "base:syn_bulwark"
    ],
-   "text": "The first blow that would destroy your Nexus leaves it at 1. At half health, heal it 15 and Stun all enemies (once).",
+   "text": "The first lethal blow leaves your Nexus at 1. Once, at half health: heal it 15, Stun all enemies.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -2813,7 +2813,7 @@
     "base:syn_spells",
     "base:syn_engine"
    ],
-   "text": "When you cast a spell, create a free copy of it in hand. Once per round.",
+   "text": "When you cast a spell, create a free copy of it. Once per round.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -2882,7 +2882,7 @@
     "base:syn_swarm",
     "base:syn_empower"
    ],
-   "text": "Round buffs and keywords on allies stay for good. Round Start: Summon a Legion Soldier and grant allies +1|+0.",
+   "text": "Round buffs and keywords on allies stay. Round Start: Summon a Legion Soldier; allies +1|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -3051,7 +3051,7 @@
    "synergies": [
     "base:syn_giants"
    ],
-   "text": "Round Start: Units in your hand cost 1 less. Your allies that cost 6+ arrive with Titanic and Overwhelm.",
+   "text": "Round Start: Units in hand cost 1 less. Allies that cost 6+ arrive Titanic with Overwhelm.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -3178,7 +3178,7 @@
     "base:syn_engine",
     "base:syn_spells"
    ],
-   "text": "Round Start: Draw 1. The newest card in hand costs 2 less. The first card you play each round returns as a copy.",
+   "text": "Round Start: Draw 1; newest card costs 2 less. Your first card each round returns as a copy.",
    "abilities": [
     {
      "trigger": "round_start",

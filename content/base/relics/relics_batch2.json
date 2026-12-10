@@ -294,7 +294,7 @@
       "rarity": "common",
       "archetype": "spells",
       "universal": true,
-      "text": "Game Start: Create a Chant of Echoes in hand.",
+      "text": "Game Start: Create a Chant of Echoes.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -480,7 +480,7 @@
       "rarity": "rare",
       "archetype": "giants",
       "universal": true,
-      "text": "When you summon an ally that costs 6 or more, grant it Overwhelm and +2|+2. Its landing deals 2 to the strongest enemy.",
+      "text": "Allies you summon that cost 6+ get Overwhelm and +2|+2, and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -722,7 +722,7 @@
       "rarity": "rare",
       "archetype": "corrupted",
       "universal": true,
-      "text": "Game Start: Corrupted enemies take 1 more damage each Round Start. When a Corrupted enemy dies, heal your Nexus 2.",
+      "text": "Game Start: Corrupted enemies take 1 more each Round Start. When one dies, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -765,7 +765,7 @@
       "rarity": "epic",
       "archetype": "wither",
       "universal": true,
-      "text": "Game Start: Wither on enemies takes 1 more each Round Start. Round Start: Give the strongest enemy Wither 1.",
+      "text": "Game Start: Enemy Wither takes 1 more each Round Start. Round Start: Strongest enemy gets Wither 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -913,7 +913,7 @@
       "rarity": "rare",
       "archetype": "vulnerable",
       "universal": true,
-      "text": "Game Start: Vulnerable enemies take 1 more damage. Round Start: Grant the strongest enemy Vulnerable this round.",
+      "text": "Game Start: Vulnerable enemies take 1 more damage. Round Start: Strongest enemy gets Vulnerable.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -946,7 +946,7 @@
       "rarity": "epic",
       "archetype": "ephemeral",
       "universal": true,
-      "text": "Game Start: Your Ephemeral allies have +2|+0. When one dies, the enemy Nexus loses 1 and yours heals 1.",
+      "text": "Game Start: Ephemeral allies have +2|+0. When one dies, deal 1 to the enemy Nexus and heal yours 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1066,7 +1066,7 @@
       "rarity": "epic",
       "archetype": "gloom",
       "universal": true,
-      "text": "Game Start: Your Gloom works at 15 Nexus or less and gives +1|+0 more. Your spells deal 1 more while it works.",
+      "text": "Game Start: Gloom works at 15 Nexus or less and gives +1|+0 more; your spells deal 1 more then.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1157,7 +1157,7 @@
       "rarity": "epic",
       "archetype": "stun",
       "universal": true,
-      "text": "Game Start: Enemies you Stun also take 2 damage. Round Start: Stun the strongest enemy if it has 3 or less Power.",
+      "text": "Game Start: Enemies you Stun take 2. Round Start: Stun the strongest enemy at 3 or less Power.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1230,7 +1230,7 @@
       "rarity": "rare",
       "archetype": "bloom",
       "universal": true,
-      "text": "Game Start: Each time an ally gains Bloom, it gains 1 more. Round Start: Grant your weakest ally Bloom 1.",
+      "text": "Game Start: Allies gain 1 more Bloom each time. Round Start: Grant your weakest ally Bloom 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1267,7 +1267,7 @@
       "rarity": "rare",
       "archetype": "ember",
       "universal": true,
-      "text": "Game Start: Each time an ally gains Ember, it gains 1 more. Round Start: Give your weakest ally 1 Ember.",
+      "text": "Game Start: Allies gain 1 more Ember each time. Round Start: Give your weakest ally 1 Ember.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1837,7 +1837,7 @@
       "rarity": "rare",
       "archetype": "spells",
       "universal": true,
-      "text": "When you cast your second spell each round, create a Fleeting Spark in hand.",
+      "text": "When you cast your second spell each round, create a Fleeting Spark.",
       "abilities": [
         {
           "trigger": "spell_cast",

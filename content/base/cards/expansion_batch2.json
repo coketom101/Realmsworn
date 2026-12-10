@@ -56,7 +56,7 @@
           ]
         }
       ],
-      "text": "When summoned: If you have a landmark, grant me +2|+1.",
+      "text": "When summoned: If you have a landmark, I get +2|+1.",
       "art": {
         "motif": "anvil",
         "hue": 90
@@ -84,7 +84,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Waymarker Stone in hand.",
+      "text": "When summoned: Create a Waymarker Stone.",
       "art": {
         "motif": "anvil",
         "hue": 100
@@ -99,7 +99,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Grant an ally +1|+1 for each landmark you have.",
+      "text": "Grant an ally +1|+1 per landmark you have.",
       "effects": [
         {
           "op": "buff",
@@ -184,7 +184,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Waymarker Stone in hand. When you play a landmark, grant me +1|+1 and add 1 Cornerstone. Level up: 2 Cornerstones.",
+      "text": "When summoned: Create a Waymarker Stone. You play a landmark: +1|+1, 1 Cornerstone. Level up: 2 Cornerstones.",
       "champion": true,
       "level_up": {
         "counter": "cornerstones",
@@ -267,7 +267,7 @@
           ]
         }
       ],
-      "text": "When you play a landmark, grant all allies +1|+1 and add 1 Cornerstone. Round End: Deal 1 to the enemy Nexus for each landmark you have. Level up: 5 Cornerstones.",
+      "text": "You play a landmark: Allies +1|+1, 1 Cornerstone. Round End: 1 to the enemy Nexus per landmark. Level up: 5 Cornerstones.",
       "champion": true,
       "token": true,
       "art": {
@@ -360,7 +360,7 @@
           ]
         }
       ],
-      "text": "When summoned: Discard your cheapest card to grant me +2|+1.",
+      "text": "When summoned: Discard your cheapest card to I get +2|+1.",
       "art": {
         "motif": "flame",
         "hue": 20
@@ -375,7 +375,7 @@
       "type": "spell",
       "cost": 3,
       "speed": "slow",
-      "text": "Deal 1 to all enemies, plus 1 for every 3 cards you have discarded this battle (at most 3).",
+      "text": "Deal 1 to all enemies, plus 1 per 3 cards you have discarded this battle (at most 3).",
       "effects": [
         {
           "op": "damage",
@@ -434,7 +434,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+0 for each card you have discarded this battle (at most +4).",
+      "text": "When summoned: I get +1|+0 per card you have discarded this battle (at most +4).",
       "art": {
         "motif": "claw",
         "hue": 25
@@ -561,7 +561,7 @@
           ]
         }
       ],
-      "text": "When you discard a card, deal 2 to the weakest enemy. Round Start: Discard your cheapest card, then draw 1. Level up: you have discarded 9 cards.",
+      "text": "When you discard, deal 2 to the weakest enemy. Round Start: Discard your cheapest card, draw 1. Level up: Discard 9 cards.",
       "champion": true,
       "token": true,
       "art": {
@@ -621,7 +621,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Glint Dart in hand.",
+      "text": "When summoned: Create a Glint Dart.",
       "art": {
         "motif": "mirror",
         "hue": 200
@@ -651,7 +651,7 @@
           }
         }
       ],
-      "text": "When you cast a spell, create a copy of it in hand. Once per battle.",
+      "text": "When you cast a spell, create a copy of it. Once per battle.",
       "art": {
         "motif": "mirror",
         "hue": 180
@@ -738,7 +738,7 @@
           }
         }
       ],
-      "text": "When you cast a spell, create a copy of it in hand and add 1 Refraction. Once per round. Level up: 3 Refractions.",
+      "text": "When you cast a spell, create a copy of it and add 1 Refraction (once a round). Level up: 3 Refractions.",
       "champion": true,
       "level_up": {
         "counter": "refractions",
@@ -780,7 +780,7 @@
           }
         }
       ],
-      "text": "When you cast a spell, create a copy of it in hand that costs 1 less. Twice per round. Level up: 7 Refractions.",
+      "text": "When you cast a spell, create a copy of it that costs 1 less (twice a round). Level up: 7 Refractions.",
       "champion": true,
       "token": true,
       "art": {
@@ -1045,7 +1045,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon 2 Thistlings. When I attack: Grant all other allies +1|+1 this round. Level up: 14 Thistlings called.",
+      "text": "Round Start: Summon 2 Thistlings. Attack: Other allies get +1|+1 this round. Level up: 14 Thistlings called.",
       "champion": true,
       "token": true,
       "art": {

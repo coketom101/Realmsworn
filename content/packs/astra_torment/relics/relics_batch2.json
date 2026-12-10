@@ -54,7 +54,7 @@
       "rarity": "common",
       "archetype": "hexcraft",
       "universal": true,
-      "text": "Game Start: Create an Evil Eye in hand.",
+      "text": "Game Start: Create an Evil Eye.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -138,7 +138,7 @@
       "rarity": "rare",
       "archetype": "torment",
       "universal": true,
-      "text": "When your opponent draws a card, deal 1 to their Nexus. When they draw past a full hand, deal 3 more.",
+      "text": "When your opponent draws, deal 1 to their Nexus. If they draw past a full hand, 3 more.",
       "abilities": [
         {
           "trigger": "enemy_draws",
@@ -174,7 +174,7 @@
       "rarity": "rare",
       "archetype": "hexcraft",
       "universal": true,
-      "text": "Round Start: Plant a Hex among the top 6 cards of your opponent's deck. When a Hex bursts, heal your Nexus 1.",
+      "text": "Round Start: Plant a Hex in the top 6 of the enemy deck. When a Hex bursts, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_start",

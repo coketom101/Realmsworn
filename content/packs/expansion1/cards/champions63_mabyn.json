@@ -62,7 +62,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Chronicle. Round Start: If you have a landmark, Ripen. Level up: 2 of your Chronicles have reached their Final Chapter.",
+      "text": "When summoned: Create a random Chronicle. Round Start: With a landmark, Ripen. Level up: 2 Chronicles finish.",
       "level_up": {
         "counter": "chronicles",
         "at_least": 2,
@@ -195,7 +195,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Chronicle. Round Start: Ripen twice. When a Chronicle of yours ends: Grant all allies +1|+1.",
+      "text": "When summoned: Create a random Chronicle. Round Start: Ripen twice. A Chronicle ends: Allies +1|+1.",
       "subtypes": [
         "mage"
       ],
@@ -261,7 +261,7 @@
           ]
         }
       ],
-      "text": "Chapter I: Draw 1. Chapter II: Grant your strongest ally +2|+2. Final Chapter: Summon a Starwatcher.",
+      "text": "Chapter I: Draw 1. II: Strongest ally +2|+2. Final Chapter: Summon a Starwatcher.",
       "subtypes": [
         "chronicle"
       ],
@@ -331,7 +331,7 @@
           ]
         }
       ],
-      "text": "Chapter I: Summon a Moon Acolyte. Chapter II: Grant all allies +1|+0. Final Chapter: Grant all allies +1|+1.",
+      "text": "Chapter I: Summon a Moon Acolyte. II: Allies +1|+0. Final Chapter: Allies +1|+1.",
       "subtypes": [
         "chronicle"
       ],
@@ -398,7 +398,7 @@
           ]
         }
       ],
-      "text": "Chapter I: Deal 1 to all enemies. Chapter II: Deal 2 to the strongest enemy. Final Chapter: Deal 2 to all enemies.",
+      "text": "Chapter I: 1 to all enemies. II: 2 to the strongest. Final Chapter: 2 to all enemies.",
       "subtypes": [
         "chronicle"
       ],
@@ -745,7 +745,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +1|+1 for each landmark you have.",
+      "text": "Round Start: I get +1|+1 per landmark you have.",
       "rarity": "rare",
       "region": "Starweald",
       "subtypes": [
@@ -922,7 +922,7 @@
           ]
         }
       ],
-      "text": "Round Start: If you have a landmark, grant me +1|+1.",
+      "text": "Round Start: If you have a landmark, I get +1|+1.",
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -1072,7 +1072,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant all allies +1|+1 for each landmark you have (up to +3|+3).",
+      "text": "When summoned: Grant all allies +1|+1 per landmark you have (up to +3|+3).",
       "rarity": "epic",
       "region": "Starweald",
       "subtypes": [
@@ -1134,7 +1134,7 @@
           "amount": 1
         }
       ],
-      "text": "Draw 1.",
+      "text": "Ripen. Draw 1.",
       "reward_pool": true,
       "rarity": "rare",
       "region": "Starweald",

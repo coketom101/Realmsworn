@@ -32,7 +32,7 @@
    "rarity": "common",
    "archetype": "mount",
    "universal": true,
-   "text": "Game Start: Create a Fledgling Rider in hand.",
+   "text": "Game Start: Create a Fledgling Rider.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -57,7 +57,7 @@
    "rarity": "common",
    "archetype": "glint",
    "universal": true,
-   "text": "Game Start: Create a Hoard Coin in hand. When you play a Hoard Coin, grant your strongest ally +1|+1.",
+   "text": "Game Start: Create a Hoard Coin. When you play a Hoard Coin, grant your strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -501,7 +501,7 @@
    "rarity": "epic",
    "archetype": "glint",
    "universal": true,
-   "text": "Round Start: Create a Hoard Coin in hand.",
+   "text": "Round Start: Create a Hoard Coin.",
    "abilities": [
     {
      "trigger": "round_start",

@@ -88,7 +88,7 @@
       "id": "base:relic_recruiting_drum",
       "name": "Recruiting Drum",
       "rarity": "rare",
-      "text": "Round Start: Grant your weakest ally +1|+0. Once a battle, the drum also recruits a unit that costs 2 or less.",
+      "text": "Round Start: Weakest ally +1|+0. Once a battle, the drum also recruits a unit that costs 2 or less.",
       "abilities": [
         {
           "trigger": "round_start",

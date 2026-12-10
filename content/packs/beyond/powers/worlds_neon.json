@@ -2555,7 +2555,7 @@
    "synergies": [
     "base:syn_engine"
    ],
-   "text": "Game Start: Create a Black Market Ware in hand.",
+   "text": "Game Start: Create a Black Market Ware.",
    "abilities": [
     {
      "trigger": "game_start",

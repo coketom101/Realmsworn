@@ -176,7 +176,7 @@
           ]
         }
       ],
-      "text": "When an allied countdown ends, grant me +2|+2 and heal your Nexus 2.",
+      "text": "When an allied countdown ends, I get +2|+2 and heal your Nexus 2.",
       "art": {
         "motif": "spiral",
         "hue": 240
@@ -218,7 +218,7 @@
       "type": "spell",
       "cost": 3,
       "speed": "burst",
-      "text": "Create a Signal Spire in hand. Advance your landmarks 1.",
+      "text": "Create a Signal Spire. Advance your landmarks 1.",
       "effects": [
         {
           "op": "create",
@@ -287,7 +287,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Signal Spire, advance your landmarks 1. Round Start: Advance your landmarks 1. When your countdown ends, I get +2|+2. Level up: 1 countdowns end.",
+      "text": "When summoned: Create a Signal Spire. Round Start: Advance landmarks 1. Countdown ends: +2|+2. Level up: 1 countdown ends.",
       "champion": true,
       "level_up": {
         "counter": "countdowns_completed",
@@ -337,7 +337,7 @@
           ]
         }
       ],
-      "text": "Round Start: Advance your landmarks 1. When an allied countdown ends, grant your allies +1|+1. Level up: 3 allied countdowns end.",
+      "text": "Round Start: Advance your landmarks 1. Your countdown ends: Allies get +1|+1. Level up: 3 countdowns end.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -393,7 +393,7 @@
           ]
         }
       ],
-      "text": "Round Start: Advance your landmarks 2. When an allied countdown ends, grant your allies +1|+1 and deal 2 to the enemy Nexus.",
+      "text": "Round Start: Advance your landmarks 2. Your countdown ends: Allies get +1|+1, deal 2 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -570,7 +570,7 @@
           ]
         }
       ],
-      "text": "When you capture a unit, grant me +1|+1. Level up: you've captured 3 units.",
+      "text": "When you capture a unit, I get +1|+1. Level up: you've captured 3 units.",
       "champion": true,
       "level_up": {
         "counter": "units_captured",
@@ -630,7 +630,7 @@
           }
         }
       ],
-      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant me +1|+1 and draw 1 (once a round). Level up: you've captured 7 units.",
+      "text": "Round Start: I capture the weakest enemy. You capture: +1|+1, draw 1 (once a round). Level up: 7 captures.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -691,7 +691,7 @@
           }
         }
       ],
-      "text": "Round Start: I capture the weakest enemy. When you capture a unit, grant your allies +1|+1 and draw 1 (once a round).",
+      "text": "Round Start: I capture the weakest enemy. You capture a unit: Allies +1|+1, draw 1 (once a round).",
       "champion": true,
       "token": true,
       "art": {
@@ -1340,7 +1340,7 @@
           ]
         }
       ],
-      "text": "Round Start: Mutate your weakest other ally. Level up: your units have mutated 5 times. (Mutate: gain a random keyword.)",
+      "text": "Round Start: Mutate your weakest other ally (a random keyword). Level up: 5 mutations.",
       "champion": true,
       "level_up": {
         "counter": "mutations",
@@ -1800,7 +1800,7 @@
           ]
         }
       ],
-      "text": "When I block or attack, grant me +1|+1. Round Start: Grant your weakest other ally Iai this round. Level up: your allies have blocked 3 times.",
+      "text": "Attack or block: I get +1|+1. Round Start: Weakest other ally gets Iai this round. Level up: 3 ally blocks.",
       "champion": true,
       "level_up": {
         "counter": "blocks",
@@ -1863,7 +1863,7 @@
           ]
         }
       ],
-      "text": "When I block or attack, grant me +1|+1. Round Start: Grant your allies Iai this round. Level up: your allies have blocked 8 times.",
+      "text": "Attack or block: I get +1|+1. Round Start: Allies get Iai this round. Level up: 8 ally blocks.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1938,7 +1938,7 @@
           ]
         }
       ],
-      "text": "When I block or attack, grant me +2|+2. Round Start: Grant your allies Iai this round. When an ally blocks, deal 1 to the enemy Nexus.",
+      "text": "Attack or block: I get +2|+2. Round Start: Allies get Iai this round. An ally blocks: 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -2075,7 +2075,7 @@
           ]
         }
       ],
-      "text": "When an ally with Blossom dies, grant me +1|+1.",
+      "text": "When an ally with Blossom dies, I get +1|+1.",
       "art": {
         "motif": "moon",
         "hue": 320
@@ -2236,7 +2236,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon a Petal Spirit. When an ally with Blossom dies, grant me +1|+0. Level up: 15 petals have fallen.",
+      "text": "Round Start: Summon a Petal Spirit. When a Blossom ally dies, I get +1|+0. Level up: 15 petals fallen.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -2293,7 +2293,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon two Petal Spirits. When an ally with Blossom dies, grant me +1|+1.",
+      "text": "Round Start: Summon two Petal Spirits. When an ally with Blossom dies, I get +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -2526,7 +2526,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus, grant the units in your hand +1|+0. Level up: you've Ambushed 9 times.",
+      "text": "Nexus Strike: Grant the units in your hand +1|+0. Level up: you've Ambushed 9 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -2578,7 +2578,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus, grant the units in your hand +2|+0. Round Start: Deal 1 to the weakest enemy.",
+      "text": "Nexus Strike: Grant the units in your hand +2|+0. Round Start: Deal 1 to the weakest enemy.",
       "champion": true,
       "token": true,
       "art": {
@@ -2878,7 +2878,7 @@
           ]
         }
       ],
-      "text": "Round Start: Reduce the cost of the newest card in your hand by 2. When I kill a unit, grant your allies +1|+1.",
+      "text": "Round Start: The newest card in your hand costs 2 less. When I kill a unit, allies get +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -3108,7 +3108,7 @@
           ]
         }
       ],
-      "text": "When you summon an ally with Bonded, grant me +1|+1. Level up: 4 Bonds have formed.",
+      "text": "When you summon an ally with Bonded, I get +1|+1. Level up: 4 Bonds have formed.",
       "champion": true,
       "level_up": {
         "counter": "bonds",
@@ -3217,7 +3217,7 @@
           ]
         }
       ],
-      "text": "When you summon an ally, grant it +1|+1 and me +1|+0. Round Start: If you have 4 or more allies, grant your allies +1|+0 this round.",
+      "text": "You summon an ally: It gets +1|+1, I get +1|+0. Round Start: With 4+ allies, allies get +1|+0 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -3695,7 +3695,7 @@
           ]
         }
       ],
-      "text": "Gain 1 Light when summoned, per spell, ally death and first summon each round. Round Start: Spend 2 Light to become an 8|8 giant until Round End. Level up: grow once.",
+      "text": "+1 Light when summoned, per spell, ally death and first summon each round. Round Start: 2 Light: 8|8 this round. Level up: Grow once.",
       "champion": true,
       "level_up": {
         "counter": "giant_forms",
@@ -3779,7 +3779,7 @@
           ]
         }
       ],
-      "text": "Gain 1 Light per spell, ally death and first summon each round. Round Start: Spend 2 Light to become a 10|10 giant until Round End. Level up: grow 3 times.",
+      "text": "+1 Light per spell, ally death, first summon each round. Round Start: 2 Light: 10|10 this round. Level up: 3 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -3869,7 +3869,7 @@
           ]
         }
       ],
-      "text": "Gain 1 Light per spell, ally death and first summon each round. Round Start: Spend 2 Light to become a 12|12 giant until Round End. When I grow, deal 2 to all enemies.",
+      "text": "+1 Light per spell, ally death, first summon each round. Round Start: 2 Light: 12|12 this round, 2 to all enemies.",
       "champion": true,
       "token": true,
       "art": {

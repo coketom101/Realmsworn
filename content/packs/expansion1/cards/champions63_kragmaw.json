@@ -121,7 +121,7 @@
           ]
         }
       ],
-      "text": "Round Start: Give me 1 Ruin. When I attack: Give other attacking allies 1 Ruin.",
+      "text": "Round Start: Give me 1 Ruin. Attack: Give other attacking allies 1 Ruin.",
       "subtypes": [
         "giant"
       ],
@@ -260,7 +260,7 @@
           ]
         }
       ],
-      "text": "When I attack: Deal 1 to all enemies.",
+      "text": "Attack: Deal 1 to all enemies.",
       "rarity": "rare",
       "region": "Crimson Reach",
       "subtypes": [
@@ -379,7 +379,7 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Grant me +1|+0.",
+      "text": "When an enemy dies: I get +1|+0.",
       "rarity": "common",
       "region": "Crimson Reach",
       "subtypes": [
@@ -442,7 +442,7 @@
           ]
         }
       ],
-      "text": "When an enemy dies: Grant me +1|+0.",
+      "text": "When an enemy dies: I get +1|+0.",
       "rarity": "common",
       "region": "Crimson Reach",
       "subtypes": [

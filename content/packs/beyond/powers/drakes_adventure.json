@@ -5,7 +5,7 @@
    "id": "beyond:boss_wyrmfire",
    "name": "Wyrmfire",
    "rarity": "legendary",
-   "text": "Boss power. Round Start: Summon a Clan Whelp. At half health: Deal 2 to all enemies. Allies get +1|+1.",
+   "text": "Boss power. Round Start: Summon a Clan Whelp. Half health: 2 to all enemies; allies +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",

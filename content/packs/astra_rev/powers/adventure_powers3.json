@@ -11,7 +11,7 @@
     "base:syn_giants",
     "base:syn_swarm"
    ],
-   "text": "Round Start: Create a Fleeting Star Seed in hand.",
+   "text": "Round Start: Create a Fleeting Star Seed.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -143,7 +143,7 @@
    "synergies": [
     "base:syn_lockdown"
    ],
-   "text": "Round Start: Invert the strongest enemy (swap its Power and Health), then deal 1 to the strongest enemy.",
+   "text": "Round Start: Invert the strongest enemy (swap Power and Health), then deal 1 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "round_start",

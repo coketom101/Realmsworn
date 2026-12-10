@@ -30,7 +30,7 @@
           ]
         }
       ],
-      "text": "When you cast your 2nd spell each round: Create a Storm Spark in hand. Level up: Cast 3 spells in one round.",
+      "text": "When you cast your 2nd spell each round: Create a Storm Spark. Level up: Cast 3 spells in one round.",
       "level_up": {
         "counter": "spells_cast_round",
         "at_least": 3,
@@ -113,7 +113,7 @@
           ]
         }
       ],
-      "text": "When you cast your 2nd or 4th spell each round: Create a Storm Spark. When you cast your 7th spell in a round, you win. Level up: Cast 15 spells.",
+      "text": "Your 2nd and 4th spell each round: Create a Storm Spark. Your 7th spell in a round: You win. Level up: Cast 15 spells.",
       "level_up": {
         "counter": "spells_cast",
         "at_least": 15,
@@ -208,7 +208,7 @@
           ]
         }
       ],
-      "text": "Round Start: Gain 3 spell mana. When you cast your 2nd or 4th spell each round: Create a Storm Spark. When you cast your 7th spell in a round, you win.",
+      "text": "Round Start: 3 spell mana. Your 2nd and 4th spell each round: Create a Storm Spark. 7th spell in a round: You win.",
       "subtypes": [
         "mage"
       ],
@@ -449,7 +449,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0.",
+      "text": "When you cast a spell: I get +1|+0.",
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -478,7 +478,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Storm Spark in hand.",
+      "text": "When summoned: Create a Storm Spark.",
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -633,7 +633,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0 this round.",
+      "text": "When you cast a spell: I get +1|+0 this round.",
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -811,7 +811,7 @@
           ]
         }
       ],
-      "text": "When summoned: Conjure a Celestial. When you play a Celestial: Grant me +1|+1. Level up: Play 3 Celestials.",
+      "text": "When summoned: Conjure a Celestial. When you play a Celestial: I get +1|+1. Level up: Play 3 Celestials.",
       "level_up": {
         "counter": "celestials",
         "at_least": 3,
@@ -865,7 +865,7 @@
           ]
         }
       ],
-      "text": "When you play a Celestial: Grant me +1|+1 and the Celestials in your hand cost 1 less. Level up: Play 7 Celestials.",
+      "text": "When you play a Celestial: I get +1|+1 and the Celestials in your hand cost 1 less. Level up: Play 7 Celestials.",
       "level_up": {
         "counter": "celestials",
         "at_least": 7,
@@ -932,7 +932,7 @@
           ]
         }
       ],
-      "text": "When you play a Celestial: Grant all allies +1|+1 and the Celestials in your hand cost 1 less. Round End: Conjure a Celestial.",
+      "text": "Play a Celestial: Allies +1|+1, Celestials in hand cost 1 less. Round End: Conjure a Celestial.",
       "subtypes": [
         "mage"
       ],
@@ -1091,7 +1091,7 @@
           }
         }
       ],
-      "text": "Deal 3 to an enemy, plus 1 for each Celestial ally.",
+      "text": "Deal 3 to an enemy, plus 1 per Celestial ally.",
       "rarity": "common",
       "region": "Starweald",
       "art": {
@@ -1321,7 +1321,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+1. Level up: Rebuke 4 times.",
+      "text": "When you cast a spell: I get +1|+1. Level up: Rebuke 4 times.",
       "level_up": {
         "counter": "rebukes",
         "at_least": 4,
@@ -1363,7 +1363,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+1. Level up: Rebuke 8 times.",
+      "text": "When you cast a spell: I get +1|+1. Level up: Rebuke 8 times.",
       "level_up": {
         "counter": "rebukes",
         "at_least": 8,
@@ -1581,7 +1581,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0.",
+      "text": "When you cast a spell: I get +1|+0.",
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -1843,7 +1843,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0 this round.",
+      "text": "When you cast a spell: I get +1|+0 this round.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Starweald",
@@ -1990,7 +1990,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Storm Spark in hand.",
+      "text": "When summoned: Create a Storm Spark.",
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -2317,7 +2317,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+1.",
+      "text": "When you cast a spell: I get +1|+1.",
       "rarity": "rare",
       "region": "Starweald",
       "subtypes": [

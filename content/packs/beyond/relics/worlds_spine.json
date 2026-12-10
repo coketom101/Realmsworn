@@ -308,7 +308,7 @@
    "rarity": "common",
    "archetype": "removal",
    "universal": true,
-   "text": "Game Start: Create a Boulder in hand.",
+   "text": "Game Start: Create a Boulder.",
    "abilities": [
     {
      "trigger": "game_start",

@@ -5,7 +5,7 @@
       "id": "expansion1:relic_feud_ledger",
       "name": "Feud Ledger",
       "rarity": "epic",
-      "text": "Dain only. Round Start: Grant your strongest ally Rivalry. When you summon an ally with Rivalry, grant it +2|+0.",
+      "text": "Dain only. Round Start: Strongest ally gets Rivalry. Allies you summon with Rivalry get +2|+0.",
       "abilities": [
         {
           "trigger": "round_start",

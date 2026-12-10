@@ -20,7 +20,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Dozing Fawn in hand. Level up: Kindred have woken twice.",
+      "text": "When summoned: Create a Dozing Fawn. Level up: Kindred have woken twice.",
       "level_up": {
         "counter": "coalesced",
         "at_least": 2,
@@ -67,7 +67,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Dozing Fawn in hand. When Kindred wake: Grant them +1|+1. Level up: Kindred have woken 4 times.",
+      "text": "Round Start: Create a Dozing Fawn. When Kindred wake: Grant them +1|+1. Level up: Kindred have woken 4 times.",
       "level_up": {
         "counter": "coalesced",
         "at_least": 4,
@@ -122,7 +122,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create 2 Dozing Fawns in hand. When Kindred wake: Grant them +2|+2 and draw 1.",
+      "text": "Round Start: Create 2 Dozing Fawns. When Kindred wake: Grant them +2|+2 and draw 1.",
       "subtypes": [
         "thistling"
       ],
@@ -380,7 +380,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Dozing Fawn in hand.",
+      "text": "Round Start: Create a Dozing Fawn.",
       "rarity": "rare",
       "region": "Thornwild",
       "art": {
@@ -404,7 +404,7 @@
           "card": "expansion1:dozing_fawn"
         }
       ],
-      "text": "Summon a Dozing Fawn. Create a Dozing Fawn in hand.",
+      "text": "Summon a Dozing Fawn. Create a Dozing Fawn.",
       "champion_spell_of": "expansion1:merrit",
       "rarity": "epic",
       "region": "Thornwild",
@@ -517,7 +517,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Pine Kit in hand.",
+      "text": "When summoned: Create a Pine Kit.",
       "rarity": "common",
       "region": "Thornwild",
       "subtypes": [
@@ -545,7 +545,7 @@
           "amount": 1
         }
       ],
-      "text": "Create a Pine Kit in hand. Draw 1.",
+      "text": "Create a Pine Kit. Draw 1.",
       "rarity": "common",
       "region": "Thornwild",
       "support_of": "expansion1:champ_merrit",
@@ -611,7 +611,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Pine Kit in hand. When Kindred wake: Grant them +1|+1.",
+      "text": "Round Start: Create a Pine Kit. When Kindred wake: Grant them +1|+1.",
       "rarity": "common",
       "region": "Thornwild",
       "support_of": "expansion1:champ_merrit",

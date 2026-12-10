@@ -117,7 +117,7 @@
       "name": "School Stadium",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: Create a Quick Pass in hand.",
+      "text": "Round Start: Create a Quick Pass.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -210,7 +210,7 @@
           ]
         }
       ],
-      "text": "When you play a card, grant me +1|+0 this round. Level up: you've built 10 Tempo.",
+      "text": "When you play a card, I get +1|+0 this round. Level up: you've built 10 Tempo.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -263,7 +263,7 @@
           ]
         }
       ],
-      "text": "When you play a card, grant me +1|+0 this round and your other allies +1|+0 this round once.",
+      "text": "When you play a card, I get +1|+0 this round and your other allies +1|+0 this round once.",
       "champion": true,
       "token": true,
       "art": {
@@ -329,7 +329,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Training Frame in hand.",
+      "text": "When summoned: Create a Training Frame.",
       "art": {
         "motif": "gear",
         "hue": 215
@@ -380,7 +380,7 @@
       "name": "Mecha Hangar",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: Create a Training Frame in hand.",
+      "text": "Round Start: Create a Training Frame.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -420,7 +420,7 @@
       "type": "spell",
       "cost": 4,
       "speed": "slow",
-      "text": "Create an Assault Frame in hand. It costs 2 less. Grant your allies +1|+1.",
+      "text": "Create an Assault Frame. It costs 2 less. Grant your allies +1|+1.",
       "effects": [
         {
           "op": "create",
@@ -466,7 +466,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Training Frame in hand. Level up: Pilots have been equipped 3 times.",
+      "text": "When summoned: Create a Training Frame. Level up: Pilots have been equipped 3 times.",
       "champion": true,
       "level_up": {
         "counter": "sorties",
@@ -503,7 +503,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Training Frame in hand. Level up: Pilots have been equipped 7 times.",
+      "text": "Round Start: Create a Training Frame. Level up: Pilots have been equipped 7 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -547,7 +547,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create an Assault Frame in hand. It costs 2 less.",
+      "text": "Round Start: Create an Assault Frame. It costs 2 less.",
       "champion": true,
       "token": true,
       "art": {
@@ -748,7 +748,7 @@
           ]
         }
       ],
-      "text": "When a Rewind ally dies, grant me +1|+1.",
+      "text": "When a Rewind ally dies, I get +1|+1.",
       "art": {
         "motif": "gear",
         "hue": 260
@@ -762,7 +762,7 @@
       "name": "Old Clock Tower",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: Create an Hourglass Flip in hand. When a Rewind ally dies, the newest card in your hand costs 1 less.",
+      "text": "Round Start: Create an Hourglass Flip. When a Rewind ally dies, newest card costs 1 less.",
       "abilities": [
         {
           "trigger": "round_start",

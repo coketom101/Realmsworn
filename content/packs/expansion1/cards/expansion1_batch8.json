@@ -125,7 +125,7 @@
           ]
         }
       ],
-      "text": "When summoned: Beat: grant me +2|+2.",
+      "text": "When summoned: Beat: I get +2|+2.",
       "art": {
         "motif": "claw",
         "hue": 8
@@ -205,7 +205,7 @@
           ]
         }
       ],
-      "text": "When you play a card On the Beat (same type as your card in that place last round), grant me +1|+1. Drumroll (3 On the Beat in a round): Rally. Level up: 5 Beats.",
+      "text": "Card On the Beat (same type as your card there last round): +1|+1. Drumroll (3 a round): Rally. Level up: 5 Beats.",
       "champion": true,
       "level_up": {
         "counter": "beats",
@@ -254,7 +254,7 @@
           ]
         }
       ],
-      "text": "When you play a card On the Beat, grant your allies +1|+0 this round. Drumroll: Rally and draw 1. Level up: 14 Beats.",
+      "text": "Play a card On the Beat: Allies +1|+0 this round. Drumroll: Rally, draw 1. Level up: 14 Beats.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -346,7 +346,7 @@
           ]
         }
       ],
-      "text": "Round Start and when summoned: Summer: grant me +2|+0 and Overwhelm this round.",
+      "text": "Round Start and when summoned: Summer: I get +2|+0 and Overwhelm this round.",
       "art": {
         "motif": "sun",
         "hue": 45
@@ -619,7 +619,7 @@
           ]
         }
       ],
-      "text": "When summoned: Start the Wheel (Spring), summon a Wheel Sprout. Each Round Start it turns, I get +1|+1, then: Spring 2 Sprouts. Summer allies +1|+1. Autumn draw 1. Winter Frostbite the strongest.",
+      "text": "When summoned: Start the Wheel, summon a Wheel Sprout. Round Start: It turns, +1|+1. Spring 2 Sprouts. Summer allies +1|+1. Autumn draw 1. Winter Frostbite the strongest.",
       "champion": true,
       "level_up": {
         "counter": "seasons_turned",
@@ -724,7 +724,7 @@
           ]
         }
       ],
-      "text": "The Wheel turns: I get +1|+1. Round Start: Spring: 2 Sprouts. Summer: allies +2|+1 this round. Autumn: draw 2. Winter: Frostbite the 2 strongest. Level up: 7 turns.",
+      "text": "Wheel turns: +1|+1. Spring: 2 Sprouts. Summer: Allies +2|+1 this round. Autumn: Draw 2. Winter: Frostbite 2 strongest. Level up: 7 turns.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -895,7 +895,7 @@
           ]
         }
       ],
-      "text": "The Wheel turns: I get +1|+1. Round Start: Spring: 2 Sprouts, allies +1|+0. Summer: allies +1|+1, draw 1. Autumn: draw 2, Frostbite the strongest. Winter: Frostbite 2, 2 Sprouts.",
+      "text": "Wheel turns: +1|+1. Spring: 2 Sprouts, allies +1|+0. Summer: Allies +1|+1, draw 1. Autumn: Draw 2, Frostbite 1. Winter: Frostbite 2, 2 Sprouts.",
       "champion": true,
       "token": true,
       "art": {

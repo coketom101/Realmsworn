@@ -723,7 +723,7 @@
           ]
         }
       ],
-      "text": "When summoned: If an ally has died this battle, grant me +1|+1.",
+      "text": "When summoned: If an ally has died this battle, I get +1|+1.",
       "art": {
         "motif": "blade",
         "hue": 0
@@ -765,7 +765,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+0 for each ally that has died this battle, at most +3.",
+      "text": "When summoned: I get +1|+0 per ally that has died this battle, at most +3.",
       "art": {
         "motif": "crown",
         "hue": 5
@@ -1026,7 +1026,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Spark in hand.",
+      "text": "When summoned: Create a Spark.",
       "art": {
         "motif": "spiral",
         "hue": 220
@@ -1057,7 +1057,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Spark in hand.",
+      "text": "When summoned: Create a Spark.",
       "art": {
         "motif": "spiral",
         "hue": 225

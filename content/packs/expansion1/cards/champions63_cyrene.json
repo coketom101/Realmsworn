@@ -23,7 +23,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Snip the Thread in hand. Level up: You've Unwoven or Silenced 3 times.",
+      "text": "When summoned: Create a Snip the Thread. Level up: You've Unwoven or Silenced 3 times.",
       "level_up": {
         "counter": "unwoven",
         "at_least": 3,
@@ -77,7 +77,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Snip the Thread in hand. When you cast a spell: Deal 1 to the strongest enemy and the enemy Nexus. Level up: 7 Unweaves or Silences.",
+      "text": "Round Start: Create a Fleeting Snip the Thread. Spells: 1 to the strongest enemy and their Nexus. Level up: 7 Unweaves.",
       "level_up": {
         "counter": "unwoven",
         "at_least": 7,
@@ -136,7 +136,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Unweave in hand and Silence the strongest enemy. When you cast a spell: Deal 1 to all enemies and the enemy Nexus.",
+      "text": "Round Start: Create a Fleeting Unweave; Silence the strongest enemy. Spells: 1 to all enemies and their Nexus.",
       "subtypes": [
         "mage"
       ],
@@ -164,7 +164,7 @@
           "amount": 1
         }
       ],
-      "text": "Draw 1.",
+      "text": "Unweave. Draw 1.",
       "rarity": "rare",
       "region": "Iron Dominion",
       "art": {
@@ -273,7 +273,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Snip the Thread in hand.",
+      "text": "When summoned: Create a Snip the Thread.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [
@@ -342,7 +342,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0.",
+      "text": "When you cast a spell: I get +1|+0.",
       "rarity": "rare",
       "region": "Iron Dominion",
       "subtypes": [
@@ -370,7 +370,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Snip the Thread in hand.",
+      "text": "Round Start: Create a Fleeting Snip the Thread.",
       "rarity": "rare",
       "region": "Iron Dominion",
       "art": {
@@ -400,7 +400,7 @@
           "everywhere": true
         }
       ],
-      "text": "Grant your champions Everywhere +2|+2.",
+      "text": "Unweave. Grant your champions Everywhere +2|+2.",
       "champion_spell_of": "expansion1:cyrene",
       "rarity": "epic",
       "region": "Iron Dominion",
@@ -430,7 +430,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +0|+1.",
+      "text": "When you cast a spell: I get +0|+1.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [
@@ -511,7 +511,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Sealed Lips in hand.",
+      "text": "When summoned: Create a Sealed Lips.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [

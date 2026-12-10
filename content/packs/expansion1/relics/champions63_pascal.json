@@ -5,7 +5,7 @@
       "id": "expansion1:relic_encore_shell",
       "name": "Encore Shell",
       "rarity": "epic",
-      "text": "Pascal only. Game Start: Create a Shout for More in hand.",
+      "text": "Pascal only. Game Start: Create a Shout for More.",
       "abilities": [
         {
           "trigger": "game_start",

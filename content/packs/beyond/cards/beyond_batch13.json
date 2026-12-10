@@ -547,7 +547,7 @@
           ]
         }
       ],
-      "text": "When I attack: Attacking allies also get +0|+1 this round. Level up: Stampede has charged 8 times.",
+      "text": "Attack: Attacking allies also get +0|+1 this round. Level up: Stampede has charged 8 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -595,7 +595,7 @@
           ]
         }
       ],
-      "text": "When I attack: Attacking allies also get +1|+1 and Overwhelm this round.",
+      "text": "Attack: Attacking allies also get +1|+1 and Overwhelm this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -1115,7 +1115,7 @@
       "type": "spell",
       "cost": 5,
       "speed": "slow",
-      "text": "Create an Iron Horse in hand. It costs 3 less. Draw 1.",
+      "text": "Create an Iron Horse. It costs 3 less. Draw 1.",
       "effects": [
         {
           "op": "create",
@@ -1236,7 +1236,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create an Iron Horse in hand and the costliest card in your hand costs 2 less.",
+      "text": "Round Start: Create an Iron Horse and the costliest card in your hand costs 2 less.",
       "champion": true,
       "token": true,
       "art": {

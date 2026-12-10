@@ -23,7 +23,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Hooded Smuggler in hand. Level up: 2 of your allies have unveiled.",
+      "text": "When summoned: Create a Hooded Smuggler. Level up: 2 of your allies have unveiled.",
       "level_up": {
         "counter": "unveils",
         "at_least": 2,
@@ -92,7 +92,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a random Veiled card in hand. When an ally unveils: Grant it +1|+1. Level up: 4 of your allies have unveiled.",
+      "text": "Round Start: Create a random Veiled card. An ally unveils: It gets +1|+1. Level up: 4 unveiled.",
       "level_up": {
         "counter": "unveils",
         "at_least": 4,
@@ -483,7 +483,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a random Veiled card in hand.",
+      "text": "Round Start: Create a random Veiled card.",
       "rarity": "rare",
       "region": "Saltspire",
       "art": {
@@ -512,7 +512,7 @@
           ]
         }
       ],
-      "text": "When an ally unveils: Grant me +2|+1.",
+      "text": "When an ally unveils: I get +2|+1.",
       "rarity": "common",
       "region": "Saltspire",
       "subtypes": [
@@ -540,7 +540,7 @@
           "amount": 1
         }
       ],
-      "text": "Create a Masked Admiral in hand. It costs 1 less.",
+      "text": "Create a Masked Admiral. It costs 1 less.",
       "champion_spell_of": "expansion1:maelis",
       "rarity": "epic",
       "region": "Saltspire",
@@ -567,7 +567,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Hooded Smuggler in hand.",
+      "text": "When summoned: Create a Hooded Smuggler.",
       "rarity": "common",
       "region": "Saltspire",
       "subtypes": [
@@ -817,7 +817,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Veiled card in hand.",
+      "text": "When summoned: Create a random Veiled card.",
       "rarity": "rare",
       "region": "Saltspire",
       "subtypes": [

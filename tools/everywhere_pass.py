@@ -283,13 +283,27 @@ def convert_entry(entry, kind, names, enemy_ids=frozenset()):
     return "done"
 
 
+# The length guard decides whether an effect is converted at all, so it keeps the card wording limits of the day this
+# pass was made (120 characters, 170 for champions, and the long texts allowed then). The 2026-12-10 text pass lowered
+# card_wording.py's limits for the words only; tying this guard to them would have changed which effects are Everywhere.
+GUARD_LEN, GUARD_LEN_CHAMPION = 120, 170
+GUARD_LONG_OK = frozenset((
+    "forgotten:emberlyn", "forgotten:emberlyn_2", "forgotten:emberlyn_3", "forgotten:jarek", "forgotten:jarek_2",
+    "forgotten:juleth", "forgotten:juleth_2", "forgotten:juleth_3", "forgotten:professor", "forgotten:drystan_2",
+    "forgotten:jalena", "forgotten:jalena_2", "forgotten:jalena_3", "forgotten:professor_2", "forgotten:professor_3",
+    "forgotten:drystan_3", "expansion1:hrimgard", "expansion1:hrimgard_awake", "expansion1:chime", "base:garrow",
+    "base:garrow_2", "base:garrow_3", "expansion1:almer", "expansion1:almer_3", "expansion1:talisman",
+    "expansion1:power_the_table", "expansion1:power_the_door", "beyond:boss_voice_of_the_moot",
+    "beyond:boss_endless_lullaby", "beyond:boss_every_copy_at_once", "beyond:boss_spine_awakens"))
+
+
 def _too_long(entry, new, old):
-    """tools/card_wording.py's length rule (star powers are not held to it)."""
-    sys.path.insert(0, os.path.join(ROOT, "tools"))
-    import card_wording
-    if entry.get("id") in card_wording.LONG_OK or len(old) > card_wording.limit_of(entry):
+    """The length guard (star powers are not held to it): see GUARD_LEN."""
+    champ = entry.get("champion") or entry.get("supertype") == "champion"
+    limit = GUARD_LEN_CHAMPION if champ else GUARD_LEN
+    if entry.get("id") in GUARD_LONG_OK or len(old) > limit:
         return False
-    return len(new) > card_wording.limit_of(entry)
+    return len(new) > limit
 
 
 def keyword_names():
@@ -341,7 +355,9 @@ def convert(entry, kind):
         _SHARED["names"] = keyword_names()
         _SHARED["enemy"] = enemy_power_ids() | enemy_card_ids()
     convert_entry(entry, kind, _SHARED["names"], _SHARED["enemy"])
-    return entry
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import card_wording
+    return card_wording.reword(entry, kind)
 
 
 def run(write):

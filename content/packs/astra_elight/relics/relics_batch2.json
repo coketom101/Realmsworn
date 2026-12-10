@@ -59,7 +59,7 @@
       "rarity": "common",
       "archetype": "barrier",
       "universal": true,
-      "text": "Game Start: Create a Holy Ward in hand.",
+      "text": "Game Start: Create a Holy Ward.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -416,7 +416,7 @@
       "rarity": "epic",
       "archetype": "healing",
       "universal": true,
-      "text": "Game Start: Your Lifesteal heals 1 more. When you summon an ally, grant it Lifesteal if it costs 3 or more.",
+      "text": "Game Start: Your Lifesteal heals 1 more. Allies you summon that cost 3+ get Lifesteal.",
       "abilities": [
         {
           "trigger": "game_start",

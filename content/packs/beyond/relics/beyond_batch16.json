@@ -5,7 +5,7 @@
       "id": "beyond:relic_jar_lid",
       "name": "Gilded Jar Lid",
       "rarity": "epic",
-      "text": "Mereku only. Round Start: Create a Fleeting Canopic Jar in hand.",
+      "text": "Mereku only. Round Start: Create a Fleeting Canopic Jar.",
       "abilities": [
         {
           "trigger": "round_start",

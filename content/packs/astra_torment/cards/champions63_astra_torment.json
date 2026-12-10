@@ -54,7 +54,7 @@
           ]
         }
       ],
-      "text": "When summoned: Shackle the strongest enemy follower. When I attack: Deal 1 to each Shackled enemy. Level up: You've Shackled 4 times.",
+      "text": "When summoned: Shackle the strongest enemy follower. Attack: Deal 1 to Shackled enemies. Level up: 4 Shackles.",
       "level_up": {
         "counter": "shackled",
         "at_least": 4,
@@ -125,7 +125,7 @@
           ]
         }
       ],
-      "text": "Round Start: Shackle the strongest enemy. When I attack: Deal 1 to each Shackled enemy. Level up: You've Shackled 9 times.",
+      "text": "Round Start: Shackle the strongest enemy. Attack: Deal 1 to each Shackled enemy. Level up: 9 Shackles.",
       "level_up": {
         "counter": "shackled",
         "at_least": 9,
@@ -213,7 +213,7 @@
           ]
         }
       ],
-      "text": "Round Start: Shackle the strongest enemy and a random enemy. When I attack: Deal 2 to each Shackled enemy.",
+      "text": "Round Start: Shackle the strongest and a random enemy. Attack: Deal 2 to each Shackled enemy.",
       "subtypes": [
         "tormentor"
       ],
@@ -293,7 +293,7 @@
           ]
         }
       ],
-      "text": "When I attack: Deal 1 to each Shackled enemy.",
+      "text": "Attack: Deal 1 to each Shackled enemy.",
       "rarity": "common",
       "subtypes": [
         "tormentor"
@@ -684,7 +684,7 @@
           ]
         }
       ],
-      "text": "When I attack: Deal 1 to each Shackled enemy.",
+      "text": "Attack: Deal 1 to each Shackled enemy.",
       "rarity": "common",
       "support_of": "astra_torment:champ_vexis",
       "art": {
@@ -1036,7 +1036,7 @@
           }
         }
       ],
-      "text": "When an ally dies, grant me +1|+0 and draw 1 (once a round). Level up: You've made 9 Offerings.",
+      "text": "When an ally dies, I get +1|+0 and draw 1 (once a round). Level up: You've made 9 Offerings.",
       "level_up": {
         "counter": "offerings",
         "at_least": 9,
@@ -1093,7 +1093,7 @@
           }
         }
       ],
-      "text": "When an ally dies, grant me +1|+1 and deal 1 to the enemy Nexus. Draw 1 (once a round).",
+      "text": "When an ally dies, I get +1|+1 and deal 1 to the enemy Nexus. Draw 1 (once a round).",
       "subtypes": [
         "acolyte"
       ],
@@ -1278,7 +1278,7 @@
           ]
         }
       ],
-      "text": "When summoned: Offer your weakest other follower to grant me +3|+3.",
+      "text": "When summoned: Offer your weakest other follower to I get +3|+3.",
       "rarity": "rare",
       "subtypes": [
         "acolyte"
@@ -1475,7 +1475,7 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+1.",
+      "text": "When an ally dies, I get +1|+1.",
       "rarity": "common",
       "subtypes": [
         "acolyte"
@@ -1676,7 +1676,7 @@
           ]
         }
       ],
-      "text": "When summoned: Offer your weakest other follower, then revive it. Grant me +1|+1.",
+      "text": "When summoned: Offer your weakest other follower, then revive it. I get +1|+1.",
       "rarity": "epic",
       "subtypes": [
         "acolyte"
@@ -1799,7 +1799,7 @@
           ]
         }
       ],
-      "text": "When summoned: Give the strongest enemy Contagion. When an enemy with Contagion dies, grant me +1|+1. Level up: Contagion has spread 6 times.",
+      "text": "When summoned: The strongest enemy gets Contagion. A Contagion enemy dies: I get +1|+1. Level up: 6 spreads.",
       "level_up": {
         "counter": "contagion",
         "at_least": 6,
@@ -1868,7 +1868,7 @@
           ]
         }
       ],
-      "text": "Round Start: Give a random enemy Contagion. When an enemy with Contagion dies, grant all allies +1|+0. Level up: Contagion has spread 14 times.",
+      "text": "Round Start: A random enemy gets Contagion. A Contagion enemy dies: Allies get +1|+0. Level up: 14 spreads.",
       "level_up": {
         "counter": "contagion",
         "at_least": 14,
@@ -1953,7 +1953,7 @@
           ]
         }
       ],
-      "text": "Round Start: Give the strongest enemy and a random enemy Contagion. When an enemy with Contagion dies, grant all allies +1|+1 and deal 1 to the enemy Nexus.",
+      "text": "Round Start: The strongest and a random enemy get Contagion. One dies: Allies +1|+1, deal 1 to their Nexus.",
       "subtypes": [
         "witch"
       ],
@@ -2406,7 +2406,7 @@
           ]
         }
       ],
-      "text": "When I attack: Give the strongest enemy Contagion.",
+      "text": "Attack: Give the strongest enemy Contagion.",
       "rarity": "common",
       "subtypes": [
         "tormentor",
@@ -2501,7 +2501,7 @@
           ]
         }
       ],
-      "text": "When played: Give all enemies Contagion. When an enemy with Contagion dies, grant your strongest ally +1|+1.",
+      "text": "When played: Give all enemies Contagion. When one dies, strongest ally +1|+1.",
       "rarity": "rare",
       "support_of": "astra_torment:champ_seratha",
       "art": {
@@ -2688,7 +2688,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +1|+0. Level up: Allies have struck the enemy Nexus 4 times.",
+      "text": "Round Start: I get +1|+0. Level up: Allies have struck the enemy Nexus 4 times.",
       "level_up": {
         "counter": "nexus_strikes",
         "at_least": 4,
@@ -2741,7 +2741,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant all allies +1|+0. When I strike the enemy Nexus: Grant your Terror allies +1|+1. Level up: Allies have struck the enemy Nexus 10 times.",
+      "text": "Round Start: Allies get +1|+0. Nexus Strike: Terror allies get +1|+1. Level up: 10 ally Nexus hits.",
       "level_up": {
         "counter": "nexus_strikes",
         "at_least": 10,
@@ -2845,7 +2845,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+0 this round.",
+      "text": "Attack: I get +1|+0 this round.",
       "rarity": "common",
       "subtypes": [
         "beast"
@@ -3120,7 +3120,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus: Grant me +2|+2.",
+      "text": "Nexus Strike: I get +2|+2.",
       "rarity": "rare",
       "subtypes": [
         "beast"
@@ -3213,7 +3213,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+0 this round for each enemy.",
+      "text": "Attack: I get +1|+0 this round per enemy.",
       "rarity": "common",
       "support_of": "astra_torment:champ_dreadmaw",
       "art": {
@@ -3306,7 +3306,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+0 this round.",
+      "text": "Attack: I get +1|+0 this round.",
       "reward_pool": true,
       "rarity": "common",
       "subtypes": [

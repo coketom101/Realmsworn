@@ -51,7 +51,7 @@
       "id": "astra_elight:relic_golden_tuning_fork",
       "name": "Golden Tuning Fork",
       "rarity": "epic",
-      "text": "Ysmeine only. Round Start: Create a Fleeting Canticle in hand.",
+      "text": "Ysmeine only. Round Start: Create a Fleeting Canticle.",
       "abilities": [
         {
           "trigger": "round_start",

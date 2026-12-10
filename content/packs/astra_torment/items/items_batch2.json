@@ -91,7 +91,7 @@
         "unit"
       ],
       "archetype": "bulwark",
-      "text": "+0|+2. When your Nexus takes damage, grant me +1|+0.",
+      "text": "+0|+2. When your Nexus takes damage, I get +1|+0.",
       "health": 2,
       "abilities": [
         {
@@ -119,7 +119,7 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "When a Hex you planted goes off, grant me +1|+1.",
+      "text": "When a Hex you planted goes off, I get +1|+1.",
       "abilities": [
         {
           "trigger": "hex_bursts",
@@ -283,7 +283,7 @@
         "champion"
       ],
       "archetype": "removal",
-      "text": "When an enemy dies, grant me +1|+0.",
+      "text": "When an enemy dies, I get +1|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -351,7 +351,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Deal 1 to the enemy Nexus for each allied Tormentor.",
+      "text": "When summoned: Deal 1 to the enemy Nexus per allied Tormentor.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -385,7 +385,7 @@
         "champion"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Grant your attacking Tormentors +1|+0 this round.",
+      "text": "Attack: Grant your attacking Tormentors +1|+0 this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -463,7 +463,7 @@
         "unit"
       ],
       "archetype": "lockdown",
-      "text": "When I attack: Shackle the strongest enemy follower.",
+      "text": "Attack: Shackle the strongest enemy follower.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -541,7 +541,7 @@
         "unit"
       ],
       "archetype": "lockdown",
-      "text": "When I attack: Give the strongest enemy Contagion.",
+      "text": "Attack: Give the strongest enemy Contagion.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -582,7 +582,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "+2|+0. When I strike the enemy Nexus: Grant your strongest ally +1|+1.",
+      "text": "+2|+0. Nexus Strike: Grant your strongest ally +1|+1.",
       "power": 2,
       "abilities": [
         {

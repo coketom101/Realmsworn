@@ -13,7 +13,7 @@
       "weight": 0,
       "power": 2,
       "health": 2,
-      "text": "+2|+2. When summoned: Get a random keyword, attack my original. If Ephemeral, fade: strongest other ally gets +2|+2.",
+      "text": "+2|+2. When summoned: Gain a random keyword, attack my original. If I fade: strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",

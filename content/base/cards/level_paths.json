@@ -40,7 +40,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant other allies +1|+0 this round. When an ally kills a unit, grant me +1|+1. Level up: your allies kill 7 units.",
+      "text": "Round Start: Other allies get +1|+0 this round. When an ally kills a unit, I get +1|+1. Level up: 7 kills.",
       "flavor": "The crowd stopped chanting his name and started chanting his orders.",
       "art": {
         "motif": "banner",
@@ -88,7 +88,7 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0. When an enemy dies, summon a Bone Wisp. Level up: 10 enemies die.",
+      "text": "When an ally dies, I get +1|+0. When an enemy dies, summon a Bone Wisp. Level up: 10 enemies die.",
       "flavor": "Every soul pays the toll. Some of them row.",
       "art": {
         "motif": "skull",
@@ -150,7 +150,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me Deathless. When an ally blocks, grant it +1|+2 this round. Round End: Heal all allies 2.",
+      "text": "Round Start: I get Deathless. When an ally blocks, it gets +1|+2 this round. Round End: Heal all allies 2.",
       "flavor": "The night watch ends. Hers never will.",
       "art": {
         "motif": "sun",
@@ -208,7 +208,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me Deathless and grant your weakest ally Barrier this round. When an ally survives damage, grant it +0|+1 and heal your Nexus 1.",
+      "text": "Round Start: Deathless for me, Barrier for my weakest ally this round. Ally survives damage: +0|+1, heal Nexus 1.",
       "flavor": "Those who stood beside her are still standing, in a way.",
       "art": {
         "motif": "lantern",

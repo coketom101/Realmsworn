@@ -27,7 +27,7 @@
      ]
     }
    ],
-   "text": "When summoned: Deal 1 to me and grant me +2|+0.",
+   "text": "When summoned: Deal 1 to me and I get +2|+0.",
    "rarity": "common",
    "region": "Crimson Reach",
    "subtypes": [
@@ -65,7 +65,7 @@
      ]
     }
    ],
-   "text": "Round Start: Deal 1 to me and grant me +1|+1.",
+   "text": "Round Start: Deal 1 to me and I get +1|+1.",
    "rarity": "rare",
    "region": "Crimson Reach",
    "subtypes": [
@@ -157,7 +157,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create an Iron Edge in hand.",
+   "text": "When summoned: Create an Iron Edge.",
    "rarity": "common",
    "region": "Cinderholt",
    "subtypes": [
@@ -190,7 +190,7 @@
      ]
     }
    ],
-   "text": "When you equip an ally, grant me +1|+1.",
+   "text": "When you equip an ally, I get +1|+1.",
    "rarity": "rare",
    "region": "Cinderholt",
    "subtypes": [
@@ -238,7 +238,7 @@
      "amount": 1
     }
    ],
-   "text": "Create two Iron Edges in hand. Draw 1.",
+   "text": "Create two Iron Edges. Draw 1.",
    "rarity": "common",
    "region": "Cinderholt",
    "support_of": "base:champ_orla",
@@ -303,7 +303,7 @@
      ]
     }
    ],
-   "text": "When I kill a unit, grant me +1|+1.",
+   "text": "When I kill a unit, I get +1|+1.",
    "rarity": "rare",
    "region": "Crimson Reach",
    "subtypes": [
@@ -518,7 +518,7 @@
      ]
     }
    ],
-   "text": "When you cast a spell, grant me +1|+0.",
+   "text": "When you cast a spell, I get +1|+0.",
    "rarity": "common",
    "region": "Gearhaven",
    "subtypes": [
@@ -578,7 +578,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Spark in hand.",
+   "text": "When summoned: Create a Spark.",
    "rarity": "common",
    "region": "Gearhaven",
    "subtypes": [
@@ -774,7 +774,7 @@
      }
     }
    ],
-   "text": "When I strike the enemy Nexus, draw 1.",
+   "text": "Nexus Strike: Draw 1.",
    "rarity": "rare",
    "region": "Saltspire",
    "subtypes": [
@@ -848,7 +848,7 @@
      ]
     }
    ],
-   "text": "Round Start: Grant your weakest ally +1|+0. When an ally strikes the enemy Nexus, grant it +1|+1.",
+   "text": "Round Start: Weakest ally +1|+0. When an ally strikes the enemy Nexus, it gets +1|+1.",
    "rarity": "rare",
    "region": "Saltspire",
    "support_of": "base:champ_nerra",
@@ -907,7 +907,7 @@
      ]
     }
    ],
-   "text": "When I strike: Add 1 Ascension.",
+   "text": "Strike: Add 1 Ascension.",
    "rarity": "rare",
    "region": "Starweald",
    "subtypes": [
@@ -1036,7 +1036,7 @@
      ]
     }
    ],
-   "text": "When I attack: Add 1 Pride.",
+   "text": "Attack: Add 1 Pride.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "subtypes": [
@@ -1184,7 +1184,7 @@
      ]
     }
    ],
-   "text": "When an ally dies, grant me +1|+1.",
+   "text": "When an ally dies, I get +1|+1.",
    "rarity": "rare",
    "region": "Hollowfen",
    "subtypes": [
@@ -1515,7 +1515,7 @@
      ]
     }
    ],
-   "text": "When I survive damage, grant me +1|+0 and add 1 Rage.",
+   "text": "When I survive damage, I get +1|+0 and add 1 Rage.",
    "rarity": "rare",
    "region": "Crimson Reach",
    "subtypes": [
@@ -1754,7 +1754,7 @@
      ]
     }
    ],
-   "text": "When you Forge, grant me +1|+1.",
+   "text": "When you Forge, I get +1|+1.",
    "rarity": "rare",
    "region": "Cinderholt",
    "subtypes": [
@@ -1868,7 +1868,7 @@
      ]
     }
    ],
-   "text": "When you Foresee, grant me +1|+0.",
+   "text": "When you Foresee, I get +1|+0.",
    "rarity": "rare",
    "region": "Starweald",
    "subtypes": [
@@ -1958,7 +1958,7 @@
      ]
     }
    ],
-   "text": "When you cast a spell, grant me +1|+1 this round.",
+   "text": "When you cast a spell, I get +1|+1 this round.",
    "rarity": "common",
    "region": "Starweald",
    "subtypes": [
@@ -1986,7 +1986,7 @@
      "amount": 1
     }
    ],
-   "text": "Create a Spark in hand. Draw 1.",
+   "text": "Create a Spark. Draw 1.",
    "rarity": "common",
    "region": "Starweald",
    "support_of": "base:champ_lio",
@@ -2014,7 +2014,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create two Sparks in hand.",
+   "text": "When summoned: Create two Sparks.",
    "rarity": "rare",
    "region": "Starweald",
    "subtypes": [
@@ -2078,7 +2078,7 @@
      ]
     }
    ],
-   "text": "When I block: Grant me +1|+1.",
+   "text": "Block: I get +1|+1.",
    "rarity": "common",
    "region": "Frostmere",
    "subtypes": [
@@ -2388,7 +2388,7 @@
      ]
     }
    ],
-   "text": "When you discard a card, grant me +1|+1.",
+   "text": "When you discard a card, I get +1|+1.",
    "rarity": "rare",
    "region": "Gearhaven",
    "subtypes": [
@@ -2969,7 +2969,7 @@
      ]
     }
    ],
-   "text": "Round Start: Grant your weakest ally +1|+0. When an ally dies, grant your strongest ally +1|+0.",
+   "text": "Round Start: Weakest ally +1|+0. When an ally dies, strongest ally +1|+0.",
    "rarity": "common",
    "region": "Cinderholt",
    "support_of": "base:champ_sefa",
@@ -2996,7 +2996,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Waymarker Stone in hand.",
+   "text": "When summoned: Create a Waymarker Stone.",
    "rarity": "common",
    "region": "Thornwild",
    "subtypes": [
@@ -3253,7 +3253,7 @@
      ]
     }
    ],
-   "text": "When you cast a spell, grant me +1|+0.",
+   "text": "When you cast a spell, I get +1|+0.",
    "rarity": "common",
    "region": "Starweald",
    "subtypes": [
@@ -3286,7 +3286,7 @@
      "card": "base:spark"
     }
    ],
-   "text": "Deal 1 to an enemy or the enemy Nexus. Create a Spark in hand.",
+   "text": "Deal 1 to an enemy or the enemy Nexus. Create a Spark.",
    "rarity": "common",
    "region": "Starweald",
    "support_of": "base:champ_caius",
@@ -3313,7 +3313,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Glint Dart in hand.",
+   "text": "When summoned: Create a Glint Dart.",
    "rarity": "rare",
    "region": "Starweald",
    "subtypes": [
@@ -3351,7 +3351,7 @@
      ]
     }
    ],
-   "text": "Round Start: Create a Spark in hand. When you cast a spell, deal 1 to the enemy Nexus.",
+   "text": "Round Start: Create a Spark. When you cast a spell, deal 1 to the enemy Nexus.",
    "rarity": "rare",
    "region": "Starweald",
    "support_of": "base:champ_caius",
@@ -3904,7 +3904,7 @@
      ]
     }
    ],
-   "text": "When summoned: Grant me +1|+1 if I'm the first card you played this round.",
+   "text": "When summoned: I get +1|+1 if I'm the first card you played this round.",
    "rarity": "common",
    "region": "Starweald",
    "subtypes": [
@@ -3982,7 +3982,7 @@
      ]
     }
    ],
-   "text": "When you play your first card each round, grant me +1|+1.",
+   "text": "When you play your first card each round, I get +1|+1.",
    "rarity": "rare",
    "region": "Starweald",
    "subtypes": [
@@ -4257,7 +4257,7 @@
      ]
     }
    ],
-   "text": "When summoned: Pay 1 from your Nexus. Grant me +1|+1.",
+   "text": "When summoned: Pay 1 from your Nexus. I get +1|+1.",
    "rarity": "common",
    "region": "Crimson Reach",
    "subtypes": [
@@ -4473,7 +4473,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus, add 1 Dread.",
+   "text": "Nexus Strike: Add 1 Dread.",
    "rarity": "rare",
    "region": "Hollowfen",
    "subtypes": [
@@ -4586,7 +4586,7 @@
      ]
     }
    ],
-   "text": "Round Start: Grant me +1|+1 if you have 5 or more cards in hand.",
+   "text": "Round Start: I get +1|+1 if you have 5 or more cards in hand.",
    "rarity": "rare",
    "region": "Saltspire",
    "subtypes": [
@@ -4654,7 +4654,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Loose Thread in hand.",
+   "text": "When summoned: Create a Loose Thread.",
    "rarity": "common",
    "region": "Gearhaven",
    "subtypes": [
@@ -4709,7 +4709,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Loose Thread in hand.",
+   "text": "When summoned: Create a Loose Thread.",
    "rarity": "rare",
    "region": "Gearhaven",
    "subtypes": [
@@ -4812,7 +4812,7 @@
      ]
     }
    ],
-   "text": "When you heal a unit or your Nexus, grant me +1|+0.",
+   "text": "When you heal a unit or your Nexus, I get +1|+0.",
    "rarity": "rare",
    "region": "Thornwild",
    "subtypes": [
@@ -4904,7 +4904,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Turning Tide in hand.",
+   "text": "When summoned: Create a Turning Tide.",
    "rarity": "common",
    "region": "Saltspire",
    "subtypes": [

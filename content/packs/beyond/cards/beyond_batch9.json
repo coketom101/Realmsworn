@@ -430,7 +430,7 @@
           ]
         }
       ],
-      "text": "Round Start: Light 1 Foxfire on every enemy and 1 more on the strongest. When an enemy dies, heal your Nexus 1.",
+      "text": "Round Start: 1 Foxfire on every enemy, 1 more on the strongest. When an enemy dies, heal your Nexus 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -676,7 +676,7 @@
           ]
         }
       ],
-      "text": "Round End: If you didn't attack this round, grant your weakest ally +1|+1. Level up: your allies have been Serene 8 times.",
+      "text": "Round End: If you didn't attack this round, your weakest ally gets +1|+1. Level up: 8 Serene.",
       "champion": true,
       "level_up": {
         "counter": "serene",
@@ -725,7 +725,7 @@
           ]
         }
       ],
-      "text": "Round End: If you didn't attack this round, grant your allies +1|+1. Level up: your allies have been Serene 20 times.",
+      "text": "Round End: If you didn't attack this round, allies get +1|+1. Level up: 20 Serene.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -792,7 +792,7 @@
           ]
         }
       ],
-      "text": "Round End: If you didn't attack this round, grant your allies +1|+1 and Serenity. When you attack, your allies get +1|+0 this round.",
+      "text": "Round End: If you didn't attack, allies get +1|+1 and Serenity. When you attack, allies get +1|+0 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -825,7 +825,7 @@
           ]
         }
       ],
-      "text": "When I survive damage, grant me +1|+0.",
+      "text": "When I survive damage, I get +1|+0.",
       "art": {
         "motif": "spiral",
         "hue": 95

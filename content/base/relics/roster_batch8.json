@@ -74,7 +74,7 @@
       "id": "base:relic_pawnbrokers_scale",
       "name": "Pawnbroker's Scale",
       "rarity": "epic",
-      "text": "Corra only. Round Start: Grant your strongest ally +1|+1 for every 3 cards in your hand.",
+      "text": "Corra only. Round Start: Grant your strongest ally +1|+1 per 3 cards in your hand.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -127,7 +127,7 @@
       "id": "base:relic_silver_shuttle",
       "name": "Silver Shuttle",
       "rarity": "epic",
-      "text": "Liesl only. Round Start: Create a Fleeting Dream Weft in hand.",
+      "text": "Liesl only. Round Start: Create a Fleeting Dream Weft.",
       "abilities": [
         {
           "trigger": "round_start",

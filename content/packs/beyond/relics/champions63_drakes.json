@@ -104,7 +104,7 @@
       "id": "beyond:relic_glimmer_pouch",
       "name": "Glimmer Pouch",
       "rarity": "epic",
-      "text": "Glimmerscale only. Game Start: Create 2 Hoard Coins in hand.",
+      "text": "Glimmerscale only. Game Start: Create 2 Hoard Coins.",
       "abilities": [
         {
           "trigger": "game_start",

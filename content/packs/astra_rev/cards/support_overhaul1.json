@@ -446,7 +446,7 @@
      "amount": 1
     }
    ],
-   "text": "Grant your allies +1|+1 for every 3 rounds that have passed, up to 3. Draw 1.",
+   "text": "Grant your allies +1|+1 per 3 rounds that have passed, up to 3. Draw 1.",
    "rarity": "rare",
    "region": "The Final Revelation",
    "support_of": "astra_rev:champ_vaeth",

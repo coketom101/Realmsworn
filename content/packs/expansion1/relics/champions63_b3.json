@@ -5,7 +5,7 @@
       "id": "expansion1:relic_unburnt_codex",
       "name": "Unburnt Codex",
       "rarity": "epic",
-      "text": "Ignatia only. When you cast your third spell each round, create a Cinder Script in hand.",
+      "text": "Ignatia only. When you cast your third spell each round, create a Cinder Script.",
       "abilities": [
         {
           "trigger": "spell_cast",

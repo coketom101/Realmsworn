@@ -256,7 +256,7 @@
      ]
     }
    ],
-   "text": "Round Start: If you have a landmark, grant me +1|+1.",
+   "text": "Round Start: If you have a landmark, I get +1|+1.",
    "rarity": "common",
    "region": "Thornwild",
    "art": {
@@ -322,7 +322,7 @@
      ]
     }
    ],
-   "text": "When I attack: Give my other allies Bloom 1.",
+   "text": "Attack: Give my other allies Bloom 1.",
    "stacks": {
     "bloom": 1
    },
@@ -832,7 +832,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus, summon a Thistling.",
+   "text": "Nexus Strike: Summon a Thistling.",
    "rarity": "common",
    "region": "Thornwild",
    "art": {

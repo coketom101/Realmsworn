@@ -36,7 +36,7 @@
           ]
         }
       ],
-      "text": "When you play a card that costs 0, grant me +1|+1. Level up: Your cards have been Unburdened 8 times.",
+      "text": "When you play a card that costs 0, I get +1|+1. Level up: 8 cards Unburdened.",
       "level_up": {
         "counter": "unburdened",
         "at_least": 8,
@@ -86,7 +86,7 @@
           ]
         }
       ],
-      "text": "When you play a card that costs 0, grant all allies +1|+0. Level up: Your cards have been Unburdened 18 times.",
+      "text": "When you play a card that costs 0, allies get +1|+0. Level up: 18 cards Unburdened.",
       "level_up": {
         "counter": "unburdened",
         "at_least": 18,
@@ -151,7 +151,7 @@
           ]
         }
       ],
-      "text": "When you play a card that costs 0, grant all allies +1|+0 and deal 1 to the enemy Nexus. Round Start: The costliest card in your hand costs 1 less.",
+      "text": "Play a 0-cost card: Allies +1|+0, deal 1 to the enemy Nexus. Round Start: Your costliest card costs 1 less.",
       "subtypes": [
         "herald"
       ],
@@ -512,7 +512,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each card in your hand.",
+      "text": "When summoned: I get +1|+1 per card in your hand.",
       "rarity": "rare",
       "subtypes": [
         "herald"
@@ -617,7 +617,7 @@
           ]
         }
       ],
-      "text": "When played: Draw 1. When you play a card that costs 0, heal your Nexus 1 and grant your strongest ally +1|+0.",
+      "text": "When played: Draw 1. When you play a 0-cost card, heal Nexus 1, strongest ally +1|+0.",
       "rarity": "common",
       "support_of": "astra_rev:champ_unburdened",
       "art": {
@@ -679,7 +679,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +1|+0.",
+      "text": "Round Start: I get +1|+0.",
       "reward_pool": true,
       "rarity": "common",
       "subtypes": [
@@ -758,7 +758,7 @@
           ]
         }
       ],
-      "text": "When summoned: Unmake the weakest enemy follower if it has 3 or less Power. Level up: You've Unmade 4 cards.",
+      "text": "When summoned: Unmake the weakest enemy follower if it has 3 or less Power. Level up: 4 cards Unmade.",
       "level_up": {
         "counter": "unmade",
         "at_least": 4,
@@ -842,7 +842,7 @@
           ]
         }
       ],
-      "text": "Round Start: Unmake the weakest enemy follower if it has 3 or less Power. Grant me +1|+1 for each 3 Void Shards. Level up: You've Unmade 9 cards.",
+      "text": "Round Start: Unmake the weakest enemy follower with 3 or less Power. +1|+1 per 3 Void Shards. Level up: 9 cards Unmade.",
       "level_up": {
         "counter": "unmade",
         "at_least": 9,
@@ -927,7 +927,7 @@
           ]
         }
       ],
-      "text": "Round Start: Unmake the weakest enemy follower if it has 4 or less Power. Your Voidborn have +1|+1 for each 3 Void Shards.",
+      "text": "Round Start: Unmake the weakest enemy follower with 4 or less Power. Voidborn get +1|+1 per 3 Void Shards.",
       "subtypes": [
         "voidborn"
       ],
@@ -1034,7 +1034,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each 3 Void Shards.",
+      "text": "When summoned: I get +1|+1 per 3 Void Shards.",
       "rarity": "common",
       "subtypes": [
         "voidborn"
@@ -1269,7 +1269,7 @@
           ]
         }
       ],
-      "text": "When summoned: Add 1 Void Shard. Grant me +1|+1 if you have 3 Void Shards.",
+      "text": "When summoned: Add 1 Void Shard. I get +1|+1 if you have 3 Void Shards.",
       "rarity": "common",
       "subtypes": [
         "voidborn"
@@ -1377,7 +1377,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each 3 Void Shards.",
+      "text": "When summoned: I get +1|+1 per 3 Void Shards.",
       "rarity": "common",
       "subtypes": [
         "voidborn"
@@ -1538,7 +1538,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus: Add 2 Void Shards.",
+      "text": "Nexus Strike: Add 2 Void Shards.",
       "rarity": "common",
       "subtypes": [
         "voidborn"
@@ -1674,7 +1674,7 @@
           }
         }
       ],
-      "text": "When an ally Recurs, grant it +1|+1 and draw 1 (once a round). Level up: Allies have Recurred 6 times.",
+      "text": "When an ally Recurs, grant it +1|+1 and draw 1 (once a round). Level up: 6 Recurs.",
       "level_up": {
         "counter": "recurs",
         "at_least": 6,
@@ -1742,7 +1742,7 @@
           ]
         }
       ],
-      "text": "When an ally Recurs, grant it +2|+2 and draw 1 (once a round). When an ally with Recur dies, deal 1 to the enemy Nexus.",
+      "text": "When an ally Recurs, grant it +2|+2, draw 1 (once a round). When a Recur ally dies, deal 1 to the enemy Nexus.",
       "subtypes": [
         "herald"
       ],
@@ -2381,7 +2381,7 @@
           ]
         }
       ],
-      "text": "Round Start: If you have fewer units than the enemy, draw 1 and grant all allies +1|+1. Level up: 9 enemies weighed away.",
+      "text": "Round Start: If you have fewer units than the enemy, draw 1 and allies get +1|+1. Level up: 9 weighed away.",
       "level_up": {
         "counter": "weighed",
         "at_least": 9,
@@ -2486,7 +2486,7 @@
           ]
         }
       ],
-      "text": "Round Start: The bigger side loses its weakest units until both are even. If you have fewer units, draw 1 and grant all allies +2|+2.",
+      "text": "Round Start: The bigger side loses its weakest units until even. If you have fewer, draw 1, allies get +2|+2.",
       "subtypes": [
         "herald"
       ],
@@ -2587,7 +2587,7 @@
           }
         }
       ],
-      "text": "Deal 1 to an enemy for each unit the enemy has more than you, plus 1.",
+      "text": "Deal 1 to an enemy per unit the enemy has more than you, plus 1.",
       "rarity": "common",
       "art": {
         "motif": "eye",
@@ -2852,7 +2852,7 @@
           ]
         }
       ],
-      "text": "When summoned: If you have fewer units than the enemy, grant me +2|+0.",
+      "text": "When summoned: If you have fewer units than the enemy, I get +2|+0.",
       "rarity": "common",
       "subtypes": [
         "herald"
@@ -2917,7 +2917,7 @@
           "duration": "permanent"
         }
       ],
-      "text": "Grant an ally +1|+1 for each unit the enemy has more than you, plus 1.",
+      "text": "Grant an ally +1|+1 per unit the enemy has more than you, plus 1.",
       "rarity": "common",
       "support_of": "astra_rev:champ_kethra",
       "art": {
@@ -2961,7 +2961,7 @@
           ]
         }
       ],
-      "text": "Round Start: If you have fewer units than the enemy, grant me +2|+2.",
+      "text": "Round Start: If you have fewer units than the enemy, I get +2|+2.",
       "rarity": "rare",
       "subtypes": [
         "herald"
@@ -3068,7 +3068,7 @@
           ]
         }
       ],
-      "text": "When played: Draw 1. Round Start: If you have fewer units than the enemy, heal your Nexus 2.",
+      "text": "When played: Draw 1. Round Start: If you have fewer units than the enemy, heal Nexus 2.",
       "rarity": "rare",
       "support_of": "astra_rev:champ_kethra",
       "art": {

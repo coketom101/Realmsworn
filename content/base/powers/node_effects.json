@@ -290,7 +290,7 @@
    "id": "base:fx_reckless_fervor",
    "name": "Reckless Fervor",
    "rarity": "common",
-   "text": "Enemy effect. The first ally summoned each round gets +1|+0. Round Start: The enemy takes 1 Nexus damage.",
+   "text": "Enemy effect. First ally summoned each round gets +1|+0. Round Start: The enemy Nexus takes 1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -370,7 +370,7 @@
    "id": "base:fx_weary_legion",
    "name": "Weary Legion",
    "rarity": "common",
-   "text": "Enemy effect. Summoned allies get +0|+1, but the enemy takes 1 Nexus damage each Round End until round 4.",
+   "text": "Enemy effect. Summoned allies get +0|+1, but the enemy Nexus takes 1 each Round End until round 4.",
    "abilities": [
     {
      "trigger": "ally_summoned",

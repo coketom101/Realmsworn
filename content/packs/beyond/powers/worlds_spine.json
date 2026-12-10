@@ -2039,7 +2039,7 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "Game Start: Create two Boulders in hand.",
+   "text": "Game Start: Create two Boulders.",
    "abilities": [
     {
      "trigger": "game_start",

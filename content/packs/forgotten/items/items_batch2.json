@@ -39,7 +39,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "+1|+1. When the enemy plays a card: Grant me +1|+0 this round.",
+      "text": "+1|+1. When the enemy plays a card: I get +1|+0 this round.",
       "power": 1,
       "health": 1,
       "abilities": [
@@ -301,7 +301,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "+1|+1. When you teach a Lesson: Grant me +1|+0.",
+      "text": "+1|+1. When you teach a Lesson: I get +1|+0.",
       "power": 1,
       "health": 1,
       "abilities": [

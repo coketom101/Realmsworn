@@ -61,6 +61,36 @@ def _level_text(t, n):
 
 def state(card, path, before, after):
     """'done', 'todo' or 'drift'."""
+    if path in ("text", "level_text"):
+        # A text the card wording pass shortened by hand (tools/card_wording_rewrites.json) counts as done when one of
+        # the texts it replaced had the buff.
+        r = _wording_rewrites().get(card.get("id"))
+        if r and card.get("text") == r["new"]:
+            olds = r["old"] if isinstance(r["old"], list) else [r["old"]]
+            if any(_text_state(dict(card, text=o), path, before, after) == "done" for o in olds):
+                return "done"
+    s = _text_state(card, path, before, after)
+    if s == "drift" and path == "text":
+        # the wording pass's automatic short forms ("Grant me +1|+1" -> "I get +1|+1") apply to the patch words too
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import card_wording
+        b2, a2 = (card_wording._auto(x, {}, {}, "other") for x in (before, after))
+        if (b2, a2) != (before, after):
+            s = _text_state(card, path, b2, a2)
+    return s
+
+
+_REWRITES = {}
+
+
+def _wording_rewrites():
+    if "all" not in _REWRITES:
+        path = os.path.join(ROOT, "tools", "card_wording_rewrites.json")
+        _REWRITES["all"] = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    return _REWRITES["all"]
+
+
+def _text_state(card, path, before, after):
     if path == "text":
         t = card.get("text", "")
         if after in t and before not in t:

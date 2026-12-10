@@ -46,7 +46,7 @@
       ],
       "champion": "beyond:champ_ada",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I attack: The strongest enemy becomes Vulnerable this round.",
+      "text": "+1|+1 and Quick Attack. Attack: The strongest enemy becomes Vulnerable this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -85,7 +85,7 @@
       ],
       "champion": "beyond:champ_aisling",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When I attack: All enemies get -1|-0 this round.",
+      "text": "+1|+1 and Elusive. Attack: All enemies get -1|-0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -115,7 +115,7 @@
       ],
       "champion": "beyond:champ_ashenti",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I block: The strongest enemy gets -2|-0 for good.",
+      "text": "+1|+1 and SpellShield. Block: The strongest enemy gets -2|-0 for good.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -155,7 +155,7 @@
       ],
       "champion": "beyond:champ_aunee",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I strike the enemy Nexus: Grant your strongest ally +2|+0.",
+      "text": "+1|+1 and SpellShield. Nexus Strike: Grant your strongest ally +2|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -213,7 +213,7 @@
       ],
       "champion": "beyond:champ_barnaby",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I block: Grant your Beast allies +1|+1.",
+      "text": "+1|+2 and Tough. Block: Grant your Beast allies +1|+1.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -279,7 +279,7 @@
       ],
       "champion": "beyond:champ_brunhar",
       "archetype": "star_signature",
-      "text": "+2|+0 and Overwhelm. When I attack: Grant me Overwhelm and +2|+0 this round.",
+      "text": "+2|+0 and Overwhelm. Attack: Grant me Overwhelm and +2|+0 this round.",
       "power": 2,
       "keywords": [
         "overwhelm"
@@ -314,7 +314,7 @@
       ],
       "champion": "beyond:champ_calliope",
       "archetype": "star_signature",
-      "text": "+0|+2 and Barrier. When I attack: Put the weakest enemy to Sleep.",
+      "text": "+0|+2 and Barrier. Attack: Put the weakest enemy to Sleep.",
       "health": 2,
       "keywords": [
         "barrier"
@@ -361,7 +361,7 @@
       ],
       "champion": "beyond:champ_chiyo",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When I strike: Grant your Yokai allies +1|+0.",
+      "text": "+1|+1 and Elusive. Strike: Grant your Yokai allies +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -421,7 +421,7 @@
       ],
       "champion": "beyond:champ_daigo",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. When I attack: Grant all attacking allies +1|+1 this round and 1 Drumbeat each.",
+      "text": "+1|+1 and Overwhelm. Attack: Grant all attacking allies +1|+1 this round and 1 Drumbeat each.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -457,7 +457,7 @@
       ],
       "champion": "beyond:champ_durga",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm. When I attack: Create a Drakescale Mail in hand.",
+      "text": "+2|+1 and Overwhelm. Attack: Create a Drakescale Mail.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -484,7 +484,7 @@
       ],
       "champion": "beyond:champ_edmund",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When I block: Grant your allies +0|+1.",
+      "text": "+1|+2 and Regeneration. Block: Grant your allies +0|+1.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -545,7 +545,7 @@
       ],
       "champion": "beyond:champ_gaurok",
       "archetype": "star_signature",
-      "text": "+2|+2 and Quick Attack. When I attack: Grant your Elemental allies +1|+1 this round.",
+      "text": "+2|+2 and Quick Attack. Attack: Grant your Elemental allies +1|+1 this round.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -576,7 +576,7 @@
       ],
       "champion": "beyond:champ_glimmerscale",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I strike the enemy Nexus: Create a Hoard Coin in hand.",
+      "text": "+1|+2 and Tough. Nexus Strike: Create a Hoard Coin.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -603,7 +603,7 @@
       ],
       "champion": "beyond:champ_grady",
       "archetype": "star_signature",
-      "text": "+2|+0 and Overwhelm. When I attack: Deal 1 to all enemies.",
+      "text": "+2|+0 and Overwhelm. Attack: Deal 1 to all enemies.",
       "power": 2,
       "keywords": [
         "overwhelm"
@@ -630,7 +630,7 @@
       ],
       "champion": "beyond:champ_grenna",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I block: Summon a Stone Shard.",
+      "text": "+1|+2 and Tough. Block: Summon a Stone Shard.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -657,7 +657,7 @@
       ],
       "champion": "beyond:champ_grimwald",
       "archetype": "star_signature",
-      "text": "+0|+3 and Tough. When I block: Stun the unit I block.",
+      "text": "+0|+3 and Tough. Block: Stun the unit I block.",
       "health": 3,
       "keywords": [
         "tough"
@@ -683,7 +683,7 @@
       ],
       "champion": "beyond:champ_gutterlamp",
       "archetype": "star_signature",
-      "text": "+2|+1 and Impact. When I attack: Grant me 1 Swallow.",
+      "text": "+2|+1 and Impact. Attack: Grant me 1 Swallow.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -743,7 +743,7 @@
       ],
       "champion": "beyond:champ_hanae",
       "archetype": "star_signature",
-      "text": "+0|+2 and Tough. Round End: If you didn't attack this round, grant me +2|+2.",
+      "text": "+0|+2 and Tough. Round End: If you didn't attack this round, I get +2|+2.",
       "health": 2,
       "keywords": [
         "tough"
@@ -812,7 +812,7 @@
       ],
       "champion": "beyond:champ_hayato",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I block: Grant me Barrier.",
+      "text": "+1|+1 and Quick Attack. Block: Grant me Barrier.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -841,7 +841,7 @@
       ],
       "champion": "beyond:champ_hekau",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield. When I attack: Foresee 1 and draw 1 (once a round).",
+      "text": "+1|+2 and SpellShield. Attack: Foresee 1 and draw 1 (once a round).",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -875,7 +875,7 @@
       ],
       "champion": "beyond:champ_hettie",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When I strike: Heal your allies 1.",
+      "text": "+1|+1 and Lifesteal. Strike: Heal your allies 1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -903,7 +903,7 @@
       ],
       "champion": "beyond:champ_hinako",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I rise: Draw 1. When I strike: Grant your other allies +1|+1.",
+      "text": "+1|+1 and Tough. When I rise: Draw 1. Strike: Grant your other allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -934,7 +934,7 @@
       ],
       "champion": "beyond:champ_hisoka",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: Gust the weakest enemy back to hand.",
+      "text": "+1|+1 and Quick Attack. Nexus Strike: Gust the weakest enemy back to hand.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1034,7 +1034,7 @@
       ],
       "champion": "beyond:champ_hrafa",
       "archetype": "star_signature",
-      "text": "+2|+1 and Quick Attack. When I attack: Stun the weakest enemy.",
+      "text": "+2|+1 and Quick Attack. Attack: Stun the weakest enemy.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -1071,7 +1071,7 @@
       ],
       "champion": "beyond:champ_ines",
       "archetype": "star_signature",
-      "text": "+0|+2 and Regeneration. When I attack: The costliest unit in your hand gets +2|+2.",
+      "text": "+0|+2 and Regeneration. Attack: The costliest unit in your hand gets +2|+2.",
       "health": 2,
       "keywords": [
         "regeneration"
@@ -1099,7 +1099,7 @@
       ],
       "champion": "beyond:champ_ixa",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Advance your landmarks 1.",
+      "text": "+1|+1 and SpellShield. Attack: Advance your landmarks 1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1127,7 +1127,7 @@
       ],
       "champion": "beyond:champ_jed",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration. When I strike the enemy Nexus: Create a Gold Nugget in hand.",
+      "text": "+1|+1 and Regeneration. Nexus Strike: Create a Gold Nugget.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1154,7 +1154,7 @@
       ],
       "champion": "beyond:champ_juno",
       "archetype": "star_signature",
-      "text": "+2|+0 and Quick Attack. When I attack: Hack the weakest enemy.",
+      "text": "+2|+0 and Quick Attack. Attack: Hack the weakest enemy.",
       "power": 2,
       "keywords": [
         "quick_attack"
@@ -1203,7 +1203,7 @@
       ],
       "champion": "beyond:champ_kaiden",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I attack: Deal 2 to the strongest enemy.",
+      "text": "+1|+2 and Tough. Attack: Deal 2 to the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1241,7 +1241,7 @@
       ],
       "champion": "beyond:champ_kaz",
       "archetype": "star_signature",
-      "text": "+1|+0 and Quick Attack. When I strike the enemy Nexus: Draw 1 (once a round).",
+      "text": "+1|+0 and Quick Attack. Nexus Strike: Draw 1 (once a round).",
       "power": 1,
       "keywords": [
         "quick_attack"
@@ -1270,7 +1270,7 @@
       ],
       "champion": "beyond:champ_kenzo",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When I survive damage: Grant me +1|+1 and your weakest ally +1|+0.",
+      "text": "+1|+2 and Regeneration. When I survive damage: I get +1|+1 and your weakest ally +1|+0.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1307,7 +1307,7 @@
       ],
       "champion": "beyond:champ_kessa",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Grant your Ephemeral allies Quick Attack this round.",
+      "text": "+1|+1 and SpellShield. Attack: Grant your Ephemeral allies Quick Attack this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1337,7 +1337,7 @@
       ],
       "champion": "beyond:champ_kestrel",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. When I attack: Summon a Fledgling Rider.",
+      "text": "+1|+1 and Overwhelm. Attack: Summon a Fledgling Rider.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1364,7 +1364,7 @@
       ],
       "champion": "beyond:champ_kethra",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I attack: Grant your Titan allies +1|+1 this round.",
+      "text": "+1|+2 and Tough. Attack: Grant your Titan allies +1|+1 this round.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1395,7 +1395,7 @@
       ],
       "champion": "beyond:champ_koharu",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: Refill 2 mana.",
+      "text": "+1|+1 and Quick Attack. Nexus Strike: Refill 2 mana.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1451,7 +1451,7 @@
       ],
       "champion": "beyond:champ_kyo",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When I attack: The strongest enemy gets -2|-0 this round.",
+      "text": "+1|+1 and Elusive. Attack: The strongest enemy gets -2|-0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1519,7 +1519,7 @@
       ],
       "champion": "beyond:champ_lucan",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When I attack: Silence the strongest enemy.",
+      "text": "+1|+1 and Lifesteal. Attack: Silence the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1561,7 +1561,7 @@
       ],
       "champion": "beyond:champ_lumen",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Give me 2 Hype.",
+      "text": "+1|+1 and SpellShield. Attack: Give me 2 Hype.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1590,7 +1590,7 @@
       ],
       "champion": "beyond:champ_mae",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I attack: Deal 2 to the weakest enemy.",
+      "text": "+1|+1 and Quick Attack. Attack: Deal 2 to the weakest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1660,7 +1660,7 @@
       ],
       "champion": "beyond:champ_mirthmaker",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I kill a unit: Create a Wind-up Toy in hand.",
+      "text": "+1|+1 and SpellShield. When I kill a unit: Create a Wind-up Toy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1687,7 +1687,7 @@
       ],
       "champion": "beyond:champ_morwen",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I strike: Heal your Nexus 2 and grant me +1|+0.",
+      "text": "+1|+1 and SpellShield. Strike: Heal your Nexus 2 and I get +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1722,7 +1722,7 @@
       ],
       "champion": "beyond:champ_moxie",
       "archetype": "star_signature",
-      "text": "+1|+2 and Scout. When I attack: Summon a Balloon.",
+      "text": "+1|+2 and Scout. Attack: Summon a Balloon.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1975,7 +1975,7 @@
       ],
       "champion": "beyond:champ_nyx",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: My fellow allies sync up and gain Sync.",
+      "text": "+1|+1 and SpellShield. Attack: My fellow allies sync up and gain Sync.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2037,7 +2037,7 @@
       ],
       "champion": "beyond:champ_ommu",
       "archetype": "star_signature",
-      "text": "+0|+3 and Regeneration. When I attack: Grant me +3|+3 this round.",
+      "text": "+0|+3 and Regeneration. Attack: I get +3|+3 this round.",
       "health": 3,
       "keywords": [
         "regeneration"
@@ -2066,7 +2066,7 @@
       ],
       "champion": "beyond:champ_ottilie",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Grant your Ephemeral allies +2|+0 this round.",
+      "text": "+1|+1 and SpellShield. Attack: Grant your Ephemeral allies +2|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2097,7 +2097,7 @@
       ],
       "champion": "beyond:champ_otto",
       "archetype": "star_signature",
-      "text": "+0|+3 and Regeneration. When I survive damage: Add 1 lift and grant me +1|+2.",
+      "text": "+0|+3 and Regeneration. When I survive damage: Add 1 lift and I get +1|+2.",
       "health": 3,
       "keywords": [
         "regeneration"
@@ -2131,7 +2131,7 @@
       ],
       "champion": "beyond:champ_ourin",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I strike: Refill 1 mana.",
+      "text": "+1|+1 and Quick Attack. Strike: Refill 1 mana.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2158,7 +2158,7 @@
       ],
       "champion": "beyond:champ_oxx",
       "archetype": "star_signature",
-      "text": "+1|+2 and Lifesteal. When I attack: Grant me +1|+0 this round for each unspent mana.",
+      "text": "+1|+2 and Lifesteal. Attack: I get +1|+0 this round per unspent mana.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -2190,7 +2190,7 @@
       ],
       "champion": "beyond:champ_ozzie",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I attack: Grant your Drone allies +1|+0 and Quick Attack this round.",
+      "text": "+1|+1 and Quick Attack. Attack: Grant your Drone allies +1|+0 and Quick Attack this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2228,7 +2228,7 @@
       ],
       "champion": "beyond:champ_pike",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I strike: Add 1 Spare Part and grant me +1|+0.",
+      "text": "+1|+1 and Tough. Strike: Add 1 Spare Part and I get +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2295,7 +2295,7 @@
       ],
       "champion": "beyond:champ_quorra",
       "archetype": "star_signature",
-      "text": "+0|+2 and Tough. When I attack: Capture the weakest enemy follower.",
+      "text": "+0|+2 and Tough. Attack: Capture the weakest enemy follower.",
       "health": 2,
       "keywords": [
         "tough"
@@ -2337,7 +2337,7 @@
       ],
       "champion": "beyond:champ_ragna",
       "archetype": "star_signature",
-      "text": "+1|+2 and Challenger. When I kill a unit: Create a Boulder in hand.",
+      "text": "+1|+2 and Challenger. When I kill a unit: Create a Boulder.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -2421,7 +2421,7 @@
       ],
       "champion": "beyond:champ_rin",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I strike the enemy Nexus: Grant your weakest ally Elusive and +1|+1.",
+      "text": "+1|+1 and SpellShield. Nexus Strike: Grant your weakest ally Elusive and +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2490,7 +2490,7 @@
       ],
       "champion": "beyond:champ_seskra",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration. When I attack: Heal your allies 2.",
+      "text": "+1|+1 and Regeneration. Attack: Heal your allies 2.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2518,7 +2518,7 @@
       ],
       "champion": "beyond:champ_sev",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When I attack: Give the strongest enemy Virus.",
+      "text": "+1|+1 and Elusive. Attack: Give the strongest enemy Virus.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2562,7 +2562,7 @@
       ],
       "champion": "beyond:champ_silas",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I attack: Deal 1 to a random enemy, twice.",
+      "text": "+1|+1 and Quick Attack. Attack: Deal 1 to a random enemy, twice.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2605,7 +2605,7 @@
       ],
       "champion": "beyond:champ_sumi",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When I attack: Your Inked allies get +1|+0 this round.",
+      "text": "+1|+1 and Elusive. Attack: Your Inked allies get +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2636,7 +2636,7 @@
       ],
       "champion": "beyond:champ_takharu",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration. When I attack: Summon a Sacred Scarab.",
+      "text": "+1|+1 and Regeneration. Attack: Summon a Sacred Scarab.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2663,7 +2663,7 @@
       ],
       "champion": "beyond:champ_takumi",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I attack: Grant me +3|+0 this round.",
+      "text": "+1|+2 and Tough. Attack: I get +3|+0 this round.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -2693,7 +2693,7 @@
       ],
       "champion": "beyond:champ_tavi",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: The units in your hand cost 1 less.",
+      "text": "+1|+1 and Quick Attack. Nexus Strike: The units in your hand cost 1 less.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2721,7 +2721,7 @@
       ],
       "champion": "beyond:champ_teremun",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Tithe twice.",
+      "text": "+1|+1 and SpellShield. Attack: Tithe twice.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2794,7 +2794,7 @@
       ],
       "champion": "beyond:champ_thorvaxis",
       "archetype": "star_signature",
-      "text": "+2|+2 and Tough. When I attack: Grant your drakes +2|+0 this round.",
+      "text": "+2|+2 and Tough. Attack: Grant your drakes +2|+0 this round.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -2888,7 +2888,7 @@
       ],
       "champion": "beyond:champ_tokiko",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I survive damage: Heal me fully and grant me +1|+0.",
+      "text": "+1|+1 and SpellShield. When I survive damage: Heal me fully and I get +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2961,7 +2961,7 @@
       ],
       "champion": "beyond:champ_tsubaki",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Deal 1 to the strongest and the weakest enemy.",
+      "text": "+1|+1 and SpellShield. Attack: Deal 1 to the strongest and the weakest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -3004,7 +3004,7 @@
       ],
       "champion": "beyond:champ_ulshen",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When I attack: Create a copy of the strongest enemy in hand.",
+      "text": "+1|+1 and Elusive. Attack: Create a copy of the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -3101,7 +3101,7 @@
       ],
       "champion": "beyond:champ_vellka",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I block: Grant your Titan allies +0|+2.",
+      "text": "+1|+2 and Tough. Block: Grant your Titan allies +0|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -3132,7 +3132,7 @@
       ],
       "champion": "beyond:champ_velorrun",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I attack: Crush the strongest enemy.",
+      "text": "+1|+2 and Tough. Attack: Crush the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -3202,7 +3202,7 @@
       ],
       "champion": "beyond:champ_vesper",
       "archetype": "star_signature",
-      "text": "+2|+0 and Quick Attack. When I attack: Create a Thrown Knife in hand.",
+      "text": "+2|+0 and Quick Attack. Attack: Create a Thrown Knife.",
       "power": 2,
       "keywords": [
         "quick_attack"
@@ -3260,7 +3260,7 @@
       ],
       "champion": "beyond:champ_vyrrith",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When I survive damage: Grant me +2|+2.",
+      "text": "+1|+2 and Regeneration. Each time I survive damage: I grow +2|+2.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -3290,7 +3290,7 @@
       ],
       "champion": "beyond:champ_warden",
       "archetype": "star_signature",
-      "text": "+1|+2 and Challenger. When I block: Deal 2 to the strongest enemy.",
+      "text": "+1|+2 and Challenger. Block: Deal 2 to the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -3328,7 +3328,7 @@
       ],
       "champion": "beyond:champ_wren",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: Grant your Beast allies +1|+1.",
+      "text": "+1|+1 and Quick Attack. Nexus Strike: Grant your Beast allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -3359,7 +3359,7 @@
       ],
       "champion": "beyond:champ_ysra",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. When I strike: Deal 2 to the weakest enemy.",
+      "text": "+1|+1 and Overwhelm. Strike: Deal 2 to the weakest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -3397,7 +3397,7 @@
       ],
       "champion": "beyond:champ_zell",
       "archetype": "star_signature",
-      "text": "+0|+2 and SpellShield. When I attack: Plant a random Fortune among the top 3 cards of the enemy deck.",
+      "text": "+0|+2 and SpellShield. Attack: Plant a random Fortune among the top 3 cards of the enemy deck.",
       "health": 2,
       "keywords": [
         "spellshield"

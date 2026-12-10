@@ -79,7 +79,7 @@
           "count": 2
         }
       ],
-      "text": "Deal 2 to a unit. Create 2 Ticking Shards in hand.",
+      "text": "Deal 2 to a unit. Create 2 Ticking Shards.",
       "region": "Gearhaven",
       "art": {
         "motif": "gear",
@@ -398,7 +398,7 @@
           "card": "base:spark"
         }
       ],
-      "text": "Deal 2 to an enemy, then 2 to a random enemy. Create a Spark in hand.",
+      "text": "Deal 2 to an enemy, then 2 to a random enemy. Create a Spark.",
       "region": "Starweald",
       "art": {
         "motif": "spiral",
@@ -496,7 +496,7 @@
           "everywhere": true
         }
       ],
-      "text": "Discard your 2 cheapest cards. Create 2 Sparks in hand and grant your champions Everywhere +1|+1.",
+      "text": "Discard your 2 cheapest cards. Create 2 Sparks and grant your champions Everywhere +1|+1.",
       "region": "Gearhaven",
       "art": {
         "motif": "gear",
@@ -670,7 +670,7 @@
           "amount": 1
         }
       ],
-      "text": "Create 2 Waymarker Stones in hand. Advance your landmarks 1.",
+      "text": "Create 2 Waymarker Stones. Advance your landmarks 1.",
       "region": "Thornwild",
       "art": {
         "motif": "crown",
@@ -722,7 +722,7 @@
           "card": "base:glint_dart"
         }
       ],
-      "text": "Deal 2 to an enemy. Create a Glint Dart in hand.",
+      "text": "Deal 2 to an enemy. Create a Glint Dart.",
       "region": "Starweald",
       "art": {
         "motif": "mirror",
@@ -794,7 +794,7 @@
           "amount": 1
         }
       ],
-      "text": "Grant an ally +2|+2 this round. Rosalind switches stance now and keeps it at the next Round End.",
+      "text": "Grant an ally +2|+2 this round. Rosalind switches stance and keeps it next Round End.",
       "region": "Hollowfen",
       "art": {
         "motif": "moon",
@@ -1102,7 +1102,7 @@
           ]
         }
       ],
-      "text": "Draw 2. If you have 6 or more cards in hand, grant your champions Everywhere +1|+1 and add 1 Hoard.",
+      "text": "Draw 2. With 6+ cards in hand, champions get Everywhere +1|+1 and add 1 Hoard.",
       "region": "Saltspire",
       "art": {
         "motif": "crown",
@@ -1127,7 +1127,7 @@
           "card": "base:loose_thread"
         }
       ],
-      "text": "Conjure a spell that costs 3 or less. Create a Loose Thread in hand.",
+      "text": "Conjure a spell that costs 3 or less. Create a Loose Thread.",
       "region": "Gearhaven",
       "art": {
         "motif": "spiral",

@@ -81,7 +81,7 @@
           ]
         }
       ],
-      "text": "When you heal, grant me +1|+0.",
+      "text": "When you heal, I get +1|+0.",
       "art": {
         "motif": "lantern",
         "hue": 160
@@ -231,7 +231,7 @@
           ]
         }
       ],
-      "text": "When you heal, deal 1 to the enemy Nexus and add 1 Mended. Round End: Heal all allies 2. Level up: 15 Mended.",
+      "text": "When you heal, deal 1 to the enemy Nexus, add 1 Mended. Round End: Heal all allies 2. Level up: 15 Mended.",
       "champion": true,
       "token": true,
       "art": {
@@ -437,7 +437,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Turning Tide in hand. When you summon another ally, grant me +1|+0 this round. Level up: 3 Returns.",
+      "text": "When summoned: Create a Turning Tide. You summon another ally: I get +1|+0 this round. Level up: 3 Returns.",
       "champion": true,
       "level_up": {
         "counter": "returns",
@@ -488,7 +488,7 @@
           ]
         }
       ],
-      "text": "When you summon another ally, grant it +1|+1. Round End: Create a Turning Tide in hand. Level up: 7 Returns.",
+      "text": "When you summon another ally, grant it +1|+1. Round End: Create a Turning Tide. Level up: 7 Returns.",
       "champion": true,
       "token": true,
       "art": {
@@ -765,7 +765,7 @@
           ]
         }
       ],
-      "text": "When summoned and Round Start: Toss 2 (not below 8 cards in your deck). Level up: you have Tossed 12 cards.",
+      "text": "When summoned and Round Start: Toss 2 (never below 8 cards in deck). Level up: Toss 12 cards.",
       "champion": true,
       "level_up": {
         "counter": "cards_tossed",
@@ -823,7 +823,7 @@
           ]
         }
       ],
-      "text": "Round Start: Toss 2 (not below 8 cards in your deck). When I attack: Grant your other allies +2|+0 this round. Level up: you have Tossed 18 cards.",
+      "text": "Round Start: Toss 2 (never below 8 in deck). Attack: Others get +2|+0 this round. Level up: Toss 18 cards.",
       "champion": true,
       "token": true,
       "art": {

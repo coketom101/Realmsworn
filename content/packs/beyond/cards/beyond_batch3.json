@@ -210,7 +210,7 @@
           ]
         }
       ],
-      "text": "When summoned: Load 3 on me. Round Start: Load 2 on me. Level up: your units have fired 6 Rounds. (Rounds: when I attack or block, each one deals 1 to a random enemy.)",
+      "text": "When summoned: Load 3 on me. Round Start: Load 2 on me. Level up: Your units fire 6 Rounds.",
       "champion": true,
       "level_up": {
         "counter": "shots_fired",
@@ -395,7 +395,7 @@
           ]
         }
       ],
-      "text": "When a Bounty enemy dies, grant me +1|+1.",
+      "text": "When a Bounty enemy dies, I get +1|+1.",
       "art": {
         "motif": "blade",
         "hue": 35
@@ -549,7 +549,7 @@
           ]
         }
       ],
-      "text": "Round Start: Post a Bounty on the strongest enemy. When a Bounty enemy dies, grant me +1|+1 and gain 1 gold. Level up: you've collected 3 Bounties.",
+      "text": "Round Start: Bounty the strongest enemy. A Bounty enemy dies: I get +1|+1, gain 1 gold. Level up: 3 Bounties.",
       "champion": true,
       "level_up": {
         "counter": "bounties",
@@ -615,7 +615,7 @@
           ]
         }
       ],
-      "text": "Round Start: Post a Bounty on the strongest enemy. When a Bounty enemy dies, grant your allies +1|+1 and gain 1 gold. Level up: you've collected 7 Bounties.",
+      "text": "Round Start: Bounty the strongest enemy. A Bounty enemy dies: Allies +1|+1, gain 1 gold. Level up: 7 Bounties.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -700,7 +700,7 @@
           ]
         }
       ],
-      "text": "Round Start: Post a Bounty on the strongest and the weakest enemy. When a Bounty enemy dies, grant your allies +1|+1, deal 1 to the enemy Nexus and gain 1 gold.",
+      "text": "Round Start: Bounty the strongest and weakest enemy. One dies: Allies +1|+1, 1 to their Nexus, gain 1 gold.",
       "champion": true,
       "token": true,
       "art": {
@@ -886,7 +886,7 @@
           ]
         }
       ],
-      "text": "When summoned: Brew (create a random Tonic in hand).",
+      "text": "When summoned: Brew (create a random Tonic).",
       "art": {
         "motif": "spiral",
         "hue": 135
@@ -923,7 +923,7 @@
           ]
         }
       ],
-      "text": "When you drink a Tonic, grant me +1|+1.",
+      "text": "When you drink a Tonic, I get +1|+1.",
       "art": {
         "motif": "helix",
         "hue": 140
@@ -1277,7 +1277,7 @@
           ]
         }
       ],
-      "text": "When summoned and Round Start: Brew (create a random Tonic in hand). Level up: you've drunk 6 Tonics.",
+      "text": "When summoned and Round Start: Brew (create a random Tonic). Level up: you've drunk 6 Tonics.",
       "champion": true,
       "level_up": {
         "counter": "tonics",

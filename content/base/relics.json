@@ -5,7 +5,7 @@
       "id": "base:relic_whetstone",
       "name": "Whetstone",
       "rarity": "common",
-      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, grant it +1|+0.",
+      "text": "Game Start: Create an Iron Edge. When you equip an ally, grant it +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -219,7 +219,7 @@
       "id": "base:relic_forge_spark",
       "name": "Forge Spark",
       "rarity": "epic",
-      "text": "Orla only. Round Start: Create a Fleeting Iron Edge in hand.",
+      "text": "Orla only. Round Start: Create a Fleeting Iron Edge.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -270,7 +270,7 @@
       "id": "base:relic_mainspring",
       "name": "Mainspring",
       "rarity": "epic",
-      "text": "Tamsin only. Round Start: Create a Fleeting Ticking Shard in hand.",
+      "text": "Tamsin only. Round Start: Create a Fleeting Ticking Shard.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -612,7 +612,7 @@
       "id": "base:relic_twin_quill",
       "name": "Twin Quill",
       "rarity": "epic",
-      "text": "Lio only. Round Start: Create a Fleeting Spark in hand.",
+      "text": "Lio only. Round Start: Create a Fleeting Spark.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -694,7 +694,7 @@
       "id": "base:relic_rusted_hook",
       "name": "Rusted Hook",
       "rarity": "epic",
-      "text": "Skarn only. Round Start: Create a Fleeting Rummage in hand.",
+      "text": "Skarn only. Round Start: Create a Fleeting Rummage.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -714,7 +714,7 @@
       "id": "base:relic_carved_antler",
       "name": "Carved Antler",
       "rarity": "epic",
-      "text": "Oren only. Round Start: Grant your champions a random gift this round: Overwhelm, Lifesteal or Tough.",
+      "text": "Oren only. Round Start: Champions get Overwhelm, Lifesteal or Tough (at random) this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -783,7 +783,7 @@
       "id": "base:relic_torn_folio",
       "name": "Torn Folio",
       "rarity": "epic",
-      "text": "Idris only. Round End: If the enemy's deck has fewer cards than yours, create a Fleeting Blot Out in hand.",
+      "text": "Idris only. Round End: If the enemy's deck has fewer cards than yours, create a Fleeting Blot Out.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -845,7 +845,7 @@
       "name": "Rime Pin",
       "rarity": "common",
       "archetype": "frostbite",
-      "text": "Game Start: Enemies you Frostbite also take 1 damage. When you summon a champion, Frostbite the strongest enemy.",
+      "text": "Game Start: Enemies you Frostbite take 1. When you summon a champion, Frostbite the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1165,7 +1165,7 @@
       "name": "Cracked Sundial",
       "rarity": "rare",
       "archetype": "landmarks",
-      "text": "Round Start: Advance your landmarks 1. When a countdown of yours ends, grant your strongest ally +1|+1.",
+      "text": "Round Start: Advance your landmarks 1. When your countdown ends, strongest ally +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1206,7 +1206,7 @@
       "name": "Ashen Hourglass",
       "rarity": "epic",
       "archetype": "landmarks",
-      "text": "When your countdown completes, advance your other landmarks 1 and grant all allies +2|+0 this round. Once a round.",
+      "text": "Once a round, when your countdown ends: advance other landmarks 1, allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",

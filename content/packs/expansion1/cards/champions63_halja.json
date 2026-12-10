@@ -114,7 +114,7 @@
           ]
         }
       ],
-      "text": "When summoned and Round Start: Draw a Key Shard. Round End: If you hold 3 different Key Shards, count it. Level up: Counted once.",
+      "text": "When summoned and Round Start: Draw a Key Shard. Round End: Holding 3 different Key Shards counts. Level up: Count once.",
       "level_up": {
         "counter": "halja_four",
         "at_least": 1,
@@ -205,7 +205,7 @@
           ]
         }
       ],
-      "text": "When summoned: Draw a Key Shard. Round Start: Create a random Key Shard. Grant all allies +1|+1 for each different Key Shard you hold.",
+      "text": "When summoned: Draw a Key Shard. Round Start: Create a random Key Shard. Allies +1|+1 per different Key Shard held.",
       "subtypes": [
         "rimeborn"
       ],
@@ -515,7 +515,7 @@
           "duration": "permanent"
         }
       ],
-      "text": "Grant an ally +1|+1 for each different Key Shard in your hand.",
+      "text": "Grant an ally +1|+1 per different Key Shard in your hand.",
       "rarity": "common",
       "region": "Frostmere",
       "art": {
@@ -613,7 +613,7 @@
           ]
         }
       ],
-      "text": "When summoned: Draw a Key Shard. Grant me +1|+1 for each different Key Shard in your hand.",
+      "text": "When summoned: Draw a Key Shard. I get +1|+1 per different Key Shard in your hand.",
       "rarity": "epic",
       "region": "Frostmere",
       "subtypes": [
@@ -779,7 +779,7 @@
           }
         }
       ],
-      "text": "Deal 1 to all enemies for each different Key Shard in your hand.",
+      "text": "Deal 1 to all enemies per different Key Shard in your hand.",
       "rarity": "rare",
       "region": "Frostmere",
       "support_of": "expansion1:champ_halja",

@@ -1249,7 +1249,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Boulder in hand.",
+   "text": "When summoned: Create a Boulder.",
    "rarity": "common",
    "region": "The Worldspine",
    "subtypes": [
@@ -1336,7 +1336,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Boulder in hand.",
+   "text": "When summoned: Create a Boulder.",
    "rarity": "common",
    "region": "The Worldspine",
    "subtypes": [
@@ -1438,7 +1438,7 @@
      ]
     }
    ],
-   "text": "When I attack: Create a Boulder in hand.",
+   "text": "Attack: Create a Boulder.",
    "rarity": "rare",
    "region": "The Worldspine",
    "subtypes": [
@@ -1476,7 +1476,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create two Boulders in hand.",
+   "text": "When summoned: Create two Boulders.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -1667,7 +1667,7 @@
      }
     }
    ],
-   "text": "When I strike the enemy Nexus, draw 1.",
+   "text": "Nexus Strike: Draw 1.",
    "rarity": "rare",
    "region": "The Worldspine",
    "subtypes": [
@@ -2290,7 +2290,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Blueprints in hand.",
+   "text": "When summoned: Create a Blueprints.",
    "rarity": "common",
    "region": "The Worldspine",
    "subtypes": [
@@ -2421,7 +2421,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Blueprints in hand.",
+   "text": "When summoned: Create a Blueprints.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [

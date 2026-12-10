@@ -5,7 +5,7 @@
       "id": "beyond:relic_crater_glass",
       "name": "Crater Glass",
       "rarity": "epic",
-      "text": "Ixa only. When an allied countdown ends, create a Fleeting Tuning Shard in hand and heal your Nexus 2.",
+      "text": "Ixa only. When an allied countdown ends, create a Fleeting Tuning Shard and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -174,7 +174,7 @@
       "id": "beyond:relic_pressed_blossom_fan",
       "name": "Pressed-Blossom Fan",
       "rarity": "epic",
-      "text": "Chiyo only. Round Start: Summon a Petal Spirit. When an ally with Blossom dies, grant your champions +1|+0.",
+      "text": "Chiyo only. Round Start: Summon a Petal Spirit. When a Blossom ally dies, champions get +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",

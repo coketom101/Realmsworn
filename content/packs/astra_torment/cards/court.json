@@ -60,7 +60,7 @@
           ]
         }
       ],
-      "text": "Round Start: Your opponent discards a random card. When they discard, drain 1 from their Nexus. Level up: your opponent has discarded 12 cards.",
+      "text": "Round Start: The enemy discards a random card. Their discards drain 1 from their Nexus. Level up: 12 discards.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -117,7 +117,7 @@
           ]
         }
       ],
-      "text": "Round Start: Your opponent discards a random card. When they discard, drain 1 from their Nexus and grant me +1|+0.",
+      "text": "Round Start: The enemy discards a random card. When they discard, drain 1 from their Nexus and I get +1|+0.",
       "champion": true,
       "token": true,
       "art": {
@@ -169,7 +169,7 @@
           ]
         }
       ],
-      "text": "When your opponent discards, grant me +1|+1.",
+      "text": "When your opponent discards, I get +1|+1.",
       "art": {
         "motif": "eye",
         "hue": 285
@@ -398,7 +398,7 @@
           ]
         }
       ],
-      "text": "Round Start: Take the strongest enemy follower until Round End. When a Puppet dies on your side, draw 1. Level up: you have taken 10 enemy units.",
+      "text": "Round Start: Take the strongest enemy follower until Round End. Your Puppet dies: Draw 1. Level up: 10 taken.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -470,7 +470,7 @@
           ]
         }
       ],
-      "text": "Round Start: Take the strongest enemy follower until Round End. Units you take get +2|+0 this round. When your Puppet dies, draw 1 and deal 1 to the enemy Nexus.",
+      "text": "Round Start: Take the strongest enemy follower till Round End; +2|+0. Puppet dies: Draw 1, 1 to their Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -522,7 +522,7 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+1.",
+      "text": "When an ally dies, I get +1|+1.",
       "art": {
         "motif": "spiral",
         "hue": 305
@@ -604,7 +604,7 @@
       "name": "Velvet Curtain",
       "type": "landmark",
       "cost": 4,
-      "text": "Round Start: Take the weakest enemy follower until Round End. Round End: Deal 2 to each Puppet before it goes home.",
+      "text": "Round Start: Take the weakest enemy follower till Round End; deal 2 to it as it leaves.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -770,7 +770,7 @@
           ]
         }
       ],
-      "text": "When your Nexus takes damage, grant your allies +1|+0 this round and deal 1 to the strongest enemy. Level up: your Nexus has been hit 15 times.",
+      "text": "When your Nexus takes damage, allies get +1|+0 this round; deal 1 to the strongest enemy. Level up: 15 hits.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -888,7 +888,7 @@
           ]
         }
       ],
-      "text": "When your Nexus takes damage, grant me +1|+0.",
+      "text": "When your Nexus takes damage, I get +1|+0.",
       "art": {
         "motif": "crown",
         "hue": 350
@@ -981,7 +981,7 @@
         "motif": "blade",
         "hue": 345
       },
-      "text": "When summoned: If your Nexus is at half health or less, grant me +2|+2.",
+      "text": "When summoned: If your Nexus is at half health or less, I get +2|+2.",
       "subtypes": [
         "knight"
       ]
@@ -1098,7 +1098,7 @@
       "type": "spell",
       "cost": 0,
       "speed": "burst",
-      "text": "Planted in the enemy deck. When drawn: 2 to their Nexus, 1 to a random unit of theirs, and they draw another card.",
+      "text": "Planted in the enemy deck. When drawn: 2 to their Nexus, 1 to their unit; they draw 1.",
       "effects": [
         {
           "op": "damage",
@@ -1177,7 +1177,7 @@
           ]
         }
       ],
-      "text": "Round Start: Plant 2 Hexes. When a Hex goes off, Stun a random enemy. Level up: your Hexes have gone off 9 times.",
+      "text": "Round Start: Plant 2 Hexes. When a Hex goes off, Stun a random enemy. Level up: 9 Hexes gone off.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1284,7 +1284,7 @@
           ]
         }
       ],
-      "text": "When a Hex goes off, grant me +1|+1.",
+      "text": "When a Hex goes off, I get +1|+1.",
       "art": {
         "motif": "claw",
         "hue": 110
@@ -1508,7 +1508,7 @@
           ]
         }
       ],
-      "text": "Round End: Kill each enemy with 2 Health or less, and drain 1 from the enemy Nexus for each. Level up: you have executed 7 enemies.",
+      "text": "Round End: Kill each enemy with 2 or less Health, drain 1 from the enemy Nexus per kill. Level up: 7 executed.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1560,7 +1560,7 @@
           ]
         }
       ],
-      "text": "Round End: Kill each enemy with 3 Health or less, and drain 1 from the enemy Nexus and grant me +1|+0 for each.",
+      "text": "Round End: Kill each enemy with 3 or less Health. Per kill, drain 1 from the enemy Nexus and I get +1|+0.",
       "champion": true,
       "token": true,
       "art": {

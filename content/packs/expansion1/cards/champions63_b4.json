@@ -80,7 +80,7 @@
           ]
         }
       ],
-      "text": "Round Start: Conjure a card that costs 3 or less. When you play a card: If you have played 12 different cards, you win. Level up: Play 9 different cards.",
+      "text": "Round Start: Conjure a card costing 3 or less. Play 12 different cards: You win. Level up: 9 different.",
       "level_up": {
         "counter": "different_cards",
         "at_least": 9,
@@ -141,7 +141,7 @@
           ]
         }
       ],
-      "text": "Round Start: Conjure 2 cards that cost 3 or less. When you play a card: If you have played 12 different cards, you win.",
+      "text": "Round Start: Conjure 2 cards costing 3 or less. Play 12 different cards: You win.",
       "subtypes": [
         "inventor"
       ],
@@ -561,7 +561,7 @@
           ]
         }
       ],
-      "text": "When you play another Prototype: Grant me +1|+1. Level up: Iterate 5 times.",
+      "text": "When you play another Prototype: I get +1|+1. Level up: Iterate 5 times.",
       "level_up": {
         "counter": "iterations",
         "at_least": 5,
@@ -617,7 +617,7 @@
           ]
         }
       ],
-      "text": "When you play another Prototype: Grant me +1|+1 and Iterate again. Level up: Iterate 12 times.",
+      "text": "When you play another Prototype: I get +1|+1 and Iterate again. Level up: Iterate 12 times.",
       "level_up": {
         "counter": "iterations",
         "at_least": 12,
@@ -1084,7 +1084,7 @@
           ]
         }
       ],
-      "text": "When I attack: Overclock me (double my Power this round; I get Redline). Level up: Overclock 3 times.",
+      "text": "Attack: Overclock me (double my Power this round; I get Redline). Level up: Overclock 3 times.",
       "level_up": {
         "counter": "overclocks",
         "at_least": 3,
@@ -1153,7 +1153,7 @@
           ]
         }
       ],
-      "text": "When I attack: Overclock me and grant the other attackers +1|+0 this round. Level up: Overclock 8 times.",
+      "text": "Attack: Overclock me and grant the other attackers +1|+0 this round. Level up: Overclock 8 times.",
       "level_up": {
         "counter": "overclocks",
         "at_least": 8,
@@ -1298,7 +1298,7 @@
           ]
         }
       ],
-      "text": "When I attack: Overclock me.",
+      "text": "Attack: Overclock me.",
       "rarity": "common",
       "region": "Gearhaven",
       "subtypes": [
@@ -1333,7 +1333,7 @@
           ]
         }
       ],
-      "text": "When I kill a unit: Grant me +1|+1.",
+      "text": "When I kill a unit: I get +1|+1.",
       "rarity": "common",
       "region": "Gearhaven",
       "subtypes": [
@@ -1474,7 +1474,7 @@
           ]
         }
       ],
-      "text": "When I attack: Overclock me.",
+      "text": "Attack: Overclock me.",
       "rarity": "epic",
       "region": "Gearhaven",
       "subtypes": [
@@ -1678,7 +1678,7 @@
           ]
         }
       ],
-      "text": "When I attack: Overclock me.",
+      "text": "Attack: Overclock me.",
       "rarity": "rare",
       "region": "Gearhaven",
       "subtypes": [
@@ -1822,7 +1822,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+0 if you have another Construct.",
+      "text": "When summoned: I get +1|+0 if you have another Construct.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Gearhaven",
@@ -1977,7 +1977,7 @@
           "duration": "permanent"
         }
       ],
-      "text": "Grant an ally +1|+1 for every 3 different cards you have played.",
+      "text": "Grant an ally +1|+1 per 3 different cards you have played.",
       "rarity": "common",
       "region": "Gearhaven",
       "support_of": "expansion1:champ_ambrel",

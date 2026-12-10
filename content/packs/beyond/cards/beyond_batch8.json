@@ -162,7 +162,7 @@
         "motif": "maw",
         "hue": 0
       },
-      "text": "When summoned: Create a Spark in hand.",
+      "text": "When summoned: Create a Spark.",
       "subtypes": [
         "yokai",
         "beast"
@@ -173,7 +173,7 @@
       "name": "Inkstone Hermitage",
       "type": "landmark",
       "cost": 3,
-      "text": "Round Start: Create a Flowing Stroke in hand.",
+      "text": "Round Start: Create a Flowing Stroke.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -323,7 +323,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, summon an Ink Sketch. Round Start: Create a Flowing Stroke in hand.",
+      "text": "When you cast a spell, summon an Ink Sketch. Round Start: Create a Flowing Stroke.",
       "champion": true,
       "token": true,
       "art": {
@@ -498,7 +498,7 @@
           ]
         }
       ],
-      "text": "When an ally attacks, grant me +1|+0 for good.",
+      "text": "When an ally attacks, I get +1|+0 for good.",
       "art": {
         "motif": "blade",
         "hue": 15
@@ -795,7 +795,7 @@
       "name": "Gale Shrine",
       "type": "landmark",
       "cost": 4,
-      "text": "Round Start: Create an Updraft in hand.",
+      "text": "Round Start: Create an Updraft.",
       "abilities": [
         {
           "trigger": "round_start",

@@ -791,7 +791,7 @@
           }
         }
       ],
-      "text": "When you mount an ally, grant it Quick Attack and +2|+1. When a mounted ally strikes the enemy Nexus, draw 1 (once a round).",
+      "text": "You mount an ally: It gets Quick Attack and +2|+1. A mounted ally hits the enemy Nexus: Draw 1 (once a round).",
       "subtypes": [
         "drake"
       ],
@@ -910,7 +910,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Fledgling Rider in hand.",
+      "text": "When summoned: Create a Fledgling Rider.",
       "rarity": "common",
       "subtypes": [
         "drake"
@@ -937,7 +937,7 @@
           "amount": 1
         }
       ],
-      "text": "Create a Fledgling Rider in hand. It costs 1 less.",
+      "text": "Create a Fledgling Rider. It costs 1 less.",
       "rarity": "common",
       "art": {
         "motif": "claw",
@@ -1072,7 +1072,7 @@
           ]
         }
       ],
-      "text": "When equipped: Create a Fledgling Rider in hand.",
+      "text": "When equipped: Create a Fledgling Rider.",
       "rarity": "common",
       "support_of": "beyond:champ_kestrel",
       "art": {
@@ -1146,7 +1146,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Clan Lancer in hand.",
+      "text": "When summoned: Create a Clan Lancer.",
       "rarity": "rare",
       "subtypes": [
         "drake"
@@ -1300,7 +1300,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant your other drakes +2|+0 this round. Round Start: The costliest unit in your hand costs 1 less. Level up: Wyrmcall has gone off 12 times.",
+      "text": "Attack: Other drakes +2|+0 this round. Round Start: Costliest unit in hand costs 1 less. Level up: 12 Wyrmcalls.",
       "level_up": {
         "counter": "wyrmcalls",
         "at_least": 12,
@@ -1358,7 +1358,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant other attackers +3|+0 and Overwhelm this round. Round Start: The costliest unit in your hand costs 2 less.",
+      "text": "Attack: Other attackers +3|+0 and Overwhelm this round. Round Start: Costliest unit in hand costs 2 less.",
       "subtypes": [
         "drake"
       ],
@@ -1936,7 +1936,7 @@
           ]
         }
       ],
-      "text": "When you summon another drake, grant it +1|+1. Round Start: Grant your drakes Everywhere +1|+0. Level up: You've summoned 8 other drakes.",
+      "text": "You summon another drake: It gets +1|+1. Round Start: Drakes get Everywhere +1|+0. Level up: 8 other drakes.",
       "level_up": {
         "counter": "drakes_summoned",
         "at_least": 8,
@@ -2008,7 +2008,7 @@
           ]
         }
       ],
-      "text": "When you summon another drake, grant it +2|+1 and grant your other drakes +1|+0. Round Start: Grant your drakes +1|+0.",
+      "text": "You summon another drake: It gets +2|+1, other drakes +1|+0. Round Start: Drakes get +1|+0.",
       "subtypes": [
         "drake"
       ],
@@ -2406,7 +2406,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+0 this round for each other drake you have.",
+      "text": "Attack: I get +1|+0 this round per other drake you have.",
       "rarity": "rare",
       "subtypes": [
         "drake"
@@ -2508,7 +2508,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create 2 Hoard Coins in hand. Level up: You've spent 4 Hoard Coins.",
+      "text": "When summoned: Create 2 Hoard Coins. Level up: You've spent 4 Hoard Coins.",
       "level_up": {
         "counter": "coins_spent",
         "at_least": 4,
@@ -2546,7 +2546,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Hoard Coin in hand. Level up: You've spent 10 Hoard Coins.",
+      "text": "Round Start: Create a Hoard Coin. Level up: You've spent 10 Hoard Coins.",
       "level_up": {
         "counter": "coins_spent",
         "at_least": 10,
@@ -2599,7 +2599,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Hoard Coin in hand. When I attack: Grant other attackers +1|+0 this round for each Hoard Coin in your hand.",
+      "text": "Round Start: Create a Hoard Coin. Attack: Other attackers get +1|+0 this round per Hoard Coin in hand.",
       "subtypes": [
         "drake"
       ],
@@ -2657,7 +2657,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Hoard Coin in hand.",
+      "text": "When summoned: Create a Hoard Coin.",
       "rarity": "common",
       "subtypes": [
         "rider"
@@ -2707,7 +2707,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Hoard Coin in hand.",
+      "text": "When summoned: Create a Hoard Coin.",
       "rarity": "common",
       "subtypes": [
         "drake"
@@ -2742,7 +2742,7 @@
           }
         }
       ],
-      "text": "Draw 1, and 1 more for each 3 Hoard Coins in your hand.",
+      "text": "Draw 1, and 1 more per 3 Hoard Coins in your hand.",
       "rarity": "common",
       "art": {
         "motif": "crown",
@@ -2762,7 +2762,7 @@
           "count": 2
         }
       ],
-      "text": "Create 2 Hoard Coins in hand.",
+      "text": "Create 2 Hoard Coins.",
       "rarity": "common",
       "art": {
         "motif": "crown",
@@ -2792,7 +2792,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create 2 Hoard Coins in hand.",
+      "text": "When summoned: Create 2 Hoard Coins.",
       "rarity": "rare",
       "subtypes": [
         "drake"
@@ -2837,7 +2837,7 @@
           ]
         }
       ],
-      "text": "When played: Create a Hoard Coin in hand. When you spend a Hoard Coin, grant your drakes +1|+0.",
+      "text": "When played: Create a Hoard Coin. When you spend a Hoard Coin, grant your drakes +1|+0.",
       "rarity": "epic",
       "art": {
         "motif": "crown",
@@ -2868,7 +2868,7 @@
           "duration": "round"
         }
       ],
-      "text": "Create 2 Hoard Coins in hand. Grant an ally +1|+0 this round for each Hoard Coin in your hand.",
+      "text": "Create 2 Hoard Coins. Grant an ally +1|+0 this round per Hoard Coin in your hand.",
       "champion_spell_of": "beyond:glimmerscale",
       "rarity": "epic",
       "art": {
@@ -2914,7 +2914,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Hoard Coin in hand.",
+      "text": "When summoned: Create a Hoard Coin.",
       "rarity": "common",
       "subtypes": [
         "rider"
@@ -2945,7 +2945,7 @@
           "card": "beyond:hoard_coin"
         }
       ],
-      "text": "Grant your drakes +1|+1 this round. Create a Hoard Coin in hand.",
+      "text": "Grant your drakes +1|+1 this round. Create a Hoard Coin.",
       "rarity": "common",
       "support_of": "beyond:champ_glimmerscale",
       "art": {
@@ -2969,7 +2969,7 @@
           "card": "beyond:hoard_coin"
         }
       ],
-      "text": "Draw 2. Create a Hoard Coin in hand.",
+      "text": "Draw 2. Create a Hoard Coin.",
       "rarity": "rare",
       "support_of": "beyond:champ_glimmerscale",
       "art": {
@@ -3059,7 +3059,7 @@
           ]
         }
       ],
-      "text": "When I attack: Create a Hoard Coin in hand.",
+      "text": "Attack: Create a Hoard Coin.",
       "rarity": "rare",
       "subtypes": [
         "drake"
@@ -3093,7 +3093,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create 3 Hoard Coins in hand.",
+      "text": "When summoned: Create 3 Hoard Coins.",
       "rarity": "epic",
       "subtypes": [
         "drake"
@@ -3420,7 +3420,7 @@
           "card": "beyond:kindle_the_flame"
         }
       ],
-      "text": "Deal 1 to all enemies. Create a Kindle the Flame in hand.",
+      "text": "Deal 1 to all enemies. Create a Kindle the Flame.",
       "rarity": "rare",
       "art": {
         "motif": "flame",
@@ -3509,7 +3509,7 @@
           ]
         }
       ],
-      "text": "When I attack: Deal 1 to the weakest enemy.",
+      "text": "Attack: Deal 1 to the weakest enemy.",
       "rarity": "common",
       "subtypes": [
         "drake"
@@ -3709,7 +3709,7 @@
           ]
         }
       ],
-      "text": "When an ally strikes the enemy Nexus, grant me +1|+0. Level up: Wingborne has gone off 4 times.",
+      "text": "When an ally strikes the enemy Nexus, I get +1|+0. Level up: Wingborne has gone off 4 times.",
       "level_up": {
         "counter": "wingborne",
         "at_least": 4,
@@ -3828,7 +3828,7 @@
           }
         }
       ],
-      "text": "When you summon an ally with Wingborne, grant it +1|+1 and Quick Attack. When an ally with Wingborne strikes the enemy Nexus, draw 1 (once a round).",
+      "text": "Summon a Wingborne ally: +1|+1, Quick Attack. A Wingborne ally hits the enemy Nexus: Draw 1 (once a round).",
       "subtypes": [
         "drake"
       ],
@@ -4373,7 +4373,7 @@
           ]
         }
       ],
-      "text": "When you equip an ally, grant it +1|+1. Round Start: Create a Drakescale Mail in hand. Level up: You've equipped allies 5 times.",
+      "text": "When you equip an ally, grant it +1|+1. Round Start: Create a Drakescale Mail. Level up: Equip allies 5 times.",
       "level_up": {
         "counter": "allies_equipped",
         "at_least": 5,
@@ -4429,7 +4429,7 @@
           ]
         }
       ],
-      "text": "When you equip an ally, grant it +2|+2 and Overwhelm. Round Start: Create a Drakescale Mail in hand.",
+      "text": "When you equip an ally, grant it +2|+2 and Overwhelm. Round Start: Create a Drakescale Mail.",
       "subtypes": [
         "smith"
       ],
@@ -4473,7 +4473,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Drakescale Mail in hand.",
+      "text": "When summoned: Create a Drakescale Mail.",
       "rarity": "common",
       "subtypes": [
         "smith"
@@ -4543,7 +4543,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Drakescale Mail in hand.",
+      "text": "When summoned: Create a Drakescale Mail.",
       "rarity": "rare",
       "subtypes": [
         "drake"
@@ -4642,7 +4642,7 @@
           "duration": "permanent"
         }
       ],
-      "text": "Create a Drakescale Mail in hand. Grant your equipped allies +2|+2.",
+      "text": "Create a Drakescale Mail. Grant your equipped allies +2|+2.",
       "champion_spell_of": "beyond:durga",
       "rarity": "epic",
       "art": {
@@ -4704,7 +4704,7 @@
           "card": "beyond:drakescale_mail"
         }
       ],
-      "text": "Grant your equipped allies +2|+2 this round. Create a Drakescale Mail in hand.",
+      "text": "Grant your equipped allies +2|+2 this round. Create a Drakescale Mail.",
       "rarity": "common",
       "support_of": "beyond:champ_durga",
       "art": {
@@ -4733,7 +4733,7 @@
           ]
         }
       ],
-      "text": "When you equip an ally, grant me +1|+1.",
+      "text": "When you equip an ally, I get +1|+1.",
       "rarity": "common",
       "subtypes": [
         "drake"
@@ -4813,7 +4813,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create 2 Drakescale Mails in hand.",
+      "text": "When summoned: Create 2 Drakescale Mails.",
       "rarity": "rare",
       "subtypes": [
         "smith"
@@ -4867,7 +4867,7 @@
           ]
         }
       ],
-      "text": "Round End: Grant me +1|+1. Level up: Imprint has gone off 2 times.",
+      "text": "Round End: I get +1|+1. Level up: Imprint has gone off 2 times.",
       "level_up": {
         "counter": "imprints",
         "at_least": 2,
@@ -5013,7 +5013,7 @@
           ]
         }
       ],
-      "text": "Round End: Grant me +1|+0.",
+      "text": "Round End: I get +1|+0.",
       "rarity": "common",
       "subtypes": [
         "drake"
@@ -5066,7 +5066,7 @@
           ]
         }
       ],
-      "text": "Round End: Grant me +1|+1.",
+      "text": "Round End: I get +1|+1.",
       "rarity": "rare",
       "subtypes": [
         "drake"
@@ -6271,7 +6271,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Hoard Coin in hand.",
+      "text": "When summoned: Create a Hoard Coin.",
       "reward_pool": true,
       "rarity": "common",
       "subtypes": [
@@ -6299,7 +6299,7 @@
           "amount": 1
         }
       ],
-      "text": "Create 2 Hoard Coins in hand. Draw 1.",
+      "text": "Create 2 Hoard Coins. Draw 1.",
       "reward_pool": true,
       "rarity": "rare",
       "art": {
@@ -6437,7 +6437,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Drakescale Mail in hand.",
+      "text": "When summoned: Create a Drakescale Mail.",
       "reward_pool": true,
       "rarity": "common",
       "subtypes": [

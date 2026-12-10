@@ -9,7 +9,7 @@
         "unit"
       ],
       "archetype": "landmarks",
-      "text": "When I attack: Advance your landmarks 1.",
+      "text": "Attack: Advance your landmarks 1.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -126,7 +126,7 @@
         "unit"
       ],
       "archetype": "giants",
-      "text": "Round End: If you have unspent mana, grant me +1|+1.",
+      "text": "Round End: If you have unspent mana, I get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -300,7 +300,7 @@
         "champion"
       ],
       "archetype": "lockdown",
-      "text": "When I attack: The strongest enemy loses 1 Power for good.",
+      "text": "Attack: The strongest enemy loses 1 Power for good.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -613,7 +613,7 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "When I attack: Give the strongest enemy Foxfire 1.",
+      "text": "Attack: Give the strongest enemy Foxfire 1.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -747,7 +747,7 @@
         "unit"
       ],
       "archetype": "spells",
-      "text": "When summoned: Add 1 Light and grant me +1|+0.",
+      "text": "When summoned: Add 1 Light and I get +1|+0.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1054,7 +1054,7 @@
         "unit"
       ],
       "archetype": "giants",
-      "text": "When summoned: Create a Gold Nugget in hand.",
+      "text": "When summoned: Create a Gold Nugget.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1215,7 +1215,7 @@
         "unit"
       ],
       "archetype": "spells",
-      "text": "When summoned: Create a random Tonic in hand.",
+      "text": "When summoned: Create a random Tonic.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1296,7 +1296,7 @@
         "champion"
       ],
       "archetype": "removal",
-      "text": "When I attack: Give the strongest enemy Venom 1.",
+      "text": "Attack: Give the strongest enemy Venom 1.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -2001,7 +2001,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Grant your other Cyborgs +1|+0 this round.",
+      "text": "Attack: Grant your other Cyborgs +1|+0 this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -2371,7 +2371,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Grant your other Titans +1|+0 this round.",
+      "text": "Attack: Grant your other Titans +1|+0 this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -2720,7 +2720,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When another allied Drone dies, grant me +1|+1.",
+      "text": "When another allied Drone dies, I get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -2793,7 +2793,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Grant me +1|+0 this round for each other allied Samurai.",
+      "text": "Attack: I get +1|+0 this round per other allied Samurai.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -3026,7 +3026,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "+1|+2. When I attack: Grant me Overwhelm this round.",
+      "text": "+1|+2. Attack: Grant me Overwhelm this round.",
       "power": 1,
       "health": 2,
       "abilities": [
@@ -3060,7 +3060,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Create a random Mecha in hand that costs 5 or less.",
+      "text": "When summoned: Create a random Mecha that costs 5 or less.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3092,7 +3092,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I strike the enemy Nexus: Grant your other Outlaws +1|+0.",
+      "text": "Nexus Strike: Grant your other Outlaws +1|+0.",
       "abilities": [
         {
           "trigger": "on_nexus_strike",
@@ -3127,7 +3127,7 @@
         "champion"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Deal 1 to the enemy Nexus for each allied Outlaw.",
+      "text": "Attack: Deal 1 to the enemy Nexus per allied Outlaw.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -3202,7 +3202,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I block: Grant your Lawmen +1|+0 this round.",
+      "text": "Block: Grant your Lawmen +1|+0 this round.",
       "abilities": [
         {
           "trigger": "on_block",
@@ -3423,7 +3423,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "+0|+3. When I block: Frostbite the attacker.",
+      "text": "+0|+3. Block: Frostbite the attacker.",
       "health": 3,
       "abilities": [
         {
@@ -3838,7 +3838,7 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "When summoned: Wind the key: the weakest enemy gets -1|-0, then becomes a Wind-up Toy if it has 1 or less Power.",
+      "text": "When summoned: The weakest enemy gets -1|-0; with 1 or less Power it becomes a Wind-up Toy.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3910,7 +3910,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "When I attack: I strike twice this round.",
+      "text": "Attack: I strike twice this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -3996,7 +3996,7 @@
         "unit"
       ],
       "archetype": "spells",
-      "text": "When you cast a spell, grant me +1|+0 this round and deal 1 to the enemy Nexus.",
+      "text": "When you cast a spell, I get +1|+0 this round and deal 1 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -4052,7 +4052,7 @@
         "unit"
       ],
       "archetype": "equipment",
-      "text": "When summoned: Create a Fledgling Rider in hand.",
+      "text": "When summoned: Create a Fledgling Rider.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -4108,7 +4108,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "When summoned: Create a Hoard Coin in hand.",
+      "text": "When summoned: Create a Hoard Coin.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -4181,7 +4181,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "Round End: Grant me +1|+1 and your Imprint allies Everywhere +1|+0.",
+      "text": "Round End: I get +1|+1 and your Imprint allies Everywhere +1|+0.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -4369,7 +4369,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Grant your attacking Drakes +1|+0 this round.",
+      "text": "Attack: Grant your attacking Drakes +1|+0 this round.",
       "abilities": [
         {
           "trigger": "on_attack",

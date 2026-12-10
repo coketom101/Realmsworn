@@ -35,7 +35,7 @@
      ]
     }
    ],
-   "text": "When summoned: Deal 1 to me. When I survive damage, grant me +1|+0.",
+   "text": "When summoned: Deal 1 to me. When I survive damage, I get +1|+0.",
    "rarity": "common",
    "region": "Crimson Reach",
    "art": {
@@ -105,7 +105,7 @@
      ]
     }
    ],
-   "text": "When I survive damage, grant me +1|+0.",
+   "text": "When I survive damage, I get +1|+0.",
    "rarity": "common",
    "region": "Crimson Reach",
    "art": {
@@ -315,7 +315,7 @@
      ]
     }
    ],
-   "text": "When an ally survives damage, grant me +1|+0.",
+   "text": "When an ally survives damage, I get +1|+0.",
    "rarity": "rare",
    "region": "Crimson Reach",
    "art": {
@@ -426,7 +426,7 @@
      ]
     }
    ],
-   "text": "When I survive damage, grant me +1|+1.",
+   "text": "When I survive damage, I get +1|+1.",
    "rarity": "rare",
    "region": "Crimson Reach",
    "art": {
@@ -510,7 +510,7 @@
      ]
     }
    ],
-   "text": "When an ally survives damage, grant me +1|+1.",
+   "text": "When an ally survives damage, I get +1|+1.",
    "rarity": "legendary",
    "region": "Crimson Reach",
    "art": {
@@ -562,7 +562,7 @@
    "type": "spell",
    "cost": 2,
    "speed": "burst",
-   "text": "Grant an ally +1|+0 and Fury. If your Nexus has 10 or less, also grant it Double Attack this round.",
+   "text": "Grant an ally +1|+0 and Fury. If your Nexus has 10 or less, also Double Attack this round.",
    "effects": [
     {
      "op": "buff",

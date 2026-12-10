@@ -48,7 +48,7 @@
       "universal": true,
       "champion": "base:champ_orla",
       "weight": 3,
-      "text": "Game Start: Create an Iron Edge in hand. When you equip an ally, Forge it 1 and grant it Tough.",
+      "text": "Game Start: Create an Iron Edge. When you equip an ally, Forge it 1 and grant it Tough.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -121,7 +121,7 @@
       "universal": true,
       "champion": "base:champ_ysolde",
       "weight": 3,
-      "text": "Game Start: Create a Frost Obelisk in hand. When an allied countdown ends, heal your Nexus 3.",
+      "text": "Game Start: Create a Frost Obelisk. When an allied countdown ends, heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -152,7 +152,7 @@
       "universal": true,
       "champion": "base:champ_tamsin",
       "weight": 3,
-      "text": "Game Start and Round Start: Create a Spark in hand.",
+      "text": "Game Start and Round Start: Create a Spark.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -214,7 +214,7 @@
       "universal": true,
       "champion": "base:champ_nerra",
       "weight": 3,
-      "text": "Game Start: Create a Reef Runner in hand. When an ally with Elusive strikes the enemy Nexus, heal your Nexus 2.",
+      "text": "Game Start: Create a Reef Runner. When an Elusive ally strikes the enemy Nexus, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -552,7 +552,7 @@
       "universal": true,
       "champion": "base:champ_lio",
       "weight": 3,
-      "text": "Game Start: Create 2 Sparks in hand. When you cast a Spark, grant your weakest ally +1|+0.",
+      "text": "Game Start: Create 2 Sparks. When you cast a Spark, grant your weakest ally +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -661,7 +661,7 @@
       "universal": true,
       "champion": "base:champ_skarn",
       "weight": 3,
-      "text": "Game Start: Add 1 to cards discarded (for Skarn's level-up). When you discard a card, grant your weakest ally +2|+0.",
+      "text": "Game Start: Add 1 to cards discarded (Skarn's level-up). When you discard, weakest ally +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -732,7 +732,7 @@
       "universal": true,
       "champion": "base:champ_brisa",
       "weight": 3,
-      "text": "Game Start: Create a Ward in hand and add 1 Bond.",
+      "text": "Game Start: Create a Ward and add 1 Bond.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -818,7 +818,7 @@
       "universal": true,
       "champion": "base:champ_hollis",
       "weight": 3,
-      "text": "Game Start: Create a Waymarker Stone in hand. When you play a landmark, heal your Nexus 3.",
+      "text": "Game Start: Create a Waymarker Stone. When you play a landmark, heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -855,7 +855,7 @@
       "universal": true,
       "champion": "base:champ_vesna",
       "weight": 3,
-      "text": "Game Start: Create a Rummage in hand. When you discard a card, deal 2 to the enemy Nexus.",
+      "text": "Game Start: Create a Rummage. When you discard a card, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -886,7 +886,7 @@
       "universal": true,
       "champion": "base:champ_caius",
       "weight": 3,
-      "text": "Game Start: Add 1 Refraction and create a Spark in hand.",
+      "text": "Game Start: Add 1 Refraction and create a Spark.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1243,7 +1243,7 @@
       "universal": true,
       "champion": "base:champ_oswin",
       "weight": 3,
-      "text": "Game Start: Add 3 to cards Tossed (for Oswin's level-up). When you summon an ally with Deep, grant it +2|+2.",
+      "text": "Game Start: Add 3 to cards Tossed (Oswin's level-up). Deep allies you summon get +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",

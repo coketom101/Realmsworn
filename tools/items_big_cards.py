@@ -9,6 +9,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import card_wording  # noqa: E402  (texts in the words tools/card_wording.py --fix gives them)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "content/base/items/big_cards.json")
 LOOKS = os.path.join(ROOT, "tools/art/big_item_looks.json")
@@ -67,7 +70,7 @@ def build():
         it = {"id": iid, "name": name, "rarity": rarity, "applies_to": slots, "archetype": "big_cards", "text": text,
               "min_cost": BIG}
         it.update(extra)
-        items.append(it)
+        items.append(card_wording.reword(it, "items"))
         looks[iid] = look
     return {"schema_version": 1, "items": items}, looks
 

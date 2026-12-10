@@ -403,7 +403,7 @@
           ]
         }
       ],
-      "text": "Your allies have Aegis. Round Start: Grant your weakest ally Barrier. Level up: Barriers have broken 10 times.",
+      "text": "Allies have Aegis. Round Start: Grant your weakest ally Barrier. Level up: 10 Barriers broken.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -776,7 +776,7 @@
           ]
         }
       ],
-      "text": "Round Start: If your hand has 2 or fewer cards, grant your allies +1|+1 this round and your hand costs 1 less. Level up: you have kept your Vow 8 times.",
+      "text": "Round Start: With 2 or fewer cards in hand, allies +1|+1 this round, your hand costs 1 less. Level up: 8 Vows.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -836,7 +836,7 @@
           ]
         }
       ],
-      "text": "Round Start: If your hand has 2 or fewer cards, grant your allies +1|+1 this round, your hand costs 1 less and draw 1.",
+      "text": "Round Start: With 2 or fewer cards in hand, allies get +1|+1 this round, your hand costs 1 less and draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -885,7 +885,7 @@
         "motif": "lantern",
         "hue": 35
       },
-      "text": "When summoned: If your hand has 2 or fewer cards, grant me +1|+1.",
+      "text": "When summoned: If your hand has 2 or fewer cards, I get +1|+1.",
       "subtypes": [
         "pilgrim"
       ]
@@ -1003,7 +1003,7 @@
       "name": "Hospice of Mercy",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: With 2 or fewer cards in hand, heal your Nexus 2 and your allies 1, and grant your strongest ally +1|+0.",
+      "text": "Round Start: With 2 or fewer cards in hand, heal Nexus 2, allies 1, strongest ally +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1226,7 +1226,7 @@
           ]
         }
       ],
-      "text": "Round Start: Heal your Nexus 2. My Radiance bursts at 4 (deal 2 to all enemies). Level up: your Radiance has burst 3 times.",
+      "text": "Round Start: Heal your Nexus 2. My Radiance bursts at 4 (deal 2 to all enemies). Level up: 3 bursts.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1433,7 +1433,7 @@
       "type": "spell",
       "cost": 3,
       "speed": "fast",
-      "text": "Deal 1 to all enemies. Heal your allies 1 and your Nexus 1 for each enemy.",
+      "text": "Deal 1 to all enemies. Heal your allies 1 and your Nexus 1 per enemy.",
       "effects": [
         {
           "op": "heal",
@@ -1620,7 +1620,7 @@
           ]
         }
       ],
-      "text": "When another ally attacks while your Nexus is at half health or less, grant it +1|+0 and Lifesteal this round. Level up: 5 attacks at half health or less.",
+      "text": "When another ally attacks with your Nexus at half or less: +1|+0, Lifesteal this round. Level up: 5 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1688,7 +1688,7 @@
           ]
         }
       ],
-      "text": "When another ally attacks while your Nexus is at half health or less, grant it +2|+1 and Lifesteal this round.",
+      "text": "When another ally attacks with your Nexus at half or less, it gets +2|+1 and Lifesteal this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -1777,7 +1777,7 @@
         "motif": "banner",
         "hue": 25
       },
-      "text": "When summoned: If your Nexus is at half health or less, grant me +1|+1.",
+      "text": "When summoned: If your Nexus is at half health or less, I get +1|+1.",
       "subtypes": [
         "templar",
         "knight"
@@ -1854,7 +1854,7 @@
       "type": "spell",
       "cost": 3,
       "speed": "fast",
-      "text": "Grant an ally +3|+3 this round. If your Nexus is at half health or less, also grant it Barrier.",
+      "text": "Grant an ally +3|+3 this round. If your Nexus is at half or less, also Barrier.",
       "effects": [
         {
           "op": "buff",

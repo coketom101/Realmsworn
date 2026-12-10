@@ -110,7 +110,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus, Toss 1.",
+   "text": "Nexus Strike: Toss 1.",
    "rarity": "common",
    "region": "Saltspire",
    "art": {
@@ -143,7 +143,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus, draw 1.",
+   "text": "Nexus Strike: Draw 1.",
    "rarity": "rare",
    "region": "Saltspire",
    "art": {
@@ -221,7 +221,7 @@
      ]
     }
    ],
-   "text": "When an ally strikes the enemy Nexus, grant me +1|+0.",
+   "text": "When an ally strikes the enemy Nexus, I get +1|+0.",
    "rarity": "common",
    "region": "Saltspire",
    "art": {
@@ -255,7 +255,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus, reduce the cost of the costliest card in your hand by 1.",
+   "text": "Nexus Strike: Reduce the cost of the costliest card in your hand by 1.",
    "rarity": "rare",
    "region": "Saltspire",
    "art": {
@@ -362,7 +362,7 @@
      ]
     }
    ],
-   "text": "When I block: Toss 2 (not below 8 cards in your deck).",
+   "text": "Block: Toss 2 (not below 8 cards in your deck).",
    "rarity": "common",
    "region": "Saltspire",
    "art": {
@@ -456,7 +456,7 @@
      ]
     }
    ],
-   "text": "When summoned: Toss 4 (not below 8 cards in your deck). Then if your deck has 15 or fewer cards, deal 3 to all enemies.",
+   "text": "When summoned: Toss 4 (deck stays 8+). Then if your deck has 15 or less, 3 to all enemies.",
    "rarity": "legendary",
    "region": "Saltspire",
    "art": {
@@ -711,7 +711,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus, grant my other allies +1|+0 this round.",
+   "text": "Nexus Strike: Grant my other allies +1|+0 this round.",
    "rarity": "common",
    "region": "Saltspire",
    "art": {

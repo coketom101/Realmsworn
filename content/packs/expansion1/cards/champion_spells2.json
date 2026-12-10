@@ -78,7 +78,7 @@
           "amount": 1
         }
       ],
-      "text": "Create 2 Wet Inks in hand. Draw 1.",
+      "text": "Create 2 Wet Inks. Draw 1.",
       "region": "Starweald",
       "art": {
         "motif": "spiral",
@@ -106,7 +106,7 @@
           "card": "expansion1:settle_accounts"
         }
       ],
-      "text": "Grant an ally +2|+2. Create a Settle Accounts in hand.",
+      "text": "Grant an ally +2|+2. Create a Settle Accounts.",
       "region": "Hollowfen",
       "art": {
         "motif": "skull",
@@ -460,7 +460,7 @@
           "count": 2
         }
       ],
-      "text": "Create 2 Spare Cogs in hand.",
+      "text": "Create 2 Spare Cogs.",
       "region": "Gearhaven",
       "art": {
         "motif": "gear",

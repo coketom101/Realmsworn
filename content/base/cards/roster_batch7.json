@@ -288,7 +288,7 @@
           ]
         }
       ],
-      "text": "Round Start: If I'm your only ally, grant me +1|+1, add 1 Vigil and deal 1 to all enemies. When I block while alone, grant me +2|+0 this round and add 1 Vigil. Level up: 3 Vigil.",
+      "text": "Alone: Round Start: +1|+1, 1 Vigil, 1 to all enemies. Block: +2|+0 this round, 1 Vigil. Level up: 3 Vigil.",
       "champion": true,
       "level_up": {
         "counter": "vigil",
@@ -430,7 +430,7 @@
           ]
         }
       ],
-      "text": "While I'm your only ally: Round Start: +2|+0 and Barrier this round, 1 Vigil, deal 2 to all enemies. When I attack: Draw 1. When I block: +2|+0 this round, 1 Vigil. Level up: 6 Vigil.",
+      "text": "Alone: Round Start: +2|+0, Barrier this round, 1 Vigil, 2 to all enemies. Attack: Draw 1. Block: +2|+0, 1 Vigil. Level up: 6 Vigil.",
       "champion": true,
       "token": true,
       "art": {
@@ -478,7 +478,7 @@
           ]
         }
       ],
-      "text": "First Light: Grant me +1|+1.",
+      "text": "First Light: I get +1|+1.",
       "art": {
         "motif": "sun",
         "hue": 45
@@ -693,7 +693,7 @@
           ]
         }
       ],
-      "text": "When you play your first card each round, grant me +1|+0 this round and add 1 Dawn. Level up: 4 Dawns.",
+      "text": "When you play your first card each round, I get +1|+0 this round, add 1 Dawn. Level up: 4 Dawns.",
       "champion": true,
       "level_up": {
         "counter": "dawns",
@@ -764,7 +764,7 @@
           ]
         }
       ],
-      "text": "When you play your first card each round, grant all allies +1|+0 this round, draw 1 and add 1 Dawn. Level up: 8 Dawns.",
+      "text": "First card you play each round: Allies get +1|+0 this round, draw 1, add 1 Dawn. Level up: 8 Dawns.",
       "champion": true,
       "token": true,
       "art": {
@@ -962,7 +962,7 @@
           ]
         }
       ],
-      "text": "When summoned: Gain 1 mana gem. Level up: a round starts while I'm on the board and you have 9 or more mana gems.",
+      "text": "When summoned: Gain 1 mana gem. Level up: A round starts with me here and 9+ mana gems.",
       "champion": true,
       "level_up": {
         "counter": "high_ground",
@@ -1024,7 +1024,7 @@
           ]
         }
       ],
-      "text": "Round Start: Reduce the cost of the costliest card in your hand by 1. Level up: play a unit that costs 6 or more.",
+      "text": "Round Start: Your costliest card in hand costs 1 less. Level up: Play a unit that costs 6+.",
       "champion": true,
       "token": true,
       "art": {

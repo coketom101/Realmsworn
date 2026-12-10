@@ -68,7 +68,7 @@
           ]
         }
       ],
-      "text": "When summoned: Summon Shadow and Phoenix. Round Start: Your dogs gain 1 Devoted Everywhere. When I take damage: Deal 1 to the strongest enemy for each dog. Level up: Your dogs gained 4 Devoted.",
+      "text": "When summoned: Summon Shadow and Phoenix. Round Start: Dogs gain 1 Devoted Everywhere. Hurt: 1 per dog to the strongest. Level up: Dogs gain 4 Devoted.",
       "level_up": {
         "counter": "devotion",
         "at_least": 4,
@@ -166,7 +166,7 @@
           ]
         }
       ],
-      "text": "Round Start: Your dogs gain 2 Devoted Everywhere. When I take damage: Deal 2 to the strongest enemy for each dog. If you have no dogs, summon Shadow and Phoenix at Round End. Level up: Your dogs gained 12 Devoted.",
+      "text": "Round Start: Dogs gain 2 Devoted Everywhere. Hurt: 2 per dog to the strongest. Round End: No dogs: Summon Shadow and Phoenix. Level up: Dogs gain 12 Devoted.",
       "level_up": {
         "counter": "devotion",
         "at_least": 12,
@@ -272,7 +272,7 @@
           ]
         }
       ],
-      "text": "Round Start: Your dogs gain 3 Devoted Everywhere and Challenger this round. When I take damage: Deal 3 to the strongest enemy for each dog. Round End: If you have no dogs, summon Shadow and Phoenix.",
+      "text": "Round Start: Dogs gain 3 Devoted Everywhere, Challenger this round. Hurt: 3 per dog to the strongest. Round End: No dogs: Summon both.",
       "subtypes": [
         "kin"
       ],
@@ -567,7 +567,7 @@
           ]
         }
       ],
-      "text": "When summoned: If you have a dog, grant me +1|+1.",
+      "text": "When summoned: If you have a dog, I get +1|+1.",
       "rarity": "common",
       "region": "The Forgotten One",
       "subtypes": [
@@ -628,7 +628,7 @@
           ]
         }
       ],
-      "text": "If you have a dog, your dogs gain 2 Devoted Everywhere. If you have no dogs, summon Shadow and Phoenix.",
+      "text": "If you have a dog, dogs gain 2 Devoted Everywhere. If not, summon Shadow and Phoenix.",
       "champion_spell_of": "forgotten:emberlyn",
       "rarity": "epic",
       "region": "The Forgotten One",
@@ -1006,7 +1006,7 @@
           ]
         }
       ],
-      "text": "When you summon another ally, grant it +0|+1. When the enemy plays 2 cards, I snap into Grimlin and strike the strongest enemy. Level up: Snap 2 times.",
+      "text": "Summon another ally: +0|+1. The enemy plays 2 cards: I snap into Grimlin and hit the strongest. Level up: 2 snaps.",
       "level_up": {
         "counter": "tam_snaps",
         "at_least": 2,
@@ -1082,7 +1082,7 @@
           ]
         }
       ],
-      "text": "Round End: I calm down into Tamlin. Heal your allies and your Nexus 2, and draw 1 while your deck has 8+ cards. Level up: Snap 2 times.",
+      "text": "Round End: I calm into Tamlin. Heal allies and Nexus 2; draw 1 while your deck has 8+. Level up: Snap 2 times.",
       "level_up": {
         "counter": "tam_snaps",
         "at_least": 2,
@@ -1229,7 +1229,7 @@
           ]
         }
       ],
-      "text": "When you summon another ally, grant it +1|+1. When the enemy plays 2 cards, I snap into Grimlin Unleashed. Level up: Snap 5 times.",
+      "text": "Summon another ally: It gets +1|+1. The enemy plays 2 cards: I snap into Grimlin Unleashed. Level up: 5 snaps.",
       "level_up": {
         "counter": "tam_snaps",
         "at_least": 5,
@@ -1318,7 +1318,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+1. Round End: I calm down into Tamlin. Heal your allies and your Nexus 2, and draw 1 while your deck has 8+ cards. Level up: Snap 5 times.",
+      "text": "Attack: +1|+1. Round End: I calm into Tamlin. Heal allies and Nexus 2; draw 1 if deck has 8+. Level up: 5 snaps.",
       "level_up": {
         "counter": "tam_snaps",
         "at_least": 5,
@@ -1392,7 +1392,7 @@
           ]
         }
       ],
-      "text": "When you summon another ally, grant it +1|+1. When the enemy plays a card: Deal 2 to the strongest enemy and grant me +1|+0.",
+      "text": "Summon another ally: It gets +1|+1. The enemy plays a card: 2 to the strongest enemy, I get +1|+0.",
       "subtypes": [
         "kin",
         "household"
@@ -1563,7 +1563,7 @@
           ]
         }
       ],
-      "text": "When the enemy plays a card: Grant me +1|+0 this round.",
+      "text": "When the enemy plays a card: I get +1|+0 this round.",
       "rarity": "common",
       "region": "The Forgotten One",
       "subtypes": [
@@ -1629,7 +1629,7 @@
           "amount": 1
         }
       ],
-      "text": "Grant your champions Everywhere +1|+1 and draw 1. Tamlin's Patience runs out 1 play sooner.",
+      "text": "Champions get Everywhere +1|+1. Draw 1. Tamlin's Patience runs out 1 play sooner.",
       "champion_spell_of": "forgotten:tamlin",
       "rarity": "epic",
       "region": "The Forgotten One",
@@ -1846,7 +1846,7 @@
           ]
         }
       ],
-      "text": "When the enemy plays a spell: Grant me +1|+1.",
+      "text": "When the enemy plays a spell: I get +1|+1.",
       "rarity": "common",
       "region": "The Forgotten One",
       "subtypes": [
@@ -2243,7 +2243,7 @@
           ]
         }
       ],
-      "text": "When I arrive (summoned or levelled up) and Round Start: Build 2 random Gizmos. Then Evander joins me (summoned if he's not here). Level up: Evander joins me.",
+      "text": "When I arrive (summoned or levelled) and Round Start: Build 2 random Gizmos. Evander joins me. Level up: He joins.",
       "level_up": {
         "counter": "fused",
         "at_least": 1,
@@ -2438,7 +2438,7 @@
           ]
         }
       ],
-      "text": "Round Start: Build 2 random Gizmos. When you summon a Gizmo, paint a random Design on it and grant your Gizmos +1|+1.",
+      "text": "Round Start: Build 2 random Gizmos. You summon a Gizmo: A random Design on it, Gizmos +1|+1.",
       "subtypes": [
         "kin",
         "household"
@@ -2565,7 +2565,7 @@
           ]
         }
       ],
-      "text": "When you summon a Gizmo, paint a random Design on it. When Tad levels up, I grow into Evander, Art Director.",
+      "text": "When you summon a Gizmo, paint a Design on it. When Tad levels up, I become Evander.",
       "rarity": "epic",
       "region": "The Forgotten One",
       "subtypes": [
@@ -2845,7 +2845,7 @@
           ]
         }
       ],
-      "text": "Round End: Grant me +1|+1.",
+      "text": "Round End: I get +1|+1.",
       "rarity": "common",
       "region": "The Forgotten One",
       "subtypes": [
@@ -4024,7 +4024,7 @@
           ]
         }
       ],
-      "text": "When summoned and Round Start: Deal 2 to the strongest enemy and give it 1 Insisted. When an Insisted enemy dies, deal 2 to the enemy Nexus. Level up: 2 Insisted enemies died.",
+      "text": "When summoned and Round Start: 2 to the strongest enemy, 1 Insisted. Insisted dies: 2 to their Nexus. Level up: 2 Insisted die.",
       "level_up": {
         "counter": "insists",
         "at_least": 2,
@@ -4135,7 +4135,7 @@
           ]
         }
       ],
-      "text": "When summoned and Round Start: Deal 3 to the strongest enemy and give it 1 Insisted. Your Luxuries cost 1 less. When an Insisted enemy dies, deal 2 to the enemy Nexus. Level up: 4 Insisted enemies died.",
+      "text": "When summoned and Round Start: 3 to the strongest enemy, 1 Insisted. Luxuries cost 1 less. Insisted dies: 2 to their Nexus. Level up: 4 Insisted die.",
       "level_up": {
         "counter": "insists",
         "at_least": 4,
@@ -4231,7 +4231,7 @@
           ]
         }
       ],
-      "text": "Round Start: Give every enemy 1 Insisted and deal 3 to the strongest. Your Luxuries cost 1 less. When an Insisted enemy dies, grant me +1|+1 and deal 2 to the enemy Nexus.",
+      "text": "Round Start: Every enemy 1 Insisted, 3 to the strongest. Luxuries cost 1 less. Insisted dies: +1|+1, 2 to Nexus.",
       "subtypes": [
         "kin",
         "household"
@@ -4677,7 +4677,7 @@
           ]
         }
       ],
-      "text": "When summoned: Give the strongest enemy 1 Insisted. Advance your landmarks' Countdowns by 1.",
+      "text": "When summoned: Give the strongest enemy 1 Insisted. Advance landmark Countdowns 1.",
       "rarity": "common",
       "region": "The Forgotten One",
       "subtypes": [
@@ -4843,7 +4843,7 @@
           ]
         }
       ],
-      "text": "When the enemy plays a spell: Grant me +1|+1.",
+      "text": "When the enemy plays a spell: I get +1|+1.",
       "reward_pool": true,
       "rarity": "common",
       "region": "The Forgotten One",

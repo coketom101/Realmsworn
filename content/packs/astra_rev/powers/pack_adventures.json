@@ -5,7 +5,7 @@
       "id": "astra_rev:boss_end_of_days",
       "name": "The End of Days",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Grant your strongest ally +1|+1. At half health: Summon The Last Star and heal your Nexus 6.",
+      "text": "Boss power. Round Start: Strongest ally +1|+1. Half health: Summon The Last Star, heal Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",

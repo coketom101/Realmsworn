@@ -5,7 +5,7 @@
    "id": "beyond:miniboss_snatch_and_run",
    "name": "Snatch and Run",
    "rarity": "rare",
-   "text": "Miniboss power. When an ally strikes the enemy Nexus, create a Hoard Coin in hand.",
+   "text": "Miniboss power. When an ally strikes the enemy Nexus, create a Hoard Coin.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -90,7 +90,7 @@
    "id": "beyond:miniboss_hoard_court",
    "name": "Hoard Court",
    "rarity": "rare",
-   "text": "Miniboss power. Round Start: Create a Hoard Coin in hand. Your weakest ally gets +0|+2.",
+   "text": "Miniboss power. Round Start: Create a Hoard Coin. Your weakest ally gets +0|+2.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -337,7 +337,7 @@
    "id": "beyond:miniboss_bad_fortune",
    "name": "Bad Fortune",
    "rarity": "rare",
-   "text": "Miniboss power. Round Start: Your strongest ally gets +1|+1. The strongest enemy gets -1|-0 this round.",
+   "text": "Miniboss power. Round Start: Strongest ally +1|+1; strongest enemy -1|-0 this round.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1104,7 +1104,7 @@
    "id": "beyond:boss_mother_of_broods",
    "name": "Mother of Broods",
    "rarity": "legendary",
-   "text": "Boss power. Round Start: Your strongest ally gets +1|+0. At half health: Summon a Drake Egg and two Ember Whelps.",
+   "text": "Boss power. Round Start: Strongest ally +1|+0. Half health: Summon a Drake Egg and two Ember Whelps.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1139,7 +1139,7 @@
    "id": "beyond:boss_voice_of_the_moot",
    "name": "Voice of the Moot",
    "rarity": "legendary",
-   "text": "Boss power. Round Start: Your strongest ally gets +1|+1 and Breath. At half health: Summon two Clan Drakes. At a quarter health: Deal 2 to all enemies.",
+   "text": "Boss power. Round Start: Strongest ally +1|+1 and Breath. Half: Two Clan Drakes. Quarter: 2 to all enemies.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1206,7 +1206,7 @@
    "id": "beyond:boss_open_the_cages",
    "name": "Open the Cages",
    "rarity": "legendary",
-   "text": "Boss power. Round Start: Your strongest ally gets +1|+1. At half health: Summon a Laughing Hyena. Heal 3 Nexus.",
+   "text": "Boss power. Round Start: Strongest ally +1|+1. Half health: Summon a Laughing Hyena, heal Nexus 3.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1241,7 +1241,7 @@
    "id": "beyond:boss_endless_lullaby",
    "name": "The Endless Lullaby",
    "rarity": "legendary",
-   "text": "Boss power. Round Start: Your allies get +0|+1. At half health: Put the strongest enemy to Sleep. At a quarter health: Put every enemy to Sleep.",
+   "text": "Boss power. Round Start: Allies +0|+1. Half health: Strongest enemy Sleeps. Quarter: Every enemy Sleeps.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1312,7 +1312,7 @@
    "id": "beyond:boss_fixers_cut",
    "name": "The Fixer's Cut",
    "rarity": "legendary",
-   "text": "Boss power. Round Start: Your weakest ally gets +1|+1. At half health: Summon a Guard Unit Mk I and a Scout Drone.",
+   "text": "Boss power. Round Start: Weakest ally +1|+1. Half health: Summon a Guard Unit Mk I, Scout Drone.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1346,7 +1346,7 @@
    "id": "beyond:boss_every_copy_at_once",
    "name": "Every Copy at Once",
    "rarity": "legendary",
-   "text": "Boss power. Round Start: Summon a Sync Node. At half health: Allies get +1|+1 and SpellShield. At a quarter health: Summon a Mega Mech.",
+   "text": "Boss power. Round Start: Sync Node. Half health: Allies +1|+1, SpellShield. Quarter: Summon a Mega Mech.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1411,7 +1411,7 @@
    "id": "beyond:boss_herd_lords_charge",
    "name": "Herd-Lord's Charge",
    "rarity": "legendary",
-   "text": "Boss power. Round Start: Your strongest ally gets +1|+0 and Overwhelm. At half health: Summon two Titan Foals.",
+   "text": "Boss power. Round Start: Strongest ally +1|+0, Overwhelm. Half health: Summon two Titan Foals.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1448,7 +1448,7 @@
    "id": "beyond:boss_spine_awakens",
    "name": "The Spine Awakens",
    "rarity": "legendary",
-   "text": "Boss power. Round Start: Summon a Titan Foal. Your strongest ally gets +1|+1. At half health: Summon a Spine Titan. At a quarter health: Deal 2 to all enemies. Allies get +2|+2.",
+   "text": "Boss power. Round Start: Titan Foal; strongest ally +1|+1. Half: Spine Titan. Quarter: 2 to all enemies, allies +2|+2.",
    "abilities": [
     {
      "trigger": "round_start",

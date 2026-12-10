@@ -5,7 +5,7 @@
       "id": "astra_torment:boss_crown_of_thorns",
       "name": "Crown of Thorns",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Deal 1 to the enemy Nexus. At half health: Summon a Torment Colossus. Allies get Fearsome.",
+      "text": "Boss power. Round Start: 1 to the enemy Nexus. Half health: Torment Colossus; allies get Fearsome.",
       "abilities": [
         {
           "trigger": "round_start",

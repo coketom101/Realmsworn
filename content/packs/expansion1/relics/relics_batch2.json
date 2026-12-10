@@ -7,7 +7,7 @@
       "rarity": "common",
       "archetype": "talisman",
       "universal": true,
-      "text": "Game Start: Create a Talisman in hand.",
+      "text": "Game Start: Create a Talisman.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -281,7 +281,7 @@
       "rarity": "epic",
       "archetype": "knots",
       "universal": true,
-      "text": "When you play a Knot, deal 1 to all enemies, then grant all allies +1|+1 this round and your weakest +1|+1 for good.",
+      "text": "When you play a Knot: 1 to all enemies, allies +1|+1 this round, weakest +1|+1 for good.",
       "abilities": [
         {
           "trigger": "knot_played",
@@ -761,7 +761,7 @@
       "rarity": "common",
       "archetype": "steal",
       "universal": true,
-      "text": "Game Start: Create a Light Fingers in hand.",
+      "text": "Game Start: Create a Light Fingers.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -933,7 +933,7 @@
       "rarity": "common",
       "archetype": "removal",
       "universal": true,
-      "text": "Game Start: Create a Wanted Poster in hand.",
+      "text": "Game Start: Create a Wanted Poster.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1244,7 +1244,7 @@
       "rarity": "epic",
       "archetype": "ramp",
       "universal": true,
-      "text": "Round Start: Create a Fleeting Clockspring in hand.",
+      "text": "Round Start: Create a Fleeting Clockspring.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1300,7 +1300,7 @@
       "rarity": "rare",
       "archetype": "self_damage",
       "universal": true,
-      "text": "When an ally survives damage, the Reach takes its tithe: it gets +1|+0, the enemy Nexus loses 1 and yours heals 1.",
+      "text": "When an ally survives damage, it gets +1|+0; deal 1 to the enemy Nexus and heal yours 1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -1402,7 +1402,7 @@
       "rarity": "legendary",
       "archetype": "talisman",
       "universal": true,
-      "text": "Round Start: Create a Talisman in hand. Your Talismans roll with 2 more Luck.",
+      "text": "Round Start: Create a Talisman. Your Talismans roll with 2 more Luck.",
       "abilities": [
         {
           "trigger": "round_start",

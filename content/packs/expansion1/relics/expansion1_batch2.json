@@ -5,7 +5,7 @@
       "id": "expansion1:relic_wax_sealed_contract",
       "name": "Wax-Sealed Contract",
       "rarity": "epic",
-      "text": "Severine only. Round Start: Grant your champions Everywhere +1|+1 for each Debt you owe.",
+      "text": "Severine only. Round Start: Grant your champions Everywhere +1|+1 per Debt you owe.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -71,7 +71,7 @@
       "id": "expansion1:relic_makers_thumbprint",
       "name": "Maker's Thumbprint",
       "rarity": "epic",
-      "text": "Nim only. Round Start: Your champions gain Barrier, Elusive, Lifesteal, Overwhelm or Quick Attack (at random) this round.",
+      "text": "Nim only. Round Start: Champions get Barrier, Elusive, Lifesteal, Overwhelm or Quick Attack this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -130,7 +130,7 @@
       "id": "expansion1:relic_waxed_grafting_twine",
       "name": "Waxed Grafting Twine",
       "rarity": "epic",
-      "text": "Sola only. Round Start: Create a Fleeting Grafting Knife in hand.",
+      "text": "Sola only. Round Start: Create a Fleeting Grafting Knife.",
       "abilities": [
         {
           "trigger": "round_start",

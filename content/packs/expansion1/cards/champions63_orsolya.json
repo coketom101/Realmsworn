@@ -32,7 +32,7 @@
           ]
         }
       ],
-      "text": "Partners with Imre. When summoned: Create an Imre in hand. Level up: Partners have joined once.",
+      "text": "Partners with Imre. When summoned: Create an Imre. Level up: Partners have joined once.",
       "level_up": {
         "counter": "fused",
         "at_least": 1,
@@ -93,7 +93,7 @@
           ]
         }
       ],
-      "text": "Partners with Imre. Round Start: Grant your Partners Everywhere +1|+1 and create an Imre in hand. Level up: Partners have joined 3 times.",
+      "text": "Partners with Imre. Round Start: Partners Everywhere +1|+1, create an Imre. Level up: Partners join 3 times.",
       "level_up": {
         "counter": "fused",
         "at_least": 3,
@@ -161,7 +161,7 @@
           ]
         }
       ],
-      "text": "Partners with Imre. Round Start: Grant your Partners Everywhere +2|+2. When I attack: Deal 2 to all enemies.",
+      "text": "Partners with Imre. Round Start: Grant your Partners Everywhere +2|+2. Attack: Deal 2 to all enemies.",
       "subtypes": [
         "smith"
       ],
@@ -347,7 +347,7 @@
           ]
         }
       ],
-      "text": "Partners with Grate Hound. Last Breath: Create a Grate Hound in hand.",
+      "text": "Partners with Grate Hound. Last Breath: Create a Grate Hound.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -398,7 +398,7 @@
           "card": "expansion1:imre"
         }
       ],
-      "text": "Create an Imre in hand.",
+      "text": "Create an Imre.",
       "rarity": "common",
       "region": "Cinderholt",
       "art": {
@@ -590,7 +590,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create an Anvil Twin in hand.",
+      "text": "When summoned: Create an Anvil Twin.",
       "rarity": "common",
       "region": "Cinderholt",
       "subtypes": [
@@ -676,7 +676,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create an Ash Pup in hand.",
+      "text": "Round Start: Create an Ash Pup.",
       "rarity": "common",
       "region": "Cinderholt",
       "support_of": "expansion1:champ_orsolya",

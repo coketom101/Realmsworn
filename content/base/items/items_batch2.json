@@ -9,7 +9,7 @@
         "unit"
       ],
       "archetype": "self_damage",
-      "text": "When summoned: Grant me +2|+1, then deal 1 to me.",
+      "text": "When summoned: I get +2|+1, then deal 1 to me.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -127,7 +127,7 @@
         "spell"
       ],
       "archetype": "spells",
-      "text": "Also deal 1 to the enemy Nexus and create a Spark in hand.",
+      "text": "Also deal 1 to the enemy Nexus and create a Spark.",
       "effects": [
         {
           "op": "damage",
@@ -187,7 +187,7 @@
         "unit"
       ],
       "archetype": "evasion",
-      "text": "Elusive. When I strike the enemy Nexus, grant your champions +1|+0.",
+      "text": "Elusive. Nexus Strike: Grant your champions +1|+0.",
       "keywords": [
         "elusive"
       ],
@@ -217,7 +217,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "When summoned: Add 1 Ascension. When I strike: Grant me +1|+0.",
+      "text": "When summoned: Add 1 Ascension. Strike: I get +1|+0.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -254,7 +254,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "When I attack: Add 1 Pride and grant me +1|+0 this round.",
+      "text": "Attack: Add 1 Pride and I get +1|+0 this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -373,7 +373,7 @@
         "unit"
       ],
       "archetype": "self_damage",
-      "text": "When I survive damage, add 1 Rage and grant me +1|+0.",
+      "text": "When I survive damage, add 1 Rage and I get +1|+0.",
       "abilities": [
         {
           "trigger": "on_survive_damage",
@@ -456,7 +456,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "When summoned: Foresee 2 and grant me +1|+1.",
+      "text": "When summoned: Foresee 2 and I get +1|+1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -509,7 +509,7 @@
         "unit"
       ],
       "archetype": "bulwark",
-      "text": "When I block: Grant me +0|+2 and Barrier this round.",
+      "text": "Block: I get +0|+2 and Barrier this round.",
       "abilities": [
         {
           "trigger": "on_block",
@@ -542,7 +542,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "When I attack: Add 1 Command and grant me +1|+0 this round.",
+      "text": "Attack: Add 1 Command and I get +1|+0 this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -574,7 +574,7 @@
         "unit"
       ],
       "archetype": "discard",
-      "text": "When you discard a card, grant me +1|+0.",
+      "text": "When you discard a card, I get +1|+0.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -601,7 +601,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "When summoned: Add 1 mask worn and grant me +1|+1.",
+      "text": "When summoned: Add 1 mask worn and I get +1|+1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -705,7 +705,7 @@
         "unit"
       ],
       "archetype": "revive",
-      "text": "When summoned: If an ally has died this battle, grant me +2|+2.",
+      "text": "When summoned: If an ally has died this battle, I get +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -742,7 +742,7 @@
         "landmark"
       ],
       "archetype": "landmarks",
-      "text": "Countdown -1. When played: Create a Waymarker Stone in hand.",
+      "text": "Countdown -1. When played: Create a Waymarker Stone.",
       "countdown": -1,
       "abilities": [
         {
@@ -865,7 +865,7 @@
         "unit"
       ],
       "archetype": "swarm",
-      "text": "When summoned: Add 1 Harmony and grant me +1|+0.",
+      "text": "When summoned: Add 1 Harmony and I get +1|+0.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1007,7 +1007,7 @@
         "unit"
       ],
       "archetype": "self_damage",
-      "text": "When summoned: Pay 2 from your Nexus and grant me +2|+2.",
+      "text": "When summoned: Pay 2 from your Nexus and I get +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1068,7 +1068,7 @@
         "unit"
       ],
       "archetype": "evasion",
-      "text": "Fearsome. When I strike the enemy Nexus, add 1 Dread.",
+      "text": "Fearsome. Nexus Strike: Add 1 Dread.",
       "keywords": [
         "fearsome"
       ],
@@ -1123,7 +1123,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "Augment. When summoned: Create a Spark in hand.",
+      "text": "Augment. When summoned: Create a Spark.",
       "keywords": [
         "augment"
       ],
@@ -1180,7 +1180,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "When summoned: Create a Fleeting Turning Tide in hand.",
+      "text": "When summoned: Create a Fleeting Turning Tide.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1233,7 +1233,7 @@
         "champion"
       ],
       "archetype": "evasion",
-      "text": "Elusive. When I strike the enemy Nexus, draw 1. Once per round.",
+      "text": "Elusive. Nexus Strike: Draw 1. Once per round.",
       "keywords": [
         "elusive"
       ],
@@ -1261,7 +1261,7 @@
         "champion"
       ],
       "archetype": "bulwark",
-      "text": "+0|+2, Tough. When I block: Grant me +2|+0 this round and heal me 3.",
+      "text": "+0|+2, Tough. Block: I get +2|+0 this round and heal me 3.",
       "health": 2,
       "keywords": [
         "tough"
@@ -1299,7 +1299,7 @@
         "unit"
       ],
       "archetype": "death",
-      "text": "Deathless. When I refuse to die, grant me +2|+2.",
+      "text": "Deathless. When I refuse to die, I get +2|+2.",
       "keywords": [
         "deathless"
       ],
@@ -1335,7 +1335,7 @@
         "champion"
       ],
       "archetype": "removal",
-      "text": "Challenger. When I kill a unit, grant me +1|+1.",
+      "text": "Challenger. When I kill a unit, I get +1|+1.",
       "keywords": [
         "challenger"
       ],
@@ -1363,7 +1363,7 @@
         "champion"
       ],
       "archetype": "assault",
-      "text": "Quick Attack. When I attack: Deal 1 to the weakest enemy.",
+      "text": "Quick Attack. Attack: Deal 1 to the weakest enemy.",
       "keywords": [
         "quick_attack"
       ],
@@ -1404,7 +1404,7 @@
         "champion"
       ],
       "archetype": "healing",
-      "text": "Lifesteal. When I strike the enemy Nexus, heal your allies 1.",
+      "text": "Lifesteal. Nexus Strike: Heal your allies 1.",
       "keywords": [
         "lifesteal"
       ],
@@ -1904,7 +1904,7 @@
         "champion"
       ],
       "archetype": "assault",
-      "text": "When I attack: Grant your attacking allies Quick Attack this round.",
+      "text": "Attack: Grant your attacking allies Quick Attack this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -3073,7 +3073,7 @@
         "unit"
       ],
       "archetype": "swarm",
-      "text": "When summoned: If you have 3 or more other allies, grant me +2|+2.",
+      "text": "When summoned: If you have 3 or more other allies, I get +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3130,7 +3130,7 @@
         "champion"
       ],
       "archetype": "healing",
-      "text": "When you heal an ally or your Nexus, grant me +1|+0.",
+      "text": "When you heal an ally or your Nexus, I get +1|+0.",
       "abilities": [
         {
           "trigger": "you_heal",
@@ -3234,7 +3234,7 @@
         "unit"
       ],
       "archetype": "discard",
-      "text": "When summoned: Discard your cheapest card to grant me +3|+3.",
+      "text": "When summoned: Discard your cheapest card to I get +3|+3.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3307,7 +3307,7 @@
         "champion"
       ],
       "archetype": "thievery",
-      "text": "When you steal a card or unit, grant me +1|+1.",
+      "text": "When you steal a card or unit, I get +1|+1.",
       "abilities": [
         {
           "trigger": "you_steal",
@@ -3371,7 +3371,7 @@
         "unit"
       ],
       "archetype": "death",
-      "text": "When summoned: Grant me +1|+1 for each ally that died this battle (up to 5).",
+      "text": "When summoned: I get +1|+1 per ally that died this battle (up to 5).",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3458,7 +3458,7 @@
         "unit"
       ],
       "archetype": "evasion",
-      "text": "When I strike the enemy Nexus, grant me +1|+1.",
+      "text": "Nexus Strike: I get +1|+1.",
       "abilities": [
         {
           "trigger": "on_nexus_strike",
@@ -3483,7 +3483,7 @@
         "champion"
       ],
       "archetype": "bulwark",
-      "text": "+0|+2. When I block: Heal your Nexus 2.",
+      "text": "+0|+2. Block: Heal your Nexus 2.",
       "health": 2,
       "abilities": [
         {
@@ -3506,7 +3506,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "When I attack: Grant me +2|+0 this round.",
+      "text": "Attack: I get +2|+0 this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -3530,7 +3530,7 @@
         "champion"
       ],
       "archetype": "assault",
-      "text": "When I strike the enemy Nexus, Rally. Once per round.",
+      "text": "Nexus Strike: Rally. Once per round.",
       "abilities": [
         {
           "trigger": "on_nexus_strike",
@@ -3553,7 +3553,7 @@
         "unit"
       ],
       "archetype": "giants",
-      "text": "When summoned: If I cost 5 or more, grant me +2|+2 and Overwhelm.",
+      "text": "When summoned: If I cost 5 or more, I get +2|+2 and Overwhelm.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3617,7 +3617,7 @@
         "unit"
       ],
       "archetype": "lockdown",
-      "text": "When I block: Frostbite the attacker.",
+      "text": "Block: Frostbite the attacker.",
       "abilities": [
         {
           "trigger": "on_block",
@@ -3638,7 +3638,7 @@
         "unit"
       ],
       "archetype": "equipment",
-      "text": "When summoned: Create an Iron Edge in hand.",
+      "text": "When summoned: Create an Iron Edge.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -3905,7 +3905,7 @@
         "champion"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Summon the first Soldier costing 3 or less from your deck.",
+      "text": "Attack: Summon the first Soldier costing 3 or less from your deck.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -3938,7 +3938,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When another allied Wraith dies, grant me +1|+1.",
+      "text": "When another allied Wraith dies, I get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -3977,7 +3977,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Drain 1 from the enemy Nexus for each allied Wraith.",
+      "text": "When summoned: Drain 1 from the enemy Nexus per allied Wraith.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -4055,7 +4055,7 @@
         "champion"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Grant your attacking Beasts Overwhelm and +1|+0 this round.",
+      "text": "Attack: Grant your attacking Beasts Overwhelm and +1|+0 this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -4147,7 +4147,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Grant me +1|+1 for each other allied Construct.",
+      "text": "When summoned: I get +1|+1 per other allied Construct.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -4238,7 +4238,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I strike the enemy Nexus: Grant your other Pirates +1|+0.",
+      "text": "Nexus Strike: Grant your other Pirates +1|+0.",
       "abilities": [
         {
           "trigger": "on_nexus_strike",
@@ -4346,7 +4346,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I die: Deal 1 to all enemies for each other allied Elemental.",
+      "text": "When I die: Deal 1 to all enemies per other allied Elemental.",
       "abilities": [
         {
           "trigger": "on_death",
@@ -4604,7 +4604,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Create a random Celestial in hand that costs 4 or less.",
+      "text": "When summoned: Create a random Celestial that costs 4 or less.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -4808,7 +4808,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Deal 1 to the weakest enemy for each allied Hunter.",
+      "text": "When summoned: Deal 1 per allied Hunter to the weakest enemy.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -4872,7 +4872,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Give the strongest enemy -1|-0 for each allied Witch.",
+      "text": "When summoned: Give the strongest enemy -1|-0 per allied Witch.",
       "abilities": [
         {
           "trigger": "on_summon",

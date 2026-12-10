@@ -275,7 +275,7 @@
           ]
         }
       ],
-      "text": "When I attack: Give the strongest enemy Detention. Level up: you've given 7 Detentions.",
+      "text": "Attack: Give the strongest enemy Detention. Level up: you've given 7 Detentions.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -325,7 +325,7 @@
           ]
         }
       ],
-      "text": "When I attack: Give the strongest enemy Detention and grant your allies +1|+0 this round.",
+      "text": "Attack: Give the strongest enemy Detention and grant your allies +1|+0 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -611,7 +611,7 @@
           ]
         }
       ],
-      "text": "When you summon a Psi ally, deal 2 to the strongest enemy. Round Start: The strongest enemy gets -2|-0 this round.",
+      "text": "You summon a Psi ally: 2 to the strongest enemy. Round Start: The strongest enemy gets -2|-0 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -740,7 +740,7 @@
       "name": "Council Room",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: Create a Council Treasurer in hand.",
+      "text": "Round Start: Create a Council Treasurer.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -836,7 +836,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Council Treasurer in hand. Level up: your Council allies have grown 12 times.",
+      "text": "Round Start: Create a Council Treasurer. Level up: your Council allies have grown 12 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -894,7 +894,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Council Treasurer in hand. When you summon another Council ally, grant your other allies +1|+0.",
+      "text": "Round Start: Create a Council Treasurer. When you summon another Council ally, grant your other allies +1|+0.",
       "champion": true,
       "token": true,
       "art": {

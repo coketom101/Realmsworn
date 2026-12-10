@@ -39,6 +39,18 @@ const TERMS = {
 	"Level up": "When this condition is met, the champion on the board becomes its stronger levelled form.",
 	"Round Start": "Happens as each round begins, after both players refill their mana.",
 	"Round End": "Happens as each round ends, before temporary effects wear off.",
+	# Short trigger headers (2026-12-10, card text pass: tools/card_wording.py R5).
+	"Attack": "Happens when this unit attacks.",
+	"Block": "Happens when this unit blocks.",
+	"Strike": "Happens when this unit deals damage in combat.",
+	"Nexus Strike": "Happens when this unit deals combat damage to the enemy Nexus.",
+	"Half health": "Happens once, when this side's Nexus first falls to half its health or less.",
+	"Half": "Happens once, when this side's Nexus first falls to half its health or less.",
+	"Quarter": "Happens once, when this side's Nexus first falls to a quarter of its health or less.",
+	# Cards whose full rules live here so the card itself stays short.
+	"Chime": "When drawn, a Chime rings, pulls another Chime from your deck to ring too, and you draw again. Each ring does one at random: strongest ally +2|+2; all allies +0|+1; a random ally gets a random keyword; heal your Nexus 2 and refill 1 mana; deal 2 to a random enemy; or a card in hand costs 1 less.",
+	"Talisman": "Free when drawn while you have an ally on the board, and you draw another card. It rolls a rarity: an ally gets +1|+1 and a keyword, up to +4|+4, 3 keywords and Barrier.",
+	"Notebook": "The enemy keywords you have Studied. Antidote and the Lab Bench use them.",
 }
 
 static var _cache = {}   # palette + names -> [RegEx for names, palette colours]

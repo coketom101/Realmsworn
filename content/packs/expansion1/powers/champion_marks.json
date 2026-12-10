@@ -224,7 +224,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play your 3rd card in a round, grant all allies +1|+1 this round and your champions +1|+0 for good.",
+   "text": "Your 3rd card each round: allies +1|+1 this round, champions +1|+0 for good.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -516,7 +516,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When the Wheel turns to Winter, Frostbite all enemies. When it turns to Autumn, grant all allies +1|+0.",
+   "text": "When the Wheel turns to Winter, Frostbite all enemies. To Autumn: allies +1|+0.",
    "abilities": [
     {
      "trigger": "season_turns",
@@ -1165,7 +1165,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Game Start: Create a random Rune in hand. It costs 1 less.",
+   "text": "Game Start: Create a random Rune. It costs 1 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1357,7 +1357,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Game Start: Create a Rough Blade in hand. It costs 1 less.",
+   "text": "Game Start: Create a Rough Blade. It costs 1 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1381,7 +1381,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Game Start: Create an Ingot in hand. It costs 0.",
+   "text": "Game Start: Create an Ingot. It costs 0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1813,7 +1813,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When one of your countdowns ends: Create a Glacier Tomb in hand. Your Glacier Tombs in hand cost 4 less.",
+   "text": "When one of your countdowns ends: Create a Glacier Tomb. Your Glacier Tombs in hand cost 4 less.",
    "abilities": [
     {
      "trigger": "ally_countdown_completes",
@@ -2403,7 +2403,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant all allies +1|+1 for each Jackpot you have hit.",
+   "text": "Round Start: Grant all allies +1|+1 per Jackpot you have hit.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2650,7 +2650,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a card after your 2nd in a round, deal 1 to the enemy Nexus and grant your champions +1|+0.",
+   "text": "Each card after your 2nd in a round: 1 to the enemy Nexus, champions +1|+0.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -2916,7 +2916,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a card On the Beat, grant all allies +1|+0 this round. Drumroll: Grant them Overwhelm this round.",
+   "text": "When you play a card On the Beat, allies +1|+0 this round. Drumroll: Overwhelm this round.",
    "abilities": [
     {
      "trigger": "on_beat",
@@ -3085,7 +3085,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Rivalry and Challenger, then name its rival: the strongest enemy becomes Vulnerable.",
+   "text": "Allies you summon get Rivalry and Challenger; the strongest enemy turns rival and Vulnerable.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -3436,7 +3436,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Gain 1 mana for each 5 Treasury.",
+   "text": "Round Start: Gain 1 mana per 5 Treasury.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -3755,7 +3755,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Forge all equipped allies by 1 for every 2 quenches.",
+   "text": "Round Start: Forge all equipped allies by 1 per 2 quenches.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -3782,7 +3782,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: Deal 1 to all enemies for each equipped ally, up to 3.",
+   "text": "Round End: Deal 1 to all enemies per equipped ally, up to 3.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -3819,7 +3819,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When summoned: Your Exhibit allies get +1|+1 for every 4 different cards you have played.",
+   "text": "When summoned: Your Exhibit allies get +1|+1 per 4 different cards you have played.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -3992,7 +3992,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When summoned: Your allies get +1|+1 for each Ring.",
+   "text": "When summoned: Your allies get +1|+1 per Ring.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -4551,7 +4551,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Create a random Veiled card in hand. When an ally unveils: Draw 1.",
+   "text": "Round Start: Create a random Veiled card. When an ally unveils: Draw 1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -4601,7 +4601,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant your Kindred Everywhere +1|+1 and create a Pine Kit in hand.",
+   "text": "Round Start: Grant your Kindred Everywhere +1|+1 and create a Pine Kit.",
    "abilities": [
     {
      "trigger": "round_start",

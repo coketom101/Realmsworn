@@ -201,7 +201,7 @@
           ]
         }
       ],
-      "text": "Your Fickle units never leave you. When summoned: Summon two Bog Mites for the enemy. Units that cross over to you get +2|+2. Level up: 2 units cross over.",
+      "text": "Your Fickle units stay. When summoned: Give the enemy two Bog Mites. Crossers get +2|+2. Level up: 2 cross.",
       "champion": true,
       "fickle_anchor": true,
       "level_up": {
@@ -256,7 +256,7 @@
           ]
         }
       ],
-      "text": "Your Fickle units never leave you. Round Start: The weakest enemy gets Fickle; summon a Bog Mite for them. Units that cross over get +3|+3. Level up: 4 cross over.",
+      "text": "Your Fickle units stay. Round Start: Weakest enemy gets Fickle and a Bog Mite. Crossers +3|+3. Level up: 4 cross.",
       "champion": true,
       "token": true,
       "fickle_anchor": true,
@@ -314,7 +314,7 @@
           ]
         }
       ],
-      "text": "When one of your Reflections shatters, grant me +1|+1.",
+      "text": "When one of your Reflections shatters, I get +1|+1.",
       "art": {
         "motif": "mirror",
         "hue": 210
@@ -428,7 +428,7 @@
           ]
         }
       ],
-      "text": "When one of your Reflections shatters, grant me +1|+1. Level up: 3 of your Reflections shattered.",
+      "text": "When one of your Reflections shatters, I get +1|+1. Level up: 3 of your Reflections shattered.",
       "champion": true,
       "level_up": {
         "counter": "reflections_shattered",
@@ -472,7 +472,7 @@
           ]
         }
       ],
-      "text": "Round Start: Your weakest ally casts its Reflection. When one of your Reflections shatters, deal 1 to the enemy Nexus. Level up: 8 of your Reflections shattered.",
+      "text": "Round Start: Your weakest ally casts its Reflection. A Reflection shatters: 1 to the enemy Nexus. Level up: 8 Reflections shatter.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -545,7 +545,7 @@
           }
         }
       ],
-      "text": "Your Fickle units never leave you. Round Start: Weakest and strongest enemies get Fickle; summon them a Bog Mite. Units that cross over get +3|+3 (once a round, draw 1).",
+      "text": "Your Fickle units stay. Round Start: Weakest and strongest enemies get Fickle and a Bog Mite. Crossers +3|+3, draw 1 (once a round).",
       "champion": true,
       "token": true,
       "fickle_anchor": true,
@@ -590,7 +590,7 @@
           ]
         }
       ],
-      "text": "Round Start: Your weakest and strongest allies cast their Reflections. When one of your Reflections shatters, deal 1 to the enemy Nexus.",
+      "text": "Round Start: Your weakest and strongest allies cast Reflections. One shatters: 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {

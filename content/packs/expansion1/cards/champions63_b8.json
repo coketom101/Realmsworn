@@ -46,7 +46,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Glacier Tomb in hand. Your Glacier Tombs in hand cost 4 less. When you Frostbite an enemy: Melt 1. Level up: 2 of your giants rise.",
+      "text": "When summoned: Create a Glacier Tomb. Tombs cost 4 less. Frostbite an enemy: Melt 1. Level up: 2 giants rise.",
       "level_up": {
         "counter": "giants_risen",
         "at_least": 2,
@@ -125,7 +125,7 @@
           ]
         }
       ],
-      "text": "When I level up: Raise Hrimgard and create a Glacier Tomb. Round Start: Frostbite the strongest enemy. When you Frostbite an enemy: Melt 1. Level up: Hrimgard wakes.",
+      "text": "When I level up: Raise Hrimgard, create a Glacier Tomb. Round Start: Frostbite the strongest. Frostbite: Melt 1. Level up: Hrimgard wakes.",
       "level_up": {
         "counter": "colossus_woken",
         "at_least": 1,
@@ -185,7 +185,7 @@
           ]
         }
       ],
-      "text": "Round Start: Frostbite the 2 strongest enemies. When you Frostbite an enemy: Melt 1. With me here, an awake Hrimgard wins if the enemy deck has 3 or fewer cards.",
+      "text": "Round Start: Frostbite the 2 strongest. Frostbite: Melt 1. Awake Hrimgard wins at 3 or fewer enemy deck cards.",
       "subtypes": [
         "witch"
       ],
@@ -251,7 +251,7 @@
           ]
         }
       ],
-      "text": "When I wake: Bury 2 cards from the bottom of the enemy deck per Meltwater, never below 3 cards. Then I become Hrimgard, the Glacier Colossus.",
+      "text": "When I wake: Bury 2 enemy cards per Meltwater (deck stays 3+). Then I become Hrimgard.",
       "rarity": "epic",
       "region": "Frostmere",
       "subtypes": [
@@ -309,7 +309,7 @@
           ]
         }
       ],
-      "text": "Round Start: Bury the bottom card of the enemy deck. Round End: If Thyra's final form is here and the enemy deck has 3 or fewer cards, you win.",
+      "text": "Round Start: Bury an enemy card. Round End: With Thyra's final form here, 3 or less left: win.",
       "rarity": "epic",
       "region": "Frostmere",
       "subtypes": [
@@ -678,7 +678,7 @@
           "amount": 1
         }
       ],
-      "text": "Deal 1 to all units. Your allies take no damage from it but still count as surviving it. Melt 1.",
+      "text": "Deal 1 to all units. Allies take none but count as surviving it. Melt 1.",
       "rarity": "common",
       "region": "Frostmere",
       "art": {
@@ -704,7 +704,7 @@
           "target": "all_enemies"
         }
       ],
-      "text": "Deal 1 to all units. Your allies take no damage from it but still count as surviving it. Frostbite all enemies.",
+      "text": "Deal 1 to all units. Allies take none but count as surviving it. Frostbite all enemies.",
       "rarity": "rare",
       "region": "Frostmere",
       "art": {
@@ -912,7 +912,7 @@
           "amount": 1
         }
       ],
-      "text": "Bury 1 card from the bottom of the enemy deck for every 2 Meltwater, leaving at least 3. Draw 1.",
+      "text": "Bury 1 card from the bottom of the enemy deck per 2 Meltwater, leaving at least 3. Draw 1.",
       "rarity": "epic",
       "region": "Frostmere",
       "art": {
@@ -951,7 +951,7 @@
           ]
         }
       ],
-      "text": "When summoned: Frostbite all enemies. When my countdown ends: Summon a Tomb Giant. Melt counts me down too.",
+      "text": "When summoned: Frostbite all enemies. Countdown end: Summon a Tomb Giant. Melt counts me.",
       "rarity": "rare",
       "region": "Frostmere",
       "art": {
@@ -1067,7 +1067,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Glacier Tomb in hand. Your Glacier Tombs in hand cost 2 less.",
+      "text": "When summoned: Create a Glacier Tomb. Your Glacier Tombs in hand cost 2 less.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -1362,7 +1362,7 @@
           ]
         }
       ],
-      "text": "When summoned: Frostbite all enemies with 3 or less Power and create a Glacier Tomb in hand.",
+      "text": "When summoned: Frostbite all enemies with 3 or less Power and create a Glacier Tomb.",
       "rarity": "rare",
       "region": "Frostmere",
       "subtypes": [

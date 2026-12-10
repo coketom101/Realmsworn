@@ -5,7 +5,7 @@
       "id": "expansion1:relic_meltwater_phial",
       "name": "Meltwater Phial",
       "rarity": "epic",
-      "text": "Thyra only. Game Start: Create a Glacier Tomb in hand. Your Glacier Tombs in hand cost 4 less. Round End: Melt 1.",
+      "text": "Thyra only. Game Start: Create a Glacier Tomb. Your Glacier Tombs cost 4 less. Round End: Melt 1.",
       "abilities": [
         {
           "trigger": "game_start",

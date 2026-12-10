@@ -177,7 +177,7 @@
           ]
         }
       ],
-      "text": "When summoned: If your Fortune is 15 or more, grant me +3|+0 and Overwhelm.",
+      "text": "When summoned: If your Fortune is 15 or more, I get +3|+0 and Overwhelm.",
       "art": {
         "motif": "crown",
         "hue": 45
@@ -260,7 +260,7 @@
           ]
         }
       ],
-      "text": "When summoned: Open the Table. When you play a card, add 1-3 Fortune at random. Round End: At 17-20 Fortune, flip a coin; heads makes it 21. Level up: a Jackpot.",
+      "text": "When summoned: Open the Table. Cards played: 1-3 Fortune. Round End: 17-20: Flip, heads is 21. Level up: A Jackpot.",
       "champion": true,
       "level_up": {
         "counter": "jackpots",
@@ -349,7 +349,7 @@
           ]
         }
       ],
-      "text": "Each card you play adds 1-3 Fortune. Round End: At 17-20 Fortune, flip a coin; heads makes it 21. Jackpots give allies +3|+3. 4 Jackpots: you win. Level up: 2 Jackpots.",
+      "text": "Cards played: 1-3 Fortune. Round End: 17-20: Flip, heads is 21. Jackpot: Allies +3|+3. 4 Jackpots: Win. Level up: 2 Jackpots.",
       "champion": true,
       "token": true,
       "art": {
@@ -479,7 +479,7 @@
           ]
         }
       ],
-      "text": "When an ally hits the enemy Nexus, add 1 Hunt and deal 1 more. When I do, champions get +1|+1. Round Start: Both twins levelled: +2|+2 this round. Level up: 9 Guard.",
+      "text": "Ally hits the enemy Nexus: 1 more, 1 Hunt; mine: Champions +1|+1. Round Start: Twins levelled: +2|+2. Level up: 9 Guard.",
       "champion": true,
       "token": true,
       "art": {
@@ -666,7 +666,7 @@
           ]
         }
       ],
-      "text": "When I block: Add 1 Guard.",
+      "text": "Block: Add 1 Guard.",
       "art": {
         "motif": "banner",
         "hue": 205
@@ -854,7 +854,7 @@
           ]
         }
       ],
-      "text": "When an ally blocks, it gets +1|+2 this round; add 1 Guard. Summoned Ilka gets Barrier this round. Round Start: Both twins levelled: +2|+2 this round. Level up: 9 Hunt.",
+      "text": "Ally blocks: +1|+2 this round, 1 Guard. Summoned Ilka: Barrier this round. Round Start: Twins levelled: +2|+2 this round. Level up: 9 Hunt.",
       "champion": true,
       "token": true,
       "art": {
@@ -1138,7 +1138,7 @@
         "motif": "blade",
         "hue": 220
       },
-      "text": "When summoned: Create a Wet Ink in hand.",
+      "text": "When summoned: Create a Wet Ink.",
       "subtypes": [
         "blade"
       ]
@@ -1194,7 +1194,7 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
-      "text": "Summon an Ink Shade (1|1 Ephemeral). Create a Wet Ink in hand.",
+      "text": "Summon an Ink Shade (1|1 Ephemeral). Create a Wet Ink.",
       "effects": [
         {
           "op": "summon",
@@ -1250,7 +1250,7 @@
           ]
         }
       ],
-      "text": "When summoned: If 6 or more marks are set, grant me +3|+3 and Barrier.",
+      "text": "When summoned: If 6 or more marks are set, I get +3|+3 and Barrier.",
       "art": {
         "motif": "anvil",
         "hue": 215
@@ -1354,7 +1354,7 @@
           ]
         }
       ],
-      "text": "Round Start: If 12 or more marks are set, grant me Barrier this round. Round End: If all 14 marks are set, you win. Level up: 12 marks.",
+      "text": "Round Start: 12+ marks set: Barrier this round. Round End: All 14 marks set: You win. Level up: 12 marks.",
       "champion": true,
       "token": true,
       "art": {

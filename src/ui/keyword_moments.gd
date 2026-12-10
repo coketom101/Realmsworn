@@ -66,9 +66,11 @@ static func colour_of(kw) -> Color:
 static func _unit(before, after, uid) -> Dictionary:
 	return before["units"].get(uid, after["units"].get(uid, {}))
 
-# timing: {"gap": seconds between strikes, "lunge": seconds to reach the target, "after_cast", "struck"}
+# timing: {"gap": seconds between strikes, "lunge": seconds to reach the target, "after_cast", "struck",
+# "start": when the first strike leaves (after a spell's card when strikes come with one)}
 static func extra(before, after, events, full, out, timing):
 	var gap = float(timing.get("gap", 0.28))
+	var start = float(timing.get("start", 0.0))
 	var lunge = float(timing.get("lunge", 0.13)) if full else 0.0
 	var after_cast = float(timing.get("after_cast", 0.0))
 	var struck = float(timing.get("struck", 0.0))
@@ -84,7 +86,7 @@ static func extra(before, after, events, full, out, timing):
 		var counter = prev.has("dst") and e.has("dst") and prev["dst"] == e["src"] and prev["src"] == e["dst"]
 		if counter:
 			n -= 1
-		var at = n * gap
+		var at = start + n * gap
 		var land = at + lunge
 		prev = {} if counter else e
 		n += 1

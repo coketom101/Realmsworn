@@ -172,7 +172,10 @@ static func plan(before, after, events, level):
 	# effects of a spell land once its card has been seen
 	var after_cast = (READ_AFTER_CAST if readable and full else 0.3) if cast_t > 0.0 else 0.0
 	var gap = strike_gap()
-	# strikes in combat: the attacker lunges at its target, the target flashes when hit
+	# strikes in combat: the attacker lunges at its target, the target flashes when hit. Strikes that come with a
+	# spell (a Volley's blades, a spell that makes a unit strike) wait until its card has been read, as its other
+	# effects do: before, the blades flew under the card still shown in the middle of the table
+	var s0 = after_cast
 	var n = 0
 	var prev = {}
 	var landed = {}        # uid or "nexus0"/"nexus1" -> [{at, to}] for each strike, in order (strike by strike)
@@ -199,7 +202,7 @@ static func plan(before, after, events, level):
 				continue
 			# launched as the strike before it lands (or once the spell has been seen)
 			# bolts in one move leave one after another, so two effects of one ability read as two
-			var launch = ((n - 1) * gap + LUNGE_IN if n > 0 else after_cast) + min(zaps.size() * zstagger, ZAP_STAGGER_MAX)
+			var launch = (s0 + (n - 1) * gap + LUNGE_IN if n > 0 else after_cast) + min(zaps.size() * zstagger, ZAP_STAGGER_MAX)
 			var z = {"anim": "zap", "at": launch, "flight": zflight, "src": src, "side": int(e.get("p", 0)), "kind": "curse" if e.get("t") == "wyrm" else str(e.get("kind", "hurt"))}
 			if typeof(key) == TYPE_STRING:
 				z["nexus"] = int(key.substr(5))
@@ -217,7 +220,7 @@ static func plan(before, after, events, level):
 		var counter = prev.has("dst") and e.has("dst") and prev["dst"] == e["src"] and prev["src"] == e["dst"]
 		if counter:
 			n -= 1
-		var at = n * gap
+		var at = s0 + n * gap
 		if counter:
 			out.append({"anim": "clash", "at": at + (LUNGE_IN if full else 0.0), "a": e["dst"], "b": e["src"]})
 		prev = {} if counter else e
@@ -241,7 +244,7 @@ static func plan(before, after, events, level):
 				step["target"] = e["dst"]
 			out.append(step)
 		n += 1
-	var struck = n * gap + (LUNGE_IN if full else 0.0)
+	var struck = s0 + n * gap + (LUNGE_IN if full else 0.0)
 	out.append_array(zaps)
 	# units leaving the board without dying, or changing sides or shape (engine fx "gone", "capture", "turn")
 	var gone = {}
@@ -380,7 +383,7 @@ static func plan(before, after, events, level):
 	# the bigger moments: stat and keyword pops, spell bolts, kill callouts, combos, the finishing blow (battle_juice.gd)
 	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck, "strikes": n})
 	# keywords doing their job: Barrier bursting, Overwhelm punching through, Lifesteal draining... (keyword_moments.gd)
-	Moments.extra(before, after, events, full, out, {"gap": gap, "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck})
+	Moments.extra(before, after, events, full, out, {"gap": gap, "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck, "start": s0})
 	# which units a buff reached, one after another, and cards in hand or deck that changed (buff_fx.gd)
 	BuffFx.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck if n > 0 else 0.0})
 	# the quieter moments: countdown ticks, gear locking on, Forge, transforms, the enemy's draws, the attack token
@@ -653,6 +656,17 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				Painted.play(layer, "death" if s["side"] == 0 else "death_shadow", r.get_center(), float(s["at"]) + crack, {"seed": int(s["uid"]), "scale": clamp(r.size.x / 220.0, 0.5, 1.2),
 					"tint": [1.0, 0.6, 0.35] if s["side"] == 1 else [0.6, 0.8, 1.0]})
 	var origin_used = false
+	# a Nexus being hit or healed is lifted over the painted bursts for as long as they last, so its count and change
+	# tag stay readable (Juice.STAT_Z, as buffed stats are); every blow after the first is drawn smaller
+	var nexus_span = {}
+	for s in steps:
+		if s["anim"] in ["nexus_hit", "nexus_heal"]:
+			var sp = nexus_span.get(s["side"], [INF, -INF])
+			nexus_span[s["side"]] = [min(sp[0], float(s["at"])), max(sp[1], float(s["at"]))]
+	for side in nexus_span:
+		if side < orbs.size() and is_instance_valid(orbs[side]):
+			_lift_nexus(layer, orbs[side], nexus_span[side][0], nexus_span[side][1] + NEXUS_LIFT_AFTER)
+	var nexus_blows = {}
 	for s in steps:
 		var a = s["anim"]
 		var at = float(s["at"])
@@ -725,7 +739,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				if is_instance_valid(w):
 					var size = s.get("size", "normal")
 					_flash(w, Color(1.9, 0.6, 0.55), at)
-					_number(w, "-%d" % s["amount"], Color(1.0, 0.82, 0.3) if size == "huge" else _hurt_colour(), at, NUMBER_FONT.get(size, 28))
+					_number(w, "-%d" % s["amount"], Color(1.0, 0.82, 0.3) if size == "huge" else _hurt_colour(), at, NUMBER_FONT.get(size, 28), layer)
 					_land_stat(w, s.get("to", -1), at)
 					if s.get("shake", false):
 						_shake(w, at, 1.0 + min(s["amount"], 8) * 0.15)
@@ -737,7 +751,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
 					_flash(w, Color(0.7, 1.6, 0.8), at)
-					_number(w, "+%d" % s["amount"], _heal_colour(), at)
+					_number(w, "+%d" % s["amount"], _heal_colour(), at, 28, layer)
 					Painted.play(layer, "heal", _center_of(w), at, {"seed": int(s["uid"])})
 					_land_stat(w, s.get("to", -1), at)
 			"summon":
@@ -766,14 +780,19 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var nsize = s.get("size", "normal") if hurt else "normal"
 					if hurt and nsize == "normal":
 						nsize = "big"
-					_number(orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (_hurt_colour() if hurt else _heal_colour()), at, NUMBER_FONT.get(nsize, 28), true)
+					_nexus_number(layer, orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (_hurt_colour() if hurt else _heal_colour()), at, NUMBER_FONT.get(nsize, 28))
 					_land_nexus(orb, s.get("to", -1), at)
+					# the bursts sit on the planet itself (not the middle of the widget, which is over the count) and
+					# are sized to it; blow after blow (a Volley's blades) each later one is smaller
+					var pc = _planet_of(orb)
+					var k = nexus_scale(orb) * (1.0 if not nexus_blows.has(s["side"]) else NEXUS_FOLLOW_UP)
+					nexus_blows[s["side"]] = true
 					if not hurt:
-						Painted.play(layer, "nexus_heal", _center_of(orb), at, {"seed": int(s["amount"])})
-						Juice.ring(layer, _center_of(orb), _heal_colour(), at, 1.4)
+						Painted.play(layer, "nexus_heal", pc, at, {"seed": int(s["amount"]), "scale": 0.8 * k})
+						Juice.ring(layer, pc, _heal_colour(), at, 1.4 * k)
 					if hurt:
-						_burst(layer, _center_of(orb), Color(1.0, 0.35, 0.25), at, {"normal": 1.4, "big": 1.9, "huge": 2.6}.get(nsize, 1.4))
-						Painted.play(layer, "nexus_hit", _center_of(orb), at, {"seed": int(s["amount"]), "scale": {"normal": 0.8, "big": 1.0, "huge": 1.3}.get(nsize, 1.0)})
+						_burst(layer, pc, Color(1.0, 0.35, 0.25), at, {"normal": 1.4, "big": 1.9, "huge": 2.6}.get(nsize, 1.4) * k)
+						Painted.play(layer, "nexus_hit", pc, at, {"seed": int(s["amount"]), "scale": NEXUS_PAINT.get(nsize, 0.75) * k})
 						if float(s.get("quake", 0.0)) > 0.0:
 							_quake(layer.get_parent(), float(s["quake"]), at)
 						if s.get("stop", false):
@@ -963,24 +982,33 @@ static func _stat_region(s, w, widgets, more) -> String:
 				return r
 	return ""
 
-static func _number(w, text, color, at, font_size = 28, on_orb = false):
+# layer: when given, the number rises on the effects layer above every painted burst (Juice.STAT_Z) instead of
+# inside the widget, where a hit's own painted impact covered it.
+static func _number(w, text, color, at, font_size = 28, layer = null):
 	var t = _tween(w)
 	t.tween_interval(at)
 	t.tween_callback(func():
-		var f = HudWidgets.floating(text, color, font_size)
-		if on_orb:
-			# a Nexus: from the middle of its planet (the left square of the widget)
-			var r = w.size.y / 2
-			f.position = Vector2(r - f.size.x / 2, r - f.size.y / 2)
-		else:
-			f.position = Vector2(w.size.x / 2 - font_size * 0.5, -font_size * 0.3)
+		if not is_instance_valid(w):
+			return
+		var on_layer = layer != null and is_instance_valid(layer)
+		var k = w.get_global_transform().get_scale().x if on_layer else 1.0
+		var f = HudWidgets.floating(text, color, int(round(font_size * clamp(k, 0.4, 2.0))))
+		var host = layer if on_layer else w
+		var spot = Vector2(w.size.x / 2 - font_size * 0.5, -font_size * 0.3)
 		# blow after blow (a Volley's blades): each new number steps aside from the ones still rising
+		var who = w.get_instance_id()
 		var rising = 0
-		for c in w.get_children():
-			if "kind" in c and c.kind == "float":
+		for c in host.get_children():
+			if c.has_meta("float_of") and int(c.get_meta("float_of")) == who:
 				rising += 1
-		f.position += Vector2([0.0, 0.45, -0.3][rising % 3] * f.size.x, 0.25 * f.size.y * min(rising, 2))
-		w.add_child(f))
+		f.set_meta("float_of", who)
+		if on_layer:
+			f.z_index = Juice.STAT_Z + 1
+			var room = layer.size if layer.size.x > 0 else layer.get_viewport_rect().size
+			f.position = nexus_number_spot(Juice._local(layer, w.get_global_transform() * spot) + f.size / 2, f.size, rising, room)
+		else:
+			f.position = spot + Vector2([0.0, 0.45, -0.3][rising % 3] * f.size.x, 0.25 * f.size.y * min(rising, 2))
+		host.add_child(f))
 
 # The held health number changes to its new value as the hit lands, with a pop.
 static func _land_stat(w, value, at):
@@ -994,6 +1022,74 @@ static func _land_stat(w, value, at):
 	if "stat_pop" in w:
 		t.tween_property(w, "stat_pop", 1.0, 0.05)
 		t.tween_property(w, "stat_pop", 0.0, 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+# Painted Nexus bursts: their size for a blow of each size (on a planet drawn at its own size), how much smaller each
+# later blow of the same move is, and how long the Nexus stays lifted over the bursts after its last one.
+const NEXUS_PAINT = {"normal": 0.6, "big": 0.75, "huge": 1.05}
+const NEXUS_FOLLOW_UP = 0.65
+const NEXUS_LIFT_AFTER = 1.0
+
+# The middle of a Nexus's planet (HudWidgets draws it in the left square of the widget, the count to its right).
+static func _planet_of(orb) -> Vector2:
+	if "kind" in orb and orb.kind == "nexus":
+		return orb.get_global_transform() * Vector2(44, orb.size.y / 2)
+	return _center_of(orb)
+
+# How big the Nexus is drawn on the screen (1 = its own size): the phone board and wide layouts scale it.
+static func nexus_scale(orb) -> float:
+	return clamp(orb.get_global_transform().get_scale().x, 0.4, 2.0) if is_instance_valid(orb) else 1.0
+
+# The z_index that puts a Nexus over every painted piece and sigil on the effects layer (with buffed stats, STAT_Z).
+static func nexus_lift_z(layer, orb) -> int:
+	return _abs_z(layer) + Juice.STAT_Z - _abs_z(orb.get_parent())
+
+static func _abs_z(n) -> int:
+	var z = 0
+	while n != null and n is CanvasItem:
+		z += n.z_index
+		if not n.z_as_relative:
+			break
+		n = n.get_parent()
+	return z
+
+static func _lift_nexus(layer, orb, from, to):
+	var home = orb.z_index
+	var lift = max(home, nexus_lift_z(layer, orb))
+	if lift == home:
+		return
+	var t = _tween(orb)
+	t.tween_interval(max(0.0, from - 0.05))
+	t.tween_callback(func(): orb.z_index = lift)
+	t.tween_interval(max(0.0, to - from + 0.05))
+	t.tween_callback(func(): orb.z_index = home)
+
+# A Nexus's "-3" rises from the middle of its planet on the effects layer, over every painted burst (it used to rise
+# inside the Nexus widget, under the explosion, and the enemy's showed only once the flames had gone), kept inside
+# the screen. Blow after blow (a Volley's blades), each new number steps aside from the ones still rising.
+static func _nexus_number(layer, orb, text, color, at, font_size):
+	var t = _tween(orb)
+	t.tween_interval(at)
+	t.tween_callback(func():
+		if not is_instance_valid(layer) or not is_instance_valid(orb):
+			return
+		var f = HudWidgets.floating(text, color, int(round(font_size * nexus_scale(orb))))
+		f.z_index = Juice.STAT_Z + 1
+		var who = orb.get_instance_id()
+		var rising = 0
+		for c in layer.get_children():
+			if c.has_meta("nexus_float") and int(c.get_meta("nexus_float")) == who:
+				rising += 1
+		f.set_meta("nexus_float", who)
+		f.position = nexus_number_spot(Juice._local(layer, _planet_of(orb)), f.size, rising, layer.size if layer.size.x > 0 else layer.get_viewport_rect().size)
+		layer.add_child(f))
+
+# Where a Nexus number starts (layer-local top left): centred on the planet, stepping aside for the ones still
+# rising, inside the screen with room to rise (HudWidgets' float rises 1.3x its height). Pure, tested.
+static func nexus_number_spot(planet, fsize, rising, room) -> Vector2:
+	var pos = planet - fsize / 2 + Vector2([0.0, 0.45, -0.3][rising % 3] * fsize.x, 0.25 * fsize.y * min(rising, 2))
+	pos.x = clamp(pos.x, 6.0, max(6.0, room.x - fsize.x - 6.0))
+	pos.y = clamp(pos.y, 6.0 + fsize.y * 1.3, max(6.0 + fsize.y * 1.3, room.y - fsize.y - 6.0))
+	return pos
 
 const NEXUS_FLARE = 0.6     # the planet's swell and flare as a hit lands (astralab 0.6 s)
 const NEXUS_BUMP = 0.75     # its nudge up and back
@@ -1433,8 +1529,12 @@ static func _thrown(layer, ghost, rect, at, uid):
 	t.tween_property(ghost, "modulate", Color(1.0, 0.8, 0.8, 0.0), THROWN_TIME * 0.45).set_delay(0.06 + THROWN_TIME * 0.55)
 	t.chain().tween_callback(ghost.queue_free)
 
+# The card is held over its own painted light (region signature, region spell, big spell: z 5-6) so its words read
+# while it is shown; the light glows around it.
+const CAST_Z = 7
 static func _show_cast(layer, card, side, at, center, start = Rect2(), level_full = true):
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.z_index = CAST_Z
 	layer.add_child(card)
 	_caption(card, "ENEMY CASTS" if side == 1 else "YOU CAST", side)
 	if center == Vector2.ZERO:

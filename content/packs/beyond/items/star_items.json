@@ -3260,7 +3260,7 @@
       ],
       "champion": "beyond:champ_vyrrith",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. Each time I survive damage, I grow +2|+2.",
+      "text": "+1|+2 and Regeneration. Each time I survive damage: I grow +2|+2.",
       "power": 1,
       "health": 2,
       "keywords": [

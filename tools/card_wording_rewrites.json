@@ -1746,7 +1746,7 @@
  },
  "beyond:sig_vyrrith": {
   "old": "+1|+2 and Regeneration. When I survive damage: I get +2|+2.",
-  "new": "+1|+2 and Regeneration. Each time I survive damage, I grow +2|+2.",
+  "new": "+1|+2 and Regeneration. Each time I survive damage: I grow +2|+2.",
   "why": "keeps it apart from a look-alike item in tools/uniqueness_check.py"
  },
  "beyond:silas": {

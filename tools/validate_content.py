@@ -843,6 +843,8 @@ DIAL_RULES = {
     "gems_round_power": lambda v: isinstance(v, int) and 1 <= v <= 10,
     "wake_round_star": lambda v: isinstance(v, int) and 1 <= v <= 10,
     "wake_round_power": lambda v: isinstance(v, int) and 1 <= v <= 10,
+    "alt_win_round": lambda v: isinstance(v, int) and 1 <= v <= 10,
+    "deck_refill": lambda v: isinstance(v, int) and 0 <= v <= 40,
     "counters_star": lambda v: isinstance(v, (int, float)) and 0.1 <= v <= 10,
     "run_bonus": lambda v: isinstance(v, (int, float)) and 0 <= v <= 10,
     "unit_item_rarity": lambda v: v in ("common", "rare", "epic", "legendary"),

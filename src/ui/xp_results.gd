@@ -10,6 +10,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const RewardFeel = preload("res://src/ui/reward_feel.gd")
+const RunRecap = preload("res://src/progression/run_recap.gd")
 
 # True when a finished run ends on this page: it paid champion XP (and the old summary was not reached already).
 static func wanted(run) -> bool:
@@ -214,6 +215,9 @@ static func reward_lines(ui, run, won) -> Array:
 	for rid in run.state.get("relics_found", []):
 		if db.relics.has(rid):
 			out.append(["RELIC", "%s - %s" % [db.relics[rid]["name"], db.relics[rid]["text"]], Color("#d8a8ff")])
+	var powers = RunRecap.power_names(run.state)
+	if not powers.is_empty():   # the power dial setting(s) the run's battles were played on
+		out.append(["POWER", " / ".join(PackedStringArray(powers)), UITheme.TEXT])
 	if ui.get("adventure_ui") != null:
 		out += ui.adventure_ui.result_lines(result, run.state, won).filter(func(l): return l[0] != "DUO")   # the page names the partner already
 	return out

@@ -1125,6 +1125,11 @@
           "target": "SetupChampionPage"
         },
         {
+          "text": "Power: Power Fantasy is the game at full strength, with quick, mighty wins. Balanced makes fights fair and longer, so you attack and plan to win, and pays 25% more XP and gold. Switch any time, even during an adventure (it applies from the next battle).",
+          "tab": "options",
+          "target": "SetupPower"
+        },
+        {
           "text": "Every adventure gives your champion XP: levels (up to 50) add Nexus health, rerolls, revives and more. Press EMBARK when you are ready. Have fun!",
           "tab": "champion",
           "target": "Embark"

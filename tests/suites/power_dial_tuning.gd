@@ -56,3 +56,34 @@ func test_step_tier_numbers_and_the_panel_add_up():
 	var mine = PowerDials.resolve(db, PowerDials.choice(db, st), "nightmare_9_10")
 	check(is_equal_approx(float(mine["enemy"].get("nexus", 1.0)), float(nm["enemy"].get("nexus", 1.0)) * 2.0), "the panel's x2 on top")
 	completed = true
+
+# Balanced: an alternative win before Round 4 waits for Round 4's start (alt_win_round); Power Fantasy wins at once.
+func test_balanced_alternative_wins_wait_for_round_four():
+	var Effects = load("res://src/engine/effects.gd")
+	var pf = _game(PowerDials.DEFAULT_PRESET, [])
+	Effects.run(pf, {"op": "win_game", "reason": "test win"}, {"player": 0})
+	check(pf.winner == 0 and pf.phase == "over", "Power Fantasy: the alternative win lands at once")
+	var bal = _game(PowerDials.BALANCED_PRESET, [])
+	Effects.run(bal, {"op": "win_game", "reason": "test win"}, {"player": 0})
+	check(bal.phase != "over" and bal.players[0].get("pending_win", "") == "test win", "Balanced Round 1: the win waits")
+	bal._start_round()
+	bal._start_round()
+	check(bal.round_num == 3 and bal.phase != "over", "Balanced Round 3: still waiting")
+	bal._start_round()
+	check(bal.round_num == 4 and bal.winner == 0 and bal.phase == "over", "Balanced Round 4: the win lands")
+	completed = true
+
+# Balanced: the first time the deck runs dry, 10 cards of the starting deck come back once (deck_refill).
+func test_balanced_deck_refills_once():
+	var pf = _game(PowerDials.DEFAULT_PRESET, [])
+	var bal = _game(PowerDials.BALANCED_PRESET, [])
+	check(not pf.players[0].has("refill_from"), "Power Fantasy keeps no refill list")
+	for g in [pf, bal]:
+		g.players[0]["deck"] = []
+		g.draw_card(0)
+	check(pf.players[0]["decked"], "Power Fantasy: an empty deck loses as before")
+	check(not bal.players[0]["decked"] and bal.players[0]["deck"].size() == 9, "Balanced: 10 cards come back and one is drawn (%d left)" % bal.players[0]["deck"].size())
+	bal.players[0]["deck"] = []
+	bal.draw_card(0)
+	check(bal.players[0]["decked"], "only once")
+	completed = true

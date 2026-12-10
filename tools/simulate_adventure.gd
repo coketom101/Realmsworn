@@ -286,6 +286,9 @@ func _initialize():
 								decked_losses += 1 if g.players[0]["decked"] else 0
 							if g.winner != 0 and verbose:
 								print("  lost %s round %d: nexus %d decked %s" % [run.state["node"], g.round_num, g.players[0]["nexus"], g.players[0]["decked"]])
+								if args.has("lostlog"):   # -v lostlog: the lost battle's whole log (why a deck ran out, what hit)
+									for line in g.log_lines:
+										print("    | " + str(line))
 							if g.winner == 0:
 								var kind_key = str(run.current_node().get("type", "?"))
 								var rs = round_stats.get(kind_key, {"n": 0, "rounds": 0, "nexus": 0, "max": 0, "short": 0, "long": 0, "lost": 0})

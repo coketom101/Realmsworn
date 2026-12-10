@@ -787,6 +787,14 @@ static func _run(c, effect, ctx, depth = 0):
 			store["gold_won"] = int(store.get("gold_won", 0)) + max(0, amount)
 			c._count(p, "gold_gained", max(0, amount))
 		"win_game":
+			# Power dials (alt_win_round): on the lower Champions steps an alternative win before that round waits for
+			# its Round Start (Combat._start_round), so Balanced games are never won outright in the first rounds.
+			var floor_round = int(c.dial_rule(p, "alt_win_round", 0))
+			if floor_round > c.round_num:
+				if not c.players[p].has("pending_win"):
+					c.players[p]["pending_win"] = str(effect.get("reason", "special victory"))
+					c._log("P%d: %s - the win comes at Round %d" % [p, c.players[p]["pending_win"], floor_round])
+				return
 			c.declare_winner(p, effect.get("reason", "special victory"))
 		"refill_mana":
 			c.players[p]["mana"] = min(c.players[p]["gems"], c.players[p]["mana"] + amount)

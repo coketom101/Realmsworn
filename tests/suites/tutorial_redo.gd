@@ -159,7 +159,7 @@ func test_page_tour_walks_the_tabs():
 			pt.next()
 		pt.next()
 	check(n == steps.size(), "every step shown once (%d)" % n)
-	for t in ["champion", "adventure", "relics"]:
+	for t in ["champion", "adventure", "relics", "options"]:
 		check(seen_tabs.has(t), "the tour shows the %s section" % t)
 	check(ui.profile["tutorials"].has(Tutorial.tour_key("adventure_setup")), "the tour is remembered")
 	check(not pt.wants_auto("adventure_setup"), "and not offered by itself again")

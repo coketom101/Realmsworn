@@ -87,7 +87,7 @@
       "name": "Hardest Nightmare, max stars",
       "adventure": "base:adv_nightmare_crown",
       "runs": 1,
-      "sample": 2,
+      "sample": 1,
       "targets": {
         "win_rate": [
           50,

@@ -133,6 +133,9 @@ def main():
         results.append((s, numbers, verdicts))
         print("%s: %s" % (s["id"], ", ".join("%s %.1f%s" % (k, v, "" if ok else " OFF") for k, v, _, ok in verdicts)),
               flush=True)
+        fast = sorted(res.get("fast", {}).items(), key=lambda kv: -kv[1][0])[:10]
+        if fast:   # who wins early: the champion, early wins, (of them by an alternative win)
+            print("  won by round 3: " + ", ".join("%s %d (%d)" % (c.split(":")[-1], v[0], v[1]) for c, v in fast), flush=True)
     text = table(results)
     print(text)
     if report:

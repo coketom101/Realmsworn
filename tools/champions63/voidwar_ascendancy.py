@@ -584,12 +584,12 @@ ch = B.champion("chronvel", "Chron'Vel", "The Eternal Mind", VW, "an observatory
                 "rings of celestial clockwork turn around its pale body, and every one of them is a memory. What "
                 "happened once can happen again, if Chron'Vel decides it should. It usually decides it should.",
                 "combo", ["swarm", "growth"], "expert", ["engine", "assault", "empower"], ASCENDANT, "spiral")
-B.form("chronvel", "Chron'Vel", 4, 2, 5, [],
-       "When an ally attacks: Record it. Level up: 5 Replays.",
+B.form("chronvel", "Chron'Vel", 4, 3, 5, [],
+       "When an ally attacks: Record it. Level up: 4 Replays.",
        [ab("ally_attacks", REC("event_unit"))],
        "an ancient slender alien figure with a pale white face and deep blue robes, rotating bronze rings of "
        "celestial clockwork and star charts orbiting its body, calm glowing eyes",
-       level_up=lu("replays", 5, "chronvel_2"))
+       level_up=lu("replays", 4, "chronvel_2"))
 B.form("chronvel_2", "Chron'Vel, Keeper of Hours", 4, 3, 6, [],
        "When an ally attacks: Record it. Round Start: Record your strongest ally. Level up: 12 Replays.",
        [ab("ally_attacks", REC("event_unit")), rs(REC("strongest_ally"))],

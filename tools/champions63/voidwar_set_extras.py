@@ -133,8 +133,7 @@ adventures = [{
         "upgrade": ["Mech Bay"], "removal": ["Airlock"], "gold": ["War Chest"]},
     "boss_power": {
         "id": X + "boss_one_mind_one_war", "name": "One Mind, One War", "rarity": "legendary",
-        "text": "Boss power. Round Start: Grant your allies +1|+1. At half health: Allies get +2|+1 and Elusive "
-                "this round.",
+        "text": "Boss power. Round Start: Allies get +1|+1. At half health: Allies get +2|+1 and Elusive this round.",
         "abilities": [_a("round_start", _buff("all_allies", 1, 1)),
                       _a("nexus_half", _buff("all_allies", 2, 1), _kw("all_allies", "elusive", "round"))]},
 }]

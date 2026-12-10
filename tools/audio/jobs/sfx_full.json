@@ -3565,6 +3565,141 @@
    "note": "keyword undertow"
   },
   {
+   "id": "kw_voidwar_airspeed",
+   "kind": "sfx",
+   "sound": "kw:voidwar:airspeed",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Airspeed: a jet engine spooling up and a fast flyby whoosh, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:airspeed"
+  },
+  {
+   "id": "kw_voidwar_assimilated",
+   "kind": "sfx",
+   "sound": "kw:voidwar:assimilated",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Assimilated: a slimy tendril latching on and a low psychic hum, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:assimilated"
+  },
+  {
+   "id": "kw_voidwar_carapace",
+   "kind": "sfx",
+   "sound": "kw:voidwar:carapace",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Carapace: a chitin shell plate cracking off with a crunch, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:carapace"
+  },
+  {
+   "id": "kw_voidwar_gorge",
+   "kind": "sfx",
+   "sound": "kw:voidwar:gorge",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Gorge: a wet snapping bite and a hungry growl, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:gorge"
+  },
+  {
+   "id": "kw_voidwar_heat",
+   "kind": "sfx",
+   "sound": "kw:voidwar:heat",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Heat: a furnace vent roaring and metal plates ticking hot, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:heat"
+  },
+  {
+   "id": "kw_voidwar_linked",
+   "kind": "sfx",
+   "sound": "kw:voidwar:linked",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Linked: two heavy cable couplings clamping together with an electric hum, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:linked"
+  },
+  {
+   "id": "kw_voidwar_locked_on",
+   "kind": "sfx",
+   "sound": "kw:voidwar:locked_on",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Locked On: a targeting computer beeping faster into a solid lock tone, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:locked_on"
+  },
+  {
+   "id": "kw_voidwar_reactive",
+   "kind": "sfx",
+   "sound": "kw:voidwar:reactive",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Reactive: alien scales rippling and hardening with a click, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:reactive"
+  },
+  {
+   "id": "kw_voidwar_recorded",
+   "kind": "sfx",
+   "sound": "kw:voidwar:recorded",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Recorded: a clock mechanism winding backwards with a soft echo, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:recorded"
+  },
+  {
+   "id": "kw_voidwar_refract",
+   "kind": "sfx",
+   "sound": "kw:voidwar:refract",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Refract: a beam of light splitting through crystal with three bright pings, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:refract"
+  },
+  {
+   "id": "kw_voidwar_riftstep",
+   "kind": "sfx",
+   "sound": "kw:voidwar:riftstep",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Riftstep: a tear in space ripping open and snapping shut, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:riftstep"
+  },
+  {
+   "id": "kw_voidwar_spores",
+   "kind": "sfx",
+   "sound": "kw:voidwar:spores",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Spores: a pod bursting into a hiss of drifting spores, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:spores"
+  },
+  {
+   "id": "kw_voidwar_sunblade",
+   "kind": "sfx",
+   "sound": "kw:voidwar:sunblade",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Sunblade: a radiant blade of light igniting with a bright chime, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:sunblade"
+  },
+  {
+   "id": "kw_voidwar_ward",
+   "kind": "sfx",
+   "sound": "kw:voidwar:ward",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Ward: a golden barrier seal humming and cracking, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:ward"
+  },
+  {
+   "id": "kw_voidwar_weighted",
+   "kind": "sfx",
+   "sound": "kw:voidwar:weighted",
+   "seconds": 1.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Short fantasy card game ability sound for a power called Weighted: a deep gravity thrum pressing down and metal groaning, punchy and distinct, under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "keyword voidwar:weighted"
+  },
+  {
    "id": "kw_vulnerable",
    "kind": "sfx",
    "sound": "kw:vulnerable",
@@ -3842,6 +3977,15 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Very short accent as a card from the titanfall steppe is played: earth-shaking footsteps, a rumble and a distant thunder. Under one second. Clean game sound effect, no music, no voice, no speech.",
    "note": "region accent the titanfall steppe"
+  },
+  {
+   "id": "theme_the_void_war",
+   "kind": "sfx",
+   "sound": "theme:the void war",
+   "seconds": 0.8,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Very short accent as a card from the void war is played: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. Under one second. Clean game sound effect, no music, no voice, no speech.",
+   "note": "region accent the void war"
   },
   {
    "id": "theme_the_worldspine",
@@ -6335,6 +6479,141 @@
    "model": "eleven_text_to_sound_v3",
    "prompt": "Signature arrival sting for a fantasy card game champion named Velvetine. Character: Velvetine owns the best club in the Hellbreak, and nobody remembers how they got in. Sound palette: a distorted electric guitar chug, a shotgun pump and a burst of hellfire. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
    "note": "champion hellbreak:velvetine"
+  },
+  {
+   "id": "champ_voidwar_aethurion",
+   "kind": "sfx",
+   "sound": "champ:voidwar:aethurion",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Aethurion. Character: Aethurion has led the Ascendancy's honour guard for four thousand years. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:aethurion"
+  },
+  {
+   "id": "champ_voidwar_chronvel",
+   "kind": "sfx",
+   "sound": "champ:voidwar:chronvel",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Chron'Vel. Character: Chron'Vel is older than the Ascendancy, older perhaps than the stars it was born under. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:chronvel"
+  },
+  {
+   "id": "champ_voidwar_draxon",
+   "kind": "sfx",
+   "sound": "champ:voidwar:draxon",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Draxon. Character: Draxon hasn't slept in a proper bed in nine years; his exoskeleton rocks him to sleep standing up. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:draxon"
+  },
+  {
+   "id": "champ_voidwar_gorvax",
+   "kind": "sfx",
+   "sound": "champ:voidwar:gorvax",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Gorvax. Character: Gorvax is a walking siege wall the size of a hill. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:gorvax"
+  },
+  {
+   "id": "champ_voidwar_kaela",
+   "kind": "sfx",
+   "sound": "champ:voidwar:kaela",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Kaela. Character: Kaela was grounded eleven times for flying too fast. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:kaela"
+  },
+  {
+   "id": "champ_voidwar_lyss",
+   "kind": "sfx",
+   "sound": "champ:voidwar:lyss",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Lyss. Character: Lyss is the Covenant's ghost. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:lyss"
+  },
+  {
+   "id": "champ_voidwar_malzareth",
+   "kind": "sfx",
+   "sound": "champ:voidwar:malzareth",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Mal'Zareth. Character: Mal'Zareth was the Ascendancy's high priest until he broke his own vows to win a war. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:malzareth"
+  },
+  {
+   "id": "champ_voidwar_nethryx",
+   "kind": "sfx",
+   "sound": "champ:voidwar:nethryx",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Nethryx. Character: Nethryx is the Brood's mind - a pale, many-eyed presence wrapped in floating neural tendrils that speaks to every creature of the swarm at once. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:nethryx"
+  },
+  {
+   "id": "champ_voidwar_orion",
+   "kind": "sfx",
+   "sound": "champ:voidwar:orion",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Orion. Character: Orion keeps the Covenant's most dangerous experiment strapped to his arm: a gravity lens that can make a soldier weigh as much as a battleship. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:orion"
+  },
+  {
+   "id": "champ_voidwar_ostrag",
+   "kind": "sfx",
+   "sound": "champ:voidwar:ostrag",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Ostrag. Character: Ostrag was buried under a collapsed reactor and walked out three days later, still burning. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:ostrag"
+  },
+  {
+   "id": "champ_voidwar_seralyth",
+   "kind": "sfx",
+   "sound": "champ:voidwar:seralyth",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Seralyth. Character: Seralyth hears the future as a chord of light. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:seralyth"
+  },
+  {
+   "id": "champ_voidwar_sythrix",
+   "kind": "sfx",
+   "sound": "champ:voidwar:sythrix",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Sythrix. Character: Sythrix is what the Brood spent ten thousand years trying to make: a creature that becomes the answer to whatever it faces. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:sythrix"
+  },
+  {
+   "id": "champ_voidwar_vaelkor",
+   "kind": "sfx",
+   "sound": "champ:voidwar:vaelkor",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Vael'Kor. Character: Vael'Kor is the Ascendancy's quiet blade: obsidian armour cracked with violet light, limbs a little too long, a face that never quite settles. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:vaelkor"
+  },
+  {
+   "id": "champ_voidwar_vorath",
+   "kind": "sfx",
+   "sound": "champ:voidwar:vorath",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Vorath. Character: Vorath is the Brood's apex predator: a beast of black plated chitin and red bioluminescent veins that eats what it kills and keeps what it eats. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:vorath"
+  },
+  {
+   "id": "champ_voidwar_xyra",
+   "kind": "sfx",
+   "sound": "champ:voidwar:xyra",
+   "seconds": 2.0,
+   "model": "eleven_text_to_sound_v3",
+   "prompt": "Signature arrival sting for a fantasy card game champion named Xyra. Character: Xyra does not fight. Sound palette: a deep starship engine thrum, a laser bolt zap and a wet alien chitter. A rising whoosh into a bold signature hit, two seconds. Clean game sound effect, no music, no voice, no speech.",
+   "note": "champion voidwar:xyra"
   }
  ]
 }

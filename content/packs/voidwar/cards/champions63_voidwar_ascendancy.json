@@ -3082,7 +3082,7 @@
       "name": "Chron'Vel",
       "type": "unit",
       "cost": 4,
-      "power": 2,
+      "power": 3,
       "health": 5,
       "champion": true,
       "abilities": [
@@ -3098,10 +3098,10 @@
           ]
         }
       ],
-      "text": "When an ally attacks: Record it. Level up: 5 Replays.",
+      "text": "When an ally attacks: Record it. Level up: 4 Replays.",
       "level_up": {
         "counter": "replays",
-        "at_least": 5,
+        "at_least": 4,
         "into": "voidwar:chronvel_2"
       },
       "subtypes": [

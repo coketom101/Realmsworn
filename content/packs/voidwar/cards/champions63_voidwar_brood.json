@@ -1480,7 +1480,7 @@
       "name": "Xyra",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "champion": true,
       "abilities": [
@@ -1514,10 +1514,10 @@
           ]
         }
       ],
-      "text": "Round Start: Give the strongest and weakest enemy 1 Spores each. Level up: Spread 8 Spores.",
+      "text": "Round Start: Give the strongest and weakest enemy 1 Spores each. Level up: Spread 6 Spores.",
       "level_up": {
         "counter": "spores_spread",
-        "at_least": 8,
+        "at_least": 6,
         "into": "voidwar:xyra_2"
       },
       "subtypes": [
@@ -1684,7 +1684,7 @@
       "name": "Spore Carrier",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 2,
       "abilities": [
         {
@@ -1716,7 +1716,7 @@
       "name": "Fungal Sentinel",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 5,
       "abilities": [
         {
@@ -1763,11 +1763,11 @@
         {
           "op": "damage",
           "target": "all_enemies",
-          "amount": 2,
+          "amount": 3,
           "with_keyword": "voidwar:spores"
         }
       ],
-      "text": "Deal 2 to each enemy with Spores.",
+      "text": "Deal 3 to each enemy with Spores.",
       "rarity": "common",
       "region": "The Void War",
       "subtypes": [
@@ -1833,7 +1833,7 @@
       "name": "Creeping Mold",
       "type": "unit",
       "cost": 1,
-      "power": 1,
+      "power": 2,
       "health": 3,
       "abilities": [
         {
@@ -1874,7 +1874,7 @@
       "id": "voidwar:spore_hive",
       "name": "Spore Hive",
       "type": "unit",
-      "cost": 7,
+      "cost": 6,
       "power": 6,
       "health": 8,
       "abilities": [
@@ -1921,7 +1921,7 @@
       "id": "voidwar:extinction_bloom",
       "name": "Extinction Bloom",
       "type": "spell",
-      "cost": 5,
+      "cost": 4,
       "speed": "slow",
       "effects": [
         {
@@ -1965,7 +1965,7 @@
       "name": "Puffball Mite",
       "type": "unit",
       "cost": 1,
-      "power": 1,
+      "power": 2,
       "health": 1,
       "abilities": [
         {
@@ -2268,7 +2268,7 @@
       "name": "Gorvax",
       "type": "unit",
       "cost": 5,
-      "power": 3,
+      "power": 4,
       "health": 7,
       "champion": true,
       "keywords": [
@@ -2288,10 +2288,10 @@
           ]
         }
       ],
-      "text": "Round Start: I gain 1 Carapace. Level up: Shed 4 Carapace.",
+      "text": "Round Start: I gain 1 Carapace. Level up: Shed 3 Carapace.",
       "level_up": {
         "counter": "carapace_shed",
-        "at_least": 4,
+        "at_least": 3,
         "into": "voidwar:gorvax_2"
       },
       "subtypes": [
@@ -2412,7 +2412,7 @@
       "name": "Volatile Husk",
       "type": "unit",
       "cost": 1,
-      "power": 1,
+      "power": 2,
       "health": 1,
       "keywords": [
         "ephemeral"
@@ -2437,9 +2437,19 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
         }
       ],
-      "text": "When I die: Deal 2 to the strongest enemy.",
+      "text": "When I die: Deal 2 to the strongest enemy and 1 to the enemy Nexus.",
       "rarity": "common",
       "region": "The Void War",
       "subtypes": [
@@ -2483,7 +2493,7 @@
       "name": "Chitin Guard",
       "type": "unit",
       "cost": 2,
-      "power": 1,
+      "power": 2,
       "health": 4,
       "keywords": [
         "voidwar:carapace"
@@ -2506,7 +2516,7 @@
       "name": "Shell Mother",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 5,
       "abilities": [
         {
@@ -2649,7 +2659,7 @@
       "id": "voidwar:siege_beast",
       "name": "Brood Siege Beast",
       "type": "unit",
-      "cost": 7,
+      "cost": 6,
       "power": 5,
       "health": 10,
       "keywords": [
@@ -2714,7 +2724,7 @@
       "name": "Armoured Grub",
       "type": "unit",
       "cost": 1,
-      "power": 1,
+      "power": 2,
       "health": 3,
       "keywords": [
         "voidwar:carapace"
@@ -3722,8 +3732,8 @@
       "name": "Sythrix",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "champion": true,
       "keywords": [
         "voidwar:reactive"
@@ -3787,15 +3797,15 @@
           ]
         }
       ],
-      "text": "Level up: The enemy casts 3 spells, strikes me twice, or plays 3 units. Each grows a different me.",
+      "text": "Level up: The enemy casts 2 spells, strikes me twice, or plays 2 units. Each grows a different me.",
       "level_paths": [
         {
           "id": "null",
           "name": "Nullform",
           "counter": "sythrix_null",
-          "at_least": 3,
+          "at_least": 2,
           "into": "voidwar:sythrix_null",
-          "text": "The enemy casts 3 spells."
+          "text": "The enemy casts 2 spells."
         },
         {
           "id": "spine",
@@ -3809,9 +3819,9 @@
           "id": "hunter",
           "name": "Hunterform",
           "counter": "sythrix_hunter",
-          "at_least": 3,
+          "at_least": 2,
           "into": "voidwar:sythrix_hunter",
-          "text": "The enemy plays 3 units."
+          "text": "The enemy plays 2 units."
         }
       ],
       "subtypes": [
@@ -3828,7 +3838,7 @@
       "name": "Sythrix, Nullform",
       "type": "unit",
       "cost": 4,
-      "power": 4,
+      "power": 5,
       "health": 5,
       "champion": true,
       "token": true,
@@ -3908,10 +3918,10 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me SpellShield. When the enemy casts a spell, I get +1|+1. Level up: 8 adaptations.",
+      "text": "Round Start: Grant me SpellShield. When the enemy casts a spell, I get +1|+1. Level up: 6 adaptations.",
       "level_up": {
         "counter": "adaptations",
-        "at_least": 8,
+        "at_least": 6,
         "into": "voidwar:sythrix_3"
       },
       "subtypes": [
@@ -3928,7 +3938,7 @@
       "name": "Sythrix, Spineform",
       "type": "unit",
       "cost": 4,
-      "power": 4,
+      "power": 5,
       "health": 6,
       "champion": true,
       "token": true,
@@ -4002,10 +4012,10 @@
           ]
         }
       ],
-      "text": "When I'm struck: Deal 2 to the striker and I get +0|+1. Level up: 8 adaptations.",
+      "text": "When I'm struck: Deal 2 to the striker and I get +0|+1. Level up: 6 adaptations.",
       "level_up": {
         "counter": "adaptations",
-        "at_least": 8,
+        "at_least": 6,
         "into": "voidwar:sythrix_3"
       },
       "subtypes": [
@@ -4022,7 +4032,7 @@
       "name": "Sythrix, Hunterform",
       "type": "unit",
       "cost": 4,
-      "power": 5,
+      "power": 6,
       "health": 4,
       "champion": true,
       "token": true,
@@ -4091,10 +4101,10 @@
           ]
         }
       ],
-      "text": "When the enemy plays a unit, I get +1|+0. Level up: 8 adaptations.",
+      "text": "When the enemy plays a unit, I get +1|+0. Level up: 6 adaptations.",
       "level_up": {
         "counter": "adaptations",
-        "at_least": 8,
+        "at_least": 6,
         "into": "voidwar:sythrix_3"
       },
       "subtypes": [
@@ -4171,7 +4181,7 @@
       "name": "Adaptive Spawn",
       "type": "unit",
       "cost": 1,
-      "power": 1,
+      "power": 2,
       "health": 2,
       "keywords": [
         "voidwar:reactive"
@@ -4222,7 +4232,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "keywords": [
         "voidwar:reactive"
       ],
@@ -4287,7 +4297,7 @@
       "name": "Chameleon Stalker",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 2,
       "keywords": [
         "voidwar:reactive",
@@ -4353,6 +4363,13 @@
       "target": "ally_unit",
       "effects": [
         {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 0,
+          "duration": "round"
+        },
+        {
           "op": "grant_keyword",
           "target": "chosen",
           "keyword": "tough",
@@ -4365,7 +4382,7 @@
           "duration": "round"
         }
       ],
-      "text": "Grant an ally Tough and Reactive this round.",
+      "text": "Grant an ally +2|+0, Tough and Reactive this round.",
       "rarity": "common",
       "region": "The Void War",
       "subtypes": [
@@ -4380,7 +4397,7 @@
       "id": "voidwar:apex_adaptoid",
       "name": "Apex Adaptoid",
       "type": "unit",
-      "cost": 7,
+      "cost": 6,
       "power": 6,
       "health": 7,
       "keywords": [
@@ -4447,7 +4464,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 1,
+      "health": 2,
       "keywords": [
         "voidwar:reactive"
       ],

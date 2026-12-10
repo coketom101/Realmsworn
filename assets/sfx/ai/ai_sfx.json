@@ -833,6 +833,51 @@
   "champ:hellbreak:velvetine": [
    "ai/champ_hellbreak_velvetine.ogg"
   ],
+  "champ:voidwar:aethurion": [
+   "ai/champ_voidwar_aethurion.ogg"
+  ],
+  "champ:voidwar:chronvel": [
+   "ai/champ_voidwar_chronvel.ogg"
+  ],
+  "champ:voidwar:draxon": [
+   "ai/champ_voidwar_draxon.ogg"
+  ],
+  "champ:voidwar:gorvax": [
+   "ai/champ_voidwar_gorvax.ogg"
+  ],
+  "champ:voidwar:kaela": [
+   "ai/champ_voidwar_kaela.ogg"
+  ],
+  "champ:voidwar:lyss": [
+   "ai/champ_voidwar_lyss.ogg"
+  ],
+  "champ:voidwar:malzareth": [
+   "ai/champ_voidwar_malzareth.ogg"
+  ],
+  "champ:voidwar:nethryx": [
+   "ai/champ_voidwar_nethryx.ogg"
+  ],
+  "champ:voidwar:orion": [
+   "ai/champ_voidwar_orion.ogg"
+  ],
+  "champ:voidwar:ostrag": [
+   "ai/champ_voidwar_ostrag.ogg"
+  ],
+  "champ:voidwar:seralyth": [
+   "ai/champ_voidwar_seralyth.ogg"
+  ],
+  "champ:voidwar:sythrix": [
+   "ai/champ_voidwar_sythrix.ogg"
+  ],
+  "champ:voidwar:vaelkor": [
+   "ai/champ_voidwar_vaelkor.ogg"
+  ],
+  "champ:voidwar:vorath": [
+   "ai/champ_voidwar_vorath.ogg"
+  ],
+  "champ:voidwar:xyra": [
+   "ai/champ_voidwar_xyra.ogg"
+  ],
   "chest": [
    "ai/chest.ogg"
   ],
@@ -1778,6 +1823,51 @@
   "kw:undertow": [
    "ai/kw_undertow.ogg"
   ],
+  "kw:voidwar:airspeed": [
+   "ai/kw_voidwar_airspeed.ogg"
+  ],
+  "kw:voidwar:assimilated": [
+   "ai/kw_voidwar_assimilated.ogg"
+  ],
+  "kw:voidwar:carapace": [
+   "ai/kw_voidwar_carapace.ogg"
+  ],
+  "kw:voidwar:gorge": [
+   "ai/kw_voidwar_gorge.ogg"
+  ],
+  "kw:voidwar:heat": [
+   "ai/kw_voidwar_heat.ogg"
+  ],
+  "kw:voidwar:linked": [
+   "ai/kw_voidwar_linked.ogg"
+  ],
+  "kw:voidwar:locked_on": [
+   "ai/kw_voidwar_locked_on.ogg"
+  ],
+  "kw:voidwar:reactive": [
+   "ai/kw_voidwar_reactive.ogg"
+  ],
+  "kw:voidwar:recorded": [
+   "ai/kw_voidwar_recorded.ogg"
+  ],
+  "kw:voidwar:refract": [
+   "ai/kw_voidwar_refract.ogg"
+  ],
+  "kw:voidwar:riftstep": [
+   "ai/kw_voidwar_riftstep.ogg"
+  ],
+  "kw:voidwar:spores": [
+   "ai/kw_voidwar_spores.ogg"
+  ],
+  "kw:voidwar:sunblade": [
+   "ai/kw_voidwar_sunblade.ogg"
+  ],
+  "kw:voidwar:ward": [
+   "ai/kw_voidwar_ward.ogg"
+  ],
+  "kw:voidwar:weighted": [
+   "ai/kw_voidwar_weighted.ogg"
+  ],
   "kw:vulnerable": [
    "ai/kw_vulnerable.ogg"
   ],
@@ -1996,6 +2086,9 @@
   ],
   "theme:the titanfall steppe": [
    "ai/theme_the_titanfall_steppe.ogg"
+  ],
+  "theme:the void war": [
+   "ai/theme_the_void_war.ogg"
   ],
   "theme:the worldspine": [
    "ai/theme_the_worldspine.ogg"

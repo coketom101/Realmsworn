@@ -27,7 +27,8 @@
 			{"id": "worldspine", "name": "The Worldspine", "regions": ["The Worldspine"], "x": 0.37, "y": 0.74},
 			{"id": "hellbreak", "name": "The Hellbreak", "regions": ["The Hellbreak"], "x": 0.63, "y": 0.73},
 			{"id": "varrow_marches", "name": "Varrow Marches", "regions": ["Varrow Marches"], "x": 0.87, "y": 0.75},
-			{"id": "forgotten_one", "name": "The Forgotten One", "regions": ["The Forgotten One"], "x": 0.50, "y": 0.92}
+			{"id": "forgotten_one", "name": "The Forgotten One", "regions": ["The Forgotten One"], "x": 0.37, "y": 0.92},
+			{"id": "void_war", "name": "The Void War", "regions": ["The Void War"], "x": 0.63, "y": 0.92}
 		]},
 		{"id": "astralab", "name": "Astralab", "art": "astralab", "places": [
 			{"id": "eternal_light", "name": "Order of the Eternal Light", "regions": ["Order of the Eternal Light"], "x": 0.18, "y": 0.36},

@@ -53,12 +53,12 @@ ch = B.champion("ostrag", "Ostrag", "The Iron Revenant", VW, "a scorched forge-s
                 "wears the reactor. Every blow that lands on his black and crimson armour feeds the furnace inside, "
                 "and sooner or later the furnace has to let it out.",
                 "midrange", ["defence", "removal"], "beginner", ["bulwark", "removal", "empower"], COVENANT, "anvil")
-B.form("ostrag", "Ostrag", 4, 3, 6, ["tough"],
-       "Damage I take becomes Heat. When I'm struck: Deal 1 to the striker. Level up: 8 Heat gained.",
-       [ab("on_damaged", GAIN_HEAT), ab("on_struck", dmg("event_unit", 1))],
+B.form("ostrag", "Ostrag", 4, 4, 6, ["tough"],
+       "Damage I take becomes Heat. When I'm struck: Deal 2 to the striker. Level up: 6 Heat gained.",
+       [ab("on_damaged", GAIN_HEAT), ab("on_struck", dmg("event_unit", 2))],
        "a hulking soldier in scorched black and crimson powered armour, bare scarred head, orange heat vents glowing "
        "on the shoulders, a massive barrel cannon on one forearm and an oversized riveted gauntlet on the other",
-       level_up=lu("heat_gained", 8, "ostrag_2"))
+       level_up=lu("heat_gained", 6, "ostrag_2"))
 B.form("ostrag_2", "Ostrag, Thermal Core", 4, 4, 7, ["tough"],
        "Damage I take becomes Heat. When I'm struck: Deal my Heat to the striker. Level up: 20 Heat "
        "gained.",
@@ -76,14 +76,14 @@ B.form("ostrag_3", "Ostrag, Meltdown Protocol", 4, 5, 8, ["tough", "overwhelm"],
 B.spell("coolant_flush", "Coolant Flush", 1, "burst", "Give an ally 3 Heat.",
         [HEAT_UP("chosen", 3)], "common",
         "a jet of blue coolant hissing over a red-hot armour plate", target="ally_unit")
-B.spell("provoke_fire", "Draw Their Fire", 2, "fast", "Grant an ally Challenger and +0|+3 this round.",
+B.spell("provoke_fire", "Draw Their Fire", 1, "fast", "Grant an ally Challenger and +0|+3 this round.",
         [grant("chosen", "challenger", "round"), temp("chosen", 0, 3)], "common",
         "an armoured soldier stepping forward with arms wide as enemy tracer fire streaks towards him",
         target="ally_unit")
-B.unit("bulkhead_trooper", "Bulkhead Trooper", 2, 2, 4, [], "When I'm struck: Deal 1 to the striker.",
+B.unit("bulkhead_trooper", "Bulkhead Trooper", 2, 3, 4, [], "When I'm struck: Deal 1 to the striker.",
        [ab("on_struck", dmg("event_unit", 1))], "common",
        "a soldier in thick grey riveted armour bracing behind a tower shield made from a ship's bulkhead")
-B.unit("heat_sink_engineer", "Heat Sink Engineer", 3, 3, 3, [], "Round Start: Give your strongest ally 2 Heat.",
+B.unit("heat_sink_engineer", "Heat Sink Engineer", 3, 3, 4, [], "Round Start: Give your strongest ally 2 Heat.",
        [rs(HEAT_UP("strongest_ally", 2))], "common",
        "an engineer in a heat-proof suit attaching glowing cooling fins to a giant armour suit")
 B.spell("thermoplasma_blast", "Thermoplasma Blast", 2, "slow",
@@ -97,18 +97,18 @@ B.spell("reactive_plating", "Reactive Plating", 2, "burst", "Give an ally 2 Heat
 B.landmark("forge_bastion", "Forge Bastion", 3, "Round Start: Deal 1 to your champions and give them 2 Heat.",
            [rs(dmg("ally_champions", 1), HEAT_UP("ally_champions", 2))], "rare",
            "a fortified forge bunker with molten metal pouring between armoured walls")
-B.unit("siege_walker", "Ironclad Siege Walker", 7, 7, 8, ["tough"], "When I take damage: Gain that much Heat.",
+B.unit("siege_walker", "Ironclad Siege Walker", 6, 7, 8, ["tough"], "When I take damage: Gain that much Heat.",
        [ab("on_damaged", stacks("self", HEAT, {"event_amount": True}))], "epic",
        "a towering black two-legged armoured siege walker with glowing furnace vents and a cannon on its back")
-B.champion_spell("meltdown_protocol", "Meltdown Protocol", 4, "slow",
+B.champion_spell("meltdown_protocol", "Meltdown Protocol", 3, "slow",
                  "Your champions spend their Heat to deal that much to every enemy.",
                  [op("spend_stacks", target="ally_champions", keyword=HEAT,
                      effects=[dmg("all_enemies", {"spent": True})])],
                  "a black and crimson armoured soldier venting a ring of white fire outward across a battlefield")
 # support (8)
-B.unit("shield_line_recruit", "Shield Line Recruit", 1, 2, 2, [], "When summoned: Give your champions 1 Heat.",
+B.unit("shield_line_recruit", "Shield Line Recruit", 1, 2, 3, [], "When summoned: Give your champions 1 Heat.",
        [ab("on_summon", HEAT_UP("ally_champions", 1))], "common",
-       "a nervous young recruit in oversized grey armour gripping a riot shield", support=True)
+       "a nervous young recruit in oversized grey armour gripping a tall tower shield", support=True)
 B.unit("field_medic", "Covenant Field Medic", 2, 2, 3, [], "Round End: Heal your champions 2 and give them 1 Heat.",
        [re_(heal("ally_champions", 2), HEAT_UP("ally_champions", 1))], "common",
        "a combat medic in white-striped armour spraying repair foam on a dented chest plate", support=True)
@@ -135,8 +135,8 @@ B.spell("brace_for_impact", "Brace for Impact", 1, "burst", "Grant an ally Tough
         support=True)
 ch.deck = {X + "ostrag": 2, X + "meltdown_protocol": 2, X + "siege_walker": 2, X + "coolant_flush": 2,
            X + "provoke_fire": 2, X + "bulkhead_trooper": 2, X + "heat_sink_engineer": 2,
-           X + "thermoplasma_blast": 2, X + "shield_line_recruit": 2, X + "brace_for_impact": 2}
-ch.reward_cards = [X + "forge_bastion", X + "overcharge", X + "heavy_gunner"]
+           X + "thermoplasma_blast": 2, X + "shield_line_recruit": 2, X + "heavy_gunner": 2}
+ch.reward_cards = [X + "forge_bastion", X + "overcharge", X + "brace_for_impact"]
 ch.stars = {
     1: S("Pilot Light", "Game Start: Add 3 Heat toward my level-up. When an enemy attacks, give your champions 1 Heat.",
          gs(ctr("heat_gained", 3)), ab("enemy_attacks", HEAT_UP("ally_champions", 1))),
@@ -331,12 +331,12 @@ ch = B.champion("draxon", "Draxon", "The Machine Architect", VW, "an orbital fou
                 "His drones never sleep at all. They fly out, find something useful, and bolt themselves onto "
                 "whatever he is building next. Usually that is something enormous.",
                 "midrange", ["swarm", "growth"], "intermediate", ["swarm", "empower", "engine"], COVENANT, "gear")
-B.form("draxon", "Draxon", 3, 2, 4, [],
-       "Round Start: Summon a Scrap Drone. Level up: 6 Grafts.",
+B.form("draxon", "Draxon", 3, 3, 4, [],
+       "Round Start: Summon a Scrap Drone. Level up: 5 Grafts.",
        [rs(summon(DRONE))],
        "a stocky engineer in an industrial amber exoskeleton with four slim mechanical arms folded on his back, "
        "welding goggles, a cloud of small modular drones orbiting him",
-       level_up=lu("grafts", 6, "draxon_2"))
+       level_up=lu("grafts", 5, "draxon_2"))
 B.form("draxon_2", "Draxon, Foundry Master", 3, 3, 5, [],
        "Round Start: Summon 2 Scrap Drones. When you Graft, grant the receiver +1|+1. Level up: 16 Grafts.",
        [rs(summon(DRONE, 2)), ab("ally_grafted", perm("event_unit", 1, 1))],
@@ -642,7 +642,7 @@ B.unit("field_surveyor", "Field Surveyor", 1, 1, 2, [], "When summoned: Give the
        [ab("on_summon", WEIGH("weakest_enemy"), cond=HAS_ENEMY)], "common",
        "a surveyor with an emerald gravimeter on a tripod", support=True)
 B.spell("gravity_grenade", "Gravity Grenade", 2, "burst", "Deal 2 to an enemy and give it 1 Weighted.",
-        [dmg("chosen", 2), WEIGH("chosen")], "common", "a small grenade bursting into a swirl of emerald force",
+        [dmg("chosen", 2), WEIGH("chosen")], "common", "a small glowing emerald orb bursting into a swirl of bending light",
         target="enemy_unit", support=True)
 B.unit("tether_drone", "Tether Drone", 2, 2, 2, [], "Round End: Give the strongest enemy 1 Weighted.",
        [re_(WEIGH("strongest_enemy"), cond=HAS_ENEMY)], "common",

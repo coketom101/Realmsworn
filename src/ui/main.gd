@@ -56,6 +56,7 @@ const PassRing = preload("res://src/ui/pass_ring.gd")
 const BattleMenu = preload("res://src/ui/battle_menu.gd")
 const ConfirmPanel = preload("res://src/ui/confirm_panel.gd")
 const TableSurface = preload("res://src/ui/table_surface.gd")
+const FrameAccents = preload("res://src/ui/frame_accents.gd")   # faction card borders (The Void War)
 const SpotMarks = preload("res://src/ui/spot_marks.gd")   # Spots/Rugs on board positions (The Forgotten One)
 const StackView = preload("res://src/ui/stack_view.gd")
 const TableMoments = preload("res://src/ui/table_moments.gd")
@@ -4696,6 +4697,9 @@ func _card_info(id):
 		out["subtitle"] = CardView.subtype_line(data)
 	if data.has("countdown"):
 		out["countdown"] = data["countdown"]
+	var accent = FrameAccents.look_of(data)
+	if accent != "":
+		out["frame_accent"] = accent
 	# A card changed in hand shows its new cost and stats against the plain card.
 	if data.has("hand_mods"):
 		var plain = db.cards[db.strip_mods(id)]

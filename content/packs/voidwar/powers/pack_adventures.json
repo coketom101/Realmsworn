@@ -5,7 +5,7 @@
       "id": "voidwar:boss_one_mind_one_war",
       "name": "One Mind, One War",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Grant your allies +1|+1. At half health: Allies get +2|+1 and Elusive this round.",
+      "text": "Boss power. Round Start: Allies get +1|+1. At half health: Allies get +2|+1 and Elusive this round.",
       "abilities": [
         {
           "trigger": "round_start",

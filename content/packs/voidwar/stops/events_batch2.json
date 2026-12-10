@@ -1,0 +1,98 @@
+{
+ "schema_version": 1,
+ "stops": [
+  {
+   "id": "voidwar:story_derelict_cruiser",
+   "kind": "event",
+   "name": "The Derelict Cruiser",
+   "region": "The Void War",
+   "description": "A dead warship drifts past the front, its hangar doors open and its lights still blinking.",
+   "story": true,
+   "event": {
+    "text": "A dead warship drifts past the front, its hangar doors open and its lights still blinking.",
+    "art": "region:void_war_2",
+    "options": [
+     {
+      "label": "Strip the armoury (lose 4 Nexus health: an epic relic)",
+      "reward": {
+       "choose": "relic",
+       "min_rarity": "epic"
+      },
+      "cost": {
+       "nexus": 4
+      }
+     },
+     {
+      "label": "Salvage the fuel cells (35 gold)",
+      "reward": {
+       "gold": 35
+      }
+     },
+     {
+      "label": "Patch your hull in its med bay (heal 8)",
+      "reward": {
+       "heal": 8
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "voidwar:story_truce_beacon",
+   "kind": "event",
+   "name": "A Truce Beacon",
+   "region": "The Void War",
+   "description": "Three faction flags hang on one beacon. For one hour, nobody fires.",
+   "story": true,
+   "event": {
+    "text": "Three faction flags hang on one beacon. For one hour, nobody fires.",
+    "art": "region:void_war_3",
+    "options": [
+     {
+      "label": "Trade with all three sides (a power)",
+      "reward": {
+       "choose": "power"
+      }
+     },
+     {
+      "label": "Rest under the truce (heal 10)",
+      "reward": {
+       "heal": 10
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "voidwar:story_road_falling_wreck",
+   "kind": "event",
+   "name": "Falling Wreckage",
+   "region": "The Void War",
+   "description": "Burning debris from a battle high above streaks down around your path.",
+   "story": true,
+   "event": {
+    "text": "Burning debris from a battle high above streaks down around your path.",
+    "art": "region:void_war_4",
+    "options": [
+     {
+      "label": "Dive for the cargo pod (lose 3 Nexus health: 40 gold)",
+      "reward": {
+       "gold": 40
+      },
+      "cost": {
+       "nexus": 3
+      }
+     },
+     {
+      "label": "Take cover and wait it out (heal 5)",
+      "reward": {
+       "heal": 5
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  }
+ ]
+}

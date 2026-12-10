@@ -6,7 +6,7 @@
       "name": "Ostrag",
       "type": "unit",
       "cost": 4,
-      "power": 3,
+      "power": 4,
       "health": 6,
       "champion": true,
       "keywords": [
@@ -44,15 +44,15 @@
             {
               "op": "damage",
               "target": "event_unit",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
       ],
-      "text": "Damage I take becomes Heat. When I'm struck: Deal 1 to the striker. Level up: 8 Heat gained.",
+      "text": "Damage I take becomes Heat. When I'm struck: Deal 2 to the striker. Level up: 6 Heat gained.",
       "level_up": {
         "counter": "heat_gained",
-        "at_least": 8,
+        "at_least": 6,
         "into": "voidwar:ostrag_2"
       },
       "subtypes": [
@@ -254,7 +254,7 @@
       "id": "voidwar:provoke_fire",
       "name": "Draw Their Fire",
       "type": "spell",
-      "cost": 2,
+      "cost": 1,
       "speed": "fast",
       "target": "ally_unit",
       "effects": [
@@ -288,7 +288,7 @@
       "name": "Bulkhead Trooper",
       "type": "unit",
       "cost": 2,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "abilities": [
         {
@@ -319,7 +319,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "round_start",
@@ -479,7 +479,7 @@
       "id": "voidwar:siege_walker",
       "name": "Ironclad Siege Walker",
       "type": "unit",
-      "cost": 7,
+      "cost": 6,
       "power": 7,
       "health": 8,
       "keywords": [
@@ -515,7 +515,7 @@
       "id": "voidwar:meltdown_protocol",
       "name": "Meltdown Protocol",
       "type": "spell",
-      "cost": 4,
+      "cost": 3,
       "speed": "slow",
       "effects": [
         {
@@ -551,7 +551,7 @@
       "type": "unit",
       "cost": 1,
       "power": 2,
-      "health": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1661,7 +1661,7 @@
       "name": "Draxon",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "champion": true,
       "abilities": [
@@ -1675,10 +1675,10 @@
           ]
         }
       ],
-      "text": "Round Start: Summon a Scrap Drone. Level up: 6 Grafts.",
+      "text": "Round Start: Summon a Scrap Drone. Level up: 5 Grafts.",
       "level_up": {
         "counter": "grafts",
-        "at_least": 6,
+        "at_least": 5,
         "into": "voidwar:draxon_2"
       },
       "subtypes": [

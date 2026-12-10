@@ -28,6 +28,7 @@ const SPEED_COLORS = {"burst": Color("#ffb54a"), "fast": Color("#b88cff"), "slow
 const Motifs = preload("res://src/ui/art_motifs.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
+const FrameAccents = preload("res://src/ui/frame_accents.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
@@ -2147,6 +2148,8 @@ func _draw_astral(rect: Rect2):
 		_draw_windowed_body(rect, frame, s, radius)
 	else:
 		_draw_full_art_body(rect, champ, s, radius)
+	if str(info.get("frame_accent", "")) != "":   # faction borders (src/ui/frame_accents.gd)
+		FrameAccents.draw(self, str(info["frame_accent"]), rect, s)
 	# the name in big capitals, one line or two
 	var name_col = Color("#fbf3df") if not champ else Color("#fff1c8")
 	var name = str(info.get("name", "")).to_upper()

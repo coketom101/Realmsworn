@@ -273,7 +273,7 @@
         "adventures_won": 2
       },
       "support_cards": [
-        "voidwar:brood_juggernaut",
+        "voidwar:husk_spawner",
         "voidwar:acid_blood"
       ],
       "level_rewards": [
@@ -628,7 +628,8 @@
       "reward_cards": [
         "voidwar:genetic_archive",
         "voidwar:evolution_burst",
-        "voidwar:adaptive_swarm"
+        "voidwar:adaptive_swarm",
+        "voidwar:hardening_pulse"
       ]
     }
   ]

@@ -195,12 +195,12 @@ ch = B.champion("xyra", "Xyra", "The Spore Queen", VW, "the fungal jungle-worlds
                 "happens - and then everything blooms at once. Her elegant shape of teal and violet growths moves "
                 "through the cloud untouched; it is, after all, her garden.",
                 "control", ["removal", "death"], "intermediate", ["removal", "lockdown", "death"], BROOD, "skull")
-B.form("xyra", "Xyra", 3, 2, 4, [],
-       "Round Start: Give the strongest and weakest enemy 1 Spores each. Level up: Spread 8 Spores.",
+B.form("xyra", "Xyra", 3, 3, 4, [],
+       "Round Start: Give the strongest and weakest enemy 1 Spores each. Level up: Spread 6 Spores.",
        [rs(SPORE("strongest_enemy"), SPORE("weakest_enemy"), cond=HAS_ENEMY)],
        "an elegant tall alien queen made of smooth teal and violet fungal growths, a crown of soft glowing spore "
        "caps on her head, a long trailing gown of living moss, a drifting cloud of glowing spores around her hands",
-       level_up=lu("spores_spread", 8, "xyra_2"))
+       level_up=lu("spores_spread", 6, "xyra_2"))
 B.form("xyra_2", "Xyra, Bloom Mother", 3, 3, 5, [],
        "Round Start: Give every enemy 1 Spores. Level up: Spread 20 Spores.",
        [rs(SPORE("all_enemies"), cond=HAS_ENEMY)],
@@ -215,30 +215,30 @@ B.form("xyra_3", "Xyra, Extinction Bloom", 3, 4, 6, ["spellshield"],
 B.spell("spore_cloud", "Spore Cloud", 2, "burst", "Give an enemy and its neighbours 1 Spores.",
         [SPORE("chosen"), SPORE("chosen_neighbours")], "common",
         "a puff of glowing teal spores drifting over a line of soldiers", target="enemy_unit")
-B.unit("spore_carrier", "Spore Carrier", 2, 2, 2, [], "When I die: Give every enemy 1 Spores.",
+B.unit("spore_carrier", "Spore Carrier", 2, 3, 2, [], "When I die: Give every enemy 1 Spores.",
        [ab("on_death", SPORE("all_enemies"))], "common",
        "a small bloated fungal creature waddling forward, glowing sacs on its back")
-B.unit("fungal_sentinel", "Fungal Sentinel", 3, 2, 5, [], "Round End: Give the strongest enemy 1 Spores.",
+B.unit("fungal_sentinel", "Fungal Sentinel", 3, 3, 5, [], "Round End: Give the strongest enemy 1 Spores.",
        [re_(SPORE("strongest_enemy"), cond=HAS_ENEMY)], "common",
        "a tall pillar-like fungal guardian with violet caps and glowing gills")
-B.spell("rot_bloom", "Rot Bloom", 3, "fast", "Deal 2 to each enemy with Spores.",
-        [dmg("all_enemies", 2, with_keyword=SPORES)], "common",
+B.spell("rot_bloom", "Rot Bloom", 3, "fast", "Deal 3 to each enemy with Spores.",
+        [dmg("all_enemies", 3, with_keyword=SPORES)], "common",
         "violet fungal blooms bursting open on enemy armour in a ring of glowing dust")
 B.landmark("mycelium_grove", "Mycelium Grove", 3, "Round Start: Give a random enemy 2 Spores.",
            [rs(SPORE_N("random_enemy", 2), cond=HAS_ENEMY)], "rare",
            "a vast glowing grove of teal mushrooms with threads of light running through the soil")
-B.unit("creeping_mold", "Creeping Mold", 1, 1, 3, [], "When summoned: Give the strongest enemy 1 Spores.",
+B.unit("creeping_mold", "Creeping Mold", 1, 2, 3, [], "When summoned: Give the strongest enemy 1 Spores.",
        [ab("on_summon", SPORE("strongest_enemy"), cond=HAS_ENEMY)], "common",
        "a creeping mat of violet mold with tiny glowing eyes spreading across stone")
-B.unit("spore_hive", "Spore Hive", 7, 6, 8, [], "Round Start: Give every enemy 1 Spores and heal your allies 1.",
+B.unit("spore_hive", "Spore Hive", 6, 6, 8, [], "Round Start: Give every enemy 1 Spores and heal your allies 1.",
        [rs(SPORE("all_enemies"), heal("all_allies", 1), cond=HAS_ENEMY)], "epic",
        "a towering walking fungal hive with dozens of glowing spore chimneys venting into the sky")
-B.champion_spell("extinction_bloom", "Extinction Bloom", 5, "slow",
+B.champion_spell("extinction_bloom", "Extinction Bloom", 4, "slow",
                  "Give every enemy 2 Spores, then deal 1 to each enemy with Spores.",
                  [SPORE_N("all_enemies", 2), dmg("all_enemies", 1, with_keyword=SPORES)],
                  "an elegant fungal queen raising both arms as the whole sky turns teal with spores")
 # support (8)
-B.unit("puffball_mite", "Puffball Mite", 1, 1, 1, [], "When I die: Give a random enemy 2 Spores.",
+B.unit("puffball_mite", "Puffball Mite", 1, 2, 1, [], "When I die: Give a random enemy 2 Spores.",
        [ab("on_death", SPORE_N("random_enemy", 2))], "common",
        "a round puffball creature on tiny legs, about to burst", support=True)
 B.unit("spore_lancer", "Spore Lancer", 2, 2, 3, [], "When I attack: Give the weakest enemy 1 Spores.",
@@ -317,12 +317,12 @@ ch = B.champion("gorvax", "Gorvax", "The Living Fortress", VW, "the siege-hives 
                 "cannon, and every plate that cracks off doesn't fall: it scuttles away on legs of its own, swollen "
                 "with acid, looking for something to burst against.",
                 "midrange", ["defence", "swarm"], "beginner", ["bulwark", "swarm", "death"], BROOD, "horns")
-B.form("gorvax", "Gorvax", 5, 3, 7, ["tough", CARAPACE],
-       "Round Start: I gain 1 Carapace. Level up: Shed 4 Carapace.",
+B.form("gorvax", "Gorvax", 5, 4, 7, ["tough", CARAPACE],
+       "Round Start: I gain 1 Carapace. Level up: Shed 3 Carapace.",
        [rs(stacks("self", CARAPACE, 1))],
        "a gigantic armoured alien beast like a walking fortress, a domed shell of thick grey-green plates with "
        "ridges and spikes, glowing amber cracks between the plates, small legs scuttling under its bulk",
-       level_up=lu("carapace_shed", 4, "gorvax_2"))
+       level_up=lu("carapace_shed", 3, "gorvax_2"))
 B.cards[-1]["stacks"] = {CARAPACE: 3}
 B.form("gorvax_2", "Gorvax, Shellbreaker", 5, 4, 8, ["tough", CARAPACE],
        "Round Start: I gain 2 Carapace. Level up: Shed 10 Carapace.",
@@ -337,16 +337,17 @@ B.form("gorvax_3", "Gorvax, Carapace Cataclysm", 5, 6, 10, ["tough", "challenger
        "the colossal shelled beast in the middle of a storm of bursting acid husks, a ring of amber explosions "
        "around it on a ruined battlefield")
 B.cards[-1]["stacks"] = {CARAPACE: 5}
-B.unit("volatile_husk", "Volatile Husk", 1, 1, 1, ["ephemeral"], "When I die: Deal 2 to the strongest enemy.",
-       [ab("on_death", dmg("strongest_enemy", 2), cond=HAS_ENEMY)], "common",
+B.unit("volatile_husk", "Volatile Husk", 1, 2, 1, ["ephemeral"],
+       "When I die: Deal 2 to the strongest enemy and 1 to the enemy Nexus.",
+       [ab("on_death", dmg("strongest_enemy", 2), cond=HAS_ENEMY), ab("on_death", dmg("enemy_nexus", 1))], "common",
        "a cracked-off shell plate scuttling on spindly legs, swollen with glowing amber acid", subtypes=["husk"],
        token=True)
 B.spell("harden_shell", "Harden Shell", 1, "burst", "Give an ally 2 Carapace.", [stacks("chosen", CARAPACE, 2)],
         "common", "grey-green shell plates growing thick and layered over a creature's back", target="ally_unit")
-B.unit("chitin_guard", "Chitin Guard", 2, 1, 4, [CARAPACE], "", [], "common",
+B.unit("chitin_guard", "Chitin Guard", 2, 2, 4, [CARAPACE], "", [], "common",
        "a squat shelled brood guard with plates overlapping like a pine cone")
 B.cards[-1]["stacks"] = {CARAPACE: 2}
-B.unit("shell_mother", "Shell Mother", 3, 2, 5, [], "Round Start: Give your champions 1 Carapace.",
+B.unit("shell_mother", "Shell Mother", 3, 3, 5, [], "Round Start: Give your champions 1 Carapace.",
        [rs(stacks("ally_champions", CARAPACE, 1))], "common",
        "a broad shelled mother creature with young plates growing on her back")
 B.spell("molt", "Molt", 2, "fast", "An ally gets +2|+2 and sheds 1 Carapace into a Volatile Husk.",
@@ -359,7 +360,7 @@ B.landmark("molting_chamber", "Molting Chamber", 3,
 B.spell("husk_swarm", "Husk Swarm", 3, "slow", "Summon 2 Volatile Husks. Give your champions 1 Carapace.",
         [summon(HUSK, 2), stacks("ally_champions", CARAPACE, 1)], "rare",
         "a swarm of acid-swollen shell plates scuttling across the ground")
-B.unit("siege_beast", "Brood Siege Beast", 7, 5, 10, ["tough", CARAPACE], "", [], "epic",
+B.unit("siege_beast", "Brood Siege Beast", 6, 5, 10, ["tough", CARAPACE], "", [], "epic",
        "a mountain-sized shelled siege beast with a battering-ram head and amber glowing cracks")
 B.cards[-1]["stacks"] = {CARAPACE: 3}
 B.champion_spell("carapace_cataclysm", "Carapace Cataclysm", 3, "slow",
@@ -369,7 +370,7 @@ B.champion_spell("carapace_cataclysm", "Carapace Cataclysm", 3, "slow",
                  "a giant shelled beast bursting its plates outward as dozens of acid husks scatter",
                  target="ally_unit")
 # support (8)
-B.unit("armoured_grub", "Armoured Grub", 1, 1, 3, [CARAPACE], "", [], "common",
+B.unit("armoured_grub", "Armoured Grub", 1, 2, 3, [CARAPACE], "", [], "common",
        "a fat armoured grub curled into a ball of grey plates", support=True)
 B.unit("acid_thrower", "Acid Thrower", 2, 2, 3, [], "When summoned: Summon a Volatile Husk.",
        [ab("on_summon", summon(HUSK))], "common",
@@ -596,59 +597,59 @@ ch = B.champion("sythrix", "Sythrix", "Adaptive Perfection", VW, "the evolution 
                 "answer to whatever it faces. Its sleek silver-black body ripples and re-forms mid-fight - spines for "
                 "a brawler, a null-shell for a spellcaster, claws for a hunter - and every shape it takes, it keeps.",
                 "midrange", ["growth", "defence"], "expert", ["empower", "bulwark", "assault"], BROOD, "helix")
-B.form("sythrix", "Sythrix", 4, 3, 4, [REACTIVE],
-       "Level up: The enemy casts 3 spells, strikes me twice, or plays 3 units. Each grows a different me.",
+B.form("sythrix", "Sythrix", 4, 4, 5, [REACTIVE],
+       "Level up: The enemy casts 2 spells, strikes me twice, or plays 2 units. Each grows a different me.",
        [SEEN_SPELL, SEEN_UNIT, SEEN_HIT],
        "a sleek alien organism of rippling silver-black skin with iridescent blue-green sheen, a long eyeless "
        "head, limbs that shift between claws and blades mid-motion, standing poised",
-       level_paths=[path("null", "Nullform", "sythrix_null", 3, "sythrix_null", "The enemy casts 3 spells."),
+       level_paths=[path("null", "Nullform", "sythrix_null", 2, "sythrix_null", "The enemy casts 2 spells."),
                     path("spine", "Spineform", "sythrix_spine", 2, "sythrix_spine", "Enemies strike me twice."),
-                    path("hunter", "Hunterform", "sythrix_hunter", 3, "sythrix_hunter",
-                         "The enemy plays 3 units.")])
-B.form("sythrix_null", "Sythrix, Nullform", 4, 4, 5, [REACTIVE, "spellshield"],
-       "Round Start: Grant me SpellShield. When the enemy casts a spell, I get +1|+1. Level up: 8 adaptations.",
+                    path("hunter", "Hunterform", "sythrix_hunter", 2, "sythrix_hunter",
+                         "The enemy plays 2 units.")])
+B.form("sythrix_null", "Sythrix, Nullform", 4, 5, 5, [REACTIVE, "spellshield"],
+       "Round Start: Grant me SpellShield. When the enemy casts a spell, I get +1|+1. Level up: 6 adaptations.",
        [rs(grant("self", "spellshield")), ab("enemy_plays", perm("self", 1, 1), ADAPT, cond=spell_type()),
         SEEN_UNIT, SEEN_HIT],
        "the silver-black organism wrapped in a smooth glassy null-shell that bends light around it, eyeless head "
        "turned toward a crackling spell",
-       level_up=lu("adaptations", 8, "sythrix_3"))
-B.form("sythrix_spine", "Sythrix, Spineform", 4, 4, 6, [REACTIVE, "tough"],
-       "When I'm struck: Deal 2 to the striker and I get +0|+1. Level up: 8 adaptations.",
+       level_up=lu("adaptations", 6, "sythrix_3"))
+B.form("sythrix_spine", "Sythrix, Spineform", 4, 5, 6, [REACTIVE, "tough"],
+       "When I'm struck: Deal 2 to the striker and I get +0|+1. Level up: 6 adaptations.",
        [ab("on_struck", dmg("event_unit", 2), perm("self", 0, 1), ADAPT), SEEN_SPELL, SEEN_UNIT],
        "the silver-black organism bristling with long iridescent spines like a sea urchin, braced low",
-       level_up=lu("adaptations", 8, "sythrix_3"))
-B.form("sythrix_hunter", "Sythrix, Hunterform", 4, 5, 4, [REACTIVE, "quick_attack"],
-       "When the enemy plays a unit, I get +1|+0. Level up: 8 adaptations.",
+       level_up=lu("adaptations", 6, "sythrix_3"))
+B.form("sythrix_hunter", "Sythrix, Hunterform", 4, 6, 4, [REACTIVE, "quick_attack"],
+       "When the enemy plays a unit, I get +1|+0. Level up: 6 adaptations.",
        [ab("enemy_plays", perm("self", 1, 0), ADAPT, cond=unit_type()), SEEN_SPELL, SEEN_HIT],
        "the silver-black organism stretched long and lean with scythe-like forelimbs, mid-pounce",
-       level_up=lu("adaptations", 8, "sythrix_3"))
+       level_up=lu("adaptations", 6, "sythrix_3"))
 B.form("sythrix_3", "Sythrix, Perfect Adaptation", 4, 7, 7, [REACTIVE, "spellshield", "tough", "quick_attack"],
        "Round Start: Grant me SpellShield. When I'm struck: Deal 3 to the striker. When the enemy plays a card: +1|+1.",
        [rs(grant("self", "spellshield")), ab("on_struck", dmg("event_unit", 3)),
         ab("enemy_plays", perm("self", 1, 1))],
        "a flawless silver-black organism with iridescent spines, a glassy shell and scythe limbs all at once, "
        "standing calm in a ring of defeated enemies")
-B.unit("adaptive_spawn", "Adaptive Spawn", 1, 1, 2, [REACTIVE], "", [], "common",
+B.unit("adaptive_spawn", "Adaptive Spawn", 1, 2, 2, [REACTIVE], "", [], "common",
        "a small silver-black blob creature with shifting limbs")
 B.spell("mimic_shell", "Mimic Shell", 2, "burst", "Grant an ally SpellShield this round. Draw 1.",
         [grant("chosen", "spellshield", "round"), draw(1)], "common",
         "a glassy shell forming in an instant over a silver-black creature", target="ally_unit")
-B.unit("spined_hunter", "Spined Hunter", 3, 3, 3, [REACTIVE], "When I'm struck: Deal 1 to the striker.",
+B.unit("spined_hunter", "Spined Hunter", 3, 3, 4, [REACTIVE], "When I'm struck: Deal 1 to the striker.",
        [ab("on_struck", dmg("event_unit", 1))], "common",
        "a lean silver-black hunter covered in short iridescent spines")
 B.spell("evolution_burst", "Evolution Burst", 3, "slow", "Grant an ally +2|+2 and Reactive.",
         [perm("chosen", 2, 2), grant("chosen", REACTIVE)], "common",
         "a creature's body rippling and swelling with new silver-black muscle", target="ally_unit")
-B.unit("chameleon_stalker", "Chameleon Stalker", 2, 2, 2, [REACTIVE, "elusive"], "", [], "common",
+B.unit("chameleon_stalker", "Chameleon Stalker", 2, 3, 2, [REACTIVE, "elusive"], "", [], "common",
        "a silver-black stalker blending into a rock wall, only its outline visible")
 B.landmark("genetic_archive", "Genetic Archive", 2,
            "Round Start: Your weakest ally gets Reactive. When an ally survives damage, it gets +1|+1.",
            [rs(grant("weakest_ally", REACTIVE)), ab("ally_survives_damage", perm("event_unit", 1, 1))], "rare",
            "a cavern of glowing glassy pods each holding a different silver-black creature")
-B.spell("counter_evolve", "Counter-Evolve", 2, "fast", "Grant an ally Tough and Reactive this round.",
-        [grant("chosen", "tough", "round"), grant("chosen", REACTIVE, "round")], "common",
+B.spell("counter_evolve", "Counter-Evolve", 2, "fast", "Grant an ally +2|+0, Tough and Reactive this round.",
+        [temp("chosen", 2, 0), grant("chosen", "tough", "round"), grant("chosen", REACTIVE, "round")], "common",
         "a creature's skin hardening into iridescent scales as a blade strikes it", target="ally_unit")
-B.unit("apex_adaptoid", "Apex Adaptoid", 7, 6, 7, [REACTIVE, "spellshield"], "", [], "epic",
+B.unit("apex_adaptoid", "Apex Adaptoid", 6, 6, 7, [REACTIVE, "spellshield"], "", [], "epic",
        "a towering silver-black organism with iridescent spines and a glassy crest")
 B.champion_spell("perfect_adaptation", "Perfect Adaptation", 4, "fast",
                  "Grant an ally SpellShield, Tough and Quick Attack this round. Add 2 adaptations.",
@@ -657,7 +658,7 @@ B.champion_spell("perfect_adaptation", "Perfect Adaptation", 4, "fast",
                  "a sleek silver-black organism shifting into three shapes at once in a burst of iridescent light",
                  target="ally_unit")
 # support (8)
-B.unit("larval_mimic", "Larval Mimic", 1, 1, 1, [REACTIVE], "When summoned: Grant your champions +1|+0.",
+B.unit("larval_mimic", "Larval Mimic", 1, 1, 2, [REACTIVE], "When summoned: Grant your champions +1|+0.",
        [ab("on_summon", perm("ally_champions", 1, 0))], "common",
        "a tiny silver-black larva copying the shape of a bigger creature", support=True)
 B.unit("shellback_grazer", "Shellback Grazer", 2, 1, 5, [REACTIVE], "", [], "common",
@@ -681,8 +682,8 @@ B.unit("perfected_drone", "Perfected Drone", 5, 5, 5, [REACTIVE], "When summoned
        "a flawless silver-black drone creature hovering on iridescent wings", support=True)
 ch.deck = {X + "sythrix": 2, X + "perfect_adaptation": 2, X + "apex_adaptoid": 2, X + "adaptive_spawn": 2,
            X + "mimic_shell": 2, X + "spined_hunter": 2, X + "chameleon_stalker": 2, X + "counter_evolve": 2,
-           X + "larval_mimic": 2, X + "hardening_pulse": 2}
-ch.reward_cards = [X + "genetic_archive", X + "evolution_burst", X + "adaptive_swarm"]
+           X + "larval_mimic": 2, X + "ambush_predator": 2}
+ch.reward_cards = [X + "genetic_archive", X + "evolution_burst", X + "adaptive_swarm", X + "hardening_pulse"]
 ch.stars = {
     1: S("Primal Instinct", "Game Start: Add 1 toward each of my Trials. When the enemy plays a unit, grant your "
                             "champions +1|+0.",

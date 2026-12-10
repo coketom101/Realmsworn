@@ -150,6 +150,13 @@ PLACES = {
         "playful family squabble, bouncy pizzicato strings, hand claps and upbeat acoustic strumming, cheeky and bright, 128 bpm",
         "board game night gets heated, driving folk-rock with stomping drums, fiddle runs and piano stabs, 140 bpm",
         "last game of the night showdown, big warm orchestra with pounding timpani, choir and soaring strings, heroic and homely, 118 bpm"),
+    "The Void War": ("the_void_war",
+        "a war between three alien powers in deep space; huge synth pads, pulsing analogue bass, taiko and industrial "
+        "percussion, soaring choir and brass, crystalline bells and wet organic drones",
+        "drifting past a burning fleet in the dark, slow vast synth pads, distant brass swells and soft crystal bells, 70 bpm",
+        "front-line battle in orbit, driving pulsing synth bass, taiko and snare hits, heroic brass stabs, 132 bpm",
+        "boarding action in a crippled warship, fast arpeggiated synths, metallic industrial drums and choir hits, 146 bpm",
+        "the hive mind awakens boss, colossal choir, deepest brass, throbbing organic drones and thunderous drums, 112 bpm"),
     # ---- Astralab packs ----
     "Reign of Torment": ("reign_of_torment",
         "cruel tyrant's black iron realm; low choir, organ, distorted cellos, chains and metal percussion, violet darkness",

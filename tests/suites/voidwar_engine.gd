@@ -205,9 +205,9 @@ func test_vorath_devours_on_arrival():
 func test_sythrix_trial_follows_the_enemy():
 	var gm = game()
 	var s = gm.summon(0, X + "sythrix")
-	for i in range(3):
+	for i in range(2):
 		play(gm, ["base:recruit"], 1)
-	check(counter(gm, 0, "sythrix_hunter") == 3, "three enemy units grow the Hunter Trial")
+	check(counter(gm, 0, "sythrix_hunter") == 2, "two enemy units grow the Hunter Trial")
 	# The Trial is met at once: Sythrix levels into Hunterform (not Nullform or Spineform).
 	check(base_card(gm, s) == X + "sythrix_hunter", "Sythrix became Hunterform (%s)" % base_card(gm, s))
 	completed = true

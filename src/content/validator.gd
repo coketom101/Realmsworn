@@ -446,7 +446,7 @@ func _economy(e, extra):
 	for key in e:
 		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards",
 				"relic_upgrades", "treasure_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health", "flawless", "curses",
-				"prestige"]:
+				"prestige", "reward_slots"]:
 			_err("unknown field " + str(key))
 
 func _quest(q, extra):

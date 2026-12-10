@@ -49,6 +49,41 @@ static func land_time(t) -> float:
 static func sound_of(t) -> String:
 	return "land_%d" % clamp(int(t), 0, 3)
 
+# ---------- in your hand ----------
+# A card feels as heavy in your hand as it lands on the table. A cheap card stays under your finger and flicks about;
+# a dear one is heaved up (it dips before it lifts), trails behind the pointer like something with mass, swings
+# wider and settles slower, is held lower over the table (a closer, darker shadow) and drops back into the hand
+# with a soft thud instead of a bounce. Its hover rise in the hand is a touch slower too.
+# follow: how fast it catches up with the pointer (per second; the gap shrinks by e^-follow*t); lean: degrees of
+# swing per px it is pulled sideways; max: the most it leans; settle: how fast the swing dies once the pointer
+# stops; turn: how fast the card turns towards its lean; pick: scale when picked up; dip: scale it sags to first;
+# pick_time: seconds of the pick-up; shadow: how high it is held (CardWeight.Shadow.height); back: seconds to
+# drop back into the hand; hover: seconds of the hand's hover rise.
+const HOLD = [
+	{"follow": 60.0, "lean": 0.35, "max": 16.0, "settle": 9.0, "turn": 16.0, "pick": 1.06, "dip": 1.0, "pick_time": 0.1, "shadow": 1.0, "back": 0.18, "hover": 0.22},
+	{"follow": 32.0, "lean": 0.33, "max": 16.0, "settle": 7.0, "turn": 12.0, "pick": 1.07, "dip": 0.99, "pick_time": 0.12, "shadow": 0.85, "back": 0.2, "hover": 0.24},
+	{"follow": 19.0, "lean": 0.3, "max": 18.0, "settle": 5.0, "turn": 8.5, "pick": 1.09, "dip": 0.97, "pick_time": 0.16, "shadow": 0.65, "back": 0.24, "hover": 0.27},
+	{"follow": 12.5, "lean": 0.27, "max": 20.0, "settle": 3.6, "turn": 6.0, "pick": 1.12, "dip": 0.95, "pick_time": 0.2, "shadow": 0.45, "back": 0.28, "hover": 0.3},
+]
+
+static func hold(t) -> Dictionary:
+	return HOLD[clamp(int(t), 0, HOLD.size() - 1)]
+
+# The weight of a card widget's info (hand cards): its shown cost, champions at least heavy.
+static func tier_of_info(info) -> int:
+	if typeof(info) != TYPE_DICTIONARY or info.get("back", false):
+		return 0
+	return tier(int(info.get("cost", 0)), str(info.get("kind", "")) == "champion")
+
+# One frame of a held card following the pointer: where it gets to from `at` towards `goal` in `delta` seconds.
+static func follow(at: Vector2, goal: Vector2, delta: float, t) -> Vector2:
+	var k = 1.0 - exp(-float(hold(t)["follow"]) * max(0.0, delta))
+	return at.lerp(goal, k)
+
+# The sound of picking it up: a paper flick for a cheap card, a low scrape for a colossal one.
+static func heft_sound(t) -> String:
+	return "heft_%d" % clamp(int(t), 0, 3)
+
 # ---------- deaths ----------
 # A dear unit dies as heavily as it landed: it flares, shudders as it cracks, then slumps onto the table towards
 # its owner and breaks up in dust and stone chips; a colossal one shakes the table and sends a shockwave along the

@@ -26,9 +26,11 @@ const MOMENT_NAMES = ["pass", "token", "clash", "buff", "debuff", "keyword", "re
 # chapter or support champion won), fanfare_soft, star (a constellation star unlocked), heal_arrive (a healer's
 # glow), defeat_drum (a run's champion falls), curse (a curse or bad omen), xp_tick (experience filling).
 const EXTRA_NAMES = ["deny", "fanfare", "fanfare_soft", "star", "heal_arrive", "defeat_drum", "curse", "xp_tick",
-	"land_0", "land_1", "land_2", "land_3"]
+	"land_0", "land_1", "land_2", "land_3", "heft_0", "heft_1", "heft_2", "heft_3"]
+const PREBUILT = ["heft_0", "heft_1", "heft_2", "heft_3"]   # EXTRA_NAMES made at start like NAMES (see _process)
 # land_0..land_3 (card weight, card_weight.gd): a played unit hitting the table, from a light tap for a cheap card
-# to a deep boom with a rumble and falling grit for a 7+ mana card.
+# to a deep boom with a rumble and falling grit for a 7+ mana card. heft_0..heft_3: picking a hand card up to drag
+# it, from a papery flick for a cheap card to a low stony scrape for a 7+ mana one (made in code only).
 # Sounds that exist as files only; without files they borrow a generated clip.
 const FALLBACK = {"spell_burst": "spell", "spell_fast": "spell", "spell_slow": "spell", "block": "hit", "reward": "level_up",
 	"heal": "level_up", "buy": "click", "map_move": "click",
@@ -252,8 +254,13 @@ func start_music():
 func _process(_delta):
 	if not enabled:
 		return
-	# Effects are built one per frame at start, so the first time each plays there is no stall.
+	# Effects are built one per frame at start, so the first time each plays there is no stall (the pick-up sounds
+	# too: they play the moment a card is dragged, where a stall would be felt).
 	for name in NAMES:
+		if not _cache.has(name) and files_for(name).is_empty():
+			_cache[name] = make(name)
+			return
+	for name in PREBUILT:
 		if not _cache.has(name) and files_for(name).is_empty():
 			_cache[name] = make(name)
 			return
@@ -460,6 +467,19 @@ static func samples(name) -> PackedFloat32Array:
 				var crack = rng.randf_range(-1, 1) * exp(-t * 55.0) * 0.3
 				var grit = rng.randf_range(-1, 1) * exp(-pow((t - 0.35) * 5.0, 2.0)) * 0.07
 				return boom + rumble + crack + grit)
+		# card weight in the hand: picking a card up, quieter than its landing, lower and slower the dearer it is
+		"heft_0":     # a cheap card: a quick papery flick
+			out = _tone(0.09, func(t): return rng.randf_range(-1, 1) * exp(-t * 60.0) * sin(PI * min(1.0, t / 0.09)) * 0.16)
+		"heft_1":     # a firm card lifted: a short swish with a soft wooden tick
+			out = _tone(0.16, func(t): return rng.randf_range(-1, 1) * sin(PI * min(1.0, t / 0.16)) * 0.13 + sin(TAU * 310.0 * t) * exp(-t * 45.0) * 0.12)
+		"heft_2":     # a heavy card heaved up: a low grunt of stone and a slow swish
+			out = _tone(0.3, func(t): return sin(TAU * (95.0 + 40.0 * t) * t) * sin(PI * min(1.0, t / 0.3)) * 0.22 + rng.randf_range(-1, 1) * sin(PI * min(1.0, t / 0.3)) * 0.09)
+		"heft_3":     # a colossal card wrenched off the table: a deep stony scrape that rises, grit trickling off it
+			out = _tone(0.5, func(t):
+				var env = sin(PI * min(1.0, t / 0.5))
+				var scrape = sin(TAU * (62.0 + 50.0 * t) * t + sin(TAU * 11.0 * t) * 1.5) * env * 0.26
+				var grit = rng.randf_range(-1, 1) * env * (0.07 + 0.05 * sin(TAU * 17.0 * t))
+				return scrape + grit)
 		# keyword moments
 		"kw_glass":   # Barrier breaking: a bright crack, then tinkling shards
 			out = _tone(0.45, func(t): return rng.randf_range(-1, 1) * exp(-t * 30.0) * 0.45 + sin(TAU * 2600.0 * t) * exp(-t * 9.0) * 0.12 * (1.0 + sin(TAU * 31.0 * t)) + sin(TAU * 3900.0 * t) * exp(-t * 14.0) * 0.08)

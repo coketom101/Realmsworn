@@ -4241,6 +4241,20 @@ band   kind    cards  items  made for it
 - Sims (Ashen Road, every 3rd champion, level 30, all stars, Power Fantasy + weaker enemies): before 90/92 runs won, boss fights round 4.8, Nexus lost 1.7 a boss fight; after 90/92 won, round 4.9, Nexus lost 1.6 (the same two champions lose). Battles lost (revives used) 9 -> 13, out-of-cards losses 7 -> 12, mostly the first battle (bare starting deck): one more expensive card in the deck makes long first battles a little slower. batch_sim results now carry "decked" (Oren ran out of cards in one 16-round test game).
 - Item offers (AdventureRun._roll_item_offers) pass over an item that fits only cards already offered while another item fits a fresh card: with one big unit in the deck, an item for 6+ cost cards made two offers on the same card. The AI duel test (ai_upgrade.test_new_ai_beats_the_old_ai) now adds up four runs of 80 games (seeds 500/900/1300/1700, new must lead by 20+): seeds 500-579 alone went from +19 to 0 with the new decks while the others stayed +15 to +22. Over the same 320+80 games the new AI plays more big units than the old one (150 vs 127), so no blind spot; its lead is smaller with big units in every deck (+56 vs +84 on main over 400 games).
 
+## Card weight in the hand (2026-12-10, Thomas picked "card weight and hand feel" from the open ideas)
+- Landings, deaths and big spells already went by cost (PR 184/192/196); dragging and the hand hover were the same for
+  every card. Now a held card feels its cost (CardWeight.HOLD, four tiers like the landings): a 1-2 mana card stays
+  under the pointer and flicks about; a 7+ mana card is heaved up (it sags for a moment, then lifts bigger), trails
+  the pointer (about 80 ms behind), swings wider and settles slower, is held lower over the table (closer, darker
+  shadow) and drops back into the hand without a bounce, with a soft thud. Picking up makes a code-made sound by
+  weight (heft_0..3, built at start so the first drag never stalls). Dear cards rise a touch slower on hover
+  (0.22 s to 0.30 s around astralab's 0.24 s); the opening hand keeps its own rise.
+- Fixed on the way: a dragged card rode along with the hand when the hand sank (pointer leaving it), so it jolted
+  and sat off the pointer until the next move. A card held off the hand is now top_level while it is dragged.
+- Performance: only a dragged card does anything new (one vector step a frame); nothing changes while idle.
+- Tests: tests/suites/card_hold_weight.gd. Real input check: tools/hand_drag_check.gd (mouse, touch, phone layout;
+  0 failures). Clip: /mnt/project-files/screenshots/card-feel/hand_weight_1x.mp4.
+
 ## Shareable run codes (2026-12-10, Thomas: "Shareable run seed codes")
 - `src/adventure/run_code.gd` turns a run into a code of 26 letters and digits (Crockford base32 in groups of four, about 31 with a duo partner, +3 letters per curse): adventure or game mode, champion, run seed, partner, curses, prestige tier and rule season, plus one byte each for the power/offer/AI settings and the loaded content, and a check byte that catches typing mistakes. Ids are stored as 3 bytes of their MD5 and found again by hashing every loaded id of that kind (two ids sharing a hash are refused, never guessed). Lower case, spaces, O for 0 and I/L for 1 all read.
 - Every new run that can be shared gets `run.state["share_code"]` (main._stamp_run_code): normal adventures and Journey legs, and the seed-only modes (random, quick, boss rush, endless, drafts, double, trials). Daily/weekly/monthly maps, the Nightmare of the week, ladders and worlds already follow the calendar, so they get none. Run history entries keep the code.

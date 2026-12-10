@@ -116,7 +116,8 @@ func _tilt_begin():
 		_tilt_shadow.show_behind_parent = true
 		add_child(_tilt_shadow)
 	_tilt_shadow.size = size
-	_tilt_shadow.height = TILT_SHADOW
+	# a dear hand card is held up lower over the table than a cheap one: its shadow falls closer and darker
+	_tilt_shadow.height = TILT_SHADOW * (float(CardWeight.hold(CardWeight.tier_of_info(info))["shadow"]) if lift_home != null else 1.0)
 	set_process(true)
 
 func _tilt_end():
@@ -389,6 +390,12 @@ func _name_font():
 func hover_scale() -> float:
 	return 1.08 if small_lift else HAND_HOVER_SCALE
 
+# Seconds a hand card takes to rise on hover: by its weight (the opening hand keeps astralab's 0.24 s).
+func hand_hover_time() -> float:
+	if small_lift:
+		return HAND_HOVER_TIME
+	return float(CardWeight.hold(CardWeight.tier_of_info(info))["hover"])
+
 func _hover(on):
 	if held:
 		return
@@ -412,12 +419,14 @@ func _hover(on):
 			_tilt_begin()
 		elif not on:
 			_tilt_end()
-		# astralab's hand hover: 0.24 s on a quick-out curve, the card lifting and growing as one
+		# astralab's hand hover: 0.24 s on a quick-out curve, the card lifting and growing as one; a cheap card pops
+		# up a little quicker and a dear one rises a little slower (CardWeight.HOLD "hover")
+		var ht = hand_hover_time()
 		var lt = create_tween().set_parallel(true)
 		_lift_tween = lt
-		Motion.prop(lt, self, "scale", scale, Vector2.ONE * (hover_scale() if on else 1.0), HAND_HOVER_TIME, Motion.HOVER)
-		Motion.prop(lt, self, "position", position, lift_home + (Vector2(0, -lift_by) if on else Vector2.ZERO), HAND_HOVER_TIME, Motion.HOVER)
-		Motion.prop(lt, self, "rotation_degrees", rotation_degrees, 0.0 if on else lift_rot, HAND_HOVER_TIME, Motion.HOVER)
+		Motion.prop(lt, self, "scale", scale, Vector2.ONE * (hover_scale() if on else 1.0), ht, Motion.HOVER)
+		Motion.prop(lt, self, "position", position, lift_home + (Vector2(0, -lift_by) if on else Vector2.ZERO), ht, Motion.HOVER)
+		Motion.prop(lt, self, "rotation_degrees", rotation_degrees, 0.0 if on else lift_rot, ht, Motion.HOVER)
 		return
 	z_index = 5 if on else 0
 	if not motion:

@@ -61,6 +61,8 @@ func motion(pos):
 			pressing = false
 			return
 		dragging = true
+		_tier = CardWeight.tier_of_info(drag_w.info) if "info" in drag_w else 0
+		_hold = CardWeight.hold(_tier)
 		host._hide_inspect()
 		drag_targeted = plan["targeted"]
 		drag_valid = plan["valid"]
@@ -70,22 +72,37 @@ func motion(pos):
 		drag_w.held = true
 		drag_w.z_index = 30
 		drag_w.pivot_offset = drag_w.size / 2
-		grab = pos - drag_w.global_position
+		if not drag_targeted:
+			_lift_out(drag_w)
+		grab = pos - _place(drag_w)
+		_goal = _place(drag_w)
+		_at = _goal
+		if host.has_method("sfx"):
+			host.sfx(CardWeight.heft_sound(_tier))
+		var lift_time = float(_hold["pick_time"])
 		var t = drag_w.create_tween().set_parallel(true)
 		t.tween_property(drag_w, "rotation_degrees", 0.0, 0.08)
 		if drag_targeted:
-			# the card rises out of the hand and the arrow takes over
+			# the card rises out of the hand and the arrow takes over (a dear card rises more slowly)
 			var home = drag_w.lift_home if drag_w.lift_home != null else drag_w.position
-			t.tween_property(drag_w, "position", home + Vector2(0, -44), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			t.tween_property(drag_w, "scale", Vector2(1.12, 1.12), 0.1)
+			t.tween_property(drag_w, "position", home + Vector2(0, -44), lift_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			t.tween_property(drag_w, "scale", Vector2(1.12, 1.12), lift_time)
 			for uid in host.target_widgets:
 				var tw = host.target_widgets[uid]
 				if is_instance_valid(tw) and drag_valid.call(uid):
 					tw.mark = "target"
 					tw.queue_redraw()
 		else:
-			# picked up off the hand: a little bigger, with its shadow far below it on the table
-			t.tween_property(drag_w, "scale", Vector2(1.06, 1.06), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			# picked up off the hand: a little bigger, with its shadow below it on the table. A dear card is heaved:
+			# it sags for a moment before it comes up, and it is held lower (a closer, darker shadow)
+			var pick = float(_hold["pick"])
+			var dip = float(_hold["dip"])
+			if dip < 1.0 and not UITheme.reduced_motion:
+				var heave = drag_w.create_tween()
+				heave.tween_property(drag_w, "scale", Vector2(pick, pick * dip), lift_time * 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+				heave.tween_property(drag_w, "scale", Vector2(pick, pick), lift_time * 0.65).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			else:
+				t.tween_property(drag_w, "scale", Vector2(pick, pick), lift_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			_lean_target = 0.0
 			_last_x = pos.x
 			if not UITheme.reduced_motion:
@@ -93,13 +110,17 @@ func motion(pos):
 				_drag_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				_drag_shadow.show_behind_parent = true
 				_drag_shadow.size = drag_w.size
-				_drag_shadow.height = 1.0
+				_drag_shadow.height = float(_hold["shadow"])
 				drag_w.add_child(_drag_shadow)
 			_leave_gap()
 	if dragging and not drag_targeted:
-		drag_w.global_position = pos - grab
+		_goal = pos - grab
+		if not is_inside_tree() or UITheme.reduced_motion:
+			_at = _goal
+			_set_place(drag_w, _goal)   # no frames to follow in (tests) or no motion wanted: it sits on the pointer
 		# the card swings with the motion like a held card with weight: it leans the way it is pulled
-		_lean_target = clamp(_lean_target + (pos.x - _last_x) * SWING_PER_PX, -SWING_MAX, SWING_MAX)
+		var reach = float(_hold["max"])
+		_lean_target = clamp(_lean_target + (pos.x - _last_x) * float(_hold["lean"]), -reach, reach)
 	_last_x = pos.x
 	queue_redraw()
 
@@ -123,24 +144,32 @@ func release(pos):
 	queue_redraw()
 	return act
 
-const SWING_PER_PX = 0.35   # degrees of lean for each pixel the card is pulled sideways
-const SWING_MAX = 16.0      # the most it leans
-const SWING_SETTLE = 9.0    # how fast the lean dies away once the pointer stops (per second)
+# How far a held card leans and how fast it follows come from its weight (CardWeight.HOLD): a cheap card stays
+# under the pointer and flicks about, a dear one trails behind, swings wider and settles slowly.
 var _lean_target = 0.0
 var _last_x = 0.0
 var _drag_shadow = null
+var _tier = 0
+var _hold = CardWeight.hold(0)
+var _goal = Vector2.ZERO   # where the held card wants to be (the pointer less the grab point)
+var _at = Vector2.ZERO     # where the held card is on the screen (kept here: the hand under it may slide away)
 
-# Each frame of a drag: the lean fades as the pointer slows, and the card turns smoothly towards it.
+# Each frame of a drag: the card catches up with the pointer as fast as its weight allows, the lean fades as the
+# pointer slows, and the card turns towards it (slower for heavy cards).
 func _swing(delta):
 	if not dragging or drag_targeted or not is_instance_valid(drag_w):
 		return
 	if UITheme.reduced_motion:
 		drag_w.rotation_degrees = 0.0
+		_at = _goal
+		_set_place(drag_w, _goal)
 		return
-	_lean_target *= exp(-delta * SWING_SETTLE)
-	drag_w.rotation_degrees = lerp(drag_w.rotation_degrees, _lean_target, min(1.0, delta * 16.0))
+	_at = CardWeight.follow(_at, _goal, delta, _tier)
+	_set_place(drag_w, _at)
+	_lean_target *= exp(-delta * float(_hold["settle"]))
+	drag_w.rotation_degrees = lerp(drag_w.rotation_degrees, _lean_target, min(1.0, delta * float(_hold["turn"])))
 	if is_instance_valid(_drag_shadow):
-		_drag_shadow.lean = clamp(-_lean_target / SWING_MAX, -1.0, 1.0)
+		_drag_shadow.lean = clamp(-_lean_target / float(_hold["max"]), -1.0, 1.0)
 
 func _drop_shadow():
 	if is_instance_valid(_drag_shadow):
@@ -185,16 +214,55 @@ class HandGap extends Control:
 		box.set_corner_radius_all(int(max(6.0, size.x * 0.07)))
 		draw_style_box(box, Rect2(Vector2.ZERO, size))
 
+# A card held off the hand no longer moves with it: the hand sinks when the pointer leaves it, and a held card
+# riding along would jolt every time. top_level keeps it on the screen where the drag puts it.
+# Positions are the card's own position on the screen (its top-left before its pivot turns or scales it), so a
+# leaning, swelling card does not drift. global_position would read back the scaled corner instead.
+func _lift_out(w):
+	var parent = w.get_parent()
+	var g = parent.get_global_transform() * w.position if parent is CanvasItem else w.position
+	w.top_level = true
+	w.position = g
+
+func _lift_in(w):
+	if not w.top_level:
+		return
+	var parent = w.get_parent()
+	var local = parent.get_global_transform().affine_inverse() * w.position if parent is CanvasItem else w.position
+	w.top_level = false
+	w.position = local
+
+func _place(w) -> Vector2:
+	if w.top_level:
+		return w.position
+	var parent = w.get_parent()
+	return parent.get_global_transform() * w.position if parent is CanvasItem else w.position
+
+func _set_place(w, at: Vector2):
+	if w.top_level:
+		w.position = at
+	else:
+		var parent = w.get_parent()
+		w.position = parent.get_global_transform().affine_inverse() * at if parent is CanvasItem else at
+
 func _put_back():
 	if not is_instance_valid(drag_w):
 		return
+	_lift_in(drag_w)
 	drag_w.held = false
 	drag_w.z_index = 0
 	var home = drag_w.lift_home if drag_w.lift_home != null else drag_w.position
+	# a cheap card springs back into place; a dear one drops back without a bounce and lands with a soft thud
+	var back = float(_hold["back"])
 	var t = drag_w.create_tween().set_parallel(true)
-	t.tween_property(drag_w, "position", home, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.tween_property(drag_w, "scale", Vector2.ONE, 0.18)
-	t.tween_property(drag_w, "rotation_degrees", drag_w.lift_rot, 0.18)
+	if _tier >= 2:
+		t.tween_property(drag_w, "position", home, back).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		if host != null and host.has_method("sfx") and not drag_targeted:
+			t.tween_callback(host.sfx.bind(CardWeight.sound_of(0))).set_delay(back)
+	else:
+		t.tween_property(drag_w, "position", home, back).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(drag_w, "scale", Vector2.ONE, back)
+	t.tween_property(drag_w, "rotation_degrees", drag_w.lift_rot, back)
 	if drag_targeted and host != null:
 		t.chain().tween_callback(host._refresh)   # clears the target highlights
 

@@ -1,0 +1,66 @@
+{
+ "schema_version": 1,
+ "stops": [
+  {
+   "id": "astra_elight:story_vigil_chapel",
+   "kind": "event",
+   "name": "The Vigil Chapel",
+   "region": "Order of the Eternal Light",
+   "description": "Candles that never go out light a chapel of white stone. A knight keeps watch alone.",
+   "story": true,
+   "event": {
+    "text": "Candles that never go out light a chapel of white stone. A knight keeps watch alone.",
+    "art": "region:order_of_the_eternal_light_2",
+    "options": [
+     {
+      "label": "Keep the vigil with him (heal 10, +1 revive token)",
+      "reward": {
+       "heal": 10,
+       "revives": 1
+      }
+     },
+     {
+      "label": "Take his blessing (a rare power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "rare"
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "astra_elight:story_road_alms",
+   "kind": "event",
+   "name": "Alms on the Road",
+   "region": "Order of the Eternal Light",
+   "description": "Pilgrims of the Light hand out bread and blessings to anyone who fought well today.",
+   "story": true,
+   "event": {
+    "text": "Pilgrims of the Light hand out bread and blessings to anyone who fought well today.",
+    "art": "region:order_of_the_eternal_light_3",
+    "options": [
+     {
+      "label": "Take the bread (heal 8)",
+      "reward": {
+       "heal": 8
+      }
+     },
+     {
+      "label": "Take the blessing (an item)",
+      "reward": {
+       "choose": "item",
+       "count": 3
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  }
+ ]
+}

@@ -4260,3 +4260,14 @@ band   kind    cards  items  made for it
 - Every new run that can be shared gets `run.state["share_code"]` (main._stamp_run_code): normal adventures and Journey legs, and the seed-only modes (random, quick, boss rush, endless, drafts, double, trials). Daily/weekly/monthly maps, the Nightmare of the week, ladders and worlds already follow the calendar, so they get none. Run history entries keep the code.
 - `main.start_from_code(text)` (check_run_code / _why_not_code say why a code can't start: a run in progress, a locked champion/partner/adventure/mode, a prestige tier or curses not reached yet, missing content). A code run skips the comeback roll (it would use the run's random numbers) and carries the sharer's season instead of today's; mode runs skip the champion-offer check. The player's own level, stars, relics, pet and treasure come with them, so the same setup and the same choices give the same map, foes, offers and battle shuffles; the preview adds a note when their settings or game version differ.
 - Screens (`src/ui/run_code_panel.gd`): RUN CODE on the Adventures world map title bar opens the box (RunCodeInput, PASTE, a preview, START RUN; on phones the box sits high so the keyboard leaves it visible); the run panel, the Runs history recap (RunCodeRow/RunCodeCopy) and the end page (EndRunCopyCode) copy the code. Screenshot scenario `run_code`. Tests tests/suites/run_codes.gd (the same code gives the same map, first offer, powers, first battle seed and enemy).
+## Story events and road moments (2026-12-10, Thomas: "more events and mid-run choices")
+- Event stops deal a different event on every journey (src/adventure/stories.gd): on the map they read "A Story
+  Awaits" and the event is dealt on arrival from a story deck that fits the adventure's region and the run's champions,
+  with four story threads whose later parts follow flags (torn map, the stray, the moneylender's debt, the rival).
+- Road moments: a normal battle win opens a short event 30% of the time (at most 3 a floor, never two battles running).
+- New choices: pacts (take a curse for a strong power; heat pays at the end), give up maximum Nexus health, free card
+  removals, revive tokens, rerolls, options for the wounded or for runs with enough wins.
+- 92 new original events (tools/events_batch2.py): every base region, every Worlds Beyond set, the Astralab packs,
+  Hellbreak and The Forgotten One. No new art: events reuse the regional paintings.
+- Setting Settings > Gameplay "Story events" (on). Tests tests/suites/story_events.gd (every option of every event is
+  picked), tests/test_events_batch2.py. Sims are unchanged unless `stories` is passed to tools/simulate_adventure.gd.

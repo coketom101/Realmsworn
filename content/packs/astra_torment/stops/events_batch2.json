@@ -1,0 +1,103 @@
+{
+ "schema_version": 1,
+ "stops": [
+  {
+   "id": "astra_torment:story_thorned_court",
+   "kind": "event",
+   "name": "The Thorned Court",
+   "region": "Reign of Torment",
+   "description": "A court of thorns holds a feast in your honour. The food is very good. The hosts are very hungry.",
+   "story": true,
+   "event": {
+    "text": "A court of thorns holds a feast in your honour. The food is very good. The hosts are very hungry.",
+    "art": "region:reign_of_torment_2",
+    "options": [
+     {
+      "label": "Feast (lose 2 maximum Nexus health: a rare relic and 40 gold)",
+      "reward": {
+       "gold": 40,
+       "choose": "relic",
+       "count": 3
+      },
+      "cost": {
+       "max_nexus": 2
+      }
+     },
+     {
+      "label": "Overturn the table (a battle for an epic power)",
+      "fight": {
+       "name": "The Hungry Court",
+       "enemy": {
+        "cards": [
+         "astra_torment:cauldron_imp",
+         "astra_torment:cauldron_imp",
+         "astra_torment:cauldron_imp",
+         "astra_torment:torment_acolyte",
+         "astra_torment:torment_acolyte",
+         "astra_torment:torment_acolyte",
+         "astra_torment:bitter_courtier",
+         "astra_torment:bitter_courtier",
+         "astra_torment:bitter_courtier",
+         "astra_torment:cell_torturer",
+         "astra_torment:cell_torturer",
+         "astra_torment:cell_torturer",
+         "astra_torment:grudge",
+         "astra_torment:grudge",
+         "astra_torment:grudge",
+         "astra_torment:hall_of_grievances",
+         "astra_torment:hall_of_grievances",
+         "astra_torment:hall_of_grievances",
+         "astra_torment:hollow_jester",
+         "astra_torment:hollow_jester",
+         "astra_torment:hollow_jester",
+         "base:summit_dojo",
+         "astra_torment:death_sentence",
+         "astra_torment:torment_harvester"
+        ],
+        "nexus": 13,
+        "personality": "control"
+       },
+       "reward": {
+        "choose": "power",
+        "min_rarity": "epic"
+       }
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "astra_torment:story_road_chains",
+   "kind": "event",
+   "name": "Broken Chains",
+   "region": "Reign of Torment",
+   "description": "The enemy kept prisoners. Their chains broke when the enemy fell.",
+   "story": true,
+   "event": {
+    "text": "The enemy kept prisoners. Their chains broke when the enemy fell.",
+    "art": "region:reign_of_torment_3",
+    "options": [
+     {
+      "label": "Free them (a support champion joins you)",
+      "reward": {
+       "choose": "champion",
+       "count": 2
+      }
+     },
+     {
+      "label": "Take the keys (25 gold)",
+      "reward": {
+       "gold": 25
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  }
+ ]
+}

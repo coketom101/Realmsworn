@@ -18,6 +18,7 @@ const Foes = preload("res://src/adventure/foes.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const GuestStars = preload("res://src/adventure/guest_stars.gd")
+const Stories = preload("res://src/adventure/stories.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
@@ -234,6 +235,24 @@ func _apply_curses(ids):
 	_start_changes(rules["start"])
 	_log("Curses taken: %d (heat %d)" % [valid.size(), state["heat"]])
 
+# Takes one more curse during a run (a story event's pact): its heat, rules and gold per win join the run's, and
+# its start changes happen now. A curse already taken (or unknown) does nothing.
+func take_curse(id):
+	var have = state.get("curses", [])
+	if have.has(id) or not db.curses.has(id):
+		return false
+	var valid = RunExtras.valid_curses(db, have + [id])
+	if not valid.has(id):
+		return false
+	var rules = RunExtras.curse_rules(db, valid)
+	state["curses"] = valid
+	state["heat"] = RunExtras.heat(db, valid)
+	state["curse_rules"] = {"mutators": rules["mutators"], "run": rules["run"]}
+	state["curse_gold"] = RunExtras.gold_per_win(state["heat"])
+	_start_changes(RunExtras.curse_rules(db, [id])["start"])
+	_log("Pact: %s (heat %d)" % [db.curses[id].get("name", id), state["heat"]])
+	return true
+
 func _start_changes(start):
 	for k in start:
 		match k:
@@ -299,6 +318,14 @@ func season_powers(side = "player_powers") -> Array:
 	return s.get(side, []).filter(func(p): return db.powers.has(p))
 
 # Girlfriend mode (the setting, kept in step by main): its run rules and double XP follow state["girlfriend"].
+# Story events (src/adventure/stories.gd): main turns them on from the "story_events" setting right after start().
+func set_stories(on):
+	if on:
+		state["stories"] = true
+		Stories.place(self)
+	else:
+		state.erase("stories")
+
 func set_girlfriend(on):
 	if on:
 		state["girlfriend"] = true
@@ -611,6 +638,7 @@ func enter(node_id):
 			_grant(w.tiered_reward(n.get("reward", {}), n))
 		"event":
 			state["status"] = "event"
+			Stories.arrive(self, n)   # a story stop deals its event from the story deck (src/adventure/stories.gd)
 		"upgrade":
 			_grant(w.tiered_reward(n.get("reward", {"choose": "upgrade", "count": 3}), n))
 		"removal":
@@ -641,6 +669,11 @@ func _grant(reward):
 		_add_card(card_id)
 	for power_id in reward.get("powers", []):
 		_add_power(power_id)
+	for k in ["revives", "rerolls"]:   # story events: a revive token or rerolls
+		if int(reward.get(k, 0)) > 0:
+			state[k] = int(state.get(k, 0)) + int(reward[k])
+	if str(reward.get("curse", "")) != "":
+		take_curse(str(reward["curse"]))   # a pact: the curse's heat pays more at the end of the run
 	var choose = reward.get("choose", "")
 	if choose != "":
 		var target = reward.get("target", "")
@@ -678,6 +711,12 @@ func _grant(reward):
 	if typeof(reward.get("then")) == TYPE_DICTIONARY:
 		_grant(reward["then"])
 		return
+	# "remove": N free card removals (the removal screen; leaving it finishes the stop). Always the chain's last step.
+	if int(reward.get("remove", 0)) > 0 and state["deck"].size() > MIN_DECK:
+		state["status"] = "removal"
+		state["offer"] = {"left": int(reward["remove"]), "removed": 0}
+		_sync_rng()
+		return
 	_finish_node()
 
 func _finish_node():
@@ -690,6 +729,7 @@ func _finish_node():
 		state["offer"] = stay["offer"]
 		_sync_rng()
 		return
+	state.erase("story_now")
 	var id = state["node"]
 	if not state["completed"].has(id):
 		state["completed"].append(id)
@@ -706,6 +746,7 @@ func _finish_node():
 		_log("Adventure complete!")
 	else:
 		state["status"] = "map"
+		Stories.after_stop(self, node(id))   # a road moment may follow a normal battle win
 	_sync_rng()
 
 # Endless: the last boss of a floor leads to a new, harder floor instead of ending the run.
@@ -720,6 +761,7 @@ func _next_floor():
 	opts["opening"] = false   # the opening (power, battle, support) is only for the first floor
 	state["generated"] = MapGenerator.new(db).generate(rng.next_int(0x7fffffff), opts)
 	cast_foes()
+	Stories.place(self)
 	state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
 	state["position"] = ""
 	state["completed"] = []
@@ -750,6 +792,7 @@ func next_chapter():
 	w.erase("last_reward")
 	state["generated"] = adv
 	cast_foes()
+	Stories.place(self)
 	state["floor"] = int(w["chapter"]) + 1
 	state["position"] = ""
 	state["completed"] = []
@@ -2767,7 +2810,11 @@ func use_healer():
 func event_options():
 	if state["status"] != "event":
 		return []
-	return current_node()["event"]["options"]
+	return current_event().get("event", {}).get("options", [])
+
+# The event on screen: {name, description, event, road} of a dealt story or road moment, else the stop's own.
+func current_event() -> Dictionary:
+	return Stories.current(self)
 
 func why_cannot_pick(index):
 	var options = event_options()

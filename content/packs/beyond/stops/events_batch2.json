@@ -1,0 +1,745 @@
+{
+ "schema_version": 1,
+ "stops": [
+  {
+   "id": "beyond:story_crash_beacon",
+   "kind": "event",
+   "name": "The Crash Beacon",
+   "region": "The Starfall",
+   "description": "A pod half buried in glassy sand pulses a beacon. Something inside is still awake.",
+   "story": true,
+   "event": {
+    "text": "A pod half buried in glassy sand pulses a beacon. Something inside is still awake.",
+    "art": "region:starfall_2",
+    "options": [
+     {
+      "label": "Answer the beacon (a power from the stars)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "rare"
+      }
+     },
+     {
+      "label": "Strip the hull (40 gold of rare alloy)",
+      "reward": {
+       "gold": 40
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "beyond:story_spore_bloom",
+   "kind": "event",
+   "name": "A Spore Bloom",
+   "region": "The Starfall",
+   "description": "Strange blue spores drift up from the crater where the enemy fell.",
+   "story": true,
+   "event": {
+    "text": "Strange blue spores drift up from the crater where the enemy fell.",
+    "art": "region:starfall_2",
+    "options": [
+     {
+      "label": "Breathe deep (+3 maximum Nexus health)",
+      "reward": {
+       "max_nexus": 3
+      }
+     },
+     {
+      "label": "Bottle some (an item)",
+      "reward": {
+       "choose": "item",
+       "count": 3
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "beyond:story_tea_ceremony",
+   "kind": "event",
+   "name": "The Tea Ceremony",
+   "region": "The Moonward Isles",
+   "description": "An old master pours tea by a moonlit shrine. Every cup is a lesson, if you are patient.",
+   "story": true,
+   "event": {
+    "text": "An old master pours tea by a moonlit shrine. Every cup is a lesson, if you are patient.",
+    "art": "region:moonward_isles_3",
+    "options": [
+     {
+      "label": "Drink slowly (heal 8, upgrade a card)",
+      "reward": {
+       "heal": 8,
+       "choose": "upgrade",
+       "count": 3
+      }
+     },
+     {
+      "label": "Ask for a sparring match (a battle for a champion's item)",
+      "fight": {
+       "name": "The Old Master",
+       "enemy": {
+        "cards": [
+         "beyond:shrine_of_lanterns",
+         "beyond:shrine_of_lanterns",
+         "beyond:shrine_of_lanterns",
+         "beyond:festival_dancer",
+         "beyond:festival_dancer",
+         "beyond:festival_dancer",
+         "beyond:tea_house",
+         "beyond:tea_house",
+         "beyond:tea_house",
+         "beyond:wind_through_the_garden",
+         "beyond:wind_through_the_garden",
+         "beyond:wind_through_the_garden",
+         "base:bolt",
+         "base:bolt",
+         "base:bolt",
+         "beyond:lantern_procession",
+         "beyond:lantern_procession",
+         "beyond:lantern_procession",
+         "beyond:scroll_painter",
+         "beyond:scroll_painter",
+         "beyond:scroll_painter",
+         "beyond:war_drum_bearer",
+         "beyond:master_gardener",
+         "beyond:old_pine"
+        ],
+        "nexus": 12,
+        "personality": "midrange"
+       },
+       "reward": {
+        "choose": "item",
+        "target": "champion",
+        "count": 3
+       }
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "beyond:story_paper_lanterns",
+   "kind": "event",
+   "name": "Paper Lanterns",
+   "region": "The Moonward Isles",
+   "description": "Villagers float paper lanterns on the water for those who fell today.",
+   "story": true,
+   "event": {
+    "text": "Villagers float paper lanterns on the water for those who fell today.",
+    "art": "region:moonward_isles_3",
+    "options": [
+     {
+      "label": "Float one for the fallen (heal 6)",
+      "reward": {
+       "heal": 6
+      }
+     },
+     {
+      "label": "Make a wish on one (a card)",
+      "reward": {
+       "choose": "card"
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "beyond:story_school_festival",
+   "kind": "event",
+   "name": "The School Festival",
+   "region": "Hikari Academy",
+   "description": "Stalls, music and a talent show. The student council invites you to take part.",
+   "story": true,
+   "event": {
+    "text": "Stalls, music and a talent show. The student council invites you to take part.",
+    "art": "region:hikari_academy_4",
+    "options": [
+     {
+      "label": "Enter the talent show (a rare power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "rare"
+      }
+     },
+     {
+      "label": "Run a stall (35 gold)",
+      "reward": {
+       "gold": 35
+      }
+     },
+     {
+      "label": "Eat everything (heal 8)",
+      "reward": {
+       "heal": 8
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "beyond:story_love_letter",
+   "kind": "event",
+   "name": "A Letter in Your Locker",
+   "region": "Hikari Academy",
+   "description": "Someone slipped a letter into your pack. It is signed only with a heart.",
+   "story": true,
+   "event": {
+    "text": "Someone slipped a letter into your pack. It is signed only with a heart.",
+    "art": "region:hikari_academy_4",
+    "options": [
+     {
+      "label": "Write back (a support champion joins you)",
+      "reward": {
+       "choose": "champion",
+       "count": 2
+      }
+     },
+     {
+      "label": "Keep it close (+2 maximum Nexus health)",
+      "reward": {
+       "max_nexus": 2
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "beyond:story_poker_table",
+   "kind": "event",
+   "name": "The Saloon Poker Table",
+   "region": "The Ashfall Frontier",
+   "description": "Five strangers, one empty chair and a pot of gold. The dealer slides you a hand.",
+   "story": true,
+   "event": {
+    "text": "Five strangers, one empty chair and a pot of gold. The dealer slides you a hand.",
+    "art": "region:ashfall_frontier_2",
+    "options": [
+     {
+      "label": "Buy in (30 gold)",
+      "cost": {
+       "gold": 30
+      },
+      "outcomes": [
+       {
+        "weight": 45,
+        "label": "win the pot: 90 gold",
+        "text": "Four of a kind. The table goes quiet.",
+        "reward": {
+         "gold": 90
+        }
+       },
+       {
+        "weight": 35,
+        "label": "split it: 35 gold",
+        "text": "A split pot. Fair enough.",
+        "reward": {
+         "gold": 35
+        }
+       },
+       {
+        "weight": 20,
+        "label": "a marked deck: a card",
+        "text": "You leave with the dealer's marked deck.",
+        "reward": {
+         "choose": "card",
+         "count": 4
+        }
+       }
+      ]
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "beyond:story_wanted_poster",
+   "kind": "event",
+   "name": "A Wanted Poster",
+   "region": "The Ashfall Frontier",
+   "description": "The outlaw you just beat is on a poster nailed to a post. Dead or alive.",
+   "story": true,
+   "event": {
+    "text": "The outlaw you just beat is on a poster nailed to a post. Dead or alive.",
+    "art": "region:ashfall_frontier_1",
+    "options": [
+     {
+      "label": "Claim the bounty (45 gold)",
+      "reward": {
+       "gold": 45
+      }
+     },
+     {
+      "label": "Tear it down, let them ride (they leave you their spurs: an item)",
+      "reward": {
+       "choose": "item",
+       "count": 3
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "beyond:story_seance_parlour",
+   "kind": "event",
+   "name": "The Seance Parlour",
+   "region": "The Gaslit Veil",
+   "description": "A medium beckons you into a parlour lit by one blue candle. The dead have something to say.",
+   "story": true,
+   "event": {
+    "text": "A medium beckons you into a parlour lit by one blue candle. The dead have something to say.",
+    "art": "region:gaslit_veil_3",
+    "options": [
+     {
+      "label": "Sit at the table (take the curse Restless Dead: an epic relic)",
+      "reward": {
+       "curse": "base:curse_restless_dead",
+       "choose": "relic",
+       "count": 3,
+       "min_rarity": "epic"
+      }
+     },
+     {
+      "label": "Ask one small question (a card)",
+      "reward": {
+       "choose": "card"
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "beyond:story_fog_lamp",
+   "kind": "event",
+   "name": "A Lamp in the Fog",
+   "region": "The Gaslit Veil",
+   "description": "A lamplighter offers to walk you through the fog, for a price or a story.",
+   "story": true,
+   "event": {
+    "text": "A lamplighter offers to walk you through the fog, for a price or a story.",
+    "art": "region:gaslit_veil_2",
+    "options": [
+     {
+      "label": "Pay him (15 gold: heal 10)",
+      "reward": {
+       "heal": 10
+      },
+      "cost": {
+       "gold": 15
+      }
+     },
+     {
+      "label": "Tell him a ghost story (he laughs: +1 reroll)",
+      "reward": {
+       "rerolls": 1
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "beyond:story_weighing_hall",
+   "kind": "event",
+   "name": "The Hall of Weighing",
+   "region": "The Gilded Necropolis",
+   "description": "Golden scales stand in a silent hall. On one side, a feather. The other side waits for you.",
+   "story": true,
+   "event": {
+    "text": "Golden scales stand in a silent hall. On one side, a feather. The other side waits for you.",
+    "art": "region:gilded_necropolis_4",
+    "options": [
+     {
+      "label": "Place your heart on the scale",
+      "cost": {},
+      "outcomes": [
+       {
+        "weight": 65,
+        "label": "lighter than the feather",
+        "text": "The scale tips your way. The tomb opens.",
+        "reward": {
+         "choose": "relic",
+         "count": 3
+        }
+       },
+       {
+        "weight": 35,
+        "label": "heavier",
+        "text": "Heavy with deeds. The guardians still let you take a coin.",
+        "reward": {
+         "gold": 30
+        }
+       }
+      ]
+     },
+     {
+      "label": "Place gold instead (30 gold: a rare power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "rare"
+      },
+      "cost": {
+       "gold": 30
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "beyond:story_sand_glass",
+   "kind": "event",
+   "name": "A Buried Hourglass",
+   "region": "The Gilded Necropolis",
+   "description": "Sand slides away from an hourglass taller than you. It is still running.",
+   "story": true,
+   "event": {
+    "text": "Sand slides away from an hourglass taller than you. It is still running.",
+    "art": "region:gilded_necropolis_3",
+    "options": [
+     {
+      "label": "Turn it over (+1 revive token)",
+      "reward": {
+       "revives": 1
+      }
+     },
+     {
+      "label": "Break it (40 gold of gold dust)",
+      "reward": {
+       "gold": 40
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "beyond:story_egg_nest",
+   "kind": "event",
+   "name": "The Unguarded Nest",
+   "region": "The Drake Clans",
+   "description": "A nest of warm drake eggs, and no mother in sight. For now.",
+   "story": true,
+   "event": {
+    "text": "A nest of warm drake eggs, and no mother in sight. For now.",
+    "art": "region:drake_clans_2",
+    "options": [
+     {
+      "label": "Take an egg (lose 3 Nexus health)",
+      "cost": {
+       "nexus": 3
+      },
+      "outcomes": [
+       {
+        "weight": 70,
+        "label": "it hatches into a friend",
+        "text": "A whelp hatches and imprints on you.",
+        "reward": {
+         "choose": "champion",
+         "count": 2
+        }
+       },
+       {
+        "weight": 30,
+        "label": "the mother returns",
+        "text": "You flee with a scale instead.",
+        "reward": {
+         "choose": "item",
+         "count": 3
+        }
+       }
+      ]
+     },
+     {
+      "label": "Keep watch until the mother returns (heal 6, she leaves you a gift: a card)",
+      "reward": {
+       "heal": 6,
+       "choose": "card"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "beyond:story_clan_feast",
+   "kind": "event",
+   "name": "The Clan Feast",
+   "region": "The Drake Clans",
+   "description": "The drake riders roast a whole boar over dragonfire and wave you over.",
+   "story": true,
+   "event": {
+    "text": "The drake riders roast a whole boar over dragonfire and wave you over.",
+    "art": "region:drake_clans_4",
+    "options": [
+     {
+      "label": "Feast (heal 10)",
+      "reward": {
+       "heal": 10
+      }
+     },
+     {
+      "label": "Arm-wrestle the chief (+3 maximum Nexus health)",
+      "reward": {
+       "max_nexus": 3
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "beyond:story_fortune_machine",
+   "kind": "event",
+   "name": "The Fortune Machine",
+   "region": "The Hollow Carnival",
+   "description": "A mechanical fortune teller in a glass box. Insert coin. Receive destiny.",
+   "story": true,
+   "event": {
+    "text": "A mechanical fortune teller in a glass box. Insert coin. Receive destiny.",
+    "art": "region:hollow_carnival_3",
+    "options": [
+     {
+      "label": "Insert a coin (10 gold)",
+      "cost": {
+       "gold": 10
+      },
+      "outcomes": [
+       {
+        "weight": 40,
+        "label": "a fortune: a power",
+        "text": "The card reads: GREATNESS AWAITS.",
+        "reward": {
+         "choose": "power"
+        }
+       },
+       {
+        "weight": 35,
+        "label": "a ticket: 30 gold",
+        "text": "A prize ticket rolls out.",
+        "reward": {
+         "gold": 30
+        }
+       },
+       {
+        "weight": 25,
+        "label": "a curse... and a relic",
+        "text": "The card reads: BEWARE. A trinket drops anyway.",
+        "reward": {
+         "choose": "relic",
+         "count": 2
+        }
+       }
+      ]
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "beyond:story_ring_toss",
+   "kind": "event",
+   "name": "The Ring Toss",
+   "region": "The Hollow Carnival",
+   "description": "A barker with too many teeth holds out three rings. Everybody wins, he says. Nobody ever wins.",
+   "story": true,
+   "event": {
+    "text": "A barker with too many teeth holds out three rings. Everybody wins, he says. Nobody ever wins.",
+    "art": "region:hollow_carnival_1",
+    "options": [
+     {
+      "label": "Play (5 gold)",
+      "cost": {
+       "gold": 5
+      },
+      "outcomes": [
+       {
+        "weight": 50,
+        "label": "win a prize",
+        "text": "Ringer! He looks genuinely surprised.",
+        "reward": {
+         "choose": "item",
+         "count": 3
+        }
+       },
+       {
+        "weight": 50,
+        "label": "a consolation sweet",
+        "text": "Close. Have a sweet.",
+        "reward": {
+         "heal": 4
+        }
+       }
+      ]
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "beyond:story_black_clinic",
+   "kind": "event",
+   "name": "The Back-Alley Clinic",
+   "region": "Neon Verge",
+   "description": "A ripperdoc with steady hands and an unsteady licence offers upgrades, no questions asked.",
+   "story": true,
+   "event": {
+    "text": "A ripperdoc with steady hands and an unsteady licence offers upgrades, no questions asked.",
+    "art": "region:neon_verge_4",
+    "options": [
+     {
+      "label": "Get chrome (lose 3 maximum Nexus health: an epic power)",
+      "reward": {
+       "choose": "power",
+       "min_rarity": "epic"
+      },
+      "cost": {
+       "max_nexus": 3
+      }
+     },
+     {
+      "label": "Get patched (20 gold: heal 12)",
+      "reward": {
+       "heal": 12
+      },
+      "cost": {
+       "gold": 20
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "beyond:story_data_shard",
+   "kind": "event",
+   "name": "A Dropped Data Shard",
+   "region": "Neon Verge",
+   "description": "Your foe dropped a glowing data shard. Someone will pay for what is on it.",
+   "story": true,
+   "event": {
+    "text": "Your foe dropped a glowing data shard. Someone will pay for what is on it.",
+    "art": "region:neon_verge_2",
+    "options": [
+     {
+      "label": "Sell it (40 gold)",
+      "reward": {
+       "gold": 40
+      }
+     },
+     {
+      "label": "Crack it open (+2 rerolls)",
+      "reward": {
+       "rerolls": 2
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  },
+  {
+   "id": "beyond:story_titan_footprint",
+   "kind": "event",
+   "name": "The Titan's Footprint",
+   "region": "The Worldspine",
+   "description": "A footprint the size of a lake, filled with clear rainwater and old bones.",
+   "story": true,
+   "event": {
+    "text": "A footprint the size of a lake, filled with clear rainwater and old bones.",
+    "art": "region:worldspine_2",
+    "options": [
+     {
+      "label": "Drink from it (+4 maximum Nexus health)",
+      "reward": {
+       "max_nexus": 4
+      }
+     },
+     {
+      "label": "Search the bones (a relic)",
+      "reward": {
+       "choose": "relic",
+       "count": 2
+      }
+     },
+     {
+      "label": "Walk on",
+      "reward": {}
+     }
+    ]
+   }
+  },
+  {
+   "id": "beyond:story_rockslide",
+   "kind": "event",
+   "name": "A Rockslide",
+   "region": "The Worldspine",
+   "description": "The mountain shrugs. Rocks thunder down the path just behind you.",
+   "story": true,
+   "event": {
+    "text": "The mountain shrugs. Rocks thunder down the path just behind you.",
+    "art": "region:worldspine_3",
+    "options": [
+     {
+      "label": "Dig out the buried cart (lose 2 Nexus health: an item and 20 gold)",
+      "reward": {
+       "gold": 20,
+       "choose": "item",
+       "count": 3
+      },
+      "cost": {
+       "nexus": 2
+      }
+     },
+     {
+      "label": "Climb on (heal 4)",
+      "reward": {
+       "heal": 4
+      }
+     }
+    ]
+   },
+   "road": true,
+   "road_only": true
+  }
+ ]
+}

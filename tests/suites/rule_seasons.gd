@@ -5,8 +5,9 @@ const SettingsModel = preload("res://src/ui/settings_model.gd")
 const ADV = "base:adv_ashen_road"
 const DAY = 86400
 
-func _start(ui, live = true):
+func _start(ui, live = true, on = true):
 	ui.seasons_live = live
+	ui.profile["settings"]["rule_seasons"] = on   # the saved test profile may hold an earlier test's choice
 	if ui.saves.load_run(ui.PROFILE) != null:
 		ui.saves.delete_run(ui.PROFILE)
 	ui.start_adventure(ADV, "base:champ_veyra", 81)
@@ -61,10 +62,10 @@ func test_seasons_off_switch_and_world_map():
 	var ui = runner.make_adventure_ui()
 	ui.clock_override = int(Seasons.data()["anchor"]) + DAY
 	check(not _start(ui, null).state.has("season"), "tools and tests get no season unless they ask")
-	ui.profile["settings"]["rule_seasons"] = false
-	check(not _start(ui).state.has("season"), "the off switch")
+	check(not _start(ui, true, false).state.has("season"), "the off switch")
 	check(SettingsModel.TAB_KEYS["gameplay"].has("rule_seasons") and SettingsModel.DEFAULTS["rule_seasons"] == true, "a gameplay setting, on by default")
 	ui.saves.delete_run(ui.PROFILE)
+	ui.profile["settings"]["rule_seasons"] = false
 	ui.menus.world_map().open()
 	check(ui.screen_root.find_child("SeasonTile", true, false) == null, "no season tile while off")
 	ui.profile["settings"]["rule_seasons"] = true
@@ -73,5 +74,6 @@ func test_seasons_off_switch_and_world_map():
 	check(tile != null and tile.tooltip_text.contains("Season of Banners"), "the world map shows this season")
 	tile.pressed.emit()
 	check(ui.screen == "settings" and ui.menus.settings_screen.tab == "gameplay", "its tile opens the setting")
+	ui.saves.save(ui.PROFILE, ui.profile)
 	ui.clock_override = -1
 	completed = true

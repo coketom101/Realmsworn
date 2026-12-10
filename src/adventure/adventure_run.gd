@@ -1851,7 +1851,7 @@ func power_weight(id, weights):
 	if is_power_ii(id):
 		return int(round(power_weight(Prestige.base_of(id), weights) * POWER_II_TIMES))
 	var p = db.ability_source(id)
-	var w = float(weights.get(p.get("rarity", "common"), 1)) * float(p.get("weight", 1.0))
+	var w = float(weights.get(power_rarity(id), 1)) * float(p.get("weight", 1.0))
 	var syn = p.get("synergy", {})
 	if not syn.is_empty() and deck_tag_count(syn.get("deck", "")) >= int(syn.get("at_least", 1)):
 		w *= float(syn.get("times", 2))
@@ -1865,11 +1865,22 @@ func power_weight(id, weights):
 		w *= BOSS_OFFER_TIMES if boss_offer_now() else BOSS_OFFER_ELSEWHERE
 	# Power dials (legendary_weight): legendary powers come up less often on the lower steps.
 	var lw = dial_rule("legendary_weight")
-	if lw != null and str(p.get("rarity", "")) == "legendary":
+	if lw != null and power_rarity(id) == "legendary":
 		w *= float(lw)
 	if w <= 0.0:
 		return 0
 	return max(1, int(round(w * 100.0)))
+
+# The rarity a power is offered at. Power dials (rarity_sheet, the rarity check of 2026-12-10): on the lower steps
+# of the Adventure powers dial a sheet (a power_dials entry with "rarities", written by tools/rarity_check.py from
+# tools/power_sim.gd) moves powers that win far more or less than their rarity into another one, for offer weights,
+# "rare or better" offers, comeback offers and shop prices. Power Fantasy has no sheet: the printed rarity.
+func power_rarity(id) -> String:
+	var r = str(db.ability_source(id).get("rarity", "common"))
+	var sid = dial_rule("rarity_sheet")
+	if sid == null:
+		return r
+	return str(db.power_dials.get(str(sid), {}).get("rarities", {}).get(str(id), r))
 
 # Is this the reward of a boss fight (any adventure) or of an elite fight in a Nightmare? Boss-offer powers come
 # here mostly.
@@ -2114,9 +2125,9 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 			continue
 		if kind == "relic" and not legendary_offer and is_legendary_relic(id):
 			continue
-		if min_rarity != "" and kind in ["power", "relic"] and RARITY_RANK.get(db.ability_source(id).get("rarity", "common"), 0) < RARITY_RANK.get(min_rarity, 0):
+		if min_rarity != "" and kind in ["power", "relic"] and RARITY_RANK.get(power_rarity(id) if kind == "power" else db.ability_source(id).get("rarity", "common"), 0) < RARITY_RANK.get(min_rarity, 0):
 			continue
-		if kind == "power" and state.has("comeback_rarity") and db.powers[id].get("rarity", "common") != state["comeback_rarity"]:
+		if kind == "power" and state.has("comeback_rarity") and power_rarity(id) != state["comeback_rarity"]:
 			continue
 		candidates.append(id)
 	var out = []
@@ -2639,7 +2650,7 @@ func _make_shop(cfg, mult = 1.0):
 			ware["unit_item"] = unit_item   # units come with an item of their rarity
 		items.append(ware)
 	for id in _roll_choices("power", int(cfg.get("powers", 1)), cfg.get("power_pool", "")):
-		var rarity = db.powers[id].get("rarity", "common")
+		var rarity = power_rarity(id)
 		items.append({"kind": "power", "id": id, "price": int(prices.get("power_" + rarity, 40)), "sold": false})
 	for offer in _roll_item_offers(int(cfg.get("items", 1)), cfg.get("item_pool", "")):
 		var r = _rarity("item", offer["item"])

@@ -136,6 +136,10 @@ func setup(config):
 	sandbox = config.get("sandbox", false)
 	for p in range(2):
 		_dial_relics(p)
+		if int(dial_rule(p, "deck_refill", 0)) > 0:   # power dials: the starting deck, for one refill (draw_card)
+			var start = players[p]["deck"].duplicate()
+			start.sort()
+			players[p]["refill_from"] = start
 		# Power dials difficulty tier: starting mana gems (the first Round Start adds one more as usual).
 		players[p]["gems"] = int(players[p]["pf"].get("start_gems", 0))
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
@@ -1712,6 +1716,14 @@ func add_to_hand(p, card_id):
 # `wanted`: draw the first copy of that card in the deck instead of the top card (nothing if there is none).
 func draw_card(p, quiet = false, wanted = ""):
 	var pl = players[p]
+	if pl["deck"].is_empty() and wanted == "" and pl.has("refill_from") and not pl.get("refilled", false):
+		# Power dials (deck_refill): the first time the deck runs dry, cards from the starting deck come back once.
+		# Balanced fights last longer than a 20-card deck was built for, so it never loses a battle it is winning that way.
+		pl["refilled"] = true
+		var back = pl["refill_from"].duplicate()
+		rng.shuffle(back)
+		pl["deck"] = back.slice(0, int(dial_rule(p, "deck_refill", 0)))
+		_log("P%d: the deck ran dry - %d cards from the starting deck return" % [p, pl["deck"].size()])
 	if pl["deck"].is_empty():
 		if wanted == "":
 			pl["decked"] = true
@@ -3174,18 +3186,30 @@ func add_echo(p, trigger, amount):
 
 func _fire_powers(p, trigger, info):
 	var copies = {}
+	# Power dials (wake_round_star / wake_round_power): on the lower steps star powers / adventure powers and relics
+	# sleep until that round; their Game Start abilities go off at its Round Start instead.
+	var wakes = {"star": int(dial_rule(p, "wake_round_star", 0)), "power": int(dial_rule(p, "wake_round_power", 0))}
+	wakes["relic"] = wakes["power"]
+	var sleepy = wakes["star"] > 1 or wakes["power"] > 1
 	for power_id in players[p]["powers"]:
 		var source = db.ability_source(power_id)
 		if source == null:
 			fail("Unknown power or relic: " + str(power_id))
 			continue
+		var late_start = false
+		if sleepy:
+			var wake = int(wakes.get(db.power_kind(power_id), 0))
+			if wake > 1:
+				if trigger == "game_start" or round_num < wake:
+					continue
+				late_start = trigger == "round_start" and round_num == wake
 		# A stacked power (two copies of the same id) fires once per copy, each with its own use limits.
 		var n = int(copies.get(power_id, 0))
 		copies[power_id] = n + 1
 		var tag = power_id if n == 0 else "%s#%d" % [power_id, n + 1]
 		var abilities = source.get("abilities", [])
 		for i in range(abilities.size()):
-			if abilities[i]["trigger"] == trigger:
+			if abilities[i]["trigger"] == trigger or (late_start and abilities[i]["trigger"] == "game_start"):
 				var ctx = {"player": p, "source": -1, "power": power_id}
 				ctx.merge(info, true)
 				events.append({"ability": abilities[i], "ctx": ctx, "key": "%s:%d" % [tag, i], "adv_key": "%s:%d" % [tag, i]})
@@ -3878,6 +3902,11 @@ func _start_round():
 	phase = "main"
 	priority = attacker
 	_log("--- Round %d ---" % round_num)
+	for p in [attacker, 1 - attacker]:
+		# Power dials (alt_win_round): an alternative win that came too early (Effects "win_game") lands now.
+		if players[p].has("pending_win") and round_num >= int(dial_rule(p, "alt_win_round", 0)):
+			declare_winner(p, players[p]["pending_win"])
+			return
 	for p in range(2):
 		var pl = players[p]
 		pl["gems"] = min(MAX_GEMS, pl["gems"] + 1)

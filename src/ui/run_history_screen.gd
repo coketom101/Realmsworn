@@ -123,6 +123,8 @@ func _row(list, r):
 		"%d Nexus damage dealt" % int(tot.get("dealt", 0)), "%d powers" % r.get("powers", []).size()]
 	if int(r.get("heat", 0)) > 0:
 		facts.append("heat %d" % int(r["heat"]))
+	if typeof(r.get("power")) == TYPE_ARRAY and not r["power"].is_empty():
+		facts.append("%s power" % " / ".join(PackedStringArray(r["power"])))   # the power dial setting(s) its battles used
 	facts.append(when(int(r.get("time", 0))))
 	var f = ui._add_label(col, "  -  ".join(PackedStringArray(facts.filter(func(x): return x != ""))), 12, UITheme.DIM)
 	f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two lines when the row beside the section list is narrow

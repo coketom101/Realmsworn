@@ -21,6 +21,7 @@ extends SceneTree
 # enemy_ai=easy plays enemies without their own ai_level at that level (the game's default setting is easy; without
 # it the sim uses normal, as before). shard=i/n plays only every n-th champion starting at i (1-based), so several
 # Godot processes can split one sweep (tools/balance_sweep.py does that and adds the results up).
+# player_ai=passive: your side never plays, attacks or blocks (enemies must still win; tools/balance_loop.py).
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -72,7 +73,15 @@ func _initialize():
 			for b in args:
 				if b.begins_with("dial_") and b.contains("="):
 					st = PowerDials.set_dial(db, st, "base:" + b.get_slice("=", 0), b.get_slice("=", 1))
-			dials = PowerDials.resolve(db, PowerDials.choice(db, st))
+			var adv_for_tier = args[1] if args.size() > 1 and args[1].contains(":") else db.adventures.keys()[0]
+			# tier_<key>=<n> sets a difficulty-tier number for this adventure's tier (PowerDials.TIER_INFO keys,
+			# e.g. tier_enemy_nexus=1.4 tier_player_gems=1), as the DIFFICULTY TIERS panel does.
+			var my_tier = PowerDials.tier_for(db, db.adventures.get(adv_for_tier, {}))
+			for b in args:
+				if b.begins_with("tier_") and b.contains("=") and my_tier != "":
+					st = PowerDials.set_tier_number(st, my_tier, b.get_slice("=", 0).substr(5), float(b.get_slice("=", 1)))
+			# the adventure's difficulty tier, as main.power_dials(tier) does in the game
+			dials = PowerDials.resolve(db, PowerDials.choice(db, st), PowerDials.tier_for(db, db.adventures.get(adv_for_tier, {})))
 			print("power dials: %s (%s)" % [dials.get("name", ""), PowerDials.describe(db, dials.get("steps", {}))])
 	var adv_id = args[1] if args.size() > 1 and args[1].contains(":") else db.adventures.keys()[0]
 	var level = 1
@@ -144,6 +153,9 @@ func _initialize():
 		if a.begins_with("enemy_ai="):
 			enemy_ai = a.substr(9)
 	var round_stats = {}
+	# "rounds": battles each champion won by round 3, and how many of those left the enemy Nexus standing (a win
+	# condition or deck-out rather than Nexus damage)
+	var fast_wins = {}
 	var lost_battles = 0
 	var decked_losses = 0
 	for deck in champs:
@@ -253,13 +265,17 @@ func _initialize():
 						if foe_floor != null and ["easy", "normal", "hard"].find(str(foe_floor)) > ["easy", "normal", "hard"].find(str(foe_level)):
 							foe_level = str(foe_floor)
 						var bots = [AIPlayer.new("midrange", player_level), AIPlayer.new(cfg["enemy"]["personality"], foe_level)]
+						# player_ai=passive: your side only keeps its hand, answers choices and passes (it never plays, attacks or
+						# blocks), to check that enemies still win against a player who does nothing.
+						var passive = args.has("player_ai=passive")
 						var steps = 0
 						while g.phase != "over" and g.error == "" and steps < 3000:
 							steps += 1
 							var p = g.priority
 							if g.phase == "mulligan":
 								p = 0 if not g.players[0]["mulligan_done"] else 1
-							if not g.apply(bots[p].choose(g, p)):
+							var act = _passive_action(g, p) if passive and p == 0 else bots[p].choose(g, p)
+							if not g.apply(act):
 								break
 						if g.phase != "over":
 							printerr("Battle stalled: seed %d %s" % [seed_value, g.error])
@@ -270,6 +286,9 @@ func _initialize():
 								decked_losses += 1 if g.players[0]["decked"] else 0
 							if g.winner != 0 and verbose:
 								print("  lost %s round %d: nexus %d decked %s" % [run.state["node"], g.round_num, g.players[0]["nexus"], g.players[0]["decked"]])
+								if args.has("lostlog"):   # -v lostlog: the lost battle's whole log (why a deck ran out, what hit)
+									for line in g.log_lines:
+										print("    | " + str(line))
 							if g.winner == 0:
 								var kind_key = str(run.current_node().get("type", "?"))
 								var rs = round_stats.get(kind_key, {"n": 0, "rounds": 0, "nexus": 0, "max": 0, "short": 0, "long": 0, "lost": 0})
@@ -281,6 +300,16 @@ func _initialize():
 								rs["nexus"] += int(g.players[1]["max_nexus"])
 								rs["max"] = max(rs["max"], g.round_num)
 								round_stats[kind_key] = rs
+								if g.round_num <= 3:
+									var fw = fast_wins.get(deck, [0, 0])
+									fw[0] += 1
+									fw[1] += 1 if int(g.players[1]["nexus"]) > 0 else 0
+									fast_wins[deck] = fw
+									if verbose:
+										print("  fast win %s round %d: enemy Nexus %d/%d, plays %s, biggest hit %s" % [run.state["node"], g.round_num, g.players[1]["nexus"], g.players[1]["max_nexus"], str(g.players[0].get("plays", [])), str(g.players[1].get("biggest_hit", ""))])
+										if args.has("fastlog"):
+											for ln in g.log_lines:
+												print("    | " + str(ln))
 							run.finish_combat(g.winner, g.base_nexus(0))
 						# "forms": how often your champions level up once and twice (a levelled form levelling again)
 						battles += 1
@@ -327,6 +356,8 @@ func _initialize():
 		for k in round_stats:
 			var rs = round_stats[k]
 			print("rounds %-9s won %4d battles: average round %.1f (longest %d), enemy Nexus at start %.1f, by round 3 %d, round 8+ %d, Nexus lost %d" % [k, rs["n"], float(rs["rounds"]) / max(1, rs["n"]), rs["max"], float(rs["nexus"]) / max(1, rs["n"]), rs.get("short", 0), rs.get("long", 0), rs.get("lost", 0)])
+		for c in fast_wins:
+			print("fast wins %s %d %d" % [c, fast_wins[c][0], fast_wins[c][1]])
 	quit()
 
 
@@ -355,3 +386,12 @@ func _sim_treasure(db, champ, want) -> String:
 			if (pass_no == 0 and same_region and fits) or (pass_no == 1 and fits) or (pass_no == 2 and same_region):
 				return id
 	return ""
+
+# The passive player's move: keep the hand, take the first choice, block nothing, otherwise pass.
+func _passive_action(g, p) -> Dictionary:
+	var acts = g.legal_actions(p)
+	for kind in ["mulligan", "choose", "block", "pass"]:
+		for a in acts:
+			if a.get("type", "") == kind:
+				return a
+	return acts[0] if not acts.is_empty() else {"type": "pass", "player": p}

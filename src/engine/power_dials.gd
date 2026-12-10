@@ -14,6 +14,12 @@ extends RefCounted
 # Combat.dial_rule in battle and AdventureRun.dial_rule in the run). Only steps below Power Fantasy carry rules:
 #   gems_round_star, gems_round_power  mana gems a star power (or an adventure power / relic) gives before this round
 #                                      arrive at its Round Start instead
+#   wake_round_star, wake_round_power  star powers (or adventure powers and relics) sleep until this round; their Game
+#                                      Start abilities go off at its Round Start (Combat._fire_powers)
+#   alt_win_round                      (Champions) an alternative win (op win_game) before this round waits and lands
+#                                      at its Round Start, unless the battle ends first
+#   deck_refill                        (Cards) the first time the deck runs dry, this many cards from the starting deck
+#                                      are shuffled back in once (Combat.draw_card), instead of losing to an empty deck
 #   counters_star                      multiplier on the counts star powers add (the 1-/3-star level-up head starts)
 #   run_bonus                          multiplier on the shop price, healing, gold and reward-choice bonuses that
 #                                      adventure powers and relics give the run (AdventureRun.run_rule)
@@ -156,10 +162,14 @@ static func resolve(db, picked_choice, tier_id = "") -> Dictionary:
 	var src = {"player": {}, "enemy": {}}
 	var rules = {"player": {}, "enemy": {}}
 	var strength = 1.0
+	var step_tier = {}
 	for d in dials(db):
 		var st = step(d, picked.get(d["id"], ""))
 		if st == null:
 			continue
+		# A step's own numbers for this difficulty tier ("tiers": {tier id: {TIER_INFO key: n}}; phase 5 tuning).
+		if str(tier_id) != "" and typeof(st.get("tiers")) == TYPE_DICTIONARY and typeof(st["tiers"].get(tier_id)) == TYPE_DICTIONARY:
+			step_tier = merge_tier(step_tier, st["tiers"][tier_id])
 		var side_name = str(d.get("side", "player"))
 		var block = st.get(side_name, {})
 		# Advanced numbers: your own values for this dial's numbers replace the step's.
@@ -181,7 +191,7 @@ static func resolve(db, picked_choice, tier_id = "") -> Dictionary:
 			if typeof(mine) == TYPE_DICTIONARY and mine.has("strength"):
 				strength = clamp(float(mine["strength"]), float(NUMBER_INFO["strength"][1]), float(NUMBER_INFO["strength"][2]))
 	# A difficulty tier's own panel goes on top of the dials (multipliers, starting mana, keyword boosts).
-	var tier = _tier_numbers(picked_choice, tier_id)
+	var tier = merge_tier(step_tier, _tier_numbers(picked_choice, tier_id))
 	_apply_tier(src, rules, tier)
 	# Per-source effect and item-stat numbers become "by" and "stats_by" (Combat.effect_amount, Combat.base_stat).
 	var player = src["player"]
@@ -244,6 +254,18 @@ static func _tier_numbers(picked_choice, tier_id) -> Dictionary:
 	return out
 
 # Folds a tier panel into the side blocks: multipliers on stats, effects and Nexus, starting mana gems, keyword boosts.
+# Two sets of tier numbers on top of each other: multipliers multiply, starting gems and keyword boosts add up
+# (each clamped to its TIER_INFO range).
+static func merge_tier(a, b) -> Dictionary:
+	var out = {}
+	for k in TIER_INFO:
+		if not (a.has(k) or b.has(k)):
+			continue
+		var adds = k.ends_with("_gems") or k.ends_with("_keywords")
+		var v = (float(a.get(k, 0)) + float(b.get(k, 0))) if adds else float(a.get(k, 1.0)) * float(b.get(k, 1.0))
+		out[k] = clamp(v, float(TIER_INFO[k][1]), float(TIER_INFO[k][2]))
+	return out
+
 static func _apply_tier(src, rules, tier):
 	if tier.is_empty():
 		return

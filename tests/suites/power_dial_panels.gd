@@ -68,6 +68,8 @@ func test_advanced_numbers_make_a_custom_choice():
 func test_settings_page_panels():
 	var ui = make_ui(16)
 	ui.profile["settings"]["power_preset"] = PowerDials.BALANCED_PRESET
+	ui.profile["settings"].erase("power_tiers")   # a save left by an earlier run must not count
+	ui.profile["settings"].erase("power_overrides")
 	var host: Object = ui
 	host.set_meta("power_advanced_open", true)
 	host.set_meta("power_tiers_open", true)
@@ -83,5 +85,5 @@ func test_settings_page_panels():
 	check(trow != null, "the tier panel")
 	if trow != null:
 		trow.find_child("Plus", true, false).pressed.emit()
-	check(int(ui.profile["settings"]["power_tiers"]["nightmare_9_10"]["enemy_gems"]) == 1, "+1 enemy starting mana in Nightmares 9-10")
+	check(int(ui.profile["settings"].get("power_tiers", {}).get("nightmare_9_10", {}).get("enemy_gems", 0)) == 1, "+1 enemy starting mana in Nightmares 9-10: " + str(ui.profile["settings"].get("power_tiers")))
 	completed = true

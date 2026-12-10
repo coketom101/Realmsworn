@@ -11,12 +11,20 @@ const SaveSystem = preload("res://src/save/save_system.gd")
 func _frozen(preset):
 	return PowerDials.resolve(db, PowerDials.choice(db, {"power_preset": preset}))
 
+# The dials with the wake rules taken out (phase 5: on Balanced star powers sleep until Round 3), so each test here
+# sees its own lever at work from Round 1; tests/suites/power_dial_tuning.gd tests the wake rules.
+func _awake(fz):
+	var out = fz.duplicate(true)
+	for k in ["wake_round_star", "wake_round_power"]:
+		out["player"].get("rules", {}).erase(k)
+	return out
+
 func _game(preset, powers = []):
 	var g = Combat.new(db, 5)
 	var filler = []
 	for i in range(30):
 		filler.append("base:recruit")
-	g.setup({"rules": Combat.RULES, "power_dials": _frozen(preset), "player": {"cards": filler, "powers": powers}, "enemy": {"cards": filler}})
+	g.setup({"rules": Combat.RULES, "power_dials": _awake(_frozen(preset)), "player": {"cards": filler, "powers": powers}, "enemy": {"cards": filler}})
 	g.apply({"type": "mulligan", "player": 0, "indices": []})
 	g.apply({"type": "mulligan", "player": 1, "indices": []})   # Game Start powers fire, Round 1 starts
 	return g

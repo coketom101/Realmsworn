@@ -403,7 +403,8 @@
       ],
       "reward_cards": [
         "base:scribe",
-        "expansion1:clockspring"
+        "expansion1:clockspring",
+        "expansion1:whirligig"
       ]
     }
   ]

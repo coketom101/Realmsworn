@@ -361,7 +361,8 @@
         "base:syn_empower"
       ],
       "reward_cards": [
-        "beyond:endgame_study"
+        "beyond:endgame_study",
+        "beyond:checkmate_line"
       ]
     }
   ]

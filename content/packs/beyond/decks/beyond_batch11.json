@@ -18,7 +18,7 @@
         "beyond:after_school": 1,
         "beyond:discipline_chair": 1,
         "beyond:hall_patrol": 1,
-        "beyond:school_rules": 1
+        "beyond:festival_mecha": 1
       }
     },
     {
@@ -36,7 +36,7 @@
         "beyond:psychic_research_club": 1,
         "beyond:psychic_storm": 1,
         "beyond:mass_suggestion": 1,
-        "beyond:mind_push": 1
+        "beyond:festival_mecha": 1
       }
     },
     {
@@ -53,8 +53,8 @@
         "beyond:council_auditor": 2,
         "beyond:council_room": 1,
         "beyond:unanimous_vote": 1,
-        "beyond:council_clerk": 1,
-        "beyond:council_motion": 1
+        "beyond:council_motion": 1,
+        "beyond:festival_mecha": 1
       }
     }
   ]

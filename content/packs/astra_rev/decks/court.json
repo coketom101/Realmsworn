@@ -60,13 +60,14 @@
       "cards": {
         "astra_rev:thessilune": 3,
         "astra_rev:upturned_wisp": 3,
-        "astra_rev:upside_sentinel": 3,
+        "astra_rev:upside_sentinel": 2,
         "astra_rev:mirror_knight": 3,
         "astra_rev:topple": 3,
         "astra_rev:sky_anchor": 2,
         "astra_rev:mirror_pool": 1,
         "astra_rev:turnabout": 1,
-        "astra_rev:turn_the_sky": 1
+        "astra_rev:turn_the_sky": 1,
+        "astra_rev:riftborn_sentinel": 1
       }
     },
     {
@@ -79,10 +80,11 @@
         "astra_rev:eternal_ember": 3,
         "astra_rev:void_monk": 3,
         "astra_rev:stillness_warden": 3,
-        "astra_rev:ageless_watcher": 3,
+        "astra_rev:ageless_watcher": 2,
         "astra_rev:entropic_wave": 3,
         "astra_rev:monolith_of_nothing": 1,
-        "astra_rev:heat_death": 1
+        "astra_rev:heat_death": 1,
+        "astra_rev:riftborn_sentinel": 1
       }
     }
   ]

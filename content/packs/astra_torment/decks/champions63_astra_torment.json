@@ -15,8 +15,9 @@
         "astra_torment:dungeon_inquisitor": 2,
         "astra_torment:drag_below": 2,
         "astra_torment:iron_oubliette": 2,
-        "astra_torment:turnkey": 2,
-        "astra_torment:heavy_irons": 2
+        "astra_torment:turnkey": 1,
+        "astra_torment:heavy_irons": 2,
+        "astra_torment:tyrant_of_thorns": 1
       }
     },
     {
@@ -32,9 +33,10 @@
         "astra_torment:reliquary_bearer": 2,
         "astra_torment:rite_of_exchange": 2,
         "astra_torment:altar_butcher": 2,
-        "astra_torment:hollow_choir": 2,
+        "astra_torment:hollow_choir": 1,
         "astra_torment:ashen_novice": 2,
-        "astra_torment:martyr_of_the_maw": 2
+        "astra_torment:martyr_of_the_maw": 2,
+        "astra_torment:tyrant_of_thorns": 1
       }
     },
     {
@@ -49,10 +51,11 @@
         "astra_torment:fever_nurse": 2,
         "astra_torment:pox_censer": 2,
         "astra_torment:miasma": 2,
-        "astra_torment:blight_brood": 2,
+        "astra_torment:blight_brood": 1,
         "astra_torment:carrion_priest": 2,
         "astra_torment:fever_leech": 2,
-        "astra_torment:bad_air": 2
+        "astra_torment:bad_air": 2,
+        "astra_torment:tyrant_of_thorns": 1
       }
     },
     {

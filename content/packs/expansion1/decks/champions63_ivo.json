@@ -16,7 +16,8 @@
         "expansion1:gauge_check": 2,
         "expansion1:valve_page": 2,
         "expansion1:piston_lancer": 2,
-        "expansion1:stoke": 2
+        "expansion1:stoke": 1,
+        "base:ram_of_the_ninth": 1
       }
     }
   ]

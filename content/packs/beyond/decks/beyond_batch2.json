@@ -14,10 +14,11 @@
         "beyond:host_carrier": 2,
         "beyond:hatching_ground": 1,
         "beyond:spore_tide": 1,
-        "beyond:hatching_season": 2,
+        "beyond:hatching_season": 1,
         "beyond:skitter_matron": 1,
         "beyond:spore_burst": 1,
-        "beyond:spore_drifter": 1
+        "beyond:spore_drifter": 1,
+        "beyond:void_drone_swarmlord": 1
       }
     },
     {
@@ -34,9 +35,10 @@
         "beyond:shirasagi_dojo": 1,
         "beyond:crane_wing_strike": 1,
         "beyond:crane_student": 2,
-        "beyond:crane_wing_guard": 2,
+        "beyond:crane_wing_guard": 1,
         "beyond:duel_master": 1,
-        "beyond:formal_challenge": 1
+        "beyond:formal_challenge": 1,
+        "beyond:shogun_of_the_tides": 1
       }
     },
     {
@@ -53,10 +55,10 @@
         "beyond:shogi_club_room": 1,
         "beyond:endgame_study": 1,
         "beyond:opening_move": 1,
-        "beyond:checkmate_line": 1,
         "beyond:knights_jump": 1,
         "beyond:pawn_runner": 1,
-        "beyond:silver_lancer": 1
+        "beyond:silver_lancer": 1,
+        "beyond:festival_mecha": 1
       }
     }
   ]

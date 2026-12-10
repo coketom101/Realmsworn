@@ -14,9 +14,10 @@
         "expansion1:pyre_verse": 2,
         "expansion1:ash_page": 2,
         "expansion1:library_warden": 2,
-        "expansion1:index_of_flames": 2,
+        "expansion1:index_of_flames": 1,
         "expansion1:ink_imp": 2,
-        "expansion1:scorch_note": 2
+        "expansion1:scorch_note": 2,
+        "base:forge_lord": 1
       }
     },
     {
@@ -30,11 +31,12 @@
         "expansion1:clay_golem": 2,
         "expansion1:brick_golem": 2,
         "expansion1:kiln_golem": 2,
-        "expansion1:kiln_apprentice": 2,
+        "expansion1:kiln_apprentice": 1,
         "expansion1:fire_the_kiln": 2,
         "expansion1:glaze": 2,
         "expansion1:pot_shard_sprite": 2,
-        "expansion1:kiln_tender": 2
+        "expansion1:kiln_tender": 2,
+        "base:cinder_golem_foreman": 1
       }
     },
     {
@@ -51,8 +53,9 @@
         "expansion1:magma_brute": 2,
         "expansion1:obsidian_skin": 2,
         "expansion1:fissure": 2,
-        "expansion1:ember_child": 2,
-        "expansion1:cooling_crust": 2
+        "expansion1:ember_child": 1,
+        "expansion1:cooling_crust": 2,
+        "base:forgemaster_titan": 1
       }
     },
     {
@@ -69,8 +72,9 @@
         "expansion1:anvil_guard": 2,
         "expansion1:steam_smith": 2,
         "expansion1:second_temper": 2,
-        "expansion1:ash_scraper": 2,
-        "expansion1:water_cured_spear": 2
+        "expansion1:ash_scraper": 1,
+        "expansion1:water_cured_spear": 2,
+        "base:forgemaster_titan": 1
       }
     },
     {
@@ -88,7 +92,8 @@
         "expansion1:ingot_hauler": 2,
         "expansion1:pour_the_mould": 2,
         "expansion1:smelting_apprentice": 2,
-        "expansion1:scrap_salvage": 2
+        "expansion1:scrap_salvage": 1,
+        "base:forgemaster_titan": 1
       }
     }
   ]

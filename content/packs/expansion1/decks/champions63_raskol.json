@@ -13,10 +13,11 @@
         "expansion1:glacier_field": 2,
         "expansion1:hot_springs": 2,
         "expansion1:rime_surveyor": 2,
-        "expansion1:tundra_strider": 2,
+        "expansion1:tundra_strider": 1,
         "expansion1:ice_cartographer": 2,
         "expansion1:snow_hare_scout": 2,
-        "expansion1:valley_herder": 2
+        "expansion1:valley_herder": 2,
+        "expansion1:stoneback_giant": 1
       }
     }
   ]

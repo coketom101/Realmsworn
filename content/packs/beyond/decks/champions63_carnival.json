@@ -15,8 +15,9 @@
         "beyond:ribbon_juggler": 2,
         "beyond:big_top_strongarm": 2,
         "beyond:pin_prick": 2,
-        "beyond:candy_floss_vendor": 2,
-        "beyond:tie_a_string": 2
+        "beyond:candy_floss_vendor": 1,
+        "beyond:tie_a_string": 2,
+        "beyond:calliope_colossus": 1
       }
     },
     {
@@ -30,11 +31,12 @@
         "beyond:balloon_seller": 2,
         "beyond:stilt_walker": 2,
         "beyond:bravo": 2,
-        "beyond:hoop_dancer": 2,
+        "beyond:hoop_dancer": 1,
         "beyond:brass_band": 2,
         "beyond:grand_finale": 2,
         "beyond:usher_of_the_ring": 2,
-        "beyond:roll_up": 2
+        "beyond:roll_up": 2,
+        "beyond:calliope_colossus": 1
       }
     },
     {
@@ -51,8 +53,9 @@
         "beyond:read_the_cards": 2,
         "beyond:veiled_seer": 2,
         "beyond:lantern_medium": 2,
-        "beyond:ill_omen": 2,
-        "beyond:bead_curtain_lurker": 2
+        "beyond:ill_omen": 1,
+        "beyond:bead_curtain_lurker": 2,
+        "beyond:ringmaster_of_ruin": 1
       }
     },
     {
@@ -70,7 +73,8 @@
         "beyond:plate_bender": 2,
         "beyond:feat_of_iron": 2,
         "beyond:iron_jaw": 2,
-        "beyond:show_of_strength": 2
+        "beyond:show_of_strength": 1,
+        "beyond:ringmaster_of_ruin": 1
       }
     },
     {
@@ -85,10 +89,11 @@
         "beyond:knife_juggler": 2,
         "beyond:flick": 2,
         "beyond:spin_the_wheel": 2,
-        "beyond:wheel_spinner": 2,
+        "beyond:wheel_spinner": 1,
         "beyond:masked_knife_master": 2,
         "beyond:sharpen": 2,
-        "beyond:near_miss": 2
+        "beyond:near_miss": 2,
+        "beyond:carousel_colossus": 1
       }
     },
     {
@@ -106,7 +111,8 @@
         "beyond:music_box_dancer": 2,
         "beyond:toy_box": 2,
         "beyond:unwind": 2,
-        "beyond:porcelain_twins": 2
+        "beyond:porcelain_twins": 1,
+        "beyond:jack_in_the_box_giant": 1
       }
     },
     {
@@ -123,8 +129,9 @@
         "beyond:human_pyramid": 2,
         "beyond:tightrope_walker": 2,
         "beyond:cannon_act": 2,
-        "beyond:springboard_tumbler": 2,
-        "beyond:safety_net": 2
+        "beyond:springboard_tumbler": 1,
+        "beyond:safety_net": 2,
+        "beyond:calliope_colossus": 1
       }
     },
     {
@@ -142,7 +149,8 @@
         "beyond:rattle_the_bars": 2,
         "beyond:beast_feeder": 2,
         "beyond:key_ring": 2,
-        "beyond:dancing_bear": 2
+        "beyond:dancing_bear": 1,
+        "beyond:lion_tamers_pride": 1
       }
     },
     {
@@ -160,7 +168,8 @@
         "beyond:sleepy_moth": 2,
         "beyond:steam_organ_golem": 2,
         "beyond:drowsy_air": 2,
-        "beyond:carousel_horse": 2
+        "beyond:carousel_horse": 1,
+        "beyond:calliope_colossus": 1
       }
     },
     {
@@ -178,7 +187,8 @@
         "beyond:breathe_fire": 2,
         "beyond:brimstone_barker": 2,
         "beyond:kindle": 2,
-        "beyond:coal_walker": 2
+        "beyond:coal_walker": 1,
+        "beyond:calliope_colossus": 1
       }
     }
   ]

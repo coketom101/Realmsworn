@@ -14,10 +14,11 @@
         "beyond:crimson_seneschal": 2,
         "beyond:crimson_chalice": 1,
         "beyond:the_long_night": 1,
-        "beyond:blood_page": 2,
+        "beyond:blood_page": 1,
         "beyond:eternal_night": 1,
         "beyond:midnight_kiss": 1,
-        "beyond:thrall_master": 1
+        "beyond:thrall_master": 1,
+        "beyond:banshee_matriarch": 1
       }
     },
     {
@@ -33,10 +34,11 @@
         "beyond:ectoplasm": 2,
         "beyond:spirit_cabinet": 1,
         "beyond:grand_seance": 1,
-        "beyond:full_seance": 2,
+        "beyond:full_seance": 1,
         "beyond:ghost_butler": 1,
         "beyond:ouija": 1,
-        "beyond:spirit_medium": 1
+        "beyond:spirit_medium": 1,
+        "beyond:banshee_matriarch": 1
       }
     },
     {
@@ -52,10 +54,11 @@
         "beyond:galvanic_battery": 1,
         "beyond:it_lives": 2,
         "beyond:veiled_mourner": 1,
-        "beyond:bone_collector": 2,
+        "beyond:bone_collector": 1,
         "beyond:galvanize": 1,
         "beyond:night_harvest": 1,
-        "beyond:stitched_brute": 1
+        "beyond:stitched_brute": 1,
+        "beyond:asylum_colossus": 1
       }
     }
   ]

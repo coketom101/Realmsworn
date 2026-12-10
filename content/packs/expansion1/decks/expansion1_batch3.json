@@ -14,10 +14,11 @@
         "expansion1:sound_the_horn": 2,
         "expansion1:second_charge": 2,
         "expansion1:ride_down": 2,
-        "expansion1:steppe_horn_rider": 2,
+        "expansion1:steppe_horn_rider": 1,
         "expansion1:thundering_hooves": 2,
         "expansion1:war_mare": 1,
-        "expansion1:steppe_outrider": 1
+        "expansion1:steppe_outrider": 1,
+        "base:arena_beastmaster": 1
       }
     },
     {
@@ -33,11 +34,12 @@
         "expansion1:dead_or_alive": 1,
         "expansion1:bounty_collector": 1,
         "expansion1:wanted_in_every_port": 2,
-        "expansion1:bounty_scout": 2,
+        "expansion1:bounty_scout": 1,
         "expansion1:collect_the_reward": 1,
         "expansion1:harbour_marshal": 1,
         "expansion1:net_and_hook": 1,
-        "base:greyhollow_sentinel": 1
+        "base:greyhollow_sentinel": 1,
+        "base:tidewall_leviathan": 1
       }
     },
     {
@@ -55,9 +57,9 @@
         "expansion1:cogwork_dancer": 1,
         "expansion1:grand_mainspring": 1,
         "expansion1:spring_coil": 1,
-        "expansion1:whirligig": 1,
         "expansion1:clockspring": 1,
-        "base:scribe": 1
+        "base:scribe": 1,
+        "base:foundry_overseer": 1
       }
     }
   ]

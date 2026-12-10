@@ -26,12 +26,13 @@
       "cards": {
         "astra_elight:aldwin": 3,
         "astra_elight:shieldbearer_squire": 3,
-        "astra_elight:aegis_adept": 3,
+        "astra_elight:aegis_adept": 2,
         "astra_elight:bulwark_knight": 3,
         "astra_elight:holy_ward": 3,
         "astra_elight:shield_wall": 2,
         "astra_elight:paladin_of_the_aegis": 2,
-        "astra_elight:raise_the_shield": 1
+        "astra_elight:raise_the_shield": 1,
+        "astra_elight:grand_pilgrimage": 1
       }
     },
     {
@@ -44,11 +45,11 @@
         "astra_elight:barefoot_novice": 3,
         "astra_elight:beggar_pilgrim": 3,
         "astra_elight:almoner": 3,
-        "astra_elight:last_coin": 1,
         "astra_elight:hospice_of_mercy": 1,
         "astra_elight:mendicant_knight": 3,
         "astra_elight:saints_march": 2,
-        "astra_elight:alms": 1
+        "astra_elight:alms": 1,
+        "astra_elight:grand_pilgrimage": 1
       }
     },
     {
@@ -60,11 +61,12 @@
         "astra_elight:seraphine": 3,
         "astra_elight:lamp_bearer": 3,
         "astra_elight:font_keeper": 3,
-        "astra_elight:dawn_chorister": 3,
+        "astra_elight:dawn_chorister": 2,
         "astra_elight:mercy": 3,
         "astra_elight:sunburst": 2,
         "astra_elight:choir_angel": 2,
-        "astra_elight:overflow": 1
+        "astra_elight:overflow": 1,
+        "astra_elight:dawn_paladin": 1
       }
     },
     {
@@ -79,8 +81,8 @@
         "astra_elight:blood_oath": 3,
         "astra_elight:last_stand": 3,
         "astra_elight:siege_veteran": 3,
-        "astra_elight:unbroken_line": 1,
-        "astra_elight:rally_to_the_banner": 1
+        "astra_elight:rally_to_the_banner": 1,
+        "astra_elight:grand_pilgrimage": 1
       }
     }
   ]

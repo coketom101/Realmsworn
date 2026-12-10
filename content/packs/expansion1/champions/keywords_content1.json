@@ -133,7 +133,8 @@
       ],
       "reward_cards": [
         "base:grand_heist",
-        "base:ranger"
+        "base:ranger",
+        "expansion1:fence_queen"
       ]
     },
     {
@@ -266,7 +267,8 @@
         "base:syn_removal"
       ],
       "reward_cards": [
-        "base:storm_of_edges"
+        "base:storm_of_edges",
+        "expansion1:blade_acolyte"
       ]
     },
     {
@@ -400,7 +402,8 @@
       ],
       "reward_cards": [
         "base:cinder_ram",
-        "base:smith"
+        "base:smith",
+        "expansion1:coal_tender"
       ]
     },
     {

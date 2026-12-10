@@ -9,12 +9,13 @@
       "cards": {
         "expansion1:dain": 2,
         "base:bitter_contender": 3,
-        "base:feud_hound": 3,
+        "base:feud_hound": 2,
         "base:call_out": 3,
         "base:sworn_challenger": 3,
         "base:blood_feud": 2,
         "base:ash_guard": 2,
-        "expansion1:nine_generations": 2
+        "expansion1:nine_generations": 2,
+        "base:winter_hunt_leader": 1
       }
     },
     {
@@ -26,11 +27,12 @@
         "expansion1:vessa": 2,
         "base:burrow_tick": 3,
         "base:lay_eggs": 3,
-        "base:brood_warden": 3,
+        "base:brood_warden": 2,
         "base:hatching_swarm": 2,
         "base:skittering_matron": 3,
         "base:bone_wisp": 2,
-        "expansion1:swarm_season": 2
+        "expansion1:swarm_season": 2,
+        "base:broodheart_matron": 1
       }
     },
     {
@@ -45,8 +47,9 @@
         "base:banner_of_oaths": 2,
         "base:oath_renewed": 2,
         "base:blade_initiate": 3,
-        "base:edge_warden": 3,
-        "expansion1:muster_the_order": 2
+        "base:edge_warden": 2,
+        "expansion1:muster_the_order": 2,
+        "base:rootking": 1
       }
     },
     {
@@ -64,7 +67,7 @@
         "expansion1:ring_the_market_bell": 2,
         "expansion1:call_for_hands": 1,
         "expansion1:market_levy": 1,
-        "expansion1:militia_captain": 1
+        "base:ninth_legion_colossus": 1
       }
     }
   ]

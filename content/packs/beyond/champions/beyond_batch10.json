@@ -120,7 +120,8 @@
         "base:syn_empower"
       ],
       "reward_cards": [
-        "beyond:quick_pass"
+        "beyond:quick_pass",
+        "beyond:baton_runner"
       ]
     },
     {
@@ -242,7 +243,8 @@
         "base:syn_giants"
       ],
       "reward_cards": [
-        "beyond:assault_frame"
+        "beyond:assault_frame",
+        "beyond:deck_mechanic"
       ]
     },
     {
@@ -375,7 +377,8 @@
         "base:syn_engine"
       ],
       "reward_cards": [
-        "beyond:clock_tower_keeper"
+        "beyond:clock_tower_keeper",
+        "beyond:second_chance"
       ]
     }
   ]

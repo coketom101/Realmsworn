@@ -14,9 +14,10 @@
         "expansion1:spare_parts_golem": 2,
         "expansion1:acid_spitter": 2,
         "expansion1:into_the_vat": 2,
-        "expansion1:stir_the_vat": 2,
+        "expansion1:stir_the_vat": 1,
         "expansion1:stitched_hound": 2,
-        "expansion1:vat_intern": 2
+        "expansion1:vat_intern": 2,
+        "base:tesla_colossus": 1
       }
     }
   ]

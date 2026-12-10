@@ -15,8 +15,9 @@
         "expansion1:sing_together": 2,
         "expansion1:tuning_fork": 2,
         "expansion1:old_salt_soloist": 2,
-        "expansion1:deck_hummer": 2,
-        "expansion1:rope_chanter": 2
+        "expansion1:deck_hummer": 1,
+        "expansion1:rope_chanter": 2,
+        "base:dread_admiral": 1
       }
     }
   ]

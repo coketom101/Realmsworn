@@ -15,8 +15,9 @@
         "expansion1:black_water": 2,
         "expansion1:drowned_double": 2,
         "expansion1:fen_rumour": 2,
-        "expansion1:mire_gossip": 2,
-        "expansion1:spite_charm": 2
+        "expansion1:mire_gossip": 1,
+        "expansion1:spite_charm": 2,
+        "base:fen_drowned_giant": 1
       }
     }
   ]

@@ -15,8 +15,9 @@
         "expansion1:tusk_charge": 2,
         "expansion1:elk_ward": 2,
         "expansion1:grey_runner": 2,
-        "expansion1:drum_keeper": 2,
-        "expansion1:snow_feast": 2
+        "expansion1:drum_keeper": 1,
+        "expansion1:snow_feast": 2,
+        "base:winter_hunt_leader": 1
       }
     }
   ]

@@ -15,8 +15,9 @@
         "expansion1:opening_of_ash": 2,
         "expansion1:hourglass_keeper": 2,
         "expansion1:slow_burn": 2,
-        "expansion1:tea_boy": 2,
-        "expansion1:cinder_sentry": 2
+        "expansion1:tea_boy": 1,
+        "expansion1:cinder_sentry": 2,
+        "base:emberheart_wyrm": 1
       }
     }
   ]

@@ -16,7 +16,8 @@
         "beyond:warm_the_clutch": 2,
         "beyond:brood_matriarch": 2,
         "beyond:egg_gatherer": 2,
-        "beyond:ember_nursemaid": 2
+        "beyond:ember_nursemaid": 1,
+        "beyond:clanmother_of_wings": 1
       }
     },
     {
@@ -30,11 +31,12 @@
         "beyond:fledgling_rider": 2,
         "beyond:clan_lancer": 2,
         "beyond:shield_rider": 2,
-        "beyond:veteran_skyrider": 2,
+        "beyond:veteran_skyrider": 1,
         "beyond:saddled_drake": 2,
         "beyond:saddle_up": 2,
         "beyond:sky_squire": 2,
-        "beyond:ashwing_broodling": 2
+        "beyond:ashwing_broodling": 2,
+        "beyond:clanmother_of_wings": 1
       }
     },
     {
@@ -69,8 +71,9 @@
         "beyond:scarred_warwing": 2,
         "beyond:warhorn_of_the_clans": 2,
         "beyond:call_the_clans": 2,
-        "beyond:clan_runner": 2,
-        "beyond:war_drum_drake": 2
+        "beyond:clan_runner": 1,
+        "beyond:war_drum_drake": 2,
+        "beyond:clanmother_of_wings": 1
       }
     },
     {
@@ -85,9 +88,10 @@
         "beyond:hoard_sentry": 3,
         "beyond:gold_rush": 2,
         "beyond:treasure_drake": 2,
-        "beyond:coin_snatcher": 3,
+        "beyond:coin_snatcher": 2,
         "beyond:clan_merchant": 2,
-        "beyond:coinscale_drake": 2
+        "beyond:coinscale_drake": 2,
+        "beyond:clanmother_of_wings": 1
       }
     },
     {
@@ -104,8 +108,9 @@
         "beyond:pyre_drake": 2,
         "beyond:kindle_the_flame": 2,
         "beyond:searing_gust": 2,
-        "beyond:spark_drake": 2,
-        "beyond:ember_drake": 2
+        "beyond:spark_drake": 1,
+        "beyond:ember_drake": 2,
+        "beyond:clanmother_of_wings": 1
       }
     },
     {
@@ -122,8 +127,9 @@
         "beyond:stormwing": 2,
         "beyond:sky_lift": 2,
         "beyond:fly_home": 2,
-        "beyond:wind_pup": 2,
-        "beyond:following_wind": 2
+        "beyond:wind_pup": 1,
+        "beyond:following_wind": 2,
+        "beyond:clanmother_of_wings": 1
       }
     },
     {
@@ -140,8 +146,9 @@
         "beyond:armoured_wyrm": 2,
         "beyond:wyrmfang_spear": 2,
         "beyond:hammer_and_scale": 2,
-        "beyond:bellows_hand": 2,
-        "beyond:scale_buckler": 2
+        "beyond:bellows_hand": 1,
+        "beyond:scale_buckler": 2,
+        "beyond:highland_drake": 1
       }
     },
     {
@@ -155,11 +162,12 @@
         "beyond:playful_whelp": 2,
         "beyond:nursery_drake": 2,
         "beyond:mimic_hatchling": 2,
-        "beyond:imprinted_youngling": 2,
+        "beyond:imprinted_youngling": 1,
         "beyond:big_sister_drake": 2,
         "beyond:follow_the_leader": 2,
         "beyond:village_kid": 2,
-        "beyond:eldest_brother": 2
+        "beyond:eldest_brother": 2,
+        "beyond:clanmother_of_wings": 1
       }
     },
     {

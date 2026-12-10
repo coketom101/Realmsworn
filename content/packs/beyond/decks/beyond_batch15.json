@@ -15,8 +15,8 @@
         "beyond:wailing_wraith": 2,
         "beyond:lonely_moor": 1,
         "beyond:keening_night": 1,
-        "beyond:banshee_queen": 1,
-        "beyond:lament": 1
+        "beyond:lament": 1,
+        "beyond:banshee_matriarch": 1
       }
     },
     {
@@ -34,7 +34,7 @@
         "beyond:moorside_chapel": 1,
         "beyond:rite_of_exorcism": 1,
         "beyond:blessed_water": 1,
-        "beyond:chapel_acolyte": 1
+        "beyond:banshee_matriarch": 1
       }
     },
     {
@@ -52,7 +52,7 @@
         "beyond:rookery": 1,
         "beyond:unkindness_of_ravens": 1,
         "beyond:crow_scout": 1,
-        "beyond:murder_of_crows": 1
+        "beyond:banshee_matriarch": 1
       }
     },
     {
@@ -70,7 +70,7 @@
         "beyond:cathedral_roof": 1,
         "beyond:dawn_of_stone": 1,
         "beyond:cathedral_warden": 1,
-        "beyond:gargoyle_pup": 1
+        "beyond:abomination_of_the_morgue": 1
       }
     }
   ]

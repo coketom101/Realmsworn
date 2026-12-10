@@ -16,7 +16,7 @@
         "base:moth": 3,
         "expansion1:pick_every_lock": 2,
         "expansion1:clean_sweep": 1,
-        "expansion1:fence_queen": 1
+        "base:gyro_dreadnought": 1
       }
     },
     {
@@ -33,8 +33,8 @@
         "base:veil_squire": 3,
         "base:riposte": 2,
         "expansion1:mirror_lake_form": 2,
-        "expansion1:blade_acolyte": 1,
-        "expansion1:lake_blademaster": 1
+        "expansion1:lake_blademaster": 1,
+        "base:dread_admiral": 1
       }
     },
     {
@@ -51,8 +51,8 @@
         "base:anvil_oath": 3,
         "base:brute": 3,
         "expansion1:banked_coals": 2,
-        "expansion1:coal_tender": 1,
-        "expansion1:emberforged_giant": 1
+        "expansion1:emberforged_giant": 1,
+        "base:primal_stag_lord": 1
       }
     },
     {

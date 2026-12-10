@@ -17,8 +17,8 @@
         "expansion1:all_in": 1,
         "expansion1:dice_runner": 1,
         "expansion1:house_banker": 1,
-        "expansion1:lucky_throw": 1,
-        "base:bolt": 1
+        "base:bolt": 1,
+        "base:champion_of_the_sands": 1
       }
     },
     {
@@ -32,10 +32,11 @@
         "expansion1:half_crown_vow": 3,
         "expansion1:twin_arrows": 3,
         "expansion1:twinholt_shieldmaiden": 3,
-        "expansion1:hunt_sworn_ranger": 3,
+        "expansion1:hunt_sworn_ranger": 2,
         "base:moth": 2,
         "base:ward": 2,
-        "expansion1:two_halves_one_crown": 2
+        "expansion1:two_halves_one_crown": 2,
+        "base:warhorse_paladin": 1
       }
     },
     {
@@ -51,9 +52,9 @@
         "base:greyhollow_sentinel": 2,
         "base:spark": 2,
         "expansion1:copy_the_door": 2,
-        "expansion1:doorward": 1,
         "expansion1:ink_spill": 1,
-        "expansion1:inkblot_bolt": 1
+        "expansion1:inkblot_bolt": 1,
+        "base:starweaver_sentinel": 1
       }
     }
   ]

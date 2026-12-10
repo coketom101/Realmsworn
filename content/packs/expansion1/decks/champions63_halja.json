@@ -16,10 +16,10 @@
         "expansion1:shard_of_night": 1,
         "expansion1:shard_seeker": 2,
         "expansion1:rune_warden": 2,
-        "expansion1:fivefold_ward": 1,
         "expansion1:hrimhall_sentry": 2,
         "expansion1:keepers_hound": 2,
-        "expansion1:rime_scout": 2
+        "expansion1:rime_scout": 2,
+        "base:hoarfrost_wyrm": 1
       }
     }
   ]

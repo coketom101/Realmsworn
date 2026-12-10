@@ -119,6 +119,9 @@
       "synergies": [
         "base:syn_engine",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "beyond:ancient_answer"
       ]
     },
     {
@@ -239,6 +242,9 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "beyond:final_hour"
       ]
     },
     {
@@ -359,6 +365,9 @@
       "synergies": [
         "base:syn_assault",
         "base:syn_swarm"
+      ],
+      "reward_cards": [
+        "beyond:lioness_guard"
       ]
     }
   ]

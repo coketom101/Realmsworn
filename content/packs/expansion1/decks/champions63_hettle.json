@@ -16,7 +16,8 @@
         "expansion1:root_burst": 2,
         "expansion1:bog_beetle": 2,
         "expansion1:lichen_crawler": 2,
-        "expansion1:compost": 2
+        "expansion1:compost": 1,
+        "base:elder_thornroot": 1
       }
     }
   ]

@@ -120,7 +120,8 @@
         "base:syn_lockdown"
       ],
       "reward_cards": [
-        "beyond:fox_wedding_rain"
+        "beyond:fox_wedding_rain",
+        "beyond:fox_lantern"
       ]
     },
     {
@@ -243,7 +244,8 @@
         "base:syn_empower"
       ],
       "reward_cards": [
-        "beyond:still_water"
+        "beyond:still_water",
+        "beyond:quiet_moment"
       ]
     },
     {
@@ -363,6 +365,9 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "beyond:bonsai_keeper"
       ]
     }
   ]

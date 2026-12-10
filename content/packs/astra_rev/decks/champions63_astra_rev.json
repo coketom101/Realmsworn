@@ -34,7 +34,8 @@
         "astra_rev:hollow_star": 2,
         "astra_rev:edge_of_creation": 2,
         "astra_rev:silence_acolyte": 2,
-        "astra_rev:fade": 2
+        "astra_rev:fade": 1,
+        "astra_rev:herald_of_the_last_hour": 1
       }
     },
     {
@@ -67,10 +68,11 @@
         "astra_rev:counterweight": 2,
         "astra_rev:tip_the_scale": 2,
         "astra_rev:silent_arbiter": 2,
-        "astra_rev:star_warden": 2,
+        "astra_rev:star_warden": 1,
         "astra_rev:weigh_the_soul": 2,
         "astra_rev:herald_of_balance": 2,
-        "astra_rev:even_footing": 2
+        "astra_rev:even_footing": 2,
+        "astra_rev:bronze_colossus": 1
       }
     }
   ]

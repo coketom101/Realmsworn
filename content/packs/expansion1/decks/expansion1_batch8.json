@@ -13,11 +13,12 @@
         "expansion1:pit_brawler": 3,
         "expansion1:crowds_roar": 1,
         "expansion1:drum_circle": 2,
-        "expansion1:crowd_chanter": 2,
+        "expansion1:crowd_chanter": 1,
         "expansion1:pit_drummer": 1,
         "expansion1:steady_rhythm": 1,
         "expansion1:war_rhythm": 1,
-        "expansion1:change_of_tempo": 1
+        "expansion1:change_of_tempo": 1,
+        "base:sandpit_matriarch": 1
       }
     },
     {
@@ -32,11 +33,12 @@
         "expansion1:spring_sower": 3,
         "expansion1:harvest_feast": 1,
         "expansion1:turn_the_almanac": 2,
-        "expansion1:harvest_reveller": 2,
+        "expansion1:harvest_reveller": 1,
         "expansion1:seasons_gift": 1,
         "expansion1:sprout_tender": 1,
         "expansion1:turn_the_wheel": 1,
-        "expansion1:hoarfrost_shepherd": 1
+        "expansion1:hoarfrost_shepherd": 1,
+        "base:rootking": 1
       }
     }
   ]

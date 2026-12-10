@@ -118,6 +118,9 @@
       "synergies": [
         "base:syn_thievery",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "beyond:lock_them_up"
       ]
     },
     {
@@ -238,6 +241,9 @@
       "synergies": [
         "base:syn_death",
         "base:syn_removal"
+      ],
+      "reward_cards": [
+        "beyond:fuse_runner"
       ]
     },
     {
@@ -360,7 +366,8 @@
         "base:syn_spells"
       ],
       "reward_cards": [
-        "base:bolt"
+        "base:bolt",
+        "beyond:claim_jump"
       ]
     }
   ]

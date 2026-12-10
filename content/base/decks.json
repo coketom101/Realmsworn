@@ -89,7 +89,7 @@
         "base:crimson_hemomancer": 1,
         "base:rite_of_the_red_vow": 2,
         "base:hall_of_scars": 1,
-        "base:red_vow_penitent": 1
+        "base:crimson_tidecaller": 1
       }
     },
     {
@@ -104,12 +104,13 @@
         "base:charm": 1,
         "base:demolish": 1,
         "base:hammerhand_courier": 3,
-        "base:kiln_guard": 3,
+        "base:kiln_guard": 2,
         "base:tempered_duelist": 1,
         "base:temper": 1,
         "base:tempering_call": 2,
         "base:anvil_sentinel": 1,
-        "base:arm_the_line": 1
+        "base:arm_the_line": 1,
+        "base:runesmith_master": 1
       }
     },
     {
@@ -164,8 +165,8 @@
         "base:blood_in_the_sand": 1,
         "base:hunt_master": 1,
         "base:mark_the_prey": 1,
-        "base:pit_spotter": 1,
-        "base:leech": 1
+        "base:leech": 1,
+        "base:arena_beastmaster": 1
       }
     },
     {
@@ -201,11 +202,12 @@
         "base:rime_thrall": 3,
         "base:rime_lance": 2,
         "base:snowbound_seer": 2,
-        "base:chill": 3,
+        "base:chill": 2,
         "base:glacier_cairn": 1,
         "base:scribe": 2,
         "base:rimeling": 3,
-        "base:rime_vigil": 2
+        "base:rime_vigil": 2,
+        "base:hoarfrost_jarl": 1
       }
     },
     {
@@ -215,14 +217,15 @@
       "format": "starter",
       "cards": {
         "base:tamsin": 2,
-        "base:gear_sprite": 3,
+        "base:gear_sprite": 2,
         "base:overclock": 3,
         "base:tinker_bench": 2,
         "base:spark": 2,
         "base:shardwright": 3,
         "base:formula_student": 1,
         "base:brass_turret": 2,
-        "base:wind_the_mainspring": 2
+        "base:wind_the_mainspring": 2,
+        "base:grand_inventor_hall": 1
       }
     },
     {
@@ -232,7 +235,7 @@
       "format": "starter",
       "cards": {
         "base:corvin": 2,
-        "base:bone_wisp": 3,
+        "base:bone_wisp": 2,
         "base:lantern_keeper": 2,
         "base:soul_harvest": 2,
         "base:mourner": 3,
@@ -241,7 +244,8 @@
         "base:barrow_wight": 1,
         "base:ferrymans_toll": 2,
         "base:corpse_lantern_bearer": 1,
-        "base:fen_bargain": 1
+        "base:fen_bargain": 1,
+        "base:hag_of_the_drowned_wood": 1
       }
     },
     {
@@ -258,8 +262,8 @@
         "base:deckhand_cutthroat": 3,
         "base:smugglers_cove": 1,
         "base:tidecallers_summons": 2,
-        "base:high_tide_raid": 1,
-        "base:reef_cutthroat": 1
+        "base:reef_cutthroat": 1,
+        "base:smugglers_admiral": 1
       }
     },
     {
@@ -276,8 +280,8 @@
         "base:dawnbell_disciple": 2,
         "base:inner_summit": 2,
         "base:cloud_stepper": 1,
-        "base:hundred_palms": 1,
-        "base:inner_focus": 1
+        "base:inner_focus": 1,
+        "base:moonwell_leviathan": 1
       }
     },
     {
@@ -292,9 +296,9 @@
         "base:rivals_call": 3,
         "base:ashen_lance": 1,
         "base:pikeline_lancer": 3,
-        "base:duel_marshal": 1,
         "base:honor_guard": 2,
-        "base:answer_the_challenge": 2
+        "base:answer_the_challenge": 2,
+        "base:warhorse_paladin": 1
       }
     },
     {
@@ -313,7 +317,7 @@
         "base:witherroot_crawler": 1,
         "base:marsh_banquet": 2,
         "base:bog_glutton": 1,
-        "base:fattening_feast": 1
+        "base:swamp_hydra": 1
       }
     },
     {
@@ -330,8 +334,8 @@
         "base:shieldwall_recruit": 2,
         "base:volunteers": 2,
         "base:iron_discipline": 1,
-        "base:legion_tribune": 1,
-        "base:decimate_the_ranks": 2
+        "base:decimate_the_ranks": 2,
+        "base:ninth_legion_colossus": 1
       }
     },
     {
@@ -348,8 +352,8 @@
         "base:growth_vat": 1,
         "base:scrapheap_construct": 1,
         "base:vat_homunculus": 2,
-        "base:experimental_serum": 1,
-        "base:recycle_the_vats": 2
+        "base:recycle_the_vats": 2,
+        "base:chief_artificer": 1
       }
     },
     {
@@ -359,7 +363,7 @@
       "format": "starter",
       "cards": {
         "base:grask": 2,
-        "base:steppe_hound": 3,
+        "base:steppe_hound": 2,
         "base:scarred_veteran": 3,
         "base:war_howl": 3,
         "base:trial_pit": 1,
@@ -367,7 +371,8 @@
         "base:blood_tithe": 1,
         "base:veincut_initiate": 2,
         "base:bloodmad_thrall": 1,
-        "base:blood_frenzy": 2
+        "base:blood_frenzy": 2,
+        "base:crimson_sentinel": 1
       }
     },
     {
@@ -378,13 +383,14 @@
       "cards": {
         "base:velzhar": 2,
         "base:rift_fragment": 3,
-        "base:rift_fiend": 3,
+        "base:rift_fiend": 2,
         "base:rift_touch": 3,
         "base:unmaking": 1,
         "base:rift_gate": 1,
         "base:blight_leech": 3,
         "base:night_terrors": 2,
-        "base:rift_bloom": 2
+        "base:rift_bloom": 2,
+        "base:wraith_lord": 1
       }
     },
     {
@@ -398,9 +404,10 @@
         "base:quench": 3,
         "base:hearthsteel_hammer": 3,
         "base:hearth_smith": 2,
-        "base:kiln_guard": 3,
+        "base:kiln_guard": 2,
         "base:anvilback_guardian": 2,
-        "base:white_hot_temper": 2
+        "base:white_hot_temper": 2,
+        "base:forgemaster_titan": 1
       }
     },
     {
@@ -414,9 +421,10 @@
         "base:lantern_ghost": 3,
         "base:seers_glance": 3,
         "base:star_chart": 2,
-        "base:star_touched_acolyte": 3,
+        "base:star_touched_acolyte": 2,
         "base:read_the_heavens": 2,
-        "base:starlit_answer": 2
+        "base:starlit_answer": 2,
+        "base:nebula_dragon": 1
       }
     },
     {
@@ -430,9 +438,10 @@
         "base:chant_of_echoes": 3,
         "base:echo_novice": 3,
         "base:echo_scribe": 2,
-        "base:spark": 3,
+        "base:spark": 2,
         "base:gear_sprite": 2,
-        "base:echoing_word": 2
+        "base:echoing_word": 2,
+        "base:silverleaf_monk": 1
       }
     },
     {
@@ -442,13 +451,14 @@
       "format": "starter",
       "cards": {
         "base:rhoswen": 2,
-        "base:greyhollow_sentinel": 3,
+        "base:greyhollow_sentinel": 2,
         "base:watchful_sentry": 3,
         "base:undying_squire": 3,
         "base:night_watch": 3,
         "base:last_watch_bell": 1,
         "base:shield_of_rime": 3,
-        "base:hold_the_wall": 2
+        "base:hold_the_wall": 2,
+        "base:hoarfrost_jarl": 1
       }
     },
     {
@@ -460,11 +470,12 @@
         "base:tova": 2,
         "base:banner_squire": 3,
         "base:drill_sergeant": 3,
-        "base:forward_march": 3,
+        "base:forward_march": 2,
         "base:tavern_brawler": 3,
         "base:dominion_drummer": 3,
         "base:hold_the_line": 2,
-        "base:form_the_line": 2
+        "base:form_the_line": 2,
+        "base:ninth_legion_colossus": 1
       }
     },
     {
@@ -484,7 +495,7 @@
         "base:scrap_haul": 2,
         "base:junk_golem": 1,
         "base:scrap_cannon": 1,
-        "base:scrap_diver": 1
+        "base:steam_titan_prototype": 1
       }
     },
     {
@@ -498,10 +509,10 @@
         "base:spirit_call": 3,
         "base:thornwild_elk": 1,
         "base:hedgerow_archer": 3,
-        "base:greatantler_stag": 1,
         "base:herbwife": 3,
         "base:bramble_snare": 2,
-        "base:wear_every_face": 2
+        "base:wear_every_face": 2,
+        "base:primal_stag_lord": 1
       }
     },
     {
@@ -512,12 +523,13 @@
       "cards": {
         "base:brisa": 2,
         "base:hearth_guard": 3,
-        "base:warm_meal": 3,
+        "base:warm_meal": 2,
         "base:stand_together": 3,
         "base:village_lookout": 3,
         "base:briar_guardian": 3,
         "base:glenwood_guardian": 1,
-        "base:village_shield": 2
+        "base:village_shield": 2,
+        "base:rootking": 1
       }
     },
     {
@@ -527,14 +539,14 @@
       "format": "starter",
       "cards": {
         "base:idris": 2,
-        "base:ink_wraith": 1,
         "base:hush_warden": 3,
         "base:lost_chapter": 2,
         "base:formula_student": 3,
         "base:index_the_archive": 1,
         "base:tune_up": 3,
         "base:arc_lancer": 3,
-        "base:tear_the_binding": 2
+        "base:tear_the_binding": 2,
+        "base:clockwork_juggernaut": 1
       }
     },
     {
@@ -548,10 +560,11 @@
         "base:pyre_offering": 3,
         "base:ember_pilgrim": 3,
         "base:flicker_moth": 1,
-        "base:bone_wisp": 3,
+        "base:bone_wisp": 2,
         "base:kindle_the_vault": 2,
         "base:spark_whelp": 1,
-        "base:lantern_vigil": 2
+        "base:lantern_vigil": 2,
+        "base:cinder_golem_foreman": 1
       }
     }
   ]

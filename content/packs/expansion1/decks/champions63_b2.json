@@ -34,7 +34,8 @@
         "expansion1:spear_verse": 2,
         "expansion1:shield_verse": 2,
         "expansion1:harp_bearer": 2,
-        "expansion1:second_verse": 2
+        "expansion1:second_verse": 1,
+        "base:hoarfrost_jarl": 1
       }
     },
     {
@@ -52,7 +53,8 @@
         "expansion1:rune_of_star": 2,
         "expansion1:stone_circle_acolyte": 2,
         "expansion1:chisel_apprentice": 2,
-        "expansion1:carved_ward": 2
+        "expansion1:carved_ward": 1,
+        "base:hoarfrost_jarl": 1
       }
     },
     {
@@ -69,8 +71,9 @@
         "expansion1:hibernate": 2,
         "expansion1:barrow_keeper": 2,
         "expansion1:lullaby_of_frost": 2,
-        "expansion1:snow_hare": 2,
-        "expansion1:den_mother": 2
+        "expansion1:snow_hare": 1,
+        "expansion1:den_mother": 2,
+        "expansion1:sleeping_giant": 1
       }
     },
     {
@@ -88,7 +91,8 @@
         "expansion1:read_the_ice": 2,
         "expansion1:foretold_strength": 2,
         "expansion1:ice_fisher": 2,
-        "expansion1:cold_omen": 2
+        "expansion1:cold_omen": 1,
+        "base:avalanche_caller": 1
       }
     }
   ]

@@ -15,8 +15,9 @@
         "expansion1:reaver_skald": 2,
         "expansion1:raid_again": 2,
         "expansion1:plunder_the_coast": 2,
-        "expansion1:red_tide_scout": 2,
-        "expansion1:blood_oar": 2
+        "expansion1:red_tide_scout": 1,
+        "expansion1:blood_oar": 2,
+        "base:champion_of_a_hundred_bouts": 1
       }
     },
     {
@@ -33,8 +34,9 @@
         "expansion1:arena_brute": 2,
         "expansion1:thumbs_down": 2,
         "expansion1:call_the_bout": 2,
-        "expansion1:sand_runner": 2,
-        "expansion1:blood_and_sand": 2
+        "expansion1:sand_runner": 1,
+        "expansion1:blood_and_sand": 2,
+        "base:arena_beastmaster": 1
       }
     },
     {
@@ -69,8 +71,9 @@
         "expansion1:phalanx_captain": 2,
         "expansion1:anchor_of_the_line": 2,
         "expansion1:close_ranks": 2,
-        "expansion1:legion_drummer": 2,
-        "expansion1:testudo": 2
+        "expansion1:legion_drummer": 1,
+        "expansion1:testudo": 2,
+        "base:shieldline_commander": 1
       }
     },
     {
@@ -106,7 +109,8 @@
         "expansion1:audit": 2,
         "expansion1:savings": 2,
         "expansion1:counting_clerk": 2,
-        "expansion1:strongbox": 2
+        "expansion1:strongbox": 1,
+        "base:ninth_legion_colossus": 1
       }
     },
     {
@@ -124,7 +128,8 @@
         "expansion1:fall_in": 2,
         "expansion1:again_again": 2,
         "expansion1:yard_drummer": 2,
-        "expansion1:at_the_double": 2
+        "expansion1:at_the_double": 1,
+        "base:ninth_legion_colossus": 1
       }
     },
     {

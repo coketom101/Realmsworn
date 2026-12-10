@@ -1,0 +1,252 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "astra_elight:dawnstone_bastion",
+   "name": "Dawnstone Bastion",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 12,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:dawn_charger",
+   "name": "Dawn Charger",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "keywords": [
+    "quick_attack"
+   ],
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "knight"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:abbess_of_the_bells",
+   "name": "Abbess of the Bells",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Heal all allies 2.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "pilgrim"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:templar_grandmaster",
+   "name": "Templar Grandmaster",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "templar",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other Templars Everywhere +2|+2.",
+   "rarity": "epic",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:relic_bearer_procession",
+   "name": "Relic Procession",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "pilgrim",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 1. Grant your other Pilgrims Everywhere +1|+1.",
+   "rarity": "common",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "pilgrim"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:seraph_of_judgement",
+   "name": "Seraph of Judgement",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 3 to the strongest enemy.",
+   "rarity": "epic",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "celestial"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:shieldwall_of_dawn",
+   "name": "Shieldwall of Dawn",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally blocks, grant it Barrier this round.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "templar"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  },
+  {
+   "id": "astra_elight:sunlit_colossus",
+   "name": "Sunlit Colossus",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 9,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Heal your Nexus 2.",
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "celestial"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   }
+  }
+ ]
+}

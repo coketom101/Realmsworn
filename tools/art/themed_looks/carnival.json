@@ -302,7 +302,13 @@
     "cannonball_daredevil": "a daredevil in a striped helmet blasting out of a huge painted circus cannon",
     "calliope_colossus": "a giant walking steam calliope with brass pipes blasting a wheezing tune",
     "ghost_trapeze_troupe": "a troupe of ghostly trapeze artists swinging high under a torn big-top canvas",
-    "ticket_booth_mimic": "a painted ticket booth with a toothy grin snapping open its shutter at a passer-by"
+    "ticket_booth_mimic": "a painted ticket booth with a toothy grin snapping open its shutter at a passer-by",
+    "carousel_stallion": "a giant painted carousel horse tearing free of its brass pole and galloping through a fairground",
+    "strongman_of_the_midway": "a moustached strongman lifting a huge barbell with two clowns sitting on the ends",
+    "ringmaster_supreme": "a ringmaster in a tall ragged top hat cracking a whip in the centre of a dim big top",
+    "hall_of_puppets": "a giant marionette with tangled strings looming over a tiny puppet theatre stage",
+    "big_wheel_titan": "a ferris wheel come to life rolling across a fairground, lights flickering",
+    "knife_thrower_duo": "two performers in sequins throwing knives at a spinning target wheel"
   },
   "relics": {
     "relic_bundle_of_strings": "a bundle of frayed balloon strings tied with a brass ring",

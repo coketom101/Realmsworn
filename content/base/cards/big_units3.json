@@ -1,0 +1,865 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:hill_giant_wanderer",
+   "name": "Hill Giant Wanderer",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 9,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "subtypes": [
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:old_stone_sentinel",
+   "name": "Old Stone Sentinel",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 12,
+   "keywords": [
+    "tough"
+   ],
+   "rarity": "common",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:roc_of_the_peaks",
+   "name": "Roc of the High Peaks",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 7,
+   "keywords": [
+    "elusive"
+   ],
+   "rarity": "common",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:wandering_champion",
+   "name": "Wandering Champion",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "challenger"
+   ],
+   "rarity": "common",
+   "subtypes": [
+    "knight"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:ironbark_behemoth",
+   "name": "Ironbark Behemoth",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 10,
+   "keywords": [
+    "regeneration"
+   ],
+   "rarity": "common",
+   "subtypes": [
+    "treant",
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:dune_wurm",
+   "name": "Great Dune Wurm",
+   "type": "unit",
+   "cost": 7,
+   "power": 9,
+   "health": 7,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:mercenary_captain",
+   "name": "Mercenary Captain",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 6,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:legion_soldier",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon two Legion Soldiers.",
+   "rarity": "common",
+   "subtypes": [
+    "soldier"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:crossroads_oracle",
+   "name": "Crossroads Oracle",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 2.",
+   "rarity": "common",
+   "subtypes": [
+    "mage"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:wyvern_matriarch",
+   "name": "Wyvern Matriarch",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to the strongest enemy.",
+   "rarity": "rare",
+   "subtypes": [
+    "drake",
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:caravan_master",
+   "name": "Caravan Master",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 1
+      },
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your units in hand get +1|+1. Draw 1.",
+   "rarity": "rare",
+   "subtypes": [
+    "pirate"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:war_mammoth_rider",
+   "name": "War Mammoth Rider",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "attacking_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Grant your other attacking allies +1|+1 this round.",
+   "rarity": "rare",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:archmage_of_the_tower",
+   "name": "Archmage of the Tower",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When you cast a spell, deal 1 to all enemies.",
+   "rarity": "epic",
+   "subtypes": [
+    "mage"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:gravewarden_giant",
+   "name": "Gravewarden Giant",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally dies, I get +1|+1.",
+   "rarity": "common",
+   "subtypes": [
+    "giant",
+    "wraith"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:dragon_slayer_veteran",
+   "name": "Dragon-Slayer Veteran",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, draw 1 and I get +1|+1.",
+   "rarity": "rare",
+   "subtypes": [
+    "knight",
+    "hunter"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:lighthouse_colossus",
+   "name": "Harbour Colossus",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 10,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Heal all allies 2 and your Nexus 2.",
+   "rarity": "rare",
+   "subtypes": [
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:highland_warchief",
+   "name": "Highland Warchief",
+   "type": "unit",
+   "cost": 7,
+   "power": 7,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies +1|+0 and Overwhelm.",
+   "rarity": "epic",
+   "subtypes": [
+    "gladiator"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:storm_eagle_lord",
+   "name": "Storm Eagle Lord",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 8,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Nexus Strike: Deal 2 to all enemies.",
+   "rarity": "epic",
+   "subtypes": [
+    "beast",
+    "elemental"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:shield_maiden_host",
+   "name": "Shieldmaiden Host",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When an ally blocks, grant it +1|+1.",
+   "rarity": "common",
+   "subtypes": [
+    "soldier"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:bog_troll_elder",
+   "name": "Bog Troll Elder",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, I get +1|+1.",
+   "rarity": "common",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:sky_whale",
+   "name": "Drifting Sky Whale",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 11,
+   "keywords": [
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Heal your Nexus 2.",
+   "rarity": "rare",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:forge_titan",
+   "name": "Forge Titan",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies +2|+2.",
+   "rarity": "epic",
+   "subtypes": [
+    "construct",
+    "smith"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:silent_assassin_master",
+   "name": "Master of Silent Knives",
+   "type": "unit",
+   "cost": 6,
+   "power": 6,
+   "health": 5,
+   "keywords": [
+    "quick_attack",
+    "elusive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Deal 2 to the weakest enemy.",
+   "rarity": "rare",
+   "subtypes": [
+    "blade"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:hermit_druid",
+   "name": "Hermit of the Deep Wood",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:thistling",
+       "count": 3
+      },
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon three Thistlings. Heal all allies 2.",
+   "rarity": "rare",
+   "subtypes": [
+    "treant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:siege_ogre",
+   "name": "Siege Ogre",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "Nexus Strike: Deal 3 to the enemy Nexus.",
+   "rarity": "common",
+   "subtypes": [
+    "giant"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:lord_of_tides",
+   "name": "Lord of the Tides",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "recall",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Recall the strongest enemy.",
+   "rarity": "epic",
+   "subtypes": [
+    "deepkin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:plague_doctor_elder",
+   "name": "Elder Physician",
+   "type": "unit",
+   "cost": 6,
+   "power": 4,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Heal all allies 1. Round End: I get +0|+1.",
+   "rarity": "common",
+   "subtypes": [
+    "acolyte"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:hydra_of_the_mire",
+   "name": "Mire Hydra",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 10,
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, deal 2 to all enemies.",
+   "rarity": "epic",
+   "subtypes": [
+    "beast"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  },
+  {
+   "id": "base:tournament_grand_champion",
+   "name": "Tournament Grand Champion",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "keywords": [
+    "challenger"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: I get +2|+0 this round.",
+   "rarity": "rare",
+   "subtypes": [
+    "knight",
+    "gladiator"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   }
+  }
+ ]
+}

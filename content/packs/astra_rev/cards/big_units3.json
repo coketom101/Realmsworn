@@ -1,0 +1,96 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "astra_rev:event_horizon_titan",
+   "name": "Event Horizon Titan",
+   "type": "unit",
+   "cost": 8,
+   "power": 9,
+   "health": 10,
+   "keywords": [
+    "spellshield"
+   ],
+   "rarity": "common",
+   "region": "The Final Revelation",
+   "subtypes": [
+    "voidborn"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 230
+   }
+  },
+  {
+   "id": "astra_rev:prophet_of_the_end",
+   "name": "Prophet of the End",
+   "type": "unit",
+   "cost": 7,
+   "power": 5,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "herald",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Draw 2. Grant your Heralds Everywhere +1|+1.",
+   "rarity": "epic",
+   "region": "The Final Revelation",
+   "subtypes": [
+    "herald"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 230
+   }
+  },
+  {
+   "id": "astra_rev:void_seed_mother",
+   "name": "Void Seed Mother",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "astra_rev:star_seed",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon two Star Seeds.",
+   "rarity": "rare",
+   "region": "The Final Revelation",
+   "subtypes": [
+    "voidborn"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "spiral",
+    "hue": 230
+   }
+  }
+ ]
+}

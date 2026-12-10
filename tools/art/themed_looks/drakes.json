@@ -281,7 +281,11 @@
   "greatwing_broodsire": "a vast grey drake broodsire with tattered wings perched on a mountain eyrie",
   "whelp_nursery_keeper": "a clan rider in a fur cloak carrying two baby drakes out of a warm nest cave",
   "skyclan_warlord": "a warlord on a huge black drake leading a wing of riders through storm clouds",
-  "emberhide_drake": "a red-scaled drake with smouldering hide breathing a wide sheet of embers"
+  "emberhide_drake": "a red-scaled drake with smouldering hide breathing a wide sheet of embers",
+  "mountain_drake_elder": "an old grey drake with broken horns curled on a mountain summit in falling snow",
+  "clan_hoardkeeper": "a stout gold-scaled drake curled around a hoard of coins and goblets in a cave",
+  "storm_drake_rider": "a rider with a lightning-scarred shield on a blue drake diving through thunderheads",
+  "clanfather_of_flame": "a vast red clanfather drake with a mane of fire roaring from a volcano rim"
  },
  "relics": {
   "relic_aerie_crown": "a crown of black iron spikes shaped like folded dragon wings",

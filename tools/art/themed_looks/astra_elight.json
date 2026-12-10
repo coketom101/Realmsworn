@@ -164,7 +164,15 @@
   "cathedral_guardian": "a towering stone-and-gold guardian stepping down from a cathedral facade",
   "grand_pilgrimage": "a long line of pilgrims with banners crossing a golden plain at dawn",
   "sunlance_paladin": "a paladin on a white horse driving a lance of sunlight through a dark foe",
-  "eternal_archon": "a radiant archon with a halo of turning rings hovering above a kneeling army"
+  "eternal_archon": "a radiant archon with a halo of turning rings hovering above a kneeling army",
+  "dawnstone_bastion": "a walking bastion of white stone and gold, a beacon of light burning in its crown",
+  "dawn_charger": "a knight on a white charger galloping out of the sunrise, lance glowing",
+  "abbess_of_the_bells": "an abbess in white robes ringing a great golden bell in a bell tower at dawn",
+  "templar_grandmaster": "a grandmaster templar raising a radiant sword as knights kneel in a great hall",
+  "relic_bearer_procession": "a procession of pilgrims carrying a golden reliquary through a candlelit street",
+  "seraph_of_judgement": "a six-winged seraph descending with a blazing sword over a dark battlefield",
+  "shieldwall_of_dawn": "a row of templars with tall golden shields catching the first light of dawn",
+  "sunlit_colossus": "a colossal statue of light striding across a golden plain, sunbeams for a halo"
  },
  "relics": {
   "relic_ampulla": "a small golden ampulla flask of holy oil with a jewelled stopper, glowing softly",

@@ -1,0 +1,244 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "astra_torment:iron_maiden_golem",
+   "name": "Barbed Golem",
+   "type": "unit",
+   "cost": 7,
+   "power": 8,
+   "health": 9,
+   "keywords": [
+    "fearsome"
+   ],
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:dungeon_brute",
+   "name": "Dungeon Brute",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 7,
+   "keywords": [
+    "overwhelm"
+   ],
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:plague_rat_king",
+   "name": "Rat King of the Sewers",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "astra_torment:plague_rat",
+       "count": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon three Plague Rats.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "vermin"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:warden_of_screams",
+   "name": "Warden of the Black Cells",
+   "type": "unit",
+   "cost": 7,
+   "power": 6,
+   "health": 8,
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Stun the strongest enemy. Deal 2 to it.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:hex_crone_matriarch",
+   "name": "Crone of the Black Bog",
+   "type": "unit",
+   "cost": 6,
+   "power": 5,
+   "health": 7,
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Round End: Deal 1 to all enemies.",
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "witch"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:lord_of_chains",
+   "name": "Lord of Chains",
+   "type": "unit",
+   "cost": 8,
+   "power": 7,
+   "health": 9,
+   "keywords": [
+    "lifesteal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "strongest_enemy",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Drain 3 from the strongest enemy.",
+   "rarity": "epic",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:torturers_engine",
+   "name": "Engine of Torment",
+   "type": "unit",
+   "cost": 8,
+   "power": 8,
+   "health": 9,
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Deal 2 to all enemies.",
+   "rarity": "epic",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor",
+    "construct"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  },
+  {
+   "id": "astra_torment:scourge_knight",
+   "name": "Scourge Knight",
+   "type": "unit",
+   "cost": 6,
+   "power": 7,
+   "health": 6,
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, I get +2|+1.",
+   "rarity": "common",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor",
+    "knight"
+   ],
+   "reward_pool": true,
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   }
+  }
+ ]
+}

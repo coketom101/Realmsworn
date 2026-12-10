@@ -4234,6 +4234,12 @@ band   kind    cards  items  made for it
 - Pictures: 127 low-quality OpenAI cards ($2.42, ledger openai_run/big_units2_ledger.jsonl). One look was reworded after a moderation refusal.
 - Big units are now 15.0% of all player units (363 of 2426). The rest of the gap to 19% is cards without a `region` field (the six older Worlds Beyond sets, neutral base cards and Expansion 1). Reaching 19% there would need about 140 more.
 
+## Big units batch 3 (2026-12-10, Thomas: "Do all" of the open list, item 7)
+- `tools/big_units_batch3.py` writes 138 more reward-pool units costing 6-8 (`content/<pack>/cards/big_units3.json` in base, expansion1, beyond, forgotten and the three Astralab packs) for the groups batches 1 and 2 left low: 28 neutral base cards and 10 neutral Expansion 1 cards (no `region`, so every champion is offered them alike), 68 for the six older Worlds Beyond sets (Starfall 10, Moonward 11, Hikari 12, Ashfall 10, Gaslit 13, Necropolis 12), Carnival 6, Drake Clans 4, The Forgotten One 3 and the Astralab packs (Eternal Light 8, Torment 8, Revelation 3). 28 are plain big bodies. Every card scores 1.0-1.45 on card_curve, every text is at most 90 characters.
+- Counted per set (the set's region cards plus its champions' cards, which print no region), every set, the neutral base cards and Expansion 1's region-less cards are now at about 19% (Starfall/Moonward/Hikari 22% without the 34 cards of the mixed batch 1/2 files). Overall 18.9% of player units (507 of 2676), was 14.5%.
+- Same follow-up as batches 1 and 2: everywhere_pass.py (14 converted), uncap_pass.py (0), card_wording.py --fix (0), card_sheet.py, make_art_list.py.
+- Pictures: 138 low-quality OpenAI cards (ledger openai_run/big_units3_ledger.jsonl).
+
 ## A big unit in every starting deck (2026-12-10, Thomas: "Can at least one of the large minions be added to starting decks that works with the champion please")
 - `tools/starter_big_units.py` gives every champion whose starting deck had no fitting follower costing 6-8 one copy of the best-fitting big unit: kit_audit's fit decides ("tied" to the plan first, "bucket" second, never a misfit), then the champion's region, its own support cards and the two big unit batches, then card_curve ratio (a unit picked often loses a little so picks spread out). Only base cards or the champion's own pack.
 - One card copy leaves so decks keep their size: never a champion or champion spell copy; a card the champion names only gives up a spare copy. A card whose last copy leaves goes to the champion's `reward_cards`.

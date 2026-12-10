@@ -637,3 +637,7 @@
 ## Champion puzzles (2026-12-10)
 - Puzzles are generated, not hand-made: the enemy Nexus is the best damage 100 random lines found, so a cleverer line than the stored one may exist (the puzzle is then easier than its stars say). Difficulty stars are an estimate from the random search.
 - The stored winning line depends on the normal AI's blocks: an AI change can break a puzzle's line (tests/suites/puzzles.gd catches it; re-run tools/puzzle_gen.gd for that champion).
+
+## Upright phone layout (2026-12-10)
+- Not tried on a real phone yet: the screen turning (Settings > Display "Screen"), the safe area of a phone held upright (camera hole at the top) and one-handed reach were checked only in the cloud at 1080x2400 and 1080x1920.
+- The making and testing tools (Codex, deckbuilder, Play local, simulation, tournaments, library details) have no upright arrangement: upright they widen the canvas for that page, so their letters are smaller there.

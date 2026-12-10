@@ -701,8 +701,10 @@ const LEG_TILE = Vector2(220, 250)
 const ADV_TILE = Vector2(300, 170)
 
 func _adventure_tab(body, champ):
-	var tools_row = HBoxContainer.new()
+	var tools_row = HBoxContainer.new() if not menus.upright_pages() else HFlowContainer.new()
 	tools_row.add_theme_constant_override("separation", 10)
+	tools_row.add_theme_constant_override("h_separation", 8)
+	tools_row.add_theme_constant_override("v_separation", 6)
 	body.add_child(tools_row)
 	var pages = ui._add_button(tools_row, "Full-screen pictures", open_picker)
 	pages.name = "OpenPicturePages"
@@ -712,6 +714,7 @@ func _adventure_tab(body, champ):
 	modes.tooltip_text = "Endless, boss rush, drafts, daily and weekly runs (each picks its own champions)"
 	var hint = ui._add_label(tools_row, "Tap a picture to choose it.", 12, UITheme.FAINT)
 	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hint.visible = not menus.upright_pages()
 	var j = Journeys.new(db(), prog())
 	var legs = j.legs(champ)
 	var pick = AdventurePicker.new(self)
@@ -760,6 +763,8 @@ func _adventure_tab(body, champ):
 # Journey legs side by side in one row when they fit (never narrower than 150).
 # The width inside the right panel's scroll list (the page column less the left panel, gaps, margins and scroll bar).
 func _right_room() -> float:
+	if menus.upright_pages():   # upright: one column the page's width
+		return menus.page_w() - 40.0
 	var col = clamp(ui._content_w() - 20.0, 600.0, 1240.0)
 	return col - min(LEFT_W, max(300.0, ui._content_w() * 0.32)) - 14.0 - 48.0
 

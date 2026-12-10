@@ -1507,9 +1507,22 @@ func _redraw_turned():
 				menus.settings_screen.set_tab("display")
 		"menu":
 			menus.show_menu()
+		"champion":
+			menus.show_champions(menus.selected_champion)
+		"world_map":
+			menus.world_map().show()
+		"adventure_setup":
+			menus.adventure_setup().show()
+		"constellation":
+			menus.show_constellation(menus.selected_champion)
+		"quests":
+			menus.show_quests()
+		"modes":
+			menus.show_modes()
+		"tutorials":
+			menus.show_tutorials()
 		_:
-			if menus.has_method("redraw_current"):
-				menus.redraw_current()
+			pass   # other pages fit their new shape the next time they are drawn
 
 # F11 or Alt+Enter: between full screen and a window (PC only). The choice is saved like the one in Settings.
 static func is_fullscreen_key(event) -> bool:

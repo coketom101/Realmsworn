@@ -2947,7 +2947,8 @@ func _builds_section(body, id):
 	body.add_child(row)
 	var name_box = LineEdit.new()
 	name_box.placeholder_text = "Build name"
-	name_box.custom_minimum_size.x = 220
+	name_box.custom_minimum_size.x = 220 if not upright_pages() else 0
+	name_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL if upright_pages() else Control.SIZE_FILL
 	name_box.max_length = 30
 	row.add_child(name_box)
 	ui._add_button(row, "Save current relics", _on_save_build.bind(id, name_box))
@@ -2965,6 +2966,10 @@ func _builds_section(body, id):
 				names.append(db().relics.get(rid, {}).get("name", "(missing relic)"))
 		var l = ui._add_label(line, "%s:  %s" % [b["name"], ", ".join(PackedStringArray(names)) if not names.is_empty() else "(no relics)"], 13)
 		l.custom_minimum_size.x = 420
+		if upright_pages():   # 600 wide: the names wrap beside the two buttons
+			l.custom_minimum_size.x = 0
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ui._add_button(line, "Equip", _on_apply_build.bind(id, i))
 		ui._add_button(line, "Delete", _on_delete_build.bind(id, i))
 
@@ -3041,7 +3046,7 @@ func show_quests():
 	row.add_theme_constant_override("separation", 18)
 	legend_box.add_child(row)
 	var lvl = g.legend_level()
-	UITheme.heading(ui._add_label(row, "LEGEND %d" % lvl, 24), 24, UITheme.GOLD_BRIGHT, 3, 800)
+	UITheme.heading(ui._add_label(row, "LEGEND %d" % lvl, 24), 24 if not upright_pages() else 20, UITheme.GOLD_BRIGHT, 3 if not upright_pages() else 1, 800)
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
@@ -3061,6 +3066,8 @@ func show_quests():
 	if ready > 0:
 		var all_b = ui._add_button(row, "Claim all (%d)" % ready, _on_claim_all)
 		UITheme.primary(all_b)
+		if upright_pages():
+			all_b.custom_minimum_size.x = 150
 		all_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ui._add_label(legend_box, "Legend XP comes from every adventure you finish and from quests. Battles, adventures, modes and tournaments all count.", 12, UITheme.FAINT)
 	# Rotating quests (upright, 600 wide: daily, weekly and monthly one under the other)
@@ -3919,7 +3926,7 @@ func show_constellation(champ_id, back_to = null):
 	# the star details: picture, words, cost and the unlock button
 	var detail_panel = PanelContainer.new()
 	detail_panel.name = "StarDetails"
-	detail_panel.custom_minimum_size = Vector2(330, 0) if not upright else Vector2(0, 250)
+	detail_panel.custom_minimum_size = Vector2(330, 0) if not upright else Vector2(0, 330)
 	detail_panel.add_theme_stylebox_override("panel", UITheme.glass())
 	detail_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL if not upright else Control.SIZE_FILL
 	var side = VBoxContainer.new()   # the Prestige button (when there is one) sits over the star details

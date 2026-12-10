@@ -113,6 +113,10 @@ func _row(list, m):
 		"%d round%s" % [int(m.get("rounds", 0)), "" if int(m.get("rounds", 0)) == 1 else "s"], when(int(m.get("time", 0))), "seed %d" % int(m.get("seed", 0))]
 	var f = ui._add_label(col, "  -  ".join(PackedStringArray(facts.filter(func(x): return x != ""))), 12, UITheme.DIM)
 	f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # the facts go over two lines when the row is narrow
+	if UITheme.upright and UITheme.phone_pages:   # 600 wide: the result and Watch under the words
+		row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		col.add_child(row)
 	var badge = ui._add_label(row, result_text(m), 16)
 	UITheme.heading(badge, 16, UITheme.GOOD if good else (UITheme.BAD if r == "loss" else UITheme.GOLD), 3, 700)
 	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER

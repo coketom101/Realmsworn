@@ -34,8 +34,8 @@ renderer's times, and each one says so. The table at the end separates the two.
 - **Disk.** The next Windows zip is about 760 MB (pictures, music and sounds are inside it since PR 285) and takes
   about 0.8 GB unpacked (estimate: its pictures and music are already compressed). The in-game updater downloads the
   new zip into the game folder and unpacks it beside the old copy before swapping, so an update briefly needs about
-  1.6 GB more. Saves and caches (`%APPDATA%\Realmsworn`) start at about 40 MB and grow with the pictures you look at
-  (see Known issues: the picture thumbnail cache has no size limit yet).
+  1.6 GB more. Saves and caches (`%APPDATA%\Realmsworn`) start at about 40 MB and grow with the pictures you look at,
+  up to the picture thumbnail cache's cap: 400 MB on a PC, 200 MB on a phone (trimmed at start, oldest first).
 - **Processor.** On one 2.3 GHz server core the game starts (content loaded, main menu built) in about 2 seconds,
   a battle move including the redraw takes 11-14 ms (90th percentile 25 ms), and a new battle opens in about 0.15 s.
   Card pictures are decoded on worker threads, so more cores make long lists fill in faster.
@@ -56,11 +56,18 @@ renderer's times, and each one says so. The table at the end separates the two.
   back to OpenGL ES 3.0 (`fallback_to_opengl3`, on by default). Godot itself recommends Android 9 for Vulkan, so
   phones on Android 7 and 8 will usually draw through the OpenGL fallback. That path drew every checked screen
   correctly in the cloud (desktop OpenGL, not a real phone), so older phones should work, slower and untested.
-- **Memory.** The phone layout peaked at **1.41 GB** in the cloud over the same walk with four battles in a row
-  (level after the third). That run used the full-size PC pictures and a software driver; a real phone loads the
-  smaller phone pictures from the art pack and has the phone picture caches (32 MB card art, 24 MB painted
-  effects, both measured as in force), so expect roughly 1.0-1.2 GB on a phone (estimate). Android closes big
-  apps in the background on 2 GB phones, hence 3 GB minimum.
+  Settings > Display > **Graphics engine** lets a player pick it on purpose: Standard (Vulkan, the default) or
+  Light (OpenGL, Godot's Compatibility renderer), applied from the next start. Light looked the same in every cloud
+  check (painted effects, living cards, shaders), drew at the same speed on the software driver and peaked at
+  0.90 GB against 1.20 GB (part of that gap is the software Vulkan driver itself). Which is faster on a real phone's
+  graphics chip is untested, so it is a choice, not the default.
+- **Memory.** The phone layout (phone picture caches: 32 MB card art, 24 MB painted effects) peaked at **1.20 GB**
+  in the cloud on the Mobile renderer over the same walk with four more battles in a row (1.41 GB before the
+  renderer's upload buffer was capped at 32 MB in PR 291; Godot's default 128 MB buffer held about 115 MB on a phone
+  screen with no gain in frame time). Without the battles the walk peaks at 1.05 GB (1.29 GB before the cap). The
+  Light engine peaked at 0.90 GB over the walk with battles. About 0.3 GB of the Mobile figures is the software
+  Vulkan driver, and the runs used the full-size PC pictures, so expect roughly 0.9-1.1 GB on a real phone
+  (estimate). Android closes big apps in the background on 2 GB phones, hence 3 GB minimum.
 - **Storage.** APK 65.7 MB + card art download 97.9 MB + music download 44.8 MB (2.6.2 sizes) = about 210 MB,
   plus saves and the picture cache. An update downloads a new APK (about 66 MB) and, when they changed, new packs
   before the old ones are removed, so keep about 400 MB free; 1 GB leaves room for the cache to grow.
@@ -75,6 +82,7 @@ renderer's times, and each one says so. The table at the end separates the two.
 | PC 1920x1080 | Forward+ (Vulkan) | 37.9 ms (26 fps) | Shop 76 ms | Shop 1,558 |
 | Phone 2400x1080 | Mobile (Vulkan) | 42.4 ms (24 fps) | Shop 66 ms | Shop 1,558 |
 | Phone 2400x1080 | Compatibility (OpenGL) | 64.0 ms over 5 screens | Shop 76 ms | |
+| Phone 2400x1080, one session | Mobile vs Compatibility (PR 291) | 50.8 ms vs 50.0 ms | Menu 83 ms / Cards 94 ms | |
 
 The game's own CPU work per frame is small (renderer CPU time under 1.5 ms on every screen); almost all of the time
 is drawing pixels, which a real graphics chip does many times faster than 4 CPU cores. So any graphics chip that
@@ -86,9 +94,11 @@ motion (Off) in the same tab take load off the graphics chip.
 
 | Figure | How we know |
 |---|---|
-| Peak memory 1.40 GB (PC), 1.41 GB (phone layout), 0.52 GB without graphics | Measured: `tools/memory_walk.gd` (`battles=N` plays N more whole battles) |
+| Peak memory 1.40 GB (PC), 1.20 GB (phone layout, Mobile renderer, 32 MB upload buffer), 0.90 GB (phone, Light engine), 0.52 GB without graphics | Measured: `tools/memory_walk.gd` (`phone` = phone caches and layout, `battles=N` plays N more whole battles) |
 | Memory levels off after 3-4 battles | Measured, 7 battles PC / 4 phone layout |
-| 1.0-1.2 GB on a real phone | Estimate (smaller phone pictures, real driver) |
+| 0.9-1.1 GB on a real phone | Estimate (smaller phone pictures, real driver) |
+| Light (OpenGL) engine looks and draws the same as Standard | Checked in the cloud (`tools/frame_check.gd`, `tools/anim_frames.gd`, card shots), not on a real phone |
+| Thumbnail cache at most 400 MB (PC) / 200 MB (phone) | Set in code (CardWidget.PC_THUMB_MB / PHONE_THUMB_MB), tested |
 | Start-up 2 s, 11-14 ms per battle move | Measured on a 2.3 GHz server core, `tools/game_perf.gd` |
 | Download and install sizes | Measured from the 2.6.2 release assets and the PR 285 Windows build (762 MB) |
 | Unpacked Windows size 0.8 GB | Estimate |
@@ -111,7 +121,8 @@ Copy this block into a release's notes:
 Vulkan or DirectX 12 (Intel HD 510 / AMD Radeon R5 / NVIDIA GeForce 600 or newer; older OpenGL 3.3 cards may work),
 2 GB free disk space (download about 760 MB).
 **Android:** Android 7.0 or newer (9+ recommended) on a 64-bit phone, 3 GB RAM (4 GB recommended), about 400 MB
-free storage for the app plus the card art and music downloads.
-The game uses about 1.4 GB of memory at most in our tests. These are measured in the cloud and estimated for real
+free storage for the app plus the card art and music downloads. On a weak phone, try Settings > Display >
+Graphics engine > Light (OpenGL), applied from the next start.
+The game uses about 1.4 GB of memory at most on a PC and about 1.2 GB on a phone layout in our tests. These are measured in the cloud and estimated for real
 hardware: if it runs poorly on a machine that meets them, please tell us. Full details: SYSTEM_REQUIREMENTS.md.
 ```

@@ -623,7 +623,7 @@
 - The first update from 2.6.x downloads the whole ~0.75 GB zip once (the pictures are new WebP files); the old art download is then removed.
 
 ## System requirements check (2026-12-10)
-- SYSTEM_REQUIREMENTS.md is measured in the cloud only (software Vulkan/OpenGL, server CPU). Not yet seen on real hardware: frame rates on a minimum PC or phone, the OpenGL fallback on a real pre-2015 graphics card or an Android 7/8 phone, and memory on a real phone (estimated 1.0-1.2 GB).
+- SYSTEM_REQUIREMENTS.md is measured in the cloud only (software Vulkan/OpenGL, server CPU). Not yet seen on real hardware: frame rates on a minimum PC or phone, the OpenGL fallback on a real pre-2015 graphics card or an Android 7/8 phone, and memory on a real phone (estimated 0.9-1.1 GB).
 
 ## Weaker phones: memory and the light renderer (2026-12-10)
 - Phone memory is measured in the cloud with lavapipe (a CPU Vulkan driver), which itself adds about 0.3 GB at engine start; a real phone's driver costs differ. Nothing was measured on a real phone.

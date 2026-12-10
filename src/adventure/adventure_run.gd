@@ -257,8 +257,11 @@ func run_rule(key):
 	var n = curse_run(key)
 	if state.get("girlfriend", false):   # Girlfriend mode: half-price shops, double gold, bigger heals
 		n += int(GirlfriendMode.RUN_BONUS.get(key, 0))
+	var sr = state.get("season", {}).get("run", {}) if typeof(state.get("season")) == TYPE_DICTIONARY else {}
+	if typeof(sr) == TYPE_DICTIONARY:   # rule seasons (src/adventure/seasons.gd)
+		n += int(sr.get(key, 0))
 	var from_powers = 0
-	for pw in state.get("powers", []) + pet_powers():
+	for pw in state.get("powers", []) + pet_powers() + season_powers():
 		var r = db.powers.get(pw, {}).get("run", {})
 		if typeof(r) == TYPE_DICTIONARY:
 			from_powers += int(r.get(key, 0))
@@ -287,6 +290,13 @@ func set_power_dials(block):
 func pet_powers() -> Array:
 	var pw = str(state.get("pet_power", ""))
 	return [pw] if pw != "" and db.powers.has(pw) else []
+
+# The rule season's powers for you and for every enemy (src/adventure/seasons.gd; [] outside a season).
+func season_powers(side = "player_powers") -> Array:
+	var s = state.get("season", {})
+	if typeof(s) != TYPE_DICTIONARY:
+		return []
+	return s.get(side, []).filter(func(p): return db.powers.has(p))
 
 # Girlfriend mode (the setting, kept in step by main): its run rules and double XP follow state["girlfriend"].
 func set_girlfriend(on):
@@ -813,7 +823,7 @@ func encounter_config():
 	# Adventure mutators (Nightmare and others): extra enemy powers, Nexus and card items; player curses.
 	var mut = run_mutators()
 	var enemy_powers = foe.get("powers", []).duplicate()
-	for pw in adv.get("enemy_powers", []) + mut.get("enemy_powers", []):
+	for pw in adv.get("enemy_powers", []) + mut.get("enemy_powers", []) + season_powers("enemy_powers"):
 		if not enemy_powers.has(pw):
 			enemy_powers.append(pw)
 	# The stop's enemy effect (authored or rolled) and the Nexus the enemy gains from the player's strength.
@@ -871,7 +881,7 @@ func encounter_config():
 	for pw in RelicSets.bonus_powers(db, state.get("relics", [])):
 		if not player_powers.has(pw):
 			player_powers.append(pw)
-	for pw in mut.get("player_powers", []) + pet_powers():
+	for pw in mut.get("player_powers", []) + pet_powers() + season_powers():
 		if not player_powers.has(pw):
 			player_powers.append(pw)
 	# Power Fantasy: the level frozen into this battle when it started (main.start_run_battle), else the run's.
@@ -935,7 +945,7 @@ func stop_enemy_powers(n) -> Array:
 		return out
 	var foe = foes().playable(n.get("enemy", {}))
 	var mut = run_mutators()
-	for pw in foe.get("powers", []) + adventure().get("enemy_powers", []) + mut.get("enemy_powers", []):
+	for pw in foe.get("powers", []) + adventure().get("enemy_powers", []) + mut.get("enemy_powers", []) + season_powers("enemy_powers"):
 		if db.ability_source(pw) != null and not out.any(func(e): return e[0] == pw):
 			out.append([str(pw), "power"])
 	var effect = node_effect(n)
@@ -1308,7 +1318,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state["combat"] = {}
 	_log("Victory: " + current_node().get("name", "battle"))
 	var won_type = won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else ""
-	for pw in state["powers"] + pet_powers():
+	for pw in state["powers"] + pet_powers() + season_powers():
 		if db.powers.has(pw):
 			_power_bonus(db.powers[pw].get("after_win", {}))
 			# after_elite / after_boss: paid only for those wins (powers batch 3)

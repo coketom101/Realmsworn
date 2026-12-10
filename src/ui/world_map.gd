@@ -16,6 +16,8 @@ const WorldMaps = preload("res://src/content/world_maps.gd")
 const WorldMapView = preload("res://src/ui/world_map_view.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const Seasons = preload("res://src/adventure/seasons.gd")
+const SettingsModel = preload("res://src/ui/settings_model.gd")
 
 var menus
 var ui
@@ -182,6 +184,7 @@ func _side(area, g):
 	modes.setup("GAME MODES", ["Endless, drafts, daily runs"], ArtFolder.find("backgrounds", "rift_below"))
 	modes.pressed.connect(menus.show_modes)
 	col.add_child(modes)
+	_season_tile(col, tile_h)
 	if g.has(WorldMaps.OTHER):
 		var other = ArtTile.new()
 		other.name = "OtherTile"
@@ -190,6 +193,31 @@ func _side(area, g):
 		other.setup("MORE ADVENTURES", ["%d more" % g[WorldMaps.OTHER].size()], ArtFolder.find("backgrounds", "menu"))
 		other.pressed.connect(open_place.bind(WorldMaps.OTHER))
 		col.add_child(other)
+
+# The rule season every adventure started now gets (src/adventure/seasons.gd); a tap opens Settings > Gameplay,
+# where it can be turned off. Not shown when seasons are off or on the sandbox profile.
+func _season_tile(col, tile_h):
+	var st = ui.profile.get("settings", {}) if ui.profile != null else {}
+	if ui.profile == null or ui.profile.get("sandbox", false) or not bool(SettingsModel.value(st, "rule_seasons")):
+		return
+	var now = ui.local_now()
+	var s = Seasons.current(db(), now)
+	if s.is_empty():
+		return
+	var t = ArtTile.new()
+	t.name = "SeasonTile"
+	t.custom_minimum_size = Vector2(SIDE_W, tile_h * 0.7)
+	var left = Seasons.days_left(now)
+	t.setup(str(s["name"]).to_upper(), ["%d day%s left" % [left, "" if left == 1 else "s"]], ArtFolder.find("backgrounds", "starweald"))
+	t.tooltip_text = "%s\n%s\nEvery adventure you start this season has it. Next: %s.\nTap to turn seasons off in Settings." % [s["name"], s["text"], Seasons.next_name(now)]
+	t.pressed.connect(open_season_settings)
+	col.add_child(t)
+
+func open_season_settings():
+	menus.show_settings()
+	if menus.settings_screen != null and menus.settings_screen.tab != "gameplay":
+		menus.settings_screen.tab = "gameplay"
+		menus.settings_screen.show()
 
 # ---------- the champion at the bottom left ----------
 func _champion_chip(area):

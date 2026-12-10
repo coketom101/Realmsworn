@@ -39,7 +39,7 @@ const DEFAULTS = {
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto",
 	"update_check": true, "hand_tap": "details", "stop_preview": true,
 	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true,
-	"speech_bubbles": true,
+	"speech_bubbles": true, "rule_seasons": true,
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -73,7 +73,7 @@ const TAB_KEYS = {
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text", "stop_preview", "speech_bubbles", "power_offers", "girlfriend_mode"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text", "stop_preview", "speech_bubbles", "rule_seasons", "power_offers", "girlfriend_mode"],
 }
 
 static func default_of(key) -> Variant:

@@ -102,6 +102,7 @@ const PcArtDownload = preload("res://src/ui/pc_art_download.gd")
 const Updater = preload("res://src/update/updater.gd")
 const UpdateService = preload("res://src/update/update_service.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
+const Seasons = preload("res://src/adventure/seasons.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -495,6 +496,8 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 			extras["prestige"] = int(prestige)   # prestige adventure tier (src/progression/prestige.gd)
 		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who), who), progression.equipped_relics(who), "", extras)
 		run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
+		if season_on():
+			Seasons.apply(run, Seasons.current(db, local_now()))   # the two-week rule season (src/adventure/seasons.gd)
 	else:
 		run.start(adventure_id, who, seed_value)
 	_pay_curses()
@@ -1046,6 +1049,15 @@ func board_look() -> Dictionary:
 	return cosmetics().look("board")
 
 # Girlfriend mode (Settings > Gameplay; src/progression/girlfriend_mode.gd): cosy rules, Posy and the pink look.
+# Rule seasons (src/adventure/seasons.gd): on unless turned off in Settings; never on the sandbox profile. They follow
+# the calendar, so only the real game (or a test/tool that sets seasons_live) gets them: runs that tests and tools
+# start stay the same whatever the date.
+var seasons_live = null
+func season_on() -> bool:
+	if not (owns_window() if seasons_live == null else bool(seasons_live)):
+		return false
+	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "rule_seasons"))
+
 func girlfriend_on() -> bool:
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "girlfriend_mode"))
 

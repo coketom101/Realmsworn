@@ -404,7 +404,7 @@
         "unit"
       ],
       "archetype": "swarm",
-      "text": "When summoned: Grant me +2|+0 this round.",
+      "text": "When summoned: I get +2|+0 this round.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -429,7 +429,7 @@
         "champion"
       ],
       "archetype": "self_damage",
-      "text": "When I survive damage, grant me +2|+0.",
+      "text": "When I survive damage, I get +2|+0.",
       "abilities": [
         {
           "trigger": "on_survive_damage",

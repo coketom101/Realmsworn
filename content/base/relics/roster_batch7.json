@@ -5,7 +5,7 @@
       "id": "base:relic_cairnstone_shard",
       "name": "Cairnstone Shard",
       "rarity": "epic",
-      "text": "Garrow only. Round Start: If you have 1 or fewer allies, grant your champions +2|+0 and SpellShield this round.",
+      "text": "Garrow only. Round Start: With 1 or fewer allies, champions get +2|+0 and SpellShield this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -42,7 +42,7 @@
       "id": "base:relic_bronze_matin_bell",
       "name": "Bronze Matin Bell",
       "rarity": "epic",
-      "text": "Ilse only. When you play your first card each round, grant your champions +1|+1 and gain 1 spell mana.",
+      "text": "Ilse only. When you play your first card each round, champions +1|+1 and gain 1 spell mana.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -77,7 +77,7 @@
       "id": "base:relic_moss_grown_bell",
       "name": "Moss-Grown Bell",
       "rarity": "epic",
-      "text": "Kettu only. When you summon an ally that costs 6 or more, deal 1 to all enemies and heal your Nexus 2.",
+      "text": "Kettu only. When you summon an ally that costs 6+, deal 1 to all enemies and heal Nexus 2.",
       "abilities": [
         {
           "trigger": "ally_summoned",

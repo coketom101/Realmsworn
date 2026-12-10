@@ -5,7 +5,7 @@
       "id": "base:power_red_harvest",
       "name": "Red Harvest",
       "rarity": "epic",
-      "text": "Once a round, when an ally survives non-combat damage: it gets +3|+3, drain 4 from the enemy Nexus; champion: draw 1.",
+      "text": "Once a round, when an ally survives non-combat damage: +3|+3, drain 4; if a champion, draw 1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -91,7 +91,7 @@
       "id": "base:power_ember",
       "name": "Ember Pouch",
       "rarity": "common",
-      "text": "Game Start: Create a Cinder Spark in hand.",
+      "text": "Game Start: Create a Cinder Spark.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2701,7 +2701,7 @@
       "id": "base:boss_rime_matron",
       "name": "Matron's Chill",
       "rarity": "epic",
-      "text": "Boss power. Round Start from round 3: Summon a Rime Thrall. At half health: Frostbite all enemies, 2 Rime Thralls.",
+      "text": "Boss power. Round 3 on: Rime Thrall each Round Start. Half health: Frostbite all, 2 Rime Thralls.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2738,7 +2738,7 @@
       "id": "base:boss_brass_foreman",
       "name": "Foreman's Shift",
       "rarity": "epic",
-      "text": "Boss power. Round Start: Grant your strongest ally +1|+1. At half health: Summon two Gear Sprites and heal your Nexus 6.",
+      "text": "Boss power. Round Start: Strongest ally +1|+1. Half health: Summon two Gear Sprites, heal Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2773,7 +2773,7 @@
       "id": "base:boss_hollow_king",
       "name": "Crown of Hollows",
       "rarity": "epic",
-      "text": "Boss power. Round Start: Revive your most recently dead ally. At half Nexus health: Grant all enemies Corrupted.",
+      "text": "Boss power. Round Start: Revive your latest dead ally. Half health: Give all enemies Corrupted.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2800,7 +2800,7 @@
       "id": "base:boss_ash_tyrant",
       "name": "Tyrant's Mantle",
       "rarity": "legendary",
-      "text": "Boss power. Your units are Titanic. At half Nexus health: Summon a Reedback Colossus and grant all allies +2|+0.",
+      "text": "Boss power. Your units are Titanic. Half health: Summon a Reedback Colossus; allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",

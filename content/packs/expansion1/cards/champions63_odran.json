@@ -147,7 +147,7 @@
           ]
         }
       ],
-      "text": "When summoned: Call a Spirit. Round Start: Call a Spirit. When you Call a Spirit: I get a random keyword. Level up: Unleash a Spirit.",
+      "text": "When summoned and Round Start: Call a Spirit. Call a Spirit: I get a random keyword. Level up: Unleash a Spirit.",
       "level_up": {
         "counter": "odran_unleashed",
         "at_least": 1,
@@ -220,7 +220,7 @@
           ]
         }
       ],
-      "text": "When summoned: Call a Spirit. Round Start: Call a Spirit. I keep every Spirit I take. When you Call a Spirit: Deal 1 to all enemies and grant me +1|+1.",
+      "text": "When summoned and Round Start: Call a Spirit; I keep each one. Call a Spirit: 1 to all enemies, +1|+1.",
       "subtypes": [
         "rimeborn"
       ],
@@ -1161,7 +1161,7 @@
           ]
         }
       ],
-      "text": "When you Call a Spirit: Grant me +1|+1.",
+      "text": "When you Call a Spirit: I get +1|+1.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [

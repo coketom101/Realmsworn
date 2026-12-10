@@ -31,7 +31,7 @@
       "id": "expansion1:relic_harp_of_the_fjord",
       "name": "Harp of the Fjord",
       "rarity": "epic",
-      "text": "Brynja only. Round End: If you cast a spell this round, create a Verse of Frost in hand.",
+      "text": "Brynja only. Round End: If you cast a spell this round, create a Verse of Frost.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -59,7 +59,7 @@
       "id": "expansion1:relic_hvar_rune_stone",
       "name": "Hvar Rune Stone",
       "rarity": "epic",
-      "text": "Tharald only. When you cast a spell: Grant your champions +1|+0 for each Rune carved (once a round).",
+      "text": "Tharald only. When you cast a spell: Grant your champions +1|+0 per Rune carved (once a round).",
       "abilities": [
         {
           "trigger": "spell_cast",

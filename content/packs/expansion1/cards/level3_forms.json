@@ -61,7 +61,7 @@
           ]
         }
       ],
-      "text": "When you play a card, add 1-3 Fortune at random. Round End: At 15-20 Fortune, it becomes 21. Jackpots give allies +3|+3. 4 Jackpots: you win at Round End.",
+      "text": "Cards played: 1-3 Fortune. Round End: 15-20 becomes 21. Jackpot: Allies +3|+3. 4 Jackpots: You win at Round End.",
       "champion": true,
       "token": true,
       "art": {
@@ -153,7 +153,7 @@
           ]
         }
       ],
-      "text": "When an ally blocks, grant it +2|+2 this round and add 1 Guard. Round Start: Grant your other allies +0|+1. If both twins are levelled, they get +2|+2 this round.",
+      "text": "Ally blocks: +2|+2 this round, 1 Guard. Round Start: Others +0|+1; twins levelled: they get +2|+2 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -244,7 +244,7 @@
           ]
         }
       ],
-      "text": "When an ally hits the enemy Nexus, add 1 Hunt and deal 1 more. When I do, champions get +2|+2. Round Start: Both twins levelled: +2|+2 this round.",
+      "text": "Ally hits the enemy Nexus: 1 more, 1 Hunt; if me, champions +2|+2. Round Start: Twins levelled: +2|+2.",
       "champion": true,
       "token": true,
       "art": {
@@ -296,7 +296,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Wet Ink in hand and grant me Barrier this round. Round End: If all 14 marks are set, you win.",
+      "text": "Round Start: Create a Wet Ink and grant me Barrier this round. Round End: If all 14 marks are set, you win.",
       "champion": true,
       "token": true,
       "art": {
@@ -445,7 +445,7 @@
           ]
         }
       ],
-      "text": "Round Start: +3|+1 this round per Debt you owe; with none, draw 1 and create a random Pact that costs 3 less. When you repay a Debt, heal your Nexus 3.",
+      "text": "Round Start: +3|+1 per Debt owed; none: draw 1, a random Pact costing 3 less. Repay a Debt: Heal Nexus 3.",
       "champion": true,
       "token": true,
       "art": {
@@ -506,7 +506,7 @@
           }
         }
       ],
-      "text": "Round Start: Graft your weakest other ally into your strongest other ally. When you Graft, grant the receiver +2|+2 and Regeneration; once a round, also draw 1.",
+      "text": "Round Start: Graft weakest other ally into the strongest. Graft: +2|+2, Regeneration, draw 1 (once a round).",
       "champion": true,
       "token": true,
       "art": {
@@ -554,7 +554,7 @@
           }
         }
       ],
-      "text": "When I attack: Grant your allies +1|+1 this round. The first time I attack each round, Rally and draw 1.",
+      "text": "Attack: Grant your allies +1|+1 this round. The first time I attack each round, Rally and draw 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -626,7 +626,7 @@
           ]
         }
       ],
-      "text": "Round Start: Mark the strongest enemy, then deal 3 to each marked enemy. When a marked enemy dies: a Bounty (2 gold), draw 1, champions get +1|+1.",
+      "text": "Round Start: Mark the strongest enemy, 3 to marked ones. Marked dies: Bounty (2 gold), draw 1, champions +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -708,7 +708,7 @@
           ]
         }
       ],
-      "text": "Your 3rd card each round: draw 1, refill 1 mana and deal 2 to the enemy Nexus. Each card after that this round deals 1 to a random enemy and 1 to the enemy Nexus.",
+      "text": "3rd card each round: Draw 1, refill 1 mana, 2 to their Nexus. Later cards: 1 to a random enemy and their Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -772,7 +772,7 @@
           ]
         }
       ],
-      "text": "When you steal a card, reduce its cost by 2 and grant me +1|+1. Round Start: Filch 1 from the enemy hand and 1 from the top of their deck.",
+      "text": "Steal a card: It costs 2 less, I get +1|+1. Round Start: Filch 1 from the enemy hand and 1 from their deck top.",
       "champion": true,
       "token": true,
       "art": {
@@ -805,7 +805,7 @@
           ]
         }
       ],
-      "text": "When I attack: Volley 4. The blades have +2|+0.",
+      "text": "Attack: Volley 4. The blades have +2|+0.",
       "champion": true,
       "token": true,
       "art": {
@@ -993,7 +993,7 @@
           ]
         }
       ],
-      "text": "Brood 4. Round Start: Grant your allies Brood 1. When a Broodling dies, deal 1 to the enemy Nexus and grant your champions +1|+0.",
+      "text": "Brood 4. Round Start: Allies get Brood 1. A Broodling dies: 1 to the enemy Nexus, champions +1|+0.",
       "champion": true,
       "token": true,
       "stacks": {
@@ -1057,7 +1057,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your other allies Oathbound. When I attack: Grant your allies with Oathbound +2|+1 and your allies with Legacy +1|+1.",
+      "text": "Round Start: Other allies get Oathbound. Attack: Oathbound allies +2|+1, Legacy allies +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1100,7 +1100,7 @@
           ]
         }
       ],
-      "text": "Round Start: Recruit 2 units that cost 2 or less. When I attack: Grant your other allies +1|+1 this round.",
+      "text": "Round Start: Recruit 2 units that cost 2 or less. Attack: Grant your other allies +1|+1 this round.",
       "champion": true,
       "token": true,
       "art": {

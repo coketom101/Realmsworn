@@ -45,7 +45,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Terrain in hand. Level up: Your Terrains have lasted 3 rounds.",
+      "text": "When summoned: Create a random Terrain. Level up: Your Terrains have lasted 3 rounds.",
       "level_up": {
         "counter": "terrain_rounds",
         "at_least": 3,
@@ -150,7 +150,7 @@
           ]
         }
       ],
-      "text": "Round Start: With a landmark, grant all allies +1|+0 and deal 1 to the enemy Nexus. Otherwise create a random Terrain in hand. Level up: Terrains have lasted 7 rounds.",
+      "text": "Round Start: With a landmark, allies +1|+0, 1 to their Nexus; else a random Terrain. Level up: Terrains last 7 rounds.",
       "level_up": {
         "counter": "terrain_rounds",
         "at_least": 7,
@@ -270,7 +270,7 @@
           ]
         }
       ],
-      "text": "Round Start: If you have a landmark, grant all allies +1|+1, deal 1 to all enemies and 2 to the enemy Nexus. Otherwise create a random Terrain in hand.",
+      "text": "Round Start: With a landmark, allies +1|+1, 1 to all enemies, 2 to their Nexus; else create a random Terrain.",
       "subtypes": [
         "giant"
       ],
@@ -524,7 +524,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Terrain in hand.",
+      "text": "When summoned: Create a random Terrain.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -618,7 +618,7 @@
           "amount": 1
         }
       ],
-      "text": "Create a random Terrain in hand. Draw 1.",
+      "text": "Create a random Terrain. Draw 1.",
       "rarity": "common",
       "region": "Frostmere",
       "art": {
@@ -720,7 +720,7 @@
           "duration": "permanent"
         }
       ],
-      "text": "Create a random Terrain in hand. It costs 2 less. Grant all allies +0|+2.",
+      "text": "Create a random Terrain. It costs 2 less. Grant all allies +0|+2.",
       "champion_spell_of": "expansion1:raskol",
       "rarity": "epic",
       "region": "Frostmere",
@@ -984,7 +984,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a random Terrain in hand.",
+      "text": "When summoned: Create a random Terrain.",
       "rarity": "epic",
       "region": "Frostmere",
       "subtypes": [
@@ -1027,7 +1027,7 @@
           ]
         }
       ],
-      "text": "Round Start: If you have a landmark, grant me +1|+1.",
+      "text": "Round Start: If you have a landmark, I get +1|+1.",
       "rarity": "common",
       "region": "Frostmere",
       "subtypes": [
@@ -1057,7 +1057,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Frozen Tundra in hand.",
+      "text": "When summoned: Create a Frozen Tundra.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Frostmere",

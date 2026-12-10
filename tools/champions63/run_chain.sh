@@ -18,3 +18,5 @@ python3 tools/champion_buffs.py
 python3 tools/star_rewrite.py
 python3 tools/everywhere_pass.py
 python3 tools/sfx/sound_map.py
+# the hand-shortened texts are keyed on the words after the buffs and Everywhere (tools/card_wording_rewrites.json)
+python3 tools/card_wording.py --fix > /dev/null

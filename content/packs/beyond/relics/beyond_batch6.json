@@ -41,7 +41,7 @@
       "id": "beyond:relic_ember_of_ennu",
       "name": "Ember of Ennu",
       "rarity": "epic",
-      "text": "Oxx only. Round End: Grant your strongest ally +1|+1 for each unspent mana, up to 3.",
+      "text": "Oxx only. Round End: Grant your strongest ally +1|+1 per unspent mana, up to 3.",
       "abilities": [
         {
           "trigger": "round_end",

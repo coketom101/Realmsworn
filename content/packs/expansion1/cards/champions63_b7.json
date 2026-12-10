@@ -70,7 +70,7 @@
           ]
         }
       ],
-      "text": "When summoned: Place the Rite of Unmaking. Round Start: Advance your landmarks 1. Level up: Advance the Rite 12 times.",
+      "text": "When summoned: Place the Rite of Unmaking. Round Start: Advance landmarks 1. Level up: Advance the Rite 12 times.",
       "level_up": {
         "counter": "rite",
         "at_least": 12,
@@ -616,7 +616,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create an Expunge in hand. Level up: Add 8 Ink.",
+      "text": "When summoned: Create an Expunge. Level up: Add 8 Ink.",
       "level_up": {
         "counter": "ink_written",
         "at_least": 8,
@@ -764,7 +764,7 @@
           }
         }
       ],
-      "text": "The enemy discards the top cards of their deck, one for each Ink you have. Lose all Ink.",
+      "text": "The enemy discards the top cards of their deck, one per Ink you have. Lose all Ink.",
       "rarity": "epic",
       "region": "Hollowfen",
       "token": true,
@@ -1770,7 +1770,7 @@
           ]
         }
       ],
-      "text": "Round Start: The enemy discards 2 more cards from the top of their deck (units wash up). Level up: 10 units wash up.",
+      "text": "Round Start: The enemy discards 2 more top deck cards (units wash up). Level up: 10 wash up.",
       "level_up": {
         "counter": "washed_up",
         "at_least": 10,
@@ -1825,7 +1825,7 @@
           ]
         }
       ],
-      "text": "Round Start: The enemy discards 3 more cards from the top of their deck (units wash up) and your Ephemeral allies get +1|+1 Everywhere.",
+      "text": "Round Start: The enemy discards 3 more top deck cards (units wash up); Ephemeral allies Everywhere +1|+1.",
       "subtypes": [
         "pirate"
       ],
@@ -2115,7 +2115,7 @@
           "everywhere": true
         }
       ],
-      "text": "The enemy discards the top card of their deck (units wash up). Grant your Ephemeral allies Everywhere +1|+1.",
+      "text": "The enemy discards their top card (units wash up). Ephemeral allies get Everywhere +1|+1.",
       "rarity": "common",
       "region": "Saltspire",
       "support_of": "expansion1:champ_wrack",
@@ -2675,7 +2675,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+1.",
+      "text": "When you cast a spell: I get +1|+1.",
       "rarity": "rare",
       "region": "Hollowfen",
       "subtypes": [

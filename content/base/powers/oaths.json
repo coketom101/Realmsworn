@@ -150,7 +150,7 @@
    "name": "Oath of the Hunted",
    "rarity": "epic",
    "archetype": "oath",
-   "text": "Oath. Round Start: Grant the strongest enemy +2|+0 this round. Win 3 battles to turn this into Huntmaster's Vow.",
+   "text": "Oath. Round Start: Strongest enemy +2|+0 this round. Win 3 battles to turn it into Huntmaster's Vow.",
    "abilities": [
     {
      "trigger": "round_start",

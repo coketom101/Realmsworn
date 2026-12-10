@@ -37,7 +37,7 @@
           ]
         }
       ],
-      "text": "When I attack: Bloodrush grants me +2|+0 this round. Level up: Allies strike the enemy Nexus 5 times.",
+      "text": "Attack: Bloodrush grants me +2|+0 this round. Level up: Allies strike the enemy Nexus 5 times.",
       "level_up": {
         "counter": "nexus_strikes",
         "at_least": 5,
@@ -101,7 +101,7 @@
           }
         }
       ],
-      "text": "When I attack: Bloodrush grants all attackers +1|+0 this round. When I strike the enemy Nexus: Draw 1 (once a round). Level up: Allies strike the enemy Nexus 14 times.",
+      "text": "Attack: Bloodrush: Attackers +1|+0 this round. Nexus Strike: Draw 1 (once a round). Level up: 14 ally Nexus hits.",
       "level_up": {
         "counter": "nexus_strikes",
         "at_least": 14,
@@ -164,7 +164,7 @@
           }
         }
       ],
-      "text": "When I attack: Bloodrush grants all attackers +2|+0 this round. The first time an ally strikes the enemy Nexus each round, Rally.",
+      "text": "Attack: Bloodrush: Attackers +2|+0 this round. An ally's first Nexus hit each round: Rally.",
       "subtypes": [
         "bloodsworn"
       ],
@@ -255,7 +255,7 @@
           ]
         }
       ],
-      "text": "When I attack: Bloodrush grants me +2|+1 this round.",
+      "text": "Attack: Bloodrush grants me +2|+1 this round.",
       "rarity": "common",
       "region": "Crimson Reach",
       "subtypes": [
@@ -543,7 +543,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus: Grant your champions +1|+1.",
+      "text": "Nexus Strike: Grant your champions +1|+1.",
       "rarity": "common",
       "region": "Crimson Reach",
       "subtypes": [
@@ -700,7 +700,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant other attackers Challenger this round. Level up: Crowd 4.",
+      "text": "Attack: Grant other attackers Challenger this round. Level up: Crowd 4.",
       "level_up": {
         "counter": "crowd",
         "at_least": 4,
@@ -763,7 +763,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant attackers Challenger and +1|+0 this round. Round Start: If Crowd is 6+, Rally. Level up: Crowd 9.",
+      "text": "Attack: Grant attackers Challenger and +1|+0 this round. Round Start: If Crowd is 6+, Rally. Level up: Crowd 9.",
       "level_up": {
         "counter": "crowd",
         "at_least": 9,
@@ -834,7 +834,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant attackers Challenger and +2|+0 this round. When an ally kills an enemy, add 1 Crowd. Round Start: Rally.",
+      "text": "Attack: Attackers get Challenger, +2|+0 this round. An ally kills an enemy: 1 Crowd. Round Start: Rally.",
       "subtypes": [
         "gladiator"
       ],
@@ -949,7 +949,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each 3 Crowd.",
+      "text": "When summoned: I get +1|+1 per 3 Crowd.",
       "rarity": "rare",
       "region": "Crimson Reach",
       "subtypes": [
@@ -1090,7 +1090,7 @@
           "duration": "permanent"
         }
       ],
-      "text": "Grant all allies +1|+1 for each 3 Crowd.",
+      "text": "Grant all allies +1|+1 per 3 Crowd.",
       "rarity": "epic",
       "region": "Crimson Reach",
       "art": {
@@ -1302,7 +1302,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+0 this round for each enemy. Level up: Rampage deals 6 damage.",
+      "text": "Attack: I get +1|+0 this round per enemy. Level up: Rampage deals 6 damage.",
       "level_up": {
         "counter": "rampage_damage",
         "at_least": 6,
@@ -1368,7 +1368,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+0 this round for each enemy. When an ally with 5+ Power attacks, grant it Rampage this round. Level up: Rampage deals 16 damage.",
+      "text": "Attack: +1|+0 this round per enemy. An ally with 5+ Power attacks: Rampage this round. Level up: Rampage deals 16.",
       "level_up": {
         "counter": "rampage_damage",
         "at_least": 16,
@@ -1418,7 +1418,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant all attackers Rampage and +1|+0 this round for each enemy.",
+      "text": "Attack: Grant all attackers Rampage and +1|+0 this round per enemy.",
       "subtypes": [
         "gladiator"
       ],
@@ -1472,7 +1472,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+0 this round.",
+      "text": "Attack: I get +1|+0 this round.",
       "rarity": "common",
       "region": "Crimson Reach",
       "subtypes": [
@@ -1684,7 +1684,7 @@
           }
         }
       ],
-      "text": "Grant an ally +4|+2 and Rampage. It deals damage equal to its Power to the strongest enemy.",
+      "text": "Grant an ally +4|+2 and Rampage. It deals its Power to the strongest enemy.",
       "champion_spell_of": "expansion1:hrodna",
       "rarity": "epic",
       "region": "Crimson Reach",
@@ -2085,7 +2085,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant the allies beside me +2|+0 this round.",
+      "text": "Attack: Grant the allies beside me +2|+0 this round.",
       "rarity": "rare",
       "region": "Iron Dominion",
       "subtypes": [
@@ -2330,7 +2330,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant the rightmost ally +2|+0 this round.",
+      "text": "Attack: Grant the rightmost ally +2|+0 this round.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [
@@ -2423,7 +2423,7 @@
           ]
         }
       ],
-      "text": "When you play an Iron Dominion card, grant me +1|+0. Round Start: Allegiance grants all allies +1|+0 this round. Level up: Play 5 Iron Dominion cards.",
+      "text": "Play an Iron Dominion card: I get +1|+0. Round Start: Allegiance: Allies +1|+0 this round. Level up: Play 5 Dominion cards.",
       "level_up": {
         "counter": "played_iron_dominion",
         "at_least": 5,
@@ -2492,7 +2492,7 @@
           ]
         }
       ],
-      "text": "When you play an Iron Dominion card, grant all allies +1|+0 this round. Round Start: Allegiance grants all allies +1|+1 this round. Level up: Play 13 Iron Dominion cards.",
+      "text": "Play an Iron Dominion card: Allies +1|+0 this round. Round Start: Allegiance: Allies +1|+1 this round. Level up: Play 13 Dominion cards.",
       "level_up": {
         "counter": "played_iron_dominion",
         "at_least": 13,
@@ -2561,7 +2561,7 @@
           ]
         }
       ],
-      "text": "When you play an Iron Dominion card, grant all allies +1|+0 this round. Round Start: Allegiance grants all allies +1|+1.",
+      "text": "You play an Iron Dominion card: Allies +1|+0 this round. Round Start: Allegiance: Allies +1|+1.",
       "subtypes": [
         "soldier"
       ],
@@ -2775,7 +2775,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each other Iron Dominion ally.",
+      "text": "When summoned: I get +1|+1 per other Iron Dominion ally.",
       "rarity": "rare",
       "region": "Iron Dominion",
       "subtypes": [
@@ -2856,7 +2856,7 @@
           "duration": "permanent"
         }
       ],
-      "text": "Grant all allies +1|+1 for each 3 Iron Dominion cards you played.",
+      "text": "Grant all allies +1|+1 per 3 Iron Dominion cards you played.",
       "rarity": "epic",
       "region": "Iron Dominion",
       "art": {
@@ -3078,7 +3078,7 @@
           ]
         }
       ],
-      "text": "When played: Grant all allies +1|+1. When you play an Iron Dominion card, grant your weakest ally +1|+1.",
+      "text": "When played: Allies +1|+1. When you play an Iron Dominion card, weakest ally +1|+1.",
       "rarity": "rare",
       "region": "Iron Dominion",
       "support_of": "expansion1:champ_aldric",
@@ -3631,7 +3631,7 @@
           ]
         }
       ],
-      "text": "When summoned: Spend up to 5 Treasury to grant me +1|+1 for each one spent.",
+      "text": "When summoned: Spend up to 5 Treasury to I get +1|+1 per one spent.",
       "rarity": "rare",
       "region": "Iron Dominion",
       "subtypes": [
@@ -3780,7 +3780,7 @@
           }
         }
       ],
-      "text": "Spend the whole Treasury: grant all allies +1|+1 for each 3 spent and draw 1 for each 4 (up to 3).",
+      "text": "Spend the whole Treasury: grant all allies +1|+1 per 3 spent and draw 1 per 4 (up to 3).",
       "rarity": "epic",
       "region": "Iron Dominion",
       "art": {
@@ -3952,7 +3952,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant your other allies +0|+1 for each 4 Treasury.",
+      "text": "When summoned: Grant your other allies +0|+1 per 4 Treasury.",
       "rarity": "rare",
       "region": "Iron Dominion",
       "subtypes": [
@@ -4025,7 +4025,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant other attackers +1|+0 this round. Level up: 2 Drills.",
+      "text": "Attack: Grant other attackers +1|+0 this round. Level up: 2 Drills.",
       "level_up": {
         "counter": "drills",
         "at_least": 2,
@@ -4075,7 +4075,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant attackers +1|+1 this round. Round Start: Summon a Yard Recruit. Level up: 5 Drills.",
+      "text": "Attack: Grant attackers +1|+1 this round. Round Start: Summon a Yard Recruit. Level up: 5 Drills.",
       "level_up": {
         "counter": "drills",
         "at_least": 5,
@@ -4126,7 +4126,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant attackers +2|+1 this round. Round Start: Summon two Yard Recruits.",
+      "text": "Attack: Grant attackers +2|+1 this round. Round Start: Summon two Yard Recruits.",
       "subtypes": [
         "soldier"
       ],
@@ -4262,7 +4262,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant me +1|+0 this round for each other attacker.",
+      "text": "Attack: I get +1|+0 this round per other attacker.",
       "rarity": "rare",
       "region": "Iron Dominion",
       "subtypes": [
@@ -4551,7 +4551,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your weakest ally +1|+0 for each ally with 5+ Power. Level up: 6 Might.",
+      "text": "Round Start: Grant your weakest ally +1|+0 per ally with 5+ Power. Level up: 6 Might.",
       "level_up": {
         "counter": "might",
         "at_least": 6,
@@ -4606,7 +4606,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your weakest ally +1|+1 for each ally with 5+ Power. Level up: 16 Might.",
+      "text": "Round Start: Grant your weakest ally +1|+1 per ally with 5+ Power. Level up: 16 Might.",
       "level_up": {
         "counter": "might",
         "at_least": 16,
@@ -4664,7 +4664,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant all allies +1|+0 for each ally with 5+ Power, up to +3.",
+      "text": "Round Start: Grant all allies +1|+0 per ally with 5+ Power, up to +3.",
       "subtypes": [
         "soldier"
       ],
@@ -4708,7 +4708,7 @@
           ]
         }
       ],
-      "text": "When summoned: If you have an ally with 5+ Power, grant me +2|+1.",
+      "text": "When summoned: If you have an ally with 5+ Power, I get +2|+1.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [
@@ -4747,7 +4747,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each ally with 5+ Power.",
+      "text": "When summoned: I get +1|+1 per ally with 5+ Power.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [
@@ -4923,7 +4923,7 @@
           }
         }
       ],
-      "text": "Grant all allies +1|+1. Draw 1 for each ally with 5+ Power, up to 3.",
+      "text": "Grant all allies +1|+1. Draw 1 per ally with 5+ Power, up to 3.",
       "rarity": "epic",
       "region": "Iron Dominion",
       "art": {
@@ -5203,7 +5203,7 @@
           ]
         }
       ],
-      "text": "When I kill an enemy: Grant me +1|+1.",
+      "text": "When I kill an enemy: I get +1|+1.",
       "reward_pool": true,
       "rarity": "common",
       "region": "Crimson Reach",
@@ -5430,7 +5430,7 @@
           ]
         }
       ],
-      "text": "When you play an Iron Dominion card, grant me +1|+0.",
+      "text": "When you play an Iron Dominion card, I get +1|+0.",
       "reward_pool": true,
       "rarity": "rare",
       "region": "Iron Dominion",
@@ -5534,7 +5534,7 @@
           }
         }
       ],
-      "text": "Spend up to 6 Treasury. Draw 1 for each 3 spent, and heal your Nexus that much.",
+      "text": "Spend up to 6 Treasury. Draw 1 per 3 spent, and heal your Nexus that much.",
       "reward_pool": true,
       "rarity": "rare",
       "region": "Iron Dominion",
@@ -5689,7 +5689,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus: Grant me +1|+1.",
+      "text": "Nexus Strike: I get +1|+1.",
       "rarity": "common",
       "region": "Crimson Reach",
       "subtypes": [
@@ -5777,7 +5777,7 @@
           ]
         }
       ],
-      "text": "When I attack: Bloodrush grants me +2|+2 this round.",
+      "text": "Attack: Bloodrush grants me +2|+2 this round.",
       "rarity": "rare",
       "region": "Crimson Reach",
       "subtypes": [
@@ -5964,7 +5964,7 @@
           }
         }
       ],
-      "text": "Grant all allies Challenger and +1|+1. Add 1 Crowd for each ally.",
+      "text": "Grant all allies Challenger and +1|+1. Add 1 Crowd per ally.",
       "rarity": "epic",
       "region": "Crimson Reach",
       "support_of": "expansion1:champ_vexa",
@@ -6059,7 +6059,7 @@
           ]
         }
       ],
-      "text": "When an ally with Rampage kills an enemy, grant me +1|+1.",
+      "text": "When an ally with Rampage kills an enemy, I get +1|+1.",
       "rarity": "common",
       "region": "Crimson Reach",
       "subtypes": [
@@ -6467,7 +6467,7 @@
           "duration": "permanent"
         }
       ],
-      "text": "Grant all allies +0|+1 for each 3 Treasury.",
+      "text": "Grant all allies +0|+1 per 3 Treasury.",
       "rarity": "common",
       "region": "Iron Dominion",
       "support_of": "expansion1:champ_livia",
@@ -6675,7 +6675,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant other attackers +1|+0 this round.",
+      "text": "Attack: Grant other attackers +1|+0 this round.",
       "rarity": "rare",
       "region": "Iron Dominion",
       "subtypes": [
@@ -6744,7 +6744,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+1 for each ally with 5+ Power.",
+      "text": "When summoned: I get +1|+1 per ally with 5+ Power.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [
@@ -6854,7 +6854,7 @@
           }
         }
       ],
-      "text": "Grant all allies +2|+2. Draw 1 for each ally with 5+ Power, up to 2.",
+      "text": "Grant all allies +2|+2. Draw 1 per ally with 5+ Power, up to 2.",
       "rarity": "epic",
       "region": "Iron Dominion",
       "support_of": "expansion1:champ_ulfra",

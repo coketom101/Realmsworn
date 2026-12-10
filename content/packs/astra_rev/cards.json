@@ -339,7 +339,7 @@
       "name": "Herald of the Absolute",
       "power": 6,
       "rarity": "rare",
-      "text": "When summoned: Awakening 12, deal 2 to all enemy units and heal your Nexus 3. Round Start: Awakening 3.",
+      "text": "When summoned: Awakening 12, 2 to all enemies, heal Nexus 3. Round Start: Awakening 3.",
       "type": "unit",
       "subtypes": [
         "herald"

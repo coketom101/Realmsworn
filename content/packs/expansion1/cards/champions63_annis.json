@@ -38,7 +38,7 @@
           ]
         }
       ],
-      "text": "When summoned: Summon a Distorted copy of the strongest enemy. When an enemy attacks: Summon a Distorted copy of it. Level up: 3 Distorted copies have come into play.",
+      "text": "When summoned: Summon a Distorted copy of the strongest enemy. An enemy attacks: Copy it. Level up: 3 copies.",
       "level_up": {
         "counter": "annis_distorted",
         "at_least": 3,
@@ -113,7 +113,7 @@
           ]
         }
       ],
-      "text": "When summoned and at Round End, summon a Distorted copy of the strongest enemy. When an enemy attacks, copy it too. Level up: Copies have beaten 4 enemies.",
+      "text": "When summoned and Round End: Distorted copy of the strongest enemy. Enemy attacks: Copy it. Level up: 4 beaten.",
       "level_up": {
         "counter": "duels_won",
         "at_least": 4,
@@ -189,7 +189,7 @@
           ]
         }
       ],
-      "text": "When summoned and at Round End, summon a Distorted copy of the strongest enemy. When an enemy attacks, copy it too. Your copies get +2|+2 more.",
+      "text": "When summoned and Round End: Distorted copy of the strongest enemy. Enemy attacks: Copy it. Copies +2|+2 more.",
       "subtypes": [
         "witch"
       ],
@@ -519,7 +519,7 @@
           "everywhere": true
         }
       ],
-      "text": "Summon a Distorted copy of the strongest enemy. Grant your Distorted allies Everywhere +1|+0.",
+      "text": "Summon a Distorted copy of the strongest enemy. Distorted allies get Everywhere +1|+0.",
       "champion_spell_of": "expansion1:annis",
       "rarity": "epic",
       "region": "Hollowfen",

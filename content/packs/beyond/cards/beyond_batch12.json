@@ -116,7 +116,7 @@
         "motif": "banner",
         "hue": 35
       },
-      "text": "When summoned: If you have a champion on the board, grant me +1|+1.",
+      "text": "When summoned: If you have a champion on the board, I get +1|+1.",
       "subtypes": [
         "lawman"
       ]
@@ -146,7 +146,7 @@
       "name": "Frontier Jailhouse",
       "type": "landmark",
       "cost": 3,
-      "text": "Round Start: Create an Iron Bars in hand. When you capture an enemy, draw 1 (once a round).",
+      "text": "Round Start: Create an Iron Bars. When you capture an enemy, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "round_start",
@@ -249,7 +249,7 @@
           ]
         }
       ],
-      "text": "When I attack: Capture the weakest enemy. Level up: you've captured 6 enemies.",
+      "text": "Attack: Capture the weakest enemy. Level up: you've captured 6 enemies.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -299,7 +299,7 @@
           ]
         }
       ],
-      "text": "When I attack: Capture the weakest enemy. When you capture an enemy, grant your allies +1|+0 this round.",
+      "text": "Attack: Capture the weakest enemy. When you capture an enemy, allies get +1|+0 this round.",
       "champion": true,
       "token": true,
       "art": {
@@ -475,7 +475,7 @@
       "name": "Blasting Shed",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: Create a Light the Fuse in hand.",
+      "text": "Round Start: Create a Light the Fuse.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -546,7 +546,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant your weakest other ally Fuse 1 and create a Light the Fuse in hand. Level up: 2 allies have exploded.",
+      "text": "When summoned: Give your weakest other ally Fuse 1, create a Light the Fuse. Level up: 2 allies exploded.",
       "champion": true,
       "level_up": {
         "counter": "blasts",
@@ -580,7 +580,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Light the Fuse in hand. Level up: 5 allies have exploded.",
+      "text": "Round Start: Create a Light the Fuse. Level up: 5 allies have exploded.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -624,7 +624,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Light the Fuse in hand and grant your strongest ally +1|+1.",
+      "text": "Round Start: Create a Light the Fuse and grant your strongest ally +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -687,7 +687,7 @@
         "motif": "sun",
         "hue": 40
       },
-      "text": "When summoned: Create a Gold Nugget in hand.",
+      "text": "When summoned: Create a Gold Nugget.",
       "subtypes": [
         "outlaw"
       ]
@@ -698,7 +698,7 @@
       "type": "spell",
       "cost": 1,
       "speed": "burst",
-      "text": "Create a Gold Nugget in hand. Draw 1.",
+      "text": "Create a Gold Nugget. Draw 1.",
       "effects": [
         {
           "op": "create",
@@ -806,7 +806,7 @@
       "name": "Assay Office",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: Create a Gold Nugget in hand. When you play a Gold Nugget, heal your Nexus 1.",
+      "text": "Round Start: Create a Gold Nugget. When you play a Gold Nugget, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -845,7 +845,7 @@
       "type": "spell",
       "cost": 4,
       "speed": "slow",
-      "text": "Create 3 Gold Nuggets in hand. Draw 1.",
+      "text": "Create 3 Gold Nuggets. Draw 1.",
       "effects": [
         {
           "op": "create",

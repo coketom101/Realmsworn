@@ -122,7 +122,7 @@
      ]
     }
    ],
-   "text": "When I attack: Frostbite the weakest enemy.",
+   "text": "Attack: Frostbite the weakest enemy.",
    "rarity": "rare",
    "region": "Frostmere",
    "art": {
@@ -159,7 +159,7 @@
      ]
     }
    ],
-   "text": "When you Frostbite an enemy, grant me +1|+0.",
+   "text": "When you Frostbite an enemy, I get +1|+0.",
    "rarity": "common",
    "region": "Frostmere",
    "art": {
@@ -239,7 +239,7 @@
      ]
     }
    ],
-   "text": "When I survive damage, grant me +0|+1.",
+   "text": "When I survive damage, I get +0|+1.",
    "rarity": "common",
    "region": "Frostmere",
    "art": {
@@ -352,7 +352,7 @@
      ]
     }
    ],
-   "text": "When summoned: If you have 8 or more mana gems, grant me +2|+2.",
+   "text": "When summoned: If you have 8 or more mana gems, I get +2|+2.",
    "rarity": "common",
    "region": "Frostmere",
    "art": {
@@ -386,7 +386,7 @@
      ]
     }
    ],
-   "text": "When I block: Frostbite the attacker.",
+   "text": "Block: Frostbite the attacker.",
    "rarity": "rare",
    "region": "Frostmere",
    "art": {
@@ -587,7 +587,7 @@
    "type": "spell",
    "cost": 6,
    "speed": "slow",
-   "text": "Deal 2 to all enemies, then Frostbite the strongest enemy and grant it Vulnerable this round.",
+   "text": "Deal 2 to all enemies. Frostbite the strongest and give it Vulnerable this round.",
    "effects": [
     {
      "op": "damage",
@@ -749,7 +749,7 @@
      ]
     }
    ],
-   "text": "When I survive damage, grant me +0|+1.",
+   "text": "When I survive damage, I get +0|+1.",
    "rarity": "rare",
    "region": "Frostmere",
    "art": {

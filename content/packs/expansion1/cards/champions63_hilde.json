@@ -26,7 +26,7 @@
           ]
         }
       ],
-      "text": "When summoned: Summon an Unmanned Ballista and take 1 Crew off your allies. Level up: 2 siege engines have been crewed.",
+      "text": "When summoned: Summon an Unmanned Ballista, take 1 Crew off your allies. Level up: Crew 2 siege engines.",
       "level_up": {
         "counter": "crewed",
         "at_least": 2,
@@ -83,7 +83,7 @@
           ]
         }
       ],
-      "text": "When summoned and Round Start: Take 1 Crew off your allies. Round Start: Grant your constructs Everywhere +1|+1. Level up: 4 siege engines have been crewed.",
+      "text": "When summoned and Round Start: Take 1 Crew off allies. Round Start: Constructs Everywhere +1|+1. Level up: Crew 4 engines.",
       "level_up": {
         "counter": "crewed",
         "at_least": 4,

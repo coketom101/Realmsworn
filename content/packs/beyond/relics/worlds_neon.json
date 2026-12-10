@@ -343,7 +343,7 @@
    "rarity": "common",
    "archetype": "lockdown",
    "universal": true,
-   "text": "Game Start: Create a Zero-Day in hand.",
+   "text": "Game Start: Create a Zero-Day.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -560,7 +560,7 @@
    "rarity": "rare",
    "archetype": "removal",
    "universal": true,
-   "text": "Round End: Deal 1 to each enemy with Virus, then the sickness spreads: the strongest enemy catches Virus.",
+   "text": "Round End: Deal 1 to each enemy with Virus, then the strongest enemy catches Virus.",
    "abilities": [
     {
      "trigger": "round_end",

@@ -543,7 +543,7 @@
           ]
         }
       ],
-      "text": "When I attack: Silence the strongest enemy. Level up: you've Silenced 7 enemies.",
+      "text": "Attack: Silence the strongest enemy. Level up: you've Silenced 7 enemies.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -597,7 +597,7 @@
           ]
         }
       ],
-      "text": "When I attack: Silence the strongest enemy. Round Start: Grant your allies +1|+1.",
+      "text": "Attack: Silence the strongest enemy. Round Start: Grant your allies +1|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -750,7 +750,7 @@
       "name": "The Old Rookery",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: Create a Peck in hand.",
+      "text": "Round Start: Create a Peck.",
       "abilities": [
         {
           "trigger": "round_start",

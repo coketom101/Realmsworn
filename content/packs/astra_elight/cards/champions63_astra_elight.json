@@ -280,7 +280,7 @@
           ]
         }
       ],
-      "text": "When played: Grant your allies Hallowed. When a Hallowed ally dies, grant your champions +1|+1.",
+      "text": "When played: Grant your allies Hallowed. When a Hallowed ally dies, champions get +1|+1.",
       "rarity": "rare",
       "art": {
         "motif": "sun",
@@ -471,7 +471,7 @@
           ]
         }
       ],
-      "text": "When a Hallowed ally dies, grant me +2|+1.",
+      "text": "When a Hallowed ally dies, I get +2|+1.",
       "rarity": "common",
       "subtypes": [
         "templar"
@@ -684,7 +684,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Lightforged Mace in hand. Level up: Equipment has passed on 2 times.",
+      "text": "When summoned: Create a Lightforged Mace. Level up: Equipment has passed on 2 times.",
       "level_up": {
         "counter": "equipment_passed",
         "at_least": 2,
@@ -786,7 +786,7 @@
           ]
         }
       ],
-      "text": "When you equip an ally, grant it Reliquary and +1|+1. Round Start: Create a Fleeting Lightforged Mace in hand.",
+      "text": "When you equip an ally, grant it Reliquary and +1|+1. Round Start: Create a Fleeting Lightforged Mace.",
       "subtypes": [
         "smith"
       ],
@@ -895,7 +895,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Lightforged Mace in hand.",
+      "text": "When summoned: Create a Lightforged Mace.",
       "rarity": "rare",
       "subtypes": [
         "templar"
@@ -956,7 +956,7 @@
           ]
         }
       ],
-      "text": "When played: Create a Lightforged Mace in hand. When you equip an ally, grant it +1|+1.",
+      "text": "When played: Create a Lightforged Mace. When you equip an ally, grant it +1|+1.",
       "rarity": "rare",
       "art": {
         "motif": "anvil",
@@ -1036,7 +1036,7 @@
           ]
         }
       ],
-      "text": "When I attack: Heal your Nexus 2.",
+      "text": "Attack: Heal your Nexus 2.",
       "rarity": "common",
       "support_of": "astra_elight:champ_benedikt",
       "art": {
@@ -1142,7 +1142,7 @@
           ]
         }
       ],
-      "text": "When equipped: Grant me +1|+1 for each time equipment has passed on.",
+      "text": "When equipped: I get +1|+1 per time equipment has passed on.",
       "rarity": "rare",
       "support_of": "astra_elight:champ_benedikt",
       "art": {
@@ -1172,7 +1172,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Reliquary Shield in hand.",
+      "text": "When summoned: Create a Reliquary Shield.",
       "rarity": "rare",
       "subtypes": [
         "templar"
@@ -1236,7 +1236,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Saint's Hammer in hand. It costs 0.",
+      "text": "When summoned: Create a Saint's Hammer. It costs 0.",
       "rarity": "epic",
       "subtypes": [
         "templar"
@@ -1427,7 +1427,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Opening Note in hand. Level up: Sing 2 Crescendos.",
+      "text": "Round Start: Create a Fleeting Opening Note. Level up: Sing 2 Crescendos.",
       "level_up": {
         "counter": "crescendos",
         "at_least": 2,
@@ -1472,7 +1472,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Opening Note in hand and grant me +1|+1. Level up: Sing 5 Crescendos.",
+      "text": "Round Start: Create a Fleeting Opening Note and I get +1|+1. Level up: Sing 5 Crescendos.",
       "level_up": {
         "counter": "crescendos",
         "at_least": 5,
@@ -3281,7 +3281,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Rising Note in hand.",
+      "text": "Round Start: Create a Fleeting Rising Note.",
       "rarity": "rare",
       "support_of": "astra_elight:champ_ysmeine",
       "art": {

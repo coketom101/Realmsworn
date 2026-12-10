@@ -143,7 +143,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus, shatter an enemy mana gem.",
+      "text": "Nexus Strike: Shatter an enemy mana gem.",
       "art": {
         "motif": "moon",
         "hue": 30
@@ -241,7 +241,7 @@
           ]
         }
       ],
-      "text": "When summoned and at Round Start: Tithe (a random card in the enemy's hand costs 1 more). Level up: you've tithed 5 cards.",
+      "text": "When summoned and Round Start: Tithe (a random enemy hand card costs 1 more). Level up: 5 tithed.",
       "champion": true,
       "level_up": {
         "counter": "tithed",
@@ -292,7 +292,7 @@
           ]
         }
       ],
-      "text": "Round Start: Tithe twice. When I strike the enemy Nexus, shatter an enemy mana gem. Level up: you've tithed 14 cards.",
+      "text": "Round Start: Tithe twice. Nexus Strike: Shatter an enemy mana gem. Level up: you've tithed 14 cards.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -339,7 +339,7 @@
           ]
         }
       ],
-      "text": "Round Start: Every card in the enemy's hand costs 1 more. When I strike the enemy Nexus, shatter an enemy mana gem.",
+      "text": "Round Start: Every card in the enemy's hand costs 1 more. Nexus Strike: Shatter an enemy mana gem.",
       "champion": true,
       "token": true,
       "art": {
@@ -558,7 +558,7 @@
           ]
         }
       ],
-      "text": "Round Start: Embalm your strongest other ally (grant it Deathless: the first time it would die, it stays with 1 Health). Level up: allies have refused to die 3 times.",
+      "text": "Round Start: Embalm your strongest other ally. Level up: Allies refuse to die 3 times.",
       "champion": true,
       "level_up": {
         "counter": "refused_death",
@@ -615,7 +615,7 @@
           ]
         }
       ],
-      "text": "Round Start: Embalm your strongest and weakest other allies. When an ally refuses to die, grant it +1|+1. Level up: allies have refused to die 7 times.",
+      "text": "Round Start: Embalm your strongest and weakest other allies. An ally refuses to die: +1|+1. Level up: Refuse death 7 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -678,7 +678,7 @@
           ]
         }
       ],
-      "text": "Round Start: Embalm your strongest and weakest other allies. When an ally refuses to die, grant it +2|+2 and deal 1 to the enemy Nexus.",
+      "text": "Round Start: Embalm your strongest and weakest other allies. One refuses to die: +2|+2, 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -739,7 +739,7 @@
           ]
         }
       ],
-      "text": "When summoned: +1|+0 per 2 Scarabs reborn this game (max +5). When I die: I go back into your deck (a Scarab is reborn).",
+      "text": "When summoned: +1|+0 per 2 Scarabs reborn (max +5). When I die: Back into your deck.",
       "art": {
         "motif": "moon",
         "hue": 175
@@ -832,7 +832,7 @@
           ]
         }
       ],
-      "text": "When a Sacred Scarab dies, grant me +1|+1.",
+      "text": "When a Sacred Scarab dies, I get +1|+1.",
       "art": {
         "motif": "moon",
         "hue": 35

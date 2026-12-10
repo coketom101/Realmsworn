@@ -30,7 +30,7 @@
       "id": "base:relic_harbour_logbook",
       "name": "Harbour Logbook",
       "rarity": "epic",
-      "text": "Anselm only. Round Start: Create a Fleeting Turning Tide in hand.",
+      "text": "Anselm only. Round Start: Create a Fleeting Turning Tide.",
       "abilities": [
         {
           "trigger": "round_start",

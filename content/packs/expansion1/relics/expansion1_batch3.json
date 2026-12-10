@@ -63,7 +63,7 @@
       "id": "expansion1:relic_pocket_mainspring",
       "name": "Pocket Mainspring",
       "rarity": "epic",
-      "text": "Juniper only. Round Start: Create a Fleeting Spare Cog in hand. When you play your 3rd card in a round, refill 1 mana.",
+      "text": "Juniper only. Round Start: Create a Fleeting Spare Cog. Your 3rd card each round refills 1 mana.",
       "abilities": [
         {
           "trigger": "round_start",

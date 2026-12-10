@@ -148,7 +148,7 @@
       "rarity": "common",
       "archetype": "universal",
       "universal": true,
-      "text": "Game Start: Create a Ward in hand.",
+      "text": "Game Start: Create a Ward.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -167,7 +167,7 @@
       "rarity": "common",
       "archetype": "frostbite",
       "universal": true,
-      "text": "Game Start: Create a Chill in hand.",
+      "text": "Game Start: Create a Chill.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -250,7 +250,7 @@
       "rarity": "common",
       "archetype": "equipment",
       "universal": true,
-      "text": "Game Start: Create an Iron Edge in hand.",
+      "text": "Game Start: Create an Iron Edge.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1034,7 +1034,7 @@
       "rarity": "rare",
       "archetype": "lifesteal",
       "universal": true,
-      "text": "Game Start: Create a Charm in hand. When an ally with Lifesteal strikes the enemy Nexus, draw 1. Once per round.",
+      "text": "Game Start: Create a Charm. When a Lifesteal ally strikes the enemy Nexus, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1328,7 +1328,7 @@
       "rarity": "rare",
       "archetype": "self_damage",
       "universal": true,
-      "text": "Round Start: If your strongest ally has 2 or more Health, deal 1 to it, then grant it +3|+0 this round.",
+      "text": "Round Start: If your strongest ally has 2+ Health, deal 1 to it and give it +3|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1984,7 +1984,7 @@
       "rarity": "epic",
       "archetype": "legacy",
       "universal": true,
-      "text": "When you summon a champion, grant it Legacy (its card remembers what it gains for the rest of the adventure).",
+      "text": "Champions you summon get Legacy (the card keeps what it gains for the rest of the adventure).",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2060,7 +2060,7 @@
       "rarity": "legendary",
       "archetype": "aggro",
       "universal": true,
-      "text": "When you summon an ally, grant it +3|+0. Round Start: Deal 1 to your Nexus. (You can hold only one Pact.)",
+      "text": "Allies you summon get +3|+0. Round Start: Deal 1 to your Nexus. (Only one Pact at a time.)",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2132,7 +2132,7 @@
       "rarity": "legendary",
       "archetype": "draw",
       "universal": true,
-      "text": "Round Start: The costliest card in your hand costs 2 less. Round End: Heal the enemy Nexus 3. (Only one Pact at a time.)",
+      "text": "Round Start: Costliest card in hand costs 2 less. Round End: Heal the enemy Nexus 3. One Pact only.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2201,7 +2201,7 @@
       "rarity": "legendary",
       "archetype": "brood",
       "universal": true,
-      "text": "When you summon an ally that isn't a Broodling, give it 1 Brood. When you summon a Broodling, grant it +1|+1.",
+      "text": "Non-Broodling allies you summon get 1 Brood. Broodlings you summon get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2254,7 +2254,7 @@
       "rarity": "legendary",
       "archetype": "revive",
       "universal": true,
-      "text": "The first ally to die each round comes straight back. Round End: Revive your most recently dead ally.",
+      "text": "The first ally to die each round comes straight back. Round End: Revive your latest dead ally.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -2310,7 +2310,7 @@
       "rarity": "legendary",
       "archetype": "landmarks",
       "universal": true,
-      "text": "Your countdown-end effects go off twice. Round Start: Advance your landmarks 1. When a countdown ends, allies get +2|+2.",
+      "text": "Countdown ends go off twice. Round Start: Advance landmarks 1. When a countdown ends, allies +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2358,7 +2358,7 @@
       "rarity": "legendary",
       "archetype": "big",
       "universal": true,
-      "text": "Your Overwhelm deals 2 more. When you summon an ally that costs 5+, grant it +4|+4 and Overwhelm, and draw 1.",
+      "text": "Overwhelm deals 2 more. Allies you summon that cost 5+ get +4|+4 and Overwhelm; draw 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2421,7 +2421,7 @@
       "rarity": "legendary",
       "archetype": "champion",
       "universal": true,
-      "text": "Allies with Barrier have +2|+0. Round Start: Grant your champions Everywhere +2|+2 and Barrier this round.",
+      "text": "Allies with Barrier have +2|+0. Round Start: Champions get Everywhere +2|+2 and Barrier this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2466,7 +2466,7 @@
       "rarity": "legendary",
       "archetype": "pickpocket",
       "universal": true,
-      "text": "Your steal effects go off twice. Round Start: Filch the enemy's top card. When you steal, allies get +2|+0 this round.",
+      "text": "Steals go off twice. Round Start: Filch the enemy's top card. When you steal, allies +2|+0 a round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2666,7 +2666,7 @@
       "rarity": "rare",
       "archetype": "spellbound",
       "universal": true,
-      "text": "When you cast a spell, grant your strongest ally Spellbound. A spell that costs 3 or more also gives it +1|+1.",
+      "text": "When you cast a spell, strongest ally gets Spellbound, and +1|+1 if the spell cost 3+.",
       "abilities": [
         {
           "trigger": "spell_cast",

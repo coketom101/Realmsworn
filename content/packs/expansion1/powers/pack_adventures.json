@@ -5,7 +5,7 @@
       "id": "expansion1:boss_wyrm_stirs",
       "name": "The Wyrm Stirs",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Frostbite the strongest enemy. At half health: Summon a Rime Prowler. Allies get +1|+1.",
+      "text": "Boss power. Round Start: Frostbite the strongest enemy. Half health: Rime Prowler; allies +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",

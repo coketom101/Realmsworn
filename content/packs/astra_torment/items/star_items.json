@@ -82,7 +82,7 @@
       ],
       "champion": "astra_torment:champ_dreadmaw",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm. When I attack: Enemies with 2 Power or less can't block this round.",
+      "text": "+2|+1 and Overwhelm. Attack: Enemies with 2 Power or less can't block this round.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -112,7 +112,7 @@
       ],
       "champion": "astra_torment:champ_grizelda",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Plant a Hex among the top 3 cards of your opponent's deck.",
+      "text": "+1|+1 and SpellShield. Attack: Plant a Hex among the top 3 cards of your opponent's deck.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -142,7 +142,7 @@
       ],
       "champion": "astra_torment:champ_hollowmaw",
       "archetype": "star_signature",
-      "text": "+1|+1. Last Breath: Draw 1. When I attack: Grant your allies with Last Breath +1|+0 this round.",
+      "text": "+1|+1. Last Breath: Draw 1. Attack: Grant your allies with Last Breath +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -182,7 +182,7 @@
       ],
       "champion": "astra_torment:champ_seratha",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When I strike: Give the strongest enemy Contagion.",
+      "text": "+1|+1 and Lifesteal. Strike: Give the strongest enemy Contagion.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -255,7 +255,7 @@
       ],
       "champion": "astra_torment:champ_torment_king",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When I strike the enemy Nexus: Grant your Tormentor allies +1|+1.",
+      "text": "+1|+1 and Lifesteal. Nexus Strike: Grant your Tormentor allies +1|+1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -286,7 +286,7 @@
       ],
       "champion": "astra_torment:champ_vexis",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I attack: Shackle the strongest enemy.",
+      "text": "+1|+2 and Tough. Attack: Shackle the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -336,7 +336,7 @@
       ],
       "champion": "astra_torment:champ_ysgarde",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When I attack: Deal 1 to your Nexus and grant me +2|+2.",
+      "text": "+1|+2 and Regeneration. Attack: Deal 1 to your Nexus and I get +2|+2.",
       "power": 1,
       "health": 2,
       "keywords": [

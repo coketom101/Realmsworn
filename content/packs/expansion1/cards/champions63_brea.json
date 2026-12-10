@@ -97,7 +97,7 @@
           ]
         }
       ],
-      "text": "Round Start: Set a random Snare. When a Snare springs: Grant me +1|+1 and deal 1 to the enemy Nexus. Level up: 5 of your Snares have sprung.",
+      "text": "Round Start: Set a random Snare. A Snare springs: +1|+1, 1 to the enemy Nexus. Level up: 5 Snares sprung.",
       "level_up": {
         "counter": "snares_sprung",
         "at_least": 5,
@@ -354,7 +354,7 @@
           ]
         }
       ],
-      "text": "When a Snare springs: Grant me +1|+1.",
+      "text": "When a Snare springs: I get +1|+1.",
       "rarity": "common",
       "region": "Hollowfen",
       "subtypes": [
@@ -488,7 +488,7 @@
           ]
         }
       ],
-      "text": "When a Snare springs: Grant me +2|+0 this round.",
+      "text": "When a Snare springs: I get +2|+0 this round.",
       "rarity": "common",
       "region": "Hollowfen",
       "subtypes": [

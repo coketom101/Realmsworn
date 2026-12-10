@@ -5,7 +5,7 @@
       "id": "base:relic_cornerstone_chisel",
       "name": "Cornerstone Chisel",
       "rarity": "epic",
-      "text": "Hollis only. Round Start: Create a Fleeting Waymarker Stone in hand.",
+      "text": "Hollis only. Round Start: Create a Fleeting Waymarker Stone.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -44,7 +44,7 @@
       "id": "base:relic_faceted_lens",
       "name": "Faceted Lens",
       "rarity": "epic",
-      "text": "Caius only. Round Start: Create a Fleeting Glint Dart in hand.",
+      "text": "Caius only. Round Start: Create a Fleeting Glint Dart.",
       "abilities": [
         {
           "trigger": "round_start",

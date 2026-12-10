@@ -24,6 +24,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import card_wording  # noqa: E402  (texts in the words tools/card_wording.py --fix gives them)
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TIERS = ["common", "rare", "epic", "legendary"]
 PRICES = {"common": 15, "rare": 35, "epic": 75, "legendary": 150}
@@ -619,7 +622,7 @@ def powers():
         for k in ("run", "after_win", "after_elite", "after_boss", "on_gain"):
             if k in pk:
                 e[k] = pk[k]
-        out.append(e)
+        out.append(card_wording.reword(e, "powers"))
     return {"schema_version": 1, "powers": out}
 
 

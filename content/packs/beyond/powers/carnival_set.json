@@ -97,7 +97,7 @@
    "synergies": [
     "base:syn_bulwark"
    ],
-   "text": "When you summon an ally with 5 or more Health, it rings the bell: +1|+0, and 1 damage to the strongest enemy.",
+   "text": "When you summon an ally with 5+ Health, it gets +1|+0 and deals 1 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -390,7 +390,7 @@
    "synergies": [
     "base:syn_landmarks"
    ],
-   "text": "Game Start: Create a Caged Tiger in hand.",
+   "text": "Game Start: Create a Caged Tiger.",
    "abilities": [
     {
      "trigger": "game_start",

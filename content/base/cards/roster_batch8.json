@@ -151,7 +151,7 @@
           ]
         }
       ],
-      "text": "When summoned: If your Nexus has 10 or less, grant me +2|+2 and Lifesteal.",
+      "text": "When summoned: If your Nexus has 10 or less, I get +2|+2 and Lifesteal.",
       "art": {
         "motif": "skull",
         "hue": 25
@@ -193,7 +193,7 @@
       "type": "spell",
       "cost": 1,
       "speed": "fast",
-      "text": "Grant an ally +3|+0 this round. If your Nexus has 10 or less, it also gets Lifesteal this round.",
+      "text": "Grant an ally +3|+0 this round. If your Nexus has 10 or less, also Lifesteal.",
       "effects": [
         {
           "op": "buff",
@@ -335,7 +335,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your allies Gloom. When an ally with Gloom strikes the enemy Nexus, drain 1 from it. Level up: you have paid 11 Toll.",
+      "text": "Round Start: Grant allies Gloom. A Gloom ally striking the enemy Nexus drains 1 from it. Level up: 11 Toll.",
       "champion": true,
       "token": true,
       "art": {
@@ -427,7 +427,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus, create a Fog Lullaby in hand.",
+      "text": "Nexus Strike: Create a Fog Lullaby.",
       "art": {
         "motif": "claw",
         "hue": 265
@@ -529,7 +529,7 @@
           ]
         }
       ],
-      "text": "When summoned: Stun the strongest enemy and add 1 Dread. When an ally with Fearsome strikes the enemy Nexus, add 1 Dread. Level up: 3 Dread.",
+      "text": "When summoned: Stun the strongest enemy, 1 Dread. A Fearsome ally hits the enemy Nexus: 1 Dread. Level up: 3 Dread.",
       "champion": true,
       "level_up": {
         "counter": "dread",
@@ -597,7 +597,7 @@
           ]
         }
       ],
-      "text": "When I attack: Stun the strongest enemy. When an ally with Fearsome strikes the enemy Nexus, deal 1 more to it and add 1 Dread. Level up: 7 Dread.",
+      "text": "Attack: Stun the strongest enemy. Fearsome allies deal 1 more to the enemy Nexus, 1 Dread. Level up: 7 Dread.",
       "champion": true,
       "token": true,
       "art": {
@@ -678,7 +678,7 @@
           ]
         }
       ],
-      "text": "Round Start: If you have 5 or more cards in hand, grant me +1|+1.",
+      "text": "Round Start: If you have 5 or more cards in hand, I get +1|+1.",
       "art": {
         "motif": "lantern",
         "hue": 55
@@ -777,7 +777,7 @@
           ]
         }
       ],
-      "text": "When summoned: Draw 1. Then if you have 5 or more cards in hand, grant me +2|+2.",
+      "text": "When summoned: Draw 1. Then if you have 5 or more cards in hand, I get +2|+2.",
       "art": {
         "motif": "claw",
         "hue": 40
@@ -893,7 +893,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +1|+1 this round for every 2 cards in your hand. Round End: If you have 5 or more cards in hand, add 1 Hoard; otherwise draw 1. Level up: 3 Hoard.",
+      "text": "Round Start: +1|+1 this round per 2 cards in hand. Round End: 5+ cards: 1 Hoard, else draw 1. Level up: 3 Hoard.",
       "champion": true,
       "level_up": {
         "counter": "hoard",
@@ -985,7 +985,7 @@
           ]
         }
       ],
-      "text": "Round Start: I get +1|+0 this round per card in hand (max +6). When I hit the enemy Nexus, draw 1. Round End: 5+ cards in hand: 1 Hoard; else draw 1. Level up: 8 Hoard.",
+      "text": "Round Start: +1|+0 this round per card in hand (max +6). Nexus Strike: Draw 1. Round End: 5+ cards: 1 Hoard, else draw 1. Level up: 8 Hoard.",
       "champion": true,
       "token": true,
       "art": {
@@ -1007,7 +1007,7 @@
       "type": "spell",
       "cost": 0,
       "speed": "burst",
-      "text": "Create a Spark in hand.",
+      "text": "Create a Spark.",
       "effects": [
         {
           "op": "create",
@@ -1040,7 +1040,7 @@
           ]
         }
       ],
-      "text": "Round End: Create a Loose Thread in hand.",
+      "text": "Round End: Create a Loose Thread.",
       "art": {
         "motif": "spiral",
         "hue": 310
@@ -1094,7 +1094,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Loose Thread in hand.",
+      "text": "When summoned: Create a Loose Thread.",
       "art": {
         "motif": "spiral",
         "hue": 295
@@ -1199,7 +1199,7 @@
           ]
         }
       ],
-      "text": "When you create a card, reduce its cost by 1. Round Start: Conjure a unit that costs 3 or less. Level up: you have created 16 cards.",
+      "text": "Cards you create cost 1 less. Round Start: Conjure a unit that costs 3 or less. Level up: 16 cards created.",
       "champion": true,
       "token": true,
       "art": {

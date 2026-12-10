@@ -31,7 +31,7 @@
           ]
         }
       ],
-      "text": "Edgeplay: When summoned: Grant the cards at the edges of your hand +1|+1. Level up: You've played 5 cards from an edge of your hand.",
+      "text": "When summoned: Edgeplay: The cards at your hand's edges get +1|+1. Level up: Play 5 cards from an edge.",
       "level_up": {
         "counter": "edge_plays",
         "at_least": 5,
@@ -76,7 +76,7 @@
           ]
         }
       ],
-      "text": "When you play a card from an edge of your hand: Deal 1 to the weakest enemy. Level up: You've played 10 cards from an edge of your hand.",
+      "text": "You play a card from an edge of your hand: 1 to the weakest enemy. Level up: 10 edge plays.",
       "level_up": {
         "counter": "edge_plays",
         "at_least": 10,
@@ -128,7 +128,7 @@
           ]
         }
       ],
-      "text": "When you play a card from an edge of your hand: Deal 2 to the weakest enemy and grant the cards at the edges of your hand +1|+0.",
+      "text": "You play a card from an edge of your hand: 2 to the weakest enemy, the edge cards get +1|+0.",
       "subtypes": [
         "gladiator"
       ],
@@ -461,7 +461,7 @@
           ]
         }
       ],
-      "text": "Deal 2 to an enemy. Edgeplay: Create a Dace in hand if you have none.",
+      "text": "Deal 2 to an enemy. Edgeplay: Create a Dace if you have none.",
       "champion_spell_of": "expansion1:dace",
       "rarity": "epic",
       "region": "Crimson Reach",

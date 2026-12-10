@@ -66,7 +66,7 @@
    "name": "Loose Sparks",
    "rarity": "common",
    "archetype": "spells",
-   "text": "Game Start: Create 2 Sparks in hand.",
+   "text": "Game Start: Create 2 Sparks.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -224,7 +224,7 @@
    "name": "Winding Key",
    "rarity": "common",
    "archetype": "countdown",
-   "text": "Game Start: Create a Ticking Shard in hand.",
+   "text": "Game Start: Create a Ticking Shard.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -569,7 +569,7 @@
    "name": "Second Wind",
    "rarity": "rare",
    "archetype": "revive",
-   "text": "Once per battle, when your Nexus first falls to half health, revive your 2 most recently dead allies.",
+   "text": "Once a battle, when your Nexus first falls to half, revive your 2 latest dead allies.",
    "abilities": [
     {
      "trigger": "nexus_half",
@@ -751,7 +751,7 @@
    "name": "Echoing Verse",
    "rarity": "epic",
    "archetype": "spells",
-   "text": "When you cast a spell, create a copy of it in hand that costs 1 less. Once per round.",
+   "text": "When you cast a spell, create a copy of it that costs 1 less. Once per round.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -773,7 +773,7 @@
    "name": "Masterwork Kit",
    "rarity": "epic",
    "archetype": "equipment",
-   "text": "Game Start: Create 2 Iron Edges in hand. Equipped allies get +2|+2 and Overwhelm.",
+   "text": "Game Start: Create 2 Iron Edges. Equipped allies get +2|+2 and Overwhelm.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -810,7 +810,7 @@
    "name": "White Silence",
    "rarity": "epic",
    "archetype": "frostbite",
-   "text": "Round Start: Frostbite the strongest enemy. Your first Frostbite each round deals 2 to the enemy Nexus.",
+   "text": "Round Start: Frostbite the strongest enemy. Your first Frostbite each round deals 2 to their Nexus.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1157,7 +1157,7 @@
    "name": "Titan's Stride",
    "rarity": "legendary",
    "archetype": "champion",
-   "text": "Your champions enter with +3|+3 and Overwhelm. When a champion attacks, grant all allies +2|+0 this round.",
+   "text": "Champions enter with +3|+3 and Overwhelm. When a champion attacks, allies +2|+0 this round.",
    "abilities": [
     {
      "trigger": "ally_summoned",

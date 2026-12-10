@@ -72,7 +72,7 @@
      ]
     }
    ],
-   "text": "When summoned: If you have another ally, grant me +1|+0.",
+   "text": "When summoned: If you have another ally, I get +1|+0.",
    "rarity": "common",
    "region": "Iron Dominion",
    "art": {
@@ -175,7 +175,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant your champions +0|+2 this round.",
+   "text": "Attack: Grant your champions +0|+2 this round.",
    "rarity": "common",
    "region": "Iron Dominion",
    "art": {
@@ -225,7 +225,7 @@
      }
     }
    ],
-   "text": "When I attack: The strongest enemy gets Vulnerable this round. When I kill a unit while attacking, Rally (once a round).",
+   "text": "Attack: Strongest enemy gets Vulnerable this round. Once a round, if I kill, Rally.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "art": {
@@ -329,7 +329,7 @@
      ]
     }
    ],
-   "text": "When I kill a unit, grant me +1|+0.",
+   "text": "When I kill a unit, I get +1|+0.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "art": {
@@ -508,7 +508,7 @@
      ]
     }
    ],
-   "text": "When summoned: Fill your board with Legion Soldiers. When I attack: Grant my other allies +1|+0 this round.",
+   "text": "When summoned: Fill your board with Legion Soldiers. Attack: Others +1|+0 this round.",
    "rarity": "legendary",
    "region": "Iron Dominion",
    "art": {
@@ -525,7 +525,7 @@
    "type": "spell",
    "cost": 2,
    "speed": "fast",
-   "text": "Grant your allies +0|+2 this round. If you have 4 or more allies, also grant them Tough this round.",
+   "text": "Allies get +0|+2 this round. With 4+ allies, they also get Tough this round.",
    "effects": [
     {
      "op": "buff",
@@ -763,7 +763,7 @@
      ]
     }
    ],
-   "text": "When summoned: If you have a champion on the board, grant me +1|+1.",
+   "text": "When summoned: If you have a champion on the board, I get +1|+1.",
    "rarity": "common",
    "region": "Iron Dominion",
    "art": {

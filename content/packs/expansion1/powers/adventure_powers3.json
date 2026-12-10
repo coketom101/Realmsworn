@@ -561,7 +561,7 @@
     "base:syn_assault",
     "base:syn_giants"
    ],
-   "text": "Each time an ally gains Sunder, it gains 1 more. When you summon an ally with 5 or more Power, give it 1 Sunder.",
+   "text": "Allies gain 1 more Sunder each time. Allies you summon with 5+ Power get 1 Sunder.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -608,7 +608,7 @@
     "base:syn_swarm",
     "base:syn_death"
    ],
-   "text": "Each time an ally gains Brood, it gains 1 more. When an ally with Brood dies, grant your strongest ally +1|+0.",
+   "text": "Allies gain 1 more Brood each time. When a Brood ally dies, strongest ally +1|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -861,7 +861,7 @@
     "base:syn_removal",
     "base:syn_empower"
    ],
-   "text": "Round Start: Your strongest ally casts a Reflection onto the enemy's board. When one shatters, grant your allies +1|+1.",
+   "text": "Round Start: Strongest ally casts a Reflection on the enemy board. When one shatters, allies +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1597,7 +1597,7 @@
     "base:syn_swarm",
     "base:syn_empower"
    ],
-   "text": "Game Start: Start the Wheel of seasons; your season-turn effects go off twice. When it turns, grant allies +2|+2.",
+   "text": "Game Start: Start the Wheel; season-turn effects go off twice. When it turns, allies +2|+2.",
    "abilities": [
     {
      "trigger": "game_start",

@@ -27,7 +27,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Study an enemy: create a copy of it in hand. It costs 1 less.",
+      "text": "Study an enemy: create a copy of it. It costs 1 less.",
       "effects": [
         {
           "op": "create_copy",
@@ -109,7 +109,7 @@
       "name": "Archive of Worlds",
       "type": "landmark",
       "cost": 2,
-      "text": "Round Start: The newest card in your hand costs 1 less. If you've Studied 3 or more enemies, draw 1 too.",
+      "text": "Round Start: Your newest card costs 1 less. If you've Studied 3+ enemies, draw 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -654,7 +654,7 @@
           ]
         }
       ],
-      "text": "When a Hive ally dies, every ally inherits its keywords and gets +1|+0. Level up: allies have inherited 8 times.",
+      "text": "A Hive ally dies: All allies inherit its keywords and get +1|+0. Level up: 8 inherits.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -813,7 +813,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant me +1|+0.",
+      "text": "Round Start: I get +1|+0.",
       "art": {
         "motif": "spiral",
         "hue": 50
@@ -993,7 +993,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your strongest ally +1|+0. Round End: If your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). Level up: 2 Ascensions.",
+      "text": "Round Start: Your strongest ally gets +1|+0. Round End: It Ascends if it has 6+ Power. Level up: 2 Ascensions.",
       "champion": true,
       "level_up": {
         "counter": "ascended",
@@ -1075,7 +1075,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your allies +1|+0. Round End: If your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). Level up: 5 Ascensions.",
+      "text": "Round Start: Allies get +1|+0. Round End: Your strongest ally Ascends at 6+ Power. Level up: 5 Ascensions.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1178,7 +1178,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your allies +1|+0. Round End: If your strongest ally has 6+ Power, it Ascends (Elusive and +0|+2). When an ally Ascends, draw 1.",
+      "text": "Round Start: Allies get +1|+0. Round End: Your strongest ally Ascends at 6+ Power. One Ascends: Draw 1.",
       "champion": true,
       "token": true,
       "art": {

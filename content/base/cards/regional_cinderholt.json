@@ -63,7 +63,7 @@
      ]
     }
    ],
-   "text": "When you equip an ally, grant me +1|+0.",
+   "text": "When you equip an ally, I get +1|+0.",
    "rarity": "common",
    "region": "Cinderholt",
    "art": {
@@ -131,7 +131,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus, give me Ember 1.",
+   "text": "Nexus Strike: Give me Ember 1.",
    "stacks": {
     "sunder": 1,
     "ember": 2
@@ -169,7 +169,7 @@
      ]
     }
    ],
-   "text": "Last Breath: Create a Second Dawn in hand.",
+   "text": "Last Breath: Create a Second Dawn.",
    "rarity": "rare",
    "region": "Cinderholt",
    "art": {
@@ -726,7 +726,7 @@
      ]
     }
    ],
-   "text": "When you discard a card, grant me +2|+0 this round.",
+   "text": "When you discard a card, I get +2|+0 this round.",
    "rarity": "common",
    "region": "Cinderholt",
    "art": {
@@ -762,7 +762,7 @@
      ]
     }
    ],
-   "text": "When I'm equipped: Grant me +0|+2.",
+   "text": "When I'm equipped: I get +0|+2.",
    "rarity": "rare",
    "region": "Cinderholt",
    "art": {

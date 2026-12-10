@@ -108,7 +108,7 @@
      "amount": 2
     }
    ],
-   "text": "Create a Signal Spire in hand. Advance your landmarks 2.",
+   "text": "Create a Signal Spire. Advance your landmarks 2.",
    "rarity": "rare",
    "region": "The Starfall",
    "support_of": "beyond:champ_ixa",
@@ -171,7 +171,7 @@
      }
     }
    ],
-   "text": "When you capture a unit, grant me +1|+1 and draw 1.",
+   "text": "When you capture a unit, I get +1|+1 and draw 1.",
    "rarity": "rare",
    "region": "The Starfall",
    "subtypes": [
@@ -829,7 +829,7 @@
      ]
     }
    ],
-   "text": "Round End: If you have unspent mana, grant me +1|+1.",
+   "text": "Round End: If you have unspent mana, I get +1|+1.",
    "rarity": "common",
    "region": "The Starfall",
    "subtypes": [
@@ -958,7 +958,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a copy of your weakest other ally in hand.",
+   "text": "When summoned: Create a copy of your weakest other ally.",
    "rarity": "common",
    "region": "The Starfall",
    "subtypes": [
@@ -987,7 +987,7 @@
      "amount": 1
     }
    ],
-   "text": "Create a copy of an ally in hand. Draw 1.",
+   "text": "Create a copy of an ally. Draw 1.",
    "rarity": "rare",
    "region": "The Starfall",
    "support_of": "beyond:champ_kessa",
@@ -1023,7 +1023,7 @@
      ]
     }
    ],
-   "text": "When an Ephemeral ally dies, grant me +1|+1.",
+   "text": "When an Ephemeral ally dies, I get +1|+1.",
    "rarity": "common",
    "region": "The Starfall",
    "subtypes": [
@@ -1120,7 +1120,7 @@
      "amount": 1
     }
    ],
-   "text": "Create a copy of the strongest enemy in hand. It costs 1 less.",
+   "text": "Create a copy of the strongest enemy. It costs 1 less.",
    "rarity": "rare",
    "region": "The Starfall",
    "support_of": "beyond:champ_ulshen",
@@ -1784,7 +1784,7 @@
      }
     }
    ],
-   "text": "When I strike the enemy Nexus, draw 1.",
+   "text": "Nexus Strike: Draw 1.",
    "rarity": "rare",
    "region": "The Moonward Isles",
    "subtypes": [
@@ -2734,7 +2734,7 @@
      ]
     }
    ],
-   "text": "When I kill a unit, grant me +1|+1.",
+   "text": "When I kill a unit, I get +1|+1.",
    "rarity": "rare",
    "region": "Hikari Academy",
    "subtypes": [
@@ -2758,7 +2758,7 @@
      "target": "strongest_enemy"
     }
    ],
-   "text": "Create a copy of the strongest enemy in hand.",
+   "text": "Create a copy of the strongest enemy.",
    "rarity": "rare",
    "region": "Hikari Academy",
    "support_of": "beyond:champ_hoshi",
@@ -2972,7 +2972,7 @@
      ]
     }
    ],
-   "text": "When an ally dies, grant me +1|+0.",
+   "text": "When an ally dies, I get +1|+0.",
    "rarity": "rare",
    "region": "Hikari Academy",
    "subtypes": [
@@ -3124,7 +3124,7 @@
      "duration": "permanent"
     }
    ],
-   "text": "Grant your allies +1|+1 for each other card you played this round, up to 2.",
+   "text": "Grant your allies +1|+1 per other card you played this round, up to 2.",
    "rarity": "rare",
    "region": "Hikari Academy",
    "support_of": "beyond:champ_koharu",
@@ -3170,7 +3170,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Training Frame in hand.",
+   "text": "When summoned: Create a Training Frame.",
    "rarity": "common",
    "region": "Hikari Academy",
    "subtypes": [
@@ -3982,7 +3982,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Light the Fuse in hand.",
+   "text": "When summoned: Create a Light the Fuse.",
    "rarity": "common",
    "region": "The Ashfall Frontier",
    "subtypes": [
@@ -4112,7 +4112,7 @@
      "count": 2
     }
    ],
-   "text": "Create 2 Gold Nuggets in hand.",
+   "text": "Create 2 Gold Nuggets.",
    "rarity": "common",
    "region": "The Ashfall Frontier",
    "support_of": "beyond:champ_jed",
@@ -4394,7 +4394,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant attacking allies +1|+1 this round.",
+   "text": "Attack: Grant attacking allies +1|+1 this round.",
    "rarity": "rare",
    "region": "The Ashfall Frontier",
    "subtypes": [
@@ -4884,7 +4884,7 @@
      ]
     }
    ],
-   "text": "When a Bounty enemy dies, grant me +2|+2.",
+   "text": "When a Bounty enemy dies, I get +2|+2.",
    "rarity": "rare",
    "region": "The Ashfall Frontier",
    "subtypes": [
@@ -5080,7 +5080,7 @@
      ]
     }
    ],
-   "text": "When you cast a spell, grant me +1|+0.",
+   "text": "When you cast a spell, I get +1|+0.",
    "rarity": "rare",
    "region": "The Ashfall Frontier",
    "subtypes": [
@@ -6090,7 +6090,7 @@
      ]
     }
    ],
-   "text": "When an ally dies, grant me +1|+1.",
+   "text": "When an ally dies, I get +1|+1.",
    "rarity": "rare",
    "region": "The Gaslit Veil",
    "subtypes": [
@@ -6298,7 +6298,7 @@
      ]
     }
    ],
-   "text": "When an ally dies, grant me +1|+0.",
+   "text": "When an ally dies, I get +1|+0.",
    "rarity": "common",
    "region": "The Gaslit Veil",
    "subtypes": [
@@ -6330,7 +6330,7 @@
      "card": "beyond:patchwork_horror"
     }
    ],
-   "text": "Grant an ally +2|+2. Create a Patchwork Horror in hand.",
+   "text": "Grant an ally +2|+2. Create a Patchwork Horror.",
    "rarity": "rare",
    "region": "The Gaslit Veil",
    "support_of": "beyond:champ_pike",
@@ -6360,7 +6360,7 @@
      ]
     }
    ],
-   "text": "Last Breath: Create a Patchwork Horror in hand.",
+   "text": "Last Breath: Create a Patchwork Horror.",
    "rarity": "rare",
    "region": "The Gaslit Veil",
    "subtypes": [
@@ -6388,7 +6388,7 @@
      "amount": 1
     }
    ],
-   "text": "Create a Patchwork Horror in hand. Draw 1.",
+   "text": "Create a Patchwork Horror. Draw 1.",
    "rarity": "common",
    "region": "The Gaslit Veil",
    "support_of": "beyond:champ_pike",
@@ -6434,7 +6434,7 @@
      "amount": 1
     }
    ],
-   "text": "Create a Canopic Jar in hand. Draw 1.",
+   "text": "Create a Canopic Jar. Draw 1.",
    "rarity": "common",
    "region": "The Gilded Necropolis",
    "support_of": "beyond:champ_mereku",
@@ -6496,7 +6496,7 @@
      "amount": 1
     }
    ],
-   "text": "Create 2 Canopic Jars in hand. Draw 1.",
+   "text": "Create 2 Canopic Jars. Draw 1.",
    "rarity": "rare",
    "region": "The Gilded Necropolis",
    "support_of": "beyond:champ_mereku",
@@ -6889,7 +6889,7 @@
      ]
     }
    ],
-   "text": "When you Foresee, grant me +1|+1.",
+   "text": "When you Foresee, I get +1|+1.",
    "rarity": "rare",
    "region": "The Gilded Necropolis",
    "subtypes": [
@@ -7131,7 +7131,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant your other attacking allies +1|+0 this round.",
+   "text": "Attack: Grant your other attacking allies +1|+0 this round.",
    "rarity": "rare",
    "region": "The Gilded Necropolis",
    "subtypes": [

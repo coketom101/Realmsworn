@@ -41,6 +41,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "content")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import synergy_buckets  # noqa: E402  (card_buckets: the same card rules as src/content/synergies.gd)
+import card_wording  # noqa: E402  (texts in the words tools/card_wording.py --fix gives them)
 
 ITEMS_FILE = os.path.join(CONTENT, "base", "items", "bonus_stars.json")
 POWERS_FILE = os.path.join(CONTENT, "base", "powers", "bonus_stars.json")
@@ -305,7 +306,7 @@ def build_items():
               "text": text}
         it.update(f)
         out.append(it)
-    return out
+    return [card_wording.reword(it, "items") for it in out]
 
 
 def build_powers():
@@ -313,7 +314,7 @@ def build_powers():
     for b, (name, text, abilities, look) in WONDER.items():
         out.append({"id": wonder_id(b), "name": name, "rarity": "legendary", "kind": "bonus_star", "weight": 0, "text": text,
                     "abilities": abilities})
-    return out
+    return [card_wording.reword(e, "powers") for e in out]
 
 
 # ---------------------------------------------------------------- loading

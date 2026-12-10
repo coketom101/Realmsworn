@@ -294,7 +294,7 @@
      ]
     }
    ],
-   "text": "When I kill a unit, grant me +2|+2.",
+   "text": "When I kill a unit, I get +2|+2.",
    "rarity": "rare",
    "region": "The Starfall",
    "subtypes": [
@@ -369,7 +369,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant attacking allies +1|+0 this round.",
+   "text": "Attack: Grant attacking allies +1|+0 this round.",
    "rarity": "common",
    "region": "The Starfall",
    "subtypes": [
@@ -666,7 +666,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create an Ink Sketch in hand.",
+   "text": "When summoned: Create an Ink Sketch.",
    "rarity": "common",
    "region": "The Moonward Isles",
    "subtypes": [
@@ -1570,7 +1570,7 @@
      ]
     }
    ],
-   "text": "When I attack: Deal 1 to the weakest enemy.",
+   "text": "Attack: Deal 1 to the weakest enemy.",
    "rarity": "common",
    "region": "The Ashfall Frontier",
    "subtypes": [
@@ -1701,7 +1701,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Gold Nugget in hand.",
+   "text": "When summoned: Create a Gold Nugget.",
    "rarity": "rare",
    "region": "The Ashfall Frontier",
    "subtypes": [
@@ -1869,7 +1869,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a random Tonic in hand.",
+   "text": "When summoned: Create a random Tonic.",
    "rarity": "common",
    "region": "The Ashfall Frontier",
    "subtypes": [
@@ -2014,7 +2014,7 @@
      ]
     }
    ],
-   "text": "Heal an ally 3 and grant it +1|+1. Create a random Tonic in hand.",
+   "text": "Heal an ally 3 and grant it +1|+1. Create a random Tonic.",
    "rarity": "rare",
    "region": "The Ashfall Frontier",
    "reward_pool": true,
@@ -2039,7 +2039,7 @@
      ]
     }
    ],
-   "text": "Round Start: Create a Gold Nugget in hand.",
+   "text": "Round Start: Create a Gold Nugget.",
    "rarity": "rare",
    "region": "The Ashfall Frontier",
    "reward_pool": true,
@@ -2265,7 +2265,7 @@
      ]
     }
    ],
-   "text": "When I block: Heal your Nexus 1.",
+   "text": "Block: Heal your Nexus 1.",
    "rarity": "common",
    "region": "The Gaslit Veil",
    "subtypes": [
@@ -2571,7 +2571,7 @@
      }
     }
    ],
-   "text": "When I strike the enemy Nexus, draw 1.",
+   "text": "Nexus Strike: Draw 1.",
    "rarity": "common",
    "region": "The Gaslit Veil",
    "subtypes": [
@@ -2854,7 +2854,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Canopic Jar in hand.",
+   "text": "When summoned: Create a Canopic Jar.",
    "rarity": "common",
    "region": "The Gilded Necropolis",
    "subtypes": [

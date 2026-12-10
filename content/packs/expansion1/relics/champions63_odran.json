@@ -5,7 +5,7 @@
       "id": "expansion1:relic_spirit_bone_rattle",
       "name": "Spirit-Bone Rattle",
       "rarity": "epic",
-      "text": "Odran only. Game Start: Every Spirit gains 1 Bond. Create a Call of the Owl in hand.",
+      "text": "Odran only. Game Start: Every Spirit gains 1 Bond. Create a Call of the Owl.",
       "abilities": [
         {
           "trigger": "game_start",

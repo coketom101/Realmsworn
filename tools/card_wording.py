@@ -9,8 +9,16 @@ them; run with --powers-only --star to hold that rewrite to the same rules):
       "Round Start:", "Round End:", "Last Breath:", "Game Start:" are headers with a colon, followed by a capital (the
       card sets a short phrase ending in ":" in bold, so the trigger stands out); longer conditions ("When an ally
       blocks, ...") take a comma.
-  R3  Short: at most MAX_LEN characters (MAX_LEN_CHAMPION for champions and their level-ups, whose card view has room).
+  R3  Short (2026-12-10, Thomas: "champion text is getting way too large on cards"): at most MAX_LEN characters for
+      cards, MAX_LEN_CHAMPION for champions and their levelled forms, MAX_LEN_OTHER for relics, items and powers.
+      Measured with tools/card_text_fit.gd on the real card frame: up to ~90 characters a card keeps its full letter
+      size, and past ~120 a champion's text panel climbs over the art (docs/card_text_length.md).
   R4  Plain words: no double spaces, no "Whenever" (say "When"), no "you may" where nothing is optional.
+  R5  Short forms (2026-12-10): the trigger headers of the unit itself are one word, as on LoR cards ("Attack:",
+      "Block:", "Strike:", "Nexus Strike:"; card_text.gd TERMS explains them on hover), "I get +1|+1" for
+      "Grant me +1|+1", "per" for "for each", "(once a round)", and "Create a X" means in your hand.
+  R6  Action keywords stay: a spell whose keyword names what it does (Unweave, Ripen, Harmonize...: the keyword's id
+      is one of its effect ops) keeps that keyword's sentence, since the spell's text is the only place that says it.
 
   python tools/card_wording.py            report (counts per rule, the longest texts)
   python tools/card_wording.py --fix      apply R1, R2 and R4 in the JSON files (R3 needs a person: see --long)
@@ -29,8 +37,10 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 KINDS = ("cards", "relics", "items", "powers")
-MAX_LEN = 120
-MAX_LEN_CHAMPION = 170
+MAX_LEN = 90             # cards
+MAX_LEN_CHAMPION = 115   # champions and their levelled forms
+MAX_LEN_OTHER = 100      # relics, items and powers (shown on medallion cards and in lists)
+LONG_CAP = 175           # nothing goes past this, not even LONG_OK or a "long" rewrite
 
 # R2: trigger wordings that mean the same as a canonical one
 TRIGGER_FIXES = [
@@ -45,7 +55,17 @@ TRIGGER_FIXES = [
     (r"\bAt the end of (?:each|the) round,\s*", "Round End: "),
     (r"\bAt Game Start,\s*", "Game Start: "),
     (r"\bWhen I (attack|block|die|strike|level up),\s*", r"When I \1: "),
-    (r"(^|\. )Attack:\s*", r"\1When I attack: "),
+]
+# R5: the short forms (applied after TRIGGER_FIXES, so "When I attack, deal" ends as "Attack: Deal")
+SHORT_FORMS = [
+    (r"\bWhen I strike the enemy Nexus[:,]\s*", "Nexus Strike: "),
+    (r"\bWhen I attack:\s*", "Attack: "),
+    (r"\bWhen I block:\s*", "Block: "),
+    (r"\bWhen I strike:\s*", "Strike: "),
+    (r"\b[Gg]rant me ([+-]\d+\|[+-]\d+)", r"I get \1"),
+    (r"\(once per round\)", "(once a round)"),
+    (r"\b([Cc]reate (?:a|an|\d+|two|three) (?:(?! and |, | to )[^.;:()])*?) in hand\b", r"\1"),
+    (r"(?<=[a-z0-9|]) for (?:each|every) ", " per "),
 ]
 # R4: plain words
 PLAIN_FIXES = [
@@ -55,40 +75,9 @@ PLAIN_FIXES = [
 ]
 # Texts allowed past their length limit, with the reason (a person decided they cannot get shorter).
 LONG_OK = {
-    # The Forgotten One (2026-12-09): forms name their dogs, Rugs, Spots or Lab Bench move plus the level-up
-    "forgotten:emberlyn": "summons both dogs, their Devoted and the Protective strike",
-    "forgotten:emberlyn_2": "Devoted, the Protective strike and bringing the dogs back",
-    "forgotten:emberlyn_3": "Devoted with Challenger, the Protective strike and bringing the dogs back",
-    "forgotten:jarek": "Rugs, the Barrier shield and its growth",
-    "forgotten:jarek_2": "the Barrier shield, Rugs and the growth on a broken Barrier",
-    "forgotten:juleth": "her first Spot, the Round Start Spot and the Telling Off",
-    "forgotten:juleth_2": "two Spots, Vulnerable on a sprung Spot and the Telling Off",
-    "forgotten:juleth_3": "Spots that never fade, their burst and the Telling Off",
-    "forgotten:professor": "the Notebook, the study and the Lab Bench move",
-    "forgotten:drystan_2": "Evelune's return, the Lesson growth and cheaper Lessons",
-    # 2026-12-10 buffs (thread "Strengthen The Forgotten One champions"): each form gained a line
-    "forgotten:jalena": "her Round Start point, the Nexus hit when an Insisted enemy dies and the level-up",
-    "forgotten:jalena_2": "her harder point, cheaper Luxuries, the Nexus hit and the level-up",
-    "forgotten:jalena_3": "Insisted on every enemy, cheaper Luxuries and growth plus a Nexus hit on a death",
-    "forgotten:professor_2": "the study, the Round Start damage, the Lab Bench move and the level-up",
-    "forgotten:professor_3": "the study, the Round Start damage, Antidote and the Grand Formula move",
-    "forgotten:drystan_3": "Evelune's return, the Lesson growth with a new Lesson and cheaper Lessons",
-    "expansion1:hrimgard": "the colossus's burial needs its count, its floor of 3 and its awake form (Thyra, 2026-12-07)",
-    "expansion1:hrimgard_awake": "the burial and the two-part win (Thyra, 2026-12-07)",
-    "expansion1:chime": "names the six blessings a Chime can give (Celandine, 2026-12-07)",
-    "base:garrow": "lone-ally clauses for Round Start and block (Avalanche rework, 2026-12-07)",
-    "base:garrow_2": "lone-ally clauses for Round Start, attack and block (Avalanche rework, 2026-12-07)",
-    "base:garrow_3": "lone-ally clauses for Round Start, attack and block (Avalanche rework, 2026-12-07)",
-    "expansion1:almer": "names what each of the four seasons does",
-    "expansion1:almer_3": "names what each of the four seasons does",
-    "expansion1:talisman": "the rarity roll is the whole card",
-    "expansion1:power_the_table": "the rules of the Table (Jackpot and Bust) in one place",
+    # Texts over their limit that have no hand rewrite. Hand rewrites that stay over the limit carry their reason in
+    # tools/card_wording_rewrites.json ("long"). Nothing passes LONG_CAP.
     "expansion1:power_the_door": "lists the seven sigils and what marks each",
-    # Nightmare final bosses of tools/set_adventures2.py: three phases (Round Start, half and a quarter health).
-    "beyond:boss_voice_of_the_moot": "three boss phases",
-    "beyond:boss_endless_lullaby": "three boss phases",
-    "beyond:boss_every_copy_at_once": "three boss phases",
-    "beyond:boss_spine_awakens": "three boss phases",
 }
 # Hand-written shorter texts (R3): id -> {"old", "new"}. --fix puts "new" in only while the text is still "old", so a
 # batch script that redesigns a card is never overwritten with words for the old design.
@@ -159,42 +148,105 @@ def _rewrites():
 def fixed_text(e, names, kind="cards", rewrites=None):
     text = e["text"]
     r = (rewrites or {}).get(e.get("id"))
-    if r and r.get("old") == text:
+    if r and text in _olds(r):
         text = r["new"]
+    text = _auto(text, e, names, kind)
+    if r and text in _olds(r):
+        text = _auto(r["new"], e, names, kind)
+    return text
+
+
+_SHARED = {}
+
+
+def reword(entry, kind):
+    """For the tools that write entries themselves (through everywhere_pass.convert and a few others): puts the words
+    --fix would give in place, so their --check stays in step with the content. Star powers are left alone."""
+    if kind == "powers" and entry.get("kind") == "star_power":
+        return entry
+    if not isinstance(entry.get("text"), str) or entry["text"] == "":
+        return entry
+    if "names" not in _SHARED:
+        _SHARED["names"] = keyword_names()
+        _SHARED["rewrites"] = _rewrites()
+    entry["text"] = fixed_text(entry, _SHARED["names"], kind, _SHARED["rewrites"])
+    return entry
+
+
+def long_ok(id, rewrites=None):
+    """May this text go past its limit (up to LONG_CAP)? Only LONG_OK entries and hand rewrites marked "long": a dense
+    kit that was already cut as far as it goes without losing a part or the level-up (2026-12-10)."""
+    r = (rewrites if rewrites is not None else _rewrites()).get(id) or {}
+    return id in LONG_OK or bool(r.get("long"))
+
+
+def _olds(r):
+    """A rewrite's "old" is one text or a list of them (the batch script's words and those after earlier passes)."""
+    return r["old"] if isinstance(r.get("old"), list) else [r.get("old")]
+
+
+def action_keywords(e):
+    """R6: a spell's keywords that name one of its own effect ops (the keyword is what the spell does)."""
+    if e.get("type") != "spell":
+        return set()
+    ops = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            if "op" in x:
+                ops.add(str(x["op"]))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(e.get("effects", []))
+    return {k for k in e.get("keywords", []) or [] if str(k).split(":")[-1] in ops}
+
+
+def _auto(text, e, names, kind):
+    """The automatic rules R1, R2, R4 and R5."""
     if kind == "cards":
         # relics, items and powers list the keywords they GIVE, so their text must keep naming them
-        own = own_keyword_names(e, names)
+        own = own_keyword_names({"keywords": [k for k in e.get("keywords", []) or [] if k not in action_keywords(e)]},
+                                names)
         kept = [s for s in _sentences(text) if not repeats_keywords(s, own)]
         text = " ".join(kept)
-    for pat, rep in TRIGGER_FIXES + PLAIN_FIXES:
+    for pat, rep in TRIGGER_FIXES + SHORT_FORMS + PLAIN_FIXES:
         text = re.sub(pat, rep, text)
     # a header's next word starts with a capital ("When summoned: Deal 2")
-    text = re.sub(r"(When summoned|When played|Round Start|Round End|Last Breath|Game Start|When I attack|When I block"
-                  r"|When I die|When I strike|When I level up): ([a-z])",
+    text = re.sub(r"(When summoned|When played|Round Start|Round End|Last Breath|Game Start|Nexus Strike|Attack|Block"
+                  r"|When I die|Strike|When I level up): ([a-z])",
                   lambda m: m.group(1) + ": " + m.group(2).upper(), text)
     return text.strip()
 
 
-def limit_of(e):
-    champ = e.get("champion") or e.get("supertype") == "champion" or bool(re.search(r"_(2|3|l2|l3)$", str(e.get("id", ""))) and e.get("champion"))
+def limit_of(e, kind=None):
+    if kind is None:   # callers that hold only the entry (everywhere_pass): cards have a type and a cost
+        kind = "cards" if "type" in e and "cost" in e else "other"
+    if kind != "cards":
+        return MAX_LEN_OTHER
+    champ = e.get("champion") or e.get("supertype") == "champion"
     return MAX_LEN_CHAMPION if champ else MAX_LEN
 
 
 def problems(star=False):
     names = keyword_names()
+    rewrites = _rewrites()
     out = {"R1": [], "R2": [], "R3": [], "R4": []}
     for f, kind, e in entries(star):
         t = e["text"]
-        own = own_keyword_names(e, names) if kind == "cards" else []
+        own = own_keyword_names({"keywords": [k for k in e.get("keywords", []) or [] if k not in action_keywords(e)]},
+                                names) if kind == "cards" else []
         r1 = any(repeats_keywords(s, own) for s in _sentences(t))
         r4 = any(re.search(p, t) for p, _ in PLAIN_FIXES)
         if r1:
             out["R1"].append(e["id"])
         if r4:
             out["R4"].append(e["id"])
-        if any(re.search(p, t) for p, _ in TRIGGER_FIXES) or (not r1 and not r4 and fixed_text(e, names, kind) != t):
+        if any(re.search(p, t) for p, _ in TRIGGER_FIXES + SHORT_FORMS) or (not r1 and not r4 and fixed_text(e, names, kind) != t):
             out["R2"].append(e["id"])
-        if len(t) > limit_of(e) and e["id"] not in LONG_OK:
+        if len(t) > LONG_CAP or (len(t) > limit_of(e, kind) and not long_ok(e["id"], rewrites)):
             out["R3"].append((len(t), e["id"], kind, os.path.relpath(f, ROOT)))
     out["R3"].sort(reverse=True)
     return out

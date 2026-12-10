@@ -362,7 +362,7 @@
       "id": "expansion1:power_wind_through_the_chimes",
       "name": "Wind Through the Chimes",
       "rarity": "rare",
-      "text": "When you summon an ally: Shuffle 1 Chime, +1 per 6 Power and Health, into your deck. Doubled after 8 ring.",
+      "text": "Allies you summon shuffle 1 Chime (+1 per 6 Power and Health) into your deck. Doubled after 8 ring.",
       "abilities": [
         {
           "trigger": "ally_summoned",

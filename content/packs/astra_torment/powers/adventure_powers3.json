@@ -11,7 +11,7 @@
     "base:syn_removal",
     "base:syn_bulwark"
    ],
-   "text": "When you summon a champion, grant it Spite (when your Nexus takes damage, deal 1 to the enemy Nexus).",
+   "text": "Champions you summon get Spite (when your Nexus takes damage, deal 1 to the enemy Nexus).",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -45,7 +45,7 @@
    "synergies": [
     "base:syn_removal"
    ],
-   "text": "When you summon a champion, grant it Execute (each Round End it kills every enemy with 1 Health or less).",
+   "text": "Champions you summon get Execute (each Round End it kills every enemy with 1 Health or less).",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -292,7 +292,7 @@
    "synergies": [
     "base:syn_thievery"
    ],
-   "text": "When you steal a card or unit, deal 2 to the strongest enemy and the enemy Nexus, and grant your weakest ally +1|+1.",
+   "text": "When you steal a card or unit: 2 to the strongest enemy and their Nexus, weakest ally +1|+1.",
    "abilities": [
     {
      "trigger": "you_steal",

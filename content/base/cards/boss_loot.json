@@ -69,7 +69,7 @@
           ]
         }
       ],
-      "text": "When I attack: Deal 1 to my other allies, then grant them +2|+0 this round.",
+      "text": "Attack: Deal 1 to my other allies, then grant them +2|+0 this round.",
       "rarity": "legendary",
       "region": "Crimson Reach",
       "loot": true,
@@ -180,7 +180,7 @@
           ]
         }
       ],
-      "text": "When summoned: Frostbite the 2 strongest enemies. Round Start: Frostbite the strongest enemy.",
+      "text": "When summoned: Frostbite the 2 strongest enemies. Round Start: Frostbite the strongest.",
       "rarity": "legendary",
       "region": "Frostmere",
       "loot": true,
@@ -241,7 +241,7 @@
           ]
         }
       ],
-      "text": "Round Start: Gain 1 spell mana and reduce the cost of the costliest card in your hand by 1.",
+      "text": "Round Start: Gain 1 spell mana. Your costliest card in hand costs 1 less.",
       "rarity": "legendary",
       "region": "Gearhaven",
       "loot": true,
@@ -530,7 +530,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, grant me +1|+1. Round Start: Gain 1 spell mana.",
+      "text": "When you cast a spell, I get +1|+1. Round Start: Gain 1 spell mana.",
       "rarity": "legendary",
       "region": "Starweald",
       "loot": true,

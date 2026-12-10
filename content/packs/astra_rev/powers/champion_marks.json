@@ -353,7 +353,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Grant all allies +1|+0 for every 3 rounds played.",
+   "text": "Round Start: Grant all allies +1|+0 per 3 rounds played.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -473,7 +473,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Deal 1 to the strongest enemy follower for each 3 Void Shards.",
+   "text": "Round Start: Deal 1 to the strongest enemy follower per 3 Void Shards.",
    "abilities": [
     {
      "trigger": "round_start",

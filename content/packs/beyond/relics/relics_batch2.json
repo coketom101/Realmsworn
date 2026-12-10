@@ -27,7 +27,7 @@
       "rarity": "common",
       "archetype": "landmarks",
       "universal": true,
-      "text": "Game Start: Create a Tuning Shard in hand.",
+      "text": "Game Start: Create a Tuning Shard.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -406,7 +406,7 @@
       "rarity": "epic",
       "archetype": "study",
       "universal": true,
-      "text": "Round Start: Create a copy of the strongest enemy in hand. It is Fleeting.",
+      "text": "Round Start: Create a copy of the strongest enemy. It is Fleeting.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -535,7 +535,7 @@
       "rarity": "common",
       "archetype": "blossom",
       "universal": true,
-      "text": "Game Start: Create a Scatter the Petals in hand.",
+      "text": "Game Start: Create a Scatter the Petals.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -897,7 +897,7 @@
       "rarity": "epic",
       "archetype": "foxfire",
       "universal": true,
-      "text": "Game Start: Enemies gain 1 more Foxfire each time. When you summon an ally, light 1 Foxfire on a random enemy.",
+      "text": "Game Start: Enemies gain 1 more Foxfire each time. Allies you summon light 1 Foxfire on an enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1341,7 +1341,7 @@
       "rarity": "rare",
       "archetype": "kindle",
       "universal": true,
-      "text": "Round Start: Create a Fleeting Light Signal in hand.",
+      "text": "Round Start: Create a Fleeting Light Signal.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1544,7 +1544,7 @@
       "rarity": "legendary",
       "archetype": "champion",
       "universal": true,
-      "text": "When you play a card, grant your champions +1|+0. Round Start: Grant your champions Everywhere +0|+2.",
+      "text": "When you play a card, champions get +1|+0. Round Start: Champions get Everywhere +0|+2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -1612,7 +1612,7 @@
       "rarity": "common",
       "archetype": "prospect",
       "universal": true,
-      "text": "Game Start: Create a Gold Nugget in hand.",
+      "text": "Game Start: Create a Gold Nugget.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1908,7 +1908,7 @@
       "rarity": "epic",
       "archetype": "fuse",
       "universal": true,
-      "text": "Game Start: Each time an ally gains Fuse, it gains 1 more. Round Start: Give your weakest ally Fuse 1.",
+      "text": "Game Start: Allies gain 1 more Fuse each time. Round Start: Give your weakest ally Fuse 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1946,7 +1946,7 @@
       "rarity": "epic",
       "archetype": "venom",
       "universal": true,
-      "text": "Game Start: Each time an enemy gains Venom, it gains 1 more. When an ally attacks, give the weakest enemy 1 Venom.",
+      "text": "Game Start: Enemies gain 1 more Venom each time. When an ally attacks, weakest enemy gets 1 Venom.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2151,7 +2151,7 @@
       "rarity": "common",
       "archetype": "lockdown",
       "universal": true,
-      "text": "Game Start: Create a Holy Water in hand.",
+      "text": "Game Start: Create a Holy Water.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2590,7 +2590,7 @@
       "rarity": "legendary",
       "archetype": "death",
       "universal": true,
-      "text": "When an enemy follower dies, summon an Ephemeral copy of it on your side. Your Ephemeral allies have +2|+0.",
+      "text": "When an enemy follower dies, summon an Ephemeral copy of it. Ephemeral allies have +2|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -2987,7 +2987,7 @@
       "rarity": "epic",
       "archetype": "sandglass",
       "universal": true,
-      "text": "Game Start: Each time an ally gains Sandglass, it gains 1 more. Round Start: Give all allies 1 Sandglass.",
+      "text": "Game Start: Allies gain 1 more Sandglass each time. Round Start: Give all allies 1 Sandglass.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3134,7 +3134,7 @@
       "rarity": "legendary",
       "archetype": "empower",
       "universal": true,
-      "text": "When you summon an ally, grant it a random keyword: Quick Attack, Tough, Overwhelm, Lifesteal or Elusive.",
+      "text": "Allies you summon get a random keyword: Quick Attack, Tough, Overwhelm, Lifesteal or Elusive.",
       "abilities": [
         {
           "trigger": "ally_summoned",

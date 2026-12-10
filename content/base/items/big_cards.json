@@ -10,7 +10,7 @@
         "champion"
       ],
       "archetype": "big_cards",
-      "text": "When summoned: Deal 2 to all enemies and grant me +2|+0.",
+      "text": "When summoned: Deal 2 to all enemies and I get +2|+0.",
       "min_cost": 6,
       "abilities": [
         {
@@ -67,7 +67,7 @@
         "champion"
       ],
       "archetype": "big_cards",
-      "text": "Overwhelm. When I attack: Stun the strongest enemy.",
+      "text": "Overwhelm. Attack: Stun the strongest enemy.",
       "min_cost": 6,
       "keywords": [
         "overwhelm"
@@ -149,7 +149,7 @@
         "unit"
       ],
       "archetype": "big_cards",
-      "text": "When I strike the enemy Nexus: Refill 3 mana.",
+      "text": "Nexus Strike: Refill 3 mana.",
       "min_cost": 6,
       "abilities": [
         {
@@ -172,7 +172,7 @@
         "champion"
       ],
       "archetype": "big_cards",
-      "text": "When I block: Grant me +2|+4 this round.",
+      "text": "Block: I dig in for +2|+4 this round.",
       "min_cost": 6,
       "abilities": [
         {

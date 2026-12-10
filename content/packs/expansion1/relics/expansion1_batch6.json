@@ -28,7 +28,7 @@
       "id": "expansion1:relic_readers_baton",
       "name": "Reader's Baton",
       "rarity": "epic",
-      "text": "Corisande only. When one of your Gambits comes true, deal 2 to the enemy Nexus and grant your champions +1|+1.",
+      "text": "Corisande only. When your Gambit comes true, 2 to the enemy Nexus and champions get +1|+1.",
       "abilities": [
         {
           "trigger": "gambit_pays",

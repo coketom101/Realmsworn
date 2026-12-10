@@ -5,7 +5,7 @@
       "id": "beyond:relic_listening_shell",
       "name": "Listening Shell",
       "rarity": "epic",
-      "text": "Ul-Shen only. When you summon an ally, Study the weakest enemy (create a copy of it in hand).",
+      "text": "Ul-Shen only. When you summon an ally, Study the weakest enemy (create a copy of it).",
       "abilities": [
         {
           "trigger": "ally_summoned",

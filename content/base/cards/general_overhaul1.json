@@ -27,7 +27,7 @@
      ]
     }
    ],
-   "text": "When summoned: Deal 1 to me and grant me +2|+0.",
+   "text": "When summoned: Deal 1 to me and I get +2|+0.",
    "rarity": "common",
    "region": "Crimson Reach",
    "subtypes": [
@@ -338,7 +338,7 @@
      ]
     }
    ],
-   "text": "When summoned: If you have another Soldier, grant me +1|+2.",
+   "text": "When summoned: If you have another Soldier, I get +1|+2.",
    "rarity": "common",
    "region": "Iron Dominion",
    "subtypes": [
@@ -448,7 +448,7 @@
      ]
     }
    ],
-   "text": "When I attack: I get +1|+0 this round for each Knight you have.",
+   "text": "Attack: I get +1|+0 this round per Knight you have.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "subtypes": [
@@ -678,7 +678,7 @@
      ]
     }
    ],
-   "text": "When an enemy is Frostbitten, grant me +1|+0.",
+   "text": "When an enemy is Frostbitten, I get +1|+0.",
    "rarity": "common",
    "region": "Frostmere",
    "subtypes": [
@@ -779,7 +779,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus: Frostbite the strongest enemy.",
+   "text": "Nexus Strike: Frostbite the strongest enemy.",
    "rarity": "common",
    "region": "Frostmere",
    "subtypes": [
@@ -923,7 +923,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Fleeting Spark in hand.",
+   "text": "When summoned: Create a Fleeting Spark.",
    "rarity": "common",
    "region": "Gearhaven",
    "subtypes": [
@@ -1001,7 +1001,7 @@
      ]
     }
    ],
-   "text": "When I survive damage, grant me +1|+1.",
+   "text": "When I survive damage, I get +1|+1.",
    "rarity": "common",
    "region": "Gearhaven",
    "subtypes": [
@@ -1305,7 +1305,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant me Ember 1.",
+   "text": "Attack: Grant me Ember 1.",
    "rarity": "common",
    "region": "Cinderholt",
    "subtypes": [
@@ -1609,7 +1609,7 @@
      ]
     }
    ],
-   "text": "When another ally dies, grant me +1|+1.",
+   "text": "When another ally dies, I get +1|+1.",
    "rarity": "common",
    "region": "Hollowfen",
    "subtypes": [
@@ -1680,7 +1680,7 @@
      ]
     }
    ],
-   "text": "When summoned: Kill your weakest other ally, then grant me +3|+3.",
+   "text": "When summoned: Kill your weakest other ally, then I get +3|+3.",
    "rarity": "rare",
    "region": "Hollowfen",
    "subtypes": [
@@ -1852,7 +1852,7 @@
      }
     }
    ],
-   "text": "When I strike the enemy Nexus: Draw 1.",
+   "text": "Nexus Strike: Draw 1.",
    "rarity": "common",
    "region": "Saltspire",
    "subtypes": [
@@ -2129,7 +2129,7 @@
      ]
     }
    ],
-   "text": "When you cast a spell, grant me +1|+1.",
+   "text": "When you cast a spell, I get +1|+1.",
    "rarity": "common",
    "region": "Starweald",
    "subtypes": [

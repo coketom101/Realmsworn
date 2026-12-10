@@ -280,7 +280,7 @@
      }
     }
    ],
-   "text": "When summoned: Corrupt the strongest enemy. When a Corrupted enemy dies, draw 1. Once each round.",
+   "text": "When summoned: Corrupt the strongest enemy. When a Corrupted enemy dies, draw 1 a round.",
    "rarity": "common",
    "region": "Hollowfen",
    "art": {
@@ -313,7 +313,7 @@
      ]
     }
    ],
-   "text": "When I attack: Stun the weakest enemy.",
+   "text": "Attack: Stun the weakest enemy.",
    "rarity": "rare",
    "region": "Hollowfen",
    "art": {
@@ -348,7 +348,7 @@
      ]
     }
    ],
-   "text": "When an ally dies, grant me +1|+0.",
+   "text": "When an ally dies, I get +1|+0.",
    "stacks": {
     "brood": 2
    },
@@ -484,7 +484,7 @@
      ]
     }
    ],
-   "text": "When summoned: Revive your 2 most recently dead allies. Last Breath: Give all enemies Wither 1.",
+   "text": "When summoned: Revive your 2 latest dead allies. Last Breath: Give all enemies Wither 1.",
    "rarity": "legendary",
    "region": "Hollowfen",
    "art": {
@@ -636,7 +636,7 @@
    "name": "Charnel Pit",
    "type": "landmark",
    "cost": 2,
-   "text": "When an ally dies, advance your landmarks 1. Countdown 4: Revive your 2 most recently dead allies.",
+   "text": "When an ally dies, advance landmarks 1. Countdown 4: Revive your 2 latest dead allies.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -707,7 +707,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus, summon a Wisp.",
+   "text": "Nexus Strike: Summon a Wisp.",
    "rarity": "common",
    "region": "Hollowfen",
    "art": {
@@ -780,7 +780,7 @@
      ]
     }
    ],
-   "text": "When I attack: Give the weakest enemy Wither 1.",
+   "text": "Attack: Give the weakest enemy Wither 1.",
    "rarity": "common",
    "region": "Hollowfen",
    "art": {

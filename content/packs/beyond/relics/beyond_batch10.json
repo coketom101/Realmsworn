@@ -5,7 +5,7 @@
       "id": "beyond:relic_lucky_wristband",
       "name": "Lucky Wristband",
       "rarity": "epic",
-      "text": "Koharu only. Round Start: Create a Fleeting Quick Pass in hand.",
+      "text": "Koharu only. Round Start: Create a Fleeting Quick Pass.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -25,7 +25,7 @@
       "id": "beyond:relic_club_wrench",
       "name": "Club Wrench",
       "rarity": "epic",
-      "text": "Takumi only. Round Start: Create a Fleeting Training Frame in hand.",
+      "text": "Takumi only. Round Start: Create a Fleeting Training Frame.",
       "abilities": [
         {
           "trigger": "round_start",

@@ -425,7 +425,7 @@
    "rarity": "epic",
    "archetype": "swarm",
    "universal": true,
-   "text": "Round Start: With 4 or more allies the show begins: all allies get +1|+0 this round and your weakest +1|+1 for good.",
+   "text": "Round Start: With 4+ allies, all allies get +1|+0 this round and your weakest +1|+1 for good.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -509,7 +509,7 @@
    "rarity": "legendary",
    "archetype": "pop",
    "universal": true,
-   "text": "Round Start: Summon a Balloon of your strongest ally. When a Balloon pops, grant all allies +1|+0 this round.",
+   "text": "Round Start: Summon a Balloon of your strongest ally. When a Balloon pops, allies +1|+0 this round.",
    "abilities": [
     {
      "trigger": "round_start",

@@ -61,7 +61,7 @@
       "id": "beyond:relic_gold_pan",
       "name": "Battered Gold Pan",
       "rarity": "epic",
-      "text": "Jed only. Round Start: Create a Fleeting Gold Nugget in hand.",
+      "text": "Jed only. Round Start: Create a Fleeting Gold Nugget.",
       "abilities": [
         {
           "trigger": "round_start",

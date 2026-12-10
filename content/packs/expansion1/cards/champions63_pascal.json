@@ -126,7 +126,7 @@
           ]
         }
       ],
-      "text": "Round Start: Reprise your last 2 spells, costing 1 less. When you cast a spell: Grant me +1|+0.",
+      "text": "Round Start: Reprise your last 2 spells, costing 1 less. When you cast a spell: I get +1|+0.",
       "subtypes": [
         "pirate"
       ],
@@ -274,7 +274,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0.",
+      "text": "When you cast a spell: I get +1|+0.",
       "rarity": "common",
       "region": "Saltspire",
       "subtypes": [
@@ -491,7 +491,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell: Grant me +1|+0 this round.",
+      "text": "When you cast a spell: I get +1|+0 this round.",
       "rarity": "common",
       "region": "Saltspire",
       "subtypes": [

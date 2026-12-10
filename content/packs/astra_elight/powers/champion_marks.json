@@ -416,7 +416,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: If your Nexus is at half health or less, grant all allies +2|+2 and Overwhelm this round.",
+   "text": "Round Start: If your Nexus is at half or less, allies get +2|+2 and Overwhelm this round.",
    "abilities": [
     {
      "trigger": "round_start",

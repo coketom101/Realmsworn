@@ -267,7 +267,7 @@
    "id": "base:foe_long_night",
    "name": "The Long Night",
    "rarity": "legendary",
-   "text": "Nightmare elite. Round Start: Frostbite all enemies. When you Frostbite an enemy, deal 1 to the enemy Nexus.",
+   "text": "Nightmare elite. Round Start: Frostbite all enemies. Each Frostbite deals 1 to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -576,7 +576,7 @@
    "id": "base:foe_colossus_wakes",
    "name": "The Colossus Wakes",
    "rarity": "legendary",
-   "text": "Nightmare elite. Game Start: Gain 2 mana gems. When you summon an ally, grant it +2|+2 and Overwhelm.",
+   "text": "Nightmare elite. Game Start: Gain 2 mana gems. Allies you summon get +2|+2 and Overwhelm.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -653,7 +653,7 @@
    "id": "base:foe_black_sails",
    "name": "Black Sails",
    "rarity": "epic",
-   "text": "Enemy power. When an ally attacks, grant it +1|+0 this round. When an ally strikes the enemy Nexus, draw 1.",
+   "text": "Enemy power. Attackers get +1|+0 this round. When an ally strikes the enemy Nexus, draw 1.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -731,7 +731,7 @@
    "id": "base:foe_tide_of_knives",
    "name": "Tide of Knives",
    "rarity": "legendary",
-   "text": "Nightmare elite. When an ally strikes the enemy Nexus, deal 1 to it again and grant all allies +1|+0.",
+   "text": "Nightmare elite. When an ally strikes the enemy Nexus, deal 1 to it again; allies +1|+0.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -799,7 +799,7 @@
    "id": "base:foe_starwoven",
    "name": "Starwoven",
    "rarity": "epic",
-   "text": "Enemy power. Round Start: Gain 2 spell mana. When you cast a spell, grant all allies +1|+0 this round.",
+   "text": "Enemy power. Round Start: Gain 2 spell mana. When you cast a spell, allies +1|+0 this round.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1012,7 +1012,7 @@
    "id": "base:foe_night_without_end",
    "name": "Night Without End",
    "rarity": "legendary",
-   "text": "Nightmare elite. Round Start: Revive your two most recently dead allies. When an ally dies, deal 1 to the enemy Nexus.",
+   "text": "Nightmare elite. Round Start: Revive your 2 latest dead. When an ally dies, 1 to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1157,7 +1157,7 @@
    "id": "base:foe_red_tide",
    "name": "The Red Tide",
    "rarity": "legendary",
-   "text": "Nightmare elite. Round Start: Drain 2 from the enemy Nexus. When you summon an ally, grant it Lifesteal and +1|+0.",
+   "text": "Nightmare elite. Round Start: Drain 2 from the enemy Nexus. Allies you summon get Lifesteal, +1|+0.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1407,7 +1407,7 @@
    "id": "base:foe_grand_mechanism",
    "name": "Grand Mechanism",
    "rarity": "epic",
-   "text": "Enemy power. Round Start: Advance your landmarks 1. When an allied countdown ends, deal 2 to the enemy Nexus.",
+   "text": "Enemy power. Round Start: Advance your landmarks 1. When your countdown ends, 2 to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1546,7 +1546,7 @@
    "id": "base:foe_master_forge",
    "name": "Master Forge",
    "rarity": "epic",
-   "text": "Enemy power. Round Start: Give the costliest unit in your hand a Masterwork. When you equip an ally, grant it +1|+1.",
+   "text": "Enemy power. Round Start: Your costliest unit in hand gets a Masterwork. Equipped allies get +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1848,7 +1848,7 @@
    "id": "base:foe_iron_legion",
    "name": "The Iron Legion",
    "rarity": "epic",
-   "text": "Enemy power. When you summon an ally, grant it Challenger and +1|+0. Round Start: Summon a Shieldwall Recruit.",
+   "text": "Enemy power. Allies you summon get Challenger and +1|+0. Round Start: Summon a Shieldwall Recruit.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2004,7 +2004,7 @@
    "id": "base:foe_hollow_archive",
    "name": "Hollow Archive",
    "rarity": "epic",
-   "text": "Enemy power. Round Start: Discard the top card of the enemy deck, deal 2 to the enemy Nexus and draw 1.",
+   "text": "Enemy power. Round Start: Discard the enemy's top deck card, 2 to the enemy Nexus, draw 1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2077,7 +2077,7 @@
    "id": "base:foe_blank_page",
    "name": "The Blank Page",
    "rarity": "legendary",
-   "text": "Nightmare elite. Round Start: The enemy discards their costliest card. Discard the top 2 cards of the enemy deck.",
+   "text": "Nightmare elite. Round Start: The enemy discards their costliest card and their top 2 deck cards.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2147,7 +2147,7 @@
    "id": "base:foe_wild_hunt",
    "name": "The Wild Hunt",
    "rarity": "epic",
-   "text": "Enemy power. When an ally kills a unit, grant all allies +1|+0. Round Start: Deal 1 to the weakest enemy.",
+   "text": "Enemy power. When an ally kills a unit, allies +1|+0. Round Start: 1 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "ally_kills",
@@ -2243,7 +2243,7 @@
    "id": "base:foe_endless_hunt",
    "name": "The Endless Hunt",
    "rarity": "legendary",
-   "text": "Nightmare elite. Round Start: Deal 2 to the weakest enemy. When an ally kills a unit, grant all allies +1|+1.",
+   "text": "Nightmare elite. Round Start: 2 to the weakest enemy. When an ally kills a unit, allies +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",

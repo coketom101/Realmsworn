@@ -414,7 +414,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create an Oathsworn Page in hand.",
+      "text": "When summoned: Create an Oathsworn Page.",
       "art": {
         "motif": "banner",
         "hue": 125
@@ -529,7 +529,7 @@
           ]
         }
       ],
-      "text": "When summoned: If you have a champion on the board, grant me +1|+0.",
+      "text": "When summoned: If you have a champion on the board, I get +1|+0.",
       "art": {
         "motif": "banner",
         "hue": 30

@@ -571,7 +571,7 @@
           ]
         }
       ],
-      "text": "Round Start: Hold a Seance: the last ally that died returns as an Ephemeral ghost (a Weeping Wisp if none has died). Level up: 4 ghosts have come back.",
+      "text": "Round Start: Seance: My last dead ally returns as an Ephemeral ghost (or a Weeping Wisp). Level up: 4 ghosts return.",
       "champion": true,
       "level_up": {
         "counter": "ghosts",
@@ -660,7 +660,7 @@
           ]
         }
       ],
-      "text": "Round Start: Hold two Seances (a Weeping Wisp if no ally has died). When an Ephemeral ally dies, deal 1 to the enemy Nexus. Level up: 10 ghosts have come back.",
+      "text": "Round Start: Two Seances (Weeping Wisps if none died). Ephemeral ally dies: 1 to the enemy Nexus. Level up: 10 ghosts return.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -762,7 +762,7 @@
           ]
         }
       ],
-      "text": "Round Start: Hold three Seances (two Weeping Wisps if no ally has died). When an ally dies, draw 1 (once a round). When an Ephemeral ally dies, deal 2 to the enemy Nexus.",
+      "text": "Round Start: Three Seances. Ally dies: Draw 1 (once a round). Ephemeral ally dies: 2 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -812,7 +812,7 @@
           ]
         }
       ],
-      "text": "When summoned: I get +1|+1 for each ally that has died this game (up to +6|+6).",
+      "text": "When summoned: I get +1|+1 per ally that has died this game (up to +6|+6).",
       "token": true,
       "art": {
         "motif": "maw",
@@ -873,7 +873,7 @@
           ]
         }
       ],
-      "text": "When an ally dies, grant me +1|+0.",
+      "text": "When an ally dies, I get +1|+0.",
       "art": {
         "motif": "moon",
         "hue": 115
@@ -885,7 +885,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "burst",
-      "text": "Grant an ally +1|+1, and +1|+1 more for every 2 allies that have died this game.",
+      "text": "Grant an ally +1|+1, and +1|+1 more per 2 allies that have died this game.",
       "effects": [
         {
           "op": "buff",
@@ -1055,7 +1055,7 @@
           ]
         }
       ],
-      "text": "When a unit dies, add a Spare Part. At 2 Spare Parts, spend them to create a Patchwork Horror in hand. Level up: you've stitched 1 Horrors.",
+      "text": "A unit dies: Add a Spare Part. At 2, spend them to create a Patchwork Horror. Level up: 1 Horror stitched.",
       "champion": true,
       "level_up": {
         "counter": "horrors",
@@ -1156,7 +1156,7 @@
           ]
         }
       ],
-      "text": "When a unit dies, add a Spare Part. At 3 Spare Parts, spend them to summon a Patchwork Horror. Level up: you've stitched 3 Horrors.",
+      "text": "A unit dies: Add a Spare Part. At 3, spend them to summon a Patchwork Horror. Level up: 3 Horrors stitched.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -1272,7 +1272,7 @@
           ]
         }
       ],
-      "text": "When a unit dies, add a Spare Part. At 3 Spare Parts, spend them to summon a Patchwork Horror and grant your allies +1|+0.",
+      "text": "A unit dies: Add a Spare Part. At 3, spend them to summon a Patchwork Horror; allies get +1|+0.",
       "champion": true,
       "token": true,
       "art": {

@@ -5,7 +5,7 @@
       "id": "expansion1:relic_coil_of_long_fuse",
       "name": "Coil of Long Fuse",
       "rarity": "epic",
-      "text": "Wilmot only. Game Start: Bide a Patient Inferno for 3 rounds and create a Cinder Cadenza in hand.",
+      "text": "Wilmot only. Game Start: Bide a Patient Inferno for 3 rounds and create a Cinder Cadenza.",
       "abilities": [
         {
           "trigger": "game_start",

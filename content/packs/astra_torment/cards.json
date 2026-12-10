@@ -88,7 +88,7 @@
       "name": "Blood Tax Collector",
       "power": 2,
       "rarity": "rare",
-      "text": "When your opponent plays a spell, drain 1 from their Nexus. Round Start: Your opponent draws 1.",
+      "text": "When your opponent plays a spell, drain 1 from their Nexus. Round Start: They draw 1.",
       "type": "unit",
       "subtypes": [
         "tormentor"
@@ -130,7 +130,7 @@
       "name": "Agony Colossus",
       "power": 6,
       "rarity": "rare",
-      "text": "When your opponent plays a card, deal 1 to a random enemy unit. Round Start: Your opponent draws 1.",
+      "text": "When your opponent plays a card, deal 1 to a random enemy. Round Start: They draw 1.",
       "type": "unit",
       "subtypes": [
         "tormentor",
@@ -162,7 +162,7 @@
       "name": "Painful Decision",
       "rarity": "rare",
       "speed": "burst",
-      "text": "Deal 1 to the enemy Nexus. Your opponent draws 1. The next enemy card played this round deals 1 to their Nexus.",
+      "text": "Deal 1 to the enemy Nexus. They draw 1. Their next card this round deals 1 to their Nexus.",
       "type": "spell"
     },
     {
@@ -191,7 +191,7 @@
       "name": "Eternal Suffering",
       "rarity": "rare",
       "speed": "slow",
-      "text": "Deal 3 to the enemy Nexus. Your opponent draws 2. Rest of the game: their first card each round hits their Nexus 1.",
+      "text": "Deal 3 to the enemy Nexus. They draw 2. For good: their first card each round hits them 1.",
       "type": "spell"
     },
     {
@@ -226,7 +226,7 @@
       "name": "Soul Harvester",
       "power": 3,
       "rarity": "rare",
-      "text": "When your opponent plays a card, heal your Nexus 2 and grant me +0|+1.",
+      "text": "When your opponent plays a card, heal your Nexus 2 and I get +0|+1.",
       "type": "unit",
       "subtypes": [
         "tormentor"
@@ -349,7 +349,7 @@
       },
       "name": "Malachar – Lord of Agony",
       "power": 6,
-      "text": "When your opponent plays a card, deal 1 to their Nexus. On their third card each round, drain 2 and grant me +1|+1. Level up: Your opponent has played 15+ cards.",
+      "text": "Enemy plays a card: Deal 1 to their Nexus. Their third each round: Drain 2, I get +1|+1. Level up: 15+ cards.",
       "token": true,
       "type": "unit",
       "subtypes": [
@@ -439,7 +439,7 @@
       "name": "The Punisher",
       "power": 4,
       "rarity": "rare",
-      "text": "Round Start: Your opponent draws 1. On their third card each round, deal 2 to all enemy units and 1 to their Nexus.",
+      "text": "Round Start: They draw 1. Their third card each round: 2 to all enemies, 1 to their Nexus.",
       "type": "unit",
       "subtypes": [
         "tormentor"
@@ -478,7 +478,7 @@
       "name": "Retribution",
       "rarity": "rare",
       "speed": "fast",
-      "text": "Deal 1 to all enemy units, +1 for each card they played this round, and 1 to the enemy Nexus. Your opponent draws 1.",
+      "text": "1 to all enemies (+1 per card they played this round), 1 to their Nexus. They draw 1.",
       "type": "spell"
     },
     {
@@ -506,7 +506,7 @@
       "name": "Curse of Silence",
       "rarity": "rare",
       "speed": "burst",
-      "text": "Deal 1 to the enemy Nexus. Your opponent draws 1. This round, each enemy spell played deals 1 to their Nexus.",
+      "text": "Deal 1 to the enemy Nexus. They draw 1. This round, each enemy spell hits their Nexus 1.",
       "type": "spell"
     },
     {
@@ -558,7 +558,7 @@
       "id": "astra_torment:torment_temple",
       "name": "Temple of Agony",
       "rarity": "rare",
-      "text": "Round Start: Your opponent draws 1. On their second card each round, deal 1 to their Nexus, heal yours 1 and draw 1.",
+      "text": "Round Start: They draw 1. Their second card each round: 1 to their Nexus, heal 1, draw 1.",
       "type": "landmark"
     },
     {
@@ -601,7 +601,7 @@
       "id": "astra_torment:torment_throne",
       "name": "Throne of Torment",
       "rarity": "rare",
-      "text": "Round Start: Your opponent draws 1. The first card they play each round deals 2 to their Nexus.",
+      "text": "Round Start: Your opponent draws 1. Their first card each round deals 2 to their Nexus.",
       "type": "landmark"
     },
     {
@@ -733,7 +733,7 @@
       ],
       "name": "Malachar – Sovereign of Agony",
       "power": 7,
-      "text": "When your opponent plays a card, deal 1 to their Nexus. On their second and third card each round, drain 2 and grant me +1|+1.",
+      "text": "When the enemy plays a card, deal 1 to their Nexus. Their second and third each round: Drain 2, I get +1|+1.",
       "token": true,
       "type": "unit",
       "subtypes": [

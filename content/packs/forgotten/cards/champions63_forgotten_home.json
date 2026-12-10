@@ -95,7 +95,7 @@
           ]
         }
       ],
-      "text": "When summoned: Lay a random Rug under each other ally. Round Start: Grant your weakest other ally Barrier this round. When an ally's Barrier breaks: Grant me +0|+1. Level up: 3 Shields (Barriers I grant or that break).",
+      "text": "When summoned: A random Rug under each other ally. Round Start: Weakest other ally Barrier this round. Barrier breaks: +0|+1. Level up: 3 Shields.",
       "level_up": {
         "counter": "shields",
         "at_least": 3,
@@ -208,7 +208,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your other allies Barrier this round. Round End: Lay a random Rug under each other ally. When an ally's Barrier breaks: Grant it +1|+1. Level up: 6 Shields.",
+      "text": "Round Start: Other allies Barrier this round. Round End: A random Rug under each other ally. Barrier breaks: It gets +1|+1. Level up: 6 Shields.",
       "level_up": {
         "counter": "shields",
         "at_least": 6,
@@ -305,7 +305,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your other allies Barrier and Overwhelm this round. Round End: Lay a random Rug under each ally and grant your Household allies Everywhere +1|+1.",
+      "text": "Round Start: Others Barrier, Overwhelm this round. Round End: A random Rug under each ally; Household Everywhere +1|+1.",
       "subtypes": [
         "kin",
         "household"
@@ -937,7 +937,7 @@
           ]
         }
       ],
-      "text": "When summoned: Mark a Wet Floor on the enemy's next empty spot. Round Start: Mark a random Spot. When an enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 3 times.",
+      "text": "When summoned: Wet Floor on the enemy's next empty spot. Round Start: Mark a random Spot. Enemy attacks: -1|-0 this round. Level up: Spots spring 3 times.",
       "level_up": {
         "counter": "spots_sprung",
         "at_least": 3,
@@ -1090,7 +1090,7 @@
           ]
         }
       ],
-      "text": "Round Start: Mark 2 random Spots. When an enemy steps on your Spot, it's Vulnerable this round. When an enemy attacks, give it -1|-0 this round. Level up: Your Spots sprang 8 times.",
+      "text": "Round Start: Mark 2 random Spots. Enemy steps on one: Vulnerable this round. Enemy attacks: -1|-0 this round. Level up: Spots spring 8 times.",
       "level_up": {
         "counter": "spots_sprung",
         "at_least": 8,
@@ -1256,7 +1256,7 @@
           ]
         }
       ],
-      "text": "When summoned: Your Spots never fade. Round Start: Mark 2 random Spots. When an enemy steps on your Spot, deal 1 to every enemy. When an enemy attacks, give it -2|-0 this round.",
+      "text": "When summoned: Spots never fade. Round Start: Mark 2 Spots. Sprung: 1 to every enemy. Enemy attacks: -2|-0 this round.",
       "subtypes": [
         "kin",
         "household"
@@ -1873,7 +1873,7 @@
           ]
         }
       ],
-      "text": "Enemy keywords go in your Notebook. When summoned: Study every enemy and summon a Lab Assistant. Round Start: Deal 1 to all enemies. Signature Move, Lab Bench (1 mana): Grant your strongest follower a Notebook keyword and +1|+1. Cleanse your allies. Level up: 3 Notebook keywords.",
+      "text": "When summoned: Study all enemies; a Lab Assistant. Round Start: 1 to all enemies. Lab Bench (1): Strongest follower +1|+1, a Notebook keyword; cleanse. Level up: 3 keywords.",
       "level_up": {
         "counter": "studied",
         "at_least": 3,
@@ -1956,7 +1956,7 @@
           ]
         }
       ],
-      "text": "Round Start: Study every enemy and deal 1 to all of them. Signature Move, Lab Bench (1 mana): Grant your strongest follower 2 Notebook keywords, Antidote, Overwhelm and +1|+1. Cleanse your allies. Level up: 6 Notebook keywords.",
+      "text": "Round Start: Study all enemies, 1 to all. Lab Bench (1): Strongest follower +1|+1, 2 Notebook keywords, Antidote, Overwhelm; cleanse. Level up: 6 keywords.",
       "level_up": {
         "counter": "studied",
         "at_least": 6,
@@ -2058,7 +2058,7 @@
           ]
         }
       ],
-      "text": "Round Start: Study every enemy, deal 2 to all of them and grant your followers Antidote. Signature Move, Grand Formula (1 mana): Grant your allies a Notebook keyword, Antidote, Overwhelm and +1|+1. Cleanse them.",
+      "text": "Round Start: Study every enemy, 2 to all, followers Antidote. Grand Formula (1): Allies +1|+1, a Notebook keyword, Antidote, Overwhelm; cleanse.",
       "subtypes": [
         "kin",
         "household"
@@ -2244,7 +2244,7 @@
           "duration": "round"
         }
       ],
-      "text": "Study every enemy. Grant your followers +1|+0 for each 2 Notebook keywords this round.",
+      "text": "Study every enemy. Grant your followers +1|+0 per 2 Notebook keywords this round.",
       "rarity": "common",
       "region": "The Forgotten One",
       "art": {
@@ -2549,7 +2549,7 @@
           ]
         }
       ],
-      "text": "When summoned: Study the strongest enemy and grant me +1|+1.",
+      "text": "When summoned: Study the strongest enemy and I get +1|+1.",
       "rarity": "common",
       "region": "The Forgotten One",
       "subtypes": [
@@ -2617,7 +2617,7 @@
           ]
         }
       ],
-      "text": "When summoned: Summon Little Evelune. When you teach a Lesson: Grant me +1|+1. Level up: Teach 3 Lessons.",
+      "text": "When summoned: Summon Little Evelune. When you teach a Lesson: I get +1|+1. Level up: Teach 3 Lessons.",
       "level_up": {
         "counter": "lessons",
         "at_least": 3,
@@ -2698,7 +2698,7 @@
           ]
         }
       ],
-      "text": "When summoned: Summon Little Evelune if she isn't here. When you teach a Lesson: Grant me and Evelune +1|+1. Round Start: Your Lessons cost 1 less. Level up: Teach 6 Lessons.",
+      "text": "When summoned: Summon Little Evelune if absent. Teach a Lesson: She and I +1|+1. Round Start: Lessons cost 1 less. Level up: Teach 6 Lessons.",
       "level_up": {
         "counter": "lessons",
         "at_least": 6,
@@ -2817,7 +2817,7 @@
           ]
         }
       ],
-      "text": "When summoned: Summon Evelune if she isn't here. When you teach a Lesson: Grant me and Evelune +2|+2 and create a random Lesson in hand. Round Start: Your Lessons cost 1 less.",
+      "text": "When summoned: Summon Evelune if absent. Teach a Lesson: She and I +2|+2, a random Lesson. Round Start: Lessons cost 1 less.",
       "subtypes": [
         "kin"
       ],
@@ -2917,7 +2917,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant your allies +1|+1.",
+      "text": "Attack: Grant your allies +1|+1.",
       "rarity": "epic",
       "region": "The Forgotten One",
       "subtypes": [
@@ -2970,7 +2970,7 @@
           "everywhere": true
         }
       ],
-      "text": "Teach Evelune +1|+1 and Challenger Everywhere for this adventure. Grant your champions +1|+1.",
+      "text": "Teach Evelune +1|+1 and Challenger Everywhere this adventure. Champions get +1|+1.",
       "subtypes": [
         "lesson"
       ],
@@ -3021,7 +3021,7 @@
           "everywhere": true
         }
       ],
-      "text": "Teach Evelune +0|+1 and Lifesteal Everywhere for this adventure. Grant your champions +1|+1.",
+      "text": "Teach Evelune +0|+1 and Lifesteal Everywhere this adventure. Champions get +1|+1.",
       "subtypes": [
         "lesson"
       ],
@@ -3072,7 +3072,7 @@
           "everywhere": true
         }
       ],
-      "text": "Teach Evelune +0|+2 and Regeneration Everywhere for this adventure. Grant your champions +1|+1.",
+      "text": "Teach Evelune +0|+2 and Regeneration Everywhere this adventure. Champions get +1|+1.",
       "subtypes": [
         "lesson"
       ],
@@ -3174,7 +3174,7 @@
           "everywhere": true
         }
       ],
-      "text": "Teach Evelune +1|+1 and Deathless Everywhere for this adventure. Grant your champions +1|+1.",
+      "text": "Teach Evelune +1|+1 and Deathless Everywhere this adventure. Champions get +1|+1.",
       "subtypes": [
         "lesson"
       ],
@@ -3212,7 +3212,7 @@
           ]
         }
       ],
-      "text": "When you teach a Lesson: Grant me +1|+1.",
+      "text": "When you teach a Lesson: I get +1|+1.",
       "rarity": "common",
       "region": "The Forgotten One",
       "subtypes": [
@@ -3260,7 +3260,7 @@
           "subtype": "lesson"
         }
       ],
-      "text": "Teach Evelune +2|+2 Everywhere for this adventure. Draw a Lesson. Summon Little Evelune if she isn't here.",
+      "text": "Teach Evelune +2|+2 Everywhere this adventure. Draw a Lesson. Summon Little Evelune.",
       "champion_spell_of": "forgotten:drystan",
       "rarity": "epic",
       "region": "The Forgotten One",
@@ -3309,7 +3309,7 @@
           "everywhere": true
         }
       ],
-      "text": "Teach Evelune +1|+0 and Fearsome Everywhere for this adventure. Grant your champions +1|+1.",
+      "text": "Teach Evelune +1|+0 and Fearsome Everywhere this adventure. Champions get +1|+1.",
       "subtypes": [
         "lesson"
       ],
@@ -3517,7 +3517,7 @@
           ]
         }
       ],
-      "text": "When you teach a Lesson: Grant me +1|+0.",
+      "text": "When you teach a Lesson: I get +1|+0.",
       "rarity": "common",
       "region": "The Forgotten One",
       "subtypes": [

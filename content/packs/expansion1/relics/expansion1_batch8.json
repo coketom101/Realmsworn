@@ -5,7 +5,7 @@
       "id": "expansion1:relic_pit_drum",
       "name": "Pit Drum",
       "rarity": "epic",
-      "text": "Kesh only. When you play a card On the Beat, grant your champions +1|+0. Drumroll: Deal 2 to the enemy Nexus.",
+      "text": "Kesh only. When you play a card On the Beat, champions +1|+0. Drumroll: 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "on_beat",

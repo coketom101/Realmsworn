@@ -5,7 +5,7 @@
       "id": "astra_elight:boss_dawn_everlasting",
       "name": "Dawn Everlasting",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Your weakest ally gets Barrier. At half health: Summon a Choir Angel. Allies get +1|+1.",
+      "text": "Boss power. Round Start: Weakest ally gets Barrier. Half health: Summon a Choir Angel; allies +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",

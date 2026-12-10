@@ -74,7 +74,7 @@
           ]
         }
       ],
-      "text": "When I kill a unit: Conjure a Hellforged Arm. Round Start: Your Arms in hand cost 1 less. Level up: You have 7 Flair.",
+      "text": "I kill a unit: Conjure a Hellforged Arm. Round Start: Arms in hand cost 1 less. Level up: 7 Flair.",
       "level_up": {
         "counter": "flair",
         "at_least": 7,
@@ -269,7 +269,7 @@
           ]
         }
       ],
-      "text": "When summoned: If you have an Arm in hand, grant me +1|+1.",
+      "text": "When summoned: If you have an Arm in hand, I get +1|+1.",
       "rarity": "common",
       "region": "The Hellbreak",
       "subtypes": [
@@ -409,7 +409,7 @@
           "subtype": "arm"
         }
       ],
-      "text": "Conjure a Hellforged Arm, then equip your strongest ally with the costliest Arm in your hand for free.",
+      "text": "Conjure a Hellforged Arm. Equip your strongest ally with your costliest Arm in hand, free.",
       "champion_spell_of": "hellbreak:sol",
       "rarity": "epic",
       "region": "The Hellbreak",
@@ -737,7 +737,7 @@
           ]
         }
       ],
-      "text": "Round Start: Foresee 1. If you have 8+ Hour, create a Fleeting Severance. When you Foresee, gain 1 Hour. Level up: You have 12 Hour.",
+      "text": "Round Start: Foresee 1; with 8+ Hour, create a Fleeting Severance. Foresee: 1 Hour. Level up: 12 Hour.",
       "level_up": {
         "counter": "hour",
         "at_least": 12,
@@ -851,7 +851,7 @@
           }
         }
       ],
-      "text": "Deal damage equal to your Hour to every enemy and the enemy Nexus. Your Hour goes back to 0.",
+      "text": "Deal your Hour to every enemy and the enemy Nexus. Your Hour goes back to 0.",
       "region": "The Hellbreak",
       "token": true,
       "art": {
@@ -1357,7 +1357,7 @@
           ]
         }
       ],
-      "text": "When I'm equipped, gain 1 Flair. When I attack: Kill each enemy with Health at most your Flair, up to 3. Level up: You've swapped equipment 3 times.",
+      "text": "Equipped: 1 Flair. Attack: Kill up to 3 enemies with Health at most your Flair. Level up: 3 equipment swaps.",
       "level_up": {
         "counter": "equip_swaps",
         "at_least": 3,
@@ -1420,7 +1420,7 @@
           ]
         }
       ],
-      "text": "When I'm equipped, gain 1 Flair and draw 1 (once a round). When I attack: Kill each enemy with Health at most your Flair.",
+      "text": "When I'm equipped, gain 1 Flair and draw 1 (once a round). Attack: Kill each enemy with Health at most your Flair.",
       "subtypes": [
         "hunter"
       ],
@@ -1604,7 +1604,7 @@
           "amount": 1
         }
       ],
-      "text": "An equipped ally swaps its Rig for the costliest other Rig in your hand, for free. Gain 1 Flair.",
+      "text": "An equipped ally swaps its Rig for your costliest other Rig in hand, free. Gain 1 Flair.",
       "rarity": "common",
       "region": "The Hellbreak",
       "art": {
@@ -1633,7 +1633,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Hook Rig in hand.",
+      "text": "When summoned: Create a Hook Rig.",
       "rarity": "common",
       "region": "The Hellbreak",
       "subtypes": [
@@ -1668,7 +1668,7 @@
           ]
         }
       ],
-      "text": "When I'm equipped: Grant me +1|+1.",
+      "text": "When I'm equipped: I get +1|+1.",
       "rarity": "common",
       "region": "The Hellbreak",
       "subtypes": [
@@ -2062,7 +2062,7 @@
           ]
         }
       ],
-      "text": "When you equip a gun, deal 2 to the strongest enemy. Round Start: Create a Fleeting Twinbore Pistols in hand. Level up: You've equipped 7 guns.",
+      "text": "Equip a gun: 2 to the strongest enemy. Round Start: Create Fleeting Twinbore Pistols. Level up: Equip 7 guns.",
       "level_up": {
         "counter": "guns_equipped",
         "at_least": 7,
@@ -2128,7 +2128,7 @@
           ]
         }
       ],
-      "text": "When you equip a gun, deal 2 to the strongest enemy and 1 to all other enemies. Round Start: Create a Fleeting Twinbore Pistols in hand.",
+      "text": "Equip a gun: 2 to the strongest enemy, 1 to the others. Round Start: Create Fleeting Twinbore Pistols.",
       "subtypes": [
         "hunter"
       ],
@@ -2337,7 +2337,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Twinbore Pistols in hand.",
+      "text": "When summoned: Create a Twinbore Pistols.",
       "rarity": "common",
       "region": "The Hellbreak",
       "subtypes": [
@@ -2395,7 +2395,7 @@
           "amount": 2
         }
       ],
-      "text": "Equip your strongest ally with the costliest gun in your hand for free. Deal 2 to the strongest enemy.",
+      "text": "Equip your strongest ally with your costliest gun in hand, free. 2 to the strongest enemy.",
       "champion_spell_of": "hellbreak:bridget",
       "rarity": "epic",
       "region": "The Hellbreak",
@@ -2963,7 +2963,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Thunder Knives in hand.",
+      "text": "When summoned: Create a Thunder Knives.",
       "rarity": "common",
       "region": "The Hellbreak",
       "subtypes": [
@@ -2995,7 +2995,7 @@
           ]
         }
       ],
-      "text": "When an ally throws, grant me +1|+1.",
+      "text": "When an ally throws, I get +1|+1.",
       "rarity": "common",
       "region": "The Hellbreak",
       "subtypes": [
@@ -3051,7 +3051,7 @@
           ]
         }
       ],
-      "text": "Each of your equipped allies throws its equipment at the strongest enemy. Each hit is Stunned.",
+      "text": "Each equipped ally throws its equipment at the strongest enemy, Stunning it on each hit.",
       "champion_spell_of": "hellbreak:rhea",
       "rarity": "epic",
       "region": "The Hellbreak",
@@ -3078,7 +3078,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Thunder Knives in hand.",
+      "text": "When summoned: Create a Thunder Knives.",
       "rarity": "common",
       "region": "The Hellbreak",
       "subtypes": [
@@ -3238,7 +3238,7 @@
           ]
         }
       ],
-      "text": "When I attack: Pin the weakest enemy.",
+      "text": "Attack: Pin the weakest enemy.",
       "rarity": "common",
       "region": "The Hellbreak",
       "subtypes": [

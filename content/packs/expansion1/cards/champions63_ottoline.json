@@ -78,7 +78,7 @@
           ]
         }
       ],
-      "text": "When I level up: Plant a Clockwork Charge. When one of your countdowns ends: Advance your landmarks 1. Level up: 10 of your countdowns end.",
+      "text": "When I level up: Plant a Clockwork Charge. Your countdown ends: Advance landmarks 1. Level up: 10 countdowns end.",
       "level_up": {
         "counter": "countdowns_completed",
         "at_least": 10,
@@ -175,7 +175,7 @@
           ]
         }
       ],
-      "text": "Countdown 2: Deal 2 to the enemy Nexus, plus 1 for each Blast. Draw a charge.",
+      "text": "Countdown 2: Deal 2 to the enemy Nexus, plus 1 per Blast. Draw a charge.",
       "subtypes": [
         "charge"
       ],
@@ -229,7 +229,7 @@
           ]
         }
       ],
-      "text": "Countdown 2: Deal 1 to all enemies, plus 1 for each Blast. Draw a charge.",
+      "text": "Countdown 2: Deal 1 to all enemies, plus 1 per Blast. Draw a charge.",
       "subtypes": [
         "charge"
       ],
@@ -328,7 +328,7 @@
           ]
         }
       ],
-      "text": "Countdown 3: Deal 1 to the enemy Nexus. Shuffle 2 Clockwork Charges into the top 6 cards of your deck. Draw a charge.",
+      "text": "Countdown 3: 1 to enemy Nexus. Shuffle 2 Clockwork Charges in your top 6. Draw a charge.",
       "subtypes": [
         "charge"
       ],
@@ -393,7 +393,7 @@
           ]
         }
       ],
-      "text": "Countdown 3: Deal 4 to the enemy Nexus and 2 to all enemies, plus 1 each for each Blast. Draw 2.",
+      "text": "Countdown 3: 4 to the enemy Nexus, 2 to all enemies, +1 each per Blast. Draw 2.",
       "subtypes": [
         "charge"
       ],
@@ -547,7 +547,7 @@
           ]
         }
       ],
-      "text": "Countdown 2: Three times, deal 1 to a random enemy, plus 1 for each Blast. Draw a charge.",
+      "text": "Countdown 2: Three times, deal 1 to a random enemy, plus 1 per Blast. Draw a charge.",
       "subtypes": [
         "charge"
       ],
@@ -601,7 +601,7 @@
           ]
         }
       ],
-      "text": "Countdown 2: Deal 3 to the strongest enemy, plus 1 for each Blast. Draw a charge.",
+      "text": "Countdown 2: Deal 3 to the strongest enemy, plus 1 per Blast. Draw a charge.",
       "subtypes": [
         "charge"
       ],
@@ -752,7 +752,7 @@
           ]
         }
       ],
-      "text": "Countdown 3: Deal 3 to the enemy Nexus and 2 to the weakest enemy, plus 1 each for each Blast. Draw a charge.",
+      "text": "Countdown 3: 3 to the enemy Nexus, 2 to the weakest enemy, +1 per Blast. Draw a charge.",
       "subtypes": [
         "charge"
       ],
@@ -856,7 +856,7 @@
           "amount": 1
         }
       ],
-      "text": "Shuffle 3 random charges from Ottoline's arsenal into the top 8 cards of your deck. Draw 1.",
+      "text": "Shuffle 3 random charges into the top 8 cards of your deck. Draw 1.",
       "rarity": "rare",
       "region": "Gearhaven",
       "art": {
@@ -948,7 +948,7 @@
           ]
         }
       ],
-      "text": "When one of your countdowns ends: Grant me +1|+1.",
+      "text": "When one of your countdowns ends: I get +1|+1.",
       "rarity": "common",
       "region": "Gearhaven",
       "subtypes": [
@@ -1302,7 +1302,7 @@
           ]
         }
       ],
-      "text": "Countdown 2: Deal 2 to the strongest enemy, plus 1 for each Blast. Plant a Clockwork Charge.",
+      "text": "Countdown 2: Deal 2 to the strongest enemy, plus 1 per Blast. Plant a Clockwork Charge.",
       "subtypes": [
         "charge"
       ],

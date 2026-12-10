@@ -611,7 +611,7 @@
      ]
     }
    ],
-   "text": "When I attack: Stun the weakest enemy. Level up: your Footfalls have struck 10 times.",
+   "text": "Attack: Stun the weakest enemy. Level up: your Footfalls have struck 10 times.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -661,7 +661,7 @@
      ]
     }
    ],
-   "text": "When I attack: Stun the weakest and the strongest enemy and deal 1 to the enemy Nexus.",
+   "text": "Attack: Stun the weakest and the strongest enemy and deal 1 to the enemy Nexus.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -911,7 +911,7 @@
      ]
     }
    ],
-   "text": "When an ally with Splinter dies, grant me +1|+1. Level up: 3 allies have Splintered.",
+   "text": "When an ally with Splinter dies, I get +1|+1. Level up: 3 allies have Splintered.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -1640,7 +1640,7 @@
      ]
     }
    ],
-   "text": "Round Start: Grant me +1|+1 for each enemy I've captured. Level up: you've Engulfed 8 enemies.",
+   "text": "Round Start: I get +1|+1 per enemy I've captured. Level up: you've Engulfed 8 enemies.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -1776,7 +1776,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Boulder in hand.",
+   "text": "When summoned: Create a Boulder.",
    "rarity": "common",
    "region": "The Worldspine",
    "subtypes": [
@@ -1824,7 +1824,7 @@
      ]
     }
    ],
-   "text": "Round Start: Create a Boulder in hand.",
+   "text": "Round Start: Create a Boulder.",
    "rarity": "rare",
    "region": "The Worldspine",
    "art": {
@@ -1881,7 +1881,7 @@
      "amount": 1
     }
    ],
-   "text": "Deal 4 to an enemy. Create a Boulder in hand.",
+   "text": "Deal 4 to an enemy. Create a Boulder.",
    "rarity": "epic",
    "region": "The Worldspine",
    "art": {
@@ -1939,7 +1939,7 @@
      ]
     }
    ],
-   "text": "When I attack: Create a Boulder in hand. Level up: you've Hurled 14 times.",
+   "text": "Attack: Create a Boulder. Level up: you've Hurled 14 times.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -1995,7 +1995,7 @@
      ]
     }
    ],
-   "text": "Your Hurls deal 4. When I attack: Create a Boulder in hand.",
+   "text": "Your Hurls deal 4. Attack: Create a Boulder.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -2223,7 +2223,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant your allies with Trample +2|+0 this round. Level up: you've Trampled the enemy Nexus 2 times.",
+   "text": "Attack: Trample allies get +2|+0 this round. Level up: Trample the enemy Nexus 2 times.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -2264,7 +2264,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant your other allies Overwhelm this round. Level up: you've Trampled 5 times.",
+   "text": "Attack: Grant your other allies Overwhelm this round. Level up: you've Trampled 5 times.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -2314,7 +2314,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant your other allies +2|+0 and Overwhelm this round.",
+   "text": "Attack: Grant your other allies +2|+0 and Overwhelm this round.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -2650,7 +2650,7 @@
      ]
     }
    ],
-   "text": "Round Start: Grant your allies +2|+1 this round and a random keyword: Quick Attack, Overwhelm or Tough.",
+   "text": "Round Start: Allies get +2|+1 this round and a random keyword: Quick Attack, Overwhelm or Tough.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [

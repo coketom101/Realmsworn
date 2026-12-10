@@ -59,7 +59,7 @@
      ]
     }
    ],
-   "text": "Round End: Grant me +0|+1.",
+   "text": "Round End: I get +0|+1.",
    "rarity": "rare",
    "region": "Starweald",
    "art": {
@@ -103,7 +103,7 @@
      ]
     }
    ],
-   "text": "When you cast a spell on me, grant me +1|+0.",
+   "text": "When you cast a spell on me, I get +1|+0.",
    "rarity": "common",
    "region": "Starweald",
    "art": {
@@ -252,7 +252,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Guiding Star in hand.",
+   "text": "When summoned: Create a Guiding Star.",
    "rarity": "rare",
    "region": "Starweald",
    "art": {
@@ -370,7 +370,7 @@
      ]
     }
    ],
-   "text": "When summoned: Deal damage to the strongest enemy equal to the spells you have cast this battle, at most 5.",
+   "text": "When summoned: Hit the strongest enemy per spell cast this battle (max 5).",
    "rarity": "epic",
    "region": "Starweald",
    "art": {
@@ -528,7 +528,7 @@
    "type": "spell",
    "cost": 3,
    "speed": "burst",
-   "text": "Create a copy of an ally in hand.",
+   "text": "Create a copy of an ally.",
    "effects": [
     {
      "op": "create_copy",
@@ -661,7 +661,7 @@
      ]
     }
    ],
-   "text": "When I strike the enemy Nexus, Foresee 2.",
+   "text": "Nexus Strike: Foresee 2.",
    "rarity": "common",
    "region": "Starweald",
    "art": {
@@ -707,7 +707,7 @@
      ]
     }
    ],
-   "text": "First Light: Grant me +1|+1.",
+   "text": "First Light: I get +1|+1.",
    "rarity": "rare",
    "region": "Starweald",
    "art": {

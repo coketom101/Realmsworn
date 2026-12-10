@@ -36,7 +36,7 @@
       ],
       "name": "Celestial Arbiter",
       "power": 4,
-      "text": "When summoned: Deal 1 to all enemy units. When I attack: Give other allies +1|+1 this round.",
+      "text": "When summoned: Deal 1 to all enemy units. Attack: Give other allies +1|+1 this round.",
       "type": "unit",
       "subtypes": [
         "templar"
@@ -77,7 +77,7 @@
       },
       "name": "Aurelian – The Eternal Judge",
       "power": 4,
-      "text": "When summoned: Heal your Nexus 2 and create a Divine Blessing in hand. Level up: You've drawn 10+ cards.",
+      "text": "When summoned: Heal your Nexus 2, create a Divine Blessing. Level up: You've drawn 10+ cards.",
       "type": "unit",
       "subtypes": [
         "templar"
@@ -134,7 +134,7 @@
       },
       "name": "Aurelian – Divine Retribution",
       "power": 5,
-      "text": "Round Start: Heal all allies and your Nexus 1 and create a Divine Blessing in hand. When I attack: Deal 1 to all enemy units. Level up: You've drawn 17+ cards.",
+      "text": "Round Start: Heal allies and Nexus 1, create a Divine Blessing. Attack: 1 to all enemies. Level up: Draw 17+.",
       "token": true,
       "type": "unit",
       "subtypes": [
@@ -166,7 +166,7 @@
       ],
       "name": "Blade of Retribution",
       "power": 3,
-      "text": "When I attack: Deal 1 to all enemy units.",
+      "text": "Attack: Deal 1 to all enemy units.",
       "type": "unit",
       "subtypes": [
         "templar"
@@ -385,7 +385,7 @@
       "id": "astra_elight:elight_light",
       "name": "Light Unending",
       "speed": "burst",
-      "text": "Create an Initiate of Light in hand. Heal your Nexus 3.",
+      "text": "Create an Initiate of Light. Heal your Nexus 3.",
       "type": "spell"
     },
     {
@@ -584,7 +584,7 @@
       "cost": 4,
       "id": "astra_elight:elight_throne",
       "name": "Throne of Judgement",
-      "text": "When summoned: Create a Holy Retribution in hand. Round Start: Heal all allies and your Nexus 1.",
+      "text": "When summoned: Create a Holy Retribution. Round Start: Heal all allies and your Nexus 1.",
       "type": "landmark"
     },
     {
@@ -630,7 +630,7 @@
       ],
       "name": "Aurelian – Eternal Verdict",
       "power": 6,
-      "text": "Round Start: Heal all allies and your Nexus 2 and create a Divine Blessing in hand. When I attack: Deal 2 to all enemy units.",
+      "text": "Round Start: Heal all allies and your Nexus 2, create a Divine Blessing. Attack: Deal 2 to all enemy units.",
       "token": true,
       "type": "unit",
       "subtypes": [

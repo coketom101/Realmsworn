@@ -111,7 +111,7 @@
       "id": "hellbreak:relic_punched_ticket",
       "name": "Punched Ticket",
       "rarity": "epic",
-      "text": "Gorrow only. Game Start: Create a Rush Hour in hand.",
+      "text": "Gorrow only. Game Start: Create a Rush Hour.",
       "abilities": [
         {
           "trigger": "game_start",

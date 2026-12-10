@@ -12,7 +12,7 @@
       "keywords": [
         "expansion1:signature_move"
       ],
-      "text": "Signature Move, Palm Strike (1 mana): Deal 2 to the strongest enemy. Grant me +1|+0. Level up: You've used your move 2 times.",
+      "text": "Signature Move, Palm Strike (1 mana): 2 to the strongest enemy, I get +1|+0. Level up: Use it 2 times.",
       "level_up": {
         "counter": "moves",
         "at_least": 2,
@@ -58,7 +58,7 @@
       "keywords": [
         "expansion1:signature_move"
       ],
-      "text": "Signature Move, Flowing Palm (1 mana): Deal 2 to the strongest enemy. Grant me +1|+1. Level up: You've used your move 4 times.",
+      "text": "Signature Move, Flowing Palm (1 mana): 2 to the strongest enemy, I get +1|+1. Level up: Use it 4 times.",
       "level_up": {
         "counter": "moves",
         "at_least": 4,
@@ -105,7 +105,7 @@
         "expansion1:signature_move",
         "elusive"
       ],
-      "text": "Signature Move, Thousand Palms (2 mana): Deal 2 to all enemies. Grant me +1|+1 and your other allies +1|+0.",
+      "text": "Signature Move, Thousand Palms (2 mana): Deal 2 to all enemies. I get +1|+1 and your other allies +1|+0.",
       "subtypes": [
         "monk"
       ],
@@ -162,7 +162,7 @@
           ]
         }
       ],
-      "text": "When your champion uses its Signature Move: Grant me +1|+1.",
+      "text": "When your champion uses its Signature Move: I get +1|+1.",
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -367,7 +367,7 @@
           ]
         }
       ],
-      "text": "When your champion uses its Signature Move: Grant me +2|+0 this round.",
+      "text": "When your champion uses its Signature Move: I get +2|+0 this round.",
       "rarity": "rare",
       "region": "Starweald",
       "subtypes": [
@@ -432,7 +432,7 @@
           ]
         }
       ],
-      "text": "When your champion uses its Signature Move: Grant me +1|+0.",
+      "text": "When your champion uses its Signature Move: I get +1|+0.",
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [
@@ -583,7 +583,7 @@
           ]
         }
       ],
-      "text": "When your champion uses its Signature Move: Grant me +1|+1.",
+      "text": "When your champion uses its Signature Move: I get +1|+1.",
       "rarity": "common",
       "region": "Starweald",
       "subtypes": [

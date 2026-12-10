@@ -23,7 +23,7 @@
           ]
         }
       ],
-      "text": "Glass copy. Can't attack or block. Round End: I shatter. When I die: My original gains its stats again; owner draws 1.",
+      "text": "Round End: I shatter. When I die: My original regains its stats; its owner draws 1.",
       "token": true,
       "art": {
         "motif": "mirror",

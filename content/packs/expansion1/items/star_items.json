@@ -39,7 +39,7 @@
       ],
       "champion": "expansion1:champ_aldric",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I attack: Grant your Soldier allies +1|+0 this round.",
+      "text": "+1|+1 and Tough. Attack: Grant your Soldier allies +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -124,7 +124,7 @@
       ],
       "champion": "expansion1:champ_annis",
       "archetype": "star_signature",
-      "text": "+1|+2 and Fearsome. When I attack: Summon a Distorted copy of the strongest enemy.",
+      "text": "+1|+2 and Fearsome. Attack: Summon a Distorted copy of the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -164,7 +164,7 @@
       ],
       "champion": "expansion1:champ_aurenne",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I strike the enemy Nexus: Claim the Regalia and draw 1.",
+      "text": "+1|+2 and Tough. Nexus Strike: Claim the Regalia and draw 1.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -194,7 +194,7 @@
       ],
       "champion": "expansion1:champ_aurick",
       "archetype": "star_signature",
-      "text": "+2|+2 and Elusive. When I attack: Summon a Cabin Tenor.",
+      "text": "+2|+2 and Elusive. Attack: Summon a Cabin Tenor.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -221,7 +221,7 @@
       ],
       "champion": "expansion1:champ_brannoc",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I attack: Grant me 2 Sunder and 1 Ember.",
+      "text": "+1|+1 and Tough. Attack: Grant me 2 Sunder and 1 Ember.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -256,7 +256,7 @@
       ],
       "champion": "expansion1:champ_brea",
       "archetype": "star_signature",
-      "text": "+2|+2 and Elusive. When I attack: Set a Briar Tripwire.",
+      "text": "+2|+2 and Elusive. Attack: Set a Briar Tripwire.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -283,7 +283,7 @@
       ],
       "champion": "expansion1:champ_brynja",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I strike: Create a Verse of Frost in hand.",
+      "text": "+1|+1 and SpellShield. Strike: Create a Verse of Frost.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -310,7 +310,7 @@
       ],
       "champion": "expansion1:champ_caldera",
       "archetype": "star_signature",
-      "text": "+1|+3 and Tough. When I block: Grant your allies Fireproof.",
+      "text": "+1|+3 and Tough. Block: Grant your allies Fireproof.",
       "power": 1,
       "health": 3,
       "keywords": [
@@ -339,7 +339,7 @@
       ],
       "champion": "expansion1:champ_celandine",
       "archetype": "star_signature",
-      "text": "+1|+2 and Elusive. When summoned: Ring a Chime. When I attack: Ring a Chime.",
+      "text": "+1|+2 and Elusive. When summoned: Ring a Chime. Attack: Ring a Chime.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -366,7 +366,7 @@
       ],
       "champion": "expansion1:champ_corisande",
       "archetype": "star_signature",
-      "text": "+1|+1 and Challenger. When summoned: Make a Gambit. If it comes true, grant your champions Everywhere +2|+2.",
+      "text": "+1|+1, Challenger. When summoned: Make a Gambit. If it comes true, champions get Everywhere +2|+2.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -402,7 +402,7 @@
       ],
       "champion": "expansion1:champ_cyrene",
       "archetype": "star_signature",
-      "text": "+2|+2 and SpellShield. When I attack: Silence the strongest enemy.",
+      "text": "+2|+2 and SpellShield. Attack: Silence the strongest enemy.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -434,7 +434,7 @@
       ],
       "champion": "expansion1:champ_dace",
       "archetype": "star_signature",
-      "text": "+2|+1 and Quick Attack. When I attack: The cards at the edges of your hand cost 1 less.",
+      "text": "+2|+1 and Quick Attack. Attack: The cards at the edges of your hand cost 1 less.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -462,7 +462,7 @@
       ],
       "champion": "expansion1:champ_dagny",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: Rally (once a round).",
+      "text": "+1|+1 and Quick Attack. Nexus Strike: Rally (once a round).",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -526,7 +526,7 @@
       ],
       "champion": "expansion1:champ_dorrit",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I attack: I cast my Reflection.",
+      "text": "+1|+1 and Tough. Attack: I cast my Reflection.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -553,7 +553,7 @@
       ],
       "champion": "expansion1:champ_ebba",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I block: Recruit a unit that costs 2 or less.",
+      "text": "+1|+1 and Tough. Block: Recruit a unit that costs 2 or less.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -581,7 +581,7 @@
       ],
       "champion": "expansion1:champ_fen",
       "archetype": "star_signature",
-      "text": "+1|+1 and Challenger. When I attack: Grant your allies with Companion +1|+1 this round.",
+      "text": "+1|+1 and Challenger. Attack: Grant your allies with Companion +1|+1 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -612,7 +612,7 @@
       ],
       "champion": "expansion1:champ_garn",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm. When I attack: Forge me 2.",
+      "text": "+2|+1 and Overwhelm. Attack: Forge me 2.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -640,7 +640,7 @@
       ],
       "champion": "expansion1:champ_gilda",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. When I attack: Hone my items 1.",
+      "text": "+1|+1 and Overwhelm. Attack: Hone my items 1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -694,7 +694,7 @@
       ],
       "champion": "expansion1:champ_hadda",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When summoned: Create a Clay Golem in hand.",
+      "text": "+1|+2 and Tough. When summoned: Create a Clay Golem.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -721,7 +721,7 @@
       ],
       "champion": "expansion1:champ_halja",
       "archetype": "star_signature",
-      "text": "+1|+3 and Tough. When I attack: Create a random Key Shard.",
+      "text": "+1|+3 and Tough. Attack: Create a random Key Shard.",
       "power": 1,
       "health": 3,
       "keywords": [
@@ -779,7 +779,7 @@
       ],
       "champion": "expansion1:champ_hallam",
       "archetype": "star_signature",
-      "text": "+1|+1 and Challenger. When I attack: Add 1 Oath and heal all allies 1.",
+      "text": "+1|+1 and Challenger. Attack: Add 1 Oath and heal all allies 1.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -812,7 +812,7 @@
       ],
       "champion": "expansion1:champ_hask",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I attack: Summon a Yard Recruit.",
+      "text": "+1|+1 and Quick Attack. Attack: Summon a Yard Recruit.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -839,7 +839,7 @@
       ],
       "champion": "expansion1:champ_hettle",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When I attack: Summon a Moss Sprout.",
+      "text": "+1|+2 and Regeneration. Attack: Summon a Moss Sprout.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -866,7 +866,7 @@
       ],
       "champion": "expansion1:champ_hilde",
       "archetype": "star_signature",
-      "text": "+2|+2 and Tough. When I attack: Take 1 Crew off your allies and grant your constructs +1|+0.",
+      "text": "+2|+2 and Tough. Attack: Take 1 Crew off your allies and grant your constructs +1|+0.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -970,7 +970,7 @@
       ],
       "champion": "expansion1:champ_ignatia",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I strike the enemy Nexus: Create a Cinder Script in hand.",
+      "text": "+1|+1 and SpellShield. Nexus Strike: Create a Cinder Script.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -997,7 +997,7 @@
       ],
       "champion": "expansion1:champ_ilvane",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Create a Storm Spark in hand.",
+      "text": "+1|+1 and SpellShield. Attack: Create a Storm Spark.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1024,7 +1024,7 @@
       ],
       "champion": "expansion1:champ_ilyo",
       "archetype": "star_signature",
-      "text": "+2|+2 and Barrier. When I attack: Grant your monks +1|+1.",
+      "text": "+2|+2 and Barrier. Attack: Grant your monks +1|+1.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -1055,7 +1055,7 @@
       ],
       "champion": "expansion1:champ_isveig",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield. When I attack: Frostbite the strongest enemy.",
+      "text": "+1|+2 and SpellShield. Attack: Frostbite the strongest enemy.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1092,7 +1092,7 @@
       ],
       "champion": "expansion1:champ_ivo",
       "archetype": "star_signature",
-      "text": "+2|+2 and Overwhelm. When I attack: Spill over 3.",
+      "text": "+2|+2 and Overwhelm. Attack: Spill over 3.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -1119,7 +1119,7 @@
       ],
       "champion": "expansion1:champ_juniper",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When I attack: Grant me +1|+0 this round for each card you played this round.",
+      "text": "+1|+1 and Elusive. Attack: I get +1|+0 this round per card you played this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1151,7 +1151,7 @@
       ],
       "champion": "expansion1:champ_kesh",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I attack: Grant all attacking allies Quick Attack this round.",
+      "text": "+1|+1 and Quick Attack. Attack: Grant all attacking allies Quick Attack this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1180,7 +1180,7 @@
       ],
       "champion": "expansion1:champ_kragmaw",
       "archetype": "star_signature",
-      "text": "+2|+1 and Quick Attack. When I kill a unit: Grant me +1|+1.",
+      "text": "+2|+1 and Quick Attack. When I kill a unit: I get +1|+1.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -1210,7 +1210,7 @@
       ],
       "champion": "expansion1:champ_livia",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield. When I strike: Add 2 to the Treasury.",
+      "text": "+1|+2 and SpellShield. Strike: Add 2 to the Treasury.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1265,7 +1265,7 @@
       ],
       "champion": "expansion1:champ_maelis",
       "archetype": "star_signature",
-      "text": "+2|+2 and Elusive. When I attack: Create a random Veiled card in hand.",
+      "text": "+2|+2 and Elusive. Attack: Create a random Veiled card.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -1311,7 +1311,7 @@
       ],
       "champion": "expansion1:champ_marisol",
       "archetype": "star_signature",
-      "text": "+1|+2 and Lifesteal. When I strike: Heal your Nexus 3.",
+      "text": "+1|+2 and Lifesteal. Strike: Heal your Nexus 3.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1339,7 +1339,7 @@
       ],
       "champion": "expansion1:champ_merrit",
       "archetype": "star_signature",
-      "text": "+2|+2 and Regeneration. When I attack: Create a Dozing Fawn in hand.",
+      "text": "+2|+2 and Regeneration. Attack: Create a Dozing Fawn.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -1366,7 +1366,7 @@
       ],
       "champion": "expansion1:champ_mordecai",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Add 2 Ink and draw 1 (once a round).",
+      "text": "+1|+1 and SpellShield. Attack: Add 2 Ink and draw 1 (once a round).",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1401,7 +1401,7 @@
       ],
       "champion": "expansion1:champ_morel",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When I attack: Summon a Spore and heal me 2.",
+      "text": "+1|+2 and Regeneration. Attack: Summon a Spore and heal me 2.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1433,7 +1433,7 @@
       ],
       "champion": "expansion1:champ_nim",
       "archetype": "star_signature",
-      "text": "+1|+1 and Fury. When I kill a unit: Grant me +2|+2.",
+      "text": "+1|+1 and Fury. When I kill a unit: I get +2|+2.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1463,7 +1463,7 @@
       ],
       "champion": "expansion1:champ_odran",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When you Call a Spirit: I get +1|+0. When I attack: Every Spirit gains 1 Bond.",
+      "text": "+1|+2 and Regeneration. When you Call a Spirit: I get +1|+0. Attack: Every Spirit gains 1 Bond.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1506,7 +1506,7 @@
       ],
       "champion": "expansion1:champ_ondine",
       "archetype": "star_signature",
-      "text": "+2|+2 and Regeneration. When I attack: Amalgam 2.",
+      "text": "+2|+2 and Regeneration. Attack: Amalgam 2.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -1563,7 +1563,7 @@
       ],
       "champion": "expansion1:champ_orrin",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Gain 1 spell mana and heal your Nexus 2.",
+      "text": "+1|+1 and SpellShield. Attack: Gain 1 spell mana and heal your Nexus 2.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1595,7 +1595,7 @@
       ],
       "champion": "expansion1:champ_orsolya",
       "archetype": "star_signature",
-      "text": "+2|+2 and Overwhelm. When I attack: Grant your Partners +1|+1.",
+      "text": "+2|+2 and Overwhelm. Attack: Grant your Partners +1|+1.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -1626,7 +1626,7 @@
       ],
       "champion": "expansion1:champ_ottavia",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I block: Grant me +2|+2 this round.",
+      "text": "+1|+2 and Tough. Block: I get +2|+2 this round.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1656,7 +1656,7 @@
       ],
       "champion": "expansion1:champ_ottoline",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When one of your countdowns ends: Grant me +1|+0.",
+      "text": "+1|+1 and Tough. When one of your countdowns ends: I get +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1686,7 +1686,7 @@
       ],
       "champion": "expansion1:champ_pascal",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield. When I attack: Reprise your last spell.",
+      "text": "+1|+2 and SpellShield. Attack: Reprise your last spell.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1713,7 +1713,7 @@
       ],
       "champion": "expansion1:champ_pell",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When I attack: Iterate.",
+      "text": "+1|+2 and Tough. Attack: Iterate.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -1747,7 +1747,7 @@
       ],
       "champion": "expansion1:champ_peregrine",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Gain 1 Luck and grant me +1|+0 this round.",
+      "text": "+1|+1 and SpellShield. Attack: Gain 1 Luck and I get +1|+0 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1809,7 +1809,7 @@
       ],
       "champion": "expansion1:champ_raskol",
       "archetype": "star_signature",
-      "text": "+2|+2 and Tough. When I attack: Create a random Terrain in hand.",
+      "text": "+2|+2 and Tough. Attack: Create a random Terrain.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -1861,7 +1861,7 @@
       ],
       "champion": "expansion1:champ_ruska",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. When I attack: Grant your Scouts +1|+1 this round.",
+      "text": "+1|+1 and Overwhelm. Attack: Grant your Scouts +1|+1 this round.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1892,7 +1892,7 @@
       ],
       "champion": "expansion1:champ_sabeth",
       "archetype": "star_signature",
-      "text": "+0|+2 and SpellShield. When summoned: Create a Black Candle in hand.",
+      "text": "+0|+2 and SpellShield. When summoned: Create a Black Candle.",
       "health": 2,
       "keywords": [
         "spellshield"
@@ -1918,7 +1918,7 @@
       ],
       "champion": "expansion1:champ_sabine",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When I attack: I summon a Mask of myself.",
+      "text": "+1|+1 and Elusive. Attack: I summon a Mask of myself.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -1974,7 +1974,7 @@
       ],
       "champion": "expansion1:champ_seren",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When I strike: Grant your Blade allies +1|+0.",
+      "text": "+1|+1 and Elusive. Strike: Grant your Blade allies +1|+0.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2039,7 +2039,7 @@
       ],
       "champion": "expansion1:champ_sigrun",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I strike the enemy Nexus: Foresee 3.",
+      "text": "+1|+1 and SpellShield. Nexus Strike: Foresee 3.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2123,7 +2123,7 @@
       ],
       "champion": "expansion1:champ_tansy",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I strike the enemy Nexus: Steal a card from the enemy hand.",
+      "text": "+1|+1 and Quick Attack. Nexus Strike: Steal a card from the enemy hand.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2181,7 +2181,7 @@
       ],
       "champion": "expansion1:champ_tessaly",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I attack: Knot your two cheapest cards in hand.",
+      "text": "+1|+1 and Quick Attack. Attack: Knot your two cheapest cards in hand.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2208,7 +2208,7 @@
       ],
       "champion": "expansion1:champ_tharald",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I attack: Grant your Rimeborn allies +1|+1 this round and Frostbite the strongest enemy.",
+      "text": "+1|+1 and SpellShield. Attack: Rimeborn allies +1|+1 this round; Frostbite the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2258,7 +2258,7 @@
       ],
       "champion": "expansion1:champ_thyra",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. When you Frostbite an enemy: Grant me +1|+0. When summoned: Frostbite every enemy with 3 or less Power.",
+      "text": "+1|+2, Tough. When summoned: Frostbite enemies at 3 or less Power. Your Frostbites give me +1|+0.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -2286,7 +2286,7 @@
       ],
       "champion": "expansion1:champ_twins",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. When I block: Grant me +2|+0 this round and add 1 Hunt.",
+      "text": "+1|+1 and SpellShield. Block: I get +2|+0 this round and add 1 Hunt.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2321,7 +2321,7 @@
       ],
       "champion": "expansion1:champ_ulfra",
       "archetype": "star_signature",
-      "text": "+2|+2 and Overwhelm. When I survive damage: Add 2 Might and grant me +1|+1.",
+      "text": "+2|+2 and Overwhelm. When I survive damage: Add 2 Might and I get +1|+1.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -2356,7 +2356,7 @@
       ],
       "champion": "expansion1:champ_ulla",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When I block: Heal me fully and grant me +1|+1.",
+      "text": "+1|+2 and Regeneration. Block: Heal me fully and I get +1|+1.",
       "power": 1,
       "health": 2,
       "keywords": [
@@ -2391,7 +2391,7 @@
       ],
       "champion": "expansion1:champ_vessa",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. When I attack: Summon two Broodlings.",
+      "text": "+1|+1 and Overwhelm. Attack: Summon two Broodlings.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2484,7 +2484,7 @@
       ],
       "champion": "expansion1:champ_wenna",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration. When I strike the enemy Nexus: Frostbite the strongest enemy.",
+      "text": "+1|+1 and Regeneration. Nexus Strike: Frostbite the strongest enemy.",
       "power": 1,
       "health": 1,
       "keywords": [
@@ -2511,7 +2511,7 @@
       ],
       "champion": "expansion1:champ_wilmot",
       "archetype": "star_signature",
-      "text": "+2|+2 and Tough. When I attack: Bide a Slow Ember for 1 round.",
+      "text": "+2|+2 and Tough. Attack: Bide a Slow Ember for 1 round.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -2539,7 +2539,7 @@
       ],
       "champion": "expansion1:champ_wrack",
       "archetype": "star_signature",
-      "text": "+2|+1 and Tough. When I attack: The enemy discards the top 2 cards of their deck.",
+      "text": "+2|+1 and Tough. Attack: The enemy discards the top 2 cards of their deck.",
       "power": 2,
       "health": 1,
       "keywords": [
@@ -2568,7 +2568,7 @@
       ],
       "champion": "expansion1:champ_wynn",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When I strike the enemy Nexus: Add 3 Fortune and heal your Nexus 2.",
+      "text": "+1|+1 and Lifesteal. Nexus Strike: Add 3 Fortune and heal your Nexus 2.",
       "power": 1,
       "health": 1,
       "keywords": [

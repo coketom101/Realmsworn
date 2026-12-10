@@ -68,7 +68,7 @@
         "motif": "claw",
         "hue": 25
       },
-      "text": "When summoned: If you have attacked this round, grant me +1|+1.",
+      "text": "When summoned: If you have attacked this round, I get +1|+1.",
       "subtypes": [
         "gladiator"
       ]
@@ -111,7 +111,7 @@
           ]
         }
       ],
-      "text": "When I attack: If you have already attacked this round, grant me +2|+1 and Overwhelm this round.",
+      "text": "Attack: If you have already attacked this round, I get +2|+1 and Overwhelm this round.",
       "art": {
         "motif": "blade",
         "hue": 20
@@ -190,7 +190,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant your allies +1|+0 this round and add 1 Gallop. Level up: 2 Gallops.",
+      "text": "Attack: Grant your allies +1|+0 this round and add 1 Gallop. Level up: 2 Gallops.",
       "champion": true,
       "level_up": {
         "counter": "gallops",
@@ -248,7 +248,7 @@
           ]
         }
       ],
-      "text": "When I attack: Grant your allies +1|+0 this round and add 1 Gallop. The first time I attack each round, Rally. Level up: 4 Gallops.",
+      "text": "Attack: Allies +1|+0 this round, 1 Gallop. Rally the first time I attack each round. Level up: 4 Gallops.",
       "champion": true,
       "token": true,
       "art": {
@@ -401,7 +401,7 @@
           ]
         }
       ],
-      "text": "When a marked (Vulnerable) enemy dies, grant me +1|+1.",
+      "text": "When a marked (Vulnerable) enemy dies, I get +1|+1.",
       "art": {
         "motif": "crown",
         "hue": 40
@@ -478,7 +478,7 @@
           ]
         }
       ],
-      "text": "When summoned: Mark the strongest enemy, deal 2 to each marked one. Round Start: Mark the strongest. Marked enemy dies: +1|+1, 2-gold Bounty. Level up: 2 Bounties.",
+      "text": "When summoned: Mark the strongest enemy, 2 to marked. Round Start: Mark the strongest. Marked dies: +1|+1, Bounty (2 gold). Level up: 2 Bounties.",
       "champion": true,
       "level_up": {
         "counter": "bounties",
@@ -554,7 +554,7 @@
           ]
         }
       ],
-      "text": "Round Start: Mark the strongest enemy, then deal 2 to each marked enemy. When a marked enemy dies: a Bounty (2 gold), draw 1, I get +1|+1. Level up: 6 Bounties.",
+      "text": "Round Start: Mark the strongest enemy, 2 to marked ones. Marked dies: Bounty (2 gold), draw 1, +1|+1. Level up: 6 Bounties.",
       "champion": true,
       "token": true,
       "art": {
@@ -642,7 +642,7 @@
           ]
         }
       ],
-      "text": "When summoned: If this is your 3rd or later card this round, grant me +2|+2.",
+      "text": "When summoned: If this is your 3rd or later card this round, I get +2|+2.",
       "art": {
         "motif": "spiral",
         "hue": 45
@@ -670,7 +670,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Spare Cog in hand.",
+      "text": "When summoned: Create a Spare Cog.",
       "art": {
         "motif": "anvil",
         "hue": 40
@@ -755,7 +755,7 @@
           }
         }
       ],
-      "text": "When you play your 3rd card in a round: grant me +2|+1, draw 1 and add 1 Flurry (once a round). Level up: 3 Flurries.",
+      "text": "When you play your 3rd card in a round: I get +2|+1, draw 1 and add 1 Flurry (once a round). Level up: 3 Flurries.",
       "champion": true,
       "level_up": {
         "counter": "flurries",
@@ -832,7 +832,7 @@
           ]
         }
       ],
-      "text": "Your 3rd card each round: draw 1, deal 2 to the enemy Nexus and add 1 Flurry. Each card after that this round deals 1 to a random enemy. Level up: 6 Flurries.",
+      "text": "3rd card each round: Draw 1, 2 to their Nexus, 1 Flurry. Later cards: 1 to a random enemy. Level up: 6 Flurries.",
       "champion": true,
       "token": true,
       "art": {

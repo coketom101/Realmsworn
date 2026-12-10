@@ -98,7 +98,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, deal 1 to the weakest enemy and add 1 Harmony. Round End: Switch to Anthem unless Held. Level up: 5 Harmony.",
+      "text": "Spells deal 1 to the weakest enemy, add 1 Harmony. Round End: To Anthem unless Held. Level up: 5 Harmony.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -326,7 +326,7 @@
           ]
         }
       ],
-      "text": "Spells deal 1 to all enemies and add 1 Harmony. Chord (unit + spell in a round): draw 1. Round End: Switch to Crescendo unless Held. Level up: 12 Harmony.",
+      "text": "Spells: 1 to all enemies, 1 Harmony. Chord (unit + spell in a round): Draw 1. Round End: To Crescendo unless Held. Level up: 12 Harmony.",
       "champion": true,
       "token": true,
       "art": {
@@ -434,7 +434,7 @@
           ]
         }
       ],
-      "text": "When summoned: If Rosalind is in Anthem or Crescendo, grant me +1|+1. Otherwise create a Spark in hand.",
+      "text": "When summoned: If Rosalind is in Anthem or Crescendo, I get +1|+1. Else create a Spark.",
       "art": {
         "motif": "banner",
         "hue": 300
@@ -624,7 +624,7 @@
           ]
         }
       ],
-      "text": "When you play a unit, grant it +1|+0 this round and add 1 Harmony. Round End: Switch to Dirge unless Held. Level up: 5 Harmony.",
+      "text": "Units you play get +1|+0 this round, add 1 Harmony. Round End: To Dirge unless Held. Level up: 5 Harmony.",
       "champion": true,
       "level_up": {
         "counter": "harmony",
@@ -867,7 +867,7 @@
           ]
         }
       ],
-      "text": "When you play a unit, grant it +1|+1 and add 1 Harmony. Chord (a unit and a spell in one round): Rally. Round End: Switch to Requiem unless Held. Level up: 12 Harmony.",
+      "text": "Units you play +1|+1, 1 Harmony. Chord (unit + spell in a round): Rally. Round End: To Requiem unless Held. Level up: 12 Harmony.",
       "champion": true,
       "token": true,
       "art": {
@@ -889,7 +889,7 @@
       "type": "spell",
       "cost": 2,
       "speed": "slow",
-      "text": "Spend all your Charge: deal that much to an enemy and half (up to 5) to the enemy Nexus. If you spent 6 or more, draw 1.",
+      "text": "Spend all Charge: deal that to an enemy and half (max 5) to their Nexus. Spent 6+: draw 1.",
       "effects": [
         {
           "op": "draw",
@@ -1060,7 +1060,7 @@
           ]
         }
       ],
-      "text": "When summoned: If you have 5 or more Charge, grant me +2|+0 and Barrier.",
+      "text": "When summoned: If you have 5 or more Charge, I get +2|+0 and Barrier.",
       "art": {
         "motif": "lantern",
         "hue": 50
@@ -1256,7 +1256,7 @@
           ]
         }
       ],
-      "text": "Round Start: 2 Charge. Spells add 1 Charge. Round End: At 10+, deal it all to the strongest enemy (all at 15+), half (max 5) to the enemy Nexus. Level up: do this once.",
+      "text": "Round Start: 2 Charge. Spells add 1. Round End: At 10+, deal it to the strongest enemy (all at 15+), half (max 5) to their Nexus. Level up: Do it once.",
       "champion": true,
       "token": true,
       "art": {

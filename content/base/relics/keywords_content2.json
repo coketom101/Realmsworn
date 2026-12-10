@@ -5,7 +5,7 @@
       "id": "base:relic_heralds_horn",
       "name": "Herald's Horn",
       "rarity": "common",
-      "text": "Game Start: Create a Road Crier in hand. When you summon a champion, grant your other allies +1|+0.",
+      "text": "Game Start: Create a Road Crier. When you summon a champion, grant your other allies +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -92,7 +92,7 @@
       "id": "base:relic_grief_token",
       "name": "Grief Token",
       "rarity": "rare",
-      "text": "When a follower ally dies, create a Fleeting copy of it in hand.",
+      "text": "When a follower ally dies, create a Fleeting copy of it.",
       "abilities": [
         {
           "trigger": "ally_dies",

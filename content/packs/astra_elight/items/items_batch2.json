@@ -80,7 +80,7 @@
         "unit"
       ],
       "archetype": "bulwark",
-      "text": "Barrier. When my Barrier breaks, grant me +2|+0.",
+      "text": "Barrier. When my Barrier breaks, I get +2|+0.",
       "keywords": [
         "barrier"
       ],
@@ -163,7 +163,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "When I attack: If your Nexus has 10 or less, grant your attacking allies +1|+1 this round.",
+      "text": "Attack: If your Nexus has 10 or less, grant your attacking allies +1|+1 this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -467,7 +467,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Heal your Nexus 1 for each allied Pilgrim.",
+      "text": "When summoned: Heal your Nexus 1 per allied Pilgrim.",
       "abilities": [
         {
           "trigger": "on_summon",

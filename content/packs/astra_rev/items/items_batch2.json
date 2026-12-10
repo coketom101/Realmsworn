@@ -338,7 +338,7 @@
         "champion"
       ],
       "archetype": "subtype",
-      "text": "Round End: Deal 1 to the enemy Nexus for each allied Herald.",
+      "text": "Round End: Deal 1 to the enemy Nexus per allied Herald.",
       "abilities": [
         {
           "trigger": "round_end",

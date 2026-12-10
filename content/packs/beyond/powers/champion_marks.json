@@ -148,7 +148,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: Heal your Nexus 1 for each unspent mana.",
+   "text": "Round End: Heal your Nexus 1 per unspent mana.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -505,7 +505,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, grant it Elusive this round. Round Start: Your Elusive allies get +1|+0 Everywhere.",
+   "text": "Allies you summon get Elusive this round. Round Start: Elusive allies get Everywhere +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -976,7 +976,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, fire from the hip: deal 1 to the weakest enemy, or 2 if the ally has Quick Attack.",
+   "text": "When you summon an ally, deal 1 to the weakest enemy, or 2 if the ally has Quick Attack.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2240,7 +2240,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an allied drake dies, create a Drakescale Mail in hand.",
+   "text": "When an allied drake dies, create a Drakescale Mail.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -2818,7 +2818,7 @@
    "rarity": "epic",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon a Giant, create a Boulder in hand.",
+   "text": "When you summon a Giant, create a Boulder.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -3016,7 +3016,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: All allies gain the same random keyword: Tough, Quick Attack, Overwhelm, Lifesteal or Regeneration.",
+   "text": "Round Start: All allies gain one of Tough, Quick Attack, Overwhelm, Lifesteal, Regeneration.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -3197,7 +3197,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Create a copy of the strongest enemy in hand. It costs 1 less.",
+   "text": "Round Start: Create a copy of the strongest enemy. It costs 1 less.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -3342,7 +3342,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you summon an ally, deal 1 to the weakest enemy for every 2 Power it has.",
+   "text": "When you summon an ally, deal 1 to the weakest enemy per 2 Power it has.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -3726,7 +3726,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you equip an ally, create a Fleeting Training Frame in hand and grant your equipped allies +1|+0.",
+   "text": "When you equip an ally, create a Fleeting Training Frame and grant your equipped allies +1|+0.",
    "abilities": [
     {
      "trigger": "ally_equipped",
@@ -4053,7 +4053,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you play a card that costs 5 or more, the train pulls in: all allies get +2|+2 and the strongest enemy takes 3.",
+   "text": "When you play a card that costs 5+, allies get +2|+2 and the strongest enemy takes 3.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -4166,7 +4166,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When you cast a Tonic, create a copy of it in hand. Once per round.",
+   "text": "When you cast a Tonic, create a copy of it. Once per round.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -4436,7 +4436,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Silence the strongest enemy follower and grant your allies with Sanctify Everywhere +1|+1.",
+   "text": "Round Start: Silence the strongest enemy follower. Sanctify allies get Everywhere +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -4486,7 +4486,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally blocks, the watch rings out: all allies get +0|+1, the blocker +1|+0, and the enemy Nexus loses 1.",
+   "text": "When an ally blocks: allies +0|+1, the blocker +1|+0, and the enemy Nexus loses 1.",
    "abilities": [
     {
      "trigger": "ally_blocks",
@@ -4896,7 +4896,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round Start: Create 2 Thrown Knives in hand.",
+   "text": "Round Start: Create 2 Thrown Knives.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -5088,7 +5088,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "Round End: Deal 1 to all enemies for each spell you cast this round (up to 3).",
+   "text": "Round End: Deal 1 to all enemies per spell you cast this round (up to 3).",
    "abilities": [
     {
      "trigger": "round_end",
@@ -5687,7 +5687,7 @@
    "rarity": "legendary",
    "archetype": "mark",
    "kind": "mark",
-   "text": "When an ally strikes the enemy Nexus, deal 1 to the enemy Nexus and grant your allies +1|+0 this round.",
+   "text": "When an ally strikes the enemy Nexus, deal 1 more to it; allies +1|+0 this round.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",

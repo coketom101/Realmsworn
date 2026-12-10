@@ -23,7 +23,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Spark in hand.",
+   "text": "When summoned: Create a Spark.",
    "rarity": "common",
    "region": "Gearhaven",
    "art": {
@@ -60,7 +60,7 @@
      ]
     }
    ],
-   "text": "When you cast a spell, grant me +0|+1.",
+   "text": "When you cast a spell, I get +0|+1.",
    "rarity": "common",
    "region": "Gearhaven",
    "art": {
@@ -125,7 +125,7 @@
      ]
     }
    ],
-   "text": "When you discard a card, create a Spark in hand.",
+   "text": "When you discard a card, create a Spark.",
    "rarity": "common",
    "region": "Gearhaven",
    "art": {
@@ -206,7 +206,7 @@
      ]
     }
    ],
-   "text": "When summoned: Grant me Elusive, Quick Attack, Overwhelm, Lifesteal, Tough or Regeneration at random.",
+   "text": "When summoned: I get a random keyword from Elusive, Quick Attack and more.",
    "rarity": "rare",
    "region": "Gearhaven",
    "art": {
@@ -239,7 +239,7 @@
      ]
     }
    ],
-   "text": "Last Breath: Create a Spark in hand.",
+   "text": "Last Breath: Create a Spark.",
    "rarity": "common",
    "region": "Gearhaven",
    "art": {
@@ -319,7 +319,7 @@
      ]
     }
    ],
-   "text": "When you cast a spell, grant me +1|+0 this round.",
+   "text": "When you cast a spell, I get +1|+0 this round.",
    "rarity": "common",
    "region": "Gearhaven",
    "art": {
@@ -471,7 +471,7 @@
      ]
     }
    ],
-   "text": "When summoned: Grant each other ally Elusive, Quick Attack, Overwhelm, Lifesteal, Tough or Regeneration at random.",
+   "text": "When summoned: Each other ally gets a random keyword from Elusive, Quick Attack and more.",
    "rarity": "legendary",
    "region": "Gearhaven",
    "art": {
@@ -519,7 +519,7 @@
    "type": "spell",
    "cost": 2,
    "speed": "fast",
-   "text": "Deal 2 to a unit. Create a Spark in hand.",
+   "text": "Deal 2 to a unit. Create a Spark.",
    "effects": [
     {
      "op": "damage",
@@ -545,7 +545,7 @@
    "type": "spell",
    "cost": 1,
    "speed": "burst",
-   "text": "Discard your cheapest card. Create 2 Sparks in hand.",
+   "text": "Discard your cheapest card. Create 2 Sparks.",
    "effects": [
     {
      "op": "discard",
@@ -571,7 +571,7 @@
    "type": "spell",
    "cost": 2,
    "speed": "burst",
-   "text": "Twice: grant an ally Elusive, Quick Attack, Overwhelm, Lifesteal, Tough or Regeneration at random.",
+   "text": "Twice: give an ally a random keyword from Elusive, Quick Attack and more.",
    "effects": [
     {
      "op": "choose_random",
@@ -743,7 +743,7 @@
    "name": "The Grand Orrery",
    "type": "landmark",
    "cost": 3,
-   "text": "When you cast a spell, advance your landmarks 1. Countdown 4: Deal 5 to the enemy Nexus and create 2 Sparks in hand.",
+   "text": "When you cast a spell, advance landmarks 1. Countdown 4: 5 to enemy Nexus, 2 Sparks.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -800,7 +800,7 @@
      ]
     }
    ],
-   "text": "When equipped: Create a Spark in hand.",
+   "text": "When equipped: Create a Spark.",
    "rarity": "common",
    "region": "Gearhaven",
    "art": {
@@ -843,7 +843,7 @@
      ]
     }
    ],
-   "text": "When summoned: If you have cast a spell this battle, grant me +0|+2.",
+   "text": "When summoned: If you have cast a spell this battle, I get +0|+2.",
    "rarity": "common",
    "region": "Gearhaven",
    "art": {
@@ -877,7 +877,7 @@
      ]
     }
    ],
-   "text": "When I attack: Create a Spark in hand.",
+   "text": "Attack: Create a Spark.",
    "rarity": "common",
    "region": "Gearhaven",
    "art": {

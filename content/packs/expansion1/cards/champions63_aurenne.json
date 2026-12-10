@@ -39,7 +39,7 @@
           ]
         }
       ],
-      "text": "When summoned: Claim the Regalia. Round Start: If you hold the Regalia, grant me +1|+1. Level up: You have held the Regalia at 3 Round Starts.",
+      "text": "When summoned: Claim the Regalia. Round Start: Holding it, I get +1|+1. Level up: Hold it at 3 Round Starts.",
       "level_up": {
         "counter": "regalia_rounds",
         "at_least": 3,
@@ -106,7 +106,7 @@
           ]
         }
       ],
-      "text": "When summoned: Claim the Regalia. Round Start: If you hold it, grant all allies +1|+0 per 2 Iron Dominion allies. Level up: Allies struck the enemy Nexus 5 times.",
+      "text": "When summoned: Claim the Regalia. Round Start: Holding it, allies +1|+0 per 2 Iron Dominion allies. Level up: 5 Nexus hits.",
       "level_up": {
         "counter": "nexus_strikes",
         "at_least": 5,
@@ -185,7 +185,7 @@
           ]
         }
       ],
-      "text": "When summoned: Claim the Regalia. Round Start: If you hold it, draw 1 and grant all allies +1|+1. When I attack: Attackers get +1|+0 per Iron Dominion ally (up to +5).",
+      "text": "When summoned: Claim the Regalia. Round Start: Holding it, draw 1, allies +1|+1. Attack: +1|+0 per Iron Dominion ally (max +5).",
       "subtypes": [
         "knight"
       ],
@@ -251,7 +251,7 @@
           ]
         }
       ],
-      "text": "When summoned: If nobody holds the Regalia, claim it. Otherwise grant me +1|+1.",
+      "text": "When summoned: If nobody holds the Regalia, claim it. Otherwise I get +1|+1.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [
@@ -293,7 +293,7 @@
           ]
         }
       ],
-      "text": "When summoned: Grant me +1|+0 for each other Iron Dominion ally.",
+      "text": "When summoned: I get +1|+0 per other Iron Dominion ally.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [
@@ -524,7 +524,7 @@
           ]
         }
       ],
-      "text": "When I attack: If you hold the Regalia, grant other attacking allies +1|+1 this round.",
+      "text": "Attack: If you hold the Regalia, grant other attacking allies +1|+1 this round.",
       "rarity": "epic",
       "region": "Iron Dominion",
       "subtypes": [
@@ -568,7 +568,7 @@
           "duration": "permanent"
         }
       ],
-      "text": "Grant an ally +1|+1 for each Iron Dominion ally (up to +3|+3).",
+      "text": "Grant an ally +1|+1 per Iron Dominion ally (up to +3|+3).",
       "rarity": "common",
       "region": "Iron Dominion",
       "art": {
@@ -629,7 +629,7 @@
           ]
         }
       ],
-      "text": "When summoned: If you hold the Regalia, grant me +1|+1.",
+      "text": "When summoned: If you hold the Regalia, I get +1|+1.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [
@@ -746,7 +746,7 @@
           ]
         }
       ],
-      "text": "When I strike the enemy Nexus: Draw 1.",
+      "text": "Nexus Strike: Draw 1.",
       "rarity": "common",
       "region": "Iron Dominion",
       "subtypes": [
@@ -877,7 +877,7 @@
           ]
         }
       ],
-      "text": "Grant all allies +1|+1 this round. If you hold the Regalia, they also get Quick Attack this round.",
+      "text": "Allies get +1|+1 this round. If you hold the Regalia, also Quick Attack.",
       "rarity": "epic",
       "region": "Iron Dominion",
       "support_of": "expansion1:champ_aurenne",

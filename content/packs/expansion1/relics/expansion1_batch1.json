@@ -5,7 +5,7 @@
       "id": "expansion1:relic_lucky_knucklebone",
       "name": "Lucky Knucklebone",
       "rarity": "epic",
-      "text": "Wynn only. Round Start: If your Fortune is 18 to 20, set it to 20. When you cast a spell, grant your champions +1|+0.",
+      "text": "Wynn only. Round Start: Fortune 18 to 20 becomes 20. When you cast a spell, champions +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -87,7 +87,7 @@
       "id": "expansion1:relic_gilded_stylus",
       "name": "Gilded Stylus",
       "rarity": "epic",
-      "text": "Orrin only. Round Start: Create a Fleeting Wet Ink in hand.",
+      "text": "Orrin only. Round Start: Create a Fleeting Wet Ink.",
       "abilities": [
         {
           "trigger": "round_start",

@@ -32,7 +32,7 @@
       "id": "base:relic_borrowed_purse",
       "name": "Borrowed Purse",
       "rarity": "common",
-      "text": "Game Start: Filch 1 from the top of the enemy deck. When you steal a card, grant your strongest ally +1|+0.",
+      "text": "Game Start: Filch 1 from the top of the enemy deck. When you steal a card, strongest ally +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",

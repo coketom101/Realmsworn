@@ -66,7 +66,7 @@
       "id": "astra_elight:relic_wooden_bowl",
       "name": "Wooden Bowl",
       "rarity": "epic",
-      "text": "Mirabel only. Round Start: If you have 2 or fewer cards in hand, grant your champions Everywhere +1|+1 and refill 1 mana.",
+      "text": "Mirabel only. Round Start: With 2 or less in hand, champions get Everywhere +1|+1; refill 1 mana.",
       "abilities": [
         {
           "trigger": "round_start",

@@ -103,7 +103,7 @@
           ]
         }
       ],
-      "text": "When an infested enemy dies, grant me +1|+1.",
+      "text": "When an infested enemy dies, I get +1|+1.",
       "art": {
         "motif": "maw",
         "hue": 90
@@ -226,7 +226,7 @@
           ]
         }
       ],
-      "text": "When summoned: Infest the strongest enemy. When an infested enemy dies, grant me +1|+1. Level up: 4 infested enemies have hatched.",
+      "text": "When summoned: Infest the strongest enemy. An infested enemy dies: I get +1|+1. Level up: 4 hatched.",
       "champion": true,
       "level_up": {
         "counter": "hatchings",
@@ -298,7 +298,7 @@
           }
         }
       ],
-      "text": "Round Start: Infest a random enemy. When an infested enemy dies, grant me +1|+1 and draw 1 (once a round). Level up: 10 infested enemies have hatched.",
+      "text": "Round Start: Infest a random enemy. Infested enemy dies: +1|+1, draw 1 (once a round). Level up: 10 hatched.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -415,7 +415,7 @@
           ]
         }
       ],
-      "text": "When I win a duel, grant me +1|+1.",
+      "text": "When I win a duel, I get +1|+1.",
       "art": {
         "motif": "blade",
         "hue": 195
@@ -560,7 +560,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your weakest other ally Duel. When an ally wins a duel, grant it +1|+1. Level up: your allies have won 3 duels.",
+      "text": "Round Start: Your weakest other ally gets Duel. An ally wins a duel: It gets +1|+1. Level up: 3 duels won.",
       "champion": true,
       "level_up": {
         "counter": "duels_won",
@@ -616,7 +616,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your weakest other ally Duel. When an ally wins a duel, grant it +1|+1 and deal 1 to the enemy Nexus. Level up: your allies have won 8 duels.",
+      "text": "Round Start: Weakest other ally gets Duel. Ally wins a duel: +1|+1, 1 to the enemy Nexus. Level up: 8 wins.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -671,7 +671,7 @@
           ]
         }
       ],
-      "text": "When I attack: I also duel the strongest enemy. When an ally wins a duel, grant it +2|+2 and deal 1 to the enemy Nexus.",
+      "text": "Attack: I also duel the strongest enemy. An ally wins a duel: +2|+2, 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -962,7 +962,7 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your allies Promote. When I strike the enemy Nexus, grant your allies +1|+1.",
+      "text": "Round Start: Grant your allies Promote. Nexus Strike: Grant your allies +1|+1.",
       "champion": true,
       "token": true,
       "art": {

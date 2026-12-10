@@ -205,7 +205,7 @@
           ]
         }
       ],
-      "text": "When summoned: Knot your cheapest unit and spell in hand (costs their total minus 2). When you play a Knot, grant me +1|+1 and its unit Tough. Level up: play 1 Knot.",
+      "text": "When summoned: Knot your cheapest unit and spell (total cost -2). Play a Knot: +1|+1, its unit Tough. Level up: Play 1 Knot.",
       "champion": true,
       "level_up": {
         "counter": "knots_played",
@@ -272,7 +272,7 @@
           ]
         }
       ],
-      "text": "Round Start: Knot your two cheapest cards. When you play a Knot, grant me and its unit +1|+1, give it Tough, draw 1, deal 1 to the enemy Nexus. Level up: play 3 Knots.",
+      "text": "Round Start: Knot your two cheapest cards. Play a Knot: Me and its unit +1|+1, Tough, draw 1, 1 to their Nexus. Level up: Play 3 Knots.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -370,7 +370,7 @@
           ]
         }
       ],
-      "text": "When one of your Masks shatters, grant me +1|+1.",
+      "text": "When one of your Masks shatters, I get +1|+1.",
       "art": {
         "motif": "eye",
         "hue": 270
@@ -521,7 +521,7 @@
           ]
         }
       ],
-      "text": "Round Start: Knot your two cheapest cards in hand. When you play a Knot, grant your allies +1|+1, its unit Tough, draw 1 and deal 2 to the enemy Nexus.",
+      "text": "Round Start: Knot your two cheapest cards. Play a Knot: Allies +1|+1, its unit Tough, draw 1, 2 to their Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -571,7 +571,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon two Masks of me. When one of your Masks shatters, deal 1 to the enemy Nexus and grant the real unit +1|+1.",
+      "text": "Round Start: Summon two Masks of me. One of your Masks shatters: 1 to the enemy Nexus, the real one +1|+1.",
       "champion": true,
       "token": true,
       "art": {

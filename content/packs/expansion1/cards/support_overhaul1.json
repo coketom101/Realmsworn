@@ -149,7 +149,7 @@
      ]
     }
    ],
-   "text": "When I block: Grant me +0|+2 this round and add 1 Guard.",
+   "text": "Block: I get +0|+2 this round and add 1 Guard.",
    "rarity": "common",
    "region": "Iron Dominion",
    "subtypes": [
@@ -284,7 +284,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Wet Ink in hand.",
+   "text": "When summoned: Create a Wet Ink.",
    "rarity": "common",
    "region": "Starweald",
    "subtypes": [
@@ -309,7 +309,7 @@
      "count": 2
     }
    ],
-   "text": "Create two Wet Inks in hand.",
+   "text": "Create two Wet Inks.",
    "rarity": "common",
    "region": "Starweald",
    "support_of": "expansion1:champ_orrin",
@@ -340,7 +340,7 @@
      ]
     }
    ],
-   "text": "When summoned: Summon an Ink Shade. Create a Wet Ink in hand.",
+   "text": "When summoned: Summon an Ink Shade. Create a Wet Ink.",
    "rarity": "rare",
    "region": "Starweald",
    "subtypes": [
@@ -373,7 +373,7 @@
      "card": "expansion1:wet_ink"
     }
    ],
-   "text": "Deal 2 to an enemy or the enemy Nexus. Create a Wet Ink in hand.",
+   "text": "Deal 2 to an enemy or the enemy Nexus. Create a Wet Ink.",
    "rarity": "common",
    "region": "Starweald",
    "support_of": "expansion1:champ_orrin",
@@ -467,7 +467,7 @@
      ]
     }
    ],
-   "text": "Round Start: Grant me +1|+0 this round for each Debt you have taken.",
+   "text": "Round Start: I get +1|+0 this round per Debt you have taken.",
    "rarity": "rare",
    "region": "Hollowfen",
    "subtypes": [
@@ -749,7 +749,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant attacking allies +1|+0 this round.",
+   "text": "Attack: Grant attacking allies +1|+0 this round.",
    "rarity": "common",
    "region": "Crimson Reach",
    "subtypes": [
@@ -812,7 +812,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant me +1|+1.",
+   "text": "Attack: I get +1|+1.",
    "rarity": "common",
    "region": "Crimson Reach",
    "subtypes": [
@@ -1052,7 +1052,7 @@
      ]
     }
    ],
-   "text": "When you play a card, grant me +1|+0 this round.",
+   "text": "When you play a card, I get +1|+0 this round.",
    "rarity": "common",
    "region": "Gearhaven",
    "subtypes": [
@@ -1719,7 +1719,7 @@
      ]
     }
    ],
-   "text": "When summoned: Make a Gambit. If it comes true, grant me +2|+2.",
+   "text": "When summoned: Make a Gambit. If it comes true, I get +2|+2.",
    "rarity": "common",
    "region": "Iron Dominion",
    "subtypes": [
@@ -1752,7 +1752,7 @@
      ]
     }
    ],
-   "text": "When one of your Gambits comes true, grant me +1|+1.",
+   "text": "When one of your Gambits comes true, I get +1|+1.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "subtypes": [
@@ -1862,7 +1862,7 @@
      }
     }
    ],
-   "text": "When you play a Knot, grant me +1|+1. Once a round, also draw 1.",
+   "text": "When you play a Knot, I get +1|+1. Once a round, also draw 1.",
    "rarity": "rare",
    "region": "Saltspire",
    "subtypes": [
@@ -2062,7 +2062,7 @@
      ]
     }
    ],
-   "text": "When you play a card On the Beat, grant me +1|+0.",
+   "text": "When you play a card On the Beat, I get +1|+0.",
    "rarity": "common",
    "region": "Crimson Reach",
    "subtypes": [
@@ -2256,7 +2256,7 @@
      ]
     }
    ],
-   "text": "When the Wheel turns, grant me +1|+1.",
+   "text": "When the Wheel turns, I get +1|+1.",
    "rarity": "common",
    "region": "Thornwild",
    "subtypes": [
@@ -2370,7 +2370,7 @@
      ]
     }
    ],
-   "text": "When you steal a card, grant me +1|+1.",
+   "text": "When you steal a card, I get +1|+1.",
    "rarity": "rare",
    "region": "Gallowmere",
    "subtypes": [
@@ -2427,7 +2427,7 @@
      ]
     }
    ],
-   "text": "When I attack: Volley 1.",
+   "text": "Attack: Volley 1.",
    "rarity": "common",
    "region": "Veilspire",
    "subtypes": [
@@ -2479,7 +2479,7 @@
      ]
     }
    ],
-   "text": "When I attack: Volley 2. The blades have +1|+0.",
+   "text": "Attack: Volley 2. The blades have +1|+0.",
    "rarity": "rare",
    "region": "Veilspire",
    "subtypes": [
@@ -3047,7 +3047,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant your allies with Oathbound +1|+0 this round.",
+   "text": "Attack: Grant your allies with Oathbound +1|+0 this round.",
    "rarity": "rare",
    "region": "Oakhallow",
    "subtypes": [

@@ -193,7 +193,7 @@
       "id": "expansion1:relic_giants_bracer",
       "name": "Giant's Bracer",
       "rarity": "epic",
-      "text": "Ulfra only. Round Start: Grant your champions Everywhere +1|+0 for each ally with 5+ Power.",
+      "text": "Ulfra only. Round Start: Grant your champions Everywhere +1|+0 per ally with 5+ Power.",
       "abilities": [
         {
           "trigger": "round_start",

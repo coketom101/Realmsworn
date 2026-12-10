@@ -390,7 +390,7 @@
    "synergies": [
     "base:syn_equipment"
    ],
-   "text": "Round Start: Conjure a Hellforged Arm and equip your strongest ally with the costliest Arm in your hand for free.",
+   "text": "Round Start: Conjure a Hellforged Arm. Equip your strongest ally with your costliest Arm, free.",
    "abilities": [
     {
      "trigger": "round_start",

@@ -90,7 +90,7 @@
      ]
     }
    ],
-   "text": "When summoned: At random, deal 2 to a random enemy or grant me +2|+2.",
+   "text": "When summoned: At random, deal 2 to a random enemy or I get +2|+2.",
    "rarity": "common",
    "region": "Crimson Reach",
    "subtypes": [
@@ -325,7 +325,7 @@
      ]
     }
    ],
-   "text": "When I block: Grant me +2|+0 this round.",
+   "text": "Block: I get +2|+0 this round.",
    "rarity": "common",
    "region": "Iron Dominion",
    "subtypes": [
@@ -444,7 +444,7 @@
      ]
     }
    ],
-   "text": "When I attack: Frostbite the weakest enemy.",
+   "text": "Attack: Frostbite the weakest enemy.",
    "rarity": "common",
    "region": "Frostmere",
    "subtypes": [
@@ -629,7 +629,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Fleeting Arc Discharge in hand.",
+   "text": "When summoned: Create a Fleeting Arc Discharge.",
    "rarity": "rare",
    "region": "Gearhaven",
    "subtypes": [
@@ -905,7 +905,7 @@
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to your Nexus. Grant me +1|+1.",
+   "text": "When summoned: Deal 2 to your Nexus. I get +1|+1.",
    "rarity": "common",
    "region": "Hollowfen",
    "subtypes": [
@@ -936,7 +936,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Fleeting Withering Hex in hand.",
+   "text": "When summoned: Create a Fleeting Withering Hex.",
    "rarity": "common",
    "region": "Hollowfen",
    "subtypes": [
@@ -1092,7 +1092,7 @@
      ]
     }
    ],
-   "text": "When you steal a card, grant me +1|+1.",
+   "text": "When you steal a card, I get +1|+1.",
    "rarity": "common",
    "region": "Saltspire",
    "subtypes": [
@@ -1154,7 +1154,7 @@
      ]
     }
    ],
-   "text": "When summoned: Create a Fleeting Cannon Volley in hand.",
+   "text": "When summoned: Create a Fleeting Cannon Volley.",
    "rarity": "common",
    "region": "Saltspire",
    "subtypes": [
@@ -1498,7 +1498,7 @@
      ]
     }
    ],
-   "text": "When I attack: Grant attacking allies +1|+0 this round.",
+   "text": "Attack: Grant attacking allies +1|+0 this round.",
    "rarity": "common",
    "region": "Thornwild",
    "subtypes": [

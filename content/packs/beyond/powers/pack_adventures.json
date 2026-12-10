@@ -5,7 +5,7 @@
       "id": "beyond:boss_council_decree",
       "name": "Council Decree",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Your weakest ally gets +1|+1. At half health: Summon a Council Vice President and Hall Monitor.",
+      "text": "Boss power. Round Start: Weakest ally +1|+1. Half health: Summon a Vice President and Hall Monitor.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -38,7 +38,7 @@
       "id": "beyond:boss_rain_on_the_blade",
       "name": "Rain on the Blade",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Deal 1 to the weakest enemy. At half health: Grant all allies Quick Attack and +1|+0.",
+      "text": "Boss power. Round Start: 1 to the weakest enemy. Half health: Allies get Quick Attack and +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -74,7 +74,7 @@
       "id": "beyond:boss_mothership_hum",
       "name": "The Mothership Hums",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Summon a Probe Drone. At half health: Summon a Tractor Saucer. Allies get SpellShield.",
+      "text": "Boss power. Round Start: Summon a Probe Drone. Half health: Tractor Saucer; allies get SpellShield.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -106,7 +106,7 @@
       "id": "beyond:boss_high_noon",
       "name": "High Noon",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Deal 1 to the strongest enemy. At half health: Deal 1 to all enemies. Allies get +1|+0.",
+      "text": "Boss power. Round Start: 1 to the strongest enemy. Half health: 1 to all enemies; allies +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -141,7 +141,7 @@
       "id": "beyond:boss_last_waltz",
       "name": "The Last Waltz",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Revive your last dead ally (Ephemeral). At half health: Allies get Lifesteal. Heal 4 Nexus.",
+      "text": "Boss power. Round Start: Revive your last dead ally, Ephemeral. Half: Allies Lifesteal, heal 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -175,7 +175,7 @@
       "id": "beyond:boss_tithe_of_sands",
       "name": "Tithe of the Sands",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Your weakest ally gets +0|+3. At half health: Summon a Great Sphinx. Heal your Nexus 5.",
+      "text": "Boss power. Round Start: Weakest ally +0|+3. Half health: Summon a Great Sphinx, heal Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -209,7 +209,7 @@
       "id": "beyond:boss_lockdown_override",
       "name": "Lockdown Override",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Your weakest ally gets +1|+1 and Sentry. At half health: Summon a Heavy Sentinel.",
+      "text": "Boss power. Round Start: Weakest ally +1|+1 and Sentry. Half health: Summon a Heavy Sentinel.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -273,7 +273,7 @@
       "id": "beyond:boss_grand_finale",
       "name": "The Grand Finale",
       "rarity": "legendary",
-      "text": "Boss power. Round Start: Summon a Balloon of your strongest ally. At half health: Allies get +2|+1. Heal 4 Nexus.",
+      "text": "Boss power. Round Start: Balloon of your strongest ally. Half health: Allies +2|+1, heal Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",

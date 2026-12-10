@@ -712,7 +712,7 @@
      ]
     }
    ],
-   "text": "When I survive damage, grant me +1|+0. Level up: your allies have Overclocked 4 times.",
+   "text": "When I survive damage, I get +1|+0. Level up: your allies have Overclocked 4 times.",
    "rarity": "epic",
    "region": "Neon Verge",
    "subtypes": [
@@ -1021,7 +1021,7 @@
      "amount": 1
     }
    ],
-   "text": "Grant your strongest ally +2|+2. All your other allies copy its Power, Health and keywords.",
+   "text": "Grant your strongest ally +2|+2. Other allies copy its Power, Health and keywords.",
    "rarity": "epic",
    "region": "Neon Verge",
    "art": {
@@ -2730,7 +2730,7 @@
      ]
     }
    ],
-   "text": "Round Start: Grant your allies +1|+0 this round. When you summon an ally, grant it +1|+0 this round.",
+   "text": "Round Start: Allies +1|+0 this round. Allies you summon get +1|+0 this round.",
    "rarity": "rare",
    "region": "Neon Verge",
    "art": {

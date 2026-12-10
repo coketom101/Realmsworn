@@ -56,7 +56,7 @@
           ]
         }
       ],
-      "text": "When summoned: If you have stolen a card this battle, grant me +1|+1.",
+      "text": "When summoned: If you have stolen a card this battle, I get +1|+1.",
       "art": {
         "motif": "eye",
         "hue": 285
@@ -87,7 +87,7 @@
           ]
         }
       ],
-      "text": "When you steal a card or unit, grant me +1|+1.",
+      "text": "When you steal a card or unit, I get +1|+1.",
       "art": {
         "motif": "eye",
         "hue": 300
@@ -309,7 +309,7 @@
           ]
         }
       ],
-      "text": "When I attack: Volley 1.",
+      "text": "Attack: Volley 1.",
       "art": {
         "motif": "blade",
         "hue": 195
@@ -344,7 +344,7 @@
           ]
         }
       ],
-      "text": "When summoned: Create a Glinting Cut in hand if you have a champion.",
+      "text": "When summoned: Create a Glinting Cut if you have a champion.",
       "art": {
         "motif": "banner",
         "hue": 215

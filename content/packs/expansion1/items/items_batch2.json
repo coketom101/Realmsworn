@@ -9,7 +9,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "When summoned: Add 1 Fortune and grant me +1|+1.",
+      "text": "When summoned: Add 1 Fortune and I get +1|+1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -41,7 +41,7 @@
         "unit"
       ],
       "archetype": "bulwark",
-      "text": "When I block: Add 1 Guard. When I strike the enemy Nexus, add 1 Hunt.",
+      "text": "Block: Add 1 Guard. Nexus Strike: Add 1 Hunt.",
       "abilities": [
         {
           "trigger": "on_block",
@@ -379,7 +379,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "When I attack: Add 1 Gallop and grant me +1|+0 this round.",
+      "text": "Attack: Add 1 Gallop and I get +1|+0 this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -435,7 +435,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "When summoned: If I'm at least your third card this round, grant me +2|+2.",
+      "text": "When summoned: If I'm at least your third card this round, I get +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -649,7 +649,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "When summoned: If I'm On the Beat, draw 1 and grant me +1|+1.",
+      "text": "When summoned: If I'm On the Beat, draw 1 and I get +1|+1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -726,7 +726,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "When I attack: Volley 1.",
+      "text": "Attack: Volley 1.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -937,7 +937,7 @@
         "champion"
       ],
       "archetype": "assault",
-      "text": "When I strike the enemy Nexus, Volley 2.",
+      "text": "Nexus Strike: Volley 2.",
       "abilities": [
         {
           "trigger": "on_nexus_strike",
@@ -958,7 +958,7 @@
         "champion"
       ],
       "archetype": "swarm",
-      "text": "When I attack: Recruit a unit that costs 3 or less.",
+      "text": "Attack: Recruit a unit that costs 3 or less.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -1046,7 +1046,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "When summoned: Turn the Wheel of seasons 1. In summer, grant me +2|+2.",
+      "text": "When summoned: Turn the Wheel of seasons 1. In summer, I get +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1147,7 +1147,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Grant your other attacking Knights +1|+0.",
+      "text": "Attack: Grant your other attacking Knights +1|+0.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -1181,7 +1181,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I strike the enemy Nexus: Grant your Gladiators +0|+1.",
+      "text": "Nexus Strike: Grant your Gladiators +0|+1.",
       "abilities": [
         {
           "trigger": "on_nexus_strike",
@@ -1253,7 +1253,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When summoned: Deal 1 to the weakest enemy for each allied Witch. With 2 or more, it's also Vulnerable.",
+      "text": "When summoned: Deal 1 to the weakest enemy per allied Witch. With 2 or more, it's also Vulnerable.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1381,7 +1381,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Grant your other Pirates +1|+0 and Overwhelm this round.",
+      "text": "Attack: Grant your other Pirates +1|+0 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -1423,7 +1423,7 @@
         "champion"
       ],
       "archetype": "subtype",
-      "text": "When I block: Grant your Soldiers Tough this round.",
+      "text": "Block: Grant your Soldiers Tough this round.",
       "abilities": [
         {
           "trigger": "on_block",
@@ -1458,7 +1458,7 @@
         "unit"
       ],
       "archetype": "subtype",
-      "text": "When I attack: Frostbite the strongest enemy if you have 2 or more Rimeborn.",
+      "text": "Attack: Frostbite the strongest enemy if you have 2 or more Rimeborn.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -1639,7 +1639,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "When summoned: If you hold the Regalia, grant me +2|+2.",
+      "text": "When summoned: If you hold the Regalia, I get +2|+2.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1695,7 +1695,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "When I strike the enemy Nexus: Grant all allies +1|+0 this round.",
+      "text": "Nexus Strike: Grant all allies +1|+0 this round.",
       "abilities": [
         {
           "trigger": "on_nexus_strike",
@@ -1861,7 +1861,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "When I attack: If 3 or more allies attack, grant me +2|+0 this round.",
+      "text": "Attack: If 3 or more allies attack, I get +2|+0 this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -1898,7 +1898,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "+1|+0. When summoned: Add 1 Might. If I have 5+ Power, grant me +0|+2.",
+      "text": "+1|+0. When summoned: Add 1 Might. If I have 5+ Power, I get +0|+2.",
       "power": 1,
       "abilities": [
         {
@@ -1997,7 +1997,7 @@
         "unit"
       ],
       "archetype": "spells",
-      "text": "When summoned: Create a random Rune in hand.",
+      "text": "When summoned: Create a random Rune.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2052,7 +2052,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "+0|+2. Round End: If I'm Frostbitten or Stunned, grant me +2|+2.",
+      "text": "+0|+2. Round End: If I'm Frostbitten or Stunned, I get +2|+2.",
       "health": 2,
       "abilities": [
         {
@@ -2095,7 +2095,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "When summoned: Foresee 2. If the top card is a unit, grant me +1|+1.",
+      "text": "When summoned: Foresee 2. If the top card is a unit, I get +1|+1.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2137,7 +2137,7 @@
         "unit"
       ],
       "archetype": "spells",
-      "text": "When summoned: Create a Cinder Script in hand.",
+      "text": "When summoned: Create a Cinder Script.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2216,7 +2216,7 @@
         "unit"
       ],
       "archetype": "equipment",
-      "text": "When summoned: Create a Rough Blade in hand.",
+      "text": "When summoned: Create a Rough Blade.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2240,7 +2240,7 @@
         "unit"
       ],
       "archetype": "removal",
-      "text": "+1|+0. When an enemy dies, the slag hardens: grant me +1|+1.",
+      "text": "+1|+0. When an enemy dies, the slag hardens: I get +1|+1.",
       "power": 1,
       "abilities": [
         {
@@ -2318,7 +2318,7 @@
         "unit"
       ],
       "archetype": "assault",
-      "text": "When I attack: Grant me +2|+0 and Overwhelm this round.",
+      "text": "Attack: I get +2|+0 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "on_attack",
@@ -2351,7 +2351,7 @@
         "unit"
       ],
       "archetype": "spells",
-      "text": "When summoned: Create a Storm Spark in hand.",
+      "text": "When summoned: Create a Storm Spark.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2518,7 +2518,7 @@
         "unit"
       ],
       "archetype": "engine",
-      "text": "When summoned: Advance your landmarks 1 for each other ally you have.",
+      "text": "When summoned: Advance your landmarks 1 per other ally you have.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2723,7 +2723,7 @@
         "unit"
       ],
       "archetype": "spells",
-      "text": "When summoned: Create a Snip the Thread in hand.",
+      "text": "When summoned: Create a Snip the Thread.",
       "abilities": [
         {
           "trigger": "on_summon",
@@ -2848,7 +2848,7 @@
         "unit"
       ],
       "archetype": "empower",
-      "text": "When your champion uses its Signature Move: Grant me +1|+0.",
+      "text": "When your champion uses its Signature Move: I get +1|+0.",
       "abilities": [
         {
           "trigger": "signature_move",
@@ -2949,7 +2949,7 @@
         "unit"
       ],
       "archetype": "evasion",
-      "text": "When summoned: Create a Hooded Smuggler in hand.",
+      "text": "When summoned: Create a Hooded Smuggler.",
       "abilities": [
         {
           "trigger": "on_summon",

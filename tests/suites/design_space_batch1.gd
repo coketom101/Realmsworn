@@ -93,8 +93,10 @@ func test_a_chronicle_tells_three_chapters():
 	var gm = game()
 	gm.players[0]["deck"] = ["base:recruit", "base:recruit", "base:recruit", "base:recruit"]
 	play(gm, X + "tale_of_the_wandering_star")
-	check(gm.players[0]["hand"].size() == 1, "Chapter I draws 1 (%d)" % gm.players[0]["hand"].size())
-	var u = runner.put(gm, 0, "base:recruit")
+	# Mabyn rework (2026-12-10): Chapter I summons a Moon Acolyte (it drew 1 before).
+	var acolytes = gm.players[0]["board"].filter(func(x): return gm.db.base_of(x["card"]) == X + "moon_acolyte")
+	check(acolytes.size() == 1, "Chapter I summons a Moon Acolyte (%d)" % acolytes.size())
+	var u = acolytes[0] if not acolytes.is_empty() else runner.put(gm, 0, "base:recruit")
 	var before = gm.power_of(u)
 	gm._start_round()
 	check(gm.power_of(u) == before + 2, "Chapter II grants the strongest ally +2|+2 (%d)" % gm.power_of(u))

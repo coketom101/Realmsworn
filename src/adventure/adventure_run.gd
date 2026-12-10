@@ -901,6 +901,7 @@ func encounter_config():
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
 			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),
 			"heart_shield": GirlfriendMode.HEART_SHIELDS if cmb.get("girlfriend", false) else 0,
+			"spare_deck": SPARE_DECK if rules_now >= CombatRules.SPARE_RULES else 0,
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
 
@@ -1082,6 +1083,10 @@ const NIGHTMARE_THREAT = {"start": 2.0, "per": 5.0, "max": 1.2, "stats": 0.58, "
 # "ramp_start" percent before your first win and "ramp_per_win" more per win after it, until the normal "max".
 # Enemy stats, effects, gems and powers stay as they were (the Nightmare threat is all there from the first stop).
 # An adventure can change both numbers (enemy_scaling or enemy_scaling_from); prestige runs keep their old tuning.
+# Spare deck (Combat rules 7, 2026-12-10, Thomas: smooth first fights): in every adventure battle, the first time your
+# deck runs dry, this many cards of the deck you started the battle with are shuffled back in once. A 20-card starting
+# deck with a 6-8 cost unit in it ran out in long or draw-heavy first fights and lost them at full health.
+const SPARE_DECK = 10
 const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
 
 func enemy_scaling():

@@ -2,6 +2,9 @@
 Shard spells (subtype keyshard); hold all five in hand and you win (her level-1 power checks value
 {"hand_distinct": "keyshard"} when you draw or create a card and at Round End). Shards are useful spells too, so every
 cast is a choice between their effect and the key. Engine: tests/suites/mechanics_batch1.gd (hand_distinct)."""
+# 2026-12-10: Halja's rework/level-up change is a patch list in tools/champion_buffs_list.py (applied after build.py
+# by tools/champion_buffs.py in run_chain.sh); this file keeps the original kit.
+
 from champions63.core import Batch, S, ab, op, when, cond, cmp, C, perm, temp, grant, dmg, draw, create, summon, ctr
 from champions63.x20_extras import X, gs, rs, re_, gem, lu, one_of, level_items, VEST, WHET, INSIGHT, THRIFT
 

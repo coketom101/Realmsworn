@@ -618,3 +618,49 @@ level_reward("expansion1:champ_brea", 18, ["expansion1:reed_lurker"] * 2, "Add 2
 level_reward("expansion1:champ_raskol", 18, ["expansion1:valley_herder"] * 2, "Add 2 Valley Herders to the starting deck")
 level_reward("expansion1:champ_ivo", 18, ["expansion1:shield_engineer"] * 2, "Add 2 Shield Engineers to the starting deck")
 level_reward("expansion1:champ_pascal", 18, ["expansion1:harbour_fiddler"] * 2, "Add 2 Harbour Fiddlers to the starting deck")
+
+# Mabyn Pagewright rework (2026-12-10, Thomas: "rework Mabyn"; she won 1 of 12 max-star Nightmare runs, wins took
+# round 6-7 while she lost 8 Nexus a battle). Her Chronicles gave nothing to the board in the round they landed and
+# she only Ripened with a landmark out, so slow starts died by round 2-4. Now every Chronicle hits or fills the board
+# at once, the Final Chapters hit harder and her forms are sturdier with a shorter second level-up. The kit source is tools/champions63/mabyn.py; these patches apply on top of it.
+X1 = "expansion1:"
+stats(X1 + "mabyn", (4, 6), (5, 7))
+stats(X1 + "mabyn_2", (5, 7), (6, 8))
+stats(X1 + "mabyn_3", (7, 9), (8, 10))
+level(X1 + "mabyn_2", 6, 4)
+val(X1 + "tale_of_the_wandering_star", "abilities.0.effects", [{"op": "draw", "amount": 1}],
+    [{"op": "summon", "card": X1 + "moon_acolyte"}])
+text(X1 + "tale_of_the_wandering_star", "Chapter I: Draw 1.", "Chapter I: Summon a Moon Acolyte.")
+val(X1 + "ballad_of_twin_moons", "abilities.0.effects.0", {"op": "summon", "card": X1 + "moon_acolyte"},
+    {"op": "summon", "card": X1 + "moon_acolyte", "count": 2})
+text(X1 + "ballad_of_twin_moons", "Chapter I: Summon a Moon Acolyte.", "Chapter I: Summon 2 Moon Acolytes.")
+val(X1 + "ballad_of_twin_moons", "abilities.1.effects.0.health", 0, 1)
+text(X1 + "ballad_of_twin_moons", "II: Allies +1|+0.", "II: Allies +1|+1.")
+val(X1 + "ballad_of_twin_moons", "abilities.2.effects.0.power", 1, 2)
+val(X1 + "ballad_of_twin_moons", "abilities.2.effects.0.health", 1, 2)
+text(X1 + "ballad_of_twin_moons", "Final Chapter: Allies +1|+1.", "Final Chapter: Allies +2|+2.")
+val(X1 + "chronicle_of_the_falling_sky", "abilities.0.effects.0.amount", 1, 2)
+text(X1 + "chronicle_of_the_falling_sky", "Chapter I: 1 to all enemies.", "Chapter I: 2 to all enemies.")
+val(X1 + "chronicle_of_the_falling_sky", "abilities.2.effects.0.amount", 2, 3)
+text(X1 + "chronicle_of_the_falling_sky", "Final Chapter: 2 to all enemies.", "Final Chapter: 3 to all enemies.")
+# second round (still 5 of 12): Nightmare boards ran her over in rounds 2-4, so sturdier Chronicle bodies, a bigger
+# last form payoff and two more of her growing Patient Readers from level 18 (like the other design-space champions).
+stats(X1 + "moon_acolyte", (3, 4), (3, 5))
+stats(X1 + "starwatcher", (5, 5), (6, 6))
+val(X1 + "mabyn_3", "abilities.2.effects.0.power", 1, 2)
+val(X1 + "mabyn_3", "abilities.2.effects.0.health", 1, 2)
+text(X1 + "mabyn_3", "A Chronicle ends: Allies +1|+1.", "A Chronicle ends: Allies +2|+2.")
+level_reward(X1 + "champ_mabyn", 18, [X1 + "patient_reader"] * 2, "Add 2 Patient Readers to the starting deck")
+
+# Halja Fivefold (2026-12-10, Thomas: speed up her level-ups): her second level-up waited for 3 different Key Shards
+# held at Round End, which the AI (and most players) cast long before that: 0 of 137 max-star Nightmare battles and 20 of
+# 53 fresh ones reached her final form. Now 2 held shards count, the same as her first level-up.
+val(X1 + "halja_2", "abilities.2.conditions.0.right", 3, 2)
+text(X1 + "halja_2", "Holding 3 different Key Shards counts.", "Holding 2 different Key Shards counts.")
+# third round: her summon plants the Chronicle (Chapter I happens at once) instead of putting a card in hand.
+_CHRON = ["tale_of_the_wandering_star", "ballad_of_twin_moons", "chronicle_of_the_falling_sky"]
+for _form in ("mabyn", "mabyn_3"):
+    val(X1 + _form, "abilities.0",
+        {"trigger": "on_summon", "effects": [{"op": "choose_random", "options": [[{"op": "create", "card": X1 + c}] for c in _CHRON]}]},
+        {"trigger": "on_summon", "effects": [{"op": "choose_random", "options": [[{"op": "summon", "card": X1 + c}] for c in _CHRON]}]})
+    text(X1 + _form, "When summoned: Create a random Chronicle.", "When summoned: Plant a random Chronicle.")

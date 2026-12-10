@@ -65,10 +65,14 @@ const VOLLEY_CARD = "base:volley_blade"
 # had in play, so levelled) once it leaves play (_one_in_play).
 # Rules 6 (2026-12-10, Thomas: fix the design-space champions): Reprise never brings back a spell that Reprises (a
 # free copy of One More Time used to draw the whole deck), and Spillover plays a copy, leaving the deck card in place.
-const RULES = 6
+# Rules 7 (2026-12-10, Thomas: smooth first fights): a side config "spare_deck": n (AdventureRun gives your side 10 in
+# every adventure battle) refills the deck once with n cards of the starting deck the first time it runs dry, like
+# the Balanced dial's deck_refill (the larger of the two counts). A battle saved under rules 6 replays without it.
+const RULES = 7
 const KW_RULES = 4
 const ONE_RULES = 5
 const SPILL_RULES = 6
+const SPARE_RULES = 7
 var rules = RULES
 const CHAMPION_ECHO = "base:champion_echo"   # what a spare copy becomes when its champion has no champion spell yet
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
@@ -136,10 +140,15 @@ func setup(config):
 	sandbox = config.get("sandbox", false)
 	for p in range(2):
 		_dial_relics(p)
-		if int(dial_rule(p, "deck_refill", 0)) > 0:   # power dials: the starting deck, for one refill (draw_card)
+		# Power dials deck_refill and (rules 7) the adventure's spare deck: the starting deck, for one refill (draw_card).
+		var refill = int(dial_rule(p, "deck_refill", 0))
+		if int(config.get("rules", 1)) >= SPARE_RULES:
+			refill = max(refill, int(config.get("player" if p == 0 else "enemy", {}).get("spare_deck", 0)))
+		if refill > 0:
 			var start = players[p]["deck"].duplicate()
 			start.sort()
 			players[p]["refill_from"] = start
+			players[p]["refill_count"] = refill
 		# Power dials difficulty tier: starting mana gems (the first Round Start adds one more as usual).
 		players[p]["gems"] = int(players[p]["pf"].get("start_gems", 0))
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
@@ -1717,12 +1726,13 @@ func add_to_hand(p, card_id):
 func draw_card(p, quiet = false, wanted = ""):
 	var pl = players[p]
 	if pl["deck"].is_empty() and wanted == "" and pl.has("refill_from") and not pl.get("refilled", false):
-		# Power dials (deck_refill): the first time the deck runs dry, cards from the starting deck come back once.
+		# Power dials (deck_refill) and the adventure's spare deck (rules 7): the first time the deck runs dry, cards
+		# from the starting deck come back once.
 		# Balanced fights last longer than a 20-card deck was built for, so it never loses a battle it is winning that way.
 		pl["refilled"] = true
 		var back = pl["refill_from"].duplicate()
 		rng.shuffle(back)
-		pl["deck"] = back.slice(0, int(dial_rule(p, "deck_refill", 0)))
+		pl["deck"] = back.slice(0, int(pl.get("refill_count", dial_rule(p, "deck_refill", 0))))
 		_log("P%d: the deck ran dry - %d cards from the starting deck return" % [p, pl["deck"].size()])
 	if pl["deck"].is_empty():
 		if wanted == "":
@@ -2682,6 +2692,15 @@ func damage_nexus(p, amount):
 		dealt = players[p]["nexus"] - 1
 		_log("P%d: Heart Shield! The Nexus holds at 1" % p)
 		fx.append({"t": "heart_shield", "p": p})
+	# Power dials (nexus_win_round, 2026-12-10, Thomas: Balanced battles were still won by Round 3 with Nexus bursts,
+	# Ottoline's chained charges and Vosk's stacked Overclocks): on the lower Champions steps the other side's Nexus
+	# holds at 1 until that round, the Nexus twin of alt_win_round.
+	var hold_until = int(dial_rule(1 - p, "nexus_win_round", 0))
+	if dealt > 0 and dealt >= players[p]["nexus"] and round_num < hold_until:
+		dealt = players[p]["nexus"] - 1
+		if not players[p].get("nexus_held", false):
+			players[p]["nexus_held"] = true
+			_log("P%d: the Nexus holds at 1 until Round %d (power setting)" % [p, hold_until])
 	players[p]["nexus"] -= dealt
 	if dealt > 0:
 		_log("P%d: Nexus took %d damage" % [p, dealt])

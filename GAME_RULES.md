@@ -64,3 +64,7 @@ Values are our own placeholders, not official Path of Champions numbers.
 - When it leaves play (dies, is recalled, obliterated...), the stand-in spells turn back into the champion, in the form it last had in play, so a levelled champion's copies come back levelled.
 - Battles started under rules 2-4 keep the older rule (only hand copies turn, and they stay spells).
 
+
+## Spare deck in adventures (rules 7, 2026-12-10)
+- In every adventure battle, the first time your deck runs dry, 10 cards of the deck you started the battle with are shuffled back in, once a battle. Only the second time does an empty deck lose. The enemy has no spare deck.
+- On the Balanced power setting (Champions dial, Mortal step) the enemy Nexus holds at 1 until Round 4 (Seasoned: Round 3), the same way alternative wins wait for that round.

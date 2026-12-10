@@ -109,12 +109,12 @@
                 "hand_distinct": "keyshard"
               },
               "op": ">=",
-              "right": 3
+              "right": 2
             }
           ]
         }
       ],
-      "text": "When summoned and Round Start: Draw a Key Shard. Round End: Holding 3 different Key Shards counts. Level up: Count once.",
+      "text": "When summoned and Round Start: Draw a Key Shard. Round End: Holding 2 different Key Shards counts. Level up: Count once.",
       "level_up": {
         "counter": "halja_four",
         "at_least": 1,

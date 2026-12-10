@@ -3,7 +3,7 @@ extends SceneTree
 # usage is too high"). One line per step: the process's resident memory (RSS, Linux /proc; what a task manager shows),
 # Godot's own static memory (scripts, content dictionaries, images on the CPU), texture memory on the graphics side,
 # objects, nodes and the decoded card pictures held by CardWidget's cache.
-#   xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --audio-driver Dummy -s tools/memory_walk.gd -- [WxH] [phone] [out=<file>]
+#   xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --audio-driver Dummy -s tools/memory_walk.gd -- [WxH] [phone] [battles=N] [out=<file>]
 # Headless runs (godot --headless ...) have no graphics side: textures cost nothing there, so they show the CPU part only.
 # With a CPU Vulkan driver (VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json) textures live in the process's own memory,
 # as on a PC with integrated graphics or a phone, so RSS shows the whole cost.
@@ -22,6 +22,7 @@ func _initialize():
 		if a == "phone":
 			view = Vector2i(2400, 1080)
 			TouchInput.force = true
+			TouchInput.force_phone = true   # phone memory budgets (card art and painted effect caches), as on Android
 		elif a.begins_with("out="):
 			out_file = a.substr(4)
 		elif "x" in a and a.get_slice("x", 0).is_valid_int():
@@ -43,9 +44,6 @@ func _initialize():
 	ui.save_root = "user://memory_walk_profiles"
 	ui.size = Vector2(view)
 	root.add_child(ui)
-	if "phone" in OS.get_cmdline_user_args():
-		ui.settings["ui_layout"] = "phone"
-		ui.apply_settings()
 	_run.call_deferred()
 
 static func rss_mb() -> float:
@@ -190,6 +188,9 @@ func visit(label, f, scroll = false):
 	step(label)
 
 func _run():
+	if "phone" in OS.get_cmdline_user_args():
+		ui.profile["settings"]["ui_layout"] = "phone"   # the profile exists once main is ready
+		ui.apply_settings()
 	await settle()
 	step("main menu (start-up)")
 	var ids = ui.db.champions.keys()
@@ -218,6 +219,26 @@ func _run():
 			step("battle (30 moves in)")
 	await settle()
 	step("battle (end)")
+	# battles=N: N more whole battles in a row (2026-12-10, system requirements: peak memory in long play and
+	# whether it keeps growing from one battle to the next)
+	var more = 0
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("battles="):
+			more = int(a.substr(8))
+	var encs = ui.db.encounters.keys()
+	for b in range(more):
+		var enc = "base:enc_hours" if encs.is_empty() else encs[(b * 7) % encs.size()]
+		ui.start_game(enc, 100 + b)
+		await frames(120)
+		var moves = 0
+		var tb = Time.get_ticks_msec()
+		while ui.game != null and ui.game.phase != "over" and moves < 300 and Time.get_ticks_msec() - tb < 180000:
+			if ui.game.phase == "mulligan" or ui.game.priority == 0:
+				ui._do(bot.choose(ui.game, 0))
+				moves += 1
+			await process_frame
+		await settle()
+		step("battle %d of %d (round %d, %s)" % [b + 2, more + 1, ui.game.round_num if ui.game != null else 0, enc])
 	var adv = "base:adv_1" if ui.db.adventures.has("base:adv_1") else ui.db.adventures.keys()[0]
 	var champ = ids.filter(func(c): return ui.progression.why_locked(c) == "")[0]
 	ui.start_adventure(adv, champ, 5)

@@ -900,6 +900,7 @@ static func mode_picture(m) -> String:
 func show_modes():
 	ui.screen = "modes"
 	var page = _header("Game modes", true, show_champion_first)
+	_run_notice(page)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -1007,6 +1008,27 @@ func show_modes():
 		else:
 			UITheme.heading(ui._add_label(col, "LOCKED  -  " + why, 13), 13, UITheme.FAINT, 2, 700)
 	ui.render_count += 1
+
+# A run in progress blocks a new one: say so above the modes with a way back into it, before a champion is picked.
+func _run_notice(page):
+	var saved = ui.saves.load_run(ui.PROFILE)
+	if saved == null:
+		return
+	var panel = PanelContainer.new()
+	panel.name = "RunInProgressNotice"
+	panel.add_theme_stylebox_override("panel", UITheme.glass(false, 8))
+	page.add_child(panel)
+	var row = HBoxContainer.new() if not upright_pages() else VBoxContainer.new()
+	row.add_theme_constant_override("separation", 14 if not upright_pages() else 6)
+	panel.add_child(row)
+	var what = ui.saved_run_name(saved)
+	var l = ui._add_label(row, "You are on an adventure%s. Finish or abandon it before you start a mode." % ((": " + what) if what != "" else ""), 14, UITheme.GOLD)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var b = ui._add_button(row, "Continue it", ui.resume_adventure)
+	b.name = "ContinueRun"
+	UITheme.primary(b)
 
 # A mode's high-score table (src/adventure/modes.gd), best first, stored on this device.
 func show_high_scores(mode_id):

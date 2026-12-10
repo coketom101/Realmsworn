@@ -1843,7 +1843,7 @@ func test_disabled_pack_keeps_saves_safe():
 	ui.run.state["deck"].append("extra:wolf")
 	ui.save_run()
 	ui.start_adventure("base:adv_ashen_road", "base:starter_orla", 315)
-	check(ui.message.contains("Finish or abandon") and ui.screen == "menu", "a new adventure never overwrites a saved run")
+	check(ui.message.contains("Finish or abandon") and ui.screen_root.find_child("RunInProgress", true, false) != null, "a new adventure never overwrites a saved run")
 	ui.message = ""
 	# Relic loadout with a pack relic.
 	var champ = ui.db.champions.keys()[0]

@@ -4454,3 +4454,12 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   events) on PC: a long stop name ran the panel past the page; the title wraps now. A stray CSV named "--help" (an
   art list written by `make_art_list.py --help`) is gone, and the script no longer treats options as its output
   folder. tests/suites/item_icons.gd called CardWidget.setup twice on one card (signals connected twice).
+- Support champion rewards on touch: the card rows fill most of a support column, and a tap on a row opened the
+  full card view over the page while the column chose itself underneath (reward_tap_check FAIL support_reward).
+  In a reward on touch the row now leaves the tap to the column (a hold still opens the card big); clicks on PC are
+  unchanged. reward_tap_check sideways and upright phone: 0 failures.
+- Also run clean: playtest.gd (PC and phone, full route), world_map_start_check, adventure_start_check (upright),
+  relic_pick_check (upright), simulate_adventure at Ascent 20 with Oaths and story events. studio_drive's export
+  steps reached Packs through the old CREATE button; they press the home rail's Create now (597 steps, 0 failures).
+- Left open: reward_tap_check in mouse mode (no "touch") taps at layout points without the PC canvas scale, so every
+  PC tap misses; the touch runs are right.

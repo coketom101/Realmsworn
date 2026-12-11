@@ -7,6 +7,7 @@ const Oaths = preload("res://src/adventure/oaths.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
+const TouchInput = preload("res://src/ui/touch_input.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const MapPan = preload("res://src/ui/map_pan.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
@@ -1477,7 +1478,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 			faces.append(_item_offer(row, id["item"], id["card"], _press_reward.bind(i), card, "playable", icon))
 			continue
 		if offer["kind"] == "champion":
-			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale))
+			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale, true))
 			continue
 		var unit_item = run().offer_unit_item(id) if is_card and run() != null else ""
 		var info = ui._card_info(arrival(id, unit_item)) if is_card else power_info(id)
@@ -1654,7 +1655,7 @@ const SUPPORT_COL_W = 330
 const SUPPORT_ROW_H = 44
 var last_support_panels = []   # [{champion, cards: [shown card ids]}] of the last support screen, for tests
 
-func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0):
+func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0, reward = false):
 	var c = db().champions[champ_id]
 	var w = SUPPORT_COL_W   # the page is wide enough for three; only the height gives way (scale)
 	var panel = PanelContainer.new()
@@ -1725,7 +1726,7 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0)
 	list.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(list)
 	var champ_detail = "%s\n%s\n\n%dx champion card joins your deck.\n\n%s" % [c["name"], c.get("description", ""), copies, CardView.card_info(db(), c["card"])]
-	var face = _support_row(list, "SupportChampionCard", c["card"], c["card"], copies, [], champ_detail, w)
+	var face = _support_row(list, "SupportChampionCard", c["card"], c["card"], copies, [], champ_detail, w, reward)
 	var shown = []
 	for id in c.get("support_cards", []):
 		if not db().cards.has(id):
@@ -1744,13 +1745,16 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0)
 		for it in with:
 			lines.append("Item: %s - %s" % [db().items[it]["name"], db().items[it]["text"]])
 		var detail = "%s\n%s\n\n%s" % [db().cards[id]["name"], CardView.join_lines(lines) if not lines.is_empty() else "No item.", CardView.card_info(db(), card_id)]
-		_support_row(list, "SupportCard_%d" % (shown.size() - 1), id, card_id, 1, with, detail, w)
+		_support_row(list, "SupportCard_%d" % (shown.size() - 1), id, card_id, 1, with, detail, w, reward)
 	last_support_panels.append({"champion": champ_id, "cards": shown})
 	return panel
 
 # One card row of a support column: the mana cost in a gem, the name, how many copies join, the items it arrives
-# with as hexagons and a rarity mark. Tapping it opens the card big (with its items).
-func _support_row(list, row_name, base_id, card_id, copies, with, detail, w):
+# with as hexagons and a rarity mark. A click opens the card big (with its items). On touch in a reward the tap is
+# left to the column, which chooses it (its gui_input sees the tap too), and a hold opens the card big (meta
+# zoom_card): the rows fill most of the column, so every tap on it also covered the page with the big card (bug
+# sweep 2026-12-11, reward_tap_check).
+func _support_row(list, row_name, base_id, card_id, copies, with, detail, w, reward = false):
 	var card = db().cards.get(base_id, {})
 	var b = Button.new()
 	b.name = row_name
@@ -1758,7 +1762,9 @@ func _support_row(list, row_name, base_id, card_id, copies, with, detail, w):
 	b.set_meta("zoom_card", card_id)
 	b.set_meta("compact", true)
 	b.tooltip_text = detail
-	b.pressed.connect(func(): ui.open_card_zoom(ui._card_info(card_id)))
+	b.pressed.connect(func():
+		if not (reward and TouchInput.is_touch()):
+			ui.open_card_zoom(ui._card_info(card_id)))
 	var st = UITheme.box(Color(0.06, 0.08, 0.2, 0.95), Color(UITheme.GOLD, 0.22), 1, 8)
 	var hot = st.duplicate()
 	hot.border_color = UITheme.GOLD

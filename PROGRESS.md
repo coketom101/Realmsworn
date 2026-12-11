@@ -4441,3 +4441,31 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - tools/kit_review.py fingerprints all 287 champions (plan words from kit_audit, a weighted trigger>op profile, win condition, tribe, deck fit, early curve) and lists each champion's closest twin and look-alike. Every starting deck fits its plan (no DECK verdicts), so decks stay; the look-alikes were kits.
 - 16 reworks in tools/champion_identity_list.py (applied by champion_buffs.py, old values stamped in tools/champion_identity_before.json): win conditions Vexa (Crowd 16 wins), Ourin (win at Round End from Round 12/10/8), Sev (Virus deaths wipe the enemy deck, an empty deck burns), Seratha (Contagion deaths hit the enemy Nexus), Glimmerscale (Hoard Coins burn), Silas (every 2-3 Rounds fired hit the enemy Nexus); tribes Ada (Lawmen), Hask (Soldiers), Wren (Beasts), Tsubaki (Yokai), Xyra (Brood), Daigo (Samurai); engines Ilyth (cost cheat), Jed (Nuggets become mana gems), Velvetine (charm for good), Gaurok (Roars damage enemies). Every counter, keyword and token id stays.
 - Sims and the full list: docs/balance/champion_identity_2026-12-11.md.
+
+## Bug sweep, part 1 (2026-12-11)
+- Swept: CI logs of main (errors that do not fail a test), tools/monkey.gd (4 x 2,500 steps, PC and phone: 0 errors),
+  champion_dupes (0), region_music_audit (0), battle_fit_check sideways and upright phone (0), scroll_check PC
+  1920x1080 and 1280x800, phone 2400x1080 and upright 1080x2400 with heavy + rich, and a 2.6.3 save resumed mid-battle
+  and played to the end (playtest.gd only=oldsave, 0 errors).
+- Fixed: the page tour's re-place lambda held the tour panel strongly; when a page was rebuilt in the same frame
+  (starting a run) the engine logged "Lambda capture at index 0 was freed" (now a weakref). Card upgrade rewards on
+  a sideways phone: each version's text kept a fixed 200 px width, so three choices of two versions wrapped to a
+  second row below the page; the width now shrinks with the row (not under 150). Scene pages (defeat, healer,
+  events) on PC: a long stop name ran the panel past the page; the title wraps now. A stray CSV named "--help" (an
+  art list written by `make_art_list.py --help`) is gone, and the script no longer treats options as its output
+  folder. tests/suites/item_icons.gd called CardWidget.setup twice on one card (signals connected twice).
+- Support champion rewards on touch: the card rows fill most of a support column, and a tap on a row opened the
+  full card view over the page while the column chose itself underneath (reward_tap_check FAIL support_reward).
+  In a reward on touch the row now leaves the tap to the column (a hold still opens the card big); clicks on PC are
+  unchanged. reward_tap_check sideways and upright phone: 0 failures.
+- Map stop TRAVEL card on a sideways phone: it was placed before the page (a MarginContainer) fitted it inside the
+  screen's edge margins, which then moved it down and right, so the bottom of the card ran off the screen. It is
+  placed again whenever its veil moves. stop_popup_check sideways, upright and PC: 0 failures.
+- tools/tutorial_check.gd tapped the guided adventure's first battle stop again and again: the stop opens its
+  enemy panel first (setting stop_preview) and the tool never pressed its go button. It does now (PC and phone, 0
+  failures). The game itself was fine.
+- Also run clean: playtest.gd (PC and phone, full route), world_map_start_check, adventure_start_check (upright),
+  relic_pick_check (upright), simulate_adventure at Ascent 20 with Oaths and story events. studio_drive's export
+  steps reached Packs through the old CREATE button; they press the home rail's Create now (597 steps, 0 failures).
+- Left open: reward_tap_check in mouse mode (no "touch") taps at layout points without the PC canvas scale, so every
+  PC tap misses; the touch runs are right.

@@ -164,14 +164,20 @@ func _drop_wares(row):
 # is too wide, the row wraps. Returns [the row, the scale]. The row's own minimum size is the measure, so the fit
 # follows whatever is for sale (cards, powers, items, upgrades with one or two versions).
 func _fit_wares(parent, offer, room) -> Array:
-	return _fit_row(func(scale, wrap): return _build_wares(parent, offer, scale, wrap), room, Host.WARE_SCALE_MIN)
+	# PC (UI pass 7): the wares may grow past full size into a page that has the room (they sat at the top of a
+	# third of empty page); phones stay at most full size
+	var top = WARE_GROW_MAX if not Host.UITheme.phone_pages else 1.0
+	return _fit_row(func(scale, wrap): return _build_wares(parent, offer, scale, wrap), room, Host.WARE_SCALE_MIN, top)
+
+const WARE_GROW_MAX = 1.3
 
 # The same for any row of choices: `build` is func(scale, wrap) -> the row it added (measured by its minimum size).
-func _fit_row(build: Callable, room, least_scale) -> Array:
-	var row = build.call(1.0, false)
+# `top` is the biggest scale tried (1 = full size).
+func _fit_row(build: Callable, room, least_scale, top = 1.0) -> Array:
+	var row = build.call(top, false)
 	var full = row.get_combined_minimum_size()
 	if full.x <= room.x and full.y <= room.y:
-		return [row, 1.0]
+		return [row, top]
 	_drop_wares(row)
 	row = build.call(least_scale, false)
 	var least = row.get_combined_minimum_size()
@@ -179,12 +185,12 @@ func _fit_row(build: Callable, room, least_scale) -> Array:
 		_drop_wares(row)
 		return [build.call(least_scale, true), least_scale]
 	# the size grows about evenly between the two measured scales: take the scale that just fits, then check it
-	var s = 1.0
+	var s = top
 	for axis in [0, 1]:
-		var per = (full[axis] - least[axis]) / (1.0 - least_scale)
+		var per = (full[axis] - least[axis]) / (top - least_scale)
 		if full[axis] > room[axis] and per > 0.0:
 			s = min(s, least_scale + (room[axis] - least[axis]) / per)
-	s = clamp(snappedf(s - 0.005, 0.01), least_scale, 1.0)
+	s = clamp(snappedf(s - 0.005, 0.01), least_scale, top)
 	while s > least_scale:
 		_drop_wares(row)
 		row = build.call(s, false)
@@ -199,7 +205,7 @@ func _build_wares(parent, offer, scale, wrap):
 	var row = HFlowContainer.new() if wrap else HBoxContainer.new()
 	row.name = "Wares"
 	row.alignment = FlowContainer.ALIGNMENT_CENTER if wrap else BoxContainer.ALIGNMENT_CENTER
-	var gap = int(round(lerp(8.0, 22.0, inverse_lerp(Host.WARE_SCALE_MIN, 1.0, scale))))
+	var gap = int(round(lerp(8.0, 22.0, clamp(inverse_lerp(Host.WARE_SCALE_MIN, 1.0, scale), 0.0, 1.0))))
 	if wrap:
 		row.add_theme_constant_override("h_separation", gap)
 		row.add_theme_constant_override("v_separation", 12)

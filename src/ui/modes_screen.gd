@@ -12,6 +12,13 @@ var host:
 func _init(screens):
 	ui = screens.ui
 
+const MODE_ART_H = 170.0
+const MODE_TILE_W = 430.0   # the narrowest a grid tile gets before the grid drops a column
+
+# How many mode tiles a row holds on a page `w` wide (two or three).
+static func mode_columns(w) -> int:
+	return clamp(int(floor((w + 14.0) / (MODE_TILE_W + 14.0))), 2, 3)
+
 func show_modes():
 	host.ui.screen = "modes"
 	var page = host._header("Game modes", true, host.show_champion_first)
@@ -20,9 +27,20 @@ func show_modes():
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	page.add_child(scroll)
-	var list = VBoxContainer.new()
+	# PC and sideways phones (UI pass 7): the modes are picture tiles in a grid, two or three a row, instead of a list
+	# of wide rows that left half the page empty; upright phones keep one tile a row
+	var up = host.upright_pages()   # 600 wide: the picture over the words
+	var list
+	if up:
+		list = VBoxContainer.new()
+		list.add_theme_constant_override("separation", 12)
+	else:
+		list = GridContainer.new()
+		list.columns = mode_columns(host.ui._content_w())
+		list.add_theme_constant_override("h_separation", 14)
+		list.add_theme_constant_override("v_separation", 14)
+	list.name = "ModeList"
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 12)
 	scroll.add_child(list)
 	var now = host.ui.local_now()
 	for id in host.ui.modes.order():
@@ -31,14 +49,14 @@ func show_modes():
 		var panel = PanelContainer.new()
 		panel.name = "Mode_" + id.replace(":", "_")
 		panel.add_theme_stylebox_override("panel", Host.UITheme.glass())
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		list.add_child(panel)
-		var up = host.upright_pages()   # 600 wide: the picture over the words
-		var row = HBoxContainer.new() if not up else VBoxContainer.new()
-		row.add_theme_constant_override("separation", 20 if not up else 8)
+		var row = VBoxContainer.new()
+		row.add_theme_constant_override("separation", 8 if up else 10)
 		panel.add_child(row)
 		var art = host.ui.CardWidget.new()
 		art.name = "ModeArt"
-		art.custom_minimum_size = Vector2(240, 150) if not up else Vector2(0, 150)
+		art.custom_minimum_size = Vector2(0, 150) if up else Vector2(0, MODE_ART_H if not Host.UITheme.phone_pages else 112.0)
 		art.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		art.setup({"art_only": true, "id": id, "kind": Host.MODE_ART.get(m.get("kind", ""), "unit"), "art_file": host.mode_picture(m)})
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -46,10 +64,13 @@ func show_modes():
 		row.add_child(art)
 		var col = VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		col.add_theme_constant_override("separation", 5)
 		row.add_child(col)
-		Host.UITheme.upright_wrap(Host.UITheme.heading(host.ui._add_label(col, m["name"].to_upper(), 24), 24 if not up else 20, Host.UITheme.GOLD, 4 if not up else 2, 700))
-		var meta = HBoxContainer.new() if not up else HFlowContainer.new()
+		var title = Host.UITheme.heading(host.ui._add_label(col, m["name"].to_upper(), 24), 24 if not up else 20, Host.UITheme.GOLD, 4 if not up else 2, 700)
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		title.custom_minimum_size.x = 1.0
+		var meta = HFlowContainer.new()
 		meta.add_theme_constant_override("separation", 14)
 		col.add_child(meta)
 		meta.add_child(Host.StarRow.make(int(m.get("difficulty", 2)), 5))
@@ -110,8 +131,12 @@ func show_modes():
 				var today = host.ui.modes.high_scores(id, key)
 				sline += "   -   %s: %s" % ["Today" if m.get("seed", "") == "day" else "This period", str(int(today[0]["score"])) if not today.is_empty() else "not played yet"]
 			host.ui._add_label(col, sline, 12, Host.UITheme.GOLD_DIM).name = "HighScoreLine"
-		var foot = HBoxContainer.new()
-		foot.add_theme_constant_override("separation", 14)
+		var push = Control.new()   # the buttons sit at the foot of every tile in a grid row
+		push.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		col.add_child(push)
+		var foot = HFlowContainer.new()
+		foot.add_theme_constant_override("h_separation", 14)
+		foot.add_theme_constant_override("v_separation", 6)
 		col.add_child(foot)
 		if not scores.is_empty():
 			host.ui._add_button(foot, "High scores", show_high_scores.bind(id)).name = "HighScores"

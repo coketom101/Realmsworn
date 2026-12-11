@@ -140,10 +140,12 @@ static func row(ui, parent, text, on, callback, kid = false) -> Button:
 	b.custom_minimum_size = Vector2(0, (36 if kid else 44) if UITheme.phone_pages else (32 if kid else 40))
 	if parent is HFlowContainer:
 		strip_button(b)   # a row in an upright strip or its foot is as wide as its words ("Champion page" showed "CH")
-	var f = UITheme.display(700 if on else 500, 2)
+	# phones: a long name (ACCESSIBILITY) closes up its letters rather than end in "..." (UI pass 10)
+	var tight = UITheme.phone_pages and str(text).length() >= 12
+	var f = UITheme.display(700 if on else 500, 1 if tight else 2)
 	if f != null:
 		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", UITheme.fs(13 if kid else 15))
+	b.add_theme_font_size_override("font_size", UITheme.fs((12 if kid else 14) if tight else (13 if kid else 15)))
 	var colour = UITheme.GOLD_BRIGHT if on else (UITheme.DIM if kid else UITheme.TEXT)
 	for c in ["font_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, colour)

@@ -1397,6 +1397,7 @@ func _on_draft(i):
 
 const REWARD_CARD = Vector2(204, 286)    # a card, power or relic to choose at full size
 const REWARD_SCALE_MIN = 0.6
+const ITEM_WORDS_W = 200.0   # an item reward's words beside its card at most this wide
 const PHONE_PAGE_REST = 46   # the phone layout's bigger letters and buttons make the rest of a shop page taller...
 const PHONE_CHIP_REST = 24   # phones: the footer with the champion chip is a little taller than the old button row
 const PHONE_REWARD_REST = 20 # ...and of a reward page (whose title and prompt are smaller on phones)
@@ -1496,11 +1497,21 @@ func _on_give_up():
 	ui.show_run()
 
 # An item offer: the card as it would look with the item, with the item's name and text above it.
-func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable", icon_side = 72):
+# `beside` (sideways phone rewards, UI pass 10): the item's picture and words stand beside the card instead of
+# above it, so the three cards keep the page's height and line up at the top whatever the words' length.
+func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable", icon_side = 72, beside = false):
 	var it = db().items[item_id]
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
-	parent.add_child(col)
+	var pair = null
+	if beside:
+		pair = HBoxContainer.new()
+		pair.name = "ItemOfferPair"
+		pair.add_theme_constant_override("separation", 10)
+		parent.add_child(pair)
+		col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	else:
+		parent.add_child(col)
 	item_icon(col, item_id, int(icon_side * 0.75) if UITheme.phone_pages else icon_side)
 	var title = ui._add_label(col, it["name"].to_upper(), 14)
 	UITheme.heading(title, 14, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 2, 800)
@@ -1508,6 +1519,29 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 	var sub = ui._add_label(col, it["text"], 12, UITheme.DIM)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.custom_minimum_size.x = max(card_size.x, 110.0)   # a small card keeps readable lines of text above it
+	if beside:
+		var words_w = round(clamp(card_size.x * 0.95, 130.0, ITEM_WORDS_W if UITheme.phone_pages else ITEM_WORDS_W * 1.25))
+		if not UITheme.phone_pages:   # PC: the words read at the size of the card's own
+			UITheme.heading(title, 21, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 2, 800)
+			sub.add_theme_font_size_override("font_size", UITheme.fs(18))
+			sub.add_theme_color_override("font_color", UITheme.TEXT)
+		for l in [title, sub]:
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.custom_minimum_size.x = words_w
+		col.get_child(0).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		sub.max_lines_visible = 6
+		sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		sub.tooltip_text = it["text"]
+		sub.mouse_filter = Control.MOUSE_FILTER_PASS
+		var shown_b = db().with_item(card_id, item_id)
+		shown_b = shown_b if shown_b != "" else card_id
+		var detail_b = "%s (%s item)\n%s\n\nOn:\n%s" % [it["name"], it.get("rarity", "common"), it["text"], CardView.card_info(db(), shown_b)]
+		var cb = ui._card_widget(pair, ui._card_info(shown_b), mark, card_size, false, on_press, detail_b)
+		cb.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		pair.add_child(col)
+		_hover(cb, detail_b)
+		return cb
 	if UITheme.phone_pages:
 		# phones: wider lines, fewer of them; shrunk with the row (icon_side is 72 x its scale), or three upgrade
 		# choices of two versions each never fit one row on a sideways phone and the third went below the page

@@ -86,7 +86,45 @@ func show_quests():
 			host.ui._add_label(box, "No quests available.", 13, Host.UITheme.DIM)
 		for id in g.active(period):
 			_quest_row(box, id, now)
+	_near_achievements(page, g, now)
 	host.ui.render_count += 1
+
+# Under the quests: the account achievements closest to done (ready to claim first), so the page shows what to go
+# for next instead of empty space (UI review 2026-12-11), with a way to the full list.
+const NEAR_COUNT = 6
+func _near_achievements(page, g, now):
+	var list = g.achievements("account").filter(func(id): return not g.is_claimed(id))
+	if list.is_empty():
+		return
+	var keys = g.batch(func():
+		var k = {}
+		for id in list:
+			k[id] = [not g.can_claim(id), -float(g.progress(id)) / max(1, int(g.quest(id)["target"]))]
+		return k)
+	list.sort_custom(func(a, b): return keys[a] < keys[b])
+	var box = host._panel(page)
+	box.get_parent().name = "NearAchievements"
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	box.add_child(head)
+	var t = host.ui._add_label(head, "CLOSE TO DONE", 14)
+	Host.UITheme.caption(t)
+	var a = g.achievement_count("account")
+	host.ui._add_label(head, "achievements  %d / %d" % [a[0], a[1]], 12, Host.UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var gap = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(gap)
+	var all_b = host.ui._add_button(head, "All achievements", _on_achievement_group.bind("account"))
+	all_b.name = "AllAchievements"
+	var grid = GridContainer.new()
+	grid.columns = max(1, int((host.page_w() - 24.0 + 14.0) / (390.0 + 14.0)))
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 10)
+	box.add_child(grid)
+	for id in list.slice(0, NEAR_COUNT):
+		var cell = host._panel(grid, Vector2(390, 0))
+		cell.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_quest_row(cell, id, now)
 
 # The Achievements section of Quests: Account or one champion's (the section list picks which), claimed or not.
 func _achievements_section(page, g, now):
@@ -196,19 +234,19 @@ func _quest_row(box, id, now = -1):
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 2)
 	row.add_child(col)
-	var name = host.ui._add_label(col, q["name"], 14)
-	Host.UITheme.heading(name, 14, Host.UITheme.GOLD if not g.is_claimed(id) else Host.UITheme.FAINT, 1, 700)
-	var text = host.ui._add_label(col, q["text"], 12, Host.UITheme.TEXT if not g.is_claimed(id) else Host.UITheme.FAINT)
+	var name = host.ui._add_label(col, q["name"], 15)
+	Host.UITheme.heading(name, 15, Host.UITheme.GOLD if not g.is_claimed(id) else Host.UITheme.FAINT, 1, 700)
+	var text = host.ui._add_label(col, q["text"], 13, Host.UITheme.TEXT if not g.is_claimed(id) else Host.UITheme.FAINT)
 	# Wrapping lets the three quest columns share the screen width.
 	for l in [name, text]:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(110, 8)   # three quest columns beside the section list on a 1280 screen
+	bar.custom_minimum_size = Vector2(110, 10)   # three quest columns beside the section list on a 1280 screen
 	bar.show_percentage = false
 	bar.max_value = int(q["target"])
 	bar.value = g.progress(id)
 	col.add_child(bar)
-	host.ui._add_label(col, "%d / %d   -   %s" % [g.progress(id), int(q["target"]), _reward_text(q.get("reward", {}), q.get("champion", ""))], 11, Host.UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	host.ui._add_label(col, "%d / %d   -   %s" % [g.progress(id), int(q["target"]), _reward_text(q.get("reward", {}), q.get("champion", ""))], 12, Host.UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var buttons = VBoxContainer.new()
 	buttons.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(buttons)

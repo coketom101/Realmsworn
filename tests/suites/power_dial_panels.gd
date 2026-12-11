@@ -75,6 +75,7 @@ func test_settings_page_panels():
 	host.set_meta("power_tiers_open", true)
 	host.set_meta("power_tier", "nightmare_9_10")
 	ui.menus.show_settings()
+	ui.menus.settings_screen.set_tab("power")   # (its own tab since the UI review, 2026-12-11)
 	var row = ui.screen_root.find_child("Num_dial_stars_effects_star", true, false)
 	check(row != null, "a number row for star effects")
 	if row != null:

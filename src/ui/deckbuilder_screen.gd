@@ -107,13 +107,21 @@ func _list(page):
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	scroll.add_child(grid)
+	tile = _tile_size()
 	_new_tile(grid)
 	for id in ids:
 		_tile(grid, id)
 	if ids.is_empty():
 		ui._add_label(v, "You have no decks of your own yet. Start a new one, copy any deck, or paste a deck code.", 14, UITheme.DIM)
 
-const TILE = Vector2(236, 148)
+const TILE = Vector2(236, 148)   # the smallest a deck tile gets
+var tile = TILE   # this page's tile size: four to a row on a wide page (UI review 2026-12-11: small tiles, empty page)
+
+func _tile_size() -> Vector2:
+	var room = (ui.menus.page_w() if ui.get("menus") != null else ui._content_w()) - 40.0
+	var per = 4 if room >= 4 * TILE.x + 36 else 3
+	var w = clamp(floor((room - 12.0 * (per - 1)) / per), TILE.x, 340.0)
+	return Vector2(w, round(w * TILE.y / TILE.x))
 
 func _tile_style(b, rim, glow):
 	var style = UITheme.glow_box(Color(0.03, 0.05, 0.14, 0.95), rim, glow, 1, 6, 5)
@@ -131,7 +139,7 @@ func _tile_style(b, rim, glow):
 func _new_tile(grid):
 	var b = Button.new()
 	b.name = "NewDeck"
-	b.custom_minimum_size = TILE
+	b.custom_minimum_size = tile
 	b.tooltip_text = "Start an empty deck"
 	b.pressed.connect(new_deck)
 	_tile_style(b, Color(0.80, 0.82, 0.92, 0.35), Color(0, 0, 0, 0.4))
@@ -191,7 +199,7 @@ func _tile(grid, id):
 	var d = model().pack["decks"][id]
 	var r = DeckRules.new(ui.db, d)
 	var b = Button.new()
-	b.custom_minimum_size = TILE
+	b.custom_minimum_size = tile
 	b.clip_contents = true
 	b.tooltip_text = str(d.get("name", id)) + "\nOpen to edit."
 	b.pressed.connect(edit_deck.bind(id))

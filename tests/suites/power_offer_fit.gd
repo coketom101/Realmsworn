@@ -40,7 +40,7 @@ func test_setting_defaults_to_mixed():
 	check(SettingsModel.value({}, "power_offers") == "mixed", "default is the balanced preset")
 	check(SettingsModel.value({"power_offers": "focused"}, "power_offers") == "focused", "focused kept")
 	check(SettingsModel.value({"power_offers": "silly"}, "power_offers") == "mixed", "unknown values fall back")
-	check(SettingsModel.TAB_KEYS["gameplay"].has("power_offers"), "on the Gameplay tab")
+	check(SettingsModel.TAB_KEYS["power"].has("power_offers"), "on the Power tab")
 	var run = AdventureRun.new(db)
 	check(run.offer_style == "mixed", "a run without the setting uses the default")
 	completed = true

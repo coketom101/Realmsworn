@@ -182,6 +182,7 @@ func test_settings_page_moves_the_dials():
 	var ui = make_ui(12)
 	ui.profile["settings"]["power_preset"] = PowerDials.DEFAULT_PRESET
 	ui.menus.show_settings()
+	ui.menus.settings_screen.set_tab("power")   # (its own tab since the UI review, 2026-12-11)
 	var row = ui.screen_root.find_child("Dial_dial_stars", true, false)
 	check(row != null and ui.screen_root.find_child("PowerPresets", true, false) != null, "presets and dial rows on the page")
 	if row != null:

@@ -184,7 +184,7 @@ static func panel(host) -> Control:
 		# The quick power switch (power dials): Balanced <-> Power Fantasy from the next battle on.
 		var pw = _item(v, "Next battle power: %s" % host.power_preset_name(), host.toggle_balanced)
 		pw.name = "PowerSwitch"
-		pw.tooltip_text = "Switch between Balanced (fair fights, +25% XP and gold) and Power Fantasy. This battle keeps its power; the next one uses the new choice. More choices in Settings > Gameplay."
+		pw.tooltip_text = "Switch between Balanced (fair fights, +25% XP and gold) and Power Fantasy. This battle keeps its power; the next one uses the new choice. More choices in Settings > Power."
 	return shade
 
 static func _item(parent, text, callback) -> Button:

@@ -3000,7 +3000,7 @@ const PHONE_PROMPT_H = 58    # ...and three prompt lines under it instead of fou
 # space, takes it from the table): lanes and back rows grow, and their cards
 # with them (the bars, your hand and the dial keep their size). UPRIGHT_REST is the height of everything but the table.
 const UPRIGHT_REST = 600.0
-const UPRIGHT_GROW = {"lane": 48.0, "back": 30.0}   # the most each band grows
+const UPRIGHT_GROW = {"lane": 64.0, "back": 40.0}   # the most each band grows
 
 var table_parts = {}   # the table's bands and centre line, for the framed table drawn under them (battle_table.gd)
 
@@ -3582,6 +3582,7 @@ const DROP_SLACK = 0.35
 # While a fight is declared (or you are lining up an attack or blocks) the units in it leave the back rows and face
 # each other in the two lanes: each attacker in its side's lane, its blocker straight across the centre line (or an
 # open place), one column per pair, so the columns of the two lanes line up.
+var HAND_CARD = Vector2(134, 188)   # (main._table_dims) a resting hand card on the PC table; it grows with the table on a tall window
 var BOARD_CARD = Vector2(150, 110)   # (main._table_dims) a landscape tile in a back row (astralab's board frame); the stat badges sit on its top or bottom edge
 var LANE_CARD = Vector2(240, 148)    # (main._table_dims) the wide full-art card a unit becomes in the battle lane
 const LANE_CARD_MIN_W = 104.0          # narrower than this (very many pairs) and the lane card shrinks as a whole

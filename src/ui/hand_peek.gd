@@ -39,7 +39,21 @@ static func fit_name(font: Font, text: String, width: float) -> Array:
 func ribbon_rect() -> Rect2:
 	return Rect2(3, size.y * TOP, room - 6, size.y * RIBBON_H)
 
+# True when the card's own name plate is already on the screen (a tall PC window shows more of a resting hand): the
+# ribbon would print the name a second time (UI review 2026-12-11).
+func own_name_shows() -> bool:
+	var card = get_parent()
+	if card == null or not card is Control or not is_inside_tree():
+		return false
+	var astral = card.get("astral")
+	if not astral is Dictionary or not astral.has("name_y"):
+		return false
+	var bottom = card.get_global_transform() * Vector2(card.size.x / 2.0, float(astral["name_y"]) + card.size.y * 0.04)
+	return bottom.y < get_viewport_rect().size.y - 2.0
+
 func _draw():
+	if own_name_shows():
+		return
 	var font = UITheme.display(700, 0)
 	if font == null:
 		font = get_theme_default_font()

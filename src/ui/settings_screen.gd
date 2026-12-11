@@ -11,7 +11,7 @@ const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const GraphicsEngine = preload("res://src/ui/graphics_engine.gd")
 
-const TABS = [["gameplay", "Gameplay"], ["display", "Display"], ["sound", "Sound"], ["accessibility", "Accessibility"], ["controls", "Controls"], ["updates", "Updates"], ["saves", "Saves"]]
+const TABS = [["gameplay", "Gameplay"], ["power", "Power"], ["display", "Display"], ["sound", "Sound"], ["accessibility", "Accessibility"], ["controls", "Controls"], ["updates", "Updates"], ["saves", "Saves"]]
 const SPEEDS = {"slow": "Slow", "normal": "Normal", "fast": "Fast"}
 const AI_LEVELS = {"easy": "Easy", "normal": "Normal", "hard": "Hard"}
 const PACES = {"instant": "Instant", "fast": "Fast", "normal": "Normal", "slow": "Slow"}
@@ -79,6 +79,8 @@ func show():
 			_updates(v)
 		"saves":
 			saves_tab().build(v)
+		"power":
+			_power_tab(v)
 		_:
 			_gameplay(v)
 	ui.render_count += 1
@@ -241,6 +243,19 @@ func _power_section(v):
 		var row = _row(v, str(d.get("name", d["id"])))
 		row.name = "Dial_" + str(d["id"]).get_slice(":", 1)
 		row.tooltip_text = str(d.get("description", ""))
+		# what the dial moves, in plain words under its name (UI review 2026-12-11: the step names alone, Mortal ...
+		# Myth, said nothing about what changes)
+		var label = row.get_child(0)
+		var lcol = VBoxContainer.new()
+		lcol.add_theme_constant_override("separation", 0)
+		lcol.custom_minimum_size.x = label.custom_minimum_size.x
+		row.remove_child(label)
+		row.add_child(lcol)
+		row.move_child(lcol, 0)
+		lcol.add_child(label)
+		var what = ui._add_label(lcol, str(d.get("description", "")), 11, UITheme.FAINT)
+		what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		what.custom_minimum_size.x = label.custom_minimum_size.x
 		var flow = HFlowContainer.new()
 		flow.add_theme_constant_override("h_separation", 6)
 		flow.add_theme_constant_override("v_separation", 6)
@@ -351,11 +366,9 @@ func _save_power():
 	menus.show_settings()
 
 # ---------- tabs ----------
-func _gameplay(v):
-	var st = settings()
-	_tutorial_section(v)
-	UITheme.caption(ui._add_label(v, "GIRLFRIEND MODE ♥", 13))
-	_toggle(v, "girlfriend_mode", "Girlfriend mode", "A cosy way to play. Posy cheers you on in battle and gives hints when you are stuck (tap her any time). Your Nexus survives one killing blow per adventure battle, shops are half price, battles pay double gold, healers heal more, runs pay double XP, playable cards glow pink, beaten enemies pop into hearts and battles play softer music. Silly achievements included.").name = "GirlfriendMode"
+# The Power tab (UI review 2026-12-11: split from Gameplay, which held power, rewards, battles and the tutorial on
+# one long page): how strong each part of the game is, how power offers lean and how adventures pay.
+func _power_tab(v):
 	_power_section(v)
 	UITheme.caption(ui._add_label(v, "POWER OFFERS", 13))
 	_hint(v, "How often adventure power offers lean towards your champion. Balanced: the first power fits your champion's own plan half the time, the second fits its style half the time, the third is anyone's. More focused leans most of the time; More random rarely.")
@@ -382,6 +395,9 @@ func _gameplay(v):
 		b.custom_minimum_size = Vector2(360, 84)
 		b.pressed.connect(menus.set_economy.bind(id))
 		grid.add_child(b)
+
+func _gameplay(v):
+	var st = settings()
 	UITheme.caption(ui._add_label(v, "BATTLES", 13))
 	_choices(v, "Enemy AI", "ai_difficulty", AI_LEVELS, st.get("ai_difficulty", PowerFantasy.DEFAULT_AI))
 	_hint(v, "Easy sometimes misses plays and blocks. Hard tries its best moves ahead before it acts. Some battles set their own level.")
@@ -409,32 +425,15 @@ func _gameplay(v):
 		cb.toggled.connect(func(on): menus.set_setting(opt[0], on))
 		row.add_child(cb)
 		_hint(row, opt[2])
+	UITheme.caption(ui._add_label(v, "GIRLFRIEND MODE ♥", 13))
+	_toggle(v, "girlfriend_mode", "Girlfriend mode", "A cosy way to play. Posy cheers you on in battle and gives hints when you are stuck (tap her any time). Your Nexus survives one killing blow per adventure battle, shops are half price, battles pay double gold, healers heal more, runs pay double XP, playable cards glow pink, beaten enemies pop into hearts and battles play softer music. Silly achievements included.").name = "GirlfriendMode"
 
-# Play the tutorial again: the guided first adventure, the lessons, the Adventure page tour, or a fresh start.
-func _tutorial_section(v):
-	UITheme.caption(ui._add_label(v, "TUTORIAL", 13))
-	_hint(v, "Play the guided first adventure again, pick a single lesson (mana, attacking, blocking, spells, keywords, champions), or take the Adventure page tour. Start over shows the first-time offer and the tours again.")
-	var row = HFlowContainer.new()
-	row.name = "TutorialButtons"
-	row.add_theme_constant_override("h_separation", 8)
-	row.add_theme_constant_override("v_separation", 8)
-	v.add_child(row)
-	var guided = UITheme.primary(ui._add_button(row, "Guided adventure", ui.start_guided_tutorial))
-	guided.name = "ReplayGuided"
-	guided.tooltip_text = "A short first adventure with a guide: battles, the map, rewards and your first relic."
-	ui._add_button(row, "Lessons", menus.show_tutorials).name = "ReplayLessons"
-	var tour = ui._add_button(row, "Adventure page tour", func(): ui.page_tours().start("adventure_setup", true))
-	tour.name = "ReplayTour"
-	var reset = ui._add_button(row, "Start over", _on_reset_tutorial)
-	reset.name = "ResetTutorial"
-	reset.tooltip_text = "Forget which lessons and tours you have seen."
-	for b in row.get_children():
-		b.custom_minimum_size = Vector2(0, 44 if UITheme.touch else 36)
-
+# Start over (on the Tutorial page since the UI review, 2026-12-11; the Gameplay tab held a second set of tutorial
+# buttons that only repeated that page): forget what the tutorial has shown.
 func _on_reset_tutorial():
 	ui.reset_tutorial()
 	ui.message = "The tutorial will greet you again on the main menu."
-	show()
+	menus.show_tutorials()
 	ui.message = ""
 
 func _display(v):

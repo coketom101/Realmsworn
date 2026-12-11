@@ -324,10 +324,56 @@ func show_healer():
 	var main = parts[0]
 	var amount = host.run().heal_amount()
 	var box = _scene(main, host.run().current_node().get("name", "Healer"), "Rest here to restore up to %d Nexus health." % amount, "equipment", scene_id(host.run().current_node()), true)
-	var rest = Host.UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount, _on_heal))
+	# what resting does, as a meter: your Nexus now and the part the rest gives back (UI review 2026-12-11: the
+	# panel held one line and one button over empty glass)
+	var st = host.run().state
+	var now_hp = int(st.get("nexus", 0))
+	var top = int(st.get("max_nexus", now_hp))
+	var after = min(top, now_hp + amount)
+	var meter = HealMeter.new()
+	meter.name = "HealMeter"
+	meter.now = now_hp
+	meter.after = after
+	meter.top = top
+	meter.custom_minimum_size = Vector2(0, 30 if Host.UITheme.phone_pages else 34)
+	box.add_child(meter)
+	var note = ui._add_label(box, ("Your Nexus: %d / %d   ->   %d / %d after resting" % [now_hp, top, after, top]) if after > now_hp
+		else "Your Nexus is already full (%d / %d)." % [now_hp, top], 14, Host.UITheme.DIM)
+	note.name = "HealNote"
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var rest = Host.UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount if after > now_hp else "Rest and move on", _on_heal))
 	rest.name = "HealButton"
-	rest.custom_minimum_size = Vector2(260, 46)
+	rest.custom_minimum_size = Vector2(260, 52 if Host.UITheme.phone_pages else 46)
 	ui.render_count += 1
+
+# The healer's Nexus bar: red to your health now, green to where resting takes it, dark for the rest.
+class HealMeter extends Control:
+	var now = 0
+	var after = 0
+	var top = 1
+	func _draw():
+		var r = Rect2(Vector2.ZERO, size)
+		var box = StyleBoxFlat.new()
+		box.bg_color = Color(0.04, 0.05, 0.1, 0.9)
+		box.border_color = Color(0.85, 0.68, 0.36, 0.55)
+		box.set_border_width_all(1)
+		box.set_corner_radius_all(int(size.y / 2))
+		draw_style_box(box, r)
+		var inner = r.grow(-3)
+		var t = float(max(1, top))
+		var w_now = inner.size.x * clamp(now / t, 0.0, 1.0)
+		var w_after = inner.size.x * clamp(after / t, 0.0, 1.0)
+		var rad = int(inner.size.y / 2)
+		if w_after > w_now:
+			var heal = StyleBoxFlat.new()
+			heal.bg_color = Color(0.35, 0.85, 0.5, 0.75)
+			heal.set_corner_radius_all(rad)
+			draw_style_box(heal, Rect2(inner.position, Vector2(max(w_after, inner.size.y), inner.size.y)))
+		if w_now > 0:
+			var hp = StyleBoxFlat.new()
+			hp.bg_color = Color(0.86, 0.26, 0.3)
+			hp.set_corner_radius_all(rad)
+			draw_style_box(hp, Rect2(inner.position, Vector2(max(w_now, inner.size.y), inner.size.y)))
 
 # ---------- card removal ----------
 func show_removal():

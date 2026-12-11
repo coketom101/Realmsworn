@@ -725,7 +725,7 @@
   {
    "id": "base:dial_tiers",
    "name": "Difficulty tiers",
-   "description": "Adventures grouped by difficulty; each tier can have its own numbers on top of the dials (Settings > Gameplay > Power > Difficulty tiers).",
+   "description": "Adventures grouped by difficulty; each tier can have its own numbers on top of the dials (Settings > Power > Difficulty tiers).",
    "tiers": [
     {
      "id": "stars_1_2",

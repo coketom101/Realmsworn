@@ -172,9 +172,11 @@ func test_settings_and_tutorial_page_replay():
 	var ui = _fresh_ui("settings")
 	ui.menus.show_settings()
 	ui.menus.settings_screen.set_tab("gameplay")
-	for n in ["TutorialButtons", "ReplayGuided", "ReplayLessons", "ReplayTour", "ResetTutorial"]:
-		check(_find(ui.screen_root, n) != null, "Settings > Gameplay has " + n)
-	check(_find(ui.screen_root, "GirlfriendMode") != null, "Girlfriend mode is still there")
+	check(_find(ui.screen_root, "GirlfriendMode") != null, "Girlfriend mode is on the Gameplay tab")
+	check(_find(ui.screen_root, "TutorialButtons") == null, "the tutorial buttons moved to the Tutorial page (UI review 2026-12-11)")
+	ui.menus.show_tutorials()
+	for n in ["TutorialButtons", "ResetTutorial", "StartGuided", "Tour_adventure_setup"]:
+		check(_find(ui.screen_root, n) != null, "Settings > Tutorial has " + n)
 	ui.profile["tutorials"] = {"summoning": true, "tour:adventure_setup": true}
 	ui.profile["tutorial_prompted"] = true
 	ui.menus.settings_screen._on_reset_tutorial()

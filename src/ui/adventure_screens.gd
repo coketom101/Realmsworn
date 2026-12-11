@@ -45,6 +45,13 @@ const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const MAP_PAD = Vector2(24, 34)
 var map_direction = "across"   # "across" (left to right) or "up" (bottom to top)
+
+# The road's direction on this screen: a phone held upright runs it bottom to top, so the whole tall screen holds
+# the road (UI review 2026-12-11: sideways it filled a third of the screen with three stops).
+func map_dir() -> String:
+	if UITheme.upright and UITheme.phone_pages:
+		return "up"
+	return map_direction
 const NODE_LABELS = {"encounter": "Battle", "elite": "Elite battle", "boss": "BOSS", "shop": "Shop",
 	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item", "champion": "Support",
 	"upgrade": "Upgrade", "removal": "Card removal", "treasure": "Treasure", "trader": "Trader"}
@@ -745,10 +752,13 @@ func show_map():
 	inner.add_child(pan)
 	var view = MapView.new()
 	var nodes = run().adventure()["nodes"].filter(func(n): return not run().is_hidden(n))
-	var centers = map_centers_for(nodes, run().adventure(), map_direction)
+	var dir = map_dir()
+	var centers = map_centers_for(nodes, run().adventure(), dir)
 	var extent = Vector2.ZERO
 	for id in centers:
 		extent = extent.max(centers[id] + NODE_SIZE / 2 + MAP_PAD)
+	if dir == "up":
+		extent.y += 150.0   # the road starts at the bottom: room to scroll its first stops above the champion chip
 	pan.zoom = clamp(ui.map_zoom, MapPan.ZOOM_MIN, MapPan.ZOOM_MAX)
 	pan.set_content(view, extent)
 	pan.zoom_changed = func(z): ui.map_zoom = z
@@ -785,7 +795,7 @@ func show_map():
 				continue   # a secret stop that is still hidden
 			var travelled = done.has(n["id"]) and (done.has(nxt) or open.has(nxt))
 			var color = Color(0.89, 0.72, 0.35) if travelled else Color(0.45, 0.52, 0.85, 0.55)
-			view.lines.append([centers[n["id"]], centers[nxt], color, 3.0 if travelled else 1.5, 1 if map_direction == "up" else 0])
+			view.lines.append([centers[n["id"]], centers[nxt], color, 3.0 if travelled else 1.5, 1 if dir == "up" else 0])
 	var fog = MapFog.fogged(run().adventure(), run().state) if ui.has_method("map_fog_on") and ui.map_fog_on() else {}
 	for n in nodes:
 		var state = "open" if open.has(n["id"]) else ("done" if done.has(n["id"]) else "locked")
@@ -837,7 +847,7 @@ func show_map():
 		pw.name = "MapPowerSwitch"
 		pw.flat = true
 		pw.focus_mode = Control.FOCUS_NONE
-		pw.tooltip_text = "Tap to switch between Balanced (fair fights, +25% XP and gold) and Power Fantasy, from the next battle on. More choices in Settings > Gameplay."
+		pw.tooltip_text = "Tap to switch between Balanced (fair fights, +25% XP and gold) and Power Fantasy, from the next battle on. More choices in Settings > Power."
 		pw.add_theme_font_size_override("font_size", UITheme.fs(12))
 		pw.add_theme_color_override("font_color", UITheme.GOLD_DIM)
 		pw.custom_minimum_size = Vector2(150, 44 if UITheme.touch else 26)
@@ -856,14 +866,14 @@ func show_map():
 		var champ = str(run().state.get("champion", ""))
 		var token = AdventureFeel.ChampionToken.new().setup(str(db().art_file(champ)) if db().cards.has(champ) else "")
 		token.moving = not UITheme.reduced_motion and ui.effects_level() != "off"
-		token.position = AdventureFeel.token_spot(centers[at], token.size, NODE_SIZE)
+		token.position = AdventureFeel.token_spot(centers[at], token.size, NODE_SIZE, dir)
 		view.add_child(token)
 		# your pet walks beside the champion (src/progression/pets.gd); it moves with the token
 		if ui.pet_kind() != "":
 			var pet = PetScript.new(ui.pet_kind(), 52.0)
 			pet.name = "MapPet"
 			pet.can_sleep = false
-			pet.position = Vector2(-58, token.size.y - 50)   # left of the token, clear of the stop under it
+			pet.position = Vector2(-58, token.size.y - 50) if dir != "up" else Vector2(token.size.x + 4, token.size.y - 50)   # beside the token, clear of the stop
 			pet.on_pat = ui.pet_patted
 			pet.on_sound = ui.pet_sound
 			token.add_child(pet)
@@ -888,8 +898,10 @@ func _map_hud(pan):
 	chip.anchor_bottom = 1.0
 	chip.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	chip.offset_left = 12
-	chip.offset_top = -12
-	chip.offset_bottom = -12
+	# upright phones: the footer's POWER and ABANDON RUN share the bottom edge, so the chip stands above them
+	var lift = 64.0 if UITheme.upright and UITheme.phone_pages and _footer != null and is_instance_valid(_footer) and _footer.visible else 0.0
+	chip.offset_top = -12 - lift
+	chip.offset_bottom = -12 - lift
 	layer.add_child(chip)
 	# zoom and back to me down the right
 	var side = VBoxContainer.new()
@@ -1289,7 +1301,7 @@ func _walk_token_to(id) -> bool:
 	if not map_centers.has(id) or ui.effects_level() == "off" or UITheme.reduced_motion:
 		return false
 	var from = map_token.position
-	var to = AdventureFeel.token_spot(map_centers[id], map_token.size, NODE_SIZE)
+	var to = AdventureFeel.token_spot(map_centers[id], map_token.size, NODE_SIZE, map_dir())
 	var time = AdventureFeel.walk_time(from, to)
 	if time <= 0.0:
 		return false

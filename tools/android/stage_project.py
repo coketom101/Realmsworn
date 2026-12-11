@@ -27,6 +27,16 @@ too, and music_id() names the phone music (<stage>/build_music_id.txt). build_ap
 realmsworn-<version>-phone-music.pck (make_art_pack.gd with the music root) and writes res://music_pack.json for
 src/content/music_pack.gd.
 
+Plain WebP files in the art pack (2026-12-11): the Void War took the pack to 97.7 MB. A picture in the pack used to be
+Godot's import of it (an .import file plus a .ctex texture made by Godot's WebP encoder), which came to about 1.16 x
+what the same picture costs as a WebP file, plus 0.5 kB a picture. With --split-art every art kind that goes in the
+pack (all but KEEP_IN_APK) is now written as a plain .webp file by Pillow at the same width and quality, with libwebp's
+slowest and best search (WEBP_METHOD 6), no .import file, and a .gdignore in its folder so Godot leaves it alone.
+make_art_pack.gd packs those files as they are and the game reads them with FileAccess (ArtFolder.load_image, the
+same path the PC build's art folder takes; on a phone they also decode on worker threads at once, where an imported
+texture first had to be read back on the main thread). Same pictures, same look: 11,926 pictures came to about
+77 MB against 97.7. The keyword icons and ART=inside builds keep the import path above.
+
 Usage: python tools/android/stage_project.py <stage dir> [project dir] [--full-art] [--split-art] [--split-music]
 """
 import json
@@ -60,13 +70,17 @@ LOSSLESS_KINDS = {"keywords"}
 # (another -3.3 MB) or quality 0.45; the next art batch must cut first.
 # The Void War (2026-12-10): 501 pictures (+3.5 MB) would take 2.6.4's 97.6 MB to about 101.1 MB. Cards 184 save
 # about 3.4 MB: the built pack measured 97.7 MB (11,778 pictures). Next lever: quality 0.45 (about -3 MB more).
+# Plain WebP pack (2026-12-11): the same widths and quality written as plain WebP files by Pillow with method 6 (see the
+# top of this file) measured 77.2 MB for 11,926 pictures (cards 42.5, powers 11.2, regions 5.4, items 4.9, relics 4.4),
+# against the 97.7 MB pack of Godot imports. Estimate a change with that: Pillow WebP, method 6, + 0.1 kB a picture.
 MOBILE_WIDTH = {"cards": 184, "relics": 240, "powers": 160, "items": 224, "adventures": 960, "backgrounds": 1280,
                 "regions": 960, "region_crests": 256, "pets": 768,
                 "maps": 1280}
 # Story event scenes (2026-12-11, tools/art/event_scenes.py: 95 paintings, 960 wide in git) are page backdrops on
 # phones; 768 wide keeps them at about 3.6 MB in the pack (960 would be 5.5 MB).
 MOBILE_WIDTH["scenes"] = 768
-WEBP_QUALITY = 50          # Godot's lossy import quality is WEBP_QUALITY / 100
+WEBP_QUALITY = 50          # Godot's lossy import quality is WEBP_QUALITY / 100; Pillow's quality for the plain pack files
+WEBP_METHOD = 6            # libwebp's effort for the plain pack files (6 = smallest file at the same quality)
 PACK_IMAGE_LIMIT = 640
 # Art kinds that stay inside the APK when the art is split out (small, and the keyword boxes need them).
 KEEP_IN_APK = {"keywords"}
@@ -95,6 +109,33 @@ def shrink_picture(path, width):
     if out != path:
         os.remove(path)
     return out
+
+
+def webp_picture(path, width=None):
+    """Rewrites a picture as a plain lossy WebP file (WEBP_QUALITY, WEBP_METHOD), no wider than `width` when one is
+    given; returns the new path (the old file is removed), or the old path when it cannot be read. For the art pack,
+    which holds the files as they are (see the top of this file)."""
+    from PIL import Image
+    try:
+        img = Image.open(path)
+        img.load()
+    except Exception:
+        return path
+    if img.mode not in ("RGB", "RGBA"):
+        img = img.convert("RGBA" if "A" in img.getbands() else "RGB")
+    if width and img.width > width:
+        img = img.resize((width, max(1, round(img.height * width / img.width))), Image.LANCZOS)
+    out = os.path.splitext(path)[0] + ".webp"
+    tmp = out + ".tmp"
+    img.save(tmp, "WEBP", quality=WEBP_QUALITY, method=WEBP_METHOD)
+    if os.path.exists(path):
+        os.remove(path)
+    os.replace(tmp, out)
+    return out
+
+
+def _webp_job(job):
+    return webp_picture(*job)
 
 
 def shrink_pack_imports(stage_dir):
@@ -223,7 +264,7 @@ def art_id(project_dir):
     import hashlib
     h = hashlib.sha256()
     h.update(repr((sorted(MOBILE_WIDTH.items()), WEBP_QUALITY, TEXTURE_IMPORT, sorted(LOSSLESS_KINDS),
-                   sorted(KEEP_IN_APK))).encode())
+                   sorted(KEEP_IN_APK), "plain webp", WEBP_METHOD)).encode())
     art = os.path.join(os.path.abspath(project_dir), "art")
     for folder, dirs, files in os.walk(art):
         dirs.sort()
@@ -315,7 +356,9 @@ def exclude_from_android(stage_dir, patterns):
         fh.write("".join(blocks))
 
 
-def stage(stage_dir, project_dir, shrink=False):
+def stage(stage_dir, project_dir, shrink=False, plain_art=False):
+    """Copies the project to stage_dir and readies its art (see the top of this file). plain_art (--split-art): the
+    kinds that go in the art pack become plain WebP files with a .gdignore instead of imported textures."""
     project_dir = os.path.abspath(project_dir)
     stage_dir = os.path.abspath(stage_dir)
     if os.path.exists(stage_dir):
@@ -336,8 +379,16 @@ def stage(stage_dir, project_dir, shrink=False):
         gdignore = os.path.join(art, ".gdignore")
         if os.path.exists(gdignore):
             os.remove(gdignore)
+        plain = []   # (path, width) of pictures that become plain WebP files
         for folder, _dirs, files in os.walk(art):
             kind = os.path.basename(folder)
+            if plain_art and folder != art and kind not in KEEP_IN_APK:
+                for f in sorted(files):
+                    if os.path.splitext(f)[1].lower() in PICTURE_EXTS:
+                        plain.append((os.path.join(folder, f), MOBILE_WIDTH.get(kind) if shrink else None))
+                with open(os.path.join(folder, ".gdignore"), "w") as out:
+                    out.write("")
+                continue
             for f in sorted(files):
                 if shrink and kind in MOBILE_WIDTH and os.path.splitext(f)[1].lower() in PICTURE_EXTS:
                     f = os.path.basename(shrink_picture(os.path.join(folder, f), MOBILE_WIDTH[kind]))
@@ -345,6 +396,11 @@ def stage(stage_dir, project_dir, shrink=False):
                     with open(os.path.join(folder, f + ".import"), "w", newline="\n") as out:
                         out.write(import_text(kind))
                     pictures += 1
+        if plain:
+            from multiprocessing import Pool
+            with Pool(min(len(plain), os.cpu_count() or 1)) as pool:
+                pool.map(_webp_job, plain, chunksize=16)
+            pictures += len(plain)
     if shrink:
         shrink_pack_imports(stage_dir)
         gone, freed = drop_replaced_music(stage_dir)
@@ -364,8 +420,9 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     project = args[1] if len(args) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-    n = stage(args[0], project, shrink="--full-art" not in sys.argv)
-    print("Staged the project in %s (%d pictures imported as textures)" % (sys.argv[1], n))
+    n = stage(args[0], project, shrink="--full-art" not in sys.argv, plain_art="--split-art" in sys.argv)
+    print("Staged the project in %s (%d pictures%s)" % (args[0], n,
+          ", the art pack's as plain WebP files" if "--split-art" in sys.argv else " imported as textures"))
     if "--split-art" in sys.argv:
         kinds = split_art(args[0])
         with open(os.path.join(args[0], "build_art_id.txt"), "w") as fh:

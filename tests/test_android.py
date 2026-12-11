@@ -74,6 +74,41 @@ def test_stage_shrinks_pictures_for_phones(tmp_path):
     assert "compress/mode=1" in text and "process/size_limit=640" in text
     assert (proj / "art" / "cards" / "base--a.jpg").exists(), "the real project is never changed"
 
+def test_stage_writes_the_art_pack_as_plain_webp(tmp_path):
+    """Plain WebP art pack (2026-12-11): with --split-art the pack's pictures become plain WebP files at the phone
+    width (Pillow, WEBP_METHOD), with no .import file and a .gdignore in their folder; keyword icons stay imported."""
+    from PIL import Image
+    proj = tmp_path / "proj"
+    _write(str(proj / "project.godot"), "config_version=5\n")
+    _write(str(proj / "art" / ".gdignore"), "")
+    _write(str(proj / "art" / "README.txt"))
+    for kind in ["cards", "keywords", "scenes"]:
+        os.makedirs(str(proj / "art" / kind))
+    Image.new("RGB", (704, 905), (120, 40, 30)).save(str(proj / "art" / "cards" / "base--a.jpg"), quality=95)
+    Image.new("RGB", (900, 500), (20, 40, 130)).save(str(proj / "art" / "scenes" / "s.jpg"), quality=95)
+    Image.new("RGBA", (128, 128), (0, 0, 0, 0)).save(str(proj / "art" / "keywords" / "base--k.png"))
+    stage = tmp_path / "stage"
+    n = stage_project.stage(str(stage), str(proj), shrink=True, plain_art=True)
+    assert n == 3
+    cards = stage / "art" / "cards"
+    assert sorted(os.listdir(str(cards))) == [".gdignore", "base--a.webp"], "one plain WebP file, nothing for Godot"
+    width = stage_project.MOBILE_WIDTH["cards"]
+    pic = Image.open(str(cards / "base--a.webp"))
+    assert pic.format == "WEBP" and pic.size == (width, round(905 * width / 704))
+    scene = stage / "art" / "scenes" / "s.webp"
+    assert scene.exists() and (stage / "art" / "scenes" / ".gdignore").exists()
+    assert Image.open(str(scene)).width == stage_project.MOBILE_WIDTH.get("scenes", 900)
+    assert (stage / "art" / "keywords" / "base--k.png.import").exists(), "keyword icons stay in the APK, imported"
+    assert not (stage / "art" / "keywords" / ".gdignore").exists()
+    assert not (stage / "art" / ".gdignore").exists(), "the art folder itself is still imported (keyword icons)"
+    assert (proj / "art" / "cards" / "base--a.jpg").exists(), "the real project is never changed"
+
+
+def test_make_art_pack_packs_plain_pictures():
+    text = open(os.path.join(ROOT, "tools", "android", "make_art_pack.gd")).read()
+    assert "PLAIN_EXTS" in text and 'files.has(f + ".import")' in text
+
+
 def _presets():
     cfg = configparser.ConfigParser(strict=False, interpolation=None)
     cfg.read(os.path.join(ROOT, "export_presets.cfg"))

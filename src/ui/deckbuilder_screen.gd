@@ -11,6 +11,7 @@ const Validator = preload("res://src/content/validator.gd")
 const DeckBanner = preload("res://src/ui/deck_banner.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const FilterBar = preload("res://src/ui/filter_bar.gd")
+const LazyList = preload("res://src/ui/lazy_list.gd")
 
 const POOL_MAX = 150
 const POOL_CARD = Vector2(118, 165)
@@ -67,8 +68,12 @@ func _list(page):
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	panel.add_child(v)
-	var row = HBoxContainer.new()
+	var upright = ui.get("menus") != null and ui.menus.upright_pages()
+	var row = HBoxContainer.new() if not upright else HFlowContainer.new()   # (600 wide: the tools wrap under DECKS)
 	row.add_theme_constant_override("separation", 10)
+	if upright:
+		row.add_theme_constant_override("h_separation", 10)
+		row.add_theme_constant_override("v_separation", 8)
 	v.add_child(row)
 	var ids = my_deck_ids()
 	var head = ui._add_label(row, "DECKS", 19)
@@ -102,17 +107,83 @@ func _list(page):
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
+	var col = VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 12)
+	scroll.add_child(col)
 	var grid = HFlowContainer.new()
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
-	scroll.add_child(grid)
+	col.add_child(grid)
 	tile = _tile_size()
 	_new_tile(grid)
 	for id in ids:
 		_tile(grid, id)
 	if ids.is_empty():
-		ui._add_label(v, "You have no decks of your own yet. Start a new one, copy any deck, or paste a deck code.", 14, UITheme.DIM)
+		ui._add_label(col, "You have no decks of your own yet. Start a new one, copy any deck, or paste a deck code.", 14, UITheme.DIM)
+	_start_from(col, sources)
+
+# Every deck you can copy as picture tiles under your own (UI pass 5, 2026-12-11: with a few decks the page was
+# mostly empty, and the copy list hid behind a drop-down of names). A tap copies it into a new deck of yours.
+func _start_from(col, sources):
+	if sources.is_empty():
+		return
+	var head = ui._add_label(col, "START FROM A DECK", 14)
+	UITheme.caption(head)
+	var small = (tile * 0.72).floor() if not (ui.get("menus") != null and ui.menus.upright_pages()) else tile   # (upright: two across)
+	var builds = []
+	var names = {}
+	for id in sources:   # (enemy copies of starter decks and repeated names stay in the drop-down only)
+		var d = ui.db.decks[id]
+		var nm = str(d.get("name", id)).to_lower().replace(" (starter)", "").strip_edges()
+		if str(d.get("format", "")) == "enemy" or nm.contains("(enemy)") or names.has(nm):
+			continue
+		names[nm] = true
+		builds.append(_source_tile.bind(id, small))
+	LazyList.grid(col, small, builds, Vector2(10, 10), false)
+
+func _source_tile(parent, id, size):
+	var d = ui.db.decks[id]
+	var b = Button.new()
+	b.name = "CopyDeck_" + str(id).replace(":", "_")
+	b.custom_minimum_size = size
+	b.clip_contents = true
+	b.tooltip_text = str(d.get("name", id)) + "\nCopy it into a new deck of yours."
+	b.pressed.connect(copy_deck.bind(id))
+	_tile_style(b, Color(0.80, 0.82, 0.92, 0.25), Color(0, 0, 0, 0.4))
+	parent.add_child(b)
+	var arts = []
+	var regions = []
+	for c in d.get("cards", {}):
+		if ui.db.cards.get(c, {}).get("champion", false) and arts.size() < 2:
+			arts.append(ui.db.art_file(c))
+			var reg = region_of(c)
+			if reg != "" and not regions.has(reg):
+				regions.append(reg)
+	var art = DeckBanner.new().setup(arts, regions)
+	art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	art.offset_left = 1
+	art.offset_top = 1
+	art.offset_right = -1
+	art.offset_bottom = -1
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(art)
+	var t = ui._add_label(b, str(d.get("name", id)).replace(" (starter)", "").replace(" (Starter)", ""), 13)
+	UITheme.heading(t, 13, Color("#f4ecd8"), 1, 700)
+	t.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	t.add_theme_constant_override("outline_size", 4)
+	t.autowrap_mode = TextServer.AUTOWRAP_OFF
+	t.clip_text = true
+	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.anchor_right = 1
+	t.anchor_top = 1
+	t.anchor_bottom = 1
+	t.offset_left = 10
+	t.offset_right = -8
+	t.offset_top = -28
+	t.offset_bottom = -6
 
 const TILE = Vector2(236, 148)   # the smallest a deck tile gets
 var tile = TILE   # this page's tile size: four to a row on a wide page (UI review 2026-12-11: small tiles, empty page)

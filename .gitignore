@@ -11,3 +11,10 @@ test_output.txt
 # Stray tool output in the project root (a size such as 1920x1080 or a flag taken for an output path).
 /[0-9]*x[0-9]*
 /-*
+# Screenshots dropped in the project root, and tool flags (touch, phone, pc ...) taken for an output path.
+/*.png
+/*.jpg
+/*.webp
+/touch
+/phone
+/pc

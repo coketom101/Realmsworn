@@ -71,3 +71,7 @@ Behaviour stays the same in every step: same gameplay, saves and content/pack co
 - No dead code: tests/test_dead_code.py fails when a function, inner class or constant in src/ is named nowhere
   else (scripts, tests, tools, scenes, content). Delete such code, or list a kept data vocabulary in its KEEP with a reason.
 - Tool output never lands in the project root: .gitignore drops stray `1920x1080`-style and `-flag` files.
+- Dev-tool scenarios live in src/dev/screen_scenarios.gd (named UI states for tools/screenshot.gd and the shot/check
+  tools, and the scripted demo moves of tools/anim_frames.gd). main.screenshot_setup() and main.fx_demo_step() load it
+  on first use and forward to it, so the game never parses it and every tool keeps calling main as before. Add new
+  scenarios there; it reaches main through `ui.<member>` and main's constants through `Main.<NAME>`.

@@ -71,8 +71,13 @@ The APK had reached about 96 MB with the art inside, and the gameplay overhaul a
   size, SHA-256, download address (`https://github.com/coketom101/Realmsworn/releases/download/v<version>/<file>`,
   base set by `ART_URL_BASE`) and `art_id` (a hash of the art files and phone sizes, tools/android/stage_project.py
   art_id: same art, same id, so an update without new art asks for nothing);
-- `realmsworn-<version>-phone-art.pck` beside it (ART_PCK to put it elsewhere): a Godot resource pack holding each
-  picture's .import file and imported texture, made by tools/android/make_art_pack.gd with PCKPacker.
+- `realmsworn-<version>-phone-art.pck` beside it (ART_PCK to put it elsewhere): a Godot resource pack made by
+  tools/android/make_art_pack.gd with PCKPacker. Since 2026-12-11 it holds each picture as a plain WebP file
+  (stage_project.py writes them with Pillow at the phone width, quality WEBP_QUALITY, method WEBP_METHOD 6, in
+  .gdignore'd folders so Godot does not import them) and the game reads them with FileAccess (ArtFolder.load_image),
+  as the PC build reads its art folder. Godot's own imports (an .import file plus a texture) came to about 1.16 x the
+  size of the same pictures as WebP files plus 0.5 kB each: the switch took the pack from 97.7 MB to about 78 MB with
+  the same widths and quality. Keyword icons, which stay in the APK, and `ART=inside` builds still use imports.
 
 In the game (src/content/art_pack.gd, src/ui/art_download.gd): the main menu's CARD ART panel downloads the pack
 with an HTTPRequest (progress, Cancel) or installs a picked file; either way the file must match the APK's SHA-256

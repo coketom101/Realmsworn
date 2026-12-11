@@ -160,6 +160,7 @@ class RoundPortrait extends Button:
 # the foot. Tapping the map beside it closes it.
 const PANEL_W = 470.0
 const PHONE_PANEL_W = 500.0
+const UPRIGHT_SHEET_TOP = 0.42   # where the upright sheet starts, a share of the page height
 static func stop_preview(screens, n, can_go) -> Control:
 	var veil = ColorRect.new()
 	veil.name = "StopPreview"
@@ -186,6 +187,14 @@ static func stop_preview(screens, n, can_go) -> Control:
 	panel.offset_top = 0
 	panel.offset_bottom = 0
 	panel.custom_minimum_size = Vector2(w, 0)
+	if UITheme.upright and UITheme.phone_pages:
+		# upright phones: a sheet over the lower half, the map and the chosen stop still showing above it, the
+		# buttons under the thumb (a 500 px side panel covered the whole 600 px page; UI pass 6)
+		panel.anchor_left = 0.0
+		panel.anchor_top = UPRIGHT_SHEET_TOP
+		panel.offset_left = 0
+		w = 560.0   # (the 600 wide page less its margins)
+		panel.custom_minimum_size = Vector2(0, 0)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	veil.add_child(panel)
 	var box = VBoxContainer.new()

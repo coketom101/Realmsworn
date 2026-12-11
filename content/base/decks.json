@@ -110,7 +110,7 @@
         "base:tempering_call": 2,
         "base:anvil_sentinel": 1,
         "base:arm_the_line": 1,
-        "base:runesmith_master": 1
+        "base:forge_titan": 1
       }
     },
     {
@@ -166,7 +166,7 @@
         "base:hunt_master": 1,
         "base:mark_the_prey": 1,
         "base:leech": 1,
-        "base:arena_beastmaster": 1
+        "base:arena_behemoth": 1
       }
     },
     {
@@ -207,7 +207,7 @@
         "base:scribe": 2,
         "base:rimeling": 3,
         "base:rime_vigil": 2,
-        "base:hoarfrost_jarl": 1
+        "base:avalanche_caller": 1
       }
     },
     {
@@ -225,7 +225,7 @@
         "base:formula_student": 1,
         "base:brass_turret": 2,
         "base:wind_the_mainspring": 2,
-        "base:grand_inventor_hall": 1
+        "base:arc_furnace_engine": 1
       }
     },
     {
@@ -245,7 +245,7 @@
         "base:ferrymans_toll": 2,
         "base:corpse_lantern_bearer": 1,
         "base:fen_bargain": 1,
-        "base:hag_of_the_drowned_wood": 1
+        "base:mire_lich": 1
       }
     },
     {
@@ -263,7 +263,7 @@
         "base:smugglers_cove": 1,
         "base:tidecallers_summons": 2,
         "base:reef_cutthroat": 1,
-        "base:smugglers_admiral": 1
+        "base:broadside_galleon_crew": 1
       }
     },
     {
@@ -298,7 +298,7 @@
         "base:pikeline_lancer": 3,
         "base:honor_guard": 2,
         "base:answer_the_challenge": 2,
-        "base:warhorse_paladin": 1
+        "base:iron_lancer_captain": 1
       }
     },
     {
@@ -335,7 +335,7 @@
         "base:volunteers": 2,
         "base:iron_discipline": 1,
         "base:decimate_the_ranks": 2,
-        "base:ninth_legion_colossus": 1
+        "base:siege_mortar_team": 1
       }
     },
     {
@@ -353,7 +353,7 @@
         "base:scrapheap_construct": 1,
         "base:vat_homunculus": 2,
         "base:recycle_the_vats": 2,
-        "base:chief_artificer": 1
+        "base:clockwork_regulator": 1
       }
     },
     {
@@ -390,7 +390,7 @@
         "base:blight_leech": 3,
         "base:night_terrors": 2,
         "base:rift_bloom": 2,
-        "base:wraith_lord": 1
+        "base:bogwitch_crone": 1
       }
     },
     {
@@ -407,7 +407,7 @@
         "base:kiln_guard": 2,
         "base:anvilback_guardian": 2,
         "base:white_hot_temper": 2,
-        "base:forgemaster_titan": 1
+        "base:anvil_of_the_deep": 1
       }
     },
     {
@@ -458,7 +458,7 @@
         "base:last_watch_bell": 1,
         "base:shield_of_rime": 3,
         "base:hold_the_wall": 2,
-        "base:hoarfrost_jarl": 1
+        "base:rime_saga_singer": 1
       }
     },
     {
@@ -475,7 +475,7 @@
         "base:dominion_drummer": 3,
         "base:hold_the_line": 2,
         "base:form_the_line": 2,
-        "base:ninth_legion_colossus": 1
+        "base:war_council_strategist": 1
       }
     },
     {
@@ -512,7 +512,7 @@
         "base:herbwife": 3,
         "base:bramble_snare": 2,
         "base:wear_every_face": 2,
-        "base:primal_stag_lord": 1
+        "base:wildwood_huntmaster": 1
       }
     },
     {
@@ -529,7 +529,7 @@
         "base:briar_guardian": 3,
         "base:glenwood_guardian": 1,
         "base:village_shield": 2,
-        "base:rootking": 1
+        "base:bramble_warden": 1
       }
     },
     {
@@ -546,7 +546,7 @@
         "base:tune_up": 3,
         "base:arc_lancer": 3,
         "base:tear_the_binding": 2,
-        "base:clockwork_juggernaut": 1
+        "base:dirigible_bomber": 1
       }
     },
     {
@@ -564,7 +564,7 @@
         "base:kindle_the_vault": 2,
         "base:spark_whelp": 1,
         "base:lantern_vigil": 2,
-        "base:cinder_golem_foreman": 1
+        "base:cinder_elemental_storm": 1
       }
     }
   ]

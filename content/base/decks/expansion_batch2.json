@@ -16,7 +16,7 @@
         "base:acolyte": 2,
         "base:root_warden": 2,
         "base:lay_the_road": 2,
-        "base:rootking": 1
+        "base:elder_thornroot": 1
       }
     },
     {
@@ -51,7 +51,7 @@
         "base:chant_of_echoes": 2,
         "base:mirror_sprite": 3,
         "base:prism_volley": 2,
-        "base:comet_monk": 1
+        "base:grand_astrologer": 1
       }
     },
     {
@@ -68,7 +68,7 @@
         "base:bramble_shrew": 2,
         "base:hedge_wisp": 3,
         "base:burrow_chorus": 2,
-        "base:thistling_grandmother": 1
+        "base:hermit_druid": 1
       }
     }
   ]

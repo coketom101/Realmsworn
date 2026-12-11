@@ -1230,7 +1230,8 @@
     },
     "base:anvil_of_the_deep": {
      "power": 4,
-     "health": 6
+     "health": 6,
+     "effects": 0.84
     },
     "base:anvil_warden": {
      "power": 3,
@@ -1244,7 +1245,7 @@
      "effects": 0.84
     },
     "base:arc_furnace_engine": {
-     "power": 6,
+     "power": 7,
      "health": 7
     },
     "base:arena_beastmaster": {
@@ -1253,8 +1254,9 @@
      "effects": 0.95
     },
     "base:arena_behemoth": {
-     "power": 7,
-     "health": 7
+     "power": 6,
+     "health": 6,
+     "effects": 0.94
     },
     "base:arena_champion": {
      "power": 4,
@@ -1286,14 +1288,11 @@
     },
     "base:ashwing_drake": {
      "power": 4,
-     "health": 5
+     "health": 4,
+     "effects": 0.92
     },
     "base:assimilate": {
      "effects": 0.81
-    },
-    "base:astral_archmage": {
-     "power": 5,
-     "health": 5
     },
     "base:astral_guardian": {
      "power": 3,
@@ -1303,11 +1302,11 @@
     "base:avalanche_caller": {
      "power": 5,
      "health": 5,
-     "effects": 0.93
+     "effects": 0.9
     },
     "base:avalanche_giant": {
-     "power": 6,
-     "health": 7
+     "power": 5,
+     "health": 6
     },
     "base:avalanche_ram": {
      "power": 3,
@@ -1388,8 +1387,14 @@
      "effects": 0.82
     },
     "base:bloodbound_warlord": {
+     "power": 4,
+     "health": 5,
+     "effects": 0.92
+    },
+    "base:bloodrite_berserker": {
      "power": 5,
-     "health": 5
+     "health": 5,
+     "effects": 0.94
     },
     "base:bloodsand_ring": {
      "effects": 0.7
@@ -1399,12 +1404,14 @@
      "health": 8
     },
     "base:bog_troll_elder": {
-     "power": 6,
-     "health": 6
+     "power": 5,
+     "health": 5,
+     "effects": 0.7
     },
     "base:bogwitch_crone": {
-     "power": 5,
-     "health": 5
+     "power": 4,
+     "health": 5,
+     "effects": 0.91
     },
     "base:bone_choir": {
      "effects": 0.75
@@ -1427,8 +1434,9 @@
      "effects": 0.87
     },
     "base:broadside_galleon_crew": {
-     "power": 5,
-     "health": 5
+     "power": 4,
+     "health": 4,
+     "effects": 0.9
     },
     "base:broodheart_matron": {
      "power": 5,
@@ -1440,7 +1448,8 @@
     },
     "base:bulwark_general": {
      "power": 6,
-     "health": 7
+     "health": 6,
+     "effects": 0.75
     },
     "base:burn_the_library": {
      "effects": 0.8
@@ -1483,7 +1492,8 @@
     },
     "base:caravan_master": {
      "power": 4,
-     "health": 5
+     "health": 5,
+     "effects": 0.78
     },
     "base:carrion_crow": {
      "effects": 0.87
@@ -1494,6 +1504,10 @@
     "base:champion_of_a_hundred_bouts": {
      "power": 6,
      "health": 6
+    },
+    "base:champion_of_the_sands": {
+     "power": 5,
+     "health": 5
     },
     "base:chant_of_echoes": {
      "effects": 0.81
@@ -1509,6 +1523,11 @@
     "base:chronicle_warden": {
      "power": 4,
      "health": 4
+    },
+    "base:cinder_elemental_storm": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.83
     },
     "base:cinder_hound": {
      "power": 3,
@@ -1530,6 +1549,11 @@
      "power": 9,
      "health": 9
     },
+    "base:clockwork_regulator": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.7
+    },
     "base:close_the_ranks": {
      "effects": 0.89
     },
@@ -1543,10 +1567,6 @@
      "health": 3,
      "effects": 0.93
     },
-    "base:coven_mother": {
-     "power": 5,
-     "health": 5
-    },
     "base:cragborn_titan": {
      "power": 6,
      "health": 6,
@@ -1555,11 +1575,6 @@
     "base:crimson_cantor": {
      "power": 2,
      "health": 3
-    },
-    "base:crimson_empress": {
-     "power": 6,
-     "health": 6,
-     "effects": 0.96
     },
     "base:crimson_frenzy": {
      "effects": 0.75
@@ -1571,12 +1586,17 @@
     },
     "base:crimson_sentinel": {
      "power": 5,
-     "health": 6
+     "health": 5,
+     "effects": 0.91
     },
     "base:crimson_tidecaller": {
      "power": 4,
      "health": 5,
-     "effects": 0.89
+     "effects": 0.83
+    },
+    "base:crossroads_oracle": {
+     "power": 4,
+     "health": 6
     },
     "base:crucible_drake": {
      "power": 4,
@@ -1611,8 +1631,8 @@
      "effects": 0.89
     },
     "base:dirigible_bomber": {
-     "power": 7,
-     "health": 7
+     "power": 6,
+     "health": 6
     },
     "base:dominion_drummer": {
      "power": 2,
@@ -1632,8 +1652,8 @@
      "effects": 0.91
     },
     "base:dragon_slayer_veteran": {
-     "power": 6,
-     "health": 6
+     "power": 5,
+     "health": 5
     },
     "base:dread_admiral": {
      "power": 4,
@@ -1685,12 +1705,9 @@
      "effects": 0.88
     },
     "base:eclipse_guardian": {
-     "power": 7,
-     "health": 7
-    },
-    "base:eclipse_seer": {
-     "power": 5,
-     "health": 5
+     "power": 6,
+     "health": 6,
+     "effects": 0.7
     },
     "base:edge_warden": {
      "power": 2,
@@ -1705,7 +1722,12 @@
     "base:elder_thornroot": {
      "power": 5,
      "health": 5,
-     "effects": 0.89
+     "effects": 0.95
+    },
+    "base:ember_drake_matriarch": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.76
     },
     "base:ember_pilgrim": {
      "power": 2,
@@ -1716,8 +1738,8 @@
      "effects": 0.86
     },
     "base:emberheart_wyrm": {
-     "power": 6,
-     "health": 6
+     "power": 7,
+     "health": 8
     },
     "base:eternal_flamekeeper": {
      "power": 4,
@@ -1779,13 +1801,12 @@
     },
     "base:forge_lord": {
      "power": 6,
-     "health": 6,
-     "effects": 0.96
+     "health": 6
     },
     "base:forge_titan": {
      "power": 6,
      "health": 6,
-     "effects": 0.96
+     "effects": 0.72
     },
     "base:forgemaster": {
      "power": 2,
@@ -1794,8 +1815,7 @@
     },
     "base:forgemaster_titan": {
      "power": 5,
-     "health": 5,
-     "effects": 0.91
+     "health": 5
     },
     "base:formula_student": {
      "power": 2,
@@ -1807,7 +1827,7 @@
     },
     "base:frost_giant_chieftain": {
      "power": 6,
-     "health": 7
+     "health": 6
     },
     "base:frost_obelisk": {
      "effects": 0.73
@@ -1831,8 +1851,8 @@
      "effects": 0.77
     },
     "base:glacial_warlord": {
-     "power": 6,
-     "health": 7
+     "power": 5,
+     "health": 6
     },
     "base:glacier_cairn": {
      "effects": 0.6
@@ -1881,10 +1901,6 @@
      "health": 4,
      "effects": 0.86
     },
-    "base:grand_astrologer": {
-     "power": 5,
-     "health": 6
-    },
     "base:grand_marshal": {
      "power": 4,
      "health": 5,
@@ -1898,12 +1914,17 @@
      "effects": 0.84
     },
     "base:grave_tide_reaper": {
-     "power": 5,
-     "health": 5
+     "power": 4,
+     "health": 5,
+     "effects": 0.77
+    },
+    "base:gravewarden_giant": {
+     "power": 6,
+     "health": 8
     },
     "base:great_bear_of_the_wild": {
      "power": 6,
-     "health": 7
+     "health": 6
     },
     "base:greatantler_stag": {
      "power": 3,
@@ -1916,7 +1937,7 @@
      "effects": 0.83
     },
     "base:grey_lancer_veteran": {
-     "power": 6,
+     "power": 5,
      "health": 5
     },
     "base:grey_legion_marshal": {
@@ -1945,16 +1966,12 @@
     },
     "base:gyro_dreadnought": {
      "power": 5,
-     "health": 6
+     "health": 6,
+     "effects": 0.97
     },
     "base:gyro_scout": {
      "power": 1,
      "health": 2
-    },
-    "base:hag_of_the_drowned_wood": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.89
     },
     "base:hall_of_scars": {
      "effects": 0.7
@@ -1968,7 +1985,8 @@
     },
     "base:harpoon_whaler": {
      "power": 5,
-     "health": 5
+     "health": 5,
+     "effects": 0.74
     },
     "base:hatching_swarm": {
      "effects": 0.6
@@ -2001,7 +2019,8 @@
     },
     "base:hemomancer_exalt": {
      "power": 5,
-     "health": 5
+     "health": 5,
+     "effects": 0.78
     },
     "base:herd_the_nightmares": {
      "effects": 0.75
@@ -2009,7 +2028,7 @@
     "base:hermit_druid": {
      "power": 5,
      "health": 5,
-     "effects": 0.95
+     "effects": 0.78
     },
     "base:hibernate": {
      "effects": 0.6
@@ -2022,11 +2041,12 @@
     },
     "base:high_tribune": {
      "power": 5,
-     "health": 6
+     "health": 5
     },
     "base:highland_warchief": {
-     "power": 6,
-     "health": 6
+     "power": 5,
+     "health": 6,
+     "effects": 0.71
     },
     "base:hill_giant_wanderer": {
      "power": 8,
@@ -2047,11 +2067,6 @@
      "health": 5,
      "effects": 0.9
     },
-    "base:hoarfrost_wyrm": {
-     "power": 5,
-     "health": 6,
-     "effects": 0.97
-    },
     "base:hold_the_line": {
      "effects": 0.6
     },
@@ -2060,7 +2075,8 @@
     },
     "base:hollow_choir": {
      "power": 5,
-     "health": 7
+     "health": 5,
+     "effects": 0.7
     },
     "base:hollow_of_winter": {
      "effects": 0.64
@@ -2079,6 +2095,10 @@
      "effects": 0.91
     },
     "base:hydra_of_the_mire": {
+     "power": 6,
+     "health": 7
+    },
+    "base:icebound_leviathan": {
      "power": 7,
      "health": 7
     },
@@ -2089,8 +2109,17 @@
      "power": 8,
      "health": 10
     },
+    "base:iron_cavalry_charge": {
+     "power": 6,
+     "health": 7
+    },
     "base:iron_discipline": {
      "effects": 0.67
+    },
+    "base:iron_lancer_captain": {
+     "power": 4,
+     "health": 5,
+     "effects": 0.94
     },
     "base:iron_standard": {
      "power": 3,
@@ -2124,10 +2153,6 @@
      "power": 2,
      "health": 3,
      "effects": 0.92
-    },
-    "base:lantern_revenant": {
-     "power": 3,
-     "health": 4
     },
     "base:lantern_vigil": {
      "effects": 0.81
@@ -2184,7 +2209,7 @@
     },
     "base:lighthouse_colossus": {
      "power": 7,
-     "health": 8
+     "health": 7
     },
     "base:long_thaw": {
      "effects": 0.74
@@ -2192,12 +2217,18 @@
     "base:longest_night": {
      "effects": 0.61
     },
+    "base:lord_of_tides": {
+     "power": 6,
+     "health": 6,
+     "effects": 0.7
+    },
     "base:low_tide_prayer": {
      "effects": 0.6
     },
     "base:maelstrom_serpent": {
      "power": 6,
-     "health": 6
+     "health": 6,
+     "effects": 0.7
     },
     "base:magma_colossus": {
      "power": 9,
@@ -2253,7 +2284,8 @@
     },
     "base:mire_lich": {
      "power": 5,
-     "health": 6
+     "health": 6,
+     "effects": 0.78
     },
     "base:mire_lurker": {
      "power": 2,
@@ -2283,8 +2315,8 @@
      "health": 10
     },
     "base:moonwell_leviathan": {
-     "power": 7,
-     "health": 8
+     "power": 6,
+     "health": 7
     },
     "base:moor_hound": {
      "power": 3,
@@ -2325,7 +2357,7 @@
     "base:nebula_dragon": {
      "power": 6,
      "health": 6,
-     "effects": 0.93
+     "effects": 0.92
     },
     "base:night_watch": {
      "effects": 0.62
@@ -2376,13 +2408,13 @@
      "effects": 0.6
     },
     "base:orbit_keeper": {
-     "power": 5,
-     "health": 6
+     "power": 7,
+     "health": 7
     },
     "base:orbit_wyrm": {
      "power": 5,
      "health": 5,
-     "effects": 0.93
+     "effects": 0.95
     },
     "base:order_veteran": {
      "power": 2,
@@ -2411,13 +2443,18 @@
      "power": 2,
      "health": 3
     },
+    "base:piston_breaker": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.8
+    },
     "base:pit_colossus": {
      "power": 8,
      "health": 9
     },
-    "base:plague_toll_ringer": {
+    "base:plague_doctor_elder": {
      "power": 4,
-     "health": 5
+     "health": 7
     },
     "base:pocket_sage": {
      "power": 2,
@@ -2426,6 +2463,10 @@
     "base:powder_imp": {
      "power": 2,
      "health": 2
+    },
+    "base:powder_keg_captain": {
+     "power": 6,
+     "health": 6
     },
     "base:primal_stag_lord": {
      "power": 5,
@@ -2453,7 +2494,7 @@
     "base:ram_of_the_ninth": {
      "power": 5,
      "health": 6,
-     "effects": 0.95
+     "effects": 0.88
     },
     "base:raw_levy": {
      "power": 1,
@@ -2509,7 +2550,7 @@
     "base:rime_saga_singer": {
      "power": 4,
      "health": 4,
-     "effects": 0.94
+     "effects": 0.74
     },
     "base:rime_thrall": {
      "power": 1,
@@ -2529,6 +2570,10 @@
     },
     "base:rimeling": {
      "effects": 0.79
+    },
+    "base:rimewitch_matron": {
+     "power": 4,
+     "health": 5
     },
     "base:riptide": {
      "effects": 0.87
@@ -2595,7 +2640,8 @@
     },
     "base:sanguine_high_priest": {
      "power": 5,
-     "health": 6
+     "health": 5,
+     "effects": 0.77
     },
     "base:sanguine_rite": {
      "effects": 0.73
@@ -2647,9 +2693,13 @@
      "power": 1,
      "health": 2
     },
+    "base:shield_maiden_host": {
+     "power": 5,
+     "health": 6
+    },
     "base:shieldline_commander": {
      "power": 4,
-     "health": 5
+     "health": 6
     },
     "base:shieldwall_recruit": {
      "power": 1,
@@ -2664,12 +2714,23 @@
      "health": 3,
      "effects": 0.89
     },
+    "base:siege_mortar_team": {
+     "power": 5,
+     "health": 6,
+     "effects": 0.82
+    },
     "base:siege_ogre": {
-     "power": 7,
-     "health": 8
+     "power": 6,
+     "health": 6,
+     "effects": 0.78
     },
     "base:silent_assassin_master": {
      "power": 4,
+     "health": 4,
+     "effects": 0.7
+    },
+    "base:silverleaf_monk": {
+     "power": 5,
      "health": 5
     },
     "base:skittering_matron": {
@@ -2678,8 +2739,8 @@
      "effects": 0.9
     },
     "base:sky_whale": {
-     "power": 7,
-     "health": 8
+     "power": 6,
+     "health": 7
     },
     "base:slag_colossus": {
      "power": 3,
@@ -2742,7 +2803,7 @@
     "base:starweaver_sentinel": {
      "power": 4,
      "health": 5,
-     "effects": 0.85
+     "effects": 0.92
     },
     "base:steam_titan_prototype": {
      "power": 5,
@@ -2764,7 +2825,8 @@
     },
     "base:storm_eagle_lord": {
      "power": 5,
-     "health": 6
+     "health": 6,
+     "effects": 0.7
     },
     "base:storm_kite": {
      "power": 2,
@@ -2789,7 +2851,8 @@
     },
     "base:swamp_hydra": {
      "power": 6,
-     "health": 7
+     "health": 6,
+     "effects": 0.7
     },
     "base:swarm_up": {
      "effects": 0.67
@@ -2801,11 +2864,6 @@
      "power": 2,
      "health": 3,
      "effects": 0.9
-    },
-    "base:tesla_colossus": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.92
     },
     "base:the_long_cairn": {
      "effects": 0.6
@@ -2839,22 +2897,18 @@
      "power": 2,
      "health": 3
     },
-    "base:tidecaller_matriarch": {
-     "power": 5,
-     "health": 7
-    },
     "base:tidecallers_summons": {
      "effects": 0.87
     },
     "base:tidewall_leviathan": {
-     "power": 6,
-     "health": 7
+     "power": 5,
+     "health": 6
     },
     "base:tidewell_rite": {
      "effects": 0.86
     },
     "base:tinkerers_guildmaster": {
-     "power": 5,
+     "power": 6,
      "health": 6
     },
     "base:tinkers_workshop": {
@@ -2866,8 +2920,14 @@
      "effects": 0.8
     },
     "base:tournament_grand_champion": {
-     "power": 6,
-     "health": 6
+     "power": 5,
+     "health": 5,
+     "effects": 0.7
+    },
+    "base:trench_behemoth": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.76
     },
     "base:trench_leviathan": {
      "power": 4,
@@ -2876,6 +2936,11 @@
     },
     "base:trial_pit": {
      "effects": 0.79
+    },
+    "base:tundra_yeti_brute": {
+     "power": 5,
+     "health": 5,
+     "effects": 0.75
     },
     "base:tune_up": {
      "effects": 0.67
@@ -2926,6 +2991,10 @@
     "base:verdant_rite": {
      "effects": 0.67
     },
+    "base:vermin_swarm_engine": {
+     "power": 5,
+     "health": 5
+    },
     "base:veteran_sergeant": {
      "power": 3,
      "health": 4,
@@ -2942,8 +3011,9 @@
      "health": 3
     },
     "base:volcano_heart": {
-     "power": 6,
-     "health": 6
+     "power": 5,
+     "health": 6,
+     "effects": 0.91
     },
     "base:volunteers": {
      "effects": 0.6
@@ -2954,13 +3024,19 @@
     },
     "base:war_council_strategist": {
      "power": 4,
-     "health": 5
+     "health": 5,
+     "effects": 0.96
     },
     "base:war_drum": {
      "effects": 0.91
     },
     "base:war_drummer": {
      "effects": 0.9
+    },
+    "base:war_mammoth_rider": {
+     "power": 6,
+     "health": 6,
+     "effects": 0.89
     },
     "base:ward_matrix": {
      "effects": 0.6
@@ -3008,6 +3084,10 @@
     "base:wild_stampede": {
      "effects": 0.75
     },
+    "base:wildwood_huntmaster": {
+     "power": 4,
+     "health": 5
+    },
     "base:wind_the_mainspring": {
      "effects": 0.82
     },
@@ -3021,8 +3101,9 @@
      "health": 7
     },
     "base:wyvern_matriarch": {
-     "power": 6,
-     "health": 6
+     "power": 5,
+     "health": 5,
+     "effects": 0.7
     },
     "beyond:abduction_beam": {
      "effects": 0.88

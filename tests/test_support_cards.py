@@ -18,8 +18,9 @@ def test_every_champion_has_four_support_cards():
     new |= {c["cid"] for c in worlds2.all_champs()}
     db = card_curve.Db()
     count = {}
+    big = sp.big_units()
     for c in db.cards.values():
-        if c.get("support_of"):
+        if c.get("support_of") and c["id"] not in big:
             count[c["support_of"]] = count.get(c["support_of"], 0) + 1
     wrong = {cid: count.get(cid, 0) for cid in sp.all_champions()
              if count.get(cid, 0) != (8 if cid in new else 4)}

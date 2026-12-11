@@ -18,7 +18,7 @@
         "expansion1:dice_runner": 1,
         "expansion1:house_banker": 1,
         "base:bolt": 1,
-        "base:champion_of_the_sands": 1
+        "base:hemomancer_exalt": 1
       }
     },
     {
@@ -54,7 +54,7 @@
         "expansion1:copy_the_door": 2,
         "expansion1:ink_spill": 1,
         "expansion1:inkblot_bolt": 1,
-        "base:starweaver_sentinel": 1
+        "base:moonstone_colossus": 1
       }
     }
   ]

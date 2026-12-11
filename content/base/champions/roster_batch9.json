@@ -134,7 +134,8 @@
         "base:herbwife",
         "base:scalding_draught",
         "base:tidewell_rite",
-        "base:village_lookout"
+        "base:village_lookout",
+        "base:primal_stag_lord"
       ]
     },
     {
@@ -269,7 +270,8 @@
       "reward_cards": [
         "base:homecoming_feast",
         "base:lantern_ghost",
-        "base:pearl_diver"
+        "base:pearl_diver",
+        "base:dread_admiral"
       ]
     },
     {

@@ -34,7 +34,7 @@
         "base:gloomcaller": 2,
         "base:spectral_hound": 2,
         "base:shepherds_warning": 2,
-        "base:fen_drowned_giant": 1
+        "base:hollow_choir": 1
       }
     },
     {
@@ -51,7 +51,7 @@
         "base:magpie_fence": 3,
         "base:brine_swimmer": 2,
         "base:call_in_favours": 2,
-        "base:dread_admiral": 1
+        "base:harpoon_whaler": 1
       }
     },
     {
@@ -68,7 +68,7 @@
         "base:tinker_apprentice": 3,
         "base:chain_spark": 2,
         "base:unravel_and_reweave": 2,
-        "base:chief_artificer": 1
+        "base:vermin_swarm_engine": 1
       }
     }
   ]

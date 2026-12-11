@@ -65,7 +65,8 @@
     "beyond:call_of_the_horn": 3,
     "beyond:spine_titan": 3,
     "beyond:titan_road": 2,
-    "beyond:elder_titan": 2
+    "beyond:elder_titan": 1,
+    "beyond:herd_matriarch": 1
    }
   },
   {
@@ -114,7 +115,8 @@
     "beyond:war_horn": 3,
     "beyond:herd_leader": 3,
     "beyond:trampled_road": 2,
-    "beyond:charging_titan": 2
+    "beyond:charging_titan": 1,
+    "beyond:great_stampede": 1
    }
   },
   {
@@ -131,7 +133,7 @@
     "beyond:ash_howl": 3,
     "beyond:caldera": 2,
     "beyond:lava_titan": 2,
-    "beyond:deepstone_smith": 1
+    "beyond:caldera_titan": 1
    }
   },
   {
@@ -148,7 +150,7 @@
     "beyond:playmate_giant": 3,
     "beyond:crater_playground": 2,
     "beyond:growing_guardian": 2,
-    "beyond:deepstone_smith": 1
+    "beyond:grown_up_titan": 1
    }
   },
   {

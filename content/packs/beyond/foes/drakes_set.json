@@ -223,6 +223,7 @@
     "beyond:skyclaw_dive",
     "beyond:dragonplate",
     "beyond:dragonplate",
+    "beyond:dragonplate",
     "beyond:master_armourer",
     "beyond:master_armourer",
     "beyond:elder_rider",
@@ -231,8 +232,7 @@
     "beyond:moult_elder",
     "beyond:old_bone_drake",
     "beyond:old_bone_drake",
-    "base:trench_behemoth",
-    "base:trench_behemoth"
+    "beyond:old_bone_drake"
    ],
    "regions": [
     "The Drake Clans"

@@ -37,7 +37,7 @@ import smaller_decks  # noqa: E402
 
 BIG = (6, 8)
 FIT_RANK = {"tied": 2, "bucket": 1, "MISFIT": 0}
-BATCH_FILES = ("big_units1.json", "big_units2.json")
+BATCH_FILES = ("big_units1.json", "big_units2.json", "big_units3.json")
 
 
 def pack_of(card_id):
@@ -103,14 +103,26 @@ def plan():
             skipped.append((ch["id"], "no starting deck"))
             continue
         p = kit_audit.Plan(ka_db, ch)
-        has = [cid for cid in deck if cid in ka_db.cards and is_big(ka_db.cards[cid])
-               and p.fit(kit_audit.hooks_of(ka_db, ka_db.cards[cid]))[0] != "MISFIT"]
-        if has:
-            skipped.append((ch["id"], "already holds " + ", ".join(has)))
-            continue
         own_pack = pack_of(ch["id"])
         forms = [ch["card"]] + kit_audit.forms(ka_db, ch["card"])
+        mine = set(forms) | {ch["id"]}
+        # Big units are champion-specific (tools/big_units_signature.py): one that belongs to another champion
+        # ("support_of") never stays in this deck, and a champion with big units of its own carries one of them.
+        bigs = [cid for cid in deck if cid in ka_db.cards and is_big(ka_db.cards[cid])]
+        foreign = [cid for cid in bigs if ka_db.cards[cid].get("support_of") and ka_db.cards[cid]["support_of"] not in mine]
+        own_held = [cid for cid in bigs if ka_db.cards[cid].get("support_of") in mine]
+        own_cands = {cid: info for cid, info in cands.items() if info["support_of"] in mine}
+        has = [cid for cid in bigs if cid not in foreign
+               and p.fit(kit_audit.hooks_of(ka_db, ka_db.cards[cid]))[0] != "MISFIT"]
+        if own_held or (has and not own_cands):
+            skipped.append((ch["id"], "already holds " + ", ".join(own_held or has)))
+            continue
+        swap = foreign + [cid for cid in bigs if cid not in foreign]
         best = None
+        if own_cands:
+            best = max(((FIT_RANK.get(p.fit(kit_audit.hooks_of(ka_db, ka_db.cards[cid]))[0], 0),
+                         round(info["ratio"], 3), cid), cid, "own", "the champion's own big unit")
+                       for cid, info in own_cands.items())
         for any_region in (False, True):
             if best is not None or (any_region and ch["id"].startswith("base:")):
                 break
@@ -137,7 +149,7 @@ def plan():
         # a card enemies also play keeps its last copy here (card_curve would count it as enemy-only)
         safe = [cid for cid in open_ if deck[cid] > 1 or cid not in cc_db.enemy]
         open_ = safe or open_
-        if not open_:
+        if not open_ and not swap:
             skipped.append((ch["id"], "every card is fixed"))
             continue
 
@@ -147,10 +159,10 @@ def plan():
             ratio = card_curve.card_ratio(cc_db, sc, cid) if cid in cc_db.cards else 1.0
             return (cid not in named, deck[cid], misfit, shared[cid] > 1, -ratio, cid)
 
-        cut = max(open_, key=weight)
+        cut = swap[0] if swap and swap[0] != add else max(open_, key=weight)
         used[add] += 1
         out[ch["id"]] = {"deck": ch["starter_deck"], "add": add, "cut": cut, "fit": verdict, "why": why,
-                         "gone": deck[cut] == 1}
+                         "gone": deck[cut] == 1 and cut not in foreign}
     return out, skipped
 
 

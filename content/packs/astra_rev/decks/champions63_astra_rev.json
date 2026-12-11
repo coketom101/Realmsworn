@@ -13,10 +13,11 @@
         "astra_rev:weightless_monk": 2,
         "astra_rev:laid_down": 2,
         "astra_rev:featherfall": 2,
-        "astra_rev:empty_vessel": 2,
+        "astra_rev:empty_vessel": 1,
         "astra_rev:open_hands": 2,
         "astra_rev:unbound_novice": 2,
-        "astra_rev:shed_the_weight": 2
+        "astra_rev:shed_the_weight": 2,
+        "astra_rev:weightless_titan": 1
       }
     },
     {

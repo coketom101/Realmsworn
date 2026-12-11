@@ -55,11 +55,11 @@ func _build_left(box):
 	_side_plate(box, ui.ME)
 
 # The phone board with a bigger Screen edge space (Medium, Large) has no slack under the side columns: the Nexus
-# orbs and the dial sit up to 24 px above the centre line instead of pushing the page past the screen.
+# orbs and the dial sit up to 28 px above the centre line instead of pushing the page past the screen.
 func _side_lift() -> int:
 	if Main.UITheme.upright:
 		return 0
-	return min(ui._extra_edge_height(), 24) if Main.UITheme.phone_battle else 0
+	return min(ui._extra_edge_height(), 28) if Main.UITheme.phone_battle else 0
 
 func _spacer(box, h):
 	var c = Control.new()
@@ -226,12 +226,23 @@ func _table_dims():
 	ui.BOARD_CARD = d["board_card"]
 	ui.LANE_CARD = d["lane_card"]
 	ui.HAND_CARD = Vector2(134, 188)
+	ui.lanes_folded = false
 	if Main.UITheme.upright and Main.UITheme.phone_battle:
 		_grow_upright_table()
 	elif not Main.UITheme.phone_battle:
 		_grow_pc_table()
+	elif lanes_can_fold():
+		ui.LANE_H = Main.PHONE_FOLDED_LANE
+		ui.lanes_folded = true
 	ui.CENTRE_Y = ui.ENEMY_HAND_H + ui.BACK_H + ui.BAND_GAP + ui.LANE_H + 1
 	ui.TABLE_H = ui.CENTRE_Y + 1 + ui.LANE_H + ui.BAND_GAP + ui.BACK_H
+
+# The sideways phone board folds its lanes while they would stand empty: no attack being gathered or fought, no
+# fight just ended still showing, not the opening hand (which is shown on the open table) or the end.
+func lanes_can_fold() -> bool:
+	if ui.game == null or ui.game.phase in ["mulligan", "over"] or ui.watching:
+		return false
+	return ui.game.attacks.is_empty() and ui.attack_group.is_empty() and ui.blocks.is_empty() and ui.combat_pairs().is_empty()
 
 func _grow_upright_table():
 	if not ui.is_inside_tree() or ui.size.y <= 0:

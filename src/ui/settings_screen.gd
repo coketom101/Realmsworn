@@ -49,11 +49,11 @@ func val(key) -> Variant:
 func show():
 	ui.screen = "settings"
 	var page = menus.hub_page("Settings", "settings", tab)
-	if tab != "saves":
-		var reset = ui._add_button(menus.hub_foot, "Restore defaults", reset_tab)
-		reset.name = "RestoreDefaults"
-		reset.set_meta("chip", true)
-		reset.tooltip_text = "Put this section's settings back to how the game starts"
+	# sideways phones (UI pass 9): Restore defaults goes at the end of the section's settings, so the ten section
+	# rows fit the 600 px page (under the list it covered the last rows, and a tap on Tutorial restored defaults)
+	var reset_at_end = UITheme.phone_pages and not UITheme.upright
+	if tab != "saves" and not reset_at_end:
+		_reset_button(menus.hub_foot)
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -83,7 +83,18 @@ func show():
 			_power_tab(v)
 		_:
 			_gameplay(v)
+	if tab != "saves" and reset_at_end:
+		var foot = HBoxContainer.new()
+		foot.alignment = BoxContainer.ALIGNMENT_END
+		v.add_child(foot)
+		_reset_button(foot)
 	ui.render_count += 1
+
+func _reset_button(parent):
+	var reset = ui._add_button(parent, "Restore defaults", reset_tab)
+	reset.name = "RestoreDefaults"
+	reset.set_meta("chip", true)
+	reset.tooltip_text = "Put this section's settings back to how the game starts"
 
 # Columns of the 360 px choice cards (reward profiles) that fit beside the section list.
 func card_columns() -> int:

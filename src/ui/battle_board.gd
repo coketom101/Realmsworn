@@ -472,11 +472,16 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 	parent.add_child(w)
 	return w
 
+# The phone hand strip: what the board leaves it, with the lanes' height while they are folded (UI pass 9).
+func phone_hand_strip() -> float:
+	var gain = 2.0 * (Main.PHONE_TABLE["lane"] - Main.PHONE_FOLDED_LANE) if ui.lanes_folded else 0.0
+	return Main.PHONE_HAND_STRIP + gain
+
 func _hand_lift() -> float:
 	if Main.UITheme.upright:
 		return Main.UPRIGHT_HAND_LIFT
 	if Main.UITheme.phone_battle:   # the phone board: just far enough to show the whole card
-		return Main.PHONE_HAND_CARD.y - (Main.PHONE_HAND_STRIP - Main.HAND_REST_Y) + 8.0
+		return max(8.0, Main.PHONE_HAND_CARD.y - (phone_hand_strip() - Main.HAND_REST_Y) + 8.0)
 	return Main.HAND_LIFT_TOUCH if Main.UITheme.touch else Main.HAND_LIFT
 
 func _on_hand_enter():
@@ -546,7 +551,7 @@ func _fill_hand(box):
 	var holder = Control.new()
 	# phones: the table and bar need the height; a bigger "Screen edge space" (Medium, Large) comes out of the hand
 	# strip too, since the hand peeks out below the screen's edge anyway (since 0.50 the page was 10-26 px too tall)
-	var strip_h = Main.PHONE_HAND_STRIP if Main.UITheme.phone_battle else (84 if Main.UITheme.touch else 96)
+	var strip_h = phone_hand_strip() if Main.UITheme.phone_battle else (84 if Main.UITheme.touch else 96)
 	holder.custom_minimum_size = Vector2(0, max(Main.HAND_STRIP_MIN - (8 if Main.UITheme.phone_battle else 0), strip_h - _extra_edge_height()))
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -628,9 +633,10 @@ func _fill_hand(box):
 			w.add_child(Main.TableMoments.SwapMark.new())   # a clear mark on each card going back
 		if edge_marks and (i == 0 or i == n - 1):
 			w.add_child(ui._edge_mark(card_size, i == 0))   # Edgeplay: these two are the edges of your hand
-		if ui.game.phase != "mulligan" and not (Main.UITheme.upright and step >= card_size.x * 0.8):
+		if ui.game.phase != "mulligan" and not (Main.UITheme.upright and step >= card_size.x * 0.8) and not ui.lanes_folded:
 			# the part above the screen's edge names the card (hidden while it is lifted and shows whole); the
-			# upright hand shows whole, so only a crowded one (cards mostly under the next) gets the name ribbons
+			# upright hand shows whole, so only a crowded one (cards mostly under the next) gets the name ribbons, and
+			# the sideways phone hand shows whole while the lanes are folded (UI pass 9)
 			var peek = Main.HandPeek.new().setup(info, card_size, step + 4.0 if i < n - 1 else -1.0)
 			w.add_child(peek)
 	ui.hand_turn_shift = hand_turn_offset()

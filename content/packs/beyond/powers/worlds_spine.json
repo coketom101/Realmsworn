@@ -1636,22 +1636,18 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "When you summon a Titan, grant it Growth Spurt.",
+   "text": "Your Titans have Growth Spurt Everywhere: in play, in hand and in your deck.",
    "abilities": [
     {
-     "trigger": "ally_summoned",
+     "trigger": "game_start",
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "event_unit",
+       "target": "all_allies",
        "keyword": "beyond:growth_spurt",
-       "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "event_card_subtype",
-       "subtype": "titan"
+       "duration": "permanent",
+       "with_subtype": "titan",
+       "everywhere": true
       }
      ]
     }

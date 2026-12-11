@@ -18,7 +18,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from star_rewrite import GS, RS, S, gem, _load  # noqa: E402
+from star_rewrite import (A, GS, RS, S, gem, kw, buff, rule, op, cmp, N, _load)  # noqa: E402
 
 # champion id -> reason: 2-stars that stay one-off cards (tools/star_audit.py hand_clog: the champion's own forms
 # already make that card every round, so a recurring maker would only add copies).
@@ -97,12 +97,59 @@ def tool(cid, star):
     return S(star.name, text, GS(gem()), RS(eff))
 
 
+# ------------------------------------------------------------------------------------------- 4-star verbs
+# Uniqueness report direction 5 (2026-12-10): the plainest 4-stars only handed a keyword to each summoned ally. Each
+# one below keeps that effect and adds a verb from the report's menu (Double, Threshold, Copy, Reach), so it bends
+# the champion's own rule instead of reading like the others. Never weaker: the old ability stays (Reach replaces a
+# summon grant with an Everywhere grant, which covers every unit the old one did and the ones in hand and deck too).
+def _old(star):
+    return list(star.abilities)
+
+
+def _verbs():
+    def oswin(st):   # Threshold: Deep turns on sooner
+        return S(st.name, st.text.rstrip() + " Deep turns on with 5 more cards left in your deck.",
+                 *_old(st), GS(rule("deep", "threshold", 5)))
+
+    def hadda(st):   # Double: Tough takes off more
+        return S(st.name, st.text.rstrip() + " Tough blocks 1 more damage.", *_old(st), GS(rule("tough", "amount", 1)))
+
+    def dain(st):    # Threshold: a crowd of rivals grows
+        return S(st.name, st.text.rstrip() + " Round Start: With 3 or more allies, your allies with Rivalry get +1|+1.",
+                 *_old(st), RS(buff("all_allies", 1, 1, with_keyword="rivalry"), cond=cmp(N("allies"), ">=", 3)))
+
+    def lumen(st):   # Double: every Hype gain is bigger
+        return S(st.name, st.text.rstrip() + " Whenever an ally gains Hype, it gains 1 more.",
+                 *_old(st), GS(rule("beyond:hype", "stacks", 1)))
+
+    def moxie(st):   # Copy: a popped Balloon leaves a card behind
+        return S(st.name, st.text.rstrip() + " When a Balloon pops, create a Fleeting copy of the card it copied.",
+                 *_old(st), A("balloon_pops", op("copy_to_hand", count=1, fleeting=True)))
+
+    def tiko(st):    # Reach: every Titan, wherever it is
+        return S(st.name, "Your Titans have Growth Spurt Everywhere: in play, in hand and in your deck.",
+                 GS(kw("all_allies", "beyond:growth_spurt", with_subtype="titan", everywhere=True)))
+
+    def caldera(st):  # Reach: the whole deck is fireproof
+        return S(st.name, "Your allies have Fireproof Everywhere: in play, in hand and in your deck.",
+                 GS(kw("all_allies", "expansion1:fireproof", everywhere=True)))
+
+    return {"base:champ_oswin": oswin, "expansion1:champ_hadda": hadda, "expansion1:champ_dain": dain,
+            "beyond:champ_lumen": lumen, "beyond:champ_moxie": moxie, "beyond:champ_tiko": tiko,
+            "expansion1:champ_caldera": caldera}
+
+
 def apply(designs):
     for cid, c in designs.items():
         if 2 in c.stars:
             new = tool(cid, c.stars[2])
             if new is not None:
                 c.stars[2] = new
+    verbs = _verbs()
+    missing = sorted(set(verbs) - set(designs))
+    assert not missing, "star_tools: no star design for " + ", ".join(missing)
+    for cid, make in verbs.items():
+        designs[cid].stars[4] = make(designs[cid].stars[4])
 
 
 if __name__ == "__main__":

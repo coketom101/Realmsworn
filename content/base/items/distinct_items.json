@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "base:item_glass_cleaver",
+      "name": "Glass Cleaver",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "price",
+      "text": "+4|+0, Can't Block.",
+      "power": 4,
+      "keywords": [
+        "cant_block"
+      ]
+    },
+    {
+      "id": "base:item_featherweight_oath",
+      "name": "Featherweight Oath",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "price",
+      "text": "Costs 3 less, Ephemeral. Only fits cards costing 4+.",
+      "cost": -3,
+      "keywords": [
+        "ephemeral"
+      ],
+      "min_cost": 4
+    },
+    {
+      "id": "base:item_titans_yoke",
+      "name": "Titan's Yoke",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "price",
+      "text": "+5|+5, costs 3 more. Only fits cards costing 5 or less.",
+      "power": 5,
+      "health": 5,
+      "cost": 3,
+      "max_cost": 5
+    },
+    {
+      "id": "base:item_rushed_ink",
+      "name": "Rushed Ink",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "price",
+      "text": "Costs 2 less, Fleeting. Only fits cards costing 2+.",
+      "cost": -2,
+      "keywords": [
+        "fleeting"
+      ],
+      "min_cost": 2
+    },
+    {
+      "id": "base:item_reckless_brand",
+      "name": "Reckless Brand",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "price",
+      "text": "+3|+2, Vulnerable.",
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "vulnerable"
+      ]
+    },
+    {
+      "id": "base:item_blood_pledge_band",
+      "name": "Blood Pledge Band",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "price",
+      "text": "+4|+4. When summoned: Deal 3 to your Nexus.",
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_smoulder_wick",
+      "name": "Smoulder Wick",
+      "rarity": "rare",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "price",
+      "text": "+3|+0. Round End: Deal 1 to me.",
+      "power": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_overwound_heart",
+      "name": "Overwound Heart",
+      "rarity": "epic",
+      "applies_to": [
+        "unit",
+        "champion"
+      ],
+      "archetype": "price",
+      "text": "+3|+3, Quick Attack. Round End: I lose 1|1 for good.",
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": -1,
+              "health": -1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_gamblers_draw",
+      "name": "Gambler's Draw",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "price",
+      "text": "When summoned: Draw 2, then discard your cheapest card.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            },
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_borrowed_valor",
+      "name": "Borrowed Valor",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "archetype": "price",
+      "text": "+2|+2, Challenger. When I die: Deal 4 to your Nexus.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_squires_tabard",
+      "name": "Squire's Tabard",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "identity",
+      "text": "I'm also a Knight. Block: I get +0|+2 this round.",
+      "adds_subtypes": [
+        "knight"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 2,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_wolfskin_mantle",
+      "name": "Wolfskin Mantle",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "identity",
+      "text": "I'm also a Beast. When I kill a unit, heal me fully.",
+      "adds_subtypes": [
+        "beast"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_corsair_sash",
+      "name": "Corsair Sash",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "identity",
+      "text": "I'm also a Pirate. Nexus Strike: Draw 1.",
+      "adds_subtypes": [
+        "pirate"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_shroud_of_ash",
+      "name": "Shroud of Ash",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "identity",
+      "text": "I'm also a Wraith. Last Breath: Summon a Wisp.",
+      "adds_subtypes": [
+        "wraith"
+      ],
+      "keywords": [
+        "last_breath"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:wisp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_forge_apron",
+      "name": "Forge Apron",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "identity",
+      "text": "I'm also a Smith. When summoned: Grant your weakest ally +1|+0.",
+      "adds_subtypes": [
+        "smith"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_apprentice_stole",
+      "name": "Apprentice's Stole",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "identity",
+      "text": "I'm also a Mage. When summoned: Gain 1 spell mana.",
+      "adds_subtypes": [
+        "mage"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_enlistment_tag",
+      "name": "Enlistment Tag",
+      "rarity": "common",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "identity",
+      "text": "I'm also a Soldier. When an ally attacks, I get +1|+0 this round.",
+      "adds_subtypes": [
+        "soldier"
+      ],
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_patchwork_heraldry",
+      "name": "Patchwork Heraldry",
+      "rarity": "epic",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "identity",
+      "text": "I'm also a Knight, Beast, Soldier and Pirate. +1|+1.",
+      "adds_subtypes": [
+        "knight",
+        "beast",
+        "soldier",
+        "pirate"
+      ],
+      "power": 1,
+      "health": 1
+    },
+    {
+      "id": "base:item_encore_ribbon",
+      "name": "Encore Ribbon",
+      "rarity": "epic",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Costs 1 more. The spell happens twice. Only fits cards costing 2+.",
+      "cost": 1,
+      "cast_again": true,
+      "min_cost": 2
+    },
+    {
+      "id": "base:item_tithe_glyph",
+      "name": "Tithe Glyph",
+      "rarity": "rare",
+      "applies_to": [
+        "spell"
+      ],
+      "archetype": "spells",
+      "text": "Also heal your Nexus 2 and gain 1 spell mana.",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        },
+        {
+          "op": "gain_spell_mana",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "base:item_cornerstone_rune",
+      "name": "Cornerstone Rune",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "Countdown -1. When played: Conjure a spell costing 2 or less.",
+      "countdown": -1,
+      "abilities": [
+        {
+          "trigger": "on_play",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:item_beacon_brazier",
+      "name": "Beacon Brazier",
+      "rarity": "rare",
+      "applies_to": [
+        "landmark"
+      ],
+      "archetype": "landmarks",
+      "text": "Round Start: Grant your rightmost ally Elusive this round and heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "rightmost_ally",
+              "keyword": "elusive",
+              "duration": "round"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

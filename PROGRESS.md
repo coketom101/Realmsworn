@@ -4388,3 +4388,21 @@ band   kind    cards  items  made for it
 - Patches in tools/champion_buffs_list.py ("The Void War"; tools/champion_buffs.py applies them): base forms cost 2 (Gorvax 3, stats unchanged), levelled forms +1|+1, every level-up target about a third lower, each starting deck holds 3 champion copies (16 other decks already do); to make room 12 decks trade a 3-4 cost card for one copy of a cheap card of their own plan (the traded card joins the champion's reward_cards) and Gorvax, Nethryx and Seralyth keep one copy of their dearest card. Champion spells stay at two copies (tests/suites/champion_spells_all.gd). card_sheet.py re-run; the 15 puzzles were made again (tools/puzzle_gen.gd only=..., spliced into puzzles.json).
 - Result (16 runs each): Balanced 114/240 (48%; Vorath 16/16, Draxon 13, Ostrag and Aethurion 10; lowest Vael'Kor 2, Gorvax 3, Lyss 3). Power Fantasy (dials=power_fantasy, 4 runs): 60/60 before, 59/60 after.
 
+## Distinct items and relics, batch 1 (2026-12-10, uniqueness report directions 7-10)
+- tools/distinct_batch1.py writes 22 base items (content/base/items/distinct_items.json) and 10 universal relics (content/base/relics/distinct_relics.json), icon looks in tools/art/distinct_looks.json (32 OpenAI low icons, $0.81).
+- Price and payoff: strong pieces with a cost (Glass Cleaver +4|+0 Can't Block, Featherweight Oath costs 3 less but Ephemeral, Titan's Yoke +5|+5 costs 3 more, Rushed Ink, Overwound Heart, War Chest, Cracked Crown...).
+- Map relics: relic fields `run`, `after_elite` and `after_boss` now work like a power's (AdventureRun.run_rule, finish_combat); each map relic also has a battle half.
+- Identity items: item field `adds_subtypes` (CardDB._apply_item; schema, Godot validator) makes a unit a Knight, Beast, Pirate, Wraith, Smith, Mage or Soldier too, each with a rule of its own; Patchwork Heraldry adds four.
+- Spell and landmark items: Encore Ribbon (costs 1 more, the spell happens twice), Tithe Glyph, Cornerstone Rune, Beacon Brazier.
+- Quest relics (direction 11): relic field `quest` {goal, count, becomes}; five quest relics (Unproven Blade, Untested Shield, Hunter's Tally, Usurper's Signet, Wanderer's Boots) turn into finished epic versions for the rest of the run (AdventureRun._quest_relics, quest_progress; the hover panel shows "Quest relic, n of m" and the finished text). 10 more icons ($0.25).
+- Tests tests/suites/distinct_items.gd.
+
+## 4-star verbs (2026-12-10, uniqueness report direction 5)
+- The plainest 4-stars only handed each summoned ally a keyword. tools/star_tools.py `_verbs()` keeps that and adds a verb from the report's menu: Oswin (Threshold: Deep turns on with 5 more cards left), Hadda (Double: Tough blocks 1 more), Dain (Threshold: 3+ allies, Rivalry allies +1|+1 each Round Start), Lumen Rae (Double: every Hype gain is 1 more), Moxie (Copy: a popped Balloon leaves a Fleeting copy of its card), Tiko and Mother Caldera (Reach: the keyword goes Everywhere, hand and deck too). Never weaker. Tests in tests/suites/star_tools.gd.
+
+## Two-half signature relics (2026-12-10, uniqueness report direction 6)
+- A signature relic can have a card half: an item with `half_of` = the relic id (CardDB.relic_half) that AdventureRun.start puts on every copy of its champion's card for the run, beside the relic's power half. Archetype relic_half, weight 0: never offered.
+- tools/relic_halves.py writes the 40 base champions' halves (content/base/items/relic_halves.json; each uses the champion's own tokens, subtypes, counters or keywords on a trigger of the card) and copies the relic's picture as the item picture (no art spend).
+- Shown in the relic hover panel ("On the champion card: ..."), the relic picker and the champion page's signature slot. Expansion 1, Worlds Beyond, Astralab and own-pack champions have no half yet.
+- Tests tests/suites/relic_halves.gd.
+

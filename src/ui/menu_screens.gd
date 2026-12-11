@@ -2772,7 +2772,9 @@ func _relic_choice(cell, id, slot, rid, current):
 	b.set_meta("ref_source", prog().ranked_relic(rid))
 	b.custom_minimum_size = relic_card_size()
 	b.clip_contents = true
-	b.tooltip_text = "%s (%s)\n%s" % [r["name"], str(r.get("rarity", "common")).capitalize(), r["text"]]
+	var half = db().relic_half(rid)   # two-half relics (tools/relic_halves.py)
+	var full_text = str(r["text"]) + (" Card: " + str(db().items[half]["text"]) if half != "" else "")
+	b.tooltip_text = "%s (%s)\n%s" % [r["name"], str(r.get("rarity", "common")).capitalize(), full_text]
 	cell.add_child(b)
 	var colour = RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT)
 	_style_tile(b, colour, rid == current)
@@ -2808,7 +2810,7 @@ func _relic_choice(cell, id, slot, rid, current):
 	var sl = ui._add_label(col, sub, 11, sub_colour)
 	sl.name = "RelicChoiceState"
 	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var t = ui._add_label(col, str(r["text"]), 12, UITheme.TEXT)
+	var t = ui._add_label(col, full_text, 12, UITheme.TEXT)
 	t.name = "RelicChoiceText"
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.max_lines_visible = 3
@@ -2928,6 +2930,12 @@ func _signature_slot(slot_row, id):
 		ui._add_label(v, "No signature relic.", 13, UITheme.FAINT)
 		return
 	_relic_face(v, sig, not prog().signature_on(id))
+	var half = db().relic_half(sig)   # its card half rides on the champion card (tools/relic_halves.py)
+	if half != "":
+		var hl = ui._add_label(v, "On the champion card: " + str(db().items[half]["text"]), 12, UITheme.GOLD_DIM)
+		hl.name = "SignatureHalf"
+		hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hl.custom_minimum_size.x = 220
 	if not prog().signature_owned(id):
 		ui._add_label(v, prog().why_no_signature(id), 12, UITheme.FAINT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		return

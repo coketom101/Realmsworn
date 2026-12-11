@@ -22,6 +22,7 @@ const Oaths = preload("res://src/adventure/oaths.gd")
 const GuestStars = preload("res://src/adventure/guest_stars.gd")
 const Stories = preload("res://src/adventure/stories.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
+const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -121,6 +122,18 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		for i in range(deck.size()):
 			if db.base_of(deck[i]) == pair.get("card", ""):
 				var id = db.with_item(deck[i], pair.get("item", ""))
+				if id != "":
+					deck[i] = id
+	# Two-half relics (tools/relic_halves.py): a relic's card half rides on every copy of its champion's card.
+	for rid in relics:
+		var half = db.relic_half(rid)
+		var owner = str(db.items.get(half, {}).get("champion", ""))
+		if half == "" or not db.champions.has(owner):
+			continue
+		var card = str(db.champions[owner].get("card", ""))
+		for i in range(deck.size()):
+			if db.base_of(deck[i]) == card:
+				var id = db.with_item(deck[i], half)
 				if id != "":
 					deck[i] = id
 	# The treasure carried into this adventure (Progression.chosen_treasure, src/progression/treasure_levels.gd):
@@ -303,6 +316,11 @@ func run_rule(key):
 		var r = db.powers.get(pw, {}).get("run", {})
 		if typeof(r) == TYPE_DICTIONARY:
 			from_powers += int(r.get(key, 0))
+	# Map relics (uniqueness direction 8): a relic's "run" block adds the same way.
+	for rid in state.get("relics", []):
+		var rr = db.relics.get(rid, {}).get("run", {})
+		if typeof(rr) == TYPE_DICTIONARY:
+			from_powers += int(rr.get(key, 0))
 	# Power dials (run_bonus): the bonuses powers give the run shrink on the lower steps. A price change is a
 	# bonus when it is negative (cheaper shops), so the size is scaled either way; curses and Girlfriend mode stay.
 	var rb = dial_rule("run_bonus")
@@ -1433,7 +1451,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	var gold_before = int(state["gold"])
 	state["stats"]["damage_taken"] += max(0, state["nexus"] - nexus_left)
 	# Flawless: won without the Nexus ending lower than it started (secret conditions and scores count these).
-	if nexus_left >= int(state["nexus"]):
+	var was_flawless = nexus_left >= int(state["nexus"])
+	if was_flawless:
 		state["stats"]["flawless"] = int(state["stats"].get("flawless", 0)) + 1
 	var won_node = current_node()
 	if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY:
@@ -1447,6 +1466,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
 	state["stats"]["wins"] += 1
 	Oaths.on_win(self)   # a sworn Oath counts the win and turns into its Vow at the last one
+	_quest_relics(was_flawless, won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else "")
 	# Curses pay extra gold for every battle won (economy "curses" gold_per_win_per_heat; main sets it).
 	if int(state.get("curse_gold", 0)) > 0:
 		state["gold"] += int(state["curse_gold"])
@@ -1482,6 +1502,9 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	for rid in state.get("relics", []):
 		if db.relics.has(rid):
 			_power_bonus(db.relics[rid].get("after_win", {}))
+			# map relics (uniqueness direction 8, 2026-12-10): after_elite / after_boss work as on powers
+			if won_type in ["elite", "boss"]:
+				_power_bonus(db.relics[rid].get("after_" + won_type, {}))
 	# Outfit (Gilda): the best ladder item each card wore stays on one copy of it for the rest of the adventure.
 	var kept = state["persist"].get("outfit", {})
 	for base_id in kept:
@@ -1819,7 +1842,7 @@ func _weighted_item(ids, weights):
 # ---------- item offer rules (items batch 2) ----------
 # Archetypes never offered as random items (rewards, shops, support items): upgrade stops' items, trader burdens,
 # bonus-star items and the 5-star signature items. An item with "weight": 0 is never offered either.
-const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature"]
+const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature", "relic_half"]
 func item_offered(id) -> bool:
 	var it = db.items.get(id, {})
 	return not it.is_empty() and not ITEM_NOT_OFFERED.has(str(it.get("archetype", ""))) and float(it.get("weight", 1.0)) > 0.0
@@ -2069,6 +2092,44 @@ func _card_has_tag(c, tag):
 			return true
 	var quoted = "\"" + tag + "\""
 	return JSON.stringify(c.get("abilities", [])).contains(quoted) or JSON.stringify(c.get("effects", [])).contains(quoted)
+
+# Quest relics (uniqueness report direction 11, 2026-12-10): a relic with "quest" {goal, count, becomes} counts the
+# wins that meet its goal (wins, flawless: the Nexus ended no lower, elite, boss) in state["quests"] and turns into
+# its finished version (`becomes`, a relic never offered at random) for the rest of the run at the last one.
+const QUEST_GOALS = ["wins", "flawless", "elite", "boss"]
+
+func _quest_relics(flawless, won_type):
+	var relics = state.get("relics", [])
+	for i in range(relics.size()):
+		var src = db.ability_source(relics[i])
+		var q = src.get("quest", {}) if src != null else {}
+		if typeof(q) != TYPE_DICTIONARY or q.is_empty():
+			continue
+		var goal = str(q.get("goal", "wins"))
+		var met = goal == "wins" or (goal == "flawless" and flawless) or (goal == won_type)
+		if not met:
+			continue
+		if typeof(state.get("quests")) != TYPE_DICTIONARY:
+			state["quests"] = {}
+		var n = int(state["quests"].get(relics[i], 0)) + 1
+		state["quests"][relics[i]] = n
+		var into = str(q.get("becomes", ""))
+		if n >= int(q.get("count", 1)) and db.relics.has(into):
+			# A levelled quest relic keeps its level on the finished version.
+			if RelicRanks.rank_of(relics[i]) > 1:
+				into = RelicRanks.ranked_id(into, RelicRanks.rank_of(relics[i]))
+			_log("Quest done: %s becomes %s" % [src["name"], db.relics[RelicRanks.base_of(into)]["name"]])
+			state["quests"].erase(relics[i])
+			relics[i] = into
+
+# How far a quest relic has come: [done, needed], or [] for a relic with no quest.
+func quest_progress(relic_id):
+	var src = db.ability_source(relic_id)
+	var q = src.get("quest", {}) if src != null else {}
+	if typeof(q) != TYPE_DICTIONARY or q.is_empty():
+		return []
+	var done = int(state.get("quests", {}).get(relic_id, 0)) if typeof(state.get("quests")) == TYPE_DICTIONARY else 0
+	return [done, int(q.get("count", 1))]
 
 # Pick-time and after-battle bonuses of powers ({gold, heal, max_nexus, rerolls, revives}).
 func _power_bonus(b):

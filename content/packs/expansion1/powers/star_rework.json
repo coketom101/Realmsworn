@@ -1514,7 +1514,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dain",
-      "text": "When you summon an ally, grant it Rivalry.",
+      "text": "When you summon an ally, grant it Rivalry. Round Start: With 3 or more allies, your allies with Rivalry get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1524,6 +1524,30 @@
               "target": "event_unit",
               "keyword": "rivalry",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "rivalry",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }

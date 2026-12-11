@@ -309,7 +309,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "When you summon a Construct, grant it Tough.",
+      "text": "When you summon a Construct, grant it Tough. Tough blocks 1 more damage.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -325,6 +325,17 @@
             {
               "type": "event_card_subtype",
               "subtype": "construct"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "tough",
+              "rule": "amount",
+              "amount": 1
             }
           ]
         }
@@ -497,16 +508,17 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "When you summon an ally, grant it Fireproof.",
+      "text": "Your allies have Fireproof Everywhere: in play, in hand and in your deck.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "game_start",
           "effects": [
             {
               "op": "grant_keyword",
-              "target": "event_unit",
+              "target": "all_allies",
               "keyword": "expansion1:fireproof",
-              "duration": "permanent"
+              "duration": "permanent",
+              "everywhere": true
             }
           ]
         }

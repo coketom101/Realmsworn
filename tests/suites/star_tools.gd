@@ -95,3 +95,23 @@ func test_star_2s_use_the_tools():
 			tools += 1
 	check(tools == 4, "four sample 2-stars are tools")
 	completed = true
+
+func test_four_star_verbs():
+	# The plainest "grant each summoned ally a keyword" 4-stars gained a verb of their own (star_tools._verbs).
+	var d = runner.bundled_db()
+	var want = {"base:star_oswin_4": "keyword_rule", "expansion1:star_hadda_4": "keyword_rule",
+		"beyond:star_lumen_4": "keyword_rule", "beyond:star_moxie_4": "copy_to_hand", "expansion1:star_dain_4": "buff"}
+	for pid in want:
+		var ops = []
+		for a in d.powers.get(pid, {}).get("abilities", []):
+			for e in a.get("effects", []):
+				ops.append(str(e.get("op", "")))
+		check(ops.has(want[pid]) and ops.has("grant_keyword") or (pid == "beyond:star_lumen_4" and ops.has("add_stacks") and ops.has(want[pid])),
+			"%s keeps its grant and adds %s (%s)" % [pid, want[pid], str(ops)])
+	completed = true
+
+func test_everywhere_fireproof_reaches_new_summons():
+	var g = _game(["expansion1:star_caldera_4"])
+	var u = g.summon(0, "base:recruit")
+	check(g.has_kw(u, "expansion1:fireproof"), "a unit summoned later has Fireproof")
+	completed = true

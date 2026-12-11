@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "base:relic_pathfinders_compass",
+      "name": "Pathfinder's Compass",
+      "rarity": "rare",
+      "text": "After an elite win: +1 reroll. Round Start: Grant your strongest ally Scout this round.",
+      "archetype": "map",
+      "universal": true,
+      "after_elite": {
+        "rerolls": 1
+      },
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "scout",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_trophy_hook",
+      "name": "Trophy Hook",
+      "rarity": "rare",
+      "text": "After an elite win: +3 max Nexus Health. Game Start: Grant your champions Everywhere +1|+0.",
+      "archetype": "map",
+      "universal": true,
+      "after_elite": {
+        "max_nexus": 3
+      },
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_kingslayers_ledger",
+      "name": "Kingslayer's Ledger",
+      "rarity": "epic",
+      "text": "After a boss win: 60 gold and 1 revive. Your champions have Challenger Everywhere.",
+      "archetype": "map",
+      "universal": true,
+      "after_boss": {
+        "gold": 60,
+        "revives": 1
+      },
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "challenger",
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_peddlers_lantern",
+      "name": "Peddler's Lantern",
+      "rarity": "rare",
+      "text": "Shops cost 15% less. Game Start: Create a random spell costing 1.",
+      "archetype": "map",
+      "universal": true,
+      "run": {
+        "price_percent": -15
+      },
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_cartographers_quill",
+      "name": "Cartographer's Quill",
+      "rarity": "epic",
+      "text": "Reward choices show 1 more option. Round Start: If you hold no cards, draw 1.",
+      "archetype": "map",
+      "universal": true,
+      "run": {
+        "reward_options": 1
+      },
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_hearthkeepers_kettle",
+      "name": "Hearthkeeper's Kettle",
+      "rarity": "rare",
+      "text": "Healers heal 40% more. Round End: Heal your weakest ally 2.",
+      "archetype": "map",
+      "universal": true,
+      "run": {
+        "heal_percent": 40
+      },
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "weakest_ally",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_bounty_writ",
+      "name": "Bounty Writ",
+      "rarity": "rare",
+      "text": "Battles pay 20% more gold. When an enemy dies, grant your strongest ally +1|+0 this round.",
+      "archetype": "map",
+      "universal": true,
+      "run": {
+        "gold_percent": 20
+      },
+      "abilities": [
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_war_chest",
+      "name": "War Chest",
+      "rarity": "epic",
+      "text": "Start the run with 150 more gold. Game Start: Deal 3 to your Nexus.",
+      "archetype": "price",
+      "universal": true,
+      "start_bonus": {
+        "gold": 150
+      },
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_cracked_crown",
+      "name": "Cracked Crown",
+      "rarity": "epic",
+      "text": "Game Start: Deal 5 to your Nexus and draw a champion. Round Start: Champions in hand cost 1 less.",
+      "archetype": "price",
+      "universal": true,
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 5
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "champion": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "hand_champions",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_ember_pact",
+      "name": "Ember Pact",
+      "rarity": "rare",
+      "text": "Round Start: Grant all allies +1|+0 this round, then deal 1 to your Nexus.",
+      "archetype": "price",
+      "universal": true,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_unproven_blade",
+      "name": "Unproven Blade",
+      "rarity": "rare",
+      "text": "Quest: Win 3 battles. Game Start: Grant your champions Everywhere +1|+0.",
+      "archetype": "quest",
+      "universal": true,
+      "quest": {
+        "goal": "wins",
+        "count": 3,
+        "becomes": "base:relic_proven_blade"
+      },
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_untested_shield",
+      "name": "Untested Shield",
+      "rarity": "rare",
+      "text": "Quest: 2 flawless wins. Round Start: Grant your weakest ally +0|+1.",
+      "archetype": "quest",
+      "universal": true,
+      "quest": {
+        "goal": "flawless",
+        "count": 2,
+        "becomes": "base:relic_unbroken_aegis"
+      },
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_hunters_tally",
+      "name": "Hunter's Tally",
+      "rarity": "rare",
+      "text": "Quest: Win 2 elite battles. Game Start: Create a random unit costing 2 or less.",
+      "archetype": "quest",
+      "universal": true,
+      "quest": {
+        "goal": "elite",
+        "count": 2,
+        "becomes": "base:relic_hunters_trophy_wall"
+      },
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "max_cost": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_usurpers_signet",
+      "name": "Usurper's Signet",
+      "rarity": "epic",
+      "text": "Quest: Win a boss battle. Round End: Heal your Nexus 1.",
+      "archetype": "quest",
+      "universal": true,
+      "quest": {
+        "goal": "boss",
+        "count": 1,
+        "becomes": "base:relic_usurpers_crown"
+      },
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_wanderers_boots",
+      "name": "Wanderer's Boots",
+      "rarity": "rare",
+      "text": "Quest: Win 5 battles. Round Start: If you hold 1 card or fewer, draw 1.",
+      "archetype": "quest",
+      "universal": true,
+      "quest": {
+        "goal": "wins",
+        "count": 5,
+        "becomes": "base:relic_seven_league_boots"
+      },
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_proven_blade",
+      "name": "Proven Blade",
+      "rarity": "epic",
+      "text": "Game Start: Grant your champions Everywhere +2|+1 and Quick Attack.",
+      "archetype": "quest",
+      "universal": false,
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent",
+              "everywhere": true
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "quick_attack",
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_unbroken_aegis",
+      "name": "Unbroken Aegis",
+      "rarity": "epic",
+      "text": "Round Start: Grant your weakest ally +0|+2 and Barrier this round.",
+      "archetype": "quest",
+      "universal": false,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "weakest_ally",
+              "keyword": "barrier",
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_hunters_trophy_wall",
+      "name": "Hunter's Trophy Wall",
+      "rarity": "epic",
+      "text": "Round Start: Create a random unit costing 3 or less.",
+      "archetype": "quest",
+      "universal": false,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "max_cost": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_usurpers_crown",
+      "name": "Usurper's Crown",
+      "rarity": "epic",
+      "text": "Game Start: Gain 1 mana gem and grant your champions Everywhere +1|+1. Round End: Heal your Nexus 2.",
+      "archetype": "quest",
+      "universal": false,
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:relic_seven_league_boots",
+      "name": "Seven-League Boots",
+      "rarity": "epic",
+      "text": "Round Start: If you hold 3 cards or fewer, draw 1.",
+      "archetype": "quest",
+      "universal": false,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

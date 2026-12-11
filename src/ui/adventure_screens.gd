@@ -2005,12 +2005,20 @@ func power_info(id):
 	if p.has("vow_of"):
 		return {"id": id, "name": p["name"], "kind": "champion", "type": "power", "text": p["text"],
 			"subtitle": "Vow (a kept Oath)", "art_file": ArtFolder.find("powers", id)}
+	if typeof(p.get("quest")) == TYPE_DICTIONARY:   # a quest relic and what it becomes (AdventureRun._quest_relics)
+		var done_v = db().relics.get(str(p["quest"].get("becomes", "")), {})
+		var got = run().quest_progress(id) if run() != null else []
+		return {"id": id, "name": p["name"], "kind": "spell", "type": "power",
+			"text": "%s\n\nBecomes %s: %s" % [p["text"], done_v.get("name", "?"), done_v.get("text", "")],
+			"subtitle": "Quest relic, %d of %d" % got if got.size() == 2 else "Quest relic",
+			"art_file": ArtFolder.find("relics", id)}
 	var guest = guest_star_of(id)
 	if guest != "":   # another champion's star power (src/adventure/guest_stars.gd)
 		return {"id": id, "name": p["name"], "kind": "champion", "type": "power", "text": p["text"],
 			"subtitle": "Guest star from " + guest, "art_file": ArtFolder.find("powers", id)}
+	var half = db().relic_half(id) if db().relics.has(str(id).get_slice("+", 0)) else ""
 	return {"id": id, "name": p["name"], "kind": "champion" if p.get("rarity", "") in ["epic", "legendary"] else "spell",
-		"type": "power", "text": p["text"], "subtitle": p.get("rarity", "common").capitalize() + (" relic" if db().relics.has(id) else (" %s power" % db().champions[p["champion"]]["name"].get_slice(",", 0) if p.has("champion") and db().champions.has(p["champion"]) and p.get("kind", "") != "star_power" else " power")),
+		"type": "power", "text": p["text"] + ("\n\nOn the champion card: " + db().items[half]["text"] if half != "" else ""), "subtitle": p.get("rarity", "common").capitalize() + (" relic" if db().relics.has(id) else (" %s power" % db().champions[p["champion"]]["name"].get_slice(",", 0) if p.has("champion") and db().champions.has(p["champion"]) and p.get("kind", "") != "star_power" else " power")),
 		"art_file": ArtFolder.find("relics" if db().relics.has(id) else "powers", id)}
 
 # The owner's short name when this power is another champion's star power in this run, else "".

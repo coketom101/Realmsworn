@@ -151,6 +151,19 @@ func _build_star_ids():
 				else:
 					_star_items[str(it)] = true
 
+# The card half of a relic (item field "half_of", tools/relic_halves.py): an item that rides on every copy of its
+# champion's card for the run. "" when the relic has none. Built once per item table size.
+var _halves = {}
+var _halves_for = -1
+func relic_half(relic_id) -> String:
+	if _halves_for != items.size():
+		_halves = {}
+		for iid in items:
+			if items[iid].has("half_of"):
+				_halves[str(items[iid]["half_of"])] = iid
+		_halves_for = items.size()
+	return str(_halves.get(str(relic_id).get_slice("+", 0), ""))
+
 # Powers and relics share one ability format; combat looks both up through here.
 func ability_source(id) -> Variant:
 	if powers.has(id):
@@ -712,6 +725,13 @@ func _apply_item(c, item):
 		c["countdown"] = max(1, before + int(item.get("countdown", 0)))
 		if c.has("text") and before != c["countdown"]:
 			c["text"] = str(c["text"]).replace("Countdown %d" % before, "Countdown %d" % c["countdown"])
+	# Identity items (uniqueness report direction 9, 2026-12-10): adds_subtypes makes the card one of those subtypes too.
+	if c["type"] == "unit" and not item.get("adds_subtypes", []).is_empty():
+		var subs = c.get("subtypes", []).duplicate()
+		for s in item["adds_subtypes"]:
+			if not subs.has(s):
+				subs.append(s)
+		c["subtypes"] = subs
 	# Spells take keywords from items too (Siege lets a damage spell aim at the enemy Nexus).
 	if c["type"] in ["unit", "equipment", "spell"]:
 		var kws = c.get("keywords", []).duplicate()

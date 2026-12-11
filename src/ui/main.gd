@@ -3000,8 +3000,10 @@ var TABLE_H = CENTRE_Y + 1 + LANE_H + BAND_GAP + BACK_H
 var TABLE_SEP = 4   # the gap between the table's bands (and the hand strip)
 const PC_TABLE = {"enemy_hand": 30, "back": 128, "lane": 160, "gap": 6, "sep": 4,
 		"board_card": Vector2(150, 110), "lane_card": Vector2(240, 148)}
-const PHONE_TABLE = {"enemy_hand": 18, "back": 94, "lane": 116, "gap": 3, "sep": 0,
-		"board_card": Vector2(112, 82), "lane_card": Vector2(176, 108)}
+# (UI pass 2026-12-11: units spend most of a battle in the back rows, so those got 12 px of the lanes' height; the
+# table's total height is the same)
+const PHONE_TABLE = {"enemy_hand": 18, "back": 106, "lane": 104, "gap": 3, "sep": 0,
+		"board_card": Vector2(126, 92), "lane_card": Vector2(156, 96)}
 const PHONE_RING = 112.0     # the phone board's round button (132 on the PC table)
 const PHONE_PROMPT_H = 58    # ...and three prompt lines under it instead of four
 

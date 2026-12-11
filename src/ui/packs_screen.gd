@@ -3,6 +3,8 @@ extends RefCounted
 # version backups and restore. Every change reloads the game's content and shows problems and conflicts.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Astralab = preload("res://src/packs/astralab_import.gd")
+const ArtTile = preload("res://src/ui/art_tile.gd")
+const PICTURE = Vector2(112, 112)
 
 var ui
 var io_path = "user://exports/pack.json"
@@ -95,11 +97,35 @@ func show():
 	l.custom_minimum_size.x = 290
 	ui.render_count += 1
 
+# A pack's picture (UI pass 10: the page was rows of words): its first champion's art, by id, or a gradient
+# in the pack's own colour when it has no champion or is turned off (its content is not loaded then).
+func pack_picture(id) -> String:
+	var ids = ui.db.champions.keys().filter(func(c): return str(c).begins_with(str(id) + ":"))
+	ids.sort()
+	for c in ids:
+		var art = str(ui.db.art_file(ui.db.champions[c]["card"]))
+		if art != "":
+			return art
+	return ""
+
+func _picture(row, id, on = true):
+	var tile = ArtTile.new().setup("", [], pack_picture(id) if on else "")
+	tile.name = "PackPicture"
+	tile.tint = Color.from_hsv(float(hash(str(id)) % 360) / 360.0, 0.55, 0.45)
+	tile.custom_minimum_size = PICTURE
+	tile.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not on:
+		tile.modulate = Color(0.6, 0.6, 0.7)
+	row.add_child(tile)
+
 func _base_row(list):
 	var panel = PanelContainer.new()
 	list.add_child(panel)
 	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
 	panel.add_child(row)
+	_picture(row, "base")
 	var v = VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(v)
@@ -111,9 +137,14 @@ func _pack_row(list, id, order):
 	var on = pm().is_enabled(id)
 	var panel = PanelContainer.new()
 	list.add_child(panel)
+	var outer = HBoxContainer.new()
+	outer.add_theme_constant_override("separation", 14)
+	panel.add_child(outer)
+	_picture(outer, id, on)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
-	panel.add_child(v)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	outer.add_child(v)
 	var head = HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
 	v.add_child(head)

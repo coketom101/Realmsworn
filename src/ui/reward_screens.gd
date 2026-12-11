@@ -72,8 +72,10 @@ func show_reward():
 	var room = reward_room()
 	if int(offer.get("gold_won", 0)) > 0:
 		room.y -= 26   # the gold line
-	if Host.UITheme.phone and (offer["kind"] == "item" or (is_card and offer["options"].any(func(o): return host.run().offer_unit_item(o) != ""))):
-		room.y -= 60   # phones: the item lines under unit cards wrap, and a fit measures wrapped words short
+	if Host.UITheme.phone and ((offer["kind"] == "item" and not _items_beside()) or (is_card and offer["options"].any(func(o): return host.run().offer_unit_item(o) != ""))):
+		# phones: the item lines under unit cards wrap, and a fit measures wrapped words short (sideways phones have
+		# the width for one-line names, which pass 9 measured at 30 px)
+		room.y -= 30 if not Host.UITheme.upright else 60
 	var font = head.get_theme_font("font")
 	if font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
 		room.y -= 28   # the prompt takes a second line
@@ -84,6 +86,9 @@ func show_reward():
 		host.reward_grow = Host.RewardFeel.grow(offer["kind"], per_row, Vector2(room.x, (room.y - 12.0 * (rows - 1)) / rows), base)
 	else:
 		host.reward_grow = Host.RewardFeel.grow(offer["kind"], offer["options"].size(), room, base)
+	if offer["kind"] == "item" and _items_beside():   # the card grows like a card reward, its words keep their room
+		var n = offer["options"].size()
+		host.reward_grow = Host.RewardFeel.grow("card", n, Vector2(room.x - n * (Host.ITEM_WORDS_W * (1.0 if Host.UITheme.phone_pages else 1.25) + 10.0), room.y), base)
 	# the phone canvas draws everything a third bigger, so a reward may shrink further there and still read as well
 	var fit = host._fit_row(func(scale, wrap): return _build_reward_row(main, offer, scale, wrap), room, Host.REWARD_SCALE_MIN * (0.8 if Host.UITheme.phone else 1.0))
 	host.reward_scale = fit[1]
@@ -141,6 +146,11 @@ func reward_room() -> Vector2:
 		# lines and the footer
 		h = page_h - m[1] - m[3] - SIDEWAYS_PHONE_REST - (36 if ui.message != "" else 0)
 	return Vector2(max(w, 200.0), max(h, 200.0))
+
+# An item reward's words stand beside its card (AdventureScreens._item_offer beside) on PC and sideways phones;
+# the upright phone page (600 wide) keeps them above.
+func _items_beside() -> bool:
+	return not (Host.UITheme.upright and Host.UITheme.phone_pages)
 
 const SIDEWAYS_PHONE_REST = 252.0   # title bar 84, the title and prompt 66, footer 76, gaps
 
@@ -200,7 +210,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 			faces.append(host._upgrade_offer(row, id, i, Callable(), (Host.UPGRADE_CARD * scale).round(), true, icon, card))
 			continue
 		if offer["kind"] == "item":
-			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, "playable", icon))
+			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, "playable", icon, _items_beside()))
 			continue
 		if offer["kind"] == "champion":
 			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), host._press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale, true))

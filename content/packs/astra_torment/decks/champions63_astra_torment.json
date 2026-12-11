@@ -71,9 +71,10 @@
         "astra_torment:dread_packleader": 2,
         "astra_torment:feast_of_fear": 2,
         "astra_torment:bad_dream": 2,
-        "astra_torment:mire_horror": 2,
+        "astra_torment:mire_horror": 1,
         "astra_torment:whimpering_cur": 2,
-        "astra_torment:night_mare": 2
+        "astra_torment:night_mare": 2,
+        "astra_torment:dream_eater": 1
       }
     }
   ]

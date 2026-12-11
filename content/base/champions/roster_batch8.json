@@ -273,7 +273,8 @@
         "base:barrow_wight",
         "base:herd_the_nightmares",
         "base:mire_lurker",
-        "base:nightmare_foal"
+        "base:nightmare_foal",
+        "base:fen_drowned_giant"
       ]
     },
     {
@@ -411,7 +412,8 @@
         "base:heap_of_heirlooms",
         "base:interest_due",
         "base:oathstone_golem",
-        "base:raid_the_hold"
+        "base:raid_the_hold",
+        "base:dread_admiral"
       ]
     },
     {
@@ -546,7 +548,8 @@
         "base:brass_mite",
         "base:fray_the_edges",
         "base:tapestry_golem",
-        "base:wild_conjuring"
+        "base:wild_conjuring",
+        "base:chief_artificer"
       ]
     }
   ]

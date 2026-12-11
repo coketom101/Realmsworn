@@ -176,14 +176,14 @@
     "beyond:brimstone_barker",
     "beyond:dancing_bear",
     "beyond:dancing_bear",
+    "beyond:dancing_bear",
     "beyond:sword_box_magician",
     "beyond:sword_box_magician",
     "beyond:toy_box",
     "beyond:toy_box",
+    "beyond:toy_box",
     "beyond:sell_out_crowd",
-    "beyond:sell_out_crowd",
-    "base:trench_behemoth",
-    "base:trench_behemoth"
+    "beyond:sell_out_crowd"
    ],
    "regions": [
     "The Hollow Carnival"
@@ -362,6 +362,7 @@
     "beyond:titan_forge",
     "beyond:growing_guardian",
     "beyond:growing_guardian",
+    "beyond:growing_guardian",
     "beyond:mountain_bellow",
     "beyond:mountain_bellow",
     "base:sunrise_vigil",
@@ -370,8 +371,7 @@
     "beyond:lava_titan",
     "beyond:charging_titan",
     "beyond:charging_titan",
-    "base:trench_behemoth",
-    "base:trench_behemoth"
+    "beyond:charging_titan"
    ],
    "regions": [
     "The Worldspine"

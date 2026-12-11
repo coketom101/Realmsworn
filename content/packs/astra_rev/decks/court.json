@@ -30,8 +30,9 @@
         "astra_rev:stone_gaze": 3,
         "astra_rev:grey_rain": 1,
         "astra_rev:hall_of_ash": 1,
-        "astra_rev:pillar_colossus": 2,
-        "astra_rev:last_judgement": 1
+        "astra_rev:pillar_colossus": 1,
+        "astra_rev:last_judgement": 1,
+        "astra_rev:statue_giant": 1
       }
     },
     {
@@ -46,10 +47,10 @@
         "astra_rev:long_night": 3,
         "astra_rev:patient_doomsayer": 3,
         "astra_rev:dusk_bell": 1,
-        "astra_rev:endtimes_titan": 1,
         "astra_rev:final_toll": 1,
         "astra_rev:hour_is_late": 1,
-        "astra_rev:rev_guardian": 1
+        "astra_rev:rev_guardian": 1,
+        "astra_rev:end_titan": 1
       }
     },
     {

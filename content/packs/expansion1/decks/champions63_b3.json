@@ -17,7 +17,7 @@
         "expansion1:index_of_flames": 1,
         "expansion1:ink_imp": 2,
         "expansion1:scorch_note": 2,
-        "base:forge_lord": 1
+        "expansion1:mirror_knight": 1
       }
     },
     {
@@ -55,7 +55,7 @@
         "expansion1:fissure": 2,
         "expansion1:ember_child": 1,
         "expansion1:cooling_crust": 2,
-        "base:forgemaster_titan": 1
+        "base:ember_drake_matriarch": 1
       }
     },
     {
@@ -74,7 +74,7 @@
         "expansion1:second_temper": 2,
         "expansion1:ash_scraper": 1,
         "expansion1:water_cured_spear": 2,
-        "base:forgemaster_titan": 1
+        "base:runesmith_master": 1
       }
     },
     {
@@ -93,7 +93,7 @@
         "expansion1:pour_the_mould": 2,
         "expansion1:smelting_apprentice": 2,
         "expansion1:scrap_salvage": 1,
-        "base:forgemaster_titan": 1
+        "expansion1:slag_giant": 1
       }
     }
   ]

@@ -1882,6 +1882,7 @@
     "beyond:titan_arm",
     "beyond:into_the_maw",
     "beyond:into_the_maw",
+    "beyond:into_the_maw",
     "beyond:mountain_bellow",
     "beyond:mountain_bellow",
     "beyond:lava_titan",
@@ -1890,8 +1891,7 @@
     "beyond:spine_titan",
     "beyond:charging_titan",
     "beyond:charging_titan",
-    "base:trench_behemoth",
-    "base:trench_behemoth"
+    "beyond:charging_titan"
    ],
    "regions": [
     "The Worldspine"
@@ -2127,8 +2127,8 @@
     "beyond:brimstone_barker",
     "beyond:dancing_bear",
     "beyond:dancing_bear",
-    "beyond:sell_out_crowd",
-    "base:trench_behemoth"
+    "beyond:dancing_bear",
+    "beyond:sell_out_crowd"
    ],
    "regions": [
     "The Hollow Carnival"

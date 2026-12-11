@@ -12,11 +12,12 @@
         "expansion1:root_tender": 2,
         "expansion1:seedling_druid": 2,
         "expansion1:world_root_shoot": 2,
-        "expansion1:ancient_oak": 2,
+        "expansion1:ancient_oak": 1,
         "expansion1:bark_wall": 2,
         "expansion1:ringwood_ent": 2,
         "expansion1:sprout": 2,
-        "expansion1:thorn_ring_druid": 2
+        "expansion1:thorn_ring_druid": 2,
+        "expansion1:moss_giant": 1
       }
     },
     {

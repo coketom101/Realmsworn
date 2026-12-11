@@ -120,7 +120,8 @@
       "reward_cards": [
         "base:archive",
         "base:stonewright",
-        "base:war_drum"
+        "base:war_drum",
+        "base:rootking"
       ]
     },
     {
@@ -488,7 +489,8 @@
         "base:burrow_warren",
         "base:shared_supper",
         "base:swarming_bite",
-        "base:warren_matriarch"
+        "base:warren_matriarch",
+        "base:thistling_grandmother"
       ]
     }
   ]

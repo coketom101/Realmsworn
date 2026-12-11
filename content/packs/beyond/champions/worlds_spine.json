@@ -955,6 +955,9 @@
    "synergies": [
     "base:syn_assault",
     "base:syn_swarm"
+   ],
+   "reward_cards": [
+    "beyond:deepstone_smith"
    ]
   },
   {
@@ -1074,6 +1077,9 @@
    "synergies": [
     "base:syn_empower",
     "base:syn_giants"
+   ],
+   "reward_cards": [
+    "beyond:deepstone_smith"
    ]
   },
   {

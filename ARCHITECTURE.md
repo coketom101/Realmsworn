@@ -84,7 +84,9 @@ Behaviour stays the same in every step: same gameplay, saves and content/pack co
   adventure map editors). A part holds `ui` (main.gd, a Node) and reaches its host as `host.<member>` (a getter:
   ui.menus for menu parts, a weakref to the StudioScreen for studio parts), so no RefCounted cycle keeps either alive.
   Host constants and inner classes are `Host.<NAME>`. Never name a local or lambda parameter `host` in a part.
-- The battle screen in main.gd is split the same way: src/ui/battle_board.gd holds the units on the board and in
-  the lanes, the hand, dragging units into the lane, drag to play, highlighting and the battle's taps and clicks. Its
-  state (game, fight_lane, hand peek, spot tiles ...) stays in main.gd; the part reaches it as `ui.<member>` and main's
-  constants as `Main.<NAME>`. Add new board, hand and input code there, not in main.gd.
+- The battle screen in main.gd is split the same way: src/ui/battle_screen.gd holds the redraw (_refresh) and the
+  layout (columns, battle bar and its chips, side plates, Nexus orbs, table, right column, overlays, choice panel,
+  sandbox tools drawer, hover card panel); src/ui/battle_board.gd holds the units on the board and in
+  the lanes, the hand, dragging units into the lane, drag to play, highlighting and the battle's taps and clicks. Their
+  state (game, widgets, fight_lane, hand peek, spot tiles ...) stays in main.gd; each part reaches it as `ui.<member>` and main's
+  constants as `Main.<NAME>`. Add new battle layout, board, hand and input code there, not in main.gd.

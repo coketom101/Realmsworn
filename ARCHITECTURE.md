@@ -77,5 +77,8 @@ Behaviour stays the same in every step: same gameplay, saves and content/pack co
   scenarios there; it reaches main through `ui.<member>` and main's constants through `Main.<NAME>`.
 - Large screens are split into parts that load on first use, with the host keeping one-line forwarders for the
   functions other code calls: menu_screens.gd -> relics_tab.gd (champion Relics tab, relic picker, builds) and
-  constellation_screen.gd (star map, star details, prestige). A part holds `ui` (main.gd, a Node) and reaches its host
-  through a getter (`m` -> ui.menus), so no RefCounted cycle keeps either alive.
+  constellation_screen.gd (star map, star details, prestige); studio_screen.gd -> studio_rule_builder.gd (the
+  TRIGGER/CONDITION/TARGET/EFFECT block editor, value forms) and studio_map_editor.gd (graph canvas, constellation and
+  adventure map editors). A part holds `ui` (main.gd, a Node) and reaches its host as `host.<member>` (a getter:
+  ui.menus for menu parts, a weakref to the StudioScreen for studio parts), so no RefCounted cycle keeps either alive.
+  Host constants and inner classes are `Host.<NAME>`. Never name a local or lambda parameter `host` in a part.

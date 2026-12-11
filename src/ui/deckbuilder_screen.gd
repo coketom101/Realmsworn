@@ -26,7 +26,6 @@ var _pool_box = null        # the pool's cards, refilled as you type
 var note = ""
 var code = ""               # last exported deck code (shown so it can be copied)
 var import_text = ""
-var start_from = ""         # deck to copy for a new deck
 var confirm_delete = ""
 var pool_ids = []           # what the pool showed last (tests read it)
 var _own_model = null

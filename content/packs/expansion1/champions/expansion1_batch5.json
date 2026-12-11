@@ -256,7 +256,8 @@
       ],
       "reward_cards": [
         "expansion1:mirror_polisher",
-        "expansion1:shatterpoint"
+        "expansion1:shatterpoint",
+        "base:smugglers_admiral"
       ]
     }
   ]

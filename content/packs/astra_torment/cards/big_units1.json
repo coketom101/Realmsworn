@@ -30,34 +30,43 @@
    "cost": 7,
    "power": 6,
    "health": 7,
+   "rarity": "rare",
+   "region": "Reign of Torment",
+   "subtypes": [
+    "tormentor"
+   ],
+   "support_of": "astra_torment:champ_ysgarde",
+   "art": {
+    "motif": "maw",
+    "hue": 340
+   },
+   "keywords": [
+    "astra_torment:spite"
+   ],
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
        "op": "damage",
-       "target": "all_enemies",
+       "target": "own_nexus",
        "amount": 2
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_damaged",
+     "effects": [
       {
        "op": "damage",
-       "target": "own_nexus",
+       "target": "strongest_enemy",
        "amount": 2
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to all enemies and 2 to your Nexus.",
-   "rarity": "rare",
-   "region": "Reign of Torment",
-   "subtypes": [
-    "tormentor"
-   ],
-   "reward_pool": true,
-   "art": {
-    "motif": "maw",
-    "hue": 340
-   }
+   "text": "When summoned: Deal 2 to your Nexus. When it takes damage, deal 2 to the strongest enemy.",
+   "own_big_unit": true
   },
   {
    "id": "astra_torment:flayed_titan",
@@ -67,33 +76,63 @@
    "power": 7,
    "health": 6,
    "keywords": [
-    "lifesteal"
+    "lifesteal",
+    "astra_torment:offering"
    ],
    "abilities": [
     {
-     "trigger": "on_survive_damage",
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "kill",
+       "target": "weakest_ally_follower"
+      },
+      {
+       "op": "add_counter",
+       "counter": "offerings",
+       "amount": 1
+      },
+      {
+       "op": "draw",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
      "effects": [
       {
        "op": "buff",
        "target": "self",
        "power": 2,
-       "health": 0,
+       "health": 1,
        "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When I survive damage, I get +2|+0.",
+   "text": "When summoned: Offer your weakest follower and draw 2. When an ally dies, I get +2|+1.",
    "rarity": "epic",
    "region": "Reign of Torment",
    "subtypes": [
     "tormentor"
    ],
-   "reward_pool": true,
+   "support_of": "astra_torment:champ_hollowmaw",
    "art": {
     "motif": "maw",
     "hue": 340
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

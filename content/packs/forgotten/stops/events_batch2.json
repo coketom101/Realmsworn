@@ -10,7 +10,7 @@
    "story": true,
    "event": {
     "text": "A kitchen table, a board game left mid-turn, and a pot of tea still warm. Someone saved you a seat.",
-    "art": "region:forgotten_one_2",
+    "art": "forgotten:story_games_night",
     "options": [
      {
       "label": "Finish the game (a power)",
@@ -42,7 +42,7 @@
    "story": true,
    "event": {
     "text": "Streetlights, cold air and two dogs pulling at their leads, keen to get home.",
-    "art": "region:forgotten_one_3",
+    "art": "forgotten:story_road_walk_home",
     "options": [
      {
       "label": "Let the dogs lead (heal 6, they find a lost wallet: 15 gold)",

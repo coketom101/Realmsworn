@@ -235,7 +235,7 @@
     "base:oathkeeper_knight",
     "base:oathkeeper_knight",
     "base:starfall_herald",
-    "base:trench_behemoth"
+    "base:starfall_herald"
    ]
   },
   {
@@ -283,7 +283,7 @@
     "base:oathkeeper_knight",
     "base:oathkeeper_knight",
     "base:oakheart_ancient",
-    "base:trench_behemoth"
+    "base:oakheart_ancient"
    ]
   },
   {
@@ -514,7 +514,7 @@
     "base:rimebound_watcher",
     "base:shardhide_mammoth",
     "base:shardhide_mammoth",
-    "base:trench_behemoth",
+    "base:shardhide_mammoth",
     "base:trench_behemoth"
    ]
   },
@@ -794,7 +794,7 @@
     "base:steelsworn_breaker",
     "base:steelsworn_breaker",
     "base:slag_colossus",
-    "base:trench_behemoth"
+    "base:slag_colossus"
    ]
   },
   {
@@ -841,7 +841,7 @@
     "base:steelsworn_breaker",
     "base:slag_colossus",
     "base:slag_colossus",
-    "base:trench_behemoth"
+    "base:slag_colossus"
    ]
   },
   {
@@ -1125,7 +1125,7 @@
     "base:deep_leviathan",
     "base:lantern_revenant",
     "base:lantern_revenant",
-    "base:trench_behemoth",
+    "base:lantern_revenant",
     "base:trench_behemoth"
    ]
   },
@@ -1401,11 +1401,11 @@
     "base:thunderhead",
     "base:deep_leviathan",
     "base:deep_leviathan",
+    "base:deep_leviathan",
     "base:riptide_colossus",
     "base:riptide_colossus",
     "base:scarlet_paragon",
-    "base:trench_behemoth",
-    "base:trench_behemoth"
+    "base:scarlet_paragon"
    ]
   },
   {
@@ -1963,7 +1963,7 @@
     "base:rimebound_watcher",
     "base:rimebound_watcher",
     "base:starfall_herald",
-    "base:trench_behemoth"
+    "base:starfall_herald"
    ]
   },
   {
@@ -2658,8 +2658,8 @@
     "base:wildflower_meadow",
     "base:wildflower_meadow",
     "base:piston_brawler",
-    "base:tapestry_golem",
-    "base:trench_behemoth"
+    "base:piston_brawler",
+    "base:tapestry_golem"
    ]
   },
   {
@@ -2753,7 +2753,7 @@
     "base:grand_weaver",
     "base:starfall_herald",
     "base:starfall_herald",
-    "base:trench_behemoth"
+    "base:starfall_herald"
    ]
   },
   {
@@ -2793,14 +2793,14 @@
     "base:grove_gate",
     "base:obelisk",
     "base:obelisk",
+    "base:obelisk",
     "base:tapestry_golem",
     "base:tapestry_golem",
     "base:grand_weaver",
     "base:grand_weaver",
     "base:starfall_herald",
     "base:starfall_herald",
-    "base:trench_behemoth",
-    "base:trench_behemoth"
+    "base:starfall_herald"
    ]
   },
   {
@@ -3352,19 +3352,19 @@
     "base:hold_together",
     "base:moraine_druid",
     "base:moraine_druid",
+    "base:moraine_druid",
+    "base:rimeborn_elder",
     "base:rimeborn_elder",
     "base:rimeborn_elder",
     "base:warren_matriarch",
     "base:warren_matriarch",
     "base:warren_matriarch",
     "base:mourning_bride",
-    "base:mourning_bride",
     "base:oak_mother",
     "base:oak_mother",
     "base:oakheart_ancient",
     "base:oakheart_ancient",
-    "base:trench_behemoth",
-    "base:trench_behemoth"
+    "base:oakheart_ancient"
    ]
   },
   {

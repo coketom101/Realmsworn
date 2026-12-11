@@ -11,6 +11,10 @@ extends SceneTree
 #   -- <out.pck> list=<file>   (one res:// path per line, e.g. res://assets/sfx/ai/kw_deep.ogg)
 # The packed .import file holds only its [remap] section (2.1): that is all Godot reads to load a picture in an
 # exported game, and the import settings below it were 0.75 kB a picture (6 MB of an 8,301-picture pack).
+# Plain pictures (2026-12-11): a picture file with no .import beside it (stage_project.py --split-art writes the
+# art pack's pictures as plain WebP files in .gdignore'd folders) goes in as it is; the game reads it with FileAccess
+# (ArtFolder.load_image). Godot's own imports came to about 1.16 x the size of the same pictures as WebP files.
+const PLAIN_EXTS = ["png", "jpg", "jpeg", "webp"]
 const SLIM_DIR = "res://.godot/art_pack_imports"
 
 # The text of an .import file up to its second section: the [remap] block Godot loads the picture by.
@@ -43,6 +47,7 @@ func _init():
 	var bad = 0
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SLIM_DIR))
 	var entries = []   # .import files to pack
+	var plain = []     # picture files packed as they are
 	if keep.size() == 1 and keep[0].begins_with("list="):
 		for line in FileAccess.get_file_as_string(keep[0].substr(5)).split("\n"):
 			if line.strip_edges() != "":
@@ -59,6 +64,11 @@ func _init():
 			for f in files:
 				if f.ends_with(".import"):
 					entries.append(dir.path_join(f))
+				elif PLAIN_EXTS.has(f.get_extension().to_lower()) and not files.has(f + ".import"):
+					plain.append(dir.path_join(f))
+	for path in plain:
+		pck.add_file(path, ProjectSettings.globalize_path(path))
+		n += 1
 	for imp in entries:
 		var cfg = ConfigFile.new()
 		if cfg.load(imp) != OK:

@@ -9,18 +9,47 @@
    "power": 9,
    "health": 10,
    "keywords": [
-    "spellshield"
+    "spellshield",
+    "astra_rev:endure"
    ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "astra_rev:endure",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_enemies",
+       "power": -1,
+       "health": -1,
+       "duration": "permanent",
+       "count_as": "entropy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your allies Endure. Round End: Enemies get -1|-1.",
    "rarity": "common",
    "region": "The Final Revelation",
    "subtypes": [
     "voidborn"
    ],
-   "reward_pool": true,
+   "support_of": "astra_rev:champ_morvath",
    "art": {
     "motif": "spiral",
     "hue": 230
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "astra_rev:prophet_of_the_end",

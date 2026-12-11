@@ -17,7 +17,7 @@
         "expansion1:plunder_the_coast": 2,
         "expansion1:red_tide_scout": 1,
         "expansion1:blood_oar": 2,
-        "base:champion_of_a_hundred_bouts": 1
+        "base:hemomancer_exalt": 1
       }
     },
     {
@@ -50,11 +50,12 @@
         "expansion1:bonepit_brawler": 2,
         "expansion1:tusked_charger": 2,
         "expansion1:shield_cracker": 2,
-        "expansion1:bonepit_ogre": 2,
+        "expansion1:bonepit_ogre": 1,
         "expansion1:heavy_swing": 2,
         "expansion1:break_the_line": 2,
         "expansion1:hill_berserker": 2,
-        "expansion1:iron_knuckles": 2
+        "expansion1:iron_knuckles": 2,
+        "expansion1:bonepit_titan": 1
       }
     },
     {
@@ -88,10 +89,11 @@
         "expansion1:iron_pikeman": 2,
         "expansion1:dominion_sergeant": 2,
         "expansion1:loyal_guard": 2,
-        "expansion1:iron_colossus": 2,
+        "expansion1:iron_colossus": 1,
         "expansion1:rally_to_the_banner": 2,
         "expansion1:dominion_herald": 2,
-        "expansion1:for_the_dominion": 2
+        "expansion1:for_the_dominion": 2,
+        "expansion1:dominion_marshal": 1
       }
     },
     {

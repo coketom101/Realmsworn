@@ -18,7 +18,7 @@
         "expansion1:fitting_apprentice": 2,
         "expansion1:full_kit": 1,
         "expansion1:whetstone": 1,
-        "base:tinkerers_guildmaster": 1
+        "expansion1:free_company_marshal": 1
       }
     },
     {
@@ -38,7 +38,7 @@
         "expansion1:fortune_crone": 2,
         "expansion1:lucky_find": 1,
         "expansion1:rabbit_foot": 1,
-        "base:bogwitch_crone": 1
+        "base:runesmith_master": 1
       }
     }
   ]

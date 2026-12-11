@@ -12,10 +12,11 @@
         "astra_elight:chrism_bearer": 3,
         "astra_elight:templar_of_the_vigil": 1,
         "astra_elight:elder_of_the_order": 3,
-        "astra_elight:chrism_giant": 3,
+        "astra_elight:chrism_giant": 2,
         "astra_elight:pour_the_oil": 2,
         "astra_elight:grand_reliquary": 1,
-        "astra_elight:holy_oil": 1
+        "astra_elight:holy_oil": 1,
+        "astra_elight:seraph_of_judgement": 1
       }
     },
     {
@@ -32,7 +33,7 @@
         "astra_elight:shield_wall": 2,
         "astra_elight:paladin_of_the_aegis": 2,
         "astra_elight:raise_the_shield": 1,
-        "astra_elight:grand_pilgrimage": 1
+        "astra_elight:cathedral_guardian": 1
       }
     },
     {
@@ -49,7 +50,7 @@
         "astra_elight:mendicant_knight": 3,
         "astra_elight:saints_march": 2,
         "astra_elight:alms": 1,
-        "astra_elight:grand_pilgrimage": 1
+        "astra_elight:pilgrim_host": 1
       }
     },
     {
@@ -66,7 +67,7 @@
         "astra_elight:sunburst": 2,
         "astra_elight:choir_angel": 2,
         "astra_elight:overflow": 1,
-        "astra_elight:dawn_paladin": 1
+        "astra_elight:dawnbringer_seraph": 1
       }
     },
     {
@@ -82,7 +83,7 @@
         "astra_elight:last_stand": 3,
         "astra_elight:siege_veteran": 3,
         "astra_elight:rally_to_the_banner": 1,
-        "astra_elight:grand_pilgrimage": 1
+        "astra_elight:sunlance_paladin": 1
       }
     }
   ]

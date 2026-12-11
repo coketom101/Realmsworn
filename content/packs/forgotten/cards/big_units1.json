@@ -11,17 +11,35 @@
    "keywords": [
     "challenger"
    ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "forgotten:devoted",
+       "amount": 2,
+       "with_subtype": "dog",
+       "count_as": "devotion",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your Dogs gain 2 Devoted Everywhere.",
    "rarity": "common",
    "region": "The Forgotten One",
    "subtypes": [
     "kin",
     "dog"
    ],
-   "reward_pool": true,
+   "support_of": "forgotten:champ_emberlyn",
    "art": {
     "motif": "lantern",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "forgotten:old_family_oak",
@@ -35,30 +53,95 @@
    ],
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff",
-       "target": "other_allies",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "mark_spot",
+          "target": "other_allies",
+          "keyword": "forgotten:underlay"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "target": "other_allies",
+          "keyword": "forgotten:thick_pile"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "target": "other_allies",
+          "keyword": "forgotten:doormat"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "target": "other_allies",
+          "keyword": "forgotten:hearth_rug"
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "mark_spot",
+          "target": "other_allies",
+          "keyword": "forgotten:underlay"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "target": "other_allies",
+          "keyword": "forgotten:thick_pile"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "target": "other_allies",
+          "keyword": "forgotten:doormat"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "target": "other_allies",
+          "keyword": "forgotten:hearth_rug"
+         }
+        ]
+       ]
       }
      ]
     }
    ],
-   "text": "Round Start: Grant your other allies +1|+1.",
+   "text": "When summoned and Round End: Lay a random Rug under each other ally.",
    "rarity": "epic",
    "region": "The Forgotten One",
    "subtypes": [
     "kin",
     "household"
    ],
-   "reward_pool": true,
+   "support_of": "forgotten:champ_jarek",
    "art": {
     "motif": "lantern",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "forgotten:grandmother_of_the_street",
@@ -72,28 +155,43 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "heal",
-       "target": "all_allies",
-       "amount": 3
-      },
+       "op": "conjure",
+       "card_type": "spell",
+       "subtype": "lesson"
+      }
+     ]
+    },
+    {
+     "trigger": "spell_cast",
+     "effects": [
       {
-       "op": "draw",
-       "amount": 1
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "lesson"
       }
      ]
     }
    ],
-   "text": "When summoned: Heal all allies 3. Draw 1.",
+   "text": "When summoned: Conjure a Lesson. When you teach a Lesson, your allies get +1|+1.",
    "rarity": "rare",
    "region": "The Forgotten One",
    "subtypes": [
     "kin"
    ],
-   "reward_pool": true,
+   "support_of": "forgotten:champ_drystan",
    "art": {
     "motif": "lantern",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "forgotten:workshop_contraption",
@@ -107,26 +205,81 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "grant_keyword",
-       "target": "other_allies",
-       "keyword": "barrier",
-       "duration": "round"
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "summon",
+          "card": "forgotten:bottle_rocket"
+         }
+        ],
+        [
+         {
+          "op": "summon",
+          "card": "forgotten:cardboard_tank"
+         }
+        ],
+        [
+         {
+          "op": "summon",
+          "card": "forgotten:windup_bot"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "summon",
+          "card": "forgotten:bottle_rocket"
+         }
+        ],
+        [
+         {
+          "op": "summon",
+          "card": "forgotten:cardboard_tank"
+         }
+        ],
+        [
+         {
+          "op": "summon",
+          "card": "forgotten:windup_bot"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "gizmos",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "gizmo",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other allies Barrier this round.",
+   "text": "When summoned: Build 2 random Gizmos. Your Gizmos get +1|+1 Everywhere.",
    "rarity": "rare",
    "region": "The Forgotten One",
    "subtypes": [
     "kin",
     "gizmo"
    ],
-   "reward_pool": true,
+   "support_of": "forgotten:champ_tad",
    "art": {
     "motif": "lantern",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "forgotten:hearth_keeper",
@@ -140,28 +293,98 @@
    ],
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "round_start",
      "effects": [
       {
-       "op": "heal",
-       "target": "own_nexus",
-       "amount": 2
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:wet_floor"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:bleach"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:polish"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:dust_sheet"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:wet_floor"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:bleach"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:polish"
+         }
+        ],
+        [
+         {
+          "op": "mark_spot",
+          "side": "enemy",
+          "at": "next_empty",
+          "keyword": "forgotten:dust_sheet"
+         }
+        ]
+       ]
       }
      ]
     }
    ],
-   "text": "Round End: Heal your Nexus 2.",
+   "text": "Round Start: Mark 2 random Spots on the enemy's side.",
    "rarity": "common",
    "region": "The Forgotten One",
    "subtypes": [
     "kin",
     "household"
    ],
-   "reward_pool": true,
+   "support_of": "forgotten:champ_juleth",
    "art": {
     "motif": "lantern",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "forgotten:neighbourhood_watch",
@@ -172,29 +395,60 @@
    "health": 10,
    "abilities": [
     {
-     "trigger": "ally_survives_damage",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "op": "add_stacks",
+       "target": "all_enemies",
+       "keyword": "forgotten:insisted",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1,
+       "with_keyword": "forgotten:insisted"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "When an ally survives damage, grant it +1|+1.",
+   "text": "When summoned: Give every enemy 1 Insisted. Round Start: Deal 1 to each Insisted enemy.",
    "rarity": "rare",
    "region": "The Forgotten One",
    "subtypes": [
     "kin"
    ],
-   "reward_pool": true,
+   "support_of": "forgotten:champ_jalena",
    "art": {
     "motif": "lantern",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

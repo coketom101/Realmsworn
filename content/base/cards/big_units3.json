@@ -164,22 +164,29 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "draw",
-       "amount": 2
+       "op": "mill",
+       "side": "enemy",
+       "amount": 4
+      },
+      {
+       "op": "add_counter",
+       "counter": "pages_unwritten",
+       "amount": 4
       }
      ]
     }
    ],
-   "text": "When summoned: Draw 2.",
+   "text": "When summoned: The enemy discards their top 4 deck cards. Add 4 Pages unwritten.",
    "rarity": "common",
    "subtypes": [
     "mage"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_idris",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:wyvern_matriarch",
@@ -196,14 +203,26 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 2
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "elusive",
+       "duration": "permanent",
+       "with_subtype": "drake",
+       "everywhere": true
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "drake",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to the strongest enemy.",
+   "text": "When summoned: Grant your Drakes Everywhere Elusive and +1|+1.",
    "rarity": "rare",
    "subtypes": [
     "drake",
@@ -227,28 +246,34 @@
      "trigger": "on_summon",
      "effects": [
       {
+       "op": "draw",
+       "amount": 3
+      },
+      {
+       "op": "add_counter",
+       "counter": "hoard",
+       "amount": 1
+      },
+      {
        "op": "buff_hand",
        "cards": "hand_units",
        "power": 1,
        "health": 1
-      },
-      {
-       "op": "draw",
-       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Your units in hand get +1|+1. Draw 1.",
+   "text": "When summoned: Draw 3 and add 1 Hoard. Your units in hand get +1|+1.",
    "rarity": "rare",
    "subtypes": [
     "pirate"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_corra",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:war_mammoth_rider",
@@ -262,55 +287,72 @@
      "trigger": "on_attack",
      "effects": [
       {
+       "op": "summon",
+       "card": "base:thistling"
+      },
+      {
+       "op": "add_counter",
+       "counter": "thistlings_called",
+       "amount": 1
+      },
+      {
        "op": "buff",
-       "target": "attacking_allies",
-       "power": 1,
+       "target": "all_allies",
+       "power": 2,
        "health": 1,
-       "duration": "round"
+       "duration": "round",
+       "with_subtype": "thistling"
       }
      ]
     }
    ],
-   "text": "Attack: Grant your other attacking allies +1|+1 this round.",
+   "text": "Attack: Summon a Thistling, add 1 Thistling called. Thistlings get +2|+1 this round.",
    "rarity": "rare",
    "subtypes": [
     "beast"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_tibbet",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:archmage_of_the_tower",
    "name": "Archmage of the Tower",
    "type": "unit",
    "cost": 7,
-   "power": 5,
+   "power": 6,
    "health": 8,
    "abilities": [
     {
      "trigger": "spell_cast",
      "effects": [
       {
+       "op": "add_counter",
+       "counter": "charge",
+       "amount": 1
+      },
+      {
        "op": "damage",
-       "target": "all_enemies",
+       "target": "strongest_enemy",
        "amount": 1
       }
      ]
     }
    ],
-   "text": "When you cast a spell, deal 1 to all enemies.",
+   "text": "When you cast a spell, add 1 Charge and deal 1 to the strongest enemy.",
    "rarity": "epic",
    "subtypes": [
     "mage"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_hesper",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:gravewarden_giant",
@@ -326,14 +368,20 @@
       {
        "op": "buff",
        "target": "self",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "wraith"
       }
      ]
     }
    ],
-   "text": "When an ally dies, I get +1|+1.",
+   "text": "When an allied Wraith dies, I get +2|+2.",
    "rarity": "common",
    "subtypes": [
     "giant",
@@ -360,20 +408,17 @@
      "trigger": "on_kill",
      "effects": [
       {
-       "op": "draw",
-       "amount": 1
-      },
-      {
        "op": "buff",
-       "target": "self",
-       "power": 1,
+       "target": "all_allies",
+       "power": 2,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "with_subtype": "hunter"
       }
      ]
     }
    ],
-   "text": "When I kill a unit, draw 1 and I get +1|+1.",
+   "text": "When I kill a unit, your Hunters get +2|+1.",
    "rarity": "rare",
    "subtypes": [
     "knight",
@@ -394,31 +439,54 @@
    "health": 10,
    "abilities": [
     {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:waymarker_stone",
+       "count": 2
+      }
+     ]
+    },
+    {
      "trigger": "round_end",
      "effects": [
       {
-       "op": "heal",
-       "target": "all_allies",
-       "amount": 2
-      },
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": {
+        "mul": [
+         2,
+         {
+          "count": "landmarks"
+         }
+        ]
+       }
+      }
+     ],
+     "conditions": [
       {
-       "op": "heal",
-       "target": "own_nexus",
-       "amount": 2
+       "type": "compare",
+       "left": {
+        "count": "landmarks"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "Round End: Heal all allies 2 and your Nexus 2.",
+   "text": "When summoned: Create 2 Waymarker Stones. Round End: 2 to the enemy Nexus per landmark.",
    "rarity": "rare",
    "subtypes": [
     "construct"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_hollis",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:highland_warchief",
@@ -432,22 +500,43 @@
      "trigger": "on_summon",
      "effects": [
       {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "overwhelm",
+       "duration": "permanent",
+       "with_subtype": "gladiator",
+       "everywhere": true
+      },
+      {
        "op": "buff",
-       "target": "other_allies",
+       "target": "all_allies",
        "power": 1,
        "health": 0,
-       "duration": "permanent"
+       "duration": "permanent",
+       "with_subtype": "gladiator",
+       "everywhere": true
       },
       {
        "op": "grant_keyword",
-       "target": "other_allies",
+       "target": "all_allies",
        "keyword": "overwhelm",
-       "duration": "permanent"
+       "duration": "permanent",
+       "with_subtype": "beast",
+       "everywhere": true
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "beast",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other allies +1|+0 and Overwhelm.",
+   "text": "When summoned: Grant your Gladiators and Beasts Everywhere Overwhelm and +1|+0.",
    "rarity": "epic",
    "subtypes": [
     "gladiator"
@@ -470,17 +559,27 @@
    ],
    "abilities": [
     {
-     "trigger": "on_nexus_strike",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 2
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "elusive",
+       "duration": "round",
+       "with_subtype": "beast"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "beast"
       }
      ]
     }
    ],
-   "text": "Nexus Strike: Deal 2 to all enemies.",
+   "text": "When summoned: Your Beasts get Elusive this round and +1|+1.",
    "rarity": "epic",
    "subtypes": [
     "beast",
@@ -501,28 +600,39 @@
    "health": 8,
    "abilities": [
     {
-     "trigger": "ally_blocks",
+     "trigger": "spell_cast",
      "effects": [
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "bond",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_is_ally"
       }
      ]
     }
    ],
-   "text": "When an ally blocks, grant it +1|+1.",
+   "text": "When you cast a spell on an ally, grant it +2|+2 and add 1 Bond.",
    "rarity": "common",
    "subtypes": [
     "soldier"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_brisa",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:bog_troll_elder",
@@ -536,28 +646,43 @@
    ],
    "abilities": [
     {
-     "trigger": "on_survive_damage",
+     "trigger": "round_end",
      "effects": [
+      {
+       "op": "add_counter",
+       "counter": "morsels_eaten",
+       "amount": {
+        "subtype_count": "morsel",
+        "in": "board"
+       }
+      },
       {
        "op": "buff",
        "target": "self",
-       "power": 1,
-       "health": 1,
+       "power": {
+        "subtype_count": "morsel",
+        "in": "board"
+       },
+       "health": {
+        "subtype_count": "morsel",
+        "in": "board"
+       },
        "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When I survive damage, I get +1|+1.",
+   "text": "Round End: Add 1 Morsel eaten and I get +1|+1 per Morsel you have.",
    "rarity": "common",
    "subtypes": [
     "beast"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_gorm",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:sky_whale",
@@ -576,21 +701,27 @@
       {
        "op": "heal",
        "target": "own_nexus",
+       "amount": 3
+      },
+      {
+       "op": "add_counter",
+       "counter": "mended",
        "amount": 2
       }
      ]
     }
    ],
-   "text": "Round Start: Heal your Nexus 2.",
+   "text": "Round Start: Heal your Nexus 3 and add 2 Mended.",
    "rarity": "rare",
    "subtypes": [
     "beast"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_maren",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:forge_titan",
@@ -601,29 +732,36 @@
    "health": 9,
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "round_start",
      "effects": [
       {
        "op": "buff",
-       "target": "other_allies",
+       "target": "all_equipped_allies",
        "power": 2,
-       "health": 2,
+       "health": 1,
        "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_equipped_allies",
+       "keyword": "quick_attack",
+       "duration": "round"
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other allies +2|+2.",
+   "text": "Round Start: Grant your equipped allies +2|+1. They get Quick Attack this round.",
    "rarity": "epic",
    "subtypes": [
     "construct",
     "smith"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_orla",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:silent_assassin_master",
@@ -641,14 +779,21 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
+       "op": "kill",
        "target": "weakest_enemy",
-       "amount": 2
+       "max_power": 3
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "quick_attack",
+       "duration": "permanent",
+       "with_subtype": "blade"
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to the weakest enemy.",
+   "text": "When summoned: Kill the weakest enemy if it has 3 or less Power. Blades get Quick Attack.",
    "rarity": "rare",
    "subtypes": [
     "blade"
@@ -676,23 +821,33 @@
        "count": 3
       },
       {
-       "op": "heal",
+       "op": "add_counter",
+       "counter": "thistlings_called",
+       "amount": 3
+      },
+      {
+       "op": "buff",
        "target": "all_allies",
-       "amount": 2
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "thistling",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Summon three Thistlings. Heal all allies 2.",
+   "text": "When summoned: Summon 3 Thistlings, add 3 called. Your Thistlings get +1|+1 Everywhere.",
    "rarity": "rare",
    "subtypes": [
     "treant"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_tibbet",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:siege_ogre",
@@ -706,14 +861,17 @@
      "trigger": "on_nexus_strike",
      "effects": [
       {
-       "op": "damage",
-       "target": "enemy_nexus",
-       "amount": 3
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "giant"
       }
      ]
     }
    ],
-   "text": "Nexus Strike: Deal 3 to the enemy Nexus.",
+   "text": "Nexus Strike: Your Giants get +2|+2.",
    "rarity": "common",
    "subtypes": [
     "giant"
@@ -731,27 +889,53 @@
    "cost": 8,
    "power": 7,
    "health": 9,
+   "rarity": "epic",
+   "subtypes": [
+    "deepkin"
+   ],
+   "support_of": "base:champ_oswin",
+   "art": {
+    "motif": "crown",
+    "hue": 40
+   },
+   "keywords": [
+    "deep"
+   ],
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "recall",
-       "target": "strongest_enemy"
+       "op": "toss",
+       "amount": 4
+      },
+      {
+       "op": "repeat",
+       "times": {
+        "min": [
+         3,
+         {
+          "div": [
+           {
+            "counter": "cards_tossed"
+           },
+           4
+          ]
+         }
+        ]
+       },
+       "effects": [
+        {
+         "op": "summon",
+         "card": "base:abyss_lurker"
+        }
+       ]
       }
      ]
     }
    ],
-   "text": "When summoned: Recall the strongest enemy.",
-   "rarity": "epic",
-   "subtypes": [
-    "deepkin"
-   ],
-   "reward_pool": true,
-   "art": {
-    "motif": "crown",
-    "hue": 40
-   }
+   "text": "When summoned: Toss 4. Summon an Abyss Lurker per 4 cards Tossed (max 3).",
+   "own_big_unit": true
   },
   {
    "id": "base:plague_doctor_elder",
@@ -762,11 +946,11 @@
    "health": 8,
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "you_heal",
      "effects": [
       {
-       "op": "heal",
-       "target": "all_allies",
+       "op": "damage",
+       "target": "strongest_enemy",
        "amount": 1
       }
      ]
@@ -775,25 +959,24 @@
      "trigger": "round_end",
      "effects": [
       {
-       "op": "buff",
-       "target": "self",
-       "power": 0,
-       "health": 1,
-       "duration": "permanent"
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
       }
      ]
     }
    ],
-   "text": "Round Start: Heal all allies 1. Round End: I get +0|+1.",
+   "text": "When you heal, deal 1 to the strongest enemy. Round End: Heal all allies 2.",
    "rarity": "common",
    "subtypes": [
     "acolyte"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_maren",
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:hydra_of_the_mire",
@@ -802,19 +985,6 @@
    "cost": 8,
    "power": 8,
    "health": 10,
-   "abilities": [
-    {
-     "trigger": "on_survive_damage",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "When I survive damage, deal 2 to all enemies.",
    "rarity": "epic",
    "subtypes": [
     "beast"
@@ -823,7 +993,26 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "keywords": [
+    "regeneration"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_survive_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "beast"
+      }
+     ]
+    }
+   ],
+   "text": "When I survive damage, grant your Beasts +1|+1."
   },
   {
    "id": "base:tournament_grand_champion",
@@ -841,15 +1030,23 @@
      "effects": [
       {
        "op": "buff",
-       "target": "self",
+       "target": "all_allies",
        "power": 2,
        "health": 0,
-       "duration": "round"
+       "duration": "round",
+       "with_subtype": "knight"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "challenger",
+       "duration": "round",
+       "with_subtype": "knight"
       }
      ]
     }
    ],
-   "text": "Attack: I get +2|+0 this round.",
+   "text": "Attack: Your Knights get +2|+0 and Challenger this round.",
    "rarity": "rare",
    "subtypes": [
     "knight",

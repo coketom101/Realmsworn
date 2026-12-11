@@ -27,12 +27,19 @@ def champion_files():
     return out
 
 
+def big_units():
+    """A champion's own big units (tools/big_units_signature.py) are its cards, not support cards it brings along."""
+    import big_units_signature
+    return {d.card for d in big_units_signature.designs()}
+
+
 def picks():
     db = card_curve.Db()
     sc = card_curve.Scorer(db)
     mine = {}
+    big = big_units()
     for cid, c in db.cards.items():
-        if c.get("support_of"):
+        if c.get("support_of") and cid not in big:
             mine.setdefault(c["support_of"], []).append(cid)
 
     def rank(cid):

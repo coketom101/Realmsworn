@@ -246,7 +246,8 @@
         "base:oath_plate",
         "base:satchel",
         "base:steelsworn_breaker",
-        "base:tempered_duelist"
+        "base:tempered_duelist",
+        "base:runesmith_master"
       ]
     },
     {
@@ -371,7 +372,8 @@
         "base:grudgeholder",
         "base:leech",
         "base:sandpit_veteran",
-        "base:pit_spotter"
+        "base:pit_spotter",
+        "base:arena_beastmaster"
       ]
     },
     {
@@ -493,7 +495,8 @@
       "reward_cards": [
         "base:frost_obelisk",
         "base:glacier_cairn",
-        "base:rime_idol"
+        "base:rime_idol",
+        "base:hoarfrost_jarl"
       ]
     },
     {
@@ -616,7 +619,8 @@
         "base:bolt",
         "base:chain_spark",
         "base:formula_student",
-        "base:static_burst"
+        "base:static_burst",
+        "base:grand_inventor_hall"
       ]
     },
     {
@@ -864,7 +868,8 @@
       "reward_cards": [
         "base:brine_swimmer",
         "base:reef_runner",
-        "base:high_tide_raid"
+        "base:high_tide_raid",
+        "base:smugglers_admiral"
       ]
     },
     {
@@ -1111,7 +1116,8 @@
       ],
       "reward_cards": [
         "base:duel_marshal",
-        "base:gauntlet_thrown"
+        "base:gauntlet_thrown",
+        "base:warhorse_paladin"
       ]
     },
     {
@@ -1363,7 +1369,8 @@
       "reward_cards": [
         "base:mourner",
         "base:war_camp",
-        "base:legion_tribune"
+        "base:legion_tribune",
+        "base:ninth_legion_colossus"
       ]
     },
     {
@@ -1487,7 +1494,8 @@
       ],
       "reward_cards": [
         "base:experimental_serum",
-        "base:scrapheap_construct"
+        "base:scrapheap_construct",
+        "base:chief_artificer"
       ]
     },
     {
@@ -1737,7 +1745,8 @@
       ],
       "reward_cards": [
         "base:gibbet_lantern",
-        "base:static_burst"
+        "base:static_burst",
+        "base:wraith_lord"
       ]
     },
     {
@@ -2232,7 +2241,8 @@
         "base:cairn_keeper",
         "base:hibernate",
         "base:hoarfrost_bulwark",
-        "base:mourning_knight"
+        "base:mourning_knight",
+        "base:hoarfrost_jarl"
       ]
     },
     {
@@ -2357,7 +2367,8 @@
         "base:banner_captain",
         "base:line_captain",
         "base:shieldwall_recruit",
-        "base:ward"
+        "base:ward",
+        "base:ninth_legion_colossus"
       ]
     },
     {
@@ -2605,7 +2616,8 @@
         "base:overgrowth",
         "base:thornback_boar",
         "base:wild_stampede",
-        "base:greatantler_stag"
+        "base:greatantler_stag",
+        "base:primal_stag_lord"
       ]
     },
     {
@@ -2728,7 +2740,8 @@
       "reward_cards": [
         "base:herbwife",
         "base:scarred_veteran",
-        "base:unbroken_promise"
+        "base:unbroken_promise",
+        "base:rootking"
       ]
     },
     {
@@ -2851,7 +2864,8 @@
       "reward_cards": [
         "base:ink_wraith",
         "base:lexicon_automaton",
-        "base:scribe"
+        "base:scribe",
+        "base:clockwork_juggernaut"
       ]
     },
     {
@@ -2974,7 +2988,8 @@
         "base:fen_revenant",
         "base:flicker_moth",
         "base:lantern_warden",
-        "base:second_dawn"
+        "base:second_dawn",
+        "base:cinder_golem_foreman"
       ]
     }
   ]

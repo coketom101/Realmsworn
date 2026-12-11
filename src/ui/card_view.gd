@@ -82,33 +82,6 @@ static func item_lines(db, data):
 		out.append("Item: %s - %s" % [it.get("name", iid), it.get("text", "")])
 	return out
 
-static func unit_face(game, u, markers):
-	var data = game.card(u["card"])
-	var lines = [data["name"], "%d | %d" % [game.power_of(u), game.health_of(u)]]
-	lines.append_array(markers)
-	if u["frozen"]:
-		lines.append("FROSTBITTEN")
-	if u["stunned"]:
-		lines.append("STUNNED")
-	var words = game.keywords_of(u)
-	if not words.is_empty():
-		lines.append(keyword_names(game.db, words))
-	if u["equip"] != "":
-		lines.append("[" + game.card(u["equip"])["name"] + "]")
-	if data.get("text", "") != "":
-		lines.append(data["text"])
-	return join_lines(lines)
-
-static func landmark_face(game, l, markers):
-	var data = game.card(l["card"])
-	var lines = [data["name"], "Landmark"]
-	if l["countdown"] >= 0:
-		lines.append("COUNTDOWN %d" % l["countdown"])
-	lines.append_array(markers)
-	if data.get("text", "") != "":
-		lines.append(data["text"])
-	return join_lines(lines)
-
 static func details(game, p, card_id, kills = 0):
 	var lines = [card_info(game.db, card_id)]
 	var progress = game.level_progress(p, card_id, kills)

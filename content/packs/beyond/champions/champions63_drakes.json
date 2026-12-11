@@ -124,7 +124,8 @@
       "reward_cards": [
         "beyond:aerie_hearth",
         "beyond:brooding_ground",
-        "beyond:mother_of_flames"
+        "beyond:mother_of_flames",
+        "beyond:clanmother_of_wings"
       ]
     },
     {
@@ -249,7 +250,8 @@
       "reward_cards": [
         "beyond:riders_charge",
         "beyond:harness_maker",
-        "beyond:elder_rider"
+        "beyond:elder_rider",
+        "beyond:clanmother_of_wings"
       ]
     },
     {
@@ -498,7 +500,8 @@
       "reward_cards": [
         "beyond:clan_elder",
         "beyond:clanhold",
-        "beyond:the_great_moot"
+        "beyond:the_great_moot",
+        "beyond:clanmother_of_wings"
       ]
     },
     {
@@ -624,7 +627,8 @@
         "beyond:vault_of_glimmer",
         "beyond:count_the_hoard",
         "beyond:big_spender",
-        "beyond:ancient_hoardwyrm"
+        "beyond:ancient_hoardwyrm",
+        "beyond:clanmother_of_wings"
       ]
     },
     {
@@ -749,7 +753,8 @@
       "reward_cards": [
         "beyond:ash_choked_sky",
         "beyond:scorchwing",
-        "beyond:firestorm"
+        "beyond:firestorm",
+        "beyond:clanmother_of_wings"
       ]
     },
     {
@@ -874,7 +879,8 @@
       "reward_cards": [
         "beyond:eyrie_perch",
         "beyond:squall_drake",
-        "beyond:high_wind"
+        "beyond:high_wind",
+        "beyond:clanmother_of_wings"
       ]
     },
     {
@@ -999,7 +1005,8 @@
       "reward_cards": [
         "beyond:scale_forge",
         "beyond:molten_temper",
-        "beyond:dragonplate"
+        "beyond:dragonplate",
+        "beyond:highland_drake"
       ]
     },
     {
@@ -1124,7 +1131,8 @@
       "reward_cards": [
         "beyond:hatchery_playground",
         "beyond:flying_lesson",
-        "beyond:hatchling_pack"
+        "beyond:hatchling_pack",
+        "beyond:clanmother_of_wings"
       ]
     },
     {

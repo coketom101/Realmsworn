@@ -41,7 +41,7 @@ func test_hellbreak_roster_loads():
 		check(d.relics.has(ch.get("signature_relic", "")), key + " signature relic")
 		var stars = d.powers.values().filter(func(pw): return pw.get("champion", "") == cid and pw.get("kind", "") == "star_power")
 		check(stars.size() == 6, key + " has six star powers")
-		var support = d.cards.values().filter(func(c): return c.get("support_of", "") == cid)
+		var support = d.cards.values().filter(func(c): return c.get("support_of", "") == cid and not c.get("own_big_unit", false))
 		check(support.size() == 8, key + " has eight support cards: " + str(support.size()))
 	var arms = d.cards.values().filter(func(c): return c.get("type", "") == "equipment" and "arm" in c.get("subtypes", []))
 	check(arms.size() >= 20, "Hellforged Arms: %d" % arms.size())

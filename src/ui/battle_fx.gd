@@ -1805,33 +1805,6 @@ static func _draw_flare(layer, w, at):
 	_rays(layer, centre, w.size.y * (1.25 if kind == "champion" else 1.0), at - 0.08, 0.55, w.get_parent())
 	_burst(layer, centre, gold, at, 1.8 if kind == "champion" else 1.4)
 
-# A card played from your hand arcs from where it left the hand to its slot on the board, then lands with a thud.
-static func _arrive_from(layer, w, from_rect, at):
-	var home = w.position
-	var start = home + (from_rect.position - w.global_position)
-	var lift = Vector2(0, -min(140.0, 40.0 + abs(start.y - home.y) * 0.35))
-	var ctrl = (start + home) / 2.0 + lift
-	var s0 = clamp(from_rect.size.x / max(1.0, w.size.x), 0.6, 1.6)
-	w.pivot_offset = w.size / 2
-	w.position = start
-	w.scale = Vector2(s0, s0)
-	w.modulate.a = 1.0
-	w.z_index = 6
-	var t = _tween(w)
-	t.tween_interval(at)
-	t.tween_method(func(k):
-		var a = start.lerp(ctrl, k)
-		var b = ctrl.lerp(home, k)
-		w.position = a.lerp(b, k)
-		w.scale = Vector2.ONE * lerp(s0, 1.12, k), 0.0, 1.0, 0.26).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	t.tween_callback(func():
-		w.z_index = 0
-		if is_instance_valid(layer):
-			_burst(layer, w.get_global_rect().get_center() + Vector2(0, w.size.y * 0.35), Color(0.75, 0.82, 1.0), 0.0, 1.1, LAND_BURST)
-			_quake(layer.get_parent(), 3.0, 0.0))
-	t.tween_property(w, "scale", Vector2(1.04, 0.96), 0.06)
-	t.tween_property(w, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
 # The other unit widgets in the same row as w (each unit sits in its own slot, the slots in the row).
 static func _row_of(w, widgets) -> Array:
 	var out = []

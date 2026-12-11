@@ -119,6 +119,9 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_lockdown"
+      ],
+      "reward_cards": [
+        "beyond:void_drone_swarmlord"
       ]
     },
     {
@@ -239,6 +242,9 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:shogun_of_the_tides"
       ]
     },
     {
@@ -362,7 +368,8 @@
       ],
       "reward_cards": [
         "beyond:endgame_study",
-        "beyond:checkmate_line"
+        "beyond:checkmate_line",
+        "beyond:festival_mecha"
       ]
     }
   ]

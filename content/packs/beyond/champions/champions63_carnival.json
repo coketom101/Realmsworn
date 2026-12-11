@@ -123,7 +123,8 @@
       "reward_cards": [
         "beyond:balloon_wagon",
         "beyond:ring_acrobat",
-        "beyond:confetti_burst"
+        "beyond:confetti_burst",
+        "beyond:calliope_colossus"
       ]
     },
     {
@@ -248,7 +249,8 @@
       "reward_cards": [
         "beyond:the_big_top",
         "beyond:sell_out_crowd",
-        "beyond:ticket_booth"
+        "beyond:ticket_booth",
+        "beyond:calliope_colossus"
       ]
     },
     {
@@ -373,7 +375,8 @@
       "reward_cards": [
         "beyond:fortune_booth",
         "beyond:fate_weaver",
-        "beyond:stack_the_deck"
+        "beyond:stack_the_deck",
+        "beyond:ringmaster_of_ruin"
       ]
     },
     {
@@ -498,7 +501,8 @@
       "reward_cards": [
         "beyond:weight_rack",
         "beyond:bareknuckle_bear",
-        "beyond:kettlebell_twins"
+        "beyond:kettlebell_twins",
+        "beyond:ringmaster_of_ruin"
       ]
     },
     {
@@ -623,7 +627,8 @@
       "reward_cards": [
         "beyond:spinning_wheel",
         "beyond:sword_box_magician",
-        "beyond:knife_rack"
+        "beyond:knife_rack",
+        "beyond:carousel_colossus"
       ]
     },
     {
@@ -872,7 +877,8 @@
       "reward_cards": [
         "beyond:high_wire",
         "beyond:catcher",
-        "beyond:double_somersault"
+        "beyond:double_somersault",
+        "beyond:calliope_colossus"
       ]
     },
     {
@@ -997,7 +1003,8 @@
       "reward_cards": [
         "beyond:old_bear_hugo",
         "beyond:great_maned_lion",
-        "beyond:lion_tamer"
+        "beyond:lion_tamer",
+        "beyond:lion_tamers_pride"
       ]
     },
     {
@@ -1122,7 +1129,8 @@
       "reward_cards": [
         "beyond:steam_organ",
         "beyond:sandman",
-        "beyond:cradle_song"
+        "beyond:cradle_song",
+        "beyond:calliope_colossus"
       ]
     },
     {
@@ -1247,7 +1255,8 @@
       "reward_cards": [
         "beyond:fire_pit",
         "beyond:smoke_ring_man",
-        "beyond:brazier_row"
+        "beyond:brazier_row",
+        "beyond:calliope_colossus"
       ]
     }
   ]

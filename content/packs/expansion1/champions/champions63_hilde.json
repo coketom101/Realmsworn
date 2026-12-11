@@ -123,7 +123,8 @@
       "reward_cards": [
         "expansion1:siege_tower",
         "expansion1:stonethrower",
-        "expansion1:siege_yard"
+        "expansion1:siege_yard",
+        "base:clockwork_juggernaut"
       ]
     }
   ]

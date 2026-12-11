@@ -119,7 +119,7 @@ func test_odran_kit_is_complete():
 	var ch = d.champions.get(X + "champ_odran", {})
 	check(not ch.is_empty(), "Odran is a champion")
 	check(d.cards.has(ch.get("card", "")) and d.cards[ch.get("card", "")].get("region", "") == "Frostmere", "in Frostmere")
-	var supports = d.cards.keys().filter(func(id): return str(d.cards[id].get("support_of", "")) == X + "champ_odran")
+	var supports = d.cards.keys().filter(func(id): return str(d.cards[id].get("support_of", "")) == X + "champ_odran" and not d.cards[id].get("own_big_unit", false))
 	check(supports.size() == 8, "eight support cards (%d)" % supports.size())
 	completed = true
 

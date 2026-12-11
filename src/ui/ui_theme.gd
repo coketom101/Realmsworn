@@ -8,14 +8,8 @@ const GOLD_DEEP = Color("#6e5222")
 const TEXT = Color("#ece6d6")
 const DIM = Color("#8f97b8")
 const FAINT = Color("#5a6390")
-const NAVY = Color(0.035, 0.055, 0.15, 0.90)
-const NAVY_LIGHT = Color(0.065, 0.10, 0.25, 0.95)
 const LINE = Color("#1f2b5e")
 const LINE_BRIGHT = Color("#3a4a8c")
-const PANEL = NAVY
-const PANEL_LIGHT = NAVY_LIGHT
-const SKY_TOP = Color("#03061a")
-const SKY_BOTTOM = Color("#0a0b24")
 # astralab-style page parts (measured from its screens, 2026-12-06): panel rims, button boxes, fields
 const RIM = Color(0.80, 0.82, 0.92, 0.30)       # a panel's pale rim
 const BOX_FILL = Color("#0c112a")               # a quiet button or unpicked choice box

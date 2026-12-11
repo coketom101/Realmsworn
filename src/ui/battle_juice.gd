@@ -569,7 +569,6 @@ static func _tag(layer, w, text, icon, color, at, punch, slot = 0, fs = 14, hold
 # badges that changed swell and glow with a ring in that colour as their new number shows.
 const STAT_Z = 9
 const STAT_HOLD = 0.9
-const STAT_UP = Color(0.55, 1.0, 0.6)
 const STAT_DOWN = Color(0.85, 0.55, 1.0)
 static func stat_burst(layer, w, dp, dh, at, up, region = ""):
 	var accent = RegionIcon.colour(region) if region != "" else UITheme.GOLD

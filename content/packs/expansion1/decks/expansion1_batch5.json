@@ -18,7 +18,7 @@
         "expansion1:siren_lantern": 2,
         "expansion1:turncoat_warden": 1,
         "expansion1:wisp_shepherd": 1,
-        "base:grave_tide_reaper": 1
+        "base:tournament_grand_champion": 1
       }
     },
     {
@@ -39,7 +39,7 @@
         "expansion1:hall_of_reflections": 1,
         "expansion1:mirror_squire": 1,
         "expansion1:silver_glass": 1,
-        "base:smugglers_admiral": 1
+        "expansion1:mirror_knight": 1
       }
     }
   ]

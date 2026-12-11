@@ -1697,31 +1697,45 @@
    "name": "Lantern Revenant",
    "type": "unit",
    "cost": 6,
-   "power": 5,
-   "health": 5,
+   "power": 6,
+   "health": 6,
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "card_played",
      "effects": [
       {
-       "op": "revive",
-       "count": 2,
-       "ephemeral": true
+       "op": "add_counter",
+       "counter": "harmony",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
       }
      ]
     }
    ],
-   "text": "When summoned: Revive 2 dead allies. They are Ephemeral.",
+   "text": "When you play a unit, add 1 Harmony and grant it +1|+1.",
    "rarity": "epic",
    "region": "Hollowfen",
    "subtypes": [
     "wraith"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_rosalind",
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:soul_toll",
@@ -1985,22 +1999,21 @@
      "effects": [
       {
        "op": "toss",
-       "amount": 3,
-       "conditions": [
-        {
-         "type": "compare",
-         "left": {
-          "count": "deck"
-         },
-         "op": ">",
-         "right": 8
-        }
-       ]
+       "amount": 3
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_keyword": "deep",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When summoned: Toss 3.",
+   "text": "When summoned: Toss 3. Your Deep allies get +2|+2 Everywhere.",
    "rarity": "epic",
    "region": "Saltspire",
    "subtypes": [
@@ -2259,25 +2272,31 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 2
+       "op": "create",
+       "card": "base:spark",
+       "count": 3
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "hand_spells",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to all enemies.",
+   "text": "When summoned: Create 3 Sparks. Your spells cost 1 less this round.",
    "rarity": "epic",
    "region": "Starweald",
    "subtypes": [
     "drake",
     "celestial"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_lio",
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:moonlit_insight",

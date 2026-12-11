@@ -34,7 +34,7 @@
         "beyond:moorside_chapel": 1,
         "beyond:rite_of_exorcism": 1,
         "beyond:blessed_water": 1,
-        "beyond:banshee_matriarch": 1
+        "beyond:asylum_keeper": 1
       }
     },
     {
@@ -52,7 +52,7 @@
         "beyond:rookery": 1,
         "beyond:unkindness_of_ravens": 1,
         "beyond:crow_scout": 1,
-        "beyond:banshee_matriarch": 1
+        "beyond:ghost_ship_captain": 1
       }
     },
     {
@@ -70,7 +70,7 @@
         "beyond:cathedral_roof": 1,
         "beyond:dawn_of_stone": 1,
         "beyond:cathedral_warden": 1,
-        "beyond:abomination_of_the_morgue": 1
+        "beyond:mourning_statue": 1
       }
     }
   ]

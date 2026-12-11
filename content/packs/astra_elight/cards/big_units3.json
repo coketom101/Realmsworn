@@ -50,29 +50,47 @@
    "cost": 7,
    "power": 5,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "round_start",
-     "effects": [
-      {
-       "op": "heal",
-       "target": "all_allies",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "Round Start: Heal all allies 2.",
    "rarity": "rare",
    "region": "Order of the Eternal Light",
    "subtypes": [
     "pilgrim"
    ],
-   "reward_pool": true,
+   "support_of": "astra_elight:champ_odile",
    "art": {
     "motif": "sun",
     "hue": 48
-   }
+   },
+   "keywords": [
+    "hallowed"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "hallowed",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "hallowed"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your allies Hallowed. Round Start: Hallowed allies get +1|+1.",
+   "own_big_unit": true
   },
   {
    "id": "astra_elight:templar_grandmaster",
@@ -156,31 +174,50 @@
    "power": 7,
    "health": 7,
    "keywords": [
-    "elusive"
+    "elusive",
+    "astra_elight:anoint"
    ],
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 3
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 2,
+       "health": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "hand_units",
+       "power": 1,
+       "health": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "anoints",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 3 to the strongest enemy.",
+   "text": "When summoned: Your units in hand get +2|+2. Round Start: Anoint them +1|+1.",
    "rarity": "epic",
    "region": "Order of the Eternal Light",
    "subtypes": [
     "celestial"
    ],
-   "reward_pool": true,
+   "support_of": "astra_elight:champ_celestine",
    "art": {
     "motif": "sun",
     "hue": 48
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "astra_elight:shieldwall_of_dawn",
@@ -189,30 +226,51 @@
    "cost": 7,
    "power": 6,
    "health": 9,
-   "abilities": [
-    {
-     "trigger": "ally_blocks",
-     "effects": [
-      {
-       "op": "grant_keyword",
-       "target": "event_unit",
-       "keyword": "barrier",
-       "duration": "round"
-      }
-     ]
-    }
-   ],
-   "text": "When an ally blocks, grant it Barrier this round.",
    "rarity": "rare",
    "region": "Order of the Eternal Light",
    "subtypes": [
     "templar"
    ],
-   "reward_pool": true,
+   "support_of": "astra_elight:champ_benedikt",
    "art": {
     "motif": "sun",
     "hue": 48
-   }
+   },
+   "keywords": [
+    "astra_elight:reliquary"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "astra_elight:lightforged_mace",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "barrier",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create 2 Lightforged Maces. Equip an ally: It gets Barrier and +1|+1.",
+   "own_big_unit": true
   },
   {
    "id": "astra_elight:sunlit_colossus",
@@ -226,27 +284,37 @@
    ],
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "heal",
-       "target": "own_nexus",
-       "amount": 2
+       "op": "summon",
+       "card": "astra_elight:unlit_beacon",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_countdown_completes",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "astra_elight:lantern_bearer"
       }
      ]
     }
    ],
-   "text": "Round End: Heal your Nexus 2.",
+   "text": "When summoned: Summon 2 Unlit Beacons. When a Beacon is lit, summon a Lantern Bearer.",
    "rarity": "rare",
    "region": "Order of the Eternal Light",
    "subtypes": [
     "celestial"
    ],
-   "reward_pool": true,
+   "support_of": "astra_elight:champ_lumen",
    "art": {
     "motif": "sun",
     "hue": 48
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

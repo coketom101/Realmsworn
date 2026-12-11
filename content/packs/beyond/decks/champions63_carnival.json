@@ -17,7 +17,7 @@
         "beyond:pin_prick": 2,
         "beyond:candy_floss_vendor": 1,
         "beyond:tie_a_string": 2,
-        "beyond:calliope_colossus": 1
+        "beyond:hall_of_mirrors_keeper": 1
       }
     },
     {
@@ -36,7 +36,7 @@
         "beyond:grand_finale": 2,
         "beyond:usher_of_the_ring": 2,
         "beyond:roll_up": 2,
-        "beyond:calliope_colossus": 1
+        "beyond:big_wheel_titan": 1
       }
     },
     {
@@ -55,7 +55,7 @@
         "beyond:lantern_medium": 2,
         "beyond:ill_omen": 1,
         "beyond:bead_curtain_lurker": 2,
-        "beyond:ringmaster_of_ruin": 1
+        "beyond:ghost_trapeze_troupe": 1
       }
     },
     {
@@ -74,7 +74,7 @@
         "beyond:feat_of_iron": 2,
         "beyond:iron_jaw": 2,
         "beyond:show_of_strength": 1,
-        "beyond:ringmaster_of_ruin": 1
+        "beyond:strongman_of_the_midway": 1
       }
     },
     {
@@ -93,7 +93,7 @@
         "beyond:masked_knife_master": 2,
         "beyond:sharpen": 2,
         "beyond:near_miss": 2,
-        "beyond:carousel_colossus": 1
+        "beyond:knife_thrower_duo": 1
       }
     },
     {
@@ -131,7 +131,7 @@
         "beyond:cannon_act": 2,
         "beyond:springboard_tumbler": 1,
         "beyond:safety_net": 2,
-        "beyond:calliope_colossus": 1
+        "beyond:tightrope_titan": 1
       }
     },
     {
@@ -150,7 +150,7 @@
         "beyond:beast_feeder": 2,
         "beyond:key_ring": 2,
         "beyond:dancing_bear": 1,
-        "beyond:lion_tamers_pride": 1
+        "beyond:great_maned_lion": 1
       }
     },
     {
@@ -169,7 +169,7 @@
         "beyond:steam_organ_golem": 2,
         "beyond:drowsy_air": 2,
         "beyond:carousel_horse": 1,
-        "beyond:calliope_colossus": 1
+        "beyond:hall_of_puppets": 1
       }
     },
     {
@@ -188,7 +188,7 @@
         "beyond:brimstone_barker": 2,
         "beyond:kindle": 2,
         "beyond:coal_walker": 1,
-        "beyond:calliope_colossus": 1
+        "beyond:cannonball_daredevil": 1
       }
     }
   ]

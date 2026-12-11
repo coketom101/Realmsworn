@@ -34,31 +34,43 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff",
-       "target": "other_allies",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
-      },
+       "op": "add_counter",
+       "counter": "annoyed",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
       {
-       "op": "draw",
-       "amount": 1
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_is_other"
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other allies +1|+1. Draw 1.",
+   "text": "When summoned: Add 2 Annoyed. When you summon another ally, it gets +1|+0.",
    "rarity": "epic",
    "region": "The Forgotten One",
    "subtypes": [
     "kin",
     "household"
    ],
-   "reward_pool": true,
+   "support_of": "forgotten:champ_tamlin",
    "art": {
     "motif": "lantern",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "forgotten:old_lighthouse_keeper",
@@ -69,27 +81,42 @@
    "health": 8,
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "round_start",
      "effects": [
       {
-       "op": "heal",
-       "target": "all_allies",
-       "amount": 2
+       "op": "study",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 3
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "Round End: Heal all allies 2.",
+   "text": "Round Start: Study the strongest enemy and deal 3 to it. Its keywords go in your Notebook.",
    "rarity": "rare",
    "region": "The Forgotten One",
    "subtypes": [
     "kin"
    ],
-   "reward_pool": true,
+   "support_of": "forgotten:champ_professor",
    "art": {
     "motif": "lantern",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "forgotten:allotment_giant",
@@ -100,17 +127,42 @@
    "health": 8,
    "abilities": [
     {
-     "trigger": "ally_survives_damage",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "heal",
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "kin",
+       "everywhere": true
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
        "target": "event_unit",
-       "amount": 2
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "kin"
+      },
+      {
+       "type": "event_is_other"
       }
      ]
     }
    ],
-   "text": "When an ally survives damage, heal it 2.",
+   "text": "Your Kin allies get +1|+1 Everywhere. When you summon a Kin ally, it gets +1|+0.",
    "rarity": "common",
    "region": "The Forgotten One",
    "subtypes": [

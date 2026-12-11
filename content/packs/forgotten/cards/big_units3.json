@@ -34,10 +34,9 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff_hand",
-       "cards": "hand_units",
-       "power": 1,
-       "health": 1
+       "op": "reduce_cost",
+       "cards": "hand_subtype:kin",
+       "amount": 1
       },
       {
        "op": "draw",
@@ -46,7 +45,7 @@
      ]
     }
    ],
-   "text": "When summoned: Your units in hand get +1|+1. Draw 1.",
+   "text": "When summoned: Kin cards in your hand cost 1 less. Draw 1.",
    "rarity": "rare",
    "region": "The Forgotten One",
    "subtypes": [
@@ -71,15 +70,17 @@
      "effects": [
       {
        "op": "buff",
-       "target": "other_allies",
-       "power": 0,
+       "target": "all_allies",
+       "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "with_subtype": "household",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round Start: Grant your other allies +0|+1.",
+   "text": "Round Start: Your Household allies get +1|+1 Everywhere.",
    "rarity": "common",
    "region": "The Forgotten One",
    "subtypes": [

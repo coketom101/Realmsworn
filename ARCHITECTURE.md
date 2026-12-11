@@ -65,3 +65,17 @@ champion, constellation, relic, item, encounter (phases/special rules), reward, 
 - Version backups are plain folder copies under user://packs/_backups/<id>/; restore and update always back up first, so every change can be undone.
 - Saves never store loaded-content state. Screens hide what is not loaded (relics show as empty slots) and refuse to resume a run with missing content instead of rewriting it.
 - Sandbox battles set config.sandbox; only then does Combat.apply accept sandbox actions, so they go through the same action history and replay. Sandbox battles do not touch profile records.
+
+## Refactor pass (2026-12-11)
+Behaviour stays the same in every step: same gameplay, saves and content/pack compatibility.
+- No dead code: tests/test_dead_code.py fails when a function, inner class or constant in src/ is named nowhere
+  else (scripts, tests, tools, scenes, content). Delete such code, or list a kept data vocabulary in its KEEP with a reason.
+- Tool output never lands in the project root: .gitignore drops stray `1920x1080`-style and `-flag` files.
+- Dev-tool scenarios live in src/dev/screen_scenarios.gd (named UI states for tools/screenshot.gd and the shot/check
+  tools, and the scripted demo moves of tools/anim_frames.gd). main.screenshot_setup() and main.fx_demo_step() load it
+  on first use and forward to it, so the game never parses it and every tool keeps calling main as before. Add new
+  scenarios there; it reaches main through `ui.<member>` and main's constants through `Main.<NAME>`.
+- Large screens are split into parts that load on first use, with the host keeping one-line forwarders for the
+  functions other code calls: menu_screens.gd -> relics_tab.gd (champion Relics tab, relic picker, builds) and
+  constellation_screen.gd (star map, star details, prestige). A part holds `ui` (main.gd, a Node) and reaches its host
+  through a getter (`m` -> ui.menus), so no RefCounted cycle keeps either alive.

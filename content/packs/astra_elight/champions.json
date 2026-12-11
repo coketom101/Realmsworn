@@ -125,7 +125,8 @@
         "astra_elight:elight_mark",
         "astra_elight:elight_protection",
         "astra_elight:elight_sacrifice",
-        "astra_elight:elight_throne"
+        "astra_elight:elight_throne",
+        "astra_elight:grand_pilgrimage"
       ]
     }
   ],

@@ -81,32 +81,87 @@
    "cost": 7,
    "power": 7,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "on_kill",
-     "effects": [
-      {
-       "op": "buff",
-       "target": "self",
-       "power": 2,
-       "health": 1,
-       "duration": "permanent"
-      }
-     ]
-    }
-   ],
-   "text": "When I kill a unit, I get +2|+1.",
    "rarity": "common",
    "region": "The Starfall",
    "subtypes": [
     "drone",
     "alien"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_nnel",
    "art": {
     "motif": "eye",
     "hue": 170
-   }
+   },
+   "keywords": [
+    "beyond:mutagen"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "tough",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "quick_attack",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "overwhelm",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "lifesteal",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "regeneration",
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "spellshield",
+          "duration": "permanent"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "add_counter",
+       "counter": "mutations",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When I kill a unit, your allies mutate: each gains a random keyword.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:psionic_overmind",
@@ -115,28 +170,42 @@
    "cost": 8,
    "power": 6,
    "health": 9,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "stun",
-       "target": "all_enemies"
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Stun all enemies.",
    "rarity": "epic",
    "region": "The Starfall",
    "subtypes": [
     "alien"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_ixa",
    "art": {
     "motif": "eye",
     "hue": 170
-   }
+   },
+   "keywords": [
+    "beyond:signal"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:signal_spire"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Signal Spire. Round Start: Advance your landmarks 1.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:graviton_lancer",
@@ -145,29 +214,61 @@
    "cost": 6,
    "power": 6,
    "health": 6,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 3
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Deal 3 to the strongest enemy.",
    "rarity": "rare",
    "region": "The Starfall",
    "subtypes": [
     "alien"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_ulshen",
    "art": {
     "motif": "eye",
     "hue": 170
-   }
+   },
+   "keywords": [
+    "beyond:study"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create_copy",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 2
+      },
+      {
+       "op": "create_copy",
+       "target": "weakest_enemy"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 2
+      },
+      {
+       "op": "add_counter",
+       "counter": "studied",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Copy the strongest and weakest enemy into hand. Each costs 2 less.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:symbiote_colossus",
@@ -185,25 +286,34 @@
      "effects": [
       {
        "op": "buff",
-       "target": "self",
+       "target": "strongest_other_ally",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
        "power": 1,
        "health": 1,
-       "duration": "permanent"
+       "duration": "permanent",
+       "with_keyword": "beyond:ascended"
       }
      ]
     }
    ],
-   "text": "Round Start: I get +1|+1.",
+   "text": "Round Start: Your strongest other ally gets +2|+0. Ascended allies get +1|+1.",
    "rarity": "rare",
    "region": "The Starfall",
    "subtypes": [
     "alien"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_aunee",
    "art": {
     "motif": "eye",
     "hue": 170
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:drone_carrier_mothership",
@@ -212,37 +322,40 @@
    "cost": 8,
    "power": 7,
    "health": 9,
-   "abilities": [
-    {
-     "trigger": "ally_summoned",
-     "effects": [
-      {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 2,
-       "health": 2,
-       "duration": "permanent"
-      }
-     ],
-     "conditions": [
-      {
-       "type": "event_card_subtype",
-       "subtype": "drone"
-      }
-     ]
-    }
-   ],
-   "text": "When you summon a Drone, grant it +2|+2.",
    "rarity": "rare",
    "region": "The Starfall",
    "subtypes": [
     "drone"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_vrell",
    "art": {
     "motif": "eye",
     "hue": 170
-   }
+   },
+   "keywords": [
+    "beyond:hive"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:spine_drone"
+      },
+      {
+       "op": "summon",
+       "card": "beyond:carapace_drone"
+      },
+      {
+       "op": "summon",
+       "card": "beyond:leech_drone"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Spine, a Carapace and a Leech Drone.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:star_eater",
@@ -256,24 +369,44 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "drain",
-       "target": "strongest_enemy",
-       "amount": 3
+       "op": "grant_keyword",
+       "target": "all_enemies",
+       "keyword": "beyond:infest",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:infest"
       }
      ]
     }
    ],
-   "text": "When summoned: Drain 3 from the strongest enemy.",
+   "text": "When summoned: Infest every enemy. When an Infested enemy dies, I get +2|+2.",
    "rarity": "epic",
    "region": "The Starfall",
    "subtypes": [
     "alien"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_seskra",
    "art": {
     "motif": "eye",
     "hue": 170
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:abductor_saucer",
@@ -283,30 +416,43 @@
    "power": 6,
    "health": 6,
    "keywords": [
-    "elusive"
+    "elusive",
+    "beyond:abduct"
    ],
    "abilities": [
     {
      "trigger": "on_nexus_strike",
      "effects": [
       {
-       "op": "draw",
-       "amount": 1
+       "op": "capture",
+       "target": "weakest_enemy",
+       "holder": "self"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "Nexus Strike: Draw 1.",
+   "text": "Nexus Strike: I capture the weakest enemy.",
    "rarity": "common",
    "region": "The Starfall",
    "subtypes": [
     "drone"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_quorra",
    "art": {
     "motif": "eye",
     "hue": 170
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:mountain_oni_brute",
@@ -431,29 +577,42 @@
    ],
    "abilities": [
     {
-     "trigger": "on_kill",
+     "trigger": "on_summon",
      "effects": [
       {
+       "op": "damage",
+       "target": "other_allies",
+       "amount": 1
+      },
+      {
        "op": "buff",
-       "target": "self",
+       "target": "other_allies",
        "power": 1,
-       "health": 1,
+       "health": 2,
        "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "pruned",
+       "amount": {
+        "count": "allies"
+       }
       }
      ]
     }
    ],
-   "text": "When I kill a unit, I get +1|+1.",
+   "text": "When summoned: Prune all your other allies.",
    "rarity": "common",
    "region": "The Moonward Isles",
    "subtypes": [
     "samurai"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_kenzo",
    "art": {
     "motif": "moon",
     "hue": 330
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:umibozu",
@@ -462,6 +621,19 @@
    "cost": 8,
    "power": 8,
    "health": 10,
+   "rarity": "rare",
+   "region": "The Moonward Isles",
+   "subtypes": [
+    "yokai"
+   ],
+   "support_of": "beyond:champ_hisoka",
+   "art": {
+    "motif": "moon",
+    "hue": 330
+   },
+   "keywords": [
+    "beyond:gust"
+   ],
    "abilities": [
     {
      "trigger": "on_summon",
@@ -471,23 +643,53 @@
        "target": "weakest_enemy"
       },
       {
-       "op": "draw",
+       "op": "recall",
+       "target": "weakest_enemy"
+      },
+      {
+       "op": "add_counter",
+       "counter": "gusted",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "recall",
+       "target": "weakest_enemy"
+      },
+      {
+       "op": "add_counter",
+       "counter": "gusted",
        "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Recall the weakest enemy. Draw 1.",
-   "rarity": "rare",
-   "region": "The Moonward Isles",
-   "subtypes": [
-    "yokai"
-   ],
-   "reward_pool": true,
-   "art": {
-    "motif": "moon",
-    "hue": 330
-   }
+   "text": "When summoned: Gust 2 enemies. Round Start: Gust the weakest enemy.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:temple_bell_monk",
@@ -496,29 +698,48 @@
    "cost": 6,
    "power": 4,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "round_start",
-     "effects": [
-      {
-       "op": "heal",
-       "target": "all_allies",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "Round Start: Heal all allies 2.",
    "rarity": "common",
    "region": "The Moonward Isles",
    "subtypes": [
     "samurai"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_hanae",
    "art": {
     "motif": "moon",
     "hue": 330
-   }
+   },
+   "keywords": [
+    "beyond:serenity"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "beyond:serenity",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "not",
+       "condition": {
+        "type": "counter_at_least",
+        "counter": "attacks_round",
+        "value": 1
+       }
+      }
+     ]
+    }
+   ],
+   "text": "Round End: If you didn't attack this round, draw 1 and grant your allies Serenity.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:thunder_drum_giant",
@@ -529,29 +750,40 @@
    "health": 9,
    "abilities": [
     {
-     "trigger": "on_attack",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff",
-       "target": "attacking_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "round"
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:drumbeat",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:drumbeat",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "Attack: Grant your other attacking allies +1|+0 this round.",
+   "text": "When summoned: Your allies gain 2 Drumbeat. Round Start: They gain 1 more.",
    "rarity": "rare",
    "region": "The Moonward Isles",
    "subtypes": [
     "yokai"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_daigo",
    "art": {
     "motif": "moon",
     "hue": 330
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:ink_dragon",
@@ -561,33 +793,32 @@
    "power": 6,
    "health": 8,
    "keywords": [
-    "elusive"
+    "elusive",
+    "beyond:inked"
    ],
    "abilities": [
     {
      "trigger": "spell_cast",
      "effects": [
       {
-       "op": "buff",
-       "target": "self",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
+       "op": "summon",
+       "card": "beyond:ink_sketch"
       }
      ]
     }
    ],
-   "text": "When you cast a spell, I get +1|+1.",
+   "text": "When you cast a spell, summon an Ink Sketch.",
    "rarity": "rare",
    "region": "The Moonward Isles",
    "subtypes": [
     "yokai"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_sumi",
    "art": {
     "motif": "moon",
     "hue": 330
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:shogunate_general",
@@ -605,24 +836,37 @@
      "effects": [
       {
        "op": "grant_keyword",
-       "target": "other_allies",
-       "keyword": "challenger",
+       "target": "all_allies",
+       "keyword": "beyond:duel",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_wins_duel",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 1,
        "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other allies Challenger.",
+   "text": "When summoned: Grant your allies Duel. When an ally wins a duel, it gets +2|+1.",
    "rarity": "epic",
    "region": "The Moonward Isles",
    "subtypes": [
     "samurai"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_tomoe",
    "art": {
     "motif": "moon",
     "hue": 330
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:moon_rabbit_sage",
@@ -631,28 +875,49 @@
    "cost": 6,
    "power": 5,
    "health": 7,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "draw",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Draw 2.",
    "rarity": "common",
    "region": "The Moonward Isles",
    "subtypes": [
     "yokai"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_chiyo",
    "art": {
     "motif": "moon",
     "hue": 330
-   }
+   },
+   "keywords": [
+    "beyond:blossom"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:petal_spirit",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:blossom"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon 3 Petal Spirits. A Blossom ally dies: Deal 1 to the strongest enemy.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:rooftop_guardian_mecha",
@@ -743,15 +1008,16 @@
    "power": 6,
    "health": 7,
    "keywords": [
-    "quick_attack"
+    "quick_attack",
+    "beyond:momentum"
    ],
    "abilities": [
     {
-     "trigger": "on_attack",
+     "trigger": "card_played",
      "effects": [
       {
        "op": "buff",
-       "target": "attacking_allies",
+       "target": "all_allies",
        "power": 1,
        "health": 0,
        "duration": "round"
@@ -759,17 +1025,18 @@
      ]
     }
    ],
-   "text": "Attack: Grant your other attacking allies +1|+0 this round.",
+   "text": "When you play a card, grant your allies +1|+0 this round.",
    "rarity": "common",
    "region": "Hikari Academy",
    "subtypes": [
     "student"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_koharu",
    "art": {
     "motif": "spiral",
     "hue": 300
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:science_club_titan",
@@ -778,29 +1045,46 @@
    "cost": 8,
    "power": 7,
    "health": 9,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Deal 2 to all enemies.",
    "rarity": "epic",
    "region": "Hikari Academy",
    "subtypes": [
     "mecha"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_takumi",
    "art": {
     "motif": "spiral",
     "hue": 300
-   }
+   },
+   "keywords": [
+    "beyond:pilot"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:assault_frame"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create an Assault Frame that costs 2 less. Equip an ally: Draw 1.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:library_witch",
@@ -811,29 +1095,39 @@
    "health": 9,
    "abilities": [
     {
-     "trigger": "spell_cast",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "draw",
-       "amount": 1
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "beyond:seal",
+       "duration": "permanent"
       }
-     ],
-     "restriction": {
-      "per_round": 1
-     }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "newest_hand_card",
+       "amount": 2
+      }
+     ]
     }
    ],
-   "text": "When you cast a spell, draw 1. (Once a round.)",
+   "text": "When summoned: Grant your allies Seal. Round Start: Your newest card costs 2 less.",
    "rarity": "rare",
    "region": "Hikari Academy",
    "subtypes": [
     "student"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_hoshi",
    "art": {
     "motif": "spiral",
     "hue": 300
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:transfer_mecha_pilot",
@@ -915,29 +1209,45 @@
    "health": 9,
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff",
+       "op": "grant_keyword",
        "target": "other_allies",
-       "power": 1,
-       "health": 1,
+       "keyword": "beyond:rewind",
        "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:rewind"
       }
      ]
     }
    ],
-   "text": "Round End: Grant your other allies +1|+1.",
+   "text": "When summoned: Grant other allies Rewind. When one dies, deal 2 to the strongest enemy.",
    "rarity": "epic",
    "region": "Hikari Academy",
    "subtypes": [
     "mecha"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_tokiko",
    "art": {
     "motif": "spiral",
     "hue": 300
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:delinquent_boss",
@@ -951,23 +1261,53 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "stun",
-       "target": "strongest_enemy"
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:detention",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "beyond:detention",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "detentions",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:detention",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "detentions",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Stun the strongest enemy.",
+   "text": "When summoned: Give the strongest and weakest enemy Detention. Attack: The strongest too.",
    "rarity": "rare",
    "region": "Hikari Academy",
    "subtypes": [
     "student"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_ayame",
    "art": {
     "motif": "spiral",
     "hue": 300
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:festival_lion_dancer",
@@ -976,34 +1316,42 @@
    "cost": 7,
    "power": 6,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "buff_hand",
-       "cards": "hand_units",
-       "power": 1,
-       "health": 1
-      },
-      {
-       "op": "draw",
-       "amount": 1
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Your units in hand get +1|+1. Draw 1.",
    "rarity": "rare",
    "region": "Hikari Academy",
    "subtypes": [
     "student"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_reiko",
    "art": {
     "motif": "spiral",
     "hue": 300
-   }
+   },
+   "keywords": [
+    "beyond:council"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:council_treasurer",
+       "count": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:council",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon 2 Council Treasurers. Your Council allies get +1|+1 Everywhere.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:prototype_super_mecha",
@@ -1017,26 +1365,36 @@
    ],
    "abilities": [
     {
-     "trigger": "on_nexus_strike",
+     "trigger": "round_start",
      "effects": [
       {
-       "op": "draw",
-       "amount": 1
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "beyond:promote",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
       }
      ]
     }
    ],
-   "text": "Nexus Strike: Draw 1.",
+   "text": "Round Start: Grant your allies Promote and +1|+0 this round.",
    "rarity": "common",
    "region": "Hikari Academy",
    "subtypes": [
     "mecha"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_rin",
    "art": {
     "motif": "spiral",
     "hue": 300
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:canyon_thunderbird",
@@ -1092,32 +1450,123 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 2,
-       "health": 1,
-       "duration": "permanent",
-       "with_subtype": "lawman",
-       "everywhere": true
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "create",
+          "card": "beyond:bitter_tonic"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "beyond:sweet_tonic"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "beyond:fizzy_tonic"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "beyond:smoky_tonic"
+         }
+        ]
+       ]
       },
       {
-       "op": "draw",
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "create",
+          "card": "beyond:bitter_tonic"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "beyond:sweet_tonic"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "beyond:fizzy_tonic"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "beyond:smoky_tonic"
+         }
+        ]
+       ]
+      },
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "create",
+          "card": "beyond:bitter_tonic"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "beyond:sweet_tonic"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "beyond:fizzy_tonic"
+         }
+        ],
+        [
+         {
+          "op": "create",
+          "card": "beyond:smoky_tonic"
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
        "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "tonic"
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your Lawmen Everywhere +2|+1. Draw 1.",
+   "text": "When summoned: Brew 3 times. When you play a Tonic, deal 1 to the strongest enemy.",
    "rarity": "epic",
    "region": "The Ashfall Frontier",
    "subtypes": [
     "lawman"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_hettie",
    "art": {
     "motif": "sun",
     "hue": 25
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:train_robber_gang",
@@ -1126,36 +1575,42 @@
    "cost": 7,
    "power": 7,
    "health": 7,
-   "abilities": [
-    {
-     "trigger": "on_nexus_strike",
-     "effects": [
-      {
-       "op": "draw",
-       "amount": 1
-      },
-      {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent",
-       "with_subtype": "outlaw"
-      }
-     ]
-    }
-   ],
-   "text": "Nexus Strike: Draw 1. Grant your Outlaws +1|+0.",
    "rarity": "rare",
    "region": "The Ashfall Frontier",
    "subtypes": [
     "outlaw"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_wren",
    "art": {
     "motif": "sun",
     "hue": 25
-   }
+   },
+   "keywords": [
+    "beyond:stampede"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:wild_mustang",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "on_nexus_strike",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:wild_mustang"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon 2 Wild Mustangs. Nexus Strike: Summon another.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:circuit_judge",
@@ -1164,32 +1619,43 @@
    "cost": 8,
    "power": 6,
    "health": 9,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "stun",
-       "target": "strongest_enemy"
-      },
-      {
-       "op": "stun",
-       "target": "strongest_enemy"
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Stun the two strongest enemies.",
    "rarity": "epic",
    "region": "The Ashfall Frontier",
    "subtypes": [
     "lawman"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_ezra",
    "art": {
     "motif": "sun",
     "hue": 25
-   }
+   },
+   "keywords": [
+    "beyond:lockup"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "capture",
+       "target": "strongest_enemy",
+       "holder": "self"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: I also capture the strongest enemy until I leave play.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:prospector_giant",
@@ -1198,29 +1664,51 @@
    "cost": 6,
    "power": 6,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "round_end",
-     "effects": [
-      {
-       "op": "heal",
-       "target": "own_nexus",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "Round End: Heal your Nexus 2.",
    "rarity": "common",
    "region": "The Ashfall Frontier",
    "subtypes": [
     "outlaw"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_jed",
    "art": {
     "motif": "sun",
     "hue": 25
-   }
+   },
+   "keywords": [
+    "beyond:prospect"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:gold_nugget",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "beyond:gold_nugget"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create 2 Gold Nuggets. When you play a Gold Nugget, allies get +1|+1.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:sharpshooter_on_the_ridge",
@@ -1229,29 +1717,39 @@
    "cost": 6,
    "power": 6,
    "health": 7,
-   "abilities": [
-    {
-     "trigger": "round_start",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 1
-      }
-     ]
-    }
-   ],
-   "text": "Round Start: Deal 1 to the strongest enemy.",
    "rarity": "rare",
    "region": "The Ashfall Frontier",
    "subtypes": [
     "lawman"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_mae",
    "art": {
     "motif": "sun",
     "hue": 25
-   }
+   },
+   "keywords": [
+    "beyond:quickdraw"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:quickdraw"
+      }
+     ]
+    }
+   ],
+   "text": "When you summon a Quickdraw ally, deal 2 to the weakest enemy.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:ghost_town_marshal",
@@ -1265,27 +1763,53 @@
    ],
    "abilities": [
     {
-     "trigger": "on_kill",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "heal",
-       "target": "own_nexus",
-       "amount": 3
+       "op": "grant_keyword",
+       "target": "all_enemies",
+       "keyword": "beyond:bounty",
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_enemies",
+       "keyword": "vulnerable",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:bounty"
       }
      ]
     }
    ],
-   "text": "When I kill a unit, heal your Nexus 3.",
+   "text": "When summoned: Bounty every enemy. When a Bounty enemy dies, I get +1|+1.",
    "rarity": "rare",
    "region": "The Ashfall Frontier",
    "subtypes": [
     "lawman"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_ada",
    "art": {
     "motif": "sun",
     "hue": 25
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:cattle_baron",
@@ -1299,28 +1823,37 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff",
-       "target": "other_allies",
-       "power": 2,
-       "health": 2,
-       "duration": "permanent",
-       "with_subtype": "beast",
-       "everywhere": true
+       "op": "add_stacks",
+       "target": "all_enemies",
+       "keyword": "beyond:venom",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_enemy",
+       "keyword": "beyond:venom",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Beasts Everywhere +2|+2.",
+   "text": "When summoned: Give every enemy 2 Venom. Round Start: Give the strongest enemy 1 Venom.",
    "rarity": "epic",
    "region": "The Ashfall Frontier",
    "subtypes": [
     "outlaw"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_odessa",
    "art": {
     "motif": "sun",
     "hue": 25
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:saloon_brawler",
@@ -1331,29 +1864,40 @@
    "health": 7,
    "abilities": [
     {
-     "trigger": "on_survive_damage",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff",
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:rounds",
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "add_stacks",
        "target": "self",
-       "power": 2,
-       "health": 0,
-       "duration": "permanent"
+       "keyword": "beyond:rounds",
+       "amount": 2
       }
      ]
     }
    ],
-   "text": "When I survive damage, I get +2|+0.",
+   "text": "When summoned: Grant your allies 3 Rounds. Round Start: I gain 2 Rounds.",
    "rarity": "common",
    "region": "The Ashfall Frontier",
    "subtypes": [
     "outlaw"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_silas",
    "art": {
     "motif": "sun",
     "hue": 25
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:cathedral_gargoyle",
@@ -1435,32 +1979,45 @@
    "cost": 8,
    "power": 8,
    "health": 10,
-   "abilities": [
-    {
-     "trigger": "ally_dies",
-     "effects": [
-      {
-       "op": "buff",
-       "target": "self",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
-      }
-     ]
-    }
-   ],
-   "text": "When an ally dies, I get +1|+1.",
    "rarity": "rare",
    "region": "The Gaslit Veil",
    "subtypes": [
     "construct",
     "phantom"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_linnet",
    "art": {
     "motif": "lantern",
     "hue": 260
-   }
+   },
+   "keywords": [
+    "beyond:gift"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:cursed_doll",
+       "side": "enemy",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:cursed_doll",
+       "side": "enemy"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Give the enemy 2 Cursed Dolls. Round Start: Give them another.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:vampire_count",
@@ -1470,31 +2027,40 @@
    "power": 6,
    "health": 7,
    "keywords": [
-    "lifesteal"
+    "lifesteal",
+    "beyond:embrace"
    ],
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "drain",
-       "target": "strongest_enemy",
-       "amount": 3
+       "op": "kill",
+       "target": "weakest_enemy_follower"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "ephemeral"
       }
      ]
     }
    ],
-   "text": "When summoned: Drain 3 from the strongest enemy.",
+   "text": "When summoned: Kill the weakest enemy follower. Ephemeral allies get +2|+1.",
    "rarity": "epic",
    "region": "The Gaslit Veil",
    "subtypes": [
     "phantom"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_morwen",
    "art": {
     "motif": "lantern",
     "hue": 260
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:monster_hunter_order",
@@ -1513,28 +2079,26 @@
        "amount": 2
       },
       {
-       "op": "buff",
+       "op": "grant_keyword",
        "target": "all_allies",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent",
-       "with_subtype": "hunter",
-       "everywhere": true
+       "keyword": "beyond:clue",
+       "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to the strongest enemy. Grant your Hunters Everywhere +1|+1.",
+   "text": "When summoned: Deal 2 to the strongest enemy. Grant your allies Clue.",
    "rarity": "rare",
    "region": "The Gaslit Veil",
    "subtypes": [
     "hunter"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_thale",
    "art": {
     "motif": "lantern",
     "hue": 260
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:headless_rider",
@@ -1578,33 +2142,44 @@
    "power": 8,
    "health": 7,
    "keywords": [
-    "regeneration"
+    "regeneration",
+    "beyond:feral"
    ],
    "abilities": [
     {
-     "trigger": "on_kill",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff",
-       "target": "self",
-       "power": 2,
-       "health": 0,
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "beyond:feral",
        "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "other_allies",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When I kill a unit, I get +2|+0.",
+   "text": "When summoned: Grant your allies Feral. Round Start: Deal 1 to your other allies.",
    "rarity": "common",
    "region": "The Gaslit Veil",
    "subtypes": [
     "beast"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_edmund",
    "art": {
     "motif": "lantern",
     "hue": 260
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:ghost_ship_captain",
@@ -1614,31 +2189,43 @@
    "power": 7,
    "health": 8,
    "keywords": [
-    "elusive"
+    "elusive",
+    "beyond:carrion"
    ],
    "abilities": [
     {
-     "trigger": "round_end",
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:carrion_crow",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
      "effects": [
       {
        "op": "damage",
-       "target": "all_enemies",
+       "target": "enemy_nexus",
        "amount": 1
       }
      ]
     }
    ],
-   "text": "Round End: Deal 1 to all enemies.",
+   "text": "When summoned: Summon 2 Carrion Crows. When an enemy dies, deal 1 to their Nexus.",
    "rarity": "epic",
    "region": "The Gaslit Veil",
    "subtypes": [
     "phantom"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_nell",
    "art": {
     "motif": "lantern",
     "hue": 260
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:carrion_flock",
@@ -1677,29 +2264,41 @@
    "cost": 6,
    "power": 6,
    "health": 9,
-   "abilities": [
-    {
-     "trigger": "ally_blocks",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "event_unit",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "When an ally blocks, deal 2 to the attacker.",
    "rarity": "rare",
    "region": "The Gaslit Veil",
    "subtypes": [
     "hunter"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_lucan",
    "art": {
     "motif": "lantern",
     "hue": 260
-   }
+   },
+   "keywords": [
+    "beyond:sanctify"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "silence",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_keyword": "beyond:sanctify",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Silence the strongest enemy. Your Sanctify allies get +2|+2 Everywhere.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:mourning_statue",
@@ -1713,27 +2312,39 @@
    ],
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "heal",
+       "op": "grant_keyword",
        "target": "all_allies",
+       "keyword": "beyond:vigil",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_blocks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
        "amount": 2
       }
      ]
     }
    ],
-   "text": "Round Start: Heal all allies 2.",
+   "text": "When summoned: Grant allies Vigil. When an ally blocks, deal 2 to the strongest enemy.",
    "rarity": "rare",
    "region": "The Gaslit Veil",
    "subtypes": [
     "construct"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_grimwald",
    "art": {
     "motif": "lantern",
     "hue": 260
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:mad_inventor_creation",
@@ -1742,34 +2353,37 @@
    "cost": 8,
    "power": 9,
    "health": 9,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 2
-      },
-      {
-       "op": "damage",
-       "target": "other_allies",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Deal 2 to all other units.",
    "rarity": "epic",
    "region": "The Gaslit Veil",
    "subtypes": [
     "construct"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_pike",
    "art": {
     "motif": "lantern",
     "hue": 260
-   }
+   },
+   "keywords": [
+    "beyond:salvage"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "spare_parts",
+       "amount": 4
+      },
+      {
+       "op": "summon",
+       "card": "beyond:patchwork_horror"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Add 4 Spare Parts and summon a Patchwork Horror.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:sphinx_of_the_gate",
@@ -1822,34 +2436,42 @@
    "health": 8,
    "abilities": [
     {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "all_allies",
+       "keyword": "beyond:sandglass",
+       "amount": 2
+      }
+     ]
+    },
+    {
      "trigger": "round_start",
      "effects": [
       {
-       "op": "heal",
+       "op": "add_stacks",
        "target": "all_allies",
-       "amount": 1
-      },
-      {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent"
+       "keyword": "beyond:sandglass",
+       "amount": 1,
+       "with_keyword": "beyond:sandglass",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round Start: Heal all allies 1 and grant them +1|+0.",
+   "text": "When summoned: Grant allies Everywhere 2 Sandglass. Round Start: Sandglass allies gain 1.",
    "rarity": "epic",
    "region": "The Gilded Necropolis",
    "subtypes": [
     "acolyte"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_ourin",
    "art": {
     "motif": "sun",
     "hue": 42
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:mummy_lord",
@@ -1858,28 +2480,42 @@
    "cost": 8,
    "power": 7,
    "health": 9,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "revive",
-       "count": 2
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Revive your 2 most recently dead allies.",
    "rarity": "epic",
    "region": "The Gilded Necropolis",
    "subtypes": [
     "mummy"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_mereku",
    "art": {
     "motif": "sun",
     "hue": 42
-   }
+   },
+   "keywords": [
+    "beyond:canopic"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:canopic_jar",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:canopic_jar"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create 2 Canopic Jars. When an ally dies, create a Canopic Jar.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:scarab_swarm_colossus",
@@ -1890,27 +2526,46 @@
    "health": 8,
    "abilities": [
     {
-     "trigger": "on_survive_damage",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 1
+       "op": "summon",
+       "card": "beyond:sacred_scarab",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "beyond:sacred_scarab"
       }
      ]
     }
    ],
-   "text": "When I survive damage, deal 1 to all enemies.",
+   "text": "When summoned: Summon 3 Sacred Scarabs. When a Scarab dies, I get +1|+1.",
    "rarity": "rare",
    "region": "The Gilded Necropolis",
    "subtypes": [
     "vermin"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_takharu",
    "art": {
     "motif": "sun",
     "hue": 42
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:temple_cat_matriarch",
@@ -1985,30 +2640,42 @@
    "power": 7,
    "health": 7,
    "keywords": [
-    "quick_attack"
+    "quick_attack",
+    "beyond:pounce"
    ],
    "abilities": [
     {
-     "trigger": "on_kill",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "draw",
-       "amount": 1
+       "op": "summon",
+       "card": "beyond:temple_kitten",
+       "count": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:pounce",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "When I kill a unit, draw 1.",
+   "text": "When summoned: Summon 2 Temple Kittens. Your Pounce allies get +1|+1 Everywhere.",
    "rarity": "rare",
    "region": "The Gilded Necropolis",
    "subtypes": [
     "sentinel"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_abaket",
    "art": {
     "motif": "sun",
     "hue": 42
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:sandstorm_djinn",
@@ -2018,30 +2685,50 @@
    "power": 6,
    "health": 8,
    "keywords": [
-    "elusive"
+    "elusive",
+    "beyond:shroud"
    ],
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "round_start",
      "effects": [
       {
-       "op": "stun",
-       "target": "strongest_enemy"
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -2,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "shrouded",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Stun the strongest enemy.",
+   "text": "Round Start: Shroud the strongest enemy: it gets -2|-0 for good.",
    "rarity": "rare",
    "region": "The Gilded Necropolis",
    "subtypes": [
     "sentinel"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_ashenti",
    "art": {
     "motif": "sun",
     "hue": 42
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:eternal_pharaoh",
@@ -2050,37 +2737,37 @@
    "cost": 8,
    "power": 8,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "buff",
-       "target": "other_allies",
-       "power": 1,
-       "health": 1,
-       "duration": "permanent"
-      },
-      {
-       "op": "grant_keyword",
-       "target": "other_allies",
-       "keyword": "tough",
-       "duration": "permanent"
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Grant your other allies +1|+1 and Tough.",
    "rarity": "epic",
    "region": "The Gilded Necropolis",
    "subtypes": [
     "mummy"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_nebkhet",
    "art": {
     "motif": "sun",
     "hue": 42
-   }
+   },
+   "keywords": [
+    "beyond:monument"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:guardian_statue"
+      },
+      {
+       "op": "summon",
+       "card": "beyond:little_obelisk",
+       "count": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Guardian Statue and 2 Little Obelisks.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:embalmers_guild",
@@ -2089,30 +2776,38 @@
    "cost": 6,
    "power": 6,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "ally_dies",
-     "effects": [
-      {
-       "op": "heal",
-       "target": "own_nexus",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "When an ally dies, heal your Nexus 2.",
    "rarity": "common",
    "region": "The Gilded Necropolis",
    "subtypes": [
     "mummy",
     "acolyte"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_teremun",
    "art": {
     "motif": "sun",
     "hue": 42
-   }
+   },
+   "keywords": [
+    "beyond:tithe"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "shatter_gem",
+       "amount": 1
+      },
+      {
+       "op": "tax",
+       "cards": "hand",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Shatter an enemy mana gem. Cards in the enemy's hand cost 1 more.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:obelisk_warden",
@@ -2121,13 +2816,35 @@
    "cost": 8,
    "power": 6,
    "health": 11,
+   "rarity": "rare",
+   "region": "The Gilded Necropolis",
+   "subtypes": [
+    "sentinel"
+   ],
+   "support_of": "beyond:champ_hekau",
+   "art": {
+    "motif": "sun",
+    "hue": 42
+   },
+   "keywords": [
+    "beyond:riddle"
+   ],
    "abilities": [
     {
-     "trigger": "ally_blocks",
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "foresee",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "foreseen",
      "effects": [
       {
        "op": "buff",
-       "target": "event_unit",
+       "target": "self",
        "power": 1,
        "health": 1,
        "duration": "permanent"
@@ -2135,17 +2852,8 @@
      ]
     }
    ],
-   "text": "When an ally blocks, grant it +1|+1.",
-   "rarity": "rare",
-   "region": "The Gilded Necropolis",
-   "subtypes": [
-    "sentinel"
-   ],
-   "reward_pool": true,
-   "art": {
-    "motif": "sun",
-    "hue": 42
-   }
+   "text": "Round Start: Foresee 2. When you Foresee, I get +1|+1.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:carousel_stallion",
@@ -2177,29 +2885,36 @@
    "health": 7,
    "abilities": [
     {
-     "trigger": "on_attack",
+     "trigger": "on_summon",
      "effects": [
       {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "beyond:strongman",
+       "duration": "permanent"
+      },
+      {
        "op": "buff",
-       "target": "self",
+       "target": "all_allies",
        "power": 0,
-       "health": 3,
-       "duration": "round"
+       "health": 2,
+       "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "Attack: I get +0|+3 this round.",
+   "text": "When summoned: Grant your allies Strongman and +0|+2.",
    "rarity": "common",
    "region": "The Hollow Carnival",
    "subtypes": [
     "performer"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_otto",
    "art": {
     "motif": "mirror",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:ringmaster_supreme",
@@ -2243,32 +2958,55 @@
    "cost": 7,
    "power": 6,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "stun",
-       "target": "strongest_enemy"
-      },
-      {
-       "op": "draw",
-       "amount": 1
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Stun the strongest enemy. Draw 1.",
    "rarity": "rare",
    "region": "The Hollow Carnival",
    "subtypes": [
     "toy"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_calliope",
    "art": {
     "motif": "mirror",
     "hue": 0
-   }
+   },
+   "keywords": [
+    "beyond:lullaby"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_enemies",
+       "keyword": "beyond:asleep",
+       "duration": "permanent"
+      },
+      {
+       "op": "stun",
+       "target": "all_enemies"
+      },
+      {
+       "op": "add_counter",
+       "counter": "lulled",
+       "amount": {
+        "count": "enemies"
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Put every enemy to Sleep.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:big_wheel_titan",
@@ -2277,29 +3015,44 @@
    "cost": 8,
    "power": 8,
    "health": 10,
-   "abilities": [
-    {
-     "trigger": "round_end",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 1
-      }
-     ]
-    }
-   ],
-   "text": "Round End: Deal 1 to all enemies.",
    "rarity": "rare",
    "region": "The Hollow Carnival",
    "subtypes": [
     "toy"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_corvo",
    "art": {
     "motif": "mirror",
     "hue": 0
-   }
+   },
+   "keywords": [
+    "beyond:spotlight"
+   ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "balloon",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "balloon_pops",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Release 2 Balloons. When a Balloon pops, allies get +1|+0 this round.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:knife_thrower_duo",
@@ -2308,34 +3061,33 @@
    "cost": 6,
    "power": 6,
    "health": 6,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 2
-      },
-      {
-       "op": "damage",
-       "target": "weakest_enemy",
-       "amount": 1
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Deal 2 to the strongest enemy and 1 to the weakest.",
    "rarity": "rare",
    "region": "The Hollow Carnival",
    "subtypes": [
     "performer"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_vesper",
    "art": {
     "motif": "mirror",
     "hue": 0
-   }
+   },
+   "keywords": [
+    "beyond:knives"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:thrown_knife",
+       "count": 3
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create 3 Thrown Knives.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:mountain_drake_elder",
@@ -2365,28 +3117,42 @@
    "cost": 7,
    "power": 6,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "draw",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Draw 2.",
    "rarity": "rare",
    "region": "The Drake Clans",
    "subtypes": [
     "drake"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_durga",
    "art": {
     "motif": "flame",
     "hue": 0
-   }
+   },
+   "keywords": [
+    "beyond:scaled"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "beyond:drakescale_mail",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create 2 Drakescale Mails. When you equip an ally, draw 1.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:storm_drake_rider",
@@ -2396,30 +3162,39 @@
    "power": 7,
    "health": 7,
    "keywords": [
-    "elusive"
+    "elusive",
+    "beyond:wingborne"
    ],
    "abilities": [
     {
-     "trigger": "on_nexus_strike",
+     "trigger": "ally_strikes_nexus",
      "effects": [
       {
-       "op": "summon",
-       "card": "beyond:ember_whelp"
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:wingborne"
       }
      ]
     }
    ],
-   "text": "Nexus Strike: Summon an Ember Whelp.",
+   "text": "When a Wingborne ally strikes the enemy Nexus, deal 2 to the strongest enemy.",
    "rarity": "rare",
    "region": "The Drake Clans",
    "subtypes": [
     "rider"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_tavi",
    "art": {
     "motif": "flame",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:clanfather_of_flame",
@@ -2433,28 +3208,37 @@
      "trigger": "on_summon",
      "effects": [
       {
+       "op": "summon",
+       "card": "beyond:fledgling_rider",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_grafted",
+     "effects": [
+      {
        "op": "buff",
-       "target": "other_allies",
-       "power": 2,
-       "health": 2,
-       "duration": "permanent",
-       "with_subtype": "drake",
-       "everywhere": true
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other Drakes Everywhere +2|+2.",
+   "text": "When summoned: Summon 2 Fledgling Riders. When an ally takes a rider, it gets +1|+1.",
    "rarity": "epic",
    "region": "The Drake Clans",
    "subtypes": [
     "drake"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_kestrel",
    "art": {
     "motif": "flame",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

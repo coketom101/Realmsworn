@@ -120,7 +120,8 @@
         "base:syn_lockdown"
       ],
       "reward_cards": [
-        "beyond:lock_them_up"
+        "beyond:lock_them_up",
+        "beyond:iron_horse_marshal"
       ]
     },
     {
@@ -243,7 +244,8 @@
         "base:syn_removal"
       ],
       "reward_cards": [
-        "beyond:fuse_runner"
+        "beyond:fuse_runner",
+        "beyond:outlaw_king"
       ]
     },
     {
@@ -367,7 +369,8 @@
       ],
       "reward_cards": [
         "base:bolt",
-        "beyond:claim_jump"
+        "beyond:claim_jump",
+        "beyond:outlaw_king"
       ]
     }
   ]

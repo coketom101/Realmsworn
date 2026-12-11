@@ -4412,3 +4412,33 @@ band   kind    cards  items  made for it
 - Balanced enemies step: 1-2 star roads enemy stats/effects x1.3, 3-4 stars x1.1, 5-6 stars x1.07 (normal 97.9% -> 84.7%, mid 91.7% -> 87.5%, hardest 59.2% unchanged).
 - The Ascent (Thomas chose harder roads): a win at Ascent n opens the next level only on a road from Ascent.ROADS (3 stars to A5, 5 to A10, 7 to A15, Nightmares from A16). Nexus levels are percent now (A1 +10%, A7 +20% and units/effects +10%, A17 +30% and +10%; mutators `enemy_nexus_percent`, `enemy_power_percent`), A19 adds one more effect to the final boss only (`final_effects`), so a Nightmare's first mid-boss is no longer the wall at A19-20.
 - Report: docs/balance/ascent_bonds_phases_2026-12-11.md. Tests tests/suites/ascent.gd.
+## Story event scene paintings (2026-12-11)
+- Every story event of tools/events_batch2.py (95: 62 base, 33 in the packs) has its own painted scene,
+  art/scenes/<pack>--story_<key>.jpg (960 wide), instead of borrowing a regional painting. Prompts in
+  tools/art/event_scenes.py (one hand-written scene per event + the region's land and style from region_art.py; Hikari
+  Academy in the anime style), list tools/art/art_list/event_scenes.csv. OpenAI medium 1536x1024, $3.31.
+- events_batch2.event() points `art` at the event's own picture when the file exists. Phone art pack: scenes are shrunk
+  to 768 wide (stage_project.MOBILE_WIDTH["scenes"], about +3.6 MB).
+- tests/test_event_scenes.py: every story event has a SCENES row, its picture and uses it; the csv is up to date.
+
+## Smaller phone art pack: plain WebP files (2026-12-11)
+- The phone art pack had reached 97.7 MB (11,778 pictures), close to the 100 MB line. Its pictures were Godot imports
+  (an .import file plus a texture from Godot's WebP encoder), about 1.16 x the size of the same pictures as WebP files
+  plus 0.5 kB a picture.
+- tools/android/stage_project.py --split-art now writes the pack's pictures as plain WebP files (Pillow, same phone
+  widths and quality 50, method 6) in .gdignore'd folders; tools/android/make_art_pack.gd packs any picture without
+  an .import as it is; the game reads them with ArtFolder.load_image (FileAccess), the PC art folder's path, and
+  decodes them on worker threads straight away. Keyword icons (in the APK) and ART=inside builds keep the imports.
+- Measured: 78.3 MB for 11,926 pictures (was 97.7 MB); with the 95 story event scenes merged the same day (768 wide,
+  3.5 MB) about 81 MB. Side-by-side crops at 3x zoom show no difference from the old
+  pack (PSNR against the shrunk source 29.3 dB, was 29.6). Older packs with imported textures still load.
+- Tests: tests/test_android.py (plain staging), tests/suites/plain_art_pack.gd (a mounted pack of plain WebP files is
+  found, read and drawn).
+
+## Champion big units (2026-12-11)
+Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw 2"; they should be strong and unique to their champion. `tools/big_units_signature.py` rewrites them in place from one design module per pack (tools/big_signature/). 245 designs:
+- Base game 98 (PR 334): two for each of the 40 base champions, 18 regional archetype pool cards.
+- Worlds Beyond 86 (one for most champions of every set), Expansion 1 11, Order of the Eternal Light 10, Final Revelation 4, Reign of Torment 10, Hellbreak 10, Forgotten One 11 (3 Kin pool cards), Void War 5 (its plain ones; the Dreadnought Titan is a treasure).
+- Each own big unit feeds its champion's plan (its keyword, counter, tokens or trigger; tests/test_big_units_signature.py checks kit_audit calls it "tied"), carries `support_of` + `own_big_unit`, and the champion's starting deck holds it (tools/starter_big_units.py now swaps out another champion's big unit).
+- Checks: card curve 0 weak (own big units sit at 1.0-2.7 of the curve), card wording, everywhere, uncap, kit_audit 0 errors, validator, pytest, Godot suite.
+

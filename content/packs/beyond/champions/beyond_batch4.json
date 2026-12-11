@@ -371,7 +371,8 @@
         "base:syn_engine"
       ],
       "reward_cards": [
-        "beyond:veiled_mourner"
+        "beyond:veiled_mourner",
+        "beyond:asylum_colossus"
       ]
     }
   ]

@@ -10,7 +10,7 @@
    "story": true,
    "event": {
     "text": "A prophet counts down to the end of all things. He offers to show you your part in it.",
-    "art": "region:final_revelation_2",
+    "art": "astra_rev:story_last_prophecy",
     "options": [
      {
       "label": "Look (take the curse Early Embers: a legendary power)",
@@ -43,7 +43,7 @@
    "story": true,
    "event": {
     "text": "The sky splits for a moment after the battle, and something looks back.",
-    "art": "region:final_revelation_3",
+    "art": "astra_rev:story_road_omen",
     "options": [
      {
       "label": "Look back (an epic power, lose 3 Nexus health)",

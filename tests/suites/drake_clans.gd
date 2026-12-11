@@ -44,7 +44,7 @@ func test_drake_clans_roster_and_set():
 		check(d.relics.has(ch.get("signature_relic", "")), key + " signature relic")
 		var stars = d.powers.values().filter(func(pw): return pw.get("champion", "") == cid and pw.get("kind", "") == "star_power")
 		check(stars.size() == 6, key + " has six star powers")
-		var support = d.cards.values().filter(func(c): return c.get("support_of", "") == cid)
+		var support = d.cards.values().filter(func(c): return c.get("support_of", "") == cid and not c.get("own_big_unit", false))
 		check(support.size() == 8, key + " has eight support cards: " + str(support.size()))
 	check(d.champions.values().filter(func(c): return c.get("region", "") == DC).size() == 10, "ten Drake Clans champions")
 	check(d.adventures.has("beyond:adv_burning_aeries"), "The Burning Aeries adventure")

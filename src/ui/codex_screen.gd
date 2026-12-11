@@ -348,10 +348,6 @@ func filter_shot(text, kw, open_drawer):
 	bar.open = open_drawer
 	show()
 
-func set_region(r):
-	filters["regions"] = [] if r == "" else [r]
-	show()
-
 func toggle(key, value):
 	if filters[key].has(value):
 		filters[key].erase(value)

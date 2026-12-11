@@ -24,7 +24,6 @@ const SOFT_SLOTS = {"battle": "map", "elite": "map"}
 # The soft pink of the mode: board, glow and hearts.
 const PINK = Color("#ff8fc8")
 const PINK_DEEP = Color("#e0508f")
-const BLUSH = Color("#ffc4dd")
 
 # What Posy says. Each list is picked from in turn (line()), so the same event does not repeat back to back.
 const LINES = {

@@ -108,17 +108,20 @@
    "health": 9,
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "round_end",
      "effects": [
       {
        "op": "damage",
        "target": "enemy_nexus",
-       "amount": 4
+       "amount": {
+        "subtype_count": "soldier",
+        "in": "board"
+       }
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 4 to the enemy Nexus.",
+   "text": "Round End: Deal 1 to the enemy Nexus per allied Soldier.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "subtypes": [
@@ -152,10 +155,16 @@
        "health": 2,
        "duration": "permanent"
       }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "soldier"
+      }
      ]
     }
    ],
-   "text": "When an ally blocks, grant it +2|+2.",
+   "text": "When an allied Soldier blocks, grant it +2|+2.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "subtypes": [
@@ -218,26 +227,49 @@
    ],
    "abilities": [
     {
-     "trigger": "on_kill",
+     "trigger": "on_attack",
      "effects": [
       {
-       "op": "draw",
+       "op": "add_counter",
+       "counter": "pride",
        "amount": 1
       }
      ]
+    },
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "pride",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "rally"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
     }
    ],
-   "text": "When I kill a unit, draw 1.",
+   "text": "Attack: Add 1 Pride. When I kill a unit, add 2 Pride and Rally (once a round).",
    "rarity": "common",
    "region": "Iron Dominion",
    "subtypes": [
     "knight"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_varek",
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:war_council_strategist",
@@ -246,35 +278,47 @@
    "cost": 7,
    "power": 5,
    "health": 7,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "draw",
-       "amount": 2
-      },
-      {
-       "op": "buff_hand",
-       "cards": "hand_units",
-       "power": 1,
-       "health": 1
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Draw 2. Your Soldiers and Knights in hand get +1|+1.",
    "rarity": "rare",
    "region": "Iron Dominion",
    "subtypes": [
     "soldier",
     "mage"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_tova",
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "keywords": [
+    "support"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_support",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 3,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "command",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "Support: Grant the supported ally +3|+2 and Overwhelm, add 1 Command.",
+   "own_big_unit": true
   },
   {
    "id": "base:pit_colossus",
@@ -306,36 +350,68 @@
    "power": 6,
    "health": 6,
    "keywords": [
-    "lifesteal"
+    "lifesteal",
+    "gloom"
    ],
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "self",
-       "amount": 2
+       "op": "add_counter",
+       "counter": "toll",
+       "amount": {
+        "min": [
+         3,
+         {
+          "sub": [
+           {
+            "nexus": "own"
+           },
+           1
+          ]
+         }
+        ]
+       }
       },
       {
        "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 3
+       "target": "own_nexus",
+       "amount": {
+        "min": [
+         3,
+         {
+          "sub": [
+           {
+            "nexus": "own"
+           },
+           1
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "gloom",
+       "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to me and 3 to the strongest enemy.",
+   "text": "When summoned: Pay 3 from your Nexus, add 3 Toll. Grant allies Gloom.",
    "rarity": "rare",
    "region": "Crimson Reach",
    "subtypes": [
     "bloodsworn"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_aldous",
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:sandpit_matriarch",
@@ -386,7 +462,7 @@
    ],
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "round_start",
      "effects": [
       {
        "op": "damage",
@@ -396,24 +472,25 @@
       {
        "op": "buff",
        "target": "other_allies",
-       "power": 2,
+       "power": 1,
        "health": 1,
        "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 1 to your other allies, then grant them +2|+1.",
+   "text": "Round Start: Deal 1 to your other allies, then grant them +1|+1.",
    "rarity": "epic",
    "region": "Crimson Reach",
    "subtypes": [
     "bloodsworn"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_veyra",
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:arena_behemoth",
@@ -431,8 +508,14 @@
      "trigger": "on_attack",
      "effects": [
       {
+       "op": "grant_keyword",
+       "target": "ally_champions",
+       "keyword": "challenger",
+       "duration": "round"
+      },
+      {
        "op": "buff",
-       "target": "self",
+       "target": "ally_champions",
        "power": 3,
        "health": 0,
        "duration": "round"
@@ -440,18 +523,19 @@
      ]
     }
    ],
-   "text": "Attack: I get +3|+0 this round.",
+   "text": "Attack: Your champions get Challenger and +3|+0 this round.",
    "rarity": "rare",
    "region": "Crimson Reach",
    "subtypes": [
     "beast",
     "gladiator"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_kael",
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:hemomancer_exalt",
@@ -465,21 +549,24 @@
      "trigger": "round_end",
      "effects": [
       {
-       "op": "heal",
+       "op": "damage",
        "target": "all_allies",
-       "amount": 2
+       "amount": 1,
+       "with_subtype": "bloodsworn"
       },
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent"
+       "power": 2,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "bloodsworn",
+       "everywhere": true
       }
      ]
     }
    ],
-   "text": "Round End: Heal all allies 2 and grant them +1|+0.",
+   "text": "Round End: Deal 1 to your Bloodsworn, then grant them Everywhere +2|+1.",
    "rarity": "epic",
    "region": "Crimson Reach",
    "subtypes": [
@@ -504,16 +591,26 @@
    ],
    "abilities": [
     {
-     "trigger": "on_nexus_strike",
+     "trigger": "ally_kills",
      "effects": [
       {
-       "op": "draw",
-       "amount": 1
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "gladiator"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "gladiator"
       }
      ]
     }
    ],
-   "text": "Nexus Strike: Draw 1.",
+   "text": "When an allied Gladiator kills a unit, grant your Gladiators +1|+1.",
    "rarity": "common",
    "region": "Crimson Reach",
    "subtypes": [
@@ -589,34 +686,35 @@
    ],
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "card_discarded",
      "effects": [
-      {
-       "op": "damage",
-       "target": "self",
-       "amount": 2
-      },
       {
        "op": "buff",
        "target": "self",
        "power": 2,
-       "health": 2,
+       "health": 1,
        "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to me. I get +2|+2.",
+   "text": "When you discard a card, I get +2|+1 and deal 1 to the enemy Nexus.",
    "rarity": "common",
    "region": "Gearhaven",
    "subtypes": [
     "construct"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_skarn",
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:foundry_overseer",
@@ -662,31 +760,36 @@
    "name": "Tesla Colossus",
    "type": "unit",
    "cost": 8,
-   "power": 6,
-   "health": 8,
+   "power": 7,
+   "health": 9,
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "spell_cast",
      "effects": [
       {
+       "op": "create",
+       "card": "base:ticking_shard"
+      },
+      {
        "op": "damage",
-       "target": "all_enemies",
-       "amount": 2
+       "target": "enemy_nexus",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "Round Start: Deal 2 to all enemies.",
+   "text": "When you cast a spell, create a Ticking Shard and deal 1 to the enemy Nexus.",
    "rarity": "epic",
    "region": "Gearhaven",
    "subtypes": [
     "construct"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_tamsin",
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:vermin_swarm_engine",
@@ -695,29 +798,46 @@
    "cost": 7,
    "power": 6,
    "health": 7,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "create_copy",
-       "target": "weakest_other_ally"
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Create a copy of your weakest other ally.",
    "rarity": "rare",
    "region": "Gearhaven",
    "subtypes": [
     "construct",
     "vermin"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_liesl",
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "keywords": [
+    "augment"
+   ],
+   "abilities": [
+    {
+     "trigger": "card_created",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "conjure",
+       "card_type": "unit",
+       "max_cost": 4
+      }
+     ]
+    }
+   ],
+   "text": "When you create a card, I get +1|+1. Round Start: Conjure a unit costing 4 or less.",
+   "own_big_unit": true
   },
   {
    "id": "base:gyro_dreadnought",
@@ -731,27 +851,41 @@
    ],
    "abilities": [
     {
-     "trigger": "on_attack",
+     "trigger": "ally_dies",
      "effects": [
       {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
        "op": "damage",
-       "target": "weakest_enemy",
-       "amount": 2
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "construct"
       }
      ]
     }
    ],
-   "text": "Attack: Deal 2 to the weakest enemy.",
+   "text": "When an allied Construct dies, your champions get +2|+2 and deal 1 to the enemy Nexus.",
    "rarity": "rare",
    "region": "Gearhaven",
    "subtypes": [
     "construct"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_specimen_v",
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:starlit_guardian",
@@ -787,11 +921,16 @@
    ],
    "abilities": [
     {
-     "trigger": "spell_cast",
+     "trigger": "on_strike",
      "effects": [
       {
+       "op": "add_counter",
+       "counter": "ascension",
+       "amount": 1
+      },
+      {
        "op": "buff",
-       "target": "self",
+       "target": "ally_champions",
        "power": 1,
        "health": 1,
        "duration": "permanent"
@@ -799,51 +938,54 @@
      ]
     }
    ],
-   "text": "When you cast a spell, I get +1|+1.",
+   "text": "Strike: Add 1 Ascension and your champions get +1|+1.",
    "rarity": "rare",
    "region": "Starweald",
    "subtypes": [
     "monk"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_kaito",
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:astral_archmage",
    "name": "Astral Archmage",
    "type": "unit",
    "cost": 7,
-   "power": 5,
-   "health": 7,
+   "power": 6,
+   "health": 8,
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "spell_cast",
      "effects": [
       {
-       "op": "draw",
-       "amount": 2
+       "op": "create",
+       "card": "base:glint_dart"
       },
       {
-       "op": "refill_mana",
-       "amount": 3
+       "op": "add_counter",
+       "counter": "refractions",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Draw 2. Refill 3 mana.",
+   "text": "When you cast a spell, create a Glint Dart and add 1 Refraction.",
    "rarity": "epic",
    "region": "Starweald",
    "subtypes": [
     "mage"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_caius",
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:moonwell_leviathan",
@@ -857,28 +999,34 @@
    ],
    "abilities": [
     {
-     "trigger": "on_nexus_strike",
+     "trigger": "round_start",
      "effects": [
       {
+       "op": "add_counter",
+       "counter": "ascension",
+       "amount": 1
+      },
+      {
        "op": "heal",
-       "target": "own_nexus",
+       "target": "ally_champions",
        "amount": 4
       }
      ]
     }
    ],
-   "text": "Nexus Strike: Heal your Nexus 4.",
+   "text": "Round Start: Add 1 Ascension. Heal your champions 4.",
    "rarity": "epic",
    "region": "Starweald",
    "subtypes": [
     "celestial",
     "beast"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_kaito",
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:starweaver_sentinel",
@@ -892,30 +1040,46 @@
    ],
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "card_played",
      "effects": [
       {
        "op": "buff",
-       "target": "other_allies",
+       "target": "all_allies",
        "power": 1,
        "health": 1,
        "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "dawns",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "cards_played_round"
+       },
+       "op": "==",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "Round Start: Grant your other allies +1|+1.",
+   "text": "When you play your first card each round, allies get +1|+1 and add 1 Dawn.",
    "rarity": "rare",
    "region": "Starweald",
    "subtypes": [
     "construct",
     "celestial"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_ilse",
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:eclipse_seer",
@@ -926,30 +1090,42 @@
    "health": 6,
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "card_played",
      "effects": [
-      {
-       "op": "stun",
-       "target": "strongest_enemy"
-      },
       {
        "op": "draw",
        "amount": 1
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_card",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "cards_played_round"
+       },
+       "op": "==",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Stun the strongest enemy. Draw 1.",
+   "text": "When you play your first card each round, draw 1 and your costliest card costs 2 less.",
    "rarity": "common",
    "region": "Starweald",
    "subtypes": [
     "mage"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_ilse",
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:bog_hulk",
@@ -977,34 +1153,49 @@
    "name": "Hag of the Drowned Wood",
    "type": "unit",
    "cost": 6,
-   "power": 4,
-   "health": 5,
+   "power": 5,
+   "health": 6,
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "kill",
-       "target": "weakest_enemy"
-      },
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "corrupted",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
       {
-       "op": "revive",
-       "count": 1
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "corrupted"
       }
      ]
     }
    ],
-   "text": "When summoned: Kill the weakest enemy. Revive your most recently dead ally.",
+   "text": "When summoned: Corrupt the strongest enemy. A Corrupted enemy dies: 2 to their Nexus.",
    "rarity": "epic",
    "region": "Hollowfen",
    "subtypes": [
     "witch"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_velzhar",
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:wraith_lord",
@@ -1081,34 +1272,44 @@
    "cost": 6,
    "power": 5,
    "health": 7,
-   "abilities": [
-    {
-     "trigger": "round_end",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 1
-      },
-      {
-       "op": "damage",
-       "target": "enemy_nexus",
-       "amount": 1
-      }
-     ]
-    }
-   ],
-   "text": "Round End: Deal 1 to all enemies and the enemy Nexus.",
    "rarity": "rare",
    "region": "Hollowfen",
    "subtypes": [
     "wraith"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_mordaunt",
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "keywords": [
+    "fearsome"
+   ],
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      },
+      {
+       "op": "add_counter",
+       "counter": "dread",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "fearsome"
+      }
+     ]
+    }
+   ],
+   "text": "When a Fearsome ally strikes the enemy Nexus, deal 2 to it and add 1 Dread.",
+   "own_big_unit": true
   },
   {
    "id": "base:mire_lich",
@@ -1124,22 +1325,27 @@
       {
        "op": "revive",
        "count": 2
+      },
+      {
+       "op": "summon",
+       "card": "base:bone_wisp"
       }
      ]
     }
    ],
-   "text": "When summoned: Revive your 2 most recently dead allies.",
+   "text": "When summoned: Revive your 2 most recently dead allies and summon a Bone Wisp.",
    "rarity": "epic",
    "region": "Hollowfen",
    "subtypes": [
     "wraith",
     "mage"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_corvin",
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:magma_colossus",
@@ -1174,33 +1380,44 @@
      "trigger": "on_summon",
      "effects": [
       {
+       "op": "create",
+       "card": "base:iron_edge",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
        "op": "buff",
-       "target": "other_allies",
-       "power": 2,
-       "health": 0,
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
       },
       {
        "op": "grant_keyword",
-       "target": "other_allies",
+       "target": "event_unit",
        "keyword": "tough",
        "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When summoned: Grant your other allies +2|+0 and Tough.",
+   "text": "When summoned: Create 2 Iron Edges. When you equip an ally, it gets +1|+1 and Tough.",
    "rarity": "epic",
    "region": "Cinderholt",
    "subtypes": [
     "smith",
     "giant"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_orla",
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:ashwing_drake",
@@ -1217,24 +1434,29 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "strongest_enemy",
+       "op": "discard",
+       "amount": 2,
+       "pick": "cheapest"
+      },
+      {
+       "op": "draw",
        "amount": 3
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 3 to the strongest enemy.",
+   "text": "When summoned: Discard your 2 cheapest cards, then draw 3.",
    "rarity": "rare",
    "region": "Cinderholt",
    "subtypes": [
     "drake"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_vesna",
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:cinder_elemental_storm",
@@ -1245,27 +1467,46 @@
    "health": 7,
    "abilities": [
     {
-     "trigger": "on_attack",
+     "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 1
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_is_other"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_other_ally",
+       "keyword": "deathless",
+       "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "Attack: Deal 1 to all enemies.",
+   "text": "Allies you summon get +1|+1. Round Start: Your strongest other ally gets Deathless.",
    "rarity": "rare",
    "region": "Cinderholt",
    "subtypes": [
     "elemental"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_sefa",
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:anvil_of_the_deep",
@@ -1279,29 +1520,45 @@
    ],
    "abilities": [
     {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "all_equipped_allies",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "forges",
+       "amount": 1
+      }
+     ]
+    },
+    {
      "trigger": "ally_forged",
      "effects": [
       {
        "op": "buff",
        "target": "self",
-       "power": 2,
-       "health": 2,
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When you Forge, I get +2|+2.",
+   "text": "Round Start: Forge your equipped allies 1 and add 1 Forge. When you Forge, I get +1|+1.",
    "rarity": "common",
    "region": "Cinderholt",
    "subtypes": [
     "smith"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_hessa",
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:emberheart_wyrm",
@@ -1315,27 +1572,33 @@
    ],
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "card_discarded",
      "effects": [
       {
        "op": "damage",
-       "target": "all_enemies",
+       "target": "weakest_enemy",
        "amount": 2
+      },
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to all enemies.",
+   "text": "When you discard a card, deal 2 to the weakest enemy and 1 to the enemy Nexus.",
    "rarity": "epic",
    "region": "Cinderholt",
    "subtypes": [
     "drake"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_vesna",
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:glacierback_mammoth",
@@ -1368,30 +1631,32 @@
    "health": 6,
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "round_start",
      "effects": [
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
+      },
       {
        "op": "frostbite",
        "target": "strongest_enemy"
-      },
-      {
-       "op": "stun",
-       "target": "weakest_enemy"
       }
      ]
     }
    ],
-   "text": "When summoned: Frostbite the strongest enemy and Stun the weakest enemy.",
+   "text": "Round Start: Advance your landmarks 1. Frostbite the strongest enemy.",
    "rarity": "rare",
    "region": "Frostmere",
    "subtypes": [
     "witch"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_ysolde",
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:avalanche_giant",
@@ -1405,26 +1670,32 @@
    ],
    "abilities": [
     {
-     "trigger": "on_attack",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "frostbite",
-       "target": "strongest_enemy"
+       "op": "gain_gem",
+       "amount": 1
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_unit",
+       "amount": 2
       }
      ]
     }
    ],
-   "text": "Attack: Frostbite the strongest enemy.",
+   "text": "When summoned: Gain 1 mana gem. Your costliest unit in hand costs 2 less.",
    "rarity": "rare",
    "region": "Frostmere",
    "subtypes": [
     "giant"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_kettu",
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:hoarfrost_wyrm",
@@ -1438,16 +1709,17 @@
    ],
    "abilities": [
     {
-     "trigger": "on_nexus_strike",
+     "trigger": "enemy_frostbitten",
      "effects": [
       {
-       "op": "frostbite",
-       "target": "all_enemies"
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "Nexus Strike: Frostbite all enemies.",
+   "text": "When you Frostbite an enemy, deal 1 to the enemy Nexus.",
    "rarity": "epic",
    "region": "Frostmere",
    "subtypes": [
@@ -1536,26 +1808,40 @@
    ],
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "ally_summoned",
      "effects": [
       {
-       "op": "recall",
-       "target": "strongest_enemy"
+       "op": "add_counter",
+       "counter": "returns",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_is_other"
       }
      ]
     }
    ],
-   "text": "When summoned: Recall the strongest enemy.",
+   "text": "When you summon another ally, add 1 Return and grant it +2|+2.",
    "rarity": "epic",
    "region": "Saltspire",
    "subtypes": [
     "deepkin"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_anselm",
    "art": {
     "motif": "wave",
     "hue": 190
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:broadside_galleon_crew",
@@ -1564,34 +1850,40 @@
    "cost": 6,
    "power": 5,
    "health": 6,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "random_enemy",
-       "amount": 2
-      },
-      {
-       "op": "damage",
-       "target": "random_enemy",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Deal 2 to two random enemies.",
    "rarity": "common",
    "region": "Saltspire",
    "subtypes": [
     "pirate"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_nerra",
    "art": {
     "motif": "wave",
     "hue": 190
-   }
+   },
+   "keywords": [
+    "scout"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "attacking_allies",
+       "keyword": "elusive",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "attacking_allies",
+       "keyword": "impact",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Grant your other attackers Elusive and Impact this round.",
+   "own_big_unit": true
   },
   {
    "id": "base:elder_thornroot",
@@ -1605,29 +1897,41 @@
    ],
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "card_played",
      "effects": [
       {
+       "op": "add_counter",
+       "counter": "cornerstones",
+       "amount": 1
+      },
+      {
        "op": "buff",
-       "target": "other_allies",
+       "target": "all_allies",
        "power": 1,
        "health": 1,
        "duration": "permanent"
       }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "landmark"
+      }
      ]
     }
    ],
-   "text": "Round Start: Grant your other allies +1|+1.",
+   "text": "When you play a landmark, add 1 Cornerstone and grant all allies +1|+1.",
    "rarity": "epic",
    "region": "Thornwild",
    "subtypes": [
     "treant"
    ],
-   "reward_pool": true,
+   "support_of": "base:champ_hollis",
    "art": {
     "motif": "claw",
     "hue": 105
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

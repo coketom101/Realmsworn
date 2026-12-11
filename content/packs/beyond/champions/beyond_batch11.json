@@ -121,7 +121,8 @@
       ],
       "reward_cards": [
         "beyond:stern_lecture",
-        "beyond:school_rules"
+        "beyond:school_rules",
+        "beyond:festival_mecha"
       ]
     },
     {
@@ -244,7 +245,8 @@
         "base:syn_engine"
       ],
       "reward_cards": [
-        "beyond:mind_push"
+        "beyond:mind_push",
+        "beyond:festival_mecha"
       ]
     },
     {
@@ -367,7 +369,8 @@
         "base:syn_empower"
       ],
       "reward_cards": [
-        "beyond:council_clerk"
+        "beyond:council_clerk",
+        "beyond:festival_mecha"
       ]
     }
   ]

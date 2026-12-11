@@ -9,7 +9,6 @@ var urgent = false     # highlighted action (attack, confirm, continue)
 var round_num = 1
 var pulse = 0.0
 var clock = 0.0   # seconds since start-up: astralab's dial turns slowly and its core breathes whether or not it is your move
-const ORBIT_OUTER = 90.0   # one turn of the outer orbit, seconds
 const ORBIT_INNER = 60.0   # the inner orbit turns the other way
 const BREATHE = 3.2        # the core grows 0.96 -> 1.05 and back, this long each way
 

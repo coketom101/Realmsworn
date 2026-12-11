@@ -9,8 +9,9 @@ extends RefCounted
 # .pck that was built with this APK. A pack is only installed when its SHA-256 matches, so a downloaded or picked
 # file can never replace game files with anything but our own build. The installed pack lives in user://
 # (realmsworn-art-<art id>.pck, described by user://art_pack.json) and is mounted at start-up with
-# ProjectSettings.load_resource_pack, after which res://art/... pictures are imported textures exactly as when they
-# were inside the APK (ArtFolder.is_imported). After an update whose art_id differs, the old pack is still used (old
+# ProjectSettings.load_resource_pack, after which res://art/... pictures are plain WebP files (packs since 2026-12-11,
+# read with FileAccess by ArtFolder.load_image) or, in older packs, imported textures as when they were inside the APK
+# (ArtFolder.is_imported). After an update whose art_id differs, the old pack is still used (old
 # pictures beat none) and the main menu offers the new one. Desktop builds have no res://art_pack.json: status
 # "inside" and nothing here does anything. The game runs without the pack (code-drawn art).
 # The download logic shared with the music pack (src/content/music_pack.gd) is in src/content/phone_pack.gd.

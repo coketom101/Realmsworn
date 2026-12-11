@@ -17,7 +17,7 @@
         "beyond:brood_matriarch": 2,
         "beyond:egg_gatherer": 2,
         "beyond:ember_nursemaid": 1,
-        "beyond:clanmother_of_wings": 1
+        "beyond:mother_of_flames": 1
       }
     },
     {
@@ -36,7 +36,7 @@
         "beyond:saddle_up": 2,
         "beyond:sky_squire": 2,
         "beyond:ashwing_broodling": 2,
-        "beyond:clanmother_of_wings": 1
+        "beyond:clanfather_of_flame": 1
       }
     },
     {
@@ -50,11 +50,12 @@
         "beyond:cinder_drakeling": 2,
         "beyond:ridge_drake": 2,
         "beyond:cliff_drake": 2,
-        "beyond:old_bone_drake": 2,
+        "beyond:old_bone_drake": 1,
         "beyond:ash_wyrm": 2,
         "beyond:wake_the_ancients": 2,
         "beyond:ridge_whelp": 2,
-        "beyond:burning_ascent": 2
+        "beyond:burning_ascent": 2,
+        "beyond:mountain_shaker": 1
       }
     },
     {
@@ -73,7 +74,7 @@
         "beyond:call_the_clans": 2,
         "beyond:clan_runner": 1,
         "beyond:war_drum_drake": 2,
-        "beyond:clanmother_of_wings": 1
+        "beyond:the_great_moot": 1
       }
     },
     {
@@ -91,7 +92,7 @@
         "beyond:coin_snatcher": 2,
         "beyond:clan_merchant": 2,
         "beyond:coinscale_drake": 2,
-        "beyond:clanmother_of_wings": 1
+        "beyond:ancient_hoardwyrm": 1
       }
     },
     {
@@ -110,7 +111,7 @@
         "beyond:searing_gust": 2,
         "beyond:spark_drake": 1,
         "beyond:ember_drake": 2,
-        "beyond:clanmother_of_wings": 1
+        "beyond:emberhide_drake": 1
       }
     },
     {
@@ -129,7 +130,7 @@
         "beyond:fly_home": 2,
         "beyond:wind_pup": 1,
         "beyond:following_wind": 2,
-        "beyond:clanmother_of_wings": 1
+        "beyond:storm_drake_rider": 1
       }
     },
     {
@@ -148,7 +149,7 @@
         "beyond:hammer_and_scale": 2,
         "beyond:bellows_hand": 1,
         "beyond:scale_buckler": 2,
-        "beyond:highland_drake": 1
+        "beyond:clan_hoardkeeper": 1
       }
     },
     {
@@ -167,7 +168,7 @@
         "beyond:follow_the_leader": 2,
         "beyond:village_kid": 2,
         "beyond:eldest_brother": 2,
-        "beyond:clanmother_of_wings": 1
+        "beyond:proud_parent": 1
       }
     },
     {
@@ -182,10 +183,11 @@
         "beyond:shedding_drake": 2,
         "beyond:husk_drake": 2,
         "beyond:moult_elder": 2,
-        "beyond:great_shedder": 2,
+        "beyond:great_shedder": 1,
         "beyond:shed_the_skin": 2,
         "beyond:carrion_whelp": 2,
-        "beyond:cast_off_husk": 2
+        "beyond:cast_off_husk": 2,
+        "beyond:renewed_wyrm": 1
       }
     }
   ]

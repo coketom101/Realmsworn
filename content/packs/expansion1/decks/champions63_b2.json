@@ -14,9 +14,10 @@
         "expansion1:winter_herald": 2,
         "expansion1:ice_shackles": 2,
         "expansion1:hailstorm": 2,
-        "expansion1:glacier_giant": 2,
+        "expansion1:glacier_giant": 1,
         "expansion1:snow_sentry": 2,
-        "expansion1:frozen_tear": 2
+        "expansion1:frozen_tear": 2,
+        "expansion1:wyrmscale_guardian": 1
       }
     },
     {
@@ -92,7 +93,7 @@
         "expansion1:foretold_strength": 2,
         "expansion1:ice_fisher": 2,
         "expansion1:cold_omen": 1,
-        "base:avalanche_caller": 1
+        "base:hoarfrost_jarl": 1
       }
     }
   ]

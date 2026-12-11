@@ -14,7 +14,6 @@ const Motion = preload("res://src/ui/astral_motion.gd")
 
 const HOLD = 5.0          # astralab starts leaving after about five seconds
 const LEAVE = 0.75
-const SIDE_TINT = [Color(0.95, 0.80, 0.50), Color(0.62, 0.78, 1.0)]
 
 var sides = []            # plan() output
 var first = 0

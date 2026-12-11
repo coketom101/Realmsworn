@@ -124,7 +124,8 @@
         "base:oath_of_the_pass",
         "base:pass_collapse",
         "base:stand_together",
-        "base:watchfire_cairn"
+        "base:watchfire_cairn",
+        "base:hoarfrost_jarl"
       ]
     },
     {
@@ -259,7 +260,8 @@
       "reward_cards": [
         "base:constellation_seer",
         "base:dawnbell_disciple",
-        "base:long_shadow"
+        "base:long_shadow",
+        "base:starfall_abbot"
       ]
     },
     {
@@ -397,7 +399,8 @@
         "base:quake_stride",
         "base:reedback_colossus",
         "base:shellback_hermit",
-        "base:stonebloom"
+        "base:stonebloom",
+        "base:barrow_giant"
       ]
     }
   ]

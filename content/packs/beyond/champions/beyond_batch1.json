@@ -118,6 +118,9 @@
       "synergies": [
         "base:syn_landmarks",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:void_drone_swarmlord"
       ]
     },
     {
@@ -356,6 +359,9 @@
       "synergies": [
         "base:syn_empower",
         "base:syn_bulwark"
+      ],
+      "reward_cards": [
+        "beyond:hive_titan"
       ]
     },
     {
@@ -475,6 +481,9 @@
       "synergies": [
         "base:syn_bulwark",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "beyond:shogun_of_the_tides"
       ]
     },
     {
@@ -717,7 +726,8 @@
         "base:syn_removal"
       ],
       "reward_cards": [
-        "beyond:hidden_blades"
+        "beyond:hidden_blades",
+        "beyond:shogun_of_the_tides"
       ]
     },
     {
@@ -838,6 +848,9 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_engine"
+      ],
+      "reward_cards": [
+        "beyond:festival_mecha"
       ]
     },
     {
@@ -958,6 +971,9 @@
       "synergies": [
         "base:syn_swarm",
         "base:syn_empower"
+      ],
+      "reward_cards": [
+        "beyond:festival_mecha"
       ]
     },
     {
@@ -1081,7 +1097,8 @@
       ],
       "reward_cards": [
         "base:bolt",
-        "beyond:light_signal"
+        "beyond:light_signal",
+        "beyond:student_council_mecha"
       ]
     }
   ]

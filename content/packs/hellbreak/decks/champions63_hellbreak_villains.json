@@ -17,7 +17,7 @@
         "hellbreak:vault_guardian": 2,
         "hellbreak:coin_eyed_clerk": 2,
         "hellbreak:late_fee": 1,
-        "hellbreak:gatewarden_hulk": 1
+        "hellbreak:pit_gaoler": 1
       }
     },
     {
@@ -36,7 +36,7 @@
         "hellbreak:bloodwork_lab": 2,
         "hellbreak:night_nurse": 2,
         "hellbreak:booster_shot": 1,
-        "hellbreak:brimstone_juggernaut": 1
+        "hellbreak:apex_specimen": 1
       }
     },
     {
@@ -74,7 +74,7 @@
         "hellbreak:dance_floor_fiend": 2,
         "hellbreak:cigarette_girl": 2,
         "hellbreak:call_and_response": 1,
-        "hellbreak:infernal_familiar_queen": 1
+        "hellbreak:night_market_broker": 1
       }
     },
     {
@@ -93,7 +93,7 @@
         "hellbreak:full_steam": 2,
         "hellbreak:ticket_inspector": 2,
         "hellbreak:coupling": 2,
-        "hellbreak:gatewarden_hulk": 1
+        "hellbreak:cinder_ogre": 1
       }
     }
   ]

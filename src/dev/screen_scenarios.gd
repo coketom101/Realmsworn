@@ -1,0 +1,1255 @@
+extends RefCounted
+# Dev-tool scenarios: named UI states for tools/screenshot.gd and the shot/check tools, and the scripted moves
+# that tools/anim_frames.gd and the recording tools animate. Moved out of src/ui/main.gd (refactor, 2026-12-11) so
+# the game itself never parses them: main.screenshot_setup() and main.fx_demo_step() load this file on first use
+# and forward here. `ui` is the running main.gd; main's constants and preloads are read as Main.<NAME>.
+const Main = preload("res://src/ui/main.gd")
+
+var ui
+
+func _init(host):
+	ui = host
+
+# Dev tool hook for tools/anim_frames.gd: the moves that the "fx_combat" scenario animates, one per call.
+func fx_demo_step(n):
+	var pace = ui.playback_speed()
+	ui.profile["settings"]["enemy_pace"] = "instant"
+	match n:
+		30:   # the boss crosses into its second phase (boss_phase scenarios, tools/anim_frames.gd boss/boss_late)
+			ui.game.players[ui.FOE]["nexus"] = ui.game.players[ui.FOE]["max_nexus"] / 2 + 1
+			ui.game.damage_nexus(ui.FOE, 2)
+			ui.game._resolve_events()
+			ui._refresh()
+		1:
+			ui._do({"type": "pass", "player": ui.ME})
+		2:
+			ui.game.players[ui.ME]["hand"] = ["base:spark"]
+			ui.game.players[ui.ME]["mana"] = 10
+			ui.game.priority = ui.ME
+			var foe = ui.game.players[ui.FOE]["board"]
+			ui._do({"type": "play", "player": ui.ME, "index": 0, "target": foe[-1]["uid"] if not foe.is_empty() else -1})
+		3:
+			ui.game.players[ui.ME]["hand"] = ["base:moth"]
+			ui.game.players[ui.ME]["mana"] = 10
+			ui.game.priority = ui.ME
+			ui._do({"type": "play", "player": ui.ME, "index": 0})
+		4, 5:
+			# "fx_level_up": Corvin's path finishes on its own (4: flip); Kael's two paths ask for a choice (5)
+			if n == 4:
+				ui.game.players[ui.ME]["counters"]["enemies_died"] = 4
+			else:
+				for u in ui.game.players[ui.ME]["board"]:
+					if u["card"] == "base:kael":
+						u["kills"] = 2
+			ui.game.players[ui.ME]["hand"] = ["base:moth"]
+			ui.game.players[ui.ME]["mana"] = 10
+			ui.game.priority = ui.ME
+			ui._do({"type": "play", "player": ui.ME, "index": 0})
+		6:
+			ui._do({"type": "choose", "player": ui.ME, "index": 1})
+		7, 8, 9:
+			# "fx_juice": a buff, a keyword and Frostbite, each flying from its card to its target
+			var mine = ui.game.players[ui.ME]["board"]
+			var foe = ui.game.players[ui.FOE]["board"]
+			var plays = {7: ["base:tempering_call", mine[0]["uid"] if not mine.is_empty() else -1],
+				8: ["base:ward", mine[1]["uid"] if mine.size() > 1 else -1], 9: ["base:chill", foe[-1]["uid"] if not foe.is_empty() else -1]}
+			ui.game.players[ui.ME]["hand"] = [plays[n][0]]
+			ui.game.players[ui.ME]["mana"] = 10
+			ui.game.priority = ui.ME
+			ui._do({"type": "play", "player": ui.ME, "index": 0, "target": plays[n][1]})
+		10:
+			# everyone attacks; both blockers fall and the last blow ends the battle
+			var mine = ui.game.players[ui.ME]["board"]
+			var foe = ui.game.players[ui.FOE]["board"]
+			ui.game.priority = ui.ME
+			ui.game.attacking_player = -1
+			ui.game.players[ui.ME]["attack_token"] = true
+			var atk = []
+			for u in mine:
+				atk.append({"attacker": u["uid"]})
+			ui.game.apply({"type": "attack", "player": ui.ME, "attackers": atk})
+			var blk = {}
+			for i in range(min(foe.size(), mine.size() - 1)):
+				blk[mine[i]["uid"]] = foe[i]["uid"]
+			ui.game.apply({"type": "block", "player": ui.FOE, "blocks": blk})
+			ui._refresh()
+		11:
+			ui._do({"type": "pass", "player": ui.ME})
+		12, 14:
+			# "fx_juice" + volley: a Volley spell (12; the blades fly once both sides pass, 13), then a spell that
+			# burns every enemy (14: a bolt to each)
+			ui.game.players[ui.ME]["hand"] = ["base:storm_of_edges" if n == 12 else "base:static_burst"]
+			ui.game.players[ui.ME]["mana"] = 10
+			ui.game.priority = ui.ME
+			ui.game.players[ui.FOE]["nexus"] = 20
+			if not ui.fx_before.is_empty():
+				ui.fx_before["nexus"][ui.FOE] = 20   # the demo's Nexus top-up is not damage or healing
+			ui.game.round_num = max(1, ui.game.round_num)   # a Volley before round 1 makes no attack
+			ui._do({"type": "play", "player": ui.ME, "index": 0})
+			if not ui.game.stack.is_empty() and ui.game.priority == ui.FOE:
+				ui._do({"type": "pass", "player": ui.FOE})
+		15, 16, 17, 27:
+			# "fx_juice" + effects: one of your units recalls an enemy (15), burns three cards off the enemy deck and
+			# makes the enemy discard (16), then seizes an enemy and inverts another (17) (dev demo: runs the effects);
+			# "fx_juice" + ability: a unit's ability hits the enemy Nexus and an enemy unit (27)
+			var mine = ui.game.players[ui.ME]["board"]
+			var foe = ui.game.players[ui.FOE]["board"]
+			if mine.is_empty() or foe.is_empty():
+				return
+			var lists = {15: [{"op": "recall", "target": "chosen"}],
+				16: [{"op": "mill", "amount": 3, "side": "enemy"}, {"op": "discard", "amount": 1, "side": "enemy"}],
+				17: [{"op": "steal_unit", "target": "chosen"}, {"op": "swap_stats", "target": "all_enemies"}],
+				27: [{"op": "damage", "amount": 3, "target": "enemy_nexus"}, {"op": "damage", "amount": 1, "target": "chosen"}]}
+			load("res://src/engine/effects.gd").run_list(ui.game, lists[n], {"player": ui.ME, "source": mine[0]["uid"], "target": foe[0]["uid"]}, 1)
+			ui.game._resolve_events()
+			ui._refresh()
+		28, 29:
+			# "fx_juice" + keywords: you play a unit whose When summoned steals a card (28: its keywords flare as it
+			# lands, the steal flares on it, the card flies over), then one that deals damage (29)
+			ui.game.players[ui.FOE]["hand"] = ["base:troll", "base:spark"] + ui.game.players[ui.FOE]["hand"].slice(0, 2)
+			ui.game.players[ui.ME]["hand"] = ["base:wavebreaker_corsair" if n == 28 else "base:cinder_ram"]
+			ui.game.players[ui.ME]["mana"] = 10
+			ui.game.priority = ui.ME
+			var foe = ui.game.players[ui.FOE]["board"]
+			ui._do({"type": "play", "player": ui.ME, "index": 0, "target": foe[0]["uid"] if not foe.is_empty() else -1})
+		30:
+			# "fx_juice" + keywords: a keyword gained, a keyword taken away, three keywords' own abilities going off
+			# and the enemy's hand taxed (dev demo: runs the effects and reports the keyword pops directly)
+			var mine = ui.game.players[ui.ME]["board"]
+			var foe = ui.game.players[ui.FOE]["board"]
+			if mine.size() < 2 or foe.is_empty():
+				return
+			var Fx = load("res://src/engine/effects.gd")
+			foe[0]["keywords"] = foe[0].get("keywords", []) + ["vulnerable"]
+			ui.fx_before = Main.BattleFx.snapshot(ui.game)
+			Fx.run_list(ui.game, [{"op": "grant_keyword", "keyword": "elusive", "target": "chosen"}], {"player": ui.ME, "source": mine[0]["uid"], "target": mine[1]["uid"]}, 1)
+			Fx.run_list(ui.game, [{"op": "remove_keyword", "keyword": "vulnerable", "target": "chosen"}], {"player": ui.ME, "source": mine[0]["uid"], "target": foe[0]["uid"]}, 1)
+			Fx.run_list(ui.game, [{"op": "tax", "cards": "hand", "amount": 1}], {"player": ui.ME, "source": mine[0]["uid"]}, 1)
+			var kws = ["bloom", "thorns", "grudge"]
+			for i in range(min(3, mine.size())):
+				ui.game.fx.append({"t": "keyword", "uid": mine[i]["uid"], "kw": kws[i]})
+			ui.game._resolve_events()
+			ui._refresh()
+		31, 32:
+			# "fx_juice" + buffs (buff_fx.gd): your first unit buffs every ally and each one lights up in turn (31),
+			# then an Everywhere buff reaches your hand and two cards are shuffled into your deck (32)
+			var mine = ui.game.players[ui.ME]["board"]
+			if mine.is_empty():
+				return
+			var Fx = load("res://src/engine/effects.gd")
+			ui.fx_before = Main.BattleFx.snapshot(ui.game)
+			# the buffs come from a regional card, so their plates wear its region (Juice.stat_burst)
+			var from = ""
+			for id in ui.db.cards:
+				if str(ui.db.cards[id].get("region", "")) == ("Starweald" if n == 31 else "Crimson Reach") and str(ui.db.cards[id].get("type", "")) == "spell":
+					from = id
+					break
+			if n == 31:
+				Fx.run_list(ui.game, [{"op": "buff", "target": "all_allies", "power": 1, "health": 1}], {"player": ui.ME, "source": -1, "event_card": from}, 1)
+			else:
+				Fx.run_list(ui.game, [{"op": "buff", "target": "all_allies", "power": 1, "health": 0, "everywhere": true},
+					{"op": "shuffle_into_deck", "card": "base:spark", "count": 2}], {"player": ui.ME, "source": -1, "event_card": from}, 1)
+			ui.game._resolve_events()
+			ui._refresh()
+		13:
+			if ui.game.phase == "block" and ui.game.priority == ui.FOE:
+				ui.game.apply({"type": "block", "player": ui.FOE, "blocks": {}})
+			ui._do({"type": "pass", "player": ui.ME})
+		18:
+			# the enemy plays a unit: it is shown big in the middle, then lands (Realmsworn 2.0 reveal)
+			ui.game.players[ui.FOE]["hand"] = ["base:troll"]
+			ui.game.players[ui.FOE]["mana"] = 10
+			ui.game.priority = ui.FOE
+			ui.game.apply({"type": "play", "player": ui.FOE, "index": 0})
+			ui._refresh()
+		20, 21, 22, 23:
+			# card weight: a 1-mana, a 5-mana and a 9-mana unit, then the enemy's 8-mana unit (card_weight.gd)
+			var ids = {20: "base:wisp", 21: "base:gorebull", 22: "base:barrowback_titan", 23: "base:frost_colossus"}
+			var p = ui.FOE if n == 23 else ui.ME
+			ui.game.players[p]["hand"] = [ids[n]]
+			ui.game.players[p]["mana"] = 10
+			ui.game.priority = p
+			if p == ui.ME:
+				ui._do({"type": "play", "player": ui.ME, "index": 0})
+			else:
+				ui.game.apply({"type": "play", "player": ui.FOE, "index": 0})
+				ui._refresh()
+		26:
+			# heavy deaths: every unit on the table is killed; the dear ones shudder, slump and crash (card_weight.gd)
+			var mine = ui.game.players[ui.ME]["board"]
+			if mine.is_empty():
+				return
+			load("res://src/engine/effects.gd").run_list(ui.game, [{"op": "kill", "target": "all_units"}], {"player": ui.ME, "source": mine[0]["uid"]}, 1)
+			ui.game._resolve_events()
+			ui._refresh()
+		25:
+			# taking the first offered reward (reward_feel.gd take_away/fly_home)
+			ui.adventure_ui._on_reward(0)
+		24:
+			# drawing a champion: the deck gives as the card leaves, a gold flare as it lands in the hand
+			ui.game.players[ui.ME]["deck"].push_front("base:kael")
+			ui.game.draw_card(ui.ME)
+			ui.game._resolve_events()
+			ui._refresh()
+		40, 41, 42, 43, 44, 45, 46, 47, 48:
+			# the animation audit's moments (flow_fx.gd): 40 a landmark lands and ticks, 41 its countdown runs out,
+			# 42 equipment snaps onto your unit, 43 a Forge blow, 44 a transform, 45 the enemy draws two, 46 a new
+			# round (the attack token crosses the table, a new gem), 47 cards burned off the enemy deck and your
+			# discards, 48 your Nexus mends
+			var mine = ui.game.players[ui.ME]["board"]
+			var Fx = load("res://src/engine/effects.gd")
+			ui.fx_before = Main.BattleFx.snapshot(ui.game)
+			match n:
+				40:
+					var l = ui.game.place_landmark(ui.ME, "base:war_drum")
+					if l != null:
+						l["countdown"] = 3
+						ui._refresh()
+						ui.fx_before = Main.BattleFx.snapshot(ui.game)
+						ui.game.advance_countdown(l, 1)
+				41:
+					for l in ui.game.players[ui.ME]["landmarks"]:
+						ui.game.advance_countdown(l, max(1, int(l["countdown"])))
+						break
+				42:
+					if not mine.is_empty():
+						ui.game.equip(mine[0], "base:fang")
+				43:
+					if not mine.is_empty():
+						Fx.run_list(ui.game, [{"op": "forge", "target": "chosen", "amount": 2}], {"player": ui.ME, "source": mine[0]["uid"], "target": mine[0]["uid"]}, 1)
+				44:
+					if mine.size() > 1:
+						Fx.run_list(ui.game, [{"op": "transform", "target": "chosen", "card": "base:troll"}], {"player": ui.ME, "source": mine[0]["uid"], "target": mine[1]["uid"]}, 1)
+				45:
+					ui.game.draw_card(ui.FOE)
+					ui.game.draw_card(ui.FOE)
+				46:
+					ui.game.round_num += 1
+					var had = ui.game.players[ui.ME]["attack_token"]
+					ui.game.players[ui.ME]["attack_token"] = not had
+					ui.game.players[ui.FOE]["attack_token"] = had
+					ui.game.players[ui.ME]["gems"] = min(10, ui.game.players[ui.ME]["gems"] + 1)
+					ui.game.players[ui.ME]["mana"] = ui.game.players[ui.ME]["gems"]
+				47:
+					Fx.run_list(ui.game, [{"op": "mill", "amount": 2, "side": "enemy"}, {"op": "discard", "amount": 2}], {"player": ui.ME, "source": mine[0]["uid"] if not mine.is_empty() else -1}, 1)
+				48:
+					ui.game.players[ui.ME]["nexus"] = max(1, ui.game.players[ui.ME]["nexus"] - 8)
+					ui._refresh()
+					ui.fx_before = Main.BattleFx.snapshot(ui.game)
+					ui.game.heal_nexus(ui.ME, 6)
+			ui.game._resolve_events()
+			ui._refresh()
+		49:
+			# the opening hand: swap two cards, they fly back into the deck and two new ones come in
+			ui.game.phase = "mulligan"
+			for p in range(2):
+				ui.game.players[p]["mulligan_done"] = false
+			while ui.game.players[ui.ME]["hand"].size() < 4:
+				ui.game.players[ui.ME]["hand"].append("base:spark")
+			ui._refresh()
+			ui.fx_before = Main.BattleFx.snapshot(ui.game)
+			ui.mulligan_pick = [0, 2]
+			if ui.is_inside_tree():
+				# let the opening hand lay itself out first, so the swapped cards leave from where they are shown
+				await ui.get_tree().process_frame
+				await ui.get_tree().process_frame
+			ui._on_confirm_mulligan()
+		19:
+			# "fx_combat" with a huge first attacker: its blocker is overkilled and thrown off the table
+			var att = ui.game.players[ui.ME]["board"][0]
+			att["power"] += 8
+			ui._do({"type": "pass", "player": ui.ME})
+	ui.profile["settings"]["enemy_pace"] = pace
+
+# Dev tool hook for tools/screenshot.gd: puts the UI into a named state.
+func _guided_codex_shot(scenario):
+	ui.saves.delete_run(ui.PROFILE)
+	match scenario:
+		"guided_offer":
+			ui.profile.erase("tutorials")
+			ui.profile.erase("tutorial_prompted")
+			ui.profile["adventures"]["started"] = 0
+			ui.show_menu()
+		"guided_map", "guided_battle", "guided_reward":
+			ui.start_guided_tutorial()
+			if scenario != "guided_map":
+				ui.run.enter("g1")
+				ui.show_run()
+				ui.game.apply({"type": "mulligan", "player": 0, "indices": []})
+				ui._refresh()
+			if scenario == "guided_reward":
+				ui.run.state["combat"] = {"seed": 1, "history": []}
+				ui.run.finish_combat(0, ui.run.state["nexus"])
+				ui.show_run()
+		"codex", "codex_boss", "codex_keyword", "codex_beyond", "codex_region":
+			ui.menus.show_codex()
+			var cs = ui.menus.codex_screen
+			match scenario:
+				"codex":
+					cs.open("cards", "base:kael")
+				"codex_region":   # a region's page: its painted crest (src/ui/region_icon.gd)
+					cs.set_kind("regions")
+					cs.open("regions", "The Gaslit Veil")
+				"codex_boss":
+					cs.set_kind("bosses")
+					cs.open("bosses", "base:adv_ashen_road/f1")
+				"codex_keyword":
+					cs.set_kind("keywords")
+					cs.open("keywords", "challenger")
+				"codex_beyond":
+					cs.toggle("sets", "beyond")
+
+func screenshot_setup(scenario):
+	if scenario.begins_with("settings_"):   # settings_display, settings_accessibility, ...: one Settings tab
+		ui.menus.show_settings()
+		ui.menus.settings_screen.set_tab(scenario.trim_prefix("settings_"))
+		return
+	if scenario.begins_with("guided_") or scenario.begins_with("codex"):   # guided adventure and Codex shots
+		_guided_codex_shot(scenario)
+		return
+	if scenario == "win_marks" or scenario == "win_marks_picker":   # win marks: seals on portraits and adventure tiles
+		ui.saves.delete_run(ui.PROFILE)
+		for w in [["base:champ_veyra", "base:adv_ashen_road", 2], ["base:champ_veyra", "base:adv_frostmere", 0], ["base:champ_veyra", "base:adv_nightmare_hollowfen", 0],
+				["base:champ_orla", "base:adv_crown_of_ash", 3], ["base:champ_kael", "base:adv_ashen_road", 0],
+				["beyond:champ_abaket", "base:adv_crown_of_ash", 1], ["beyond:champ_ada", "base:adv_nightmare_gauntlet", 0], ["expansion1:champ_agathe", "base:adv_frostmere", 4]]:
+			if ui.db.champions.has(w[0]):
+				ui.progression.apply_run({"status": "won", "adventure": w[1], "champion_id": w[0], "xp": 0, "stats": {}, "prestige": w[2]})
+		ui.menus.show_champion_first()
+		if scenario == "win_marks":
+			ui.menus.setup.set_tab("champion")
+		else:
+			ui.menus.setup.open_champion("base:champ_veyra")
+			ui.menus.setup.open_picker()
+			ui.menus.setup.picker.jump("adventures")
+		return
+	if scenario == "boss_lines" or scenario == "speech_bubbles":   # bosses (and with speech_bubbles your champion) talk
+		ui.saves.delete_run(ui.PROFILE)
+		ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 5)
+		var nodes = ui.run.adventure()["nodes"]
+		for n in nodes:
+			if n["type"] == "boss":
+				for m in nodes:
+					if (m.get("next", []) as Array).has(n["id"]):
+						ui.run.state["position"] = m["id"]
+						ui.run.state["status"] = "map"
+						ui.run.enter(n["id"])
+						ui.start_run_battle()
+						if ui.intro_node != null and is_instance_valid(ui.intro_node):   # (the shot skips the VS intro)
+							ui.intro_node.queue_free()
+							ui.intro_node = null
+						for p in [ui.ME, ui.FOE]:
+							if ui.game.phase == "mulligan":
+								ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+						ui._refresh()
+						if scenario == "speech_bubbles":   # as if Veyra had just been played
+							ui.game.fx.append({"t": "play", "p": ui.ME, "card": str(ui.db.champions["base:champ_veyra"]["card"]), "type": "unit"})
+							ui._refresh()
+						return
+		return
+	if scenario == "trial_map" or scenario == "trial_preview":   # battle trials: the map badge and the stop preview
+		for s in range(300, 380):
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", s)
+			ui.run.enter("boon0")
+			ui.run.choose_reward(0)
+			for o in ui.run.available_nodes():
+				if ui.run.trial_for(ui.run.node(o)) != "":
+					ui.show_run()
+					if scenario == "trial_preview":
+						ui.adventure_ui.open_stop_preview(o)
+					return
+		return
+	match scenario:
+		"tournament_setup", "tournament_bracket", "tournament_rr", "sandbox_setup":
+			if scenario == "sandbox_setup":
+				ui.show_sandbox()
+				ui.sandbox_ui.set_first("random")
+				ui.sandbox_ui.set_unshuffled(true)
+				ui.sandbox_ui.show()
+				return
+			var tt = ui.menus.tournament()
+			tt.t = null
+			ui.menus.battles_tab = "tournament"
+			if scenario != "tournament_setup":
+				tt.format = "bracket" if scenario == "tournament_bracket" else "round_robin"
+				tt.size = 8 if scenario == "tournament_bracket" else 6
+				tt.games = 2
+				tt.yours = "base:starter_brisa" if scenario == "tournament_bracket" else ""
+				tt.seed_value = 12
+				tt.t = tt.Tournament.new(ui.db)
+				tt.t.start(tt.format, tt.entrants(), {"seed": 12, "games": 2, "best_of": 1})
+				tt.t.run_bots()
+				if scenario == "tournament_bracket":
+					# you win your first match, so the picture shows a bracket in progress
+					var i = tt.t.next_match()
+					var m = tt.t.state["matches"][i]
+					tt.t.record_game(i, m["a"] if tt.t.state["entrants"][m["a"]]["you"] else m["b"])
+					tt.t.run_bots()
+			ui.menus.show_battles()
+		"fx_combat":
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			for p in range(2):
+				ui.game.players[p]["board"] = []
+				ui.game.players[p]["hand"] = ui.game.players[p]["hand"].slice(0, 4)
+			var mine = []
+			for id in ["base:brute", "base:duelist", "base:ranger"]:
+				mine.append(ui.game.summon(ui.ME, id)["uid"])
+			var theirs = []
+			for id in ["base:recruit", "base:troll"]:
+				theirs.append(ui.game.summon(ui.FOE, id)["uid"])
+			ui.game.events.clear()
+			ui.game.phase = "main"
+			ui.game.priority = ui.ME
+			ui.game.attacking_player = -1
+			ui.game.players[ui.ME]["attack_token"] = true
+			ui.game.apply({"type": "attack", "player": ui.ME, "attackers": [{"attacker": mine[0]}, {"attacker": mine[1]}, {"attacker": mine[2]}]})
+			ui.game.apply({"type": "block", "player": ui.FOE, "blocks": {mine[0]: theirs[0], mine[1]: theirs[1]}})
+			ui._refresh()
+		"fx_juice":
+			# the bigger moments (battle_juice.gd): your Nexus is low (red heartbeat), the enemy's nearly gone
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			for p in range(2):
+				ui.game.players[p]["board"] = []
+				ui.game.players[p]["hand"] = ui.game.players[p]["hand"].slice(0, 4)
+			for id in ["base:brute", "base:duelist", "base:ranger"]:
+				ui.game.summon(ui.ME, id)
+			for id in ["base:recruit", "base:recruit"]:
+				ui.game.summon(ui.FOE, id)
+			ui.game.players[ui.ME]["nexus"] = 4
+			ui.game.players[ui.FOE]["nexus"] = 5
+			ui.game.events.clear()
+			ui.game.phase = "main"
+			ui.game.priority = ui.ME
+			ui._refresh()
+		"fx_level_up", "level_paths":
+			# Branching level-ups: Corvin and Kael on the board (fx_demo_step 4-6 level them up)
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			for p in range(2):
+				ui.game.players[p]["board"] = []
+				ui.game.players[p]["hand"] = ui.game.players[p]["hand"].slice(0, 3)
+			for id in ["base:corvin", "base:kael", "base:brute"]:
+				ui.game.summon(ui.ME, id)
+			for id in ["base:recruit", "base:troll"]:
+				ui.game.summon(ui.FOE, id)
+			ui.game.events.clear()
+			ui.game.phase = "main"
+			ui.game.priority = ui.ME
+			if scenario == "level_paths":
+				# the path choice panel, for a screenshot
+				ui.game.players[ui.ME]["board"][1]["kills"] = 2
+				ui.game._settle()
+			ui._refresh()
+		"combat":
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+		"stack":
+			# spells waiting on the stack: the enemy's bolt at one of your units, your answer on top of it
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			var mine = ui.game.summon(ui.ME, "base:recruit")
+			var theirs = ui.game.summon(ui.FOE, "base:recruit")
+			ui.game.events.clear()
+			ui.game.stack.append({"player": ui.FOE, "card": "base:bolt", "target": mine["uid"], "targets": [mine["uid"]]})
+			ui.game.stack.append({"player": ui.ME, "card": "base:spark", "target": theirs["uid"], "targets": [theirs["uid"]]})
+			ui.game.priority = ui.FOE
+			ui.ai_enabled = false
+			ui._refresh()
+		"respond":
+			# the answer window: the enemy's bolt waits on the stack and you hold a spell that can answer it
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			ui.game.phase = "main"
+			var mine = ui.game.summon(ui.ME, "base:recruit")
+			ui.game.summon(ui.FOE, "base:recruit")
+			ui.game.events.clear()
+			ui.game.players[ui.ME]["hand"].append("base:spark")
+			ui.game.players[ui.ME]["mana"] = 5
+			ui.game.stack.append({"player": ui.FOE, "card": "base:bolt", "target": mine["uid"], "targets": [mine["uid"]]})
+			ui.game.priority = ui.ME
+			ui.ai_enabled = false
+			ui._refresh()
+		"respond_attack":
+			# the answer window when the enemy attacks: block, or answer with a spell first
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			ui.game.phase = "main"
+			ui.game.summon(ui.ME, "base:recruit")
+			var att = ui.game.summon(ui.FOE, "base:recruit")
+			var att2 = ui.game.summon(ui.FOE, "base:recruit")
+			ui.game.events.clear()
+			ui.game.players[ui.ME]["hand"].append("base:spark")
+			ui.game.players[ui.ME]["mana"] = 5
+			ui.game.attacks = [{"attacker": att["uid"], "blocker": -1, "was_blocked": false}, {"attacker": att2["uid"], "blocker": -1, "was_blocked": false}]
+			ui.game.attacking_player = ui.FOE
+			ui.game.phase = "block"
+			ui.game.priority = ui.ME
+			ui.ai_enabled = false
+			ui._refresh()
+		"deck_view", "deck_view_discard", "deck_view_enemy":
+			# the deck and discard panel on one of its tabs, with a few cards in both discard piles
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			for pair in [[ui.ME, "base:spark", "cast"], [ui.ME, "base:bolt", "cast"], [ui.ME, "base:recruit", "discard"], [ui.FOE, "base:bolt", "cast"], [ui.FOE, "base:spark", "mill"]]:
+				ui.game.to_grave(pair[0], pair[1], pair[2])
+			ui.game.players[ui.ME]["dead"].append("base:recruit")
+			ui.game.players[ui.FOE]["dead"].append("base:recruit")
+			ui.toggle_deck_view({"deck_view": "draw", "deck_view_discard": "discard", "deck_view_enemy": "enemy"}[scenario])
+		"battle_menu":
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			ui.toggle_battle_menu()
+		"mulligan":
+			ui.start_game("base:enc_hours", 21)
+		"map_progress":   # a few stops in: the road walked so far is gold
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
+			for stop in ["boon0", "a1", "ally0"]:
+				ui.run.enter(stop)
+				if ui.run.state["status"] == "combat":
+					ui.run.finish_combat(0, 15)
+				var guard = 0
+				while ui.run.state["status"] == "reward" and guard < 6:
+					ui.run.choose_reward(0)
+					guard += 1
+			ui.run.state["status"] = "map"
+			ui.show_run()
+		"map_up":   # the map running from the bottom to the top
+			ui.adventure_ui.map_direction = "up"
+			screenshot_setup("map")
+		"map_popup":
+			# PoC's flow: a non-battle stop's small TRAVEL card over the map
+			screenshot_setup("map")
+			var first = ui.run.available_nodes()
+			if not first.is_empty() and ui.is_inside_tree():
+				ui.get_tree().create_timer(0.3).timeout.connect(ui.adventure_ui.open_stop_popup.bind(first[0]))
+		"map_preview", "map_drawer":
+			# the map with a battle's preview open, or with the run panel's drawer open
+			screenshot_setup("map")
+			if scenario == "map_preview":
+				var battles = ui.run.adventure()["nodes"].filter(func(n): return n["type"] in ["encounter", "elite", "boss"] and not ui.run.is_hidden(n))
+				if not battles.is_empty():
+					ui.adventure_ui.open_stop_preview(battles[0]["id"])
+			else:
+				ui.adventure_ui.toggle_drawer()
+		"mulligan_swap":
+			# two cards marked to go back
+			ui.start_game("base:enc_hours", 21)
+			ui.mulligan_pick = [0, 2]
+			ui._refresh()
+		"mythic_combat":
+			# Power Fantasy at Mythic: scaled stats in hand and on the board
+			ui.profile["settings"]["power_fantasy"] = "base:power_mythic"
+			ui.profile["settings"]["power_preset"] = "base:preset_mythic"
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			ui.game.players[ui.ME]["hand"] = ["base:veyra", "base:recruit", "base:troll", "base:bolt"]
+			for id in ["base:veyra", "base:brute"]:
+				ui.game.summon(ui.ME, id)
+			for id in ["base:troll", "base:recruit"]:
+				ui.game.summon(ui.FOE, id)
+			ui.game.events.clear()
+			ui.profile["settings"]["power_fantasy"] = Main.PowerFantasy.NORMAL
+			ui.profile["settings"]["power_preset"] = Main.PowerDials.DEFAULT_PRESET
+			ui._refresh()
+		"battle":
+			# the enemy must answer at once here, or the loop below waits on its paced moves
+			var pace = ui.playback_speed()
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			var bot = Main.AIPlayer.new("midrange")
+			var steps = 0
+			while steps < 400 and ui.game.phase != "over" and not (ui.game.round_num >= 5 and ui.game.priority == ui.ME and ui.game.phase == "main"):
+				steps += 1
+				ui._do(bot.choose(ui.game, ui.ME))
+			ui.profile["settings"]["enemy_pace"] = pace
+			ui._refresh()
+		"choice", "cards_rules":
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			if ui.game.phase == "mulligan":   # in the tree the enemy keeps its hand after a pause: do it now
+				ui.game.apply({"type": "mulligan", "player": ui.FOE, "indices": []})
+			ui.game.players[ui.ME]["hand"] = ["base:wild_conjuring", "base:haggle", "base:letters_home", "base:colossus", "base:reed_stalker", "base:oathstone_golem"]
+			ui.game.players[ui.ME]["gems"] = 10
+			ui.game.players[ui.ME]["mana"] = 10
+			ui.game.priority = ui.ME
+			if scenario == "choice":
+				ui._do({"type": "play", "player": ui.ME, "index": 0})
+				if ui.game.priority == ui.FOE and not ui.game.stack.is_empty():
+					ui.game.apply({"type": "pass", "player": ui.FOE})
+				ui._refresh()
+			else:
+				ui._do({"type": "play", "player": ui.ME, "index": 1})
+				ui._do({"type": "play", "player": ui.ME, "index": 1})
+				if ui.game.priority != ui.ME:
+					ui._advance()
+				var g = ui.game
+				if not g.stack.is_empty():
+					g.apply({"type": "pass", "player": ui.FOE})
+				ui._refresh()
+		"sandbox", "sandbox_battle":
+			ui.show_sandbox()
+			ui.sandbox_ui.load_encounter("base:enc_showcase")
+			ui.sandbox_ui.config["player"]["board"] = ["base:troll", "base:war_drum"]
+			ui.sandbox_ui.config["enemy"]["gems"] = 10
+			ui.sandbox_ui.show()
+			if scenario == "sandbox_battle":
+				ui.sandbox_ui.start()
+				ui._on_confirm_mulligan()
+				ui.show_state = false
+				ui._refresh()
+		"battle_history":
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			var hb1 = Main.AIPlayer.new("aggressive")
+			var hb2 = Main.AIPlayer.new("aggressive")
+			var k = 0
+			while k < 600 and ui.game.phase != "over" and ui.game.round_num < 5:
+				k += 1
+				var who = ui.game.priority
+				if ui.game.phase == "mulligan":
+					who = ui.ME if not ui.game.players[ui.ME]["mulligan_done"] else ui.FOE
+				ui.game.apply(hb1.choose(ui.game, ui.ME) if who == ui.ME else hb2.choose(ui.game, ui.FOE))
+				ui._record_board()   # each move, as the table would have recorded it
+			ui._reset_animation_memory()
+			ui.fx_before = {}
+			ui.board_history_open = true
+			ui._refresh()
+		"victory":
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			# play it out on the engine and draw once (redrawing the table after every move ran out of memory)
+			var bot2 = Main.AIPlayer.new("aggressive")
+			var foe_bot = Main.AIPlayer.new("defensive")
+			var n = 0
+			while n < 4000 and ui.game.phase != "over":
+				n += 1
+				var who = ui.game.priority
+				if ui.game.phase == "mulligan":
+					who = ui.ME if not ui.game.players[ui.ME]["mulligan_done"] else ui.FOE
+				ui.game.apply(bot2.choose(ui.game, ui.ME) if who == ui.ME else foe_bot.choose(ui.game, ui.FOE))
+			ui._reset_animation_memory()
+			ui.fx_before = {}
+			ui._refresh()
+			if ui.result_banner != null:
+				if ui.result_banner.has_meta("tween"):
+					ui.result_banner.get_meta("tween").kill()
+				ui.result_banner.modulate.a = 1.0
+				ui.result_banner.scale = Vector2.ONE
+		"champions":
+			ui.progression.add_xp("base:champ_veyra", 2500)
+			ui.progression.grant_relic("base:relic_old_tome")
+			ui.progression.equip_relic("base:champ_veyra", 0, "base:relic_crimson_vial")
+			ui.progression.equip_relic("base:champ_veyra", 1, "base:relic_old_tome")
+			ui.menus.show_champions("base:champ_veyra")
+		"champion_list":
+			ui.menus.show_champions()
+		"champion_relics", "champion_prestige", "champion_stars":
+			# the champion page with prestige, a signature relic and a carried treasure (Thomas, 2026-12-08)
+			var vid = "base:champ_veyra"
+			ui.progression.add_xp(vid, 25000)
+			ui.profile["prestige"] = {vid: {"tier": 2, "lit": 3}}
+			var loot = ui.progression.all_treasures()
+			if not loot.is_empty():
+				ui.progression.add_to_treasury(loot[0])
+				ui.progression.choose_treasure(vid, loot[0])
+			ui.menus.champion_tab = "gameplan" if scenario == "champion_prestige" else "relics"
+			if scenario == "champion_stars":
+				ui.menus.show_constellation(vid, ui.menus.show_champions.bind(vid))
+			else:
+				ui.menus.show_champions(vid)
+		"home_fresh", "home_collection":   # the PoC-style home with no saved run, and with Collection open
+			ui.saves.delete_run(ui.PROFILE)
+			ui.menus.menu_group = "collection" if scenario == "home_collection" else ""
+			ui.menus.show_menu()
+		"world_map", "world_map_panel", "world_map_beyond", "run_code":
+			ui.progression.add_xp("base:champ_veyra", 2500)
+			ui.profile["last_champion"] = "base:champ_veyra"
+			ui.saves.delete_run(ui.PROFILE) if scenario == "run_code" else null
+			ui.menus.world_map().open("base:champ_veyra")
+			if scenario == "run_code":   # the shared-run box with a code pasted (src/ui/run_code_panel.gd)
+				ui.open_run_code(Main.RunCode.make(ui.db, {"kind": "adventure", "id": "base:adv_ashen_road", "champion": "base:champ_veyra",
+					"seed": 424242, "setup": ui.run_code_setup(), "content": ui.db.content_key}))
+			if scenario == "world_map_panel":
+				ui.menus.world_map().open_place("crimson_reach")
+			elif scenario == "world_map_beyond":
+				ui.menus.world_map().set_map("beyond_realms")
+		"champion_deck", "champion_looks", "champion_marks":
+			ui.progression.add_xp("base:champ_veyra", 2500)
+			ui.menus.champion_tab = scenario.trim_prefix("champion_")
+			ui.menus.show_champions("base:champ_veyra")
+		"champion_gameplan":
+			ui.progression.add_xp("base:champ_veyra", 2500)
+			ui.menus.champion_tab = "gameplan"
+			ui.menus.show_champions("base:champ_veyra")
+			ui.menus._scroll_to(ui.menus.detail_scroll, ui.screen_root.find_child("GameplanBody", true, false))
+		"champion_record":
+			# the Record tab with a few adventures won and lost (run history in memory only)
+			var advs = ui.db.adventures.keys().filter(func(x): return not ui.db.adventures[x].get("hidden", false))
+			advs.sort_custom(func(x, y): return int(ui.db.adventures[x].get("difficulty", 0)) + (100 if ui.db.adventures[x].get("nightmare", false) else 0) \
+				> int(ui.db.adventures[y].get("difficulty", 0)) + (100 if ui.db.adventures[y].get("nightmare", false) else 0))
+			for i in range(min(6, advs.size())):
+				ui.progression.record("base:champ_veyra")["adventures"][advs[i * 3 % advs.size()]] = {"won": [1, 0, 3, 2, 0, 4][i], "lost": [1, 2, 1, 0, 3, 1][i]}
+			for i in range(6):
+				ui.run_history.runs.append({"status": ["won", "lost", "won", "abandoned", "won", "lost"][i], "champion": "base:champ_veyra",
+					"adventure": advs[0], "stats": {"wins": 5 + i}, "totals": {"dealt": 60 + 13 * i, "best_hit": 6 + i}, "battles": [{"rounds": 6 + i}, {"rounds": 5}]})
+			ui.menus.champion_tab = "record"
+			ui.menus.show_champions("base:champ_veyra")
+			ui.menus._scroll_to(ui.menus.detail_scroll, ui.screen_root.find_child("ChampionTabBody", true, false))
+		"relic_picker", "level_rewards":
+			for rid in ["base:relic_whetstone", "base:relic_ember_coal", "base:relic_sturdy_boots", "base:relic_old_tome"]:
+				ui.progression.grant_relic(rid)
+			ui.progression.add_xp("base:champ_veyra", 6000)
+			ui.progression.equip_relic("base:champ_veyra", 0, "base:relic_ember_coal")
+			ui.menus.champion_tab = "relics" if scenario == "relic_picker" else "rewards"
+			ui.menus.show_champions("base:champ_veyra")
+			if scenario == "relic_picker":
+				ui.menus._on_relic_slot("base:champ_veyra", 1)
+		"roster":
+			ui.progression.add_xp("base:champ_ysolde", 1200)
+			ui.menus.show_champions("base:champ_ysolde")
+		"astra_roster":
+			ui.menus.show_champions("astra_torment:champ_torment_king")
+		"astra_stars":
+			ui.menus.show_constellation("astra_torment:champ_torment_king")
+		"oren_roster":
+			ui.menus.show_champions("base:champ_oren")
+		"astra_battle":
+			ui.show_sandbox()
+			ui.sandbox_ui.config["player"]["deck"] = "astra_elight:deck"
+			ui.sandbox_ui.config["enemy"]["deck"] = "astra_torment:deck"
+			ui.sandbox_ui.config["player"]["hand"] = ["astra_elight:elight_aurelian", "astra_elight:elight_arbiter", "astra_elight:elight_divine_blessing", "base:oren"]
+			ui.sandbox_ui.config["player"]["board"] = ["astra_elight:elight_herald", "astra_elight:elight_cathedral"]
+			ui.sandbox_ui.config["enemy"]["board"] = ["astra_torment:torment_king", "astra_torment:torment_warden", "base:brisa"]
+			ui.sandbox_ui.config["player"]["gems"] = 6
+			ui.sandbox_ui.start()
+			ui._on_confirm_mulligan()
+			ui.show_state = false
+			ui._refresh()
+		"hover":
+			screenshot_setup("astra_battle")
+			ui._hover_shot()
+		"roster2":
+			ui.progression.add_xp("base:champ_velzhar", 1200)
+			ui.menus.show_champions("base:champ_velzhar")
+		"roster_stars":
+			ui.progression.add_currency("fragments:base:champ_tamsin", 200)
+			ui.progression.add_currency("star_crystals", 3)
+			for n in ["s1", "s2", "s3"]:
+				ui.progression.unlock_node("base:const_tamsin", n)
+			ui.menus.show_constellation("base:champ_tamsin")
+		"adventures":
+			ui.menus.show_adventures()
+		"cards":
+			ui._clear_screen()
+			var flow = HFlowContainer.new()
+			flow.add_theme_constant_override("h_separation", 18)
+			flow.add_theme_constant_override("v_separation", 18)
+			ui.screen_root.add_child(flow)
+			for id in ["base:veyra", "base:recruit", "base:bolt", "base:oath_plate", "base:war_drum", "base:frost_colossus", "base:sable", "base:troll"]:
+				if ui.db.cards.has(id):
+					ui._card_widget(flow, ui._card_info(id), "playable" if id == "base:bolt" else "none", Vector2(170, 240), false, func(): pass, "")
+			for id in ["base:troll", "base:shieldbearer"]:
+				ui._card_widget(flow, ui._card_info(id), "none", Vector2(112, 150), true, func(): pass, "")
+			ui._card_widget(flow, {"back": true}, "none", Vector2(112, 150), true, func(): pass, "")
+		"cards2":
+			ui._clear_screen()
+			var flow2 = HFlowContainer.new()
+			flow2.add_theme_constant_override("h_separation", 18)
+			flow2.add_theme_constant_override("v_separation", 18)
+			ui.screen_root.add_child(flow2)
+			for id in ["base:kaito_4", "base:varek", "base:gorm", "base:sorvane", "base:specimen_v_3", "base:grask_3", "base:velzhar",
+					"base:legion_soldier", "base:morsel", "base:lab_drone", "base:rift_touch", "base:feast"]:
+				ui._card_widget(flow2, ui._card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
+		"adventures2":
+			ui.profile["adventures"]["won"] = 2
+			ui.profile["adventures"]["completed"] = {"base:adv_ashen_road": 1}
+			ui.menus.show_adventures()
+		"adventure_pick":
+			ui.menus.show_adventure_champions("base:adv_frostmere")
+		"menu_open", "menu_exit":
+			ui.menus.menu_group = "collection" if scenario == "menu_open" else ""
+			ui.menus.show_menu()
+			if scenario == "menu_exit":
+				ui.menus.open_exit_confirm()
+		"run_viewer", "run_viewer_powers", "run_viewer_champion", "run_viewer_items":
+			screenshot_setup("map")
+			# a run some way in: a few powers and relics, and an item on a card
+			var pw = ui.db.powers.keys().filter(func(id): return ui.db.powers[id].get("universal", false))
+			pw.sort()
+			ui.run.state["powers"] += pw.slice(0, 6)
+			var rl = ui.db.relics.keys()
+			rl.sort()
+			ui.run.state["relics"] += rl.slice(0, 2)
+			var it = ui.db.items.keys()
+			it.sort()
+			for iid in it:
+				var with = ui.db.with_item(ui.run.state["deck"][1], iid)
+				if with != "":
+					ui.run.state["deck"][1] = with
+					break
+			ui.show_run()
+			ui.open_run_viewer("deck" if scenario == "run_viewer" else scenario.trim_prefix("run_viewer_"))
+		"adventure_setup", "setup_journey", "setup_champion", "setup_adventure_tab", "setup_options":   # the page after picking a champion (src/ui/adventure_setup.gd)
+			ui.saves.delete_run(ui.PROFILE)
+			var tabs = {"adventure_setup": "relics", "setup_journey": "adventure",
+				"setup_champion": "champion", "setup_adventure_tab": "relics", "setup_options": "options"}
+			ui.menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", tabs[scenario])
+			if scenario == "setup_adventure_tab":
+				ui.menus.setup.set_tab("adventure")
+		"setup_adventures", "setup_nightmares":   # the paged picture choice on its adventure pages
+			ui.saves.delete_run(ui.PROFILE)
+			ui.menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", "adventure")
+			ui.menus.setup.picker.jump("nightmares" if scenario == "setup_nightmares" else "adventures")
+		"journey_pick":
+			ui.saves.delete_run(ui.PROFILE)
+			ui.menus.show_champion_first()
+		"setup_champion_first":   # champion first: the setup page with the next Journey leg chosen
+			ui.saves.delete_run(ui.PROFILE)
+			ui.menus.adventure_setup().open_champion("base:champ_veyra")
+		"cards3":
+			ui._clear_screen()
+			var flow4 = HFlowContainer.new()
+			flow4.add_theme_constant_override("h_separation", 18)
+			flow4.add_theme_constant_override("v_separation", 18)
+			ui.screen_root.add_child(flow4)
+			for id in ["base:hessa", "base:mirela", "base:lio", "base:rhoswen", "base:tova", "base:skarn",
+					"base:hessa_2", "base:mirela_2", "base:lio_2", "base:rhoswen_2", "base:tova_2", "base:skarn_2"]:
+				ui._card_widget(flow4, ui._card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
+		"library":
+			ui.show_cards()
+		"library_units", "library_spells", "library_equipment", "library_landmarks":   # one kind, as astralab's Cards page
+			if ui.cards_ui == null:
+				ui.cards_ui = load(Main.CARDS_SCREEN).new(ui)
+			ui.cards_ui.filters["kinds"] = [{"library_units": "unit", "library_spells": "spell", "library_equipment": "equipment", "library_landmarks": "landmark"}[scenario]]
+			ui.show_cards()
+		"tutorials":
+			ui.profile["tutorials"] = {"summoning": true}
+			ui.menus.show_tutorials()
+		"tutorial_battle":
+			ui.start_tutorial("summoning")
+			ui.tutorial.press_continue(ui.game)
+			ui._refresh()
+		"simulation", "simulation_all", "simulation_cards", "simulation_live":
+			ui.menus.battles_tab = "sim"
+			ui.menus.show_battles()
+			var sc = ui.menus.sim_screen
+			sc.sides[0] = {"deck": "base:starter_oren", "level": "hard", "style": "aggressive"}
+			sc.sides[1] = {"deck": "base:starter_brisa", "level": "normal", "style": "midrange"}
+			sc.games = 30 if scenario == "simulation" else 4
+			if scenario == "simulation_all":
+				sc.view = "all"
+			if scenario == "simulation_live":
+				sc.games = 200
+				sc.run()
+				return
+			sc.sim = sc.build()
+			sc.sim.run_all()
+			sc.results_tab = "cards" if scenario == "simulation_cards" else "results"
+			ui.menus.show_battles()
+		"history", "replay":
+			ui.ai_token += 1
+			if ui.history.matches.size() < 4:
+				var pace = ui.playback_speed()
+				ui.profile["settings"]["enemy_pace"] = "instant"
+				var bot = Main.AIPlayer.new("aggressive", "normal")
+				var games = [["base:starter_oren", "base:starter_brisa", false], ["base:starter_veyra", "base:starter_kael", false],
+					["base:starter_hessa", "base:starter_oren", true], ["base:starter_brisa", "base:starter_corvin", false]]
+				for i in range(games.size()):
+					ui.start_config({"name": "%s vs %s" % [ui.db.decks[games[i][0]]["name"], ui.db.decks[games[i][1]]["name"]], "player": {"deck": games[i][0]},
+						"enemy": {"deck": games[i][1], "personality": "midrange", "ai_level": "normal"}, "hotseat": games[i][2], "source": "local"}, 40 + i)
+					var guard = 0
+					while ui.game.phase != "over" and guard < 3000:
+						guard += 1
+						var p = ui.game.priority if ui.game.phase != "mulligan" else (0 if not ui.game.players[0]["mulligan_done"] else 1)
+						if ui.ai_enabled and p == ui.FOE:
+							break
+						ui._do(bot.choose(ui.game, p))
+				ui.profile["settings"]["enemy_pace"] = pace
+				ui.save_profile()
+			if scenario == "history":
+				ui.show_history()
+			else:
+				ui.watch_match(ui.history.matches[1])
+				ui.ai_token += 1
+				for i in range(int(ui.replay_queue.size() * 0.6)):
+					ui.game.apply(ui.replay_queue.pop_front())
+				ui._refresh()
+		"puzzles":
+			ui.show_puzzles()
+		"puzzle_battle":
+			var list = Main.Puzzles.available(ui.db)
+			if not list.is_empty():
+				ui.start_puzzle(list[0]["id"])
+		"deckbuilder", "deckbuilder_edit":
+			ui.show_cards()
+			ui.cards_ui.set_tab("decks")
+			var d = ui.cards_ui.decks
+			if scenario == "deckbuilder" and d.my_deck_ids().size() < 3:
+				for src in ["base:starter_oren", "base:starter_brisa", "base:starter_veyra"]:
+					d.copy_deck(src)
+					d.save()
+				d.close_editor()
+			if scenario == "deckbuilder_edit":
+				d.copy_deck("base:starter_oren")
+				d.rules.deck["name"] = "Ashmask Tempo"
+				d.refresh()
+		"local":
+			ui.menus.battles_tab = "local"
+			ui.menus.show_battles()
+			ui.menus.local.decks = ["base:starter_oren", "astra_elight:deck"]
+			ui.menus.show_battles()
+		"local_message":   # Play local under a message of two lines (the longest the game shows there)
+			ui.menus.battles_tab = "local"
+			ui.message = "Imported the save. Your old save is kept as a backup in the import_backups folder, and Undo last import puts it back. This device keeps its own display, sound, accessibility, controls and update settings, as before."
+			ui.menus.show_battles()
+		"intro":
+			ui.menus.show_battles()
+			ui.menus.local.decks = ["base:starter_oren", "astra_elight:deck"]
+			ui.menus.local.random_seed = false
+			ui.menus.local.start()
+		"library_board_frames":   # astralab's Board frames switch: each unit's board tile under its card
+			ui.show_cards()
+			ui.cards_ui.filters["kinds"] = ["unit"]
+			ui.cards_ui.set_board_frames(true)
+		"library_regions":   # the library grouped by region: crest headers and region chips with crests
+			if ui.cards_ui == null:
+				ui.cards_ui = load(Main.CARDS_SCREEN).new(ui)
+			ui.cards_ui.filters["kinds"] = ["champion"]
+			ui.cards_ui.group_by = "region"
+			ui.show_cards()
+		"library_detail":
+			ui.show_cards()
+			ui.cards_ui.filters["kinds"] = ["champion"]
+			ui.cards_ui.group_by = "region"
+			ui.cards_ui.open("base:oren")
+		"frames":
+			ui._clear_screen()
+			var flow5 = HFlowContainer.new()
+			flow5.add_theme_constant_override("h_separation", 18)
+			flow5.add_theme_constant_override("v_separation", 18)
+			ui.screen_root.add_child(flow5)
+			var picks = {}
+			for id in ui.db.content_card_ids():
+				var c = ui.db.cards[id]
+				var k = "champion" if c.get("champion", false) else c["type"]
+				if c.get("token", false) or picks.get(k, []).size() >= (2 if k != "spell" else 3):
+					continue
+				if not picks.has(k):
+					picks[k] = []
+				picks[k].append(id)
+			for k in ["spell", "unit", "champion", "landmark", "equipment"]:
+				for id in picks.get(k, []):
+					ui._card_widget(flow5, ui._card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
+		"idris_roster", "sefa_roster":
+			var cid = "base:champ_idris" if scenario == "idris_roster" else "base:champ_sefa"
+			ui.progression.add_xp(cid, 1200)
+			ui.menus.show_champions(cid)
+		"roster3":
+			ui.progression.add_xp("base:champ_mirela", 1200)
+			ui.menus.show_champions("base:champ_mirela")
+		"studio_overview", "studio_overview_pick":
+			ui.packs_root = "user://shot_packs"
+			ui.reload_content()
+			ui.open_studio()
+			if scenario == "studio_overview_pick":
+				ui.studio.overview.pick("keyword", "overwhelm")
+		"studio_stars", "studio_map":
+			ui.packs_root = "user://shot_packs"
+			ui.reload_content()
+			ui.show_studio()
+			if scenario == "studio_stars":
+				ui.studio.select_kind("constellations")
+				ui.studio.selected = "base:const_veyra"
+				ui.studio.on_duplicate()
+				ui.studio.graph_node = "s3"
+			else:
+				ui.studio.select_kind("adventures")
+				ui.studio.selected = "base:adv_ashen_road"
+				ui.studio.on_duplicate()
+				ui.studio.graph_node = "d1"
+			ui.studio.show()
+		"settings":
+			ui.menus.show_settings()
+		"power_settings":   # Settings > Gameplay with the power dials on Custom (one dial moved off its preset)
+			ui.profile["settings"]["power_preset"] = Main.PowerDials.BALANCED_PRESET
+			Main.PowerDials.set_dial(ui.db, ui.profile["settings"], "base:dial_stars", "strong")
+			ui.menus.show_settings()
+			if ui.is_inside_tree():
+				ui.get_tree().create_timer(0.3).timeout.connect(func():
+					var grid = ui.screen_root.find_child("PowerPresets", true, false)
+					var sc = ui.menus.settings_screen.scroll
+					if grid != null and is_instance_valid(sc):
+						sc.scroll_vertical = int(grid.global_position.y - sc.global_position.y) - 60)
+		"studio_champion":   # a bundled champion in the editor: the preview column holds its card, forms and story
+			ui.packs_root = "user://shot_packs"
+			ui.reload_content()
+			ui.show_studio()
+			ui.studio.select_kind("champions")
+			ui.studio.selected = "astra_rev:champ_vaeth"
+			ui.studio.show()
+		"studio_rewards":
+			ui.packs_root = "user://shot_packs"
+			ui.reload_content()
+			ui.show_studio()
+			ui.studio.select_kind("economy")
+			ui.studio.selected = "base:economy_normal"
+			ui.studio.on_duplicate()
+			ui.studio.show()
+		"studio_items":
+			ui.packs_root = "user://shot_packs"
+			ui.reload_content()
+			ui.show_studio()
+			ui.studio.select_kind("items")
+			ui.studio.selected = "base:item_ember_heart"
+			ui.studio.on_duplicate()
+			ui.studio.show()
+		"cards_items":
+			ui._clear_screen()
+			var flow3 = HFlowContainer.new()
+			flow3.add_theme_constant_override("h_separation", 18)
+			ui.screen_root.add_child(flow3)
+			var a = ui.db.with_item(ui.db.with_item("base:recruit", "base:item_whetstone"), "base:item_swift_greaves")
+			var b2 = ui.db.with_item(ui.db.with_item("base:veyra", "base:item_champions_crest"), "base:item_heros_mantle")
+			for id in [a, b2, ui.db.with_item("base:bolt", "base:item_echo_rune"), ui.db.with_item("base:pyre", "base:item_quick_gears")]:
+				ui._card_widget(flow3, ui._card_info(id), "none", Vector2(170, 240), false, func(): pass, "")
+		"studio", "studio_rules":
+			ui.packs_root = "user://shot_packs"
+			ui.reload_content()
+			ui.show_studio()
+			if scenario == "studio":
+				ui.studio.kind = "cards"
+				ui.studio.selected = "base:frost_colossus"
+				ui.studio.on_duplicate()
+			else:
+				ui.studio.select_kind("powers")
+				ui.studio.on_new()
+				ui.studio.working["name"] = "Crimson Resolve"
+				ui.studio.working["abilities"] = [{"trigger": "ally_survives_damage", "conditions": [{"type": "damage_is_noncombat"}],
+					"effects": [{"op": "buff", "target": "event_unit", "power": 2, "health": 2},
+					{"op": "drain", "target": "enemy_nexus", "amount": 3}]}]
+				ui.studio.commit()
+		"packs":
+			ui.packs_root = "user://shot_packs_mgr"
+			var pm = Main.PackManager.new(ui.packs_root)
+			for id in pm.pack_ids():
+				pm.delete_pack(id)
+			var wolf = ui.db.cards["base:recruit"].duplicate(true)
+			wolf["id"] = "frost_tales:wolf"
+			wolf["name"] = "Rime Wolf"
+			var bundles = [
+				{"id": "frost_tales", "manifest": {"name": "Frost Tales", "version": "1.2.0", "description": "A winter expansion: new followers and a balance pass."},
+					"content": {"cards": [wolf]}, "overrides": {"cards": [{"id": "base:recruit", "power": 3}]}},
+				{"id": "boss_rush", "manifest": {"name": "Boss Rush Tweaks", "version": "0.3.0", "dependencies": ["base", "frost_tales"],
+					"description": "Harder bosses. Needs Frost Tales."}, "content": {}, "overrides": {"cards": [{"id": "base:recruit", "power": 4}]}}]
+			for b in bundles:
+				b["format"] = "poc-pack"
+				var path = "user://shot_exports/%s.json" % b["id"]
+				DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+				var f = FileAccess.open(path, FileAccess.WRITE)
+				f.store_string(JSON.stringify(b))
+				f.close()
+				pm.import_pack(path)
+			pm.backup("frost_tales")
+			ui.reload_content()
+			ui.show_packs()
+			ui.packs_ui.note = "Installed pack boss_rush."
+			ui.packs_ui.show()
+		"constellation":
+			ui.saves.delete_run(ui.PROFILE)
+			ui.progression.add_currency("fragments:base:champ_veyra", 120)
+			ui.progression.add_currency("star_crystals", 3)
+			ui.progression.add_currency("gemstones", 100)
+			for n in ["s1", "s2", "s3", "b_blessing"]:
+				ui.progression.unlock_node("base:const_veyra", n)
+			ui.menus.show_constellation("base:champ_veyra")
+		"map_crown", "boss_phase", "boss_phase_late":
+			ui.saves.delete_run(ui.PROFILE)
+			ui.profile["sandbox"] = true
+			ui.start_adventure("base:adv_crown_of_ash", "base:starter_veyra", 42)
+			if scenario in ["boss_phase", "boss_phase_late"]:
+				# The stop just before the final boss (the road is longer since tools/adventure_length.py).
+				var before = ui.run.adventure()["nodes"].filter(func(n): return n["next"].has("k1") and not n.has("secret"))[0]["id"]
+				ui.run.state["position"] = before
+				ui.run.state["completed"] = ["a1", "b1", "c1", "d1", "e1", "f1", "g1", "h1", "i1", "j1", before]
+				ui.run.enter("k1")
+				ui.show_run()
+				ui._on_confirm_mulligan()
+				if scenario == "boss_phase":
+					fx_demo_step(30)
+		"support_pick", "revive":
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 42)
+			ui.run.state["revives"] = 1
+			ui.run.state["rerolls"] = 2
+			ui.run.enter("a1")
+			if scenario == "revive":
+				ui.run.finish_combat(1, 0)
+			else:
+				ui.run.finish_combat(0, 15)
+				ui.run.choose_reward(-1)
+				ui.run.enter("b3")
+			ui.show_run()
+		"draft", "double_pick":
+			ui.profile["adventures"]["won"] = 3
+			ui.clock_override = 1796342400
+			ui.saves.delete_run(ui.PROFILE)
+			if scenario == "draft":
+				ui.start_mode("base:mode_draft", "base:champ_mirela", 9)
+				for i in range(7):
+					ui.run.draft_pick(i % 3)
+				ui.show_run()
+			else:
+				ui.menus.show_adventure_champions("", "base:mode_double", "base:champ_hessa")
+		"modes", "random_map", "quick_map":
+			ui.profile["adventures"]["won"] = 3
+			ui.clock_override = 1796342400
+			if scenario == "modes":
+				ui.modes.record("base:mode_endless")["best"] = {"floor": 4, "won": false, "battles": 11, "champion": "base:champ_orla"}
+				ui.modes.record("base:mode_endless")["played"] = 3
+				ui.menus.show_modes()
+			else:
+				ui.saves.delete_run(ui.PROFILE)
+				ui.start_mode("base:mode_quick" if scenario == "quick_map" else "base:mode_weekly", "base:champ_veyra", 5)
+		"cosmetics", "cosmetics_battle", "cosmetics_pets":
+			ui.profile["goals"]["achievements"] = ["base:q_a_first", "base:q_a_ten", "base:q_a_strikes250", "base:q_a_b100", "base:q_a_nm1"]
+			ui.goals = Main.Goals.new(ui.db, ui.profile, ui.progression)
+			if scenario == "cosmetics_pets":   # the Pets page (src/ui/pets_screen.gd) with a few adopted
+				ui.equip_cosmetic("pet_cinder")
+				ui.profile["currencies"]["pet_treats"] = 400
+				for id in ["pet_pip", "pet_nimbus", "pet_comet", "pet_solenne"]:
+					ui.cosmetics().adopt(id)
+				ui.menus.show_pets()
+			elif scenario == "cosmetics":
+				ui.equip_cosmetic("back_ember")
+				ui.menus.show_cosmetics()
+			else:
+				ui.equip_cosmetic("back_frost")
+				ui.equip_cosmetic("board_ember")
+				ui.equip_cosmetic("nexus_ember")
+				ui.equip_cosmetic("pet_cinder")
+				ui.start_game("base:enc_hours", 7)
+				ui.game.apply({"type": "mulligan", "player": ui.ME, "indices": []})
+				ui._advance()
+		"run_recap", "run_history":
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 317)
+			var picks = ui.db.powers.keys().filter(func(id): return ui.db.powers[id].get("rarity", "") != "").slice(0, 4)
+			ui.run.state["powers"] = picks
+			Main.RunRecap.add_battle(ui.run.state, {"name": "Roadside Ambush", "type": "normal", "won": true, "rounds": 5, "dealt": 22, "taken": 4, "best_hit": 7, "cards": 11, "kills": 6, "levelups": 1, "plays": {"base:spark": 3}})
+			Main.RunRecap.add_battle(ui.run.state, {"name": "The Ashen Warlord", "type": "boss", "won": true, "rounds": 8, "dealt": 30, "taken": 9, "best_hit": 12, "cards": 15, "kills": 8, "levelups": 1, "plays": {"base:spark": 2, "base:recruit": 1}})
+			ui.run.state["stats"]["wins"] = 2
+			ui.run.state["status"] = "won"
+			ui.run.state["xp"] = 600
+			ui.show_run()
+			if scenario == "run_history":
+				ui.end_run()
+				ui.menus.battles_tab = "runs"
+				ui.menus.show_battles()
+				ui.menus.run_history_screen.toggle(int(ui.run_history.runs[0]["time"]))
+		"quests":
+			ui.profile["goals"] = {}
+			ui.goals = Main.Goals.new(ui.db, ui.profile, ui.progression)
+			ui.clock_override = 1796342400
+			ui.goals.refresh(ui.local_now())
+			var fake = {"status": "won", "adventure": "base:adv_ashen_road", "champion_id": "base:champ_veyra", "completed": ["a1", "c2", "f1"],
+				"stats": {"wins": 5, "gold_earned": 90, "cards_added": 3, "items_added": 1, "powers_gained": 2}, "supports": ["base:champ_orla"], "relics_found": []}
+			for i in range(3):
+				ui.goals.record_run(fake, 3, ui.local_now())
+			ui.goals.claim(ui.goals.active("daily")[0]) if ui.goals.can_claim(ui.goals.active("daily")[0]) else null
+			ui.menus.show_quests()
+		"relic_builds":
+			for rid in ["base:relic_whetstone", "base:relic_ember_coal", "base:relic_sturdy_boots"]:
+				ui.progression.grant_relic(rid)
+			ui.progression.add_xp("base:champ_veyra", 6000)
+			ui.profile["relic_builds"] = {}
+			ui.progression.equip_relic("base:champ_veyra", 0, "base:relic_whetstone")
+			ui.progression.equip_relic("base:champ_veyra", 1, "base:relic_sturdy_boots")
+			ui.progression.save_relic_build("base:champ_veyra", "Sturdy")
+			ui.progression.equip_relic("base:champ_veyra", 1, "base:relic_ember_coal")
+			ui.progression.save_relic_build("base:champ_veyra", "Burn")
+			ui.menus.champion_tab = "relics"
+			ui.menus.show_champions("base:champ_veyra")
+		"map", "reward", "shop", "event", "adventure_combat", "enemy_intent", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "xp_results", "power_reward", "relic_reward", "healer_stop", "trader_stop":
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
+			if scenario == "map":
+				return
+			ui.run.enter("boon0")   # the opening power
+			ui.run.choose_reward(0)
+			if scenario in ["adventure_combat", "enemy_intent", "run_intro"]:
+				ui.run.enter("a1")
+				ui.show_run()
+				if scenario != "run_intro":
+					ui._on_confirm_mulligan()
+				if scenario == "enemy_intent":   # a boss's warnings: a Round Start power from round 3 and a half-health phase
+					ui.game.players[ui.FOE]["powers"] += ["base:boss_rime_matron", "base:boss_brass_foreman"]
+					ui.game.round_num = 2
+					ui._refresh()
+				return
+			ui.run.state["gold"] = 80
+			ui.run.enter("a1")
+			ui.run.finish_combat(0, 15)
+			if scenario == "adventure_end" or scenario == "xp_results":   # the results screen after a won run
+				ui.run.state["status"] = "won"
+				ui.run.state["xp"] = 1400
+				ui.run.state["champion_id"] = "base:champ_veyra"
+				ui.run.state["relics_found"] = ["base:relic_old_tome"]
+				ui.run.state["xp_seen"] = scenario == "adventure_end"   # the summary page, or the experience page before it
+			elif scenario == "event":
+				ui.run.choose_reward(0)
+				ui.run.enter("ally0")
+				ui.run.choose_reward(-1)
+				ui.run.enter("b2")
+			elif scenario == "support_reward" or scenario == "support_hover":
+				ui.run.choose_reward(0)
+				ui.run.enter("ally0")
+				if scenario == "support_hover":   # hover the first support card of the first panel
+					ui.profile["settings"]["effects"] = "off"
+					ui.show_run()
+					var cards = []
+					for n in ui.screen_root.find_children("*", "Button", true, false):
+						if n is Main.CardWidget and str(n.info.get("id", "")).contains("@"):
+							cards.append(n)
+					if not cards.is_empty():
+						cards[0].mouse_entered.emit()
+					return
+			elif scenario == "midboss_reward":
+				ui.run.choose_reward(0)
+				ui.run.enter("ally0")
+				ui.run.choose_reward(0)
+				ui.run.state["status"] = "map"
+				ui.run.state["position"] = "d1"
+				ui.run.enter("mid1")
+				ui.run.finish_combat(0, 15)
+			elif scenario == "healer_stop" or scenario == "trader_stop":   # the first healer or trader of the adventure
+				ui.run.choose_reward(0)
+				var kind = scenario.get_slice("_", 0)
+				for n in ui.run.adventure()["nodes"]:
+					if n["type"] == kind:
+						ui.run.state["node"] = n["id"]
+						ui.run.state["status"] = kind
+						if kind == "trader":
+							ui.run.state["offer"] = ui.run.wayfarers().open_trader(n)
+						break
+			elif scenario == "power_reward" or scenario == "relic_reward":
+				ui.run.choose_reward(0)
+				ui.run.state["status"] = "map"
+				ui.run._grant({"choose": scenario.get_slice("_", 0), "count": 3})
+			elif scenario == "item_reward":
+				ui.run.choose_reward(0)
+				ui.run.state["node"] = "e2"
+				ui.run._grant({"choose": "item"})
+			elif scenario == "shop":
+				ui.run.choose_reward(0)
+				ui.run.state["position"] = "c1"
+				ui.run.state["completed"] = ["a1", "b1", "c1"]
+				ui.run.enter("d1")
+			ui.show_run()

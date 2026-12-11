@@ -4508,3 +4508,12 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Home: the HOME pill is gone (the rail's Home says it). Sideways phone rewards get their real room (reward_screens SIDEWAYS_PHONE_REST).
 - Run viewer deck cards grow to fill the page (RunViewer.deck_card_size). Upright strips: foot buttons are never trimmed.
 - Sideways phone champion page fit the 600 px page again (it was 20 px too tall on main): Swap champion sits under Play adventure there.
+
+## UI pass toward 10 on PC and phone, part 4 (2026-12-11, Thomas: "i am aiming for 10 out of 10")
+- Sideways phone battle: PHONE_TABLE back rows 94 -> 106 and board cards 112x82 -> 126x92 (lane 116 -> 104, lane cards 156x96); battle_fit_check 2400x1080 phone and drag_check phone 0 failures, battle_board_perf not slower than main.
+- Upright battle: back rows take up to 72 px of a tall screen's spare height (UPRIGHT_GROW), a quarter of the spare each for lanes and back rows.
+- Small print: captions use UITheme.CAPTION (#c09c52, was GOLD_DIM) and FAINT is lifted to #8f98c0.
+- Phones: studio, sandbox and packs (PC canvas) lay out on SettingsModel.PHONE_TOOL_HEIGHT 680 instead of 800, so their letters are about a sixth bigger; scroll_check 2400x1080 phone on every tool scenario: 0 problems.
+- Upright events, healers and traders: the scene picture fills the top and the story panel sits at the bottom, sized to its words (stop_screens._scene_side_panel).
+- Settings: an explanation longer than 110 letters shows its first sentence and a gold "More" that opens the rest in place (settings_screen._hint, hint_short).
+- Enemy AI: a Balloon whose card makes Balloons scored forever (Stack overflow in Battles > Simulation "all", also on main); AIPlayer._pop_payoff nests POP_NEST (3) deep at most.

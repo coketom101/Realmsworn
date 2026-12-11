@@ -229,6 +229,8 @@ func _table_dims():
 	ui.lanes_folded = false
 	if Main.UITheme.upright and Main.UITheme.phone_battle:
 		_grow_upright_table()
+		if lanes_can_fold():
+			_fold_upright_lanes()
 	elif not Main.UITheme.phone_battle:
 		_grow_pc_table()
 	elif lanes_can_fold():
@@ -243,6 +245,21 @@ func lanes_can_fold() -> bool:
 	if ui.game == null or ui.game.phase in ["mulligan", "over"] or ui.watching:
 		return false
 	return ui.game.attacks.is_empty() and ui.attack_group.is_empty() and ui.blocks.is_empty() and ui.combat_pairs().is_empty()
+
+# Upright (UI pass 11): with no fight on, the two empty lanes fold to a thin band; the hand cards grow
+# (BattleBoard.phone_hand_card) and both back rows share the rest, so units and hand read bigger.
+func _fold_upright_lanes():
+	var gain = 2.0 * (ui.LANE_H - Main.PHONE_FOLDED_LANE)
+	var hand = Main.PHONE_HAND_CARD.y * (Main.UPRIGHT_FOLD_HAND - 1.0)
+	if gain < hand + 20.0:
+		return
+	ui.lanes_folded = true
+	# the back rows take up to UPRIGHT_FOLD_BACK each (three units across already fill the width, so a taller row
+	# would stand empty); what is left keeps the lanes a little open
+	var back = min(floor((gain - hand) / 2.0), Main.UPRIGHT_FOLD_BACK)
+	ui.LANE_H = Main.PHONE_FOLDED_LANE + int(floor((gain - hand - 2.0 * back) / 2.0))
+	ui.BOARD_CARD = (ui.BOARD_CARD * (ui.BACK_H + back - 10) / (ui.BACK_H - 10)).floor()
+	ui.BACK_H += int(back)
 
 func _grow_upright_table():
 	if not ui.is_inside_tree() or ui.size.y <= 0:

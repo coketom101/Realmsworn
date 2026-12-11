@@ -504,7 +504,7 @@ func _draw_tile():
 			# card-sized layers nobody sees (UI pass 9: whole hand cards on phones made that cost show)
 			var g = 8 - i * 2
 			draw_style_box(_rounded(Color(0, 0, 0, 0), Color(glow, 0.12 + 0.09 * i), g, radius + 4), frame_r.grow(g))
-	draw_style_box(_rounded(Color(0, 0, 0, 0.5), Color(0, 0, 0, 0), 0, radius + 2), Rect2(frame_r.position + Vector2(2, 4), frame_r.size))
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(0, 0, 0, 0.5), 6, radius + 2), Rect2(frame_r.position + Vector2(2, 4), frame_r.size))
 	draw_style_box(_rounded(Color("#0a0f26"), Color(0, 0, 0, 0), 0, radius), frame_r)
 	var art = frame_r.grow(-3.0 * s)
 	_draw_tile_art(art)
@@ -2067,7 +2067,9 @@ func _draw_astral(rect: Rect2):
 	var champ = _kind() == "champion"
 	var frame = frame_color()
 	if not windowed():   # (medallion cards shadow their own body: their top corners are open)
-		draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, radius + 2), Rect2(3, 5, w, h))
+		# a ring, not a filled box: the card's own body hides the middle (UI pass 11: each overlapping hand card
+		# painted its whole area twice more for a 5 px edge)
+		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(0, 0, 0, 0.45), 8, radius + 2), Rect2(3, 5, w, h))
 	if windowed():
 		_draw_windowed_body(rect, frame, s, radius)
 	else:
@@ -2228,7 +2230,8 @@ func _draw_full_art_body(rect: Rect2, champ: bool, s: float, radius: float):
 	var w = size.x
 	var h = size.y
 	var metal = METALS["champion" if champ else "unit"]
-	draw_style_box(_rounded(Color("#0a0f26"), Color(0, 0, 0, 0), 0, radius), rect)
+	# the dark edge round the picture as a ring (the picture always fills its own rect, _draw_art)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color("#0a0f26"), int(ceil(3.0 * s)) + 2, radius), rect)
 	_draw_art(rect.grow(-3.0 * s))
 	# a dark veil rises behind the name and text so they read over any picture
 	var vt = astral["block_top"] - 26.0 * s

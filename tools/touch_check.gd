@@ -60,7 +60,7 @@ func touch(pos, pressed):
 func hand_card(i = 0):
 	var cards = []
 	for n in _all(ui):
-		if n is CardWidget and n.is_visible_in_tree() and n.custom_minimum_size == (ui.PHONE_HAND_CARD if ui.UITheme.phone_battle else Vector2(134, 188)):
+		if n is CardWidget and n.is_visible_in_tree() and n.custom_minimum_size == (ui._board_part().phone_hand_card() if ui.UITheme.phone_battle else Vector2(134, 188)):
 			cards.append(n)
 	cards.sort_custom(func(a, b): return a.global_position.x < b.global_position.x)
 	return cards[i] if i < cards.size() else null

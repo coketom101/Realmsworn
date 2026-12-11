@@ -744,6 +744,17 @@ func _pin_bottom_right(c, from_right):
 	c.offset_right = -from_right
 	c.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 
+static func _sorted(list):
+	var out = list.duplicate()
+	out.sort()
+	return out
+
+static func _duration(seconds):
+	var s = max(0, int(seconds))
+	if s >= 86400:
+		return "%dd %dh" % [s / 86400, (s % 86400) / 3600]
+	return "%dh %dm" % [s / 3600, (s % 3600) / 60]
+
 # ---------- codex ----------
 var codex_screen = null
 
@@ -820,407 +831,46 @@ static func mode_picture(m) -> String:
 	var id = str(m.get("art", MODE_PICTURE.get(m.get("kind", ""), "menu")))
 	return ArtFolder.find("backgrounds", id)
 
+# Game modes and the adventure champion choice live in res://src/ui/modes_screen.gd (loaded on first use); these forward to it.
+const MODES_SCREEN = "res://src/ui/modes_screen.gd"
+var _modes = null
+func _modes_part():
+	if _modes == null:
+		_modes = load(MODES_SCREEN).new(self)
+	return _modes
+
 func show_modes():
-	ui.screen = "modes"
-	var page = _header("Game modes", true, show_champion_first)
-	_run_notice(page)
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	page.add_child(scroll)
-	var list = VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 12)
-	scroll.add_child(list)
-	var now = ui.local_now()
-	for id in ui.modes.order():
-		var m = db().modes[id]
-		var why = ui.modes.why_locked(id, now)
-		var panel = PanelContainer.new()
-		panel.name = "Mode_" + id.replace(":", "_")
-		panel.add_theme_stylebox_override("panel", UITheme.glass())
-		list.add_child(panel)
-		var up = upright_pages()   # 600 wide: the picture over the words
-		var row = HBoxContainer.new() if not up else VBoxContainer.new()
-		row.add_theme_constant_override("separation", 20 if not up else 8)
-		panel.add_child(row)
-		var art = ui.CardWidget.new()
-		art.name = "ModeArt"
-		art.custom_minimum_size = Vector2(240, 150) if not up else Vector2(0, 150)
-		art.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		art.setup({"art_only": true, "id": id, "kind": MODE_ART.get(m.get("kind", ""), "unit"), "art_file": mode_picture(m)})
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		art.dim = why != ""
-		row.add_child(art)
-		var col = VBoxContainer.new()
-		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.add_theme_constant_override("separation", 5)
-		row.add_child(col)
-		UITheme.upright_wrap(UITheme.heading(ui._add_label(col, m["name"].to_upper(), 24), 24 if not up else 20, UITheme.GOLD, 4 if not up else 2, 700))
-		var meta = HBoxContainer.new() if not up else HFlowContainer.new()
-		meta.add_theme_constant_override("separation", 14)
-		col.add_child(meta)
-		meta.add_child(StarRow.make(int(m.get("difficulty", 2)), 5))
-		var key = ui.modes.period_key(id, now)
-		var tag = "New map every run"
-		match m.get("seed", ""):
-			"day":
-				tag = "Today's map: " + key
-			"week":
-				tag = "This week's %s, new in %s" % ["Nightmare" if m.get("kind", "") == "nightmare_week" else "map", _duration(ui.modes.seconds_left(id, now))]
-			"month":
-				tag = "This month's %s, new in %s" % ["ladder" if m.get("kind", "") == "ladder" else "trial", _duration(ui.modes.seconds_left(id, now))]
-		ui._add_label(meta, tag, 13, UITheme.DIM)
-		ui._add_label(col, m.get("description", ""), 14)
-		# World adventures: the chapters in order, the checkpoints and the reward for finishing.
-		if m.get("kind", "") == "world":
-			var names = []
-			for i in range(m.get("chapters", []).size()):
-				var aid = m["chapters"][i]
-				names.append("%d. %s" % [i + 1, db().adventures.get(aid, {}).get("name", aid)])
-			ui._add_label(col, "Chapters:  " + "   ".join(PackedStringArray(names)), 13, UITheme.GOLD_DIM)
-			ui._add_label(col, "Checkpoints: %d   -   Nexus heals %d between chapters" % [int(m.get("checkpoints", 1)), int(m.get("chapter_heal", 10))], 13, UITheme.DIM)
-		# Champion Ladder: this month's rung, losses and next milestone, and the best month so far.
-		if m.get("kind", "") == "ladder":
-			var ls = Ladder.state(ui.modes.record(id), key)
-			ui._add_label(col, Ladder.summary(m, ls), 13, UITheme.GOLD_DIM).name = "LadderLine"
-			var lb = ui.modes.record(id).get("ladder_best", {})
-			if not lb.is_empty():
-				ui._add_label(col, "Best month: rung %d with %d loss%s (%s)" % [int(lb.get("rung", 0)), int(lb.get("losses", 0)), "" if int(lb.get("losses", 0)) == 1 else "es", str(lb.get("key", ""))], 12, UITheme.DIM)
-		# What this period's seed picked: the Nightmare, the enemy twist and the rule twists.
-		if why == "" and m.get("seed", "") != "":
-			var built = ui.modes.build(id, now, 1)
-			var adv = built["adventure"]
-			if m.get("kind", "") == "nightmare_week" and adv.has("source"):
-				ui._add_label(col, "This week: " + adv["name"], 13, UITheme.GOLD_DIM)
-			for pw in built["opts"].get("enemy_powers", []):
-				ui._add_label(col, "Enemies: " + str(db().ability_source(pw)["text"]), 13, UITheme.DIM)
-			for t in built["twists"]:
-				ui._add_label(col, "%s: %s" % [t["name"], ui.modes.twist_text(t)], 13, UITheme.DIM)
-		var rec = ui.modes.record(id)
-		var best = rec.get("best", {})
-		if not best.is_empty():
-			var line = "Best: "
-			if m.get("kind", "") == "endless":
-				line += "floor %d" % int(best.get("floor", 1))
-			elif m.get("kind", "") == "world" and not best.get("won", false):
-				line += "reached chapter %d" % int(best.get("floor", 1))
-			else:
-				line += ("won" if best.get("won", false) else "%d battles won" % int(best.get("battles", 0)))
-			if db().champions.has(best.get("champion", "")):
-				line += " with " + db().champions[best["champion"]]["name"]
-			line += "   -   played %d time(s)" % int(rec.get("played", 0))
-			ui._add_label(col, line, 12, UITheme.GOLD_DIM)
-		var scores = ui.modes.high_scores(id)
-		if not scores.is_empty():
-			var sline = "High score: %d" % int(scores[0]["score"])
-			if m.get("seed", "") != "":
-				var today = ui.modes.high_scores(id, key)
-				sline += "   -   %s: %s" % ["Today" if m.get("seed", "") == "day" else "This period", str(int(today[0]["score"])) if not today.is_empty() else "not played yet"]
-			ui._add_label(col, sline, 12, UITheme.GOLD_DIM).name = "HighScoreLine"
-		var foot = HBoxContainer.new()
-		foot.add_theme_constant_override("separation", 14)
-		col.add_child(foot)
-		if not scores.is_empty():
-			ui._add_button(foot, "High scores", show_high_scores.bind(id)).name = "HighScores"
-		if why == "":
-			UITheme.primary(ui._add_button(foot, "Choose champion", show_adventure_champions.bind("", id)))
-			if int(m.get("attempts", 0)) > 0:
-				var left = int(m["attempts"]) - (int(rec.get("attempts", 0)) if rec.get("key", "") == key else 0)
-				ui._add_label(foot, "%d attempt%s left" % [left, "" if left == 1 else "s"], 12, UITheme.DIM)
-		else:
-			UITheme.heading(ui._add_label(col, "LOCKED  -  " + why, 13), 13, UITheme.FAINT, 2, 700)
-	ui.render_count += 1
+	return _modes_part().show_modes()
 
-# A run in progress blocks a new one: say so above the modes with a way back into it, before a champion is picked.
-func _run_notice(page):
-	var saved = ui.saves.load_run(ui.PROFILE)
-	if saved == null:
-		return
-	var panel = PanelContainer.new()
-	panel.name = "RunInProgressNotice"
-	panel.add_theme_stylebox_override("panel", UITheme.glass(false, 8))
-	page.add_child(panel)
-	var row = HBoxContainer.new() if not upright_pages() else VBoxContainer.new()
-	row.add_theme_constant_override("separation", 14 if not upright_pages() else 6)
-	panel.add_child(row)
-	var what = ui.saved_run_name(saved)
-	var l = ui._add_label(row, "You are on an adventure%s. Finish or abandon it before you start a mode." % ((": " + what) if what != "" else ""), 14, UITheme.GOLD)
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var b = ui._add_button(row, "Continue it", ui.resume_adventure)
-	b.name = "ContinueRun"
-	UITheme.primary(b)
-
-# A mode's high-score table (src/adventure/modes.gd), best first, stored on this device.
 func show_high_scores(mode_id):
-	ui.screen = "high_scores"
-	var m = db().modes[mode_id]
-	var page = _header(m["name"] + "  -  High scores", true, show_modes)
-	var now = ui.local_now()
-	var key = ui.modes.period_key(mode_id, now)
-	UITheme.caption(ui._add_label(page, "YOUR BEST %d RUNS ON THIS DEVICE" % ui.modes.TABLE_SIZE, 13))
-	ui._add_label(page, "Score: 100 per battle won, more for elites, bosses and secret bosses, 50 per flawless win, 1000 for finishing plus 10 per Nexus left, 800 per extra floor; then +10% per point of curse heat.", 12, UITheme.DIM)
-	var panel = PanelContainer.new()
-	panel.name = "ScoreTable"
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
-	page.add_child(panel)
-	var grid = GridContainer.new()
-	grid.columns = 7
-	grid.add_theme_constant_override("h_separation", 22)
-	grid.add_theme_constant_override("v_separation", 6)
-	panel.add_child(grid)
-	for h in ["#", "SCORE", "CHAMPION", "RESULT", "HEAT", "DATE", "SECRETS"]:
-		UITheme.heading(ui._add_label(grid, h, 12), 12, UITheme.GOLD_DIM, 2, 700)
-	var table = ui.modes.high_scores(mode_id)
-	for i in range(table.size()):
-		var e = table[i]
-		var mine = key != "" and str(e.get("key", "")) == key
-		var colour = UITheme.GOLD_BRIGHT if mine else UITheme.TEXT
-		ui._add_label(grid, str(i + 1), 14, colour)
-		ui._add_label(grid, str(int(e.get("score", 0))), 14, colour)
-		var who = db().champions.get(e.get("champion", ""), {}).get("name", "?")
-		if db().champions.has(e.get("second", "")):
-			who += " + " + db().champions[e["second"]]["name"]
-		ui._add_label(grid, who, 13, colour)
-		var res = "won" if e.get("won", false) else "%d battles" % int(e.get("battles", 0))
-		if int(e.get("floor", 1)) > 1:
-			res += ", floor %d" % int(e["floor"])
-		ui._add_label(grid, res, 13, colour)
-		ui._add_label(grid, str(int(e.get("heat", 0))), 13, colour)
-		ui._add_label(grid, str(e.get("key", "")) if str(e.get("key", "")) != "" else "-", 13, colour)
-		ui._add_label(grid, str(int(e.get("secrets", 0))), 13, colour)
-	if table.is_empty():
-		ui._add_label(page, "No runs yet.", 14, UITheme.DIM)
-	elif key != "":
-		ui._add_label(page, "Gold rows are from this period's map.", 12, UITheme.DIM)
-	ui.render_count += 1
+	return _modes_part().show_high_scores(mode_id)
 
-static func _sorted(list):
-	var out = list.duplicate()
-	out.sort()
-	return out
-
-# Easiest first; Nightmare versions after the normal ones.
 func adventure_order():
-	var ids = db().adventures.keys()
-	ids.sort_custom(func(a, b):
-		var x = db().adventures[a]
-		var y = db().adventures[b]
-		var kx = [1 if x.get("nightmare", false) else 0, int(x.get("difficulty", 1)), a]
-		var ky = [1 if y.get("nightmare", false) else 0, int(y.get("difficulty", 1)), b]
-		return kx < ky)
-	return ids
+	return _modes_part().adventure_order()
 
-# Champion choice for an adventure, or for a game mode when `mode_id` is set (every champion can play a mode).
-# Double-champion modes ask twice: `first` holds the champion already picked.
 func show_adventure_champions(adv_id, mode_id = "", first = ""):
-	ui.screen = "adventure_champions"
-	var offers = mode_id != "" and int(db().modes[mode_id].get("champion_offers", 0)) > 0
-	var ladder = mode_id != "" and db().modes[mode_id].get("kind", "") == "ladder"   # only champions with climbs left
-	var adv = db().adventures[adv_id] if mode_id == "" else {"name": db().modes[mode_id]["name"], "champions": _sorted(ui.mode_champions(mode_id) if offers or ladder else db().champions.keys())}
-	var double = mode_id != "" and db().modes[mode_id].get("kind", "") == "double"
-	# A normal adventure with "Travel as a duo" on asks for a partner after the first champion.
-	if mode_id == "" and (duo_on or first != ""):
-		double = true
-	ui.message = ""
-	var page = _header(adv["name"], true, show_adventures if mode_id == "" else show_modes)
-	var prompt = "CHOOSE YOUR CHAMPION"
-	if double:
-		prompt = "CHOOSE YOUR FIRST CHAMPION" if first == "" else "CHOOSE A SECOND CHAMPION TO JOIN %s" % db().champions[first]["name"].to_upper()
-	elif offers:
-		prompt = "THE ROAD OFFERS %d CHAMPIONS: CHOOSE ONE" % adv["champions"].size()
-	elif ladder:
-		prompt = "CHOOSE A CHAMPION TO CLIMB: EACH CLIMBS %d TIMES A MONTH" % Ladder.cfg(db().modes[mode_id])["uses"]
-	_run_options(page, adv_id, mode_id, first)
-	UITheme.upright_wrap(UITheme.caption(ui._add_label(page, prompt, 13)))
-	var all = db().adventure_champions(adv).filter(func(c): return c != first)
-	var flow = HFlowContainer.new()
-	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	flow.add_theme_constant_override("h_separation", 16)
-	flow.add_theme_constant_override("v_separation", 12)
-	var count = null
-	if all.size() > 6:   # a short offer (draft modes) needs no search
-		count = _champion_filter_bar(page, all, _fill_adventure_champions.bind(flow, all, adv_id, mode_id, first, double))
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	page.add_child(scroll)
-	scroll.add_child(flow)
-	pick_count = count
-	_fill_adventure_champions(flow, all, adv_id, mode_id, first, double)
-	ui.render_count += 1
+	return _modes_part().show_adventure_champions(adv_id, mode_id, first)
+
+func open_setup(adv_id, mode_id, champ, second):
+	return _modes_part().open_setup(adv_id, mode_id, champ, second)
+
+func champion_summary(champ) -> String:
+	return _modes_part().champion_summary(champ)
+
+func toggle_curse(id, adv_id = "", mode_id = "", first = ""):
+	return _modes_part().toggle_curse(id, adv_id, mode_id, first)
+
+func _duo_text(duo):
+	return _modes_part()._duo_text(duo)
+
 
 var pick_count = null    # "N of M champions" on the adventure champion choice
 var pick_flow = null     # its card list (tests read it)
-
-func _fill_adventure_champions(flow, all, adv_id, mode_id, first, double):
-	if not is_instance_valid(flow):
-		return
-	pick_flow = flow
-	for k in flow.get_children():
-		flow.remove_child(k)
-		k.queue_free()
-	var ids = shown_champions(all) if pick_count != null else all
-	if pick_count != null:
-		_count_line(pick_count, ids.size(), all.size())
-	var slot_h = 184 + 22 + (34 if double and first != "" else 0)
-	for champ in ids:
-		LazyList.slot(flow, Vector2(132, slot_h), _adventure_champion_card.bind(champ, adv_id, mode_id, first, double))
-	if ids.is_empty():
-		ui._add_label(flow, "No champion matches. Clear the search or filters.", 13, UITheme.DIM)
-
-# One champion on the adventure champion choice (built when it scrolls into view, see LazyList).
-func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
-	var why = prog().why_locked(champ)
-	var c = db().champions[champ]
-	var holder = VBoxContainer.new()
-	holder.add_theme_constant_override("separation", 2)
-	slot.add_child(holder)
-	# picking a champion sets out at once (2.6 playtest; the setup page only opens when it can't); a duo asks for the partner first
-	var go = open_setup.bind(adv_id, mode_id, champ, "")
-	if double and first == "":
-		go = show_adventure_champions.bind(adv_id, mode_id, champ)
-	elif double:
-		go = open_setup.bind(adv_id, mode_id, first, champ)
-	# a portrait with level and stars (PoC feel part 5); the full card opens with the card view
-	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "").with_region(str(c.get("region", "")))
-	prestige_portrait(w, champ)
-	w.name = "Portrait_" + champ.replace(":", "_")
-	w.set_meta("zoom_card", c["card"])
-	w.pressed.connect(go)
-	holder.add_child(w)
-	w.tooltip_text = (("Start as %s" % c["name"]) if why == "" else why) + "\n" + champion_summary(champ)
-	var lv_text = ("LEVEL %d" % prog().level(champ)) if why == "" else "LOCKED"
-	if why == "" and mode_id != "" and db().modes[mode_id].get("kind", "") == "ladder":
-		var m = db().modes[mode_id]
-		lv_text += "  -  %d LEFT" % Ladder.uses_left(m, Ladder.state(ui.modes.record(mode_id), ui.modes.period_key(mode_id, ui.local_now())), champ)
-	var lv = ui._add_label(holder, lv_text, 11)
-	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
-	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	# Choosing a partner: the duo bonus this pair would get (named pairs stand out).
-	if double and first != "":
-		var duo = RunExtras.duo_for(db(), first, champ)
-		if duo != null:
-			var named = duo.has("champions")
-			var dl = ui._add_label(holder, ("PAIR: " if named else "") + str(duo["name"]).to_upper(), 10)
-			UITheme.heading(dl, 10, UITheme.GOLD_BRIGHT if named else UITheme.DIM, 1, 700)
-			dl.name = "DuoBonus"
-			dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			dl.custom_minimum_size.x = 132
-			dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			w.tooltip_text += "\nDuo bonus - %s: %s" % [duo["name"], _duo_text(duo)]
-
-func open_setup(adv_id, mode_id, champ, second):
-	adventure_setup().set_out(adv_id, mode_id, champ, second, chosen_curses)
-
-# A champion's gameplan in a few lines (hover or long-press on the adventure champion choice).
-func champion_summary(champ) -> String:
-	var lines = []
-	var style = ChampionFilters.playstyle(db(), champ)
-	if style != "":
-		lines.append("%s: %s" % [ChampionFilters.label_of(style), ChampionFilters.hint_of(style)])
-	for step in ChampionGuide.level_steps(db(), champ).slice(0, 2):
-		lines.append("Level %d: %s" % [step["level"], step["text"]])
-	var names = ChampionGuide.keywords(db(), champ).slice(0, 5).map(func(k): return k["name"])
-	if not names.is_empty():
-		lines.append("Keywords: " + ", ".join(PackedStringArray(names)))
-	return "\n".join(PackedStringArray(lines))
 
 # ---------- run options: curses and a partner champion (src/adventure/run_extras.gd) ----------
 var chosen_curses = []   # curse ids for the next run (kept between screens)
 var duo_on = false       # normal adventures: choose a partner after the first champion
 var curses_open = false  # the curse list is shown
-
-func _run_options(page, adv_id, mode_id, first):
-	if db().curses.is_empty() and mode_id != "":
-		return
-	var won = int(ui.profile.get("adventures", {}).get("won", 0))
-	chosen_curses = RunExtras.valid_curses(db(), chosen_curses, won)
-	var panel = PanelContainer.new()
-	panel.name = "RunOptions"
-	panel.add_theme_stylebox_override("panel", UITheme.glass(false, 8))
-	page.add_child(panel)
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	panel.add_child(v)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	v.add_child(row)
-	var refresh = func(): show_adventure_champions(adv_id, mode_id, first)
-	if not db().curses.is_empty():
-		var heat = RunExtras.heat(db(), chosen_curses)
-		var pct = RunExtras.reward_percent(heat, prog().economy().get("curses", {}))
-		var label = "Curses (optional)" if chosen_curses.is_empty() else "Curses: %d, heat %d, +%d%% rewards" % [chosen_curses.size(), heat, pct]
-		var b = ui._add_button(row, label + ("  (hide)" if curses_open else "  (show)"), func():
-			curses_open = not curses_open
-			refresh.call())
-		b.name = "CursesToggle"
-		b.tooltip_text = "Optional curses make the run harder. Each point of heat adds to the XP and rewards the run pays, and cursed runs earn extra gold per battle won."
-		UITheme.chip(b, not chosen_curses.is_empty())
-		var best = prog().best_heat(mode_id if mode_id != "" else adv_id)
-		if best > 0:
-			ui._add_label(row, "Best heat won here: %d" % best, 12, UITheme.GOLD_DIM)
-	if mode_id == "" and first == "":
-		var duo = CheckButton.new()
-		duo.name = "DuoToggle"
-		duo.text = "Travel as a duo"
-		duo.button_pressed = duo_on
-		duo.tooltip_text = "Choose a partner champion too: its signature cards join your deck, some pairs get a special bonus, and the partner earns half the XP."
-		duo.toggled.connect(func(on):
-			duo_on = on
-			refresh.call())
-		row.add_child(duo)
-	if curses_open and not db().curses.is_empty():
-		var flow = HFlowContainer.new()
-		flow.name = "CurseList"
-		flow.add_theme_constant_override("h_separation", 8)
-		flow.add_theme_constant_override("v_separation", 6)
-		v.add_child(flow)
-		for id in RunExtras.curse_ids(db()):
-			var c = db().curses[id]
-			var on = chosen_curses.has(id)
-			var why = "" if on else RunExtras.why_not_curse(db(), id, chosen_curses, won)
-			var cb = Button.new()
-			cb.name = "Curse_" + id.replace(":", "_")
-			cb.toggle_mode = true
-			cb.button_pressed = on
-			cb.text = "%s  %s" % [c["name"], "*".repeat(int(c.get("heat", 1)))]
-			cb.tooltip_text = "%s\nHeat %d.%s" % [c.get("text", ""), int(c.get("heat", 1)), ("\n" + why) if why != "" else ""]
-			cb.disabled = why != ""
-			cb.add_theme_font_size_override("font_size", UITheme.fs(13))
-			if on:
-				cb.add_theme_color_override("font_color", Color("#ff9a9a"))
-				cb.add_theme_color_override("font_pressed_color", Color("#ff9a9a"))
-			cb.toggled.connect(func(_p): toggle_curse(id, adv_id, mode_id, first))
-			flow.add_child(cb)
-		if not chosen_curses.is_empty():
-			ui._add_button(flow, "Clear curses", func():
-				chosen_curses = []
-				refresh.call()).name = "ClearCurses"
-
-func toggle_curse(id, adv_id = "", mode_id = "", first = ""):
-	if chosen_curses.has(id):
-		chosen_curses.erase(id)
-	elif RunExtras.why_not_curse(db(), id, chosen_curses, int(ui.profile.get("adventures", {}).get("won", 0))) == "":
-		chosen_curses.append(id)
-	if ui.screen == "adventure_champions":
-		show_adventure_champions(adv_id, mode_id, first)
-
-func _duo_text(duo):
-	var parts = [str(duo.get("text", ""))]
-	for pw in duo.get("powers", []):
-		if db().ability_source(pw) != null:
-			parts.append(str(db().ability_source(pw).get("text", "")).trim_prefix("Duo. "))
-	var st = duo.get("start", {})
-	if int(st.get("nexus", 0)) != 0:
-		parts.append("+%d max Nexus." % int(st["nexus"]))
-	if int(st.get("gold", 0)) != 0:
-		parts.append("+%d gold." % int(st["gold"]))
-	if int(st.get("rerolls", 0)) != 0:
-		parts.append("+%d reroll." % int(st["rerolls"]))
-	return " ".join(PackedStringArray(parts))
 
 # A row of drawn stars (difficulty, champion stars).
 class StarRow extends Control:
@@ -2531,278 +2181,47 @@ var quest_filter = "open"      # achievements shown: "open" or "all"
 var achievement_group = "account"   # "account" or "champions"
 var achievement_champion = ""  # the champion shown on the Champions tab
 
+# The Quests page and achievements live in res://src/ui/quests_screen.gd (loaded on first use); these forward to it.
+const QUESTS_SCREEN = "res://src/ui/quests_screen.gd"
+var _quests = null
+func _quests_part():
+	if _quests == null:
+		_quests = load(QUESTS_SCREEN).new(self)
+	return _quests
+
 func show_quests():
-	var keep = quests_scroll.scroll_vertical if ui.screen == "quests" and is_instance_valid(quests_scroll) else 0
-	ui.screen = "quests"
-	var g = ui.goals
-	var now = ui.local_now()
-	if g.refresh(now):
-		ui.saves.save(ui.PROFILE, ui.profile)
-	var top = hub_page("Quests", "quests", quests_section, achievement_group if quests_section == "achievements" else "")
-	# The whole page scrolls as one list, so the achievements get the full screen height (on a phone the quest
-	# panels above them used to leave only a sliver for their own small list).
-	var page_scroll = ScrollContainer.new()
-	page_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	top.add_child(page_scroll)
-	quests_scroll = page_scroll
-	_restore_scroll(page_scroll, keep)   # claiming or switching a tab redraws the page: stay where you were
-	var page = VBoxContainer.new()
-	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	page.add_theme_constant_override("separation", 12)
-	page_scroll.add_child(page)
-	if quests_section == "achievements":
-		_achievements_section(page, g, now)
-		ui.render_count += 1
-		return
-	# Legend level
-	var legend_box = _panel(page)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 18)
-	legend_box.add_child(row)
-	var lvl = g.legend_level()
-	UITheme.heading(ui._add_label(row, "LEGEND %d" % lvl, 24), 24 if not upright_pages() else 20, UITheme.GOLD_BRIGHT, 3 if not upright_pages() else 1, 800)
-	var col = VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(col)
-	var pr = g.legend_progress()
-	var bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(300 if not upright_pages() else 120, 12)
-	bar.show_percentage = false
-	bar.max_value = max(1, pr[1])
-	bar.value = pr[0] if pr[1] > 0 else 1
-	col.add_child(bar)
-	var next = g.legend_rewards_at(lvl + 1)
-	var line = "Max level" if pr[1] == 0 else "%d / %d XP to level %d" % [pr[0], pr[1], lvl + 1]
-	if not next.is_empty():
-		line += "   -   next reward: " + str(next[0].get("text", ""))
-	ui._add_label(col, line, 12, UITheme.DIM)
-	var ready = g.claimable_count()
-	if ready > 0:
-		var all_b = ui._add_button(row, "Claim all (%d)" % ready, _on_claim_all)
-		UITheme.primary(all_b)
-		if upright_pages():
-			all_b.custom_minimum_size.x = 150
-		all_b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ui._add_label(legend_box, "Legend XP comes from every adventure you finish and from quests. Battles, adventures, modes and tournaments all count.", 12, UITheme.FAINT)
-	# Rotating quests (upright, 600 wide: daily, weekly and monthly one under the other)
-	var cols = HBoxContainer.new() if not upright_pages() else VBoxContainer.new()
-	cols.add_theme_constant_override("separation", 14)
-	page.add_child(cols)
-	for period in ["daily", "weekly", "monthly"]:
-		var box = _panel(cols, Vector2(0, 0))
-		box.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var head = VBoxContainer.new()   # the title over its timer: three columns beside the section list are narrow
-		head.add_theme_constant_override("separation", 0)
-		box.add_child(head)
-		var t = ui._add_label(head, PERIOD_TITLES[period], 14)
-		UITheme.caption(t)
-		var when = "new in " + _duration(g.time_left(period, now))
-		if g.rerolls_for(period) > 0:
-			when += "  -  swaps left: %d" % g.rerolls_left(period)
-		ui._add_label(head, when, 11, UITheme.FAINT)
-		if g.active(period).is_empty():
-			ui._add_label(box, "No quests available.", 13, UITheme.DIM)
-		for id in g.active(period):
-			_quest_row(box, id, now)
-	ui.render_count += 1
+	return _quests_part().show_quests()
 
-# The Achievements section of Quests: Account or one champion's (the section list picks which), claimed or not.
-func _achievements_section(page, g, now):
-	var ach_head = HBoxContainer.new()
-	ach_head.add_theme_constant_override("separation", 12)
-	page.add_child(ach_head)
-	var at = ui._add_label(ach_head, "ACHIEVEMENTS", 14)
-	UITheme.caption(at)
-	var acc = g.achievement_count("account")
-	var champs = _achievement_champions()
-	var cdone = 0
-	var ctotal = 0
-	for c in champs:
-		var n = g.achievement_count(c)
-		cdone += n[0]
-		ctotal += n[1]
-	ui._add_label(ach_head, ("Account  %d / %d" % acc) if achievement_group != "champions" else ("Champions  %d / %d" % [cdone, ctotal]), 13, UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var spacer = Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ach_head.add_child(spacer)
-	for f in [["open", "Not claimed"], ["all", "All"]]:
-		UITheme.tab(ui._add_button(ach_head, f[1], _on_quest_filter.bind(f[0])), quest_filter == f[0])
-	var group = "account"
-	if achievement_group == "champions":
-		if not champs.has(achievement_champion):
-			achievement_champion = _first_ready_champion(champs)
-		group = achievement_champion
-		var pick_row = HBoxContainer.new()
-		pick_row.add_theme_constant_override("separation", 10)
-		page.add_child(pick_row)
-		ui._add_label(pick_row, "Champion", 13, UITheme.DIM)
-		var pick = OptionButton.new()
-		pick.custom_minimum_size.x = 320
-		for c in champs:
-			var n = g.achievement_count(c)
-			var waiting = g.achievements(c).filter(func(x): return g.can_claim(x)).size()
-			pick.add_item("%s   %d / %d%s" % [db().champions[c]["name"], n[0], n[1], ("   (%d ready)" % waiting) if waiting > 0 else ""])
-			pick.set_item_metadata(pick.item_count - 1, c)
-		pick.select(max(0, champs.find(achievement_champion)))
-		pick.item_selected.connect(func(i): _on_achievement_champion(pick.get_item_metadata(i)))
-		pick_row.add_child(pick)
-		if champs.is_empty():
-			ui._add_label(page, "Unlock a champion to see their achievements.", 13, UITheme.DIM)
-	var grid = GridContainer.new()
-	grid.columns = max(1, int((page_w() + 14.0) / (390.0 + 14.0)))
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 14)
-	grid.add_theme_constant_override("v_separation", 10)
-	page.add_child(grid)
-	var list = g.achievements(group) if group != "" else []
-	if quest_filter == "open":
-		list = list.filter(func(id): return not g.is_claimed(id))
-	# Ready to claim first, then the closest to done.
-	var keys = g.batch(func():
-		var k = {}
-		for id in list:
-			k[id] = [not g.can_claim(id), -float(g.progress(id)) / max(1, int(g.quest(id)["target"]))]
-		return k)
-	list.sort_custom(func(a, b): return keys[a] < keys[b])
-	for id in list:
-		# Cells build as they scroll into view (LazyList); a built cell grows to fit its text.
-		LazyList.slot(grid, Vector2(390, 96), func(slot): _quest_row(_panel(slot, Vector2(390, 0)), id, now), true)
-	if list.is_empty() and group != "":
-		ui._add_label(grid, "Every achievement here is claimed." if quest_filter == "open" else "No achievements.", 13, UITheme.DIM)
-
-# Puts a redrawn page's scroll list back where it was, once the new page has been laid out.
 func _restore_scroll(sc, v):
-	if v <= 0 or not sc.is_inside_tree():
-		return
-	# twice: on the first frame the rebuilt details may not be laid out yet, so the scroll range is still too
-	# short and the place is clamped to the top (choosing or levelling a treasure jumped back up, 2026-12-08)
-	var tree = sc.get_tree()
-	await tree.process_frame
-	if is_instance_valid(sc):
-		sc.scroll_vertical = v
-	await tree.process_frame
-	if is_instance_valid(sc) and sc.scroll_vertical < v:
-		sc.scroll_vertical = v
-
-# Unlocked champions, in roster order, for the Champions achievement tab.
-func _achievement_champions():
-	var out = []
-	for c in db().champions:
-		if prog().is_unlocked(c) and not ui.goals.achievements(c).is_empty():
-			out.append(c)
-	out.sort_custom(func(a, b): return str(db().champions[a]["name"]) < str(db().champions[b]["name"]))
-	return out
+	return await _quests_part()._restore_scroll(sc, v)
 
 func _show_champion_achievements(champ):
-	achievement_group = "champions"
-	achievement_champion = champ
-	show_quests()
+	return _quests_part()._show_champion_achievements(champ)
 
-func _first_ready_champion(champs):
-	for c in champs:
-		if ui.goals.achievements(c).any(func(x): return ui.goals.can_claim(x)):
-			return c
-	return champs[0] if not champs.is_empty() else ""
+func _reward_text(r, champ):
+	return _quests_part()._reward_text(r, champ)
 
-func _quest_row(box, id, now = -1):
-	var g = ui.goals
-	var q = g.quest(id)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	box.add_child(row)
-	var col = VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 2)
-	row.add_child(col)
-	var name = ui._add_label(col, q["name"], 14)
-	UITheme.heading(name, 14, UITheme.GOLD if not g.is_claimed(id) else UITheme.FAINT, 1, 700)
-	var text = ui._add_label(col, q["text"], 12, UITheme.TEXT if not g.is_claimed(id) else UITheme.FAINT)
-	# Wrapping lets the three quest columns share the screen width.
-	for l in [name, text]:
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(110, 8)   # three quest columns beside the section list on a 1280 screen
-	bar.show_percentage = false
-	bar.max_value = int(q["target"])
-	bar.value = g.progress(id)
-	col.add_child(bar)
-	ui._add_label(col, "%d / %d   -   %s" % [g.progress(id), int(q["target"]), _reward_text(q.get("reward", {}), q.get("champion", ""))], 11, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var buttons = VBoxContainer.new()
-	buttons.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(buttons)
-	if g.is_claimed(id):
-		ui._add_label(buttons, "CLAIMED", 11, UITheme.FAINT)
-	else:
-		var b = ui._add_button(buttons, "Claim", _on_claim.bind(id))
-		b.disabled = not g.can_claim(id)
-		if g.can_claim(id):
-			UITheme.primary(b)
-		if now >= 0 and g.can_reroll(id, now):
-			var swap = ui._add_button(buttons, "Swap", _on_reroll.bind(id))
-			swap.tooltip_text = "Replace this quest with another one (%d swap%s left)." % [g.rerolls_left(q["period"]), "" if g.rerolls_left(q["period"]) == 1 else "s"]
+func _on_quest_filter(f):
+	return _quests_part()._on_quest_filter(f)
+
+func _on_achievement_group(grp):
+	return _quests_part()._on_achievement_group(grp)
+
+func _on_achievement_champion(champ):
+	return _quests_part()._on_achievement_champion(champ)
+
+func _on_claim(id):
+	return _quests_part()._on_claim(id)
+
+func _on_claim_all():
+	return _quests_part()._on_claim_all()
+
+func _on_reroll(id):
+	return _quests_part()._on_reroll(id)
+
 
 const REWARD_NAMES = {"legend_xp": "Legend XP", "fragments": "fragments", "wild_fragments": "wild fragments", "star_crystals": "star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "gemstones", "stardust": "stardust", "pet_treats": "Pet Treats"}
-
-func _reward_text(r, champ):
-	var parts = []
-	for k in r:
-		if k == "relics":
-			for rid in r[k]:
-				parts.append(db().relics.get(rid, {}).get("name", rid))
-		else:
-			var label = REWARD_NAMES.get(k, k)
-			if k == "fragments" and champ != "":
-				label = ui.goals.short_name(db().champions.get(champ, {}).get("name", "")) + " fragments"
-			parts.append("%d %s" % [int(r[k]), label])
-	return ", ".join(PackedStringArray(parts))
-
-static func _duration(seconds):
-	var s = max(0, int(seconds))
-	if s >= 86400:
-		return "%dd %dh" % [s / 86400, (s % 86400) / 3600]
-	return "%dh %dm" % [s / 3600, (s % 3600) / 60]
-
-func _on_quest_filter(f):
-	quest_filter = f
-	show_quests()
-
-func _on_achievement_group(grp):
-	achievement_group = grp
-	quests_section = "achievements"
-	show_quests()
-
-func _on_achievement_champion(champ):
-	achievement_champion = champ
-	show_quests()
-
-func _on_claim(id):
-	var levels = ui.goals.claim(id)
-	ui.sfx("fanfare" if not levels.is_empty() else "coins")
-	ui.message = "Claimed %s." % ui.goals.quest(id)["name"]
-	if not levels.is_empty():
-		ui.message += "  Legend level %d!" % int(levels[-1])
-	ui.saves.save(ui.PROFILE, ui.profile)
-	show_quests()
-
-func _on_claim_all():
-	var out = ui.goals.claim_all()
-	if not out["claimed"].is_empty():
-		ui.sfx("fanfare" if not out["legend_levels"].is_empty() else "coins")
-		ui.message = "Claimed %d reward%s." % [out["claimed"].size(), "" if out["claimed"].size() == 1 else "s"]
-		if not out["legend_levels"].is_empty():
-			ui.message += "  Legend level %d!" % int(out["legend_levels"][-1])
-	ui.saves.save(ui.PROFILE, ui.profile)
-	show_quests()
-
-func _on_reroll(id):
-	var new_id = ui.goals.reroll(id, ui.local_now())
-	if new_id != "":
-		ui.sfx("dice")
-		ui.message = "Swapped for %s." % ui.goals.quest(new_id)["name"]
-		ui.saves.save(ui.PROFILE, ui.profile)
-	show_quests()
 
 # ---------- single battles ----------
 # ---------- cosmetics ----------
@@ -2980,112 +2399,46 @@ const PACK_WORDS = {
 		"newer": "This version has new music and sounds (%s). Your current ones play until it is in."},
 }
 
+# The download offers and the update box live in res://src/ui/menu_offers.gd (loaded on first use); these forward to it.
+const MENU_OFFERS = "res://src/ui/menu_offers.gd"
+var _offers = null
+func _offers_part():
+	if _offers == null:
+		_offers = load(MENU_OFFERS).new(self)
+	return _offers
+
 func _pack_words(kind) -> Dictionary:
-	if kind == "music":
-		return PACK_WORDS["music_pc"] if ui.MusicPack.sounds() else PACK_WORDS["music"]
-	return PACK_WORDS["art_pc"] if ui.PcArt.split() else PACK_WORDS["art"]
+	return _offers_part()._pack_words(kind)
 
 func _pack(kind):
-	return ui.MusicPack if kind == "music" else ui.art_pack()
-
-func _pack_download(kind):
-	return ui.music_download if kind == "music" else ui.art_download
+	return _offers_part()._pack(kind)
 
 func pack_busy(kind) -> bool:
-	var dl = _pack_download(kind)
-	return dl != null and (dl.busy or dl.installing)
+	return _offers_part().pack_busy(kind)
 
-func _pack_wanted(kind) -> bool:
-	var hidden = ui.music_offer_hidden if kind == "music" else ui.art_offer_hidden
-	return pack_busy(kind) or (_pack(kind).status() in ["missing", "outdated", "unchecked"] and not hidden)
-
-# Which download the home screen offers now ("art", "music" or "").
 func pack_offer_kind() -> String:
-	for kind in ["art", "music"]:
-		if pack_busy(kind):
-			return kind
-	for kind in ["art", "music"]:
-		if _pack_wanted(kind):
-			return kind
-	return ""
+	return _offers_part().pack_offer_kind()
 
 func _pack_offer(parent, kind):
-	var w = _pack_words(kind)
-	var pack = _pack(kind)
-	var nm = w["node"]
-	var panel = PanelContainer.new()
-	panel.name = nm + "Offer"
-	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
-	_corner(parent).add_child(panel)
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	panel.add_child(v)
-	var status = pack.status()
-	var outdated = status in ["outdated", "unchecked"]
-	UITheme.heading(ui._add_label(v, w["new_title"] if outdated else w["title"], 14), 14, UITheme.GOLD, 3, 700)
-	var dl = _pack_download(kind)
-	if dl != null and (dl.busy or dl.installing):
-		var text = ui._add_label(v, dl.status_text(), 14)
-		text.name = nm + "Status"
-		var bar = ProgressBar.new()
-		bar.name = nm + "Progress"
-		bar.custom_minimum_size = Vector2(0, 14)
-		bar.show_percentage = false
-		bar.max_value = 1.0
-		bar.value = dl.progress()
-		v.add_child(bar)
-		var cancel = ui._add_button(v, "Cancel", func():
-			dl.cancel()
-			show_menu())
-		cancel.name = nm + "Cancel"
-		cancel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		var timer = Timer.new()
-		timer.wait_time = 0.25
-		timer.autostart = true
-		timer.timeout.connect(func():
-			text.text = dl.status_text()
-			bar.value = dl.progress())
-		panel.add_child(timer)
-		return
-	ui._add_label(v, (w["check"] if status == "unchecked" else w["newer"] if outdated else w["offer"]) % pack.size_text(), 14)
-	if dl != null and dl.last_error != "":
-		ui._add_label(v, dl.last_error, 13, Color(1.0, 0.6, 0.55)).name = nm + "Error"
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	v.add_child(row)
-	UITheme.primary(ui._add_button(row, "Download" if status == "unchecked" else "Download (%s)" % pack.size_text(), func():
-		if kind == "music":
-			ui.start_music_download()
-		else:
-			ui.start_art_download()
-		show_menu())).name = nm + "Download"
-	ui._add_button(row, "Install from file", _pick_pack_file.bind(kind)).name = nm + "FromFile"
-	ui._add_button(row, "Later", func():
-		if kind == "music":
-			ui.music_offer_hidden = true
-		else:
-			ui.art_offer_hidden = true
-		show_menu()).name = nm + "Later"
+	return _offers_part()._pack_offer(parent, kind)
 
-# Offline install: the .pck from the release page, picked with the system file picker.
-func _pick_pack_file(kind):
-	var dialog = FileDialog.new()
-	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
-	dialog.access = FileDialog.ACCESS_FILESYSTEM
-	dialog.filters = PackedStringArray([str(_pack_words(kind).get("ext", "*.pck")) + " ; " + _pack_words(kind)["filter"]])
-	dialog.title = "Choose %s" % _pack(kind).file_name()
-	if OS.has_feature("android"):
-		dialog.use_native_dialog = true   # the system file picker; it hands back a content:// path FileAccess can read
-	dialog.size = Vector2i(900, 600)
-	dialog.file_selected.connect(func(path):
-		dialog.queue_free()
-		if kind == "music":
-			ui.install_music_file(path)
-		else:
-			ui.install_art_file(path))
-	dialog.canceled.connect(func(): dialog.queue_free())
-	ui.add_child(dialog)
-	dialog.popup_centered()
+func _corner(page) -> VBoxContainer:
+	return _offers_part()._corner(page)
+
+func update_signature() -> Array:
+	return _offers_part().update_signature()
+
+func wants_update_offer() -> bool:
+	return _offers_part().wants_update_offer()
+
+func _update_offer(parent):
+	return _offers_part()._update_offer(parent)
+
+func update_box(parent, in_settings):
+	return _offers_part().update_box(parent, in_settings)
+
+func refresh_update_box():
+	return _offers_part().refresh_update_box()
 
 # ---------- in-game updates (src/update/) ----------
 # Notices on the home screen (tutorial, update, card art; one column so several never overlap). The column sits in
@@ -3094,176 +2447,10 @@ func _pick_pack_file(kind):
 # screen on PC and phone (found 2026-12-07 with 2.0 against the live 2.1 release).
 const CORNER_RIGHT = 40
 const CORNER_BOTTOM = 44
-func _corner(page) -> VBoxContainer:
-	var col = page.get_node_or_null("CornerOffers")
-	if col == null:
-		col = VBoxContainer.new()
-		col.name = "CornerOffers"
-		col.custom_minimum_size.x = 520
-		col.z_index = 5
-		col.add_theme_constant_override("separation", 10)
-		page.add_child(col)
-		_pin_bottom_right(col, CORNER_RIGHT)
-		col.offset_top = -CORNER_BOTTOM
-		col.offset_bottom = -CORNER_BOTTOM
-	return col
 
 # What the main menu shows about updates. The menu is only rebuilt when this changes, so the quiet check that runs
 # each time the menu opens never redraws it under the player's finger unless it found something.
 var _update_sig = []
-func update_signature() -> Array:
-	var u = ui.updater
-	if u == null:
-		return []
-	return [wants_update_offer(), "idle" if u.quiet() else u.phase, u.message if not u.quiet() else "", u.notice, str(u.offer().get("version", ""))]
-
-func wants_update_offer() -> bool:
-	var u = ui.updater
-	if u == null:
-		return false
-	if (u.busy() and not u.quiet()) or u.phase in ["ready", "error"] or u.notice != "":
-		return true
-	return not ui.update_offer_hidden and Updater.can_install(u.kind) and not u.offer().is_empty() and \
-		Updater.asset_name(u.offer(), u.kind) != ""
-
-func _update_offer(parent):
-	var panel = PanelContainer.new()
-	panel.name = "UpdateOffer"
-	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
-	_corner(parent).add_child(panel)
-	update_box(panel, false)
-
-# The update panel's contents, shared by the main menu and Settings > Updates (`in_settings`).
-func update_box(parent, in_settings):
-	var u = ui.updater
-	var v = VBoxContainer.new()
-	v.name = "UpdateBox"
-	v.add_theme_constant_override("separation", 6)
-	parent.add_child(v)
-	var rel = u.offer(in_settings) if u != null else {}
-	if u == null:
-		UITheme.heading(ui._add_label(v, "UPDATES", 14), 14, UITheme.GOLD, 3, 700)
-		_wrapped(v, "This is Realmsworn %s. Updates are checked in the installed game (Windows download and Android). This copy runs from the Godot editor or a tool, so it never updates itself." % ui.VERSION)
-		_releases_button(v)
-		return
-	var title = "UPDATES"
-	match "idle" if u.quiet() and not in_settings else u.phase:
-		"checking":
-			title = "CHECKING FOR UPDATES"
-		"downloading", "unpacking":
-			title = "UPDATING"
-		"ready":
-			title = "UPDATE READY"
-		"error":
-			title = "UPDATE PROBLEM"
-		_:
-			if u.notice != "" and not in_settings:
-				title = "UPDATED" if u.notice.begins_with("Updated") else "UPDATE PROBLEM"
-			elif not rel.is_empty():
-				title = "UPDATE AVAILABLE"
-	UITheme.heading(ui._add_label(v, title, 14), 14, UITheme.GOLD, 3, 700)
-	if u.notice != "" and not in_settings and not u.busy() and u.phase != "ready":
-		_wrapped(v, u.notice)
-		ui._add_button(v, "OK", func():
-			u.notice = ""
-			show_menu()).name = "UpdateNoticeOk"
-		return
-	if u.phase in ["downloading", "unpacking"]:
-		var text = _wrapped(v, u.status_text())
-		text.name = "UpdateStatus"
-		var bar = ProgressBar.new()
-		bar.name = "UpdateProgress"
-		bar.custom_minimum_size = Vector2(0, 14)
-		bar.show_percentage = false
-		bar.max_value = 1.0
-		bar.value = max(0.0, u.progress())
-		v.add_child(bar)
-		if u.phase == "downloading":
-			var cancel = ui._add_button(v, "Cancel", u.cancel)
-			cancel.name = "UpdateCancel"
-			cancel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		var timer = Timer.new()
-		timer.wait_time = 0.25
-		timer.autostart = true
-		timer.timeout.connect(func():
-			text.text = u.status_text()
-			bar.value = max(0.0, u.progress()))
-		v.add_child(timer)
-		return
-	if u.phase == "ready":
-		_wrapped(v, u.message)
-		var go = UITheme.primary(ui._add_button(v, "Restart and update" if u.kind == "windows_zip" else "Install update", u.install))
-		go.name = "UpdateInstall"
-		go.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		return
-	if u.phase == "error" or (u.message != "" and in_settings):
-		var l = _wrapped(v, u.message)
-		l.name = "UpdateMessage"
-		if u.phase == "error":
-			l.add_theme_color_override("font_color", Color(1.0, 0.6, 0.55))
-	if in_settings:
-		_wrapped(v, "This is Realmsworn %s (%s)." % [ui.VERSION, _build_name(u.kind)], UITheme.DIM)
-	if u.kind == "store":
-		_wrapped(v, "Updates come from the Microsoft Store.", UITheme.DIM)
-		return
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	if not rel.is_empty():
-		var asset = Updater.asset_name(rel, u.kind)
-		_wrapped(v, "Realmsworn %s is out (you have %s).%s" % [rel["version"], ui.VERSION,
-			" You skipped it earlier." if in_settings and str(u.state().get("skipped", "")) == str(rel["version"]) else ""])
-		# The menu panel stays short so it fits under the card fan (Thomas, 2026-12-07: "not cover the cards");
-		# Settings shows the notes.
-		var notes = Updater.notes_preview(rel.get("notes", ""), 8) if in_settings else ""
-		if notes != "":
-			_wrapped(v, notes, UITheme.DIM, 12).name = "UpdateNotes"
-		v.add_child(row)
-		if asset != "":
-			var mb = max(1, int(round(int(rel["assets"][asset]["size"]) / 1000000.0)))
-			UITheme.primary(ui._add_button(row, "Update now (%d MB)" % mb, u.download)).name = "UpdateNow"
-		if not in_settings:
-			ui._add_button(row, "Later", func():
-				ui.update_offer_hidden = true
-				show_menu()).name = "UpdateLater"
-			ui._add_button(row, "Skip version", u.skip.bind(rel["version"])).name = "UpdateSkip"
-	else:
-		v.add_child(row)
-	if in_settings or u.phase == "error":
-		if u.phase == "error" and not rel.is_empty():
-			ui._add_button(row, "Try again", u.download).name = "UpdateRetry"
-		else:
-			ui._add_button(row, "Check now", u.check.bind(true)).name = "UpdateCheck"
-		_releases_button(row)
-
-func _build_name(kind) -> String:
-	match kind:
-		"windows_zip":
-			return "Windows download"
-		"android":
-			return "Android"
-		"store":
-			return "Microsoft Store"
-	return "not an installed build"
-
-func _releases_button(parent):
-	var b = ui._add_button(parent, "Releases page", func(): OS.shell_open(Updater.RELEASES_PAGE))
-	b.name = "UpdateReleases"
-	b.tooltip_text = Updater.RELEASES_PAGE
-	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-
-func _wrapped(parent, text, colour = null, size = 14):
-	var l = ui._add_label(parent, text, size, colour if colour != null else ui.TEXT_COLOR)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = 440
-	return l
-
-# The update service changed: rebuild what shows it.
-func refresh_update_box():
-	if ui.screen == "menu":
-		if update_signature() != _update_sig:
-			show_menu()
-	elif ui.screen == "settings" and settings_screen != null and settings_screen.tab == "updates":
-		show_settings()
 
 func show_tutorials():
 	ui.screen = "tutorials"
@@ -3402,7 +2589,6 @@ func _on_star(champ_id, const_id, node_id):
 
 func _unlock_star(champ_id, const_id, node_id):
 	return _stars_part()._unlock_star(champ_id, const_id, node_id)
-
 
 # ---------- settings ----------
 # The Settings screen lives in settings_screen.gd (tabs: gameplay, display, sound, accessibility, controls).

@@ -1,0 +1,582 @@
+extends RefCounted
+# The reward choice (cards, powers, relics, items, support champions, boss loot) and draft pages. Split out of
+# src/ui/adventure_screens.gd (refactor, 2026-12-11); AdventureScreens loads it on first use and forwards its calls
+# here. `host` is the AdventureScreens, `ui` the running main.gd; AdventureScreens' constants and inner classes are
+# read as Host.<NAME>.
+const Host = preload("res://src/ui/adventure_screens.gd")
+
+var ui
+var host:
+	get: return ui.adventure_ui
+
+func _init(screens):
+	ui = screens.ui
+
+# ---------- reward choice ----------
+func show_reward():
+	var offer = host.run().state["offer"]
+	host.reward_pick = -1
+	var parts = host._layout("Reward", true)
+	var main = parts[0]
+	var is_card = offer["kind"] in ["card", "loot"]
+	var prompts = {"card": "Choose a card: %d copies join your deck. Units come with an item." % Host.AdventureRunScript.CARD_COPIES, "power": "Choose a power for the rest of this adventure.",
+		"item": "Choose an item. It stays on that card for the rest of this adventure.",
+		"upgrade": "Choose a card to upgrade. The upgrade stays on it for the rest of this adventure.",
+		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
+		"champion": "Choose a support champion. Their card and signature cards join your deck.",
+		"loot": "Boss treasure! Pick one to keep in your Treasure Vault for good. Carry one treasure into each adventure from a champion's Relics tab; one you own already gains a free level."}
+	if offer["kind"] == "item" and offer.get("target", "") == "champion":
+		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
+	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
+		prompts["champion"] = "Choose a support champion. Their card and signature cards join your deck, armed with items."
+	# Full-screen rewards (PoC feel, part 6): the choices have the whole page, big and centred, under a large title,
+	# with Reroll and Skip under them; the run panel waits behind the DECK button.
+	var above = Control.new()
+	above.name = "RewardAbove"
+	above.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	main.add_child(above)
+	var panel = PanelContainer.new()
+	panel.name = "RewardPanel"
+	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	main.add_child(panel)
+	var box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	panel.add_child(box)
+	main = box
+	var kinds = {"card": "Choose a card", "power": "Choose a power", "item": "Choose an item", "upgrade": "Choose an upgrade", "relic": "Choose a relic",
+		"champion": "Choose a support champion", "loot": "Boss loot"}
+	var title_size = 22 if Host.UITheme.phone else 30   # phones: the choices need the height more than the title
+	var big = ui._add_label(box, kinds.get(offer["kind"], "Choose a reward").to_upper(), title_size)
+	big.name = "RewardTitle"
+	Host.UITheme.heading(big, title_size, Host.UITheme.GOLD_BRIGHT, 6 if not Host.UITheme.upright else 2, 700)
+	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if Host.UITheme.upright:   # 600 wide: a long title takes two lines
+		big.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 14 if Host.UITheme.phone else 17, ui.PROMPT_COLOR)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if int(offer.get("gold_won", 0)) > 0:
+		# PoC: the battle's gold is named on its reward page
+		var gl = ui._add_label(main, "You also receive +%d gold" % int(offer["gold_won"]), 14 if Host.UITheme.phone else 16, Host.UITheme.GOLD_BRIGHT)
+		gl.name = "RewardGoldLine"
+		gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var gap = Control.new()
+	gap.custom_minimum_size.y = 4 if Host.UITheme.phone else 14
+	main.add_child(gap)
+	if offer["kind"] == "champion":
+		gap.custom_minimum_size.y = 6
+	if offer["kind"] == "upgrade" and offer["options"].any(func(o): return Host.AdventureRunScript.upgrade_versions(o).size() > 1):
+		prompts["upgrade"] = "Choose a card and one of its upgraded versions. It stays on that card for the rest of this adventure."
+		head.text = prompts["upgrade"]
+	# The choices are drawn as large as the page allows (0.37: three support champions, or three upgrades with two
+	# versions each, were taller or wider than a phone's page and took Reroll and Skip off the screen with them).
+	var room = reward_room()
+	if int(offer.get("gold_won", 0)) > 0:
+		room.y -= 26   # the gold line
+	if Host.UITheme.phone and (offer["kind"] == "item" or (is_card and offer["options"].any(func(o): return host.run().offer_unit_item(o) != ""))):
+		room.y -= 60   # phones: the item lines under unit cards wrap, and a fit measures wrapped words short
+	var font = head.get_theme_font("font")
+	if font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
+		room.y -= 28   # the prompt takes a second line
+	var base = Host.RewardFeel.MEDALLION if Host.RewardFeel.uses_medallion(offer["kind"]) else Host.REWARD_CARD
+	if _reward_grid(offer) > 0:   # upright: two (or one) a row, each with its share of the width and height
+		var per_row = _reward_grid(offer)
+		var rows = ceili(offer["options"].size() / float(per_row))
+		host.reward_grow = Host.RewardFeel.grow(offer["kind"], per_row, Vector2(room.x, (room.y - 12.0 * (rows - 1)) / rows), base)
+	else:
+		host.reward_grow = Host.RewardFeel.grow(offer["kind"], offer["options"].size(), room, base)
+	# the phone canvas draws everything a third bigger, so a reward may shrink further there and still read as well
+	var fit = host._fit_row(func(scale, wrap): return _build_reward_row(main, offer, scale, wrap), room, Host.REWARD_SCALE_MIN * (0.8 if Host.UITheme.phone else 1.0))
+	host.reward_scale = fit[1]
+	var faces = host._reward_faces
+	_reveal_rewards(offer, faces)
+	# the buttons sit in the page's footer beside the champion chip (PoC: SELECT at the foot of the page), where the
+	# choices' scroll list can never move them off the screen
+	var skip_row = HBoxContainer.new()
+	skip_row.name = "RewardButtons"
+	skip_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	skip_row.add_theme_constant_override("separation", 16)
+	host.page_footer().add_child(skip_row)
+	var left = int(host.run().state.get("rerolls", 0))
+	# PoC's foot (2026-12-08): SELECT takes the chosen one, REROLLS n beside it, Skip smaller
+	var sel = Host.UITheme.primary(ui._add_button(skip_row, "SELECT", host.take_selected_reward))
+	sel.name = "RewardSelect"
+	sel.custom_minimum_size = Vector2(220, 56 if Host.UITheme.phone_pages else 48)
+	sel.disabled = true
+	sel.tooltip_text = "Tap a choice, then Select (or tap it again)"
+	sel.visible = not host.run().state.has("guided")
+	host.reward_select = sel
+	var rb = ui._add_button(skip_row, "REROLLS %d" % left, _on_reroll)
+	rb.name = "RewardReroll"
+	rb.custom_minimum_size.x = 160
+	rb.disabled = host.run().why_cannot_reroll() != ""
+	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
+	var sk = ui._add_button(skip_row, "Skip", host._on_reward.bind(-1))
+	sk.custom_minimum_size.x = 120
+	sk.flat = true
+	if Host.UITheme.upright and Host.UITheme.phone_pages:   # 600 wide: the three share the row
+		skip_row.add_theme_constant_override("separation", 8)
+		sel.custom_minimum_size.x = 170
+		rb.custom_minimum_size.x = 130
+		sk.custom_minimum_size.x = 80
+	if ui.girlfriend_on() and not offer["options"].is_empty():   # Girlfriend mode: Posy picks for you
+		var pick = ui._add_button(skip_row, "Pick for me ♥", pick_for_me)
+		pick.name = "PickForMe"
+		pick.custom_minimum_size.x = 180
+		pick.tooltip_text = "Let Posy choose. She likes the rarest one."
+	var below = Control.new()
+	below.name = "RewardBelow"
+	below.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	parts[0].add_child(below)
+	ui.render_count += 1
+
+# The room the reward choices have: Vector2(width, height), beside the run panel.
+func reward_room() -> Vector2:
+	var m = ui.edge_margins
+	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
+	var w = ui._content_w() - Host.UITheme.glass().get_minimum_size().x - host.run_panel_room()
+	var h = page_h - m[1] - m[3] - Host.REWARD_PAGE_REST - (Host.PHONE_REWARD_REST + Host.PHONE_CHIP_REST if Host.UITheme.phone else 0) - (36 if ui.message != "" else 0)
+	return Vector2(max(w, 200.0), max(h, 200.0))
+
+# The row of choices of a reward at `scale`; the cards that the reveal flips are left in _reward_faces.
+# Upright (600 wide): three or four choices sit two a row in a grid (a row of four was a strip of tiny
+# medallions with one line of words each); 0 = one row as before.
+func _reward_grid(offer) -> int:
+	if not (Host.UITheme.upright and Host.UITheme.phone_pages):
+		return 0
+	if offer["kind"] in ["champion", "upgrade"] and offer["options"].size() >= 2:
+		return 1   # (support champions and upgrades with their versions are wide: one a row)
+	return 2 if offer["options"].size() >= 3 else 0
+
+func _build_reward_row(parent, offer, scale, wrap):
+	var row = HFlowContainer.new() if wrap else HBoxContainer.new()
+	if _reward_grid(offer) > 0:
+		row = GridContainer.new()
+		row.columns = _reward_grid(offer)
+		row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		wrap = true   # (the h_ and v_separation below)
+	else:
+		row.alignment = FlowContainer.ALIGNMENT_CENTER if wrap else BoxContainer.ALIGNMENT_CENTER
+	row.name = "RewardRow"
+	var gap = 34
+	if offer["kind"] == "champion":
+		gap = 16
+	elif offer["kind"] == "upgrade" and offer["options"].any(func(o): return Host.AdventureRunScript.upgrade_versions(o).size() > 1):
+		gap = 18
+	gap = int(round(gap * lerp(0.4, 1.0, clamp(inverse_lerp(Host.REWARD_SCALE_MIN, 1.0, scale), 0.0, 1.0))))
+	if wrap:
+		row.add_theme_constant_override("h_separation", gap)
+		row.add_theme_constant_override("v_separation", 12)
+	else:
+		row.add_theme_constant_override("separation", gap)
+	parent.add_child(row)
+	var is_card = offer["kind"] in ["card", "loot"]
+	var card = (Host.REWARD_CARD * scale * host.reward_grow).round()
+	var icon = int(round(72 * scale))
+	var faces = []
+	host.last_support_panels = []
+	if Host.RewardFeel.uses_medallion(offer["kind"]):
+		var box = (Host.RewardFeel.MEDALLION * scale * host.reward_grow).round()
+		for i in range(offer["options"].size()):
+			var id = offer["options"][i]
+			var m = Host.RewardFeel.PowerMedallion.new().setup(host.power_info(id), reward_rarity(offer["kind"], id), box)
+			m.name = "Medallion%d" % i
+			m.pressed.connect(host._press_reward.bind(i))
+			m.set_meta("ref_source", id)
+			row.add_child(m)
+			host._hover(m, host.power_face(id))
+			faces.append(m)
+		host._reward_faces = faces
+		return row
+	for i in range(offer["options"].size()):
+		var id = offer["options"][i]
+		if offer["kind"] == "upgrade":
+			faces.append(host._upgrade_offer(row, id, i, Callable(), (Host.UPGRADE_CARD * scale).round(), true, icon, card))
+			continue
+		if offer["kind"] == "item":
+			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, "playable", icon))
+			continue
+		if offer["kind"] == "champion":
+			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), host._press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale, true))
+			continue
+		var unit_item = host.run().offer_unit_item(id) if is_card and host.run() != null else ""
+		var info = ui._card_info(arrival(id, unit_item)) if is_card else host.power_info(id)
+		var detail = Host.CardView.card_info(host.db(), id) if is_card else host.power_face(id)
+		var fits = synergy_names(id) if is_card else ""
+		if fits != "":
+			detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
+		var copies_now = host.run().card_copies(id) if is_card and host.run() != null else 1
+		var bonds = host.bond_note(id, copies_now) if is_card else ""
+		if bonds != "":
+			detail = "%s\n\n%s" % [bonds, detail]
+		var note = arrival_note(id, unit_item) if is_card else ""
+		if note != "":
+			detail = "%s\n\n%s" % [note, detail]
+		var holder = row
+		if unit_item != "" and host.db().items.has(unit_item):
+			# PoC (2026-12-08): the item a unit arrives with sits under its card, picture and words
+			holder = VBoxContainer.new()
+			holder.name = "RewardChoice%d" % i
+			holder.add_theme_constant_override("separation", 6)
+			row.add_child(holder)
+		var b = ui._card_widget(holder, info, "playable", card, false, host._press_reward.bind(i), detail)
+		host._hover(b, detail)
+		if holder != row:
+			_item_line(holder, unit_item, card.x, scale)
+		if fits != "":
+			_synergy_badge(b, scale)
+		if is_card and host.bond_tier_up(id, copies_now):
+			host._bond_badge(b, scale)
+		faces.append(b)
+	host._reward_faces = faces
+	host._settle_labels(row)
+	return row
+
+# Under a reward card: the item it arrives with as a small picture, its name in its rarity's colour and its words.
+func _item_line(parent, item_id, width, scale):
+	var it = host.db().items[item_id]
+	var line = HBoxContainer.new()
+	line.name = "RewardItem"
+	line.add_theme_constant_override("separation", 6)
+	line.custom_minimum_size.x = width
+	line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	line.set_meta("ref_source", item_id)
+	parent.add_child(line)
+	host.item_icon(line, item_id, int(round(36 * clamp(scale, 0.7, 1.0))))
+	var words = VBoxContainer.new()
+	words.add_theme_constant_override("separation", 0)
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(words)
+	var nm = ui._add_label(words, str(it["name"]).to_upper(), 12)
+	Host.UITheme.heading(nm, 12, Host.RARITY_COLORS.get(it.get("rarity", "common"), Host.UITheme.TEXT), 1, 800)
+	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.custom_minimum_size.x = max(90.0, width - 44.0)
+	line.tooltip_text = "%s: %s" % [it["name"], it.get("text", "")]
+	nm.tooltip_text = line.tooltip_text
+	if Host.UITheme.phone_pages:
+		nm.clip_text = false
+		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two short lines read better than a cut name
+		nm.max_lines_visible = 2
+		nm.custom_minimum_size.x = max(nm.custom_minimum_size.x, 120.0)   # one long word per line at most
+		return   # phones: the name only (hold it for the words); the card keeps its height
+	var tx = ui._add_label(words, str(it.get("text", "")), 11, Host.UITheme.DIM)
+	tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tx.max_lines_visible = 2
+	tx.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	tx.custom_minimum_size.x = max(60.0, width - 44.0)
+
+# An offered card as it will join the deck: a unit's own reward item (`extra`), the items its copies in the deck
+# already wear (items go on every copy) and bonus-star items (Discovery Star) on gained cards.
+func arrival(card_id, extra = "") -> String:
+	if host.run() == null:
+		return card_id
+	return host.run().arriving_card(card_id, [extra])
+
+# "Arrives with X (text)" for each item an offered card arrives with ("" when none).
+func arrival_note(card_id, extra = "") -> String:
+	var with = arrival(card_id, extra)
+	if with == card_id:
+		return ""
+	var lines = []
+	for it in host.db().items_on(with):
+		if not host.db().items_on(card_id).has(it) and host.db().items.has(it):
+			lines.append("Arrives with %s: %s" % [host.db().items[it]["name"], host.db().items[it].get("text", "")])
+	return "\n".join(PackedStringArray(lines))
+
+# The names of the run's synergy buckets an offered card fits ("" when it fits none).
+func synergy_names(card_id) -> String:
+	if host.run() == null:
+		return ""
+	var mine = host.run().run_synergies()
+	var names = []
+	for sid in Host.Synergies.of_card(host.db(), card_id):
+		if mine.has(sid):
+			names.append(Host.Synergies.name_of(host.db(), sid))
+	return ", ".join(PackedStringArray(names))
+
+# A small gold "SYNERGY" ribbon across the top of an offered card that fits the run's synergy buckets.
+func _synergy_badge(widget, scale = 1.0):
+	var tag = Label.new()
+	tag.name = "SynergyBadge"
+	tag.text = "SYNERGY"
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	Host.UITheme.heading(tag, max(9, int(round(11 * scale))), Host.UITheme.GOLD_BRIGHT, 2, 800)
+	var st = StyleBoxFlat.new()
+	st.bg_color = Color(0.05, 0.04, 0.02, 0.85)
+	st.border_color = Host.UITheme.GOLD_DIM
+	st.set_border_width_all(1)
+	st.set_corner_radius_all(4)
+	st.content_margin_left = 6
+	st.content_margin_right = 6
+	tag.add_theme_stylebox_override("normal", st)
+	tag.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	tag.position.y = -10
+	widget.add_child(tag)
+
+# The offered cards flip over the first time this offer is shown (again after a reroll, which makes a new offer).
+func _reveal_rewards(offer, faces):
+	var key = JSON.stringify(offer) + ":" + str(host.run().state.get("floor", 0)) + ":" + str(host.run().state.get("node", ""))
+	if key == host.revealed_offer:
+		host.last_reveal_plan = []
+		return
+	var rarities = []
+	for id in offer["options"]:
+		rarities.append(reward_rarity(offer["kind"], id))
+	host.last_reveal_plan = Host.RewardReveal.plan(rarities, ui.effects_level())
+	if host.last_reveal_plan.is_empty() or not ui.is_inside_tree():
+		host.revealed_offer = key
+		return
+	host.revealed_offer = key
+	Host.RewardReveal.hold(faces, host.last_reveal_plan)
+	Host.RewardReveal.play(faces, host.last_reveal_plan, ui.sfx)
+
+# How rare an offered reward is: powers, relics and items carry a rarity; champions are legendary; a champion's
+# card is epic and other cards common.
+func reward_rarity(kind, id):
+	match kind:
+		"item", "upgrade":
+			return host.db().items.get(id["item"], {}).get("rarity", "common")
+		"champion":
+			return "legendary"
+		"card":
+			return "epic" if host.db().cards.get(id, {}).get("champion", false) else ("legendary" if host.db().cards.get(id, {}).get("loot", false) else "common")
+		"loot":
+			return "legendary"
+	var src = host.db().ability_source(id)
+	return src.get("rarity", "common") if src != null else "common"
+
+# Girlfriend mode's "Pick for me": the rarest choice, ties settled by the run's seed and stop (GirlfriendMode.auto_pick).
+func pick_for_me():
+	var offer = host.run().state["offer"]
+	var rarities = offer["options"].map(func(o): return reward_rarity(offer["kind"], o))
+	var i = Host.GirlfriendModeScript.auto_pick(rarities, "%s:%s:%d" % [host.run().state.get("seed", 0), host.run().state.get("node", ""), int(host.run().state.get("rerolls", 0))])
+	if i < 0:
+		return
+	if ui.goals != null:
+		ui.goals.record_event({"gf_auto_picks": 1}, ui.local_now())
+	ui.message = Host.GirlfriendModeScript.line("pick", int(host.run().state.get("stats", {}).get("wins", 0)))
+	host._on_reward(i)
+
+func _on_reroll():
+	var ok = host.run().reroll()
+	ui.message = "" if ok else "No rerolls left."
+	ui.sfx("dice" if ok else "deny")
+	ui.save_run()
+	ui.show_run()
+
+func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0, reward = false):
+	var c = host.db().champions[champ_id]
+	var w = Host.SUPPORT_COL_W   # the page is wide enough for three; only the height gives way (scale)
+	var panel = PanelContainer.new()
+	var st = Host.UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.92), Host.UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 12, 10)
+	st.content_margin_left = 12
+	st.content_margin_right = 12
+	st.content_margin_top = 10
+	st.content_margin_bottom = 12
+	panel.add_theme_stylebox_override("panel", st)
+	panel.name = "SupportPanel_%d" % host.last_support_panels.size()
+	panel.set_meta("support_champion", champ_id)
+	panel.custom_minimum_size.x = w
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.tooltip_text = "Tap to choose %s, then Select" % c["name"]
+	# a tap (press and let go in about the same place) chooses it; a drag that scrolls the page does not
+	panel.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+			if e.pressed:
+				panel.set_meta("press_at", e.global_position)
+			elif panel.has_meta("press_at") and e.global_position.distance_to(panel.get_meta("press_at")) < 14.0:
+				panel.remove_meta("press_at")
+				on_press.call())
+	parent.add_child(panel)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(col)
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(head)
+	var por = Host.AdventureFeel.RoundPortrait.new().setup_round(str(host.db().art_file(c["card"])), 0, (52.0 if Host.UITheme.phone else round(72 * clamp(scale, 0.7, 1.0))))
+	por.name = "SupportPortrait"
+	por.set_meta("zoom_card", c["card"])
+	por.pressed.connect(on_press)
+	head.add_child(por)
+	var names_col = VBoxContainer.new()
+	names_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	names_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	names_col.add_theme_constant_override("separation", 0)
+	names_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_child(names_col)
+	var title = ui._add_label(names_col, c["name"].to_upper(), 15)
+	Host.UITheme.heading(title, 15, Host.UITheme.GOLD_BRIGHT, 2, 800)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.custom_minimum_size.x = w - 120
+	var region = str(c.get("region", ""))
+	if region != "" and not Host.UITheme.phone:
+		ui._add_label(names_col, region, 11, Host.UITheme.DIM)
+	# Its synergy buckets; the ones it shares with your champion in gold.
+	var shared = host.run().support_fit(champ_id) if host.run() != null else []
+	var names = []
+	for sid in Host.Synergies.of_champion(host.db(), champ_id):
+		names.append(Host.Synergies.name_of(host.db(), sid))
+	if not names.is_empty():
+		var syn = ui._add_label(names_col if Host.UITheme.phone else col, ("SYNERGY: " if not shared.is_empty() else "") + ", ".join(PackedStringArray(names)), 12,
+			Host.UITheme.GOLD if not shared.is_empty() else Host.UITheme.DIM)
+		syn.name = "SupportSynergy"
+		syn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		syn.custom_minimum_size.x = w - (110 if Host.UITheme.phone else 24)
+		syn.max_lines_visible = 1 if Host.UITheme.phone else 2
+		syn.tooltip_text = syn.text
+		syn.mouse_filter = Control.MOUSE_FILTER_PASS
+		syn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var list = VBoxContainer.new()
+	list.name = "SupportCards"
+	list.add_theme_constant_override("separation", 4)
+	list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(list)
+	var champ_detail = "%s\n%s\n\n%dx champion card joins your deck.\n\n%s" % [c["name"], c.get("description", ""), copies, Host.CardView.card_info(host.db(), c["card"])]
+	var face = _support_row(list, "SupportChampionCard", c["card"], c["card"], copies, [], champ_detail, w, reward)
+	var shown = []
+	for id in c.get("support_cards", []):
+		if not host.db().cards.has(id):
+			continue
+		var with = []
+		for pair in items:
+			if pair[0] == id and host.db().items.has(pair[1]):
+				with.append(pair[1])
+		var card_id = id
+		for it in with:
+			var armed = host.db().with_item(card_id, it)
+			if armed != "":
+				card_id = armed
+		shown.append(card_id)
+		var lines = []
+		for it in with:
+			lines.append("Item: %s - %s" % [host.db().items[it]["name"], host.db().items[it]["text"]])
+		var detail = "%s\n%s\n\n%s" % [host.db().cards[id]["name"], Host.CardView.join_lines(lines) if not lines.is_empty() else "No item.", Host.CardView.card_info(host.db(), card_id)]
+		_support_row(list, "SupportCard_%d" % (shown.size() - 1), id, card_id, 1, with, detail, w, reward)
+	host.last_support_panels.append({"champion": champ_id, "cards": shown})
+	return panel
+
+# One card row of a support column: the mana cost in a gem, the name, how many copies join, the items it arrives
+# with as hexagons and a rarity mark. A click opens the card big (with its items). On touch in a reward the tap is
+# left to the column, which chooses it (its gui_input sees the tap too), and a hold opens the card big (meta
+# zoom_card): the rows fill most of the column, so every tap on it also covered the page with the big card (bug
+# sweep 2026-12-11, reward_tap_check).
+func _support_row(list, row_name, base_id, card_id, copies, with, detail, w, reward = false):
+	var card = host.db().cards.get(base_id, {})
+	var b = Button.new()
+	b.name = row_name
+	b.custom_minimum_size = Vector2(w - 24, Host.SUPPORT_ROW_H - (4 if Host.UITheme.phone else 0))
+	b.set_meta("zoom_card", card_id)
+	b.set_meta("compact", true)
+	b.tooltip_text = detail
+	b.pressed.connect(func():
+		if not (reward and Host.TouchInput.is_touch()):
+			ui.open_card_zoom(ui._card_info(card_id)))
+	var st = Host.UITheme.box(Color(0.06, 0.08, 0.2, 0.95), Color(Host.UITheme.GOLD, 0.22), 1, 8)
+	var hot = st.duplicate()
+	hot.border_color = Host.UITheme.GOLD
+	for s in ["normal", "pressed", "focus"]:
+		b.add_theme_stylebox_override(s, st)
+	b.add_theme_stylebox_override("hover", hot)
+	b.add_theme_stylebox_override("hover_pressed", hot)
+	list.add_child(b)
+	host._hover(b, detail)
+	var info = ui._card_info(card_id)
+	b.mouse_entered.connect(func(): ui._show_inspect(detail, b, info))   # the card big beside the row, with its items
+	b.mouse_exited.connect(ui._hide_inspect)
+	var row = HBoxContainer.new()
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 6
+	row.offset_right = -8
+	row.add_theme_constant_override("separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	var gem = Label.new()
+	gem.text = str(int(card.get("cost", 0)))
+	gem.custom_minimum_size = Vector2(30, 30)
+	gem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	gem.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	gem.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	gem.add_theme_stylebox_override("normal", Host.UITheme.box(Color("#2a55c8"), Color("#9fc4ff"), 2, 15))
+	gem.add_theme_font_size_override("font_size", Host.UITheme.fs(15))
+	gem.add_theme_color_override("font_color", Color.WHITE)
+	row.add_child(gem)
+	var nm = Label.new()
+	nm.text = str(card.get("name", base_id))
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.add_theme_font_size_override("font_size", Host.UITheme.fs(14))
+	nm.add_theme_color_override("font_color", Host.UITheme.GOLD_BRIGHT if card.get("champion", false) else Host.UITheme.TEXT)
+	row.add_child(nm)
+	for it in with:
+		var ic = host.item_icon(row, it, 26)
+		if ic != null:
+			ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if copies > 1:
+		var x = Label.new()
+		x.text = "x%d" % copies
+		x.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		x.add_theme_font_size_override("font_size", Host.UITheme.fs(14))
+		x.add_theme_color_override("font_color", Host.UITheme.GOLD)
+		row.add_child(x)
+	var rarity = "champion" if card.get("champion", false) else str(card.get("rarity", "common"))
+	var mark = Label.new()
+	mark.text = "\u2b22"
+	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	mark.add_theme_font_override("font", Host.UITheme.symbols())
+	mark.add_theme_font_size_override("font_size", Host.UITheme.fs(16))
+	mark.add_theme_color_override("font_color", Host.UITheme.GOLD if rarity == "champion" else Host.RARITY_COLORS.get(rarity, Host.UITheme.DIM))
+	mark.tooltip_text = rarity.capitalize()
+	row.add_child(mark)
+	return b
+
+# ---------- draft ----------
+func show_draft():
+	var d = host.run().state["draft"]
+	var parts = host._layout("Draft")
+	var main = parts[0]
+	var head = ui._add_label(main, "Pick a card for your deck.  %d pick%s left." % [int(d["left"]), "" if int(d["left"]) == 1 else "s"], 18, ui.PROMPT_COLOR)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var gap = Control.new()
+	gap.custom_minimum_size.y = 30
+	main.add_child(gap)
+	var row = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 34 if not (Host.UITheme.upright and Host.UITheme.phone_pages) else 12)
+	main.add_child(row)
+	var hint = host.run().draft_suggest()
+	for i in range(d["options"].size()):
+		var id = d["options"][i]
+		var detail = Host.CardView.card_info(host.db(), id)
+		var holder = VBoxContainer.new()
+		holder.add_theme_constant_override("separation", 6)
+		row.add_child(holder)
+		var b = ui._card_widget(holder, ui._card_info(id), "playable", Vector2(164, 230) if Host.UITheme.phone else Vector2(204, 286), false, _on_draft.bind(i), detail)
+		host._hover(b, detail)
+		var note = ui._add_label(holder, "SUGGESTED" if i == hint else " ", 11)
+		Host.UITheme.heading(note, 11, Host.UITheme.GOLD_DIM, 2, 700)
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var foot = HBoxContainer.new()
+	foot.alignment = BoxContainer.ALIGNMENT_CENTER
+	main.add_child(foot)
+	var rr = ui._add_button(foot, "Reroll the offer (%d left)" % int(host.run().state.get("rerolls", 0)), _on_draft_reroll)
+	rr.disabled = int(host.run().state.get("rerolls", 0)) <= 0
+	ui.render_count += 1
+
+func _on_draft_reroll():
+	if host.run().draft_reroll():
+		ui.sfx("dice")
+		ui.save_run()
+	ui.show_run()
+
+func _on_draft(i):
+	ui.sfx("draw")
+	host.run().draft_pick(i)
+	ui.save_run()
+	ui.show_run()

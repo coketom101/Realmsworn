@@ -1145,6 +1145,9 @@ func open_stop_popup(id):
 		panel.reset_size()   # a wrapped name first asks for a tall card; the card shrinks back once it has its width
 		panel.global_position = popup_spot(at, panel.size, screen)
 	panel.resized.connect(place)
+	# The page is a MarginContainer: it fits the veil inside the screen's edge margins only at its next sort, after
+	# this first placement, and that moved the card down and right past the screen's edge on a sideways phone.
+	veil.item_rect_changed.connect(place)
 	place.call()
 	ui.sfx("click")
 

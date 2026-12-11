@@ -4458,6 +4458,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   full card view over the page while the column chose itself underneath (reward_tap_check FAIL support_reward).
   In a reward on touch the row now leaves the tap to the column (a hold still opens the card big); clicks on PC are
   unchanged. reward_tap_check sideways and upright phone: 0 failures.
+- Map stop TRAVEL card on a sideways phone: it was placed before the page (a MarginContainer) fitted it inside the
+  screen's edge margins, which then moved it down and right, so the bottom of the card ran off the screen. It is
+  placed again whenever its veil moves. stop_popup_check sideways, upright and PC: 0 failures.
 - Also run clean: playtest.gd (PC and phone, full route), world_map_start_check, adventure_start_check (upright),
   relic_pick_check (upright), simulate_adventure at Ascent 20 with Oaths and story events. studio_drive's export
   steps reached Packs through the old CREATE button; they press the home rail's Create now (597 steps, 0 failures).

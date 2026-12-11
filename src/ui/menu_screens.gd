@@ -2473,489 +2473,56 @@ func _keyword_tile(parent, kw):
 var relic_pick_slot = -1    # the slot whose relic picker is open (-1: none)
 var relic_picker = null     # the open picker panel (tests read it)
 
-func _relic_tab(body, id):
-	var slots = prog().loadout(id)
-	if relic_pick_slot >= slots.size():
-		relic_pick_slot = -1
-	var slot_row = HFlowContainer.new()
-	slot_row.name = "RelicSlots"
-	slot_row.add_theme_constant_override("h_separation", 12)
-	slot_row.add_theme_constant_override("v_separation", 12)
-	body.add_child(slot_row)
-	_signature_slot(slot_row, id)
-	for i in range(3):
-		var panel = PanelContainer.new()
-		panel.name = "RelicSlot%d" % i
-		panel.custom_minimum_size = Vector2(240, 150)
-		panel.add_theme_stylebox_override("panel", UITheme.glass(relic_pick_slot == i, 8))
-		slot_row.add_child(panel)
-		var v = VBoxContainer.new()
-		v.add_theme_constant_override("separation", 6)
-		panel.add_child(v)
-		UITheme.caption(ui._add_label(v, "SLOT %d" % (i + 1), 12))
-		if i >= slots.size():
-			var lrow = HBoxContainer.new()
-			lrow.add_theme_constant_override("separation", 8)
-			v.add_child(lrow)
-			lrow.add_child(StatIcon.make("lock", 22))
-			ui._add_label(lrow, "Unlocks at a higher level.", 13, UITheme.FAINT)
-			continue
-		if slots[i] != "":
-			_relic_face(v, slots[i])
-		else:
-			ui._add_label(v, "Empty. Choose a relic to take into every adventure.", 12, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var brow = HBoxContainer.new()
-		brow.add_theme_constant_override("separation", 8)
-		v.add_child(brow)
-		var choose = ui._add_button(brow, "Close" if relic_pick_slot == i else ("Change" if slots[i] != "" else "Choose relic"), _on_relic_slot.bind(id, i))
-		choose.name = "ChooseRelic%d" % i
-		if slots[i] == "" and relic_pick_slot != i:
-			UITheme.primary(choose)
-		if slots[i] != "":
-			var rm = ui._add_button(brow, "Remove", _on_relic_set.bind(id, i, ""))
-			rm.name = "RemoveRelic%d" % i
-	if relic_pick_slot >= 0:
-		_relic_picker(body, id, relic_pick_slot)
-	treasures().slot_section(body, id)
-	_relic_set_lines(body, prog().equipped_relics(id))
-	_builds_section(body, id)
-	UITheme.caption(ui._add_label(body, "RELIC INVENTORY", 13))
-	if _relic_ids().is_empty():
-		ui._add_label(body, "No relics yet. Bosses and some rewards give relics; champion levels unlock signature relics.", 13, UITheme.DIM)
-	if not _relic_ids().is_empty():
-		ui._add_label(body, "Level a relic up to 10 to raise its numbers for every champion; at level 10 it is Ascended and every effect happens twice. A relic you find again gives it a free level up to level 5, then turns into wild fragments and gemstones.", 12, UITheme.FAINT)
-	for rid in _sorted_relics(_relic_ids()):
-		var rank = prog().relic_rank(rid)
-		var r = db().ability_source(prog().ranked_relic(rid))
-		var line = HBoxContainer.new()
-		line.name = "Inventory_" + rid.replace(":", "_")
-		line.set_meta("ref_source", prog().ranked_relic(rid))   # hover: the cards and keywords it names (ref_peek.gd)
-		line.add_theme_constant_override("separation", 10)
-		body.add_child(line)
-		_relic_icon(line, rid, 44)
-		var col = VBoxContainer.new()
-		col.add_theme_constant_override("separation", 0)
-		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		line.add_child(col)
-		var colour = RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT)
-		var title = ui._add_label(col, "%s  -  %s" % [(r["name"] if rank > 1 else r["name"] + " " + RelicRanks.numeral(1)), str(r.get("rarity", "common")).capitalize()], 13)
-		UITheme.heading(title, 13, colour, 1, 700)
-		var l = ui._add_label(col, r["text"], 12, UITheme.TEXT)
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		if rank < prog().max_relic_rank():
-			var cost = prog().relic_upgrade_cost(rid)
-			var why = prog().why_cannot_upgrade_relic(rid)
-			var b = ui._add_button(line, "Level up to %d" % (rank + 1), _on_upgrade_relic.bind(id, rid))
-			b.name = "Upgrade_" + rid.replace(":", "_")
-			b.disabled = why != ""
-			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			var next = db().ability_source(RelicRanks.ranked_id(rid, rank + 1))
-			b.tooltip_text = "Costs %s.%s" % [", ".join(PackedStringArray(cost.keys().map(func(k): return "%d %s" % [int(cost[k]), CURRENCY_NAMES.get(k, k).to_lower()]))),
-				("\nNext: " + next["text"]) if next != null else ""] + ("\n" + why if why != "" else "")
-		else:
-			ui._add_label(line, "Ascended" if prog().relic_ascended(rid) else "Max level", 12, UITheme.GOLD_DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+# The Relics tab lives in src/ui/relics_tab.gd (loaded on first use); these forward to it.
+const RELICS_TAB = "res://src/ui/relics_tab.gd"
+var _relics = null
+func _relics_part():
+	if _relics == null:
+		_relics = load(RELICS_TAB).new(self)
+	return _relics
 
-const RARITY_ORDER = ["legendary", "epic", "rare", "common"]
+func _relic_tab(body, id):
+	return _relics_part()._relic_tab(body, id)
 
 func _sorted_relics(ids):
-	var out = ids.duplicate()
-	out.sort_custom(func(a, b):
-		var ra = RARITY_ORDER.find(str(db().relics[a].get("rarity", "common")))
-		var rb = RARITY_ORDER.find(str(db().relics[b].get("rarity", "common")))
-		if ra != rb:
-			return ra < rb
-		return str(db().relics[a]["name"]) < str(db().relics[b]["name"]))
-	return out
+	return _relics_part()._sorted_relics(ids)
 
-# A relic in a slot: its picture, name, rarity and full text.
-func _relic_face(parent, rid, faded = false):
-	var r = db().ability_source(prog().ranked_relic(rid))
-	var row = HBoxContainer.new()
-	row.name = "RelicFace"
-	row.set_meta("ref_source", prog().ranked_relic(rid))
-	row.add_theme_constant_override("separation", 10)
-	parent.add_child(row)
-	_relic_icon(row, rid, 64, faded)
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 2)
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(col)
-	var colour = RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT)
-	var name = ui._add_label(col, str(r["name"]), 14)
-	UITheme.heading(name, 14, colour, 1, 700)
-	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var t = ui._add_label(col, str(r["text"]), 12, UITheme.TEXT)
-	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	t.custom_minimum_size.x = 150
-	return row
+func relic_entries(choices) -> Array:
+	return _relics_part().relic_entries(choices)
 
-# The relic picker: every relic this slot can take, as a grid of cards that each show the relic's picture, name,
-# rarity and full text. One tap or click equips it (Thomas, 2026-12-09: the old picker showed the hovered relic in a
-# panel above the tiles, so moving the mouse up to its Equip button passed over other tiles and changed the relic,
-# and the panel's height changed with each text and moved the tiles). Nothing here changes on hover; the cards keep
-# their order and size, and a relic in another slot moves (or swaps) into this one.
-func _relic_picker(body, id, slot):
-	var panel = PanelContainer.new()
-	panel.name = "RelicPicker"
-	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 10, 8))
-	body.add_child(panel)
-	relic_picker = panel
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	panel.add_child(v)
-	var choices = relic_choices(id, slot)
-	v.add_child(UITheme.SectionTitle.new("Choose a relic for slot %d" % (slot + 1), "%d owned" % choices.size()))
-	if choices.is_empty():
-		ui._add_label(v, "No relics to choose from yet. Bosses and some rewards give relics.", 13, UITheme.DIM)
-		return
-	ui._add_label(v, "%s a relic to put it in slot %d." % ["Tap" if TouchInput.is_touch() else "Click", slot + 1], 12, UITheme.DIM)
-	# many relics: a search box and rarity/keyword filters (src/ui/filter_bar.gd), typing refills only the cards
-	var entries = relic_entries(choices)
-	if choices.size() > RELIC_FILTER_FROM:
-		if relic_bar == null:
-			relic_bar = load("res://src/ui/filter_bar.gd").new(ui, {"text": "", "rarities": [], "keywords": []}, func(): refresh_champion(id), _fill_relic_grid)
-			relic_bar.name_prefix = "Relic"
-		relic_bar.changed = func(): refresh_champion(id)
-		relic_bar.build(v, {"rarities": EntryFilter.rarities(entries), "keywords": func(): return EntryFilter.keyword_counts(db(), entries),
-			"placeholder": "Search relics", "drawer_h": 200})
-	var grid = VBoxContainer.new()
-	grid.name = "RelicGrid"
-	v.add_child(grid)
-	relic_grid = [grid, id, slot, entries]
-	_fill_relic_grid()
+func relic_choices(id, slot) -> Array:
+	return _relics_part().relic_choices(id, slot)
+
+func _style_tile(b, colour, chosen):
+	return _relics_part()._style_tile(b, colour, chosen)
+
+func _on_relic_slot(id, slot):
+	return _relics_part()._on_relic_slot(id, slot)
+
+func _scroll_to(sc, target):
+	return await _relics_part()._scroll_to(sc, target)
+
+func _on_relic_set(id, slot, rid):
+	return _relics_part()._on_relic_set(id, slot, rid)
+
+func _on_save_build(id, name_box):
+	return _relics_part()._on_save_build(id, name_box)
+
+func _on_apply_build(id, index):
+	return _relics_part()._on_apply_build(id, index)
+
+func _on_delete_build(id, index):
+	return _relics_part()._on_delete_build(id, index)
+
+func _relic_ids():
+	return _relics_part()._relic_ids()
+
+
+const RARITY_ORDER = ["legendary", "epic", "rare", "common"]
 
 const RELIC_FILTER_FROM = 8   # the picker gets its filter bar from this many relics
 var relic_bar = null          # the relic picker's FilterBar (kept while the page redraws)
 var relic_grid = []           # [grid box, champion, slot, entries] of the open picker, refilled as you type
-
-# The picker's relics as filter entries {id, rid, name, text, rarity, kind} (ranked relics read as their level).
-func relic_entries(choices) -> Array:
-	var out = []
-	for rid in choices:
-		var r = db().ability_source(prog().ranked_relic(rid))
-		if r == null:
-			continue
-		out.append({"id": rid, "name": str(r.get("name", rid)), "text": str(r.get("text", "")), "rarity": str(r.get("rarity", "common")), "kind": "relic"})
-	return out
-
-func _fill_relic_grid():
-	if relic_grid.is_empty() or not is_instance_valid(relic_grid[0]):
-		return
-	var box = relic_grid[0]
-	for c in box.get_children():
-		box.remove_child(c)
-		c.queue_free()
-	var id = relic_grid[1]
-	var slot = relic_grid[2]
-	var shown = relic_grid[3]
-	if relic_bar != null and relic_grid[3].size() > RELIC_FILTER_FROM:
-		shown = EntryFilter.filter(db(), shown, relic_bar.filters)
-	if shown.is_empty():
-		ui._add_label(box, "No relic matches. Try fewer words or take a filter off.", 13, UITheme.DIM)
-		return
-	var current = prog().loadout(id)[slot]
-	var builds = []
-	for e in shown:
-		builds.append(_relic_choice.bind(id, slot, e["id"], current))
-	# a LazyList grid: the sandbox owns every relic (hundreds), so only the cards near the screen are built
-	if box.is_inside_tree():
-		LazyList.grid(box, relic_card_size(), builds, Vector2(10, 10))
-	else:
-		var flow = HFlowContainer.new()
-		flow.name = "RelicChoices"
-		flow.add_theme_constant_override("h_separation", 10)
-		flow.add_theme_constant_override("v_separation", 10)
-		box.add_child(flow)
-		LazyList.grid(flow, relic_card_size(), builds)
-
-# The relics a slot's picker lists, in a fixed order (rarity, then name): the one in the slot, relics it can take
-# and relics in another slot (picking one of those moves it here).
-func relic_choices(id, slot) -> Array:
-	var current = prog().loadout(id)[slot]
-	var out = []
-	for rid in _sorted_relics(_relic_ids()):
-		var why = prog().why_cannot_equip(id, slot, rid)
-		if rid == current or why == "" or (why == "That relic is already equipped." and _can_move_relic(id, slot, rid)):
-			out.append(rid)
-	return out
-
-static func relic_card_size() -> Vector2:
-	return Vector2(340, 138) if UITheme.phone_pages else Vector2(320, 112)
-
-# One relic card of the picker: the whole card is the button.
-func _relic_choice(cell, id, slot, rid, current):
-	var r = db().ability_source(prog().ranked_relic(rid))
-	var b = Button.new()
-	b.name = "RelicChoice_" + rid.replace(":", "_")
-	b.set_meta("ref_source", prog().ranked_relic(rid))
-	b.custom_minimum_size = relic_card_size()
-	b.clip_contents = true
-	var half = db().relic_half(rid)   # two-half relics (tools/relic_halves.py)
-	var full_text = str(r["text"]) + (" Card: " + str(db().items[half]["text"]) if half != "" else "")
-	b.tooltip_text = "%s (%s)\n%s" % [r["name"], str(r.get("rarity", "common")).capitalize(), full_text]
-	cell.add_child(b)
-	var colour = RARITY_COLORS.get(r.get("rarity", "common"), UITheme.TEXT)
-	_style_tile(b, colour, rid == current)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
-	b.add_child(row)
-	var icon = _relic_icon(row, rid, 64 if UITheme.phone_pages else 56)
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 1)
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(col)
-	var name = ui._add_label(col, str(r["name"]), 13)
-	UITheme.heading(name, 13, colour, 1, 700)
-	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name.clip_text = true
-	var sub = str(r.get("rarity", "common")).capitalize()
-	var rank = prog().relic_rank(rid)
-	if rank > 1:
-		sub += "  -  level %d" % rank
-	var sub_colour = UITheme.DIM
-	var from = prog().loadout(id).find(rid)
-	if rid == current:
-		sub += "  -  EQUIPPED"
-		sub_colour = UITheme.GOLD
-	elif from >= 0 and from != slot:
-		sub += "  -  in slot %d" % (from + 1)
-		sub_colour = UITheme.GOLD_DIM
-	var sl = ui._add_label(col, sub, 11, sub_colour)
-	sl.name = "RelicChoiceState"
-	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var t = ui._add_label(col, full_text, 12, UITheme.TEXT)
-	t.name = "RelicChoiceText"
-	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	t.max_lines_visible = 3
-	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	t.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	for l in [name, t]:
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.pressed.connect(pick_relic.bind(id, slot, rid))
-	return b
-
-func _style_tile(b, colour, chosen):
-	var s = UITheme.box(Color(colour, 0.16) if chosen else Color(0.03, 0.05, 0.14, 0.85), colour if chosen else Color(colour, 0.35), 2 if chosen else 1, 8)
-	var h = s.duplicate()
-	h.border_color = colour
-	for st in ["normal", "pressed", "focus"]:
-		b.add_theme_stylebox_override(st, s)
-	b.add_theme_stylebox_override("hover", h)
-	b.add_theme_stylebox_override("hover_pressed", h)
-
-# Would `rid`, equipped in another slot, be allowed here once it leaves that slot?
-func _can_move_relic(id, slot, rid) -> bool:
-	var from = prog().loadout(id).find(rid)
-	if from < 0 or from == slot:
-		return false
-	var saved = prog().profile["loadouts"]
-	var had = saved.has(id)
-	var keep = saved.get(id, []).duplicate()
-	prog().equip_relic(id, from, "")
-	var ok = prog().why_cannot_equip(id, slot, rid) == ""
-	if had:
-		saved[id] = keep
-	else:
-		saved.erase(id)
-	return ok
-
-# A tap on a relic card: equip it in the slot and close the picker. A relic from another slot moves here, and the
-# relic this slot held goes to that slot when it may. Tapping the relic already in the slot just closes the picker.
-func pick_relic(id, slot, rid):
-	_show_relic_slot(slot)
-	var before = prog().loadout(id)
-	if rid != before[slot]:
-		var from = before.find(rid)
-		if from >= 0 and from != slot and prog().why_cannot_equip(id, slot, rid) != "" and _can_move_relic(id, slot, rid):
-			prog().equip_relic(id, from, "")
-			prog().equip_relic(id, slot, rid)
-			if before[slot] != "":
-				prog().equip_relic(id, from, before[slot])
-			ui.saves.save(ui.PROFILE, ui.profile)
-			relic_pick_slot = -1
-			ui.message = ""
-			ui.sfx("equip")
-			MenuFx.relic_set(ui, slot)
-			refresh_champion(id)
-		else:
-			_on_relic_set(id, slot, rid)
-	else:
-		relic_pick_slot = -1
-		refresh_champion(id)
-
-# Before the picker closes: when the slot's panel is scrolled up out of view (a pick far down a long list), scroll
-# the list up to it, so the page that is rebuilt next (it keeps the scroll place) shows the slot with its new relic.
-func _show_relic_slot(slot):
-	var sc = detail_scroll
-	if not is_instance_valid(sc) or not sc.is_inside_tree():
-		return
-	var panel = sc.find_child("RelicSlot%d" % slot, true, false)
-	if panel == null:
-		return
-	var top = panel.global_position.y - sc.global_position.y
-	if top < 0 or top + panel.size.y > sc.size.y:
-		sc.scroll_vertical = int(max(0.0, sc.scroll_vertical + top - 60))
-
-func _on_relic_slot(id, slot):
-	relic_pick_slot = -1 if relic_pick_slot == slot else slot
-	refresh_champion(id)
-	if relic_pick_slot >= 0:
-		_scroll_to(detail_scroll, relic_picker)
-
-# Bring a part of the page into view once it has been laid out (the relic picker opens below the slots).
-func _scroll_to(sc, target):
-	if not is_instance_valid(sc) or not is_instance_valid(target) or not sc.is_inside_tree():
-		return
-	var tree = sc.get_tree()
-	await tree.process_frame
-	await tree.process_frame
-	if is_instance_valid(sc) and is_instance_valid(target):
-		sc.scroll_vertical = int(max(0.0, target.global_position.y - sc.global_position.y + sc.scroll_vertical - 150))
-
-func _on_relic_set(id, slot, rid):
-	var why = prog().why_cannot_equip(id, slot, rid)
-	ui.message = why
-	if why != "":
-		ui.sfx("deny")
-	if why == "":
-		prog().equip_relic(id, slot, rid)
-		ui.saves.save(ui.PROFILE, ui.profile)
-		relic_pick_slot = -1
-		if rid != "":
-			ui.sfx("equip")
-			MenuFx.relic_set(ui, slot)
-	refresh_champion(id)
-
-# The signature slot: holds only this champion's signature relic, fills itself once the relic is owned, and can
-# be switched off (Progression.signature_on).
-func _signature_slot(slot_row, id):
-	var panel = PanelContainer.new()
-	panel.name = "SignatureSlot"
-	panel.custom_minimum_size = Vector2(240, 150)
-	panel.add_theme_stylebox_override("panel", UITheme.glass(false, 8))
-	slot_row.add_child(panel)
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	panel.add_child(v)
-	UITheme.caption(ui._add_label(v, "SIGNATURE", 12))
-	var sig = prog().signature_relic(id)
-	if sig == "":
-		ui._add_label(v, "No signature relic.", 13, UITheme.FAINT)
-		return
-	_relic_face(v, sig, not prog().signature_on(id))
-	var half = db().relic_half(sig)   # its card half rides on the champion card (tools/relic_halves.py)
-	if half != "":
-		var hl = ui._add_label(v, "On the champion card: " + str(db().items[half]["text"]), 12, UITheme.GOLD_DIM)
-		hl.name = "SignatureHalf"
-		hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hl.custom_minimum_size.x = 220
-	if not prog().signature_owned(id):
-		ui._add_label(v, prog().why_no_signature(id), 12, UITheme.FAINT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		return
-	var on = prog().signature_on(id)
-	var b = ui._add_button(v, "Switch off" if on else "Switch on", _on_signature_toggle.bind(id, not on))
-	b.name = "SignatureToggle"
-	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-
-func _on_signature_toggle(id, on):
-	prog().set_signature_on(id, on)
-	ui.saves.save(ui.PROFILE, ui.profile)
-	refresh_champion(id)
-
-# Relic sets (src/content/relic_sets.gd): which sets the equipped relics belong to and the bonuses they turn on.
-func _relic_set_lines(body, equipped):
-	var sets = RelicSets.progress(db(), equipped)
-	for st in sets:
-		var row = HBoxContainer.new()
-		row.name = "RelicSet"
-		row.add_theme_constant_override("separation", 10)
-		body.add_child(row)
-		row.add_child(StatIcon.make("gem", 20, UITheme.GOLD if st["active"] else UITheme.DIM))
-		var col = VBoxContainer.new()
-		col.add_theme_constant_override("separation", 0)
-		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(col)
-		UITheme.heading(ui._add_label(col, "SET: %s  %d / %d" % [st["name"].to_upper(), int(st["have"]), int(st["size"])], 12), 12,
-			UITheme.GOLD if st["active"] else UITheme.DIM, 1, 700)
-		for b in st["bonuses"]:
-			var l = ui._add_label(col, "%s %d relics: %s" % ["ON" if b["active"] else "-", int(b["count"]), b["text"]], 12,
-				UITheme.TEXT if b["active"] else UITheme.FAINT)
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-
-# Saved relic builds: name the current loadout and switch between builds outside an adventure.
-func _builds_section(body, id):
-	UITheme.caption(ui._add_label(body, "SAVED BUILDS", 13))
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	body.add_child(row)
-	var name_box = LineEdit.new()
-	name_box.placeholder_text = "Build name"
-	name_box.custom_minimum_size.x = 220 if not upright_pages() else 0
-	name_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL if upright_pages() else Control.SIZE_FILL
-	name_box.max_length = 30
-	row.add_child(name_box)
-	ui._add_button(row, "Save current relics", _on_save_build.bind(id, name_box))
-	var builds = prog().relic_builds(id)
-	if builds.is_empty():
-		ui._add_label(body, "No saved builds yet. Equip relics, name the build and save it.", 13, UITheme.DIM)
-	for i in range(builds.size()):
-		var b = builds[i]
-		var line = HBoxContainer.new()
-		line.add_theme_constant_override("separation", 8)
-		body.add_child(line)
-		var names = []
-		for rid in b["relics"]:
-			if str(rid) != "":
-				names.append(db().relics.get(rid, {}).get("name", "(missing relic)"))
-		var l = ui._add_label(line, "%s:  %s" % [b["name"], ", ".join(PackedStringArray(names)) if not names.is_empty() else "(no relics)"], 13)
-		l.custom_minimum_size.x = 420
-		if upright_pages():   # 600 wide: the names wrap beside the two buttons
-			l.custom_minimum_size.x = 0
-			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		ui._add_button(line, "Equip", _on_apply_build.bind(id, i))
-		ui._add_button(line, "Delete", _on_delete_build.bind(id, i))
-
-func _on_save_build(id, name_box):
-	ui.message = prog().save_relic_build(id, name_box.text)
-	if ui.message == "":
-		ui.message = "Build saved."
-		ui.saves.save(ui.PROFILE, ui.profile)
-	refresh_champion(id)
-
-func _on_apply_build(id, index):
-	var problems = prog().apply_relic_build(id, index)
-	ui.message = "Build equipped." if problems.is_empty() else "Equipped what was possible. " + " ".join(PackedStringArray(problems))
-	ui.saves.save(ui.PROFILE, ui.profile)
-	refresh_champion(id)
-
-func _on_delete_build(id, index):
-	prog().delete_relic_build(id, index)
-	ui.saves.save(ui.PROFILE, ui.profile)
-	refresh_champion(id)
-
-func _relic_ids():
-	var out = []
-	for rid in db().relics:
-		if str(rid).contains(RelicRanks.SEP):   # upgraded relics are built from these, not listed
-			continue
-		if int(ui.profile["relics"].get(rid, 0)) > 0 or ui.profile.get("sandbox", false):
-			out.append(rid)
-	return out
-
-func _on_upgrade_relic(champ_id, relic_id):
-	ui.message = prog().why_cannot_upgrade_relic(relic_id)
-	if ui.message == "":
-		prog().upgrade_relic(relic_id)
-		ui.sfx("gem")
-		ui.message = "%s upgraded." % db().relics[relic_id]["name"]
-		ui.save_profile()
-	refresh_champion(champ_id)
 
 # ---------- quests, challenges and achievements ----------
 const PERIOD_TITLES = {"daily": "DAILY QUESTS", "weekly": "WEEKLY QUESTS", "monthly": "MONTHLY CHALLENGES"}
@@ -3801,361 +3368,41 @@ var constellation_back = null   # where the star map's Back goes (the adventure 
 
 var star_selected = {}   # champion id -> the star whose details show (kept across redraws)
 
+# The star map lives in src/ui/constellation_screen.gd (loaded on first use); these forward to it.
+const CONSTELLATION_SCREEN = "res://src/ui/constellation_screen.gd"
+var _stars = null
+func _stars_part():
+	if _stars == null:
+		_stars = load(CONSTELLATION_SCREEN).new(self)
+	return _stars
+
 func show_constellation(champ_id, back_to = null):
-	if back_to != null or ui.screen != "constellation":
-		constellation_back = back_to
-	ui.screen = "constellation"
-	selected_champion = champ_id
-	var c = db().champions[champ_id]
-	var page = _header("%s  -  Constellation" % c["name"], true, constellation_back)
-	var upright = upright_pages()   # 600 wide: the chips wrap, the star details sit under the chart
-	var row = HBoxContainer.new() if not upright else HFlowContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	if upright:
-		row.add_theme_constant_override("h_separation", 8)
-		row.add_theme_constant_override("v_separation", 6)
-	page.add_child(row)
-	var const_id = prog().active_constellation(champ_id)
-	var pick = OptionButton.new()
-	pick.name = "ConstellationVariant"
-	pick.custom_minimum_size.x = 240
-	pick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var ids = prog().constellations_for(champ_id)
-	for i in range(ids.size()):
-		pick.add_item(db().constellations[ids[i]]["name"])
-		pick.set_item_metadata(i, ids[i])
-	pick.select(max(0, ids.find(const_id)))
-	pick.item_selected.connect(_on_variant.bind(champ_id, pick))
-	pick.disabled = ui.saves.load_run(ui.PROFILE) != null
-	if pick.disabled:
-		pick.tooltip_text = "Finish or abandon your adventure to switch variants."
-	row.add_child(pick)
-	if not upright:
-		var spacer = Control.new()
-		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(spacer)
-	# what you can spend, as chips (the champion's own fragments first)
-	for chip in [["shard", "fragments"], ["shard", "wild_fragments"], ["star", "star_crystals"], ["spark", "nova_crystals"], ["gem", "gemstones"], ["star", "stardust"]]:
-		var amount = prog().currency(prog().currency_key(champ_id, chip[1]))
-		var label = "%s %d" % [CURRENCY_NAMES[chip[1]], amount]
-		if UITheme.phone:
-			label = "%d" % amount   # phones: the icon and the number (the name is the chip's hint): six chips ran off the edge
-		_stat_chip(row, chip[0], label, CURRENCY_NAMES[chip[1]]).name = "Currency_" + chip[1]
-	if const_id == "":
-		ui._add_label(page, "This champion has no constellation yet.")
-		ui.render_count += 1
-		return
-	var cols = HBoxContainer.new() if not upright else VBoxContainer.new()
-	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cols.add_theme_constant_override("separation", 14 if not upright else 8)
-	page.add_child(cols)
-	var nodes = db().constellations[const_id]["nodes"]
-	var states = {}
-	var lit = 0
-	for n in nodes:
-		var open = prog().node_unlocked(const_id, n["id"])
-		states[n["id"]] = "done" if open else ("open" if prog().why_cannot_unlock(const_id, n["id"]) == "" else "locked")
-		if open and n.get("kind", "") == "star":
-			lit = max(lit, int(n.get("star", 0)))
-	var chart = StarChart.new().setup(nodes, states, db().art_file(c["card"]), c["name"], lit)
-	var ptier = prog().prestige_tier(champ_id)
-	if ptier > 0:   # prestige: each star wears the ring of the tier its power plays at
-		var node_tiers = {}
-		for n in nodes:
-			node_tiers[n["id"]] = prog().node_tier(champ_id, const_id, n["id"])
-		chart.set_prestige(node_tiers, ptier)
-	cols.add_child(chart)
-	# the star details: picture, words, cost and the unlock button
-	var detail_panel = PanelContainer.new()
-	detail_panel.name = "StarDetails"
-	detail_panel.custom_minimum_size = Vector2(330, 0) if not upright else Vector2(0, 330)
-	detail_panel.add_theme_stylebox_override("panel", UITheme.glass())
-	detail_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL if not upright else Control.SIZE_FILL
-	var side = VBoxContainer.new()   # the Prestige button (when there is one) sits over the star details
-	side.name = "StarSide"
-	side.add_theme_constant_override("separation", 8)
-	cols.add_child(side)
-	_prestige_button(side, champ_id)
-	side.add_child(detail_panel)
-	var box = VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
-	detail_panel.add_child(box)
-	var chosen = str(star_selected.get(champ_id, ""))
-	if prog().const_node(const_id, chosen) == null:
-		chosen = ""
-	if chosen == "":   # open on the next star you can take, else the first one
-		for n in nodes:
-			if states[n["id"]] == "open" and n.get("kind", "") == "star":
-				chosen = n["id"]
-				break
-		if chosen == "":
-			for n in nodes:
-				if states[n["id"]] == "open":
-					chosen = n["id"]
-					break
-		if chosen == "" and not nodes.is_empty():
-			chosen = nodes[0]["id"]
-	for n in nodes:
-		var star = n.get("kind", "") == "star"
-		var b = NodeButton.new()
-		var parts = n["name"].split(": ", true, 1)
-		b.setup("star" if star else "bonus", states[n["id"]], parts[0], parts[1] if parts.size() > 1 else "", chart.STAR_R if star else chart.BONUS_R)
-		b.name = "Star_" + str(n["id"])
-		b.set_meta("ref_source", n)   # its power's (or bonus star's) cards and keywords beside it (ref_peek.gd)
-		b.picture = star_picture(n)
-		b.selected = n["id"] == chosen
-		b.pressed.connect(_on_star.bind(champ_id, const_id, n["id"]))
-		b.mouse_entered.connect(_fill_star_details.bind(box, champ_id, const_id, n, false))
-		b.mouse_exited.connect(func():
-			if is_instance_valid(box):
-				_fill_star_details(box, champ_id, const_id, _const_node_or_empty(const_id, star_selected.get(champ_id, chosen)), true))
-		chart.add_star(n["id"], b)
-	star_selected[champ_id] = chosen
-	chart._place()
-	_fill_star_details(box, champ_id, const_id, _const_node_or_empty(const_id, chosen), true)
-	ui.render_count += 1
+	return _stars_part().show_constellation(champ_id, back_to)
 
-func _const_node_or_empty(const_id, node_id):
-	var n = prog().const_node(const_id, node_id)
-	return n if n != null else {}
-
-# The details panel for one star: its picture, name, words, cost, state, and (for the chosen one) the unlock button.
-func _fill_star_details(box, champ_id, const_id, n, chosen):
-	for k in box.get_children():
-		box.remove_child(k)
-		k.queue_free()
-	UITheme.caption(ui._add_label(box, "STAR DETAILS" if chosen else "LOOKING AT", 13))
-	if n.is_empty():
-		ui._add_label(box, "Choose a star to see what it does.", 14, UITheme.DIM)
-		return
-	var head = HBoxContainer.new()
-	head.add_theme_constant_override("separation", 12)
-	box.add_child(head)
-	var pic = star_picture(n)
-	if pic != null:
-		var tr = TextureRect.new()
-		tr.name = "StarPicture"
-		tr.texture = pic
-		tr.custom_minimum_size = Vector2(72, 72)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		head.add_child(tr)
-	var title = ui._add_label(head, str(n["name"]), 17, UITheme.GOLD_BRIGHT)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var scroll = ScrollContainer.new()
-	scroll.name = "StarText"
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	var text = ui._add_label(scroll, _star_text(const_id, n, not chosen).trim_prefix(str(n["name"])).strip_edges(), 14)
-	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	if not chosen:
-		return
-	var why = prog().why_cannot_unlock(const_id, n["id"])
-	if prog().node_unlocked(const_id, n["id"]):
-		ui._add_label(box, "UNLOCKED", 14, UITheme.GOLD)
-	else:
-		if why != "":
-			ui._add_label(box, why, 13, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var go = UITheme.primary(ui._add_button(box, "Unlock", _unlock_star.bind(champ_id, const_id, n["id"])))
-		go.name = "UnlockStar"
-		go.custom_minimum_size = Vector2(0, 48 if UITheme.touch else 40)
-		go.disabled = why != ""
-		go.tooltip_text = why
-
-# The picture of a star's power (the first power it gives that has one), or null: the map and the Stars tab show it.
 func star_picture(n) -> Variant:
-	for src in StarEffects.picture_source(n.get("effect", {})):
-		var path = ArtFolder.find(src[0], src[1])
-		if path != "":
-			# a thumbnail (star pictures show at 100 px or less): decoded once, then read from user://art_thumbs, so a
-			# constellation of 11+ stars no longer decodes every full-size picture each time it opens
-			var tex = ui.CardWidget.card_texture(path, 100)
-			if tex != null:
-				return tex
-	return null
+	return _stars_part().star_picture(n)
 
-# A champion's prestige badge (its region crest in the tier colour), or null before its first prestige.
 func prestige_badge(champ_id, px = 28.0) -> Variant:
-	var tier = prog().prestige_tier(champ_id)
-	if tier <= 0 or not db().champions.has(champ_id):
-		return null
-	return PrestigeBadge.make(tier, str(db().champions[champ_id].get("region", "")), px)
+	return _stars_part().prestige_badge(champ_id, px)
 
-# Puts a champion's prestige look on a ChampionPortrait (nothing before its first prestige).
 func prestige_portrait(w, champ_id):
-	# Win marks: the seal of the hardest adventure this champion has beaten (src/progression/win_marks.gd).
-	w.win_best = WinMarks.champion_best(db(), ui.profile, champ_id)
-	w.win_text = WinMarks.best_text(w.win_best)
-	var tier = prog().prestige_tier(champ_id)
-	if tier > 0:
-		w.set_prestige(tier, prog().prestige_stars(champ_id), str(db().champions[champ_id].get("region", "")))
+	return _stars_part().prestige_portrait(w, champ_id)
 
-# The champion a constellation belongs to ("" when none).
-func _const_champion(const_id) -> String:
-	var con = db().constellations.get(const_id, {})
-	var champ = str(con.get("champion", ""))
-	if champ != "" and db().champions.has(champ):
-		return champ
-	if selected_champion != null and db().champions.has(str(selected_champion)):
-		return str(selected_champion)
-	return ""
-
-# Prestige on the constellation page: a PRESTIGE button once every star and bonus star is lit (it asks first),
-# and after the first prestige a disabled tier badge that tells you what is still to light.
-func _prestige_button(row, champ_id):
-	var tier = prog().prestige_tier(champ_id)
-	var why = prog().why_cannot_prestige(champ_id)
-	if tier <= 0 and why != "":
-		return
-	var text = "PRESTIGE" if why == "" else "%s PRESTIGE" % PrestigeLook.label(tier)
-	var b = ui._add_button(row, text, open_prestige_confirm.bind(champ_id))
-	b.name = "PrestigeButton"
-	b.custom_minimum_size = Vector2(0, 48 if UITheme.touch else 42)
-	var col = PrestigeLook.colour(tier + 1 if why == "" else tier)
-	b.add_theme_color_override("font_color", col)
-	b.add_theme_color_override("font_disabled_color", col)
-	b.add_theme_stylebox_override("normal", UITheme.glow_box(Color(0.04, 0.05, 0.12, 0.95), col, Color(PrestigeLook.glow(tier + 1 if why == "" else tier), 0.35), 2, 10, 8))
-	b.disabled = why != ""
-	b.tooltip_text = why if why != "" else "Start %s: your stars start again at 0 and every power you have stays on." % Prestige.tier_name(tier + 1)
-
-# Asks before a prestige: what the next tier gives and that every power stays on.
 func open_prestige_confirm(champ_id):
-	if prog().why_cannot_prestige(champ_id) != "":
-		return
-	var old = ui.screen_root.find_child("PrestigeConfirm", true, false)
-	if old != null and old.visible:
-		return
-	var next = prog().prestige_tier(champ_id) + 1
-	var col = PrestigeLook.colour(next)
-	var shade = ColorRect.new()
-	shade.name = "PrestigeConfirm"
-	shade.color = Color(0.0, 0.0, 0.02, 0.7)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in [SIDE_LEFT, SIDE_TOP]:
-		shade.set_offset(side, -60.0)
-	for side in [SIDE_RIGHT, SIDE_BOTTOM]:
-		shade.set_offset(side, 60.0)
-	shade.mouse_filter = Control.MOUSE_FILTER_STOP
-	shade.z_index = 50
-	ui.screen_root.add_child(shade)
-	var centre = CenterContainer.new()
-	centre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.add_child(centre)
-	var box = PanelContainer.new()
-	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.04, 0.12, 0.98), col, Color(PrestigeLook.glow(next), 0.35), 2, 12, 22))
-	centre.add_child(box)
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
-	v.custom_minimum_size.x = 440
-	box.add_child(v)
-	var h = ui._add_label(v, "%s PRESTIGE" % PrestigeLook.label(next), 20)
-	UITheme.heading(h, 20, col, 4, 700)
-	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var rules = prog().prestige_rules()
-	var lines = [
-		"%s starts again at 0 stars. Every power you have stays on." % db().champions[champ_id]["name"],
-		"Light each star and bonus star again to make it %s: numbers x%s, and its powers fire %s." % [Prestige.tier_name(next),
-			_plain_number(Prestige.pick(rules, "scale", next)), "twice" if int(Prestige.pick(rules, "fires", next)) == 2 else ("three times" if int(Prestige.pick(rules, "fires", next)) >= 3 else "once")],
-		"Stars cost x%s. %s adventures open for this champion." % [_plain_number(Prestige.pick(rules, "cost_mult", next)), Prestige.tier_name(next)],
-	]
-	for line in lines:
-		var t = ui._add_label(v, line, 14, UITheme.DIM if line != lines[0] else UITheme.TEXT)
-		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var row = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 16)
-	v.add_child(row)
-	var stay = ui._add_button(row, "NOT YET", func():
-		shade.queue_free()
-		shade.visible = false)
-	stay.name = "PrestigeCancel"
-	stay.set_meta("back", true)
-	stay.custom_minimum_size = Vector2(140, 44)
-	var go = ui._add_button(row, "PRESTIGE", func():
-		shade.queue_free()
-		shade.visible = false
-		_do_prestige(champ_id))
-	go.name = "PrestigeGo"
-	UITheme.primary(go)
-	go.custom_minimum_size = Vector2(160, 44)
-	ui._click()
-
-# 3 for 3.0, 1.5 for 1.5.
-static func _plain_number(v) -> String:
-	return str(int(v)) if float(v) == float(int(v)) else str(snappedf(float(v), 0.01))
+	return _stars_part().open_prestige_confirm(champ_id)
 
 func _do_prestige(champ_id):
-	if not prog().prestige(champ_id):
-		ui.message = prog().why_cannot_prestige(champ_id)
-		ui.sfx("deny")
-	else:
-		ui.saves.save(ui.PROFILE, ui.profile)
-		ui.sfx("star")
-		ui.message = "%s reached %s prestige." % [db().champions[champ_id]["name"], Prestige.tier_name(prog().prestige_tier(champ_id))]
-		MenuFx.prestige(ui, Prestige.tier_name(prog().prestige_tier(champ_id)), PrestigeLook.colour(prog().prestige_tier(champ_id)))
-		star_selected.erase(champ_id)
-	show_constellation(champ_id)
+	return _stars_part()._do_prestige(champ_id)
 
 func _star_text(const_id, n, with_state = true):
-	var lines = [n["name"]]
-	if str(n.get("text", "")) != "":
-		lines.append(str(n["text"]))
-	var champ_id = _const_champion(const_id)
-	var ptier = prog().prestige_tier(champ_id) if champ_id != "" else 0
-	var effect = n.get("effect", {})
-	if ptier > 0 and str(n.get("kind", "")) in ["star", "bonus"]:
-		# after a prestige the words are the tier's version; until lit again the star plays at the tier below
-		effect = Prestige.tier_effect(db(), effect, ptier)
-		var now = prog().node_tier(champ_id, const_id, n["id"])
-		if now < ptier:
-			lines.append("Below: its %s version. Until you light it again at %s, it plays at %s." % [Prestige.tier_name(ptier), Prestige.tier_name(ptier), Prestige.tier_name(now)])
-		else:
-			lines.append("Lit at %s." % Prestige.tier_name(ptier))
-	lines.append_array(StarEffects.describe(db(), effect))
-	if n.has("replaces"):
-		lines.append("Replaces the power of %s." % prog().const_node(const_id, n["replaces"])["name"])
-	var cost = []
-	var price = prog().node_cost(const_id, n["id"])
-	for k in price:
-		cost.append("%d %s" % [int(price[k]), CURRENCY_NAMES.get(k, k).to_lower()])
-	lines.append("Cost: " + (", ".join(PackedStringArray(cost)) if not cost.is_empty() else "free"))
-	var why = prog().why_cannot_unlock(const_id, n["id"])
-	if with_state:
-		lines.append("UNLOCKED" if prog().node_unlocked(const_id, n["id"]) else ("Available" if why == "" else why))
-	return CardView.join_lines(lines, "\n\n")
+	return _stars_part()._star_text(const_id, n, with_state)
 
-# Pressing a star shows it (phones have no hover); pressing the shown star again unlocks it when it can be.
 func _on_star(champ_id, const_id, node_id):
-	if star_selected.get(champ_id, "") == node_id and prog().why_cannot_unlock(const_id, node_id) == "" and not prog().node_unlocked(const_id, node_id):
-		_unlock_star(champ_id, const_id, node_id)
-		return
-	star_selected[champ_id] = node_id
-	ui.message = ""
-	ui.sfx("select")
-	show_constellation(champ_id)
+	return _stars_part()._on_star(champ_id, const_id, node_id)
 
 func _unlock_star(champ_id, const_id, node_id):
-	var why = prog().why_cannot_unlock(const_id, node_id)
-	ui.message = why
-	if why != "":
-		ui.sfx("deny")
-	if why == "":
-		prog().unlock_node(const_id, node_id)
-		ui.saves.save(ui.PROFILE, ui.profile)
-		ui.sfx("star")
-		ui.message = "Unlocked " + prog().const_node(const_id, node_id)["name"] + "."
-		star_selected.erase(champ_id)   # move on to the next star you can take
-		MenuFx.star_unlocked(ui, node_id)
-	show_constellation(champ_id)
+	return _stars_part()._unlock_star(champ_id, const_id, node_id)
 
-func _on_variant(index, champ_id, pick):
-	prog().set_active_constellation(champ_id, pick.get_item_metadata(index))
-	ui.saves.save(ui.PROFILE, ui.profile)
-	show_constellation(champ_id)
 
 # ---------- settings ----------
 # The Settings screen lives in settings_screen.gd (tabs: gameplay, display, sound, accessibility, controls).
@@ -4318,7 +3565,6 @@ func set_setting(key, value):
 	ui.save_profile()
 	ui.apply_settings()
 	show_settings()
-
 
 # The Realmsworn wordmark (assets/logo/wordmark.png, drawn by tools/art/logo/make_logo.py); a text title stands
 # in if the picture is missing. Its tooltip and name carry the game's name for screen readers and tests.

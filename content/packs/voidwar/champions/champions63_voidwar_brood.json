@@ -124,7 +124,8 @@
       "reward_cards": [
         "voidwar:feeding_grounds",
         "voidwar:primal_mutation",
-        "voidwar:carnage_brute"
+        "voidwar:carnage_brute",
+        "voidwar:chitin_stalker"
       ]
     },
     {
@@ -250,7 +251,8 @@
       "reward_cards": [
         "voidwar:mycelium_grove",
         "voidwar:toxic_drift",
-        "voidwar:fungal_behemoth"
+        "voidwar:fungal_behemoth",
+        "voidwar:fungal_sentinel"
       ]
     },
     {
@@ -629,7 +631,8 @@
         "voidwar:genetic_archive",
         "voidwar:evolution_burst",
         "voidwar:adaptive_swarm",
-        "voidwar:hardening_pulse"
+        "voidwar:hardening_pulse",
+        "voidwar:ambush_predator"
       ]
     }
   ]

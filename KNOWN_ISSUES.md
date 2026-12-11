@@ -640,6 +640,7 @@
 
 ## The Void War (2026-12-10)
 - Balanced power setting: the 15 Void War champions win 25% of Ashen Road runs at level 30 with all stars (base roster 56%, Hellbreak + Forgotten 39%). Power Fantasy is fine (100%). Battles there run long (round 8.8); Vael'Kor and Sythrix rarely level up. Not tuned yet.
+- Tuned 2026-12-11 (tools/champion_buffs_list.py, "The Void War"): Balanced Ashen Road 16% -> 48% (16 runs each, level 30, all stars; base roster 56%), Power Fantasy 59/60 (was 60/60). Still lowest: Vael'Kor 2/16, Gorvax 3/16 and Lyss 3/16. Found on the way, for every champion: on Balanced, Champion's Call (the level-15 champion draw) sleeps with the other powers until Round 3 (wake_round_power), so its "Round 1" draw comes on Round 3; and star powers cost more enemy Nexus and threat (each counts as a power held) than they give there (base roster 54% with no stars, 51% with all).
 - The Void War has three of its four ElevenLabs tracks: the second battle track is planned after the 7 Jan credit reset (battles there play the one battle track until then).
 
 ## Upright phone layout (2026-12-10)

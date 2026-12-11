@@ -7,13 +7,13 @@
       "champion": "voidwar:vorath",
       "format": "starter",
       "cards": {
-        "voidwar:vorath": 2,
+        "voidwar:vorath": 3,
         "voidwar:apex_hunt": 2,
         "voidwar:abyssal_leviathan": 2,
         "voidwar:feeding_frenzy": 2,
         "voidwar:brood_ravager": 2,
         "voidwar:devour": 2,
-        "voidwar:chitin_stalker": 2,
+        "voidwar:bile_spitter": 1,
         "voidwar:brood_larva": 2,
         "voidwar:razorclaw_drone": 2,
         "voidwar:hunger_pangs": 2
@@ -25,12 +25,12 @@
       "champion": "voidwar:xyra",
       "format": "starter",
       "cards": {
-        "voidwar:xyra": 2,
+        "voidwar:xyra": 3,
         "voidwar:extinction_bloom": 2,
         "voidwar:spore_hive": 2,
         "voidwar:spore_cloud": 2,
         "voidwar:spore_carrier": 2,
-        "voidwar:fungal_sentinel": 2,
+        "voidwar:spore_lancer": 1,
         "voidwar:rot_bloom": 2,
         "voidwar:creeping_mold": 2,
         "voidwar:puffball_mite": 2,
@@ -43,12 +43,12 @@
       "champion": "voidwar:gorvax",
       "format": "starter",
       "cards": {
-        "voidwar:gorvax": 2,
+        "voidwar:gorvax": 3,
         "voidwar:carapace_cataclysm": 2,
         "voidwar:siege_beast": 2,
         "voidwar:harden_shell": 2,
         "voidwar:chitin_guard": 2,
-        "voidwar:shell_mother": 2,
+        "voidwar:shell_mother": 1,
         "voidwar:molt": 2,
         "voidwar:armoured_grub": 2,
         "voidwar:acid_thrower": 2,
@@ -61,7 +61,7 @@
       "champion": "voidwar:nethryx",
       "format": "starter",
       "cards": {
-        "voidwar:nethryx": 2,
+        "voidwar:nethryx": 3,
         "voidwar:hive_convergence": 2,
         "voidwar:neural_leviathan": 2,
         "voidwar:mind_tendril": 2,
@@ -69,7 +69,7 @@
         "voidwar:neural_overseer": 2,
         "voidwar:sever": 2,
         "voidwar:psionic_grub": 2,
-        "voidwar:psi_brute": 2,
+        "voidwar:psi_brute": 1,
         "voidwar:mind_spike": 2
       }
     },
@@ -79,7 +79,7 @@
       "champion": "voidwar:sythrix",
       "format": "starter",
       "cards": {
-        "voidwar:sythrix": 2,
+        "voidwar:sythrix": 3,
         "voidwar:perfect_adaptation": 2,
         "voidwar:apex_adaptoid": 2,
         "voidwar:adaptive_spawn": 2,
@@ -88,7 +88,7 @@
         "voidwar:chameleon_stalker": 2,
         "voidwar:counter_evolve": 2,
         "voidwar:larval_mimic": 2,
-        "voidwar:ambush_predator": 2
+        "voidwar:shellback_grazer": 1
       }
     }
   ]

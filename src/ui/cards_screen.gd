@@ -354,10 +354,6 @@ func set_keyword(kw):
 		filters["keywords"].append(kw)
 	show()
 
-func set_collectible(v):
-	filters["collectible"] = v
-	show()
-
 func set_group(g):
 	group_by = g
 	show()

@@ -33,6 +33,7 @@ func test_coach_words_for_mouse_and_touch():
 	for key in guide["tips"]:
 		steps.append(guide["tips"][key])
 	for t in Tutorial.tours():
+		check(Tutorial.check_tour(t).is_empty(), "tour %s is complete: %s" % [t.get("id", "?"), Tutorial.check_tour(t)])
 		steps.append_array(t["steps"])
 	for s in steps:
 		var text = Tutorial.text_of(s, false)

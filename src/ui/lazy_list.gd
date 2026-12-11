@@ -20,10 +20,6 @@ const FREE_SCREENS = 4.0   # free a built slot once it is this many screens away
 const PER_FRAME = 12       # slots built per check beyond the ones on screen (the rest follow on the next frames)
 const MAX_PER_FRAME = 48   # at most this many per check, even on screen
 
-# Slots built so far (tests).
-static func built_total() -> int:
-	return LazyListCounter.n
-
 static func plan(view: Rect2, rects: Array) -> Array:
 	return LazyPlan.plan(view, rects)
 
@@ -32,7 +28,6 @@ static func plan(view: Rect2, rects: Array) -> Array:
 static func slot(parent: Node, size: Vector2, build: Callable, wide = false) -> Variant:
 	if not parent.is_inside_tree():
 		# No frames, no scrolling (the test runner): the entry goes straight into the list, with no slot around it.
-		LazyListCounter.bump()
 		build.call(parent)
 		return null
 	var s = Slot.new()
@@ -67,7 +62,6 @@ static func slot(parent: Node, size: Vector2, build: Callable, wide = false) -> 
 static func grid(parent: Node, cell: Vector2, builds: Array, gap = Vector2(14, 14), wide = false) -> Variant:
 	if not parent.is_inside_tree():
 		for b in builds:
-			LazyListCounter.bump()
 			b.call(parent)
 		return null
 	var g = Grid.new()
@@ -122,7 +116,6 @@ class Slot extends Container:
 		if built or not build.is_valid():
 			return
 		built = true
-		LazyListCounter.bump()
 		build.call(self)
 
 	func unmake():
@@ -219,7 +212,6 @@ class Grid extends Control:
 		var r = cell_rect(i)
 		c.position = r.position
 		c.size = r.size
-		LazyListCounter.bump()
 		if builds[i].is_valid():
 			builds[i].call(c)
 
@@ -334,12 +326,6 @@ class LazyPlan:
 			elif near.intersects(r):
 				ahead.append(i)
 		return [visible + ahead, gone, visible]
-
-# Kept as a separate static holder so Slot (an inner class) can count builds.
-class LazyListCounter:
-	static var n = 0
-	static func bump():
-		n += 1
 
 # One per ScrollContainer: checks its slots after a scroll, a resize or a layout change (once per frame).
 class Watcher extends RefCounted:

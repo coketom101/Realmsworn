@@ -310,14 +310,6 @@ static func describe(db, picked) -> String:
 			parts.append("%s: %s" % [d.get("name", d["id"]), st.get("name", st["id"])])
 	return ", ".join(PackedStringArray(parts))
 
-# The name of a dial's step with its place on the dial, e.g. "Legend (5 of 7)".
-static func step_label(dial, step_id) -> String:
-	var all = steps(dial)
-	for i in range(all.size()):
-		if str(all[i]["id"]) == str(step_id):
-			return "%s (%d of %d)" % [all[i].get("name", step_id), i + 1, all.size()]
-	return str(step_id)
-
 # Settings changes. Each returns the settings dictionary it changed.
 static func set_preset(settings, preset_id):
 	settings["power_preset"] = str(preset_id)

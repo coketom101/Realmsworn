@@ -10,7 +10,6 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 
 const RARITY = {"common": Color("#9fd8c8"), "rare": Color("#6fb0ff"), "epic": Color("#c88cff"), "legendary": Color("#ffd36a")}
 const DARK = Color(0.02, 0.03, 0.10)
-const SEGMENTS = 28
 
 # The items a card wears, one entry per kind of item with how many copies of it the card holds, in the order they
 # were added: [{"id", "name", "rarity", "count"}]. `list` holds item ids or {id, name, rarity} marks (main._item_marks).

@@ -4424,7 +4424,8 @@ band   kind    cards  items  made for it
   widths and quality 50, method 6) in .gdignore'd folders; tools/android/make_art_pack.gd packs any picture without
   an .import as it is; the game reads them with ArtFolder.load_image (FileAccess), the PC art folder's path, and
   decodes them on worker threads straight away. Keyword icons (in the APK) and ART=inside builds keep the imports.
-- Measured on today's art: about 78 MB (was 97.7). Side-by-side crops at 3x zoom show no difference from the old
+- Measured: 78.3 MB for 11,926 pictures (was 97.7 MB); with the 95 story event scenes merged the same day (768 wide,
+  3.5 MB) about 81 MB. Side-by-side crops at 3x zoom show no difference from the old
   pack (PSNR against the shrunk source 29.3 dB, was 29.6). Older packs with imported textures still load.
 - Tests: tests/test_android.py (plain staging), tests/suites/plain_art_pack.gd (a mounted pack of plain WebP files is
   found, read and drawn).

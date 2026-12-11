@@ -180,6 +180,9 @@ func test_card_with_many_items_rolls_unless_motion_is_off():
 	UITheme.reduced_motion = true
 	check(not w.item_column_rolls(), "with Reduce motion the column stays still (+n)")
 	UITheme.reduced_motion = was
+	w.free()
+	w = CardWidget.new()   # a fresh card: setup() is called once per widget
+	w.size = Vector2(150, 210)
 	w.hero = true
 	var few = info.duplicate()
 	few["items"] = ui._item_marks(many.slice(0, 2))

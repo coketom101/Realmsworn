@@ -1960,7 +1960,9 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.custom_minimum_size.x = max(card_size.x, 110.0)   # a small card keeps readable lines of text above it
 	if UITheme.phone_pages:
-		sub.custom_minimum_size.x = max(card_size.x, PHONE_ITEM_TEXT_W)   # phones: wider lines, fewer of them
+		# phones: wider lines, fewer of them; shrunk with the row (icon_side is 72 x its scale), or three upgrade
+		# choices of two versions each never fit one row on a sideways phone and the third went below the page
+		sub.custom_minimum_size.x = max(card_size.x, round(PHONE_ITEM_TEXT_W * clamp(icon_side / 72.0, 0.75, 1.0)))
 		sub.max_lines_visible = 3   # the rest on hold (the card's details name the whole item)
 		sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		sub.tooltip_text = it["text"]
@@ -2544,8 +2546,8 @@ func _scene(main, title, text, kind, scene = "", backdrop = false):
 	col.add_theme_constant_override("separation", 10)
 	row.add_child(col)
 	var st = UITheme.heading(ui._add_label(col, title.to_upper(), 26), 26 if not upright else 22, UITheme.GOLD, 4 if not upright else 2, 700)
-	if upright:
-		st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# a long stop name wraps between words (a late run's "NOSY NEIGHBOURS" pushed the panel 12 px past the page)
+	st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var t = ui._add_label(col, text, 16)
 	t.custom_minimum_size.x = 300
 	var gap = Control.new()

@@ -1004,6 +1004,10 @@ def rows_for(pack_dir, prefix_note):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1].startswith("-"):
+        # an option is never an output folder (a run with --help once left a stray "--help" file in the repo)
+        print("usage: python tools/art/make_art_list.py [out_dir]")
+        sys.exit(0 if sys.argv[1] in ("-h", "--help") else 2)
     out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "art_list")
     os.makedirs(out_dir, exist_ok=True)
     rows = rows_for(os.path.join(ROOT, "content", "base"), "base")

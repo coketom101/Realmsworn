@@ -36,7 +36,7 @@
         "beyond:saddle_up": 2,
         "beyond:sky_squire": 2,
         "beyond:ashwing_broodling": 2,
-        "beyond:clanmother_of_wings": 1
+        "beyond:clanfather_of_flame": 1
       }
     },
     {
@@ -111,7 +111,7 @@
         "beyond:searing_gust": 2,
         "beyond:spark_drake": 1,
         "beyond:ember_drake": 2,
-        "beyond:clanmother_of_wings": 1
+        "beyond:emberhide_drake": 1
       }
     },
     {
@@ -130,7 +130,7 @@
         "beyond:fly_home": 2,
         "beyond:wind_pup": 1,
         "beyond:following_wind": 2,
-        "beyond:clanmother_of_wings": 1
+        "beyond:storm_drake_rider": 1
       }
     },
     {
@@ -149,7 +149,7 @@
         "beyond:hammer_and_scale": 2,
         "beyond:bellows_hand": 1,
         "beyond:scale_buckler": 2,
-        "beyond:highland_drake": 1
+        "beyond:clan_hoardkeeper": 1
       }
     },
     {

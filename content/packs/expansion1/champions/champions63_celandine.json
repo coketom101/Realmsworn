@@ -170,7 +170,8 @@
       "reward_cards": [
         "expansion1:updraft",
         "expansion1:wind_tower",
-        "expansion1:starglass_colossus"
+        "expansion1:starglass_colossus",
+        "base:eclipse_guardian"
       ]
     }
   ]

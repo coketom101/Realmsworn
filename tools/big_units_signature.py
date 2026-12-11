@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-PACKS = ("base", "expansion1", "beyond", "astra_elight", "astra_rev", "astra_torment", "hellbreak", "forgotten")
+PACKS = ("base", "expansion1", "beyond", "astra_elight", "astra_rev", "astra_torment", "hellbreak", "forgotten", "voidwar")
 
 
 class Sig:
@@ -99,6 +99,11 @@ def build(card, d):
         out["support_of"] = d.champ
     if not d.champ and "support_of" not in out:
         out["reward_pool"] = True
+    # Marks the card as its champion's big unit, so counts of a champion's support cards can leave it out.
+    if d.champ:
+        out["own_big_unit"] = True
+    else:
+        out.pop("own_big_unit", None)
     everywhere_pass.convert(out, "cards")
     return out
 

@@ -94,29 +94,57 @@
    ],
    "abilities": [
     {
-     "trigger": "on_kill",
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "hellbreak:quarry",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_dies",
      "effects": [
       {
        "op": "buff",
-       "target": "self",
-       "power": 2,
-       "health": 2,
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
        "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "hellbreak:quarry"
       }
      ]
     }
    ],
-   "text": "When I kill a unit, I get +2|+2.",
+   "text": "When summoned: Make the strongest enemy Quarry. A Quarry dies: Your allies get +1|+1.",
    "rarity": "rare",
    "region": "The Hellbreak",
    "subtypes": [
     "hunter"
    ],
-   "reward_pool": true,
+   "support_of": "hellbreak:champ_harrow",
    "art": {
     "motif": "horns",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "hellbreak:hunters_lodge_elder",
@@ -212,28 +240,57 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "stun",
-       "target": "strongest_enemy"
-      },
-      {
-       "op": "damage",
-       "target": "strongest_enemy",
+       "op": "add_stacks",
+       "target": "all_enemies",
+       "keyword": "hellbreak:debt",
        "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "add_stacks",
+       "target": "strongest_enemy",
+       "keyword": "hellbreak:debt",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Stun the strongest enemy. Deal 2 to it.",
+   "text": "When summoned: Give every enemy 2 Debt. Round End: Give the strongest enemy 1 Debt.",
    "rarity": "rare",
    "region": "The Hellbreak",
    "subtypes": [
     "fiend"
    ],
-   "reward_pool": true,
+   "support_of": "hellbreak:champ_vaultmaw",
    "art": {
     "motif": "horns",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "hellbreak:silver_cross_paladin",
@@ -243,31 +300,43 @@
    "power": 7,
    "health": 9,
    "keywords": [
-    "lifesteal"
+    "lifesteal",
+    "hellbreak:hotblood"
    ],
    "abilities": [
     {
-     "trigger": "on_strike_unit",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "enemy_nexus",
-       "amount": 2
+       "op": "add_counter",
+       "counter": "flair",
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "flair",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When I strike a unit, deal 2 to the enemy Nexus.",
+   "text": "When summoned: Gain 3 Flair. When you equip an ally, gain 1 Flair.",
    "rarity": "epic",
    "region": "The Hellbreak",
    "subtypes": [
     "hunter"
    ],
-   "reward_pool": true,
+   "support_of": "hellbreak:champ_teo",
    "art": {
     "motif": "horns",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "hellbreak:sinbound_colossus",
@@ -281,29 +350,44 @@
    ],
    "abilities": [
     {
-     "trigger": "enemy_dies",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "buff",
-       "target": "self",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent"
+       "op": "add_stacks",
+       "target": "other_allies",
+       "keyword": "hellbreak:infused",
+       "amount": 2
+      },
+      {
+       "op": "add_counter",
+       "counter": "infusions",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": ">=",
+       "right": 2
       }
      ]
     }
    ],
-   "text": "When an enemy dies, I get +1|+0.",
+   "text": "When summoned: Give your other allies 2 Infused.",
    "rarity": "common",
    "region": "The Hellbreak",
    "subtypes": [
     "fiend"
    ],
-   "reward_pool": true,
+   "support_of": "hellbreak:champ_cressida",
    "art": {
     "motif": "horns",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "hellbreak:night_market_broker",
@@ -317,28 +401,36 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "own_nexus",
-       "amount": 2
+       "op": "steal_unit",
+       "target": "weakest_enemy_follower",
+       "until": "round_end",
+       "mark": "hellbreak:bewitched"
       },
       {
-       "op": "draw",
-       "amount": 2
+       "op": "steal_unit",
+       "target": "weakest_enemy_follower",
+       "until": "round_end",
+       "mark": "hellbreak:bewitched"
+      },
+      {
+       "op": "summon",
+       "card": "hellbreak:velvet_moth"
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to your Nexus. Draw 2.",
+   "text": "When summoned: Borrow the 2 weakest enemy followers this round. Summon a Velvet Moth.",
    "rarity": "common",
    "region": "The Hellbreak",
    "subtypes": [
     "fiend"
    ],
-   "reward_pool": true,
+   "support_of": "hellbreak:champ_velvetine",
    "art": {
     "motif": "horns",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

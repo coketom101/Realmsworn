@@ -167,7 +167,8 @@
         "base:syn_death"
       ],
       "reward_cards": [
-        "hellbreak:soul_ledger"
+        "hellbreak:soul_ledger",
+        "hellbreak:gatewarden_hulk"
       ]
     },
     {
@@ -617,7 +618,8 @@
         "base:syn_swarm"
       ],
       "reward_cards": [
-        "hellbreak:chandelier_drop"
+        "hellbreak:chandelier_drop",
+        "hellbreak:infernal_familiar_queen"
       ]
     },
     {
@@ -740,7 +742,8 @@
         "base:syn_swarm"
       ],
       "reward_cards": [
-        "hellbreak:tunnel_crawler"
+        "hellbreak:tunnel_crawler",
+        "hellbreak:gatewarden_hulk"
       ]
     }
   ]

@@ -17,7 +17,7 @@
         "hellbreak:night_shift_hunter": 2,
         "hellbreak:wisecrack_bouncer": 2,
         "hellbreak:pawnshop_keeper": 2,
-        "hellbreak:hunters_lodge_elder": 1
+        "hellbreak:abyssal_gatehound": 1
       }
     },
     {
@@ -36,7 +36,7 @@
         "hellbreak:bell_iron_sentinel": 2,
         "hellbreak:grave_moth": 2,
         "hellbreak:plan_ahead": 1,
-        "hellbreak:infernal_familiar_queen": 1
+        "hellbreak:grand_exorcist": 1
       }
     },
     {
@@ -55,7 +55,7 @@
         "hellbreak:scrap_brawler": 2,
         "hellbreak:parts_runner": 2,
         "hellbreak:drill_rig": 2,
-        "hellbreak:hellfire_gunslinger": 1
+        "hellbreak:silver_cross_paladin": 1
       }
     },
     {
@@ -74,7 +74,7 @@
         "hellbreak:covering_fire": 2,
         "hellbreak:range_officer": 2,
         "hellbreak:snub_revolver": 2,
-        "hellbreak:hunters_lodge_elder": 1
+        "hellbreak:hellfire_gunslinger": 1
       }
     },
     {
@@ -93,7 +93,7 @@
         "hellbreak:dock_bruiser": 1,
         "hellbreak:blade_busker": 2,
         "hellbreak:live_wire": 2,
-        "hellbreak:hellfire_gunslinger": 1
+        "hellbreak:chain_warden_demon": 1
       }
     }
   ]

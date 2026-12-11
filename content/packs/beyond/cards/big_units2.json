@@ -187,32 +187,33 @@
    "cost": 8,
    "power": 7,
    "health": 10,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "buff",
-       "target": "other_allies",
-       "power": 1,
-       "health": 2,
-       "duration": "permanent"
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Grant your other allies +1|+2.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
     "titan",
     "beast"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_vellka",
    "art": {
     "motif": "claw",
     "hue": 95
-   }
+   },
+   "keywords": [
+    "beyond:assemble"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:stone_colossus"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Stone Colossus.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:avalanche_ram",
@@ -222,33 +223,43 @@
    "power": 7,
    "health": 6,
    "keywords": [
-    "challenger"
+    "challenger",
+    "beyond:engulf"
    ],
    "abilities": [
     {
      "trigger": "on_attack",
      "effects": [
       {
-       "op": "buff",
-       "target": "self",
-       "power": 2,
-       "health": 0,
-       "duration": "round"
+       "op": "capture",
+       "target": "weakest_enemy_follower",
+       "holder": "self"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "Attack: I get +2|+0 this round.",
+   "text": "Attack: I capture the weakest enemy follower.",
    "rarity": "common",
    "region": "The Worldspine",
    "subtypes": [
     "beast"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_uvvu",
    "art": {
     "motif": "claw",
     "hue": 95
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:suppression_mech",
@@ -279,11 +290,23 @@
    "power": 6,
    "health": 6,
    "keywords": [
-    "quick_attack"
+    "quick_attack",
+    "beyond:getaway"
    ],
    "abilities": [
     {
-     "trigger": "on_strike_unit",
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "beyond:getaway",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
      "effects": [
       {
        "op": "draw",
@@ -295,17 +318,18 @@
      }
     }
    ],
-   "text": "When I strike a unit, draw 1.",
+   "text": "When summoned: Grant your other allies Getaway. An ally strikes the enemy Nexus: Draw 1.",
    "rarity": "rare",
    "region": "Neon Verge",
    "subtypes": [
     "cyborg"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_kaz",
    "art": {
     "motif": "helix",
     "hue": 290
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:hive_server",
@@ -355,29 +379,36 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 4
+       "op": "summon",
+       "card": "beyond:courier_bot_1"
       },
       {
-       "op": "damage",
-       "target": "enemy_nexus",
-       "amount": 2
+       "op": "summon",
+       "card": "beyond:guard_unit_2"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:patch"
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 4 to the strongest enemy and 2 to the enemy Nexus.",
+   "text": "When summoned: Summon a Courier Bot Mk I and a Guard Unit Mk II. Patch allies get +1|+1.",
    "rarity": "epic",
    "region": "Neon Verge",
    "subtypes": [
     "construct"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_halden",
    "art": {
     "motif": "helix",
     "hue": 290
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:synth_choir",
@@ -386,34 +417,41 @@
    "cost": 6,
    "power": 4,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "buff_hand",
-       "cards": "hand_units",
-       "power": 1,
-       "health": 1
-      },
-      {
-       "op": "draw",
-       "amount": 1
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Your units in hand get +1|+1. Draw 1.",
    "rarity": "common",
    "region": "Neon Verge",
    "subtypes": [
     "synth"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_nyx",
    "art": {
     "motif": "helix",
     "hue": 290
-   }
+   },
+   "keywords": [
+    "beyond:sync"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "beyond:sync",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies Sync and your strongest ally +2|+2.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:blacksite_juggernaut",
@@ -423,33 +461,46 @@
    "power": 9,
    "health": 9,
    "keywords": [
-    "overwhelm"
+    "overwhelm",
+    "beyond:overclock"
    ],
    "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "beyond:overclock",
+       "duration": "permanent"
+      }
+     ]
+    },
     {
      "trigger": "on_survive_damage",
      "effects": [
       {
        "op": "buff",
        "target": "self",
-       "power": 1,
+       "power": 2,
        "health": 1,
        "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When I survive damage, I get +1|+1.",
+   "text": "When summoned: Grant your other allies Overclock. When I survive damage, I get +2|+1.",
    "rarity": "rare",
    "region": "Neon Verge",
    "subtypes": [
     "cyborg"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_brakka",
    "art": {
     "motif": "helix",
     "hue": 290
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:ghost_in_the_grid",
@@ -459,34 +510,104 @@
    "power": 6,
    "health": 6,
    "keywords": [
-    "elusive"
+    "elusive",
+    "beyond:backdoor"
    ],
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "silence",
-       "target": "strongest_enemy"
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
       },
       {
-       "op": "stun",
-       "target": "weakest_enemy"
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "weakest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "cant_block",
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "beyond:hacked",
+       "duration": "round"
+      },
+      {
+       "op": "add_counter",
+       "counter": "hacks",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Silence the strongest enemy and Stun the weakest enemy.",
+   "text": "When summoned: Hack the strongest and weakest enemy. Round Start: Hack the strongest.",
    "rarity": "epic",
    "region": "Neon Verge",
    "subtypes": [
     "netrunner"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_juno",
    "art": {
     "motif": "helix",
     "hue": 290
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:funhouse_golem",
@@ -573,28 +694,41 @@
    "cost": 7,
    "power": 5,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "create_copy",
-       "target": "strongest_other_ally"
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Create a copy of your strongest other ally.",
    "rarity": "epic",
    "region": "The Hollow Carnival",
    "subtypes": [
     "performer"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_moxie",
    "art": {
     "motif": "mirror",
     "hue": 0
-   }
+   },
+   "keywords": [
+    "beyond:pop"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "balloon",
+       "target": "strongest_other_ally"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "balloon",
+       "target": "strongest_other_ally"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned and Round Start: Make a Balloon of your strongest other ally.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:cannonball_daredevil",
@@ -604,31 +738,34 @@
    "power": 6,
    "health": 5,
    "keywords": [
-    "quick_attack"
+    "quick_attack",
+    "beyond:swallow"
    ],
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "spell_cast",
      "effects": [
       {
-       "op": "damage",
-       "target": "enemy_nexus",
-       "amount": 3
+       "op": "add_stacks",
+       "target": "self",
+       "keyword": "beyond:swallow",
+       "amount": 2
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 3 to the enemy Nexus.",
+   "text": "When you cast a spell, I gain 2 Swallow.",
    "rarity": "common",
    "region": "The Hollow Carnival",
    "subtypes": [
     "performer"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_gutterlamp",
    "art": {
     "motif": "mirror",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:calliope_colossus",
@@ -677,29 +814,86 @@
    ],
    "abilities": [
     {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_falling_tent",
+          "within": 3
+         }
+        ],
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_empty_chair",
+          "within": 3
+         }
+        ],
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_cracked_mirror",
+          "within": 3
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    {
      "trigger": "on_nexus_strike",
      "effects": [
       {
-       "op": "buff",
-       "target": "other_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent"
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_falling_tent",
+          "within": 3
+         }
+        ],
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_empty_chair",
+          "within": 3
+         }
+        ],
+        [
+         {
+          "op": "shuffle_into_deck",
+          "side": "enemy",
+          "card": "beyond:fortune_cracked_mirror",
+          "within": 3
+         }
+        ]
+       ]
       }
      ]
     }
    ],
-   "text": "Nexus Strike: Grant your other allies +1|+0.",
+   "text": "When summoned and Nexus Strike: Plant a random Fortune in the enemy deck's top 3.",
    "rarity": "rare",
    "region": "The Hollow Carnival",
    "subtypes": [
     "performer"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_zell",
    "art": {
     "motif": "mirror",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:ticket_booth_mimic",
@@ -760,29 +954,41 @@
    "cost": 6,
    "power": 5,
    "health": 7,
+   "rarity": "rare",
+   "region": "The Drake Clans",
+   "subtypes": [
+    "rider"
+   ],
+   "support_of": "beyond:champ_vashka",
+   "art": {
+    "motif": "flame",
+    "hue": 0
+   },
+   "keywords": [
+    "beyond:eggbound"
+   ],
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
        "op": "summon",
-       "card": "beyond:ember_whelp",
-       "count": 2
+       "card": "beyond:drake_egg"
+      },
+      {
+       "op": "summon",
+       "card": "beyond:drake_egg"
+      },
+      {
+       "op": "advance_countdown",
+       "target": "all_ally_landmarks",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Summon two Ember Whelps.",
-   "rarity": "rare",
-   "region": "The Drake Clans",
-   "subtypes": [
-    "rider"
-   ],
-   "reward_pool": true,
-   "art": {
-    "motif": "flame",
-    "hue": 0
-   }
+   "text": "When summoned: Summon 2 Drake Eggs, then advance your landmarks 1.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:skyclan_warlord",
@@ -791,31 +997,46 @@
    "cost": 8,
    "power": 7,
    "health": 9,
-   "abilities": [
-    {
-     "trigger": "on_attack",
-     "effects": [
-      {
-       "op": "buff",
-       "target": "attacking_allies",
-       "power": 2,
-       "health": 1,
-       "duration": "round"
-      }
-     ]
-    }
-   ],
-   "text": "Attack: Grant your other attacking allies +2|+1 this round.",
    "rarity": "epic",
    "region": "The Drake Clans",
    "subtypes": [
     "rider"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_thorvaxis",
    "art": {
     "motif": "flame",
     "hue": 0
-   }
+   },
+   "keywords": [
+    "beyond:wyrmcall"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand_units",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "other_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "round",
+       "with_subtype": "drake"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Your units in hand cost 1 less. Attack: Other drakes get +2|+1 this round.",
+   "own_big_unit": true
   },
   {
    "id": "beyond:emberhide_drake",
@@ -824,34 +1045,46 @@
    "cost": 6,
    "power": 6,
    "health": 6,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "strongest_enemy",
-       "amount": 2
-      },
-      {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 1
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Deal 2 to the strongest enemy and 1 to all other enemies.",
    "rarity": "common",
    "region": "The Drake Clans",
    "subtypes": [
     "drake"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_ysra",
    "art": {
     "motif": "flame",
     "hue": 0
-   }
+   },
+   "keywords": [
+    "beyond:breath"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "beyond:breath",
+       "duration": "permanent",
+       "with_subtype": "drake",
+       "everywhere": true
+      }
+     ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant other drakes Everywhere Breath. Attack: Deal 2 to the weakest enemy.",
+   "own_big_unit": true
   }
  ]
 }

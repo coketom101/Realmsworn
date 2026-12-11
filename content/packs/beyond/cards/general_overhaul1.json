@@ -247,31 +247,57 @@
    "power": 5,
    "health": 6,
    "keywords": [
-    "tough"
+    "tough",
+    "beyond:crush"
    ],
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "round_start",
      "effects": [
       {
-       "op": "summon",
-       "card": "beyond:drift_probe",
-       "count": 2
+       "op": "buff",
+       "target": "all_enemies",
+       "power": -1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "crushed",
+       "amount": {
+        "count": "enemies"
+       }
+      },
+      {
+       "op": "kill",
+       "target": "all_enemies",
+       "max_power": 0
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Summon two Drift Probes.",
+   "text": "Round Start: Crush every enemy (-1|-0 for good). Any at 0 Power collapse.",
    "rarity": "epic",
    "region": "The Starfall",
    "subtypes": [
     "alien"
    ],
-   "reward_pool": true,
+   "support_of": "beyond:champ_velorrun",
    "art": {
     "motif": "eye",
     "hue": 170
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "beyond:star_eater_maw",

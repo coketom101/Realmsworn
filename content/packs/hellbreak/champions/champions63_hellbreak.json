@@ -173,7 +173,8 @@
       "reward_cards": [
         "hellbreak:hellmouth_shotgun",
         "hellbreak:blackfire_axe",
-        "hellbreak:pick_of_the_pile"
+        "hellbreak:pick_of_the_pile",
+        "hellbreak:hunters_lodge_elder"
       ]
     },
     {
@@ -346,7 +347,8 @@
         "base:syn_removal"
       ],
       "reward_cards": [
-        "hellbreak:stopped_clock"
+        "hellbreak:stopped_clock",
+        "hellbreak:infernal_familiar_queen"
       ]
     },
     {
@@ -676,7 +678,8 @@
         "base:syn_removal"
       ],
       "reward_cards": [
-        "hellbreak:grudge_launcher"
+        "hellbreak:grudge_launcher",
+        "hellbreak:hunters_lodge_elder"
       ]
     },
     {

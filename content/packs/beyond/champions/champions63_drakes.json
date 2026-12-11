@@ -250,7 +250,8 @@
       "reward_cards": [
         "beyond:riders_charge",
         "beyond:harness_maker",
-        "beyond:elder_rider"
+        "beyond:elder_rider",
+        "beyond:clanmother_of_wings"
       ]
     },
     {
@@ -752,7 +753,8 @@
       "reward_cards": [
         "beyond:ash_choked_sky",
         "beyond:scorchwing",
-        "beyond:firestorm"
+        "beyond:firestorm",
+        "beyond:clanmother_of_wings"
       ]
     },
     {
@@ -877,7 +879,8 @@
       "reward_cards": [
         "beyond:eyrie_perch",
         "beyond:squall_drake",
-        "beyond:high_wind"
+        "beyond:high_wind",
+        "beyond:clanmother_of_wings"
       ]
     },
     {
@@ -1002,7 +1005,8 @@
       "reward_cards": [
         "beyond:scale_forge",
         "beyond:molten_temper",
-        "beyond:dragonplate"
+        "beyond:dragonplate",
+        "beyond:highland_drake"
       ]
     },
     {

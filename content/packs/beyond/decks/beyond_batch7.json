@@ -18,7 +18,7 @@
         "beyond:dissect_tactics": 1,
         "beyond:field_xenologist": 1,
         "beyond:probe_mind": 1,
-        "beyond:mothership_keeper": 1
+        "beyond:graviton_lancer": 1
       }
     },
     {
@@ -39,7 +39,7 @@
         "beyond:hive_call": 1,
         "beyond:needle_drone": 1,
         "beyond:plated_drone": 1,
-        "beyond:void_drone_swarmlord": 1
+        "beyond:drone_carrier_mothership": 1
       }
     },
     {
@@ -59,7 +59,7 @@
         "beyond:lift_the_worthy": 1,
         "beyond:radiant_choir": 1,
         "beyond:starlit_ascent": 1,
-        "beyond:mothership_keeper": 1
+        "beyond:symbiote_colossus": 1
       }
     }
   ]

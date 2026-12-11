@@ -238,6 +238,9 @@
    "synergies": [
     "base:syn_assault",
     "base:syn_healing"
+   ],
+   "reward_cards": [
+    "beyond:arcology_warframe"
    ]
   },
   {

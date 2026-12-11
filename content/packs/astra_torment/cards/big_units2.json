@@ -29,34 +29,40 @@
    "cost": 7,
    "power": 5,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "round_end",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 1
-      },
-      {
-       "op": "damage",
-       "target": "own_nexus",
-       "amount": 1
-      }
-     ]
-    }
-   ],
-   "text": "Round End: Deal 1 to all enemies and your Nexus.",
    "rarity": "rare",
    "region": "Reign of Torment",
    "subtypes": [
     "tormentor"
    ],
-   "reward_pool": true,
+   "support_of": "astra_torment:champ_torment_king",
    "art": {
     "motif": "maw",
     "hue": 340
-   }
+   },
+   "keywords": [
+    "astra_torment:torment_keyword"
+   ],
+   "abilities": [
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "self",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When your opponent plays a card, deal 1 to the strongest enemy and I get +1|+1.",
+   "own_big_unit": true
   },
   {
    "id": "astra_torment:rack_master",
@@ -70,30 +76,58 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "stun",
-       "target": "strongest_enemy"
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "cant_block",
+       "duration": "permanent"
       },
       {
-       "op": "buff",
-       "target": "self",
-       "power": 2,
-       "health": 0,
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "astra_torment:shackle",
        "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "shackled",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2,
+       "with_keyword": "astra_torment:shackle"
       }
      ]
     }
    ],
-   "text": "When summoned: Stun the strongest enemy. I get +2|+0.",
+   "text": "When summoned: Shackle the strongest enemy. Attack: Deal 2 to each Shackled enemy.",
    "rarity": "common",
    "region": "Reign of Torment",
    "subtypes": [
     "tormentor"
    ],
-   "reward_pool": true,
+   "support_of": "astra_torment:champ_vexis",
    "art": {
     "motif": "maw",
     "hue": 340
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "astra_torment:scourge_hound_pack",
@@ -103,37 +137,47 @@
    "power": 7,
    "health": 7,
    "keywords": [
-    "overwhelm"
+    "overwhelm",
+    "astra_torment:terror"
    ],
    "abilities": [
     {
-     "trigger": "on_attack",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 1
-      },
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "astra_torment:terror",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
       {
-       "op": "damage",
-       "target": "self",
-       "amount": 1
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "Attack: Deal 1 to all enemies and 1 to me.",
+   "text": "When summoned: Grant your allies Terror. An ally strikes the enemy Nexus: It gets +2|+0.",
    "rarity": "rare",
    "region": "Reign of Torment",
    "subtypes": [
     "beast",
     "tormentor"
    ],
-   "reward_pool": true,
+   "support_of": "astra_torment:champ_dreadmaw",
    "art": {
     "motif": "maw",
     "hue": 340
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "astra_torment:tyrant_of_thorns",
@@ -143,36 +187,39 @@
    "power": 7,
    "health": 8,
    "keywords": [
-    "lifesteal"
+    "lifesteal",
+    "astra_torment:execute"
    ],
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 3
-      },
-      {
-       "op": "damage",
-       "target": "other_allies",
-       "amount": 3
+       "op": "execute",
+       "amount": 3,
+       "per_kill": [
+        {
+         "op": "drain",
+         "target": "enemy_nexus",
+         "amount": 1
+        }
+       ]
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 3 to all other units.",
+   "text": "When summoned: Execute every enemy with 3 or less Health. Drain 1 per kill.",
    "rarity": "epic",
    "region": "Reign of Torment",
    "subtypes": [
     "tormentor"
    ],
-   "reward_pool": true,
+   "support_of": "astra_torment:champ_brask",
    "art": {
     "motif": "maw",
     "hue": 340
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

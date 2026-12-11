@@ -11,15 +11,36 @@
    "keywords": [
     "overwhelm"
    ],
+   "abilities": [
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "gallops",
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "text": "Attack: Add 2 Gallops. Your allies get +2|+0 this round.",
    "rarity": "common",
    "subtypes": [
     "beast"
    ],
-   "reward_pool": true,
+   "support_of": "expansion1:champ_dagny",
    "art": {
     "motif": "banner",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "expansion1:watchtower_golem",
@@ -29,17 +50,44 @@
    "power": 6,
    "health": 11,
    "keywords": [
-    "tough"
+    "tough",
+    "expansion1:kiln"
    ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "expansion1:brick_golem"
+      },
+      {
+       "op": "summon",
+       "card": "expansion1:clay_golem"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "with_subtype": "construct",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon a Brick and a Clay Golem. Your Constructs get +1|+1 Everywhere.",
    "rarity": "common",
    "subtypes": [
     "construct"
    ],
-   "reward_pool": true,
+   "support_of": "expansion1:champ_hadda",
    "art": {
     "motif": "banner",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "expansion1:roving_bard",
@@ -48,34 +96,43 @@
    "cost": 6,
    "power": 5,
    "health": 7,
+   "rarity": "common",
+   "subtypes": [
+    "monk"
+   ],
+   "support_of": "expansion1:champ_celandine",
+   "art": {
+    "motif": "banner",
+    "hue": 40
+   },
+   "keywords": [
+    "expansion1:resonant"
+   ],
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "draw",
-       "amount": 1
-      },
+       "op": "ring",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "chime_rung",
+     "effects": [
       {
        "op": "buff",
-       "target": "other_allies",
+       "target": "all_allies",
        "power": 1,
        "health": 0,
-       "duration": "permanent"
+       "duration": "round"
       }
      ]
     }
    ],
-   "text": "When summoned: Draw 1. Grant your other allies +1|+0.",
-   "rarity": "common",
-   "subtypes": [
-    "monk"
-   ],
-   "reward_pool": true,
-   "art": {
-    "motif": "banner",
-    "hue": 40
-   }
+   "text": "When summoned: Ring 2 Chimes. When a Chime rings, your allies get +1|+0 this round.",
+   "own_big_unit": true
   },
   {
    "id": "expansion1:ancient_tortoise",
@@ -84,30 +141,43 @@
    "cost": 8,
    "power": 6,
    "health": 12,
-   "abilities": [
-    {
-     "trigger": "round_start",
-     "effects": [
-      {
-       "op": "buff",
-       "target": "other_allies",
-       "power": 0,
-       "health": 2,
-       "duration": "permanent"
-      }
-     ]
-    }
-   ],
-   "text": "Round Start: Grant your other allies +0|+2.",
    "rarity": "rare",
    "subtypes": [
     "beast"
    ],
-   "reward_pool": true,
+   "support_of": "expansion1:champ_ulla",
    "art": {
     "motif": "banner",
     "hue": 40
-   }
+   },
+   "keywords": [
+    "tough",
+    "expansion1:slumber"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "expansion1:slumber",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "other_allies"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your allies Slumber. Round Start: Frostbite your other allies.",
+   "own_big_unit": true
   },
   {
    "id": "expansion1:starwatch_magus",
@@ -116,32 +186,43 @@
    "cost": 7,
    "power": 5,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "draw",
-       "amount": 2
-      },
-      {
-       "op": "refill_mana",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Draw 2. Refill 2 mana.",
    "rarity": "epic",
    "subtypes": [
     "mage",
     "celestial"
    ],
-   "reward_pool": true,
+   "support_of": "expansion1:champ_selka",
    "art": {
     "motif": "banner",
     "hue": 40
-   }
+   },
+   "keywords": [
+    "expansion1:constellate"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "conjure",
+       "card_type": "unit",
+       "subtype": "celestial"
+      },
+      {
+       "op": "conjure",
+       "card_type": "unit",
+       "subtype": "celestial"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "hand_subtype:celestial",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Conjure 2 Celestial units. Celestials in your hand cost 1 less.",
+   "own_big_unit": true
   },
   {
    "id": "expansion1:free_company_marshal",
@@ -188,29 +269,39 @@
    "cost": 6,
    "power": 7,
    "health": 6,
-   "abilities": [
-    {
-     "trigger": "on_attack",
-     "effects": [
-      {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 1
-      }
-     ]
-    }
-   ],
-   "text": "Attack: Deal 1 to all enemies.",
    "rarity": "common",
    "subtypes": [
     "beast",
     "elemental"
    ],
-   "reward_pool": true,
+   "support_of": "expansion1:champ_caldera",
    "art": {
     "motif": "banner",
     "hue": 40
-   }
+   },
+   "keywords": [
+    "expansion1:fireproof"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "expansion1:fireproof",
+       "duration": "permanent"
+      },
+      {
+       "op": "add_counter",
+       "counter": "eruption",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your allies Fireproof and add 1 Eruption.",
+   "own_big_unit": true
   },
   {
    "id": "expansion1:mirror_knight",
@@ -220,11 +311,21 @@
    "power": 7,
    "health": 7,
    "keywords": [
-    "spellshield"
+    "spellshield",
+    "reflect"
    ],
    "abilities": [
     {
-     "trigger": "on_kill",
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reflect",
+       "target": "strongest_ally"
+      }
+     ]
+    },
+    {
+     "trigger": "reflection_shatters",
      "effects": [
       {
        "op": "buff",
@@ -236,16 +337,17 @@
      ]
     }
    ],
-   "text": "When I kill a unit, I get +2|+2.",
+   "text": "Round Start: Reflect your strongest ally. When a Reflection shatters, I get +2|+2.",
    "rarity": "rare",
    "subtypes": [
     "knight"
    ],
-   "reward_pool": true,
+   "support_of": "expansion1:champ_dorrit",
    "art": {
     "motif": "banner",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "expansion1:cinder_phoenix",
@@ -255,36 +357,43 @@
    "power": 7,
    "health": 8,
    "keywords": [
-    "elusive"
+    "elusive",
+    "expansion1:blaze"
    ],
    "abilities": [
     {
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 2
-      },
+       "op": "create",
+       "card": "expansion1:cinder_script",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "spell_cast",
+     "effects": [
       {
-       "op": "heal",
-       "target": "own_nexus",
-       "amount": 2
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to all enemies. Heal your Nexus 2.",
+   "text": "When summoned: Create 2 Cinder Scripts. When you cast a spell, deal 1 to a random enemy.",
    "rarity": "epic",
    "subtypes": [
     "elemental",
     "beast"
    ],
-   "reward_pool": true,
+   "support_of": "expansion1:champ_ignatia",
    "art": {
     "motif": "banner",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "expansion1:hollow_oak_guardian",
@@ -295,33 +404,37 @@
    "health": 9,
    "abilities": [
     {
-     "trigger": "ally_blocks",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "heal",
-       "target": "event_unit",
-       "amount": 2
-      },
+       "op": "season"
+      }
+     ]
+    },
+    {
+     "trigger": "season_turns",
+     "effects": [
       {
        "op": "buff",
-       "target": "event_unit",
+       "target": "all_allies",
        "power": 1,
-       "health": 0,
+       "health": 1,
        "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When an ally blocks, heal it 2 and grant it +1|+0.",
+   "text": "When summoned: Turn the Wheel. When the season turns, your allies get +1|+1.",
    "rarity": "rare",
    "subtypes": [
     "treant"
    ],
-   "reward_pool": true,
+   "support_of": "expansion1:champ_almer",
    "art": {
     "motif": "banner",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

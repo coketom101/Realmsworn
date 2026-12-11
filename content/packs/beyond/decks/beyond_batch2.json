@@ -18,7 +18,7 @@
         "beyond:skitter_matron": 1,
         "beyond:spore_burst": 1,
         "beyond:spore_drifter": 1,
-        "beyond:void_drone_swarmlord": 1
+        "beyond:star_eater": 1
       }
     },
     {
@@ -38,7 +38,7 @@
         "beyond:crane_wing_guard": 1,
         "beyond:duel_master": 1,
         "beyond:formal_challenge": 1,
-        "beyond:shogun_of_the_tides": 1
+        "beyond:shogunate_general": 1
       }
     },
     {
@@ -58,7 +58,7 @@
         "beyond:knights_jump": 1,
         "beyond:pawn_runner": 1,
         "beyond:silver_lancer": 1,
-        "beyond:festival_mecha": 1
+        "beyond:prototype_super_mecha": 1
       }
     }
   ]

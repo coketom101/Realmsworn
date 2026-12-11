@@ -1505,6 +1505,10 @@
           "$ref": "#/$defs/id",
           "description": "A champion's own card: offered in card rewards and shops only while that champion (main, second or support) is in the run"
         },
+        "own_big_unit": {
+          "type": "boolean",
+          "description": "A champion's own big unit (cost 6-8, tools/big_units_signature.py); it also carries support_of, but is not one of the champion's support cards"
+        },
         "loot": {
           "type": "boolean",
           "description": "A treasure (boss loot): won from bosses into the Treasure Vault for good, carried one per adventure, levels 1-10 (src/progression/treasure_levels.gd); never in card pools, Conjure or drafts"

@@ -119,6 +119,9 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "beyond:outlaw_king"
       ]
     },
     {
@@ -239,6 +242,9 @@
       "synergies": [
         "base:syn_removal",
         "base:syn_assault"
+      ],
+      "reward_cards": [
+        "beyond:iron_horse_marshal"
       ]
     },
     {
@@ -362,7 +368,8 @@
       ],
       "reward_cards": [
         "base:bolt",
-        "beyond:double_dose"
+        "beyond:double_dose",
+        "beyond:outlaw_king"
       ]
     }
   ]

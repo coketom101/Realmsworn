@@ -9,18 +9,42 @@
    "power": 8,
    "health": 10,
    "keywords": [
-    "barrier"
+    "barrier",
+    "astra_elight:hymn"
    ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "astra_elight:rising_note"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "astra_elight:opening_note",
+       "fleeting": true
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Create a Rising Note. Round Start: Create a Fleeting Opening Note.",
    "rarity": "common",
    "region": "Order of the Eternal Light",
    "subtypes": [
     "templar"
    ],
-   "reward_pool": true,
+   "support_of": "astra_elight:champ_ysmeine",
    "art": {
     "motif": "sun",
     "hue": 48
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "astra_elight:cathedral_guardian",
@@ -30,31 +54,46 @@
    "power": 6,
    "health": 9,
    "keywords": [
-    "tough"
+    "tough",
+    "astra_elight:aegis"
    ],
    "abilities": [
     {
-     "trigger": "ally_blocks",
+     "trigger": "round_start",
      "effects": [
       {
-       "op": "heal",
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_barrier_breaks",
+     "effects": [
+      {
+       "op": "buff",
        "target": "event_unit",
-       "amount": 3
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When an ally blocks, heal it 3.",
+   "text": "Round Start: Grant allies Barrier this round. An ally's Barrier breaks: It gets +1|+1.",
    "rarity": "rare",
    "region": "Order of the Eternal Light",
    "subtypes": [
     "templar"
    ],
-   "reward_pool": true,
+   "support_of": "astra_elight:champ_aldwin",
    "art": {
     "motif": "sun",
     "hue": 48
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "astra_elight:grand_pilgrimage",
@@ -108,32 +147,59 @@
    "power": 7,
    "health": 7,
    "keywords": [
-    "challenger"
+    "challenger",
+    "astra_elight:valor"
    ],
    "abilities": [
     {
-     "trigger": "on_kill",
+     "trigger": "on_attack",
      "effects": [
       {
-       "op": "heal",
-       "target": "own_nexus",
-       "amount": 3
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "lifesteal",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "mul": [
+         {
+          "nexus": "own"
+         },
+         2
+        ]
+       },
+       "op": "<=",
+       "right": {
+        "nexus_max": "own"
+       }
       }
      ]
     }
    ],
-   "text": "When I kill a unit, heal your Nexus 3.",
+   "text": "Attack: If your Nexus is at half or less, allies get +2|+1 and Lifesteal this round.",
    "rarity": "rare",
    "region": "Order of the Eternal Light",
    "subtypes": [
     "templar",
     "knight"
    ],
-   "reward_pool": true,
+   "support_of": "astra_elight:champ_halvard",
    "art": {
     "motif": "sun",
     "hue": 48
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "astra_elight:eternal_archon",
@@ -144,34 +210,37 @@
    "health": 9,
    "abilities": [
     {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "create",
+       "card": "astra_elight:elight_divine_blessing",
+       "count": 2
+      }
+     ]
+    },
+    {
      "trigger": "round_start",
      "effects": [
       {
-       "op": "heal",
-       "target": "all_allies",
-       "amount": 2
-      },
-      {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "permanent"
+       "op": "draw",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "Round Start: Heal all allies 2 and grant them +1|+0.",
+   "text": "When summoned: Create 2 Divine Blessings. Round Start: Draw 1.",
    "rarity": "epic",
    "region": "Order of the Eternal Light",
    "subtypes": [
     "celestial"
    ],
-   "reward_pool": true,
+   "support_of": "astra_elight:champ_elight_aurelian",
    "art": {
     "motif": "sun",
     "hue": 48
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

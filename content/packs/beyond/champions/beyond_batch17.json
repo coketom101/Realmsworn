@@ -121,7 +121,8 @@
         "base:syn_lockdown"
       ],
       "reward_cards": [
-        "beyond:ancient_answer"
+        "beyond:ancient_answer",
+        "beyond:colossus_of_the_sands"
       ]
     },
     {
@@ -244,7 +245,8 @@
         "base:syn_removal"
       ],
       "reward_cards": [
-        "beyond:final_hour"
+        "beyond:final_hour",
+        "beyond:dune_colossus"
       ]
     },
     {
@@ -367,7 +369,8 @@
         "base:syn_swarm"
       ],
       "reward_cards": [
-        "beyond:lioness_guard"
+        "beyond:lioness_guard",
+        "beyond:dune_colossus"
       ]
     }
   ]

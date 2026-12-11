@@ -9,18 +9,43 @@
    "power": 9,
    "health": 8,
    "keywords": [
-    "overwhelm"
+    "overwhelm",
+    "hellbreak:carriage"
    ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "hellbreak:rusted_carriage",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_grafted",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Summon 2 Rusted Carriages. When you Graft, deal 2 to the strongest enemy.",
    "rarity": "common",
    "region": "The Hellbreak",
    "subtypes": [
     "fiend"
    ],
-   "reward_pool": true,
+   "support_of": "hellbreak:champ_gorrow",
    "art": {
     "motif": "horns",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "hellbreak:abyssal_gatehound",
@@ -30,18 +55,43 @@
    "power": 7,
    "health": 6,
    "keywords": [
-    "challenger"
+    "challenger",
+    "hellbreak:flourish"
    ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "conjure",
+       "card_type": "equipment",
+       "subtype": "arm"
+      },
+      {
+       "op": "conjure",
+       "card_type": "equipment",
+       "subtype": "arm"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "hand_subtype:arm",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Conjure 2 Hellforged Arms. Arms in your hand cost 1 less.",
    "rarity": "common",
    "region": "The Hellbreak",
    "subtypes": [
     "fiend"
    ],
-   "reward_pool": true,
+   "support_of": "hellbreak:champ_sol",
    "art": {
     "motif": "horns",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "hellbreak:archfiend_of_the_pit",
@@ -121,31 +171,49 @@
    "power": 6,
    "health": 6,
    "keywords": [
-    "quick_attack"
+    "quick_attack",
+    "hellbreak:sharpshot"
    ],
    "abilities": [
     {
-     "trigger": "on_attack",
+     "trigger": "on_summon",
      "effects": [
       {
-       "op": "damage",
-       "target": "all_enemies",
+       "op": "create",
+       "card": "hellbreak:twinbore_pistols",
+       "fleeting": true,
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "draw",
        "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "gun"
       }
      ]
     }
    ],
-   "text": "Attack: Deal 1 to all enemies.",
+   "text": "When summoned: Create 2 Fleeting Twinbore Pistols. Equip a gun: Draw 1.",
    "rarity": "rare",
    "region": "The Hellbreak",
    "subtypes": [
     "hunter"
    ],
-   "reward_pool": true,
+   "support_of": "hellbreak:champ_bridget",
    "art": {
     "motif": "horns",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "hellbreak:chain_warden_demon",
@@ -156,30 +224,43 @@
    "health": 8,
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "round_start",
      "effects": [
       {
        "op": "stun",
        "target": "strongest_enemy"
       },
       {
-       "op": "stun",
-       "target": "strongest_enemy"
+       "op": "grant_keyword",
+       "target": "strongest_enemy",
+       "keyword": "hellbreak:pinned",
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Stun the two strongest enemies.",
+   "text": "Round Start: Stun and Pin the strongest enemy.",
    "rarity": "rare",
    "region": "The Hellbreak",
    "subtypes": [
     "fiend"
    ],
-   "reward_pool": true,
+   "support_of": "hellbreak:champ_rhea",
    "art": {
     "motif": "horns",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "hellbreak:familiar_swarmlord",
@@ -228,36 +309,47 @@
    "power": 7,
    "health": 8,
    "keywords": [
-    "lifesteal"
+    "lifesteal",
+    "hellbreak:foretold"
    ],
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "round_start",
      "effects": [
       {
-       "op": "damage",
-       "target": "all_enemies",
+       "op": "foresee",
        "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "foreseen",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "hour",
+       "amount": 1
       },
       {
-       "op": "heal",
-       "target": "own_nexus",
-       "amount": 3
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
       }
      ]
     }
    ],
-   "text": "When summoned: Deal 2 to all enemies. Heal your Nexus 3.",
+   "text": "Round Start: Foresee 2. When you Foresee, gain 1 Hour and deal 1 to the strongest enemy.",
    "rarity": "epic",
    "region": "The Hellbreak",
    "subtypes": [
     "hunter"
    ],
-   "reward_pool": true,
+   "support_of": "hellbreak:champ_ambrose",
    "art": {
     "motif": "horns",
     "hue": 0
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

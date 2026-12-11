@@ -74,9 +74,6 @@ static func tiered_id(id, tier) -> String:
 static func tier_name(tier) -> String:
 	return NAMES[clamp(int(tier), 0, MAX_TIER)]
 
-static func tier_key(tier) -> String:
-	return KEYS[clamp(int(tier), 0, MAX_TIER)]
-
 # The rules with any of the economy's "prestige" fields on top of the defaults.
 static func rules_from(economy) -> Dictionary:
 	var out = DEFAULT_RULES.duplicate(true)

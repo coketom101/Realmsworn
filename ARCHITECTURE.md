@@ -65,3 +65,9 @@ champion, constellation, relic, item, encounter (phases/special rules), reward, 
 - Version backups are plain folder copies under user://packs/_backups/<id>/; restore and update always back up first, so every change can be undone.
 - Saves never store loaded-content state. Screens hide what is not loaded (relics show as empty slots) and refuse to resume a run with missing content instead of rewriting it.
 - Sandbox battles set config.sandbox; only then does Combat.apply accept sandbox actions, so they go through the same action history and replay. Sandbox battles do not touch profile records.
+
+## Refactor pass (2026-12-11)
+Behaviour stays the same in every step: same gameplay, saves and content/pack compatibility.
+- No dead code: tests/test_dead_code.py fails when a function, inner class or constant in src/ is named nowhere
+  else (scripts, tests, tools, scenes, content). Delete such code, or list a kept data vocabulary in its KEEP with a reason.
+- Tool output never lands in the project root: .gitignore drops stray `1920x1080`-style and `-flag` files.

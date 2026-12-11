@@ -42,7 +42,6 @@ const SKIES = {"unit": [Color("#141a3e"), Color("#5b4a8a"), Color("#d8b8ff")],
 	"spell": [Color("#06143a"), Color("#2d6fb8"), Color("#b8e4ff")],
 	"equipment": [Color("#06201e"), Color("#2f8a74"), Color("#c0ffe8")],
 	"landmark": [Color("#24100a"), Color("#a8502a"), Color("#ffc890")]}
-const ITEM_COLORS = {"common": Color("#9fd8c8"), "rare": Color("#6fb0ff"), "epic": Color("#c88cff"), "legendary": Color("#ffd36a")}
 const MARK_COLORS = {"playable": Color(0.40, 0.95, 0.55), "selected": Color("#e2b85a"), "target": Color(0.40, 0.82, 1.0),
 	"committed": Color(1.0, 0.55, 0.18)}
 const VEIL = Color(0.02, 0.03, 0.09)
@@ -351,9 +350,6 @@ func _layout():
 func _set_font(fs):
 	text_label.add_theme_font_size_override("normal_font_size", fs)
 	text_label.add_theme_font_size_override("bold_font_size", fs)
-
-func _badge_r():
-	return (10.5 if not compact else 13.0) * k()
 
 # The largest name size (down to a floor) that fits `room` on one line. A longer name goes over two lines (split at
 # the space nearest the middle) in big capitals, as astralab's cards do; one long word shrinks until it fits.
@@ -1034,25 +1030,6 @@ func _health_badge(c, r):
 	outline.append(pts[0])
 	draw_polyline(outline, Color(1, 0.9, 0.7, 0.6), 1.2, true)
 
-# Cost: a sapphire with an eight-pointed gold ring.
-func _cost_gem(c, r):
-	var star = PackedVector2Array()
-	for i in range(16):
-		var rad = r * (1.22 if i % 2 == 0 else 1.0)
-		var a = -PI / 2 + TAU * i / 16.0
-		star.append(c + Vector2(cos(a), sin(a)) * rad)
-	draw_colored_polygon(star, Color(0, 0, 0, 0.55))
-	var ring = PackedVector2Array()
-	for p in star:
-		ring.append(c + (p - c) * 0.95)
-	draw_colored_polygon(ring, UITheme.GOLD_DEEP)
-	var outline = ring.duplicate()
-	outline.append(ring[0])
-	draw_polyline(outline, UITheme.GOLD, 1.3, true)
-	draw_circle(c, r * 0.80, Color("#0b1640"))
-	draw_circle(c, r * 0.66, Color("#17307a"))
-	draw_circle(c + Vector2(-r * 0.2, -r * 0.25), r * 0.3, Color(1, 1, 1, 0.12))
-
 # The spell keystone at the top of the arch: the speed's glyph in its colour.
 # A spell's speed emblem at the top of its frame: a keystone filled with the speed's colour and its glyph in dark,
 # big enough to tell a spell from a unit at a glance (Thomas, 0.40), also on the top edge that shows in the hand.
@@ -1167,54 +1144,6 @@ func art_shape(art: Rect2) -> PackedVector2Array:
 		pts.append(Vector2(rr, b - h * 0.12))
 	return pts
 
-func _shape_art(art: Rect2, frame: Color):
-	var pts = art_shape(art)
-	if pts.size() < 3:
-		return
-	var body = Color("#0a0f26").lerp(frame, 0.13)
-	var cx = art.position.x + art.size.x / 2.0
-	# Split at the top point (the one nearest the top centre) into a left and a right half, each a simple polygon.
-	var top_i = 0
-	for i in range(pts.size()):
-		if pts[i].y < pts[top_i].y - 0.01 or (abs(pts[i].y - pts[top_i].y) <= 0.01 and abs(pts[i].x - cx) < abs(pts[top_i].x - cx)):
-			top_i = i
-	var left = PackedVector2Array([Vector2(cx, art.position.y), art.position, Vector2(art.position.x, art.end.y), Vector2(cx, art.end.y)])
-	for i in range(0, top_i + 1):
-		left.append(pts[i])
-	var right = PackedVector2Array([Vector2(cx, art.end.y), art.end, Vector2(art.end.x, art.position.y), Vector2(cx, art.position.y)])
-	for i in range(top_i, pts.size()):
-		right.append(pts[i])
-	right.append(pts[0])
-	for poly in [left, right]:
-		var clean = _dedupe(poly)
-		if clean.size() >= 3 and not Geometry2D.triangulate_polygon(clean).is_empty():
-			draw_colored_polygon(clean, Color(body, 0.97))
-		elif clean.size() >= 3:
-			for tri in Geometry2D.decompose_polygon_in_convex(clean):
-				draw_colored_polygon(tri, Color(body, 0.97))
-	var outline = PackedVector2Array()
-	for i in range(1, pts.size()):
-		outline.append(pts[i])
-	draw_polyline(outline, Color(frame, 0.95), 2.0 * k(), true)
-	draw_polyline(outline, Color(1, 1, 1, 0.14), 1.0, true)
-
-func _type_line():
-	if info.has("subtitle"):
-		return str(info["subtitle"]).to_upper()
-	var t = info.get("type", "")
-	if t in ["spell", "landmark", "equipment", "power"]:
-		return t.to_upper()
-	if _kind() == "champion" and not info.has("power"):
-		return "CHAMPION"
-	return ""
-
-func _badge(c, r, fill, dark):
-	draw_circle(c + Vector2(0, 1.5), r + 1, Color(0, 0, 0, 0.55))
-	draw_circle(c, r, dark)
-	draw_circle(c, r - 2, fill)
-	draw_circle(c + Vector2(-r * 0.25, -r * 0.3), r * 0.45, Color(1, 1, 1, 0.14))
-	draw_arc(c, r, 0, TAU, 28, Color(1, 0.9, 0.7, 0.55), 1.2, true)
-
 func _draw_crest(at, color):
 	var s = k()
 	var pts = PackedVector2Array([at + Vector2(-14, 0) * s, at + Vector2(-10, -8) * s, at + Vector2(-5, -2) * s, at + Vector2(0, -11) * s,
@@ -1227,15 +1156,6 @@ func _draw_crest(at, color):
 	pts.append(at + Vector2(-14, 3) * s)
 	pts.append(pts[0])
 	draw_polyline(pts, color, 1.5, true)
-
-static func _dedupe(poly: PackedVector2Array) -> PackedVector2Array:
-	var out = PackedVector2Array()
-	for p in poly:
-		if out.is_empty() or out[out.size() - 1].distance_to(p) > 0.5:
-			out.append(p)
-	if out.size() > 1 and out[0].distance_to(out[out.size() - 1]) <= 0.5:
-		out.remove_at(out.size() - 1)
-	return out
 
 # The card back: deep blue with a gold frame, a fine lattice and a star sigil, with ornaments at the top and
 # bottom edges too, so a card that only peeks into view (the enemy's hand at the top of the table) still reads

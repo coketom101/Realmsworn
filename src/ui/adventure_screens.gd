@@ -44,9 +44,6 @@ var map_direction = "across"   # "across" (left to right) or "up" (bottom to top
 const NODE_LABELS = {"encounter": "Battle", "elite": "Elite battle", "boss": "BOSS", "shop": "Shop",
 	"healer": "Healer", "card": "Card reward", "power": "Power reward", "relic": "Relic", "gold": "Gold", "event": "Event", "item": "Item", "champion": "Support",
 	"upgrade": "Upgrade", "removal": "Card removal", "treasure": "Treasure", "trader": "Trader"}
-const NODE_COLORS = {"encounter": "unit", "elite": "champion", "boss": "champion", "shop": "equipment",
-	"healer": "equipment", "card": "spell", "power": "spell", "relic": "champion", "gold": "landmark", "event": "landmark", "item": "equipment", "champion": "champion",
-	"upgrade": "equipment", "removal": "spell", "treasure": "landmark", "trader": "equipment"}
 
 var ui
 var detail_label

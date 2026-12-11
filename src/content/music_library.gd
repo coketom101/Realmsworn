@@ -27,7 +27,6 @@ extends RefCounted
 const Vocab = preload("res://src/content/vocabulary.gd")
 const MusicPack = preload("res://src/content/music_pack.gd")
 const BASE_ROOT = "res://assets/music"
-const ONE_SHOT = ["victory", "defeat"]
 
 var db
 var _cursor = {}   # pool key -> how many picks so far (pools rotate, so each visit plays the next track)

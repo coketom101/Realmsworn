@@ -7,7 +7,6 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 const MAX_SHOWN = 4
-const WHERE_ORDER = ["board", "hand", "deck"]
 
 # [{card, name, where, value, needed, ready, art_file}] for each different champion card of `side` that can still
 # level up, board first, then hand, then deck; at most MAX_SHOWN.

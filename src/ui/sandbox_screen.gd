@@ -477,15 +477,6 @@ func _option(ids, current, on_pick, name_of) -> OptionButton:
 	pick.item_selected.connect(func(i): on_pick.call(pick.get_item_metadata(i)))
 	return pick
 
-func _spin(v, label, s, key, lo, hi, default):
-	var row = _row(v, label)
-	var spin = SpinBox.new()
-	spin.min_value = lo
-	spin.max_value = hi
-	spin.value = int(s.get(key, default))
-	spin.value_changed.connect(func(x): s[key] = int(x))
-	row.add_child(spin)
-
 func _list(v, label, s, key, ids, name_of, limit):
 	var list = s.get(key, [])
 	s[key] = list

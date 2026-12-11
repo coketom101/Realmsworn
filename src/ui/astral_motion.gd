@@ -9,7 +9,6 @@ const OVERSHOOT = [0.3, 1.6, 0.6, 1.0]      # VS diamond, cards popping in
 const SLIDE_OUT = [0.6, 0.0, 0.8, 0.4]      # VS halves leaving
 const FLIGHT = [0.4, 0.0, 0.2, 1.0]         # a card flying from the deck
 const HOVER = [0.2, 0.8, 0.2, 1.0]          # hand card lifting under the pointer
-const SWAY = [0.45, 0.0, 0.55, 1.0]         # sparks and back-and-forth moves
 const CHOICE = [0.34, 1.56, 0.64, 1.0]      # choice and mulligan cards rising in
 
 # y for x = t on the cubic bezier from (0,0) to (1,1) through (x1,y1) and (x2,y2).

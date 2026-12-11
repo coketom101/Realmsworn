@@ -230,64 +230,6 @@ class Rule extends Control:
 			var t = float(i) / n
 			draw_rect(Rect2(size.x * t, 0, size.x / n + 1, 1), Color(0.89, 0.72, 0.35, 0.55 * (1.0 - t)))
 
-# Menu entry: an outlined diamond and engraved caps; the diamond fills and the text turns gold on hover.
-const HOME_LEFT = 120     # astralab sets its home list well in from the left edge
-const MENU_ROW = 46
-
-# The short gold line after the tagline.
-class GoldRule extends Control:
-	func _draw():
-		draw_line(Vector2(0, size.y / 2), Vector2(size.x, size.y / 2), Color("#c9a45c"), 1.0, true)
-
-class MenuItem extends Button:
-	var caption = ""
-	func _ready():
-		flat = true
-		alignment = HORIZONTAL_ALIGNMENT_LEFT
-		focus_mode = Control.FOCUS_NONE
-		mouse_entered.connect(queue_redraw)
-		mouse_entered.connect(_hover_sound)
-		mouse_exited.connect(queue_redraw)
-	func _hover_sound():
-		if hover_sound.is_valid() and not disabled:
-			hover_sound.call()
-	var hover_sound = Callable()
-	func _draw():
-		var c = Vector2(10, size.y / 2)
-		var hot = is_hovered() and not disabled
-		var col = Color("#e2b85a") if hot else Color(0.72, 0.62, 0.40, 0.9)
-		var d = 5.0 if not hot else 6.0
-		var pts = PackedVector2Array([c + Vector2(0, -d), c + Vector2(d, 0), c + Vector2(0, d), c + Vector2(-d, 0), c + Vector2(0, -d)])
-		if hot:
-			draw_colored_polygon(pts, Color(col, 0.9))
-			draw_line(Vector2(36, size.y - 4), Vector2(size.x * 0.8, size.y - 4), Color(col, 0.35), 1.0)
-		draw_polyline(pts, col, 1.5, true)
-
-func _menu_item(parent, text, caption, callback, tip = ""):
-	var b = MenuItem.new()
-	b.hover_sound = ui.sfx.bind("hover")
-	b.caption = caption
-	b.text = "    " + text
-	b.tooltip_text = tip
-	b.custom_minimum_size = Vector2(460, MENU_ROW)
-	var f = UITheme.display(700, 5)
-	if f != null:
-		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", UITheme.fs(25))
-	b.add_theme_color_override("font_color", UITheme.TEXT)
-	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
-	b.pressed.connect(callback)
-	b.pressed.connect(ui._click)
-	parent.add_child(b)
-	if caption != "":
-		var m = MarginContainer.new()
-		m.add_theme_constant_override("margin_left", 46)
-		m.add_theme_constant_override("margin_top", -8)
-		parent.add_child(m)
-		var l = ui._add_label(m, caption, 13, UITheme.GOLD_DIM)
-		l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	return b
-
 # ---------- main menu ----------
 # The home screen like the PoC home (Thomas, 2026-12-08: "this is the design i am after for both pc and phone"; one
 # layout for PC and phone): a left rail of icon buttons (Home, Play, Champions, Quests, Collection, Battles, Create,
@@ -636,9 +578,7 @@ func open_exit_confirm():
 	leave.custom_minimum_size = Vector2(160, 44)
 	ui._click()
 
-# The home screen's picture tiles: one big tile for playing (Continue when a run is saved) and two beside each
-# other under it, Champions and Quests. They go where the list beside them goes; the list stays the full menu.
-const HOME_TILE_X = 600
+# The home screen's picture tiles (Continue when a run is saved, Champions, Quests): what each shows and opens.
 func home_tiles_plan() -> Array:
 	var saved = ui.saves.load_run(ui.PROFILE)
 	var adv_id = ""
@@ -782,23 +722,6 @@ class CardFan extends Control:
 			c.position = c.get_meta("home_pos") + Vector2(0, sin(phase) * 7.0)
 			c.rotation = c.get_meta("home_rot") + deg_to_rad(sin(phase + 0.8) * 1.2)
 			i += 1
-
-func _home_tiles(page):
-	var plan = home_tiles_plan()
-	# Play starts champion first (Thomas, 2026-12-06): the champion, then its Journey or any adventure
-	var go = {"continue": ui.resume_adventure, "adventures": show_champion_first, "champions": show_champions, "quests": show_quests}
-	var spots = [Rect2(HOME_TILE_X, 120, 560, 250), Rect2(HOME_TILE_X, 386, 272, 190), Rect2(HOME_TILE_X + 288, 386, 272, 190)]
-	for i in range(plan.size()):
-		var p = plan[i]
-		var tile = ArtTile.new()
-		tile.name = p["name"]
-		tile.setup(p["title"], p["lines"], p["art"])
-		tile.position = spots[i].position
-		tile.size = spots[i].size
-		tile.custom_minimum_size = spots[i].size
-		tile.pressed.connect(go[p["go"]])
-		tile.pressed.connect(ui._click)
-		page.add_child(tile)
 
 # Sits a footer control on the bottom edge of its parent, however tall the screen is (phones keep the bottom
 # edge clear of rounded corners, so the page is shorter there).
@@ -1847,11 +1770,6 @@ func _tag(row, text, colour, tip):
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return p
-
-# Kept for older callers and tests.
-func ids_sorted(list):
-	for id in db().champions:
-		ui._add_button(list, db().champions[id]["name"], show_champions.bind(id))
 
 func _champion_detail(box, id):
 	var c = db().champions[id]
@@ -3514,12 +3432,6 @@ func _pack_wanted(kind) -> bool:
 	var hidden = ui.music_offer_hidden if kind == "music" else ui.art_offer_hidden
 	return pack_busy(kind) or (_pack(kind).status() in ["missing", "outdated", "unchecked"] and not hidden)
 
-func wants_art_offer() -> bool:
-	return _pack_wanted("art")
-
-func wants_music_offer() -> bool:
-	return _pack_wanted("music")
-
 # Which download the home screen offers now ("art", "music" or "").
 func pack_offer_kind() -> String:
 	for kind in ["art", "music"]:
@@ -4064,12 +3976,6 @@ func star_picture(n) -> Variant:
 			if tex != null:
 				return tex
 	return null
-
-func _currency_line(champ_id):
-	var parts = []
-	for name in ["fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust"]:
-		parts.append("%s %d" % [CURRENCY_NAMES[name], prog().currency(prog().currency_key(champ_id, name))])
-	return "   |   ".join(PackedStringArray(parts))
 
 # A champion's prestige badge (its region crest in the tier colour), or null before its first prestige.
 func prestige_badge(champ_id, px = 28.0) -> Variant:

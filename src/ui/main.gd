@@ -2696,17 +2696,6 @@ func _sound_control(node):
 func _on_switch_sound(_on):
 	sfx("toggle")
 
-func _add_strip(parent, height):
-	var scroll = ScrollContainer.new()
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size.y = height + 12
-	parent.add_child(scroll)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	row.custom_minimum_size.y = height
-	scroll.add_child(row)
-	return row
-
 func _add_card(parent, text, kind, mark, height, callback, detail):
 	var b = Button.new()
 	b.text = text
@@ -3437,7 +3426,6 @@ func _spacer(box, h):
 
 const PLATE_LIT = Color(0.45, 0.88, 0.95)   # the acting side's plate rim
 const PLATE_FADE = 0.4
-const TOKEN_GLOW = Color(1.0, 0.59, 0.2, 0.55)
 var plates_lit = [false, false]     # which plates were lit when the table was last drawn (to fade on a change)
 var tokens_seen = [false, false]    # which sides held the attack token then (a new token pulses once)
 
@@ -3460,35 +3448,6 @@ func _light_plate(plate, pill, on, changed):
 		return
 	paint.call(from)
 	plate.create_tween().tween_method(paint, from, to, PLATE_FADE)
-
-# The attack token glows warm; when it has just come to this side, a ghost of it swells and fades (0.21 s).
-func _token_glow(tok, fresh):
-	tok.add_theme_constant_override("shadow_outline_size", 6)
-	tok.add_theme_constant_override("shadow_offset_x", 0)
-	tok.add_theme_constant_override("shadow_offset_y", 0)
-	if not fresh or not is_inside_tree() or effects_level() == "off":
-		tok.add_theme_color_override("font_shadow_color", TOKEN_GLOW)
-		return
-	var glow = func(v): tok.add_theme_color_override("font_shadow_color", Color(TOKEN_GLOW, TOKEN_GLOW.a * v))
-	glow.call(0.0)
-	var t = tok.create_tween()
-	t.tween_method(glow, 0.0, 1.0, 0.6)
-	var ghost = Label.new()
-	ghost.text = tok.text
-	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ghost.add_theme_font_size_override("font_size", tok.get_theme_font_size("font_size"))
-	if tok.has_theme_font_override("font"):
-		ghost.add_theme_font_override("font", tok.get_theme_font("font"))
-	ghost.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT)
-	tok.add_child(ghost)
-	var pulse = ghost.create_tween()
-	pulse.tween_interval(0.0)
-	pulse.tween_callback(func():
-		ghost.size = tok.size
-		ghost.pivot_offset = tok.size / 2.0)
-	pulse.tween_property(ghost, "scale", Vector2.ONE * 1.35, 0.21).set_ease(Tween.EASE_OUT)
-	pulse.parallel().tween_property(ghost, "modulate:a", 0.0, 0.21).set_ease(Tween.EASE_OUT)
-	pulse.tween_callback(ghost.queue_free)
 
 # A side's name plate (PoC layout): a dark bronze-edged plate, the enemy's in the top left corner and yours in the
 # bottom left, with the side's region crest, its name and Passed once it has passed. The plate of the side that is
@@ -5149,12 +5108,6 @@ func _log_text():
 	for i in range(game.log_lines.size() - 1, first - 1, -1):
 		lines.append(game.log_lines[i].replace("P0:", "You:").replace("P1:", "Enemy:"))
 	return CardView.join_lines(lines)
-
-func _status_line(p, who):
-	var pl = game.players[p]
-	return "%s    Nexus %d    |    Mana %d/%d    Spell mana %d    |    Hand %d    Deck %d%s" % [who, pl["nexus"],
-		pl["mana"], pl["gems"], pl["spell_mana"], pl["hand"].size(), pl["deck"].size(),
-		"    |    ATTACK TOKEN" if pl["attack_token"] else ""]
 
 func _stack_line():
 	if game.stack.is_empty():

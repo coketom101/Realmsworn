@@ -48,11 +48,6 @@ static func library() -> Dictionary:
 static func has_effect(name) -> bool:
 	return library().get("effects", {}).has(name)
 
-static func effect_names() -> Array:
-	var out = library().get("effects", {}).keys()
-	out.sort()
-	return out
-
 static func element_path(id) -> String:
 	return ELEMENT_DIR + str(id) + ".webp"
 

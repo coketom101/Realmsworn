@@ -8,8 +8,6 @@ var fill = Color("#080d24")    # the band's base colour (board look: "back_bg" /
 var back = true                # back row (bench) or attack lane
 var edge_down = false          # the centre line is below this band (the enemy's bands)
 
-const FOE_RIM = Color("#3f9fd6")
-const OWN_RIM = Color("#dcae52")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 func setup(tint_value, fill_value, is_back, centre_below):

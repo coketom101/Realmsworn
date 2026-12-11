@@ -156,13 +156,6 @@ static func style_choices(db, ids) -> Array:
 				out.append([cat[0] + "/" + t[0], t[1], 1])
 	return out
 
-# Playstyle categories used by champions in `ids`, in CATEGORIES order.
-static func styles_in(db, ids) -> Array:
-	var used = {}
-	for id in ids:
-		used[playstyle(db, id)] = true
-	return ids_of(CATEGORIES).filter(func(c): return used.has(c))
-
 # Does a champion fit a playstyle filter value? "aggro" = the category, "aggro/swarm" = that category with
 # that theme, "swarm" = the theme in any category.
 static func fits_style(db, id, style) -> bool:

@@ -56,3 +56,20 @@ Saphiri (spell burn beside Tamsin), Juno, Brannoc (the one left with plain stack
 (mass equip vs. equipment passing on), Kethra and Rangva (different tribes).
 
 ## Sims
+
+Ashen Road, `tools/balance_sweep.py ... power=story enemy=weaker forms`, main ceed189f against this branch (same seeds).
+
+- Whole roster, Nightmare Ashen Road, level 30, all stars, 4 runs each (main): 775 of 1148 won (67.5%).
+- The 16 reworked champions, 12 runs each:
+  - Nightmare level 30 all stars: main 113/192 (58.9%), branch 124/192 (64.6%); bosses won by round 4.4 (was 4.9).
+  - Fresh Ashen Road at level 1: main 133/192 (69.3%), branch 136/192 (70.8%).
+- Champions that dipped at 12 runs were checked with more runs after their fixes (Hask keeps the plain attack buff and
+  his Yard Recruit tokens on the last form, and his second level-up needs 4 Drills instead of 5; Tsubaki keeps the heal
+  and the extra Foxfire on the strongest; Glimmerscale keeps his old champion spell):
+  - 24 runs Nightmare: Gaurok 18 -> 17, Glimmerscale 19 -> 21, Ourin 19 -> 18, Tsubaki 18 -> 19, Hask 18 -> 23.
+  - 48 runs fresh: Hask 36 -> 39 (second level-up 62% -> 81% of runs).
+  - 144 runs fresh: Tsubaki 80 -> 81 (second level-up 36% -> 52%). Smaller samples swing 3-4 wins either way on any
+    change, because every change moves the whole battle's random stream.
+
+Balanced (power dials): nothing in the reworks reads a dial; the dial rules (wake rounds, alt_win_round,
+nexus_win_round) hold Vexa's and Ourin's wins and the new Nexus burn exactly as they hold every other champion's.

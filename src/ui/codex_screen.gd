@@ -99,14 +99,20 @@ func show():
 	model()
 	ui.menus.codex_screen = self
 	var page = ui.menus.hub_page("Collection", "collection", "codex", kind)
-	var body = HBoxContainer.new()
+	# Upright phones (600 wide): the list sits above the chosen entry, each taking part of the height, instead of
+	# squeezing the entry into a 200 px column beside it (UI pass 6, 2026-12-11).
+	var upright = ui.menus.upright_pages()
+	var body = HBoxContainer.new() if not upright else VBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 14)
+	body.add_theme_constant_override("separation", 14 if not upright else 10)
 	page.add_child(body)
 	_left(body)
 	var panel = PanelContainer.new()
 	panel.name = "CodexDetail"
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if upright:
+		panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		panel.size_flags_stretch_ratio = 1.3
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
 	body.add_child(panel)
 	var scroll = ScrollContainer.new()
@@ -125,6 +131,9 @@ func _left(body):
 	var panel = PanelContainer.new()
 	panel.name = "CodexList"
 	panel.custom_minimum_size.x = 470 if UITheme.phone_pages else 430
+	if body is VBoxContainer:   # (upright: the whole width, part of the height)
+		panel.custom_minimum_size.x = 0
+		panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
 	body.add_child(panel)
 	var v = VBoxContainer.new()

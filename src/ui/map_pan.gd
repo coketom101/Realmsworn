@@ -30,6 +30,8 @@ var _pinch = 0.0            # the finger distance the pinch started from (0 = no
 var _wants_open = false     # open_on was called before this control had its size
 var _open_from = null
 var _glide = null
+var _above = null           # [map point, room] while show_above holds the view
+var tail = 0.0              # extra room to move the map up, for a sheet covering the view's foot (upright stop preview)
 
 func _init():
 	clip_contents = true
@@ -50,6 +52,8 @@ func _notification(what):
 		if _wants_open and view_size().x > 0:
 			_wants_open = false
 			_open()
+		elif _above != null:
+			show_above(_above[0], _above[1])
 		else:
 			_place()
 
@@ -78,7 +82,7 @@ func can_pan() -> bool:
 
 func _clamped(at) -> Vector2:
 	var r = room()
-	return Vector2(clamp(at.x, -r.x, 0.0), clamp(at.y, -r.y, 0.0))
+	return Vector2(clamp(at.x, -r.x, 0.0), clamp(at.y, -r.y - tail, 0.0))
 
 func _place():
 	offset = _clamped(offset)
@@ -118,6 +122,23 @@ func focus_on(map_point):
 	offset = view_size() / 2 - map_point * zoom
 	_place()
 
+# Shows a map point in the middle of the part of the view above `cover_top` (a screen y where a sheet starts); the
+# map may move up past its foot by the covered height until clear_tail().
+func show_above(map_point, cover_top):
+	_above = [map_point, cover_top]
+	if view_size().y <= 0:
+		return   # not laid out yet: _open() does it
+	_stop_glide()
+	var room = clamp(cover_top - get_global_rect().position.y, 80.0, view_size().y)
+	tail = view_size().y - room
+	offset = Vector2(view_size().x / 2.0, room / 2.0) - lead() - map_point * zoom
+	_place()
+
+func clear_tail():
+	tail = 0.0
+	_above = null
+	_place()
+
 # Opens the map on "you are here". With `from` (where the view was on the last map) it starts there and glides
 # over, so the map is seen to follow you from stop to stop.
 func open_on(map_point, from = null):
@@ -129,6 +150,10 @@ func open_on(map_point, from = null):
 	_open()
 
 func _open():
+	if _above != null:
+		_open_from = null
+		show_above(_above[0], _above[1])
+		return
 	if _open_from != null:
 		offset = _open_from
 		_place()

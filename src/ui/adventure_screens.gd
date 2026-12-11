@@ -1269,6 +1269,22 @@ func open_stop_preview(id):
 		return
 	stop_preview = AdventureFeel.stop_preview(self, n, run().available_nodes().has(id))
 	ui.screen_root.add_child(stop_preview)
+	_show_stop_above_sheet(id)
+
+# Upright phones: the stop preview is a sheet over the lower part of the page, so the map moves the chosen stop into
+# the part still showing above it.
+func _show_stop_above_sheet(id):
+	if not (UITheme.upright and UITheme.phone_pages):
+		return
+	var pan = ui.screen_root.find_child("MapPan", true, false)
+	if pan == null:
+		return
+	var nodes = run().adventure()["nodes"].filter(func(x): return not run().is_hidden(x))
+	var centers = map_centers_for(nodes, run().adventure(), map_dir())
+	if not centers.has(id):
+		return
+	var sheet_top = ui.screen_root.get_global_rect().size.y * AdventureFeel.UPRIGHT_SHEET_TOP
+	pan.show_above(centers[id], sheet_top)
 
 func close_stop_preview():
 	if stop_preview != null and is_instance_valid(stop_preview):
@@ -1276,6 +1292,9 @@ func close_stop_preview():
 			stop_preview.get_parent().remove_child(stop_preview)
 		stop_preview.queue_free()
 	stop_preview = null
+	var pan = ui.screen_root.find_child("MapPan", true, false) if ui.screen_root != null else null
+	if pan != null and pan.get("tail") != null:
+		pan.clear_tail()
 
 func go_from_preview(id):
 	close_stop_preview()

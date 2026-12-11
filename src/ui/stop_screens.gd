@@ -72,6 +72,13 @@ func show_shop():
 		host.ware_scale = fit_h[1]
 		_shop_rest(main, offer)
 		return
+	if Host.UITheme.upright and Host.UITheme.phone_pages:
+		# upright phones (UI pass 6): the whole shop scrolls up and down, so the wares keep their full size and wrap
+		# three to a row instead of shrinking four or more into one row of thumbnails
+		_build_wares(ware_box, offer, 1.0, true)
+		host.ware_scale = 1.0
+		_shop_rest(main, offer)
+		return
 	var fit = _fit_wares(ware_box, offer, ware_room(true, bar))
 	if fit[1] < Host.WARE_PANEL_SCALE and not host.run().state.has("guided") and not host.drawer_mode:   # the guided adventure's coach lives in that panel
 		_drop_wares(fit[0])

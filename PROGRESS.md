@@ -4523,3 +4523,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Battles > Puzzles: picture tiles (champion art, champion name, puzzle name, stars and the enemy Nexus or tries, a green tick when solved) in a grid as wide as the page; the whole tile is the PuzzlePlay_<id> button. Upright: two tiles fill the width.
 - Quests: progress and rewards are icons with amounts (QuestReward flow, StatIcon), the full words on hover; the upright "Close to done" header shows the count only.
 - Puzzles use the whole hub width (no centred column). Deckbuilder: every deck you can copy shows as picture tiles under your own ("START FROM A DECK", LazyList grid, enemy copies and repeated names left to the drop-down; CopyDeck_<id>); the upright header row wraps.
+
+## UI pass toward 10, part 6: upright phones (2026-12-11)
+- Codex upright: the list sits on top and the entry's detail (card art, text, references) below it, each half the page; the side-by-side layout left the detail 200 px wide.
+- Battle stop preview upright: a sheet over the lower 58% of the page (AdventureFeel.UPRIGHT_SHEET_TOP) instead of a 500 px side panel over the whole page. The map moves the chosen stop into the part above it (MapPan.show_above: holds the view through a late open or resize, lets the map move up past its foot by the covered height; clear_tail on close).
+- Shop upright: the whole shop scrolls, so the wares keep full size (scale 1) and wrap three to a row instead of shrinking into one row of thumbnails.

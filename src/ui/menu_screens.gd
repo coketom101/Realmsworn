@@ -1062,6 +1062,7 @@ func _champion_nav(cols, id):
 	var w = ChampionPortrait.new().setup("", db().art_file(c["card"]), prog().level(id), prog().stars(id), prog().why_locked(id) != "").with_region(str(c.get("region", "")))
 	prestige_portrait(w, id)
 	w.name = "ChampionPortrait"
+	w.bare = true   # the level, XP bar and stars stand beside it (UI pass 8: its own badges crowded a 64 px phone portrait)
 	w.set_meta("zoom_card", c["card"])
 	w.custom_minimum_size = Vector2(64, 88) if UITheme.phone_pages else Vector2(96, 132)
 	w.pressed.connect(func(): ui.open_card_zoom(ui._card_info(c["card"])))

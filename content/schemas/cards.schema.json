@@ -2337,6 +2337,10 @@
             "pattern": "^[a-z][a-z0-9_]*$"
           },
           "description": "Optional. The card becomes these subtypes too (identity items; unit and champion items)."
+        },
+        "half_of": {
+          "type": "string",
+          "description": "Optional. The card half of this relic id: rides on every copy of its champion's card for the run (tools/relic_halves.py)."
         }
       }
     }

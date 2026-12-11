@@ -124,6 +124,18 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 				var id = db.with_item(deck[i], pair.get("item", ""))
 				if id != "":
 					deck[i] = id
+	# Two-half relics (tools/relic_halves.py): a relic's card half rides on every copy of its champion's card.
+	for rid in relics:
+		var half = db.relic_half(rid)
+		var owner = str(db.items.get(half, {}).get("champion", ""))
+		if half == "" or not db.champions.has(owner):
+			continue
+		var card = str(db.champions[owner].get("card", ""))
+		for i in range(deck.size()):
+			if db.base_of(deck[i]) == card:
+				var id = db.with_item(deck[i], half)
+				if id != "":
+					deck[i] = id
 	# The treasure carried into this adventure (Progression.chosen_treasure, src/progression/treasure_levels.gd):
 	# one copy in the deck, drawn by Round 3 of every battle, never removed.
 	var treasure = str(bonuses.get("treasure", ""))
@@ -1830,7 +1842,7 @@ func _weighted_item(ids, weights):
 # ---------- item offer rules (items batch 2) ----------
 # Archetypes never offered as random items (rewards, shops, support items): upgrade stops' items, trader burdens,
 # bonus-star items and the 5-star signature items. An item with "weight": 0 is never offered either.
-const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature"]
+const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature", "relic_half"]
 func item_offered(id) -> bool:
 	var it = db.items.get(id, {})
 	return not it.is_empty() and not ITEM_NOT_OFFERED.has(str(it.get("archetype", ""))) and float(it.get("weight", 1.0)) > 0.0

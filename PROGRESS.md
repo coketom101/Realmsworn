@@ -4399,3 +4399,10 @@ band   kind    cards  items  made for it
 
 ## 4-star verbs (2026-12-10, uniqueness report direction 5)
 - The plainest 4-stars only handed each summoned ally a keyword. tools/star_tools.py `_verbs()` keeps that and adds a verb from the report's menu: Oswin (Threshold: Deep turns on with 5 more cards left), Hadda (Double: Tough blocks 1 more), Dain (Threshold: 3+ allies, Rivalry allies +1|+1 each Round Start), Lumen Rae (Double: every Hype gain is 1 more), Moxie (Copy: a popped Balloon leaves a Fleeting copy of its card), Tiko and Mother Caldera (Reach: the keyword goes Everywhere, hand and deck too). Never weaker. Tests in tests/suites/star_tools.gd.
+
+## Two-half signature relics (2026-12-10, uniqueness report direction 6)
+- A signature relic can have a card half: an item with `half_of` = the relic id (CardDB.relic_half) that AdventureRun.start puts on every copy of its champion's card for the run, beside the relic's power half. Archetype relic_half, weight 0: never offered.
+- tools/relic_halves.py writes the 40 base champions' halves (content/base/items/relic_halves.json; each uses the champion's own tokens, subtypes, counters or keywords on a trigger of the card) and copies the relic's picture as the item picture (no art spend).
+- Shown in the relic hover panel ("On the champion card: ..."), the relic picker and the champion page's signature slot. Expansion 1, Worlds Beyond, Astralab and own-pack champions have no half yet.
+- Tests tests/suites/relic_halves.gd.
+

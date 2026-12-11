@@ -1,0 +1,1084 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "base:half_veyra",
+      "name": "Crimson Vial",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_veyra",
+      "archetype": "relic_half",
+      "half_of": "base:relic_crimson_vial",
+      "weight": 0,
+      "text": "When I survive damage: Grant your other Bloodsworn allies +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "bloodsworn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_orla",
+      "name": "Forge Spark",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_orla",
+      "archetype": "relic_half",
+      "half_of": "base:relic_forge_spark",
+      "weight": 0,
+      "text": "When equipped: Grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "on_equip",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_kael",
+      "name": "Pit Hunter's Fang",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_kael",
+      "archetype": "relic_half",
+      "half_of": "base:relic_pit_hunters_fang",
+      "weight": 0,
+      "text": "When I kill a unit: Heal me fully and I get +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 99
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_ysolde",
+      "name": "Heart of Rime",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_ysolde",
+      "archetype": "relic_half",
+      "half_of": "base:relic_heart_of_rime",
+      "weight": 0,
+      "text": "When summoned: Frostbite every enemy with 2 Power or less.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies",
+              "max_power": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_tamsin",
+      "name": "Mainspring",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_tamsin",
+      "archetype": "relic_half",
+      "half_of": "base:relic_mainspring",
+      "weight": 0,
+      "text": "Strike: Create a Ticking Shard.",
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:ticking_shard",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_corvin",
+      "name": "Ferryman's Coin",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_corvin",
+      "archetype": "relic_half",
+      "half_of": "base:relic_ferrymans_coin",
+      "weight": 0,
+      "text": "Attack: Summon a Bone Wisp.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:bone_wisp",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_nerra",
+      "name": "Tidebell",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_nerra",
+      "archetype": "relic_half",
+      "half_of": "base:relic_tidebell",
+      "weight": 0,
+      "text": "Nexus Strike: Your other Pirate allies get +1|+0.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "other_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "pirate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_kaito",
+      "name": "Lotus Band",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_kaito",
+      "archetype": "relic_half",
+      "half_of": "base:relic_lotus_band",
+      "weight": 0,
+      "text": "When I survive damage: Add 1 Ascension.",
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ascension",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_varek",
+      "name": "Ember Gauntlet",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_varek",
+      "archetype": "relic_half",
+      "half_of": "base:relic_ember_gauntlet",
+      "weight": 0,
+      "text": "Attack: Your other Knight allies get Challenger this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "other_allies",
+              "keyword": "challenger",
+              "duration": "round",
+              "with_subtype": "knight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_gorm",
+      "name": "Glutton's Tusk",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_gorm",
+      "archetype": "relic_half",
+      "half_of": "base:relic_gluttons_tusk",
+      "weight": 0,
+      "text": "When summoned: Summon two Morsels.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:morsel",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_sorvane",
+      "name": "Tyrant's Seal",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_sorvane",
+      "archetype": "relic_half",
+      "half_of": "base:relic_tyrants_seal",
+      "weight": 0,
+      "text": "Last Breath: Summon three Legion Soldiers.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:legion_soldier",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_specimen_v",
+      "name": "Vat Core",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_specimen_v",
+      "archetype": "relic_half",
+      "half_of": "base:relic_vat_core",
+      "weight": 0,
+      "text": "Block: Summon a Lab Drone.",
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:lab_drone",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_grask",
+      "name": "Chain of Fury",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_grask",
+      "archetype": "relic_half",
+      "half_of": "base:relic_chain_of_fury",
+      "weight": 0,
+      "text": "+0|+1 and Fury.",
+      "health": 1,
+      "keywords": [
+        "fury"
+      ]
+    },
+    {
+      "id": "base:half_velzhar",
+      "name": "Rift Shard",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_velzhar",
+      "archetype": "relic_half",
+      "half_of": "base:relic_rift_shard",
+      "weight": 0,
+      "text": "Strike: Corrupt the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "weakest_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_hessa",
+      "name": "Ember Tongs",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_hessa",
+      "archetype": "relic_half",
+      "half_of": "base:relic_ember_tongs",
+      "weight": 0,
+      "text": "Round Start: Forge me 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "forge",
+              "target": "self",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_mirela",
+      "name": "Astrolabe Pendant",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_mirela",
+      "archetype": "relic_half",
+      "half_of": "base:relic_astrolabe_pendant",
+      "weight": 0,
+      "text": "Attack: Foresee 1, then your Celestial allies get +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "foresee",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_subtype": "celestial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_lio",
+      "name": "Twin Quill",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_lio",
+      "archetype": "relic_half",
+      "half_of": "base:relic_twin_quill",
+      "weight": 0,
+      "text": "When summoned: Create two Sparks.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:spark",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_rhoswen",
+      "name": "Watch Lantern",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_rhoswen",
+      "archetype": "relic_half",
+      "half_of": "base:relic_watch_lantern",
+      "weight": 0,
+      "text": "Block: Heal me 2 and draw 1.",
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 2
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_tova",
+      "name": "Signal Horn",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_tova",
+      "archetype": "relic_half",
+      "half_of": "base:relic_signal_horn",
+      "weight": 0,
+      "text": "Attack: Your Soldier allies get +0|+2 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "round",
+              "with_subtype": "soldier"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_skarn",
+      "name": "Rusted Hook",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_skarn",
+      "archetype": "relic_half",
+      "half_of": "base:relic_rusted_hook",
+      "weight": 0,
+      "text": "Strike: Discard your cheapest card, then draw 2.",
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_oren",
+      "name": "Carved Antler",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_oren",
+      "archetype": "relic_half",
+      "half_of": "base:relic_carved_antler",
+      "weight": 0,
+      "text": "When summoned: I get Scout and +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "scout",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_brisa",
+      "name": "Hearthstone Charm",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_brisa",
+      "archetype": "relic_half",
+      "half_of": "base:relic_hearthstone_charm",
+      "weight": 0,
+      "text": "When I survive damage: Your Treant allies get +0|+2.",
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "treant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_idris",
+      "name": "Torn Folio",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_idris",
+      "archetype": "relic_half",
+      "half_of": "base:relic_torn_folio",
+      "weight": 0,
+      "text": "Nexus Strike: The enemy mills 2 cards from their deck.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "mill",
+              "amount": 2,
+              "side": "enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_sefa",
+      "name": "Ever-lit Wick",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_sefa",
+      "archetype": "relic_half",
+      "half_of": "base:relic_ever_lit_wick",
+      "weight": 0,
+      "text": "Last Breath: Revive 2 of your fallen allies.",
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_hollis",
+      "name": "Cornerstone Chisel",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_hollis",
+      "archetype": "relic_half",
+      "half_of": "base:relic_cornerstone_chisel",
+      "weight": 0,
+      "text": "When summoned: Create a Waymarker Stone that costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:waymarker_stone",
+              "count": 1,
+              "improve_cost": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_vesna",
+      "name": "Smouldering Quill",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_vesna",
+      "archetype": "relic_half",
+      "half_of": "base:relic_smouldering_quill",
+      "weight": 0,
+      "text": "Attack: Discard 1, then deal 2 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "pick": "cheapest"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_caius",
+      "name": "Faceted Lens",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_caius",
+      "archetype": "relic_half",
+      "half_of": "base:relic_faceted_lens",
+      "weight": 0,
+      "text": "When summoned: Create a Glint Dart and gain 1 spell mana.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:glint_dart",
+              "count": 1
+            },
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_tibbet",
+      "name": "Reed Whistle",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_tibbet",
+      "archetype": "relic_half",
+      "half_of": "base:relic_reed_whistle",
+      "weight": 0,
+      "text": "Block: Summon two Thistlings.",
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:thistling",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_rosalind",
+      "name": "Tuning Fork",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_rosalind",
+      "archetype": "relic_half",
+      "half_of": "base:relic_tuning_fork",
+      "weight": 0,
+      "text": "When summoned: Add 1 Harmony and your Wraith allies get +1|+0 Everywhere.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "harmony",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "wraith",
+              "everywhere": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_hesper",
+      "name": "Glass Lamp-Heart",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_hesper",
+      "archetype": "relic_half",
+      "half_of": "base:relic_glass_lamp_heart",
+      "weight": 0,
+      "text": "Strike: Add 2 Charge.",
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "charge",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_garrow",
+      "name": "Cairnstone Shard",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_garrow",
+      "archetype": "relic_half",
+      "half_of": "base:relic_cairnstone_shard",
+      "weight": 0,
+      "text": "+0|+2 and SpellShield.",
+      "health": 2,
+      "keywords": [
+        "spellshield"
+      ]
+    },
+    {
+      "id": "base:half_ilse",
+      "name": "Bronze Matin Bell",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_ilse",
+      "archetype": "relic_half",
+      "half_of": "base:relic_bronze_matin_bell",
+      "weight": 0,
+      "text": "Attack: Refill 1 mana and I get +1|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_kettu",
+      "name": "Moss-Grown Bell",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_kettu",
+      "archetype": "relic_half",
+      "half_of": "base:relic_moss_grown_bell",
+      "weight": 0,
+      "text": "Attack: I get Overwhelm and +2|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "overwhelm",
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_aldous",
+      "name": "Bridge-Keeper's Ledger",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_aldous",
+      "archetype": "relic_half",
+      "half_of": "base:relic_bridge_keepers_ledger",
+      "weight": 0,
+      "text": "When I survive damage: Add 1 Toll and heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "on_survive_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toll",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_mordaunt",
+      "name": "Shepherd's Bell",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_mordaunt",
+      "archetype": "relic_half",
+      "half_of": "base:relic_shepherds_bell",
+      "weight": 0,
+      "text": "Attack: Stun the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_corra",
+      "name": "Pawnbroker's Scale",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_corra",
+      "archetype": "relic_half",
+      "half_of": "base:relic_pawnbrokers_scale",
+      "weight": 0,
+      "text": "Nexus Strike: Draw 2.",
+      "abilities": [
+        {
+          "trigger": "on_nexus_strike",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_liesl",
+      "name": "Silver Shuttle",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_liesl",
+      "archetype": "relic_half",
+      "half_of": "base:relic_silver_shuttle",
+      "weight": 0,
+      "text": "Strike: Conjure a spell that costs 3 or less.",
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "spell",
+              "max_cost": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_maren",
+      "name": "Copper Lancet",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_maren",
+      "archetype": "relic_half",
+      "half_of": "base:relic_copper_lancet",
+      "weight": 0,
+      "text": "Round End: Heal me 3 and your Acolyte allies 1.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "self",
+              "amount": 3
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1,
+              "with_subtype": "acolyte"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_anselm",
+      "name": "Harbour Logbook",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_anselm",
+      "archetype": "relic_half",
+      "half_of": "base:relic_harbour_logbook",
+      "weight": 0,
+      "text": "When summoned: Create a Turning Tide that costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:turning_tide",
+              "count": 1,
+              "improve_cost": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base:half_oswin",
+      "name": "Cracked Abbey Bell",
+      "rarity": "epic",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "base:champ_oswin",
+      "archetype": "relic_half",
+      "half_of": "base:relic_cracked_abbey_bell",
+      "weight": 0,
+      "text": "Attack: Toss 2 and I get +2|+0 this round.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "toss",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

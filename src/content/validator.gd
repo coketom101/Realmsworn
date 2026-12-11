@@ -580,7 +580,7 @@ func _item(it, extra):
 			_err("subtypes fit unit or champion items only")
 	for key in it:
 		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype", "ladder", "upgrades_to", "image",
-				"subtypes", "fits", "champions", "requires", "synergy", "weight", "min_cost", "max_cost", "adds_subtypes"]:
+				"subtypes", "fits", "champions", "requires", "synergy", "weight", "min_cost", "max_cost", "adds_subtypes", "half_of"]:
 			_err("unknown field " + str(key))
 	if typeof(it.get("adds_subtypes", [])) != TYPE_ARRAY:
 		_err("adds_subtypes must be a list")
@@ -588,6 +588,9 @@ func _item(it, extra):
 		_err("adds_subtypes fits unit or champion items only")
 	if int(it.get("min_cost", 0)) > int(it.get("max_cost", 99)):
 		_err("min_cost is more than max_cost")
+	# A relic's card half (tools/relic_halves.py) names its relic and rides on its champion's card.
+	if it.has("half_of") and (typeof(it["half_of"]) != TYPE_STRING or str(it.get("champion", "")) == ""):
+		_err("half_of needs a relic id and the item's champion")
 
 # Relics, powers, card items and keywords may name a picture in the pack: "image": "images/<name>.png".
 func _image_field(e):

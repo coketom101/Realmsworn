@@ -124,7 +124,8 @@
       "reward_cards": [
         "voidwar:sunforge_altar",
         "voidwar:crown_of_rays",
-        "voidwar:solar_flare"
+        "voidwar:solar_flare",
+        "voidwar:solar_coronation"
       ]
     },
     {
@@ -250,7 +251,8 @@
       "reward_cards": [
         "voidwar:obsidian_gatekeeper",
         "voidwar:collapse_the_gate",
-        "voidwar:echo_gate"
+        "voidwar:echo_gate",
+        "voidwar:fractured_reality"
       ]
     },
     {
@@ -502,7 +504,8 @@
       "reward_cards": [
         "voidwar:penance_field",
         "voidwar:shatterfall",
-        "voidwar:blood_choir"
+        "voidwar:blood_choir",
+        "voidwar:ascendant_ruin"
       ]
     },
     {
@@ -628,7 +631,8 @@
       "reward_cards": [
         "voidwar:echo_of_yesterday",
         "voidwar:sundial_shrine",
-        "voidwar:paradox_loop"
+        "voidwar:paradox_loop",
+        "voidwar:temporal_paradox"
       ]
     }
   ]

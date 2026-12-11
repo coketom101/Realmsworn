@@ -5,7 +5,7 @@
       "id": "voidwar:ostrag",
       "name": "Ostrag",
       "type": "unit",
-      "cost": 4,
+      "cost": 2,
       "power": 5,
       "health": 6,
       "champion": true,
@@ -49,10 +49,10 @@
           ]
         }
       ],
-      "text": "Damage I take becomes Heat. When I'm struck: Deal 2 to the striker. Level up: 5 Heat gained.",
+      "text": "Damage I take becomes Heat. When I'm struck: Deal 2 to the striker. Level up: 4 Heat gained.",
       "level_up": {
         "counter": "heat_gained",
-        "at_least": 5,
+        "at_least": 4,
         "into": "voidwar:ostrag_2"
       },
       "subtypes": [
@@ -69,8 +69,8 @@
       "name": "Ostrag, Thermal Core",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 7,
+      "power": 5,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -115,10 +115,10 @@
           ]
         }
       ],
-      "text": "Damage I take becomes Heat. When I'm struck: Deal my Heat to the striker. Level up: 20 Heat gained.",
+      "text": "Damage I take becomes Heat. When I'm struck: Deal my Heat to the striker. Level up: 14 Heat gained.",
       "level_up": {
         "counter": "heat_gained",
-        "at_least": 20,
+        "at_least": 14,
         "into": "voidwar:ostrag_3"
       },
       "subtypes": [
@@ -135,8 +135,8 @@
       "name": "Ostrag, Meltdown Protocol",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 8,
+      "power": 6,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -873,7 +873,7 @@
       "id": "voidwar:lyss",
       "name": "Lyss",
       "type": "unit",
-      "cost": 3,
+      "cost": 2,
       "power": 3,
       "health": 2,
       "champion": true,
@@ -912,10 +912,10 @@
           ]
         }
       ],
-      "text": "When summoned: Lock On the strongest enemy. Nexus Strike: Summon a Phantom Decoy. Level up: Summon 5 Holograms.",
+      "text": "When summoned: Lock On the strongest enemy. Nexus Strike: Summon a Phantom Decoy. Level up: Summon 4 Holograms.",
       "level_up": {
         "counter": "holograms",
-        "at_least": 5,
+        "at_least": 4,
         "into": "voidwar:lyss_2"
       },
       "subtypes": [
@@ -932,8 +932,8 @@
       "name": "Lyss, Ghost Signal",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 3,
+      "power": 5,
+      "health": 4,
       "champion": true,
       "token": true,
       "keywords": [
@@ -972,10 +972,10 @@
           ]
         }
       ],
-      "text": "Round Start: Lock On the strongest enemy. Nexus Strike: Summon 2 Phantom Decoys. Level up: Summon 12 Holograms.",
+      "text": "Round Start: Lock On the strongest enemy. Nexus Strike: Summon 2 Phantom Decoys. Level up: Summon 8 Holograms.",
       "level_up": {
         "counter": "holograms",
-        "at_least": 12,
+        "at_least": 8,
         "into": "voidwar:lyss_3"
       },
       "subtypes": [
@@ -992,8 +992,8 @@
       "name": "Lyss, Phantom Legion",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 4,
+      "power": 6,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1660,7 +1660,7 @@
       "id": "voidwar:draxon",
       "name": "Draxon",
       "type": "unit",
-      "cost": 3,
+      "cost": 2,
       "power": 3,
       "health": 4,
       "champion": true,
@@ -1675,10 +1675,10 @@
           ]
         }
       ],
-      "text": "Round Start: Summon a Scrap Drone. Level up: 5 Grafts.",
+      "text": "Round Start: Summon a Scrap Drone. Level up: 4 Grafts.",
       "level_up": {
         "counter": "grafts",
-        "at_least": 5,
+        "at_least": 4,
         "into": "voidwar:draxon_2"
       },
       "subtypes": [
@@ -1695,8 +1695,8 @@
       "name": "Draxon, Foundry Master",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "abilities": [
@@ -1723,10 +1723,10 @@
           ]
         }
       ],
-      "text": "Round Start: Summon 2 Scrap Drones. When you Graft, grant the receiver +1|+1. Level up: 16 Grafts.",
+      "text": "Round Start: Summon 2 Scrap Drones. When you Graft, grant the receiver +1|+1. Level up: 11 Grafts.",
       "level_up": {
         "counter": "grafts",
-        "at_least": 16,
+        "at_least": 11,
         "into": "voidwar:draxon_3"
       },
       "subtypes": [
@@ -1743,8 +1743,8 @@
       "name": "Draxon, Titan Assembly",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2364,7 +2364,7 @@
       "id": "voidwar:kaela",
       "name": "Kaela",
       "type": "unit",
-      "cost": 3,
+      "cost": 2,
       "power": 2,
       "health": 3,
       "champion": true,
@@ -2404,10 +2404,10 @@
           ]
         }
       ],
-      "text": "When you cast a spell: I get 1 Airspeed. Attack: With 3+ Airspeed, deal 1 to every enemy. Level up: Cast 6 spells.",
+      "text": "When you cast a spell: I get 1 Airspeed. Attack: With 3+ Airspeed, deal 1 to every enemy. Level up: Cast 4 spells.",
       "level_up": {
         "counter": "spells_cast",
-        "at_least": 6,
+        "at_least": 4,
         "into": "voidwar:kaela_2"
       },
       "subtypes": [
@@ -2424,8 +2424,8 @@
       "name": "Kaela, Afterburner",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2462,10 +2462,10 @@
           ]
         }
       ],
-      "text": "When you cast a spell: I get 1 Airspeed. Attack: Deal 1 to every enemy per 2 Airspeed. Level up: Cast 15 spells.",
+      "text": "When you cast a spell: I get 1 Airspeed. Attack: Deal 1 to every enemy per 2 Airspeed. Level up: Cast 10 spells.",
       "level_up": {
         "counter": "spells_cast",
-        "at_least": 15,
+        "at_least": 10,
         "into": "voidwar:kaela_3"
       },
       "subtypes": [
@@ -2482,8 +2482,8 @@
       "name": "Kaela, Atmospheric Collapse",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -3107,7 +3107,7 @@
       "id": "voidwar:orion",
       "name": "Orion",
       "type": "unit",
-      "cost": 4,
+      "cost": 2,
       "power": 3,
       "health": 5,
       "champion": true,
@@ -3147,10 +3147,10 @@
           ]
         }
       ],
-      "text": "Round Start: Give the strongest enemy 1 Weighted. Enemy attackers get 1 Weighted. Level up: Give 8 Weighted.",
+      "text": "Round Start: Give the strongest enemy 1 Weighted. Enemy attackers get 1 Weighted. Level up: Give 6 Weighted.",
       "level_up": {
         "counter": "weight_given",
-        "at_least": 8,
+        "at_least": 6,
         "into": "voidwar:orion_2"
       },
       "subtypes": [
@@ -3167,8 +3167,8 @@
       "name": "Orion, Singularity Keeper",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "abilities": [
@@ -3207,10 +3207,10 @@
           ]
         }
       ],
-      "text": "Round Start: Give every enemy 1 Weighted. Enemy attackers get 1 Weighted. Level up: Give 20 Weighted.",
+      "text": "Round Start: Give every enemy 1 Weighted. Enemy attackers get 1 Weighted. Level up: Give 14 Weighted.",
       "level_up": {
         "counter": "weight_given",
-        "at_least": 20,
+        "at_least": 14,
         "into": "voidwar:orion_3"
       },
       "subtypes": [
@@ -3227,8 +3227,8 @@
       "name": "Orion, Event Horizon",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [

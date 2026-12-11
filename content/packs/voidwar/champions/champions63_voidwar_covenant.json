@@ -125,7 +125,8 @@
         "voidwar:forge_bastion",
         "voidwar:overcharge",
         "voidwar:brace_for_impact",
-        "voidwar:coolant_flush"
+        "voidwar:coolant_flush",
+        "voidwar:heavy_gunner"
       ]
     },
     {
@@ -260,7 +261,8 @@
       "reward_cards": [
         "voidwar:holo_ambush",
         "voidwar:overwatch_nest",
-        "voidwar:cloaked_sniper"
+        "voidwar:cloaked_sniper",
+        "voidwar:phantom_legion"
       ]
     },
     {
@@ -386,7 +388,8 @@
       "reward_cards": [
         "voidwar:drone_bay",
         "voidwar:rivet_storm",
-        "voidwar:field_fabricator"
+        "voidwar:field_fabricator",
+        "voidwar:titan_assembly"
       ]
     },
     {
@@ -512,7 +515,8 @@
       "reward_cards": [
         "voidwar:strafing_run",
         "voidwar:launch_rail",
-        "voidwar:evasive_loop"
+        "voidwar:evasive_loop",
+        "voidwar:atmospheric_collapse"
       ]
     },
     {
@@ -638,7 +642,8 @@
       "reward_cards": [
         "voidwar:gravity_lens",
         "voidwar:anomaly_well",
-        "voidwar:collapse_point"
+        "voidwar:collapse_point",
+        "voidwar:event_horizon"
       ]
     }
   ]

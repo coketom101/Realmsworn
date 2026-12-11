@@ -664,3 +664,91 @@ for _form in ("mabyn", "mabyn_3"):
         {"trigger": "on_summon", "effects": [{"op": "choose_random", "options": [[{"op": "create", "card": X1 + c}] for c in _CHRON]}]},
         {"trigger": "on_summon", "effects": [{"op": "choose_random", "options": [[{"op": "summon", "card": X1 + c}] for c in _CHRON]}]})
     text(X1 + _form, "When summoned: Create a random Chronicle.", "When summoned: Plant a random Chronicle.")
+
+# The Void War (2026-12-10, Thomas: raise the 15 Void War champions on the Balanced power setting toward the rest of the
+# roster). On Balanced Ashen Road (level 30, all stars) they won 19 of 120 runs (16%) against the base roster's 56%: their
+# decks are slower (average cost 2.9 against 2.3) and they bled about twice the Nexus per fight, so their level-ups came
+# late (first level-up in 55% of battles against 81%). Every form is a little sturdier and every level-up comes sooner.
+VW = "voidwar:"
+_VW_STATS = {
+    "aethurion": (3, 5), "aethurion_2": (4, 6), "aethurion_3": (5, 7),
+    "vaelkor": (3, 3), "vaelkor_2": (4, 4), "vaelkor_3": (5, 5),
+    "seralyth": (2, 4), "seralyth_2": (3, 5), "seralyth_3": (4, 6),
+    "malzareth": (3, 4), "malzareth_2": (5, 5), "malzareth_3": (9, 6),
+    "chronvel": (3, 5), "chronvel_2": (3, 6), "chronvel_3": (4, 7),
+    "vorath": (4, 4), "vorath_2": (5, 5), "vorath_3": (7, 7),
+    "xyra": (3, 4), "xyra_2": (3, 5), "xyra_3": (4, 6),
+    "gorvax": (4, 7), "gorvax_2": (4, 8), "gorvax_3": (6, 10),
+    "nethryx": (2, 5), "nethryx_2": (3, 6), "nethryx_3": (4, 7),
+    "sythrix": (4, 5), "sythrix_null": (5, 5), "sythrix_spine": (5, 6), "sythrix_hunter": (6, 4), "sythrix_3": (7, 7),
+    "ostrag": (5, 6), "ostrag_2": (4, 7), "ostrag_3": (5, 8),
+    "lyss": (3, 2), "lyss_2": (4, 3), "lyss_3": (5, 4),
+    "draxon": (3, 4), "draxon_2": (3, 5), "draxon_3": (4, 6),
+    "kaela": (2, 3), "kaela_2": (3, 4), "kaela_3": (4, 5),
+    "orion": (3, 5), "orion_2": (4, 6), "orion_3": (5, 7),
+}
+_VW_BASE = ("aethurion", "vaelkor", "seralyth", "malzareth", "chronvel", "vorath", "xyra", "gorvax", "nethryx", "sythrix",
+            "ostrag", "lyss", "draxon", "kaela", "orion")
+for _form, (_p, _h) in _VW_STATS.items():
+    if _form not in _VW_BASE:
+        stats(VW + _form, (_p, _h), (_p + 1, _h + 1))
+_VW_LEVELS = [
+    ("aethurion", 6, 4), ("aethurion_2", 15, 10), ("vaelkor", 4, 2), ("vaelkor_2", 10, 5),
+    ("seralyth", 5, 4), ("seralyth_2", 12, 8), ("malzareth", 3, 2), ("malzareth_2", 6, 3),
+    ("chronvel", 4, 3), ("chronvel_2", 12, 8), ("vorath_2", 8, 6), ("xyra", 6, 4), ("xyra_2", 20, 14),
+    ("gorvax", 3, 2), ("gorvax_2", 10, 5), ("nethryx", 3, 2), ("nethryx_2", 8, 6),
+    ("sythrix_null", 6, 3), ("sythrix_spine", 6, 3), ("sythrix_hunter", 6, 3),
+    ("ostrag", 5, 4), ("ostrag_2", 20, 14), ("lyss", 5, 4), ("lyss_2", 12, 8), ("draxon", 5, 4), ("draxon_2", 16, 11),
+    ("kaela", 6, 4), ("kaela_2", 15, 10), ("orion", 8, 6), ("orion_2", 20, 14),
+]
+for _form, _old, _new in _VW_LEVELS:
+    level(VW + _form, _old, _new)
+# They also came down a turn late: 8 of them cost 4 and Gorvax 5 (the roster's champions average 3.2), and with stars asleep
+# until Round 3 on Balanced their decks passed Round 1 and took 10-20 damage before the champion landed.
+for _form in _VW_BASE:
+    cost(VW + _form, {"gorvax": 5, "aethurion": 4, "malzareth": 4, "chronvel": 4, "vorath": 4, "nethryx": 4, "sythrix": 4,
+                      "ostrag": 4, "orion": 4}.get(_form, 3), 3 if _form == "gorvax" else 2)
+# Their starting decks were the most top-heavy in the game (average cost 2.9; the roster 2.3-2.7) and everything they do
+# runs through the champion, which on Balanced came down late: stars and Champion's Call sleep until Round 3 there and the
+# 2-star's extra mana gem waits for it too. So the champions cost 2 (Gorvax 3), every deck carries a third champion copy
+# (as 16 other starting decks do), and most decks trade their 4-6 cost payoff for a cheap card of their own plan.
+_VW_DECKS = {  # champion: (the deck's cards, card swapped out, card swapped in, card cut to one copy)
+    "vorath": (["vorath", "apex_hunt", "abyssal_leviathan", "feeding_frenzy", "brood_ravager", "devour", "chitin_stalker", "brood_larva", "razorclaw_drone", "hunger_pangs"],
+               "apex_hunt", "bile_spitter", "chitin_stalker"),
+    "xyra": (["xyra", "extinction_bloom", "spore_hive", "spore_cloud", "spore_carrier", "fungal_sentinel", "rot_bloom", "creeping_mold", "puffball_mite", "rotting_gas"],
+             "extinction_bloom", "spore_lancer", "fungal_sentinel"),
+    "gorvax": (["gorvax", "carapace_cataclysm", "siege_beast", "harden_shell", "chitin_guard", "shell_mother", "molt", "armoured_grub", "acid_thrower", "acid_blood"],
+               None, None, "carapace_cataclysm"),
+    "nethryx": (["nethryx", "hive_convergence", "neural_leviathan", "mind_tendril", "synapse_drone", "neural_overseer", "sever", "psionic_grub", "psi_brute", "mind_spike"],
+                None, None, "hive_convergence"),
+    "sythrix": (["sythrix", "perfect_adaptation", "apex_adaptoid", "adaptive_spawn", "mimic_shell", "spined_hunter", "chameleon_stalker", "counter_evolve", "larval_mimic", "ambush_predator"],
+                "perfect_adaptation", "shellback_grazer", "ambush_predator"),
+    "ostrag": (["ostrag", "meltdown_protocol", "siege_walker", "iron_wall_squad", "provoke_fire", "bulkhead_trooper", "heat_sink_engineer", "thermoplasma_blast", "shield_line_recruit", "heavy_gunner"],
+               "heavy_gunner", "field_medic", "iron_wall_squad"),
+    "lyss": (["lyss", "phantom_legion", "spectre_gunship", "target_painter", "optic_recon_drone", "precision_shot", "mirror_cloak", "silent_operative", "spotter", "holo_technician"],
+             "phantom_legion", "mark_for_death", "precision_shot"),
+    "draxon": (["draxon", "titan_assembly", "siege_colossus", "welding_arc", "assembly_crane", "servo_hound", "spare_part_crate", "prototype_walker", "junk_collector", "calibration_bot"],
+               "titan_assembly", "reinforced_chassis", "prototype_walker"),
+    "kaela": (["kaela", "atmospheric_collapse", "stormwing_interceptor", "thruster_burst", "barrel_roll", "twin_pistols", "jet_wing_cadet", "sky_lancer", "tracer_rounds", "flight_mechanic"],
+              "atmospheric_collapse", "hangar_crew", "sky_lancer"),
+    "orion": (["orion", "event_horizon", "graviton_engine", "grav_anchor", "warden_sentinel", "mass_driver", "crushing_pull", "compression_field", "field_surveyor", "gravity_grenade"],
+              "event_horizon", "tether_drone", "mass_driver"),
+    "aethurion": (["aethurion", "solar_coronation", "solar_colossus", "orbiting_shard", "solar_acolyte", "radiant_lancer", "daybreak_ward", "corona_flare", "ivory_herald", "light_weaver"],
+                  "solar_coronation", "solar_flare", "radiant_lancer"),
+    "vaelkor": (["vaelkor", "fractured_reality", "riftborne_leviathan", "open_rift", "riftblade_initiate", "fracture_step", "gate_stalker", "dimensional_cut", "rift_scout", "fold_mage"],
+                "fractured_reality", "phase_strike", "gate_stalker"),
+    "seralyth": (["seralyth", "infinite_refraction", "prism_colossus", "mirror_facet", "splitting_beam", "grow_crystal", "turquoise_seer", "crystal_choir", "shard_apprentice", "oracle_guard"],
+                 None, None, "infinite_refraction"),
+    "malzareth": (["malzareth", "ascendant_ruin", "ruin_colossus", "break_the_seal", "fractured_acolyte", "hierarch_ward", "crimson_zealot", "ruinous_cleave", "seal_keeper", "reckless_vow"],
+                  "ascendant_ruin", "blood_choir", "crimson_zealot"),
+    "chronvel": (["chronvel", "temporal_paradox", "clockwork_titan", "moment_recorder", "rewind_pulse", "bronze_sentinel", "second_hand", "echoing_strike", "hour_acolyte", "bronze_chronicler"],
+                 "temporal_paradox", "celestial_gear", "bronze_sentinel"),
+}
+for _champ, (_names, _out, _in, _less) in _VW_DECKS.items():
+    _before = {VW + n: 2 for n in _names}
+    _after = {VW + (_in if n == _out else n): (3 if n == _champ else 1 if n == _less else 2) for n in _names}
+    val(VW + "starter_" + _champ, "cards", _before, _after)
+# The payoffs that left the decks join the champion's own reward cards, so its runs still offer them.
+for _champ, (_names, _out, _in, _less) in _VW_DECKS.items():
+    if _out:
+        add(VW + "champ_" + _champ, "reward_cards", VW + _out)

@@ -5,7 +5,7 @@
       "id": "voidwar:aethurion",
       "name": "Aethurion",
       "type": "unit",
-      "cost": 4,
+      "cost": 2,
       "power": 3,
       "health": 5,
       "champion": true,
@@ -44,10 +44,10 @@
           ]
         }
       ],
-      "text": "Round Start: I gain 1 Sunblade (max 6). Create a Fleeting Lance and Halo Formation. Level up: 6 Formations.",
+      "text": "Round Start: I gain 1 Sunblade (max 6). Create a Fleeting Lance and Halo Formation. Level up: 4 Formations.",
       "level_up": {
         "counter": "formations",
-        "at_least": 6,
+        "at_least": 4,
         "into": "voidwar:aethurion_2"
       },
       "subtypes": [
@@ -64,8 +64,8 @@
       "name": "Aethurion, Sunwright",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "abilities": [
@@ -108,10 +108,10 @@
           ]
         }
       ],
-      "text": "Round Start: +1 Sunblade (max 6). Create a Fleeting Lance, Halo and Corona Formation. Level up: 15 Formations.",
+      "text": "Round Start: +1 Sunblade (max 6). Create a Fleeting Lance, Halo and Corona Formation. Level up: 10 Formations.",
       "level_up": {
         "counter": "formations",
-        "at_least": 15,
+        "at_least": 10,
         "into": "voidwar:aethurion_3"
       },
       "subtypes": [
@@ -128,8 +128,8 @@
       "name": "Aethurion, Solar Coronation",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 7,
+      "power": 6,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -880,7 +880,7 @@
       "id": "voidwar:vaelkor",
       "name": "Vael'Kor",
       "type": "unit",
-      "cost": 3,
+      "cost": 2,
       "power": 3,
       "health": 3,
       "champion": true,
@@ -899,10 +899,10 @@
           ]
         }
       ],
-      "text": "When summoned: Open a Rift. Level up: Riftstep strikes 4 times.",
+      "text": "When summoned: Open a Rift. Level up: Riftstep strikes 2 times.",
       "level_up": {
         "counter": "riftstrikes",
-        "at_least": 4,
+        "at_least": 2,
         "into": "voidwar:vaelkor_2"
       },
       "subtypes": [
@@ -919,8 +919,8 @@
       "name": "Vael'Kor, Gatebreaker",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -938,10 +938,10 @@
           ]
         }
       ],
-      "text": "Round Start: Open a Rift. Level up: Riftstep strikes 10 times.",
+      "text": "Round Start: Open a Rift. Level up: Riftstep strikes 5 times.",
       "level_up": {
         "counter": "riftstrikes",
-        "at_least": 10,
+        "at_least": 5,
         "into": "voidwar:vaelkor_3"
       },
       "subtypes": [
@@ -958,8 +958,8 @@
       "name": "Vael'Kor, Fractured Reality",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1583,7 +1583,7 @@
       "id": "voidwar:seralyth",
       "name": "Seralyth",
       "type": "unit",
-      "cost": 3,
+      "cost": 2,
       "power": 2,
       "health": 4,
       "champion": true,
@@ -1598,10 +1598,10 @@
           ]
         }
       ],
-      "text": "When summoned: Grow a Prism. Level up: Cast 5 Refract spells.",
+      "text": "When summoned: Grow a Prism. Level up: Cast 4 Refract spells.",
       "level_up": {
         "counter": "refractions",
-        "at_least": 5,
+        "at_least": 4,
         "into": "voidwar:seralyth_2"
       },
       "subtypes": [
@@ -1618,8 +1618,8 @@
       "name": "Seralyth, Prism Mind",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "abilities": [
@@ -1644,10 +1644,10 @@
           ]
         }
       ],
-      "text": "Round Start: Grow a Prism if you have fewer than 3. Level up: Cast 12 Refract spells.",
+      "text": "Round Start: Grow a Prism if you have fewer than 3. Level up: Cast 8 Refract spells.",
       "level_up": {
         "counter": "refractions",
-        "at_least": 12,
+        "at_least": 8,
         "into": "voidwar:seralyth_3"
       },
       "subtypes": [
@@ -1664,8 +1664,8 @@
       "name": "Seralyth, Infinite Refraction",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2390,7 +2390,7 @@
       "id": "voidwar:malzareth",
       "name": "Mal'Zareth",
       "type": "unit",
-      "cost": 4,
+      "cost": 2,
       "power": 3,
       "health": 4,
       "champion": true,
@@ -2411,10 +2411,10 @@
           ]
         }
       ],
-      "text": "When my Barrier breaks: I get +2|+1. Level up: Break 3 Wards.",
+      "text": "When my Barrier breaks: I get +2|+1. Level up: Break 2 Wards.",
       "level_up": {
         "counter": "wards_broken",
-        "at_least": 3,
+        "at_least": 2,
         "into": "voidwar:malzareth_2"
       },
       "subtypes": [
@@ -2434,8 +2434,8 @@
       "name": "Mal'Zareth, Unsealed",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 5,
+      "power": 6,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2461,10 +2461,10 @@
           ]
         }
       ],
-      "text": "When my Barrier breaks: I get +2|+1 and deal 2 to every enemy. Level up: Break 6 Wards.",
+      "text": "When my Barrier breaks: I get +2|+1 and deal 2 to every enemy. Level up: Break 3 Wards.",
       "level_up": {
         "counter": "wards_broken",
-        "at_least": 6,
+        "at_least": 3,
         "into": "voidwar:malzareth_3"
       },
       "subtypes": [
@@ -2484,8 +2484,8 @@
       "name": "Mal'Zareth, Ascendant Ruin",
       "type": "unit",
       "cost": 4,
-      "power": 9,
-      "health": 6,
+      "power": 10,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -3081,7 +3081,7 @@
       "id": "voidwar:chronvel",
       "name": "Chron'Vel",
       "type": "unit",
-      "cost": 4,
+      "cost": 2,
       "power": 3,
       "health": 5,
       "champion": true,
@@ -3098,10 +3098,10 @@
           ]
         }
       ],
-      "text": "When an ally attacks: Record it. Level up: 4 Replays.",
+      "text": "When an ally attacks: Record it. Level up: 3 Replays.",
       "level_up": {
         "counter": "replays",
-        "at_least": 4,
+        "at_least": 3,
         "into": "voidwar:chronvel_2"
       },
       "subtypes": [
@@ -3118,8 +3118,8 @@
       "name": "Chron'Vel, Keeper of Hours",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 6,
+      "power": 4,
+      "health": 7,
       "champion": true,
       "token": true,
       "abilities": [
@@ -3146,10 +3146,10 @@
           ]
         }
       ],
-      "text": "When an ally attacks: Record it. Round Start: Record your strongest ally. Level up: 12 Replays.",
+      "text": "When an ally attacks: Record it. Round Start: Record your strongest ally. Level up: 8 Replays.",
       "level_up": {
         "counter": "replays",
-        "at_least": 12,
+        "at_least": 8,
         "into": "voidwar:chronvel_3"
       },
       "subtypes": [
@@ -3166,8 +3166,8 @@
       "name": "Chron'Vel, Temporal Paradox",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 7,
+      "power": 5,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [

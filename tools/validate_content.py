@@ -213,7 +213,7 @@ def validate(cards_doc, decks, powers, encounters, adventures=(), relics=(), cha
         errors.extend(f"{eco['id']}: unknown currency {k}" for k in eco.get("per_battle_win", {}) if k not in CURRENCIES)
     return errors
 
-POWER_BONUS_KEYS = {"gold", "heal", "max_nexus", "rerolls", "revives"}
+POWER_BONUS_KEYS = {"gold", "heal", "max_nexus", "rerolls", "revives", "regen", "vision"}
 POWER_RUN_KEYS = {"price_percent", "heal_percent", "reward_options", "gold_percent"}
 REQUIREMENT_KEYS = {"power", "any_power", "deck", "at_least", "powers_at_least"}
 
@@ -263,7 +263,7 @@ def check_power_rules(p, power_ids):
     return errs
 
 
-LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items",
+LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "regen", "vision", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items",
                      "acquire_items", "support_items", "perks"}
 # Bonus-star run perks (src/progression/star_effects.gd PERKS): name -> max
 STAR_PERKS = {"card_options": 3, "power_options": 3, "item_options": 3, "support_options": 3, "support_item_bonus": 3, "shop_discount": 50}

@@ -132,7 +132,7 @@ stats('expansion1:masked_dancer', (2, 2), (3, 3))
 stats('expansion1:hask', (2, 3), (3, 4))
 level('expansion1:hask', 3, 2)
 stats('expansion1:hask_2', (3, 4), (4, 5))
-level('expansion1:hask_2', 8, 5)
+level('expansion1:hask_2', 8, 4)   # 2026-12-11 identity pass: Recruits replace his Yard Recruit tokens
 stats('expansion1:hask_3', (5, 6), (6, 7))
 stats('expansion1:drill_cadet', (2, 1), (3, 2))
 stats('expansion1:double_time_runner', (2, 2), (3, 3))

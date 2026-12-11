@@ -132,10 +132,10 @@
       "region": "The Gilded Necropolis",
       "homeland": "The Temple of the Water Clock",
       "description": "Ourin counts the hours of the night so the dead know when to wake. Every grain of sand that falls through his glass is saved for something, and when he finally lets them go, they fall all at once.",
-      "playstyle": "midrange",
+      "playstyle": "control",
       "themes": [
-        "growth",
-        "removal"
+        "alt_win",
+        "defence"
       ],
       "difficulty": "intermediate",
       "starter_deck": "beyond:starter_ourin",

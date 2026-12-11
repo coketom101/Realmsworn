@@ -2,6 +2,7 @@ extends RefCounted
 # Champion levels, XP, unlocks, level rewards and relic loadouts. Works on the profile Dictionary;
 # all numbers come from content (progression.json, champions.json), never from code.
 const WinMarks = preload("res://src/progression/win_marks.gd")
+const RunRecords = preload("res://src/progression/run_records.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const World = preload("res://src/adventure/world.gd")
@@ -139,11 +140,11 @@ func start_bonuses(champ_id, fixed = {}):
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).
 static func combine_bonuses(sources, base_relic_slots = 1):
-	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "revives": 0, "rerolls": 0, "relic_slots": base_relic_slots,
+	var b = {"max_nexus": 0, "start_gold": 0, "heal_bonus": 0, "regen": 0, "vision": 0, "revives": 0, "rerolls": 0, "relic_slots": base_relic_slots,
 		"powers": [], "cards": [], "items": [], "acquire_items": [], "support_items": [], "perks": {}}
 	for r in sources:
 		StarEffects.merge(b, r)
-		for key in ["max_nexus", "start_gold", "heal_bonus", "relic_slots", "revives", "rerolls"]:
+		for key in ["max_nexus", "start_gold", "heal_bonus", "regen", "vision", "relic_slots", "revives", "rerolls"]:
 			b[key] += int(r.get(key, 0))
 		for key in ["powers", "cards"]:
 			for id in r.get(key, []):
@@ -1104,6 +1105,20 @@ func apply_run(run_state):
 				paid[name] = amount
 		climb["rewards"] = paid
 		result["ascent"] = climb
+	# Run records (src/progression/run_records.gd): fastest clear, fewest rounds and feats; a feat first earned on
+	# an adventure pays a small reward.
+	var rr = RunRecords.note_run(profile, run_state, won)
+	if not rr.is_empty():
+		var diff = int(db.adventures.get(run_state["adventure"], {}).get("difficulty", 1))
+		var paid = {}
+		var feat_pay = RunRecords.feat_reward(rr["new_feats"], diff, eco.get("feat_reward", RunRecords.FEAT_REWARD))
+		for name in feat_pay:
+			var amount = int(feat_pay[name]) * int(eco.get("multiplier", 1))
+			if amount > 0 and champ != "":
+				gain(champ, name, amount)
+				paid[name] = amount
+		rr["rewards"] = paid
+		result["records"] = rr
 	return result
 
 # Records secret bosses beaten (profile "secrets") and the highest curse heat won per adventure or mode (profile "heat").

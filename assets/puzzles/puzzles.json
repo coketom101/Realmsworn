@@ -18483,22 +18483,22 @@
 			"id": "puzzle_expansion1_champ_hask",
 			"champion": "expansion1:champ_hask",
 			"name": "Sergeant Hask Drummond: Last Light",
-			"seed": 1001,
-			"rules": 6,
+			"seed": 1005,
+			"rules": 7,
 			"player": {
-				"gems": 5,
-				"spell_mana": 0,
+				"gems": 4,
+				"spell_mana": 2,
 				"nexus": 10,
 				"board": [
-					"expansion1:hask_2",
-					"expansion1:double_time_runner"
+					"expansion1:shock_trooper",
+					"expansion1:drill_cadet",
+					"base:ninth_legion_colossus"
 				],
 				"hand": [
+					"expansion1:hask",
 					"expansion1:sergeants_bellow",
-					"expansion1:fall_in",
-					"expansion1:again_again",
 					"expansion1:at_the_double",
-					"expansion1:drill_cadet"
+					"expansion1:double_time_runner"
 				],
 				"cards": []
 			},
@@ -18506,22 +18506,38 @@
 				"gems": 1,
 				"nexus": 40,
 				"board": [
-					"base:abyss_lurker",
-					"base:drill_yard_sergeant",
-					"base:oathstone_golem",
-					"base:nightmare_lamb"
+					"base:oathsworn_page",
+					"base:thornback_brute",
+					"base:gate_trumpeter",
+					"base:magma_brute"
 				],
 				"cards": [
-					"base:colossus",
-					"base:colossus",
-					"base:colossus",
-					"base:colossus",
-					"base:colossus",
-					"base:colossus"
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
 				]
 			},
-			"difficulty": 3,
+			"difficulty": 1,
 			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1,
+					"target": 8
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
 				{
 					"type": "attack",
 					"player": 0,
@@ -18533,20 +18549,15 @@
 							"attacker": 2
 						},
 						{
-							"attacker": 7
+							"attacker": 3
+						},
+						{
+							"attacker": 8
+						},
+						{
+							"attacker": 9
 						}
 					]
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 3,
-					"target": 1
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
 				},
 				{
 					"type": "pass",
@@ -18560,53 +18571,10 @@
 							"attacker": 8
 						},
 						{
-							"attacker": 2
-						},
-						{
-							"attacker": 1
-						}
-					]
-				},
-				{
-					"type": "pass",
-					"player": 0
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 2
-				},
-				{
-					"type": "attack",
-					"player": 0,
-					"attackers": [
-						{
-							"attacker": 2
-						},
-						{
 							"attacker": 1
 						},
 						{
-							"attacker": 9
-						}
-					]
-				},
-				{
-					"type": "pass",
-					"player": 0
-				},
-				{
-					"type": "attack",
-					"player": 0,
-					"attackers": [
-						{
-							"attacker": 2
-						},
-						{
-							"attacker": 1
-						},
-						{
-							"attacker": 9
+							"attacker": 3
 						}
 					]
 				},
@@ -18616,16 +18584,12 @@
 				}
 			],
 			"steps": [
-				"Attack with Hask, Master of the Yard, Double-Time Runner, Yard Recruit",
-				"Play At the Double on your Hask, Master of the Yard",
+				"Play Sergeant Hask",
+				"Play At the Double on your Sergeant Hask",
 				"Play Sergeant's Bellow",
+				"Attack with Shock Trooper, Drill Cadet, Ninth Legion Colossus, Sergeant Hask, Yard Recruit",
 				"Pass to let it resolve",
-				"Attack with Yard Recruit, Double-Time Runner, Hask, Master of the Yard",
-				"Pass to let it resolve",
-				"Play Drill Cadet",
-				"Attack with Double-Time Runner, Hask, Master of the Yard, Drill Cadet",
-				"Pass to let it resolve",
-				"Attack with Double-Time Runner, Hask, the Endless March, Drill Cadet",
+				"Attack with Hask, the Endless March, Shock Trooper, Ninth Legion Colossus",
 				"Pass to let it resolve"
 			]
 		},

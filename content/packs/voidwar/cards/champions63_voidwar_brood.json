@@ -1512,9 +1512,24 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "voidwar:puffball_mite"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "voidwar:spores"
+      }
+     ]
     }
    ],
-   "text": "Round Start: Give the strongest and weakest enemy 1 Spores each. Level up: Spread 4 Spores.",
+   "text": "Round Start: Spore the strongest and weakest enemy. A Spored one dies: Summon a Puffball Mite. Level up: 4 Spores.",
    "level_up": {
     "counter": "spores_spread",
     "at_least": 4,
@@ -1560,9 +1575,33 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "voidwar:puffball_mite"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "brood",
+       "everywhere": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "voidwar:spores"
+      }
+     ]
     }
    ],
-   "text": "Round Start: Give every enemy 1 Spores. Level up: Spread 14 Spores.",
+   "text": "Round Start: Spore every enemy. A Spored enemy dies: Summon a Mite, Brood Everywhere +1|+0. Level up: 14 Spores.",
    "level_up": {
     "counter": "spores_spread",
     "at_least": 14,
@@ -1633,9 +1672,33 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "voidwar:puffball_mite"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "with_subtype": "brood",
+       "everywhere": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "voidwar:spores"
+      }
+     ]
     }
    ],
-   "text": "Round Start: Give every enemy 1 Spores. When an enemy dies, give every enemy 1 Spores.",
+   "text": "Round Start: Spore every enemy. An enemy dies: Spore every enemy. Spored ones: Mite, Brood Everywhere +1|+0.",
    "subtypes": [
     "brood"
    ],

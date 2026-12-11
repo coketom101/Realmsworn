@@ -80,7 +80,10 @@
 ],
 [
 "press",
-"CREATE"
+"Make your own content",
+{
+"tooltip": true
+}
 ],
 [
 "press",

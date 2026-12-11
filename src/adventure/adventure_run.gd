@@ -17,6 +17,7 @@ const Ascent = preload("res://src/adventure/ascent.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
+const RunPacing = preload("res://src/adventure/run_pacing.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const GuestStars = preload("res://src/adventure/guest_stars.gd")
@@ -154,6 +155,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		"gold": max(0, int(begin.get("gold", 0)) + int(bonuses.get("start_gold", 0))), "powers": powers,
 		"revives": max(0, int(begin.get("revives", 0)) + int(bonuses.get("revives", 0))),
 		"rerolls": max(0, int(begin.get("rerolls", 0)) + int(bonuses.get("rerolls", 0))), "supports": [],
+		"regen": max(0, int(begin.get("regen", 0)) + int(bonuses.get("regen", 0))), "start_relics": relics.size(),
+		"vision": max(0, int(begin.get("vision", 0)) + int(bonuses.get("vision", 0))),
 		"position": "", "completed": [], "status": "map", "node": "", "offer": {}, "combat": {},
 		"log": [], "stats": {"wins": 0, "gold_earned": 0, "cards_added": 0, "cards_removed": 0,
 		"powers_gained": 0, "damage_taken": 0}}
@@ -170,6 +173,7 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	else:
 		state["map_nodes"] = adv.get("nodes", [])   # the run keeps its own map (see adventure())
 	cast_foes()
+	_cast_boss_pool()
 	GuestStars.place(self)   # one event stop may become the Wandering Star (guest stars)
 	_relic_start_bonuses()
 	# Bonus-star run effects (src/progression/star_effects.gd): items on gained cards and support champions, perks.
@@ -892,6 +896,17 @@ func cast_foes():
 	else:
 		state["map_nodes"] = copy
 
+# Mid-boss pools (src/adventure/run_pacing.gd): a content adventure's mid-bosses may be swapped, from the run seed,
+# for the mid-boss in the same place of a road of about the same difficulty. Once, at run start.
+func _cast_boss_pool():
+	if state.has("generated") or not db.adventures.has(str(state.get("adventure", ""))):
+		return
+	var adv = adventure()
+	var copy = adv.get("nodes", []).duplicate(true)
+	var seed_text = "%d|%s" % [int(state.get("seed", 0)), str(state.get("adventure", ""))]
+	if RunPacing.cast(db, adv, copy, seed_text) > 0:
+		state["map_nodes"] = copy
+
 # ---------- combat ----------
 # Builds the Combat.setup() config for the current battle node.
 func encounter_config():
@@ -945,6 +960,13 @@ func encounter_config():
 	for key in ["gems", "spell_mana", "hand", "board", "ai_weights"]:
 		if foe.has(key):
 			enemy[key] = foe[key].duplicate() if typeof(foe[key]) == TYPE_ARRAY else foe[key]
+	# Gentle openings (src/adventure/run_pacing.gd, enemy rules 7): early enemies on 1- and 2-star roads open with
+	# fewer cards. Event fights, guided runs and enemies with a hand of their own keep the normal four.
+	var is_fight = typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")
+	if enemy_tuning() >= RunPacing.OPENING_TUNING and not is_fight and not foe.has("hand") and not state.has("guided"):
+		var open = RunPacing.opening_cards(adv, str(n.get("type", "")), int(state["stats"].get("wins", 0)))
+		if open < RunPacing.NORMAL_HAND:
+			enemy["open_cards"] = open
 	# Enemy stats, effects and starting gems that grow with the powers you hold (off unless the adventure sets it).
 	var growth = enemy_power_growth()
 	if growth > 0.0:
@@ -1197,7 +1219,8 @@ func is_midboss(n):
 # easy to go through a Nightmare with any champion"): higher Nexus per stop type (NEXUS_MULT), more growth per thing
 # held, and enemy strength from powers held (THREAT) in every adventure, a harder one (NIGHTMARE_THREAT) in
 # Nightmares. Battles that started before it (saved mid-battle) keep version 1: state combat "enemy_tuning".
-const ENEMY_TUNING = 6
+# Version 7 (2026-12-11, run pacing): gentle enemy openings on 1- and 2-star roads (RunPacing.OPENINGS).
+const ENEMY_TUNING = 7
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the
@@ -1503,6 +1526,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		_log("Flawless victory: %d gold" % int(flawless_gold))
 	state["combat"] = {}
 	_log("Victory: " + current_node().get("name", "battle"))
+	_recover(won_node if typeof(state.get("fight")) != TYPE_DICTIONARY else null)
 	var won_type = won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else ""
 	for pw in state["powers"] + pet_powers() + season_powers():
 		if db.powers.has(pw):
@@ -2143,7 +2167,7 @@ func quest_progress(relic_id):
 	var done = int(state.get("quests", {}).get(relic_id, 0)) if typeof(state.get("quests")) == TYPE_DICTIONARY else 0
 	return [done, int(q.get("count", 1))]
 
-# Pick-time and after-battle bonuses of powers ({gold, heal, max_nexus, rerolls, revives}).
+# Pick-time and after-battle bonuses of powers ({gold, heal, max_nexus, rerolls, revives, regen, vision}).
 func _power_bonus(b):
 	var gold = int(b.get("gold", 0))
 	if gold > 0:
@@ -2158,6 +2182,10 @@ func _power_bonus(b):
 		state["rerolls"] = int(state.get("rerolls", 0)) + int(b["rerolls"])
 	if b.has("revives"):
 		state["revives"] = int(state.get("revives", 0)) + int(b["revives"])
+	if b.has("regen"):   # run pacing: Nexus health healed after every battle won
+		state["regen"] = max(0, int(state.get("regen", 0)) + int(b["regen"]))
+	if b.has("vision"):   # map fog: how many more steps ahead you see (src/adventure/map_fog.gd)
+		state["vision"] = max(0, int(state.get("vision", 0)) + int(b["vision"]))
 
 # ---------- upgrade stops ----------
 # Up to `count` different cards from the deck, each with `versions` different upgrade items that fit it
@@ -2977,6 +3005,24 @@ func heal_amount():
 	var amount = int(n.get("heal", adventure().get("healer_amount", 8))) + int(state.get("heal_bonus", 0)) + wayfarers().heal_bonus(n)
 	# Curse "heal_percent" (Cold Hearths): healers heal less; powers with run heal_percent heal more.
 	return max(0, int(round(amount * max(0.0, 1.0 + run_rule("heal_percent") / 100.0))))
+
+# Run pacing (src/adventure/run_pacing.gd): Regen heals after every battle won (not an event's fight), and a
+# mid-boss win gives back a share of the Nexus health lost, by the road's star level. Healing rules from curses and
+# powers (run heal_percent) apply to both.
+func _recover(won_node):
+	if won_node == null:
+		return
+	var scale = max(0.0, 1.0 + run_rule("heal_percent") / 100.0)
+	var regen = int(round(int(state.get("regen", 0)) * scale))
+	if regen > 0:
+		var got = heal_nexus(regen)
+		if got > 0:
+			_log("Regen: +%d Nexus health" % got)
+	if is_midboss(won_node) and not won_node.has("secret"):
+		var back = int(round(RunPacing.recovery_amount(adventure(), int(state["nexus"]), int(state["max_nexus"])) * scale))
+		var got = heal_nexus(back)
+		if got > 0:
+			_log("Recovered %d Nexus health after the boss" % got)
 
 func heal_nexus(amount):
 	var before = state["nexus"]

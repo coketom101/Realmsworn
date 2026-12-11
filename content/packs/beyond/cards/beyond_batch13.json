@@ -506,8 +506,18 @@
       "keywords": [
         "beyond:stampede"
       ],
-      "abilities": [],
-      "text": "Level up: Stampede has charged 3 times.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:wild_mustang"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Wild Mustang. Level up: Stampede has charged 3 times.",
       "champion": true,
       "level_up": {
         "counter": "stampedes",
@@ -535,19 +545,29 @@
       ],
       "abilities": [
         {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:wild_mustang"
+            }
+          ]
+        },
+        {
           "trigger": "on_attack",
           "effects": [
             {
               "op": "buff",
               "target": "attacking_allies",
-              "power": 0,
+              "power": 1,
               "health": 1,
-              "duration": "round"
+              "duration": "round",
+              "with_subtype": "beast"
             }
           ]
         }
       ],
-      "text": "Attack: Attacking allies also get +0|+1 this round. Level up: Stampede has charged 8 times.",
+      "text": "Round Start: Summon a Wild Mustang. Attack: Attacking Beasts get +1|+1 this round. Level up: 8 Stampedes.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -577,25 +597,36 @@
       ],
       "abilities": [
         {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:wild_mustang"
+            }
+          ]
+        },
+        {
           "trigger": "on_attack",
           "effects": [
             {
               "op": "buff",
               "target": "attacking_allies",
-              "power": 1,
+              "power": 2,
               "health": 1,
-              "duration": "round"
+              "duration": "round",
+              "with_subtype": "beast"
             },
             {
               "op": "grant_keyword",
               "target": "attacking_allies",
               "keyword": "overwhelm",
-              "duration": "round"
+              "duration": "round",
+              "with_subtype": "beast"
             }
           ]
         }
       ],
-      "text": "Attack: Attacking allies also get +1|+1 and Overwhelm this round.",
+      "text": "Round Start: Summon a Wild Mustang. Attack: Attacking Beasts get +2|+1 and Overwhelm this round.",
       "champion": true,
       "token": true,
       "art": {

@@ -205,6 +205,12 @@ func _guided_tick():
 			if ui.adventure_ui.token_walking:
 				later(10)
 				return
+			# a battle stop opens its enemy panel first (setting stop_preview, on by default): go in from there
+			var go = find("StopGo")
+			if go != null and go.is_visible_in_tree():
+				tap(go, "the stop panel's go button")
+				later(60)
+				return
 			var ring = find("GuidePoint")
 			var target = ring.targets()[0] if ring != null and not ring.targets().is_empty() else null
 			check(target != null, "the guide rings a stop on the map (%s)" % ui.run.state.get("position", "start"))

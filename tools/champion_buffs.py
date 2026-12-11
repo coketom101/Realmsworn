@@ -26,7 +26,30 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-from champion_buffs_list import PATCHES  # noqa: E402  (the buffs; this file is the machinery)
+from champion_buffs_list import PATCHES as BUFFS  # noqa: E402  (the buffs; this file is the machinery)
+from champion_identity_list import PATCHES as IDENTITY  # noqa: E402  (identity reworks, 2026-12-11)
+
+# Identity reworks (tools/champion_identity_list.py) replace whole fields (abilities, text, level_up, effects, deck
+# cards). Their "before" values are too long to write by hand, so `--stamp` stores each field's current value in
+# tools/champion_identity_before.json the first time a rework names it; after that they are checked like any buff.
+STAMPED = "<stamped>"
+STAMP_FILE = os.path.join(ROOT, "tools", "champion_identity_before.json")
+
+
+def _stamps():
+    return json.load(open(STAMP_FILE, encoding="utf-8")) if os.path.exists(STAMP_FILE) else {}
+
+
+def _resolve(patches, stamps):
+    out = []
+    for cid, path, before, after in patches:
+        if before == STAMPED:
+            before = stamps.get(cid, {}).get(path, STAMPED)
+        out.append((cid, path, before, after))
+    return out
+
+
+PATCHES = list(BUFFS) + _resolve(IDENTITY, _stamps())
 
 
 # ------------------------------------------------------------------------------------------------------- machinery
@@ -93,7 +116,7 @@ def _wording_rewrites():
 def _text_state(card, path, before, after):
     if path == "text":
         t = card.get("text", "")
-        if after in t and before not in t:
+        if t == after or (after in t and before not in t):
             return "done"
         return "todo" if before in t else "drift"
     if path == "level_text":
@@ -107,14 +130,23 @@ def _text_state(card, path, before, after):
         return "done" if after in box.get(key, []) else "todo"
     try:
         box, key = _walk(card, path)
-        cur = box[key]
+        if after == DELETE and key not in box:
+            return "done"
+        # A stamped key the card never had (a level-1 form with no abilities) counts as None.
+        cur = box.get(key) if isinstance(box, dict) else box[key]
     except (IndexError, KeyError, ValueError, TypeError):
         return "drift"
     return "done" if cur == after else ("todo" if cur == before else "drift")
 
 
+DELETE = "<delete>"   # an identity rework that takes a key away (a spell that no longer needs a target)
+
+
 def apply_one(card, path, before, after):
-    if path == "text":
+    if after == DELETE:
+        box, key = _walk(card, path)
+        box.pop(key, None)
+    elif path == "text":
         card["text"] = card["text"].replace(before, after)
     elif path == "level_text":
         card["text"] = LEVEL_RE.sub(lambda m: m.group(1) + str(after), card["text"], count=1)
@@ -165,7 +197,36 @@ def layout_of(raw, data):
     return {"indent": 1 if "\n \"" in raw else 2, "ensure_ascii": False}
 
 
+def stamp():
+    """Stores the current value of every field an identity rework names and that has no stamp yet."""
+    stamps = _stamps()
+    want = {}
+    for cid, path, before, after in IDENTITY:
+        if before == STAMPED and path not in stamps.get(cid, {}):
+            want.setdefault(cid, []).append((path, after))
+    n = 0
+    for f in content_files():
+        data = json.load(open(f, encoding="utf-8"))
+        for card in [e for kind in KINDS for e in data.get(kind, [])]:
+            for path, after in want.get(card.get("id"), []):
+                try:
+                    box, key = _walk(card, path)
+                    cur = box[key]
+                except (IndexError, KeyError, ValueError, TypeError):
+                    cur = None
+                if cur == after:
+                    continue
+                stamps.setdefault(card["id"], {})[path] = cur
+                n += 1
+    with open(STAMP_FILE, "w", encoding="utf-8", newline="\n") as out:
+        out.write(json.dumps(stamps, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+    print("%d fields stamped" % n)
+    return 0
+
+
 def main():
+    if "--stamp" in sys.argv:
+        return stamp()
     if "--list" in sys.argv:
         for p in PATCHES:
             print("%-40s %-28s %r -> %r" % p)

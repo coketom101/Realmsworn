@@ -137,8 +137,8 @@
       "description": "Xyra does not fight. She plants. A drift of her spores settles on an army and for a while nothing happens - and then everything blooms at once. Her elegant shape of teal and violet growths moves through the cloud untouched; it is, after all, her garden.",
       "playstyle": "control",
       "themes": [
-        "removal",
-        "death"
+        "swarm",
+        "removal"
       ],
       "difficulty": "intermediate",
       "starter_deck": "voidwar:starter_xyra",

@@ -10,7 +10,8 @@
       "description": "On rainy evenings when the sun still shines, a wedding procession of lanterns winds through the cedar woods. Tsubaki leads it in white. Those who follow the lights home find their sleeves smouldering by morning.",
       "playstyle": "control",
       "themes": [
-        "removal"
+        "removal",
+        "swarm"
       ],
       "difficulty": "intermediate",
       "starter_deck": "beyond:starter_tsubaki",

@@ -190,7 +190,8 @@ func setup(config):
 				elif c["type"] == "landmark":
 					place_landmark(p, id)
 		if not s.get("hand_exact", false):
-			for i in range(max(0, 4 - pl["hand"].size())):
+			# "open_cards": a smaller opening hand (AdventureRun gentle openings on low-star roads, RunPacing)
+			for i in range(max(0, clamp(int(s.get("open_cards", 4)), 1, 4) - pl["hand"].size())):
 				draw_card(p, true)
 	events = []   # a starting board does not trigger Summon abilities
 

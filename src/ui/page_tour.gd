@@ -174,9 +174,11 @@ func draw():
 	_place(panel, str(s.get("target", "")))
 	if ui.is_inside_tree():   # the page was just built: place the box again once its layout is done
 		var target_name = str(s.get("target", ""))
+		var held = weakref(panel)   # a weak hold: a lambda capturing a freed panel logs an engine error
 		ui.get_tree().process_frame.connect(func():
-			if is_instance_valid(panel):
-				_place(panel, target_name), CONNECT_ONE_SHOT)
+			var p = held.get_ref()
+			if p != null:
+				_place(p, target_name), CONNECT_ONE_SHOT)
 	var ring = CoachRing.new()
 	ring.name = "PageTourRing"
 	ring.names = [str(s.get("target", ""))]

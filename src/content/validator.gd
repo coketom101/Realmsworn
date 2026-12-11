@@ -626,7 +626,7 @@ func _power(p, extra):
 				_err("node_effect since must be 1 to 99")
 
 # Adventure power rules (src/adventure/adventure_run.gd "power rules").
-const POWER_BONUS_KEYS = ["gold", "heal", "max_nexus", "rerolls", "revives"]
+const POWER_BONUS_KEYS = ["gold", "heal", "max_nexus", "rerolls", "revives", "regen", "vision"]
 func _power_rules(p, extra):
 	for c in _ids_list(p.get("champions", []), "champions"):
 		if not _has(null, c, extra, "champions"):

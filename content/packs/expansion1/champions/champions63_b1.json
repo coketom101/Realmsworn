@@ -135,7 +135,7 @@
       "description": "Vexa runs the Bloodsand Arena. She picks who fights whom, and the crowd loves her for it. Every kill in a fight she called makes the crowd louder, and a loud crowd makes her fighters fearless.",
       "playstyle": "aggro",
       "themes": [
-        "removal",
+        "alt_win",
         "growth"
       ],
       "difficulty": "intermediate",
@@ -761,7 +761,7 @@
       "playstyle": "aggro",
       "themes": [
         "swarm",
-        "evasion"
+        "growth"
       ],
       "difficulty": "intermediate",
       "starter_deck": "expansion1:starter_hask",

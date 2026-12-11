@@ -1944,11 +1944,19 @@ func _score_balloon(c, p, e, target, depth, source):
 	return total
 
 # What a card's When summoned / When played effects are worth again (a Balloon of it popping).
+# A Balloon whose card makes Balloons of itself would score forever (Stack overflow in Battles > Simulation,
+# 2026-12-11): payoffs nest POP_NEST deep at most.
+const POP_NEST = 3
+var _popping = 0
 func _pop_payoff(c, p, card_id):
+	if _popping >= POP_NEST:
+		return 0.0
+	_popping += 1
 	var total = 0.0
 	for ab in c.card(card_id).get("abilities", []):
 		if typeof(ab) == TYPE_DICTIONARY and ab.get("trigger", "") in ["on_summon", "on_play"]:
 			total += _score_list(c, p, ab.get("effects", []), -1)
+	_popping -= 1
 	return total
 
 # Imprint / Sync: each target takes the stats and keywords of the strongest other ally that passes the filter.

@@ -3643,6 +3643,8 @@ var _peek_serial = 0
 # How much taller the top and bottom margins are than the Automatic edge space gives (Settings > Display "Screen
 # edge space" Medium or Large, or a phone's own safe area): the battle page takes it out of the hand strip.
 const HAND_STRIP_MIN = 40
+const UPRIGHT_FOLD_HAND = 1.3   # upright: the hand card grows this much while the lanes are folded
+const UPRIGHT_FOLD_BACK = 36.0   # ...and each back row grows by at most this
 const PHONE_HAND_CARD = Vector2(120, 168)       # the phone board's hand (on the 600 canvas: 160x224 on the PC scale)
 const PHONE_MULLIGAN_CARD = Vector2(140, 196)
 const PHONE_HAND_STRIP = 62

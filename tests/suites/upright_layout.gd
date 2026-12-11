@@ -61,7 +61,12 @@ func test_the_upright_battle_board():
 	ui.ai_enabled = true
 	ui._on_confirm_mulligan()
 	ui._refresh()
-	check(ui.BACK_H == ui.UPRIGHT_TABLE["back"] and ui.LANE_H == ui.UPRIGHT_TABLE["lane"], "the upright table's bands")
+	# with no fight on, the lanes fold: the hand cards grow and the back rows take part of the height (UI pass 11)
+	var t = ui.UPRIGHT_TABLE
+	var hand_gain = ui.PHONE_HAND_CARD.y * (ui.UPRIGHT_FOLD_HAND - 1.0)
+	check(ui.lanes_folded and ui.BACK_H > t["back"] and ui.LANE_H < t["lane"] and ui.LANE_H >= ui.PHONE_FOLDED_LANE, "the upright table's bands fold: %d / %d" % [ui.BACK_H, ui.LANE_H])
+	check(abs(2.0 * (ui.BACK_H + ui.LANE_H) + hand_gain - 2.0 * (t["back"] + t["lane"])) <= 2.0, "and the page keeps its height")
+	check(ui._board_part().phone_hand_card() == (ui.PHONE_HAND_CARD * ui.UPRIGHT_FOLD_HAND).round(), "the hand cards grow")
 	for n in ["UprightFoe", "UprightTable", "UprightMine"]:
 		check(_last(ui, n) != null, "the upright board has " + n)
 	var mine = _last(ui, "UprightMine")

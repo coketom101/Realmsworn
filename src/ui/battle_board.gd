@@ -473,6 +473,12 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 	return w
 
 # The phone hand strip: what the board leaves it, with the lanes' height while they are folded (UI pass 9).
+# The phone board's hand card: bigger upright while the lanes are folded (BattleScreen._fold_upright_lanes).
+func phone_hand_card() -> Vector2:
+	if Main.UITheme.upright and ui.lanes_folded:
+		return (Main.PHONE_HAND_CARD * Main.UPRIGHT_FOLD_HAND).round()
+	return Main.PHONE_HAND_CARD
+
 func phone_hand_strip() -> float:
 	var gain = 2.0 * (Main.PHONE_TABLE["lane"] - Main.PHONE_FOLDED_LANE) if ui.lanes_folded else 0.0
 	return Main.PHONE_HAND_STRIP + gain
@@ -557,7 +563,7 @@ func _fill_hand(box):
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if Main.UITheme.upright:
 		# upright: the hand lies whole under the table (the screen has the height), your row goes under it
-		holder.custom_minimum_size.y = Main.PHONE_HAND_CARD.y + Main.HAND_REST_Y + Main.UPRIGHT_HAND_FOOT
+		holder.custom_minimum_size.y = phone_hand_card().y + Main.HAND_REST_Y + Main.UPRIGHT_HAND_FOOT
 		holder.size_flags_vertical = Control.SIZE_FILL
 	box.add_child(holder)
 	# the hand stays risen through a redraw while the pointer is still on it (the old strip is laid out; the new is not yet)
@@ -571,7 +577,7 @@ func _fill_hand(box):
 	ui._hand_rise = rise
 	var card_size = ui.HAND_CARD if ui.game.phase != "mulligan" else (ui.HAND_CARD * 1.24).round()
 	if Main.UITheme.phone_battle:
-		card_size = Main.PHONE_HAND_CARD if ui.game.phase != "mulligan" else Main.PHONE_MULLIGAN_CARD   # phones: bigger cards to read and tap
+		card_size = phone_hand_card() if ui.game.phase != "mulligan" else Main.PHONE_MULLIGAN_CARD   # phones: bigger cards to read and tap
 	# astralab: with the pointer on the hand the whole hand rises to show the cards in full (the hovered one also
 	# lifts and grows); it sinks back once the pointer leaves
 	ui.hand_peek_px = max(0.0, card_size.y - (holder.custom_minimum_size.y - Main.HAND_REST_Y) - Main.HAND_PEEK_GAP)

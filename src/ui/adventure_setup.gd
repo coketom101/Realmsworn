@@ -186,7 +186,9 @@ func show():
 	# left panel shows, so that panel is left out
 	var upright = menus.upright_pages()
 	if upright:
-		col.custom_minimum_size.x = 0
+		# the page's whole width (UI pass 11: sized to its content it was a 300 px strip down the middle, and the
+		# champion list a single column of portraits)
+		col.custom_minimum_size.x = max(0.0, menus.page_w() - 24.0)
 	var cols = HBoxContainer.new()
 	cols.name = "SetupColumns"
 	cols.add_theme_constant_override("separation", 14)

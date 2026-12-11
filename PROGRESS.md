@@ -4461,6 +4461,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Map stop TRAVEL card on a sideways phone: it was placed before the page (a MarginContainer) fitted it inside the
   screen's edge margins, which then moved it down and right, so the bottom of the card ran off the screen. It is
   placed again whenever its veil moves. stop_popup_check sideways, upright and PC: 0 failures.
+- tools/tutorial_check.gd tapped the guided adventure's first battle stop again and again: the stop opens its
+  enemy panel first (setting stop_preview) and the tool never pressed its go button. It does now (PC and phone, 0
+  failures). The game itself was fine.
 - Also run clean: playtest.gd (PC and phone, full route), world_map_start_check, adventure_start_check (upright),
   relic_pick_check (upright), simulate_adventure at Ascent 20 with Oaths and story events. studio_drive's export
   steps reached Packs through the old CREATE button; they press the home rail's Create now (597 steps, 0 failures).

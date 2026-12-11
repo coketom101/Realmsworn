@@ -244,6 +244,9 @@ static func touch_on(settings, device_is_touch) -> bool:
 # 6.5 inch phone; the PC layout's touch buttons were 40 px of 800, about 20 dp). Battles keep the 800 canvas for now.
 # "auto" picks the phone layout on Android; "phone"/"pc" force one (Settings > Display "Layout").
 const PHONE_HEIGHT = 600
+# The making tools (studio, sandbox, packs) keep their dense PC layout on phones, on a canvas a little shorter than
+# the PC's 800 so their letters come out about a sixth bigger (UI pass 4, 2026-12-11; scroll_check them at 2400x1080).
+const PHONE_TOOL_HEIGHT = 680
 const PHONE_TEXT = 1.12
 const PHONE_BUTTON_H = 56
 static func phone_on(settings, device_is_phone) -> bool:

@@ -5,9 +5,10 @@ const GOLD = Color("#e2b85a")
 const GOLD_BRIGHT = Color("#f3d48a")
 const GOLD_DIM = Color("#9a7a3a")
 const GOLD_DEEP = Color("#6e5222")
+const CAPTION = Color("#c09c52")   # small spaced caps above groups (GOLD_DIM was too faint for words)
 const TEXT = Color("#ece6d6")
 const DIM = Color("#aab2cf")   # lifted 2026-12-11 (UI review): small captions on navy were too faint
-const FAINT = Color("#7881aa")
+const FAINT = Color("#8f98c0")   # lifted 2026-12-11 (UI pass 4): hints and counts read at a glance
 const LINE = Color("#1f2b5e")
 const LINE_BRIGHT = Color("#3a4a8c")
 # astralab-style page parts (measured from its screens, 2026-12-06): panel rims, button boxes, fields
@@ -446,7 +447,7 @@ static func upright_wrap(label):
 	return label
 
 # Small spaced caps label used above groups ("MODE", "COST", "FACTION").
-static func caption(label, color = GOLD_DIM):
+static func caption(label, color = CAPTION):
 	return heading(label, 13, color, 2, 700)
 
 # Underlined tab: gold text and a gold underline when active.

@@ -1493,6 +1493,8 @@ func fit_canvas():
 		UITheme.phone_battle = battle
 		theme = UITheme.build()
 	var tall = SettingsModel.PHONE_HEIGHT if pages or battle else SettingsModel.LAYOUT_SIZE.y
+	if UITheme.phone and not pages and not battle and screen != "combat":
+		tall = SettingsModel.PHONE_TOOL_HEIGHT   # studio, sandbox, packs: the PC layout, a little bigger
 	var changed = TouchInput.base_height != tall
 	TouchInput.base_height = tall
 	if not is_inside_tree() or not (UITheme.phone or changed):

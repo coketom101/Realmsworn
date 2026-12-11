@@ -4412,6 +4412,7 @@ band   kind    cards  items  made for it
 - Balanced enemies step: 1-2 star roads enemy stats/effects x1.3, 3-4 stars x1.1, 5-6 stars x1.07 (normal 97.9% -> 84.7%, mid 91.7% -> 87.5%, hardest 59.2% unchanged).
 - The Ascent (Thomas chose harder roads): a win at Ascent n opens the next level only on a road from Ascent.ROADS (3 stars to A5, 5 to A10, 7 to A15, Nightmares from A16). Nexus levels are percent now (A1 +10%, A7 +20% and units/effects +10%, A17 +30% and +10%; mutators `enemy_nexus_percent`, `enemy_power_percent`), A19 adds one more effect to the final boss only (`final_effects`), so a Nightmare's first mid-boss is no longer the wall at A19-20.
 - Report: docs/balance/ascent_bonds_phases_2026-12-11.md. Tests tests/suites/ascent.gd.
+
 ## Story event scene paintings (2026-12-11)
 - Every story event of tools/events_batch2.py (95: 62 base, 33 in the packs) has its own painted scene,
   art/scenes/<pack>--story_<key>.jpg (960 wide), instead of borrowing a regional painting. Prompts in

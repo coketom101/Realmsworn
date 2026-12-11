@@ -10,7 +10,7 @@
    "story": true,
    "event": {
     "text": "A pod half buried in glassy sand pulses a beacon. Something inside is still awake.",
-    "art": "region:starfall_2",
+    "art": "beyond:story_crash_beacon",
     "options": [
      {
       "label": "Answer the beacon (a power from the stars)",
@@ -41,7 +41,7 @@
    "story": true,
    "event": {
     "text": "Strange blue spores drift up from the crater where the enemy fell.",
-    "art": "region:starfall_2",
+    "art": "beyond:story_spore_bloom",
     "options": [
      {
       "label": "Breathe deep (+3 maximum Nexus health)",
@@ -70,7 +70,7 @@
    "story": true,
    "event": {
     "text": "An old master pours tea by a moonlit shrine. Every cup is a lesson, if you are patient.",
-    "art": "region:moonward_isles_3",
+    "art": "beyond:story_tea_ceremony",
     "options": [
      {
       "label": "Drink slowly (heal 8, upgrade a card)",
@@ -137,7 +137,7 @@
    "story": true,
    "event": {
     "text": "Villagers float paper lanterns on the water for those who fell today.",
-    "art": "region:moonward_isles_3",
+    "art": "beyond:story_paper_lanterns",
     "options": [
      {
       "label": "Float one for the fallen (heal 6)",
@@ -165,7 +165,7 @@
    "story": true,
    "event": {
     "text": "Stalls, music and a talent show. The student council invites you to take part.",
-    "art": "region:hikari_academy_4",
+    "art": "beyond:story_school_festival",
     "options": [
      {
       "label": "Enter the talent show (a rare power)",
@@ -198,7 +198,7 @@
    "story": true,
    "event": {
     "text": "Someone slipped a letter into your pack. It is signed only with a heart.",
-    "art": "region:hikari_academy_4",
+    "art": "beyond:story_love_letter",
     "options": [
      {
       "label": "Write back (a support champion joins you)",
@@ -227,7 +227,7 @@
    "story": true,
    "event": {
     "text": "Five strangers, one empty chair and a pot of gold. The dealer slides you a hand.",
-    "art": "region:ashfall_frontier_2",
+    "art": "beyond:story_poker_table",
     "options": [
      {
       "label": "Buy in (30 gold)",
@@ -278,7 +278,7 @@
    "story": true,
    "event": {
     "text": "The outlaw you just beat is on a poster nailed to a post. Dead or alive.",
-    "art": "region:ashfall_frontier_1",
+    "art": "beyond:story_wanted_poster",
     "options": [
      {
       "label": "Claim the bounty (45 gold)",
@@ -307,7 +307,7 @@
    "story": true,
    "event": {
     "text": "A medium beckons you into a parlour lit by one blue candle. The dead have something to say.",
-    "art": "region:gaslit_veil_3",
+    "art": "beyond:story_seance_parlour",
     "options": [
      {
       "label": "Sit at the table (take the curse Restless Dead: an epic relic)",
@@ -340,7 +340,7 @@
    "story": true,
    "event": {
     "text": "A lamplighter offers to walk you through the fog, for a price or a story.",
-    "art": "region:gaslit_veil_2",
+    "art": "beyond:story_fog_lamp",
     "options": [
      {
       "label": "Pay him (15 gold: heal 10)",
@@ -371,7 +371,7 @@
    "story": true,
    "event": {
     "text": "Golden scales stand in a silent hall. On one side, a feather. The other side waits for you.",
-    "art": "region:gilded_necropolis_4",
+    "art": "beyond:story_weighing_hall",
     "options": [
      {
       "label": "Place your heart on the scale",
@@ -422,7 +422,7 @@
    "story": true,
    "event": {
     "text": "Sand slides away from an hourglass taller than you. It is still running.",
-    "art": "region:gilded_necropolis_3",
+    "art": "beyond:story_sand_glass",
     "options": [
      {
       "label": "Turn it over (+1 revive token)",
@@ -450,7 +450,7 @@
    "story": true,
    "event": {
     "text": "A nest of warm drake eggs, and no mother in sight. For now.",
-    "art": "region:drake_clans_2",
+    "art": "beyond:story_egg_nest",
     "options": [
      {
       "label": "Take an egg (lose 3 Nexus health)",
@@ -497,7 +497,7 @@
    "story": true,
    "event": {
     "text": "The drake riders roast a whole boar over dragonfire and wave you over.",
-    "art": "region:drake_clans_4",
+    "art": "beyond:story_clan_feast",
     "options": [
      {
       "label": "Feast (heal 10)",
@@ -525,7 +525,7 @@
    "story": true,
    "event": {
     "text": "A mechanical fortune teller in a glass box. Insert coin. Receive destiny.",
-    "art": "region:hollow_carnival_3",
+    "art": "beyond:story_fortune_machine",
     "options": [
      {
       "label": "Insert a coin (10 gold)",
@@ -576,7 +576,7 @@
    "story": true,
    "event": {
     "text": "A barker with too many teeth holds out three rings. Everybody wins, he says. Nobody ever wins.",
-    "art": "region:hollow_carnival_1",
+    "art": "beyond:story_ring_toss",
     "options": [
      {
       "label": "Play (5 gold)",
@@ -621,7 +621,7 @@
    "story": true,
    "event": {
     "text": "A ripperdoc with steady hands and an unsteady licence offers upgrades, no questions asked.",
-    "art": "region:neon_verge_4",
+    "art": "beyond:story_black_clinic",
     "options": [
      {
       "label": "Get chrome (lose 3 maximum Nexus health: an epic power)",
@@ -658,7 +658,7 @@
    "story": true,
    "event": {
     "text": "Your foe dropped a glowing data shard. Someone will pay for what is on it.",
-    "art": "region:neon_verge_2",
+    "art": "beyond:story_data_shard",
     "options": [
      {
       "label": "Sell it (40 gold)",
@@ -686,7 +686,7 @@
    "story": true,
    "event": {
     "text": "A footprint the size of a lake, filled with clear rainwater and old bones.",
-    "art": "region:worldspine_2",
+    "art": "beyond:story_titan_footprint",
     "options": [
      {
       "label": "Drink from it (+4 maximum Nexus health)",
@@ -717,7 +717,7 @@
    "story": true,
    "event": {
     "text": "The mountain shrugs. Rocks thunder down the path just behind you.",
-    "art": "region:worldspine_3",
+    "art": "beyond:story_rockslide",
     "options": [
      {
       "label": "Dig out the buried cart (lose 2 Nexus health: an item and 20 gold)",

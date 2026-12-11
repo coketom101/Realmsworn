@@ -9,8 +9,9 @@ through the deck, which picks by region (the adventure's and the run's champions
   content/base/stops/events_batch2.json        nine base regions, wanderers, story threads, road moments, pacts
   content/packs/<pack>/stops/events_batch2.json  Worlds Beyond sets, the Astralab packs, Hellbreak, Forgotten
 
-Pictures: events reuse the regional paintings ("region:<slug>_<n>", art/regions) and the scene paintings
-(art/scenes); no new art. Fights copy the cards of an existing foe (content kind foes), so enemy lists stay under
+Pictures: every event has its own painted scene, art/scenes/<pack>--story_<key>.jpg (tools/art/event_scenes.py,
+2026-12-11); event() points `art` at it when the file exists, else at the regional painting it is given
+("region:<slug>_<n>", art/regions). A new event needs a SCENES row there and its picture. Fights copy the cards of an existing foe (content kind foes), so enemy lists stay under
 the card curve's enemy line.
 
 Re-run after editing the tables below: `python tools/events_batch2.py` (rewrites its own files only).
@@ -63,7 +64,10 @@ def foe_enemy(foe_id, nexus=12):
 
 
 def event(pack, key, name, region, text, options, art, **extra):
-    e = {"id": "%s:story_%s" % (pack, key), "kind": "event", "name": name, "region": region, "description": text,
+    eid = "%s:story_%s" % (pack, key)
+    if (ROOT / "art" / "scenes" / (eid.replace(":", "--") + ".jpg")).exists():
+        art = eid   # its own painted scene (tools/art/event_scenes.py), else the regional painting given
+    e = {"id": eid, "kind": "event", "name": name, "region": region, "description": text,
          "story": True, "event": {"text": text, "art": art, "options": options}}
     for k, v in extra.items():
         e[k] = v

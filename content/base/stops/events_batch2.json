@@ -10,7 +10,7 @@
    "story": true,
    "event": {
     "text": "A stone streaked with old oaths. Swear on it and the Reach remembers you, for better or worse.",
-    "art": "region:crimson_reach_2",
+    "art": "base:story_reach_blood_oath",
     "options": [
      {
       "label": "Swear to win (take the curse Stubborn Foes: an epic power, more pay at the end)",
@@ -47,7 +47,7 @@
    "story": true,
    "event": {
     "text": "A scarred old fighter sits by the road, sharpening a blade he no longer needs.",
-    "art": "region:crimson_reach_3",
+    "art": "base:story_reach_pit_fighter",
     "options": [
      {
       "label": "Ask him to teach you (upgrade a card)",
@@ -86,7 +86,7 @@
    "story": true,
    "event": {
     "text": "Stalls of iron and blood-red silk. Everything here was won in a fight, and is sold like it.",
-    "art": "region:crimson_reach_1",
+    "art": "base:story_reach_red_market",
     "options": [
      {
       "label": "Haggle (25 gold: choose a card, two copies)",
@@ -136,7 +136,7 @@
    "story": true,
    "event": {
     "text": "A Dominion officer counts heads at a checkpoint. Every head counted is a soldier for the march.",
-    "art": "region:iron_dominion_1",
+    "art": "base:story_dominion_conscription",
     "options": [
      {
       "label": "Lend them your banner (a support champion joins you)",
@@ -173,7 +173,7 @@
    "story": true,
    "event": {
     "text": "Old generals argue over a sand table. They will teach anyone who has already won a battle.",
-    "art": "region:iron_dominion_3",
+    "art": "base:story_dominion_war_college",
     "options": [
      {
       "label": "Take the strategy course (needs 2 wins: choose a power)",
@@ -208,7 +208,7 @@
    "story": true,
    "event": {
     "text": "A tax collector in black iron demands a tithe of every traveller: coin, or blood.",
-    "art": "region:iron_dominion_2",
+    "art": "base:story_dominion_iron_tithe",
     "options": [
      {
       "label": "Pay in coin (30 gold: he stamps your pass, +1 reroll)",
@@ -286,7 +286,7 @@
    "story": true,
    "event": {
     "text": "A frost giant sleeps under the snow, a sack of plunder tucked under one enormous arm.",
-    "art": "region:frostmere_2",
+    "art": "base:story_frost_sleeping_giant",
     "options": [
      {
       "label": "Tiptoe in for the sack (lose 3 Nexus health)",
@@ -369,7 +369,7 @@
    "story": true,
    "event": {
     "text": "A lake frozen smooth as glass shows you a stronger version of yourself.",
-    "art": "region:frostmere_4",
+    "art": "base:story_frost_ice_mirror",
     "options": [
      {
       "label": "Step through (lose 2 maximum Nexus health: upgrade two cards)",
@@ -409,7 +409,7 @@
    "story": true,
    "event": {
     "text": "A longhouse with the doors thrown open and a fire roaring. Strangers are guests until morning.",
-    "art": "region:frostmere_1",
+    "art": "base:story_frost_hearth_hall",
     "options": [
      {
       "label": "Rest by the fire (heal 10)",
@@ -443,7 +443,7 @@
    "story": true,
    "event": {
     "text": "A clerk buried in blueprints offers to register your deck as an invention, for a fee.",
-    "art": "region:gearhaven_3",
+    "art": "base:story_gear_patent_office",
     "options": [
      {
       "label": "File a patent (35 gold: choose an item, then another)",
@@ -482,7 +482,7 @@
    "story": true,
    "event": {
     "text": "A little brass automaton has lost its maker. It follows you, clicking hopefully.",
-    "art": "region:gearhaven_1",
+    "art": "base:story_gear_runaway_automaton",
     "options": [
      {
       "label": "Open it up (lose 2 Nexus health)",
@@ -535,7 +535,7 @@
    "story": true,
    "event": {
     "text": "Pipes hiss warm steam into tiled pools. A sign reads: Mechanics bathe free.",
-    "art": "steam_vent",
+    "art": "base:story_gear_steam_baths",
     "options": [
      {
       "label": "Oil your gear (20 gold: an item for your champion)",
@@ -567,7 +567,7 @@
    "story": true,
    "event": {
     "text": "A prophet smeared in ash reads the future in cinders. She only reads for those who give something up.",
-    "art": "region:cinderholt_2",
+    "art": "base:story_cinder_ash_prophet",
     "options": [
      {
       "label": "Burn a card (remove a card: a rare power)",
@@ -605,7 +605,7 @@
    "story": true,
    "event": {
     "text": "The smiths of Cinderholt hand a hammer to every traveller. Strike true and they make you something.",
-    "art": "region:cinderholt_3",
+    "art": "base:story_cinder_forge_trial",
     "options": [
      {
       "label": "Swing the hammer",
@@ -651,7 +651,7 @@
    "story": true,
    "event": {
     "text": "The bridge has burned. Stepping stones glow across a river of slow fire.",
-    "art": "region:cinderholt_4",
+    "art": "base:story_cinder_lava_crossing",
     "options": [
      {
       "label": "Jump the stones (lose 4 Nexus health: 45 gold found on the far bank)",
@@ -682,7 +682,7 @@
    "story": true,
    "event": {
     "text": "A witch stirs a pot that smells of rain and old coins. She wants something living for something lasting.",
-    "art": "region:hollowfen_2",
+    "art": "base:story_fen_bog_witch",
     "options": [
      {
       "label": "Give her a year (lose 3 maximum Nexus health: an epic relic)",
@@ -722,7 +722,7 @@
    "story": true,
    "event": {
     "text": "Little lights bob over the marsh, leading somewhere. They have never led anyone anywhere good. Probably.",
-    "art": "region:hollowfen_1",
+    "art": "base:story_fen_will_o_wisps",
     "options": [
      {
       "label": "Follow them",
@@ -764,7 +764,7 @@
    "story": true,
    "event": {
     "text": "A court of frogs in reed crowns is holding a trial. The defendant is a very small, very guilty newt.",
-    "art": "region:hollowfen_3",
+    "art": "base:story_fen_frog_court",
     "options": [
      {
       "label": "Speak for the defence (heal 6, the newt thanks you with a card)",
@@ -792,7 +792,7 @@
    "story": true,
    "event": {
     "text": "A bottle washes up with a map inside. The X sits on a rock you can see from here.",
-    "art": "region:saltspire_1",
+    "art": "base:story_salt_message_bottle",
     "options": [
      {
       "label": "Swim for it (lose 3 Nexus health: a rare relic)",
@@ -822,7 +822,7 @@
    "story": true,
    "event": {
     "text": "A ship's crew has tied up its captain. Both sides shout for you to settle it.",
-    "art": "region:saltspire_2",
+    "art": "base:story_salt_mutiny",
     "options": [
      {
       "label": "Side with the captain (a battle: she pays 40 gold and an item)",
@@ -888,7 +888,7 @@
    "story": true,
    "event": {
     "text": "A voice drifts over the water, sweet enough to forget the road. It knows your name.",
-    "art": "region:saltspire_4",
+    "art": "base:story_salt_siren_song",
     "options": [
      {
       "label": "Listen (take the curse Warded Champions: a rare relic and 30 gold)",
@@ -922,7 +922,7 @@
    "story": true,
    "event": {
     "text": "A star streaks low over the trees and lands somewhere close, still singing.",
-    "art": "region:starweald_2",
+    "art": "base:story_weald_falling_star",
     "options": [
      {
       "label": "Run to the crater (a power)",
@@ -949,7 +949,7 @@
    "story": true,
    "event": {
     "text": "A well that only fills at night. What you drop in comes back changed.",
-    "art": "region:starweald_3",
+    "art": "base:story_weald_moon_well",
     "options": [
      {
       "label": "Drop in a card (remove a card, then upgrade one)",
@@ -986,7 +986,7 @@
    "story": true,
    "event": {
     "text": "An astronomer maps the sky above the road. Your path, she says, is written there too.",
-    "art": "region:starweald_1",
+    "art": "base:story_weald_star_cartographer",
     "options": [
      {
       "label": "Ask her to read it (needs 3 powers: an epic power)",
@@ -1026,7 +1026,7 @@
    "story": true,
    "event": {
     "text": "A great grey wolf blocks the path, her cubs behind her. She is not angry. Yet.",
-    "art": "region:thornwild_2",
+    "art": "base:story_thorn_wolf_mother",
     "options": [
      {
       "label": "Stand your ground (a battle for a rare power)",
@@ -1095,7 +1095,7 @@
    "story": true,
    "event": {
     "text": "A man made of moss and branches offers to graft something wild onto you.",
-    "art": "region:thornwild_3",
+    "art": "base:story_thorn_green_man",
     "options": [
      {
       "label": "Accept the graft (+4 maximum Nexus health)",
@@ -1124,7 +1124,7 @@
    "story": true,
    "event": {
     "text": "The road vanishes into a maze of thorns. Something glitters at its heart.",
-    "art": "region:thornwild_1",
+    "art": "base:story_thorn_bramble_maze",
     "options": [
      {
       "label": "Push through (lose 3 Nexus health)",
@@ -1174,7 +1174,7 @@
    "story": true,
    "event": {
     "text": "A bard wants to put your journey in a song. He needs a better ending.",
-    "art": "event",
+    "art": "base:story_wandering_bard",
     "options": [
      {
       "label": "Tell him your story (heal 6, +15 gold from the crowd)",
@@ -1213,7 +1213,7 @@
    "story": true,
    "event": {
     "text": "Three paths, three small shrines. Each asks for something different.",
-    "art": "wayside_shrine",
+    "art": "base:story_crossroads_shrine",
     "options": [
      {
       "label": "The shrine of plenty (choose a card)",
@@ -1245,7 +1245,7 @@
    "story": true,
    "event": {
     "text": "A tinker's cart, pots clanking. She mends anything, even cards.",
-    "art": "healer",
+    "art": "base:story_travelling_tinker",
     "options": [
      {
       "label": "Mend a card (20 gold: upgrade a card)",
@@ -1283,7 +1283,7 @@
    "story": true,
    "event": {
     "text": "A soldier without a banner begs you not to tell anyone you saw her.",
-    "art": "event",
+    "art": "base:story_deserter",
     "options": [
      {
       "label": "Hire her (25 gold: a support champion joins you)",
@@ -1320,7 +1320,7 @@
    "story": true,
    "event": {
     "text": "A camp left in a hurry: a fire still warm, a pot still full, a pack still packed.",
-    "art": "healer",
+    "art": "base:story_abandoned_camp",
     "options": [
      {
       "label": "Eat and rest (heal 8)",
@@ -1348,7 +1348,7 @@
    "story": true,
    "event": {
     "text": "A stone face in a gate asks a riddle. Answer and it opens; fail and it bites.",
-    "art": "throne_room_door",
+    "art": "base:story_riddle_gate",
     "options": [
      {
       "label": "Answer it",
@@ -1397,7 +1397,7 @@
    "story": true,
    "event": {
     "text": "Tents full of wounded travellers. The surgeons are short of hands.",
-    "art": "healer",
+    "art": "base:story_field_hospital",
     "options": [
      {
       "label": "Help with the wounded (heal 6, +1 revive token in thanks)",
@@ -1435,7 +1435,7 @@
    "story": true,
    "event": {
     "text": "Coins glint at the bottom of an old well. Some wishes were bigger than others.",
-    "art": "whispering_pit",
+    "art": "base:story_old_well",
     "options": [
      {
       "label": "Toss in 15 gold and wish",
@@ -1487,7 +1487,7 @@
    "story": true,
    "event": {
     "text": "A duellist in a silver mask bows. One battle, no grudges, a prize for the winner.",
-    "art": "event",
+    "art": "base:story_masked_duellist",
     "options": [
      {
       "label": "Accept the duel (a battle for a champion's item and 25 gold)",
@@ -1550,7 +1550,7 @@
    "story": true,
    "event": {
     "text": "A grinning card sharp offers to swap one of your cards for one of his. No peeking.",
-    "art": "event",
+    "art": "base:story_card_sharp",
     "options": [
      {
       "label": "Swap (remove a card, then choose one of four)",
@@ -1587,7 +1587,7 @@
    "story": true,
    "event": {
     "text": "A line of pilgrims walks to a far shrine. They share what little they carry.",
-    "art": "frozen_shrine",
+    "art": "base:story_pilgrims",
     "options": [
      {
       "label": "Give them 20 gold (they pray for you: a rare power)",
@@ -1619,7 +1619,7 @@
    "story": true,
    "event": {
     "text": "A stranger with no shadow sits at your fire. He offers a gift that is not quite a gift.",
-    "art": "whispering_pit",
+    "art": "base:story_dark_bargain",
     "options": [
      {
       "label": "Take his gift (take the curse Iron Skin: a legendary power)",
@@ -1656,7 +1656,7 @@
    "story": true,
    "event": {
     "text": "Under a stone you find a third of a map. The rest must be out there somewhere.",
-    "art": "event",
+    "art": "base:story_torn_map_1",
     "options": [
      {
       "label": "Keep the piece (it may lead somewhere, +10 gold)",
@@ -1685,7 +1685,7 @@
    "story": true,
    "event": {
     "text": "A peddler is selling a scrap of old map. It fits yours exactly.",
-    "art": "event",
+    "art": "base:story_torn_map_2",
     "options": [
      {
       "label": "Buy it (15 gold)",
@@ -1725,7 +1725,7 @@
    "story": true,
    "event": {
     "text": "Two pieces of map, one landmark. You dig where the X falls.",
-    "art": "event",
+    "art": "base:story_torn_map_3",
     "options": [
      {
       "label": "Dig (an epic relic and 60 gold)",
@@ -1760,7 +1760,7 @@
    "story": true,
    "event": {
     "text": "A thin, clever-eyed stray follows you for a mile, then sits and stares at your pack.",
-    "art": "event",
+    "art": "base:story_stray_1",
     "options": [
      {
       "label": "Feed it (5 gold of food)",
@@ -1793,7 +1793,7 @@
    "story": true,
    "event": {
     "text": "The stray is back, tail wagging, something shiny in its mouth.",
-    "art": "event",
+    "art": "base:story_stray_2",
     "options": [
      {
       "label": "Take its gift (a relic)",
@@ -1828,7 +1828,7 @@
    "story": true,
    "event": {
     "text": "Your stray leads a whole pack out of the trees. They have adopted you, and they guard their own.",
-    "art": "event",
+    "art": "base:story_stray_3",
     "options": [
      {
       "label": "Run with the pack (+1 revive token, +3 maximum Nexus health)",
@@ -1857,7 +1857,7 @@
    "story": true,
    "event": {
     "text": "A smiling moneylender offers a purse. Pay me back when you can, he says. I will find you.",
-    "art": "throne_room_door",
+    "art": "base:story_debt_1",
     "options": [
      {
       "label": "Borrow (60 gold now)",
@@ -1885,7 +1885,7 @@
    "story": true,
    "event": {
     "text": "The moneylender's collector steps out of the shadows. He has found you, as promised.",
-    "art": "throne_room_door",
+    "art": "base:story_debt_2",
     "options": [
      {
       "label": "Pay him back (70 gold: he respects that, +1 reroll)",
@@ -1968,7 +1968,7 @@
    "story": true,
    "event": {
     "text": "Word has spread that you pay your debts. A merchant guild offers you their trust, and their stock.",
-    "art": "event",
+    "art": "base:story_debt_3",
     "options": [
      {
       "label": "Take their stock (choose a relic of four)",
@@ -1996,7 +1996,7 @@
    "story": true,
    "event": {
     "text": "A young champion blocks the road. They have heard of you, and want to see if the stories are true.",
-    "art": "event",
+    "art": "base:story_rival_1",
     "options": [
      {
       "label": "Fight (a battle for a rare power)",
@@ -2057,7 +2057,7 @@
    "story": true,
    "event": {
     "text": "Your rival is back, with new scars and a new deck. This time they will not leave.",
-    "art": "event",
+    "art": "base:story_rival_2",
     "options": [
      {
       "label": "Fight (a battle for an epic power and 40 gold)",
@@ -2121,7 +2121,7 @@
    "story": true,
    "event": {
     "text": "The battle is won. Something useful lies among what the enemy left behind.",
-    "art": "defeat",
+    "art": "base:story_road_spoils",
     "options": [
      {
       "label": "Search the field (a card)",
@@ -2149,7 +2149,7 @@
    "story": true,
    "event": {
     "text": "One of the enemy is still alive, too hurt to run. They look at you and wait.",
-    "art": "defeat",
+    "art": "base:story_road_wounded_foe",
     "options": [
      {
       "label": "Spare them (they tell you where their camp hid its gold: 30 gold)",
@@ -2178,7 +2178,7 @@
    "story": true,
    "event": {
     "text": "Night falls after the fight. Time for a fire, a meal, and a choice of how to spend the evening.",
-    "art": "healer",
+    "art": "base:story_road_camp",
     "options": [
      {
       "label": "Sleep (heal 8)",
@@ -2213,7 +2213,7 @@
    "story": true,
    "event": {
     "text": "A goat track runs straight up the cliff. Faster, if you do not fall.",
-    "art": "event",
+    "art": "base:story_road_shortcut",
     "options": [
      {
       "label": "Climb it (lose 3 Nexus health: 40 gold from a hermit's hidden cache)",
@@ -2242,7 +2242,7 @@
    "story": true,
    "event": {
     "text": "A peddler heard the fighting and came running. Business is business.",
-    "art": "event",
+    "art": "base:story_road_peddler",
     "options": [
      {
       "label": "Buy something sharp (30 gold: an item)",
@@ -2281,7 +2281,7 @@
    "story": true,
    "event": {
     "text": "Villagers who watched the fight come out singing. They bring bread and a little coin.",
-    "art": "event",
+    "art": "base:story_road_victory_song",
     "options": [
      {
       "label": "Join the song (heal 6, +10 gold)",
@@ -2304,7 +2304,7 @@
    "story": true,
    "event": {
     "text": "A coin lies heads-up in the mud where the enemy fell.",
-    "art": "event",
+    "art": "base:story_road_lucky_coin",
     "options": [
      {
       "label": "Flip it",
@@ -2348,7 +2348,7 @@
    "story": true,
    "event": {
     "text": "An old soldier watched your battle from the hill. She has notes.",
-    "art": "event",
+    "art": "base:story_road_old_soldier",
     "options": [
      {
       "label": "Listen (remove a card)",
@@ -2378,7 +2378,7 @@
    "story": true,
    "event": {
     "text": "A bird lands on your shoulder with a message: an ally on the road wants to join you.",
-    "art": "event",
+    "art": "base:story_road_messenger",
     "options": [
      {
       "label": "Send back yes (a support champion joins you)",
@@ -2409,7 +2409,7 @@
    "story": true,
    "event": {
     "text": "A merchant's wagon has lost a wheel in the ditch. The merchant looks at you hopefully.",
-    "art": "event",
+    "art": "base:story_road_broken_wagon",
     "options": [
      {
       "label": "Lift it out (lose 2 Nexus health: choose a relic)",
@@ -2441,7 +2441,7 @@
    "story": true,
    "event": {
     "text": "The enemy leader dropped a banner, a helm, a ring. Take one to remember the day.",
-    "art": "defeat",
+    "art": "base:story_road_trophy",
     "options": [
      {
       "label": "The banner (+2 maximum Nexus health)",
@@ -2478,7 +2478,7 @@
    "story": true,
    "event": {
     "text": "Rain pours down as the fight ends. A cave, or keep walking?",
-    "art": "event",
+    "art": "base:story_road_rain",
     "options": [
      {
       "label": "Shelter in the cave (heal 6, a card painted on the wall)",

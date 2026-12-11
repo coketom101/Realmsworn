@@ -10,7 +10,7 @@
    "story": true,
    "event": {
     "text": "A dead warship drifts past the front, its hangar doors open and its lights still blinking.",
-    "art": "region:void_war_2",
+    "art": "voidwar:story_derelict_cruiser",
     "options": [
      {
       "label": "Strip the armoury (lose 4 Nexus health: an epic relic)",
@@ -46,7 +46,7 @@
    "story": true,
    "event": {
     "text": "Three faction flags hang on one beacon. For one hour, nobody fires.",
-    "art": "region:void_war_3",
+    "art": "voidwar:story_truce_beacon",
     "options": [
      {
       "label": "Trade with all three sides (a power)",
@@ -72,7 +72,7 @@
    "story": true,
    "event": {
     "text": "Burning debris from a battle high above streaks down around your path.",
-    "art": "region:void_war_4",
+    "art": "voidwar:story_road_falling_wreck",
     "options": [
      {
       "label": "Dive for the cargo pod (lose 3 Nexus health: 40 gold)",

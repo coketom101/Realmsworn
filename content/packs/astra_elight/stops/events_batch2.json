@@ -10,7 +10,7 @@
    "story": true,
    "event": {
     "text": "Candles that never go out light a chapel of white stone. A knight keeps watch alone.",
-    "art": "region:order_of_the_eternal_light_2",
+    "art": "astra_elight:story_vigil_chapel",
     "options": [
      {
       "label": "Keep the vigil with him (heal 10, +1 revive token)",
@@ -42,7 +42,7 @@
    "story": true,
    "event": {
     "text": "Pilgrims of the Light hand out bread and blessings to anyone who fought well today.",
-    "art": "region:order_of_the_eternal_light_3",
+    "art": "astra_elight:story_road_alms",
     "options": [
      {
       "label": "Take the bread (heal 8)",

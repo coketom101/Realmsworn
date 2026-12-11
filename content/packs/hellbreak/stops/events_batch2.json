@@ -10,7 +10,7 @@
    "story": true,
    "event": {
     "text": "A neon sign flickers OPEN. Behind the counter, a demon with reading glasses buys and sells.",
-    "art": "region:hellbreak_2",
+    "art": "hellbreak:story_pawn_shop",
     "options": [
      {
       "label": "Pawn a card (remove a card, 30 gold)",
@@ -45,7 +45,7 @@
    "story": true,
    "event": {
     "text": "Fire breathes up through a crack in the asphalt where the demon fell.",
-    "art": "region:hellbreak_3",
+    "art": "hellbreak:story_road_hellcrack",
     "options": [
      {
       "label": "Reach in (lose 3 Nexus health: an epic power)",

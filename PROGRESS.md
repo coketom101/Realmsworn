@@ -4406,3 +4406,12 @@ band   kind    cards  items  made for it
 - Shown in the relic hover panel ("On the champion card: ..."), the relic picker and the champion page's signature slot. Expansion 1, Worlds Beyond, Astralab and own-pack champions have no half yet.
 - Tests tests/suites/relic_halves.gd.
 
+
+## Story event scene paintings (2026-12-11)
+- Every story event of tools/events_batch2.py (95: 62 base, 33 in the packs) has its own painted scene,
+  art/scenes/<pack>--story_<key>.jpg (960 wide), instead of borrowing a regional painting. Prompts in
+  tools/art/event_scenes.py (one hand-written scene per event + the region's land and style from region_art.py; Hikari
+  Academy in the anime style), list tools/art/art_list/event_scenes.csv. OpenAI medium 1536x1024, $3.31.
+- events_batch2.event() points `art` at the event's own picture when the file exists. Phone art pack: scenes are shrunk
+  to 768 wide (stage_project.MOBILE_WIDTH["scenes"], about +3.6 MB).
+- tests/test_event_scenes.py: every story event has a SCENES row, its picture and uses it; the csv is up to date.

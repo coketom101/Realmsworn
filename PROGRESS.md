@@ -4532,4 +4532,4 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 ## UI pass toward 10, part 7 (2026-12-11)
 - PC battle table: the back rows took 13 px from each lane (PC_TABLE back 141, lane 147; board cards 165x121, lane cards 219x135). Units sit in the back rows for most of a battle; 165 wide keeps the thumbnail picture tier at 1080p (176 tried: table redraw 1-2 ms slower than main). battle_fit_check (1920x1080, 1280x800, 1280x720 touch) and drag_check: 0 failures; battle_board_perf equal to main.
 - Game modes: picture tiles in a grid (ModeList, 2-3 columns by width, ModesScreen.mode_columns; buttons at each tile's foot) instead of wide rows with half the page empty; upright keeps one a row.
-- PC shop: wares may grow past full size (StopScreens.WARE_GROW_MAX 1.3, `_fit_row(..., top)`) into a page that has room. Reward card items read at body size on PC (icon 46, name 14, text 13).
+- PC shop: wares may grow past full size (StopScreens.WARE_GROW_MAX 1.3, `_fit_row(..., top)`) into a page that has room.

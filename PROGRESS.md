@@ -4482,3 +4482,6 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - src/adventure/map_fog.gd + setting `map_fog` (on): far stops show as UNKNOWN; sight 2 + run `vision` (levels 16 and 38); bosses and power stops always show. Only the real game draws it (main.fog_live for tools; tools/screenshot.gd `fog`).
 - src/progression/run_records.gd: play time, fastest clear, fewest rounds and feats per adventure (profile `run_records`).
 - Tests tests/suites/run_pacing.gd, run_records.gd.
+
+## Release 2.6.6 (2026-12-11)
+- main.VERSION and project.godot config/version 2.6.6, notes in docs/releases/2.6.6.md (with the SYSTEM_REQUIREMENTS.md "For release notes" block). Holds PRs 322-347: treasures for Hellbreak/Forgotten/Void War, Monthly button fix, Deck Bonds, 2-star tools, the Ascent, boss phases, distinct items/relics/4-stars/quest relics/two-half relics, Void War Balanced buffs, event scene paintings, phone art pack as plain WebP (97.7 -> ~81 MB with the scenes), run pacing/map fog/run records, champion big units, 16 champion identity reworks, bug sweep fixes, refactors 1-10 (big file splits, no behaviour change), Ascent/Bonds/phases balance.

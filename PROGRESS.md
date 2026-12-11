@@ -4559,3 +4559,7 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - PC support champion reward: on a wide page (content 1500+ px) each champion's column is wider (SUPPORT_COL_W_WIDE 420) under a picture of the champion (SupportBanner, SUPPORT_BANNER_H 210); the three columns were a small strip in an empty page.
 - Codex on a wide PC page: the entry's card or picture is 40% bigger (it was a small corner of an empty panel).
 - Side lists: names of 15 letters or more close up on PC too (COSMETICS (8 NEW) ended in "...").
+
+## UI pass toward 10, part 13 (2026-12-11)
+- Upright item rewards: one card a row with the item's picture and words beside it (RewardScreens._reward_grid 1 for items, _items_beside everywhere); the card grows to the row's share of the page.
+- Upright home: the rail is a tab bar of two rows (5 + 4) along the foot (HomeParts.Rail.bottom, UPRIGHT_BAR_ROW 64) instead of a side rail that took a fifth of the 600 px width; the picture panel takes the full width and its card fan is centred and bigger (CardFan centre_x/wide). Corner notices sit above the bar.

@@ -7,13 +7,20 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 
 const RAIL_W = 116
 const PHONE_RAIL_W = 112
+const UPRIGHT_BAR_ROW = 64   # upright phones: the rail is a tab bar of two rows this tall along the foot
 
 # The rail's dark strip with a thin gold edge on the right.
+# `bottom`: the upright phone's tab bar along the foot of the screen, its gold edge on top.
 class Rail extends Control:
+	var bottom = false
 	func _draw():
 		var r = Rect2(Vector2.ZERO, size)
 		draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, 0), r.end, Vector2(0, r.end.y)]),
 			PackedColorArray([Color(0.02, 0.03, 0.09, 0.94), Color(0.04, 0.05, 0.13, 0.90), Color(0.04, 0.05, 0.13, 0.90), Color(0.02, 0.03, 0.09, 0.94)]))
+		if bottom:
+			draw_line(Vector2(0, 0), Vector2(size.x, 0), Color(UITheme.GOLD, 0.45), 1.0)
+			draw_line(Vector2(0, 3), Vector2(size.x, 3), Color(UITheme.GOLD, 0.12), 1.0)
+			return
 		draw_line(Vector2(size.x - 1, 0), Vector2(size.x - 1, size.y), Color(UITheme.GOLD, 0.45), 1.0)
 		draw_line(Vector2(size.x - 4, 0), Vector2(size.x - 4, size.y), Color(UITheme.GOLD, 0.12), 1.0)
 

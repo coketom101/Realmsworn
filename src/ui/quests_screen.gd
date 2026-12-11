@@ -110,7 +110,8 @@ func _near_achievements(page, g, now):
 	var t = host.ui._add_label(head, "CLOSE TO DONE", 14)
 	Host.UITheme.caption(t)
 	var a = g.achievement_count("account")
-	host.ui._add_label(head, "achievements  %d / %d" % [a[0], a[1]], 12, Host.UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var count = ("achievements  %d / %d" if not host.upright_pages() else "%d / %d") % [a[0], a[1]]   # (600 wide: the number only)
+	host.ui._add_label(head, count, 12, Host.UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var gap = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(gap)
@@ -246,7 +247,7 @@ func _quest_row(box, id, now = -1):
 	bar.max_value = int(q["target"])
 	bar.value = g.progress(id)
 	col.add_child(bar)
-	host.ui._add_label(col, "%d / %d   -   %s" % [g.progress(id), int(q["target"]), _reward_text(q.get("reward", {}), q.get("champion", ""))], 12, Host.UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_reward_line(col, g.progress(id), int(q["target"]), q.get("reward", {}), q.get("champion", ""))
 	var buttons = VBoxContainer.new()
 	buttons.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(buttons)
@@ -260,6 +261,29 @@ func _quest_row(box, id, now = -1):
 		if now >= 0 and g.can_reroll(id, now):
 			var swap = host.ui._add_button(buttons, "Swap", _on_reroll.bind(id))
 			swap.tooltip_text = "Replace this quest with another one (%d swap%s left)." % [g.rerolls_left(q["period"]), "" if g.rerolls_left(q["period"]) == 1 else "s"]
+
+# Progress and rewards as icons with their amounts (UI pass 5: a line of grey words before), names on hover.
+const REWARD_ICONS = {"legend_xp": "level", "fragments": "shard", "wild_fragments": "shard", "star_crystals": "star",
+	"nova_crystals": "spark", "gemstones": "gem", "stardust": "spark", "pet_treats": "heart", "relics": "relic"}
+func _reward_line(col, done, target, r, champ):
+	var flow = HFlowContainer.new()
+	flow.name = "QuestReward"
+	flow.add_theme_constant_override("h_separation", 10)
+	flow.add_theme_constant_override("v_separation", 2)
+	flow.tooltip_text = _reward_text(r, champ)
+	col.add_child(flow)
+	host.ui._add_label(flow, "%d / %d" % [done, target], 12, Host.UITheme.DIM)
+	for k in r:
+		var pair = HBoxContainer.new()
+		pair.add_theme_constant_override("separation", 3)
+		pair.mouse_filter = Control.MOUSE_FILTER_PASS
+		flow.add_child(pair)
+		pair.add_child(Host.StatIcon.make(REWARD_ICONS.get(k, "star"), 14))
+		var amount = str(r[k].size()) if typeof(r[k]) == TYPE_ARRAY else str(int(r[k]))
+		var word = Host.REWARD_NAMES.get(k, k) if k != "legend_xp" else "XP"
+		if k == "relics":
+			word = "relic" if r[k].size() == 1 else "relics"
+		host.ui._add_label(pair, "%s %s" % [amount, word], 12, Host.UITheme.TEXT)
 
 func _reward_text(r, champ):
 	var parts = []

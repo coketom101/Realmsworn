@@ -5,7 +5,8 @@ extends RefCounted
 #
 #   round_end(game, side)  -> powers whose "round_end" abilities go off at the end of this round
 #   next_round(game, side) -> powers whose "round_start" abilities go off at the start of the next round
-#   phase(game, side)      -> {"at": health, "powers": [...]} for "nexus_half" abilities that have not fired yet
+#   phase(game, side)      -> {"at": health, "powers": [...]} for "nexus_half" abilities that have not fired yet and
+#                             the boss's sleeping second-phase powers ("phase": 2)
 #
 # Each list entry is {"id", "name", "text"}, one per power (a power with two abilities on the same trigger is listed
 # once). Conditions are checked as they will stand then: a round condition ("round_at_least", a compare on
@@ -28,9 +29,24 @@ static func phase(game, side) -> Dictionary:
 	if pl.get("half_fired", false):
 		return {}
 	var list = _gather(game, side, "nexus_half", 0)
+	for e in sleeping_phase(game, side):
+		if not list.any(func(x): return x["id"] == e["id"]):
+			list.append(e)
 	if list.is_empty():
 		return {}
 	return {"at": int(pl["max_nexus"]) / 2, "powers": list}
+
+# The boss's second-phase powers that are still asleep (power field "phase": 2, src/adventure/adventure_run.gd
+# boss_phase), each {"id", "name", "text", "may": false, "phase": true}.
+static func sleeping_phase(game, side) -> Array:
+	var out = []
+	if game == null or game.players[side].get("half_fired", false):
+		return out
+	for power_id in game.players[side].get("powers", []):
+		var source = game.db.ability_source(power_id)
+		if source != null and int(source.get("phase", 1)) > 1 and not out.any(func(x): return x["id"] == power_id):
+			out.append({"id": power_id, "name": str(source.get("name", power_id)), "text": str(source.get("text", "")), "may": false, "phase": true})
+	return out
 
 # Everything at once for the chip: {"round_end": [...], "next_round": [...], "phase": {...}}; empty when nothing.
 static func summary(game, side) -> Dictionary:
@@ -60,7 +76,10 @@ static func chip_text(s) -> String:
 				first = "%s: %s" % ["ROUND END" if key == "round_end" else "NEXT ROUND", str(e["name"]).to_upper()]
 			count += 1
 	if first == "":
-		return "AT %d HEALTH: %s" % [int(s["phase"]["at"]), str(s["phase"]["powers"][0]["name"]).to_upper()]
+		var said = str(s["phase"]["powers"][0]["name"]).to_upper()
+		if s["phase"]["powers"].any(func(e): return e.get("phase", false)):
+			said = "SECOND PHASE"
+		return "AT %d HEALTH: %s" % [int(s["phase"]["at"]), said]
 	return first if count <= 1 else "%s  +%d" % [first, count - 1]
 
 # The full list for the hover box and the inspect panel.
@@ -79,7 +98,7 @@ static func describe(s) -> String:
 	return "\n".join(PackedStringArray(lines))
 
 static func _line(e) -> String:
-	var t = "  %s: %s" % [e["name"], e["text"]]
+	var t = "  %s%s: %s" % ["Second phase, " if e.get("phase", false) else "", e["name"], e["text"]]
 	if e.get("may", false):
 		t += " (if its condition still holds)"
 	return t
@@ -94,6 +113,9 @@ static func _gather(game, side, trigger, rounds_ahead) -> Array:
 	for power_id in pl.get("powers", []):
 		var source = game.db.ability_source(power_id)
 		if source == null:
+			continue
+		# A boss's second-phase power sleeps until the phase (Combat._fire_powers): phase() lists it whole until then.
+		if int(source.get("phase", 1)) > 1 and not pl.get("half_fired", false):
 			continue
 		var n = int(copies.get(power_id, 0))
 		copies[power_id] = n + 1

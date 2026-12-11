@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "astra_torment:phase_throne_of_agony",
+      "name": "Throne of Agony",
+      "rarity": "legendary",
+      "text": "Second phase. Now: Your champions get +2|+2. Round End: Deal 1 to all enemies.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Malachar, King of Torment"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

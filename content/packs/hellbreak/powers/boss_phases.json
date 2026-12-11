@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "hellbreak:phase_compound_interest",
+      "name": "Compound Interest",
+      "rarity": "legendary",
+      "text": "Second phase. Now: Your champions get +2|+2. Round Start: Give every enemy 1 Debt.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Vaultmaw, the Debt Emperor"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_enemies",
+              "keyword": "hellbreak:debt",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

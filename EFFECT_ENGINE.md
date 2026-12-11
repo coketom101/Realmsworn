@@ -13,6 +13,7 @@ Content is never executed as code: values are small JSON expressions with a fixe
   - Side-wide: ally_blocks, you_heal (a heal effect healed something of yours; event_unit or -1 for the Nexus), card_drawn (not the opening hand or mulligan), card_discarded, card_created (Create, copies, Conjure), ally_forged, foreseen, landmark_destroyed, enemy_frostbitten.
 - Added in 0.23 (side-wide): card_played (you played a card; event_card, event_unit = the unit it put on the board or -1), enemy_plays (your opponent played a card, same info), enemy_draws (your opponent drew a card, not opening hands), enemy_overdraws (your opponent drew with a full hand).
 - Added in 0.17: nexus_half (powers and relics of the side whose Nexus first drops to half its maximum or less; once per battle). Use it for boss phases.
+- Boss phases (2026-12-10): a power with `"phase": 2` sleeps (Combat._fire_powers skips it) until its side's Nexus first falls to half; then its `nexus_half` abilities go off with the others and its other triggers work for the rest of the battle. Every final boss gets one (AdventureRun.boss_phase, tools/boss_phases.py).
 
 ## Conditions
 damage_is_noncombat, event_unit_is_champion, event_unit_has_keyword {keyword}, event_is_other (event unit is not the ability's source),

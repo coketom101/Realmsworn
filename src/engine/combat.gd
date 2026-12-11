@@ -3235,6 +3235,10 @@ func _fire_powers(p, trigger, info):
 		if source == null:
 			fail("Unknown power or relic: " + str(power_id))
 			continue
+		# Boss phases (2026-12-10): a power with "phase": 2 sleeps until this side's Nexus first falls to half
+		# (half_fired, set just before the nexus_half event), then wakes for the rest of the battle.
+		if int(source.get("phase", 1)) > 1 and not players[p].get("half_fired", false):
+			continue
 		var late_start = false
 		if sleepy:
 			var wake = int(wakes.get(db.power_kind(power_id), 0))

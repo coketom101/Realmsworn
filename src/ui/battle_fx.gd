@@ -112,7 +112,7 @@ static func snapshot(game):
 	return {"units": units, "lands": lands, "battle_phase": str(game.phase), "nexus": [game.players[0]["nexus"], game.players[1]["nexus"]],
 		"round": game.round_num, "over": game.phase == "over", "winner": game.winner,
 		"lost": [int(game.players[0].get("nexus_lost", 0)), int(game.players[1].get("nexus_lost", 0))],
-		"phase": [_phase_turned(game, 0), _phase_turned(game, 1)],
+		"phase": [_phase_turned(game, 0), _phase_turned(game, 1)], "phase_name": [_phase_name(game, 0), _phase_name(game, 1)],
 		"played": int(game.players[0]["counters"].get("cards_played_round", 0)), "token": [game.players[0]["attack_token"], game.players[1]["attack_token"]],
 		"hand": game.players[0]["hand"].duplicate(), "hand_n": [game.players[0]["hand"].size(), game.players[1]["hand"].size()],
 		"mana": [[game.players[0]["mana"], game.players[0]["gems"], game.players[0]["spell_mana"]],
@@ -125,10 +125,22 @@ static func _phase_turned(game, p) -> bool:
 	for id in game.players[p].get("powers", []):
 		var src = game.db.ability_source(id) if game.db != null else null
 		if src != null:
+			if int(src.get("phase", 1)) > 1:
+				return true
 			for ab in src.get("abilities", []):
 				if ab.get("trigger", "") == "nexus_half":
 					return true
 	return false
+
+# The name of the boss's second-phase power ("phase": 2) once its phase has come, for the SECOND PHASE banner; "".
+static func _phase_name(game, p) -> String:
+	if not game.players[p].get("half_fired", false) or game.db == null:
+		return ""
+	for id in game.players[p].get("powers", []):
+		var src = game.db.ability_source(id)
+		if src != null and int(src.get("phase", 1)) > 1:
+			return str(src.get("name", ""))
+	return ""
 
 # Which of your hand cards are new since the last render (drawn or created): indexes into the new hand.
 # Cards only ever join at the end, so the new ones are the ones left over after matching the old hand in order.
@@ -426,7 +438,7 @@ static func plan(before, after, events, level):
 			for st in out:
 				if st["anim"] == "nexus_hit" and int(st.get("side", -1)) == p:
 					when = max(when, float(st["at"]) + 0.2)
-			out.append({"anim": "phase", "at": when, "side": p})
+			out.append({"anim": "phase", "at": when, "side": p, "name": str(after.get("phase_name", ["", ""])[p])})
 	return out
 
 const REVEAL_LEAD = 0.7      # an enemy play shown in the middle before it lands (turn 0.18 s, then it is read)
@@ -814,6 +826,9 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				if is_instance_valid(porb):
 					Painted.play(layer, "boss_phase", _center_of(porb), at, {"seed": 77})
 					_quake(layer.get_parent(), 10.0, at + 0.1)
+				# a boss with a second-phase power says so across the table: SECOND PHASE and the power's name
+				if str(s.get("name", "")) != "":
+					_phase_banner(layer, str(s["name"]), at + 0.35, center)
 			"round":
 				if s.get("slide", false):
 					Painted.play(layer, "round_sweep", center if center != Vector2.ZERO else layer.get_viewport_rect().size / 2, at, {"seed": int(s["round"]),
@@ -1929,6 +1944,36 @@ static func _round_banner(layer, round_num, side, at, slide, center):
 	t.tween_property(b, "scale", Vector2.ONE, ROUND_BANNER * 0.5).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 	t.chain().tween_interval(ROUND_BANNER - 0.6)
 	t.chain().tween_property(b, "modulate:a", 0.0, 0.3)
+	t.chain().tween_callback(b.queue_free)
+
+# Boss phases (2026-12-10): the round banner's look in crimson, held a little longer so the new rule can be read.
+const PHASE_BANNER = 2.4
+static func _phase_banner(layer, power_name, at, center):
+	var b = Banner.new()
+	b.name = "PhaseBanner"
+	b.title = "SECOND PHASE"
+	b.subtitle = power_name.to_upper()
+	b.accent = Color("#ff5a4a")
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var vp = layer.get_viewport_rect().size
+	if center == Vector2.ZERO:
+		center = vp / 2
+	b.size = Vector2(min(680.0, vp.x - 24.0), 104)
+	b.global_position = center - b.size / 2
+	b.modulate.a = 0.0
+	layer.add_child(b)
+	b.pivot_offset = b.size / 2
+	b.scale = Vector2(1.15, 1.15)
+	b.spread = 0.0
+	var t = _tween(b)
+	t.tween_interval(at)
+	t.set_parallel(true)
+	t.tween_property(b, "modulate:a", 1.0, 0.15)
+	t.tween_property(b, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(b, "sweep", 1.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(b, "spread", 1.0, 0.6).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	t.chain().tween_interval(PHASE_BANNER - 0.6)
+	t.chain().tween_property(b, "modulate:a", 0.0, 0.35)
 	t.chain().tween_callback(b.queue_free)
 
 class Banner extends Control:

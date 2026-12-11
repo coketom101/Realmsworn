@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "forgotten:phase_one_more_round",
+      "name": "One More Round",
+      "rarity": "epic",
+      "text": "Second phase. Round Start: Draw 1. Allies you summon get +1|+1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Professor Hearthwell"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

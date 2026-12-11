@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "astra_rev:phase_last_revelation",
+      "name": "The Last Revelation",
+      "rarity": "legendary",
+      "text": "Second phase. Now: Your champions get +3|+3. Round Start: Your allies get +1|+1.",
+      "phase": 2,
+      "weight": 0,
+      "phase_bosses": [
+        "Eternus"
+      ],
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

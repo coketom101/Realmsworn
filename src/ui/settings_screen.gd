@@ -481,7 +481,7 @@ func _display(v):
 		var turn_row = _choices(v, "Screen", "screen_turn", SettingsModel.CHOICES["screen_turn"])
 		turn_row.name = "ScreenTurnRow"
 		if OS.has_feature("mobile"):
-			_hint(v, "Upright holds the phone tall for one hand: the battle stacks the enemy above your side and your hand sits under your thumb. Sideways is the wide table. Turn with the phone follows how you hold it.")
+			_hint(v, "Upright holds the phone tall for one hand: the battle stacks the enemy above your side and your hand sits under your thumb. Sideways is the wide table. Turn with the phone follows how you hold it. The Studio, Sandbox and Packs always turn sideways.")
 		else:
 			_hint(v, "On phones: upright (tall) or sideways (wide). On a PC the window's shape decides: a window taller than wide shows the upright layout.")
 	UITheme.caption(ui._add_label(v, "WINDOW", 13))

@@ -134,6 +134,8 @@ var screen = "menu":
 		var was = screen
 		screen = v
 		if PC_CANVAS.has(was) != PC_CANVAS.has(v) or (was == "combat") != (v == "combat"):
+			if SIDEWAYS_TOOLS.has(was) != SIDEWAYS_TOOLS.has(v) and profile != null:
+				_apply_orientation(profile.get("settings", {}), UITheme.phone)
 			_screen_changing = true
 			fit_canvas()   # the phone layout: battles and making tools on the 800 canvas, pages on the bigger phone one
 			_screen_changing = false
@@ -1537,8 +1539,14 @@ func _set_upright(on):
 # Android: turn the screen as Settings > Display "Screen" asks (sideways = landscape, upright = portrait, turn = with
 # the phone). A PC window keeps its shape: with the phone layout a window taller than wide is upright.
 var _orientation_applied = ""
+# The making tools (studio, sandbox, packs) are dense PC layouts that cannot be read 600 wide: on a phone they turn
+# the screen sideways while they show, whatever Settings > Display "Screen" says, and the setting comes back when
+# they close (UI pass 5, 2026-12-11: the upright studio was drawn 1280 wide at a quarter of its size).
+const SIDEWAYS_TOOLS = ["studio", "sandbox", "packs"]
 func _apply_orientation(settings, phone_now):
 	var turn = SettingsModel.screen_orientation(settings, phone_now)
+	if phone_now and SIDEWAYS_TOOLS.has(screen):
+		turn = "sideways"
 	if turn == _orientation_applied or not OS.has_feature("mobile"):
 		return
 	_orientation_applied = turn

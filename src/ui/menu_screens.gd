@@ -2408,7 +2408,7 @@ func show_battles():
 	if battles_tab == "puzzles":
 		if puzzles_screen == null:
 			puzzles_screen = load(PUZZLES_SCREEN).new(ui)
-		puzzles_screen.show(centred_column(page))
+		puzzles_screen.show(page)   # (picture tiles use the whole width)
 		ui.render_count += 1
 		return
 	if battles_tab == "history":

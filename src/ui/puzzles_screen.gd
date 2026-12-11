@@ -73,13 +73,15 @@ func show(page):
 	if shown.is_empty():
 		ui._add_label(list, "No puzzles match these filters.", 15, UITheme.DIM)
 		return
-	var w = ui.menus.page_w() - 24.0
-	var cell_w = w if UITheme.phone_pages else max(300.0, floor((w - 14.0) / 2.0))
-	var cell = Vector2(cell_w, 104 if not UITheme.phone_pages else 120)
+	# Picture tiles, as many across as the page holds (UI pass 5, 2026-12-11: one narrow row per puzzle left most of
+	# the page empty): the champion's picture, the puzzle's name, its difficulty and a solved mark; a tap plays it.
+	var cell = TILE_PHONE if UITheme.phone_pages else TILE
+	if ui.menus.upright_pages():   # two tiles fill the 600 wide page
+		cell.x = max(cell.x, floor((ui.menus.page_w() - 12.0 - 18.0) / 2.0))
 	var builds = []
 	for pz in shown:
 		builds.append(_cell.bind(pz, cell))
-	LazyList.grid(list, cell, builds, Vector2(14, 12), false)
+	LazyList.grid(list, cell, builds, Vector2(12, 12), false)
 
 func _chip(row, text, on, call):
 	var b = ui._add_button(row, text, call)
@@ -90,55 +92,72 @@ func _chip(row, text, on, call):
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return b
 
+const TILE = Vector2(196, 288)
+const TILE_PHONE = Vector2(184, 314)
 func _cell(parent, pz, cell):
 	var solved = Puzzles.is_solved(ui.profile, pz["id"])
-	var panel = PanelContainer.new()
-	panel.name = "PuzzleCell_" + pz["id"]
-	panel.custom_minimum_size = cell
+	var tile = Button.new()
+	tile.name = "PuzzlePlay_" + pz["id"]
+	tile.custom_minimum_size = cell
+	tile.clip_contents = true
+	tile.pressed.connect(ui.start_puzzle.bind(pz["id"]))
+	tile.set_meta("sfx", "confirm")
 	var edge = UITheme.GOOD if solved else UITheme.LINE_BRIGHT
-	panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.03, 0.05, 0.14, 0.95), Color(edge, 0.55), 1, 8))
-	parent.add_child(panel)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	panel.add_child(row)
+	var normal = UITheme.box(Color(0.03, 0.05, 0.14, 0.95), Color(edge, 0.7), 2, 10)
+	var hover = UITheme.box(Color(0.05, 0.07, 0.18, 0.95), UITheme.GOLD, 2, 10)
+	for st in ["normal", "focus", "disabled"]:
+		tile.add_theme_stylebox_override(st, normal)
+	for st in ["hover", "pressed", "hover_pressed"]:
+		tile.add_theme_stylebox_override(st, hover)
+	parent.add_child(tile)
 	var champ = ui.db.champions.get(pz["champion"], {})
 	var card_id = str(champ.get("card", ""))
-	var box = Control.new()
-	box.custom_minimum_size = Vector2(76, 76)
-	box.clip_contents = true
-	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(box)
+	var art_h = cell.y - (104.0 if not UITheme.phone_pages else 140.0)
 	if ui.db.cards.has(card_id):
 		var art = ui.CardWidget.new()
 		var info = ui._card_info(card_id)
 		info["art_only"] = true
 		art.setup(info)
-		art.set_anchors_preset(Control.PRESET_FULL_RECT)
+		art.position = Vector2(2, 2)
+		art.size = Vector2(cell.x - 4, art_h)
+		art.custom_minimum_size = art.size
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		box.add_child(art)
+		tile.add_child(art)
 	var col = VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 2)
-	row.add_child(col)
-	var title = ui._add_label(col, str(pz.get("name", "")), 15)
+	col.position = Vector2(10, art_h + 6)
+	col.size = Vector2(cell.x - 20, cell.y - art_h - 8)
+	col.add_theme_constant_override("separation", 1)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.add_child(col)
+	var name = str(pz.get("name", ""))
+	var parts = name.split(": ", true, 1)
+	var who = ui._add_label(col, parts[0] if parts.size() > 1 else str(champ.get("name", "")), 11, UITheme.CAPTION)
+	who.autowrap_mode = TextServer.AUTOWRAP_OFF
+	who.clip_text = true
+	who.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var title = ui._add_label(col, parts[1] if parts.size() > 1 else name, 15)
 	UITheme.heading(title, 15, UITheme.TEXT, 1, 700)
-	title.clip_text = true
-	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.max_lines_visible = 2
+	title.custom_minimum_size.y = 38
 	var d = int(pz.get("difficulty", 1))
 	var stars = "★".repeat(d) + "☆".repeat(3 - d)
-	var facts = "%s  %s  -  Enemy Nexus %d" % [stars, Puzzles.DIFFICULTY_NAMES.get(d, ""), int(pz["enemy"].get("nexus", 0))]
-	var f = ui._add_label(col, facts, 12, UITheme.GOLD_DIM)
+	var e = Puzzles.entry(ui.profile, pz["id"]) if ui.profile.get("puzzles", {}).has(pz["id"]) else {}
+	var state = "Solved" if solved else ("%d tries" % int(e.get("tries", 0)) if int(e.get("tries", 0)) > 0 else "Nexus %d" % int(pz["enemy"].get("nexus", 0)))
+	var f = ui._add_label(col, "%s  %s" % [stars, state], 12, UITheme.GOOD if solved else UITheme.GOLD)
+	f.autowrap_mode = TextServer.AUTOWRAP_OFF
+	f.tooltip_text = Puzzles.DIFFICULTY_NAMES.get(d, "")
 	var sym = UITheme.symbols()
 	if sym != null:
 		f.add_theme_font_override("font", sym)
-	var e = Puzzles.entry(ui.profile, pz["id"]) if ui.profile.get("puzzles", {}).has(pz["id"]) else {}
-	var state = "Solved" if solved else ("%d tries" % int(e.get("tries", 0)) if int(e.get("tries", 0)) > 0 else "New")
-	ui._add_label(col, "%s  -  %s" % [str(champ.get("region", "")), state], 12, UITheme.GOOD if solved else UITheme.DIM)
-	var play = ui._add_button(row, "RETRY" if solved else "PLAY", ui.start_puzzle.bind(pz["id"]))
-	play.name = "PuzzlePlay_" + pz["id"]
-	UITheme.primary(play)
-	play.custom_minimum_size = Vector2(92, 40)
-	play.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for l in [who, title, f]:
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if solved:   # a green tick in the picture's corner
+		var tick = ui._add_label(tile, "✓", 22, UITheme.GOOD)
+		if sym != null:
+			tick.add_theme_font_override("font", sym)
+		tick.position = Vector2(cell.x - 34, 6)
+		tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func refresh():
 	ui.menus.show_battles()

@@ -4517,3 +4517,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Upright events, healers and traders: the scene picture fills the top and the story panel sits at the bottom, sized to its words (stop_screens._scene_side_panel).
 - Settings: an explanation longer than 110 letters shows its first sentence and a gold "More" that opens the rest in place (settings_screen._hint, hint_short).
 - Enemy AI: a Balloon whose card makes Balloons scored forever (Stack overflow in Battles > Simulation "all", also on main); AIPlayer._pop_payoff nests POP_NEST (3) deep at most.
+
+## UI pass toward 10, part 5 (2026-12-11)
+- Phones: the studio, sandbox and packs turn the screen sideways while they show (main.SIDEWAYS_TOOLS in _apply_orientation, Android only); the upright studio was drawn 1280 wide at a quarter of its size. The Screen setting's hint says so.
+- Battles > Puzzles: picture tiles (champion art, champion name, puzzle name, stars and the enemy Nexus or tries, a green tick when solved) in a grid as wide as the page; the whole tile is the PuzzlePlay_<id> button. Upright: two tiles fill the width.
+- Quests: progress and rewards are icons with amounts (QuestReward flow, StatIcon), the full words on hover; the upright "Close to done" header shows the count only.
+- Puzzles use the whole hub width (no centred column). Deckbuilder: every deck you can copy shows as picture tiles under your own ("START FROM A DECK", LazyList grid, enemy copies and repeated names left to the drop-down; CopyDeck_<id>); the upright header row wraps.

@@ -135,7 +135,14 @@ func reward_room() -> Vector2:
 	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
 	var w = ui._content_w() - Host.UITheme.glass().get_minimum_size().x - host.run_panel_room()
 	var h = page_h - m[1] - m[3] - Host.REWARD_PAGE_REST - (Host.PHONE_REWARD_REST + Host.PHONE_CHIP_REST if Host.UITheme.phone else 0) - (36 if ui.message != "" else 0)
+	if Host.UITheme.phone_pages and not Host.UITheme.upright:
+		# a sideways phone page has no run panel, map hint or second title row: the PC sum left the cards a third of
+		# the page and drew them at half size (UI pass 2026-12-11); its real rest is the title bar, the two prompt
+		# lines and the footer
+		h = page_h - m[1] - m[3] - SIDEWAYS_PHONE_REST - (36 if ui.message != "" else 0)
 	return Vector2(max(w, 200.0), max(h, 200.0))
+
+const SIDEWAYS_PHONE_REST = 252.0   # title bar 84, the title and prompt 66, footer 76, gaps
 
 # The row of choices of a reward at `scale`; the cards that the reveal flips are left in _reward_faces.
 # Upright (600 wide): three or four choices sit two a row in a grid (a row of four was a strip of tiny

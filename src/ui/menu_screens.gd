@@ -1072,7 +1072,9 @@ func _champion_nav(cols, id):
 	top.add_child(info)
 	var lvl = prog().level(id)
 	var xp = prog().xp_progress(id)
-	UITheme.heading(ui._add_label(info, "LEVEL %d" % lvl, 18), 18, Color.WHITE, 2, 800).name = "ChampionLevel"
+	var lv_label = ui._add_label(info, "LEVEL %d" % lvl, 18)
+	UITheme.heading(lv_label, 18, Color.WHITE, 2, 800).name = "ChampionLevel"
+	lv_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var bar = ProgressBar.new()
 	bar.name = "XpBar"
 	bar.max_value = max(1, xp[1])
@@ -1092,6 +1094,7 @@ func _champion_nav(cols, id):
 	if tier > 0:
 		var pl = ui._add_label(info, "%s PRESTIGE" % Prestige.tier_name(tier).to_upper(), 11)
 		pl.name = "NavPrestige"
+		pl.autowrap_mode = TextServer.AUTOWRAP_OFF   # (wrapped a word a line in the phone's narrow column)
 		UITheme.heading(pl, 11, PrestigeLook.colour(tier), 2, 700)
 	var sp = Control.new()
 	sp.custom_minimum_size.y = 6
@@ -1103,7 +1106,7 @@ func _champion_nav(cols, id):
 		b.set_meta("chip", true)   # phones: 48 px rows (seven 56 px buttons ran off a phone's screen)
 		b.flat = true
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size.y = 42 if UITheme.phone_pages else 40
+		b.custom_minimum_size.y = 38 if UITheme.phone_pages else 40   # (42 left a sideways phone page 20 px too tall)
 		var f = UITheme.display(700 if on else 500, 2)
 		if f != null:
 			b.add_theme_font_override("font", f)
@@ -1119,7 +1122,13 @@ func _champion_nav(cols, id):
 	var fill = Control.new()
 	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left.add_child(fill)
-	var swap = ui._add_button(left, "Swap champion", show_roster)
+	if UITheme.phone_pages:
+		return   # (phones: Swap sits under Play adventure in the card column; seven 48 px rows and Swap made the page
+		# 20 px taller than a sideways phone)
+	_swap_button(left)
+
+func _swap_button(parent):
+	var swap = ui._add_button(parent, "Swap champion", show_roster)
 	swap.name = "SwapChampion"
 	swap.set_meta("chip", true)
 	swap.custom_minimum_size.y = 44 if UITheme.phone_pages else 40
@@ -1148,7 +1157,9 @@ func _champion_page_upright(page, id, keep_detail):
 	head.add_child(info)
 	var lvl = prog().level(id)
 	var xp = prog().xp_progress(id)
-	UITheme.heading(ui._add_label(info, "LEVEL %d" % lvl, 18), 18, Color.WHITE, 2, 800).name = "ChampionLevel"
+	var lv_label = ui._add_label(info, "LEVEL %d" % lvl, 18)
+	UITheme.heading(lv_label, 18, Color.WHITE, 2, 800).name = "ChampionLevel"
+	lv_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var bar = ProgressBar.new()
 	bar.name = "XpBar"
 	bar.max_value = max(1, xp[1])
@@ -1168,6 +1179,7 @@ func _champion_page_upright(page, id, keep_detail):
 	if tier > 0:
 		var pl = ui._add_label(info, "%s PRESTIGE" % Prestige.tier_name(tier).to_upper(), 11)
 		pl.name = "NavPrestige"
+		pl.autowrap_mode = TextServer.AUTOWRAP_OFF   # (wrapped a word a line in the phone's narrow column)
 		UITheme.heading(pl, 11, PrestigeLook.colour(tier), 2, 700)
 	var gap = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1240,6 +1252,8 @@ func _champion_card_column(cols, id):
 	go.custom_minimum_size = Vector2(size.x, 56 if UITheme.phone_pages else 50)
 	go.disabled = why != ""
 	go.tooltip_text = why if why != "" else "Set out with this champion"
+	if UITheme.phone_pages:
+		_swap_button(right)
 
 # The champion card as it starts every adventure: with the items its levels and stars put on it.
 func _champion_card_with_items(id) -> String:
@@ -1498,7 +1512,9 @@ func _overview_section(body, id):
 		v.add_theme_constant_override("separation", 2)
 		p.add_child(v)
 		var big = ui._add_label(v, str(b[0]).to_upper(), 20)
-		UITheme.heading(big, 20 if not UITheme.upright else 14, b[2], 3 if not UITheme.upright else 1, 700)
+		UITheme.heading(big, 14 if UITheme.upright else (17 if UITheme.phone_pages else 20), b[2], 1 if UITheme.phone_pages else 3, 700)
+		big.clip_text = true   # a long word ("INTERMEDIATE") may not widen the page
+		big.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var small = ui._add_label(v, b[1], 13 if not UITheme.upright else 11, UITheme.DIM)
 		small.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1559,7 +1575,7 @@ func _bonus_tiles(parent, id, b):
 		tiles.append(["reroll", str(int(b["rerolls"])), "Rerolls", "%d reward reroll%s per adventure" % [int(b["rerolls"]), "" if int(b["rerolls"]) == 1 else "s"]])
 	if int(b.get("revives", 0)) > 0:
 		tiles.append(["revive", str(int(b["revives"])), "Revives", "%d revive%s: a lost battle can be fought again" % [int(b["revives"]), "" if int(b["revives"]) == 1 else "s"]])
-	grid.columns = 3 if UITheme.upright else tiles.size()
+	grid.columns = 3 if UITheme.phone_pages else tiles.size()   # (phones: two rows of three, six did not fit 1333)
 	for t in tiles:
 		var p = PanelContainer.new()
 		p.name = "Chip_" + t[0]
@@ -2130,7 +2146,9 @@ func _gameplan_tab(body, id):
 		col.add_theme_constant_override("separation", 2)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(col)
-		UITheme.heading(ui._add_label(col, str(line["title"]).to_upper(), 14), 14, UITheme.GOLD_BRIGHT, 1, 700)
+		var head = ui._add_label(col, str(line["title"]).to_upper(), 14)
+		UITheme.heading(head, 14, UITheme.GOLD_BRIGHT, 1, 700)
+		head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long relic name wraps inside its half of the row
 		var t = ui._add_label(col, str(line["text"]), 14, UITheme.TEXT)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var kws = ChampionGuide.keywords(db(), id)

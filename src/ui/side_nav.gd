@@ -138,6 +138,8 @@ static func row(ui, parent, text, on, callback, kid = false) -> Button:
 	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	b.clip_text = true
 	b.custom_minimum_size = Vector2(0, (36 if kid else 44) if UITheme.phone_pages else (32 if kid else 40))
+	if parent is HFlowContainer:
+		strip_button(b)   # a row in an upright strip or its foot is as wide as its words ("Champion page" showed "CH")
 	var f = UITheme.display(700 if on else 500, 2)
 	if f != null:
 		b.add_theme_font_override("font", f)

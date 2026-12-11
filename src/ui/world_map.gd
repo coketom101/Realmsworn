@@ -98,7 +98,8 @@ func show():
 		srow.add_theme_constant_override("separation", 6)
 		strip.add_child(srow)
 		_map_tabs(srow, shown)
-		_run_code_button(srow)
+		# RUN CODE goes up into the title bar, beside ADVENTURES: in the strip it was cut off at the right edge
+		_run_code_button(page.get_node("TitleBar").get_child(0))
 	else:
 		_map_tabs(page.get_node("TitleBar").get_child(0), shown)
 		_run_code_button(page.get_node("TitleBar").get_child(0))

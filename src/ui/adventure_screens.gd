@@ -1305,122 +1305,53 @@ func _walk_token_to(id) -> bool:
 	t.tween_callback(_enter_node.bind(id, false))
 	return true
 
-# ---------- reward choice ----------
+# The reward choice and draft pages live in res://src/ui/reward_screens.gd (loaded on first use); these forward to it.
+const REWARD_SCREENS = "res://src/ui/reward_screens.gd"
+var _rewards = null
+func _rewards_part():
+	if _rewards == null:
+		_rewards = load(REWARD_SCREENS).new(self)
+	return _rewards
+
 func show_reward():
-	var offer = run().state["offer"]
-	reward_pick = -1
-	var parts = _layout("Reward", true)
-	var main = parts[0]
-	var is_card = offer["kind"] in ["card", "loot"]
-	var prompts = {"card": "Choose a card: %d copies join your deck. Units come with an item." % AdventureRunScript.CARD_COPIES, "power": "Choose a power for the rest of this adventure.",
-		"item": "Choose an item. It stays on that card for the rest of this adventure.",
-		"upgrade": "Choose a card to upgrade. The upgrade stays on it for the rest of this adventure.",
-		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
-		"champion": "Choose a support champion. Their card and signature cards join your deck.",
-		"loot": "Boss treasure! Pick one to keep in your Treasure Vault for good. Carry one treasure into each adventure from a champion's Relics tab; one you own already gains a free level."}
-	if offer["kind"] == "item" and offer.get("target", "") == "champion":
-		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
-	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
-		prompts["champion"] = "Choose a support champion. Their card and signature cards join your deck, armed with items."
-	# Full-screen rewards (PoC feel, part 6): the choices have the whole page, big and centred, under a large title,
-	# with Reroll and Skip under them; the run panel waits behind the DECK button.
-	var above = Control.new()
-	above.name = "RewardAbove"
-	above.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	main.add_child(above)
-	var panel = PanelContainer.new()
-	panel.name = "RewardPanel"
-	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	main.add_child(panel)
-	var box = VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
-	panel.add_child(box)
-	main = box
-	var kinds = {"card": "Choose a card", "power": "Choose a power", "item": "Choose an item", "upgrade": "Choose an upgrade", "relic": "Choose a relic",
-		"champion": "Choose a support champion", "loot": "Boss loot"}
-	var title_size = 22 if UITheme.phone else 30   # phones: the choices need the height more than the title
-	var big = ui._add_label(box, kinds.get(offer["kind"], "Choose a reward").to_upper(), title_size)
-	big.name = "RewardTitle"
-	UITheme.heading(big, title_size, UITheme.GOLD_BRIGHT, 6 if not UITheme.upright else 2, 700)
-	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if UITheme.upright:   # 600 wide: a long title takes two lines
-		big.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 14 if UITheme.phone else 17, ui.PROMPT_COLOR)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if int(offer.get("gold_won", 0)) > 0:
-		# PoC: the battle's gold is named on its reward page
-		var gl = ui._add_label(main, "You also receive +%d gold" % int(offer["gold_won"]), 14 if UITheme.phone else 16, UITheme.GOLD_BRIGHT)
-		gl.name = "RewardGoldLine"
-		gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var gap = Control.new()
-	gap.custom_minimum_size.y = 4 if UITheme.phone else 14
-	main.add_child(gap)
-	if offer["kind"] == "champion":
-		gap.custom_minimum_size.y = 6
-	if offer["kind"] == "upgrade" and offer["options"].any(func(o): return AdventureRunScript.upgrade_versions(o).size() > 1):
-		prompts["upgrade"] = "Choose a card and one of its upgraded versions. It stays on that card for the rest of this adventure."
-		head.text = prompts["upgrade"]
-	# The choices are drawn as large as the page allows (0.37: three support champions, or three upgrades with two
-	# versions each, were taller or wider than a phone's page and took Reroll and Skip off the screen with them).
-	var room = reward_room()
-	if int(offer.get("gold_won", 0)) > 0:
-		room.y -= 26   # the gold line
-	if UITheme.phone and (offer["kind"] == "item" or (is_card and offer["options"].any(func(o): return run().offer_unit_item(o) != ""))):
-		room.y -= 60   # phones: the item lines under unit cards wrap, and a fit measures wrapped words short
-	var font = head.get_theme_font("font")
-	if font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
-		room.y -= 28   # the prompt takes a second line
-	var base = RewardFeel.MEDALLION if RewardFeel.uses_medallion(offer["kind"]) else REWARD_CARD
-	if _reward_grid(offer) > 0:   # upright: two (or one) a row, each with its share of the width and height
-		var per_row = _reward_grid(offer)
-		var rows = ceili(offer["options"].size() / float(per_row))
-		reward_grow = RewardFeel.grow(offer["kind"], per_row, Vector2(room.x, (room.y - 12.0 * (rows - 1)) / rows), base)
-	else:
-		reward_grow = RewardFeel.grow(offer["kind"], offer["options"].size(), room, base)
-	# the phone canvas draws everything a third bigger, so a reward may shrink further there and still read as well
-	var fit = _fit_row(func(scale, wrap): return _build_reward_row(main, offer, scale, wrap), room, REWARD_SCALE_MIN * (0.8 if UITheme.phone else 1.0))
-	reward_scale = fit[1]
-	var faces = _reward_faces
-	_reveal_rewards(offer, faces)
-	# the buttons sit in the page's footer beside the champion chip (PoC: SELECT at the foot of the page), where the
-	# choices' scroll list can never move them off the screen
-	var skip_row = HBoxContainer.new()
-	skip_row.name = "RewardButtons"
-	skip_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	skip_row.add_theme_constant_override("separation", 16)
-	page_footer().add_child(skip_row)
-	var left = int(run().state.get("rerolls", 0))
-	# PoC's foot (2026-12-08): SELECT takes the chosen one, REROLLS n beside it, Skip smaller
-	var sel = UITheme.primary(ui._add_button(skip_row, "SELECT", take_selected_reward))
-	sel.name = "RewardSelect"
-	sel.custom_minimum_size = Vector2(220, 56 if UITheme.phone_pages else 48)
-	sel.disabled = true
-	sel.tooltip_text = "Tap a choice, then Select (or tap it again)"
-	sel.visible = not run().state.has("guided")
-	reward_select = sel
-	var rb = ui._add_button(skip_row, "REROLLS %d" % left, _on_reroll)
-	rb.name = "RewardReroll"
-	rb.custom_minimum_size.x = 160
-	rb.disabled = run().why_cannot_reroll() != ""
-	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
-	var sk = ui._add_button(skip_row, "Skip", _on_reward.bind(-1))
-	sk.custom_minimum_size.x = 120
-	sk.flat = true
-	if UITheme.upright and UITheme.phone_pages:   # 600 wide: the three share the row
-		skip_row.add_theme_constant_override("separation", 8)
-		sel.custom_minimum_size.x = 170
-		rb.custom_minimum_size.x = 130
-		sk.custom_minimum_size.x = 80
-	if ui.girlfriend_on() and not offer["options"].is_empty():   # Girlfriend mode: Posy picks for you
-		var pick = ui._add_button(skip_row, "Pick for me ♥", pick_for_me)
-		pick.name = "PickForMe"
-		pick.custom_minimum_size.x = 180
-		pick.tooltip_text = "Let Posy choose. She likes the rarest one."
-	var below = Control.new()
-	below.name = "RewardBelow"
-	below.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	parts[0].add_child(below)
-	ui.render_count += 1
+	return _rewards_part().show_reward()
+
+func reward_room() -> Vector2:
+	return _rewards_part().reward_room()
+
+func _build_reward_row(parent, offer, scale, wrap):
+	return _rewards_part()._build_reward_row(parent, offer, scale, wrap)
+
+func arrival(card_id, extra = "") -> String:
+	return _rewards_part().arrival(card_id, extra)
+
+func arrival_note(card_id, extra = "") -> String:
+	return _rewards_part().arrival_note(card_id, extra)
+
+func synergy_names(card_id) -> String:
+	return _rewards_part().synergy_names(card_id)
+
+func _reveal_rewards(offer, faces):
+	return _rewards_part()._reveal_rewards(offer, faces)
+
+func reward_rarity(kind, id):
+	return _rewards_part().reward_rarity(kind, id)
+
+func _on_reroll():
+	return _rewards_part()._on_reroll()
+
+func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0, reward = false):
+	return _rewards_part()._support_offer(parent, champ_id, copies, on_press, items, scale, reward)
+
+func show_draft():
+	return _rewards_part().show_draft()
+
+func _on_draft_reroll():
+	return _rewards_part()._on_draft_reroll()
+
+func _on_draft(i):
+	return _rewards_part()._on_draft(i)
+
 
 const REWARD_CARD = Vector2(204, 286)    # a card, power or relic to choose at full size
 const REWARD_SCALE_MIN = 0.6
@@ -1433,242 +1364,6 @@ var reward_scale = 1.0                   # the size the last reward's choices we
 var reward_grow = 1.0                    # how much bigger than size 1 they were drawn on a roomy page (RewardFeel.grow)
 var _reward_faces = []
 
-# The room the reward choices have: Vector2(width, height), beside the run panel.
-func reward_room() -> Vector2:
-	var m = ui.edge_margins
-	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
-	var w = ui._content_w() - UITheme.glass().get_minimum_size().x - run_panel_room()
-	var h = page_h - m[1] - m[3] - REWARD_PAGE_REST - (PHONE_REWARD_REST + PHONE_CHIP_REST if UITheme.phone else 0) - (36 if ui.message != "" else 0)
-	return Vector2(max(w, 200.0), max(h, 200.0))
-
-# The row of choices of a reward at `scale`; the cards that the reveal flips are left in _reward_faces.
-# Upright (600 wide): three or four choices sit two a row in a grid (a row of four was a strip of tiny
-# medallions with one line of words each); 0 = one row as before.
-func _reward_grid(offer) -> int:
-	if not (UITheme.upright and UITheme.phone_pages):
-		return 0
-	if offer["kind"] in ["champion", "upgrade"] and offer["options"].size() >= 2:
-		return 1   # (support champions and upgrades with their versions are wide: one a row)
-	return 2 if offer["options"].size() >= 3 else 0
-
-func _build_reward_row(parent, offer, scale, wrap):
-	var row = HFlowContainer.new() if wrap else HBoxContainer.new()
-	if _reward_grid(offer) > 0:
-		row = GridContainer.new()
-		row.columns = _reward_grid(offer)
-		row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		wrap = true   # (the h_ and v_separation below)
-	else:
-		row.alignment = FlowContainer.ALIGNMENT_CENTER if wrap else BoxContainer.ALIGNMENT_CENTER
-	row.name = "RewardRow"
-	var gap = 34
-	if offer["kind"] == "champion":
-		gap = 16
-	elif offer["kind"] == "upgrade" and offer["options"].any(func(o): return AdventureRunScript.upgrade_versions(o).size() > 1):
-		gap = 18
-	gap = int(round(gap * lerp(0.4, 1.0, clamp(inverse_lerp(REWARD_SCALE_MIN, 1.0, scale), 0.0, 1.0))))
-	if wrap:
-		row.add_theme_constant_override("h_separation", gap)
-		row.add_theme_constant_override("v_separation", 12)
-	else:
-		row.add_theme_constant_override("separation", gap)
-	parent.add_child(row)
-	var is_card = offer["kind"] in ["card", "loot"]
-	var card = (REWARD_CARD * scale * reward_grow).round()
-	var icon = int(round(72 * scale))
-	var faces = []
-	last_support_panels = []
-	if RewardFeel.uses_medallion(offer["kind"]):
-		var box = (RewardFeel.MEDALLION * scale * reward_grow).round()
-		for i in range(offer["options"].size()):
-			var id = offer["options"][i]
-			var m = RewardFeel.PowerMedallion.new().setup(power_info(id), reward_rarity(offer["kind"], id), box)
-			m.name = "Medallion%d" % i
-			m.pressed.connect(_press_reward.bind(i))
-			m.set_meta("ref_source", id)
-			row.add_child(m)
-			_hover(m, power_face(id))
-			faces.append(m)
-		_reward_faces = faces
-		return row
-	for i in range(offer["options"].size()):
-		var id = offer["options"][i]
-		if offer["kind"] == "upgrade":
-			faces.append(_upgrade_offer(row, id, i, Callable(), (UPGRADE_CARD * scale).round(), true, icon, card))
-			continue
-		if offer["kind"] == "item":
-			faces.append(_item_offer(row, id["item"], id["card"], _press_reward.bind(i), card, "playable", icon))
-			continue
-		if offer["kind"] == "champion":
-			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), _press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale, true))
-			continue
-		var unit_item = run().offer_unit_item(id) if is_card and run() != null else ""
-		var info = ui._card_info(arrival(id, unit_item)) if is_card else power_info(id)
-		var detail = CardView.card_info(db(), id) if is_card else power_face(id)
-		var fits = synergy_names(id) if is_card else ""
-		if fits != "":
-			detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
-		var copies_now = run().card_copies(id) if is_card and run() != null else 1
-		var bonds = bond_note(id, copies_now) if is_card else ""
-		if bonds != "":
-			detail = "%s\n\n%s" % [bonds, detail]
-		var note = arrival_note(id, unit_item) if is_card else ""
-		if note != "":
-			detail = "%s\n\n%s" % [note, detail]
-		var holder = row
-		if unit_item != "" and db().items.has(unit_item):
-			# PoC (2026-12-08): the item a unit arrives with sits under its card, picture and words
-			holder = VBoxContainer.new()
-			holder.name = "RewardChoice%d" % i
-			holder.add_theme_constant_override("separation", 6)
-			row.add_child(holder)
-		var b = ui._card_widget(holder, info, "playable", card, false, _press_reward.bind(i), detail)
-		_hover(b, detail)
-		if holder != row:
-			_item_line(holder, unit_item, card.x, scale)
-		if fits != "":
-			_synergy_badge(b, scale)
-		if is_card and bond_tier_up(id, copies_now):
-			_bond_badge(b, scale)
-		faces.append(b)
-	_reward_faces = faces
-	_settle_labels(row)
-	return row
-
-# Under a reward card: the item it arrives with as a small picture, its name in its rarity's colour and its words.
-func _item_line(parent, item_id, width, scale):
-	var it = db().items[item_id]
-	var line = HBoxContainer.new()
-	line.name = "RewardItem"
-	line.add_theme_constant_override("separation", 6)
-	line.custom_minimum_size.x = width
-	line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	line.set_meta("ref_source", item_id)
-	parent.add_child(line)
-	item_icon(line, item_id, int(round(36 * clamp(scale, 0.7, 1.0))))
-	var words = VBoxContainer.new()
-	words.add_theme_constant_override("separation", 0)
-	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	line.add_child(words)
-	var nm = ui._add_label(words, str(it["name"]).to_upper(), 12)
-	UITheme.heading(nm, 12, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 1, 800)
-	nm.clip_text = true
-	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	nm.custom_minimum_size.x = max(90.0, width - 44.0)
-	line.tooltip_text = "%s: %s" % [it["name"], it.get("text", "")]
-	nm.tooltip_text = line.tooltip_text
-	if UITheme.phone_pages:
-		nm.clip_text = false
-		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two short lines read better than a cut name
-		nm.max_lines_visible = 2
-		nm.custom_minimum_size.x = max(nm.custom_minimum_size.x, 120.0)   # one long word per line at most
-		return   # phones: the name only (hold it for the words); the card keeps its height
-	var tx = ui._add_label(words, str(it.get("text", "")), 11, UITheme.DIM)
-	tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tx.max_lines_visible = 2
-	tx.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	tx.custom_minimum_size.x = max(60.0, width - 44.0)
-
-# An offered card as it will join the deck: a unit's own reward item (`extra`), the items its copies in the deck
-# already wear (items go on every copy) and bonus-star items (Discovery Star) on gained cards.
-func arrival(card_id, extra = "") -> String:
-	if run() == null:
-		return card_id
-	return run().arriving_card(card_id, [extra])
-
-# "Arrives with X (text)" for each item an offered card arrives with ("" when none).
-func arrival_note(card_id, extra = "") -> String:
-	var with = arrival(card_id, extra)
-	if with == card_id:
-		return ""
-	var lines = []
-	for it in db().items_on(with):
-		if not db().items_on(card_id).has(it) and db().items.has(it):
-			lines.append("Arrives with %s: %s" % [db().items[it]["name"], db().items[it].get("text", "")])
-	return "\n".join(PackedStringArray(lines))
-
-# The names of the run's synergy buckets an offered card fits ("" when it fits none).
-func synergy_names(card_id) -> String:
-	if run() == null:
-		return ""
-	var mine = run().run_synergies()
-	var names = []
-	for sid in Synergies.of_card(db(), card_id):
-		if mine.has(sid):
-			names.append(Synergies.name_of(db(), sid))
-	return ", ".join(PackedStringArray(names))
-
-# A small gold "SYNERGY" ribbon across the top of an offered card that fits the run's synergy buckets.
-func _synergy_badge(widget, scale = 1.0):
-	var tag = Label.new()
-	tag.name = "SynergyBadge"
-	tag.text = "SYNERGY"
-	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UITheme.heading(tag, max(9, int(round(11 * scale))), UITheme.GOLD_BRIGHT, 2, 800)
-	var st = StyleBoxFlat.new()
-	st.bg_color = Color(0.05, 0.04, 0.02, 0.85)
-	st.border_color = UITheme.GOLD_DIM
-	st.set_border_width_all(1)
-	st.set_corner_radius_all(4)
-	st.content_margin_left = 6
-	st.content_margin_right = 6
-	tag.add_theme_stylebox_override("normal", st)
-	tag.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	tag.position.y = -10
-	widget.add_child(tag)
-
-# The offered cards flip over the first time this offer is shown (again after a reroll, which makes a new offer).
-func _reveal_rewards(offer, faces):
-	var key = JSON.stringify(offer) + ":" + str(run().state.get("floor", 0)) + ":" + str(run().state.get("node", ""))
-	if key == revealed_offer:
-		last_reveal_plan = []
-		return
-	var rarities = []
-	for id in offer["options"]:
-		rarities.append(reward_rarity(offer["kind"], id))
-	last_reveal_plan = RewardReveal.plan(rarities, ui.effects_level())
-	if last_reveal_plan.is_empty() or not ui.is_inside_tree():
-		revealed_offer = key
-		return
-	revealed_offer = key
-	RewardReveal.hold(faces, last_reveal_plan)
-	RewardReveal.play(faces, last_reveal_plan, ui.sfx)
-
-# How rare an offered reward is: powers, relics and items carry a rarity; champions are legendary; a champion's
-# card is epic and other cards common.
-func reward_rarity(kind, id):
-	match kind:
-		"item", "upgrade":
-			return db().items.get(id["item"], {}).get("rarity", "common")
-		"champion":
-			return "legendary"
-		"card":
-			return "epic" if db().cards.get(id, {}).get("champion", false) else ("legendary" if db().cards.get(id, {}).get("loot", false) else "common")
-		"loot":
-			return "legendary"
-	var src = db().ability_source(id)
-	return src.get("rarity", "common") if src != null else "common"
-
-# Girlfriend mode's "Pick for me": the rarest choice, ties settled by the run's seed and stop (GirlfriendMode.auto_pick).
-func pick_for_me():
-	var offer = run().state["offer"]
-	var rarities = offer["options"].map(func(o): return reward_rarity(offer["kind"], o))
-	var i = GirlfriendModeScript.auto_pick(rarities, "%s:%s:%d" % [run().state.get("seed", 0), run().state.get("node", ""), int(run().state.get("rerolls", 0))])
-	if i < 0:
-		return
-	if ui.goals != null:
-		ui.goals.record_event({"gf_auto_picks": 1}, ui.local_now())
-	ui.message = GirlfriendModeScript.line("pick", int(run().state.get("stats", {}).get("wins", 0)))
-	_on_reward(i)
-
-func _on_reroll():
-	var ok = run().reroll()
-	ui.message = "" if ok else "No rerolls left."
-	ui.sfx("dice" if ok else "deny")
-	ui.save_run()
-	ui.show_run()
-
 # A support champion offer, PoC style (2026-12-08): one column per champion with its round portrait, name, synergy
 # and a card row for everything that joins your deck (cost, name, copies, rarity, the items it arrives with). Tap a
 # row to see that card big; tap the column to choose it, then SELECT (a second tap takes it). Same on PC and phones.
@@ -1676,222 +1371,6 @@ func _on_reroll():
 const SUPPORT_COL_W = 330
 const SUPPORT_ROW_H = 44
 var last_support_panels = []   # [{champion, cards: [shown card ids]}] of the last support screen, for tests
-
-func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0, reward = false):
-	var c = db().champions[champ_id]
-	var w = SUPPORT_COL_W   # the page is wide enough for three; only the height gives way (scale)
-	var panel = PanelContainer.new()
-	var st = UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.92), UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 12, 10)
-	st.content_margin_left = 12
-	st.content_margin_right = 12
-	st.content_margin_top = 10
-	st.content_margin_bottom = 12
-	panel.add_theme_stylebox_override("panel", st)
-	panel.name = "SupportPanel_%d" % last_support_panels.size()
-	panel.set_meta("support_champion", champ_id)
-	panel.custom_minimum_size.x = w
-	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	panel.tooltip_text = "Tap to choose %s, then Select" % c["name"]
-	# a tap (press and let go in about the same place) chooses it; a drag that scrolls the page does not
-	panel.gui_input.connect(func(e):
-		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
-			if e.pressed:
-				panel.set_meta("press_at", e.global_position)
-			elif panel.has_meta("press_at") and e.global_position.distance_to(panel.get_meta("press_at")) < 14.0:
-				panel.remove_meta("press_at")
-				on_press.call())
-	parent.add_child(panel)
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 8)
-	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(col)
-	var head = HBoxContainer.new()
-	head.add_theme_constant_override("separation", 10)
-	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(head)
-	var por = AdventureFeel.RoundPortrait.new().setup_round(str(db().art_file(c["card"])), 0, (52.0 if UITheme.phone else round(72 * clamp(scale, 0.7, 1.0))))
-	por.name = "SupportPortrait"
-	por.set_meta("zoom_card", c["card"])
-	por.pressed.connect(on_press)
-	head.add_child(por)
-	var names_col = VBoxContainer.new()
-	names_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	names_col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	names_col.add_theme_constant_override("separation", 0)
-	names_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	head.add_child(names_col)
-	var title = ui._add_label(names_col, c["name"].to_upper(), 15)
-	UITheme.heading(title, 15, UITheme.GOLD_BRIGHT, 2, 800)
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.custom_minimum_size.x = w - 120
-	var region = str(c.get("region", ""))
-	if region != "" and not UITheme.phone:
-		ui._add_label(names_col, region, 11, UITheme.DIM)
-	# Its synergy buckets; the ones it shares with your champion in gold.
-	var shared = run().support_fit(champ_id) if run() != null else []
-	var names = []
-	for sid in Synergies.of_champion(db(), champ_id):
-		names.append(Synergies.name_of(db(), sid))
-	if not names.is_empty():
-		var syn = ui._add_label(names_col if UITheme.phone else col, ("SYNERGY: " if not shared.is_empty() else "") + ", ".join(PackedStringArray(names)), 12,
-			UITheme.GOLD if not shared.is_empty() else UITheme.DIM)
-		syn.name = "SupportSynergy"
-		syn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		syn.custom_minimum_size.x = w - (110 if UITheme.phone else 24)
-		syn.max_lines_visible = 1 if UITheme.phone else 2
-		syn.tooltip_text = syn.text
-		syn.mouse_filter = Control.MOUSE_FILTER_PASS
-		syn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var list = VBoxContainer.new()
-	list.name = "SupportCards"
-	list.add_theme_constant_override("separation", 4)
-	list.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_child(list)
-	var champ_detail = "%s\n%s\n\n%dx champion card joins your deck.\n\n%s" % [c["name"], c.get("description", ""), copies, CardView.card_info(db(), c["card"])]
-	var face = _support_row(list, "SupportChampionCard", c["card"], c["card"], copies, [], champ_detail, w, reward)
-	var shown = []
-	for id in c.get("support_cards", []):
-		if not db().cards.has(id):
-			continue
-		var with = []
-		for pair in items:
-			if pair[0] == id and db().items.has(pair[1]):
-				with.append(pair[1])
-		var card_id = id
-		for it in with:
-			var armed = db().with_item(card_id, it)
-			if armed != "":
-				card_id = armed
-		shown.append(card_id)
-		var lines = []
-		for it in with:
-			lines.append("Item: %s - %s" % [db().items[it]["name"], db().items[it]["text"]])
-		var detail = "%s\n%s\n\n%s" % [db().cards[id]["name"], CardView.join_lines(lines) if not lines.is_empty() else "No item.", CardView.card_info(db(), card_id)]
-		_support_row(list, "SupportCard_%d" % (shown.size() - 1), id, card_id, 1, with, detail, w, reward)
-	last_support_panels.append({"champion": champ_id, "cards": shown})
-	return panel
-
-# One card row of a support column: the mana cost in a gem, the name, how many copies join, the items it arrives
-# with as hexagons and a rarity mark. A click opens the card big (with its items). On touch in a reward the tap is
-# left to the column, which chooses it (its gui_input sees the tap too), and a hold opens the card big (meta
-# zoom_card): the rows fill most of the column, so every tap on it also covered the page with the big card (bug
-# sweep 2026-12-11, reward_tap_check).
-func _support_row(list, row_name, base_id, card_id, copies, with, detail, w, reward = false):
-	var card = db().cards.get(base_id, {})
-	var b = Button.new()
-	b.name = row_name
-	b.custom_minimum_size = Vector2(w - 24, SUPPORT_ROW_H - (4 if UITheme.phone else 0))
-	b.set_meta("zoom_card", card_id)
-	b.set_meta("compact", true)
-	b.tooltip_text = detail
-	b.pressed.connect(func():
-		if not (reward and TouchInput.is_touch()):
-			ui.open_card_zoom(ui._card_info(card_id)))
-	var st = UITheme.box(Color(0.06, 0.08, 0.2, 0.95), Color(UITheme.GOLD, 0.22), 1, 8)
-	var hot = st.duplicate()
-	hot.border_color = UITheme.GOLD
-	for s in ["normal", "pressed", "focus"]:
-		b.add_theme_stylebox_override(s, st)
-	b.add_theme_stylebox_override("hover", hot)
-	b.add_theme_stylebox_override("hover_pressed", hot)
-	list.add_child(b)
-	_hover(b, detail)
-	var info = ui._card_info(card_id)
-	b.mouse_entered.connect(func(): ui._show_inspect(detail, b, info))   # the card big beside the row, with its items
-	b.mouse_exited.connect(ui._hide_inspect)
-	var row = HBoxContainer.new()
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = 6
-	row.offset_right = -8
-	row.add_theme_constant_override("separation", 8)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(row)
-	var gem = Label.new()
-	gem.text = str(int(card.get("cost", 0)))
-	gem.custom_minimum_size = Vector2(30, 30)
-	gem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	gem.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	gem.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	gem.add_theme_stylebox_override("normal", UITheme.box(Color("#2a55c8"), Color("#9fc4ff"), 2, 15))
-	gem.add_theme_font_size_override("font_size", UITheme.fs(15))
-	gem.add_theme_color_override("font_color", Color.WHITE)
-	row.add_child(gem)
-	var nm = Label.new()
-	nm.text = str(card.get("name", base_id))
-	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	nm.clip_text = true
-	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	nm.add_theme_font_size_override("font_size", UITheme.fs(14))
-	nm.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT if card.get("champion", false) else UITheme.TEXT)
-	row.add_child(nm)
-	for it in with:
-		var ic = item_icon(row, it, 26)
-		if ic != null:
-			ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if copies > 1:
-		var x = Label.new()
-		x.text = "x%d" % copies
-		x.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		x.add_theme_font_size_override("font_size", UITheme.fs(14))
-		x.add_theme_color_override("font_color", UITheme.GOLD)
-		row.add_child(x)
-	var rarity = "champion" if card.get("champion", false) else str(card.get("rarity", "common"))
-	var mark = Label.new()
-	mark.text = "\u2b22"
-	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	mark.add_theme_font_override("font", UITheme.symbols())
-	mark.add_theme_font_size_override("font_size", UITheme.fs(16))
-	mark.add_theme_color_override("font_color", UITheme.GOLD if rarity == "champion" else RARITY_COLORS.get(rarity, UITheme.DIM))
-	mark.tooltip_text = rarity.capitalize()
-	row.add_child(mark)
-	return b
-
-# ---------- draft ----------
-func show_draft():
-	var d = run().state["draft"]
-	var parts = _layout("Draft")
-	var main = parts[0]
-	var head = ui._add_label(main, "Pick a card for your deck.  %d pick%s left." % [int(d["left"]), "" if int(d["left"]) == 1 else "s"], 18, ui.PROMPT_COLOR)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var gap = Control.new()
-	gap.custom_minimum_size.y = 30
-	main.add_child(gap)
-	var row = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 34 if not (UITheme.upright and UITheme.phone_pages) else 12)
-	main.add_child(row)
-	var hint = run().draft_suggest()
-	for i in range(d["options"].size()):
-		var id = d["options"][i]
-		var detail = CardView.card_info(db(), id)
-		var holder = VBoxContainer.new()
-		holder.add_theme_constant_override("separation", 6)
-		row.add_child(holder)
-		var b = ui._card_widget(holder, ui._card_info(id), "playable", Vector2(164, 230) if UITheme.phone else Vector2(204, 286), false, _on_draft.bind(i), detail)
-		_hover(b, detail)
-		var note = ui._add_label(holder, "SUGGESTED" if i == hint else " ", 11)
-		UITheme.heading(note, 11, UITheme.GOLD_DIM, 2, 700)
-		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var foot = HBoxContainer.new()
-	foot.alignment = BoxContainer.ALIGNMENT_CENTER
-	main.add_child(foot)
-	var rr = ui._add_button(foot, "Reroll the offer (%d left)" % int(run().state.get("rerolls", 0)), _on_draft_reroll)
-	rr.disabled = int(run().state.get("rerolls", 0)) <= 0
-	ui.render_count += 1
-
-func _on_draft_reroll():
-	if run().draft_reroll():
-		ui.sfx("dice")
-		ui.save_run()
-	ui.show_run()
-
-func _on_draft(i):
-	ui.sfx("draw")
-	run().draft_pick(i)
-	ui.save_run()
-	ui.show_run()
 
 # ---------- defeat with a revive left ----------
 func show_defeated():
@@ -2136,102 +1615,71 @@ func _on_upgrade(i, v):
 	ui.save_run()
 	ui.show_run()
 
-# ---------- shop ----------
-func show_shop():
-	var offer = run().state["offer"]
-	var parts = _layout("Shop", true)
-	var main = parts[0]
-	ui._add_label(main, "Buy cards, powers and items with gold. You may also remove one card from your deck.", 16, ui.PROMPT_COLOR)
-	# Everything for sale and the removal list scroll together; Leave shop sits in the page's footer, outside every
-	# scroll list, so it is always on screen. (0.35: every card bought added a removal chip, and a big deck's list pushed the
-	# Leave button off the bottom of the screen.)
-	var shelf_scroll = ScrollContainer.new()
-	shelf_scroll.name = "ShopScroll"
-	shelf_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	shelf_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	main.add_child(shelf_scroll)
-	var leave_row = HBoxContainer.new()
-	leave_row.name = "ShopLeaveRow"
-	leave_row.alignment = BoxContainer.ALIGNMENT_END
-	page_footer().add_child(leave_row)
-	var leave = UITheme.primary(ui._add_button(leave_row, "Leave shop", _on_leave))
-	leave.name = "LeaveShop"
-	leave.custom_minimum_size.x = 180
-	main = VBoxContainer.new()
-	main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	main.add_theme_constant_override("separation", 10)
-	shelf_scroll.add_child(main)
-	# the wares sit on a glass counter under a "For sale" title
-	var counter = PanelContainer.new()
-	counter.name = "ShopCounter"
-	var wood = UITheme.glass()
-	wood.bg_color = Color(0.07, 0.05, 0.04, 0.86)
-	wood.border_color = Color(UITheme.GOLD, 0.4)
-	wood.content_margin_top = 12 + ShopStallAwning
-	counter.add_theme_stylebox_override("panel", wood)
-	main.add_child(counter)
-	# PoC feel part 6: a market stall around the wares (awning, lanterns, counter top), drawn in code
-	var stall = SceneBackdrop.ShopStall.new()
-	stall.name = "ShopStall"
-	stall.flicker = ui.effects_level() == "full" and ui.is_inside_tree()
-	counter.add_child(stall)
-	var ware_box = VBoxContainer.new()
-	ware_box.add_theme_constant_override("separation", 8)
-	counter.add_child(ware_box)
-	ware_box.add_child(UITheme.SectionTitle.new("For sale", str(offer["items"].filter(func(x): return not x["sold"]).size())))
-	# Everything for sale fits on one page (Thomas, 0.35: eight wares ran off the right edge of his phone and took
-	# Leave shop with them). The wares are made as large as the room allows; when that would leave them small, the
-	# run panel gives its width to the shelf (the title bar keeps the run's numbers, the removal list names the deck).
-	var side_panel = parts[1].get_parent()
-	var bar = shelf_scroll.get_v_scroll_bar().get_combined_minimum_size().x
-	var fit = _fit_wares(ware_box, offer, ware_room(true, bar))
-	if fit[1] < WARE_PANEL_SCALE and not run().state.has("guided") and not drawer_mode:   # the guided adventure's coach lives in that panel
-		_drop_wares(fit[0])
-		side_panel.visible = false
-		fit = _fit_wares(ware_box, offer, ware_room(false, bar))
-	ware_scale = fit[1]
-	var removed = offer["removed"]
-	if removed:
-		main.add_child(UITheme.SectionTitle.new("Card removal: already used here"))
-	else:
-		# Thomas (2026-12-06): the cards themselves, in an ember-lit tray; the one under the pointer shows REMOVE and
-		# its price (SceneBackdrop.RemoveMark). Tap a card to remove one copy.
-		var tray = PanelContainer.new()
-		tray.name = "RemovalTray"
-		tray.add_theme_stylebox_override("panel", SceneBackdrop.removal_tray_style())
-		main.add_child(tray)
-		var tray_box = VBoxContainer.new()
-		tray_box.add_theme_constant_override("separation", 8)
-		tray.add_child(tray_box)
-		var price = int(offer["removal_price"])
-		tray_box.add_child(UITheme.SectionTitle.new("Remove a card for %d gold" % price, "tap the card to remove one copy"))
-		var flow = HFlowContainer.new()
-		flow.name = "RemovalList"
-		flow.add_theme_constant_override("h_separation", 10)
-		flow.add_theme_constant_override("v_separation", 10)
-		tray_box.add_child(flow)
-		var shown = {}
-		var deck = run().state["deck"]
-		for i in range(deck.size()):
-			if shown.has(deck[i]):
-				continue
-			shown[deck[i]] = true
-			LazyList.slot(flow, SceneBackdrop.REMOVE_CARD, _removal_card.bind(deck[i], deck.count(deck[i]), i, run().why_cannot_remove(i), price))
-	ui.render_count += 1
+# The shop, healer, card removal, event and trader pages live in res://src/ui/stop_screens.gd (loaded on first use);
+# these forward to it.
+const STOP_SCREENS = "res://src/ui/stop_screens.gd"
+var _stops = null
+func _stops_part():
+	if _stops == null:
+		_stops = load(STOP_SCREENS).new(self)
+	return _stops
 
-# One card of the shop's removal tray (built inside its LazyList slot).
-func _removal_card(parent, id, copies, i, why, price):
-	var info = ui._card_info(id)
-	if copies > 1:
-		info["status"] = ["x%d in deck" % copies]
-	var b = ui._card_widget(parent, info, "none" if why != "" else "playable", SceneBackdrop.REMOVE_CARD, true, _on_remove.bind(i),
-		CardView.card_info(db(), id) + ("" if why == "" else "\n\n" + why))
-	b.name = "RemoveCard"
-	b.set_meta("remove_card", id)   # (in the tests the cards share one parent, so only the first keeps the name)
-	b.set_meta("zoom_card", id)   # right-click or hold-and-let-go shows the card full size
-	b.dim = why != ""
-	b.disabled = why != ""
-	b.add_child(SceneBackdrop.RemoveMark.new().setup(b, price))
+func show_shop():
+	return _stops_part().show_shop()
+
+func ware_room(with_panel, bar = 0.0) -> Vector2:
+	return _stops_part().ware_room(with_panel, bar)
+
+func _fit_row(build: Callable, room, least_scale) -> Array:
+	return _stops_part()._fit_row(build, room, least_scale)
+
+func _settle_labels(node) -> float:
+	return _stops_part()._settle_labels(node)
+
+func _on_buy(i):
+	return _stops_part()._on_buy(i)
+
+func _on_remove(i):
+	return _stops_part()._on_remove(i)
+
+func _on_leave():
+	return _stops_part()._on_leave()
+
+func show_healer():
+	return _stops_part().show_healer()
+
+func show_removal():
+	return _stops_part().show_removal()
+
+func _on_purge(i):
+	return _stops_part()._on_purge(i)
+
+static func scene_id(n) -> String:
+	return load("res://src/ui/stop_screens.gd").scene_id(n)
+
+static func scene_file(id, fallback = "") -> String:
+	return load("res://src/ui/stop_screens.gd").scene_file(id, fallback)
+
+func _scene(main, title, text, kind, scene = "", backdrop = false):
+	return _stops_part()._scene(main, title, text, kind, scene, backdrop)
+
+func _on_heal():
+	return _stops_part()._on_heal()
+
+func show_event():
+	return _stops_part().show_event()
+
+func show_trader():
+	return _stops_part().show_trader()
+
+static func _cost_text(cost) -> String:
+	return load("res://src/ui/stop_screens.gd")._cost_text(cost)
+
+func _on_pick(i):
+	return _stops_part()._on_pick(i)
+
+static func change_sounds(before, after) -> Array:
+	return load("res://src/ui/stop_screens.gd").change_sounds(before, after)
 
 const ShopStallAwning = 24               # room at the top of the shop counter for its stall's awning
 const WARE_CARD = Vector2(150, 210)      # a card or power for sale at full size
@@ -2242,170 +1690,6 @@ const WARE_PAGE_REST = 305               # the shop page's height around the war
                                          # removal chips, Leave shop), without the screen's edge margins
 var ware_scale = 1.0                     # the size the shop's wares were last drawn at (tests and tools read it)
 
-# The room the wares have: Vector2(width, height) of the shelf, with or without the run panel beside it.
-# `bar` is the width of the shelf's scroll bar, which shows (and takes that much) once the removal list is long.
-func ware_room(with_panel, bar = 0.0) -> Vector2:
-	var m = ui.edge_margins
-	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
-	var w = ui._content_w() - UITheme.glass().get_minimum_size().x - (run_panel_room() if with_panel else 0.0) - bar
-	var h = page_h - m[1] - m[3] - WARE_PAGE_REST - (PHONE_PAGE_REST if UITheme.phone else 0) - ShopStallAwning - (26 if ui.message != "" else 0)
-	return Vector2(max(w, 200.0), max(h, 200.0))
-
-func _drop_wares(row):
-	if row != null and is_instance_valid(row):
-		if row.get_parent() != null:
-			row.get_parent().remove_child(row)
-		row.queue_free()
-
-# Builds the wares at the largest size (1 down to WARE_SCALE_MIN) at which one row fits `room`; if even the smallest
-# is too wide, the row wraps. Returns [the row, the scale]. The row's own minimum size is the measure, so the fit
-# follows whatever is for sale (cards, powers, items, upgrades with one or two versions).
-func _fit_wares(parent, offer, room) -> Array:
-	return _fit_row(func(scale, wrap): return _build_wares(parent, offer, scale, wrap), room, WARE_SCALE_MIN)
-
-# The same for any row of choices: `build` is func(scale, wrap) -> the row it added (measured by its minimum size).
-func _fit_row(build: Callable, room, least_scale) -> Array:
-	var row = build.call(1.0, false)
-	var full = row.get_combined_minimum_size()
-	if full.x <= room.x and full.y <= room.y:
-		return [row, 1.0]
-	_drop_wares(row)
-	row = build.call(least_scale, false)
-	var least = row.get_combined_minimum_size()
-	if least.x > room.x:
-		_drop_wares(row)
-		return [build.call(least_scale, true), least_scale]
-	# the size grows about evenly between the two measured scales: take the scale that just fits, then check it
-	var s = 1.0
-	for axis in [0, 1]:
-		var per = (full[axis] - least[axis]) / (1.0 - least_scale)
-		if full[axis] > room[axis] and per > 0.0:
-			s = min(s, least_scale + (room[axis] - least[axis]) / per)
-	s = clamp(snappedf(s - 0.005, 0.01), least_scale, 1.0)
-	while s > least_scale:
-		_drop_wares(row)
-		row = build.call(s, false)
-		var need = row.get_combined_minimum_size()
-		if need.x <= room.x and need.y <= room.y + 1.0:
-			return [row, s]
-		s = max(least_scale, s - 0.04)
-	_drop_wares(row)
-	return [build.call(least_scale, false), least_scale]
-
-func _build_wares(parent, offer, scale, wrap):
-	var row = HFlowContainer.new() if wrap else HBoxContainer.new()
-	row.name = "Wares"
-	row.alignment = FlowContainer.ALIGNMENT_CENTER if wrap else BoxContainer.ALIGNMENT_CENTER
-	var gap = int(round(lerp(8.0, 22.0, inverse_lerp(WARE_SCALE_MIN, 1.0, scale))))
-	if wrap:
-		row.add_theme_constant_override("h_separation", gap)
-		row.add_theme_constant_override("v_separation", 12)
-	else:
-		row.add_theme_constant_override("separation", gap)
-	parent.add_child(row)
-	var card = (WARE_CARD * scale).round()
-	var version = (WARE_VERSION * scale).round()
-	var icon = int(round(72 * scale))
-	var short_price = scale < 0.9   # a narrow ware shows the coin and the number only
-	for i in range(offer["items"].size()):
-		var item = offer["items"][i]
-		var why = run().why_cannot_buy(i)
-		var price = "SOLD" if item["sold"] else (str(int(item["price"])) if short_price else "%d gold" % item["price"])
-		var is_card = item["kind"] == "card"
-		var col = VBoxContainer.new()
-		col.name = "Ware%d" % i
-		row.add_child(col)
-		var b
-		if item["kind"] == "upgrade":
-			b = _upgrade_offer(col, item, i, _on_buy_version.bind(i), version, why == "", icon)
-		elif item["kind"] == "item":
-			b = _item_offer(col, item["id"], item["card"], _on_buy.bind(i), card, "playable" if why == "" else "none", icon)
-		else:
-			# Same header height as an item offer, so every card in the row lines up.
-			var fits = synergy_names(item["id"]) if is_card else ""
-			var copies = run().card_copies(item["id"]) if is_card else 1
-			var head = ui._add_label(col, ("SYNERGY" if fits != "" else ("CARD" if is_card else "POWER")) + (" x%d" % copies if copies > 1 else ""), 14)
-			head.name = "WareHead"
-			UITheme.heading(head, 14, UITheme.GOLD if fits != "" else UITheme.FAINT, 2, 800)
-			head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			if scale >= 0.9:
-				ui._add_label(col, " ", 12)
-			var info = ui._card_info(arrival(item["id"], str(item.get("unit_item", "")))) if is_card else power_info(item["id"])
-			var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
-			if fits != "":
-				detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
-			var bonds = bond_note(item["id"], copies) if is_card else ""
-			if bonds != "":
-				detail = "%s\n\n%s" % [bonds, detail]
-			var note = arrival_note(item["id"], str(item.get("unit_item", ""))) if is_card else ""
-			if note != "":
-				detail = "%s\n\n%s" % [note, detail]
-			b = ui._card_widget(col, info, "playable" if why == "" else "none", card, false, _on_buy.bind(i), detail)
-			_hover(b, detail)
-			if is_card and not item["sold"] and bond_tier_up(item["id"], copies):
-				_bond_badge(b, scale)
-		col.add_child(_price_chip(price.to_upper(), why == "", item["sold"]))
-		if why != "":
-			b.dim = true
-	_settle_labels(row)
-	return row
-
-# A wrapping label only knows its height once it has a width, and before the first layout it has none (it would
-# report one word per line). Gives every wrapping label under `node` the width its column will have, so the row's
-# minimum size can be measured at once. Returns the width of `node` with those labels left out.
-func _settle_labels(node) -> float:
-	var own = node.custom_minimum_size.x
-	if node is Label and node.autowrap_mode != TextServer.AUTOWRAP_OFF:
-		return own
-	if not (node is Container):
-		if node is Label:
-			node.update_minimum_size()   # turning wrapping off (UITheme.heading) leaves the old size cached
-		return max(own, node.get_combined_minimum_size().x)
-	var widest = 0.0
-	var total = 0.0
-	var count = 0
-	for c in node.get_children():
-		if not (c is Control) or not c.visible:
-			continue
-		var w = _settle_labels(c)
-		widest = max(widest, w)
-		total += w
-		count += 1
-	var inner = widest
-	if node is HBoxContainer:
-		inner = total + node.get_theme_constant("separation") * max(0, count - 1)
-	for c in node.get_children():
-		if c is Label and c.autowrap_mode != TextServer.AUTOWRAP_OFF:
-			c.size.x = max(c.custom_minimum_size.x, inner, 40.0)
-			c.update_minimum_size()
-	if node is PanelContainer:
-		inner += node.get_theme_stylebox("panel").get_minimum_size().x
-	return max(own, inner)
-
-# A price under a ware: a gold coin and the price in a dark capsule (faint when it cannot be bought, SOLD when gone).
-func _price_chip(text, can_buy, sold):
-	var holder = CenterContainer.new()
-	var chip = PanelContainer.new()
-	chip.name = "Price"
-	var st = UITheme.box(Color(0.03, 0.04, 0.12, 0.92), Color(UITheme.GOLD, 0.75 if can_buy else 0.25), 1, 13)
-	st.content_margin_left = 10
-	st.content_margin_right = 12
-	st.content_margin_top = 2
-	st.content_margin_bottom = 2
-	chip.add_theme_stylebox_override("panel", st)
-	holder.add_child(chip)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	chip.add_child(row)
-	if not sold:
-		var coin = Coin.new()
-		coin.custom_minimum_size = Vector2(16, 16)
-		coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(coin)
-	var l = ui._add_label(row, text, 14)
-	UITheme.heading(l, 14, UITheme.GOLD_BRIGHT if can_buy else UITheme.FAINT, 2, 800)
-	return holder
-
 class Coin extends Control:
 	func _draw():
 		var c = size / 2
@@ -2414,422 +1698,15 @@ class Coin extends Control:
 		draw_circle(c, r * 0.8, Color("#e2b85a"))
 		draw_arc(c, r * 0.55, 0, TAU, 16, Color("#8a6420"), 1.2, true)
 
-func _on_buy(i):
-	var why = run().why_cannot_buy(i)
-	ui.message = why
-	ui.sfx("buy" if why == "" else "deny")
-	if why == "":
-		var spot = _ware_rect(i)
-		run().buy(i)
-		ui.save_run()
-		MenuFx.bought(ui, spot, "BOUGHT")
-	show_shop()
-
-# Buys an upgrade ware's version v (Callable.bind puts the bound shop index last).
-func _on_buy_version(v, i):
-	var why = run().why_cannot_buy(i)
-	ui.message = why
-	ui.sfx("buy" if why == "" else "deny")
-	if why == "":
-		var spot = _ware_rect(i)
-		run().buy(i, v)
-		ui.save_run()
-		MenuFx.bought(ui, spot, "UPGRADED")
-	show_shop()
-
-# Where ware i is shown now (for the buy effect, before the shop redraws); the page middle when it can't be found.
-func _ware_rect(i) -> Rect2:
-	var w = ui.screen_root.find_child("Ware%d" % i, true, false) if is_instance_valid(ui.screen_root) else null
-	if w is Control and w.is_inside_tree():
-		return w.get_global_rect()
-	return Rect2(ui.get_viewport_rect().size / 2 - Vector2(60, 80), Vector2(120, 160)) if ui.is_inside_tree() else Rect2()
-
-func _on_remove(i):
-	var why = run().why_cannot_remove(i)
-	ui.message = why
-	ui.sfx("tear" if why == "" else "deny")
-	if why == "":
-		run().remove_card(i)
-		ui.save_run()
-	show_shop()
-
-func _on_leave():
-	ui.message = ""
-	run().leave()
-	ui.save_run()
-	ui.show_run()
-
-# ---------- healer ----------
-func show_healer():
-	var parts = _layout("Healer", true)
-	var main = parts[0]
-	var amount = run().heal_amount()
-	var box = _scene(main, run().current_node().get("name", "Healer"), "Rest here to restore up to %d Nexus health." % amount, "equipment", scene_id(run().current_node()), true)
-	var rest = UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount, _on_heal))
-	rest.name = "HealButton"
-	rest.custom_minimum_size = Vector2(260, 46)
-	ui.render_count += 1
-
-# ---------- card removal ----------
-func show_removal():
-	var parts = _layout("Card removal")
-	var main = parts[0]
-	var offer = run().state["offer"]
-	var left = int(offer.get("left", 0))
-	var head = ui._add_label(main, "Remove up to %d more card%s from your deck. Click a card to remove it." % [left, "" if left == 1 else "s"], 16, ui.PROMPT_COLOR)
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var panel = PanelContainer.new()
-	panel.name = "RemovalPanel"
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
-	main.add_child(panel)
-	var inner = VBoxContainer.new()
-	inner.add_theme_constant_override("separation", 6)
-	panel.add_child(inner)
-	var deck = run().state["deck"]
-	inner.add_child(UITheme.SectionTitle.new("Your deck", "%d cards" % deck.size()))
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	inner.add_child(scroll)
-	var flow = HFlowContainer.new()
-	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	flow.add_theme_constant_override("h_separation", 12)
-	flow.add_theme_constant_override("v_separation", 12)
-	scroll.add_child(flow)
-	var shown = {}
-	for i in range(deck.size()):
-		if shown.has(deck[i]):
-			continue
-		shown[deck[i]] = true
-		var info = ui._card_info(deck[i])
-		var copies = deck.count(deck[i])
-		if copies > 1:
-			info["status"] = ["x%d in deck" % copies]
-		var why = run().why_cannot_purge(i)
-		var b = ui._card_widget(flow, info, "none" if why != "" else "playable", Vector2(120, 168), true, _on_purge.bind(i),
-			CardView.card_info(db(), deck[i]) + ("" if why == "" else "\n\n" + why))
-		b.dim = why != ""
-	var leave_row = HBoxContainer.new()
-	leave_row.alignment = BoxContainer.ALIGNMENT_END
-	main.add_child(leave_row)
-	UITheme.primary(ui._add_button(leave_row, "Done" if int(offer.get("removed", 0)) > 0 else "Keep my deck", _on_leave)).custom_minimum_size.x = 180
-	ui.render_count += 1
-
-func _on_purge(i):
-	var why = run().why_cannot_purge(i)
-	ui.message = why
-	ui.sfx("tear" if why == "" else "deny")
-	if why == "":
-		run().purge_card(i)
-		ui.save_run()
-	ui.show_run()
-
-# The painted scene picture for a stop (art/scenes/<id>.jpg): an event's "art", else the stop's own "art", else one
-# picture per stop type ("healer", "event"). A pack names its own scenes "<pack>:<id>".
-static func scene_id(n) -> String:
-	if typeof(n) != TYPE_DICTIONARY:
-		return ""
-	var ev = n.get("event", {})
-	if typeof(ev) == TYPE_DICTIONARY and str(ev.get("art", "")) != "":
-		return str(ev["art"])
-	if str(n.get("art", "")) != "":
-		return str(n["art"])
-	return str(n.get("type", ""))
-
-# The picture file for a scene id, falling back to the stop type's picture ("event" for an unknown event), or "".
-static func scene_file(id, fallback = "") -> String:
-	var hit = ArtFolder.find("scenes", id) if str(id) != "" else ""
-	# "region:<slug>_<n>": one of the regional paintings (art/regions), which story events reuse as their scene.
-	if str(id).begins_with("region:"):
-		hit = ArtFolder.find("regions", str(id).substr(7))
-	if hit == "" and fallback != "":
-		hit = ArtFolder.find("scenes", fallback)
-	return hit
-
-# A painted scene with a title and text; returns the column to put choices in.
-func _scene(main, title, text, kind, scene = "", backdrop = false):
-	var picture = scene_file(scene, {"landmark": "event", "equipment": "healer", "champion": "defeat"}.get(kind, ""))
-	if backdrop:
-		return _scene_side_panel(main, title, text, kind, picture)
-	var panel = PanelContainer.new()
-	panel.name = "ScenePanel"
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
-	main.add_child(panel)
-	var upright = UITheme.upright and UITheme.phone_pages
-	var row = HBoxContainer.new() if not upright else VBoxContainer.new()   # upright: the picture above the words
-	row.add_theme_constant_override("separation", 24 if not upright else 10)
-	panel.add_child(row)
-	var art = ui.CardWidget.new()
-	art.name = "SceneArt"
-	art.custom_minimum_size = Vector2(400, 266) if not upright else Vector2(400, 220)
-	if upright:
-		art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	art.size = art.custom_minimum_size
-	art.setup({"art_only": true, "id": title, "kind": kind, "art_file": picture})
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(art)
-	var col = VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 10)
-	row.add_child(col)
-	var st = UITheme.heading(ui._add_label(col, title.to_upper(), 26), 26 if not upright else 22, UITheme.GOLD, 4 if not upright else 2, 700)
-	# a long stop name wraps between words (a late run's "NOSY NEIGHBOURS" pushed the panel 12 px past the page)
-	st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var t = ui._add_label(col, text, 16)
-	t.custom_minimum_size.x = 300
-	var gap = Control.new()
-	gap.custom_minimum_size.y = 10
-	col.add_child(gap)
-	return col
-
 # PoC's stop panel (2026-12-08): the scene fills the page behind, and the story sits in a tall panel down the right
 # (its picture on top, the name, the words, then the choices), like the enemy panel of a battle stop. Returns the
 # column the choices go in.
 const SCENE_PANEL_W = 500
 const PHONE_SCENE_PANEL_W = 540
-func _scene_side_panel(main, title, text, kind, picture):
-	SceneBackdrop.add(ui.screen_root, picture, ui.edge_margins, ui.effects_level())
-	var row = HBoxContainer.new()
-	row.name = "SceneRow"
-	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", 0)
-	main.add_child(row)
-	var above = Control.new()   # the open part of the page, where the scene shows
-	above.name = "SceneAbove"
-	above.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(above)
-	var panel = PanelContainer.new()
-	panel.name = "ScenePanel"
-	var glass = UITheme.glass()
-	glass.bg_color = Color(0.02, 0.03, 0.08, 0.9)
-	glass.border_color = Color(UITheme.GOLD, 0.45)
-	glass.shadow_size = 16
-	glass.shadow_color = Color(0, 0, 0, 0.55)
-	glass.content_margin_left = 18
-	glass.content_margin_right = 18
-	glass.content_margin_top = 16
-	glass.content_margin_bottom = 16
-	panel.add_theme_stylebox_override("panel", glass)
-	panel.custom_minimum_size.x = PHONE_SCENE_PANEL_W if UITheme.phone_pages else round(max(SCENE_PANEL_W, ui._content_w() * 0.36))
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	row.add_child(panel)
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 8 if UITheme.phone_pages else 10)
-	panel.add_child(col)
-	var aw = panel.custom_minimum_size.x - 36
-	if not UITheme.phone_pages:   # phones: the scene behind is the picture (a 600 px page has no height for both)
-		var art = ui.CardWidget.new()
-		art.name = "SceneArt"
-		art.custom_minimum_size = Vector2(aw, round(aw * 0.46))
-		art.size = art.custom_minimum_size
-		art.setup({"art_only": true, "id": title, "kind": kind, "art_file": picture})
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		col.add_child(art)
-	var h = ui._add_label(col, title.to_upper(), 24)
-	UITheme.heading(h, 24, UITheme.GOLD, 4, 700)
-	h.name = "SceneTitle"
-	h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var t = ui._add_label(col, text, 15)
-	t.name = "SceneText"
-	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	t.custom_minimum_size.x = aw
-	return col
-
-func _on_heal():
-	ui.sfx("heal")
-	run().use_healer()
-	ui.save_run()
-	ui.show_run()
-
-# ---------- event ----------
-func show_event():
-	var parts = _layout("Event", true)
-	var main = parts[0]
-	# A story stop or road moment (src/adventure/stories.gd) shows the event the story deck dealt.
-	var ev = run().current_event()
-	var title = str(ev.get("name", "Event"))
-	if ev.get("road", false):
-		title = "On the road: " + title
-	var box = _scene(main, title, str(ev.get("event", {}).get("text", "")), "landmark", scene_id(ev), true)
-	var options = run().event_options()
-	for i in range(options.size()):
-		var why = run().why_cannot_pick(i)
-		var b = ui._add_button(box, options[i]["label"] + ("" if why == "" else "   (" + why + ")"), _on_pick.bind(i))
-		b.name = "EventOption%d" % i
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.disabled = why != ""
-		# Realmsworn 2.0: astralab's choice box, the choice over a smaller line of what it does
-		var said = UITheme.split_option(options[i]["label"])
-		UITheme.option_box(b, said[0], said[1] if why == "" else why, UITheme.GOLD if why == "" else UITheme.BAD)
-		# Chance outcomes show their odds under the option (src/adventure/wayfarers.gd).
-		var chances = Wayfarers.odds(options[i])
-		if not chances.is_empty():
-			var odds = ui._add_label(box, "      " + "   ".join(PackedStringArray(chances)), 12, UITheme.DIM)
-			odds.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	ui.render_count += 1
 
 # ---------- trader ----------
 # A trader's services: each button pays and uses one; deck services pick a card first, trade_power a power.
 var trader_pick = -1   # the service waiting for a card or power choice (-1 = none)
-
-func show_trader():
-	var offer = run().state["offer"]
-	var parts = _layout("Trader", true)
-	var main = parts[0]
-	var n = run().current_node()
-	var text = str(offer.get("text", ""))
-	var tier = run().stop_tier(n)
-	if tier != "common":
-		text += "\n\n" + tier_text(tier)
-	var art = str(offer.get("art", ""))
-	var box = _scene(main, str(offer.get("name", n.get("name", "Trader"))), text, "equipment", art if art != "" else scene_id(n), true)
-	var list = run().wayfarers().services()
-	for i in range(list.size()):
-		var sv = list[i]
-		var why = run().wayfarers().why_cannot_use(i, 0 if run().wayfarers().needs_card(sv) else -1,
-			run().state["powers"][0] if run().wayfarers().needs_power(sv) and not run().state["powers"].is_empty() else "")
-		if run().wayfarers().needs_card(sv) or run().wayfarers().needs_power(sv):
-			why = why if why in ["Sold out.", "Not enough gold.", "That would destroy your Nexus."] else ""
-		var label = str(sv.get("label", sv["service"]))
-		if sv["service"] == "burden_ware":
-			label = "%s: %s" % [label, db().cards[sv["card"]]["name"]]
-		var price = _cost_text(sv["cost"])
-		var b = ui._add_button(box, "%s  -  %s%s" % [label, price, "" if why == "" else "   (" + why + ")"], _on_service.bind(i))
-		b.name = "TraderService%d" % i
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.disabled = why != ""
-		var said = UITheme.split_option(label)
-		var line = price.substr(0, 1).to_upper() + price.substr(1) + ("" if said[1] == "" else "  -  " + said[1])
-		UITheme.option_box(b, said[0], line if why == "" else "%s  -  %s" % [line, why], UITheme.GOLD if why == "" else UITheme.BAD)
-		if sv["service"] == "burden_ware":
-			_hover(b, CardView.card_info(db(), sv["card"]))
-	if trader_pick >= 0 and trader_pick < list.size():
-		_trader_choice(main, list[trader_pick])
-	var leave_row = HBoxContainer.new()
-	leave_row.alignment = BoxContainer.ALIGNMENT_END
-	main.add_child(leave_row)
-	UITheme.primary(ui._add_button(leave_row, "Leave", _on_trader_leave)).custom_minimum_size.x = 180
-	ui.render_count += 1
-
-static func _cost_text(cost) -> String:
-	var bits = []
-	if int(cost.get("gold", 0)) > 0:
-		bits.append("%d gold" % int(cost["gold"]))
-	if int(cost.get("nexus", 0)) > 0:
-		bits.append("%d Nexus health" % int(cost["nexus"]))
-	return "free" if bits.is_empty() else " and ".join(PackedStringArray(bits))
-
-# The card or power picker for the service in trader_pick.
-func _trader_choice(main, sv):
-	var panel = PanelContainer.new()
-	panel.name = "TraderPick"
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
-	main.add_child(panel)
-	var inner = VBoxContainer.new()
-	panel.add_child(inner)
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var flow = HFlowContainer.new()
-	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	flow.add_theme_constant_override("h_separation", 10)
-	flow.add_theme_constant_override("v_separation", 10)
-	scroll.add_child(flow)
-	var w = run().wayfarers()
-	if w.needs_power(sv):
-		inner.add_child(UITheme.SectionTitle.new("Choose a power to trade", "%d powers" % run().state["powers"].size()))
-		inner.add_child(scroll)
-		for pw in run().state["powers"]:
-			var why = w.why_cannot_use(trader_pick, -1, pw)
-			var b = ui._add_button(flow, db().powers[pw]["name"], _on_trade_power.bind(pw))
-			b.set_meta("ref_source", pw)
-			b.disabled = why != ""
-			_hover(b, db().powers[pw].get("text", "") + ("" if why == "" else "\n\n" + why))
-		return
-	var deck = run().state["deck"]
-	inner.add_child(UITheme.SectionTitle.new("Choose a card: " + str(sv.get("label", "")), "%d cards" % deck.size()))
-	inner.add_child(scroll)
-	var shown = {}
-	for i in range(deck.size()):
-		if shown.has(deck[i]):
-			continue
-		shown[deck[i]] = true
-		var info = ui._card_info(deck[i])
-		var copies = deck.count(deck[i])
-		var status = ["x%d in deck" % copies] if copies > 1 else []
-		if sv["service"] == "sell_card":
-			status.append("sells for %d" % w.sell_value(sv, i))
-		info["status"] = status
-		var why = w.why_cannot_use(trader_pick, i)
-		var b = ui._card_widget(flow, info, "none" if why != "" else "playable", Vector2(110, 154), true, _on_trade_card.bind(i),
-			CardView.card_info(db(), deck[i]) + ("" if why == "" else "\n\n" + why))
-		b.dim = why != ""
-
-func _on_service(i):
-	var sv = run().wayfarers().services()[i]
-	if run().wayfarers().needs_card(sv) or run().wayfarers().needs_power(sv):
-		trader_pick = -1 if trader_pick == i else i
-		show_trader()
-		return
-	_use_service(i)
-
-func _use_service(i, deck_index = -1, power_id = ""):
-	var why = run().wayfarers().why_cannot_use(i, deck_index, power_id)
-	ui.message = why
-	trader_pick = -1
-	ui.sfx("buy" if why == "" else "deny")
-	if why == "":
-		run().wayfarers().use(i, deck_index, power_id)
-		ui.save_run()
-	ui.show_run()
-
-func _on_trade_card(deck_index):
-	_use_service(trader_pick, deck_index)
-
-func _on_trade_power(pw):
-	_use_service(trader_pick, -1, pw)
-
-func _on_trader_leave():
-	trader_pick = -1
-	_on_leave()
-
-func _on_pick(i):
-	var before = run_sound_state(run().state)
-	run().pick_event(i)
-	ui.sfx("page")
-	for name in change_sounds(before, run_sound_state(run().state)):
-		ui.sfx(name)
-	ui.save_run()
-	ui.show_run()
-
-# What an event's outcome changed, for its sounds: gold, the Nexus, the deck, powers, relics and curses.
-static func run_sound_state(st) -> Dictionary:
-	return {"gold": int(st.get("gold", 0)), "nexus": int(st.get("nexus", 0)), "deck": st.get("deck", []).size(),
-		"powers": st.get("powers", []).size(), "relics": st.get("relics", []).size(), "curses": st.get("curses", []).size()}
-
-# The sounds of an event's outcome (pure, tested): coins for gold won, a hit for Nexus lost, a heal, a card, a power
-# or relic gained, a curse taken.
-static func change_sounds(before, after) -> Array:
-	var out = []
-	if after["curses"] > before["curses"]:
-		out.append("curse")
-	if after["gold"] > before["gold"]:
-		out.append("coins")
-	if after["nexus"] < before["nexus"]:
-		out.append("hit")
-	elif after["nexus"] > before["nexus"]:
-		out.append("heal")
-	if after["powers"] > before["powers"]:
-		out.append("rise")
-	if after["relics"] > before["relics"]:
-		out.append("gem")
-	if after["deck"] > before["deck"]:
-		out.append("card_add")
-	elif after["deck"] < before["deck"]:
-		out.append("card_remove")
-	return out.slice(0, 3)
 
 # ---------- end of run ----------
 func show_end():
@@ -2987,7 +1864,6 @@ func show_end():
 		again.text = "New adventure"
 		foot.add_theme_constant_override("separation", 6)
 	ui.render_count += 1
-
 
 # ---------- results screen helpers ----------
 # Where the XP bar starts and ends (0..1 of the current level) and its caption. When the run levelled the champion

@@ -1,0 +1,1643 @@
+extends RefCounted
+# The battle screen's layout: the redraw (_refresh), its columns and bars, the chips on the battle bar, side plates,
+# Nexus orbs, the table, the right column with the prompt and piles, overlays (choices, boss intro, speech, danger
+# edges), the sandbox tools drawer and the hover card panel. Split out of src/ui/main.gd (refactor, 2026-12-11); main
+# loads it on first use and forwards its calls here. `ui` is the running main.gd (its vars and battle state stay
+# there); main's constants and preloads are read as Main.<NAME>. The board, lanes and hand are src/ui/battle_board.gd.
+const Main = preload("res://src/ui/main.gd")
+
+var ui
+
+func _init(host):
+	ui = host
+
+func _effect_chip(bar) -> Variant:
+	var src = ui.db.ability_source(ui.battle_effect) if ui.battle_effect != "" else null
+	if src == null:
+		return null
+	var chip = Button.new()
+	chip.text = "ENEMY EFFECT: " + str(src["name"]).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(0.82, 0.6, 1.0))
+	var text = "%s\n%s" % [src["name"], str(src["text"])]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.name = "EffectChip"
+	chip.set_meta("ref_source", ui.battle_effect)   # the cards and keywords it names beside it (ref_peek.gd)
+	bar.add_child(chip)
+	return chip
+
+func _build_left(box):
+	# PoC layout (2026-12-08): the menu buttons under the enemy's name plate (which sits top left in the bar), the
+	# enemy's Nexus gem just above the gold centre bar and yours just below it, your deck by your back row and your
+	# name plate in the bottom left corner
+	box.add_theme_constant_override("separation", 0)
+	var menu_row = HBoxContainer.new()
+	menu_row.name = "BattleMenuRow"
+	menu_row.add_theme_constant_override("separation", 4 if Main.UITheme.phone_battle else 8)
+	box.add_child(menu_row)
+	Main.BattleMenu.bar_left(ui, menu_row)
+	var top_h = menu_row.get_combined_minimum_size().y
+	_spacer(box, ui.CENTRE_Y - 4 - 92 - top_h - _side_lift())
+	box.add_child(_nexus_orb(ui.FOE))
+	_spacer(box, 8)
+	box.add_child(_nexus_orb(ui.ME))
+	var gap = Control.new()
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(gap)
+	_deck_pile(box, ui.ME)   # your deck by your back row (the enemy's is top right, by theirs)
+	var foot = 2 if Main.UITheme.phone_battle else 4
+	_spacer(box, foot)
+	box.add_child(Main.ChampionTracker.new().setup(ui.game, ui.ME))   # your champions' level-up progress
+	_spacer(box, foot)
+	_side_plate(box, ui.ME)
+
+# The phone board with a bigger Screen edge space (Medium, Large) has no slack under the side columns: the Nexus
+# orbs and the dial sit up to 24 px above the centre line instead of pushing the page past the screen.
+func _side_lift() -> int:
+	if Main.UITheme.upright:
+		return 0
+	return min(ui._extra_edge_height(), 24) if Main.UITheme.phone_battle else 0
+
+func _spacer(box, h):
+	var c = Control.new()
+	c.custom_minimum_size.y = max(0, h)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(c)
+	return c
+
+# The side whose move it is: its plate is lit (not while choosing a mulligan or once the battle is over).
+func plate_acting(side) -> bool:
+	return ui.game != null and ui.game.phase != "over" and ui.game.phase != "mulligan" and ui.game.priority == side
+
+func _light_plate(plate, pill, on, changed):
+	var rim_off = Color(0.80, 0.82, 0.92, 0.35)
+	var rim_on = Color(Main.PLATE_LIT, 1.0)
+	pill.shadow_color = Color(Main.PLATE_LIT, 0.45)
+	var animate = changed and ui.is_inside_tree() and ui.effects_level() != "off"
+	var from = 0.0 if on else 1.0
+	var to = 1.0 if on else 0.0
+	var paint = func(v):
+		pill.border_color = rim_off.lerp(rim_on, v)
+		pill.shadow_size = int(round(10.0 * v))
+	if not animate:
+		paint.call(to)
+		return
+	paint.call(from)
+	plate.create_tween().tween_method(paint, from, to, Main.PLATE_FADE)
+
+func _side_plate(box, side):
+	var pl = ui.game.players[side]
+	var plate = PanelContainer.new()
+	plate.name = "SidePlate%d" % side
+	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	plate.custom_minimum_size.x = Main.PLATE_W if side == ui.ME else Main.FOE_PLATE_W   # the enemy's has the bar's room
+	var pill = Main.UITheme.box(Color(0.06, 0.05, 0.04, 0.92), Color(0.80, 0.82, 0.92, 0.35), 2, 4)
+	var acting = plate_acting(side)
+	var was = ui.plates_lit[side]
+	ui.plates_lit[side] = acting
+	_light_plate(plate, pill, acting, was != acting)
+	pill.content_margin_left = 8
+	pill.content_margin_right = 8
+	pill.content_margin_top = 3
+	pill.content_margin_bottom = 3
+	plate.add_theme_stylebox_override("panel", pill)
+	box.add_child(plate)
+	var row = HBoxContainer.new()
+	row.custom_minimum_size.y = 26
+	row.add_theme_constant_override("separation", 6)
+	plate.add_child(row)
+	var region = side_region(side)
+	if region != "":
+		var crest = Main.RegionIcon.make(region, 22)
+		crest.name = "PlateCrest%d" % side
+		crest.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		crest.tooltip_text = region
+		row.add_child(crest)
+	var name = ui._add_label(row, side_name(side), 14)
+	name.name = "PlateName%d" % side
+	Main.UITheme.heading(name, 14, Main.UITheme.GOLD if pl["attack_token"] and ui.game.phase != "over" else Color("#efe6d6"), 1, 700)
+	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	name.clip_text = true
+	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name.tooltip_text = name.text + ("\nHolds the attack token this round" if pl["attack_token"] and ui.game.phase != "over" else "")
+	name.mouse_filter = Control.MOUSE_FILTER_PASS
+	_plate_prestige(row, side)
+	ui.tokens_seen[side] = pl["attack_token"] and ui.game.phase != "over"
+	if pl.get("passed", false) or (ui.game.passes >= 1 and ui.game.priority != side and ui.game.phase == "main" and ui.game.stack.is_empty()):
+		var passed = ui._add_label(row, "Passed", 10)
+		passed.name = "Passed%d" % side
+		passed.add_theme_color_override("font_color", Color("#c9cfe2"))
+		var tag = Main.UITheme.box(Color(0.10, 0.12, 0.26, 0.9), Color(0.80, 0.82, 0.92, 0.35), 1, 8)
+		tag.content_margin_left = 5
+		tag.content_margin_right = 5
+		passed.add_theme_stylebox_override("normal", tag)
+		passed.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+# The name on a side's plate: the enemy is the battle's name; you are your champion in an adventure, else your profile.
+func side_name(side) -> String:
+	if side == ui.FOE:
+		return ui.battle_name if ui.battle_name != "" else "Enemy"
+	if not ui.ai_enabled:
+		return "Player %d" % (side + 1)
+	if ui.run != null and ui.run.state.get("status", "") == "combat":
+		var cid = str(ui.run.state.get("champion_id", ""))
+		if ui.db.champions.has(cid):
+			return str(ui.db.champions[cid].get("name", "You"))
+	var pn = str(ui.profile.get("name", "")) if ui.profile != null else ""
+	return pn.capitalize() if pn != "" and pn != ui.PROFILE else "You"
+
+# The region crest on a side's plate: the region of that side's first champion card (on the board, in hand, then
+# in its deck), as the battle's music and painting pick theirs.
+func side_region(side) -> String:
+	var p = ui.game.players[side]
+	for zone in ["board", "hand", "deck"]:
+		for c in p.get(zone, []):
+			var id = str(c.get("card", "")) if c is Dictionary else str(c)
+			var data = ui.db.cards.get(Main.CardDB.base_of(id), {})
+			if data.get("champion", false) and str(data.get("region", "")) != "" and Main.RegionIcon.has_icon(str(data["region"])):
+				return str(data["region"])
+	return ""
+
+# Prestige on the name plates of an adventure battle (src/ui/prestige_badge.gd): YOU shows the champion's tier (or the
+# run's prestige difficulty), ENEMY shows that difficulty only. Nothing outside runs or below Bronze.
+func _plate_prestige(row, side):
+	if ui.run == null or ui.run.state.get("status", "") != "combat" or ui.watching:
+		return
+	var cid = str(ui.run.state.get("champion_id", ""))
+	var champ_tier = ui.progression.prestige_tier(cid) if ui.db.champions.has(cid) else 0
+	var badge = null
+	if side == ui.ME:
+		var t = champ_tier if champ_tier > 0 else ui.run.prestige_tier()
+		if t > 0:
+			badge = Main.PrestigeBadge.make(t, str(ui.db.champions.get(cid, {}).get("region", "")), 22.0)
+			badge.tooltip_text = "%s prestige" % Main.PrestigeBadge.PrestigeLook.Prestige.tier_name(t)
+	elif ui.run.prestige_tier() > 0:
+		badge = Main.PrestigeBadge.for_run(ui.run.prestige_tier(), 0, "", 22.0)
+	if badge != null:
+		badge.name = "PlatePrestige%d" % side
+		badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(badge)
+
+func _nexus_orb(side):
+	var pl = ui.game.players[side]
+	var orb = Main.HudWidgets.nexus(pl["nexus"], pl["max_nexus"], side == ui.FOE)
+	if side == ui.ME and ui.ai_enabled:   # your Nexus style (Cosmetics); hotseat keeps the two classic colours
+		var nl = ui.cosmetics().look("nexus") if ui.cosmetics() != null else {}
+		if ui.girlfriend_on() and ui.cosmetics() != null:   # Girlfriend mode: the Heartlight Nexus
+			nl = ui.cosmetics().items.get("nexus_heart", {}).get("look", nl)
+		orb.tint = Color(str(nl.get("tint", "#4d9bff")))
+		orb.shape = str(nl.get("shape", "gem"))
+	ui.nexus_widgets[side] = orb
+	if side == ui.FOE and ui.ai_enabled and not ui.watching:   # a boss phase still to come: marked on the enemy Nexus
+		var ph = Main.EnemyIntent.phase(ui.game, ui.FOE)
+		if not ph.is_empty():
+			orb.phase_at = int(ph["at"])
+			var names = []
+			for e in ph["powers"]:
+				names.append("%s: %s" % [e["name"], e["text"]])
+			orb.tooltip_text += "\nAt %d health: %s" % [orb.phase_at, "\n".join(PackedStringArray(names))]
+	if ui.game.phase == "mulligan":
+		orb.modulate = Main.MULLIGAN_DIM   # astralab dims the table while you choose your opening hand
+	# Siege spells can aim at a Nexus: it is a target like a unit (arrow snapping, drops, clicks)
+	var nid = ui.game.nexus_id(side)
+	ui.target_widgets[nid] = orb
+	if ui._is_target(nid):
+		orb.mark = "target"
+	orb.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and ui.selected_hand != -1 and ui._is_target(nid):
+			ui._pick_target(nid))
+	return orb
+
+func _table_dims():
+	var d = Main.PHONE_TABLE if Main.UITheme.phone_battle else Main.PC_TABLE
+	if Main.UITheme.upright and Main.UITheme.phone_battle:
+		d = Main.UPRIGHT_TABLE
+	ui.ENEMY_HAND_H = d["enemy_hand"]
+	ui.BACK_H = d["back"]
+	ui.LANE_H = d["lane"]
+	ui.BAND_GAP = d["gap"]
+	ui.TABLE_SEP = d["sep"]
+	ui.BOARD_CARD = d["board_card"]
+	ui.LANE_CARD = d["lane_card"]
+	if Main.UITheme.upright and Main.UITheme.phone_battle:
+		_grow_upright_table()
+	ui.CENTRE_Y = ui.ENEMY_HAND_H + ui.BACK_H + ui.BAND_GAP + ui.LANE_H + 1
+	ui.TABLE_H = ui.CENTRE_Y + 1 + ui.LANE_H + ui.BAND_GAP + ui.BACK_H
+
+func _grow_upright_table():
+	if not ui.is_inside_tree() or ui.size.y <= 0:
+		return
+	var table = ui.ENEMY_HAND_H + 10 + 2 * (ui.BACK_H + ui.BAND_GAP + ui.LANE_H) + 2
+	var spare = ui.size.y - ui.edge_margins[1] - ui.edge_margins[3] - Main.UPRIGHT_REST - table
+	if spare == 0:
+		return
+	var lane = min(Main.UPRIGHT_GROW["lane"], floor(spare * 0.3))
+	var back = min(Main.UPRIGHT_GROW["back"], floor(spare * 0.2))
+	if spare < 0:   # a short screen or a big Screen edge space: the bands give up some height instead
+		lane = -min(24.0, ceil(-spare * 0.3))
+		back = -min(14.0, ceil(-spare * 0.2))
+	ui.LANE_H += int(lane)
+	ui.BACK_H += int(back)
+	ui.LANE_CARD = (ui.LANE_CARD * (ui.LANE_H - 10) / (ui.LANE_CARD.y)).floor()
+	ui.BOARD_CARD = (ui.BOARD_CARD * (ui.BACK_H - 10) / (ui.BOARD_CARD.y)).floor()
+
+func _build_table(box):
+	box.add_theme_constant_override("separation", 0)
+	_enemy_hand(box)
+	var foe_back = _board_zone(box, ui.FOE, ui.BACK_H, true)
+	_spacer(box, ui.BAND_GAP)
+	var foe_lane = _board_zone(box, ui.FOE, ui.LANE_H, false)
+	var line = Main.CentreLine.new().setup(ui.game.round_num, not ui.combat_pairs().is_empty())
+	line.beam_on = ui.effects_level() == "full"
+	line.set_process(line.beam_on)
+	if ui.board_look().has("line"):
+		line.tint = Color(str(ui.board_look()["line"]))
+	box.add_child(line)
+	var my_lane = _board_zone(box, ui.ME, ui.LANE_H, false)
+	_spacer(box, ui.BAND_GAP)
+	var my_back = _board_zone(box, ui.ME, ui.BACK_H, true)
+	ui.lane_rows = [my_lane, foe_lane] if ui.ME == 0 else [foe_lane, my_lane]
+	ui.table_parts = {"foe_back": foe_back.get_parent(), "foe_lane": foe_lane.get_parent(), "my_lane": my_lane.get_parent(),
+		"my_back": my_back.get_parent(), "line": line}
+	var pairs = ui.combat_pairs()
+	ui._fill_board(foe_back, ui.FOE, pairs)
+	ui._fill_lane(foe_lane, ui.FOE, pairs)
+	ui._fill_lane(my_lane, ui.ME, pairs)
+	ui._fill_board(my_back, ui.ME, pairs)
+	ui._fill_hand(box)
+
+func _enemy_hand(box):
+	var strip = Control.new()
+	strip.custom_minimum_size.y = ui.ENEMY_HAND_H + 10
+	strip.clip_contents = true
+	ui.enemy_hand_strip = strip
+	strip.mouse_filter = Control.MOUSE_FILTER_PASS
+	box.add_child(strip)
+	var n = ui.game.players[ui.FOE]["hand"].size()
+	var step = 34.0
+	var left = (_table_w() - (58 + step * max(0, n - 1))) / 2.0
+	strip.tooltip_text = "Enemy hand: %d card(s)" % n
+	for i in range(n):
+		var w = Main.CardWidget.new()
+		w.custom_minimum_size = Vector2(58, 82)
+		w.size = w.custom_minimum_size
+		w.setup({"back": true})
+		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# the enemy holds its cards fanned towards you, a little over half of each showing below the top edge
+		var t = (i - (n - 1) / 2.0) / max(1.0, (n - 1) / 2.0)
+		w.position = Vector2(left + step * i, -36 - t * t * min(10.0, 2.5 * n))
+		w.pivot_offset = Vector2(29, 0)
+		w.rotation_degrees = -t * min(12.0, 2.2 * n)
+		strip.add_child(w)
+
+# A back row (framed, tinted for its side) or an attack lane (open, only a faint edge) holding one centred row.
+func _board_zone(box, side, height, back):
+	var look = ui.board_look()   # the board theme you wear (Cosmetics)
+	var tint = Color(str(look.get("mine", "#7387f2"))) if side == ui.ME else Color(str(look.get("foe", "#b3668c")))
+	var fill = Color(str(look.get("back_bg", "#080d24"))) if back else Color(str(look.get("lane_bg", "#05081a")))
+	var panel = Main.TableSurface.new().setup(tint, fill, back, side == ui.FOE)
+	panel.custom_minimum_size.y = height
+	panel.mouse_filter = Control.MOUSE_FILTER_PASS
+	box.add_child(panel)
+	var row = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10 if back else Main.LANE_GAP)
+	panel.add_child(row)
+	return row
+
+# The right column is the dial: the enemy's deck at the top, then each side's attack-token moon and mana
+# (enemy above, yours below) around the round button, which sits on the centre line. The prompt for your
+# move and the secondary buttons go under it.
+func _build_right(box):
+	box.add_theme_constant_override("separation", 0)
+	_deck_pile(box, ui.FOE)
+	var ring_d = Main.PHONE_RING if Main.UITheme.phone_battle else 132.0
+	_spacer(box, ui.CENTRE_Y - 66 - ring_d / 2 - 4 - 38 - _side_lift())
+	box.add_child(_mana_row(ui.FOE))
+	_spacer(box, 4)
+	var p = ui._primary()
+	var holder = CenterContainer.new()
+	box.add_child(holder)
+	var ring = Main.PassRing.new()
+	ui.pass_ring_widget = ring
+	ring.setup(p[0], p[1] != null and ui.game.error == "", p[2], ui.game.round_num)
+	ring.custom_minimum_size = Vector2(ring_d, ring_d)
+	if p[1] != null:
+		ring.pressed.connect(func(): ui.sfx("dial"))
+		ring.pressed.connect(p[1])
+	holder.add_child(ring)
+	_spacer(box, 4)
+	box.add_child(_mana_row(ui.ME))
+	_spacer(box, 8)
+	var prompt = ui._add_label(box, ui._prompt(), 13, Main.PROMPT_COLOR)
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt.custom_minimum_size.x = Main.RIGHT_W
+	fit_prompt(prompt, Main.RIGHT_W, Main.PHONE_PROMPT_H if Main.UITheme.phone_battle else Main.PROMPT_H)
+	ui.prompt_label = prompt
+	var stack_text = ui._stack_line()
+	if stack_text.strip_edges() != "":
+		var st = ui._add_label(box, stack_text, 11, Color(0.75, 0.65, 1.0))
+		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		st.custom_minimum_size.x = Main.RIGHT_W
+	_spacer(box, 6)
+	var controls = HFlowContainer.new()   # two small buttons side by side, so your deck still fits below
+	controls.alignment = FlowContainer.ALIGNMENT_CENTER
+	controls.add_theme_constant_override("h_separation", 6)
+	controls.add_theme_constant_override("v_separation", 6)
+	controls.custom_minimum_size.x = Main.RIGHT_W
+	box.add_child(controls)
+	ui._build_controls(controls)
+	if ui.ai_enabled and ui.game.phase != "over" and not Main.UITheme.phone_battle:   # (the phone board has it in the top bar)
+		var apc = CenterContainer.new()
+		apc.custom_minimum_size.x = Main.RIGHT_W
+		apc.add_child(_auto_pass_toggle())
+		controls.add_child(apc)
+	var gap = Control.new()
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(gap)
+	_spacer(box, 6)
+
+func _auto_pass_toggle():
+	var ap = CheckButton.new()
+	ap.name = "AutoPass"
+	ap.text = "AUTO PASS"
+	ap.button_pressed = ui.auto_pass_on()
+	ap.focus_mode = Control.FOCUS_NONE
+	ap.tooltip_text = "Pass for me when I can't play a card or attack"
+	var apf = Main.UITheme.display(700, 2)
+	if apf != null:
+		ap.add_theme_font_override("font", apf)
+	ap.add_theme_font_size_override("font_size", 12)
+	ap.add_theme_color_override("font_color", Main.UITheme.GOLD if ui.auto_pass_on() else Main.UITheme.DIM)
+	ap.toggled.connect(ui.set_auto_pass)
+	return ap
+
+static func fit_prompt(label, width, max_h = Main.PROMPT_H) -> int:
+	var font = label.get_theme_font("font")
+	var gap = label.get_theme_constant("line_spacing")
+	var size = label.get_theme_font_size("font_size")
+	while size > 9:
+		var line = font.get_height(size)
+		var lines = round(font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, width, size).y / line)
+		if lines * line + (lines - 1) * gap <= max_h:
+			break
+		size -= 1
+	label.add_theme_font_size_override("font_size", size)
+	return size
+
+# One side's attack-token moon and its mana (count, gem pips, spell-mana orbs).
+func _mana_row(side):
+	var pl = ui.game.players[side]
+	var row = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 4)
+	row.custom_minimum_size.y = 38
+	var tok = Main.HudWidgets.token(pl["attack_token"], side == ui.FOE)
+	ui.token_widgets[side] = tok
+	var mw = Main.HudWidgets.mana(pl["mana"], pl["gems"], pl["spell_mana"])
+	ui.mana_widgets[side] = mw
+	mw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(tok)
+	row.add_child(mw)
+	return row
+
+func _deck_pile(box, side):
+	var pl = ui.game.players[side]
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	box.add_child(row)
+	# astralab's deck: a tilted stack floating over a soft glow (src/ui/deck_stack.gd)
+	var pile = Main.DeckStack.new().setup(pl["deck"].size(), Vector2(48, 66), -8.0 if side == ui.ME else 8.0)
+	row.add_child(pile)
+	ui.deck_piles[side] = pile
+	if ui.game.phase == "mulligan":
+		row.modulate = Main.MULLIGAN_DIM
+	var col = VBoxContainer.new()
+	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	col.add_theme_constant_override("separation", -4)
+	row.add_child(col)
+	var count = ui._add_label(col, str(pl["deck"].size()), 28)
+	Main.UITheme.heading(count, 28, Color.WHITE, 0, 800)
+	var facts = ui._add_label(col, "deck  -  hand %d" % pl["hand"].size(), 11, Main.UITheme.DIM)
+	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
+	row.tooltip_text = "%s deck: %d card(s). Hand: %d. Tap to see %s." % ["Enemy" if side == ui.FOE else "Your", pl["deck"].size(), pl["hand"].size(),
+		"the enemy's discard pile" if side == ui.FOE else "your draw pile and discard pile"]
+	# the discard pile's size under the pile: tap it to open the discard tab
+	var gone = Main.DeckViewer.discard_size(pl)
+	if gone > 0:
+		var dl = ui._add_label(col, "discard %d" % gone, 11, Main.UITheme.DIM)
+		dl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		dl.name = "DiscardCount%d" % side
+		dl.mouse_filter = Control.MOUSE_FILTER_STOP
+		dl.gui_input.connect(func(ev):
+			if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
+				dl.accept_event()
+				toggle_deck_view("discard" if side == ui.ME else "enemy"))
+	# cards that matter while they wait in the deck (Chimes, Charges, Hexes you planted...): how many are left
+	_pile_line(row, col, Main.SeededCards.parts(ui.db, pl["deck"], side == ui.ME), Color(1.0, 0.86, 0.45), "Seeded%d" % side, "In the deck now")
+	# your champions' own numbers (Worship, Releases, Wyrm feasts...): src/content/playstyle_counters.gd. Never the
+	# enemy's: their counters would tell you about cards you cannot see.
+	if side == ui.ME:
+		_pile_line(row, col, Main.PlaystyleCounters.parts(ui.game, side), Color(0.62, 0.82, 1.0), "Tracker%d" % side, "Your champions")
+	row.name = "DeckPile%d" % side
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	row.gui_input.connect(func(ev):
+		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
+			toggle_deck_view("draw" if side == ui.ME else "enemy"))
+
+func _pile_line(row, col, parts, colour, label_name, what):
+	if parts.is_empty():
+		return
+	var l = ui._add_label(col, "", 11, colour)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.name = label_name
+	var size = l.get_theme_font_size("font_size")
+	l.text = fit_parts(parts, l.get_theme_font("font"), size, Main.PILE_TEXT_W * max(1.0, size / 11.0))   # phone letters are bigger, and so is its column
+	row.tooltip_text += "\n%s: %s." % [what, ", ".join(PackedStringArray(parts))]
+
+# The first parts that fit `width` side by side (at least one, cut short with "..." if even that is too long).
+static func fit_parts(parts, font, size, width) -> String:
+	var text = ""
+	for part in parts:
+		var next = part if text == "" else text + "  " + part
+		if font.get_string_size(next, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+			break
+		text = next
+	if text == "" and not parts.is_empty():
+		text = str(parts[0])
+		while text.length() > 4 and font.get_string_size(text + "...", HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+			text = text.substr(0, text.length() - 1)
+		text = text.strip_edges() + "..."
+	return text
+
+func _build_overlays():
+	ui.result_banner = null
+	_danger_edges()
+	var overlay = Control.new()
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.screen_root.add_child(overlay)
+	ui.aim = Main.AimLayer.new()
+	ui.aim.host = ui
+	ui.screen_root.add_child(ui.aim)
+	if _my_choice():
+		_choice_panel(overlay)
+	ui.stack_view = null
+	if not ui.game.stack.is_empty():
+		ui.stack_view = Main.StackView.new().setup(ui, ui.game, ui.ME)   # spells waiting, as cards (the aim layer draws their arrows)
+		overlay.add_child(ui.stack_view)
+	# the answer window: what the enemy is doing and whether you hold an answer (answer_window.gd)
+	var answer = Main.AnswerWindow.state(ui.game, ui.ME) if not ui.watching and ui.tutorial == null else {}
+	if not answer.is_empty():
+		overlay.add_child(Main.AnswerWindow.new().setup(ui, answer))
+	ui.inspect_panel = Control.new()
+	ui.inspect_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.inspect_panel.visible = false
+	ui.inspect_panel.z_index = 20
+	overlay.add_child(ui.inspect_panel)
+	ui.inspect_label = null
+	if ui.board_history_open:
+		var hp = Main.BoardHistory.panel(ui, ui.board_log)
+		hp.position = Vector2(_content_w() - Main.BoardHistory.PANEL_W - 4, 44)
+		hp.size = Vector2(Main.BoardHistory.PANEL_W, max(300.0, ui.screen_root.size.y - 150.0))
+		hp.custom_minimum_size = hp.size
+		overlay.add_child(hp)
+	if ui.deck_view_open:
+		var dv = Main.DeckViewer.panel(ui, ui.game, ui.ME, ui.deck_view_tab)
+		dv.position = Vector2(_content_w() - Main.DeckViewer.PANEL_W - 4, 44)
+		dv.size = Vector2(Main.DeckViewer.PANEL_W, max(300.0, ui.screen_root.size.y - 150.0))
+		dv.custom_minimum_size = dv.size
+		overlay.add_child(dv)
+	if ui.show_log:
+		var logs = PanelContainer.new()
+		logs.position = Vector2(_content_w() - 380, 44)
+		logs.size = Vector2(380, 560)
+		overlay.add_child(logs)
+		var lv = VBoxContainer.new()
+		logs.add_child(lv)
+		var h = ui._add_label(lv, "BATTLE LOG", 13)
+		Main.UITheme.caption(h)
+		var log_scroll = ScrollContainer.new()
+		log_scroll.custom_minimum_size = Vector2(348, 500)
+		log_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		lv.add_child(log_scroll)
+		var log_label = ui._add_label(log_scroll, ui._log_text(), 12)
+		log_label.custom_minimum_size.x = 336
+	if ui.game.sandbox and ui.show_state:
+		var sp = PanelContainer.new()
+		sp.position = Vector2(_content_w() - Main.RIGHT_W - 10 - _table_w(), 44)
+		sp.size = Vector2(560, 600)
+		overlay.add_child(sp)
+		var sv = VBoxContainer.new()
+		sp.add_child(sv)
+		Main.UITheme.caption(ui._add_label(sv, "GAME STATE AND EFFECT QUEUE", 13))
+		var ss = ScrollContainer.new()
+		ss.custom_minimum_size = Vector2(528, 540)
+		sv.add_child(ss)
+		var st = ui._add_label(ss, ui.state_text(), 12)
+		st.custom_minimum_size.x = 510
+	_speech_bubble(overlay)
+	if ui.game.phase == "over":
+		# the result over the table: a veil, a crest and VICTORY or DEFEAT across it (TableMoments.ResultScreen)
+		# over the whole screen, with the way on as its own buttons (Thomas, 0.40: the old one covered only the table)
+		var result = Main.TableMoments.result_of(ui.game, ui.ME)
+		for f in result["feats"]:
+			if f["text"] == "FLAWLESS":
+				f["sub"] = ui._flawless_text()
+		if ui.end_feats_for == ui.battle_serial:
+			result["feats"] += ui.end_feats
+		# (the overlay sits inside the screen's edge margins: the veil reaches out over them to the screen's edges)
+		var full = Vector2(max(1280.0, ui.size.x), max(600.0, ui.size.y)) if ui.is_inside_tree() else Vector2(1280, 800)
+		if Main.UITheme.upright:
+			full = ui.size if ui.is_inside_tree() and ui.size.x > 0 else Vector2(600, 1067)   # (upright: 600 wide)
+		var area = Rect2(Vector2(-ui.edge_margins[0], -ui.edge_margins[1]), full)
+		var banner = Main.TableMoments.ResultScreen.new().setup(result, area, ui.result_actions())
+		banner.on_feat = ui.note_feat
+		overlay.add_child(banner)
+		if ui.effects_level() != "off":
+			banner.scale = Vector2(0.92, 0.92) if ui.effects_level() == "full" else Vector2.ONE
+			banner.modulate.a = 0.0
+			var t = banner.create_tween().set_parallel(true)
+			t.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			t.tween_property(banner, "modulate:a", 1.0, 0.3)
+			banner.set_meta("tween", t)   # the finishing blow (battle_juice.gd) holds it back until it has played
+		ui.result_banner = banner
+
+# Bosses that talk (2026-12-08): a boss stop's enemy says a line when the battle opens (after the mulligan), when
+# its Nexus first falls to half and when the battle ends. A resumed battle does not repeat what was already said.
+func _boss_setup():
+	ui.battle_boss = ""
+	ui.boss_region = ""
+	ui.boss_said = {}
+	ui.boss_bubble = {}
+	ui.hero_bubble = {}
+	var node = ui.run.current_node() if ui.run != null else null
+	if node == null or str(node.get("type", "")) != "boss" or ui.run.state.has("guided"):
+		return
+	ui.battle_boss = ui.battle_name
+	ui.boss_region = str(ui.run.adventure().get("region", ""))
+	if ui.boss_region == "":
+		ui.boss_region = ui._battle_region()
+	if not ui.run.state["combat"].get("history", []).is_empty():
+		ui.boss_said["intro"] = true
+	if ui.game.players[ui.FOE].get("half_fired", false):
+		ui.boss_said["phase"] = true
+
+func _after_intro():
+	ui.intro_node = null
+	if ui.screen == "combat" and ui.game != null and boss_moment() == "intro" and not ui.boss_said.has("intro"):
+		_refresh.call_deferred()
+
+# The moment the boss speaks for now ("" none): the latest of intro, phase and the result.
+func boss_moment() -> String:
+	if ui.battle_boss == "" or ui.watching or ui.game == null or ui.profile == null:
+		return ""
+	if not bool(Main.SettingsModel.value(ui.profile.get("settings", {}), "speech_bubbles")):
+		return ""
+	if ui.game.phase == "over":
+		return "defeat" if ui.game.winner == ui.ME else ("win" if ui.game.winner == ui.FOE else "")
+	if ui.game.phase == "mulligan":
+		return ""
+	return "phase" if ui.game.players[ui.FOE].get("half_fired", false) else "intro"
+
+func _speech_bubble(overlay):
+	var now = Time.get_ticks_msec()
+	var m = boss_moment()
+	var waiting = m == "intro" and ui.intro_node != null and is_instance_valid(ui.intro_node) and ui.intro_node.is_inside_tree()
+	if waiting:   # the VS intro is still up: the boss speaks once it has gone
+		if not ui.intro_node.tree_exited.is_connected(_after_intro):
+			ui.intro_node.tree_exited.connect(_after_intro, ui.CONNECT_ONE_SHOT)
+	elif m != "" and not ui.boss_said.has(m):
+		ui.boss_said[m] = true
+		var line = Main.BossLines.pick(ui.battle_boss, ui.boss_region, m, ui.seed_used)
+		if line != "":
+			ui.boss_bubble = {"text": line, "until": now + Main.BUBBLE_MS, "new": true, "who": ui.battle_boss}
+	_hero_speech(now)
+	_show_bubble(overlay, ui.boss_bubble, ui.FOE, now)
+	_show_bubble(overlay, ui.hero_bubble, ui.ME, now)
+
+# Your champion speaks (2026-12-08, Thomas): a line when you play its card and when it levels up, read from the
+# battle's fx (new entries only: a resumed or rebuilt battle stays quiet about what already happened).
+func _hero_speech(now):
+	if ui.game == null:
+		return
+	if not is_same(ui.hero_game, ui.game):
+		ui.hero_game = ui.game
+		ui.hero_fx_seen = ui.game.fx.size()
+		return
+	var fresh = ui.game.fx.slice(ui.hero_fx_seen)
+	ui.hero_fx_seen = ui.game.fx.size()
+	if ui.watching or ui.profile == null or not bool(Main.SettingsModel.value(ui.profile.get("settings", {}), "speech_bubbles")):
+		return
+	for e in fresh:
+		if not (e is Dictionary) or int(e.get("p", -1)) != ui.ME:
+			continue
+		var t = str(e.get("t", ""))
+		if t != "play" and t != "level_up":
+			continue
+		var card = str(e.get("card", ""))
+		var info = Main.ChampionLines.entry(ui.db, card)
+		if info.is_empty():
+			continue
+		var final_form = t == "level_up" and Main.CardDB.level_forms(ui.db.cards.get(Main.CardDB.base_of(card), {})).is_empty()
+		var line = Main.ChampionLines.line(ui.db, card, "play" if t == "play" else "level", final_form)
+		if line != "":
+			ui.hero_bubble = {"text": line, "until": now + Main.BUBBLE_MS, "new": true, "who": str(info.get("name", ""))}
+
+# One speaker's bubble beside its side's Nexus, rebuilt on every redraw with the time it has left.
+func _show_bubble(overlay, bubble: Dictionary, side: int, now):
+	if bubble.is_empty() or now >= int(bubble["until"]):
+		return
+	var b = Main.SpeechBubble.new().setup(str(bubble.get("who", "")), str(bubble["text"]), false,
+		float(int(bubble["until"]) - now) / 1000.0, bool(bubble["new"]) and ui.effects_level() != "off")
+	b.name = "SpeechBubble" if side == ui.FOE else "HeroBubble"
+	bubble["new"] = false
+	b.position = Vector2(110, 290 if side == ui.FOE else 400)   # beside the Nexus; follow() keeps it there once laid out
+	var orb = ui.nexus_widgets[side] if ui.nexus_widgets.size() > side else null
+	if orb != null and is_instance_valid(orb):
+		b.follow(orb)
+	overlay.add_child(b)
+
+# Your Nexus is low: the screen edges glow red, beating like a heart (still with reduced effects; none when off).
+func _danger_edges():
+	ui.danger_edges = null
+	if ui.game == null or ui.game.phase == "over" or ui.effects_level() == "off":
+		return
+	var me = ui.game.players[ui.ME]
+	var d = Main.BattleJuice.danger(int(me["nexus"]), int(me.get("max_nexus", me["nexus"])))
+	if d <= 0.0:
+		return
+	var v = Main.BattleJuice.Danger.new()
+	v.name = "DangerEdges"
+	v.strength = d
+	v.beat = ui.effects_level() == "full" and ui.is_inside_tree()
+	v.z_index = 12
+	v.position = Vector2(-ui.edge_margins[0], -ui.edge_margins[1])
+	v.size = Vector2(_content_w() + ui.edge_margins[0] + ui.edge_margins[2], max(800.0, ui.size.y))
+	ui.screen_root.add_child(v)
+	v.start()
+	ui.danger_edges = v
+
+# Foresee and Conjure ask the player to pick a card; the battle waits until they do.
+func _my_choice():
+	return ui.game != null and not ui.game.choices.is_empty() and ui.game.choices[0]["player"] == ui.ME and ui.game.phase != "over"
+
+func choice_layout(n: int, room: float) -> Dictionary:
+	var size = Main.CHOICE_CARD
+	var need = n * size.x + max(0, n - 1) * Main.CHOICE_GAP
+	if need > room - 40.0:
+		var k = max(0.55, (room - 40.0 - max(0, n - 1) * Main.CHOICE_GAP) / (n * size.x))
+		size = (size * k).floor()
+		need = n * size.x + max(0, n - 1) * Main.CHOICE_GAP
+	var mid = Main.CHOICE_MID_Y
+	if Main.UITheme.upright:
+		mid = (ui.size.y if ui.is_inside_tree() and ui.size.y > 0 else 1067.0) * 0.45   # (upright: the middle of the screen)
+	return {"card": size, "width": need, "left": (room - need) / 2.0, "top": mid - size.y / 2.0}
+
+func _choice_panel(overlay):
+	var ch = ui.game.choices[0]
+	ui.choice_widgets = []
+	var key = "%d|%s|%s" % [ui.game.history.size(), ch["kind"], str(ch["options"])]
+	var animate = key != ui.choice_seen and ui.is_inside_tree() and ui.effects_level() != "off" and not Main.UITheme.reduced_motion
+	if key != ui.choice_seen:
+		ui.choice_seen = key
+		if not animate:
+			ui.sfx("rise")
+	var shade = ColorRect.new()
+	shade.name = "ChoiceShade"
+	shade.color = Color(0, 0, 0, Main.CHOICE_SHADE)
+	shade.position = Vector2(-ui.edge_margins[0], -ui.edge_margins[1])
+	shade.size = Vector2(_content_w() + ui.edge_margins[0] + ui.edge_margins[2], max(800.0, ui.size.y))
+	overlay.add_child(shade)
+	var titles = {"top": "FORESEE", "create": "CONJURE", "path": "LEVEL UP: CHOOSE A PATH", "gambit": "GAMBIT"}
+	var hints = {"top": "Pick the card to put on top of your deck.", "create": "Pick one to create in your hand.",
+		"gambit": "Secretly call what the enemy does before Round End. If you are right, the Gambit pays.",
+		"path": "Your champion is ready to level up. Pick the form it becomes."}
+	var n = ch["options"].size()
+	var lay = choice_layout(n, _content_w())
+	var card_size = lay["card"]
+	var top = float(lay["top"])
+	var head = Control.new()
+	head.name = "ChoiceHead"
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.position = Vector2(0, top - 72)
+	head.size = Vector2(_content_w(), 56)
+	overlay.add_child(head)
+	var title = ui._add_label(head, titles.get(ch["kind"], "PICK ONE"), 26)
+	title.name = "ChoiceTitle"
+	Main.UITheme.heading(title, 26)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.size = Vector2(_content_w(), 32)
+	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	title.add_theme_constant_override("shadow_offset_y", 2)
+	var hint = ui._add_label(head, hints.get(ch["kind"], "Pick one."), 14, Main.UITheme.TEXT)
+	hint.name = "ChoiceHint"
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.position = Vector2(0, 34)
+	hint.size = Vector2(_content_w(), 20)
+	hint.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	for i in range(n):
+		var holder = Control.new()
+		holder.name = "ChoiceCard%d" % i
+		holder.position = Vector2(float(lay["left"]) + i * (card_size.x + Main.CHOICE_GAP), top)
+		holder.size = card_size
+		overlay.add_child(holder)
+		var id = ch["options"][i]
+		var w = ui._card_widget(holder, ui._card_info(id), "playable", card_size, false, _on_choose.bind(i), Main.CardView.details(ui.game, ui.ME, id))
+		w.pivot_offset = card_size / 2.0
+		ui.choice_widgets.append(w)
+		if ch["kind"] == "path":
+			var label = ui._add_label(holder, _path_label(ch, i), 15, Main.UITheme.GOLD)
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			label.position = Vector2(0, card_size.y + 8)
+			label.size = Vector2(card_size.x, 40)
+			label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	ui.choice_rise = {}
+	if animate:
+		# hidden until the move's own animations (the spell flying in) are over: _start_choice_rise plays it in
+		shade.modulate.a = 0.0
+		head.modulate.a = 0.0
+		for w in ui.choice_widgets:
+			w.modulate.a = 0.0
+		ui.choice_rise = {"shade": shade, "head": head, "cards": ui.choice_widgets.duplicate()}
+
+# Plays the choice in once the battle's animations for this move are planned (called after _plan_fx).
+func _start_choice_rise():
+	if ui.choice_rise.is_empty():
+		return
+	var parts = ui.choice_rise
+	ui.choice_rise = {}
+	var wait = min(Main.BattleFx.duration(ui.last_fx_plan), Main.CHOICE_WAIT_MAX) if not ui.last_fx_plan.is_empty() else 0.0
+	if wait > 0.0 and ui.is_inside_tree():
+		ui.get_tree().create_timer(wait).timeout.connect(ui.sfx.bind("rise"))
+	else:
+		ui.sfx("rise")
+	if is_instance_valid(parts["shade"]):
+		parts["shade"].create_tween().tween_property(parts["shade"], "modulate:a", 1.0, Main.CHOICE_SHADE_IN).set_delay(wait)
+	if is_instance_valid(parts["head"]):
+		parts["head"].create_tween().tween_property(parts["head"], "modulate:a", 1.0, Main.CHOICE_SHADE_IN).set_delay(wait + Main.CHOICE_SHADE_IN * 0.5)
+	for i in range(parts["cards"].size()):
+		var w = parts["cards"][i]
+		if not is_instance_valid(w):
+			continue
+		w.position.y = Main.CHOICE_RISE
+		w.scale = Vector2(0.9, 0.9)
+		var t = w.create_tween().set_parallel(true)
+		var delay = wait + Main.CHOICE_SHADE_IN * 0.5 + i * Main.CHOICE_STAGGER
+		Main.Motion.prop(t, w, "position", Vector2(0, Main.CHOICE_RISE), Vector2.ZERO, Main.CHOICE_IN, Main.Motion.CHOICE, delay)
+		Main.Motion.prop(t, w, "scale", Vector2(0.9, 0.9), Vector2.ONE, Main.CHOICE_IN, Main.Motion.CHOICE, delay)
+		t.tween_property(w, "modulate:a", 1.0, Main.CHOICE_IN * 0.6).set_delay(delay)
+
+# The name of a level-up path offered in a choice (from the champion card's level_paths).
+func _path_label(ch, i):
+	var pid = ch["paths"][i]
+	var u = ui.game.find_unit(ch.get("uid", -1))
+	if u != null:
+		for path in ui.game.card(u["card"]).get("level_paths", []):
+			if str(path["id"]) == pid:
+				return Main.CardView.path_name(path)
+	return Main.CardView.path_name({"id": pid})
+
+func _on_choose(i):
+	ui._do({"type": "choose", "player": ui.ME, "index": i})
+
+func _on_toggle_tools():
+	ui.show_tools = not ui.show_tools
+	_refresh()
+
+func _on_toggle_state():
+	ui.show_state = not ui.show_state
+	_refresh()
+
+func _tools_drawer(cols):
+	var panel = PanelContainer.new()
+	panel.custom_minimum_size.x = Main.TOOLS_W
+	cols.add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	panel.add_child(v)
+	Main.UITheme.caption(ui._add_label(v, "SANDBOX TOOLS", 13))
+	var sides = HBoxContainer.new()
+	v.add_child(sides)
+	for side in [0, 1]:
+		Main.UITheme.chip(ui._add_button(sides, "Bottom side" if side == ui.ME else "Top side", func(): ui.tool_side = side; _refresh()), ui.tool_side == side)
+	if ui.tool_card == "" or not ui.db.cards.has(ui.tool_card):
+		ui.tool_card = ui.db.content_card_ids()[0]
+	var pick = OptionButton.new()
+	pick.fit_to_longest_item = false
+	pick.add_theme_font_override("font", ThemeDB.fallback_font)
+	var ids = ui.db.content_card_ids()
+	ids.sort_custom(func(a, b): return ui.db.cards[a]["name"] < ui.db.cards[b]["name"])
+	for i in range(ids.size()):
+		pick.add_item("%s  (%d)" % [ui.db.cards[ids[i]]["name"], ui.db.cards[ids[i]]["cost"]])
+		pick.set_item_metadata(i, ids[i])
+	pick.select(max(0, ids.find(ui.tool_card)))
+	pick.item_selected.connect(func(i): ui.tool_card = pick.get_item_metadata(i))
+	v.add_child(pick)
+	var r1 = HBoxContainer.new()
+	v.add_child(r1)
+	_bar_button(r1, "To hand", func(): ui.sandbox_do("add_hand", ui.tool_side, {"card": ui.tool_card}))
+	_bar_button(r1, "To board", func(): ui.sandbox_do("summon", ui.tool_side, {"card": ui.tool_card}))
+	var r2 = HBoxContainer.new()
+	v.add_child(r2)
+	var nexus = SpinBox.new()
+	nexus.min_value = 1
+	nexus.max_value = 999
+	nexus.value = ui.game.players[ui.tool_side]["nexus"]
+	r2.add_child(nexus)
+	_bar_button(r2, "Set Nexus", func(): ui.sandbox_do("set_nexus", ui.tool_side, {"value": int(nexus.value)}))
+	var r3 = HBoxContainer.new()
+	v.add_child(r3)
+	var mana = SpinBox.new()
+	mana.max_value = 10
+	mana.value = ui.game.players[ui.tool_side]["gems"]
+	r3.add_child(mana)
+	_bar_button(r3, "Set mana", func(): ui.sandbox_do("set_mana", ui.tool_side, {"value": int(mana.value), "spell": 3}))
+	var r4 = HFlowContainer.new()
+	v.add_child(r4)
+	_bar_button(r4, "Level up", func(): ui.sandbox_do("level_up", ui.tool_side))
+	_bar_button(r4, "End round", func(): ui.sandbox_do("end_round", ui.tool_side))
+	_bar_button(r4, "Clear board", func(): ui.sandbox_do("clear_board", ui.tool_side))
+	var ai_box = CheckBox.new()
+	ai_box.text = "AI plays the other side"
+	ai_box.button_pressed = ui.ai_enabled
+	ai_box.toggled.connect(func(on):
+		ui.ai_enabled = on
+		ui.battle_config["hotseat"] = not on
+		if on:
+			ui.ME = 0
+			ui.FOE = 1
+			ui._reset_animation_memory()
+		ui._advance())
+	v.add_child(ai_box)
+	var r5 = HBoxContainer.new()
+	v.add_child(r5)
+	_bar_button(r5, "Reset", ui.sandbox_reset).tooltip_text = "Start this battle again with the same seed"
+	_bar_button(r5, "Replay", ui.sandbox_replay).tooltip_text = "Start again and play back every action so far"
+	if ui.show_tools and ui.sandbox_ui != null:
+		_bar_button(r5, "Setup", ui.show_sandbox).tooltip_text = "Back to the sandbox battle setup"
+
+# Adds what the last move did to board_log. A new battle starts it afresh; a rebuilt one (undo, Take back) keeps
+# the entries of the moves it still has.
+func _record_board():
+	if not is_same(ui.board_game, ui.game):
+		ui.board_game = ui.game
+		ui.board_seen = ui.game.fx.size()
+		var moves = ui.game.history.size()
+		ui.board_log = [] if moves == 0 else ui.board_log.filter(func(e): return int(e.get("move", 0)) <= moves)
+		ui.board_before = Main.BattleFx.snapshot(ui.game)
+		return
+	var after = Main.BattleFx.snapshot(ui.game)
+	var events = ui.game.fx.slice(ui.board_seen)
+	ui.board_seen = ui.game.fx.size()
+	var mv = ui.game.history.size()
+	for e in Main.BoardHistory.entries(ui.db, ui.board_before, after, events):
+		e["move"] = mv
+		ui.board_log.append(e)
+	ui.board_before = after
+	if ui.board_log.size() > Main.BoardHistory.MAX_ENTRIES:
+		ui.board_log = ui.board_log.slice(ui.board_log.size() - Main.BoardHistory.MAX_ENTRIES)
+
+func toggle_board_history():
+	ui.board_history_open = not ui.board_history_open
+	ui.deck_view_open = false   # the two panels share the right side
+	ui.sfx("click")
+	_refresh()
+
+# The deck and discard panel (deck_viewer.gd): opened by tapping either deck pile, your discard count or the
+# cards icon on the battle bar. `tab` opens it on that tab (a second tap on the same place closes it).
+func toggle_deck_view(tab = ""):
+	if tab != "" and ui.deck_view_open and tab != ui.deck_view_tab:
+		ui.deck_view_tab = tab   # already open on another tab: switch to the one asked for
+	else:
+		ui.deck_view_open = not ui.deck_view_open
+		if tab != "":
+			ui.deck_view_tab = tab
+	ui.board_history_open = false
+	ui.sfx("click")
+	_refresh()
+
+func set_deck_view_tab(tab):
+	ui.deck_view_tab = tab
+	_refresh()
+
+func _on_toggle_log():
+	ui.show_log = not ui.show_log
+	_refresh()
+
+func _show_inspect(text, w, info = {}):
+	if is_instance_valid(ui.aim) and ui.aim.dragging:
+		return   # no hover panels while a card is being dragged
+	# 2.6 playtest (Thomas, phone): a finger landing on a reward, shop or power card "hovered" it and the big card
+	# stayed over the page (a finger never leaves), so the choices could not be picked. Off the battle board a tap
+	# only picks; holding the finger shows the card, and letting go opens the full card view.
+	if Main.UITheme.touch and ui.screen != "combat" and ui.touch_input != null and not ui.touch_input.holding:
+		return
+	ui._on_inspect(text)
+	if not is_instance_valid(ui.inspect_panel) or text == "":
+		return
+	for child in ui.inspect_panel.get_children():
+		child.queue_free()
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.inspect_panel.add_child(row)
+	var preview_w = 0
+	# on a phone the card blows up bigger (Thomas, 0.40: hand cards could not be read at a glance)
+	var preview = Main.INSPECT_CARD_TOUCH if Main.UITheme.touch else Main.INSPECT_CARD
+	# Realmsworn 2.0 (astralab): a hand card lifts and grows itself, so its keyword boxes stand right beside it
+	# and no second copy of the card is shown; the details keep only what the card face does not say
+	var lifted = _lifts_in_hand(w) or ui.choice_widgets.has(w)   # big choice cards show themselves too
+	if lifted:
+		text = hand_inspect_text(text, str(info.get("id", "")))
+	if not lifted and not info.is_empty() and not info.get("back", false) and info.has("name"):
+		var big = Main.CardWidget.new()
+		big.name = "InspectCard"
+		big.custom_minimum_size = preview
+		big.size = big.custom_minimum_size
+		big.setup(info, "none", false)
+		big.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		big.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(big)
+		preview_w = int(preview.x) + 10
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.custom_minimum_size.x = 280
+	row.add_child(col)
+	var shown = []
+	for kw in info.get("keyword_ids", []):
+		if ui.db.keywords.has(kw):
+			col.add_child(ui._keyword_box(ui.db.keywords[kw]))
+			shown.append(Main.CardView.keyword_line(ui.db, kw))
+	# Keywords and rules words named in the card's text get a short explanation too (at most three).
+	var extra = 0
+	for e in Main.CardText.glossary(str(info.get("text", "")), ui.db.keywords):
+		if extra < 3 and not info.get("keyword_ids", []).has(e.get("keyword_id", "")):
+			col.add_child(ui._keyword_box(e))
+			extra += 1
+	# The card's items: each in a box with its round picture, like a keyword (the card shows only the pictures).
+	var item_list = Main.ItemIcons.group(info.get("items", []), ui.db.items)
+	for e in item_list:
+		col.add_child(ui._item_box(e))
+	# Cards it (or one of its items) creates, summons or transforms into, small, so the hover shows what it makes.
+	var rel = related_cards(info)
+	if not rel.is_empty():
+		var flow = HFlowContainer.new()
+		flow.name = "InspectRelated"
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 8)
+		flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_child(flow)
+		for rid in rel.slice(0, Main.INSPECT_RELATED_MAX):
+			var rw = Main.CardWidget.new()
+			rw.custom_minimum_size = Main.INSPECT_RELATED
+			rw.size = Main.INSPECT_RELATED
+			rw.setup(ui._card_info(rid), "none", false)
+			rw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			flow.add_child(rw)
+	# The keyword and item boxes already explain these, so the details leave them out.
+	var parts = []
+	for para in text.split("\n\n"):
+		if not item_list.is_empty():
+			para = "\n".join(PackedStringArray(Array(para.split("\n")).filter(func(l): return not str(l).begins_with("Item: ") and not str(l).begins_with("Arrives with "))))
+		if para.strip_edges() != "" and not shown.has(para) and not shown.has(para.trim_prefix("Gained ")):
+			parts.append(para)
+	text = "\n\n".join(PackedStringArray(parts))
+	var panel = PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Main.UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.96), Main.UITheme.GOLD_DIM, Color(0, 0, 0, 0.6), 1, 10, 12))
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.visible = text.strip_edges() != ""
+	col.add_child(panel)
+	ui.inspect_label = ui._add_label(panel, text, 13)
+	ui.inspect_label.custom_minimum_size.x = 256
+	ui.inspect_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Main.CardZoom.zoomable(ui.db, info):
+		var hint = ui._add_label(col, "LET GO TO SEE THE FULL CARD" if Main.UITheme.touch else "RIGHT-CLICK FOR THE FULL CARD", 10, Main.UITheme.FAINT)
+		hint.name = "ZoomHint"
+		hint.add_theme_constant_override("outline_size", 4)   # it may stand over a card's picture
+		hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var width = preview_w + 290
+	if lifted:
+		var r = lifted_hand_rect(w) if not ui.choice_widgets.has(w) else choice_card_rect(w)
+		var x = r.end.x + 10 if r.end.x + 10 + width <= _content_w() else r.position.x - width - 10
+		ui.inspect_panel.position = Vector2(clamp(x, 0, _content_w() - width), max(40.0, r.position.y))
+		ui.inspect_panel.visible = true
+		if ui.is_inside_tree() and ui.effects_level() != "off":
+			# astralab's boxes fade in over 0.14 s once the card has lifted
+			ui.inspect_panel.modulate.a = 0.0
+			var ft = ui.inspect_panel.create_tween()
+			ft.tween_property(ui.inspect_panel, "modulate:a", 1.0, 0.14).set_delay(0.1)
+		else:
+			ui.inspect_panel.modulate.a = 1.0
+		_fit_inspect.call_deferred(row)
+		return
+	ui.inspect_panel.modulate.a = 1.0
+	var gp = w.global_position - ui.screen_root.global_position
+	var x = gp.x + w.size.x * w.scale.x + 16 if gp.x + w.size.x / 2 < _content_w() / 2.0 else gp.x - width - 16
+	var y = clamp(gp.y - 60, 40, 772 - max(330.0, preview.y + 22))
+	ui.inspect_panel.position = Vector2(clamp(x, 0, _content_w() - width), y)
+	ui.inspect_panel.visible = true
+	_fit_inspect.call_deferred(row)
+
+# The cards a card's info makes: from its own effects (not its forms) and from the items it wears (card_refs.gd).
+func related_cards(info) -> Array:
+	var id = Main.CardForms.plain_id(ui.db, str(info.get("id", "")))
+	if info.get("back", false) or not ui.db.cards.has(id):
+		return []
+	var forms = Main.CardForms.chain(ui.db, id).map(func(f): return f["id"])
+	var out = Main.CardRefs.cards(ui.db, id, forms)
+	for e in info.get("items", []):
+		var iid = str(e.get("id", "")) if typeof(e) == TYPE_DICTIONARY else str(e)
+		for rid in Main.CardRefs.cards(ui.db, iid, forms):
+			if not out.has(rid):
+				out.append(rid)
+	return out
+
+# A hand card that lifts and grows when hovered (not the opening hand's small lift).
+func _lifts_in_hand(w) -> bool:
+	return is_instance_valid(w) and ui.hand_widgets.has(w) and "small_lift" in w and not w.small_lift
+
+# Where a hovered hand card ends up once lifted and grown (page coordinates): it grows about its bottom middle.
+func lifted_hand_rect(w) -> Rect2:
+	var home = w.lift_home if "lift_home" in w and w.lift_home != null else w.position
+	# the hand rises as a whole while the pointer is on it (hand_peek_px), and the card lifts the rest of the way
+	var base = ui.hand_holder.global_position if is_instance_valid(ui.hand_holder) and is_same(w.get_parent(), ui._hand_rise) else w.get_parent().global_position
+	var peek = ui.hand_peek_px if is_same(w.get_parent(), ui._hand_rise) else 0.0
+	var origin = base - ui.screen_root.global_position + home - Vector2(0, w.lift_by + peek)
+	var k = w.hover_scale() if w.has_method("hover_scale") else Main.CardWidget.HAND_HOVER_SCALE
+	var size = w.size * k
+	return Rect2(origin + Vector2(w.size.x / 2.0 - size.x / 2.0, w.size.y - size.y), size)
+
+# Where a hovered choice card stands (page coordinates): it grows a little about its middle.
+func choice_card_rect(w) -> Rect2:
+	var k = 1.07
+	var size = w.size * k
+	var origin = w.get_parent().global_position - ui.screen_root.global_position - (size - w.size) / 2.0
+	return Rect2(origin, size)
+
+# The hover details of a lifted hand card: the card itself shows its face, so only the rest is listed
+# (items, level-up progress, counters, speed and rules notes).
+func hand_inspect_text(text, id) -> String:
+	if not ui.db.cards.has(id):
+		return text
+	var face = Main.CardView.face(ui.db, id)
+	if not text.begins_with(face):
+		return text
+	var items = Main.CardView.join_lines(Main.CardView.item_lines(ui.db, ui.db.cards[id]))
+	return (items + text.substr(face.length())).strip_edges()
+
+# Once laid out, the hover panel is moved up if it would run off the bottom of the window.
+func _fit_inspect(row):
+	if not is_instance_valid(row) or not is_instance_valid(ui.inspect_panel):
+		return
+	var h = row.get_combined_minimum_size().y
+	ui.inspect_panel.position.y = max(0.0, min(ui.inspect_panel.position.y, 772 - h))
+
+# Battle redraws: the screen that was showing becomes the returned layer (on top, takes no clicks) and a new,
+# empty screen_root takes its place. Moving the old screen's contents to another parent instead made every
+# node leave and re-enter the tree, which cost about a third of each redraw.
+func _swap_screen_root() -> Control:
+	var old = ui.screen_root
+	var fresh = MarginContainer.new()
+	fresh.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for edge in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		fresh.add_theme_constant_override(edge, old.get_theme_constant(edge))
+	ui.add_child(fresh)
+	ui.move_child(fresh, old.get_index())   # under the old screen, in its place among the layers
+	old.z_index = 30
+	old.modulate.a = 1.0
+	old.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+	ui.screen_root = fresh
+	return old
+
+func _refresh():
+	if ui.screen != "combat":
+		return
+	# where each unit was drawn, so a unit that has just died can fade out in its old place
+	var old_rects = {}
+	for uid in ui.unit_widgets:
+		var w = ui.unit_widgets[uid]
+		if is_instance_valid(w) and w.is_inside_tree():
+			old_rects[uid] = w.get_global_rect()
+	# and each landmark, so one whose countdown runs out still has its last tick shown where it stood (flow_fx.gd)
+	ui._land_rects = {}
+	for uid in ui.target_widgets:
+		var w = ui.target_widgets[uid]
+		if not ui.unit_widgets.has(uid) and is_instance_valid(w) and w.is_inside_tree():
+			ui._land_rects[uid] = w.get_global_rect()
+	ui.unit_widgets = {}
+	ui.nexus_widgets = [null, null]
+	ui.hand_widgets = []
+	ui.choice_widgets = []
+	ui.target_widgets = {}
+	ui.spot_tiles = []
+	# The old screen stays on top until the new one has been laid out and its animations have taken hold,
+	# so nothing jumps for a frame (dead units vanishing, survivors in their new slots).
+	var stale = null
+	if ui.is_inside_tree() and ui.effects_level() != "off" and not ui.fx_before.is_empty() and is_same(ui.fx_game, ui.game):
+		stale = _swap_screen_root()
+	ui.preview = {} if ui.watching else Main.CombatPreview.predict(ui.game, ui.ME, ui.attack_group, ui.blocks)
+	_record_board()
+	ui._keep_fight_lane()
+	ui._clear_screen()
+	if stale != null:
+		ui.screen_root.modulate.a = 0.0   # the new screen shows when the old one goes
+	ui.set_mood("battle")
+	if ui.phone_board_wanted() != Main.UITheme.phone_battle:
+		ui.fit_canvas()   # from a sandbox battle straight into a normal one (or back): the screen did not change
+	_table_dims()
+	var layout = VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 4)
+	ui.screen_root.add_child(layout)
+	_top_bar(layout)
+	if Main.UITheme.upright:
+		_build_upright(layout)   # the upright phone layout: one column, enemy on top, your side under your thumb
+	else:
+		_build_columns(layout)
+	# the framed table under it all (PoC layout): shelves, the slate field in its frame, the gold centre bar
+	var bt = Main.BattleTable.new().setup(ui.table_parts, Main.UITheme.phone_battle, plate_acting(ui.ME))
+	ui.screen_root.add_child(bt)
+	ui.screen_root.move_child(bt, 0)
+	_build_overlays()
+	if ui.battle_menu_open and is_same(ui.battle_menu_game, ui.game):
+		_add_battle_menu()   # over everything else on the table
+	else:
+		ui.battle_menu_open = false
+	if ui.tutorial != null:
+		ui._tutorial_panel()
+	ui._sounds_from_changes()
+	ui._plan_fx(old_rects, stale)
+	_start_choice_rise()
+	ui._remember_state()
+	if not ui.intro.is_empty():
+		if ui.is_inside_tree() and ui.effects_level() == "full":
+			ui._show_intro(ui.intro)
+		ui.intro = {}
+	ui.render_count += 1
+
+# The sideways battle: the side columns (menu, Nexus gems, your deck and plate | the enemy's deck, mana and the
+# dial) either side of the table, the hand under the table.
+func _build_columns(layout):
+	var cols = HBoxContainer.new()
+	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cols.add_theme_constant_override("separation", 10)
+	layout.add_child(cols)
+	if ui.game.sandbox and ui.show_tools:
+		_tools_drawer(cols)
+	var left = VBoxContainer.new()
+	left.custom_minimum_size.x = Main.LEFT_W
+	cols.add_child(left)
+	var table = VBoxContainer.new()
+	table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	table.add_theme_constant_override("separation", ui.TABLE_SEP)
+	cols.add_child(table)
+	var right = VBoxContainer.new()
+	right.custom_minimum_size.x = Main.RIGHT_W
+	right.add_theme_constant_override("separation", 6)
+	cols.add_child(right)
+	_build_left(left)
+	_build_table(table)
+	_build_right(right)
+
+func _build_upright(layout):
+	var foe = HBoxContainer.new()
+	foe.name = "UprightFoe"
+	foe.add_theme_constant_override("separation", 6)
+	layout.add_child(foe)
+	var tools = VBoxContainer.new()
+	tools.add_theme_constant_override("separation", 2)
+	foe.add_child(tools)
+	var menu_row = HBoxContainer.new()
+	menu_row.name = "BattleMenuRow"
+	menu_row.add_theme_constant_override("separation", 4)
+	tools.add_child(menu_row)
+	Main.BattleMenu.bar_left(ui, menu_row)
+	_deck_pile(tools, ui.FOE)
+	var gap = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	foe.add_child(gap)
+	var foe_orb = _nexus_orb(ui.FOE)
+	foe_orb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foe.add_child(foe_orb)
+	var foe_mana = _mana_row(ui.FOE)
+	foe_mana.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foe.add_child(foe_mana)
+	var room = Control.new()
+	room.name = "UprightRoom"
+	room.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layout.add_child(room)
+	var table = VBoxContainer.new()
+	table.name = "UprightTable"
+	table.add_theme_constant_override("separation", ui.TABLE_SEP)
+	layout.add_child(table)
+	_build_table(table)
+	var mine = HBoxContainer.new()
+	mine.name = "UprightMine"
+	mine.add_theme_constant_override("separation", 8)
+	layout.add_child(mine)
+	var a = VBoxContainer.new()
+	a.add_theme_constant_override("separation", 2)
+	mine.add_child(a)
+	a.add_child(_nexus_orb(ui.ME))
+	_deck_pile(a, ui.ME)
+	var b = VBoxContainer.new()
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.add_theme_constant_override("separation", 2)
+	mine.add_child(b)
+	b.add_child(_mana_row(ui.ME))
+	var text_w = _content_w() - Main.UPRIGHT_ORB_W - Main.UPRIGHT_RING - 16 - 8
+	_prompt_block(b, text_w, Main.PHONE_PROMPT_H)
+	var plate_gap = Control.new()
+	plate_gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	plate_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(plate_gap)
+	_side_plate(b, ui.ME)
+	var c = VBoxContainer.new()
+	c.add_theme_constant_override("separation", 2)
+	mine.add_child(c)
+	var holder = CenterContainer.new()
+	c.add_child(holder)
+	holder.add_child(_pass_ring(Main.UPRIGHT_RING))
+	var tracker = Main.ChampionTracker.new().setup(ui.game, ui.ME)   # your champions' level-up progress
+	tracker.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	c.add_child(tracker)
+
+# The round button (the dial): its words and what pressing it does come from _primary().
+func _pass_ring(ring_d) -> Control:
+	var p = ui._primary()
+	var ring = Main.PassRing.new()
+	ui.pass_ring_widget = ring
+	ring.setup(p[0], p[1] != null and ui.game.error == "", p[2], ui.game.round_num)
+	ring.custom_minimum_size = Vector2(ring_d, ring_d)
+	if p[1] != null:
+		ring.pressed.connect(func(): ui.sfx("dial"))
+		ring.pressed.connect(p[1])
+	return ring
+
+# The prompt for your move, the spells waiting and the small buttons (Select all, Clear...), `width` wide.
+func _prompt_block(box, width, max_h):
+	var prompt = ui._add_label(box, ui._prompt(), 13, Main.PROMPT_COLOR)
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt.custom_minimum_size.x = width
+	fit_prompt(prompt, width, max_h)
+	ui.prompt_label = prompt
+	var stack_text = ui._stack_line()
+	if stack_text.strip_edges() != "":
+		var st = ui._add_label(box, stack_text, 11, Color(0.75, 0.65, 1.0))
+		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		st.custom_minimum_size.x = width
+	var controls = HFlowContainer.new()
+	controls.name = "BattleControls"
+	controls.alignment = FlowContainer.ALIGNMENT_CENTER
+	controls.add_theme_constant_override("h_separation", 6)
+	controls.add_theme_constant_override("v_separation", 6)
+	controls.custom_minimum_size.x = width
+	box.add_child(controls)
+	ui._build_controls(controls)
+	return controls
+
+# Width inside the screen margins: 1252 on the 1280-wide layout, more on wide phones (TouchInput.layout_size).
+func _content_w():
+	var least = 960.0 if Main.UITheme.phone_battle else 1280.0   # the phone board is laid out 600 tall (at least 960 wide)
+	if Main.UITheme.upright:
+		least = float(Main.SettingsModel.PHONE_HEIGHT)   # the upright layout: 600 wide
+	var w = ui.size.x if ui.is_inside_tree() and ui.size.x >= least else least
+	return w - ui.edge_margins[0] - ui.edge_margins[2]
+
+func _table_w():
+	if Main.UITheme.upright:
+		return _content_w()
+	return _content_w() - Main.LEFT_W - Main.RIGHT_W - 20 - ((Main.TOOLS_W + 10) if ui.game != null and ui.game.sandbox and ui.show_tools else 0)
+
+func _bar_button(parent, text, callback):
+	var b = ui._add_button(parent, text, callback)
+	var f = Main.UITheme.display(700, 2)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", 12)
+	b.custom_minimum_size = Vector2(96, 30)
+	return b
+
+func toggle_battle_menu():
+	ui.battle_menu_open = not ui.battle_menu_open
+	ui.battle_menu_game = ui.game
+	for c in ui.screen_root.get_children():
+		if c.name == "BattleMenu":
+			c.hide()
+			c.queue_free()
+	if ui.battle_menu_open and ui.screen == "combat":
+		_add_battle_menu()
+
+func _add_battle_menu():
+	for c in ui.screen_root.get_children():
+		if c.name == "BattleMenu":
+			c.name = "BattleMenuOld"   # a closing one waits to be freed: the new one keeps the name
+	ui.screen_root.add_child(Main.BattleMenu.panel(ui))
+
+func battle_speed_label():
+	return str(Main.SettingsModel.value(ui.profile.get("settings", {}), "battle_speed"))
+
+func _top_bar(box):
+	var bar = HBoxContainer.new()
+	bar.name = "BattleBar"
+	bar.add_theme_constant_override("separation", 8)
+	box.add_child(bar)
+	_side_plate(bar, ui.FOE)   # PoC layout: the enemy's name plate in the top left corner (the menu buttons sit under it)
+	if ui.game.sandbox:
+		Main.UITheme.primary(_bar_button(bar, "Close tools" if ui.show_tools else "Tools", _on_toggle_tools))
+		_bar_button(bar, "Hide state" if ui.show_state else "State", _on_toggle_state).tooltip_text = "Inspect the game state and the effect queue"
+	# The title, chips and seed sit in a clipped box: however many chips there are, the bar can never push the
+	# screen wider than the window (on a 1280-wide screen an enemy effect chip pushed the right column off it).
+	var rest_box = Control.new()
+	rest_box.name = "BarRest"
+	rest_box.clip_contents = true
+	rest_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rest_box.custom_minimum_size.y = 30
+	bar.add_child(rest_box)
+	var rest = HBoxContainer.new()
+	rest.add_theme_constant_override("separation", 8)
+	rest.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rest_box.add_child(rest)
+	var title = ui._add_label(rest, "", 13)   # the enemy's plate names the battle now: a spacer that keeps the chips centred
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.clip_text = true
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.tooltip_text = title.text   # a squeezed title ends in "...": the whole name shows on hover or a held finger
+	title.mouse_filter = Control.MOUSE_FILTER_PASS
+	_effect_chip(rest)
+	_intent_chip(rest)
+	_trial_chip(rest)
+	ui._puzzle_chip(rest)
+	_din_chip(rest)
+	_gambit_chip(rest)
+	_move_chip(rest)
+	_surge_chip(rest)
+	_snare_chip(rest)
+	_season_chip(rest)
+	_song_chip(rest)
+	if ui.game.sandbox:
+		var seed_label = ui._add_label(rest, "Seed %d  -  step %d" % [ui.seed_used, ui.game.history.size()], 11, Main.UITheme.FAINT)
+		seed_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		seed_label.custom_minimum_size.x = 130
+		seed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	if Main.UITheme.phone_battle and ui.ai_enabled and ui.game.phase != "over":
+		bar.add_child(_auto_pass_toggle())   # the phone board: the right column has no room left for it
+	Main.BattleMenu.bar_right(ui, bar)
+
+# Din (Wenna): once the Wyrm has stirred, the shared meter shows in the top bar; red when one more card could wake it.
+func _din_chip(bar) -> Variant:
+	if ui.game == null or ui.game.din < 0:
+		return null
+	var chip = Button.new()
+	chip.text = "DIN %d / %d" % [ui.game.din, ui.game.DIN_WAKE]
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(1.0, 0.45, 0.4) if ui.game.din >= ui.game.DIN_WAKE - 6 else Color(0.6, 0.85, 1.0))
+	var text = "Din\nEvery card played adds its cost to the Din (Hushed cards add none, Clamour adds more). When it reaches %d the Wyrm wakes: 6 damage to the Nexus of whoever played the card, and their two strongest units are Stunned." % ui.game.DIN_WAKE
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.name = "DinChip"
+	bar.add_child(chip)
+	return chip
+
+# Seasons (Almer): the Wheel's current season, once it has started.
+func _season_chip(bar) -> Variant:
+	if ui.game == null or ui.game.season < 0:
+		return null
+	var chip = Button.new()
+	chip.text = ui.game.SEASONS[ui.game.season].to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", [Color(0.6, 1.0, 0.6), Color(1.0, 0.85, 0.4), Color(1.0, 0.6, 0.3), Color(0.7, 0.9, 1.0)][ui.game.season])
+	chip.tooltip_text = "The Wheel of seasons turns one step at each Round Start: Spring, Summer, Autumn, Winter."
+	chip.name = "SeasonChip"
+	bar.add_child(chip)
+	return chip
+
+# Cadence (Kesh): last round's song, so you can see which card type is On the Beat next.
+func _song_chip(bar) -> Variant:
+	if ui.game == null or not _deck_has_cadence():   # any deck lands a beat by chance: only Cadence decks show it
+		return null
+	var last = ui.game.players[ui.ME].get("song_last", [])
+	var i = ui.game.players[ui.ME].get("song", []).size()
+	if i >= last.size():
+		return null
+	var chip = Button.new()
+	chip.text = "NEXT BEAT: " + str(last[i]).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(1.0, 0.55, 0.45))
+	chip.tooltip_text = "Cadence: a card of this type is On the Beat (it matches the card you played in this place last round)."
+	chip.name = "SongChip"
+	bar.add_child(chip)
+	return chip
+
+func _deck_has_cadence():
+	var ids = ui.game.players[ui.ME]["hand"] + ui.game.players[ui.ME]["deck"]
+	for u in ui.game.players[ui.ME]["board"]:
+		ids.append(u.get("card", ""))
+	for id in ids:
+		if ui.game.db.cards.has(id) and str(ui.game.card(id).get("text", "")).contains("On the Beat"):
+			return true
+	return false
+
+# Your own secret Gambit calls this round (the enemy's stay hidden).
+func _gambit_chip(bar) -> Variant:
+	if ui.game == null or ui.game.players[ui.ME].get("gambits", []).is_empty():
+		return null
+	var names = []
+	for gb in ui.game.players[ui.ME]["gambits"]:
+		names.append(str(ui.game.card(gb["call"])["name"]).replace("Call: ", ""))
+	var chip = Button.new()
+	chip.text = "GAMBIT: " + ", ".join(PackedStringArray(names)).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Main.UITheme.GOLD)
+	chip.tooltip_text = "Your secret calls. Each one that comes true pays at Round End."
+	chip.name = "GambitChip"
+	bar.add_child(chip)
+	return chip
+
+# Your champion's Signature Move (Combat.can_move, Ilyo): a gold chip in the top bar while that champion is on the
+# board; press it to use the move (once a round, it costs mana). Greyed out when it can't be used right now.
+func _move_chip(bar) -> Variant:
+	if ui.game == null or ui.watching:
+		return null
+	var mv = ui.game.move_of(ui.ME)
+	if mv.is_empty():
+		return null
+	var chip = Button.new()
+	chip.name = "MoveChip"
+	chip.text = "MOVE: %s (%d)" % [str(mv.get("name", "Signature Move")).to_upper(), int(mv.get("cost", 0))]
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, ui.game.can_move(ui.ME))
+	chip.add_theme_color_override("font_color", Main.UITheme.GOLD)
+	chip.disabled = not ui.game.can_move(ui.ME)
+	var text = "Signature Move: %s (%d mana, once a round)\n%s" % [mv.get("name", ""), int(mv.get("cost", 0)), str(mv.get("text", ""))]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(func(): ui._do({"type": "move", "player": ui.ME}))
+	bar.add_child(chip)
+	return chip
+
+# Surge (Ivo): while a card in your hand has Surge, a chip in the top bar says whether its extra cost is paid when
+# you play it; press it to turn Surge off (keep the mana) or on again. Off adds "surge": false to your play actions.
+func _surge_chip(bar) -> Variant:
+	if ui.game == null or ui.watching:
+		return null
+	var any = false
+	for id in ui.game.players[ui.ME]["hand"]:
+		if ui.game.card(id).has("surge"):
+			any = true
+			break
+	if not any:
+		return null
+	var chip = Button.new()
+	chip.name = "SurgeChip"
+	chip.text = "SURGE: OFF" if ui.surge_off else "SURGE: ON"
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, not ui.surge_off)
+	chip.add_theme_color_override("font_color", Main.UITheme.FAINT if ui.surge_off else Main.UITheme.GOLD)
+	var text = ("Surge is off: your Surge cards are played without their extra cost, and without their Surge bonus. Press to turn it on."
+		if ui.surge_off else "Surge is on: your Surge cards pay their extra cost for their bonus whenever you have the mana. Press to turn it off.")
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(func():
+		ui.surge_off = not ui.surge_off
+		_refresh())
+	bar.add_child(chip)
+	return chip
+
+# Snares (Brea): the Snares each side has set, as a chip in the top bar. Yours are named on hover or tap; the
+# enemy's only show how many there are (which ones stay hidden until they spring).
+func _snare_chip(bar) -> Variant:
+	if ui.game == null:
+		return null
+	var mine = ui.game.players[ui.ME].get("snares", [])
+	var theirs = ui.game.players[ui.FOE].get("snares", [])
+	if mine.is_empty() and theirs.is_empty():
+		return null
+	var parts = []
+	if not mine.is_empty():
+		parts.append("YOUR SNARES %d" % mine.size())
+	if not theirs.is_empty():
+		parts.append("ENEMY SNARES %d" % theirs.size())
+	var chip = Button.new()
+	chip.name = "SnareChip"
+	chip.text = " / ".join(PackedStringArray(parts))
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(0.62, 0.85, 0.5))
+	var lines = []
+	for id in mine:
+		lines.append("%s: %s" % [ui.game.card(id).get("name", ""), str(ui.game.card(id).get("text", "")).replace("Snare: ", "")])
+	var text = "Snares are set face down and spring by themselves."
+	if not lines.is_empty():
+		text += "\nYour Snares:\n" + "\n".join(PackedStringArray(lines))
+	if not theirs.is_empty():
+		text += "\nThe enemy has %d hidden Snare%s." % [theirs.size(), "" if theirs.size() == 1 else "s"]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	bar.add_child(chip)
+	return chip
+
+# A gold bar down the outer side of an edge card and an EDGE tag at its top corner (Edgeplay hint).
+func _edge_mark(size, left) -> Control:
+	var box = Control.new()
+	box.name = "EdgeMark"
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.size = size
+	var bar = ColorRect.new()
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.color = Color(Main.UITheme.GOLD, 0.85)
+	bar.size = Vector2(4, size.y - 16)
+	bar.position = Vector2(-3 if left else size.x - 1, 8)
+	box.add_child(bar)
+	var tag = Label.new()
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.text = "EDGE"
+	tag.add_theme_font_size_override("font_size", 11)
+	tag.add_theme_color_override("font_color", Main.UITheme.GOLD)
+	tag.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	tag.add_theme_constant_override("outline_size", 4)
+	tag.position = Vector2(4 if left else size.x - 34, -16)
+	box.add_child(tag)
+	return box
+
+# Edgeplay (Dace): true when a card of yours in hand or on the board cares which hand cards sit at the edges.
+func _edgeplay_matters() -> bool:
+	if ui.game == null:
+		return false
+	var ids = ui.game.players[ui.ME]["hand"].duplicate()
+	for u in ui.game.players[ui.ME]["board"]:
+		ids.append(u.get("card", ""))
+	for id in ids:
+		var cd = ui.game.card(id)
+		for kw in cd.get("keywords", []):
+			if str(kw).ends_with("edgeplay"):
+				return true
+		if JSON.stringify(cd.get("abilities", [])).contains("played_from_edge"):
+			return true
+	return false
+
+# Enemy intent (src/ui/enemy_intent.gd): what the enemy's powers do at this Round End, at the next Round Start and
+# when its Nexus falls to half, as an amber chip in the top bar; hover or tap lists them all.
+func _intent_chip(bar) -> Variant:
+	if ui.game == null or ui.watching or not ui.ai_enabled:
+		return null
+	var s = Main.EnemyIntent.summary(ui.game, ui.FOE)
+	if s.is_empty():
+		return null
+	var chip = Button.new()
+	chip.name = "IntentChip"
+	chip.text = "\u26a0 " + Main.EnemyIntent.chip_text(s)
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color(1.0, 0.72, 0.35))
+	var f = Main.UITheme.symbols()
+	if f != null:
+		chip.add_theme_font_override("font", f)
+	var text = "Enemy intent\n" + Main.EnemyIntent.describe(s)
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	var first = s.get("round_end", s.get("next_round", []))
+	if not first.is_empty():
+		chip.set_meta("ref_source", first[0]["id"])   # the cards and keywords it names beside it (ref_peek.gd)
+	bar.add_child(chip)
+	return chip
+
+# The enemy effect of this adventure stop, as a chip in the top bar; hover shows what it does.
+# The battle trial you took for this stop: an amber chip with the gold it pays on a win.
+func _trial_chip(bar) -> Variant:
+	var src = ui.db.ability_source(ui.battle_trial) if ui.battle_trial != "" and ui.run != null else null
+	if src == null:
+		return null
+	var chip = Button.new()
+	chip.name = "TrialChip"
+	chip.text = "TRIAL: " + str(src["name"]).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color("#ffb85a"))
+	var gold = int(ui.run.state.get("trial", {}).get("gold", 0))
+	var text = "Battle trial: %s\n%s\nWin this battle for %d extra gold." % [src["name"], str(src["text"]), gold]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("ref_source", ui.battle_trial)
+	bar.add_child(chip)
+	return chip

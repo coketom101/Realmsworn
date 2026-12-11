@@ -22,6 +22,7 @@ var region = ""   # the champion's region: its crest sits top right and its colo
 var prestige_tier = 0   # after a prestige: pips in the tier's colours, a tier frame and the region-crest badge
 var win_best = {}   # the hardest adventure won (WinMarks.champion_best): a seal with its difficulty, bottom right
 var win_text = ""   # added under the tooltip
+var bare = false   # the picture and frame only, for a place that shows the name, level and stars beside it
 var _tex = null   # held here: the shared picture cache may drop it while this portrait still draws it
 
 func setup(name_text, picture, level_value, star_count, is_locked, colour = UITheme.GOLD) -> Button:
@@ -77,12 +78,15 @@ func _draw():
 	var inner = r.grow(-3)
 	draw_rect(r, Color("#05070f"))
 	var tex = _picture()
-	var art_box = Rect2(inner.position, Vector2(inner.size.x, inner.size.y - 30))
+	var art_box = Rect2(inner.position, Vector2(inner.size.x, inner.size.y - (0 if bare else 30)))
 	if tex != null:
 		var src = face_rect(tex.get_size(), art_box.size)
 		draw_texture_rect_region(tex, art_box, src, Color(0.42, 0.42, 0.48) if locked else (Color(1.12, 1.1, 1.05) if hot else Color.WHITE))
 	else:
 		draw_rect(art_box, Color(region_colour.darkened(0.7), 1.0))
+	if bare:
+		_frame(r, hot)
+		return
 	# shade towards the name band
 	for i in range(10):
 		var y = art_box.end.y - 50 + i * 5
@@ -134,7 +138,9 @@ func _draw():
 	if not win_best.is_empty() and not locked:
 		WinSeal.draw(self, Vector2(inner.end.x - 17, inner.end.y - 46), 14.0, int(win_best.get("tier", 1)),
 			str(win_best.get("difficulty", "")), bool(win_best.get("nightmare", false)))
-	# frame
+	_frame(r, hot)
+
+func _frame(r, hot):
 	if prestige_tier > 0 and not hot:   # the tier's colour round the frame, with its glow
 		draw_rect(r.grow(-3), Color(PrestigeLook.glow(prestige_tier), 0.55), false, 3.0)
 		draw_rect(r.grow(-1), PrestigeLook.colour(prestige_tier), false, 2.2)

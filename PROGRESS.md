@@ -4533,3 +4533,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - PC battle table: the back rows took 13 px from each lane (PC_TABLE back 141, lane 147; board cards 165x121, lane cards 219x135). Units sit in the back rows for most of a battle; 165 wide keeps the thumbnail picture tier at 1080p (176 tried: table redraw 1-2 ms slower than main). battle_fit_check (1920x1080, 1280x800, 1280x720 touch) and drag_check: 0 failures; battle_board_perf equal to main.
 - Game modes: picture tiles in a grid (ModeList, 2-3 columns by width, ModesScreen.mode_columns; buttons at each tile's foot) instead of wide rows with half the page empty; upright keeps one a row.
 - PC shop: wares may grow past full size (StopScreens.WARE_GROW_MAX 1.3, `_fit_row(..., top)`) into a page that has room.
+
+
+## UI pass toward 10, part 8 (2026-12-11)
+- Scene pages (healer, event, trader): the story panel is sized to its words (phones at the page's foot, PC in the middle) instead of a full-height pane of mostly empty glass.
+- Champion page header: the portrait is drawn bare (ChampionPortrait.bare: picture and frame only); its level badge, pips and crest crowded a 64 px phone portrait and the level, XP and stars stand beside it.
+- Quests: a group's name is not repeated in its quests ("Monthly Challenge: Pathfinder" shows as "Pathfinder" under MONTHLY CHALLENGES; QuestsScreen.short_name).

@@ -576,7 +576,9 @@ func _scene_side_panel(main, title, text, kind, picture):
 	glass.content_margin_bottom = 16
 	panel.add_theme_stylebox_override("panel", glass)
 	panel.custom_minimum_size.x = Host.PHONE_SCENE_PANEL_W if Host.UITheme.phone_pages else round(max(Host.SCENE_PANEL_W, ui._content_w() * 0.36))
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL if not upright else Control.SIZE_SHRINK_END
+	# sized to its words (UI pass 8: a full-height panel was mostly empty glass over the picture): at the foot on
+	# phones, by the thumb and the footer, in the middle of the page on PC
+	panel.size_flags_vertical = Control.SIZE_SHRINK_END if Host.UITheme.phone_pages else Control.SIZE_SHRINK_CENTER
 	row.add_child(panel)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8 if Host.UITheme.phone_pages else 10)

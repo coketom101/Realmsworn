@@ -225,6 +225,14 @@ func _first_ready_champion(champs):
 			return c
 	return champs[0] if not champs.is_empty() else ""
 
+# A quest's name under its group's heading: "Monthly Challenge: Pathfinder" sits under MONTHLY CHALLENGES, so it shows
+# as "Pathfinder" (UI pass 8: the repeat took three lines in a phone column).
+static func short_name(n: String) -> String:
+	for lead in ["Monthly Challenge: ", "Weekly Challenge: ", "Daily Challenge: "]:
+		if n.begins_with(lead):
+			return n.substr(lead.length())
+	return n
+
 func _quest_row(box, id, now = -1):
 	var g = host.ui.goals
 	var q = g.quest(id)
@@ -235,7 +243,7 @@ func _quest_row(box, id, now = -1):
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 2)
 	row.add_child(col)
-	var name = host.ui._add_label(col, q["name"], 15)
+	var name = host.ui._add_label(col, short_name(str(q["name"])), 15)
 	Host.UITheme.heading(name, 15, Host.UITheme.GOLD if not g.is_claimed(id) else Host.UITheme.FAINT, 1, 700)
 	var text = host.ui._add_label(col, q["text"], 13, Host.UITheme.TEXT if not g.is_claimed(id) else Host.UITheme.FAINT)
 	# Wrapping lets the three quest columns share the screen width.

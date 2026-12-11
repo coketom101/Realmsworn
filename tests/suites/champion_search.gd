@@ -79,7 +79,7 @@ func test_roster_and_adventure_pick_filter_on_screen():
 	ui.menus.show_champions("base:champ_veyra")
 	var root: Node = ui
 	var tags = root.find_child("ProfileTags", true, false)
-	check(tags != null and tags.get_child_count() >= 3, "the champion page shows playstyle, themes and skill level")
+	check(tags != null and tags.get_child_count() >= 1 and root.find_child("OverviewBoxes", true, false) != null, "the champion page shows playstyle and skill level (boxes) and themes (tags)")
 	ui.menus.show_adventure_champions("base:adv_ashen_road")
 	check(ui.menus.pick_count != null, "the adventure choice has the filters")
 	var before = ui.menus.pick_flow.get_child_count()

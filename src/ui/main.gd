@@ -138,7 +138,7 @@ var screen = "menu":
 			fit_canvas()   # the phone layout: battles and making tools on the 800 canvas, pages on the bigger phone one
 			_screen_changing = false
 var _screen_changing = false   # fit_canvas runs for a new screen, which is about to be drawn anyway
-var map_zoom = 1.0   # the adventure map's zoom (MapPan), kept from stop to stop while the game runs
+var map_zoom = 0.0   # the adventure map's zoom (MapPan), kept from stop to stop while the game runs; 0 = not zoomed yet (the road fills the page's height)
 var map_last = {}    # {"key": adventure and seed, "offset": where the map was}: the next map glides on from there
 var encounter_id = ""
 var seed_used = 0
@@ -1880,8 +1880,17 @@ func _ai_step(token):
 	if not _apply_with_sound(action):
 		message = "AI produced an illegal action: " + str(action)
 	elif not game.log_lines.is_empty():
-		message = "Enemy: " + str(game.log_lines[-1])
+		message = enemy_said(game.log_lines)
 	_advance()
+
+# The prompt's line after an enemy move: its last log line that tells something (round banners such as
+# "--- Round 1 ---" read as a broken message under the dial; UI pass 2026-12-11).
+static func enemy_said(lines) -> String:
+	for i in range(lines.size() - 1, max(-1, lines.size() - 6), -1):
+		var t = str(lines[i]).strip_edges()
+		if t != "" and not t.begins_with("---") and not t.begins_with("Power:"):
+			return "Enemy: " + t
+	return ""
 
 func _advance():
 	var guard = 0

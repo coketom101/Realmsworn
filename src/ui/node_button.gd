@@ -103,7 +103,7 @@ func _draw():
 		draw_colored_polygon(badge, Color("#ffb85a") if trial == "taken" else Color("#3a2410"))
 		badge.append(badge[0])
 		draw_polyline(badge, Color("#ffb85a"), 1.5, true)
-		_text_center(get_theme_default_font(), "!", tat + Vector2(0, 4), 10, Color("#1a0e04") if trial == "taken" else Color("#ffb85a"))
+		_text_center(get_theme_default_font(), "!", tat + Vector2(0, 4), 10, Color("#1a0e04") if trial == "taken" else Color("#ffb85a"), false)
 	var font = UITheme.display(700, 1)
 	if font == null:
 		font = get_theme_default_font()
@@ -118,7 +118,7 @@ func _draw():
 		sub_y = c.y - r - 9
 	_text_center(font, caption.to_upper(), Vector2(c.x, cap_y), fs, col)
 	if sub != "":
-		_text_center(get_theme_default_font(), sub, Vector2(c.x, sub_y), 10, Color(UITheme.DIM, 0.9 if state != "locked" else 0.6))
+		_text_center(get_theme_default_font(), sub, Vector2(c.x, sub_y), 11, Color(UITheme.DIM, 0.9 if state != "locked" else 0.6))
 	if mark != "":
 		var at = c + Vector2(r * 0.72, -r * 0.72)
 		var d = 6.0
@@ -144,10 +144,19 @@ func _picture_disc(c, r):
 	cols.fill(tint)
 	draw_polygon(pts, cols, uvs, picture)
 
-func _text_center(font, s, at, fs, col):
+func _text_center(font, s, at, fs, col, plated = true):
 	var w = font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	if plated:
+		_plate(at, w, fs)
 	draw_string_outline(font, at - Vector2(w / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 3, Color(0, 0, 0, 0.8))
 	draw_string(font, at - Vector2(w / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+
+func _plate(at, w, fs):
+	# a soft dark plate under the words, so the lines between stops/stars never run through them (UI pass 2026-12-11)
+	var plate = StyleBoxFlat.new()
+	plate.bg_color = Color(0.01, 0.015, 0.05, 0.62)
+	plate.set_corner_radius_all(4)
+	draw_style_box(plate, Rect2(at.x - w / 2 - 5, at.y - fs * 0.95, w + 10, fs * 1.3))
 
 func _glyph(c, s, col):
 	var lw = 2.0

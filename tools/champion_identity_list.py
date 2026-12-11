@@ -206,11 +206,6 @@ put(BY + "glimmerscale_3",
     abilities=[ab("round_start", [{"op": "create", "card": _COIN}]),
                ab("card_played", [dmg("enemy_nexus", 2)], _COIN_PLAYED),
                ab("on_attack", [buff("attacking_allies", {"subtype_count": "hoard", "in": "hand"}, 0, "round")])])
-put(BY + "glittering_breath",
-    text="Create 2 Hoard Coins. Deal 1 to the enemy Nexus per Hoard Coin in your hand.",
-    effects=[{"op": "create", "card": _COIN, "count": 2},
-             dmg("enemy_nexus", {"subtype_count": "hoard", "in": "hand"})])
-PATCHES.append((BY + "glittering_breath", "target", STAMPED, DELETE))
 
 # ------------------------------------------------------------------------------------------------- Ilyth: cost cheat
 # Was the same hand-buff engine as Mother Celestine (her last form's text was word for word Celestine's). Celestine
@@ -253,23 +248,23 @@ put(BY + "ada_3",
 # Posse Ride stays as it is: foes play it too (a Deputy in it lifted two foe decks over their curve line).
 
 # ------------------------------------------------------------------------------------------- Hask: the drill yard
-# Was: "Attack: other attackers get +1|+0" (Dagny, Wren, Tilda, Hallam...). Now he calls Soldiers out of the deck and
-# drills the whole regiment: a Soldier tribe deck.
+# Was: "Attack: other attackers get +1|+0" (Dagny, Wren, Tilda, Hallam...) and nothing else. Now he calls Soldiers out
+# of the deck every round on top of his Yard Recruits: a Soldier tribe deck that never runs short of bodies.
 _RECRUIT = {"op": "recruit", "count": 1, "max_cost": 2, "subtype": "soldier"}
 put(X1 + "hask",
-    text="When summoned: Recruit a Soldier costing 2 or less. Attack: Your Soldiers get +1|+0 this round. "
+    text="When summoned: Recruit a Soldier (2 or less). Attack: Other attackers get +1|+0 this round. "
          "Level up: 2 Drills.",
     abilities=[ab("on_summon", [_RECRUIT]),
-               ab("on_attack", [buff("all_allies", 1, 0, "round", with_subtype="soldier")])])
+               ab("on_attack", [buff("attacking_allies", 1, 0, "round")])])
 put(X1 + "hask_2",
-    text="Round Start: Recruit a Soldier costing 3 or less. Attack: Your Soldiers get +1|+1 this round. "
-         "Level up: 5 Drills.",
+    text="Round Start: Recruit a Soldier costing 3 or less. Attack: Attackers +1|+1 this round. Level up: 4 Drills.",
     abilities=[ab("round_start", [dict(_RECRUIT, max_cost=3)]),
-               ab("on_attack", [buff("all_allies", 1, 1, "round", with_subtype="soldier")])])
+               ab("on_attack", [buff("attacking_allies", 1, 1, "round")])])
 put(X1 + "hask_3",
-    text="Round Start: Recruit 2 Soldiers costing 3 or less. Attack: Your Soldiers get +2|+1 this round.",
-    abilities=[ab("round_start", [dict(_RECRUIT, count=2, max_cost=3)]),
-               ab("on_attack", [buff("all_allies", 2, 1, "round", with_subtype="soldier")])])
+    text="Round Start: Summon 2 Yard Recruits, Recruit a Soldier (3 or less). Attack: Attackers +2|+1 this round.",
+    abilities=[ab("round_start", [{"op": "summon", "card": X1 + "yard_recruit", "count": 2},
+                                  dict(_RECRUIT, max_cost=3)]),
+               ab("on_attack", [buff("attacking_allies", 2, 1, "round")])])
 
 # ---------------------------------------------------------------------------------------------- Wren: the herd (beasts)
 # Was: "Attack: attackers get +X" like the other aggro twins. Now she drives a herd: Mustangs join every round and the
@@ -303,19 +298,18 @@ def _fire(target, amount):
 
 
 put(BY + "tsubaki",
-    text="Round Start: Light 1 Foxfire on the strongest enemy per Yokai ally (at least 1). "
-         "Level up: you've lit 8 Foxfire.",
-    abilities=[ab("round_start", _fire("strongest_enemy", _YOKAI), has_enemies())])
+    text="Round Start: Light 1 Foxfire on the strongest enemy, +1 per Yokai ally. Level up: you've lit 8 Foxfire.",
+    abilities=[ab("round_start", _fire("strongest_enemy", {"add": [1, {"subtype_count": "yokai"}]}),
+                  has_enemies())])
 put(BY + "tsubaki_2",
     text="Round Start: 1 Foxfire on every enemy. Another Yokai is summoned: 1 more on the strongest. Level up: 20 Foxfire.",
     abilities=[ab("round_start", _fire("all_enemies", 1), has_enemies()),
                ab("ally_summoned", _fire("strongest_enemy", 1),
                   has_enemies() + [{"type": "event_is_other"}, card_sub("yokai")])])
 put(BY + "tsubaki_3",
-    text="Round Start: Light Foxfire on every enemy, 1 per Yokai ally. You summon a Yokai: 1 Foxfire on every enemy.",
-    abilities=[ab("round_start", _fire("all_enemies", _YOKAI), has_enemies()),
-               ab("ally_summoned", _fire("all_enemies", 1),
-                  has_enemies() + [{"type": "event_is_other"}, card_sub("yokai")])])
+    text="Round Start: Foxfire on every enemy, 1 per Yokai ally, and 1 more on the strongest. Enemy dies: Heal Nexus 1.",
+    abilities=[ab("round_start", _fire("all_enemies", _YOKAI) + _fire("strongest_enemy", 1), has_enemies()),
+               ab("enemy_dies", [{"op": "heal", "target": "own_nexus", "amount": 1}])])
 
 # ----------------------------------------------------------------------------------------------- Xyra: the hatchery
 # Was: the third "harmful stacks on enemies" champion. Now Spored enemies hatch Brood: each one that dies summons a

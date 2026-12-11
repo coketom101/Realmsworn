@@ -4059,16 +4059,15 @@
           "effects": [
             {
               "op": "buff",
-              "target": "all_allies",
+              "target": "attacking_allies",
               "power": 1,
               "health": 0,
-              "duration": "round",
-              "with_subtype": "soldier"
+              "duration": "round"
             }
           ]
         }
       ],
-      "text": "When summoned: Recruit a Soldier costing 2 or less. Attack: Your Soldiers get +1|+0 this round. Level up: 2 Drills.",
+      "text": "When summoned: Recruit a Soldier (2 or less). Attack: Other attackers get +1|+0 this round. Level up: 2 Drills.",
       "level_up": {
         "counter": "drills",
         "at_least": 2,
@@ -4112,19 +4111,18 @@
           "effects": [
             {
               "op": "buff",
-              "target": "all_allies",
+              "target": "attacking_allies",
               "power": 1,
               "health": 1,
-              "duration": "round",
-              "with_subtype": "soldier"
+              "duration": "round"
             }
           ]
         }
       ],
-      "text": "Round Start: Recruit a Soldier costing 3 or less. Attack: Your Soldiers get +1|+1 this round. Level up: 5 Drills.",
+      "text": "Round Start: Recruit a Soldier costing 3 or less. Attack: Attackers +1|+1 this round. Level up: 4 Drills.",
       "level_up": {
         "counter": "drills",
-        "at_least": 5,
+        "at_least": 4,
         "into": "expansion1:hask_3"
       },
       "subtypes": [
@@ -4153,8 +4151,13 @@
           "trigger": "round_start",
           "effects": [
             {
+              "op": "summon",
+              "card": "expansion1:yard_recruit",
+              "count": 2
+            },
+            {
               "op": "recruit",
-              "count": 2,
+              "count": 1,
               "max_cost": 3,
               "subtype": "soldier"
             }
@@ -4165,16 +4168,15 @@
           "effects": [
             {
               "op": "buff",
-              "target": "all_allies",
+              "target": "attacking_allies",
               "power": 2,
               "health": 1,
-              "duration": "round",
-              "with_subtype": "soldier"
+              "duration": "round"
             }
           ]
         }
       ],
-      "text": "Round Start: Recruit 2 Soldiers costing 3 or less. Attack: Your Soldiers get +2|+1 this round.",
+      "text": "Round Start: Summon 2 Yard Recruits, Recruit a Soldier (3 or less). Attack: Attackers +2|+1 this round.",
       "subtypes": [
         "soldier"
       ],

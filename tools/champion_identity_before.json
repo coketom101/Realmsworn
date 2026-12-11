@@ -569,27 +569,6 @@
   ],
   "text": "Round Start: Create a Hoard Coin. Attack: Other attackers get +1|+0 this round per Hoard Coin in hand."
  },
- "beyond:glittering_breath": {
-  "effects": [
-   {
-    "card": "beyond:hoard_coin",
-    "count": 2,
-    "op": "create"
-   },
-   {
-    "duration": "round",
-    "health": 0,
-    "op": "buff",
-    "power": {
-     "in": "hand",
-     "subtype_count": "hoard"
-    },
-    "target": "chosen"
-   }
-  ],
-  "target": "ally_unit",
-  "text": "Create 2 Hoard Coins. Grant an ally +1|+0 this round per Hoard Coin in your hand."
- },
  "beyond:jed": {
   "abilities": [],
   "text": "Level up: you've dug up 4 Gold Nuggets."

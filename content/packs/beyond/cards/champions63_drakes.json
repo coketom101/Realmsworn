@@ -2903,6 +2903,7 @@
       "type": "spell",
       "cost": 3,
       "speed": "fast",
+      "target": "ally_unit",
       "effects": [
         {
           "op": "create",
@@ -2910,15 +2911,17 @@
           "count": 2
         },
         {
-          "op": "damage",
-          "target": "enemy_nexus",
-          "amount": {
+          "op": "buff",
+          "target": "chosen",
+          "power": {
             "subtype_count": "hoard",
             "in": "hand"
-          }
+          },
+          "health": 0,
+          "duration": "round"
         }
       ],
-      "text": "Create 2 Hoard Coins. Deal 1 to the enemy Nexus per Hoard Coin in your hand.",
+      "text": "Create 2 Hoard Coins. Grant an ally +1|+0 this round per Hoard Coin in your hand.",
       "champion_spell_of": "beyond:glimmerscale",
       "rarity": "epic",
       "art": {

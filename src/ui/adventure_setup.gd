@@ -32,6 +32,7 @@ const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
+const Ascent = preload("res://src/adventure/ascent.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
 const LocalScreen = preload("res://src/ui/local_screen.gd")
 const DeckBanner = preload("res://src/ui/deck_banner.gd")
@@ -560,6 +561,8 @@ func summary() -> String:
 			bits.append("Journey leg %d: %s (%s)" % [leg + 1, l["name"], db().adventures.get(l["adventure"], {}).get("name", "?")])
 	elif plan.get("mode", "") == "" and db().adventures.has(plan.get("adventure", "")):
 		bits.append(str(db().adventures[plan["adventure"]]["name"]))
+	if plan.get("mode", "") == "" and ascent_choice() > 0:
+		bits.append("Ascent %d" % ascent_choice())
 	var cs = plan.get("curses", [])
 	if not cs.is_empty():
 		bits.append("%d curse%s" % [cs.size(), "" if cs.size() == 1 else "s"])
@@ -954,8 +957,10 @@ func _options_tab(body):
 	_power_section(body)
 	_testing_section(body)
 	var won = int(ui.profile.get("adventures", {}).get("won", 0))
-	plan["curses"] = RunExtras.valid_curses(db(), plan.get("curses", []), won)
-	if not db().curses.is_empty():
+	plan["curses"] = _picked_curses(plan.get("curses", []), won)
+	if plan.get("mode", "") == "":
+		_ascent_section(body)
+	if not RunExtras.curse_ids(db()).is_empty():
 		var heat = RunExtras.heat(db(), plan["curses"])
 		var pct = RunExtras.reward_percent(heat, prog().economy().get("curses", {}))
 		body.add_child(UITheme.SectionTitle.new("Curses", "heat %d, +%d%% rewards" % [heat, pct] if heat > 0 else "optional"))
@@ -969,7 +974,7 @@ func _options_tab(body):
 		for cid in RunExtras.curse_ids(db()):
 			var c = db().curses[cid]
 			var on = plan["curses"].has(cid)
-			var why = "" if on else RunExtras.why_not_curse(db(), cid, plan["curses"], won)
+			var why = "" if on else RunExtras.why_not_curse(db(), cid, _ascent_curses() + plan["curses"], won)
 			var cb = Button.new()
 			cb.name = "SetupCurse_" + cid.replace(":", "_")
 			cb.text = "%s  %s" % [c["name"], "*".repeat(int(c.get("heat", 1)))]
@@ -998,6 +1003,83 @@ func _options_tab(body):
 	all.sort_custom(func(a, b): return str(db().champions[a]["name"]) < str(db().champions[b]["name"]))
 	for champ in all:
 		LazyList.slot(flow2, Vector2(132, 184 + 22), _partner_pick.bind(champ, second))
+
+# ---------- Options > Ascent (src/adventure/ascent.gd) ----------
+# The level this run takes (normal adventures only; game modes ignore the Ascent).
+func ascent_choice() -> int:
+	return Ascent.chosen(db(), ui.profile) if plan.get("mode", "") == "" else 0
+
+func _ascent_curses() -> Array:
+	return Ascent.curses_for(db(), ascent_choice())
+
+# The picked curses that still fit: unlocked, no clashes, and none repeating an Ascent rule.
+func _picked_curses(ids, won) -> Array:
+	var asc = _ascent_curses()
+	var ok = RunExtras.valid_curses(db(), asc + ids.filter(func(id): return not Ascent.is_level(db(), id)), won)
+	return ok.filter(func(id): return not asc.has(id))
+
+func _ascent_section(body):
+	var top = Ascent.max_level(db())
+	if top <= 0:
+		return
+	var open_to = Ascent.unlocked(db(), ui.profile)
+	var level = ascent_choice()
+	var heat = RunExtras.heat(db(), _ascent_curses())
+	var pct = RunExtras.reward_percent(heat, prog().economy().get("curses", {}))
+	var sub = ("level %d of %d, +%d%% rewards" % [level, top, pct]) if level > 0 else ("off" if open_to > 0 else "locked")
+	body.add_child(UITheme.SectionTitle.new("Ascent", sub))
+	var line = ui._add_label(body, "Climb the Ascent: each level adds one more rule against you, and the rules add up. Winning at your highest level opens the next, and the first win at every level pays a reward. Each level also counts as a point of heat.", 12, UITheme.DIM)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var flow = HFlowContainer.new()
+	flow.name = "SetupAscent"
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	body.add_child(flow)
+	var cleared = Ascent.record(ui.profile)["cleared"]
+	for n in range(0, min(top, open_to + 1) + 1):
+		var b = Button.new()
+		b.name = "SetupAscent_%d" % n
+		b.text = "Off" if n == 0 else str(n)
+		b.custom_minimum_size = Vector2(56 if n == 0 else 44, 48 if UITheme.phone_pages else 34)
+		var why = Ascent.why_not(db(), ui.profile, n)
+		b.disabled = why != ""
+		if n == 0:
+			b.tooltip_text = "No Ascent rules."
+		else:
+			b.tooltip_text = "Ascent %d: %s\n%s%s" % [n, Ascent.short_name(db(), n), db().curses[Ascent.level_id(db(), n)].get("text", ""),
+				("\n" + why) if why != "" else ("\nCleared." if cleared.has(n) else "")]
+		UITheme.chip(b, n == level)
+		b.pressed.connect(set_ascent.bind(n))
+		flow.add_child(b)
+	if level > 0:
+		var rules = VBoxContainer.new()
+		rules.name = "SetupAscentRules"
+		rules.add_theme_constant_override("separation", 2)
+		body.add_child(rules)
+		for r in Ascent.rules_text(db(), level):
+			var l = ui._add_label(rules, "%d.  %s" % [r[0], r[1]], 12, UITheme.GOLD_BRIGHT if r[0] == level else UITheme.TEXT)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var notes = []
+	if level > 0 and not cleared.has(level):
+		notes.append("First win at Ascent %d pays %s." % [level, _bundle_words(Ascent.first_clear(db(), level))])
+	notes.append(Ascent.unlock_hint(db(), ui.profile))
+	var hint = ui._add_label(body, " ".join(PackedStringArray(notes)), 12, UITheme.DIM)
+	hint.name = "SetupAscentHint"
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+func set_ascent(n):
+	Ascent.choose(db(), ui.profile, n)
+	plan["curses"] = _picked_curses(plan.get("curses", []), int(ui.profile.get("adventures", {}).get("won", 0)))
+	menus.chosen_curses = plan["curses"].duplicate()
+	ui.save_profile()
+	ui.sfx("click")
+	show()
+
+func _bundle_words(bundle) -> String:
+	var parts = []
+	for k in bundle:
+		parts.append("%d %s" % [int(bundle[k]), str(k).replace("_", " ")])
+	return ", ".join(PackedStringArray(parts))
 
 # Options > Power: the quick switch between Balanced and Power Fantasy (power dials; every dial in Settings).
 func _power_section(body):
@@ -1066,7 +1148,7 @@ func toggle_curse(cid):
 	var cs = plan.get("curses", [])
 	if cs.has(cid):
 		cs.erase(cid)
-	elif RunExtras.why_not_curse(db(), cid, cs, int(ui.profile.get("adventures", {}).get("won", 0))) == "":
+	elif RunExtras.why_not_curse(db(), cid, _ascent_curses() + cs, int(ui.profile.get("adventures", {}).get("won", 0))) == "":
 		cs.append(cid)
 	plan["curses"] = cs
 	menus.chosen_curses = cs.duplicate()

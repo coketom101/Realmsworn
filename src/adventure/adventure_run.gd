@@ -13,6 +13,7 @@ const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
+const Ascent = preload("res://src/adventure/ascent.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
@@ -225,16 +226,33 @@ func _apply_duo():
 	_log("Duo bonus: " + str(d.get("name", d["id"])))
 
 func _apply_curses(ids):
-	var valid = RunExtras.valid_curses(db, ids)
+	# Ascent levels (src/adventure/ascent.gd) go first, so a picked curse that repeats one of their rules is dropped.
+	var ordered = ids.filter(func(id): return Ascent.is_level(db, id)) + ids.filter(func(id): return not Ascent.is_level(db, id))
+	var valid = RunExtras.valid_curses(db, ordered)
 	if valid.is_empty():
 		return
 	var rules = RunExtras.curse_rules(db, valid)
 	state["curses"] = valid
 	state["heat"] = RunExtras.heat(db, valid)
+	var level = Ascent.level_of(db, valid)
+	if level > 0:
+		state["ascent"] = level
 	state["curse_rules"] = {"mutators": rules["mutators"], "run": rules["run"]}
-	state["curse_gold"] = RunExtras.gold_per_win(state["heat"])
+	state["curse_gold"] = curse_gold_per_win()
 	_start_changes(rules["start"])
 	_log("Curses taken: %d (heat %d)" % [valid.size(), state["heat"]])
+	if level > 0:
+		_log("Ascent %d" % level)
+
+# Gold paid for every battle won under curses: the picked curses' heat at the economy's rate, the Ascent level at
+# Ascent.GOLD_PER_LEVEL (pay: the economy's "curses" block).
+func curse_gold_per_win(pay = {}) -> int:
+	var cs = state.get("curses", [])
+	return RunExtras.gold_per_win(max(0, heat() - Ascent.heat_of(db, cs)), pay) + ascent() * Ascent.GOLD_PER_LEVEL
+
+# The run's Ascent level (0 = none).
+func ascent() -> int:
+	return int(state.get("ascent", 0))
 
 # Takes one more curse during a run (a story event's pact): its heat, rules and gold per win join the run's, and
 # its start changes happen now. A curse already taken (or unknown) does nothing.
@@ -249,7 +267,7 @@ func take_curse(id):
 	state["curses"] = valid
 	state["heat"] = RunExtras.heat(db, valid)
 	state["curse_rules"] = {"mutators": rules["mutators"], "run": rules["run"]}
-	state["curse_gold"] = RunExtras.gold_per_win(state["heat"])
+	state["curse_gold"] = curse_gold_per_win()
 	_start_changes(RunExtras.curse_rules(db, [id])["start"])
 	_log("Pact: %s (heat %d)" % [db.curses[id].get("name", id), state["heat"]])
 	return true
@@ -874,7 +892,7 @@ func encounter_config():
 	var effect = node_effect(n)
 	if effect != "" and not enemy_powers.has(effect):
 		enemy_powers.append(effect)
-	for pw in prestige_enemy_powers(n, fight):
+	for pw in prestige_enemy_powers(n, fight) + extra_enemy_effects(n, fight):
 		if not enemy_powers.has(pw):
 			enemy_powers.append(pw)
 	var phase = boss_phase(n, fight)
@@ -1003,8 +1021,9 @@ func stop_enemy_powers(n) -> Array:
 		if db.ability_source(pw) != null and not out.any(func(e): return e[0] == pw):
 			out.append([str(pw), "power"])
 	var effect = node_effect(n)
-	if effect != "" and not out.any(func(e): return e[0] == effect):
-		out.append([effect, "effect"])
+	for pw in ([effect] if effect != "" else []) + extra_enemy_effects(n):
+		if not out.any(func(e): return e[0] == pw):
+			out.append([pw, "effect"])
 	var phase = boss_phase(n)
 	if phase != "" and not out.any(func(e): return e[0] == phase):
 		out.append([phase, "phase"])
@@ -1331,6 +1350,29 @@ func prestige_enemy_powers(n, fight = {}) -> Array:
 	pool.erase(node_effect(n))
 	pool.sort()
 	var roll = Rng.new(hash("prestige|%d|%d|%s|%s|%d" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", "")), tier]) & 0x7fffffff | 1)
+	var out = []
+	while out.size() < count and not pool.is_empty():
+		out.append(pool.pop_at(roll.next_int(pool.size())))
+	return out
+
+# Extra enemy effects from curse mutators ("<stop type>_effects": n, the Ascent's Seasoned Elites and Crowned Bosses):
+# n more effects rolled from the stop type's effect pool, never the stop's own effect or a prestige one. The roll
+# comes from the run seed, floor and stop like node_effect, so it never changes during a run.
+func extra_enemy_effects(n, fight = {}) -> Array:
+	if n == null:
+		return []
+	var t = str(n.get("type", "encounter"))
+	if (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")) or not COMBAT_TYPES.has(t):
+		return []
+	var count = int(run_mutators().get(t + "_effects", 0))
+	if count <= 0:
+		return []
+	var pool = node_effect_pool(t).duplicate()
+	pool.erase(node_effect(n))
+	for pw in prestige_enemy_powers(n, fight):
+		pool.erase(pw)
+	pool.sort()
+	var roll = Rng.new(hash("extra|%d|%d|%s|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", ""))]) & 0x7fffffff | 1)
 	var out = []
 	while out.size() < count and not pool.is_empty():
 		out.append(pool.pop_at(roll.next_int(pool.size())))

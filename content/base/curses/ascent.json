@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "curses": [
+    {
+      "id": "base:ascent_01",
+      "name": "Ascent 1: Stubborn Ranks",
+      "text": "Enemies have 5 more Nexus health.",
+      "heat": 1,
+      "ascent": 1,
+      "mutators": {
+        "enemy_nexus": 5
+      },
+      "first_clear": {
+        "gemstones": 25,
+        "stardust": 50,
+        "wild_fragments": 2
+      }
+    },
+    {
+      "id": "base:ascent_02",
+      "name": "Ascent 2: Seasoned Elites",
+      "text": "Elite battles carry one more enemy effect.",
+      "heat": 1,
+      "ascent": 2,
+      "mutators": {
+        "elite_effects": 1
+      },
+      "first_clear": {
+        "gemstones": 30,
+        "stardust": 60,
+        "wild_fragments": 3
+      }
+    },
+    {
+      "id": "base:ascent_03",
+      "name": "Ascent 3: Sharp Eyes",
+      "text": "Enemies draw an extra card at the start of every battle.",
+      "heat": 1,
+      "ascent": 3,
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_quick_hands"
+        ]
+      },
+      "first_clear": {
+        "gemstones": 35,
+        "stardust": 70,
+        "wild_fragments": 3
+      }
+    },
+    {
+      "id": "base:ascent_04",
+      "name": "Ascent 4: Dear Roads",
+      "text": "Everything in shops and at traders costs 20% more.",
+      "heat": 1,
+      "ascent": 4,
+      "run": {
+        "price_percent": 20
+      },
+      "first_clear": {
+        "gemstones": 40,
+        "stardust": 80,
+        "wild_fragments": 4
+      }
+    },
+    {
+      "id": "base:ascent_05",
+      "name": "Ascent 5: War Paint",
+      "text": "Every unit enemies summon gets +1|+0.",
+      "heat": 1,
+      "ascent": 5,
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_war_paint"
+        ]
+      },
+      "first_clear": {
+        "gemstones": 45,
+        "stardust": 90,
+        "wild_fragments": 4,
+        "nova_crystals": 1
+      }
+    },
+    {
+      "id": "base:ascent_06",
+      "name": "Ascent 6: Hardened Patrols",
+      "text": "Normal battles carry one more enemy effect.",
+      "heat": 1,
+      "ascent": 6,
+      "mutators": {
+        "encounter_effects": 1
+      },
+      "first_clear": {
+        "gemstones": 50,
+        "stardust": 100,
+        "wild_fragments": 5
+      }
+    },
+    {
+      "id": "base:ascent_07",
+      "name": "Ascent 7: Iron Ranks",
+      "text": "Enemies have 10 more Nexus health (instead of 5).",
+      "heat": 2,
+      "ascent": 7,
+      "replaces": "base:ascent_01",
+      "mutators": {
+        "enemy_nexus": 10
+      },
+      "first_clear": {
+        "gemstones": 55,
+        "stardust": 110,
+        "wild_fragments": 5
+      }
+    },
+    {
+      "id": "base:ascent_08",
+      "name": "Ascent 8: Thin Bandages",
+      "text": "Healers and healing stops heal a quarter less.",
+      "heat": 1,
+      "ascent": 8,
+      "run": {
+        "heal_percent": -25
+      },
+      "first_clear": {
+        "gemstones": 60,
+        "stardust": 120,
+        "wild_fragments": 6
+      }
+    },
+    {
+      "id": "base:ascent_09",
+      "name": "Ascent 9: Warded Champions",
+      "text": "Enemy champions get Barrier the round they are summoned.",
+      "heat": 1,
+      "ascent": 9,
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_warded_champions"
+        ]
+      },
+      "first_clear": {
+        "gemstones": 65,
+        "stardust": 130,
+        "wild_fragments": 6
+      }
+    },
+    {
+      "id": "base:ascent_10",
+      "name": "Ascent 10: Crowned Bosses",
+      "text": "Boss battles carry one more enemy effect.",
+      "heat": 1,
+      "ascent": 10,
+      "mutators": {
+        "boss_effects": 1
+      },
+      "first_clear": {
+        "gemstones": 70,
+        "stardust": 140,
+        "wild_fragments": 7,
+        "nova_crystals": 1
+      }
+    },
+    {
+      "id": "base:ascent_11",
+      "name": "Ascent 11: Worn Banner",
+      "text": "You start with 5 less Nexus health (and 5 less maximum).",
+      "heat": 1,
+      "ascent": 11,
+      "start": {
+        "nexus": -5
+      },
+      "first_clear": {
+        "gemstones": 75,
+        "stardust": 150,
+        "wild_fragments": 7
+      }
+    },
+    {
+      "id": "base:ascent_12",
+      "name": "Ascent 12: Iron Skin",
+      "text": "Round Start: enemies grant all their units +0|+1.",
+      "heat": 1,
+      "ascent": 12,
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_iron_skin"
+        ]
+      },
+      "first_clear": {
+        "gemstones": 80,
+        "stardust": 160,
+        "wild_fragments": 8
+      }
+    },
+    {
+      "id": "base:ascent_13",
+      "name": "Ascent 13: Veteran Elites",
+      "text": "Elite battles carry two more enemy effects (instead of one).",
+      "heat": 2,
+      "ascent": 13,
+      "replaces": "base:ascent_02",
+      "mutators": {
+        "elite_effects": 2
+      },
+      "first_clear": {
+        "gemstones": 85,
+        "stardust": 170,
+        "wild_fragments": 8
+      }
+    },
+    {
+      "id": "base:ascent_14",
+      "name": "Ascent 14: Narrow Roads",
+      "text": "Every reward choice offers one option fewer (never below two).",
+      "heat": 1,
+      "ascent": 14,
+      "run": {
+        "reward_options": -1
+      },
+      "first_clear": {
+        "gemstones": 90,
+        "stardust": 180,
+        "wild_fragments": 9
+      }
+    },
+    {
+      "id": "base:ascent_15",
+      "name": "Ascent 15: Early Embers",
+      "text": "Enemies start every battle with an extra mana gem.",
+      "heat": 1,
+      "ascent": 15,
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_early_embers"
+        ]
+      },
+      "first_clear": {
+        "gemstones": 95,
+        "stardust": 190,
+        "wild_fragments": 9,
+        "nova_crystals": 1
+      }
+    },
+    {
+      "id": "base:ascent_16",
+      "name": "Ascent 16: Restless Dead",
+      "text": "From round 3, enemies summon a Wisp at every Round Start.",
+      "heat": 1,
+      "ascent": 16,
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_restless_dead"
+        ]
+      },
+      "first_clear": {
+        "gemstones": 100,
+        "stardust": 200,
+        "wild_fragments": 10
+      }
+    },
+    {
+      "id": "base:ascent_17",
+      "name": "Ascent 17: Fortress Ranks",
+      "text": "Enemies have 15 more Nexus health (instead of 10).",
+      "heat": 3,
+      "ascent": 17,
+      "replaces": "base:ascent_07",
+      "mutators": {
+        "enemy_nexus": 15
+      },
+      "first_clear": {
+        "gemstones": 105,
+        "stardust": 210,
+        "wild_fragments": 10
+      }
+    },
+    {
+      "id": "base:ascent_18",
+      "name": "Ascent 18: Ember Rain",
+      "text": "From round 5, your Nexus takes 1 damage at every Round Start.",
+      "heat": 1,
+      "ascent": 18,
+      "mutators": {
+        "enemy_powers": [
+          "base:curse_ember_rain"
+        ]
+      },
+      "first_clear": {
+        "gemstones": 110,
+        "stardust": 220,
+        "wild_fragments": 11
+      }
+    },
+    {
+      "id": "base:ascent_19",
+      "name": "Ascent 19: Twin Crowns",
+      "text": "Boss battles carry two more enemy effects (instead of one).",
+      "heat": 2,
+      "ascent": 19,
+      "replaces": "base:ascent_10",
+      "mutators": {
+        "boss_effects": 2
+      },
+      "first_clear": {
+        "gemstones": 115,
+        "stardust": 230,
+        "wild_fragments": 11
+      }
+    },
+    {
+      "id": "base:ascent_20",
+      "name": "Ascent 20: The Summit",
+      "text": "Enemies play on Hard: they look ahead before every move.",
+      "heat": 1,
+      "ascent": 20,
+      "mutators": {
+        "ai_level": "hard"
+      },
+      "first_clear": {
+        "gemstones": 120,
+        "stardust": 240,
+        "wild_fragments": 12,
+        "nova_crystals": 3
+      }
+    }
+  ]
+}

@@ -553,8 +553,8 @@ def validate_marks(marks, power_ids, champion_ids=None):
         errs += _bundle_errs(f"{mid} cost", m.get("cost", {}))
     return errs
 
-CURSE_FIELDS = {"id", "name", "text", "heat", "group", "mutators", "start", "run", "unlock"}
-CURSE_MUTATORS = {"enemy_powers", "player_powers", "enemy_nexus", "ai_level"}
+CURSE_FIELDS = {"id", "name", "text", "heat", "group", "mutators", "start", "run", "unlock", "ascent", "replaces", "first_clear"}
+CURSE_MUTATORS = {"enemy_powers", "player_powers", "enemy_nexus", "ai_level", "encounter_effects", "elite_effects", "boss_effects"}
 CURSE_START = {"nexus", "gold", "rerolls", "revives"}
 CURSE_RUN = {"price_percent", "heal_percent", "reward_options"}
 CURSE_PAY = {"reward_percent_per_heat", "max_reward_percent", "gold_per_win_per_heat", "partner_xp_percent"}
@@ -590,6 +590,21 @@ def validate_curses(curses, power_ids):
         errs += [f"{cid}: unlock only knows adventures_won" for k in un if k != "adventures_won"]
         if not any(c.get(k) for k in ("mutators", "start", "run")):
             errs.append(f"{cid}: a curse needs mutators, start or run changes")
+        for k in ("encounter_effects", "elite_effects", "boss_effects"):
+            v = mut.get(k, 0)
+            if not isinstance(v, int) or isinstance(v, bool) or not 0 <= v <= 5:
+                errs.append(f"{cid}: {k} must be 0 to 5")
+        # Ascent levels (src/adventure/ascent.gd): a level number, an earlier level it replaces, a first-clear reward.
+        if "ascent" in c and (not isinstance(c["ascent"], int) or isinstance(c["ascent"], bool) or not 1 <= c["ascent"] <= 99):
+            errs.append(f"{cid}: ascent must be a level from 1 to 99")
+        if "replaces" in c and ("ascent" not in c or c["replaces"] not in {x.get("id") for x in curses}):
+            errs.append(f"{cid}: replaces needs an ascent level and names a curse of the same pack")
+        for k, v in c.get("first_clear", {}).items():
+            if k not in CURRENCIES or not isinstance(v, int) or not 0 <= v <= 100000:
+                errs.append(f"{cid}: first_clear {k} must be a currency of 0 to 100000")
+    levels = sorted(c["ascent"] for c in curses if isinstance(c.get("ascent"), int))
+    if len(levels) != len(set(levels)):
+        errs.append("two curses name the same ascent level")
     return errs
 
 DUO_FIELDS = {"id", "name", "text", "champions", "match", "powers", "start", "priority"}
@@ -836,8 +851,8 @@ QUEST_PERIODS = {"daily", "weekly", "monthly", "achievement"}
 GOAL_STATS = {"adventures_played", "adventures_won", "nightmares_won", "battles_won", "elites_won", "bosses_won", "gold_earned",
               "cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels", "modes_won",
               "cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won",
-              "tournaments_won", "gf_adventures_won", "gf_hearts", "gf_saves", "gf_auto_picks", "gf_hints_taken", "pet_pats", "pets_adopted", "champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"}
-STATE_GOAL_STATS = {"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won"}
+              "tournaments_won", "gf_adventures_won", "gf_hearts", "gf_saves", "gf_auto_picks", "gf_hints_taken", "pet_pats", "pets_adopted", "champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level"}
+STATE_GOAL_STATS = {"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level"}
 QUEST_PICKS = {"champion", "region", "adventure"}
 WEEKDAYS = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
 QUEST_FIELDS = {"id", "name", "text", "period", "stat", "target", "champion", "adventure", "region", "mode", "each_champion", "pick",

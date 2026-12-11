@@ -18,6 +18,8 @@ static func tier_of_run(run_state) -> int:
 static func note_win(h: Dictionary, run_state) -> void:
 	h["mark"] = max(int(h.get("mark", PLAIN if int(h.get("won", 0)) > 0 else 0)), tier_of_run(run_state))
 	h["heat"] = max(int(h.get("heat", 0)), int(run_state.get("heat", 0)))
+	if int(run_state.get("ascent", 0)) > 0:   # the highest Ascent level won here (src/adventure/ascent.gd)
+		h["ascent"] = max(int(h.get("ascent", 0)), int(run_state["ascent"]))
 
 static func _history(profile, champ) -> Dictionary:
 	var all = profile.get("champions", {})
@@ -32,13 +34,13 @@ static func seal(profile, champ, adventure_id) -> Dictionary:
 	if typeof(h) != TYPE_DICTIONARY or int(h.get("won", 0)) <= 0:
 		return {}
 	var tier = max(PLAIN, int(h.get("mark", PLAIN)))
-	return {"tier": tier, "name": seal_name(tier), "wins": int(h["won"]), "heat": int(h.get("heat", 0))}
+	return {"tier": tier, "name": seal_name(tier), "wins": int(h["won"]), "heat": int(h.get("heat", 0)), "ascent": int(h.get("ascent", 0))}
 
 static func seal_name(tier) -> String:
 	return "Won" if int(tier) <= PLAIN else "Won at " + Prestige.tier_name(int(tier) - PLAIN)
 
 # The hardest adventure a champion has beaten, for its portrait: {} when none, else
-# {"adventure", "name", "difficulty", "nightmare", "tier", "count"} (count = adventures beaten). Nightmares rank above
+# {"adventure", "name", "difficulty", "nightmare", "tier", "ascent", "count"} (count = adventures beaten). Nightmares rank above
 # every normal adventure; generated maps and modes have no content entry and are left out.
 static func champion_best(db, profile, champ) -> Dictionary:
 	var best = {}
@@ -53,9 +55,9 @@ static func champion_best(db, profile, champ) -> Dictionary:
 		count += 1
 		var d = int(adv.get("difficulty", 1))
 		var nm = bool(adv.get("nightmare", false))
-		var key = [1 if nm else 0, d, s["tier"]]
+		var key = [1 if nm else 0, d, s["tier"], s["ascent"]]
 		if best.is_empty() or key > best["key"]:
-			best = {"key": key, "adventure": aid, "name": str(adv.get("name", aid)), "difficulty": d, "nightmare": nm, "tier": s["tier"]}
+			best = {"key": key, "adventure": aid, "name": str(adv.get("name", aid)), "difficulty": d, "nightmare": nm, "tier": s["tier"], "ascent": s["ascent"]}
 	if best.is_empty():
 		return {}
 	best.erase("key")
@@ -78,4 +80,5 @@ static func best_text(best: Dictionary) -> String:
 	if best.is_empty():
 		return ""
 	var hard = ("Nightmare %d" % best["difficulty"]) if best["nightmare"] else ("%d-star" % best["difficulty"])
-	return "Hardest win: %s (%s, %s). Adventures beaten: %d." % [best["name"], hard, seal_name(best["tier"]).to_lower(), best["count"]]
+	var climb = (", Ascent %d" % int(best["ascent"])) if int(best.get("ascent", 0)) > 0 else ""
+	return "Hardest win: %s (%s, %s%s). Adventures beaten: %d." % [best["name"], hard, seal_name(best["tier"]).to_lower(), climb, best["count"]]

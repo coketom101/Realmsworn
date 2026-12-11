@@ -20,6 +20,7 @@ extends RefCounted
 #   last   check byte: first byte of the MD5 of everything before it
 # Ids are found again by hashing every loaded id of that kind, so a code is short and needs no lookup table.
 const Seasons = preload("res://src/adventure/seasons.gd")
+const Ascent = preload("res://src/adventure/ascent.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 
@@ -63,7 +64,7 @@ static func for_run(db, state, setup) -> String:
 		partner = str(state["mode_opts"].get("second", ""))
 	return make(db, {"kind": "mode" if mode_id != "" else "adventure", "id": mode_id if mode_id != "" else str(state["adventure"]),
 		"champion": str(state["champion_id"]), "seed": int(state.get("seed", 0)), "second": partner,
-		"curses": state.get("curses", []), "prestige": int(state.get("prestige", 0)),
+		"curses": Ascent.code_curses(db, state), "prestige": int(state.get("prestige", 0)),
 		"season": season_index(state.get("season", {})), "setup": setup, "content": str(db.content_key),
 		"stories": bool(state.get("stories", false))})
 
@@ -257,8 +258,11 @@ static func lines(db, info, mine_setup) -> Array:
 	out.append("Champion: " + str(db.champions[info["champion"]].get("name", info["champion"])))
 	if info.get("second", "") != "":
 		out.append("Partner: " + str(db.champions[info["second"]].get("name", info["second"])))
-	if not info.get("curses", []).is_empty():
-		out.append("Curses: " + ", ".join(PackedStringArray(info["curses"].map(func(c): return str(db.curses[c].get("name", c))))))
+	var parts = Ascent.split(db, info.get("curses", []))
+	if int(parts[0]) > 0 and info.get("kind", "") != "mode":
+		out.append("Ascent %d" % int(parts[0]))
+	if not parts[1].is_empty():
+		out.append("Curses: " + ", ".join(PackedStringArray(parts[1].map(func(c): return str(db.curses[c].get("name", c))))))
 	if int(info.get("prestige", 0)) > 0:
 		out.append("Prestige tier %d" % int(info["prestige"]))
 	if not info.get("season", {}).is_empty():

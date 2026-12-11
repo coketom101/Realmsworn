@@ -10,6 +10,7 @@ extends SceneTree
 # power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
 # enemy=weaker (or 0.85, much_weaker, printed) applies the enemy strength modifier; the default is as printed.
 # Draft modes: the bot takes the suggested card (AdventureRun.draft_suggest); pick=first takes the first one offered.
+# ascent=N plays at that Ascent level (its level curses, src/adventure/ascent.gd), with or without curses=.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
 # that fits together); duo=<champion> brings that partner (duo=next pairs each champion with the next one in id order).
 # secrets: on the map the bot walks into a secret stop whenever one is open.
@@ -30,6 +31,8 @@ const Progression = preload("res://src/progression/progression.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const Modes = preload("res://src/adventure/modes.gd")
 const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
+const RunExtras = preload("res://src/adventure/run_extras.gd")
+const Ascent = preload("res://src/adventure/ascent.gd")
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -200,10 +203,12 @@ func _initialize():
 				bonuses = prog.start_bonuses(deck, modes.fixed_progress(mode_id))
 			for a in args:
 				if a.begins_with("curses="):
-					var want = []
-					for c in (db.curses.keys() if a.substr(7) == "all" else Array(a.substr(7).split(","))):
+					var want = gen_opts.get("curses", []).duplicate()
+					for c in (RunExtras.curse_ids(db) if a.substr(7) == "all" else Array(a.substr(7).split(","))):
 						want.append(c if str(c).contains(":") else "base:curse_" + c)
 					gen_opts["curses"] = want
+				if a.begins_with("ascent="):   # the Ascent's level curses (src/adventure/ascent.gd) go first
+					gen_opts["curses"] = Ascent.curses_for(db, int(a.substr(7))) + gen_opts.get("curses", []).filter(func(c): return not Ascent.is_level(db, c))
 				if a.begins_with("duo="):
 					var ids = db.champions.keys()
 					ids.sort()

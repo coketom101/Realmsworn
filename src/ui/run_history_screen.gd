@@ -3,6 +3,7 @@ extends RefCounted
 # and result, totals for what is shown, and each run's recap (battles, best plays, powers, relics) one tap away.
 # The rules live in src/progression/run_history.gd and src/progression/run_recap.gd.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const RunRecords = preload("res://src/progression/run_records.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 
@@ -126,6 +127,8 @@ func _row(list, r):
 		facts.append("heat %d" % int(r["heat"]))
 	if typeof(r.get("power")) == TYPE_ARRAY and not r["power"].is_empty():
 		facts.append("%s power" % " / ".join(PackedStringArray(r["power"])))   # the power dial setting(s) its battles used
+	if int(r.get("seconds", 0)) > 0:   # play time (src/progression/run_records.gd)
+		facts.append("time %s" % RunRecords.clock(int(r["seconds"])))
 	facts.append(when(int(r.get("time", 0))))
 	var f = ui._add_label(col, "  -  ".join(PackedStringArray(facts.filter(func(x): return x != ""))), 12, UITheme.DIM)
 	f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two lines when the row beside the section list is narrow

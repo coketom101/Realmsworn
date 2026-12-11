@@ -2,6 +2,9 @@ extends RefCounted
 # Adventure screens: map, rewards, shop, healer, events and the end of a run.
 # Like the combat screen, these only read the run state and call AdventureRun methods.
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
+const MapFog = preload("res://src/adventure/map_fog.gd")
+const RunPacing = preload("res://src/adventure/run_pacing.gd")
+const RunRecords = preload("res://src/progression/run_records.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const CardView = preload("res://src/ui/card_view.gd")
@@ -783,8 +786,18 @@ func show_map():
 			var travelled = done.has(n["id"]) and (done.has(nxt) or open.has(nxt))
 			var color = Color(0.89, 0.72, 0.35) if travelled else Color(0.45, 0.52, 0.85, 0.55)
 			view.lines.append([centers[n["id"]], centers[nxt], color, 3.0 if travelled else 1.5, 1 if map_direction == "up" else 0])
+	var fog = MapFog.fogged(run().adventure(), run().state) if ui.has_method("map_fog_on") and ui.map_fog_on() else {}
 	for n in nodes:
 		var state = "open" if open.has(n["id"]) else ("done" if done.has(n["id"]) else "locked")
+		if fog.has(str(n["id"])) and state == "locked":   # map fog: too far ahead to see
+			var fb = NodeButton.new()
+			fb.name = "Stop_" + str(n["id"]).validate_node_name()
+			fb.set_meta("fogged", true)
+			fb.setup("fog", "locked", "UNKNOWN", "", 24.0)
+			fb.position = centers[n["id"]] - fb.center()
+			_hover(fb, "Too far ahead to see. Come closer to find out what waits here (champion levels raise your map sight: %d steps)." % MapFog.sight(run().state))
+			view.add_child(fb)
+			continue
 		if n["id"] == run().state.get("position", "") and not open.has(n["id"]):
 			state = "current"
 		var b = NodeButton.new()
@@ -938,7 +951,9 @@ func champion_chip(compact = true) -> PanelContainer:
 	stats.add_theme_constant_override("separation", 12 if compact else 14)
 	stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(stats)
-	for st in [["heart", "%d/%d" % [s["nexus"], s["max_nexus"]], "Nexus health", "Nexus"], ["coin", str(s["gold"]), "Gold", "Gold"],
+	# Regen (run pacing): Nexus health healed after every battle won, told in the Nexus tooltip.
+	var nexus_tip = "Nexus health" + ("\nRegen %d: heals %d after every battle won" % [int(s.get("regen", 0)), int(s.get("regen", 0))] if int(s.get("regen", 0)) > 0 else "")
+	for st in [["heart", "%d/%d" % [s["nexus"], s["max_nexus"]], nexus_tip, "Nexus"], ["coin", str(s["gold"]), "Gold", "Gold"],
 			["card", str(s["deck"].size()), "Cards in your deck", "Deck"], ["power", str(s["powers"].size() + s.get("relics", []).size()), "Powers and relics", "Powers"],
 			["reroll", str(int(s.get("rerolls", 0))), "Rerolls", "Rerolls"], ["revive", str(int(s.get("revives", 0))), "Revives", "Revives"]]:
 		var col = VBoxContainer.new()
@@ -1008,6 +1023,10 @@ func node_details(n, drawn = false):
 			lines.append("Enemy effect: %s - %s" % [db().ability_source(fx)["name"], db().ability_source(fx)["text"].trim_prefix("Enemy effect. ")])
 		for pw in ([] if drawn else foe.get("powers", [])):
 			lines.append("Enemy power: %s - %s" % [db().powers[pw]["name"], db().powers[pw]["text"]])
+		# Run pacing (src/adventure/run_pacing.gd): a mid-boss win gives back some of the health lost.
+		var back = RunPacing.recovery_percent(run().adventure())
+		if run().is_midboss(n) and not n.has("secret") and back > 0:
+			lines.append("Win: recover %s of the Nexus health you have lost." % ("all" if back >= 100 else "%d%%" % back))
 	if n["type"] == "healer":
 		lines.append("Heals %d Nexus health." % int(n.get("heal", run().adventure().get("healer_amount", 8))))
 	if n["type"] == "upgrade":
@@ -3019,6 +3038,12 @@ func result_lines(result, state, won) -> Array:
 		if not result["ascent"].get("rewards", {}).is_empty():
 			aline += " First-clear reward: %s." % _bundle_text(result["ascent"]["rewards"])
 		out.append(["ASCENT", aline, UITheme.GOLD_BRIGHT])
+	if not result.get("records", {}).is_empty():   # run records (src/progression/run_records.gd)
+		var rline = RunRecords.result_text(result["records"])
+		if not result["records"].get("rewards", {}).is_empty():
+			rline += ". New feat reward: %s" % _bundle_text(result["records"]["rewards"])
+		if rline != "":
+			out.append(["RECORDS", rline + ".", UITheme.GOLD_BRIGHT])
 	if not result.get("reward_slot", {}).is_empty():
 		var rs = result["reward_slot"]
 		out.append(["REWARD SLOT", "Reward %d of %d for this adventure: %s" % [int(rs["slot"]), int(rs["count"]), _bundle_text(rs.get("rewards", {}))], UITheme.GOLD_BRIGHT])

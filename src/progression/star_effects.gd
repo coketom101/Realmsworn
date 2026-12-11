@@ -63,6 +63,8 @@ static func on_acquire(db, card_id, entries) -> String:
 static func describe(db, effect) -> Array:
 	var lines = []
 	var names = {"max_nexus": "+%d starting Nexus health", "start_gold": "+%d starting gold", "heal_bonus": "Healers restore %d more",
+		"regen": "Regen %d: heal after every battle won",
+		"vision": "+%d map sight: see stops further ahead",
 		"relic_slots": "+%d relic slot", "rerolls": "+%d reroll", "revives": "+%d revive"}
 	for key in names:
 		if int(effect.get(key, 0)) > 0:

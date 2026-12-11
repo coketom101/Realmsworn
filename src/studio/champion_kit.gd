@@ -26,6 +26,8 @@ const BONUS_STARS = [["b_blessing", "Blessing Star", "s2", 1, 0, 40, {"perks": {
 	["b_legends", "Legend Star", "s6", 5, 0, 150, {"support_items": ["base:bonus_legend_midrange"]}]]
 # Level reward kinds the editor offers: whole numbers, then lists of ids.
 const REWARD_NUMBERS = {"max_nexus": "Max Nexus health", "start_gold": "Starting gold", "heal_bonus": "Healing bonus",
+	"regen": "Regen (heal after each win)",
+	"vision": "Map sight",
 	"relic_slots": "Relic slots", "revives": "Revives", "rerolls": "Rerolls"}
 const REWARD_LISTS = {"cards": "Card in starting deck", "powers": "Power at adventure start", "relics": "Relic unlocked"}
 

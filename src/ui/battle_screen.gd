@@ -240,8 +240,8 @@ func _grow_upright_table():
 	var spare = ui.size.y - ui.edge_margins[1] - ui.edge_margins[3] - Main.UPRIGHT_REST - table
 	if spare == 0:
 		return
-	var lane = min(Main.UPRIGHT_GROW["lane"], floor(spare * 0.3))
-	var back = min(Main.UPRIGHT_GROW["back"], floor(spare * 0.2))
+	var lane = min(Main.UPRIGHT_GROW["lane"], floor(spare * 0.25))
+	var back = min(Main.UPRIGHT_GROW["back"], floor(spare * 0.25))
 	if spare < 0:   # a short screen or a big Screen edge space: the bands give up some height instead
 		lane = -min(24.0, ceil(-spare * 0.3))
 		back = -min(14.0, ceil(-spare * 0.2))

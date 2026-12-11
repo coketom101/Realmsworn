@@ -536,7 +536,10 @@ func _scene(main, title, text, kind, scene = "", backdrop = false):
 
 func _scene_side_panel(main, title, text, kind, picture):
 	Host.SceneBackdrop.add(ui.screen_root, picture, ui.edge_margins, ui.effects_level())
-	var row = HBoxContainer.new()
+	# Upright phones (600 wide): the scene shows above and the story panel sits at the bottom, sized to its words,
+	# where a thumb reaches the choices (a full-width side panel hid the whole picture, UI pass 4).
+	var upright = Host.UITheme.upright and Host.UITheme.phone_pages
+	var row = HBoxContainer.new() if not upright else VBoxContainer.new()
 	row.name = "SceneRow"
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation", 0)
@@ -544,6 +547,8 @@ func _scene_side_panel(main, title, text, kind, picture):
 	var above = Control.new()   # the open part of the page, where the scene shows
 	above.name = "SceneAbove"
 	above.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if upright:
+		above.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_child(above)
 	var panel = PanelContainer.new()
 	panel.name = "ScenePanel"
@@ -558,7 +563,7 @@ func _scene_side_panel(main, title, text, kind, picture):
 	glass.content_margin_bottom = 16
 	panel.add_theme_stylebox_override("panel", glass)
 	panel.custom_minimum_size.x = Host.PHONE_SCENE_PANEL_W if Host.UITheme.phone_pages else round(max(Host.SCENE_PANEL_W, ui._content_w() * 0.36))
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL if not upright else Control.SIZE_SHRINK_END
 	row.add_child(panel)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8 if Host.UITheme.phone_pages else 10)

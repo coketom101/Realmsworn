@@ -136,11 +136,47 @@ func _button_row(v, label):
 	row.add_child(flow)
 	return flow
 
+# A setting's explanation. Long ones show their first sentence and a gold "More" that opens the rest in place
+# (UI pass 4, 2026-12-11: the Gameplay tab read as a wall of grey paragraphs); a tap on it closes it again.
+const HINT_SHORT = 110
 func _hint(parent, text):
-	var l = ui._add_label(parent, text, 12, UITheme.DIM)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	return l
+	var short = hint_short(text)
+	if short == text:
+		var l = ui._add_label(parent, text, 12, UITheme.DIM)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		return l
+	var r = RichTextLabel.new()
+	r.name = "Hint"
+	r.bbcode_enabled = true
+	r.fit_content = true
+	r.scroll_active = false
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r.custom_minimum_size.x = 120
+	r.add_theme_font_size_override("normal_font_size", UITheme.fs(12))
+	r.add_theme_color_override("default_color", UITheme.DIM)
+	r.mouse_filter = Control.MOUSE_FILTER_STOP
+	r.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	r.tooltip_text = text
+	r.set_meta("full", text)
+	var more = "  [color=#%s]More[/color]" % UITheme.CAPTION.to_html(false)
+	var less = "  [color=#%s]Less[/color]" % UITheme.CAPTION.to_html(false)
+	r.text = short + more
+	r.gui_input.connect(func(ev):
+		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
+			r.text = (text + less) if r.text.begins_with(short + more) else (short + more))
+	parent.add_child(r)
+	return r
+
+# The first sentence of a long explanation ("" never; the text itself when it is short or one sentence).
+static func hint_short(text: String) -> String:
+	if text.length() <= HINT_SHORT:
+		return text
+	var at = text.find(". ")
+	if at < 12 or at >= text.length() - 3:
+		return text
+	return text.substr(0, at + 1)
 
 # A row of chips, one per choice; `choices` is [[value, label], ...] or {value: label}.
 func _choices(v, label, key, choices, current = null):

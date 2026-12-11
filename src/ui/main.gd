@@ -3013,7 +3013,7 @@ const PHONE_PROMPT_H = 58    # ...and three prompt lines under it instead of fou
 # space, takes it from the table): lanes and back rows grow, and their cards
 # with them (the bars, your hand and the dial keep their size). UPRIGHT_REST is the height of everything but the table.
 const UPRIGHT_REST = 600.0
-const UPRIGHT_GROW = {"lane": 64.0, "back": 40.0}   # the most each band grows
+const UPRIGHT_GROW = {"lane": 64.0, "back": 72.0}   # the most each band grows (back rows hold units longest: UI pass 4)
 
 var table_parts = {}   # the table's bands and centre line, for the framed table drawn under them (battle_table.gd)
 

@@ -413,7 +413,8 @@ func _rail_button(col, e, h) -> Button:
 	col.add_child(b)
 	return b
 
-# The pills along the top: the open group's screens, else Home, Tutorial (with lessons done) and Credits.
+# The pills along the top: the open group's screens, else Tutorial (with lessons done) and Credits (the rail's own
+# Home button says where you are; a HOME pill beside it said it twice, UI review 2026-12-11).
 func _home_pills(row, go):
 	var open = {}
 	for e in menu_plan():
@@ -423,7 +424,6 @@ func _home_pills(row, go):
 		for kid in open["kids"]:
 			HomeParts.pill(row, kid["title"], go[kid["key"]], false, kid.get("tip", "")).name = "Menu_" + kid["key"]
 		return
-	HomeParts.pill(row, "HOME", func(): pass, true).name = "PillHome"
 	for e in menu_plan():
 		if e["key"] == "tutorial":
 			var t = HomeParts.pill(row, "TUTORIAL", go["tutorial"], false, e.get("tip", "") + ("  (%s)" % e["caption"] if e.get("caption", "") != "" else ""))
@@ -1072,7 +1072,9 @@ func _champion_nav(cols, id):
 	top.add_child(info)
 	var lvl = prog().level(id)
 	var xp = prog().xp_progress(id)
-	UITheme.heading(ui._add_label(info, "LEVEL %d" % lvl, 18), 18, Color.WHITE, 2, 800).name = "ChampionLevel"
+	var lv_label = ui._add_label(info, "LEVEL %d" % lvl, 18)
+	UITheme.heading(lv_label, 18, Color.WHITE, 2, 800).name = "ChampionLevel"
+	lv_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var bar = ProgressBar.new()
 	bar.name = "XpBar"
 	bar.max_value = max(1, xp[1])
@@ -1092,6 +1094,7 @@ func _champion_nav(cols, id):
 	if tier > 0:
 		var pl = ui._add_label(info, "%s PRESTIGE" % Prestige.tier_name(tier).to_upper(), 11)
 		pl.name = "NavPrestige"
+		pl.autowrap_mode = TextServer.AUTOWRAP_OFF   # (wrapped a word a line in the phone's narrow column)
 		UITheme.heading(pl, 11, PrestigeLook.colour(tier), 2, 700)
 	var sp = Control.new()
 	sp.custom_minimum_size.y = 6
@@ -1103,7 +1106,7 @@ func _champion_nav(cols, id):
 		b.set_meta("chip", true)   # phones: 48 px rows (seven 56 px buttons ran off a phone's screen)
 		b.flat = true
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size.y = 42 if UITheme.phone_pages else 40
+		b.custom_minimum_size.y = 38 if UITheme.phone_pages else 40   # (42 left a sideways phone page 20 px too tall)
 		var f = UITheme.display(700 if on else 500, 2)
 		if f != null:
 			b.add_theme_font_override("font", f)
@@ -1119,7 +1122,13 @@ func _champion_nav(cols, id):
 	var fill = Control.new()
 	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left.add_child(fill)
-	var swap = ui._add_button(left, "Swap champion", show_roster)
+	if UITheme.phone_pages:
+		return   # (phones: Swap sits under Play adventure in the card column; seven 48 px rows and Swap made the page
+		# 20 px taller than a sideways phone)
+	_swap_button(left)
+
+func _swap_button(parent):
+	var swap = ui._add_button(parent, "Swap champion", show_roster)
 	swap.name = "SwapChampion"
 	swap.set_meta("chip", true)
 	swap.custom_minimum_size.y = 44 if UITheme.phone_pages else 40
@@ -1148,7 +1157,9 @@ func _champion_page_upright(page, id, keep_detail):
 	head.add_child(info)
 	var lvl = prog().level(id)
 	var xp = prog().xp_progress(id)
-	UITheme.heading(ui._add_label(info, "LEVEL %d" % lvl, 18), 18, Color.WHITE, 2, 800).name = "ChampionLevel"
+	var lv_label = ui._add_label(info, "LEVEL %d" % lvl, 18)
+	UITheme.heading(lv_label, 18, Color.WHITE, 2, 800).name = "ChampionLevel"
+	lv_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var bar = ProgressBar.new()
 	bar.name = "XpBar"
 	bar.max_value = max(1, xp[1])
@@ -1168,6 +1179,7 @@ func _champion_page_upright(page, id, keep_detail):
 	if tier > 0:
 		var pl = ui._add_label(info, "%s PRESTIGE" % Prestige.tier_name(tier).to_upper(), 11)
 		pl.name = "NavPrestige"
+		pl.autowrap_mode = TextServer.AUTOWRAP_OFF   # (wrapped a word a line in the phone's narrow column)
 		UITheme.heading(pl, 11, PrestigeLook.colour(tier), 2, 700)
 	var gap = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1240,6 +1252,8 @@ func _champion_card_column(cols, id):
 	go.custom_minimum_size = Vector2(size.x, 56 if UITheme.phone_pages else 50)
 	go.disabled = why != ""
 	go.tooltip_text = why if why != "" else "Set out with this champion"
+	if UITheme.phone_pages:
+		_swap_button(right)
 
 # The champion card as it starts every adventure: with the items its levels and stars put on it.
 func _champion_card_with_items(id) -> String:
@@ -1392,18 +1406,20 @@ var filters_open = false   # phones: the champion filter lists unfolded (FILTERS
 const LEVEL_COLOURS = {"beginner": Color("#7fd08a"), "intermediate": Color("#e2b85a"), "expert": Color("#e07a6a")}
 
 # Playstyle, themes and skill level as small tags under a champion's description (Champions page).
-func _profile_tags(parent, id):
+func _profile_tags(parent, id, themes_only = false):
 	var row = HFlowContainer.new()
 	row.name = "ProfileTags"
 	row.add_theme_constant_override("h_separation", 8)
 	row.add_theme_constant_override("v_separation", 6)
 	parent.add_child(row)
 	var style = ChampionFilters.playstyle(db(), id)
-	_tag(row, ChampionFilters.label_of(style).to_upper(), UITheme.GOLD, "Playstyle: " + ChampionFilters.hint_of(style))
+	if not themes_only:
+		_tag(row, ChampionFilters.label_of(style).to_upper(), UITheme.GOLD, "Playstyle: " + ChampionFilters.hint_of(style))
 	for t in ChampionFilters.themes(db(), id):
 		_tag(row, ChampionFilters.label_of(t), UITheme.DIM, ChampionFilters.hint_of(t))
 	var lvl = ChampionFilters.difficulty(db(), id)
-	_tag(row, "SKILL: " + ChampionFilters.label_of(lvl).to_upper(), LEVEL_COLOURS.get(lvl, UITheme.GOLD), ChampionFilters.hint_of(lvl))
+	if not themes_only:
+		_tag(row, "SKILL: " + ChampionFilters.label_of(lvl).to_upper(), LEVEL_COLOURS.get(lvl, UITheme.GOLD), ChampionFilters.hint_of(lvl))
 
 func _tag(row, text, colour, tip):
 	var p = PanelContainer.new()
@@ -1458,17 +1474,34 @@ func _champion_detail(box, id):
 # it, its Journey and its record.
 func _overview_section(body, id):
 	var c = db().champions[id]
-	var boxes = HBoxContainer.new()
+	# who they are: region, the one-line pitch, the themes (UI pass 2026-12-11: the old page repeated playstyle and
+	# skill as tags under the boxes and opened on a wall of small lines)
+	var hero = VBoxContainer.new()
+	hero.name = "OverviewHero"
+	hero.add_theme_constant_override("separation", 4)
+	body.add_child(hero)
+	UITheme.caption(ui._add_label(hero, CardLibrary.clean_region(c.get("region", "")).to_upper(), 12))
+	var d = ui._add_label(hero, c.get("description", ""), 19 if not UITheme.upright else 16, UITheme.TEXT)
+	d.name = "OverviewPitch"
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_profile_tags(hero, id, true)
+	var boxes = GridContainer.new() if UITheme.upright else HBoxContainer.new()
 	boxes.name = "OverviewBoxes"
-	boxes.add_theme_constant_override("separation", 12)
+	if boxes is GridContainer:
+		boxes.columns = 3
+		boxes.add_theme_constant_override("h_separation", 8)
+	else:
+		boxes.add_theme_constant_override("separation", 12)
 	body.add_child(boxes)
 	var style = ChampionFilters.playstyle(db(), id)
 	var lvl = ChampionFilters.difficulty(db(), id)
 	var ptier = prog().prestige_tier(id)
-	for b in [[ChampionFilters.label_of(style), "Playstyle", Color("#e2785a"), ChampionFilters.hint_of(style)],
-			[ChampionFilters.label_of(lvl), "Difficulty", LEVEL_COLOURS.get(lvl, UITheme.GOLD), ChampionFilters.hint_of(lvl)],
-			[Prestige.tier_name(ptier) if ptier > 0 else "Not yet", "Prestige", PrestigeLook.colour(ptier) if ptier > 0 else UITheme.DIM,
-				"Prestige tiers (Bronze to Diamond) power up stars, bonus stars and Marks. Prestige from the Constellation once all six stars are lit."]]:
+	var lit = int(prog().stars(id))
+	var prestige_note = "Light all six stars to start" if lit < 6 and ptier == 0 else ("Ready on the Constellation" if ptier == 0 else "Prestige tier")
+	for b in [[ChampionFilters.label_of(style), "Playstyle", Color("#e2785a"), ChampionFilters.hint_of(style), "sword"],
+			[ChampionFilters.label_of(lvl), "Difficulty", LEVEL_COLOURS.get(lvl, UITheme.GOLD), ChampionFilters.hint_of(lvl), "star"],
+			[Prestige.tier_name(ptier) if ptier > 0 else "None yet", prestige_note, PrestigeLook.colour(ptier) if ptier > 0 else UITheme.DIM,
+				"Prestige tiers (Bronze to Diamond) power up stars, bonus stars and Marks. Prestige from the Constellation once all six stars are lit.", "gem"]]:
 		var p = PanelContainer.new()
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		p.add_theme_stylebox_override("panel", UITheme.glass(false, 10))
@@ -1476,16 +1509,16 @@ func _overview_section(body, id):
 		boxes.add_child(p)
 		var v = VBoxContainer.new()
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
+		v.add_theme_constant_override("separation", 2)
 		p.add_child(v)
 		var big = ui._add_label(v, str(b[0]).to_upper(), 20)
-		UITheme.heading(big, 20 if not UITheme.upright else 15, b[2], 3 if not UITheme.upright else 1, 700)
+		UITheme.heading(big, 14 if UITheme.upright else (17 if UITheme.phone_pages else 20), b[2], 1 if UITheme.phone_pages else 3, 700)
+		big.clip_text = true   # a long word ("INTERMEDIATE") may not widen the page
+		big.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var small = ui._add_label(v, b[1], 13, UITheme.DIM)
+		var small = ui._add_label(v, b[1], 13 if not UITheme.upright else 11, UITheme.DIM)
 		small.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UITheme.caption(ui._add_label(body, CardLibrary.clean_region(c.get("region", "")).to_upper(), 12))
-	var d = ui._add_label(body, c.get("description", ""), 15, UITheme.TEXT)
-	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_profile_tags(body, id)
+		small.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if ui.profile.get("sandbox", false):
 		var lrow = HBoxContainer.new()
 		lrow.add_theme_constant_override("separation", 10)
@@ -1501,13 +1534,13 @@ func _overview_section(body, id):
 			ui.saves.save(ui.PROFILE, ui.profile)
 			show_champions(id))
 		lrow.add_child(set_lvl)
-	var b = prog().start_bonuses(id)
-	_bonus_chips(body, id, b)
+	body.add_child(UITheme.SectionTitle.new("Every adventure starts with"))
+	_bonus_tiles(body, id, prog().start_bonuses(id))
 	var crow = HFlowContainer.new()
 	crow.add_theme_constant_override("h_separation", 10)
 	crow.add_theme_constant_override("v_separation", 6)
 	body.add_child(crow)
-	_stat_chip(crow, "shard", str(prog().currency(prog().currency_key(id, "fragments"))), "%s fragments: spend them on the constellation" % c["name"].get_slice(",", 0))
+	_stat_chip(crow, "shard", "%s fragments" % str(prog().currency(prog().currency_key(id, "fragments"))), "%s fragments: spend them on the constellation" % c["name"].get_slice(",", 0))
 	var rec = ChampionStats.short_text(champion_stats(id))
 	if rec != "":
 		_stat_chip(crow, "sword", rec, "Adventures with %s" % c["name"].get_slice(",", 0)).name = "RecordChip"
@@ -1523,6 +1556,57 @@ func _overview_section(body, id):
 	_journey_tab(body, id)
 	body.add_child(UITheme.SectionTitle.new("Record"))
 	_record_tab(body, id)
+
+# What the champion's levels and stars add to every adventure, as tiles that name themselves (icon, number and a
+# word: the chips with only "+12" beside a heart needed a hover to read). Names Chip_<kind>, tooltips explain more.
+func _bonus_tiles(parent, id, b):
+	var grid = GridContainer.new()
+	grid.name = "AdventureBonuses"
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	parent.add_child(grid)
+	var sig = prog().signature_owned(id)
+	var tiles = [["heart", "+%d" % int(b["max_nexus"]), "Nexus health", "+%d max Nexus health in every adventure" % int(b["max_nexus"])],
+		["coin", "+%d" % int(b["start_gold"]), "Gold", "Start every adventure with %d more gold" % int(b["start_gold"])],
+		["heal", "+%d" % int(b["heal_bonus"]), "Healing", "Healers and rests heal %d more" % int(b["heal_bonus"])],
+		["gem", "%d%s" % [int(b["relic_slots"]), "+1" if sig else ""], "Relic slots",
+			"%d relic slot%s%s" % [int(b["relic_slots"]), "" if int(b["relic_slots"]) == 1 else "s", " plus the signature slot" if sig else ""]]]
+	if int(b.get("rerolls", 0)) > 0:
+		tiles.append(["reroll", str(int(b["rerolls"])), "Rerolls", "%d reward reroll%s per adventure" % [int(b["rerolls"]), "" if int(b["rerolls"]) == 1 else "s"]])
+	if int(b.get("revives", 0)) > 0:
+		tiles.append(["revive", str(int(b["revives"])), "Revives", "%d revive%s: a lost battle can be fought again" % [int(b["revives"]), "" if int(b["revives"]) == 1 else "s"]])
+	grid.columns = 3 if UITheme.phone_pages else tiles.size()   # (phones: two rows of three, six did not fit 1333)
+	for t in tiles:
+		var p = PanelContainer.new()
+		p.name = "Chip_" + t[0]
+		p.tooltip_text = t[3]
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var sb = UITheme.box(Color(0.02, 0.04, 0.12, 0.72), Color(StatIcon.COLOURS.get(t[0], UITheme.GOLD), 0.5), 1, 10)
+		sb.content_margin_left = 10
+		sb.content_margin_right = 10
+		sb.content_margin_top = 6
+		sb.content_margin_bottom = 6
+		p.add_theme_stylebox_override("panel", sb)
+		grid.add_child(p)
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.add_child(row)
+		var ic = StatIcon.make(t[0], 26 if not UITheme.upright else 22)
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(ic)
+		var col = VBoxContainer.new()
+		col.add_theme_constant_override("separation", -2)
+		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(col)
+		var big = ui._add_label(col, t[1], 20 if not UITheme.upright else 17)
+		UITheme.heading(big, 20 if not UITheme.upright else 17, UITheme.GOLD_BRIGHT, 1, 800)
+		big.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		big.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var word = ui._add_label(col, t[2], 12, UITheme.DIM)
+		word.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		word.autowrap_mode = TextServer.AUTOWRAP_OFF
 
 # Champion level: every level reward, the ones reached lit.
 func _level_section(body, id):
@@ -2037,20 +2121,35 @@ func _reward_icon(parent, reward, side = 34):
 # ---------- Gameplan tab: how the champion plays (src/content/champion_guide.gd) ----------
 func _gameplan_tab(body, id):
 	body.name = "GameplanBody"
-	UITheme.caption(ui._add_label(body, "HOW TO PLAY", 13))
+	body.add_child(UITheme.SectionTitle.new("How to play"))
+	# the plan as cards in two columns (one upright), each with its icon, a title and a line (UI pass 2026-12-11)
+	var cards = GridContainer.new()
+	cards.name = "HowToPlay"
+	cards.columns = 1 if UITheme.upright else 2
+	cards.add_theme_constant_override("h_separation", 10)
+	cards.add_theme_constant_override("v_separation", 10)
+	body.add_child(cards)
 	for line in ChampionGuide.plan(db(), id):
+		if str(line["title"]).begins_with("Skill: "):
+			continue   # the Difficulty box above says it
+		var card = PanelContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.add_theme_stylebox_override("panel", UITheme.glass(false, 10))
+		cards.add_child(card)
 		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		body.add_child(row)
-		var ic = StatIcon.make(line["icon"], 22)
-		ic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_theme_constant_override("separation", 12)
+		card.add_child(row)
+		var ic = StatIcon.make(line["icon"], 28)
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(ic)
 		var col = VBoxContainer.new()
-		col.add_theme_constant_override("separation", 0)
+		col.add_theme_constant_override("separation", 2)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(col)
-		UITheme.heading(ui._add_label(col, str(line["title"]).to_upper(), 13), 13, UITheme.GOLD_BRIGHT, 1, 700)
-		var t = ui._add_label(col, str(line["text"]), 13, UITheme.TEXT)
+		var head = ui._add_label(col, str(line["title"]).to_upper(), 14)
+		UITheme.heading(head, 14, UITheme.GOLD_BRIGHT, 1, 700)
+		head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long relic name wraps inside its half of the row
+		var t = ui._add_label(col, str(line["text"]), 14, UITheme.TEXT)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var kws = ChampionGuide.keywords(db(), id)
 	if not kws.is_empty():
@@ -2075,7 +2174,7 @@ func _gameplan_tab(body, id):
 			var holder = VBoxContainer.new()
 			holder.add_theme_constant_override("separation", 2)
 			flow.add_child(holder)
-			var w = ui._card_widget(holder, ui._card_info(f[0]), "none", Vector2(112, 156), false, func(): pass, CardView.card_info(db(), f[0]))
+			var w = ui._card_widget(holder, ui._card_info(f[0]), "none", (Vector2(112, 156) if UITheme.upright else Vector2(150, 208)), false, func(): pass, CardView.card_info(db(), f[0]))
 			w.tooltip_text = CardView.card_info(db(), f[0])
 			var lv = ui._add_label(holder, "LEVEL %d" % int(f[1]), 11)
 			UITheme.heading(lv, 11, UITheme.GOLD_DIM, 2, 700)

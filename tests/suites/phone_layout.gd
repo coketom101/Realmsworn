@@ -139,7 +139,8 @@ func test_phone_rewards_leave_room_for_their_bigger_buttons():
 	var pc = ui.adventure_ui.reward_room()
 	_phone(ui, true)
 	var phone = ui.adventure_ui.reward_room()
-	check(phone.y < pc.y, "a phone reward page gives its choices less of the height")
+	# (a sideways phone page has no run panel or map hint, so its own sum is used: UI pass 2026-12-11)
+	check(pc.y > 0 and phone.y <= 800.0 - 236.0, "a phone reward page keeps room for its title, prompt and bigger footer buttons: %s" % phone)
 	ui.run.state["status"] = "map"
 	ui.show_run()
 	var tog = _last(ui, "RunPanelToggle")

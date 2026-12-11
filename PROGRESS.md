@@ -4493,3 +4493,18 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Settings: Power is its own tab (presets, dials with plain words under each name, advanced numbers, difficulty tiers, power offers, reward profiles; Restore defaults there resets them); Gameplay keeps battles and toggles with Girlfriend mode at the end; the tutorial buttons that repeated the Tutorial page are gone from Gameplay (Start over moved to the Tutorial page).
 - Studio Content tab: packs and subtypes as full-name pills, keyword names under their icons.
 - DIM/FAINT caption colours lifted (ui_theme.gd) for contrast.
+
+## UI pass toward 10 on PC and phone, parts 2 and 3 (2026-12-11, Thomas: "aiming for 10 out of 10", overhaul screens where needed)
+- Sideways phone shop: the wares slide sideways at a readable size (stop_screens sideways_phone_shelf/slide_room) instead of
+  shrinking to fit the width; an upgrade's price sits under its name and item pictures are dropped there (the card hexagon
+  shows the item). Scale on the review save 0.55 -> 0.8, every price on screen.
+- Champion Overview rebuilt: region, pitch and themes on top; Playstyle / Difficulty / Prestige boxes in plain words
+  ("None yet - Light all six stars to start"); "Every adventure starts with" tiles that name themselves (icon, number,
+  word); How to play as cards in two columns (one upright), the Skill line left to the Difficulty box; bigger forms.
+- Adventure map opens with the road filling about three quarters of the page height (AdventureScreens.auto_map_zoom; main.map_zoom 0 = not zoomed yet).
+- Star and stop names sit on a soft dark plate (node_button._plate), so the lines between stops never cross them.
+- World map: a locked START says why under the panel (StartLock); upright RUN CODE moved into the title bar.
+- Battle: the prompt's enemy line skips round banners and Power notes (main.enemy_said); side plates are navy name plates.
+- Home: the HOME pill is gone (the rail's Home says it). Sideways phone rewards get their real room (reward_screens SIDEWAYS_PHONE_REST).
+- Run viewer deck cards grow to fill the page (RunViewer.deck_card_size). Upright strips: foot buttons are never trimmed.
+- Sideways phone champion page fit the 600 px page again (it was 20 px too tall on main): Swap champion sits under Play adventure there.

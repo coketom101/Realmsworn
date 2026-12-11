@@ -343,9 +343,9 @@ func _deck_tab():
 	if data["deck"].is_empty():
 		ui._add_label(f, "Your deck is empty.", 14, UITheme.DIM)
 		return
-	var card_size = DECK_CARD_TOUCH if UITheme.touch else DECK_CARD
-	var cell = card_size + Vector2(0, 22)
 	var rows = _visible("deck", data["deck"])
+	var card_size = deck_card_size(rows.size())
+	var cell = card_size + Vector2(0, 22)
 	shown = rows.map(func(r): return r["id"])
 	if rows.is_empty():
 		ui._add_label(f, "No cards in your deck match. Try fewer words or take a filter off.", 14, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -353,6 +353,27 @@ func _deck_tab():
 		var id = row["id"]
 		var copies = int(row["copies"])
 		LazyList.slot(f, cell, func(parent): _deck_cell(parent, id, copies, card_size))
+
+# The deck's cards as big as the page lets them be while they all fit it (UI pass 2026-12-11: a small deck was one
+# strip of 150 px cards over an empty page); never smaller than DECK_CARD(_TOUCH), at most 1.5 times it. A deck
+# too big for one page keeps the small size and scrolls.
+func deck_card_size(count: int) -> Vector2:
+	var least = DECK_CARD_TOUCH if UITheme.touch else DECK_CARD
+	if count <= 0:
+		return least
+	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 400 else 800.0
+	var room = Vector2(ui._content_w() - 40.0, page_h - DECK_PAGE_REST)
+	var best = least
+	for step in range(0, 11):
+		var w = round(least.x * (1.0 + 0.05 * step))
+		var size = Vector2(w, round(w * least.y / least.x))
+		var per_row = max(1, int(floor((room.x + 12.0) / (size.x + 12.0))))
+		var need = ceili(count / float(per_row)) * (size.y + 22.0 + 12.0)
+		if need <= room.y:
+			best = size
+	return best
+
+const DECK_PAGE_REST = 190.0   # the viewer's title, tabs, search and filter row above the cards
 
 func _deck_cell(parent, id, copies, card_size):
 	var v = VBoxContainer.new()
@@ -364,7 +385,8 @@ func _deck_cell(parent, id, copies, card_size):
 	var note = "x%d" % copies
 	if not items.is_empty():
 		note += "  +%d item%s" % [items.size(), "" if items.size() == 1 else "s"]
-	var l = ui._add_label(v, note, 12, UITheme.GOLD_BRIGHT if copies > 1 or not items.is_empty() else UITheme.DIM)
+	var l = ui._add_label(v, note, 14, UITheme.GOLD_BRIGHT if copies > 1 or not items.is_empty() else UITheme.DIM)
+	UITheme.heading(l, 14, UITheme.GOLD_BRIGHT if copies > 1 or not items.is_empty() else UITheme.DIM, 1, 800)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 func _tiles_tab(list, empty_text):

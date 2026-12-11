@@ -60,12 +60,41 @@ func show_shop():
 	# run panel gives its width to the shelf (the title bar keeps the run's numbers, the removal list names the deck).
 	var side_panel = parts[1].get_parent()
 	var bar = shelf_scroll.get_v_scroll_bar().get_combined_minimum_size().x
+	if sideways_phone_shelf():
+		# a sideways phone (UI review 2026-12-11): fitting every ware into one screen's width left them at the
+		# smallest size with their texts cut; they keep a readable size and the shelf slides sideways instead
+		var slide = ScrollContainer.new()
+		slide.name = "WareSlide"
+		slide.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		slide.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		ware_box.add_child(slide)
+		var fit_h = _fit_wares(slide, offer, Vector2(100000.0, slide_room()))
+		host.ware_scale = fit_h[1]
+		_shop_rest(main, offer)
+		return
 	var fit = _fit_wares(ware_box, offer, ware_room(true, bar))
 	if fit[1] < Host.WARE_PANEL_SCALE and not host.run().state.has("guided") and not host.drawer_mode:   # the guided adventure's coach lives in that panel
 		_drop_wares(fit[0])
 		side_panel.visible = false
 		fit = _fit_wares(ware_box, offer, ware_room(false, bar))
 	host.ware_scale = fit[1]
+	_shop_rest(main, offer)
+
+# The height the sliding shelf's wares have: the page less the title bar, the shop's line, the FOR SALE heading
+# and the footer (the removal tray scrolls below, so ware_room's PC sum of the whole page does not apply).
+func slide_room() -> float:
+	var m = ui.edge_margins
+	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 400 else 600.0
+	return max(200.0, page_h - m[1] - m[3] - SLIDE_PAGE_REST - (26 if ui.message != "" else 0))
+
+const SLIDE_PAGE_REST = 262   # title bar 78, shop line 30, awning + FOR SALE 52, footer 76, gaps
+
+# The sideways phone shop slides its wares sideways (see show_shop); upright phones and PC fit them to the page.
+func sideways_phone_shelf() -> bool:
+	return Host.UITheme.phone_pages and not Host.UITheme.upright and not host.run().state.has("guided")
+
+# Under the wares: card removal (the tray of your deck) or a note that it was used.
+func _shop_rest(main, offer):
 	var removed = offer["removed"]
 	if removed:
 		main.add_child(Host.UITheme.SectionTitle.new("Card removal: already used here"))
@@ -211,7 +240,24 @@ func _build_wares(parent, offer, scale, wrap):
 			host._hover(b, detail)
 			if is_card and not item["sold"] and host.bond_tier_up(item["id"], copies):
 				host._bond_badge(b, scale)
-		col.add_child(_price_chip(price.to_upper(), why == "", item["sold"]))
+		if sideways_phone_shelf():
+			# the item's picture is on the card's own hexagon too; the short shelf gives its height to the cards
+			for pic in col.find_children("ItemIcon", "TextureRect", true, false):
+				pic.get_parent().remove_child(pic)
+				pic.queue_free()
+		var chip = _price_chip(price.to_upper(), why == "", item["sold"])
+		var choice = col.get_node_or_null("UpgradeChoice")
+		if choice != null and sideways_phone_shelf():
+			# the sliding phone shelf is short: the price sits under the card's name instead of below both versions,
+			# in place of the "Choose one version" line
+			var inner = choice.get_child(0)
+			inner.get_child(1).queue_free()
+			inner.remove_child(inner.get_child(1))
+			inner.add_child(chip)
+			inner.move_child(chip, 1)
+			chip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		else:
+			col.add_child(chip)
 		if why != "":
 			b.dim = true
 	_settle_labels(row)

@@ -95,13 +95,13 @@ func _side_plate(box, side):
 	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	plate.custom_minimum_size.x = Main.PLATE_W if side == ui.ME else Main.FOE_PLATE_W   # the enemy's has the bar's room
-	var pill = Main.UITheme.box(Color(0.06, 0.05, 0.04, 0.92), Color(0.80, 0.82, 0.92, 0.35), 2, 4)
+	var pill = Main.UITheme.box(Color(0.03, 0.045, 0.11, 0.9), Color(0.80, 0.82, 0.92, 0.35), 2, 12)   # a name plate, not a text box (UI pass 2026-12-11)
 	var acting = plate_acting(side)
 	var was = ui.plates_lit[side]
 	ui.plates_lit[side] = acting
 	_light_plate(plate, pill, acting, was != acting)
-	pill.content_margin_left = 8
-	pill.content_margin_right = 8
+	pill.content_margin_left = 12
+	pill.content_margin_right = 12
 	pill.content_margin_top = 3
 	pill.content_margin_bottom = 3
 	plate.add_theme_stylebox_override("panel", pill)

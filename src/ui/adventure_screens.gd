@@ -48,6 +48,17 @@ var map_direction = "across"   # "across" (left to right) or "up" (bottom to top
 
 # The road's direction on this screen: a phone held upright runs it bottom to top, so the whole tall screen holds
 # the road (UI review 2026-12-11: sideways it filled a third of the screen with three stops).
+# The zoom a map opens at before the player zooms it: a road across a tall page is drawn bigger, so its stops and
+# their names fill about three quarters of the page's height (UI pass 2026-12-11: at zoom 1 the road used a third
+# of a PC page). Never below 1; upright roads (bottom to top) keep 1.
+func auto_map_zoom(extent, dir) -> float:
+	if dir == "up" or extent.y <= 0.0:
+		return 1.0
+	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 400 else 800.0
+	return clamp((page_h - MAP_PAGE_REST) * 0.78 / extent.y, 1.0, 1.45)
+
+const MAP_PAGE_REST = 220.0   # title bar, the hint lines and the footer above and below the map
+
 func map_dir() -> String:
 	if UITheme.upright and UITheme.phone_pages:
 		return "up"
@@ -759,7 +770,7 @@ func show_map():
 		extent = extent.max(centers[id] + NODE_SIZE / 2 + MAP_PAD)
 	if dir == "up":
 		extent.y += 150.0   # the road starts at the bottom: room to scroll its first stops above the champion chip
-	pan.zoom = clamp(ui.map_zoom, MapPan.ZOOM_MIN, MapPan.ZOOM_MAX)
+	pan.zoom = clamp(ui.map_zoom if ui.map_zoom > 0.0 else auto_map_zoom(extent, dir), MapPan.ZOOM_MIN, MapPan.ZOOM_MAX)
 	pan.set_content(view, extent)
 	pan.zoom_changed = func(z): ui.map_zoom = z
 	# "You are here": the middle of where you stand and the stops you can go to next. The map opens there; after a

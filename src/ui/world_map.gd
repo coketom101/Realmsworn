@@ -98,7 +98,8 @@ func show():
 		srow.add_theme_constant_override("separation", 6)
 		strip.add_child(srow)
 		_map_tabs(srow, shown)
-		_run_code_button(srow)
+		# RUN CODE goes up into the title bar, beside ADVENTURES: in the strip it was cut off at the right edge
+		_run_code_button(page.get_node("TitleBar").get_child(0))
 	else:
 		_map_tabs(page.get_node("TitleBar").get_child(0), shown)
 		_run_code_button(page.get_node("TitleBar").get_child(0))
@@ -459,6 +460,14 @@ func _panel(area, g):
 			_adventure_row(body, aid)
 	if db().adventures.has(adventure) and ids.has(adventure):
 		_details(body, adventure)
+	var why_now = why_not_start()
+	if why_now != "":
+		# a locked START says why in words beside it (UI review 2026-12-11: the reason was only in a tooltip,
+		# which phones never show)
+		var lock = ui._add_label(col, "Locked: " + why_now, 14, Color("#e8a07a"))
+		lock.name = "StartLock"
+		lock.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var foot = HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 8)
 	col.add_child(foot)

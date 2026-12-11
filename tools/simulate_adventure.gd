@@ -22,6 +22,9 @@ extends SceneTree
 # enemy_ai=easy plays enemies without their own ai_level at that level (the game's default setting is easy; without
 # it the sim uses normal, as before). shard=i/n plays only every n-th champion starting at i (1-based), so several
 # Godot processes can split one sweep (tools/balance_sweep.py does that and adds the results up).
+# "bonds" turns Deck Bonds on (the game's default setting); with "rounds" it prints the bond tiers runs ended with
+# ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
+# "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
 # player_ai=passive: your side never plays, attacks or blocks (enemies must still win; tools/balance_loop.py).
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
@@ -32,6 +35,7 @@ const SaveSystem = preload("res://src/save/save_system.gd")
 const Modes = preload("res://src/adventure/modes.gd")
 const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
+const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 
 func _initialize():
@@ -160,6 +164,9 @@ func _initialize():
 	# condition or deck-out rather than Nexus damage)
 	var fast_wins = {}
 	var lost_battles = 0
+	var lost_kinds = {}   # stop type -> battles lost there
+	var lost_stops = {}   # "<type>/<stop id>" -> battles lost there
+	var bond_tiers = {}   # "<bond id> <tier>" -> runs that ended with that Deck Bond tier on ("bonds")
 	var decked_losses = 0
 	var decked_at = {}   # stop id -> battles lost there by running out of cards
 	for deck in champs:
@@ -177,6 +184,10 @@ func _initialize():
 			var kind = ""
 			var gen_opts = {}
 			var run_seed = seed_value
+			# "spread": every champion meets its own maps and foe rolls (seed from its id), so one hard roll on seed 1
+			# can't decide a whole sweep; without it every champion plays the same seeds 1..runs, as before.
+			if args.has("spread"):
+				run_seed = seed_value + 100 * (abs(hash(str(deck))) % 1000000)
 			if mode_id != "":
 				var built = modes.build(mode_id, 1796342400 + seed_value * 86400, seed_value)
 				target = built["adventure"]
@@ -264,6 +275,9 @@ func _initialize():
 							run.enter(opts[run.rng.next_int(opts.size())])
 					"combat":
 						var g = Combat.new(db, run.state["combat"]["seed"])
+						# "bonds": Deck Bonds on, as the game's default setting does (main.start_run_battle freezes it per battle)
+						if args.has("bonds"):
+							run.state["combat"]["bonds"] = true
 						var cfg = run.encounter_config()
 						g.setup(cfg)
 						var start_nexus = int(g.players[0]["nexus"])
@@ -291,6 +305,10 @@ func _initialize():
 						else:
 							if g.winner != 0:
 								lost_battles += 1
+								var lk = str(run.current_node().get("type", "?"))
+								lost_kinds[lk] = int(lost_kinds.get(lk, 0)) + 1
+								var ls = "%s/%s" % [lk, str(run.state["node"])]
+								lost_stops[ls] = int(lost_stops.get(ls, 0)) + 1
 								decked_losses += 1 if g.players[0]["decked"] else 0
 								if g.players[0]["decked"]:
 									decked_at[str(run.state["node"])] = int(decked_at.get(str(run.state["node"]), 0)) + 1
@@ -357,6 +375,11 @@ func _initialize():
 					"event":
 						run.pick_event(run.event_options().size() - 1)
 			floors += int(run.state.get("floor", 1))
+			if args.has("bonds"):
+				for e in DeckBonds.progress(db, run.state["deck"]):
+					if int(e.get("tier", 0)) > 0:
+						var bk = "%s %d" % [str(e.get("bond", "?")), int(e.get("tier", 0))]
+						bond_tiers[bk] = int(bond_tiers.get(bk, 0)) + 1
 			secret_wins += run.state.get("secret_bosses", []).size()
 			if run.state["status"] == "won":
 				won += 1
@@ -376,6 +399,12 @@ func _initialize():
 			print("rounds %-9s won %4d battles: average round %.1f (longest %d), enemy Nexus at start %.1f, by round 3 %d, round 8+ %d, Nexus lost %d" % [k, rs["n"], float(rs["rounds"]) / max(1, rs["n"]), rs["max"], float(rs["nexus"]) / max(1, rs["n"]), rs.get("short", 0), rs.get("long", 0), rs.get("lost", 0)])
 		for c in fast_wins:
 			print("fast wins %s %d %d" % [c, fast_wins[c][0], fast_wins[c][1]])
+		for k in lost_kinds:
+			print("lost kind %s %d" % [k, lost_kinds[k]])
+		for k in lost_stops:
+			print("lost stop %s %d" % [k, lost_stops[k]])
+		for k in bond_tiers:
+			print("bond tier %s %d" % [k, bond_tiers[k]])
 	quit()
 
 

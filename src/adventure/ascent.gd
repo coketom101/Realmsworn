@@ -20,6 +20,10 @@ extends RefCounted
 # A win unlocks the next level only on an adventure of at least this many stars (or any Nightmare), so the ladder
 # can't be climbed on the shortest roads.
 const MIN_DIFFICULTY = 3
+# Higher levels need harder roads (balance pass 2026-12-11: a max-star champion won 3-star roads ~98% of the time from
+# Ascent 0 to 19, so the climb meant nothing there). [highest level, stars needed]; 0 stars = a Nightmare only.
+# A win at Ascent n counts for the climb only on a road that meets the row of n.
+const ROADS = [[5, MIN_DIFFICULTY], [10, 5], [15, 7], [999, 0]]
 # Ascent heat pays less gold per battle won than picked curses (a 20-level climb would otherwise buy its way up):
 # gold per win = picked curses' heat x the economy's gold_per_win_per_heat + Ascent level x this.
 const GOLD_PER_LEVEL = 1
@@ -160,16 +164,37 @@ static func why_not(db, profile, level) -> String:
 	if int(level) > max_level(db):
 		return "That Ascent level is not loaded."
 	if int(level) > unlocked(db, profile):
-		return "Ascent %d is locked: win an adventure of %d stars or more at Ascent %d first." % [int(level), MIN_DIFFICULTY, int(level) - 1]
+		return "Ascent %d is locked: win %s at Ascent %d first." % [int(level), road_words(int(level) - 1), int(level) - 1]
 	return ""
 
-# Whether a won run counts for the climb: a normal adventure (not a game mode or generated map) of MIN_DIFFICULTY
-# stars or more, or a Nightmare.
+# Stars a road needs for a win at `level` to count (0 = only a Nightmare counts).
+static func road_stars(level: int) -> int:
+	for row in ROADS:
+		if level <= int(row[0]):
+			return int(row[1])
+	return 0
+
+# "an adventure of 5 stars or more (or any Nightmare)" / "a Nightmare"
+static func road_words(level: int) -> String:
+	var need = road_stars(level)
+	return "a Nightmare" if need <= 0 else "an adventure of %d stars or more (or any Nightmare)" % need
+
+# Whether a road (an adventure entry) counts for a win at `level`.
+static func road_counts(adv: Dictionary, level: int) -> bool:
+	if adv.is_empty():
+		return false
+	if bool(adv.get("nightmare", false)):
+		return true
+	var need = road_stars(level)
+	return need > 0 and int(adv.get("difficulty", 1)) >= need
+
+# Whether a won run counts for the climb: a normal adventure (not a game mode or generated map) that meets the ROADS
+# row of the run's level (3 stars or more at first, a Nightmare at the top), or any Nightmare.
 static func counts(db, run_state) -> bool:
 	if run_state.has("generated") or str(run_state.get("mode_id", "")) != "" or run_state.has("guided"):
 		return false
 	var adv = db.adventures.get(str(run_state.get("adventure", "")), {})
-	return not adv.is_empty() and (int(adv.get("difficulty", 1)) >= MIN_DIFFICULTY or bool(adv.get("nightmare", false)))
+	return road_counts(adv, int(run_state.get("ascent", 0)))
 
 # What to say about how the next level opens.
 static func unlock_hint(db, profile) -> String:
@@ -177,8 +202,8 @@ static func unlock_hint(db, profile) -> String:
 	if u >= max_level(db):
 		return "Every Ascent level is open."
 	if u == 0:
-		return "Win an adventure of %d stars or more (or any Nightmare) to open Ascent 1." % MIN_DIFFICULTY
-	return "Win an adventure of %d stars or more (or any Nightmare) at Ascent %d to open Ascent %d." % [MIN_DIFFICULTY, u, u + 1]
+		return "Win %s to open Ascent 1." % road_words(0)
+	return "Win %s at Ascent %d to open Ascent %d." % [road_words(u), u, u + 1]
 
 # Notes a finished run (Progression.apply_run calls it before paying). Returns what happened, for the results page:
 # {} when nothing, else {"level", "cleared_first" (bool), "unlocked" (the new top level or 0), "rewards" {currency: n}

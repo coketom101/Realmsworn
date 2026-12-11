@@ -3,7 +3,9 @@ extends RefCounted
 #
 # Curses (content kind "curses"): optional run mutators the player picks before a run. Each has "heat"; the run's
 # total heat raises its rewards (economy "curses" block, else DEFAULT_PAY). A curse can change:
-#   "mutators": {"enemy_powers": [...], "player_powers": [...], "enemy_nexus": n, "ai_level": "hard"} (every battle)
+#   "mutators": {"enemy_powers": [...], "player_powers": [...], "enemy_nexus": n, "ai_level": "hard"} (every battle);
+#   "enemy_nexus_percent": n / "enemy_power_percent": n raise the enemy's whole Nexus / its unit, champion and effect
+#   numbers by n% (they add up; Ascent levels)
 #   "start":    {"nexus": n, "gold": n, "rerolls": n, "revives": n} (added to the run's start, never below 0; Nexus at least 1)
 #   "run":      {"price_percent": n, "heal_percent": n, "reward_options": n} (shops/traders, healers, reward choices)
 # Curses in the same "group" can't be taken together; "unlock": {"adventures_won": n} hides a curse until then.
@@ -17,11 +19,12 @@ extends RefCounted
 const DEFAULT_PAY = {"reward_percent_per_heat": 15, "max_reward_percent": 200, "gold_per_win_per_heat": 3}
 const START_KEYS = ["nexus", "gold", "rerolls", "revives"]
 const RUN_KEYS = ["price_percent", "heal_percent", "reward_options"]
-const MUTATOR_KEYS = ["enemy_powers", "player_powers", "enemy_nexus", "ai_level", "encounter_effects", "elite_effects", "boss_effects"]
+const MUTATOR_KEYS = ["enemy_powers", "player_powers", "enemy_nexus", "ai_level", "encounter_effects", "elite_effects", "boss_effects", "final_effects", "enemy_nexus_percent", "enemy_power_percent"]
 # Ascent levels (src/adventure/ascent.gd) are curses with an "ascent" number; they never show in the curse picker.
 # Extra-effect mutators ("<stop type>_effects": n) give every battle of that stop type n more enemy effects rolled
-# from its effect pool (AdventureRun.extra_enemy_effects).
-const EFFECT_MUTATORS = {"encounter_effects": "encounter", "elite_effects": "elite", "boss_effects": "boss"}
+# from its effect pool (AdventureRun.extra_enemy_effects); "final_effects" adds more to the final boss only (the boss stop
+# that ends the map), on top of "boss_effects".
+const EFFECT_MUTATORS = {"encounter_effects": "encounter", "elite_effects": "elite", "boss_effects": "boss", "final_effects": "boss"}
 
 # ---------- curses ----------
 static func curse_ids(db):
@@ -100,7 +103,7 @@ static func merge_mutators(into, mut):
 					if k == "enemy_items" or not list.has(x):
 						list.append(x)
 				have[k] = list
-			"enemy_nexus", "encounter_effects", "elite_effects", "boss_effects":
+			"enemy_nexus", "encounter_effects", "elite_effects", "boss_effects", "final_effects", "enemy_nexus_percent", "enemy_power_percent":
 				have[k] = int(have.get(k, 0)) + int(mut[k])
 			_:
 				have[k] = mut[k]

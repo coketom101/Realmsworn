@@ -260,7 +260,7 @@ const SECRET_KEYS = ["elites", "gold", "powers", "nexus", "visited", "flags", "h
 # Curses and duos (src/adventure/run_extras.gd, content kinds "curses" and "duos").
 # Ascent levels (src/adventure/ascent.gd) are curses with "ascent" (level), "replaces" (an earlier level) and "first_clear".
 const CURSE_FIELDS = ["id", "name", "text", "heat", "group", "mutators", "start", "run", "unlock", "ascent", "replaces", "first_clear"]
-const CURSE_MUTATORS = ["enemy_powers", "player_powers", "enemy_nexus", "ai_level", "encounter_effects", "elite_effects", "boss_effects"]
+const CURSE_MUTATORS = ["enemy_powers", "player_powers", "enemy_nexus", "ai_level", "encounter_effects", "elite_effects", "boss_effects", "final_effects", "enemy_nexus_percent", "enemy_power_percent"]
 const CURSE_START = ["nexus", "gold", "rerolls", "revives"]
 const CURSE_RUN = ["price_percent", "heal_percent", "reward_options"]
 const DUO_FIELDS = ["id", "name", "text", "champions", "match", "powers", "start", "priority"]

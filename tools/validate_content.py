@@ -559,7 +559,7 @@ def validate_marks(marks, power_ids, champion_ids=None):
     return errs
 
 CURSE_FIELDS = {"id", "name", "text", "heat", "group", "mutators", "start", "run", "unlock", "ascent", "replaces", "first_clear"}
-CURSE_MUTATORS = {"enemy_powers", "player_powers", "enemy_nexus", "ai_level", "encounter_effects", "elite_effects", "boss_effects"}
+CURSE_MUTATORS = {"enemy_powers", "player_powers", "enemy_nexus", "ai_level", "encounter_effects", "elite_effects", "boss_effects", "final_effects", "enemy_nexus_percent", "enemy_power_percent"}
 CURSE_START = {"nexus", "gold", "rerolls", "revives"}
 CURSE_RUN = {"price_percent", "heal_percent", "reward_options"}
 CURSE_PAY = {"reward_percent_per_heat", "max_reward_percent", "gold_per_win_per_heat", "partner_xp_percent"}
@@ -585,6 +585,9 @@ def validate_curses(curses, power_ids):
             errs.append(f"{cid}: ai_level must be easy, normal or hard")
         if not isinstance(mut.get("enemy_nexus", 0), int) or not -20 <= mut.get("enemy_nexus", 0) <= 50:
             errs.append(f"{cid}: enemy_nexus must be -20 to 50")
+        for k in ("enemy_nexus_percent", "enemy_power_percent"):
+            if not isinstance(mut.get(k, 0), int) or not -50 <= mut.get(k, 0) <= 200:
+                errs.append(f"{cid}: {k} must be -50 to 200")
         for part, keys, lo, hi in (("start", CURSE_START, -999, 999), ("run", CURSE_RUN, -100, 500)):
             for k, v in c.get(part, {}).items():
                 if k not in keys:
@@ -595,7 +598,7 @@ def validate_curses(curses, power_ids):
         errs += [f"{cid}: unlock only knows adventures_won" for k in un if k != "adventures_won"]
         if not any(c.get(k) for k in ("mutators", "start", "run")):
             errs.append(f"{cid}: a curse needs mutators, start or run changes")
-        for k in ("encounter_effects", "elite_effects", "boss_effects"):
+        for k in ("encounter_effects", "elite_effects", "boss_effects", "final_effects"):
             v = mut.get(k, 0)
             if not isinstance(v, int) or isinstance(v, bool) or not 0 <= v <= 5:
                 errs.append(f"{cid}: {k} must be 0 to 5")

@@ -24,6 +24,9 @@ DECKED = re.compile(r"^battles lost (\d+), by running out of cards (\d+)")
 FORMS = re.compile(r"^\s+(\S+:\S+) level-ups: first in (\d+) of (\d+) battles, second in (\d+)")
 FAST = re.compile(r"^fast wins (\S+) (\d+) (\d+)")
 DECKED_AT = re.compile(r"^decked at (\S+) (\d+)")
+LOST_KIND = re.compile(r"^lost kind (\S+) (\d+)")
+LOST_STOP = re.compile(r"^lost stop (\S+) (\d+)")
+BOND_TIER = re.compile(r"^bond tier (\S+) (\d+) (\d+)")
 ROUNDS = re.compile(r"^rounds (\S+)\s+won\s+(\d+) battles: average round ([\d.]+) \(longest (\d+)\), enemy Nexus at start ([\d.]+), by round 3 (\d+), round 8\+ (\d+), Nexus lost (\d+)")
 
 
@@ -74,8 +77,21 @@ def add_up(outs):
     lost = decked = 0
     fast = {}
     decked_at = {}
+    lost_kinds = {}
+    lost_stops = {}
+    bonds = {}
     for out in outs:
         for line in out.splitlines():
+            m = LOST_STOP.match(line)
+            if m:
+                lost_stops[m.group(1)] = lost_stops.get(m.group(1), 0) + int(m.group(2))
+            m = LOST_KIND.match(line)
+            if m:
+                lost_kinds[m.group(1)] = lost_kinds.get(m.group(1), 0) + int(m.group(2))
+            m = BOND_TIER.match(line)
+            if m:
+                k = (m.group(1), int(m.group(2)))
+                bonds[k] = bonds.get(k, 0) + int(m.group(3))
             m = FAST.match(line)
             if m:
                 fast[m.group(1)] = [int(m.group(2)), int(m.group(3))]
@@ -107,7 +123,8 @@ def add_up(outs):
                 r["long"] += int(m.group(7))
                 r["lost"] += int(m.group(8))
     return {"won": won, "played": played, "champs": champs, "forms": forms, "rounds": rounds, "lost": lost,
-            "decked": decked, "fast": fast, "decked_at": decked_at}
+            "decked": decked, "fast": fast, "decked_at": decked_at,
+            "lost_kinds": lost_kinds, "lost_stops": lost_stops, "bonds": bonds}
 
 
 def report(adv, extra, res, dump=None):
@@ -122,6 +139,17 @@ def report(adv, extra, res, dump=None):
     decked_at = res.get("decked_at", {})
     if decked_at:
         print("  out of cards at: " + ", ".join("%s %d" % kv for kv in sorted(decked_at.items(), key=lambda kv: -kv[1])))
+    lost_kinds = res.get("lost_kinds", {})
+    if lost_kinds:
+        print("  battles lost by stop type: " + ", ".join("%s %d" % kv for kv in sorted(lost_kinds.items(), key=lambda kv: -kv[1])))
+    lost_stops = sorted(res.get("lost_stops", {}).items(), key=lambda kv: -kv[1])[:10]
+    if lost_stops:
+        print("  most battles lost at: " + ", ".join("%s %d" % kv for kv in lost_stops))
+    bonds = res.get("bonds", {})
+    if bonds:
+        # runs that ended with each Deck Bond at each tier ("bonds" argument)
+        print("  Deck Bonds at run end (runs): " + ", ".join("%s %s %d" % (b.split(":")[-1].replace("bond_", ""), "I" * t, n)
+                                                         for (b, t), n in sorted(bonds.items(), key=lambda kv: -kv[1])))
     champs.sort()
     if dump:
         with open(dump, "w", encoding="utf-8") as f:

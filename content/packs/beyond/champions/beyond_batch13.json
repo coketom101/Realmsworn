@@ -120,7 +120,8 @@
         "base:syn_assault"
       ],
       "reward_cards": [
-        "beyond:duelist_mae"
+        "beyond:duelist_mae",
+        "beyond:outlaw_king"
       ]
     },
     {
@@ -242,7 +243,8 @@
         "base:syn_swarm"
       ],
       "reward_cards": [
-        "beyond:herd_bull"
+        "beyond:herd_bull",
+        "beyond:stampede_bull"
       ]
     },
     {
@@ -364,7 +366,8 @@
         "base:syn_lockdown"
       ],
       "reward_cards": [
-        "beyond:pit_viper"
+        "beyond:pit_viper",
+        "beyond:outlaw_king"
       ]
     },
     {

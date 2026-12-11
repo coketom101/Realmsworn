@@ -15,7 +15,7 @@
         "astra_torment:sorrows_grasp": 3,
         "astra_torment:empty_hands": 2,
         "astra_torment:weep": 1,
-        "astra_torment:agony_engine": 1
+        "astra_torment:torturers_engine": 1
       }
     },
     {
@@ -33,7 +33,7 @@
         "astra_torment:ringmaster_of_chains": 2,
         "astra_torment:curtain_call": 1,
         "astra_torment:dance_puppet": 1,
-        "astra_torment:tyrant_of_thorns": 1
+        "astra_torment:warden_of_screams": 1
       }
     },
     {
@@ -50,7 +50,7 @@
         "astra_torment:open_the_gates": 3,
         "astra_torment:blood_price": 3,
         "astra_torment:grudge": 1,
-        "astra_torment:tyrant_of_thorns": 1
+        "astra_torment:torment_warlord": 1
       }
     },
     {
@@ -67,7 +67,7 @@
         "astra_torment:evil_eye": 2,
         "astra_torment:coven_matron": 2,
         "astra_torment:brew_of_ill_luck": 1,
-        "astra_torment:rack_master": 1
+        "astra_torment:hex_crone_matriarch": 1
       }
     },
     {
@@ -84,7 +84,7 @@
         "astra_torment:headsmans_guard": 3,
         "astra_torment:hooded_brute": 2,
         "astra_torment:the_block": 1,
-        "astra_torment:scourge_hound_pack": 1
+        "astra_torment:tyrant_of_thorns": 1
       }
     }
   ]

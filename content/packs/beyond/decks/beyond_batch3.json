@@ -18,7 +18,7 @@
         "beyond:gatling_crew": 2,
         "beyond:gun_hand": 1,
         "beyond:reload_fast": 1,
-        "beyond:outlaw_king": 1
+        "beyond:saloon_brawler": 1
       }
     },
     {
@@ -38,7 +38,7 @@
         "beyond:dead_or_alive_2": 1,
         "beyond:poster_boy": 1,
         "beyond:tracker_hound": 1,
-        "beyond:iron_horse_marshal": 1
+        "beyond:ghost_town_marshal": 1
       }
     },
     {
@@ -58,7 +58,7 @@
         "beyond:miracle_brew": 1,
         "beyond:tonic_peddler": 1,
         "beyond:tonic_taster": 1,
-        "beyond:outlaw_king": 1
+        "beyond:territorial_governor": 1
       }
     }
   ]

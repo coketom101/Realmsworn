@@ -132,7 +132,8 @@
         "base:syn_swarm"
       ],
       "reward_cards": [
-        "expansion1:steppe_outrider"
+        "expansion1:steppe_outrider",
+        "base:arena_beastmaster"
       ]
     },
     {

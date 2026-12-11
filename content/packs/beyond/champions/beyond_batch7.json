@@ -241,7 +241,8 @@
         "base:syn_death"
       ],
       "reward_cards": [
-        "beyond:carapace_drone"
+        "beyond:carapace_drone",
+        "beyond:void_drone_swarmlord"
       ]
     },
     {

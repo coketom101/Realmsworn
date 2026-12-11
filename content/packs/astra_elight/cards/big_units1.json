@@ -30,14 +30,26 @@
    "cost": 7,
    "power": 5,
    "health": 7,
+   "rarity": "rare",
+   "region": "Order of the Eternal Light",
+   "subtypes": [
+    "pilgrim"
+   ],
+   "support_of": "astra_elight:champ_mirabel",
+   "art": {
+    "motif": "sun",
+    "hue": 48
+   },
+   "keywords": [
+    "astra_elight:vow"
+   ],
    "abilities": [
     {
-     "trigger": "on_summon",
+     "trigger": "round_start",
      "effects": [
       {
-       "op": "heal",
-       "target": "all_allies",
-       "amount": 3
+       "op": "draw",
+       "amount": 1
       },
       {
        "op": "buff",
@@ -46,20 +58,21 @@
        "health": 1,
        "duration": "permanent"
       }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "hand"
+       },
+       "op": "<=",
+       "right": 2
+      }
      ]
     }
    ],
-   "text": "When summoned: Heal all allies 3 and grant them +1|+1.",
-   "rarity": "rare",
-   "region": "Order of the Eternal Light",
-   "subtypes": [
-    "pilgrim"
-   ],
-   "reward_pool": true,
-   "art": {
-    "motif": "sun",
-    "hue": 48
-   }
+   "text": "Round Start: With 2 or fewer cards in hand, draw 1 and your allies get +1|+1.",
+   "own_big_unit": true
   },
   {
    "id": "astra_elight:dawnbringer_seraph",
@@ -69,35 +82,43 @@
    "power": 7,
    "health": 8,
    "keywords": [
-    "elusive"
+    "elusive",
+    "astra_elight:radiance"
    ],
    "abilities": [
     {
-     "trigger": "on_nexus_strike",
+     "trigger": "round_start",
      "effects": [
       {
        "op": "heal",
        "target": "own_nexus",
        "amount": 3
-      },
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_overheals",
+     "effects": [
       {
-       "op": "draw",
+       "op": "damage",
+       "target": "all_enemies",
        "amount": 1
       }
      ]
     }
    ],
-   "text": "Nexus Strike: Heal your Nexus 3 and draw 1.",
+   "text": "Round Start: Heal your Nexus 3. When it's healed past full, deal 1 to all enemies.",
    "rarity": "epic",
    "region": "Order of the Eternal Light",
    "subtypes": [
     "templar"
    ],
-   "reward_pool": true,
+   "support_of": "astra_elight:champ_seraphine",
    "art": {
     "motif": "sun",
     "hue": 48
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

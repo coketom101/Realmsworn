@@ -185,7 +185,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:wyvern_matriarch",
@@ -271,7 +272,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:war_mammoth_rider",
@@ -313,7 +315,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:archmage_of_the_tower",
@@ -348,7 +351,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:gravewarden_giant",
@@ -481,7 +485,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:highland_warchief",
@@ -626,7 +631,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:bog_troll_elder",
@@ -675,7 +681,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:sky_whale",
@@ -713,7 +720,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:forge_titan",
@@ -752,7 +760,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:silent_assassin_master",
@@ -837,7 +846,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:siege_ogre",
@@ -924,7 +934,8 @@
      ]
     }
    ],
-   "text": "When summoned: Toss 4. Summon an Abyss Lurker per 4 cards Tossed (max 3)."
+   "text": "When summoned: Toss 4. Summon an Abyss Lurker per 4 cards Tossed (max 3).",
+   "own_big_unit": true
   },
   {
    "id": "base:plague_doctor_elder",
@@ -964,7 +975,8 @@
    "art": {
     "motif": "crown",
     "hue": 40
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:hydra_of_the_mire",

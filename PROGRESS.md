@@ -4430,3 +4430,10 @@ band   kind    cards  items  made for it
 - Tests: tests/test_android.py (plain staging), tests/suites/plain_art_pack.gd (a mounted pack of plain WebP files is
   found, read and drawn).
 
+## Champion big units (2026-12-11)
+Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw 2"; they should be strong and unique to their champion. `tools/big_units_signature.py` rewrites them in place from one design module per pack (tools/big_signature/). 245 designs:
+- Base game 98 (PR 334): two for each of the 40 base champions, 18 regional archetype pool cards.
+- Worlds Beyond 86 (one for most champions of every set), Expansion 1 11, Order of the Eternal Light 10, Final Revelation 4, Reign of Torment 10, Hellbreak 10, Forgotten One 11 (3 Kin pool cards), Void War 5 (its plain ones; the Dreadnought Titan is a treasure).
+- Each own big unit feeds its champion's plan (its keyword, counter, tokens or trigger; tests/test_big_units_signature.py checks kit_audit calls it "tied"), carries `support_of` + `own_big_unit`, and the champion's starting deck holds it (tools/starter_big_units.py now swaps out another champion's big unit).
+- Checks: card curve 0 weak (own big units sit at 1.0-2.7 of the curve), card wording, everywhere, uncap, kit_audit 0 errors, validator, pytest, Godot suite.
+

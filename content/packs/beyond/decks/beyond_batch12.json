@@ -16,7 +16,7 @@
         "beyond:frontier_jailhouse": 1,
         "beyond:long_arm_of_the_law": 1,
         "beyond:hanging_judge": 1,
-        "beyond:iron_horse_marshal": 1
+        "beyond:circuit_judge": 1
       }
     },
     {
@@ -34,7 +34,7 @@
         "beyond:blasting_shed": 1,
         "beyond:big_bang": 1,
         "beyond:blast_foreman": 1,
-        "beyond:outlaw_king": 1
+        "beyond:crank_gun_wagon": 1
       }
     },
     {
@@ -52,7 +52,7 @@
         "beyond:assay_office": 1,
         "beyond:mother_lode": 1,
         "beyond:boomtown_boss": 1,
-        "beyond:outlaw_king": 1
+        "beyond:prospector_giant": 1
       }
     }
   ]

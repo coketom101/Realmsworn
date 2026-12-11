@@ -259,7 +259,8 @@
         "astra_elight:elight_inquisitor",
         "astra_elight:elight_mark",
         "astra_elight:elight_protection",
-        "astra_elight:elight_shield"
+        "astra_elight:elight_shield",
+        "astra_elight:grand_pilgrimage"
       ]
     },
     {
@@ -389,7 +390,8 @@
         "astra_elight:elight_mark",
         "astra_elight:elight_shield",
         "astra_elight:hospice_of_mercy",
-        "astra_elight:last_coin"
+        "astra_elight:last_coin",
+        "astra_elight:grand_pilgrimage"
       ]
     },
     {
@@ -519,7 +521,8 @@
         "astra_elight:elight_oracle",
         "astra_elight:elight_retribution",
         "astra_elight:elight_shield",
-        "astra_elight:overflowing_chalice"
+        "astra_elight:overflowing_chalice",
+        "astra_elight:dawn_paladin"
       ]
     },
     {
@@ -649,7 +652,8 @@
         "astra_elight:elight_mark",
         "astra_elight:elight_shield",
         "astra_elight:grim_standard",
-        "astra_elight:unbroken_line"
+        "astra_elight:unbroken_line",
+        "astra_elight:grand_pilgrimage"
       ]
     }
   ]

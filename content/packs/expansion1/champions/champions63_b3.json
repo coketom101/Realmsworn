@@ -248,7 +248,8 @@
       "reward_cards": [
         "expansion1:terracotta_giant",
         "expansion1:golem_army",
-        "expansion1:great_kiln"
+        "expansion1:great_kiln",
+        "base:cinder_golem_foreman"
       ]
     },
     {
@@ -372,7 +373,8 @@
       "reward_cards": [
         "expansion1:rain_of_ash",
         "expansion1:smoking_vent",
-        "expansion1:mountain_wrath"
+        "expansion1:mountain_wrath",
+        "base:ember_drake_matriarch"
       ]
     },
     {

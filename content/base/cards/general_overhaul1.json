@@ -1734,7 +1734,8 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:soul_toll",
@@ -2294,7 +2295,8 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:moonlit_insight",

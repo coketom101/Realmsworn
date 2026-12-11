@@ -121,7 +121,8 @@
       ],
       "reward_cards": [
         "beyond:quick_pass",
-        "beyond:baton_runner"
+        "beyond:baton_runner",
+        "beyond:festival_mecha"
       ]
     },
     {
@@ -244,7 +245,8 @@
       ],
       "reward_cards": [
         "beyond:assault_frame",
-        "beyond:deck_mechanic"
+        "beyond:deck_mechanic",
+        "beyond:festival_mecha"
       ]
     },
     {
@@ -378,7 +380,8 @@
       ],
       "reward_cards": [
         "beyond:clock_tower_keeper",
-        "beyond:second_chance"
+        "beyond:second_chance",
+        "beyond:festival_mecha"
       ]
     }
   ]

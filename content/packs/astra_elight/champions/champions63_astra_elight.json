@@ -123,7 +123,8 @@
       "reward_cards": [
         "astra_elight:dawnspire_belfry",
         "astra_elight:mourning_sister",
-        "astra_elight:knight_of_the_long_vigil"
+        "astra_elight:knight_of_the_long_vigil",
+        "astra_elight:grand_pilgrimage"
       ]
     },
     {
@@ -373,7 +374,8 @@
       "reward_cards": [
         "astra_elight:gloria",
         "astra_elight:precentor",
-        "astra_elight:choir_loft"
+        "astra_elight:choir_loft",
+        "astra_elight:grand_pilgrimage"
       ]
     },
     {
@@ -498,7 +500,8 @@
       "reward_cards": [
         "astra_elight:watchfire_tower",
         "astra_elight:lamplighter",
-        "astra_elight:warden_of_the_road"
+        "astra_elight:warden_of_the_road",
+        "astra_elight:radiant_bastion"
       ]
     }
   ]

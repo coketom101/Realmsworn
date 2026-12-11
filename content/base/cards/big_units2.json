@@ -130,7 +130,8 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:ram_of_the_ninth",
@@ -245,7 +246,8 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:bulwark_general",
@@ -339,7 +341,8 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:grey_lancer_veteran",
@@ -381,7 +384,8 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:glacier_mammoth_herd",
@@ -472,7 +476,8 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:winter_hunt_leader",
@@ -552,7 +557,8 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:tundra_yeti_brute",
@@ -599,7 +605,8 @@
      ]
     }
    ],
-   "text": "Last Breath: Add 2 Vigil. Your champions get +3|+3 Everywhere and deal 2 to all enemies."
+   "text": "Last Breath: Add 2 Vigil. Your champions get +3|+3 Everywhere and deal 2 to all enemies.",
+   "own_big_unit": true
   },
   {
    "id": "base:hoarfrost_jarl",
@@ -675,7 +682,8 @@
      ]
     }
    ],
-   "text": "When an ally blocks, add 1 Block and grant it +1|+2."
+   "text": "When an ally blocks, add 1 Block and grant it +1|+2.",
+   "own_big_unit": true
   },
   {
    "id": "base:rime_saga_singer",
@@ -715,7 +723,8 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:glacial_warlord",
@@ -764,7 +773,8 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:brass_siege_golem",
@@ -877,7 +887,8 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:tinkerers_guildmaster",
@@ -918,7 +929,8 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:arc_furnace_engine",
@@ -954,7 +966,8 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:clockwork_regulator",
@@ -1001,7 +1014,8 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:dirigible_bomber",
@@ -1040,7 +1054,8 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:comet_stag",
@@ -1120,7 +1135,8 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:starfall_abbot",
@@ -1252,7 +1268,8 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:orbit_keeper",
@@ -1287,7 +1304,8 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:silverleaf_monk",
@@ -1330,7 +1348,8 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:blood_arena_titan",
@@ -1445,7 +1464,8 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:champion_of_a_hundred_bouts",
@@ -1488,7 +1508,8 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:crimson_sentinel",
@@ -1546,7 +1567,8 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:arena_beastmaster",
@@ -1637,7 +1659,8 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:crimson_empress",
@@ -1680,7 +1703,8 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:thornback_behemoth",
@@ -1794,7 +1818,8 @@
    "art": {
     "motif": "claw",
     "hue": 105
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:rootking",
@@ -1873,7 +1898,8 @@
      ]
     }
    ],
-   "text": "When summoned: Deal 3 to the strongest enemy. Grant your champions Everywhere Impact."
+   "text": "When summoned: Deal 3 to the strongest enemy. Grant your champions Everywhere Impact.",
+   "own_big_unit": true
   },
   {
    "id": "base:primal_stag_lord",
@@ -1951,7 +1977,8 @@
    "art": {
     "motif": "claw",
     "hue": 105
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:reef_titan",
@@ -2026,7 +2053,8 @@
    "art": {
     "motif": "wave",
     "hue": 190
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:powder_keg_captain",
@@ -2067,7 +2095,8 @@
      ]
     }
    ],
-   "text": "When an ally strikes the enemy Nexus, deal 1 to it and grant that ally +1|+0."
+   "text": "When an ally strikes the enemy Nexus, deal 1 to it and grant that ally +1|+0.",
+   "own_big_unit": true
   },
   {
    "id": "base:abyssal_maw",
@@ -2183,7 +2212,8 @@
    "art": {
     "motif": "wave",
     "hue": 190
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:maelstrom_serpent",
@@ -2242,7 +2272,8 @@
    "art": {
     "motif": "wave",
     "hue": 190
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:fen_drowned_giant",
@@ -2321,7 +2352,8 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:grave_tide_reaper",
@@ -2366,7 +2398,8 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:swamp_hydra",
@@ -2410,7 +2443,8 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:hollow_choir",
@@ -2455,7 +2489,8 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:bogwitch_crone",
@@ -2505,7 +2540,8 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:broodheart_matron",
@@ -2617,7 +2653,8 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:ember_drake_matriarch",
@@ -2736,7 +2773,8 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:runesmith_master",

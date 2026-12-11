@@ -268,7 +268,8 @@
    "art": {
     "motif": "banner",
     "hue": 30
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:war_council_strategist",
@@ -316,7 +317,8 @@
      ]
     }
    ],
-   "text": "Support: Grant the supported ally +3|+2 and Overwhelm, add 1 Command."
+   "text": "Support: Grant the supported ally +3|+2 and Overwhelm, add 1 Command.",
+   "own_big_unit": true
   },
   {
    "id": "base:pit_colossus",
@@ -408,7 +410,8 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:sandpit_matriarch",
@@ -486,7 +489,8 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:arena_behemoth",
@@ -530,7 +534,8 @@
    "art": {
     "motif": "blade",
     "hue": 355
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:hemomancer_exalt",
@@ -708,7 +713,8 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:foundry_overseer",
@@ -782,7 +788,8 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:vermin_swarm_engine",
@@ -829,7 +836,8 @@
      ]
     }
    ],
-   "text": "When you create a card, I get +1|+1. Round Start: Conjure a unit costing 4 or less."
+   "text": "When you create a card, I get +1|+1. Round Start: Conjure a unit costing 4 or less.",
+   "own_big_unit": true
   },
   {
    "id": "base:gyro_dreadnought",
@@ -876,7 +884,8 @@
    "art": {
     "motif": "gear",
     "hue": 45
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:starlit_guardian",
@@ -939,7 +948,8 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:astral_archmage",
@@ -974,7 +984,8 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:moonwell_leviathan",
@@ -1014,7 +1025,8 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:starweaver_sentinel",
@@ -1066,7 +1078,8 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:eclipse_seer",
@@ -1111,7 +1124,8 @@
    "art": {
     "motif": "moon",
     "hue": 245
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:bog_hulk",
@@ -1180,7 +1194,8 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:wraith_lord",
@@ -1293,7 +1308,8 @@
      ]
     }
    ],
-   "text": "When a Fearsome ally strikes the enemy Nexus, deal 2 to it and add 1 Dread."
+   "text": "When a Fearsome ally strikes the enemy Nexus, deal 2 to it and add 1 Dread.",
+   "own_big_unit": true
   },
   {
    "id": "base:mire_lich",
@@ -1328,7 +1344,8 @@
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:magma_colossus",
@@ -1399,7 +1416,8 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:ashwing_drake",
@@ -1437,7 +1455,8 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:cinder_elemental_storm",
@@ -1486,7 +1505,8 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:anvil_of_the_deep",
@@ -1537,7 +1557,8 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:emberheart_wyrm",
@@ -1576,7 +1597,8 @@
    "art": {
     "motif": "anvil",
     "hue": 18
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:glacierback_mammoth",
@@ -1633,7 +1655,8 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:avalanche_giant",
@@ -1671,7 +1694,8 @@
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:hoarfrost_wyrm",
@@ -1816,7 +1840,8 @@
    "art": {
     "motif": "wave",
     "hue": 190
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "base:broadside_galleon_crew",
@@ -1857,7 +1882,8 @@
      ]
     }
    ],
-   "text": "Attack: Grant your other attackers Elusive and Impact this round."
+   "text": "Attack: Grant your other attackers Elusive and Impact this round.",
+   "own_big_unit": true
   },
   {
    "id": "base:elder_thornroot",
@@ -1904,7 +1930,8 @@
    "art": {
     "motif": "claw",
     "hue": 105
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

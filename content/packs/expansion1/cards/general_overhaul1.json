@@ -469,29 +469,48 @@
      "trigger": "on_summon",
      "effects": [
       {
-       "op": "frostbite",
-       "target": "strongest_enemy"
-      },
+       "op": "add_stacks",
+       "target": "all_enemies",
+       "keyword": "expansion1:rime",
+       "amount": 2
+      }
+     ],
+     "conditions": [
       {
-       "op": "grant_keyword",
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_frostbitten",
+     "effects": [
+      {
+       "op": "buff",
        "target": "self",
-       "keyword": "tough",
+       "power": 1,
+       "health": 0,
        "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When summoned: Frostbite the strongest enemy and grant me Tough.",
+   "text": "When summoned: Give every enemy 2 Rime. When an enemy is Frostbitten, I get +1|+0.",
    "rarity": "rare",
    "region": "Frostmere",
    "subtypes": [
     "drake"
    ],
-   "reward_pool": true,
+   "support_of": "expansion1:champ_isveig",
    "art": {
     "motif": "snowflake",
     "hue": 200
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "expansion1:bitter_winds",
@@ -1022,28 +1041,34 @@
    "cost": 6,
    "power": 6,
    "health": 6,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "kill",
-       "target": "weakest_enemy"
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Kill the weakest enemy.",
    "rarity": "epic",
    "region": "Hollowfen",
    "subtypes": [
     "witch"
    ],
-   "reward_pool": true,
+   "support_of": "expansion1:champ_sorrel",
    "art": {
     "motif": "skull",
     "hue": 275
-   }
+   },
+   "keywords": [
+    "expansion1:bane"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "expansion1:bane",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Grant your other allies Bane.",
+   "own_big_unit": true
   },
   {
    "id": "expansion1:grave_bargain",

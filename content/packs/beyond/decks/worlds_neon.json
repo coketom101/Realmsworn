@@ -32,7 +32,7 @@
     "beyond:pain_dampener": 3,
     "beyond:arena_hydraulics": 2,
     "beyond:steel_juggernaut": 2,
-    "beyond:arcology_warframe": 1
+    "beyond:blacksite_juggernaut": 1
    }
   },
   {
@@ -65,7 +65,7 @@
     "beyond:full_conversion": 2,
     "beyond:chrome_mercenary": 3,
     "beyond:back_alley_clinic": 2,
-    "beyond:synth_choir": 1
+    "base:hydra_of_the_mire": 1
    }
   },
   {
@@ -81,7 +81,8 @@
     "beyond:beta_test": 3,
     "beyond:crane_tower": 2,
     "beyond:sales_rep": 3,
-    "beyond:mech_prototype": 2
+    "beyond:mech_prototype": 1,
+    "beyond:orbital_strike_relay": 1
    }
   },
   {
@@ -115,7 +116,7 @@
     "beyond:street_racer": 3,
     "beyond:neon_raceway": 2,
     "beyond:armoured_hauler": 2,
-    "beyond:ghost_in_the_grid": 1
+    "beyond:street_samurai_boss": 1
    }
   },
   {
@@ -132,7 +133,7 @@
     "beyond:light_show": 2,
     "beyond:stage_manager": 3,
     "beyond:superfan_mob": 2,
-    "beyond:megacorp_titan": 1
+    "beyond:synth_diva": 1
    }
   },
   {
@@ -148,7 +149,8 @@
     "beyond:lockdown_protocol": 3,
     "beyond:barricade_drone": 3,
     "beyond:perimeter_grid": 2,
-    "beyond:heavy_sentinel": 2
+    "beyond:heavy_sentinel": 1,
+    "beyond:megacorp_titan": 1
    }
   },
   {
@@ -165,7 +167,7 @@
     "beyond:botnet_farm": 2,
     "beyond:ransomware": 2,
     "beyond:black_ice": 2,
-    "beyond:ghost_in_the_grid": 1
+    "beyond:netrunner_overlord": 1
    }
   }
  ]

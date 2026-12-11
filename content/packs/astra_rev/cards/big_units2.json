@@ -9,18 +9,53 @@
    "power": 9,
    "health": 10,
    "keywords": [
-    "elusive"
+    "elusive",
+    "astra_rev:unmake"
    ],
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "obliterate",
+       "target": "weakest_enemy_follower"
+      },
+      {
+       "op": "add_counter",
+       "counter": "void",
+       "amount": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "unmade",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "power",
+        "of": "weakest_enemy_follower"
+       },
+       "op": "<=",
+       "right": 4
+      }
+     ]
+    }
+   ],
+   "text": "Round Start: Unmake the weakest enemy follower with 4 or less Power.",
    "rarity": "common",
    "region": "The Final Revelation",
    "subtypes": [
     "voidborn"
    ],
-   "reward_pool": true,
+   "support_of": "astra_rev:champ_null",
    "art": {
     "motif": "spiral",
     "hue": 230
-   }
+   },
+   "own_big_unit": true
   },
   {
    "id": "astra_rev:herald_of_the_last_hour",
@@ -29,33 +64,49 @@
    "cost": 7,
    "power": 5,
    "health": 8,
-   "abilities": [
-    {
-     "trigger": "on_summon",
-     "effects": [
-      {
-       "op": "draw",
-       "amount": 2
-      },
-      {
-       "op": "damage",
-       "target": "all_enemies",
-       "amount": 2
-      }
-     ]
-    }
-   ],
-   "text": "When summoned: Draw 2. Deal 2 to all enemies.",
    "rarity": "epic",
    "region": "The Final Revelation",
    "subtypes": [
     "herald"
    ],
-   "reward_pool": true,
+   "support_of": "astra_rev:champ_vaeth",
    "art": {
     "motif": "spiral",
     "hue": 230
-   }
+   },
+   "keywords": [
+    "astra_rev:doom"
+   ],
+   "abilities": [
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "doom_hour",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 4
+      }
+     ]
+    }
+   ],
+   "text": "When summoned: Add 2 Doom Hours. Round Start: From round 4 on, deal 2 to the enemy Nexus.",
+   "own_big_unit": true
   },
   {
    "id": "astra_rev:riftborn_sentinel",
@@ -65,33 +116,46 @@
    "power": 6,
    "health": 7,
    "keywords": [
-    "spellshield"
+    "spellshield",
+    "astra_rev:invert"
    ],
    "abilities": [
     {
-     "trigger": "spell_cast",
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "other_allies",
+       "keyword": "astra_rev:invert",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
      "effects": [
       {
        "op": "buff",
-       "target": "self",
-       "power": 1,
-       "health": 1,
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 3,
        "duration": "permanent"
       }
      ]
     }
    ],
-   "text": "When you cast a spell, I get +1|+1.",
+   "text": "When summoned: Grant your other allies Invert. Round Start: Your weakest ally gets +0|+3.",
    "rarity": "rare",
    "region": "The Final Revelation",
    "subtypes": [
     "voidborn"
    ],
-   "reward_pool": true,
+   "support_of": "astra_rev:champ_thessilune",
    "art": {
     "motif": "spiral",
     "hue": 230
-   }
+   },
+   "own_big_unit": true
   }
  ]
 }

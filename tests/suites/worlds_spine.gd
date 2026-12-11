@@ -52,7 +52,7 @@ func test_spine_roster():
 		var stars = d.powers.values().filter(func(pw): return pw.get("champion", "") == cid and pw.get("kind", "") == "star_power")
 		check(stars.size() == 6, key + " has six star powers")
 		check(d.cards.values().filter(func(c): return c.get("champion_spell_of", "") == ch["card"]).size() == 1, key + " champion spell")
-		check(d.cards.values().filter(func(c): return c.get("support_of", "") == cid).size() == 8, key + " has eight support cards")
+		check(d.cards.values().filter(func(c): return c.get("support_of", "") == cid and not c.get("own_big_unit", false)).size() == 8, key + " has eight support cards")
 	var spine = d.champions.values().filter(func(c): return c.get("region", "") == "The Worldspine")
 	check(spine.size() == 10, "The Worldspine has ten champions: " + str(spine.size()))
 	check(d.adventures.has("beyond:adv_spine_climb"), "the set's own adventure")

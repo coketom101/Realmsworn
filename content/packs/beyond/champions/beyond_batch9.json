@@ -245,7 +245,8 @@
       ],
       "reward_cards": [
         "beyond:still_water",
-        "beyond:quiet_moment"
+        "beyond:quiet_moment",
+        "beyond:shogun_of_the_tides"
       ]
     },
     {
@@ -367,7 +368,8 @@
         "base:syn_bulwark"
       ],
       "reward_cards": [
-        "beyond:bonsai_keeper"
+        "beyond:bonsai_keeper",
+        "beyond:shogun_of_the_tides"
       ]
     }
   ]

@@ -125,7 +125,8 @@
         "astra_torment:torment_silence",
         "astra_torment:torment_temple",
         "astra_torment:torment_throne",
-        "astra_torment:torment_toll"
+        "astra_torment:torment_toll",
+        "astra_torment:agony_engine"
       ]
     }
   ],

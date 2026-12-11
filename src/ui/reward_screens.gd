@@ -385,6 +385,9 @@ func _on_reroll():
 func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0, reward = false):
 	var c = host.db().champions[champ_id]
 	var w = Host.SUPPORT_COL_W   # the page is wide enough for three; only the height gives way (scale)
+	var banner = reward and not Host.UITheme.phone and scale >= 0.99 and ui._content_w() >= 1500.0
+	if banner:   # a wide PC page (UI pass 12): wider columns under a picture of the champion
+		w = Host.SUPPORT_COL_W_WIDE
 	var panel = PanelContainer.new()
 	var st = Host.UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.92), Host.UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 12, 10)
 	st.content_margin_left = 12
@@ -410,6 +413,12 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0,
 	col.add_theme_constant_override("separation", 8)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(col)
+	if banner:
+		var pic = Host.ArtTile.new().setup("", [], str(host.db().art_file(c["card"])))
+		pic.name = "SupportBanner"
+		pic.custom_minimum_size = Vector2(w - 24, Host.SUPPORT_BANNER_H)
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_child(pic)
 	var head = HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE

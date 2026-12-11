@@ -23,6 +23,7 @@ const GirlfriendModeScript = preload("res://src/progression/girlfriend_mode.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
+const ArtTile = preload("res://src/ui/art_tile.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
@@ -1412,6 +1413,8 @@ var _reward_faces = []
 # row to see that card big; tap the column to choose it, then SELECT (a second tap takes it). Same on PC and phones.
 # Returns the column (the reward reveal and the choice dimming use it).
 const SUPPORT_COL_W = 330
+const SUPPORT_COL_W_WIDE = 420   # ...on a wide PC page, under a picture of the champion this tall:
+const SUPPORT_BANNER_H = 210
 const SUPPORT_ROW_H = 44
 var last_support_panels = []   # [{champion, cards: [shown card ids]}] of the last support screen, for tests
 

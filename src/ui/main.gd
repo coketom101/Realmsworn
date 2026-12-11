@@ -5273,147 +5273,156 @@ func _on_clear_and_pass():
 	selected_unit = -1
 	_on_pass()
 
-# A back row: the side's units that are not in the fight, and its landmarks. Cards shrink to fit a full row.
+# The board, lanes, hand and battle input live in res://src/ui/battle_board.gd (loaded on first use); these forward to it.
+const BATTLE_BOARD = "res://src/ui/battle_board.gd"
+var _board = null
+func _board_part():
+	if _board == null:
+		_board = load(BATTLE_BOARD).new(self)
+	return _board
+
 func _fill_board(row, side, pairs = []):
-	board_rows[side] = row
-	var pl = game.players[side]
-	var in_lane = _lane_units(side, pairs)
-	var units = pl["board"].filter(func(u): return not in_lane.has(u["uid"]))
-	var marks = SpotMarks.waiting(game, side)   # Spots/Rugs waiting on empty positions (spot_marks.gd)
-	var n = units.size() + marks.size() + pl["landmarks"].size()
-	if n == 0:
-		return   # an empty row is plain table (no placeholder words)
-	var size = board_card_size(n)
-	row.add_theme_constant_override("separation", 10 if size == BOARD_CARD else 4)
-	for u in units:
-		var slot = _unit_slot(row, u, side, size, true)
-		var kw = SpotMarks.under(game, side, u)
-		if kw != "":
-			var glow = SpotMarks.SpotGlow.new().setup(db, kw, size)
-			glow.name = "SpotGlow"
-			slot.add_child(glow)
-			slot.move_child(glow, 0)   # behind the card
-	for m in marks:
-		_spot_tile(row, m, side, size, m["pos"] == pl["board"].size())
-	for l in pl["landmarks"]:
-		_landmark_card(row, l, side, size)
+	return _board_part()._fill_board(row, side, pairs)
+
+func link_spots(by, on, card_id = ""):
+	return _board_part().link_spots(by, on, card_id)
+
+func board_card_size(n):
+	return _board_part().board_card_size(n)
+
+func _tile_info(info, side, u = null, lane = false):
+	return _board_part()._tile_info(info, side, u, lane)
+
+func _unit_draggable(uid):
+	return _board_part()._unit_draggable(uid)
+
+func _show_drop_zone(uid):
+	return _board_part()._show_drop_zone(uid)
+
+func drop_zone_text(uid):
+	return _board_part().drop_zone_text(uid)
+
+func drop_unit_on(uid, into_lanes, foe, attacker):
+	return _board_part().drop_unit_on(uid, into_lanes, foe, attacker)
+
+func _unit_at(at, side):
+	return _board_part()._unit_at(at, side)
+
+func _attacker_at(at):
+	return _board_part()._attacker_at(at)
+
+func combat_pairs():
+	return _board_part().combat_pairs()
+
+func _keep_fight_lane():
+	return _board_part()._keep_fight_lane()
+
+func lane_card_size(n):
+	return _board_part().lane_card_size(n)
+
+func _fill_lane(row, side, pairs):
+	return _board_part()._fill_lane(row, side, pairs)
+
+func pick_challenger(attacker_uid):
+	return _board_part().pick_challenger(attacker_uid)
+
+func _card_widget(parent, info, mark, card_size, compact, callback, detail):
+	return _board_part()._card_widget(parent, info, mark, card_size, compact, callback, detail)
+
+func _hand_lift() -> float:
+	return _board_part()._hand_lift()
+
+func set_hand_peek(on):
+	return _board_part().set_hand_peek(on)
+
+func hand_turn_offset() -> float:
+	return _board_part().hand_turn_offset()
+
+func _extra_edge_height() -> int:
+	return _board_part()._extra_edge_height()
+
+func _fill_hand(box):
+	return _board_part()._fill_hand(box)
+
+func _is_target(uid):
+	return _board_part()._is_target(uid)
+
+func _in_combat(uid):
+	return _board_part()._in_combat(uid)
+
+func _unit_markers(u):
+	return _board_part()._unit_markers(u)
+
+func _unit_mark(u, side):
+	return _board_part()._unit_mark(u, side)
+
+func _can_assign_block(blocker_uid, attacker_uid):
+	return _board_part()._can_assign_block(blocker_uid, attacker_uid)
+
+func _can_block_any(u):
+	return _board_part()._can_block_any(u)
+
+func challenge_targets(attacker_uid):
+	return _board_part().challenge_targets(attacker_uid)
+
+func drag_plan(i):
+	return _board_part().drag_plan(i)
+
+func hand_top():
+	return _board_part().hand_top()
+
+func drop_zone():
+	return _board_part().drop_zone()
+
+func play_preview(index, target = -1):
+	return _board_part().play_preview(index, target)
+
+func aim_source():
+	return _board_part().aim_source()
+
+func _on_inspect(text):
+	return _board_part()._on_inspect(text)
+
+func _on_hand(i):
+	return _board_part()._on_hand(i)
+
+func hand_action(i) -> Dictionary:
+	return _board_part().hand_action(i)
+
+func use_hand_card(i):
+	return _board_part().use_hand_card(i)
+
+func _on_unit(uid, side):
+	return _board_part()._on_unit(uid, side)
+
+func _replacing():
+	return _board_part()._replacing()
+
+func _pick_target(uid):
+	return _board_part()._pick_target(uid)
+
+func _on_confirm_mulligan():
+	return _board_part()._on_confirm_mulligan()
+
+func _on_confirm_blocks():
+	return _board_part()._on_confirm_blocks()
+
+func _on_pass():
+	return _board_part()._on_pass()
+
+func _on_select_all():
+	return _board_part()._on_select_all()
+
+func _on_clear():
+	return _board_part()._on_clear()
+
+func _on_attack():
+	return _board_part()._on_attack()
+
 
 # Spots and Rugs (The Forgotten One): a mark waiting on an empty position of a back row, where the next unit lands.
 # Hovering it (a tap or long-press on phones) explains it and threads it to the champion that lays the marks.
 var spot_tiles = []   # [[SpotTile, side], ...] on the board now
-
-func _spot_tile(row, mark, side, size, next):
-	var tile = SpotMarks.SpotTile.new().setup(db, mark, next)
-	tile.name = "SpotTile_%d" % int(mark["pos"])
-	tile.custom_minimum_size = size
-	tile.size = size
-	row.add_child(tile)
-	if mark["kw"] == "":
-		return tile
-	spot_tiles.append([tile, side])
-	var by = int(mark.get("by", 1 - side))
-	tile.set_meta("by", by)
-	tile.link_targets = func(): return _spot_makers(by, "own" if by == side else "enemy")
-	var detail = SpotMarks.detail(db, mark, side, ME)
-	var info = {"keyword_ids": [mark["kw"]]}
-	tile.mouse_entered.connect(func():
-		_show_inspect(detail, tile, info)
-		tile.set_linked(true))
-	tile.mouse_exited.connect(func():
-		_hide_inspect()
-		tile.set_linked(false))
-	if effects_level() == "full" and not UITheme.reduced_motion:
-		tile.pulse()
-	return tile
-
-# The widgets a mark of player `by` threads to: that side's champions on the board that lay marks there ("enemy" or
-# "own" positions, SpotMarks.is_maker), else its Nexus.
-func _spot_makers(by, where = "") -> Array:
-	var out = []
-	for u in game.players[by]["board"]:
-		if SpotMarks.is_maker(db, u["card"], where) and is_instance_valid(unit_widgets.get(u["uid"])):
-			out.append(unit_widgets[u["uid"]])
-	if out.is_empty() and nexus_widgets.size() > by and is_instance_valid(nexus_widgets[by]):
-		out.append(nexus_widgets[by])
-	return out
-
-# Hovering a mark-laying champion threads every mark of the kind it lays that its side laid (Juleth: the enemy's
-# Spots, Jarek: your Rugs).
-func link_spots(by, on, card_id = ""):
-	for e in spot_tiles:
-		var t = e[0]
-		if not is_instance_valid(t) or int(t.get_meta("by", -1)) != by:
-			continue
-		if card_id == "" or SpotMarks.is_maker(db, card_id, "own" if e[1] == by else "enemy"):
-			t.set_linked(on)
-
-# Units of this side standing in the lane for the fight in pairs.
-func _lane_units(side, pairs):
-	var out = {}
-	for p in pairs:
-		var uid = p["a"] if p["side"] == side else p["b"]
-		if uid != -1:
-			out[uid] = true
-	return out
-
-# Card size in a back row of n cards: full size while they fit, narrower after that.
-func board_card_size(n):
-	var room = _table_w() - 24
-	if n * (BOARD_CARD.x + 10) - 10 <= room:
-		return BOARD_CARD
-	var w = floor((room - 4 * (n - 1)) / float(max(1, n)))
-	return Vector2(w, round(w * BOARD_CARD.y / BOARD_CARD.x))
-
-# Each unit sits in a fixed slot, so animations can move the card without the row re-laying it out.
-func _unit_slot(parent, u, side, card_size, compact, lane = false):
-	var slot = Control.new()
-	slot.custom_minimum_size = card_size
-	slot.size = card_size
-	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(slot)
-	var w = _card_widget(slot, _tile_info(_unit_info(u), side, u, lane), _unit_mark(u, side), card_size, compact,
-		_on_unit.bind(u["uid"], side), CardView.unit_details(game, u))
-	unit_widgets[u["uid"]] = w
-	target_widgets[u["uid"]] = w
-	if side == ME:
-		w.gui_input.connect(_on_unit_input.bind(u["uid"], side, w))
-	if SpotMarks.is_maker(db, u["card"]):
-		w.mouse_entered.connect(link_spots.bind(side, true, u["card"]))
-		w.mouse_exited.connect(link_spots.bind(side, false, u["card"]))
-	if not lane and effects_level() == "full" and not UITheme.reduced_motion and is_inside_tree():
-		var data = db.cards.get(db.base_of(u["card"]), {})
-		CardWeight.breathe(slot, int(u["uid"]), CardWeight.tier(int(data.get("cost", 0)), bool(data.get("champion", false))))
-	return slot
-
-# Board cards are drawn as tiles (CardWidget): stats on the edge facing the centre line, and the looks of the
-# unit's keywords and statuses (KeywordFx). A unit in the battle lane is the wide full-art card (lane).
-func _tile_info(info, side, u = null, lane = false):
-	info["tile"] = true
-	if lane:
-		info["full_art"] = true
-	info["stats_edge"] = "top" if side == ME else "bottom"
-	if u != null:
-		info["uid"] = u["uid"]
-		info["damage"] = u["damage"]
-		var st = []
-		if u["frozen"]:
-			st.append("frostbite")
-		if u["stunned"]:
-			st.append("stun")
-		if u.get("silenced", false):
-			st.append("silence")
-		info["fx_status"] = st
-		# Masquerade: only the Mask's owner sees that it is a Mask.
-		if u.has("mask_of") and side == ME:
-			info["keyword_ids"] = info.get("keyword_ids", []) + ["mask"]
-			info["subtitle"] = "Mask"
-		# Veiled: only its owner sees what the face-down stand-in really is.
-		if u.has("veiled_card") and side == ME and db.cards.has(str(u["veiled_card"])):
-			info["subtitle"] = "Veiled: " + str(db.cards[str(u["veiled_card"])]["name"])
-		# Everywhere: a unit that took an Everywhere buff when it was summoned wears the mark (its hover explains it).
-		if int(u.get("everywhere", 0)) > 0 and db.keywords.has("everywhere"):
-			info["keyword_ids"] = info.get("keyword_ids", []) + ["everywhere"]
-	return info
 
 # ---------- dragging units into the lane ----------
 # Press one of your units and move it: while you can attack, drop it into the lanes to make it an attacker (or on an
@@ -5422,180 +5431,9 @@ func _tile_info(info, side, u = null, lane = false):
 # Clicking still works as before; a drop is never also a click.
 const UNIT_DRAG_START = 12.0
 
-func _on_unit_input(event, uid, side, w):
-	if watching or game == null or game.priority != ME or game.phase in ["mulligan", "over"] or selected_hand != -1:
-		return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			unit_drag = {"uid": uid, "side": side, "w": w, "at": event.global_position, "dragging": false}
-		elif unit_drag.get("dragging", false) and unit_drag.get("uid") == uid:
-			w.accept_event()   # a drop is not also a click
-			var at = event.global_position
-			unit_drag = {}
-			_drop_unit(uid, at)
-		else:
-			unit_drag = {}
-	elif event is InputEventMouseMotion and unit_drag.get("uid", -1) == uid:
-		var pos = event.global_position
-		if not unit_drag["dragging"]:
-			if pos.distance_to(unit_drag["at"]) < UNIT_DRAG_START or not _unit_draggable(uid):
-				return
-			unit_drag["dragging"] = true
-			unit_drag["grab"] = pos - w.global_position
-			_hide_inspect()
-			w.held = true
-			w.z_index = 30
-			w.scale = Vector2(1.05, 1.05)
-			_show_drop_zone(uid)
-		w.global_position = pos - unit_drag["grab"]
-
-func _unit_draggable(uid):
-	if _defending():
-		return true
-	return game.phase == "main" and game.can_attack(ME) and game.stack.is_empty()
-
-# While you drag a unit, your lane lights up and says what a drop there does (attack, block or stay home).
-func _show_drop_zone(uid):
-	var row = lane_rows[ME] if lane_rows.size() > ME else null
-	if row == null or not is_instance_valid(row) or not is_instance_valid(row.get_parent()):
-		return
-	var zone = Panel.new()
-	zone.name = "DropZone"
-	zone.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var box = StyleBoxFlat.new()
-	box.bg_color = Color(UITheme.GOLD, 0.08)
-	box.border_color = Color(UITheme.GOLD_BRIGHT, 0.75)
-	box.set_border_width_all(2)
-	box.set_corner_radius_all(10)
-	zone.add_theme_stylebox_override("panel", box)
-	var label = Label.new()
-	label.text = drop_zone_text(uid)
-	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	label.offset_top = 6
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UITheme.heading(label, 12, Color(UITheme.GOLD_BRIGHT, 0.9), 4, 700)
-	zone.add_child(label)
-	row.get_parent().add_child(zone)
-	if not _defending():
-		_glow_challenge_targets(uid)
-
-# While you drag a unit that can pull enemies into blocking (Challenger, or Vulnerable enemies), those enemies glow
-# red: drop it on one to challenge it. The glow goes with the next refresh (a drop always refreshes).
-func _glow_challenge_targets(uid):
-	for e in challenge_targets(uid):
-		var w = unit_widgets.get(e)
-		if not is_instance_valid(w):
-			continue
-		var glow = Panel.new()
-		glow.name = "ChallengeGlow"
-		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		var box = StyleBoxFlat.new()
-		box.bg_color = Color(0.9, 0.15, 0.1, 0.12)
-		box.border_color = Color(1.0, 0.35, 0.25, 0.95)
-		box.set_border_width_all(3)
-		box.set_corner_radius_all(8)
-		glow.add_theme_stylebox_override("panel", box)
-		w.add_child(glow)
-
-# What the lighted lane says while you drag unit uid.
-func drop_zone_text(uid):
-	if _defending():
-		var blocking = blocks.values().has(uid)
-		return "DROP ACROSS FROM AN ATTACKER TO BLOCK" + ("  -  DRAG DOWN TO STOP BLOCKING" if blocking else "")
-	var pull = not challenge_targets(uid).is_empty()
-	if attack_group.has(uid):
-		return "DRAG DOWN TO YOUR ROW TO KEEP IT HOME" + ("  -  DROP ON A GLOWING ENEMY TO CHALLENGE IT" if pull else "")
-	return "DROP HERE TO ATTACK" + ("  -  OR ON A GLOWING ENEMY TO CHALLENGE IT" if pull else "")
-
 # How far into your back row (share of its height, from its top) a drop still counts as a drop into the lanes:
 # on a phone the finger covers the card, so a unit that is mostly out of its row counts as moved up.
 const DROP_SLACK = 0.35
-
-# What dropping your unit at a point does: works out where it landed, then drop_unit_on decides.
-func _drop_unit(uid, at):
-	var back_top = INF
-	if is_instance_valid(board_rows[ME]) and is_instance_valid(board_rows[ME].get_parent()):
-		var r = board_rows[ME].get_parent().get_global_rect()
-		back_top = r.position.y + r.size.y * DROP_SLACK
-	var into_lanes = at.y < back_top
-	return drop_unit_on(uid, into_lanes, _unit_at(at, FOE) if into_lanes else -1, _attacker_at(at) if into_lanes else -1)
-
-# Your unit dropped into the lanes (into_lanes) or back in your back row, over enemy unit foe and in the column of
-# enemy attacker attacker (-1 for none). Returns true when your attack or blocks changed.
-func drop_unit_on(uid, into_lanes, foe, attacker):
-	var changed = false
-	if _defending():
-		var blocking = -1
-		for key in blocks:
-			if blocks[key] == uid:
-				blocking = key
-		if into_lanes and attacker != -1 and attacker != blocking:
-			if _can_assign_block(uid, attacker):
-				if blocking != -1:
-					blocks.erase(blocking)
-				blocks[attacker] = uid
-				changed = true
-			else:
-				message = "That unit can't block this attacker."
-		elif not into_lanes and blocking != -1:
-			blocks.erase(blocking)
-			changed = true
-		selected_unit = -1
-	elif game.can_attack(ME):
-		var joined = false
-		if into_lanes and not attack_group.has(uid) and game.can_be_attacker(game.find_unit(uid)):
-			attack_group[uid] = -1
-			changed = true
-			joined = true
-		selected_unit = -1
-		if into_lanes and foe != -1 and attack_group.has(uid):
-			if _can_challenge(uid, foe):
-				attack_group[uid] = foe
-				changed = true
-				message = "%s challenges %s." % [_unit_name(uid), _unit_name(foe)]
-			elif foe != attack_group[uid]:
-				message = "Only a Challenger can pull that enemy into blocking."
-		elif into_lanes and joined:
-			_offer_challenge(uid)   # dropped in the lane: pick who it challenges with a tap
-		elif not into_lanes and attack_group.has(uid):
-			attack_group.erase(uid)
-			changed = true
-	_refresh()
-	return changed
-
-# The enemy unit whose card is under the point, or -1.
-func _unit_at(at, side):
-	for u in game.players[side]["board"]:
-		var w = unit_widgets.get(u["uid"])
-		if is_instance_valid(w) and w.get_global_rect().has_point(at):
-			return u["uid"]
-	return -1
-
-# The enemy attacker whose lane column holds the point (its card, or the space across from it), or -1.
-func _attacker_at(at):
-	var best = -1
-	var best_d = INF
-	for a in game.attacks:
-		var w = unit_widgets.get(a["attacker"])
-		if not is_instance_valid(w):
-			continue
-		var r = w.get_global_rect()
-		var d = abs(r.get_center().x - at.x)
-		if d <= r.size.x / 2 + LANE_GAP / 2 and d < best_d:
-			best = a["attacker"]
-			best_d = d
-	return best
-
-func _landmark_card(parent, l, side, card_size):
-	var info = _card_info(l["card"])
-	info["countdown"] = l["countdown"]
-	info.erase("cost")
-	if _is_target(l["uid"]):
-		info["status"] = ["(valid target)"]
-	target_widgets[l["uid"]] = _card_widget(parent, _tile_info(info, side), "target" if _is_target(l["uid"]) else "none", card_size, true,
-		_on_landmark.bind(l["uid"]), CardView.details(game, side, l["card"]))
 
 # ---------- battle lanes ----------
 # While a fight is declared (or you are lining up an attack or blocks) the units in it leave the back rows and face
@@ -5606,164 +5444,11 @@ var LANE_CARD = Vector2(240, 148)    # (main._table_dims) the wide full-art card
 const LANE_CARD_MIN_W = 104.0          # narrower than this (very many pairs) and the lane card shrinks as a whole
 const LANE_GAP = 14
 
-# [{"a": attacker uid, "b": blocker uid or -1, "side": attacking side}] in lane order, or [] when there is no fight.
-func combat_pairs():
-	if game != null and not fight_lane.is_empty() and fight_lane_step == game.history.size() and game.attacks.is_empty():
-		return fight_lane
-	return _live_pairs()
-
 # A fight that has just been resolved stays in the lanes while its blows play out (fight_lane, set in _refresh),
 # then the survivors go back to the back rows.
 var fight_lane = []
 var fight_lane_step = -1
 var _last_fight = []
-
-func _live_pairs():
-	var out = []
-	if game == null or game.phase in ["mulligan", "over"]:
-		return out
-	if not game.attacks.is_empty():
-		for a in game.attacks:
-			var b = a["blocker"]
-			if b == -1 and blocks.has(a["attacker"]):
-				b = blocks[a["attacker"]]
-			out.append({"a": a["attacker"], "b": b, "side": game.attacking_player})
-	elif game.phase == "main" and not attack_group.is_empty():
-		for uid in attack_group:
-			out.append({"a": uid, "b": attack_group[uid], "side": ME})
-	return out
-
-# When the declared fight has just been resolved, keep its pairs on screen for this step (dead units leave an
-# empty place) and send the survivors back once the animation is over.
-func _keep_fight_lane():
-	var declared = [] if game.attacks.is_empty() else _live_pairs()
-	if declared.is_empty() and not _last_fight.is_empty() and is_inside_tree() and effects_level() != "off" \
-			and is_same(fx_game, game) and fight_lane_step != game.history.size():
-		fight_lane = []
-		for p in _last_fight:
-			fight_lane.append({"a": p["a"], "b": p["b"], "side": p["side"], "done": true})
-		fight_lane_step = game.history.size()
-		_end_fight_lane.call_deferred(game, fight_lane_step)
-	_last_fight = declared
-
-func _end_fight_lane(for_game, step):
-	if not is_inside_tree():
-		return
-	await get_tree().create_timer(BattleFx.duration(last_fx_plan) + 0.2).timeout
-	if is_same(game, for_game) and fight_lane_step == step:
-		fight_lane = []
-		fight_lane_step = -1
-		if screen == "combat" and game.history.size() == step:
-			_refresh()
-
-# Size of one lane card for n pairs: full width while they fit across the table. With more pairs the cards get
-# narrower but keep their height (the picture is cut narrower, the stats and icons stay as big).
-func lane_card_size(n):
-	var room = _table_w() - 24
-	var w = floor(min(LANE_CARD.x, (room - LANE_GAP * max(0, n - 1)) / float(max(1, n))))
-	if w >= LANE_CARD_MIN_W:
-		return Vector2(w, LANE_CARD.y)
-	return Vector2(w, round(w * LANE_CARD.y / LANE_CARD_MIN_W))
-
-# One side's lane: its attacker or blocker for each pair (or an open place), in the shared column order.
-# An empty lane shows a faint hint while you can attack or must block.
-func _fill_lane(row, side, pairs):
-	lane_rows[side] = row
-	if pairs.is_empty():
-		var hint = ""
-		if side == ME and not watching and game.priority == ME and game.phase == "main" and game.can_attack(ME) and selected_hand == -1:
-			hint = "DRAG UNITS HERE" if UITheme.upright else "DRAG UNITS HERE TO ATTACK"   # (upright: 600 wide)
-		if hint != "":
-			var l = _add_label(row, hint, 11)
-			UITheme.heading(l, 11, Color(UITheme.FAINT, 0.55), 5, 600)
-			# one press sends every unit that can attack into the lane (the A key does the same)
-			if game.players[ME]["board"].any(func(u): return game.can_be_attacker(u)):
-				var all = _bar_button(row, "\u2694  Attack all" if UITheme.upright else "\u2694  Attack with all", _on_select_all)
-				all.name = "AttackAll"
-				all.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-				UITheme.primary(all)
-				all.tooltip_text = "Send every unit that can attack into the lane (key A)"
-		return
-	var size = lane_card_size(pairs.size())
-	for p in pairs:
-		var uid = p["a"] if p["side"] == side else p["b"]
-		var u = game.find_unit(uid) if uid != -1 else null
-		if u != null and u["owner"] == side:
-			_unit_slot(row, u, side, size, true, true)
-		else:
-			var text = ""
-			var challenger = -1
-			if not p.has("done"):
-				text = "UNBLOCKED" if not game.attacks.is_empty() else "OPEN"
-				if side == ME and _defending():
-					text = "BLOCK HERE"
-				elif side == FOE and game.attacks.is_empty() and p["side"] == ME and not challenge_targets(p["a"]).is_empty():
-					# across from an attacker that can challenge: pick its enemy from here
-					challenger = p["a"]
-					text = "NOW TAP AN ENEMY TO CHALLENGE" if selected_unit == challenger else "TAP HERE TO CHALLENGE AN ENEMY"
-			var slot = _open_slot(size, text)
-			if challenger != -1:
-				_challenge_slot(slot, challenger)
-			row.add_child(slot)
-
-# The open place across from your Challenger while you line up an attack: tapping it picks that attacker, so the
-# next tap on an enemy challenges it.
-func _challenge_slot(slot, attacker_uid):
-	slot.name = "ChallengeSlot"
-	slot.mouse_filter = Control.MOUSE_FILTER_STOP
-	slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	slot.tooltip_text = "Pick which enemy %s pulls into blocking" % _unit_name(attacker_uid)
-	var box = slot.get_theme_stylebox("panel").duplicate()
-	box.border_color = Color(1.0, 0.35, 0.25, 0.8 if selected_unit == attacker_uid else 0.45)
-	box.set_border_width_all(2)
-	slot.add_theme_stylebox_override("panel", box)
-	for l in slot.get_children():
-		if l is Label:
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.add_theme_color_override("font_color", Color(1.0, 0.55, 0.45, 0.85))
-	slot.gui_input.connect(func(event):
-		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-			pick_challenger(attacker_uid))
-
-# Picks your attacker so the next tap on an enemy chooses who it challenges.
-func pick_challenger(attacker_uid):
-	if game == null or game.priority != ME or not attack_group.has(attacker_uid) or challenge_targets(attacker_uid).is_empty():
-		return false
-	selected_hand = -1
-	selected_unit = attacker_uid
-	message = CHALLENGE_HINT
-	_refresh()
-	return true
-
-# An empty place across from an attacker: nobody blocks it (yet).
-func _open_slot(size, text):
-	var slot = PanelContainer.new()
-	slot.custom_minimum_size = size
-	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var box = StyleBoxFlat.new()
-	box.bg_color = Color(0.02, 0.03, 0.10, 0.35)
-	box.border_color = Color(UITheme.GOLD, 0.22)
-	box.set_border_width_all(1)
-	box.set_corner_radius_all(10)
-	slot.add_theme_stylebox_override("panel", box)
-	var label = Label.new()
-	label.text = text
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	UITheme.heading(label, 11, Color(UITheme.FAINT, 0.55), 3, 600)
-	slot.add_child(label)
-	return slot
-
-func _card_widget(parent, info, mark, card_size, compact, callback, detail):
-	var w = CardWidget.new()
-	w.custom_minimum_size = card_size
-	w.size = card_size
-	w.setup(info, mark, compact)
-	w.pressed.connect(callback)
-	w.mouse_entered.connect(func(): _show_inspect(detail, w, info))
-	w.mouse_exited.connect(_hide_inspect)
-	parent.add_child(w)
-	return w
 
 const HAND_REST_Y = 10.0   # top of a resting hand card inside the hand strip
 const HAND_LIFT = 108.0    # how far a hovered hand card rises (far enough to show it whole)
@@ -5771,12 +5456,6 @@ const HAND_LIFT_TOUCH = 118.0   # the phone hand sits lower: its lifted card ris
 const UPRIGHT_HAND_FOOT = 12.0   # below the whole hand card in the upright layout (room for it to sink)
 const UPRIGHT_TURN_DOWN = 8.0
 const UPRIGHT_HAND_LIFT = 24.0  # ...where a card under the finger only rises a little (it shows whole already)
-func _hand_lift() -> float:
-	if UITheme.upright:
-		return UPRIGHT_HAND_LIFT
-	if UITheme.phone_battle:   # the phone board: just far enough to show the whole card
-		return PHONE_HAND_CARD.y - (PHONE_HAND_STRIP - HAND_REST_Y) + 8.0
-	return HAND_LIFT_TOUCH if UITheme.touch else HAND_LIFT
 const HAND_TURN_UP = 0.0   # astralab: on your move the hand sits up ready (any higher shows the names twice)...
 const HAND_TURN_DOWN = 18.0   # ...and while the enemy acts it sinks down out of the way
 const HAND_TURN_TIME = 0.3
@@ -5790,629 +5469,20 @@ var hand_peek_px = 0.0
 var _hand_rise = null
 var _peek_serial = 0
 
-func _on_hand_enter():
-	_peek_serial += 1
-	set_hand_peek(true)
-
-func _on_hand_leave():
-	_peek_serial += 1
-	if not is_inside_tree():
-		set_hand_peek(false)
-		return
-	var serial = _peek_serial
-	get_tree().create_timer(HAND_PEEK_LEAVE).timeout.connect(func():
-		if serial == _peek_serial:
-			set_hand_peek(false))
-
-func set_hand_peek(on):
-	if game == null or game.phase == "mulligan" or game.phase == "over":
-		on = false
-	if on == hand_peek_on:
-		return
-	hand_peek_on = on
-	_peek_ribbons(on)
-	if not is_instance_valid(_hand_rise):
-		return
-	var to = Vector2(0, -hand_peek_px if on else 0.0)
-	if is_inside_tree() and effects_level() != "off" and not UITheme.reduced_motion:
-		var t = _hand_rise.create_tween()
-		Motion.prop(t, _hand_rise, "position", _hand_rise.position, to, HAND_PEEK_TIME, Motion.HOVER)
-	else:
-		_hand_rise.position = to
-
-# The name ribbons along the top of resting hand cards hide while the hand is risen (the cards show whole).
-func _peek_ribbons(up):
-	for w in hand_widgets:
-		var pk = w.get_node_or_null("HandPeek") if is_instance_valid(w) else null
-		if pk != null:
-			pk.set_meta("hand_up", up)
-			pk.visible = not up and not (w.is_hovered() if w.has_method("is_hovered") else false)
-
-# Whether the pointer is over the hand (its strip, or the risen cards above it): a redraw keeps the hand up.
-func _pointer_on_hand(holder) -> bool:
-	if not is_inside_tree() or not is_instance_valid(holder) or UITheme.touch:
-		return false
-	var r = holder.get_global_rect()
-	r = r.grow_side(SIDE_TOP, hand_peek_px)
-	return r.has_point(get_global_mouse_position())
-
-# How far the hand sits from its resting place now: up on your move, down while you wait.
-func hand_turn_offset() -> float:
-	if game == null or game.phase == "mulligan":
-		return 0.0
-	var down = UPRIGHT_TURN_DOWN if UITheme.upright else HAND_TURN_DOWN   # (upright: your row sits just under the hand)
-	if game.phase == "over" or watching:
-		return down
-	return -HAND_TURN_UP if game.priority == ME else down
-
 # How much taller the top and bottom margins are than the Automatic edge space gives (Settings > Display "Screen
 # edge space" Medium or Large, or a phone's own safe area): the battle page takes it out of the hand strip.
 const HAND_STRIP_MIN = 40
 const PHONE_HAND_CARD = Vector2(120, 168)       # the phone board's hand (on the 600 canvas: 160x224 on the PC scale)
 const PHONE_MULLIGAN_CARD = Vector2(140, 196)
 const PHONE_HAND_STRIP = 62
-func _extra_edge_height() -> int:
-	var plain = SettingsModel.edge_margins({"edge_margin": "auto"}, Rect2i(), Vector2i.ZERO, 1.0, UITheme.touch)
-	return max(0, edge_margins[1] + edge_margins[3] - plain[1] - plain[3])
-
-# The hand is fanned: cards overlap and tilt away from the centre.
-func _fill_hand(box):
-	var hand = game.players[ME]["hand"]
-	# the hand sits low, partly below the screen's edge, like cards held in front of you: a card under the pointer
-	# rises all the way out (HAND_LIFT) so it can be read in full
-	var holder = Control.new()
-	# phones: the table and bar need the height; a bigger "Screen edge space" (Medium, Large) comes out of the hand
-	# strip too, since the hand peeks out below the screen's edge anyway (since 0.50 the page was 10-26 px too tall)
-	var strip_h = PHONE_HAND_STRIP if UITheme.phone_battle else (84 if UITheme.touch else 96)
-	holder.custom_minimum_size = Vector2(0, max(HAND_STRIP_MIN - (8 if UITheme.phone_battle else 0), strip_h - _extra_edge_height()))
-	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	if UITheme.upright:
-		# upright: the hand lies whole under the table (the screen has the height), your row goes under it
-		holder.custom_minimum_size.y = PHONE_HAND_CARD.y + HAND_REST_Y + UPRIGHT_HAND_FOOT
-		holder.size_flags_vertical = Control.SIZE_FILL
-	box.add_child(holder)
-	# the hand stays risen through a redraw while the pointer is still on it (the old strip is laid out; the new is not yet)
-	var keep_peek = hand_peek_on and _pointer_on_hand(hand_holder)
-	hand_holder = holder
-	# the cards sit on one layer, so the whole hand can glide up as your move comes and down as it passes (astralab)
-	var rise = Control.new()
-	rise.name = "HandRise"
-	rise.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(rise)
-	_hand_rise = rise
-	var card_size = Vector2(134, 188) if game.phase != "mulligan" else Vector2(166, 233)
-	if UITheme.phone_battle:
-		card_size = PHONE_HAND_CARD if game.phase != "mulligan" else PHONE_MULLIGAN_CARD   # phones: bigger cards to read and tap
-	# astralab: with the pointer on the hand the whole hand rises to show the cards in full (the hovered one also
-	# lifts and grows); it sinks back once the pointer leaves
-	hand_peek_px = max(0.0, card_size.y - (holder.custom_minimum_size.y - HAND_REST_Y) - HAND_PEEK_GAP)
-	if game.phase == "mulligan" or game.phase == "over" or not keep_peek:
-		hand_peek_on = false
-	var peek_base = Vector2(0, -hand_peek_px if hand_peek_on else 0.0)
-	rise.position = peek_base
-	var now_shift = hand_turn_offset()
-	if game.phase != "mulligan" and now_shift != hand_turn_shift and is_inside_tree() and effects_level() != "off":
-		var gt = rise.create_tween()
-		Motion.prop(gt, rise, "position", peek_base + Vector2(0, hand_turn_shift - now_shift), peek_base, HAND_TURN_TIME, Motion.HOVER)
-	var avail = _table_w()
-	var n = hand.size()
-	# held cards overlap a little and fan out from the bottom edge (a deeper arc the more cards you hold);
-	# the card under the pointer comes to the front, so overlapping hides nothing you need
-	var max_step = card_size.x + 22.0 if game.phase == "mulligan" else 116.0   # the opening hand lies side by side
-	var step = max_step if n <= 1 else min(max_step, (avail - card_size.x - 20) / float(n - 1))
-	var total = card_size.x + step * max(0, n - 1)
-	var left = max(0.0, (avail - total) / 2.0)
-	var mid = (n - 1) / 2.0
-	var edge_marks = game.phase != "mulligan" and n >= 1 and _edgeplay_matters()
-	for i in range(n):
-		var id = hand[i]
-		var mark = "none"
-		var info = _with_power_fantasy(_card_info(id), ME)
-		if game.phase == "mulligan":
-			if mulligan_pick.has(i):
-				mark = "committed"
-		elif selected_hand == i:
-			mark = "selected"
-		elif game.can_play(ME, i) or game.needs_replace(ME, i):
-			mark = "playable"
-		var w = _card_widget(rise, info, mark, card_size, false, _on_hand.bind(i), CardView.details(game, ME, id))
-		var offset = i - mid
-		# while choosing a mulligan the hand is lifted to the middle of the empty table
-		var turn_shift = hand_turn_offset()
-		var rest_y = float(CENTRE_Y - card_size.y / 2 - TABLE_H) if game.phase == "mulligan" else HAND_REST_Y + turn_shift
-		var t = offset / max(1.0, mid)   # -1 at the left end of the fan, 1 at the right
-		# Realmsworn 2.0: astralab holds the hand as a flat, overlapping row (no fan)
-		var arc_drop = 0.0
-		var arc_turn = 0.0
-		w.position = Vector2(left + step * i, rest_y + t * t * arc_drop - (18 if mark == "selected" else 0))
-		w.rotation_degrees = t * arc_turn
-		w.pivot_offset = Vector2(card_size.x / 2, card_size.y)   # turn about the bottom middle, like a held fan
-		w.lift_home = w.position
-		w.lift_rot = w.rotation_degrees
-		# (a lifted card ends in the same place wherever the hand rests, so it always shows whole)
-		w.lift_by = _hand_lift() + turn_shift - hand_peek_px if game.phase != "mulligan" else 16.0
-		w.small_lift = game.phase == "mulligan"
-		w.gui_input.connect(_on_hand_input.bind(i, w))
-		w.mouse_entered.connect(sfx.bind("hover"))
-		if game.phase != "mulligan":
-			w.mouse_entered.connect(_on_hand_enter)
-			w.mouse_exited.connect(_on_hand_leave)
-		hand_widgets.append(w)
-		if mark == "none" and game.phase != "mulligan":
-			w.dim = true
-		if game.phase == "mulligan" and mulligan_pick.has(i):
-			w.add_child(TableMoments.SwapMark.new())   # a clear mark on each card going back
-		if edge_marks and (i == 0 or i == n - 1):
-			w.add_child(_edge_mark(card_size, i == 0))   # Edgeplay: these two are the edges of your hand
-		if game.phase != "mulligan" and not (UITheme.upright and step >= card_size.x * 0.8):
-			# the part above the screen's edge names the card (hidden while it is lifted and shows whole); the
-			# upright hand shows whole, so only a crowded one (cards mostly under the next) gets the name ribbons
-			var peek = HandPeek.new().setup(info, card_size, step + 4.0 if i < n - 1 else -1.0)
-			w.add_child(peek)
-	hand_turn_shift = hand_turn_offset()
-	if hand_peek_on:
-		_peek_ribbons(true)
-	if game.phase == "mulligan" and n > 0 and mulligan_shown != battle_serial:
-		# astralab's choice cards rise in: 0.34 s each, 28 px up, 0.9 -> 1 with a little overshoot, one after another
-		mulligan_shown = battle_serial
-		if is_inside_tree() and effects_level() == "full":
-			sfx("rise")
-			for i in range(hand_widgets.size()):
-				var w = hand_widgets[i]
-				var home = w.position
-				var mt = w.create_tween().set_parallel(true)
-				w.modulate.a = 0.0
-				w.pivot_offset = w.size / 2.0 if w.size.x > 0 else card_size / 2.0
-				Motion.prop(mt, w, "position", home + Vector2(0, 28), home, 0.34, Motion.CHOICE, 0.12 + i * 0.06)
-				Motion.prop(mt, w, "scale", Vector2.ONE * 0.9, Vector2.ONE, 0.34, Motion.CHOICE, 0.12 + i * 0.06)
-				mt.tween_property(w, "modulate:a", 1.0, 0.22).set_delay(0.12 + i * 0.06)
-				mt.chain().tween_callback(func(): if is_instance_valid(w): w.pivot_offset = Vector2(card_size.x / 2, card_size.y))
-	if game.phase == "mulligan" and n > 0:
-		# PoC layout: a big heading over the opening hand, a SWAP button under each card and who attacks first
-		var head = TableMoments.mulligan_heading(mulligan_pick.size())
-		var head_h = 80.0 if not UITheme.phone_battle else 62.0
-		head.position = Vector2(0, CENTRE_Y - card_size.y / 2 - TABLE_H - head_h - (22 if UITheme.phone_battle else 40))   # clear of a card lifted by the pointer
-		head.size = Vector2(avail, head_h)
-		holder.add_child(head)
-		var card_top = CENTRE_Y - card_size.y / 2 - TABLE_H
-		var bh = 36.0 if UITheme.phone_battle else 40.0
-		for i in range(n):
-			var b = TableMoments.swap_button(mulligan_pick.has(i))
-			b.name = "Swap%d" % i
-			b.position = Vector2(left + step * i + 6, card_top + card_size.y + 10)
-			b.size = Vector2(card_size.x - 12, bh)
-			b.pressed.connect(func():
-				sfx("click")
-				use_hand_card(i))
-			holder.add_child(b)
-		var first = TableMoments.first_line(game.first_attacker == ME)
-		first.position = Vector2(0, card_top + card_size.y + bh + 18)
-		first.size = Vector2(avail, 30)
-		holder.add_child(first)
-
-# ---------- highlighting ----------
-func _unit_name(uid):
-	var u = game.find_unit(uid)
-	return "" if u == null else game.card(u["card"])["name"]
-
-func _is_target(uid):
-	if selected_hand == -1:
-		return false
-	if _replacing() and replace_for["uid"] == -1:
-		return game.replace_options(ME).has(uid)
-	if _replacing() and uid == replace_for["uid"]:
-		return false
-	var data = game.card(game.players[ME]["hand"][selected_hand])
-	return game.target_options(ME, data, picked_targets.size()).has(uid) and not picked_targets.has(uid)
-
-func _in_combat(uid):
-	for a in game.attacks:
-		if a["attacker"] == uid or a["blocker"] == uid:
-			return true
-	return false
-
-func _unit_markers(u):
-	var uid = u["uid"]
-	var out = []
-	for a in game.attacks:
-		if a["attacker"] == uid:
-			out.append("ATTACKING" if a["blocker"] == -1 else "ATTACKING (blocked)")
-		if a["blocker"] == uid:
-			out.append("BLOCKING " + _unit_name(a["attacker"]))
-	if attack_group.has(uid):
-		out.append("WILL ATTACK")
-		if attack_group[uid] != -1:
-			out.append("challenges " + _unit_name(attack_group[uid]))
-	for key in blocks:
-		if blocks[key] == uid:
-			out.append("WILL BLOCK " + _unit_name(key))
-		if key == uid:
-			out.append("blocked by " + _unit_name(blocks[key]))
-	if _is_target(uid):
-		out.append("(replace this)" if _replacing() and replace_for["uid"] == -1 else "(valid target)")
-	if picked_targets.has(uid):
-		out.append("TARGET %d" % (picked_targets.find(uid) + 1))
-	for other in game.players[1 - u["owner"]]["board"]:
-		if game.rival_of(other) == u:
-			out.append("RIVAL of " + _unit_name(other["uid"]))
-	return out
-
-func _unit_mark(u, side):
-	var uid = u["uid"]
-	if selected_hand != -1:
-		if picked_targets.has(uid):
-			return "selected"
-		return "target" if _is_target(uid) else "none"
-	if selected_unit == uid:
-		return "selected"
-	var my_turn = game.phase != "mulligan" and game.phase != "over" and game.priority == ME
-	if my_turn and _defending() and side == FOE and selected_unit != -1 and _can_assign_block(selected_unit, uid):
-		return "target"
-	if _in_combat(uid) or attack_group.has(uid) or blocks.values().has(uid):
-		return "committed"
-	if not my_turn:
-		return "none"
-	if _defending():
-		return "playable" if side == ME and _can_block_any(u) else "none"
-	if game.can_attack(ME):
-		if side == ME:
-			return "playable" if game.can_be_attacker(u) else "none"
-		if selected_unit != -1 and _can_challenge(selected_unit, uid):
-			return "target"
-	return "none"
-
-func _can_assign_block(blocker_uid, attacker_uid):
-	var b = game.find_unit(blocker_uid)
-	var att = game.find_unit(attacker_uid)
-	if b == null or att == null:
-		return false
-	var open = false
-	for a in game.attacks:
-		if a["blocker"] == blocker_uid:
-			return false
-		if a["attacker"] == attacker_uid and not a["was_blocked"]:
-			open = true
-	return open and game.can_block(b, att)
-
-func _can_block_any(u):
-	for a in game.attacks:
-		if _can_assign_block(u["uid"], a["attacker"]):
-			return true
-	return false
-
-func _can_challenge(attacker_uid, enemy_uid):
-	return attack_group.has(attacker_uid) and can_pull(attacker_uid, enemy_uid)
-
-# Whether your unit could pull enemy_uid into blocking (it has Challenger or the enemy is Vulnerable, the enemy is
-# not Titanic and no other attacker of yours has already picked it). The unit need not be in the attack yet.
-func can_pull(attacker_uid, enemy_uid):
-	var a = game.find_unit(attacker_uid)
-	var d = game.find_unit(enemy_uid)
-	if a == null or d == null or a["owner"] != ME or d["owner"] != FOE or not game.can_be_pulled(d):
-		return false
-	for key in attack_group:
-		if key != attacker_uid and attack_group[key] == enemy_uid:
-			return false
-	return game.has_kw(a, "challenger") or game.has_kw(d, "vulnerable")
-
-# The enemies your unit could pull into blocking right now.
-func challenge_targets(attacker_uid):
-	var out = []
-	for d in game.players[FOE]["board"]:
-		if can_pull(attacker_uid, d["uid"]):
-			out.append(d["uid"])
-	return out
 
 const CHALLENGE_HINT = "Pick who it challenges: tap a glowing enemy (or drag your attacker onto it). Tap your attacker again to take it out."
-
-# After your unit joins the attack: a unit that can pull an enemy in stays picked, so the next tap on an enemy
-# (or the targeting arrow) chooses who it challenges.
-func _offer_challenge(uid):
-	if attack_group.has(uid) and attack_group[uid] == -1 and not challenge_targets(uid).is_empty():
-		selected_unit = uid
-		message = CHALLENGE_HINT
-	else:
-		selected_unit = -1
-
-# ---------- drag to play and the targeting arrow (aim_layer.gd) ----------
-func _on_hand_input(event, i, w):
-	if aim == null or watching or game == null or game.phase == "mulligan" or game.priority != ME or _my_choice():
-		return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			aim.press(i, w, event.global_position)
-		elif aim.dragging:
-			w.accept_event()   # a drop is not also a click
-			var act = aim.release(event.global_position)
-			if not act.is_empty() and act.has("target") and game.target_specs(game.card(game.players[ME]["hand"][i])).size() > 1:
-				# a card with more picks: the drop makes the first one, the rest are clicked
-				selected_hand = i
-				selected_unit = -1
-				picked_targets = []
-				_pick_target(act["target"])
-			elif not act.is_empty():
-				_do(act)
-		else:
-			aim.pressing = false
-	elif event is InputEventMouseMotion and aim.pressing:
-		aim.motion(event.global_position)
-
-# What a dragged hand card does: {} when it can't be played now.
-func drag_plan(i):
-	if game == null or i >= game.players[ME]["hand"].size() or not game.can_play(ME, i):
-		return {}
-	var data = game.card(game.players[ME]["hand"][i])
-	if game.needs_target(data):
-		var options = game.target_options(ME, data)
-		return {"targeted": true, "valid": func(uid): return options.has(uid)}
-	return {"targeted": false, "valid": func(_uid): return false}
-
-func hand_top():
-	return hand_holder.get_global_rect().position.y + 10 if is_instance_valid(hand_holder) else 600.0
-
-func drop_zone():
-	var row = board_rows[ME]
-	if is_instance_valid(row) and is_instance_valid(row.get_parent()):
-		return row.get_parent().get_global_rect()
-	return Rect2()
 
 # What a hand card would do if played now (on target uid, or -1 for none): CombatPreview.predict_play, cached
 # per card and target until the battle changes. Drawn by aim_layer.gd while you aim or drag the card.
 var _play_preview_key = ""
 var _play_preview = {}
 var _play_preview_game = null
-func play_preview(index, target = -1):
-	if game == null or watching or index < 0:
-		return {}
-	var key = "%d:%d:%d:%s" % [game.history.size(), index, target, str(picked_targets)]
-	if key != _play_preview_key or not is_same(_play_preview_game, game):
-		_play_preview_key = key
-		_play_preview_game = game
-		var act = {"type": "play", "player": ME, "index": index}
-		if target != -1:
-			act["target"] = target
-		_play_preview = {}
-		var picks = game.target_specs(game.card(game.players[ME]["hand"][index])).size() if index < game.players[ME]["hand"].size() else 0
-		if picks > 1:
-			# a multi-target card shows its outcome once the last pick is aimed at
-			var all = (picked_targets if index == selected_hand else []) + [target]
-			if target != -1 and all.size() == picks:
-				act["target"] = all[0]
-				act["targets"] = all
-				_play_preview = CombatPreview.predict_play(game, ME, act)
-		else:
-			_play_preview = CombatPreview.predict_play(game, ME, act)
-	return _play_preview
-
-# Where the targeting arrow starts and which targets it snaps to: {} for no arrow.
-func aim_source():
-	if game == null or watching or game.priority != ME or game.phase == "over":
-		return {}
-	if selected_hand != -1 and selected_hand < hand_widgets.size():
-		return {"from": hand_widgets[selected_hand], "valid": _is_target}
-	if selected_unit == -1 or not unit_widgets.has(selected_unit):
-		return {}
-	var valid = Callable()
-	if _defending():
-		valid = func(uid): return _can_assign_block(selected_unit, uid)
-	elif game.can_attack(ME) and attack_group.has(selected_unit):
-		valid = func(uid): return _can_challenge(selected_unit, uid)
-	else:
-		return {}
-	for u in game.players[FOE]["board"]:
-		if valid.call(u["uid"]):
-			return {"from": unit_widgets[selected_unit], "valid": valid}
-	return {}
-
-# ---------- input ----------
-func _on_inspect(text):
-	inspect_text = text
-	if is_instance_valid(inspect_label):
-		inspect_label.text = text
-
-func _on_hand(i):
-	if hand_tap_shows_card():
-		open_hand_card(i)
-		return
-	use_hand_card(i)
-
-# With the touch layout a tap on a card in your hand opens it in the full card view, with PLAY when you can play it
-# (Thomas, 0.40 phone playtest; Settings > Controls "Tapping a card in your hand"). Dragging a card onto the table
-# still plays it at once; the opening hand and a card already picked for targets keep their taps.
-func hand_tap_shows_card() -> bool:
-	if not UITheme.touch or game == null or watching or game.phase in ["mulligan", "over"] or selected_hand != -1:
-		return false
-	return str(SettingsModel.value(profile.get("settings", {}), "hand_tap")) == "details"
-
-# Opens hand card i in the full card view. Returns the view (null when it can't open).
-func open_hand_card(i) -> Variant:
-	if game == null or i < 0 or i >= game.players[ME]["hand"].size():
-		return null
-	var info = hand_widgets[i].info if i < hand_widgets.size() and is_instance_valid(hand_widgets[i]) else _with_power_fantasy(_card_info(game.players[ME]["hand"][i]), ME)
-	return open_card_zoom(info, hand_action(i))
-
-# The full card view's button for hand card i: PLAY when it can be played now (or replace a unit on a full board).
-func hand_action(i) -> Dictionary:
-	if game == null or watching or game.priority != ME or _my_choice() or game.phase in ["mulligan", "over"]:
-		return {}
-	if not (game.can_play(ME, i) or game.needs_replace(ME, i)):
-		return {}
-	var id = game.players[ME]["hand"][i]
-	var serial = battle_serial
-	return {"text": "PLAY", "call": func():
-		# the hand may have changed while the view was open (it can't during your own move, but be safe)
-		if game != null and serial == battle_serial and i < game.players[ME]["hand"].size() and game.players[ME]["hand"][i] == id:
-			use_hand_card(i)}
-
-func use_hand_card(i):
-	message = ""
-	if game.phase == "mulligan":
-		if mulligan_pick.has(i):
-			mulligan_pick.erase(i)
-		else:
-			mulligan_pick.append(i)
-	elif selected_hand == i:
-		selected_hand = -1
-		picked_targets = []
-	elif game.can_play(ME, i):
-		replace_for = {}
-		if game.needs_target(game.card(game.players[ME]["hand"][i])):
-			selected_hand = i
-			selected_unit = -1
-			picked_targets = []
-		else:
-			_do({"type": "play", "player": ME, "index": i})
-			return
-	elif game.needs_replace(ME, i):
-		# A full board: pick one of your own units or landmarks to obliterate for the new card.
-		selected_hand = i
-		selected_unit = -1
-		replace_for = {"hand": i, "uid": -1}
-		message = "Your board is full: choose an ally or landmark to replace."
-	else:
-		selected_hand = -1
-		message = game.why_not_playable(ME, i)
-	_refresh()
-
-func _on_unit(uid, side):
-	if game.phase == "over" or game.phase == "mulligan" or game.priority != ME:
-		return
-	message = ""
-	if selected_hand != -1:
-		_pick_target(uid)
-		return
-	if _defending():
-		_click_blocking(uid, side)
-	elif game.can_attack(ME):
-		_click_attacking(uid, side)
-	_refresh()
-
-func _on_landmark(uid):
-	if game.phase == "over" or game.priority != ME or selected_hand == -1:
-		return
-	message = ""
-	_pick_target(uid)
-
-func _replacing():
-	return selected_hand != -1 and replace_for.get("hand", -2) == selected_hand
-
-func _pick_target(uid):
-	if _replacing() and replace_for["uid"] == -1:
-		if not game.replace_options(ME).has(uid):
-			message = "Choose one of your own units or landmarks to replace."
-		elif game.needs_target(game.card(game.players[ME]["hand"][selected_hand])):
-			replace_for["uid"] = uid
-			message = "Now choose a target."
-		else:
-			_do({"type": "play", "player": ME, "index": selected_hand, "replace": uid})
-			return
-		_refresh()
-	elif _is_target(uid):
-		var picks = game.target_specs(game.card(game.players[ME]["hand"][selected_hand])).size()
-		var act = {"type": "play", "player": ME, "index": selected_hand, "target": uid}
-		if _replacing():
-			act["replace"] = replace_for["uid"]
-		if picks <= 1:
-			_do(act)
-			return
-		picked_targets.append(uid)
-		if picked_targets.size() >= picks:
-			var all = picked_targets.duplicate()
-			act["target"] = all[0]
-			act["targets"] = all
-			_do(act)
-		else:
-			_refresh()
-	else:
-		message = "That is not a valid target."
-		_refresh()
-
-func _click_blocking(uid, side):
-	if side == ME:
-		# Clicking an assigned blocker again removes its block.
-		for key in blocks.keys():
-			if blocks[key] == uid:
-				blocks.erase(key)
-				selected_unit = -1
-				return
-		if _can_block_any(game.find_unit(uid)):
-			selected_unit = uid
-		else:
-			selected_unit = -1
-			message = "That unit can't block any of these attackers."
-	elif selected_unit != -1:
-		if _can_assign_block(selected_unit, uid):
-			blocks[uid] = selected_unit
-			selected_unit = -1
-		else:
-			message = "That unit can't block this attacker."
-
-# Your unit: the first tap sends it into the attack (and a Challenger stays picked so the next tap on an enemy
-# challenges it); tapping an attacker that is not picked picks it again to change its challenge, tapping the picked
-# one takes it out of the attack. An enemy: challenged by the picked attacker; tapping its challenged enemy again
-# lets that enemy go.
-func _click_attacking(uid, side):
-	if side == ME:
-		if attack_group.has(uid):
-			if selected_unit != uid and not challenge_targets(uid).is_empty():
-				selected_unit = uid
-				message = CHALLENGE_HINT
-			else:
-				attack_group.erase(uid)
-				selected_unit = -1
-		elif game.can_be_attacker(game.find_unit(uid)):
-			attack_group[uid] = -1
-			selected_unit = uid
-			if not challenge_targets(uid).is_empty():
-				message = CHALLENGE_HINT
-	elif selected_unit != -1:
-		if attack_group.get(selected_unit, -1) == uid:
-			attack_group[selected_unit] = -1
-			message = "%s no longer challenges %s." % [_unit_name(selected_unit), _unit_name(uid)]
-		elif _can_challenge(selected_unit, uid):
-			attack_group[selected_unit] = uid
-			message = "%s challenges %s." % [_unit_name(selected_unit), _unit_name(uid)]
-			selected_unit = -1
-		else:
-			message = "Only a Challenger can pull that enemy into blocking."
-
-func _on_confirm_mulligan():
-	# the swapped cards fly back into the deck as the new ones come in (flow_fx.gd)
-	_mulligan_out = []
-	var hand = game.players[ME]["hand"]
-	for i in mulligan_pick:
-		if i < hand_widgets.size() and i < hand.size() and is_instance_valid(hand_widgets[i]):
-			_mulligan_out.append({"card": hand[i], "rect": hand_widgets[i].get_global_rect()})
-	_do({"type": "mulligan", "player": ME, "indices": mulligan_pick})
-
-func _on_confirm_blocks():
-	_do({"type": "block", "player": ME, "blocks": blocks})
-
-func _on_pass():
-	_do({"type": "pass", "player": ME})
-
-func _on_select_all():
-	for u in game.players[ME]["board"]:
-		if game.can_be_attacker(u) and not attack_group.has(u["uid"]):
-			attack_group[u["uid"]] = -1
-	message = ""
-	_refresh()
-
-func _on_clear():
-	selected_hand = -1
-	picked_targets = []
-	selected_unit = -1
-	attack_group = {}
-	blocks = {}
-	message = ""
-	_refresh()
-
-func _on_attack():
-	var list = []
-	for uid in attack_group:
-		list.append({"attacker": uid, "challenge": attack_group[uid]})
-	_do({"type": "attack", "player": ME, "attackers": list})
 
 # ---------- dev tools (screenshots, animation demos) ----------
 # The scenarios live in src/dev/screen_scenarios.gd, loaded only when a tool asks for one.

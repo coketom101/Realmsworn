@@ -119,7 +119,10 @@ func test_phone_board_hand_icons_and_auto_pass():
 	check(bar != null and bar.find_children("AutoPass", "", true, false).size() == 1, "AUTO PASS sits in the top bar")
 	sizes = ui.hand_widgets.filter(func(w): return is_instance_valid(w)).map(func(w): return w.custom_minimum_size)
 	check(not sizes.is_empty() and sizes.all(func(v): return v == ui.PHONE_HAND_CARD), "hand cards at the phone size")
-	check(ui._hand_lift() >= ui.PHONE_HAND_CARD.y - ui.PHONE_HAND_STRIP, "a lifted hand card rises far enough to show whole")
+	# With no fight on, the lanes fold and the hand strip takes their height (whole cards show at rest).
+	var strip = ui.PHONE_HAND_STRIP + (2.0 * (ui.PHONE_TABLE["lane"] - ui.PHONE_FOLDED_LANE) if ui.lanes_folded else 0.0)
+	check(ui.lanes_folded and ui.LANE_H == ui.PHONE_FOLDED_LANE, "the lanes fold while no fight is on")
+	check(ui._hand_lift() >= ui.PHONE_HAND_CARD.y - strip, "a lifted hand card rises far enough to show whole")
 	_phone(ui, false)
 	ui.start_game("base:enc_hours", 7)
 	ui._on_confirm_mulligan()

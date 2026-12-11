@@ -3016,6 +3016,10 @@ const PC_TABLE = {"enemy_hand": 30, "back": 141, "lane": 147, "gap": 6, "sep": 4
 # the redraw 1-2 ms)
 const PHONE_TABLE = {"enemy_hand": 18, "back": 106, "lane": 104, "gap": 3, "sep": 0,
 		"board_card": Vector2(126, 92), "lane_card": Vector2(156, 96)}
+# Sideways phone board (UI pass 9): while no fight is on, the two lanes fold to this height and the hand strip below
+# gets what they give up, so the resting hand shows its cards instead of a strip of names (battle_screen._fold_lanes)
+const PHONE_FOLDED_LANE = 52
+var lanes_folded = false
 const PHONE_RING = 112.0     # the phone board's round button (132 on the PC table)
 const PHONE_PROMPT_H = 58    # ...and three prompt lines under it instead of four
 

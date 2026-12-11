@@ -500,7 +500,10 @@ func _draw_tile():
 	if MARK_COLORS.has(mark):
 		var glow = UITheme.mark_color(mark)
 		for i in range(4):
-			draw_style_box(_rounded(Color(glow, 0.12 + 0.09 * i), Color(0, 0, 0, 0), 0, radius + 4), frame_r.grow(8 - i * 2))
+			# a ring only (border as wide as the grow): the card covers the inside, so filled boxes painted four
+			# card-sized layers nobody sees (UI pass 9: whole hand cards on phones made that cost show)
+			var g = 8 - i * 2
+			draw_style_box(_rounded(Color(0, 0, 0, 0), Color(glow, 0.12 + 0.09 * i), g, radius + 4), frame_r.grow(g))
 	draw_style_box(_rounded(Color(0, 0, 0, 0.5), Color(0, 0, 0, 0), 0, radius + 2), Rect2(frame_r.position + Vector2(2, 4), frame_r.size))
 	draw_style_box(_rounded(Color("#0a0f26"), Color(0, 0, 0, 0), 0, radius), frame_r)
 	var art = frame_r.grow(-3.0 * s)
@@ -1924,6 +1927,7 @@ static func _rounded(bg, border, width, radius):
 	s.set_border_width_all(width)
 	s.set_corner_radius_all(radius)
 	s.anti_aliasing = true
+	s.draw_center = bg.a > 0.0   # a ring with a see-through middle paints no middle (same look, less fill)
 	_boxes[key] = s
 	return s
 

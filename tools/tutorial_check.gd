@@ -480,6 +480,16 @@ func _settings_tick():
 			settings_step = 2
 			later(30)
 		2:
+			# a phone's page may need a scroll to reach the tours, as a player would do
+			var tour_b = find("Tour_adventure_setup")
+			var sc = tour_b.get_parent() if tour_b != null else null
+			while sc != null and not (sc is ScrollContainer):
+				sc = sc.get_parent()
+			if sc != null:
+				sc.ensure_control_visible(tour_b)
+			settings_step = 21
+			later(10)
+		21:
 			check(find("TutorialButtons") != null and on_screen(find("Tour_adventure_setup")), "Settings > Tutorial has the tour and Start over")
 			shot("08_settings")
 			tap("Tour_adventure_setup")

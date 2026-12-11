@@ -63,6 +63,9 @@ LOSSLESS_KINDS = {"keywords"}
 MOBILE_WIDTH = {"cards": 184, "relics": 240, "powers": 160, "items": 224, "adventures": 960, "backgrounds": 1280,
                 "regions": 960, "region_crests": 256, "pets": 768,
                 "maps": 1280}
+# Story event scenes (2026-12-11, tools/art/event_scenes.py: 95 paintings, 960 wide in git) are page backdrops on
+# phones; 768 wide keeps them at about 3.6 MB in the pack (960 would be 5.5 MB).
+MOBILE_WIDTH["scenes"] = 768
 WEBP_QUALITY = 50          # Godot's lossy import quality is WEBP_QUALITY / 100
 PACK_IMAGE_LIMIT = 640
 # Art kinds that stay inside the APK when the art is split out (small, and the keyword boxes need them).

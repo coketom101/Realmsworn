@@ -10,7 +10,7 @@
    "story": true,
    "event": {
     "text": "A court of thorns holds a feast in your honour. The food is very good. The hosts are very hungry.",
-    "art": "region:reign_of_torment_2",
+    "art": "astra_torment:story_thorned_court",
     "options": [
      {
       "label": "Feast (lose 2 maximum Nexus health: a rare relic and 40 gold)",
@@ -79,7 +79,7 @@
    "story": true,
    "event": {
     "text": "The enemy kept prisoners. Their chains broke when the enemy fell.",
-    "art": "region:reign_of_torment_3",
+    "art": "astra_torment:story_road_chains",
     "options": [
      {
       "label": "Free them (a support champion joins you)",

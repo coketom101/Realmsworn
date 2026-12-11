@@ -12,8 +12,6 @@ var parts = {}      # "foe_back", "foe_lane", "my_lane", "my_back", "line": the 
 var phone = false
 var turn_glow = 0.0   # 0..1: your back row glows while it is your move
 
-const SLATE = Color(0.25, 0.27, 0.30)
-const SHELF = Color(0.15, 0.16, 0.18)
 const BRONZE = Color("#7a5a2c")
 const BRONZE_DARK = Color("#2a1d0d")
 const GOLD = Color("#d9ad5c")
@@ -76,80 +74,85 @@ func _bar(a: Vector2, b: Vector2):
 	draw_line(a, b, GOLD.darkened(0.15), w)
 	draw_line(a + Vector2(0, -w * 0.3), b + Vector2(0, -w * 0.3), Color(GOLD_LIGHT, 0.55), 1.0)
 
-# A back row: a stone shelf sunk into the table, a bevelled bronze edge, your own shelf lit faintly blue on your move.
+# A back row (UI review 2026-12-11, "arena" look): a tinted pane of dark glass over the region's painting rather than
+# an opaque stone shelf, with a thin bronze-and-gold rim, a shade along its inner edge and, on your move, a soft
+# blue glow. One rounded box and a few lines: as cheap as the stone it replaced.
 func _shelf(r: Rect2, mine: bool):
 	var box = StyleBoxFlat.new()
-	box.bg_color = Color(SHELF, 0.86)
-	box.set_corner_radius_all(6)
+	box.bg_color = Color(0.035, 0.045, 0.085, 0.62)
+	box.set_corner_radius_all(8)
 	var own = parts.get("my_back" if mine else "foe_back")
 	var rim = BRONZE
 	if own != null and is_instance_valid(own) and "tint" in own:
 		rim = BRONZE.lerp(own.tint, 0.65 if UITheme.sweetheart else 0.18)   # the board look you wear tints the rim (Girlfriend mode: pink)
-	box.border_color = Color(rim, 0.95)
+	box.border_color = Color(rim.lightened(0.15), 0.9)
 	box.set_border_width_all(2)
 	draw_style_box(box, r)
-	# inner shade along the top edge (the shelf is sunk) and a light line along the bottom
-	for i in range(6):
-		draw_line(r.position + Vector2(4, 3 + i), Vector2(r.end.x - 4, r.position.y + 3 + i), Color(0, 0, 0, 0.16 - i * 0.025), 1.0)
-	draw_line(Vector2(r.position.x + 6, r.end.y - 3), Vector2(r.end.x - 6, r.end.y - 3), Color(GOLD_LIGHT, 0.12), 1.0)
-	_stone(r.grow(-4), 4 if mine else 3, 0.05)
+	# the side that faces away from the centre line is darker (depth), and a thin gold line runs inside the rim
+	var far_y = r.end.y if mine else r.position.y
+	var dir = -1.0 if mine else 1.0
+	for i in range(10):
+		var y = far_y + dir * (3 + i * 2)
+		draw_line(Vector2(r.position.x + 6, y), Vector2(r.end.x - 6, y), Color(0, 0, 0, 0.12 - i * 0.012), 2.0)
+	draw_rect(r.grow(-4), Color(GOLD, 0.16), false, 1.0)
 	if mine and turn_glow > 0.0:
 		var glow = StyleBoxFlat.new()
-		glow.bg_color = Color(0.3, 0.55, 1.0, 0.06 * turn_glow)
-		glow.set_corner_radius_all(6)
-		glow.border_color = Color(0.4, 0.65, 1.0, 0.45 * turn_glow)
+		glow.bg_color = Color(0.3, 0.55, 1.0, 0.07 * turn_glow)
+		glow.set_corner_radius_all(8)
+		glow.border_color = Color(0.45, 0.7, 1.0, 0.55 * turn_glow)
 		glow.set_border_width_all(2)
 		draw_style_box(glow, r.grow(-3))
 
-# The field's slate: lighter in the middle, cracked flagstones drawn faintly over it.
+# The field (both attack lanes): dark glass that lets the painting show, darkest at the frame and lifting towards
+# the centre line, where each side's lane takes a faint glow of its colour (the enemy's ember, your blue). Drawn as
+# a handful of gradient quads (vertex colours), no textures and no shader.
 func _field(r: Rect2):
-	draw_rect(r, Color(SLATE, 0.88))
-	var c = r.get_center()
-	var s = r.size * 0.55
-	draw_rect(Rect2(c - s / 2.0, s), Color(0.6, 0.66, 0.75, 0.05))   # one lighter patch in the middle (no stacked layers: fill rate)
-	_stone(r, 7, 0.09)
+	var cy = r.get_center().y
+	var line = rect_of("line")
+	if line.size.x > 0:
+		cy = line.get_center().y
+	# each half lifts from the frame towards the centre line, where it takes its side's colour (the enemy's ember,
+	# your blue): two quads in all, so the field costs no more fill than the slate it replaced
+	var edge = Color(0.02, 0.03, 0.06, 0.74)
+	var foe_mid = Color(0.13, 0.08, 0.11, 0.48)
+	var my_mid = Color(0.06, 0.10, 0.19, 0.48)
+	_grad(Rect2(r.position, Vector2(r.size.x, cy - r.position.y)), edge, foe_mid)
+	_grad(Rect2(Vector2(r.position.x, cy), Vector2(r.size.x, r.end.y - cy)), my_mid, edge)
+	# side shades so the field reads as a sunk arena, not a flat sheet
+	var sw = min(r.size.x * 0.1, 120.0)
+	_hgrad(Rect2(r.position.x, r.position.y, sw, r.size.y), Color(0, 0, 0, 0.3), Color(0, 0, 0, 0.0))
+	_hgrad(Rect2(r.end.x - sw, r.position.y, sw, r.size.y), Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.3))
+	# the centre seam: a soft gold light either side of the bar (the bar itself is drawn by _frame/_bar)
+	_grad(Rect2(r.position.x, cy - 14.0, r.size.x, 14.0), Color(GOLD_LIGHT, 0.0), Color(GOLD_LIGHT, 0.16))
+	_grad(Rect2(r.position.x, cy, r.size.x, 14.0), Color(GOLD_LIGHT, 0.16), Color(GOLD_LIGHT, 0.0))
+	# a faint ring in the middle of the arena (a duelling circle), two arcs only
+	var c = Vector2(r.get_center().x, cy)
+	var rad = min(r.size.y * 0.42, r.size.x * 0.2)
+	draw_arc(c, rad, 0, TAU, 64, Color(GOLD_LIGHT, 0.07), 2.0, true)
+	draw_arc(c, rad * 0.72, 0, TAU, 48, Color(GOLD_LIGHT, 0.045), 1.0, true)
 
-# Faint flagstone joints and a few cracks, the same for a table every time (seeded by its size).
-func _stone(r: Rect2, rows: int, alpha: float):
-	if r.size.x < 20 or r.size.y < 20:
+# A vertical gradient quad: `top` colour at the top edge, `bottom` at the bottom.
+func _grad(r: Rect2, top: Color, bottom: Color):
+	if r.size.x <= 0 or r.size.y <= 0:
 		return
-	var rng = RandomNumberGenerator.new()
-	rng.seed = int(r.size.x) * 31 + int(r.size.y)
-	var row_h = r.size.y / rows
-	for j in range(1, rows):
-		var y = r.position.y + row_h * j + rng.randf_range(-3, 3)
-		draw_line(Vector2(r.position.x, y), Vector2(r.end.x, y), Color(0, 0, 0, alpha * 1.6), 1.0)
-		draw_line(Vector2(r.position.x, y + 1), Vector2(r.end.x, y + 1), Color(1, 1, 1, alpha * 0.5), 1.0)
-	for j in range(rows):
-		var x = r.position.x + rng.randf_range(20, 120)
-		while x < r.end.x - 10:
-			var y0 = r.position.y + row_h * j
-			draw_line(Vector2(x, y0), Vector2(x, y0 + row_h), Color(0, 0, 0, alpha * 1.4), 1.0)
-			x += rng.randf_range(90, 210) * (0.6 if phone else 1.0)
-	for k in range(int(r.size.x / 160)):
-		var p = r.position + Vector2(rng.randf() * r.size.x, rng.randf() * r.size.y)
-		var dir = Vector2.from_angle(rng.randf() * TAU)
-		var pts = PackedVector2Array([p])
-		for s in range(4):
-			p += dir.rotated(rng.randf_range(-0.7, 0.7)) * rng.randf_range(8, 22)
-			if not r.has_point(p):
-				break
-			pts.append(p)
-		if pts.size() > 1:
-			draw_polyline(pts, Color(0, 0, 0, alpha * 2.0), 1.0, true)
+	var pts = PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
+	draw_polygon(pts, PackedColorArray([top, top, bottom, bottom]))
+
+# A horizontal gradient quad: `left` colour at the left edge, `right` at the right.
+func _hgrad(r: Rect2, left: Color, right: Color):
+	if r.size.x <= 0 or r.size.y <= 0:
+		return
+	var pts = PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
+	draw_polygon(pts, PackedColorArray([left, right, right, left]))
 
 # The frame round the field: a dark outer band, a bronze band with a gold rod in it, a bright inner line, square
 # corner pieces and a gold medallion where the centre bar meets each side.
 func _frame(r: Rect2, cy: float):
-	var t = 7.0 if phone else 10.0
+	var t = 5.0 if phone else 7.0
 	var o = r.grow(t)
 	var bands = [[o, BRONZE_DARK, t], [r.grow(t * 0.6), BRONZE, t * 0.45], [r.grow(t * 0.35), GOLD.darkened(0.1), 2.0], [r.grow(1), Color(GOLD_LIGHT, 0.45), 1.0]]
 	for b in bands:
 		_rect_line(b[0].grow(-b[2] / 2.0) if b[0] == o else b[0], b[1], b[2])
-	# inner shadow on the slate along the frame
-	for i in range(8):
-		var c = Color(0, 0, 0, 0.22 - i * 0.027)
-		_rect_line(r.grow(-1 - i), c, 1.0)
 	var cs = t * 2.2
 	for p in [o.position, Vector2(o.end.x, o.position.y), o.end, Vector2(o.position.x, o.end.y)]:
 		_corner(p, cs)

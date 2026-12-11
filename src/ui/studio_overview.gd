@@ -10,7 +10,8 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
 const StudioModel = preload("res://src/studio/studio_model.gd")
 
-const TILE = 52          # region, pack, subtype and keyword tiles
+const TILE = 52          # region and keyword icon tiles
+const KEYWORD_CELL = Vector2(76, 84)   # a keyword: its icon with its name under it
 const TILE_GAP = 8
 const TOP_H = 236        # the first row of panels
 const DETAIL_W = 300
@@ -178,11 +179,12 @@ func build(page):
 	for r in d["regions"]:
 		_tile(g, "hex", "region", r["id"], "", r["name"] + "\n%d champions, %d cards" % [r["champions"], r["cards"]])
 	g = _tile_panel(top, "Packs", d["packs"].size(), "OverPacks")
+	# packs and subtypes by their full names (UI review 2026-12-11: "RE", "OE", "ACO", "ALI" told a reader nothing)
 	for p in d["packs"]:
-		_tile(g, "circle", "pack", p["id"], p["initials"], p["name"])
+		_tile(g, "pill", "pack", p["id"], p["name"], p["name"])
 	g = _tile_panel(top, "Subtypes", d["subtypes"].size(), "OverSubtypes")
 	for s in d["subtypes"]:
-		_tile(g, "trap", "subtype", s["id"], s["initials"], s["name"])
+		_tile(g, "pill", "subtype", s["id"], s["name"], s["name"])
 	_yours_panel(top, d)
 	var bottom = HBoxContainer.new()
 	bottom.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -197,7 +199,9 @@ func build(page):
 	g.add_child(add)
 	for k in d["keywords"]:
 		var tip = k["name"] + ("\n" + k["text"] if k["text"] != "" else "") + "\nFrom " + k["pack_name"]
-		_tile(g, "square", "keyword", k["id"], "", tip)
+		var kt = _tile(g, "square", "keyword", k["id"], "", tip)
+		kt.caption = str(k["name"])   # its name under the icon: a wall of 300 icons can't be read by tooltips alone
+		kt.custom_minimum_size = Vector2(KEYWORD_CELL.x, KEYWORD_CELL.y)
 	var words = _panel(bottom, "Effect words", d["words"].size(), "OverWords", 1.15)
 	var flow = HFlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -276,6 +280,8 @@ func _tile(parent, shape, what, id, text, tip):
 	t.name = "%s_%s" % [what.capitalize(), str(id).replace(":", "_").replace(" ", "_")]
 	t.tooltip_text = tip
 	t.set_meta("sfx", "select")
+	if shape == "pill":
+		t.custom_minimum_size = Vector2(Tile.pill_width(text), 30)
 	if what == "keyword":
 		t.icon_path = ArtFolder.keyword_icon(id)
 	t.pressed.connect(pick.bind(what, str(id)))
@@ -398,6 +404,7 @@ class Tile extends Button:
 	var what = ""
 	var id = ""
 	var label = ""
+	var caption = ""   # a name drawn under a square tile's icon (keywords)
 	var icon_path = ""
 	var big = false
 	var owner_page = null
@@ -416,6 +423,20 @@ class Tile extends Button:
 		var c = size / 2.0
 		var r = min(size.x, size.y) / 2.0 - 2.0
 		match shape:
+			"pill":
+				var sb = StyleBoxFlat.new()
+				sb.bg_color = Color("#0f1538") if not on else Color("#232a5c")
+				sb.border_color = rim
+				sb.set_border_width_all(1)
+				sb.set_corner_radius_all(int(size.y / 2))
+				sb.anti_aliasing = true
+				draw_style_box(sb, Rect2(Vector2(1, 1), size - Vector2(2, 2)))
+				var f = UITheme.display(600, 0)
+				if f == null:
+					f = ThemeDB.fallback_font
+				var sz = f.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, PILL_FONT)
+				draw_string(f, Vector2((size.x - sz.x) / 2.0, size.y / 2.0 + PILL_FONT * 0.36), label, HORIZONTAL_ALIGNMENT_LEFT, -1, PILL_FONT,
+					Color("#f6ecd0") if on else Color("#d8dcea"))
 			"hex":
 				CardWidget.region_badge(self, c, r * 0.92, id)
 				if on:
@@ -440,6 +461,10 @@ class Tile extends Button:
 				_text(c, label, int(r * (0.42 if label.length() > 2 else 0.5)))
 			_:
 				var box = Rect2(Vector2(2, 2), size - Vector2(4, 4))
+				if caption != "":   # the icon in a square at the top, the name under it
+					var side = min(size.x, size.y - 22.0)
+					box = Rect2(Vector2((size.x - side) / 2.0 + 2, 2), Vector2(side - 4, side - 4))
+					_caption(caption, size.y - 6.0)
 				var sb = StyleBoxFlat.new()
 				sb.bg_color = Color("#0f1538") if not on else Color("#1c2250")
 				sb.border_color = rim
@@ -450,10 +475,28 @@ class Tile extends Button:
 				if _tex == null and icon_path != "":
 					_tex = CardWidget.texture(icon_path)
 				if _tex != null:
-					var inset = size.x * 0.16
-					draw_texture_rect(_tex, Rect2(Vector2(inset, inset), size - Vector2(inset, inset) * 2), false)
+					var inset = box.size.x * 0.16
+					draw_texture_rect(_tex, Rect2(box.position + Vector2(inset, inset), box.size - Vector2(inset, inset) * 2), false)
 				else:
 					_text(c, label if label != "" else "?", int(r * 0.6))
+	const PILL_FONT = 12
+	static func pill_width(t: String) -> float:
+		var f = UITheme.display(600, 0)
+		if f == null:
+			f = ThemeDB.fallback_font
+		return ceil(f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, PILL_FONT).x) + 24.0
+	# A keyword's name under its icon: shrunk to fit the cell, else cut with "…".
+	func _caption(t: String, base_y: float):
+		var f = ThemeDB.fallback_font
+		var fs = 11
+		while fs > 9 and f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > size.x - 2:
+			fs -= 1
+		var shown = t
+		while shown.length() > 1 and f.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > size.x - 2:
+			shown = shown.substr(0, shown.length() - 2).strip_edges() + "…"
+		var w = f.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(f, Vector2((size.x - w) / 2.0, base_y), shown, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
+			Color("#f6ecd0") if is_picked() else Color("#c4cae0"))
 	func _text(c, t, fsize):
 		var f = UITheme.display(700, 0)
 		if f == null:

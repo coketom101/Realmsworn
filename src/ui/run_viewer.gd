@@ -124,7 +124,7 @@ func open(main_ui, first_tab = "deck"):
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var veil = ColorRect.new()
-	veil.color = Color(0.01, 0.015, 0.04, 0.97)
+	veil.color = Color(0.015, 0.02, 0.05, 1.0)   # opaque: at 0.97 the map, its chip and zoom buttons ghosted through (UI review 2026-12-11)
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(veil)

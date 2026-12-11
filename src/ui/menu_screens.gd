@@ -1184,14 +1184,17 @@ func _champion_page_upright(page, id, keep_detail):
 	var swap = ui._add_button(buttons, "Swap", show_roster)
 	swap.name = "SwapChampion"
 	swap.tooltip_text = "Every champion"
-	# the sections, a strip that scrolls sideways
+	# the sections, a strip that wraps onto a second line (UI review 2026-12-11: a sideways strip hid "Looks" and
+	# "Marks" past the edge with nothing to say they were there)
 	var strip = ScrollContainer.new()
 	strip.name = "ChampionNav"
 	strip.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	strip.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	strip.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	page.add_child(strip)
-	var tabs = HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 4)
+	var tabs = HFlowContainer.new()
+	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs.add_theme_constant_override("h_separation", 4)
+	tabs.add_theme_constant_override("v_separation", 4)
 	strip.add_child(tabs)
 	for t in CHAMPION_SECTIONS:
 		var on = champion_tab == t[0] or (t[0] == "gameplan" and champion_tab in ["journey", "record"])
@@ -1547,7 +1550,23 @@ func _level_section(body, id):
 # A champion's starting deck as cards (the champion page's Starting deck section): a count line,
 # then every card once with how many copies, cheapest first. Cards gained from stars and levels are counted in.
 # Click (or tap) a card to see it full size.
-func starting_deck_view(body, id, card_size = Vector2(96, 132)):
+# The room the champion page leaves its middle section: the page less the left list, the card column and gaps.
+func champion_section_w() -> float:
+	if upright_pages():
+		return ui._content_w() - 24.0
+	var nav = 230.0 if UITheme.phone_pages else 250.0
+	var card = 180.0 if UITheme.phone_pages else 224.0
+	return ui._content_w() - nav - card - 2.0 * (12.0 if UITheme.phone_pages else 18.0) - 28.0
+
+# The starting deck's cards as big as the section lets them be, in at most two rows (UI review 2026-12-11: ten
+# 96 px cards in one strip left two thirds of the section empty). Never smaller than the old 96x132.
+func deck_card_size(kinds: int, room: float) -> Vector2:
+	var per_row = max(1, int(ceil(kinds / 2.0)))
+	var w = floor((room - 12.0 * (per_row - 1)) / per_row)
+	w = clamp(w, 96.0, 150.0 if UITheme.phone_pages else 178.0)
+	return Vector2(w, round(w * 1.375))
+
+func starting_deck_view(body, id, card_size = null):
 	var c = db().champions.get(id, {})
 	if c.is_empty() or not db().decks.has(str(c.get("starter_deck", ""))):
 		ui._add_label(body, "This champion has no starting deck.", 13, UITheme.DIM)
@@ -1571,6 +1590,8 @@ func starting_deck_view(body, id, card_size = Vector2(96, 132)):
 		+ ("  -  tap a card to read it" if UITheme.touch else "  -  click a card to read it"), 12, UITheme.DIM)
 	var ids = counts.keys().filter(func(x): return db().cards.has(x))
 	ids.sort_custom(func(x, y): return [db().cards[x]["cost"], db().cards[x]["name"]] < [db().cards[y]["cost"], db().cards[y]["name"]])
+	if card_size == null:
+		card_size = deck_card_size(ids.size(), champion_section_w())
 	var flow = HFlowContainer.new()
 	flow.name = "StartingDeck"
 	flow.add_theme_constant_override("h_separation", 12)
@@ -2548,6 +2569,15 @@ func show_tutorials():
 				UITheme.primary(tb)
 			tb.custom_minimum_size = Vector2(110, 40)
 			tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var again = HBoxContainer.new()
+	again.name = "TutorialButtons"
+	again.add_theme_constant_override("separation", 12)
+	lcol.add_child(again)
+	var reset = ui._add_button(again, "Start over", settings_screen._on_reset_tutorial)
+	reset.name = "ResetTutorial"
+	reset.tooltip_text = "Forget which lessons and tours you have seen: the main menu offers the tutorial again and the tours play by themselves."
+	reset.custom_minimum_size = Vector2(160, 44 if UITheme.touch else 36)
+	ui._add_label(again, "Shows the first-time offer and the page tours again.", 12, UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ui.render_count += 1
 
 # ---------- constellation ----------

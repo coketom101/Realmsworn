@@ -1,4 +1,5 @@
 extends RefCounted
+const UITheme = preload("res://src/ui/ui_theme.gd")
 # A free corner for the things that ride along a battle (your pet, Posy): Thomas, 2026-12-08 on his phone, "find a
 # space in bottom left does not cover anything". solids() lists what is drawn on the page (labels, buttons, cards,
 # the lanes...), find() looks for the lowest, then leftmost, square in a region that touches none of them.
@@ -84,9 +85,29 @@ static func reserved(ui) -> Array:
 		if is_instance_valid(w) and w is Control and w.is_inside_tree():
 			band = band.merge(w.get_global_rect())
 	out.append(band)
+	# The table's bands are where units land later in the battle: wide bands count as floor in solids() (they span
+	# the page upright), so a pet once settled in your empty back row and stood over your units (UI review 2026-12-11).
+	var parts = ui.get("table_parts")
+	if parts is Dictionary:
+		for k in ["foe_back", "foe_lane", "my_lane", "my_back"]:
+			var c = parts.get(k)
+			if c != null and is_instance_valid(c) and c is Control and c.is_inside_tree():
+				out.append(c.get_global_rect())
+	# The battle prompt grows to its most lines later in the battle (UI review 2026-12-11: the pet stood on "Your
+	# turn: drag units up to attack" on phones): count it at its tallest.
+	var prompt = ui.get("prompt_label")
+	if prompt != null and is_instance_valid(prompt) and prompt is Control and prompt.is_inside_tree():
+		var pr = prompt.get_global_rect()
+		var tall = 58.0 if UITheme.phone_battle else 76.0   # Main.PHONE_PROMPT_H / Main.PROMPT_H
+		out.append(Rect2(pr.position, Vector2(pr.size.x, max(pr.size.y, tall))).grow(4.0))
 	return out
 
 # True when a rider's battle spot is settled: the battle page has been laid out (its hand strip has a size).
 static func laid_out(ui) -> bool:
 	var holder = ui.get("hand_holder")
-	return holder != null and is_instance_valid(holder) and holder.is_inside_tree() and holder.size.x > 2.0
+	if holder == null or not is_instance_valid(holder) or not holder.is_inside_tree() or holder.size.x <= 2.0:
+		return false
+	# ...and at rest: while the page slides in (or shakes) every rectangle is off by the shift, so a spot taken then
+	# sat over the prompt once the page settled (UI review 2026-12-11, phone battle)
+	var page = ui.get("screen_root")
+	return page == null or not is_instance_valid(page) or not page.has_meta("page_shifts")

@@ -1084,7 +1084,7 @@ func _bundle_words(bundle) -> String:
 # Options > Power: the quick switch between Balanced and Power Fantasy (power dials; every dial in Settings).
 func _power_section(body):
 	body.add_child(UITheme.SectionTitle.new("Power", ui.power_preset_name()))
-	var line = ui._add_label(body, "Balanced: fair fights that last several rounds, so you have to attack and plan to win, for 25% more XP and gold. Power Fantasy: mighty champions and cards. You can switch any time; each dial is in Settings > Gameplay.", 12, UITheme.DIM)
+	var line = ui._add_label(body, "Balanced: fair fights that last several rounds, so you have to attack and plan to win, for 25% more XP and gold. Power Fantasy: mighty champions and cards. You can switch any time; each dial is in Settings > Power.", 12, UITheme.DIM)
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var row = HFlowContainer.new()
 	row.name = "SetupPower"

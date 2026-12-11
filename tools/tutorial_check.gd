@@ -467,7 +467,7 @@ func _tour_tick():
 	tap("TourNext")
 	later(30)
 
-# ---------- Settings > Gameplay: Tutorial ----------
+# ---------- Settings > Tutorial (the replay buttons left the Gameplay tab in the UI review, 2026-12-11) ----------
 var settings_step = 0
 func _settings_tick():
 	match settings_step:
@@ -476,32 +476,35 @@ func _settings_tick():
 			settings_step = 1
 			later(30)
 		1:
-			var row = find("TutorialButtons")
-			check(row != null and on_screen(find("ReplayTour")), "Settings > Gameplay has the tutorial buttons")
-			shot("08_settings")
-			tap("ReplayTour")
+			tap("Section_tutorial")
 			settings_step = 2
-			later(40)
+			later(30)
 		2:
+			check(find("TutorialButtons") != null and on_screen(find("Tour_adventure_setup")), "Settings > Tutorial has the tour and Start over")
+			shot("08_settings")
+			tap("Tour_adventure_setup")
+			settings_step = 3
+			later(40)
+		3:
 			check(ui.screen == "adventure_setup" and ui.page_tours().active and find("PageTour") != null, "the tour plays again from Settings")
 			tap("TourSkip")
-			settings_step = 3
-			later(20)
-		3:
-			check(not ui.page_tours().active and find("PageTour") == null, "Skip tour closes it")
-			ui.show_menu()
 			settings_step = 4
 			later(20)
 		4:
-			tap("Menu_settings")
+			check(not ui.page_tours().active and find("PageTour") == null, "Skip tour closes it")
+			ui.show_menu()
 			settings_step = 5
-			later(30)
+			later(20)
 		5:
-			tap("ReplayLessons")
+			tap("Menu_settings")
+			settings_step = 51
+			later(30)
+		51:
+			tap("Section_tutorial")
 			settings_step = 6
 			later(30)
 		6:
-			check(ui.screen == "tutorials", "Lessons opens the Tutorial page")
+			check(ui.screen == "tutorials", "the Tutorial section opens the Tutorial page")
 			shot("09_lessons")
 			var tour = find("Tour_adventure_setup")
 			check(tour != null, "the Tutorial page lists the Adventure page tour")

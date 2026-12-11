@@ -225,8 +225,11 @@ func _table_dims():
 	ui.TABLE_SEP = d["sep"]
 	ui.BOARD_CARD = d["board_card"]
 	ui.LANE_CARD = d["lane_card"]
+	ui.HAND_CARD = Vector2(134, 188)
 	if Main.UITheme.upright and Main.UITheme.phone_battle:
 		_grow_upright_table()
+	elif not Main.UITheme.phone_battle:
+		_grow_pc_table()
 	ui.CENTRE_Y = ui.ENEMY_HAND_H + ui.BACK_H + ui.BAND_GAP + ui.LANE_H + 1
 	ui.TABLE_H = ui.CENTRE_Y + 1 + ui.LANE_H + ui.BAND_GAP + ui.BACK_H
 
@@ -246,6 +249,30 @@ func _grow_upright_table():
 	ui.BACK_H += int(back)
 	ui.LANE_CARD = (ui.LANE_CARD * (ui.LANE_H - 10) / (ui.LANE_CARD.y)).floor()
 	ui.BOARD_CARD = (ui.BOARD_CARD * (ui.BACK_H - 10) / (ui.BOARD_CARD.y)).floor()
+
+# A PC window taller than the 800 px the table was laid out for (1080p and up lay the page out at the window's own
+# height) gives its spare height to the table and the hand (UI review 2026-12-11: at 1920x1080 the hand strip held
+# ~190 px of nothing while the units stayed small). Lanes, back rows and every card on them grow together; the
+# bars and the right column keep their size. Outside the scene tree (tests) nothing grows.
+const PC_GROW_MAX = 1.35   # the most the table and its cards grow
+func _grow_pc_table():
+	if not ui.is_inside_tree() or ui.size.y <= 0 or (ui.game != null and ui.game.sandbox and ui.show_tools):
+		return
+	var avail = ui.size.y - ui.edge_margins[1] - ui.edge_margins[3]
+	var bar = 34.0 + 8.0
+	var table = ui.ENEMY_HAND_H + 2.0 * (ui.BACK_H + ui.BAND_GAP + ui.LANE_H) + 2.0 + 6.0 * ui.TABLE_SEP
+	var hand = ui.HAND_CARD.y + Main.HAND_REST_Y + 6.0
+	var spare = avail - bar - table - hand
+	if spare <= 8.0:
+		return
+	# grow bands and hand by one factor: k * (table bands + hand) = their height + spare
+	var growing = 2.0 * (ui.BACK_H + ui.LANE_H) + hand
+	var k = min(PC_GROW_MAX, 1.0 + spare / growing)
+	ui.BACK_H = int(floor(ui.BACK_H * k))
+	ui.LANE_H = int(floor(ui.LANE_H * k))
+	ui.BOARD_CARD = (ui.BOARD_CARD * k).floor()
+	ui.LANE_CARD = (ui.LANE_CARD * k).floor()
+	ui.HAND_CARD = (ui.HAND_CARD * k).floor()
 
 func _build_table(box):
 	box.add_theme_constant_override("separation", 0)
@@ -1226,12 +1253,17 @@ func _build_upright(layout):
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	foe.add_child(gap)
+	# the enemy's Nexus over its mana: side by side they made the row 46 px wider than the 600 px page, which pushed
+	# the dial and the speed chip off the right edge (UI review 2026-12-11)
+	var foe_side = VBoxContainer.new()
+	foe_side.name = "UprightFoeSide"
+	foe_side.add_theme_constant_override("separation", -6)
+	foe.add_child(foe_side)
 	var foe_orb = _nexus_orb(ui.FOE)
-	foe_orb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	foe.add_child(foe_orb)
+	foe_orb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	foe_side.add_child(foe_orb)
 	var foe_mana = _mana_row(ui.FOE)
-	foe_mana.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	foe.add_child(foe_mana)
+	foe_side.add_child(foe_mana)
 	var room = Control.new()
 	room.name = "UprightRoom"
 	room.size_flags_vertical = Control.SIZE_EXPAND_FILL

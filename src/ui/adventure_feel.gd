@@ -34,7 +34,10 @@ static func go_text(n) -> String:
 # ---------- champion token ----------
 
 # Where the token stands for a stop centred at `center`: just above it.
-static func token_spot(center: Vector2, token_size: Vector2, node_size: Vector2) -> Vector2:
+# On a road that runs up the screen (upright phones) the next stop is above, so the token stands beside its stop.
+static func token_spot(center: Vector2, token_size: Vector2, node_size: Vector2, direction = "across") -> Vector2:
+	if direction == "up":
+		return center + Vector2(node_size.x * 0.5 + 2, -token_size.y * 0.6)
 	return center - Vector2(token_size.x / 2, token_size.y + node_size.y * 0.12)
 
 # How long the token takes to walk from `from` to `to` (0 when it is already there): quicker per pixel on long roads.

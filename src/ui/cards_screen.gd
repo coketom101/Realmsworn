@@ -62,6 +62,7 @@ func show():
 		# phone layout: the search and a FILTERS drawer sit above the cards, so the cards keep the width
 		var col = VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.size_flags_vertical = Control.SIZE_EXPAND_FILL   # upright the body is a VBox: without this the results got 0 px and showed no cards
 		col.add_theme_constant_override("separation", 6)
 		body.add_child(col)
 		bar.build(col, filter_choices())

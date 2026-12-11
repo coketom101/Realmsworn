@@ -381,8 +381,8 @@ func _fill_lane(row, side, pairs):
 		if side == ui.ME and not ui.watching and ui.game.priority == ui.ME and ui.game.phase == "main" and ui.game.can_attack(ui.ME) and ui.selected_hand == -1:
 			hint = "DRAG UNITS HERE" if Main.UITheme.upright else "DRAG UNITS HERE TO ATTACK"   # (upright: 600 wide)
 		if hint != "":
-			var l = ui._add_label(row, hint, 11)
-			Main.UITheme.heading(l, 11, Color(Main.UITheme.FAINT, 0.55), 5, 600)
+			var l = ui._add_label(row, hint, 12)
+			Main.UITheme.heading(l, 12, Color(Main.UITheme.GOLD_BRIGHT, 0.8), 4, 700)   # readable over the painting (UI review 2026-12-11: it was grey on grey)
 			# one press sends every unit that can attack into the lane (the A key does the same)
 			if ui.game.players[ui.ME]["board"].any(func(u): return ui.game.can_be_attacker(u)):
 				var all = ui._bar_button(row, "\u2694  Attack all" if Main.UITheme.upright else "\u2694  Attack with all", _on_select_all)
@@ -564,7 +564,7 @@ func _fill_hand(box):
 	rise.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(rise)
 	ui._hand_rise = rise
-	var card_size = Vector2(134, 188) if ui.game.phase != "mulligan" else Vector2(166, 233)
+	var card_size = ui.HAND_CARD if ui.game.phase != "mulligan" else (ui.HAND_CARD * 1.24).round()
 	if Main.UITheme.phone_battle:
 		card_size = Main.PHONE_HAND_CARD if ui.game.phase != "mulligan" else Main.PHONE_MULLIGAN_CARD   # phones: bigger cards to read and tap
 	# astralab: with the pointer on the hand the whole hand rises to show the cards in full (the hovered one also

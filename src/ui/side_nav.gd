@@ -107,15 +107,19 @@ static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
 	col.add_child(foot)
 	return {"nav": panel, "list": list, "foot": foot}
 
-static func _strip_row(col, scroll_name, list_name) -> HBoxContainer:
+# The rows wrap onto a second line instead of running off the right edge (UI review 2026-12-11: "ACCESSIBILIT",
+# "CONT" and "RUN C" were cut at the edge, with nothing to say more rows hid there).
+static func _strip_row(col, scroll_name, list_name) -> Container:
 	var scroll = ScrollContainer.new()
 	scroll.name = scroll_name
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	col.add_child(scroll)
-	var list = HBoxContainer.new()
+	var list = HFlowContainer.new()
 	list.name = list_name
-	list.add_theme_constant_override("separation", 2)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("h_separation", 2)
+	list.add_theme_constant_override("v_separation", 2)
 	scroll.add_child(list)
 	return list
 

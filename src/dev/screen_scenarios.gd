@@ -978,16 +978,11 @@ func screenshot_setup(scenario):
 			ui.studio.show()
 		"settings":
 			ui.menus.show_settings()
-		"power_settings":   # Settings > Gameplay with the power dials on Custom (one dial moved off its preset)
+		"power_settings":   # Settings > Power with the power dials on Custom (one dial moved off its preset)
 			ui.profile["settings"]["power_preset"] = Main.PowerDials.BALANCED_PRESET
 			Main.PowerDials.set_dial(ui.db, ui.profile["settings"], "base:dial_stars", "strong")
 			ui.menus.show_settings()
-			if ui.is_inside_tree():
-				ui.get_tree().create_timer(0.3).timeout.connect(func():
-					var grid = ui.screen_root.find_child("PowerPresets", true, false)
-					var sc = ui.menus.settings_screen.scroll
-					if grid != null and is_instance_valid(sc):
-						sc.scroll_vertical = int(grid.global_position.y - sc.global_position.y) - 60)
+			ui.menus.settings_screen.set_tab("power")
 		"studio_champion":   # a bundled champion in the editor: the preview column holds its card, forms and story
 			ui.packs_root = "user://shot_packs"
 			ui.reload_content()

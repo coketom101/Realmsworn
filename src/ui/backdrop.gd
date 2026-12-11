@@ -19,7 +19,7 @@ void fragment() {
 }
 """
 # How dark each screen is (0 = as painted, 1 = black): menus show more of the picture than battles.
-const DIM = {"menu": 0.32, "screen": 0.58, "map": 0.5, "battle": 0.66}
+const DIM = {"menu": 0.32, "screen": 0.58, "map": 0.5, "battle": 0.48}
 const FADE_TIME = 0.6
 
 var current_path = ""

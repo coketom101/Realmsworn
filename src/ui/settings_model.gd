@@ -75,7 +75,9 @@ const TAB_KEYS = {
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "answer_window", "auto_continue", "undo_in_runs", "take_back", "enemy_strength", "battle_speed", "lane_text", "stop_preview", "map_fog", "speech_bubbles", "rule_seasons", "story_events", "deck_bonds", "power_offers", "girlfriend_mode"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "answer_window", "auto_continue", "undo_in_runs", "take_back", "battle_speed", "lane_text", "stop_preview", "map_fog", "speech_bubbles", "rule_seasons", "story_events", "deck_bonds", "girlfriend_mode"],
+	# the Power tab (split from Gameplay, UI review 2026-12-11): the dials' choice and the offers' lean
+	"power": ["power_preset", "power_dials", "power_overrides", "power_tiers", "power_fantasy", "enemy_strength", "power_offers"],
 }
 
 static func default_of(key) -> Variant:

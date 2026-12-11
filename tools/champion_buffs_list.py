@@ -710,45 +710,47 @@ for _form in _VW_BASE:
                       "ostrag": 4, "orion": 4}.get(_form, 3), 3 if _form == "gorvax" else 2)
 # Their starting decks were the most top-heavy in the game (average cost 2.9; the roster 2.3-2.7) and everything they do
 # runs through the champion, which on Balanced came down late: stars and Champion's Call sleep until Round 3 there and the
-# 2-star's extra mana gem waits for it too. So the champions cost 2 (Gorvax 3), every deck carries a third champion copy
-# (as 16 other starting decks do), and most decks trade their 4-6 cost payoff for a cheap card of their own plan.
-_VW_DECKS = {  # champion: (the deck's cards, card swapped out, card swapped in, card cut to one copy)
+# 2-star's extra mana gem waits for it too. So the champions cost 2 (Gorvax 3) and every deck carries a third champion
+# copy (as 16 other starting decks do). To make room, 12 decks trade a 3-4 cost card for one copy of a cheap card of their
+# own plan, and Gorvax, Nethryx and Seralyth keep one copy of their dearest card. Champion spells stay at two copies.
+_VW_DECKS = {  # champion: (the deck's cards, card swapped out or None, card that ends with one copy)
     "vorath": (["vorath", "apex_hunt", "abyssal_leviathan", "feeding_frenzy", "brood_ravager", "devour", "chitin_stalker", "brood_larva", "razorclaw_drone", "hunger_pangs"],
-               "apex_hunt", "bile_spitter", "chitin_stalker"),
+               "chitin_stalker", "bile_spitter"),
     "xyra": (["xyra", "extinction_bloom", "spore_hive", "spore_cloud", "spore_carrier", "fungal_sentinel", "rot_bloom", "creeping_mold", "puffball_mite", "rotting_gas"],
-             "extinction_bloom", "spore_lancer", "fungal_sentinel"),
+             "fungal_sentinel", "spore_lancer"),
     "gorvax": (["gorvax", "carapace_cataclysm", "siege_beast", "harden_shell", "chitin_guard", "shell_mother", "molt", "armoured_grub", "acid_thrower", "acid_blood"],
-               None, None, "carapace_cataclysm"),
+               None, "shell_mother"),
     "nethryx": (["nethryx", "hive_convergence", "neural_leviathan", "mind_tendril", "synapse_drone", "neural_overseer", "sever", "psionic_grub", "psi_brute", "mind_spike"],
-                None, None, "hive_convergence"),
+                None, "psi_brute"),
     "sythrix": (["sythrix", "perfect_adaptation", "apex_adaptoid", "adaptive_spawn", "mimic_shell", "spined_hunter", "chameleon_stalker", "counter_evolve", "larval_mimic", "ambush_predator"],
-                "perfect_adaptation", "shellback_grazer", "ambush_predator"),
+                "ambush_predator", "shellback_grazer"),
     "ostrag": (["ostrag", "meltdown_protocol", "siege_walker", "iron_wall_squad", "provoke_fire", "bulkhead_trooper", "heat_sink_engineer", "thermoplasma_blast", "shield_line_recruit", "heavy_gunner"],
-               "heavy_gunner", "field_medic", "iron_wall_squad"),
+               "heavy_gunner", "field_medic"),
     "lyss": (["lyss", "phantom_legion", "spectre_gunship", "target_painter", "optic_recon_drone", "precision_shot", "mirror_cloak", "silent_operative", "spotter", "holo_technician"],
-             "phantom_legion", "mark_for_death", "precision_shot"),
+             "precision_shot", "mark_for_death"),
     "draxon": (["draxon", "titan_assembly", "siege_colossus", "welding_arc", "assembly_crane", "servo_hound", "spare_part_crate", "prototype_walker", "junk_collector", "calibration_bot"],
-               "titan_assembly", "reinforced_chassis", "prototype_walker"),
+               "prototype_walker", "reinforced_chassis"),
     "kaela": (["kaela", "atmospheric_collapse", "stormwing_interceptor", "thruster_burst", "barrel_roll", "twin_pistols", "jet_wing_cadet", "sky_lancer", "tracer_rounds", "flight_mechanic"],
-              "atmospheric_collapse", "hangar_crew", "sky_lancer"),
+              "sky_lancer", "hangar_crew"),
     "orion": (["orion", "event_horizon", "graviton_engine", "grav_anchor", "warden_sentinel", "mass_driver", "crushing_pull", "compression_field", "field_surveyor", "gravity_grenade"],
-              "event_horizon", "tether_drone", "mass_driver"),
+              "mass_driver", "tether_drone"),
     "aethurion": (["aethurion", "solar_coronation", "solar_colossus", "orbiting_shard", "solar_acolyte", "radiant_lancer", "daybreak_ward", "corona_flare", "ivory_herald", "light_weaver"],
-                  "solar_coronation", "solar_flare", "radiant_lancer"),
+                  "radiant_lancer", "solar_flare"),
     "vaelkor": (["vaelkor", "fractured_reality", "riftborne_leviathan", "open_rift", "riftblade_initiate", "fracture_step", "gate_stalker", "dimensional_cut", "rift_scout", "fold_mage"],
-                "fractured_reality", "phase_strike", "gate_stalker"),
+                "gate_stalker", "phase_strike"),
     "seralyth": (["seralyth", "infinite_refraction", "prism_colossus", "mirror_facet", "splitting_beam", "grow_crystal", "turquoise_seer", "crystal_choir", "shard_apprentice", "oracle_guard"],
-                 None, None, "infinite_refraction"),
+                 None, "crystal_choir"),
     "malzareth": (["malzareth", "ascendant_ruin", "ruin_colossus", "break_the_seal", "fractured_acolyte", "hierarch_ward", "crimson_zealot", "ruinous_cleave", "seal_keeper", "reckless_vow"],
-                  "ascendant_ruin", "blood_choir", "crimson_zealot"),
+                  "crimson_zealot", "blood_choir"),
     "chronvel": (["chronvel", "temporal_paradox", "clockwork_titan", "moment_recorder", "rewind_pulse", "bronze_sentinel", "second_hand", "echoing_strike", "hour_acolyte", "bronze_chronicler"],
-                 "temporal_paradox", "celestial_gear", "bronze_sentinel"),
+                 "bronze_sentinel", "celestial_gear"),
 }
-for _champ, (_names, _out, _in, _less) in _VW_DECKS.items():
+for _champ, (_names, _out, _one) in _VW_DECKS.items():
     _before = {VW + n: 2 for n in _names}
-    _after = {VW + (_in if n == _out else n): (3 if n == _champ else 1 if n == _less else 2) for n in _names}
+    # the cheap card takes the swapped card's place with one copy (or the deck's dearest card drops to one copy)
+    _after = {VW + (_one if n == _out else n): 3 if n == _champ else 1 if n in (_out, _one) else 2 for n in _names}
     val(VW + "starter_" + _champ, "cards", _before, _after)
-# The payoffs that left the decks join the champion's own reward cards, so its runs still offer them.
-for _champ, (_names, _out, _in, _less) in _VW_DECKS.items():
+# The cards that left the decks join the champion's own reward cards, so its runs still offer them.
+for _champ, (_names, _out, _one) in _VW_DECKS.items():
     if _out:
         add(VW + "champ_" + _champ, "reward_cards", VW + _out)

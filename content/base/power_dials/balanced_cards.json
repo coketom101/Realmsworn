@@ -9503,6 +9503,9 @@
      "power": 2,
      "health": 2
     },
+    "voidwar:atmospheric_collapse": {
+     "effects": 0.73
+    },
     "voidwar:barrel_roll": {
      "effects": 0.6
     },
@@ -9585,6 +9588,12 @@
     "voidwar:evasive_loop": {
      "effects": 0.69
     },
+    "voidwar:event_horizon": {
+     "effects": 0.6
+    },
+    "voidwar:extinction_bloom": {
+     "effects": 0.7
+    },
     "voidwar:factory_floor": {
      "effects": 0.6
     },
@@ -9608,6 +9617,9 @@
     "voidwar:fractured_acolyte": {
      "power": 1,
      "health": 2
+    },
+    "voidwar:fractured_reality": {
+     "effects": 0.67
     },
     "voidwar:fungal_behemoth": {
      "power": 4,
@@ -9724,9 +9736,15 @@
      "power": 2,
      "health": 2
     },
+    "voidwar:perfect_adaptation": {
+     "effects": 0.78
+    },
     "voidwar:perfected_drone": {
      "power": 4,
      "health": 5
+    },
+    "voidwar:phantom_legion": {
+     "effects": 0.6
     },
     "voidwar:precision_shot": {
      "effects": 0.66
@@ -9792,6 +9810,9 @@
     "voidwar:sniper_volley": {
      "effects": 0.61
     },
+    "voidwar:solar_coronation": {
+     "effects": 0.69
+    },
     "voidwar:spare_part_crate": {
      "effects": 0.63
     },
@@ -9814,6 +9835,12 @@
     },
     "voidwar:target_painter": {
      "effects": 0.82
+    },
+    "voidwar:temporal_paradox": {
+     "effects": 0.61
+    },
+    "voidwar:titan_assembly": {
+     "effects": 0.74
     },
     "voidwar:welding_arc": {
      "effects": 0.82

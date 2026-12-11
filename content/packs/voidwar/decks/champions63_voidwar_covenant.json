@@ -10,13 +10,13 @@
         "voidwar:ostrag": 3,
         "voidwar:meltdown_protocol": 2,
         "voidwar:siege_walker": 2,
-        "voidwar:iron_wall_squad": 1,
+        "voidwar:iron_wall_squad": 2,
         "voidwar:provoke_fire": 2,
         "voidwar:bulkhead_trooper": 2,
         "voidwar:heat_sink_engineer": 2,
         "voidwar:thermoplasma_blast": 2,
         "voidwar:shield_line_recruit": 2,
-        "voidwar:field_medic": 2
+        "voidwar:field_medic": 1
       }
     },
     {
@@ -26,11 +26,11 @@
       "format": "starter",
       "cards": {
         "voidwar:lyss": 3,
-        "voidwar:mark_for_death": 2,
+        "voidwar:phantom_legion": 2,
         "voidwar:spectre_gunship": 2,
         "voidwar:target_painter": 2,
         "voidwar:optic_recon_drone": 2,
-        "voidwar:precision_shot": 1,
+        "voidwar:mark_for_death": 1,
         "voidwar:mirror_cloak": 2,
         "voidwar:silent_operative": 2,
         "voidwar:spotter": 2,
@@ -44,13 +44,13 @@
       "format": "starter",
       "cards": {
         "voidwar:draxon": 3,
-        "voidwar:reinforced_chassis": 2,
+        "voidwar:titan_assembly": 2,
         "voidwar:siege_colossus": 2,
         "voidwar:welding_arc": 2,
         "voidwar:assembly_crane": 2,
         "voidwar:servo_hound": 2,
         "voidwar:spare_part_crate": 2,
-        "voidwar:prototype_walker": 1,
+        "voidwar:reinforced_chassis": 1,
         "voidwar:junk_collector": 2,
         "voidwar:calibration_bot": 2
       }
@@ -62,13 +62,13 @@
       "format": "starter",
       "cards": {
         "voidwar:kaela": 3,
-        "voidwar:hangar_crew": 2,
+        "voidwar:atmospheric_collapse": 2,
         "voidwar:stormwing_interceptor": 2,
         "voidwar:thruster_burst": 2,
         "voidwar:barrel_roll": 2,
         "voidwar:twin_pistols": 2,
         "voidwar:jet_wing_cadet": 2,
-        "voidwar:sky_lancer": 1,
+        "voidwar:hangar_crew": 1,
         "voidwar:tracer_rounds": 2,
         "voidwar:flight_mechanic": 2
       }
@@ -80,11 +80,11 @@
       "format": "starter",
       "cards": {
         "voidwar:orion": 3,
-        "voidwar:tether_drone": 2,
+        "voidwar:event_horizon": 2,
         "voidwar:graviton_engine": 2,
         "voidwar:grav_anchor": 2,
         "voidwar:warden_sentinel": 2,
-        "voidwar:mass_driver": 1,
+        "voidwar:tether_drone": 1,
         "voidwar:crushing_pull": 2,
         "voidwar:compression_field": 2,
         "voidwar:field_surveyor": 2,

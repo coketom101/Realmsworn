@@ -125,7 +125,7 @@
         "voidwar:sunforge_altar",
         "voidwar:crown_of_rays",
         "voidwar:solar_flare",
-        "voidwar:solar_coronation"
+        "voidwar:radiant_lancer"
       ]
     },
     {
@@ -252,7 +252,7 @@
         "voidwar:obsidian_gatekeeper",
         "voidwar:collapse_the_gate",
         "voidwar:echo_gate",
-        "voidwar:fractured_reality"
+        "voidwar:gate_stalker"
       ]
     },
     {
@@ -505,7 +505,7 @@
         "voidwar:penance_field",
         "voidwar:shatterfall",
         "voidwar:blood_choir",
-        "voidwar:ascendant_ruin"
+        "voidwar:crimson_zealot"
       ]
     },
     {
@@ -632,7 +632,7 @@
         "voidwar:echo_of_yesterday",
         "voidwar:sundial_shrine",
         "voidwar:paradox_loop",
-        "voidwar:temporal_paradox"
+        "voidwar:bronze_sentinel"
       ]
     }
   ]

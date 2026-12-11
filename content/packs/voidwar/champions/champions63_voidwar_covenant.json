@@ -262,7 +262,7 @@
         "voidwar:holo_ambush",
         "voidwar:overwatch_nest",
         "voidwar:cloaked_sniper",
-        "voidwar:phantom_legion"
+        "voidwar:precision_shot"
       ]
     },
     {
@@ -389,7 +389,7 @@
         "voidwar:drone_bay",
         "voidwar:rivet_storm",
         "voidwar:field_fabricator",
-        "voidwar:titan_assembly"
+        "voidwar:prototype_walker"
       ]
     },
     {
@@ -516,7 +516,7 @@
         "voidwar:strafing_run",
         "voidwar:launch_rail",
         "voidwar:evasive_loop",
-        "voidwar:atmospheric_collapse"
+        "voidwar:sky_lancer"
       ]
     },
     {
@@ -643,7 +643,7 @@
         "voidwar:gravity_lens",
         "voidwar:anomaly_well",
         "voidwar:collapse_point",
-        "voidwar:event_horizon"
+        "voidwar:mass_driver"
       ]
     }
   ]

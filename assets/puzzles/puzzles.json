@@ -25716,23 +25716,20 @@
 			"id": "puzzle_voidwar_champ_aethurion",
 			"champion": "voidwar:champ_aethurion",
 			"name": "Aethurion: The Long Reach",
-			"seed": 1000,
+			"seed": 1006,
 			"rules": 7,
 			"player": {
-				"gems": 5,
-				"spell_mana": 1,
+				"gems": 9,
+				"spell_mana": 2,
 				"nexus": 10,
 				"board": [
-					"voidwar:solar_acolyte",
-					"voidwar:orbiting_shard",
-					"voidwar:solar_colossus"
+					"voidwar:aethurion_2",
+					"voidwar:solar_acolyte"
 				],
 				"hand": [
-					"voidwar:aethurion",
-					"voidwar:daybreak_ward",
 					"voidwar:corona_flare",
-					"voidwar:solar_flare",
-					"voidwar:light_weaver"
+					"voidwar:orbiting_shard",
+					"voidwar:ivory_herald"
 				],
 				"cards": []
 			},
@@ -25740,7 +25737,7 @@
 				"gems": 1,
 				"nexus": 13,
 				"board": [
-					"base:mire_hulk"
+					"base:abyss_lurker"
 				],
 				"cards": [
 					"base:blood_arena_titan",
@@ -25756,13 +25753,17 @@
 				{
 					"type": "play",
 					"player": 0,
-					"index": 1,
-					"target": 1
+					"index": 0
 				},
 				{
 					"type": "play",
 					"player": 0,
-					"index": 3
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 4
 				},
 				{
 					"type": "play",
@@ -25770,12 +25771,19 @@
 					"index": 0
 				},
 				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
 					"type": "attack",
 					"player": 0,
 					"attackers": [
-						{
-							"attacker": 6
-						},
 						{
 							"attacker": 1
 						},
@@ -25783,12 +25791,18 @@
 							"attacker": 2
 						},
 						{
-							"attacker": 5
+							"attacker": 4
 						},
 						{
-							"attacker": 3
+							"attacker": 5
 						}
 					]
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0,
+					"target": 3
 				},
 				{
 					"type": "pass",
@@ -25796,10 +25810,14 @@
 				}
 			],
 			"steps": [
-				"Play Daybreak Ward on your Solar Acolyte",
-				"Play Light Weaver",
-				"Play Aethurion",
-				"Attack with Aethurion, Solar Acolyte, Orbiting Shard, Light Weaver, Solar Colossus",
+				"Play Corona Flare",
+				"Play Ivory Herald",
+				"Play Halo Formation",
+				"Play Orbiting Shard",
+				"Play Halo Formation",
+				"Play Corona Formation",
+				"Attack with Aethurion, Sunwright, Solar Acolyte, Ivory Herald, Orbiting Shard",
+				"Play Lance Formation on the enemy's Abyss Lurker",
 				"Pass to let it resolve"
 			]
 		},
@@ -25807,31 +25825,30 @@
 			"id": "puzzle_voidwar_champ_chronvel",
 			"champion": "voidwar:champ_chronvel",
 			"name": "Chron'Vel: The Hidden Path",
-			"seed": 1007,
+			"seed": 1009,
 			"rules": 7,
 			"player": {
-				"gems": 6,
-				"spell_mana": 2,
+				"gems": 7,
+				"spell_mana": 0,
 				"nexus": 10,
 				"board": [
-					"voidwar:hour_acolyte",
-					"voidwar:moment_recorder"
+					"voidwar:chronvel",
+					"voidwar:clockwork_titan",
+					"voidwar:hour_acolyte"
 				],
 				"hand": [
-					"voidwar:chronvel",
 					"voidwar:temporal_paradox",
-					"voidwar:echoing_strike",
-					"voidwar:celestial_gear",
-					"voidwar:second_hand"
+					"voidwar:second_hand",
+					"voidwar:rewind_pulse",
+					"voidwar:echoing_strike"
 				],
 				"cards": []
 			},
 			"enemy": {
 				"gems": 1,
-				"nexus": 4,
+				"nexus": 11,
 				"board": [
-					"base:moth",
-					"base:oathsworn_page"
+					"base:recruit"
 				],
 				"cards": [
 					"base:blood_arena_titan",
@@ -25842,33 +25859,17 @@
 					"base:blood_arena_titan"
 				]
 			},
-			"difficulty": 3,
+			"difficulty": 1,
 			"solution": [
 				{
 					"type": "play",
 					"player": 0,
-					"index": 4,
-					"target": 1
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 1,
-					"target": 5,
+					"index": 3,
+					"target": 3,
 					"targets": [
-						5,
+						3,
 						4
 					]
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 1
 				},
 				{
 					"type": "attack",
@@ -25878,12 +25879,24 @@
 							"attacker": 2
 						},
 						{
-							"attacker": 1
+							"attacker": 3
 						},
 						{
-							"attacker": 5
+							"attacker": 1
 						}
 					]
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1,
+					"target": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1,
+					"target": 2
 				},
 				{
 					"type": "pass",
@@ -25891,11 +25904,10 @@
 				}
 			],
 			"steps": [
-				"Play Second Hand on your Hour Acolyte",
-				"Play Chron'Vel",
-				"Play Echoing Strike on your Chron'Vel and the enemy's Oathsworn Page",
-				"Play Celestial Gear",
-				"Attack with Moment Recorder, Hour Acolyte, Chron'Vel",
+				"Play Echoing Strike on your Hour Acolyte and the enemy's Ashen Recruit",
+				"Attack with Celestial Clockwork Titan, Hour Acolyte, Chron'Vel",
+				"Play Second Hand on your Chron'Vel",
+				"Play Rewind Pulse on your Celestial Clockwork Titan",
 				"Pass to let it resolve"
 			]
 		},
@@ -25903,31 +25915,31 @@
 			"id": "puzzle_voidwar_champ_draxon",
 			"champion": "voidwar:champ_draxon",
 			"name": "Draxon: Into the Breach",
-			"seed": 1005,
+			"seed": 1001,
 			"rules": 7,
 			"player": {
-				"gems": 9,
-				"spell_mana": 0,
+				"gems": 7,
+				"spell_mana": 2,
 				"nexus": 10,
 				"board": [
+					"voidwar:calibration_bot",
 					"voidwar:servo_hound"
 				],
 				"hand": [
 					"voidwar:draxon",
-					"voidwar:titan_assembly",
+					"voidwar:welding_arc",
 					"voidwar:spare_part_crate",
-					"voidwar:siege_colossus",
-					"voidwar:assembly_crane",
-					"voidwar:calibration_bot"
+					"voidwar:junk_collector",
+					"voidwar:assembly_crane"
 				],
 				"cards": []
 			},
 			"enemy": {
 				"gems": 1,
-				"nexus": 7,
+				"nexus": 6,
 				"board": [
-					"base:leech",
-					"base:tidepool_mimic"
+					"base:drill_yard_sergeant",
+					"base:troll"
 				],
 				"cards": [
 					"base:blood_arena_titan",
@@ -25938,8 +25950,13 @@
 					"base:blood_arena_titan"
 				]
 			},
-			"difficulty": 3,
+			"difficulty": 2,
 			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 4
+				},
 				{
 					"type": "play",
 					"player": 0,
@@ -25948,30 +25965,20 @@
 				{
 					"type": "play",
 					"player": 0,
-					"index": 3
+					"index": 0,
+					"target": 1
 				},
 				{
 					"type": "play",
 					"player": 0,
-					"index": 3
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 1
+					"index": 0
 				},
 				{
 					"type": "attack",
 					"player": 0,
 					"attackers": [
 						{
-							"attacker": 1
-						},
-						{
-							"attacker": 4
-						},
-						{
-							"attacker": 5
+							"attacker": 2
 						},
 						{
 							"attacker": 6
@@ -25980,7 +25987,13 @@
 							"attacker": 7
 						},
 						{
+							"attacker": 5
+						},
+						{
 							"attacker": 8
+						},
+						{
+							"attacker": 1
 						}
 					]
 				},
@@ -25990,11 +26003,11 @@
 				}
 			],
 			"steps": [
-				"Play Draxon",
 				"Play Assembly Crane",
-				"Play Calibration Bot",
+				"Play Draxon",
+				"Play Welding Arc on your Calibration Bot",
 				"Play Spare Part Crate",
-				"Attack with Servo Hound, Draxon, Assembly Crane, Scrap Drone, Scrap Drone, Calibration Bot",
+				"Attack with Servo Hound, Scrap Drone, Scrap Drone, Assembly Crane, Draxon, Calibration Bot",
 				"Pass to let it resolve"
 			]
 		},
@@ -26067,19 +26080,19 @@
 					"player": 0,
 					"attackers": [
 						{
+							"attacker": 6
+						},
+						{
 							"attacker": 4
+						},
+						{
+							"attacker": 7
 						},
 						{
 							"attacker": 8
 						},
 						{
 							"attacker": 1
-						},
-						{
-							"attacker": 7
-						},
-						{
-							"attacker": 6
 						},
 						{
 							"attacker": 5
@@ -26096,7 +26109,7 @@
 				"Play Carapace Cataclysm on your Gorvax",
 				"Play Molt on your Volatile Husk",
 				"Play Acid Blood on your Gorvax",
-				"Attack with Volatile Husk, Volatile Husk, Gorvax, Volatile Husk, Volatile Husk, Volatile Husk",
+				"Attack with Volatile Husk, Volatile Husk, Volatile Husk, Volatile Husk, Gorvax, Volatile Husk",
 				"Pass to let it resolve"
 			]
 		},
@@ -26104,31 +26117,34 @@
 			"id": "puzzle_voidwar_champ_kaela",
 			"champion": "voidwar:champ_kaela",
 			"name": "Kaela: The Perfect Line",
-			"seed": 1009,
+			"seed": 1001,
 			"rules": 7,
 			"player": {
-				"gems": 6,
-				"spell_mana": 2,
+				"gems": 8,
+				"spell_mana": 1,
 				"nexus": 10,
 				"board": [
-					"voidwar:stormwing_interceptor"
+					"voidwar:kaela",
+					"voidwar:stormwing_interceptor",
+					"voidwar:jet_wing_cadet"
 				],
 				"hand": [
-					"voidwar:kaela",
 					"voidwar:atmospheric_collapse",
-					"voidwar:barrel_roll",
-					"voidwar:thruster_burst",
 					"voidwar:tracer_rounds",
-					"voidwar:twin_pistols"
+					"voidwar:barrel_roll",
+					"voidwar:twin_pistols",
+					"voidwar:thruster_burst"
 				],
 				"cards": []
 			},
 			"enemy": {
 				"gems": 1,
-				"nexus": 19,
+				"nexus": 29,
 				"board": [
-					"base:thornback_brute",
-					"base:rimeborn_shieldwall"
+					"base:star_novice",
+					"base:mire_hulk",
+					"base:skirmisher",
+					"base:lab_drone"
 				],
 				"cards": [
 					"base:blood_arena_titan",
@@ -26144,40 +26160,29 @@
 				{
 					"type": "play",
 					"player": 0,
-					"index": 0
+					"index": 1,
+					"target": 5
 				},
 				{
 					"type": "play",
 					"player": 0,
-					"index": 1,
-					"target": 4
+					"index": 2,
+					"target": 5,
+					"targets": [
+						5,
+						6
+					]
 				},
 				{
 					"type": "attack",
 					"player": 0,
 					"attackers": [
 						{
-							"attacker": 4
+							"attacker": 2
 						},
 						{
-							"attacker": 1
+							"attacker": 3
 						}
-					]
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 2,
-					"target": 2
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 2,
-					"target": 3,
-					"targets": [
-						3,
-						2
 					]
 				},
 				{
@@ -26189,15 +26194,37 @@
 				{
 					"type": "pass",
 					"player": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
 				}
 			],
 			"steps": [
-				"Play Kaela",
+				"Play Tracer Rounds on the enemy's Mire Hulk",
+				"Play Twin Pistol Volley on the enemy's Mire Hulk and the enemy's Dusk Skirmisher",
+				"Attack with Stormwing Interceptor, Jet Wing Cadet",
 				"Play Barrel Roll on your Kaela",
-				"Attack with Kaela, Stormwing Interceptor",
-				"Play Tracer Rounds on the enemy's Thornback Brute",
-				"Play Twin Pistol Volley on the enemy's Rimeborn Shieldwall and the enemy's Thornback Brute",
-				"Play Thruster Burst on your Stormwing Interceptor",
+				"Pass to let it resolve",
+				"Play Atmospheric Collapse",
+				"Attack with Kaela, Afterburner, Stormwing Interceptor",
 				"Pass to let it resolve"
 			]
 		},
@@ -26205,125 +26232,33 @@
 			"id": "puzzle_voidwar_champ_lyss",
 			"champion": "voidwar:champ_lyss",
 			"name": "Lyss: A Single Round",
-			"seed": 1003,
+			"seed": 1001,
 			"rules": 7,
 			"player": {
 				"gems": 8,
-				"spell_mana": 1,
-				"nexus": 10,
-				"board": [
-					"voidwar:silent_operative",
-					"voidwar:spectre_gunship",
-					"voidwar:spotter"
-				],
-				"hand": [
-					"voidwar:lyss",
-					"voidwar:phantom_legion",
-					"voidwar:mirror_cloak",
-					"voidwar:mark_for_death",
-					"voidwar:precision_shot"
-				],
-				"cards": []
-			},
-			"enemy": {
-				"gems": 1,
-				"nexus": 17,
-				"board": [
-					"base:thornback_brute"
-				],
-				"cards": [
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan"
-				]
-			},
-			"difficulty": 3,
-			"solution": [
-				{
-					"type": "play",
-					"player": 0,
-					"index": 1
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 1,
-					"target": 3
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
-				},
-				{
-					"type": "attack",
-					"player": 0,
-					"attackers": [
-						{
-							"attacker": 2
-						},
-						{
-							"attacker": 5
-						},
-						{
-							"attacker": 1
-						},
-						{
-							"attacker": 3
-						},
-						{
-							"attacker": 7
-						},
-						{
-							"attacker": 6
-						}
-					]
-				},
-				{
-					"type": "pass",
-					"player": 0
-				}
-			],
-			"steps": [
-				"Play Phantom Legion",
-				"Play Mirror Cloak on your Covenant Spotter",
-				"Play Lyss",
-				"Attack with Spectre Gunship, Phantom Decoy, Silent Operative, Covenant Spotter, Lyss, Phantom Decoy",
-				"Pass to let it resolve"
-			]
-		},
-		{
-			"id": "puzzle_voidwar_champ_malzareth",
-			"champion": "voidwar:champ_malzareth",
-			"name": "Mal'Zareth: Strike as One",
-			"seed": 1007,
-			"rules": 7,
-			"player": {
-				"gems": 7,
 				"spell_mana": 2,
 				"nexus": 10,
 				"board": [
-					"voidwar:crimson_zealot",
-					"voidwar:ruin_colossus",
-					"voidwar:blood_choir"
+					"voidwar:lyss_2",
+					"voidwar:spotter",
+					"voidwar:spectre_gunship",
+					"voidwar:silent_operative"
 				],
 				"hand": [
-					"voidwar:malzareth",
-					"voidwar:ascendant_ruin",
-					"voidwar:break_the_seal",
-					"voidwar:reckless_vow"
+					"voidwar:phantom_legion",
+					"voidwar:mirror_cloak",
+					"voidwar:mark_for_death",
+					"voidwar:target_painter"
 				],
 				"cards": []
 			},
 			"enemy": {
 				"gems": 1,
-				"nexus": 31,
+				"nexus": 19,
 				"board": [
-					"base:oathstone_golem",
-					"base:nightmare_lamb"
+					"base:tidepool_mimic",
+					"base:mourning_knight",
+					"base:duelist"
 				],
 				"cards": [
 					"base:blood_arena_titan",
@@ -26340,7 +26275,13 @@
 					"type": "play",
 					"player": 0,
 					"index": 2,
-					"target": 3
+					"target": 5
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 2,
+					"target": 5
 				},
 				{
 					"type": "play",
@@ -26350,13 +26291,8 @@
 				{
 					"type": "play",
 					"player": 0,
-					"index": 1,
-					"target": 1
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
+					"index": 0,
+					"target": 2
 				},
 				{
 					"type": "attack",
@@ -26372,7 +26308,13 @@
 							"attacker": 3
 						},
 						{
-							"attacker": 6
+							"attacker": 4
+						},
+						{
+							"attacker": 8
+						},
+						{
+							"attacker": 9
 						}
 					]
 				},
@@ -26382,11 +26324,104 @@
 				}
 			],
 			"steps": [
-				"Play Break the Seal on your Blood Choir",
+				"Play Mark for Death on the enemy's Tidepool Mimic",
+				"Play Target Painter on the enemy's Tidepool Mimic",
+				"Play Phantom Legion",
+				"Play Mirror Cloak on your Covenant Spotter",
+				"Attack with Lyss, Ghost Signal, Covenant Spotter, Spectre Gunship, Silent Operative, Phantom Decoy, Phantom Decoy",
+				"Pass to let it resolve"
+			]
+		},
+		{
+			"id": "puzzle_voidwar_champ_malzareth",
+			"champion": "voidwar:champ_malzareth",
+			"name": "Mal'Zareth: Strike as One",
+			"seed": 1005,
+			"rules": 7,
+			"player": {
+				"gems": 7,
+				"spell_mana": 2,
+				"nexus": 10,
+				"board": [
+					"voidwar:seal_keeper",
+					"voidwar:fractured_acolyte"
+				],
+				"hand": [
+					"voidwar:malzareth",
+					"voidwar:ruinous_cleave",
+					"voidwar:break_the_seal",
+					"voidwar:hierarch_ward",
+					"voidwar:blood_choir"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 4,
+				"board": [
+					"base:armoured_aerostat",
+					"base:brute"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 1,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0,
+					"target": 3
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 5
+						}
+					]
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1,
+					"target": 5
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0,
+					"target": 1
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
 				"Play Mal'Zareth",
-				"Play Reckless Vow on your Crimson Zealot",
-				"Play Ascendant Ruin",
-				"Attack with Crimson Zealot, Ruin Colossus, Blood Choir, Mal'Zareth, Ascendant Ruin",
+				"Play Ruinous Cleave on the enemy's Armoured Aerostat",
+				"Attack with Seal Keeper, Fractured Acolyte, Mal'Zareth",
+				"Play Ward of the Hierarch on your Mal'Zareth",
+				"Play Break the Seal on your Seal Keeper",
 				"Pass to let it resolve"
 			]
 		},
@@ -26486,31 +26521,28 @@
 			"id": "puzzle_voidwar_champ_orion",
 			"champion": "voidwar:champ_orion",
 			"name": "Orion: Out of Time",
-			"seed": 1000,
+			"seed": 1008,
 			"rules": 7,
 			"player": {
-				"gems": 9,
-				"spell_mana": 2,
+				"gems": 4,
+				"spell_mana": 0,
 				"nexus": 10,
 				"board": [
-					"voidwar:orion_2",
-					"voidwar:graviton_engine",
 					"voidwar:warden_sentinel"
 				],
 				"hand": [
-					"voidwar:event_horizon",
-					"voidwar:grav_anchor",
-					"voidwar:gravity_grenade",
-					"voidwar:crushing_pull",
-					"voidwar:tether_drone"
+					"voidwar:orion",
+					"voidwar:compression_field",
+					"voidwar:tether_drone",
+					"voidwar:field_surveyor"
 				],
 				"cards": []
 			},
 			"enemy": {
 				"gems": 1,
-				"nexus": 15,
+				"nexus": 4,
 				"board": [
-					"base:knight_errant"
+					"base:rimeborn_shieldwall"
 				],
 				"cards": [
 					"base:blood_arena_titan",
@@ -26521,14 +26553,8 @@
 					"base:blood_arena_titan"
 				]
 			},
-			"difficulty": 2,
+			"difficulty": 1,
 			"solution": [
-				{
-					"type": "play",
-					"player": 0,
-					"index": 3,
-					"target": 4
-				},
 				{
 					"type": "play",
 					"player": 0,
@@ -26537,7 +26563,7 @@
 				{
 					"type": "play",
 					"player": 0,
-					"index": 2
+					"index": 1
 				},
 				{
 					"type": "attack",
@@ -26547,13 +26573,10 @@
 							"attacker": 1
 						},
 						{
-							"attacker": 2
+							"attacker": 4
 						},
 						{
 							"attacker": 3
-						},
-						{
-							"attacker": 5
 						}
 					]
 				},
@@ -26563,10 +26586,9 @@
 				}
 			],
 			"steps": [
-				"Play Crushing Pull on the enemy's Knight-Errant",
-				"Play Event Horizon",
+				"Play Orion",
 				"Play Tether Drone",
-				"Attack with Orion, Singularity Keeper, Graviton Siege Engine, Warden Sentinel, Tether Drone",
+				"Attack with Warden Sentinel, Tether Drone, Orion",
 				"Pass to let it resolve"
 			]
 		},
@@ -26768,28 +26790,318 @@
 			"id": "puzzle_voidwar_champ_sythrix",
 			"champion": "voidwar:champ_sythrix",
 			"name": "Sythrix: A Single Round",
-			"seed": 1007,
+			"seed": 1001,
 			"rules": 7,
 			"player": {
 				"gems": 9,
 				"spell_mana": 2,
 				"nexus": 10,
 				"board": [
-					"voidwar:sythrix"
+					"voidwar:sythrix_spine",
+					"voidwar:larval_mimic",
+					"voidwar:chameleon_stalker",
+					"voidwar:apex_adaptoid"
 				],
 				"hand": [
+					"voidwar:perfect_adaptation",
+					"voidwar:mimic_shell",
 					"voidwar:counter_evolve",
-					"voidwar:shellback_grazer",
 					"voidwar:adaptive_spawn",
-					"voidwar:spined_hunter"
+					"voidwar:shellback_grazer"
 				],
 				"cards": []
 			},
 			"enemy": {
 				"gems": 1,
-				"nexus": 8,
+				"nexus": 6,
 				"board": [
-					"base:hope_torchbearer"
+					"base:gate_trumpeter",
+					"base:novice_stargazer",
+					"base:mossbark_treant"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 3,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 3
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 4
+						},
+						{
+							"attacker": 3
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 8
+						},
+						{
+							"attacker": 1
+						}
+					]
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0,
+					"target": 3
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1,
+					"target": 3
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0,
+					"target": 1
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Adaptive Spawn",
+				"Attack with Apex Adaptoid, Chameleon Stalker, Larval Mimic, Adaptive Spawn, Sythrix, Spineform",
+				"Play Perfect Adaptation on your Chameleon Stalker",
+				"Play Counter-Evolve on your Chameleon Stalker",
+				"Play Mimic Shell on your Sythrix, Spineform",
+				"Pass to let it resolve"
+			]
+		},
+		{
+			"id": "puzzle_voidwar_champ_vaelkor",
+			"champion": "voidwar:champ_vaelkor",
+			"name": "Vael'Kor: Final Stand",
+			"seed": 1008,
+			"rules": 7,
+			"player": {
+				"gems": 7,
+				"spell_mana": 1,
+				"nexus": 10,
+				"board": [
+					"voidwar:rift_scout",
+					"voidwar:fold_mage"
+				],
+				"hand": [
+					"voidwar:vaelkor",
+					"voidwar:fracture_step",
+					"voidwar:phase_strike",
+					"voidwar:open_rift"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 10,
+				"board": [
+					"base:cairn_echo",
+					"base:reef_cutthroat"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 2,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1,
+					"target": 2
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 5
+						}
+					]
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0,
+					"target": 5
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Vael'Kor",
+				"Play Phase Strike on your Fold Mage",
+				"Attack with Rift Scout, Fold Mage, Vael'Kor",
+				"Play Open Rift",
+				"Play Fracture Step on your Vael'Kor, Gatebreaker",
+				"Pass to let it resolve"
+			]
+		},
+		{
+			"id": "puzzle_voidwar_champ_vorath",
+			"champion": "voidwar:champ_vorath",
+			"name": "Vorath: Into the Breach",
+			"seed": 1003,
+			"rules": 7,
+			"player": {
+				"gems": 9,
+				"spell_mana": 2,
+				"nexus": 10,
+				"board": [
+					"voidwar:vorath_2",
+					"voidwar:bile_spitter"
+				],
+				"hand": [
+					"voidwar:apex_hunt",
+					"voidwar:feeding_frenzy",
+					"voidwar:devour",
+					"voidwar:hunger_pangs"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 14,
+				"board": [
+					"base:knight_errant"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 2,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 3,
+					"target": 2
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 2,
+					"target": 2,
+					"targets": [
+						2,
+						3
+					]
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1,
+					"target": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Hunger Pangs on your Bile Spitter",
+				"Play Devour on your Bile Spitter and the enemy's Knight-Errant",
+				"Play Feeding Frenzy on your Vorath, Apex Strain",
+				"Play Apex Hunt",
+				"Attack with Vorath, Apex Strain, Bile Spitter",
+				"Pass to let it resolve"
+			]
+		},
+		{
+			"id": "puzzle_voidwar_champ_xyra",
+			"champion": "voidwar:champ_xyra",
+			"name": "Xyra: Break the Line",
+			"seed": 1006,
+			"rules": 7,
+			"player": {
+				"gems": 8,
+				"spell_mana": 2,
+				"nexus": 10,
+				"board": [
+					"voidwar:puffball_mite",
+					"voidwar:creeping_mold",
+					"voidwar:spore_hive"
+				],
+				"hand": [
+					"voidwar:xyra",
+					"voidwar:spore_cloud",
+					"voidwar:rot_bloom",
+					"voidwar:rotting_gas",
+					"voidwar:extinction_bloom"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 14,
+				"board": [
+					"base:undying_squire",
+					"base:reef_cutthroat",
+					"base:horror"
 				],
 				"cards": [
 					"base:blood_arena_titan",
@@ -26810,107 +27122,13 @@
 				{
 					"type": "play",
 					"player": 0,
-					"index": 2
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 1
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0,
-					"target": 5
-				},
-				{
-					"type": "attack",
-					"player": 0,
-					"attackers": [
-						{
-							"attacker": 4
-						},
-						{
-							"attacker": 5
-						},
-						{
-							"attacker": 3
-						},
-						{
-							"attacker": 1
-						}
-					]
-				},
-				{
-					"type": "pass",
-					"player": 0
-				}
-			],
-			"steps": [
-				"Play Adaptive Spawn",
-				"Play Spined Hunter",
-				"Play Shellback Grazer",
-				"Play Counter-Evolve on your Shellback Grazer",
-				"Attack with Spined Hunter, Shellback Grazer, Adaptive Spawn, Sythrix",
-				"Pass to let it resolve"
-			]
-		},
-		{
-			"id": "puzzle_voidwar_champ_vaelkor",
-			"champion": "voidwar:champ_vaelkor",
-			"name": "Vael'Kor: Final Stand",
-			"seed": 1004,
-			"rules": 7,
-			"player": {
-				"gems": 8,
-				"spell_mana": 1,
-				"nexus": 10,
-				"board": [
-					"voidwar:riftborne_leviathan",
-					"voidwar:fold_mage"
-				],
-				"hand": [
-					"voidwar:vaelkor",
-					"voidwar:phase_strike",
-					"voidwar:dimensional_cut",
-					"voidwar:riftblade_initiate"
-				],
-				"cards": []
-			},
-			"enemy": {
-				"gems": 1,
-				"nexus": 17,
-				"board": [
-					"base:abyss_lurker",
-					"base:levy_captain"
-				],
-				"cards": [
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan"
-				]
-			},
-			"difficulty": 2,
-			"solution": [
-				{
-					"type": "play",
-					"player": 0,
 					"index": 2,
-					"target": 3
+					"target": 4
 				},
 				{
 					"type": "play",
 					"player": 0,
 					"index": 2
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 1,
-					"target": 1
 				},
 				{
 					"type": "play",
@@ -26921,182 +27139,9 @@
 					"type": "attack",
 					"player": 0,
 					"attackers": [
-						{
-							"attacker": 6
-						},
-						{
-							"attacker": 2
-						},
-						{
-							"attacker": 5
-						},
-						{
-							"attacker": 1
-						}
-					]
-				},
-				{
-					"type": "pass",
-					"player": 0
-				}
-			],
-			"steps": [
-				"Play Dimensional Cut on the enemy's Abyss Lurker",
-				"Play Riftblade Initiate",
-				"Play Phase Strike on your Riftborne Leviathan",
-				"Play Vael'Kor",
-				"Attack with Vael'Kor, Fold Mage, Riftblade Initiate, Riftborne Leviathan",
-				"Pass to let it resolve"
-			]
-		},
-		{
-			"id": "puzzle_voidwar_champ_vorath",
-			"champion": "voidwar:champ_vorath",
-			"name": "Vorath: Into the Breach",
-			"seed": 1005,
-			"rules": 7,
-			"player": {
-				"gems": 5,
-				"spell_mana": 0,
-				"nexus": 10,
-				"board": [
-					"voidwar:chitin_stalker"
-				],
-				"hand": [
-					"voidwar:vorath",
-					"voidwar:apex_hunt",
-					"voidwar:hunger_pangs",
-					"voidwar:brood_larva",
-					"voidwar:abyssal_leviathan",
-					"voidwar:brood_ravager"
-				],
-				"cards": []
-			},
-			"enemy": {
-				"gems": 1,
-				"nexus": 4,
-				"board": [
-					"base:ranger",
-					"base:mire_hulk",
-					"base:levy_captain"
-				],
-				"cards": [
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan"
-				]
-			},
-			"difficulty": 2,
-			"solution": [
-				{
-					"type": "play",
-					"player": 0,
-					"index": 5
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 2
-				},
-				{
-					"type": "attack",
-					"player": 0,
-					"attackers": [
-						{
-							"attacker": 6
-						},
-						{
-							"attacker": 5
-						},
-						{
-							"attacker": 1
-						},
 						{
 							"attacker": 7
-						}
-					]
-				},
-				{
-					"type": "pass",
-					"player": 0
-				}
-			],
-			"steps": [
-				"Play Brood Ravager",
-				"Play Vorath",
-				"Play Brood Larva",
-				"Attack with Vorath, Brood Ravager, Chitin Stalker, Brood Larva",
-				"Pass to let it resolve"
-			]
-		},
-		{
-			"id": "puzzle_voidwar_champ_xyra",
-			"champion": "voidwar:champ_xyra",
-			"name": "Xyra: Break the Line",
-			"seed": 1007,
-			"rules": 7,
-			"player": {
-				"gems": 6,
-				"spell_mana": 2,
-				"nexus": 10,
-				"board": [
-					"voidwar:xyra",
-					"voidwar:fungal_sentinel",
-					"voidwar:creeping_mold",
-					"voidwar:puffball_mite"
-				],
-				"hand": [
-					"voidwar:extinction_bloom",
-					"voidwar:spore_cloud",
-					"voidwar:spore_carrier"
-				],
-				"cards": []
-			},
-			"enemy": {
-				"gems": 1,
-				"nexus": 10,
-				"board": [
-					"base:dominion_centurion"
-				],
-				"cards": [
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan",
-					"base:blood_arena_titan"
-				]
-			},
-			"difficulty": 1,
-			"solution": [
-				{
-					"type": "play",
-					"player": 0,
-					"index": 1,
-					"target": 5
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
-				},
-				{
-					"type": "attack",
-					"player": 0,
-					"attackers": [
+						},
 						{
 							"attacker": 1
 						},
@@ -27105,12 +27150,6 @@
 						},
 						{
 							"attacker": 3
-						},
-						{
-							"attacker": 4
-						},
-						{
-							"attacker": 6
 						}
 					]
 				},
@@ -27120,10 +27159,11 @@
 				}
 			],
 			"steps": [
-				"Play Spore Cloud on the enemy's Dominion Centurion",
+				"Play Rot Bloom",
+				"Play Rotting Gas on the enemy's Undying Squire",
 				"Play Extinction Bloom",
-				"Play Spore Carrier",
-				"Attack with Xyra, Bloom Mother, Fungal Sentinel, Creeping Mold, Puffball Mite, Spore Carrier",
+				"Play Xyra",
+				"Attack with Xyra, Bloom Mother, Puffball Mite, Creeping Mold, Spore Hive",
 				"Pass to let it resolve"
 			]
 		}

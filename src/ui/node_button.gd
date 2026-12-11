@@ -3,7 +3,7 @@ extends Button
 # a caption underneath, and a state (open = can be chosen, done, locked, current).
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
-var glyph = "battle"   # battle, elite, boss, shop, healer, card, power, relic, gold, event, star, bonus
+var glyph = "battle"   # battle, elite, boss, shop, healer, card, power, relic, gold, event, star, bonus, fog
 var state = "locked":   # only an open stop pulses, so only it runs _process (phone speed pass)
 	set(v):
 		state = v
@@ -228,6 +228,9 @@ func _glyph(c, s, col):
 			var fs = int(s * 2.2)
 			var w = font.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			draw_string(font, c + Vector2(-w / 2, s * 0.75), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+		"fog":   # map fog (src/adventure/map_fog.gd): a stop too far ahead to see, three faint dots
+			for i in [-1, 0, 1]:
+				draw_circle(c + Vector2(i * s * 0.62, 0), s * 0.17, Color(col, 0.7))
 		"star":
 			var pts = PackedVector2Array()
 			for i in range(11):

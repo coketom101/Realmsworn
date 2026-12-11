@@ -4469,3 +4469,10 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   steps reached Packs through the old CREATE button; they press the home rail's Create now (597 steps, 0 failures).
 - Left open: reward_tap_check in mouse mode (no "touch") taps at layout points without the PC canvas scale, so every
   PC tap misses; the touch runs are right.
+
+## Run pacing, map fog and run records (2026-12-11, study of runs at every star level)
+- Notes and the table of what was built: docs/designs/poc_runs_study.md.
+- src/adventure/run_pacing.gd: gentle enemy openings on 1- and 2-star roads (enemy rules 7, Combat side config `open_cards`), mid-boss recovery by star level, Regen (run `regen`, champion levels 9/20/32/44), mid-boss pools rolled at run start.
+- src/adventure/map_fog.gd + setting `map_fog` (on): far stops show as UNKNOWN; sight 2 + run `vision` (levels 16 and 38); bosses and power stops always show. Only the real game draws it (main.fog_live for tools; tools/screenshot.gd `fog`).
+- src/progression/run_records.gd: play time, fastest clear, fewest rounds and feats per adventure (profile `run_records`).
+- Tests tests/suites/run_pacing.gd, run_records.gd.

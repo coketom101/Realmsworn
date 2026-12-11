@@ -8,6 +8,7 @@ extends RefCounted
 # Tapping a tile chooses it (gold rim, the page's backdrop turns to its picture); EMBARK sits in the footer, outside the
 # pages, so it is always on screen. The page maths (tiles per page, the pages) are plain functions, tested headless.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const RunRecords = preload("res://src/progression/run_records.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionArt = preload("res://src/content/region_art.gd")
@@ -346,7 +347,8 @@ func _adventure_page(area, champ, ids):
 		if leg >= 0:
 			record += "  -  counts as Journey leg %d" % (leg + 1)
 		tile.setup(str(adv["name"]).to_upper(), [adv.get("description", ""), record], ArtFolder.find("adventures", aid))
-		tile.tooltip_text = adv.get("description", "") if why == "" else "Locked: " + why
+		var records = RunRecords.summary(ui.db, ui.profile, aid)   # fastest clear, fewest rounds, feats
+		tile.tooltip_text = (adv.get("description", "") + ("\n" + records if records != "" else "")) if why == "" else "Locked: " + why
 		if why == "":
 			tile.pressed.connect(choose_adventure.bind(aid))
 		else:

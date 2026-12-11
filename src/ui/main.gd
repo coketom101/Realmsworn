@@ -1,6 +1,7 @@
 extends Control
 # Placeholder-art UI. It reads engine state and sends actions; it never changes state itself.
 const CardDB = preload("res://src/engine/card_db.gd")
+const RunRecords = preload("res://src/progression/run_records.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
@@ -785,8 +786,13 @@ func abandon_run():
 	run = null
 	show_menu()
 
+var _run_clock_at = 0   # Time.get_ticks_msec() of the last save_run (run play time, RunRecords.tick)
 func save_run():
 	if run != null:
+		var now = Time.get_ticks_msec()
+		if _run_clock_at > 0:
+			RunRecords.tick(run.state, now - _run_clock_at)
+		_run_clock_at = now
 		saves.save_run(PROFILE, run.state)
 
 # Shows whatever the run is waiting for.
@@ -1185,6 +1191,14 @@ func season_on() -> bool:
 # Story events (src/adventure/stories.gd): on unless turned off in Settings. Like rule seasons only the real game
 # (or a test/tool that sets stories_live) gets them, so runs that tests, tools and sims start stay as they were.
 var stories_live = null
+# Map fog (src/adventure/map_fog.gd, setting map_fog): only the real game (or a test/tool that sets fog_live) draws
+# it, so tools that press stops by name keep seeing the whole road.
+var fog_live = null
+func map_fog_on() -> bool:
+	if not (owns_window() if fog_live == null else bool(fog_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "map_fog"))
+
 func stories_on() -> bool:
 	if not (owns_window() if stories_live == null else bool(stories_live)):
 		return false

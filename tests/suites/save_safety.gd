@@ -11,12 +11,15 @@ const ADV = "base:adv_ashen_road"
 func _json_round_trip(state):
 	return SaveSystem.new()._ints(JSON.parse_string(JSON.stringify(state)))
 
-# Foes off, so the run's map starts the same as the content's (a rolled foe makes the run's map its own at once).
+# Foes and mid-boss pools off, so the run's map starts the same as the content's (a rolled foe or pooled boss makes
+# the run's map its own at once).
 func _fresh_run():
 	var run = AdventureRun.new(db)
 	db.adventures[ADV]["foes"] = false
+	db.adventures[ADV]["boss_pool"] = false
 	run.start(ADV, db.champions.keys()[0], 7)
 	db.adventures[ADV].erase("foes")
+	db.adventures[ADV].erase("boss_pool")
 	return run
 
 func test_run_keeps_its_map():

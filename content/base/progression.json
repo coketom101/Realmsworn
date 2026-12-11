@@ -108,6 +108,13 @@
           "text": "+2 starting Nexus health"
         },
         {
+          "level": 9,
+          "reward": {
+            "regen": 1
+          },
+          "text": "Regen +1: heal 1 Nexus health after every battle won"
+        },
+        {
           "level": 10,
           "reward": {
             "relic_slots": 1
@@ -145,11 +152,25 @@
           "text": "Start every battle with your champion in hand (Champion's Call)"
         },
         {
+          "level": 16,
+          "reward": {
+            "vision": 1
+          },
+          "text": "Map sight +1: see one more stop ahead"
+        },
+        {
           "level": 18,
           "reward": {
             "start_gold": 15
           },
           "text": "+15 starting gold"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "regen": 1
+          },
+          "text": "Regen +1: heal 1 Nexus health after every battle won"
         },
         {
           "level": 21,
@@ -182,6 +203,13 @@
           "text": "+20 starting gold"
         },
         {
+          "level": 32,
+          "reward": {
+            "regen": 1
+          },
+          "text": "Regen +1: heal 1 Nexus health after every battle won"
+        },
+        {
           "level": 33,
           "reward": {
             "rerolls": 1
@@ -196,11 +224,25 @@
           "text": "+4 starting Nexus health"
         },
         {
+          "level": 38,
+          "reward": {
+            "vision": 1
+          },
+          "text": "Map sight +1: see one more stop ahead"
+        },
+        {
           "level": 40,
           "reward": {
             "heal_bonus": 3
           },
           "text": "Healers restore 3 more"
+        },
+        {
+          "level": 44,
+          "reward": {
+            "regen": 1
+          },
+          "text": "Regen +1: heal 1 Nexus health after every battle won"
         },
         {
           "level": 45,

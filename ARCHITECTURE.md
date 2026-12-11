@@ -86,7 +86,8 @@ Behaviour stays the same in every step: same gameplay, saves and content/pack co
   Host constants and inner classes are `Host.<NAME>`. Never name a local or lambda parameter `host` in a part.
 - The battle screen in main.gd is split the same way: src/ui/battle_screen.gd holds the redraw (_refresh) and the
   layout (columns, battle bar and its chips, side plates, Nexus orbs, table, right column, overlays, choice panel,
-  sandbox tools drawer, hover card panel); src/ui/battle_board.gd holds the units on the board and in
+  sandbox tools drawer, hover card panel with its keyword and item boxes, the prompt, the primary button and the
+  controls, and the animation run after each redraw: _plan_fx, _run_fx, hover restore); src/ui/battle_board.gd holds the units on the board and in
   the lanes, the hand, dragging units into the lane, drag to play, highlighting and the battle's taps and clicks. Their
   state (game, widgets, fight_lane, hand peek, spot tiles ...) stays in main.gd; each part reaches it as `ui.<member>` and main's
   constants as `Main.<NAME>`. Add new battle layout, board, hand and input code there, not in main.gd.

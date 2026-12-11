@@ -3227,258 +3227,41 @@ const CoachRing = preload("res://src/ui/coach_ring.gd")
 # The VS intro (Realmsworn 2.0, src/ui/vs_intro.gd): two halves, a gold seam and the VS diamond, about five
 # seconds (a click hurries it).
 const VsIntro = preload("res://src/ui/vs_intro.gd")
-func _show_intro(info):
-	var v = VsIntro.new()
-	v.size = size   # setup lays the halves out for this size, before the node has anchors
-	v.setup(self, info, game.first_attacker if game != null else 0)
-	add_child(v)
-	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	v.play()
-	var kind = str(info.get("sides", [{}, {}])[1].get("kind", "")) if info.get("sides", []).size() > 1 else ""
-	if kind in ["boss", "elite"] and effects_level() == "full":
-		var half = v.get_global_rect()
-		BattleFx.Painted.play(v, kind + "_entrance", half.position + Vector2(half.size.x * 0.75, half.size.y * 0.5), 0.45, {"seed": 9})
-	intro_node = v
-
 func _hover_shot():
-	ai_token += 1
-	ai_enabled = false
-	_refresh()
-	for i in range(3):
-		await get_tree().process_frame
-	for w in _all_card_widgets(screen_root):
-		if w.info.get("id", "") == "astra_torment:torment_king":
-			_show_inspect(CardView.unit_details(game, game.players[FOE]["board"][0]), w, w.info)
-			break
+	return await _screen_part()._hover_shot()
 
 func _all_card_widgets(node):
-	var out = []
-	for c in node.get_children():
-		if c.is_queued_for_deletion():
-			continue
-		if c is CardWidget:
-			out.append(c)
-		out.append_array(_all_card_widgets(c))
-	return out
+	return _screen_part()._all_card_widgets(node)
 
-# One keyword explained: its name in gold above its rules text.
 func _keyword_box(kw):
-	var box = PanelContainer.new()
-	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.96), UITheme.LINE_BRIGHT, Color(0, 0, 0, 0.5), 1, 8, 8))
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 2)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_child(v)
-	var head = HBoxContainer.new()
-	head.add_theme_constant_override("separation", 6)
-	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(head)
-	var tex = CardWidget.texture(ArtFolder.keyword_icon(kw.get("id", "")))
-	if tex != null:
-		var icon = TextureRect.new()
-		icon.name = "KeywordIcon"
-		icon.texture = tex
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(26, 26)
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		head.add_child(icon)
-	var name = _add_label(head, ("" if tex != null else "\u25C6  ") + str(kw.get("name", "")).to_upper(), 13)
-	name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	UITheme.heading(name, 13, UITheme.GOLD, 2, 700)
-	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var t = _add_label(v, str(kw.get("text", "")), 12, UITheme.TEXT)
-	t.custom_minimum_size.x = 256
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return box
+	return _screen_part()._keyword_box(kw)
 
-# An item's box for the hover panel and the full card view: its round picture, its name in its rarity's colour (with
-# "x2" when the card holds it twice), "Rare item" and its text. e is an ItemIcons.group entry.
 func _item_box(e):
-	var it = db.items.get(str(e.get("id", "")), {})
-	var box = PanelContainer.new()
-	box.name = "ItemBox_" + str(e.get("id", "")).validate_node_name()
-	var col = ItemIcons.rarity_colour(e.get("rarity", it.get("rarity", "common")))
-	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.96), Color(col, 0.75), Color(0, 0, 0, 0.5), 1, 8, 8))
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 2)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_child(v)
-	var head = HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(head)
-	var pip = ItemIcons.row([{"id": str(e.get("id", "")), "rarity": e.get("rarity", "common")}], {}, 30.0)
-	pip.name = "ItemIcon"
-	head.add_child(pip)
-	var names = VBoxContainer.new()
-	names.add_theme_constant_override("separation", 0)
-	names.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	head.add_child(names)
-	var count = int(e.get("count", 1))
-	var name = _add_label(names, str(e.get("name", it.get("name", ""))).to_upper() + ("" if count < 2 else "  x%d" % count), 13)
-	UITheme.heading(name, 13, col.lightened(0.25), 2, 700)
-	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var kind = _add_label(names, "%s item" % str(e.get("rarity", it.get("rarity", "common"))).capitalize(), 10, UITheme.DIM)
-	kind.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var t = _add_label(v, str(it.get("text", "")), 12, UITheme.TEXT)
-	t.custom_minimum_size.x = 256
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return box
+	return _screen_part()._item_box(e)
 
 func _hide_inspect():
-	if is_instance_valid(inspect_panel):
-		inspect_panel.visible = false
+	return _screen_part()._hide_inspect()
 
 func _float_number(parent, text, color):
-	if effects_level() == "off":
-		return
-	var f = HudWidgets.floating(text, color)
-	f.position = Vector2(parent.custom_minimum_size.x / 2 - 14, 0)
-	parent.add_child(f)
+	return _screen_part()._float_number(parent, text, color)
 
-# Animations for what changed since the last render (see battle_fx.gd).
-func _plan_fx(old_rects, stale = null):
-	if not is_same(fx_game, game):
-		fx_game = game   # a new or rebuilt battle (undo, replay, restart): nothing to animate yet
-		fx_seen = game.fx.size()
-		fx_before = {}
-		if sound != null:
-			sound.warm(_battle_stings())
-	var events = game.fx.slice(fx_seen)
-	fx_seen = game.fx.size()
-	last_fx_plan = BattleFx.plan(fx_before, BattleFx.snapshot(game), events, effects_level())
-	fx_end_ms = Time.get_ticks_msec() + int(BattleFx.duration(last_fx_plan) / clamp(BattleFx.speed, 0.25, 8.0) * 1000.0) if not last_fx_plan.is_empty() else 0
-	if last_fx_plan.is_empty() or not is_inside_tree():
-		if stale != null:
-			stale.queue_free()
-		screen_root.modulate.a = 1.0
-		if is_inside_tree():
-			_restore_hover.call_deferred()
-		return
-	var lands = {}
-	for uid in target_widgets:
-		if not unit_widgets.has(uid):
-			lands[uid] = target_widgets[uid]
-	var more = {"hand": hand_widgets.duplicate(), "mana": mana_widgets.duplicate(), "token": token_widgets.duplicate(), "deck_nodes": deck_piles.duplicate(),
-		"sfx": sfx, "keyword": _fx_keyword, "banner": result_banner, "flawless_reward": _flawless_text(),
-		"lands": lands, "land_rects": _land_rects.duplicate(), "mulligan_out": _mulligan_out.duplicate(), "foe_hand_node": enemy_hand_strip}
-	_mulligan_out = []
-	BattleFx.hold(last_fx_plan, unit_widgets, nexus_widgets, more)
-	var layer = Control.new()
-	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.z_index = 15
-	screen_root.add_child(layer)
-	_run_fx.call_deferred(last_fx_plan, layer, unit_widgets.duplicate(), old_rects, nexus_widgets.duplicate(), play_origin, stale, more)
-	play_origin = {}
-
-func _region_of_card(id) -> String:
-	if game == null or str(id) == "":
-		return ""
-	var cards = game.db.cards
-	var c = cards.get(str(id), cards.get(db.base_of(str(id)), {}))
-	return str(c.get("region", "")) if typeof(c) == TYPE_DICTIONARY else ""
-
-func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null, more = {}):
-	if not is_instance_valid(layer):
-		if is_instance_valid(stale):
-			stale.queue_free()
-		screen_root.modulate.a = 1.0
-		return
-	await get_tree().process_frame   # let the new screen lay out first
-	if is_instance_valid(stale):
-		stale.queue_free()
-	screen_root.modulate.a = 1.0
-	_restore_hover()
-	if is_instance_valid(layer):
-		# spells show in the middle of the table, between the two rows of units
-		var center = Vector2.ZERO
-		if is_instance_valid(board_rows[0]) and is_instance_valid(board_rows[1]):
-			center = (board_rows[0].get_global_rect().get_center() + board_rows[1].get_global_rect().get_center()) / 2.0
-		var decks = []
-		for n in more.get("deck_nodes", []):
-			decks.append(n.get_global_rect() if is_instance_valid(n) else Rect2())
-		more["deck"] = decks
-		var strip = more.get("foe_hand_node")
-		more["foe_hand"] = strip.get_global_rect() if is_instance_valid(strip) else Rect2()
-		more["region_of"] = func(id): return _region_of_card(id)
-		_fx_sides = {}
-		for st in steps:
-			if st.get("anim", "") == "death" and st.has("card"):
-				_fx_sides[st["card"]] = st.get("side", ME)
-		BattleFx.play(steps, layer, widgets, old_rects, orbs, _fx_card, center, origin, more)
-
-# The screen is rebuilt after each move, so the hand card under the pointer is lifted again straight away
-# instead of waiting for the pointer to move.
 func _restore_hover():
-	if not is_inside_tree() or screen != "combat" or (is_instance_valid(aim) and aim.dragging):
-		return
-	var mp = get_global_mouse_position()
-	for i in range(hand_widgets.size() - 1, -1, -1):
-		var w = hand_widgets[i]
-		if is_instance_valid(w) and w.get_global_rect().has_point(mp):
-			w._hover(true)
-			restored_hover = w
-			return
+	return _screen_part()._restore_hover()
 
-# Drops a lift made by _restore_hover once the pointer leaves the card (Godot never saw it enter).
 func check_restored_hover():
-	if restored_hover == null:
-		return
-	if not is_instance_valid(restored_hover):
-		restored_hover = null
-		return
-	if not restored_hover.get_global_rect().has_point(get_global_mouse_position()):
-		if not restored_hover.held:
-			restored_hover._hover(false)
-		restored_hover = null
+	return _screen_part().check_restored_hover()
 
-# A keyword's name and icon for the "keyword gained" pop (battle_juice.gd).
 func _fx_keyword(kw) -> Dictionary:
-	var id = str(kw)
-	var data = db.keywords.get(id, db.keywords.get(id.get_slice(":", 1) if ":" in id else id, {}))
-	return {"name": str(data.get("name", id)), "icon": CardWidget.texture(ArtFolder.keyword_icon(id.get_slice(":", 1) if id.begins_with("base:") else id))}
+	return _screen_part()._fx_keyword(kw)
 
-# Adventure gold for a battle won without your Nexus taking damage (economy "flawless": {"gold"}); 0 outside runs.
 func flawless_gold() -> int:
-	if run == null:
-		return 0
-	return max(0, int(progression.economy().get("flawless", {}).get("gold", 0)))
-
-func _flawless_text() -> String:
-	var g = flawless_gold()
-	return ("+%d gold for a flawless victory" % g) if g > 0 else "Your Nexus took no damage"
+	return _screen_part().flawless_gold()
 
 func _fx_card(card_id, card_size) -> Variant:
-	if game == null or not db.cards.has(card_id):
-		return null
-	var w = CardWidget.new()
-	w.custom_minimum_size = card_size
-	w.size = card_size
-	var info = _card_info(card_id)
-	# a unit that has just died or is about to turn is drawn like the board tile it was: small, or wide in the lane.
-	# Board tiles are about square or wider, cards in hand are tall (the size may include a hover scale).
-	var board = db.cards[card_id]["type"] == "unit" and card_size.y > 0 and card_size.x / card_size.y >= 0.85
-	if board:
-		info.erase("cost")
-		info["level"] = champion_level(card_id)
-		_tile_info(info, _fx_sides.get(card_id, ME), null, card_size.x / card_size.y >= 1.48)   # lane cards are 1.6 wide, back-row tiles about 1.36
-	w.setup(info, "none", board)
-	return w
+	return _screen_part()._fx_card(card_id, card_size)
+
 
 var _fx_sides = {}   # card id -> side of the units that die in the step being played (which edge a ghost's stats sit on)
-
-func _remember_state():
-	fx_before = BattleFx.snapshot(game)
-	last_stack = game.stack.size()
-	last_health = {}
-	for p in range(2):
-		last_nexus[p] = game.players[p]["nexus"]
-		for u in game.players[p]["board"]:
-			last_health[u["uid"]] = game.health_of(u)
-			seen_units[u["uid"]] = true
 
 # The region a card shows on its badge ("" for Neutral cards): the card library's rule, built once per database.
 var _region_lib = null
@@ -3615,162 +3398,24 @@ func champion_level(card_id) -> int:
 			_form_levels[form] = level
 	return int(_form_levels.get(CardDB.base_of(str(card_id)), 1))
 
-func _log_text():
-	var lines = []
-	var first = max(0, game.log_lines.size() - 30)
-	for i in range(game.log_lines.size() - 1, first - 1, -1):
-		lines.append(game.log_lines[i].replace("P0:", "You:").replace("P1:", "Enemy:"))
-	return CardView.join_lines(lines)
-
-func _stack_line():
-	if game.stack.is_empty():
-		return " "
-	var names = []
-	for item in game.stack:
-		var who = "yours" if item["player"] == ME else "enemy"
-		var aim = ""
-		var u = game.find_unit(item["target"])
-		var l = game.find_landmark(item["target"])
-		if u != null:
-			aim = " on " + game.card(u["card"])["name"]
-		elif l != null:
-			aim = " on " + game.card(l["card"])["name"]
-		names.append("%s (%s)%s" % [db.cards[item["card"]]["name"], who, aim])
-	return "Spells waiting: " + CardView.join_lines(names, ", ")
-
 func _defending():
-	return game.phase == "block" and game.stack.is_empty() and game.priority == ME and game.attacking_player == FOE
+	return _screen_part()._defending()
 
 func _prompt():
-	if message != "":
-		return message
-	if watching and not replay_queue.is_empty():
-		return "Watching a replay: step %d of %d. Skip jumps to the end." % [game.history.size(), game.history.size() + replay_queue.size()]
-	if game.phase == "over":
-		if game.winner == 2:
-			return "DRAW"
-		return "VICTORY!" if game.winner == ME else "DEFEAT"
-	if game.phase == "mulligan":
-		return "Swap any cards you don't want, then press the dial."
-	if _my_choice():
-		return "Choose one of the cards."
-	if game.priority != ME:
-		return "Waiting for the enemy."
-	if selected_hand != -1:
-		var chosen = game.card(game.players[ME]["hand"][selected_hand])
-		var picks = game.target_specs(chosen).size()
-		if picks > 1:
-			return "Choose target %d of %d (blue border) for %s." % [picked_targets.size() + 1, picks, chosen["name"]]
-		return "Choose a target (blue border) for %s." % chosen["name"]
-	if _defending():
-		return "Enemy attack! Drag a unit up across from an attacker to block it, or tap your unit, then the attacker."
-	if not game.stack.is_empty():
-		return "A spell is waiting. Respond with a green card, or let it resolve."
-	if game.phase == "combat_response":
-		if game.attacking_player != ME:
-			return "The fight is about to start. Answer with a combat spell, or let it begin."
-		return "Blocks are set. Play a combat spell, or start the fight."
-	if game.can_attack(ME):
-		return "Your turn: drag units up to attack, play a green card, or pass."
-	return "Your turn: play a green card, or pass."
+	return _screen_part()._prompt()
 
-func _pass_text():
-	if not game.stack.is_empty():
-		return "Resolve"
-	if game.phase == "combat_response":
-		return "Fight!"
-	if game.phase == "block":
-		return "OK"
-	return "End round" if game.passes >= 1 else "Pass"
-
-# The main action shown on the round ring: [caption, callback or null, highlighted].
 func _primary():
-	if watching:
-		if game.phase == "over" or replay_queue.is_empty():
-			return ["HISTORY", show_history, true]
-		return ["WATCHING", null, false]
-	if game.phase == "over":
-		if run != null:
-			return ["CONTINUE" if game.winner == ME else "RESULTS", _on_battle_done, true]
-		if battle_config.get("source", "") == "tournament":
-			return ["BRACKET", show_tournament, true]
-		if battle_config.has("puzzle"):
-			var next = next_puzzle()
-			if game.winner == ME and next != "":
-				return ["NEXT PUZZLE", start_puzzle.bind(next), true]
-			return ["TRY AGAIN", start_puzzle.bind(battle_config["puzzle"]), game.winner != ME]
-		return ["AGAIN", start_config.bind(battle_config), false]
-	if game.phase == "mulligan":
-		return ["READY" if mulligan_pick.is_empty() else "SWAP %d" % mulligan_pick.size(), _on_confirm_mulligan, true]
-	if _my_choice():
-		return ["CHOOSE", null, false]
-	if game.priority != ME:
-		return ["ENEMY TURN", null, false]
-	if selected_hand != -1:
-		return ["CANCEL", _on_clear, false]
-	if _defending():
-		return ["NO BLOCK" if blocks.is_empty() else "BLOCK %d" % blocks.size(), _on_confirm_blocks, not blocks.is_empty()]
-	if not attack_group.is_empty() and game.can_attack(ME):
-		return ["ATTACK %d" % attack_group.size(), _on_attack, true]
-	return [_pass_text().to_upper(), _on_pass, false]
+	return _screen_part()._primary()
+
+func note_feat(text, sub = ""):
+	return _screen_part().note_feat(text, sub)
+
+func result_actions() -> Array:
+	return _screen_part().result_actions()
 
 # Feats the last move's animations added to the result screen (DOUBLE KILL...), kept for its redraws.
 var end_feats = []
 var end_feats_for = -1   # the battle_serial they belong to
-
-func note_feat(text, sub = ""):
-	if end_feats_for != battle_serial:
-		end_feats = []
-		end_feats_for = battle_serial
-	for f in end_feats:
-		if f["text"] == text:
-			return
-	end_feats.append({"text": text, "sub": sub})
-
-# The result screen's buttons, [caption, callback, primary]: the ring's action, then Back to studio / Main menu.
-func result_actions() -> Array:
-	var out = []
-	var main_action = _primary()
-	if main_action[1] != null:
-		out.append([main_action[0], main_action[1], true])
-	if watching or run == null:
-		if not watching and studio != null and (battle_name.begins_with("Playtest") or encounter_id.begins_with("custom:")):
-			out.append(["BACK TO STUDIO", show_studio, false])
-		if not watching and battle_config.has("puzzle"):
-			if game.winner == ME:
-				out.append(["TRY AGAIN", start_puzzle.bind(battle_config["puzzle"]), false])
-			out.append(["PUZZLES", show_puzzles, false])
-		out.append(["MAIN MENU", show_menu, false])
-	return out
-
-# Secondary actions under the ring.
-func _build_controls(box):
-	if watching:
-		_bar_button(box, "Main menu", show_menu)
-		return
-	if game.phase == "over":
-		if run == null:
-			if studio != null and (battle_name.begins_with("Playtest") or encounter_id.begins_with("custom:")):
-				_bar_button(box, "Back to studio", show_studio)
-			if battle_config.has("puzzle"):
-				_bar_button(box, "Puzzles", show_puzzles)
-			_bar_button(box, "Main menu", show_menu)
-		return
-	if game.phase == "mulligan" or game.priority != ME or selected_hand != -1 or _my_choice():
-		return
-	if not _defending() and game.can_attack(ME):
-		var all = _bar_button(box, "Select all", _on_select_all)
-		all.tooltip_text = "Choose every unit that can attack"
-	# Clear goes beside Select all: with Pass instead between them each button took a row of its own on phones
-	if not blocks.is_empty() or not attack_group.is_empty():
-		_bar_button(box, "Clear", _on_clear)
-	if not _defending() and game.can_attack(ME) and not attack_group.is_empty():
-		_bar_button(box, "Pass instead", _on_clear_and_pass)
-
-func _on_clear_and_pass():
-	attack_group = {}
-	selected_unit = -1
-	_on_pass()
 
 # The board, lanes, hand and battle input live in res://src/ui/battle_board.gd (loaded on first use); these forward to it.
 const BATTLE_BOARD = "res://src/ui/battle_board.gd"

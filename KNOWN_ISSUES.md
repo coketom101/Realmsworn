@@ -646,3 +646,8 @@
 ## Upright phone layout (2026-12-10)
 - Not tried on a real phone yet: the screen turning (Settings > Display "Screen"), the safe area of a phone held upright (camera hole at the top) and one-handed reach were checked only in the cloud at 1080x2400 and 1080x1920.
 - The making and testing tools (Codex, deckbuilder, Play local, simulation, tournaments, library details) have no upright arrangement: upright they widen the canvas for that page, so their letters are smaller there.
+
+## Ascent and Balanced tuning (2026-12-11)
+- Under Power Fantasy 3- and 5-star roads stay near 100% at every Ascent level; the ladder bites from 7-star roads and Nightmares, where the road rule puts A11-20. Measured with easy AI and 72 of the champions, 2 runs each.
+- Power Fantasy Nightmares at A0 read about 88% with `spread` (the feel pass's 62% used shared seeds). Left as they are; raise them with `enemy_scaling_from {"8": ...}` if wanted.
+- The Balanced 3-4 star step (x1.1) was set from a single Undercity sweep (92.4% before), not re-measured after.

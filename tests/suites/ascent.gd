@@ -50,7 +50,7 @@ func test_levels_load_and_add_up():
 	check(bad.is_empty(), "the in-game validator takes every level: %s" % [bad.slice(0, 3)])
 	var at7 = Ascent.curses_for(db, 7)
 	check(at7.has("base:ascent_07") and not at7.has("base:ascent_01"), "Iron Ranks replaces Stubborn Ranks")
-	check(Ascent.rules_text(db, 20).size() == 16, "four levels replace earlier ones, so 16 rules at the top")
+	check(Ascent.rules_text(db, 20).size() == 17, "three levels replace earlier ones, so 17 rules at the top")
 	check(not RunExtras.curse_ids(db).any(func(id): return Ascent.is_level(db, id)), "levels never show in the curse picker")
 	var wrong = v.validate("curses", {"id": "custom:a", "name": "A", "text": "t", "heat": 1, "replaces": "base:nope", "mutators": {"elite_effects": 9}, "first_clear": {"gold_bars": 3}})
 	check(wrong.size() >= 3, "a broken level is refused: %s" % [wrong])
@@ -61,7 +61,7 @@ func test_a_run_carries_the_rules():
 	var run = _run(13)
 	check(run.ascent() == 13 and run.heat() == 13, "the run is at Ascent 13 with heat 13")
 	var mut = run.run_mutators()
-	check(int(mut.get("enemy_nexus", 0)) == 10 and int(mut.get("elite_effects", 0)) == 2 and int(mut.get("boss_effects", 0)) == 1 and int(mut.get("encounter_effects", 0)) == 1, "mutators add up: %s" % mut)
+	check(int(mut.get("enemy_nexus_percent", 0)) == 20 and int(mut.get("enemy_power_percent", 0)) == 10 and int(mut.get("elite_effects", 0)) == 2 and int(mut.get("boss_effects", 0)) == 1 and int(mut.get("encounter_effects", 0)) == 1, "mutators add up: %s" % mut)
 	check(mut.get("enemy_powers", []).has("base:curse_iron_skin") and not mut.has("ai_level"), "Iron Skin on, Hard AI not yet")
 	check(run.state["max_nexus"] == plain.state["max_nexus"] - 5, "Worn Banner: 5 less Nexus")
 	check(is_equal_approx(run.curse_price_factor(), 1.2), "Dear Roads: prices x1.2")
@@ -97,7 +97,51 @@ func test_a_run_carries_the_rules():
 			check(cfg["enemy"]["powers"].has(pw), "the battle's enemy has " + pw)
 		check(cfg["enemy"]["powers"].has("base:curse_war_paint"), "War Paint rides along")
 	var top = _run(20)
-	check(top.run_mutators().get("ai_level", "") == "hard" and int(top.run_mutators()["enemy_nexus"]) == 15, "Ascent 20: Hard AI and +15 Nexus")
+	check(top.run_mutators().get("ai_level", "") == "hard" and int(top.run_mutators()["enemy_nexus_percent"]) == 30, "Ascent 20: Hard AI and +30% Nexus")
+	# The percent levels reach the battle: the whole enemy Nexus and its strength (balance pass 2026-12-11).
+	var low = _to_battle(_run(0))
+	var high = _to_battle(_run(17))
+	if not low.is_empty() and not high.is_empty():
+		check(int(high["enemy"]["nexus"]) >= int(round(int(low["enemy"]["nexus"]) * 1.3)) - 1, "Ascent 17: +30%% enemy Nexus (%d vs %d)" % [high["enemy"]["nexus"], low["enemy"]["nexus"]])
+		var pm = high["enemy"].get("power_mult", {})
+		var base_pm = low["enemy"].get("power_mult", {})
+		check(is_equal_approx(float(pm.get("unit_stats", 0)), float(base_pm.get("unit_stats", 1.0)) * 1.1) and is_equal_approx(float(pm.get("effects", 0)), float(base_pm.get("effects", 1.0)) * 1.1), "Ascent 17: units and effects x1.1: %s" % [pm])
+	else:
+		check(false, "both runs reach a battle")
+	completed = true
+
+func _to_battle(run) -> Dictionary:
+	var guard = 0
+	while run.state["status"] != "combat" and guard < 30:
+		guard += 1
+		match run.state["status"]:
+			"map":
+				run.enter(run.available_nodes()[0])
+			"reward":
+				run.choose_reward(0)
+			_:
+				run.leave()
+	return run.encounter_config() if run.state["status"] == "combat" else {}
+
+# Ascent 19 (balance pass 2026-12-11): the second extra boss effect goes on the final boss only, so the first
+# mid-boss of a Nightmare is not the wall of the climb.
+func test_ascent_19_doubles_only_the_final_boss():
+	var run = _run(19)
+	var mut = run.run_mutators()
+	check(int(mut.get("boss_effects", 0)) == 1 and int(mut.get("final_effects", 0)) == 1, "one per boss, one more for the final boss: %s" % mut)
+	var finals = 0
+	var mids = 0
+	for n in run.adventure()["nodes"]:
+		if n.get("type", "") != "boss" or n.has("secret"):
+			continue
+		var extra = run.extra_enemy_effects(n)
+		if run.is_final_boss(n):
+			finals += 1
+			check(extra.size() == 2, "final boss %s gets two: %s" % [n["id"], extra])
+		else:
+			mids += 1
+			check(extra.size() == 1, "mid-boss %s gets one: %s" % [n["id"], extra])
+	check(finals >= 1 and mids >= 1, "the road has both: %d final, %d mid" % [finals, mids])
 	completed = true
 
 func test_picked_curses_cannot_repeat_a_level():
@@ -147,6 +191,28 @@ func test_climbing_unlocks_and_pays():
 	var sandbox = SaveSystem.new().new_profile("tascent_sb")
 	sandbox["sandbox"] = true
 	check(Ascent.unlocked(db, sandbox) == 20, "the testing profile has every level open")
+	completed = true
+
+# Higher levels need harder roads (Ascent.ROADS, balance pass 2026-12-11): 3 stars up to Ascent 5, 5 stars to 10,
+# 7 stars to 15, then Nightmares only.
+func test_higher_levels_need_harder_roads():
+	check(Ascent.road_stars(0) == 3 and Ascent.road_stars(5) == 3 and Ascent.road_stars(6) == 5 and Ascent.road_stars(11) == 7 and Ascent.road_stars(16) == 0, "road table")
+	var three = db.adventures[HARD_ADV]
+	var five = db.adventures["base:adv_crown_of_ash"]
+	var seven = db.adventures["base:adv_blood_pits"]
+	var nm = db.adventures["base:adv_nightmare_ashen_road"]
+	check(Ascent.road_counts(three, 5) and not Ascent.road_counts(three, 6), "3 stars count up to Ascent 5")
+	check(Ascent.road_counts(five, 10) and not Ascent.road_counts(five, 11), "5 stars up to Ascent 10")
+	check(Ascent.road_counts(seven, 15) and not Ascent.road_counts(seven, 16), "7 stars up to Ascent 15")
+	check(Ascent.road_counts(nm, 20) and Ascent.road_counts(nm, 0), "a Nightmare always counts")
+	var profile = SaveSystem.new().new_profile("tascent_roads")
+	var pr = Progression.new(db, profile)
+	profile["ascent"] = {"unlocked": 6, "chosen": 6, "cleared": [1, 2, 3, 4, 5], "champions": {}}
+	pr.apply_run(_won(HARD_ADV, 6))
+	check(Ascent.unlocked(db, profile) == 6, "a 3-star win at Ascent 6 opens nothing")
+	check(Ascent.unlock_hint(db, profile).contains("5 stars"), "the hint names the road: " + Ascent.unlock_hint(db, profile))
+	pr.apply_run(_won("base:adv_crown_of_ash", 6))
+	check(Ascent.unlocked(db, profile) == 7, "a 5-star win at Ascent 6 opens Ascent 7")
 	completed = true
 
 func test_runs_codes_and_the_setup_page():

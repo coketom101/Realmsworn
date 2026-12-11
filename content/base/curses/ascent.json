@@ -4,11 +4,11 @@
     {
       "id": "base:ascent_01",
       "name": "Ascent 1: Stubborn Ranks",
-      "text": "Enemies have 5 more Nexus health.",
+      "text": "Enemies have 10% more Nexus health.",
       "heat": 1,
       "ascent": 1,
       "mutators": {
-        "enemy_nexus": 5
+        "enemy_nexus_percent": 10
       },
       "first_clear": {
         "gemstones": 25,
@@ -99,12 +99,13 @@
     {
       "id": "base:ascent_07",
       "name": "Ascent 7: Iron Ranks",
-      "text": "Enemies have 10 more Nexus health (instead of 5).",
+      "text": "Enemies have 20% more Nexus health (instead of 10%) and 10% stronger units and effects.",
       "heat": 2,
       "ascent": 7,
       "replaces": "base:ascent_01",
       "mutators": {
-        "enemy_nexus": 10
+        "enemy_nexus_percent": 20,
+        "enemy_power_percent": 10
       },
       "first_clear": {
         "gemstones": 55,
@@ -261,12 +262,13 @@
     {
       "id": "base:ascent_17",
       "name": "Ascent 17: Fortress Ranks",
-      "text": "Enemies have 15 more Nexus health (instead of 10).",
+      "text": "Enemies have 30% more Nexus health (instead of 20%) and 10% stronger units and effects.",
       "heat": 3,
       "ascent": 17,
       "replaces": "base:ascent_07",
       "mutators": {
-        "enemy_nexus": 15
+        "enemy_nexus_percent": 30,
+        "enemy_power_percent": 10
       },
       "first_clear": {
         "gemstones": 105,
@@ -294,12 +296,11 @@
     {
       "id": "base:ascent_19",
       "name": "Ascent 19: Twin Crowns",
-      "text": "Boss battles carry two more enemy effects (instead of one).",
-      "heat": 2,
+      "text": "Final bosses carry two more enemy effects (instead of one).",
+      "heat": 1,
       "ascent": 19,
-      "replaces": "base:ascent_10",
       "mutators": {
-        "boss_effects": 2
+        "final_effects": 1
       },
       "first_clear": {
         "gemstones": 115,

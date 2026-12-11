@@ -24,6 +24,7 @@ extends SceneTree
 # Godot processes can split one sweep (tools/balance_sweep.py does that and adds the results up).
 # "bonds" turns Deck Bonds on (the game's default setting); with "rounds" it prints the bond tiers runs ended with
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
+# "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
 # player_ai=passive: your side never plays, attacks or blocks (enemies must still win; tools/balance_loop.py).
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
@@ -183,6 +184,10 @@ func _initialize():
 			var kind = ""
 			var gen_opts = {}
 			var run_seed = seed_value
+			# "spread": every champion meets its own maps and foe rolls (seed from its id), so one hard roll on seed 1
+			# can't decide a whole sweep; without it every champion plays the same seeds 1..runs, as before.
+			if args.has("spread"):
+				run_seed = seed_value + 100 * (abs(hash(str(deck))) % 1000000)
 			if mode_id != "":
 				var built = modes.build(mode_id, 1796342400 + seed_value * 86400, seed_value)
 				target = built["adventure"]

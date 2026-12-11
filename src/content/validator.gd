@@ -1375,6 +1375,9 @@ func _curse(c, extra):
 		_err("ai_level must be easy, normal or hard")
 	if not _int_range(mut.get("enemy_nexus", 0), -20, 50):
 		_err("enemy_nexus must be -20 to 50")
+	for k in ["enemy_nexus_percent", "enemy_power_percent"]:
+		if not _int_range(mut.get(k, 0), -50, 200):
+			_err(k + " must be -50 to 200")
 	for part in ["start", "run"]:
 		var keys = Vocab.CURSE_START if part == "start" else Vocab.CURSE_RUN
 		var d = c.get(part, {})
@@ -1391,7 +1394,7 @@ func _curse(c, extra):
 			_err("unlock only knows adventures_won (0-999)")
 	if c.get("mutators", {}).is_empty() and c.get("start", {}).is_empty() and c.get("run", {}).is_empty():
 		_err("a curse needs mutators, start or run changes")
-	for k in ["encounter_effects", "elite_effects", "boss_effects"]:
+	for k in ["encounter_effects", "elite_effects", "boss_effects", "final_effects"]:
 		if not _int_range(mut.get(k, 0), 0, 5):
 			_err(k + " must be 0 to 5")
 	# Ascent levels (src/adventure/ascent.gd).

@@ -1,10 +1,13 @@
 {
-  "about": "Targets for the Balanced power setting (Thomas, 2026-12-09). tools/balance_loop.py runs each scenario with tools/balance_sweep.py and checks its numbers. Ranges are [low, high] and inclusive. Power Fantasy is never tuned by this loop.",
+  "about": "Targets for the Balanced power setting (Thomas, 2026-12-09). tools/balance_loop.py runs each scenario with tools/balance_sweep.py and checks its numbers. Ranges are [low, high] and inclusive. Power Fantasy is never tuned by this loop. Since 2026-12-11 the scenarios play with Deck Bonds on and a carried treasure (as the game does by default) and give every champion its own run seeds (spread), so one hard map or foe roll cannot decide a scenario.",
   "common_args": [
     "level=30",
     "stars",
     "enemy_ai=easy",
-    "dials=balanced"
+    "dials=balanced",
+    "bonds",
+    "treasure=fit",
+    "spread"
   ],
   "scenarios": [
     {

@@ -925,6 +925,10 @@ func encounter_config():
 	if ptier > 0:   # prestige adventures: the whole enemy Nexus (with its growth) times the tier's multiplier
 		var total = int(round(float(nexus + grown) * float(Prestige.pick(prestige_enemy(), "nexus", ptier))))
 		grown = total - nexus
+	# Percent mutators (Ascent levels): the enemy's whole Nexus, then its unit/champion stats and effect numbers.
+	var nexus_pct = int(mut.get("enemy_nexus_percent", 0))
+	if nexus_pct != 0:
+		grown = max(1, int(round(float(nexus + grown) * (1.0 + nexus_pct / 100.0)))) - nexus
 	var enemy = {"nexus": nexus + grown, "powers": enemy_powers,
 		"personality": foe.get("personality", "midrange"), "items": foe.get("items", []) + mut.get("enemy_items", [])}
 	if foe.has("cards"):
@@ -959,6 +963,12 @@ func encounter_config():
 		var pg = int(Prestige.pick(pe, "gems", ptier))
 		if pg > 0:
 			enemy["gems"] = min(10, int(enemy.get("gems", 1)) + pg)
+	var power_pct = int(mut.get("enemy_power_percent", 0))
+	if power_pct != 0:
+		var pm2 = enemy.get("power_mult", {"unit_stats": 1.0, "champion_stats": 1.0, "effects": 1.0})
+		for k in ["unit_stats", "champion_stats", "effects"]:
+			pm2[k] = float(pm2.get(k, 1.0)) * (1.0 + power_pct / 100.0)
+		enemy["power_mult"] = pm2
 	var player_powers = state["powers"] + state.get("relics", [])
 	# Relic sets (src/content/relic_sets.gd): matching relics turn on their set bonuses.
 	for pw in RelicSets.bonus_powers(db, state.get("relics", [])):
@@ -1383,6 +1393,8 @@ func extra_enemy_effects(n, fight = {}) -> Array:
 	if (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")) or not COMBAT_TYPES.has(t):
 		return []
 	var count = int(run_mutators().get(t + "_effects", 0))
+	if is_final_boss(n):   # "final_effects": more for the boss that ends the map (Ascent 19)
+		count += int(run_mutators().get("final_effects", 0))
 	if count <= 0:
 		return []
 	var pool = node_effect_pool(t).duplicate()

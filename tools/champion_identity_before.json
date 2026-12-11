@@ -1,0 +1,1380 @@
+{
+ "astra_rev:ilyth": {
+  "abilities": [],
+  "text": "Level up: your Gestate units have grown 8 times."
+ },
+ "astra_rev:ilyth_2": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "cards": "hand_units",
+      "health": 0,
+      "op": "buff_hand",
+      "power": 1
+     },
+     {
+      "amount": 1,
+      "counter": "gestated",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Grant the units in your hand +1|+0. Level up: your Gestate units have grown 20 times."
+ },
+ "astra_rev:ilyth_3": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "cards": "hand_units",
+      "health": 1,
+      "op": "buff_hand",
+      "power": 1
+     },
+     {
+      "amount": 1,
+      "counter": "gestated",
+      "op": "add_counter"
+     },
+     {
+      "amount": 1,
+      "cards": "costliest_hand_unit",
+      "op": "reduce_cost"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Grant the units in your hand +1|+1, and the costliest one costs 1 less."
+ },
+ "astra_torment:champ_seratha": {
+  "themes": [
+   "removal",
+   "defence"
+  ]
+ },
+ "astra_torment:seratha": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "keyword": "astra_torment:contagion",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "contagion",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "on_summon"
+   },
+   {
+    "conditions": [
+     {
+      "keyword": "astra_torment:contagion",
+      "type": "event_unit_has_keyword"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "health": 1,
+      "op": "buff",
+      "power": 1,
+      "target": "self"
+     }
+    ],
+    "trigger": "enemy_dies"
+   }
+  ],
+  "text": "When summoned: The strongest enemy gets Contagion. A Contagion enemy dies: I get +1|+1. Level up: 6 spreads."
+ },
+ "astra_torment:seratha_2": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "keyword": "astra_torment:contagion",
+      "op": "grant_keyword",
+      "target": "random_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "contagion",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "conditions": [
+     {
+      "keyword": "astra_torment:contagion",
+      "type": "event_unit_has_keyword"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "health": 0,
+      "op": "buff",
+      "power": 1,
+      "target": "all_allies"
+     }
+    ],
+    "trigger": "enemy_dies"
+   }
+  ],
+  "text": "Round Start: A random enemy gets Contagion. A Contagion enemy dies: Allies get +1|+0. Level up: 14 spreads."
+ },
+ "astra_torment:seratha_3": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "keyword": "astra_torment:contagion",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "contagion",
+      "op": "add_counter"
+     },
+     {
+      "duration": "permanent",
+      "keyword": "astra_torment:contagion",
+      "op": "grant_keyword",
+      "target": "random_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "contagion",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "conditions": [
+     {
+      "keyword": "astra_torment:contagion",
+      "type": "event_unit_has_keyword"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "health": 1,
+      "op": "buff",
+      "power": 1,
+      "target": "all_allies"
+     },
+     {
+      "amount": 1,
+      "op": "damage",
+      "target": "enemy_nexus"
+     }
+    ],
+    "trigger": "enemy_dies"
+   }
+  ],
+  "text": "Round Start: The strongest and a random enemy get Contagion. One dies: Allies +1|+1, deal 1 to their Nexus."
+ },
+ "beyond:ada": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "permanent",
+      "keyword": "beyond:bounty",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     },
+     {
+      "duration": "permanent",
+      "keyword": "vulnerable",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "conditions": [
+     {
+      "keyword": "beyond:bounty",
+      "type": "event_unit_has_keyword"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "health": 1,
+      "op": "buff",
+      "power": 1,
+      "target": "self"
+     },
+     {
+      "amount": 1,
+      "op": "gain_gold"
+     }
+    ],
+    "trigger": "enemy_dies"
+   }
+  ],
+  "text": "Round Start: Bounty the strongest enemy. A Bounty enemy dies: I get +1|+1, gain 1 gold. Level up: 3 Bounties."
+ },
+ "beyond:ada_2": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "permanent",
+      "keyword": "beyond:bounty",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     },
+     {
+      "duration": "permanent",
+      "keyword": "vulnerable",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "conditions": [
+     {
+      "keyword": "beyond:bounty",
+      "type": "event_unit_has_keyword"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "health": 1,
+      "op": "buff",
+      "power": 1,
+      "target": "all_allies"
+     },
+     {
+      "amount": 1,
+      "op": "gain_gold"
+     }
+    ],
+    "trigger": "enemy_dies"
+   }
+  ],
+  "text": "Round Start: Bounty the strongest enemy. A Bounty enemy dies: Allies +1|+1, gain 1 gold. Level up: 7 Bounties."
+ },
+ "beyond:ada_3": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "permanent",
+      "keyword": "beyond:bounty",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     },
+     {
+      "duration": "permanent",
+      "keyword": "vulnerable",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     },
+     {
+      "duration": "permanent",
+      "keyword": "beyond:bounty",
+      "op": "grant_keyword",
+      "target": "weakest_enemy"
+     },
+     {
+      "duration": "permanent",
+      "keyword": "vulnerable",
+      "op": "grant_keyword",
+      "target": "weakest_enemy"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "conditions": [
+     {
+      "keyword": "beyond:bounty",
+      "type": "event_unit_has_keyword"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "health": 1,
+      "op": "buff",
+      "power": 1,
+      "target": "all_allies"
+     },
+     {
+      "amount": 1,
+      "op": "damage",
+      "target": "enemy_nexus"
+     },
+     {
+      "amount": 1,
+      "op": "gain_gold"
+     }
+    ],
+    "trigger": "enemy_dies"
+   }
+  ],
+  "text": "Round Start: Bounty the strongest and weakest enemy. One dies: Allies +1|+1, 1 to their Nexus, gain 1 gold."
+ },
+ "beyond:champ_glimmerscale": {
+  "themes": [
+   "engine",
+   "growth"
+  ]
+ },
+ "beyond:daigo": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "amount": 1,
+      "keyword": "beyond:drumbeat",
+      "op": "add_stacks",
+      "target": "all_allies"
+     },
+     {
+      "amount": 1,
+      "keyword": "beyond:drumbeat",
+      "op": "add_stacks",
+      "target": "self"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Beat 1 on every ally and 1 more on me. Level up: your allies have spent 8 Drumbeats."
+ },
+ "beyond:daigo_2": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "amount": 2,
+      "keyword": "beyond:drumbeat",
+      "op": "add_stacks",
+      "target": "all_allies"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Beat 2 on every ally. Level up: your allies have spent 22 Drumbeats."
+ },
+ "beyond:daigo_3": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "amount": 2,
+      "keyword": "beyond:drumbeat",
+      "op": "add_stacks",
+      "target": "all_allies"
+     },
+     {
+      "amount": 2,
+      "keyword": "beyond:drumbeat",
+      "op": "add_stacks",
+      "target": "self"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Beat 2 on every ally and 2 more on me."
+ },
+ "beyond:gaurok": {
+  "abilities": null,
+  "text": "Level up: you've Roared 4 times."
+ },
+ "beyond:gaurok_2": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "health": 0,
+      "op": "buff",
+      "power": 1,
+      "target": "all_allies"
+     },
+     {
+      "amount": 1,
+      "counter": "roars",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Grant your allies +1|+0 this round. Level up: you've Roared 12 times."
+ },
+ "beyond:gaurok_3": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "health": 1,
+      "op": "buff",
+      "power": 2,
+      "target": "all_allies"
+     },
+     {
+      "amount": 1,
+      "counter": "roars",
+      "op": "add_counter"
+     },
+     {
+      "op": "choose_random",
+      "options": [
+       [
+        {
+         "duration": "round",
+         "keyword": "quick_attack",
+         "op": "grant_keyword",
+         "target": "all_allies"
+        }
+       ],
+       [
+        {
+         "duration": "round",
+         "keyword": "overwhelm",
+         "op": "grant_keyword",
+         "target": "all_allies"
+        }
+       ],
+       [
+        {
+         "duration": "round",
+         "keyword": "tough",
+         "op": "grant_keyword",
+         "target": "all_allies"
+        }
+       ]
+      ]
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Allies get +2|+1 this round and a random keyword: Quick Attack, Overwhelm or Tough."
+ },
+ "beyond:glimmerscale": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "card": "beyond:hoard_coin",
+      "count": 2,
+      "op": "create"
+     }
+    ],
+    "trigger": "on_summon"
+   }
+  ],
+  "text": "When summoned: Create 2 Hoard Coins. Level up: You've spent 4 Hoard Coins."
+ },
+ "beyond:glimmerscale_2": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "card": "beyond:hoard_coin",
+      "op": "create"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Create a Hoard Coin. Level up: You've spent 10 Hoard Coins."
+ },
+ "beyond:glimmerscale_3": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "card": "beyond:hoard_coin",
+      "op": "create"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "health": 0,
+      "op": "buff",
+      "power": {
+       "in": "hand",
+       "subtype_count": "hoard"
+      },
+      "target": "attacking_allies"
+     }
+    ],
+    "trigger": "on_attack"
+   }
+  ],
+  "text": "Round Start: Create a Hoard Coin. Attack: Other attackers get +1|+0 this round per Hoard Coin in hand."
+ },
+ "beyond:jed": {
+  "abilities": [],
+  "text": "Level up: you've dug up 4 Gold Nuggets."
+ },
+ "beyond:jed_2": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "card": "beyond:gold_nugget",
+      "type": "event_card_is"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "health": 0,
+      "op": "buff",
+      "power": 1,
+      "target": "self"
+     }
+    ],
+    "trigger": "card_played"
+   }
+  ],
+  "text": "When you play a Gold Nugget, I get +1|+0. Level up: you've dug up 9 Gold Nuggets."
+ },
+ "beyond:jed_3": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "card": "beyond:gold_nugget",
+      "type": "event_card_is"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "health": 0,
+      "op": "buff",
+      "power": 1,
+      "target": "all_allies"
+     }
+    ],
+    "trigger": "card_played"
+   },
+   {
+    "effects": [
+     {
+      "card": "beyond:gold_nugget",
+      "op": "create"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "When you play a Gold Nugget, grant your allies +1|+0. Round Start: Dig up an extra Gold Nugget."
+ },
+ "beyond:ourin": {
+  "abilities": [],
+  "text": "Level up: your Sandglass has struck 3 times."
+ },
+ "beyond:ourin_2": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "amount": 1,
+      "keyword": "beyond:sandglass",
+      "op": "add_stacks",
+      "target": "self"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Gain 1 more Sandglass. Level up: your Sandglass has struck 12 times."
+ },
+ "beyond:ourin_3": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "amount": 1,
+      "keyword": "beyond:sandglass",
+      "op": "add_stacks",
+      "target": "self"
+     },
+     {
+      "amount": 1,
+      "keyword": "beyond:sandglass",
+      "op": "add_stacks",
+      "target": "other_allies"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Gain 1 more Sandglass and give your other allies 1 Sandglass."
+ },
+ "beyond:sev": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "keyword": "beyond:virus",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "infections",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "on_summon"
+   }
+  ],
+  "text": "When summoned: Give the strongest enemy Virus. Level up: you've Infected 4 times."
+ },
+ "beyond:sev_2": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "keyword": "beyond:virus",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "infections",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Give the strongest enemy Virus. Level up: you've Infected 12 times."
+ },
+ "beyond:sev_3": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "duration": "permanent",
+      "keyword": "beyond:virus",
+      "op": "grant_keyword",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "infections",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "effects": [
+     {
+      "amount": 1,
+      "op": "damage",
+      "target": "all_enemies",
+      "with_keyword": "beyond:virus"
+     }
+    ],
+    "trigger": "round_end"
+   }
+  ],
+  "text": "Round Start: Give the strongest enemy Virus. Round End: Deal 1 to each enemy with Virus."
+ },
+ "beyond:silas": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "amount": 3,
+      "keyword": "beyond:rounds",
+      "op": "add_stacks",
+      "target": "self"
+     }
+    ],
+    "trigger": "on_summon"
+   },
+   {
+    "effects": [
+     {
+      "amount": 2,
+      "keyword": "beyond:rounds",
+      "op": "add_stacks",
+      "target": "self"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "When summoned: Load 3 on me. Round Start: Load 2 on me. Level up: Your units fire 6 Rounds."
+ },
+ "beyond:silas_2": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "amount": 1,
+      "keyword": "beyond:rounds",
+      "op": "add_stacks",
+      "target": "all_allies"
+     },
+     {
+      "amount": 1,
+      "keyword": "beyond:rounds",
+      "op": "add_stacks",
+      "target": "self"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Load 1 on every ally and 1 more on me. Level up: your units have fired 16 Rounds."
+ },
+ "beyond:silas_3": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "amount": 2,
+      "keyword": "beyond:rounds",
+      "op": "add_stacks",
+      "target": "all_allies"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Load 2 on every ally."
+ },
+ "beyond:tsubaki": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "amount": 1,
+      "keyword": "beyond:foxfire",
+      "op": "add_stacks",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "foxfire_lit",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Light 1 Foxfire on the strongest enemy. Level up: you've lit 8 Foxfire."
+ },
+ "beyond:tsubaki_2": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "amount": 1,
+      "keyword": "beyond:foxfire",
+      "op": "add_stacks",
+      "target": "all_enemies"
+     },
+     {
+      "amount": 1,
+      "counter": "foxfire_lit",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Light 1 Foxfire on every enemy. Level up: you've lit 20 Foxfire."
+ },
+ "beyond:tsubaki_3": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "amount": 1,
+      "keyword": "beyond:foxfire",
+      "op": "add_stacks",
+      "target": "all_enemies"
+     },
+     {
+      "amount": 1,
+      "counter": "foxfire_lit",
+      "op": "add_counter"
+     },
+     {
+      "amount": 1,
+      "keyword": "beyond:foxfire",
+      "op": "add_stacks",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "foxfire_lit",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "effects": [
+     {
+      "amount": 1,
+      "op": "heal",
+      "target": "own_nexus"
+     }
+    ],
+    "trigger": "enemy_dies"
+   }
+  ],
+  "text": "Round Start: 1 Foxfire on every enemy, 1 more on the strongest. When an enemy dies, heal your Nexus 1."
+ },
+ "beyond:wren": {
+  "abilities": [],
+  "text": "Level up: Stampede has charged 3 times."
+ },
+ "beyond:wren_2": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "health": 1,
+      "op": "buff",
+      "power": 0,
+      "target": "attacking_allies"
+     }
+    ],
+    "trigger": "on_attack"
+   }
+  ],
+  "text": "Attack: Attacking allies also get +0|+1 this round. Level up: Stampede has charged 8 times."
+ },
+ "beyond:wren_3": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "health": 1,
+      "op": "buff",
+      "power": 1,
+      "target": "attacking_allies"
+     },
+     {
+      "duration": "round",
+      "keyword": "overwhelm",
+      "op": "grant_keyword",
+      "target": "attacking_allies"
+     }
+    ],
+    "trigger": "on_attack"
+   }
+  ],
+  "text": "Attack: Attacking allies also get +1|+1 and Overwhelm this round."
+ },
+ "expansion1:champ_hask": {
+  "themes": [
+   "swarm",
+   "evasion"
+  ]
+ },
+ "expansion1:champ_vexa": {
+  "themes": [
+   "removal",
+   "growth"
+  ]
+ },
+ "expansion1:hask": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "health": 0,
+      "op": "buff",
+      "power": 1,
+      "target": "attacking_allies"
+     }
+    ],
+    "trigger": "on_attack"
+   }
+  ],
+  "text": "Attack: Grant other attackers +1|+0 this round. Level up: 2 Drills."
+ },
+ "expansion1:hask_2": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "health": 1,
+      "op": "buff",
+      "power": 1,
+      "target": "attacking_allies"
+     }
+    ],
+    "trigger": "on_attack"
+   },
+   {
+    "effects": [
+     {
+      "card": "expansion1:yard_recruit",
+      "op": "summon"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Attack: Grant attackers +1|+1 this round. Round Start: Summon a Yard Recruit. Level up: 5 Drills."
+ },
+ "expansion1:hask_3": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "health": 1,
+      "op": "buff",
+      "power": 2,
+      "target": "attacking_allies"
+     }
+    ],
+    "trigger": "on_attack"
+   },
+   {
+    "effects": [
+     {
+      "card": "expansion1:yard_recruit",
+      "count": 2,
+      "op": "summon"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Attack: Grant attackers +2|+1 this round. Round Start: Summon two Yard Recruits."
+ },
+ "expansion1:vexa": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "keyword": "challenger",
+      "op": "grant_keyword",
+      "target": "attacking_allies"
+     }
+    ],
+    "trigger": "on_attack"
+   }
+  ],
+  "text": "Attack: Grant other attackers Challenger this round. Level up: Crowd 4."
+ },
+ "expansion1:vexa_2": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "keyword": "challenger",
+      "op": "grant_keyword",
+      "target": "attacking_allies"
+     },
+     {
+      "duration": "round",
+      "health": 0,
+      "op": "buff",
+      "power": 1,
+      "target": "attacking_allies"
+     }
+    ],
+    "trigger": "on_attack"
+   },
+   {
+    "conditions": [
+     {
+      "counter": "crowd",
+      "type": "counter_at_least",
+      "value": 6
+     }
+    ],
+    "effects": [
+     {
+      "op": "rally"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Attack: Grant attackers Challenger and +1|+0 this round. Round Start: If Crowd is 6+, Rally. Level up: Crowd 9."
+ },
+ "expansion1:vexa_3": {
+  "abilities": [
+   {
+    "effects": [
+     {
+      "duration": "round",
+      "keyword": "challenger",
+      "op": "grant_keyword",
+      "target": "attacking_allies"
+     },
+     {
+      "duration": "round",
+      "health": 0,
+      "op": "buff",
+      "power": 2,
+      "target": "attacking_allies"
+     }
+    ],
+    "trigger": "on_attack"
+   },
+   {
+    "conditions": [
+     {
+      "type": "event_is_other"
+     }
+    ],
+    "effects": [
+     {
+      "amount": 1,
+      "counter": "crowd",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "ally_kills"
+   },
+   {
+    "effects": [
+     {
+      "op": "rally"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Attack: Attackers get Challenger, +2|+0 this round. An ally kills an enemy: 1 Crowd. Round Start: Rally."
+ },
+ "hellbreak:velvetine_2": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "mark": "hellbreak:bewitched",
+      "op": "steal_unit",
+      "target": "weakest_enemy_follower",
+      "until": "round_end"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "effects": [
+     {
+      "card": "hellbreak:velvet_moth",
+      "op": "summon"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Borrow the weakest enemy follower till Round End, summon a Velvet Moth. Level up: Borrow 7 units."
+ },
+ "hellbreak:velvetine_3": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "mark": "hellbreak:bewitched",
+      "op": "steal_unit",
+      "target": "strongest_enemy_follower",
+      "until": "round_end"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "effects": [
+     {
+      "card": "hellbreak:velvet_moth",
+      "op": "summon"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "effects": [
+     {
+      "duration": "permanent",
+      "health": 0,
+      "op": "buff",
+      "power": 1,
+      "target": "event_unit"
+     }
+    ],
+    "trigger": "you_steal"
+   }
+  ],
+  "text": "Round Start: Borrow the strongest enemy follower till Round End, summon a Velvet Moth. Borrowed units +1|+0."
+ },
+ "voidwar:champ_xyra": {
+  "themes": [
+   "removal",
+   "death"
+  ]
+ },
+ "voidwar:xyra": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "amount": 1,
+      "count_as": "spores_spread",
+      "keyword": "voidwar:spores",
+      "op": "add_stacks",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "count_as": "spores_spread",
+      "keyword": "voidwar:spores",
+      "op": "add_stacks",
+      "target": "weakest_enemy"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Give the strongest and weakest enemy 1 Spores each. Level up: Spread 4 Spores."
+ },
+ "voidwar:xyra_2": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "amount": 1,
+      "count_as": "spores_spread",
+      "keyword": "voidwar:spores",
+      "op": "add_stacks",
+      "target": "all_enemies"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Give every enemy 1 Spores. Level up: Spread 14 Spores."
+ },
+ "voidwar:xyra_3": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "amount": 1,
+      "count_as": "spores_spread",
+      "keyword": "voidwar:spores",
+      "op": "add_stacks",
+      "target": "all_enemies"
+     }
+    ],
+    "trigger": "round_start"
+   },
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "amount": 1,
+      "count_as": "spores_spread",
+      "keyword": "voidwar:spores",
+      "op": "add_stacks",
+      "target": "all_enemies"
+     }
+    ],
+    "trigger": "enemy_dies"
+   }
+  ],
+  "text": "Round Start: Give every enemy 1 Spores. When an enemy dies, give every enemy 1 Spores."
+ }
+}

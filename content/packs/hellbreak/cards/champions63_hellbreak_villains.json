@@ -2275,8 +2275,12 @@
             {
               "op": "steal_unit",
               "target": "weakest_enemy_follower",
-              "until": "round_end",
               "mark": "hellbreak:bewitched"
+            },
+            {
+              "op": "add_counter",
+              "counter": "units_borrowed",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -2300,7 +2304,7 @@
           ]
         }
       ],
-      "text": "Round Start: Borrow the weakest enemy follower till Round End, summon a Velvet Moth. Level up: Borrow 7 units.",
+      "text": "Round Start: Charm the weakest enemy follower for good and summon a Velvet Moth. Level up: Take 7 units.",
       "level_up": {
         "counter": "units_borrowed",
         "at_least": 7,
@@ -2328,6 +2332,31 @@
         "elusive"
       ],
       "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy_follower",
+              "mark": "hellbreak:bewitched"
+            },
+            {
+              "op": "add_counter",
+              "counter": "units_borrowed",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
         {
           "trigger": "round_start",
           "effects": [
@@ -2371,7 +2400,7 @@
           ]
         }
       ],
-      "text": "Round Start: Borrow the strongest enemy follower till Round End, summon a Velvet Moth. Borrowed units +1|+0.",
+      "text": "Round Start: Charm the weakest enemy follower for good, borrow the strongest till Round End, summon a Velvet Moth.",
       "subtypes": [
         "fiend"
       ],

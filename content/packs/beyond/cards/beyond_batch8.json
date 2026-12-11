@@ -553,14 +553,15 @@
             },
             {
               "op": "add_stacks",
-              "target": "self",
+              "target": "all_allies",
               "keyword": "beyond:drumbeat",
-              "amount": 1
+              "amount": 1,
+              "with_subtype": "samurai"
             }
           ]
         }
       ],
-      "text": "Round Start: Beat 1 on every ally and 1 more on me. Level up: your allies have spent 8 Drumbeats.",
+      "text": "Round Start: Beat 1 on every ally and 1 more on each Samurai. Level up: your allies spent 8 Drumbeats.",
       "champion": true,
       "level_up": {
         "counter": "beats_spent",
@@ -594,11 +595,18 @@
               "target": "all_allies",
               "keyword": "beyond:drumbeat",
               "amount": 2
+            },
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:drumbeat",
+              "amount": 1,
+              "with_subtype": "samurai"
             }
           ]
         }
       ],
-      "text": "Round Start: Beat 2 on every ally. Level up: your allies have spent 22 Drumbeats.",
+      "text": "Round Start: Beat 2 on every ally and 1 more on each Samurai. Level up: allies spent 22 Drumbeats.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -637,14 +645,15 @@
             },
             {
               "op": "add_stacks",
-              "target": "self",
+              "target": "all_allies",
               "keyword": "beyond:drumbeat",
-              "amount": 2
+              "amount": 2,
+              "with_subtype": "samurai"
             }
           ]
         }
       ],
-      "text": "Round Start: Beat 2 on every ally and 2 more on me.",
+      "text": "Round Start: Beat 2 on every ally and 2 more on each Samurai.",
       "champion": true,
       "token": true,
       "art": {

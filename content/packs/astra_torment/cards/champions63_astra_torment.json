@@ -1784,6 +1784,11 @@
           "trigger": "enemy_dies",
           "effects": [
             {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
               "op": "buff",
               "target": "self",
               "power": 1,
@@ -1799,7 +1804,7 @@
           ]
         }
       ],
-      "text": "When summoned: The strongest enemy gets Contagion. A Contagion enemy dies: I get +1|+1. Level up: 6 spreads.",
+      "text": "When summoned: Contagion the strongest enemy. One dies: 1 to their Nexus, I get +1|+1. Level up: 6 spreads.",
       "level_up": {
         "counter": "contagion",
         "at_least": 6,
@@ -1853,6 +1858,33 @@
           "trigger": "enemy_dies",
           "effects": [
             {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            },
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "astra_torment:contagion",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "contagion",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_torment:contagion"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
               "op": "buff",
               "target": "all_allies",
               "power": 1,
@@ -1868,7 +1900,7 @@
           ]
         }
       ],
-      "text": "Round Start: A random enemy gets Contagion. A Contagion enemy dies: Allies get +1|+0. Level up: 14 spreads.",
+      "text": "Round Start: Contagion a random enemy. One dies: 2 to their Nexus, allies +1|+0, it spreads. Level up: 14 spreads.",
       "level_up": {
         "counter": "contagion",
         "at_least": 14,
@@ -1942,6 +1974,17 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
+              "amount": 3
+            },
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "astra_torment:contagion",
+              "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "contagion",
               "amount": 1
             }
           ],
@@ -1953,7 +1996,7 @@
           ]
         }
       ],
-      "text": "Round Start: The strongest and a random enemy get Contagion. One dies: Allies +1|+1, deal 1 to their Nexus.",
+      "text": "Round Start: The strongest and a random enemy get Contagion. One dies: 3 to their Nexus, allies +1|+1.",
       "subtypes": [
         "witch"
       ],

@@ -2506,9 +2506,25 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:hoard_coin"
+            }
+          ]
         }
       ],
-      "text": "When summoned: Create 2 Hoard Coins. Level up: You've spent 4 Hoard Coins.",
+      "text": "When summoned: Create 2 Hoard Coins. Play a Hoard Coin: 1 to the enemy Nexus. Level up: 4 Hoard Coins spent.",
       "level_up": {
         "counter": "coins_spent",
         "at_least": 4,
@@ -2544,9 +2560,30 @@
               "card": "beyond:hoard_coin"
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:hoard_coin"
+            }
+          ]
         }
       ],
-      "text": "Round Start: Create a Hoard Coin. Level up: You've spent 10 Hoard Coins.",
+      "text": "Round Start: Create a Hoard Coin. Play a Coin: 1 to the enemy Nexus and strongest enemy. Level up: 10 Coins spent.",
       "level_up": {
         "counter": "coins_spent",
         "at_least": 10,
@@ -2584,6 +2621,22 @@
           ]
         },
         {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:hoard_coin"
+            }
+          ]
+        },
+        {
           "trigger": "on_attack",
           "effects": [
             {
@@ -2599,7 +2652,7 @@
           ]
         }
       ],
-      "text": "Round Start: Create a Hoard Coin. Attack: Other attackers get +1|+0 this round per Hoard Coin in hand.",
+      "text": "Round Start: Create a Hoard Coin. Play a Hoard Coin: 2 to the enemy Nexus. Attack: Allies +1|+0 per Coin in hand.",
       "subtypes": [
         "drake"
       ],

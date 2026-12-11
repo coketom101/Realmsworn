@@ -2525,7 +2525,7 @@
    "keywords": [
     "beyond:roar"
    ],
-   "text": "Level up: you've Roared 4 times.",
+   "text": "Each Roar you count: Deal 1 to the weakest enemy. Level up: you've Roared 4 times.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -2540,7 +2540,33 @@
     "counter": "roars",
     "at_least": 4,
     "into": "beyond:gaurok_2"
-   }
+   },
+   "abilities": [
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": {
+        "counter_steps": "roars",
+        "every": 1
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "roars",
+        "every": 1
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "beyond:gaurok_2",
@@ -2570,9 +2596,33 @@
        "amount": 1
       }
      ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": {
+        "counter_steps": "roars",
+        "every": 1
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "roars",
+        "every": 1
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ],
-   "text": "Round Start: Grant your allies +1|+0 this round. Level up: you've Roared 12 times.",
+   "text": "Round Start: Allies +1|+0 this round. Each Roar you count: 1 to the strongest enemy. Level up: 12 Roars.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [
@@ -2648,9 +2698,33 @@
        ]
       }
      ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": {
+        "counter_steps": "roars",
+        "every": 1
+       }
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "roars",
+        "every": 1
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ],
-   "text": "Round Start: Allies get +2|+1 this round and a random keyword: Quick Attack, Overwhelm or Tough.",
+   "text": "Round Start: Allies +2|+1 this round and Quick Attack, Overwhelm or Tough. Each Roar: 1 to every enemy.",
    "rarity": "epic",
    "region": "The Worldspine",
    "subtypes": [

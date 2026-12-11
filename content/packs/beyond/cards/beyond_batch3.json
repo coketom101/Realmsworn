@@ -208,9 +208,33 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "counter_steps": "shots_fired",
+                "every": 3
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "shots_fired",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "When summoned: Load 3 on me. Round Start: Load 2 on me. Level up: Your units fire 6 Rounds.",
+      "text": "When summoned: Load 3. Round Start: Load 2. Every 3 Rounds fired: 1 to the enemy Nexus. Level up: 6 Rounds fired.",
       "champion": true,
       "level_up": {
         "counter": "shots_fired",
@@ -250,9 +274,33 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "counter_steps": "shots_fired",
+                "every": 2
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "shots_fired",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "Round Start: Load 1 on every ally and 1 more on me. Level up: your units have fired 16 Rounds.",
+      "text": "Round Start: Load 1 on every ally and 1 more on me. Every 2 Rounds fired: 1 to the enemy Nexus. Level up: 16 fired.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -289,9 +337,33 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "counter_steps": "shots_fired",
+                "every": 2
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "shots_fired",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "Round Start: Load 2 on every ally.",
+      "text": "Round Start: Load 2 on every ally. Every 2 Rounds your units fire: 1 to the enemy Nexus.",
       "champion": true,
       "token": true,
       "art": {
@@ -530,11 +602,8 @@
           "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "buff",
-              "target": "self",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "summon",
+              "card": "beyond:tin_star_deputy"
             },
             {
               "op": "gain_gold",
@@ -549,7 +618,7 @@
           ]
         }
       ],
-      "text": "Round Start: Bounty the strongest enemy. A Bounty enemy dies: I get +1|+1, gain 1 gold. Level up: 3 Bounties.",
+      "text": "Round Start: Bounty the strongest enemy. A Bounty dies: Summon a Tin-Star Deputy, 1 gold. Level up: 3 Bounties.",
       "champion": true,
       "level_up": {
         "counter": "bounties",
@@ -596,15 +665,17 @@
           "trigger": "enemy_dies",
           "effects": [
             {
+              "op": "summon",
+              "card": "beyond:tin_star_deputy"
+            },
+            {
               "op": "buff",
               "target": "all_allies",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
-            },
-            {
-              "op": "gain_gold",
-              "amount": 1
+              "duration": "permanent",
+              "with_subtype": "lawman",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -615,7 +686,7 @@
           ]
         }
       ],
-      "text": "Round Start: Bounty the strongest enemy. A Bounty enemy dies: Allies +1|+1, gain 1 gold. Level up: 7 Bounties.",
+      "text": "Round Start: Bounty the strongest enemy. One dies: Summon a Deputy, Lawmen Everywhere +1|+1. Level up: 7 Bounties.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -676,20 +747,17 @@
           "trigger": "enemy_dies",
           "effects": [
             {
+              "op": "summon",
+              "card": "beyond:tin_star_deputy"
+            },
+            {
               "op": "buff",
               "target": "all_allies",
               "power": 1,
               "health": 1,
-              "duration": "permanent"
-            },
-            {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": 1
-            },
-            {
-              "op": "gain_gold",
-              "amount": 1
+              "duration": "permanent",
+              "with_subtype": "lawman",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -700,7 +768,7 @@
           ]
         }
       ],
-      "text": "Round Start: Bounty the strongest and weakest enemy. One dies: Allies +1|+1, 1 to their Nexus, gain 1 gold.",
+      "text": "Round Start: Bounty the strongest and weakest enemy. One dies: Summon a Deputy, Lawmen Everywhere +1|+1.",
       "champion": true,
       "token": true,
       "art": {

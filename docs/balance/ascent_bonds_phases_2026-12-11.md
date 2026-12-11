@@ -88,3 +88,9 @@ NM Crown A0, max stars, `spread`: 88.2% on main before PR 332, 87.5% on top of i
 62% with shared seeds, so most of the gap is how it was measured, not new player power. Left as it is: the Ascent's
 Nightmare levels are now the challenge layer above it. If Thomas wants Nightmares harder at A0, raise them through
 `enemy_scaling_from {"8": ...}` (ENEMY_TUNING 8; PR 332 takes 7).
+
+## Re-check on main after PR 332 and the champion identity pass (PR 339)
+
+`python tools/balance_loop.py only=normal_max_stars,mid_max_stars`: normal 83.3% won (75-90), mid 88.5% (70-90),
+deck-outs 0.4% / 0.8%. The mid average winning round reads 6.9 against a 7-9 target, as it did before (7.0): fights
+end a little fast on 5-star roads, not a win-rate problem.

@@ -3789,9 +3789,19 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "on_summon",
+     "effects": [
+      {
+       "op": "mill",
+       "amount": 2,
+       "side": "enemy"
+      }
+     ]
     }
    ],
-   "text": "When summoned: Give the strongest enemy Virus. Level up: you've Infected 4 times.",
+   "text": "When summoned: Virus the strongest enemy and wipe the top 2 cards of their deck. Level up: 4 Infected.",
    "rarity": "epic",
    "region": "Neon Verge",
    "subtypes": [
@@ -3844,9 +3854,25 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "mill",
+       "amount": 2,
+       "side": "enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:virus"
+      }
+     ]
     }
    ],
-   "text": "Round Start: Give the strongest enemy Virus. Level up: you've Infected 12 times.",
+   "text": "Round Start: Virus the strongest enemy. A Virus enemy dies: Wipe the top 2 of their deck. Level up: 12 Infected.",
    "rarity": "epic",
    "region": "Neon Verge",
    "subtypes": [
@@ -3903,18 +3929,43 @@
      ]
     },
     {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "mill",
+       "amount": 3,
+       "side": "enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:virus"
+      }
+     ]
+    },
+    {
      "trigger": "round_end",
      "effects": [
       {
        "op": "damage",
-       "target": "all_enemies",
-       "amount": 1,
-       "with_keyword": "beyond:virus"
+       "target": "enemy_nexus",
+       "amount": 3
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemy_deck"
+       },
+       "op": "<=",
+       "right": 0
       }
      ]
     }
    ],
-   "text": "Round Start: Give the strongest enemy Virus. Round End: Deal 1 to each enemy with Virus.",
+   "text": "Round Start: Virus the strongest enemy. A Virus enemy dies: Wipe 3. Round End: Empty enemy deck: 3 to their Nexus.",
    "rarity": "epic",
    "region": "Neon Verge",
    "subtypes": [

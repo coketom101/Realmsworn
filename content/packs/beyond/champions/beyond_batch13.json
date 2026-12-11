@@ -133,7 +133,8 @@
       "description": "Wren can break any horse on the plains in an afternoon, and she has never once used a whip. The herd follows her because she runs out in front, and nothing on four legs wants to be left behind.",
       "playstyle": "aggro",
       "themes": [
-        "swarm"
+        "swarm",
+        "growth"
       ],
       "difficulty": "beginner",
       "starter_deck": "beyond:starter_wren",

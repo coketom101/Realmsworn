@@ -493,8 +493,24 @@
       "keywords": [
         "beyond:sandglass"
       ],
-      "abilities": [],
-      "text": "Level up: your Sandglass has struck 3 times.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The Hourglass ran out for them"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 12
+            }
+          ]
+        }
+      ],
+      "text": "Round End: If it's Round 12 or later, you win. Level up: your Sandglass has struck 3 times.",
       "champion": true,
       "level_up": {
         "counter": "hours",
@@ -530,9 +546,24 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The Hourglass ran out for them"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 10
+            }
+          ]
         }
       ],
-      "text": "Round Start: Gain 1 more Sandglass. Level up: your Sandglass has struck 12 times.",
+      "text": "Round Start: Gain 1 more Sandglass. Round End: Round 10 or later: You win. Level up: Sandglass struck 12 times.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -576,9 +607,24 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The Hourglass ran out for them"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 8
+            }
+          ]
         }
       ],
-      "text": "Round Start: Gain 1 more Sandglass and give your other allies 1 Sandglass.",
+      "text": "Round Start: 1 more Sandglass for me and 1 for your other allies. Round End: If it's Round 8+, you win.",
       "champion": true,
       "token": true,
       "art": {

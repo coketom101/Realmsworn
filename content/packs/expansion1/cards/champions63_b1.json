@@ -698,9 +698,24 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "crowd",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_is_other"
+            }
+          ]
         }
       ],
-      "text": "Attack: Grant other attackers Challenger this round. Level up: Crowd 4.",
+      "text": "Attack: Other attackers get Challenger this round. An ally kills an enemy: 1 Crowd. Level up: Crowd 4.",
       "level_up": {
         "counter": "crowd",
         "at_least": 4,
@@ -742,28 +757,28 @@
               "op": "buff",
               "target": "attacking_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round"
             }
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "ally_kills",
           "effects": [
             {
-              "op": "rally"
+              "op": "add_counter",
+              "counter": "crowd",
+              "amount": 1
             }
           ],
           "conditions": [
             {
-              "type": "counter_at_least",
-              "counter": "crowd",
-              "value": 6
+              "type": "event_is_other"
             }
           ]
         }
       ],
-      "text": "Attack: Grant attackers Challenger and +1|+0 this round. Round Start: If Crowd is 6+, Rally. Level up: Crowd 9.",
+      "text": "Attack: Attackers get +1|+1 and Challenger this round. An ally kills an enemy: 1 Crowd. Level up: 9 Crowd.",
       "level_up": {
         "counter": "crowd",
         "at_least": 9,
@@ -832,9 +847,25 @@
               "op": "rally"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "win_game",
+              "reason": "The Crowd crowned Vexa"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "crowd",
+              "value": 16
+            }
+          ]
         }
       ],
-      "text": "Attack: Attackers get Challenger, +2|+0 this round. An ally kills an enemy: 1 Crowd. Round Start: Rally.",
+      "text": "Attack: Attackers get Challenger, +2|+0 this round. Ally kills: 1 Crowd. Round Start: Rally. Crowd 16: You win.",
       "subtypes": [
         "gladiator"
       ],
@@ -4013,19 +4044,31 @@
       ],
       "abilities": [
         {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 1,
+              "max_cost": 2,
+              "subtype": "soldier"
+            }
+          ]
+        },
+        {
           "trigger": "on_attack",
           "effects": [
             {
               "op": "buff",
-              "target": "attacking_allies",
+              "target": "all_allies",
               "power": 1,
               "health": 0,
-              "duration": "round"
+              "duration": "round",
+              "with_subtype": "soldier"
             }
           ]
         }
       ],
-      "text": "Attack: Grant other attackers +1|+0 this round. Level up: 2 Drills.",
+      "text": "When summoned: Recruit a Soldier costing 2 or less. Attack: Your Soldiers get +1|+0 this round. Level up: 2 Drills.",
       "level_up": {
         "counter": "drills",
         "at_least": 2,
@@ -4054,28 +4097,31 @@
       ],
       "abilities": [
         {
-          "trigger": "on_attack",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "attacking_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "round"
+              "op": "recruit",
+              "count": 1,
+              "max_cost": 3,
+              "subtype": "soldier"
             }
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "on_attack",
           "effects": [
             {
-              "op": "summon",
-              "card": "expansion1:yard_recruit"
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round",
+              "with_subtype": "soldier"
             }
           ]
         }
       ],
-      "text": "Attack: Grant attackers +1|+1 this round. Round Start: Summon a Yard Recruit. Level up: 5 Drills.",
+      "text": "Round Start: Recruit a Soldier costing 3 or less. Attack: Your Soldiers get +1|+1 this round. Level up: 5 Drills.",
       "level_up": {
         "counter": "drills",
         "at_least": 5,
@@ -4104,29 +4150,31 @@
       ],
       "abilities": [
         {
-          "trigger": "on_attack",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "attacking_allies",
-              "power": 2,
-              "health": 1,
-              "duration": "round"
+              "op": "recruit",
+              "count": 2,
+              "max_cost": 3,
+              "subtype": "soldier"
             }
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "on_attack",
           "effects": [
             {
-              "op": "summon",
-              "card": "expansion1:yard_recruit",
-              "count": 2
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "round",
+              "with_subtype": "soldier"
             }
           ]
         }
       ],
-      "text": "Attack: Grant attackers +2|+1 this round. Round Start: Summon two Yard Recruits.",
+      "text": "Round Start: Recruit 2 Soldiers costing 3 or less. Attack: Your Soldiers get +2|+1 this round.",
       "subtypes": [
         "soldier"
       ],

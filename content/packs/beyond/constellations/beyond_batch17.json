@@ -477,12 +477,12 @@
           },
           "effect": {
             "support_items": [
-              "base:bonus_legend_midrange"
+              "base:bonus_legend_control"
             ],
             "items": [
               {
                 "card": "beyond:ourin",
-                "item": "base:bonus_legend_midrange"
+                "item": "base:bonus_legend_control"
               }
             ]
           }

@@ -880,8 +880,48 @@
       "keywords": [
         "beyond:prospect"
       ],
-      "abilities": [],
-      "text": "Level up: you've dug up 4 Gold Nuggets.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nuggets_played",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": {
+                "counter_steps": "nuggets_played",
+                "every": 3
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "nuggets_played",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Every 3 Gold Nuggets you play: Gain a mana gem. Level up: you've dug up 4 Gold Nuggets.",
       "champion": true,
       "level_up": {
         "counter": "nuggets",
@@ -916,6 +956,11 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "nuggets_played",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -924,9 +969,32 @@
               "card": "beyond:gold_nugget"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": {
+                "counter_steps": "nuggets_played",
+                "every": 2
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "nuggets_played",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "When you play a Gold Nugget, I get +1|+0. Level up: you've dug up 9 Gold Nuggets.",
+      "text": "Play a Gold Nugget: I get +1|+0. Every 2 you play: Gain a mana gem. Level up: you've dug up 9 Gold Nuggets.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -962,12 +1030,40 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            },
+            {
+              "op": "add_counter",
+              "counter": "nuggets_played",
+              "amount": 1
             }
           ],
           "conditions": [
             {
               "type": "event_card_is",
               "card": "beyond:gold_nugget"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": {
+                "counter_steps": "nuggets_played",
+                "every": 2
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "nuggets_played",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         },
@@ -981,7 +1077,7 @@
           ]
         }
       ],
-      "text": "When you play a Gold Nugget, grant your allies +1|+0. Round Start: Dig up an extra Gold Nugget.",
+      "text": "Play a Gold Nugget: Allies +1|+0. Every 2 you play: Gain a mana gem. Round Start: Dig up an extra Nugget.",
       "champion": true,
       "token": true,
       "art": {

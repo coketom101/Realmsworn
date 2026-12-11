@@ -282,12 +282,26 @@
               "op": "add_stacks",
               "target": "strongest_enemy",
               "keyword": "beyond:foxfire",
-              "amount": 1
+              "amount": {
+                "max": [
+                  1,
+                  {
+                    "subtype_count": "yokai"
+                  }
+                ]
+              }
             },
             {
               "op": "add_counter",
               "counter": "foxfire_lit",
-              "amount": 1
+              "amount": {
+                "max": [
+                  1,
+                  {
+                    "subtype_count": "yokai"
+                  }
+                ]
+              }
             }
           ],
           "conditions": [
@@ -302,7 +316,7 @@
           ]
         }
       ],
-      "text": "Round Start: Light 1 Foxfire on the strongest enemy. Level up: you've lit 8 Foxfire.",
+      "text": "Round Start: Light 1 Foxfire on the strongest enemy per Yokai ally (at least 1). Level up: you've lit 8 Foxfire.",
       "champion": true,
       "level_up": {
         "counter": "foxfire_lit",
@@ -353,9 +367,42 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "strongest_enemy",
+              "keyword": "beyond:foxfire",
+              "amount": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "foxfire_lit",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "event_is_other"
+            },
+            {
+              "type": "event_card_subtype",
+              "subtype": "yokai"
+            }
+          ]
         }
       ],
-      "text": "Round Start: Light 1 Foxfire on every enemy. Level up: you've lit 20 Foxfire.",
+      "text": "Round Start: 1 Foxfire on every enemy. Another Yokai is summoned: 1 more on the strongest. Level up: 20 Foxfire.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -389,16 +436,45 @@
               "op": "add_stacks",
               "target": "all_enemies",
               "keyword": "beyond:foxfire",
-              "amount": 1
+              "amount": {
+                "max": [
+                  1,
+                  {
+                    "subtype_count": "yokai"
+                  }
+                ]
+              }
             },
             {
               "op": "add_counter",
               "counter": "foxfire_lit",
-              "amount": 1
-            },
+              "amount": {
+                "max": [
+                  1,
+                  {
+                    "subtype_count": "yokai"
+                  }
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
             {
               "op": "add_stacks",
-              "target": "strongest_enemy",
+              "target": "all_enemies",
               "keyword": "beyond:foxfire",
               "amount": 1
             },
@@ -416,21 +492,18 @@
               },
               "op": ">=",
               "right": 1
-            }
-          ]
-        },
-        {
-          "trigger": "enemy_dies",
-          "effects": [
+            },
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "type": "event_is_other"
+            },
+            {
+              "type": "event_card_subtype",
+              "subtype": "yokai"
             }
           ]
         }
       ],
-      "text": "Round Start: 1 Foxfire on every enemy, 1 more on the strongest. When an enemy dies, heal your Nexus 1.",
+      "text": "Round Start: Light Foxfire on every enemy, 1 per Yokai ally. You summon a Yokai: 1 Foxfire on every enemy.",
       "champion": true,
       "token": true,
       "art": {

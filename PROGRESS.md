@@ -4554,3 +4554,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Upright phone battle: with no fight on, the lanes fold as on the sideways board (BattleScreen._fold_upright_lanes): the hand cards grow by Main.UPRIGHT_FOLD_HAND (1.3, BattleBoard.phone_hand_card) and each back row by up to UPRIGHT_FOLD_BACK (36 px; three units across already fill the width); the rest keeps the lanes a little open. The page keeps its height.
 - Card drawing: the drop shadow under a full card and under a board tile, and the dark base under a full-art card's picture, are rings instead of filled boxes (the card body hid the middle; overlapping hand cards painted their whole area twice more). This pays for the bigger upright cards: phone renderer (frame_check, Mobile on lavapipe, 1080x2400, 4 alternating pairs) battle 67 ms vs main 71, combat 56 vs 55.
 - Upright adventure setup: the column takes the page's width (it was a 300 px strip; the champion list showed one portrait a row, now three).
+
+## UI pass toward 10, part 12 (2026-12-11)
+- PC support champion reward: on a wide page (content 1500+ px) each champion's column is wider (SUPPORT_COL_W_WIDE 420) under a picture of the champion (SupportBanner, SUPPORT_BANNER_H 210); the three columns were a small strip in an empty page.
+- Codex on a wide PC page: the entry's card or picture is 40% bigger (it was a small corner of an empty panel).
+- Side lists: names of 15 letters or more close up on PC too (COSMETICS (8 NEW) ended in "...").

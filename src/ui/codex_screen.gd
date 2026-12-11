@@ -326,6 +326,8 @@ func _picture(parent, e):
 				crest.name = "CodexPicture"
 				parent.add_child(crest)
 			return
+	if not UITheme.phone_pages and ui._content_w() >= 1500.0:
+		size = (size * 1.4).round()   # a wide PC page (UI pass 12): the picture was a small corner of an empty panel
 	if info.is_empty():
 		return
 	holder.custom_minimum_size = size

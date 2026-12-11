@@ -1,39 +1,39 @@
 extends RefCounted
 # The star map (constellation screen): stars, their details and unlocking, constellation variants, and champion
 # prestige (badges, portraits, the prestige confirm). Split out of src/ui/menu_screens.gd (refactor, 2026-12-11);
-# MenuScreens loads it on first use and forwards its public calls here. `m` is the MenuScreens, `ui` the running
+# MenuScreens loads it on first use and forwards its public calls here. `host` is the MenuScreens, `ui` the running
 # main.gd; MenuScreens' constants and inner classes are read as Host.<NAME>.
 const Host = preload("res://src/ui/menu_screens.gd")
 
 var ui
-var m:
+var host:
 	get: return ui.menus
 
-func _init(host):
-	ui = host.ui
+func _init(screens):
+	ui = screens.ui
 
 func show_constellation(champ_id, back_to = null):
 	if back_to != null or ui.screen != "constellation":
-		m.constellation_back = back_to
+		host.constellation_back = back_to
 	ui.screen = "constellation"
-	m.selected_champion = champ_id
-	var c = m.db().champions[champ_id]
-	var page = m._header("%s  -  Constellation" % c["name"], true, m.constellation_back)
-	var upright = m.upright_pages()   # 600 wide: the chips wrap, the star details sit under the chart
+	host.selected_champion = champ_id
+	var c = host.db().champions[champ_id]
+	var page = host._header("%s  -  Constellation" % c["name"], true, host.constellation_back)
+	var upright = host.upright_pages()   # 600 wide: the chips wrap, the star details sit under the chart
 	var row = HBoxContainer.new() if not upright else HFlowContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	if upright:
 		row.add_theme_constant_override("h_separation", 8)
 		row.add_theme_constant_override("v_separation", 6)
 	page.add_child(row)
-	var const_id = m.prog().active_constellation(champ_id)
+	var const_id = host.prog().active_constellation(champ_id)
 	var pick = OptionButton.new()
 	pick.name = "ConstellationVariant"
 	pick.custom_minimum_size.x = 240
 	pick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var ids = m.prog().constellations_for(champ_id)
+	var ids = host.prog().constellations_for(champ_id)
 	for i in range(ids.size()):
-		pick.add_item(m.db().constellations[ids[i]]["name"])
+		pick.add_item(host.db().constellations[ids[i]]["name"])
 		pick.set_item_metadata(i, ids[i])
 	pick.select(max(0, ids.find(const_id)))
 	pick.item_selected.connect(_on_variant.bind(champ_id, pick))
@@ -47,11 +47,11 @@ func show_constellation(champ_id, back_to = null):
 		row.add_child(spacer)
 	# what you can spend, as chips (the champion's own fragments first)
 	for chip in [["shard", "fragments"], ["shard", "wild_fragments"], ["star", "star_crystals"], ["spark", "nova_crystals"], ["gem", "gemstones"], ["star", "stardust"]]:
-		var amount = m.prog().currency(m.prog().currency_key(champ_id, chip[1]))
+		var amount = host.prog().currency(host.prog().currency_key(champ_id, chip[1]))
 		var label = "%s %d" % [Host.CURRENCY_NAMES[chip[1]], amount]
 		if Host.UITheme.phone:
 			label = "%d" % amount   # phones: the icon and the number (the name is the chip's hint): six chips ran off the edge
-		m._stat_chip(row, chip[0], label, Host.CURRENCY_NAMES[chip[1]]).name = "Currency_" + chip[1]
+		host._stat_chip(row, chip[0], label, Host.CURRENCY_NAMES[chip[1]]).name = "Currency_" + chip[1]
 	if const_id == "":
 		ui._add_label(page, "This champion has no constellation yet.")
 		ui.render_count += 1
@@ -60,20 +60,20 @@ func show_constellation(champ_id, back_to = null):
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	cols.add_theme_constant_override("separation", 14 if not upright else 8)
 	page.add_child(cols)
-	var nodes = m.db().constellations[const_id]["nodes"]
+	var nodes = host.db().constellations[const_id]["nodes"]
 	var states = {}
 	var lit = 0
 	for n in nodes:
-		var open = m.prog().node_unlocked(const_id, n["id"])
-		states[n["id"]] = "done" if open else ("open" if m.prog().why_cannot_unlock(const_id, n["id"]) == "" else "locked")
+		var open = host.prog().node_unlocked(const_id, n["id"])
+		states[n["id"]] = "done" if open else ("open" if host.prog().why_cannot_unlock(const_id, n["id"]) == "" else "locked")
 		if open and n.get("kind", "") == "star":
 			lit = max(lit, int(n.get("star", 0)))
-	var chart = Host.StarChart.new().setup(nodes, states, m.db().art_file(c["card"]), c["name"], lit)
-	var ptier = m.prog().prestige_tier(champ_id)
+	var chart = Host.StarChart.new().setup(nodes, states, host.db().art_file(c["card"]), c["name"], lit)
+	var ptier = host.prog().prestige_tier(champ_id)
 	if ptier > 0:   # prestige: each star wears the ring of the tier its power plays at
 		var node_tiers = {}
 		for n in nodes:
-			node_tiers[n["id"]] = m.prog().node_tier(champ_id, const_id, n["id"])
+			node_tiers[n["id"]] = host.prog().node_tier(champ_id, const_id, n["id"])
 		chart.set_prestige(node_tiers, ptier)
 	cols.add_child(chart)
 	# the star details: picture, words, cost and the unlock button
@@ -91,8 +91,8 @@ func show_constellation(champ_id, back_to = null):
 	var box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
 	detail_panel.add_child(box)
-	var chosen = str(m.star_selected.get(champ_id, ""))
-	if m.prog().const_node(const_id, chosen) == null:
+	var chosen = str(host.star_selected.get(champ_id, ""))
+	if host.prog().const_node(const_id, chosen) == null:
 		chosen = ""
 	if chosen == "":   # open on the next star you can take, else the first one
 		for n in nodes:
@@ -119,15 +119,15 @@ func show_constellation(champ_id, back_to = null):
 		b.mouse_entered.connect(_fill_star_details.bind(box, champ_id, const_id, n, false))
 		b.mouse_exited.connect(func():
 			if is_instance_valid(box):
-				_fill_star_details(box, champ_id, const_id, _const_node_or_empty(const_id, m.star_selected.get(champ_id, chosen)), true))
+				_fill_star_details(box, champ_id, const_id, _const_node_or_empty(const_id, host.star_selected.get(champ_id, chosen)), true))
 		chart.add_star(n["id"], b)
-	m.star_selected[champ_id] = chosen
+	host.star_selected[champ_id] = chosen
 	chart._place()
 	_fill_star_details(box, champ_id, const_id, _const_node_or_empty(const_id, chosen), true)
 	ui.render_count += 1
 
 func _const_node_or_empty(const_id, node_id):
-	var n = m.prog().const_node(const_id, node_id)
+	var n = host.prog().const_node(const_id, node_id)
 	return n if n != null else {}
 
 # The details panel for one star: its picture, name, words, cost, state, and (for the chosen one) the unlock button.
@@ -164,8 +164,8 @@ func _fill_star_details(box, champ_id, const_id, n, chosen):
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if not chosen:
 		return
-	var why = m.prog().why_cannot_unlock(const_id, n["id"])
-	if m.prog().node_unlocked(const_id, n["id"]):
+	var why = host.prog().why_cannot_unlock(const_id, n["id"])
+	if host.prog().node_unlocked(const_id, n["id"]):
 		ui._add_label(box, "UNLOCKED", 14, Host.UITheme.GOLD)
 	else:
 		if why != "":
@@ -190,35 +190,35 @@ func star_picture(n) -> Variant:
 
 # A champion's prestige badge (its region crest in the tier colour), or null before its first prestige.
 func prestige_badge(champ_id, px = 28.0) -> Variant:
-	var tier = m.prog().prestige_tier(champ_id)
-	if tier <= 0 or not m.db().champions.has(champ_id):
+	var tier = host.prog().prestige_tier(champ_id)
+	if tier <= 0 or not host.db().champions.has(champ_id):
 		return null
-	return Host.PrestigeBadge.make(tier, str(m.db().champions[champ_id].get("region", "")), px)
+	return Host.PrestigeBadge.make(tier, str(host.db().champions[champ_id].get("region", "")), px)
 
 # Puts a champion's prestige look on a ChampionPortrait (nothing before its first prestige).
 func prestige_portrait(w, champ_id):
 	# Win marks: the seal of the hardest adventure this champion has beaten (src/progression/win_marks.gd).
-	w.win_best = Host.WinMarks.champion_best(m.db(), ui.profile, champ_id)
+	w.win_best = Host.WinMarks.champion_best(host.db(), ui.profile, champ_id)
 	w.win_text = Host.WinMarks.best_text(w.win_best)
-	var tier = m.prog().prestige_tier(champ_id)
+	var tier = host.prog().prestige_tier(champ_id)
 	if tier > 0:
-		w.set_prestige(tier, m.prog().prestige_stars(champ_id), str(m.db().champions[champ_id].get("region", "")))
+		w.set_prestige(tier, host.prog().prestige_stars(champ_id), str(host.db().champions[champ_id].get("region", "")))
 
 # The champion a constellation belongs to ("" when none).
 func _const_champion(const_id) -> String:
-	var con = m.db().constellations.get(const_id, {})
+	var con = host.db().constellations.get(const_id, {})
 	var champ = str(con.get("champion", ""))
-	if champ != "" and m.db().champions.has(champ):
+	if champ != "" and host.db().champions.has(champ):
 		return champ
-	if m.selected_champion != null and m.db().champions.has(str(m.selected_champion)):
-		return str(m.selected_champion)
+	if host.selected_champion != null and host.db().champions.has(str(host.selected_champion)):
+		return str(host.selected_champion)
 	return ""
 
 # Prestige on the constellation page: a PRESTIGE button once every star and bonus star is lit (it asks first),
 # and after the first prestige a disabled tier badge that tells you what is still to light.
 func _prestige_button(row, champ_id):
-	var tier = m.prog().prestige_tier(champ_id)
-	var why = m.prog().why_cannot_prestige(champ_id)
+	var tier = host.prog().prestige_tier(champ_id)
+	var why = host.prog().why_cannot_prestige(champ_id)
 	if tier <= 0 and why != "":
 		return
 	var text = "PRESTIGE" if why == "" else "%s PRESTIGE" % Host.PrestigeLook.label(tier)
@@ -234,12 +234,12 @@ func _prestige_button(row, champ_id):
 
 # Asks before a prestige: what the next tier gives and that every power stays on.
 func open_prestige_confirm(champ_id):
-	if m.prog().why_cannot_prestige(champ_id) != "":
+	if host.prog().why_cannot_prestige(champ_id) != "":
 		return
 	var old = ui.screen_root.find_child("PrestigeConfirm", true, false)
 	if old != null and old.visible:
 		return
-	var next = m.prog().prestige_tier(champ_id) + 1
+	var next = host.prog().prestige_tier(champ_id) + 1
 	var col = Host.PrestigeLook.colour(next)
 	var shade = ColorRect.new()
 	shade.name = "PrestigeConfirm"
@@ -265,9 +265,9 @@ func open_prestige_confirm(champ_id):
 	var h = ui._add_label(v, "%s PRESTIGE" % Host.PrestigeLook.label(next), 20)
 	Host.UITheme.heading(h, 20, col, 4, 700)
 	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var rules = m.prog().prestige_rules()
+	var rules = host.prog().prestige_rules()
 	var lines = [
-		"%s starts again at 0 stars. Every power you have stays on." % m.db().champions[champ_id]["name"],
+		"%s starts again at 0 stars. Every power you have stays on." % host.db().champions[champ_id]["name"],
 		"Light each star and bonus star again to make it %s: numbers x%s, and its powers fire %s." % [Host.Prestige.tier_name(next),
 			_plain_number(Host.Prestige.pick(rules, "scale", next)), "twice" if int(Host.Prestige.pick(rules, "fires", next)) == 2 else ("three times" if int(Host.Prestige.pick(rules, "fires", next)) >= 3 else "once")],
 		"Stars cost x%s. %s adventures open for this champion." % [_plain_number(Host.Prestige.pick(rules, "cost_mult", next)), Host.Prestige.tier_name(next)],
@@ -300,15 +300,15 @@ static func _plain_number(v) -> String:
 	return str(int(v)) if float(v) == float(int(v)) else str(snappedf(float(v), 0.01))
 
 func _do_prestige(champ_id):
-	if not m.prog().prestige(champ_id):
-		ui.message = m.prog().why_cannot_prestige(champ_id)
+	if not host.prog().prestige(champ_id):
+		ui.message = host.prog().why_cannot_prestige(champ_id)
 		ui.sfx("deny")
 	else:
 		ui.saves.save(ui.PROFILE, ui.profile)
 		ui.sfx("star")
-		ui.message = "%s reached %s prestige." % [m.db().champions[champ_id]["name"], Host.Prestige.tier_name(m.prog().prestige_tier(champ_id))]
-		Host.MenuFx.prestige(ui, Host.Prestige.tier_name(m.prog().prestige_tier(champ_id)), Host.PrestigeLook.colour(m.prog().prestige_tier(champ_id)))
-		m.star_selected.erase(champ_id)
+		ui.message = "%s reached %s prestige." % [host.db().champions[champ_id]["name"], Host.Prestige.tier_name(host.prog().prestige_tier(champ_id))]
+		Host.MenuFx.prestige(ui, Host.Prestige.tier_name(host.prog().prestige_tier(champ_id)), Host.PrestigeLook.colour(host.prog().prestige_tier(champ_id)))
+		host.star_selected.erase(champ_id)
 	show_constellation(champ_id)
 
 func _star_text(const_id, n, with_state = true):
@@ -316,54 +316,54 @@ func _star_text(const_id, n, with_state = true):
 	if str(n.get("text", "")) != "":
 		lines.append(str(n["text"]))
 	var champ_id = _const_champion(const_id)
-	var ptier = m.prog().prestige_tier(champ_id) if champ_id != "" else 0
+	var ptier = host.prog().prestige_tier(champ_id) if champ_id != "" else 0
 	var effect = n.get("effect", {})
 	if ptier > 0 and str(n.get("kind", "")) in ["star", "bonus"]:
 		# after a prestige the words are the tier's version; until lit again the star plays at the tier below
-		effect = Host.Prestige.tier_effect(m.db(), effect, ptier)
-		var now = m.prog().node_tier(champ_id, const_id, n["id"])
+		effect = Host.Prestige.tier_effect(host.db(), effect, ptier)
+		var now = host.prog().node_tier(champ_id, const_id, n["id"])
 		if now < ptier:
 			lines.append("Below: its %s version. Until you light it again at %s, it plays at %s." % [Host.Prestige.tier_name(ptier), Host.Prestige.tier_name(ptier), Host.Prestige.tier_name(now)])
 		else:
 			lines.append("Lit at %s." % Host.Prestige.tier_name(ptier))
-	lines.append_array(Host.StarEffects.describe(m.db(), effect))
+	lines.append_array(Host.StarEffects.describe(host.db(), effect))
 	if n.has("replaces"):
-		lines.append("Replaces the power of %s." % m.prog().const_node(const_id, n["replaces"])["name"])
+		lines.append("Replaces the power of %s." % host.prog().const_node(const_id, n["replaces"])["name"])
 	var cost = []
-	var price = m.prog().node_cost(const_id, n["id"])
+	var price = host.prog().node_cost(const_id, n["id"])
 	for k in price:
 		cost.append("%d %s" % [int(price[k]), Host.CURRENCY_NAMES.get(k, k).to_lower()])
 	lines.append("Cost: " + (", ".join(PackedStringArray(cost)) if not cost.is_empty() else "free"))
-	var why = m.prog().why_cannot_unlock(const_id, n["id"])
+	var why = host.prog().why_cannot_unlock(const_id, n["id"])
 	if with_state:
-		lines.append("UNLOCKED" if m.prog().node_unlocked(const_id, n["id"]) else ("Available" if why == "" else why))
+		lines.append("UNLOCKED" if host.prog().node_unlocked(const_id, n["id"]) else ("Available" if why == "" else why))
 	return Host.CardView.join_lines(lines, "\n\n")
 
 # Pressing a star shows it (phones have no hover); pressing the shown star again unlocks it when it can be.
 func _on_star(champ_id, const_id, node_id):
-	if m.star_selected.get(champ_id, "") == node_id and m.prog().why_cannot_unlock(const_id, node_id) == "" and not m.prog().node_unlocked(const_id, node_id):
+	if host.star_selected.get(champ_id, "") == node_id and host.prog().why_cannot_unlock(const_id, node_id) == "" and not host.prog().node_unlocked(const_id, node_id):
 		_unlock_star(champ_id, const_id, node_id)
 		return
-	m.star_selected[champ_id] = node_id
+	host.star_selected[champ_id] = node_id
 	ui.message = ""
 	ui.sfx("select")
 	show_constellation(champ_id)
 
 func _unlock_star(champ_id, const_id, node_id):
-	var why = m.prog().why_cannot_unlock(const_id, node_id)
+	var why = host.prog().why_cannot_unlock(const_id, node_id)
 	ui.message = why
 	if why != "":
 		ui.sfx("deny")
 	if why == "":
-		m.prog().unlock_node(const_id, node_id)
+		host.prog().unlock_node(const_id, node_id)
 		ui.saves.save(ui.PROFILE, ui.profile)
 		ui.sfx("star")
-		ui.message = "Unlocked " + m.prog().const_node(const_id, node_id)["name"] + "."
-		m.star_selected.erase(champ_id)   # move on to the next star you can take
+		ui.message = "Unlocked " + host.prog().const_node(const_id, node_id)["name"] + "."
+		host.star_selected.erase(champ_id)   # move on to the next star you can take
 		Host.MenuFx.star_unlocked(ui, node_id)
 	show_constellation(champ_id)
 
 func _on_variant(index, champ_id, pick):
-	m.prog().set_active_constellation(champ_id, pick.get_item_metadata(index))
+	host.prog().set_active_constellation(champ_id, pick.get_item_metadata(index))
 	ui.saves.save(ui.PROFILE, ui.profile)
 	show_constellation(champ_id)

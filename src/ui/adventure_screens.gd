@@ -20,6 +20,7 @@ const AdventureRunScript = preload("res://src/adventure/adventure_run.gd")
 const ArtBanner = preload("res://src/ui/art_banner.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
+const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Tutorial = preload("res://src/tutorial/tutorial.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const PetScript = preload("res://src/ui/pet.gd")
@@ -483,6 +484,7 @@ func _build_sidebar(side):
 		sl.name = "SetBonus_" + pw.replace(":", "_")
 		_refs(sl, pw)
 		sl.add_theme_color_override("font_color", UITheme.GOLD)
+	_bonds_section(side, s)
 	side.add_child(UITheme.SectionTitle.new("Deck", str(s["deck"].size())))
 	var rows = VBoxContainer.new()
 	rows.name = "DeckRows"
@@ -491,6 +493,92 @@ func _build_sidebar(side):
 	side.add_child(rows)
 	for line in deck_rows():
 		rows.add_child(_deck_row(line))
+
+# Deck Bonds (src/content/deck_bonds.gd): the keywords and kinds of unit the deck is built around, each with its
+# count toward the next tier and the tiers it has turned on. Rows "Bond_<id>"; hover shows every tier.
+const BOND_ROWS = 8
+func _bonds_section(side, s):
+	if db().deck_bonds.is_empty() or s.has("guided"):
+		return
+	var list = DeckBonds.progress(db(), s["deck"], DeckBonds.SHOW_FROM)
+	if list.is_empty():
+		return
+	var on = list.filter(func(e): return e["tier"] > 0).size()
+	side.add_child(UITheme.SectionTitle.new("Deck Bonds", ("%d on" % on) if on > 0 else ""))
+	if not bonds_live():
+		ui._add_label(side, "(off in Settings > Gameplay)", 12, ui.DIM_COLOR)
+	for e in list.slice(0, BOND_ROWS):
+		side.add_child(bond_row(e))
+
+func bonds_live() -> bool:
+	return ui.has_method("bonds_on") and (ui.bonds_live == null or bool(ui.bonds_live)) and \
+		bool(SettingsModel.value(ui.profile.get("settings", {}) if ui.profile != null else {}, "deck_bonds"))
+
+# One bond: the keyword's icon (a tier badge for a kind of unit), its name and count, and a pip per tier.
+func bond_row(e) -> Control:
+	var row = HBoxContainer.new()
+	row.name = "Bond_" + str(e["id"]).replace(":", "_").replace("=", "_")
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	var path = ArtFolder.keyword_icon(e["match"]) if e["kind"] == "keyword" else ""
+	var tex = ui.CardWidget.texture(path) if path != "" else null
+	if tex != null:
+		var icon = TextureRect.new()
+		icon.texture = tex
+		icon.custom_minimum_size = Vector2(20, 20)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(icon)
+	var l = ui._add_label(row, DeckBonds.line(e), 12)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT if e["tier"] > 0 else UITheme.TEXT)
+	var pips = ""
+	for t in e["tiers"]:
+		pips += "\u25c6" if t["active"] else "\u25c7"
+	var p = ui._add_label(row, pips, 12)
+	p.add_theme_color_override("font_color", UITheme.GOLD if e["tier"] > 0 else ui.DIM_COLOR)
+	_hover(row, DeckBonds.hover(e))
+	row.tooltip_text = DeckBonds.hover(e)
+	return row
+
+# What an offered card adds to the deck's bonds ("" when nothing): "Deck Bonds: Elusive Bond 6 -> 8 (turns on II)".
+func bond_note(card_id, copies := 1) -> String:
+	if run() == null or db().deck_bonds.is_empty() or run().state.has("guided"):
+		return ""
+	var bits = []
+	for f in DeckBonds.feeds(db(), run().state["deck"], card_id, copies):
+		if f["have"] < 1 and f["tier_text"] == "":
+			continue   # a brand-new bond of one or two cards is noise
+		bits.append("%s %d -> %d%s" % [f["name"], f["have"], f["after"], (" (turns on %s)" % f["tier_text"]) if f["tier_text"] != "" else ""])
+	return ("Deck Bonds: " + ", ".join(PackedStringArray(bits))) if not bits.is_empty() else ""
+
+# True when taking the card turns a bond tier on (the offer gets a BOND ribbon).
+func bond_tier_up(card_id, copies := 1) -> bool:
+	if run() == null or db().deck_bonds.is_empty() or run().state.has("guided"):
+		return false
+	return DeckBonds.feeds(db(), run().state["deck"], card_id, copies).any(func(f): return f["tier_text"] != "")
+
+# A small "BOND" ribbon across the bottom of an offered card that turns a bond tier on.
+func _bond_badge(widget, scale = 1.0):
+	var tag = Label.new()
+	tag.name = "BondBadge"
+	tag.text = "BOND UP"
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UITheme.heading(tag, max(9, int(round(11 * scale))), Color("#bfe8ff"), 2, 800)
+	var st = StyleBoxFlat.new()
+	st.bg_color = Color(0.02, 0.05, 0.09, 0.88)
+	st.border_color = Color("#5aa0d0")
+	st.set_border_width_all(1)
+	st.set_corner_radius_all(4)
+	st.content_margin_left = 6
+	st.content_margin_right = 6
+	tag.add_theme_stylebox_override("normal", st)
+	tag.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	tag.position.y += 8
+	widget.add_child(tag)
 
 # The deck as rows for the run panel: [{id, name, cost, copies, items}] by cost, then name.
 func deck_rows() -> Array:
@@ -1395,6 +1483,10 @@ func _build_reward_row(parent, offer, scale, wrap):
 		var fits = synergy_names(id) if is_card else ""
 		if fits != "":
 			detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
+		var copies_now = run().card_copies(id) if is_card and run() != null else 1
+		var bonds = bond_note(id, copies_now) if is_card else ""
+		if bonds != "":
+			detail = "%s\n\n%s" % [bonds, detail]
 		var note = arrival_note(id, unit_item) if is_card else ""
 		if note != "":
 			detail = "%s\n\n%s" % [note, detail]
@@ -1411,6 +1503,8 @@ func _build_reward_row(parent, offer, scale, wrap):
 			_item_line(holder, unit_item, card.x, scale)
 		if fits != "":
 			_synergy_badge(b, scale)
+		if is_card and bond_tier_up(id, copies_now):
+			_bond_badge(b, scale)
 		faces.append(b)
 	_reward_faces = faces
 	_settle_labels(row)
@@ -2200,11 +2294,16 @@ func _build_wares(parent, offer, scale, wrap):
 			var detail = CardView.card_info(db(), item["id"]) if is_card else power_face(item["id"])
 			if fits != "":
 				detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
+			var bonds = bond_note(item["id"], copies) if is_card else ""
+			if bonds != "":
+				detail = "%s\n\n%s" % [bonds, detail]
 			var note = arrival_note(item["id"], str(item.get("unit_item", ""))) if is_card else ""
 			if note != "":
 				detail = "%s\n\n%s" % [note, detail]
 			b = ui._card_widget(col, info, "playable" if why == "" else "none", card, false, _on_buy.bind(i), detail)
 			_hover(b, detail)
+			if is_card and not item["sold"] and bond_tier_up(item["id"], copies):
+				_bond_badge(b, scale)
 		col.add_child(_price_chip(price.to_upper(), why == "", item["sold"]))
 		if why != "":
 			b.dim = true

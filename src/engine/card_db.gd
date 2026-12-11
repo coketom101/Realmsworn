@@ -2,6 +2,7 @@ extends RefCounted
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
+const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 var cards = {}
 var decks = {}
@@ -25,6 +26,7 @@ var stops = {}   # stop tiers, traders and library events (src/adventure/wayfare
 var journeys = {}   # champion journey templates (src/progression/journeys.gd)
 var marks = {}   # Champion Marks (src/progression/marks.gd)
 var relic_sets = {}   # relic sets and their bonus powers (src/content/relic_sets.gd)
+var deck_bonds = {}   # Deck Bonds: tiers for decks built around a keyword or subtype (src/content/deck_bonds.gd)
 var curses = {}   # optional run curses (src/adventure/run_extras.gd)
 var duos = {}   # champion duo bonuses (src/adventure/run_extras.gd)
 var synergies = {}   # synergy buckets that favour fitting card and champion offers (src/content/synergies.gd)
@@ -65,7 +67,7 @@ func invalidate_champion_index():
 	_star_ids = {}
 	_star_items = {}
 
-const PACK_KINDS = ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "power_dials", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes", "foes"]
+const PACK_KINDS = ["cards", "decks", "powers", "encounters", "keywords", "adventures", "relics", "champions", "progression", "constellations", "economy", "items", "quests", "legend", "modes", "music", "power_levels", "power_dials", "stops", "journeys", "marks", "relic_sets", "curses", "duos", "synergies", "subtypes", "foes", "deck_bonds"]
 func load_pack(dir_path):
 	invalidate_champion_index()
 	for kind in PACK_KINDS:
@@ -160,6 +162,9 @@ func ability_source(id) -> Variant:
 		return relics[id]
 	# Prestige tier versions of star powers, bonus powers and Marks ("<power id>^<tier>", src/progression/prestige.gd).
 	if str(id).contains(Prestige.SEP) and Prestige.materialize(self, id) and powers.has(id):
+		return powers[id]
+	# Deck Bond tiers ("<bond id>=<tier>[=<subtype>]", src/content/deck_bonds.gd) are built on first use.
+	if str(id).contains(DeckBonds.SEP) and DeckBonds.materialize(self, id):
 		return powers[id]
 	return null
 

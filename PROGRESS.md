@@ -4347,3 +4347,23 @@ band   kind    cards  items  made for it
 - Thomas picked the remaining uniqueness directions. 232 of 287 2-stars were "Game Start: Gain 1 mana gem and create/summon <card>": a one-off card that made the 2-stars blur together. tools/star_tools.py (run by tools/star_rewrite.py after star_openers.py) turns them into tools: the gem stays at Game Start, and every Round Start the card comes again; if you already hold it, that copy gets better instead (a unit +1|+1, any other card 1 cheaper down to 0), and a summoned unit already on the board gets +1|+1 instead of a second one. Never weaker: the Round 1 card still arrives.
 - Engine: create `improve_cost/improve_power/improve_health`, summon `improve_power/improve_health` (EFFECT_ENGINE.md). Six champions keep a one-off card because their forms already make it every round (star_tools.KEEP, star_audit hand_clog).
 - The texts name the card twice with few shared words, so uniqueness_check reads no new twins; 32 old 2-star baseline pairs went away (baseline 45 -> 13). Tests tests/suites/star_tools.gd.
+
+
+## Deck Bonds (2026-12-10, Thomas: small run-wide bonuses for building around one keyword or subtype)
+- Content kind `deck_bonds` (content/base/deck_bonds.json, written by `python tools/deck_bonds.py`, `--check` in
+  tests/test_deck_bonds.py), rules in src/content/deck_bonds.gd. Ten keyword bonds (Tough, Elusive, Overwhelm,
+  Challenger, Quick Attack, Fearsome, Lifesteal, Regeneration, Barrier, Scout) with tiers at 4 / 8 / 12 cards of the run
+  deck (copies count, items' keywords count), and one Kinship bond that works for every subtype of every pack at
+  12 / 18 / 24 (starting decks already hold about ten of their champion's kind, so Kinship rewards picking more).
+  Tier I: a Game Start Everywhere buff to that group; tier II: a themed trigger payoff; tier III: Round Start +1|+1.
+- Tiers hold their abilities inline; CardDB.ability_source builds the power on demand ("<bond>=<tier>",
+  "<bond>=<tier>=<subtype>", "bond": true, weight 0), so bonds need no art, never show in power lists or offers, and
+  pack subtypes need no content of their own.
+- Battles: AdventureRun.encounter_config adds the active tiers when the battle froze `bonds` on (main.start_run_battle,
+  setting Gameplay > "Deck Bonds", default on; like story events only the real game or `main.bonds_live` turns it on,
+  so sims and tests are unchanged; battles saved part-way before this stay without).
+- Screens: run panel section "Deck Bonds" (rows Bond_<id>: keyword icon, count toward the next tier, a pip per tier,
+  hover lists every tier), run viewer powers tab (kind "deck bond"), reward and shop cards say what they feed in their
+  details and wear a "BOND UP" ribbon when taking them turns a tier on. Shots: tools/deck_bonds_shot.gd (map|reward).
+- Overlap: synergy buckets steer which cards are offered; relic sets reward relic combinations; bonds reward the deck
+  you actually built. Tests tests/suites/deck_bonds.gd.

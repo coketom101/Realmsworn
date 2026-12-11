@@ -15,7 +15,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const KW_FIRST = 24          # keyword icons shown before "All keywords"
 const TYPE_DELAY = 0.2       # seconds of no typing before the list follows the search box
 const KIND_NAMES = {"champion": "Champions", "unit": "Units", "spell": "Spells", "landmark": "Landmarks", "equipment": "Equipment",
-	"relic": "Relics", "power": "Powers", "set bonus": "Set bonuses", "item": "Items"}
+	"relic": "Relics", "power": "Powers", "set bonus": "Set bonuses", "deck bond": "Deck Bonds", "item": "Items"}
 const SECTION_TITLES = {"costs": "COST", "kinds": "TYPE", "rarities": "RARITY", "regions": "REGION", "sets": "SET", "keywords": "KEYWORDS",
 	"collectible": "COLLECTIBLE"}
 const ORDER = ["costs", "kinds", "keywords", "regions", "rarities", "sets", "collectible"]

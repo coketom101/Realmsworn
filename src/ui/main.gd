@@ -851,6 +851,8 @@ func start_run_battle():
 		run.state["combat"]["enemy_strength"] = enemy_strength()
 	if not run.state["combat"].has("girlfriend"):   # Girlfriend mode's Heart Shield, frozen the same way
 		run.state["combat"]["girlfriend"] = girlfriend_on()
+	if not run.state["combat"].has("bonds"):   # Deck Bonds, frozen the same way (never for a battle saved part-way before them)
+		run.state["combat"]["bonds"] = bonds_on() and run.state["combat"].get("history", []).is_empty()
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
 	if not run.state["combat"].has("rules"):
 		run.state["combat"]["rules"] = 1 if not run.state["combat"].get("history", []).is_empty() else Combat.RULES
@@ -1175,6 +1177,14 @@ func stories_on() -> bool:
 	if not (owns_window() if stories_live == null else bool(stories_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "story_events"))
+
+# Deck Bonds (setting "deck_bonds", src/content/deck_bonds.gd): frozen per battle in start_run_battle. Like story
+# events, only the real game (or a test/tool that sets bonds_live) turns them on, so tests and tools stay as they were.
+var bonds_live = null
+func bonds_on() -> bool:
+	if not (owns_window() if bonds_live == null else bool(bonds_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "deck_bonds"))
 
 func girlfriend_on() -> bool:
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "girlfriend_mode"))

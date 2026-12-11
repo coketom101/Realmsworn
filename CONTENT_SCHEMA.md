@@ -265,3 +265,10 @@ Advanced numbers (phase 4): settings `power_overrides` {"<dial id>": {"<key>": n
   signature_relics.py and make_items_batch2.py convert their own output the same way; re-run the pass after any other
   script that rewrites cards, powers, relics or items (`--check` is in tests, `--report` lists every entry).
 
+
+## Deck Bonds (content kind `deck_bonds`, 2026-12-10)
+`content/base/deck_bonds.json` (`{"schema_version": 1, "deck_bonds": [...]}`, written by tools/deck_bonds.py):
+`{id, name, text, keyword | "subtype": "*", tiers: [{count, text, abilities}]}`. A keyword bond counts run-deck cards
+with that keyword (printed or from items); `"subtype": "*"` (Kinship) counts each subtype separately and its texts
+and abilities may use `{subtype}`, `{name}`, `{plural}`, `{a_name}`. Every tier whose count is met is on. Ids may not
+contain `=` (tier powers are built as `<id>=<tier>[=<subtype>]` by src/content/deck_bonds.gd).

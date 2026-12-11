@@ -399,6 +399,7 @@ func _gameplay(v):
 			["speech_bubbles", "Speech bubbles", "Bosses say a line when the battle opens, when their Nexus falls to half and when it ends; your champions speak when you play them and when they level up."],
 			["rule_seasons", "Rule seasons", "Every two weeks a new season rule joins every adventure you start: a power for you and one for the enemies (the Adventures map shows this season). Off: adventures play without it. A run keeps the season it started in."],
 			["story_events", "Story events", "Event stops deal a different story on every journey (from your adventure's region and your champions' homelands), and now and then a short moment on the road follows a battle win. Off: event stops keep the event the adventure was made with."],
+			["deck_bonds", "Deck Bonds", "Build an adventure deck around one keyword (Elusive, Tough...) or one kind of unit (Beasts, Drakes...) and it earns small bonuses as the count grows (4, 8 and 12 cards of a keyword; 12, 18 and 24 of one kind). The run panel shows your bonds; reward cards say which bond they add to. Off: battles play without them."],
 			["take_back", "Take back in adventures", "One-step Take back of your last move in adventure battles, before the enemy answers it and only if it revealed nothing (no draws or random results)."],
 			["undo_in_runs", "Full undo in adventures", "Allow unlimited Undo and Redo in adventure battles too, like free battles. Replaces Take back."]]:
 		var row = _row(v, opt[1])

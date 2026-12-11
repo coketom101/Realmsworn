@@ -482,6 +482,52 @@ def validate_relic_sets(sets, relic_ids, powers):
                 errs.append(f"{sid}: bonus power {p['id']} needs set_bonus true and weight 0")
     return errs
 
+def validate_deck_bonds(bonds, pack):
+    """Deck Bonds (src/content/deck_bonds.gd, tools/deck_bonds.py): a known keyword or subtype "*", 1 to 5 tiers with
+    rising counts, a text and abilities each (checked against the card schema with the Kinship placeholders filled)."""
+    errs = []
+    if not bonds:
+        return errs
+    keywords = {k["id"] for k in load(ROOT / "content/base", "keywords")["keywords"]}
+    keywords |= {k["id"] for k in load(pack, "keywords")["keywords"]} if content_files(pack, "keywords") else set()
+    seen = set()
+    for b in bonds:
+        bid = b.get("id", "?")
+        if bid in seen:
+            errs.append(f"deck bond {bid}: duplicate id")
+        seen.add(bid)
+        if "=" in bid:
+            errs.append(f"deck bond {bid}: ids may not contain '='")
+        if ("keyword" in b) == ("subtype" in b):
+            errs.append(f"deck bond {bid}: needs a keyword or subtype \"*\" (one of them)")
+        elif "keyword" in b and b["keyword"] not in keywords:
+            errs.append(f"deck bond {bid}: unknown keyword {b['keyword']}")
+        elif "subtype" in b and b["subtype"] != "*":
+            errs.append(f"deck bond {bid}: subtype must be \"*\" (every subtype)")
+        tiers = b.get("tiers")
+        if not isinstance(tiers, list) or not 1 <= len(tiers) <= 5:
+            errs.append(f"deck bond {bid}: needs 1 to 5 tiers")
+            continue
+        last = 0
+        for i, t in enumerate(tiers):
+            where = f"deck bond {bid} tier {i + 1}"
+            if not isinstance(t.get("count"), int) or t["count"] <= last:
+                errs.append(f"{where}: count must be a whole number above the tier before")
+            else:
+                last = t["count"]
+            if not isinstance(t.get("text"), str) or not t["text"]:
+                errs.append(f"{where}: needs a text")
+            abilities = t.get("abilities")
+            if not isinstance(abilities, list) or not abilities:
+                errs.append(f"{where}: needs abilities")
+                continue
+            filled = json.loads(json.dumps(abilities).replace("{subtype}", "beast"))
+            schema = {"$ref": "#/$defs/ability", "$defs": SCHEMA["$defs"]}
+            for a in filled:
+                errs.extend(f"{where}: {e.message}" for e in Draft202012Validator(schema).iter_errors(a))
+    return errs
+
+
 def validate_marks(marks, power_ids, champion_ids=None):
     """Champion Marks (src/progression/marks.gd): a power, a star requirement and a cost in currencies. A mark with
     "champion" belongs to that champion only (tools/champion_marks.py gives every champion its own)."""
@@ -1362,6 +1408,7 @@ def validate_pack(pack):
     errors += validate_journeys(opt("journeys"), opt("adventures"), {c["id"] for c in opt("champions")})
     errors += validate_marks(opt("marks"), {p["id"] for p in load(pack, "powers")["powers"]}, {c["id"] for c in opt("champions")})
     errors += validate_relic_sets(opt("relic_sets"), {r["id"] for r in opt("relics")}, load(pack, "powers")["powers"])
+    errors += validate_deck_bonds(opt("deck_bonds"), pack)
     errors += validate_curses(opt("curses"), {p["id"] for p in load(pack, "powers")["powers"]})
     errors += validate_duos(opt("duos"), {p["id"] for p in load(pack, "powers")["powers"]}, {c["id"] for c in opt("champions")})
     errors += validate_subtypes(pack)

@@ -255,10 +255,10 @@ func test_shop_wares_fit_one_page():
 	# since PoC feel part 6 the run panel waits in a drawer: the shelf has the whole width either way
 	check(screens.drawer_mode and without.x == with_panel.x and with_panel.x < ui._content_w() and with_panel.y > 300 and with_panel.y < 600,
 		"the shelf's room: %s with the run panel in its drawer, %s without it" % [with_panel, without])
-	# a small shop: full size, the run panel stays
+	# a small shop: full size or more, the run panel stays
 	var row = _shop(ui, 2, 1, 0, 0)
 	var panel = ui.screen_root.find_children("RunPanel", "", true, false)[-1]
-	check(row.get_child_count() == 3 and screens.ware_scale == 1.0 and panel.visible == screens.drawer_open, "three wares are full size, the run panel in its drawer")
+	check(row.get_child_count() == 3 and screens.ware_scale >= 1.0 and panel.visible == screens.drawer_open, "three wares are at least full size (PC wares may grow, UI pass 7), the run panel in its drawer")
 	check(row.get_combined_minimum_size().x <= with_panel.x, "and fit the shelf")
 	# a big shop: one row that fits, smaller wares, the run panel makes room
 	row = _shop(ui, 5, 2, 1, 1)

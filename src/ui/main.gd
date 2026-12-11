@@ -3002,16 +3002,18 @@ const FOE_PLATE_W = 280
 # lays the battle out on the 600 px phone canvas (letters, buttons, Nexus and dial a third bigger) with slimmer bands
 # that keep the cards about as big on the screen as the PC table does.
 var ENEMY_HAND_H = 30
-var BACK_H = 128    # small cards wait here
-var LANE_H = 160    # the wide full-art cards of the fight
+var BACK_H = 141    # small cards wait here
+var LANE_H = 147    # the wide full-art cards of the fight
 var BAND_GAP = 6
 var CENTRE_Y = ENEMY_HAND_H + BACK_H + BAND_GAP + LANE_H + 1   # the centre line, from the top of the table
 var TABLE_H = CENTRE_Y + 1 + LANE_H + BAND_GAP + BACK_H
 var TABLE_SEP = 4   # the gap between the table's bands (and the hand strip)
-const PC_TABLE = {"enemy_hand": 30, "back": 128, "lane": 160, "gap": 6, "sep": 4,
-		"board_card": Vector2(150, 110), "lane_card": Vector2(240, 148)}
+const PC_TABLE = {"enemy_hand": 30, "back": 141, "lane": 147, "gap": 6, "sep": 4,
+		"board_card": Vector2(165, 121), "lane_card": Vector2(219, 135)}
 # (UI pass 2026-12-11: units spend most of a battle in the back rows, so those got 12 px of the lanes' height; the
-# table's total height is the same)
+# table's total height is the same; UI pass 7 moved 13 px more: back-row cards a fifth bigger, lane cards a little
+# smaller, as the lanes stand empty for most of a battle; 165 wide keeps the thumbnail picture at 1080p, 176 cost
+# the redraw 1-2 ms)
 const PHONE_TABLE = {"enemy_hand": 18, "back": 106, "lane": 104, "gap": 3, "sep": 0,
 		"board_card": Vector2(126, 92), "lane_card": Vector2(156, 96)}
 const PHONE_RING = 112.0     # the phone board's round button (132 on the PC table)
@@ -3604,8 +3606,8 @@ const DROP_SLACK = 0.35
 # each other in the two lanes: each attacker in its side's lane, its blocker straight across the centre line (or an
 # open place), one column per pair, so the columns of the two lanes line up.
 var HAND_CARD = Vector2(134, 188)   # (main._table_dims) a resting hand card on the PC table; it grows with the table on a tall window
-var BOARD_CARD = Vector2(150, 110)   # (main._table_dims) a landscape tile in a back row (astralab's board frame); the stat badges sit on its top or bottom edge
-var LANE_CARD = Vector2(240, 148)    # (main._table_dims) the wide full-art card a unit becomes in the battle lane
+var BOARD_CARD = Vector2(165, 121)   # (main._table_dims) a landscape tile in a back row (astralab's board frame); the stat badges sit on its top or bottom edge
+var LANE_CARD = Vector2(219, 135)    # (main._table_dims) the wide full-art card a unit becomes in the battle lane
 const LANE_CARD_MIN_W = 104.0          # narrower than this (very many pairs) and the lane card shrinks as a whole
 const LANE_GAP = 14
 

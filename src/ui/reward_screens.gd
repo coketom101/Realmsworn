@@ -248,16 +248,17 @@ func _item_line(parent, item_id, width, scale):
 	line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	line.set_meta("ref_source", item_id)
 	parent.add_child(line)
-	host.item_icon(line, item_id, int(round(36 * clamp(scale, 0.7, 1.0))))
+	var big = scale >= 0.95 and not Host.UITheme.phone_pages   # full-size PC cards: the item reads at body size (UI pass 7)
+	host.item_icon(line, item_id, 46 if big else int(round(36 * clamp(scale, 0.7, 1.0))))
 	var words = VBoxContainer.new()
 	words.add_theme_constant_override("separation", 0)
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(words)
-	var nm = ui._add_label(words, str(it["name"]).to_upper(), 12)
-	Host.UITheme.heading(nm, 12, Host.RARITY_COLORS.get(it.get("rarity", "common"), Host.UITheme.TEXT), 1, 800)
+	var nm = ui._add_label(words, str(it["name"]).to_upper(), 14 if big else 12)
+	Host.UITheme.heading(nm, 14 if big else 12, Host.RARITY_COLORS.get(it.get("rarity", "common"), Host.UITheme.TEXT), 1, 800)
 	nm.clip_text = true
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	nm.custom_minimum_size.x = max(90.0, width - 44.0)
+	nm.custom_minimum_size.x = max(90.0, width - (54.0 if big else 44.0))
 	line.tooltip_text = "%s: %s" % [it["name"], it.get("text", "")]
 	nm.tooltip_text = line.tooltip_text
 	if Host.UITheme.phone_pages:
@@ -266,11 +267,11 @@ func _item_line(parent, item_id, width, scale):
 		nm.max_lines_visible = 2
 		nm.custom_minimum_size.x = max(nm.custom_minimum_size.x, 120.0)   # one long word per line at most
 		return   # phones: the name only (hold it for the words); the card keeps its height
-	var tx = ui._add_label(words, str(it.get("text", "")), 11, Host.UITheme.DIM)
+	var tx = ui._add_label(words, str(it.get("text", "")), 13 if big else 11, Host.UITheme.DIM)
 	tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tx.max_lines_visible = 2
 	tx.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	tx.custom_minimum_size.x = max(60.0, width - 44.0)
+	tx.custom_minimum_size.x = max(60.0, width - (54.0 if big else 44.0))
 
 # An offered card as it will join the deck: a unit's own reward item (`extra`), the items its copies in the deck
 # already wear (items go on every copy) and bonus-star items (Discovery Star) on gained cards.

@@ -436,7 +436,7 @@ class HealMeter extends Control:
 
 # ---------- card removal ----------
 func show_removal():
-	var parts = host._layout("Card removal")
+	var parts = host._layout("Card removal", true)
 	var main = parts[0]
 	var offer = host.run().state["offer"]
 	var left = int(offer.get("left", 0))

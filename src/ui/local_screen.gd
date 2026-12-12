@@ -313,6 +313,9 @@ func _deck_tile(grid, side, id, big = false):
 	b.add_theme_stylebox_override("hover_pressed", hot)
 	b.custom_minimum_size = Vector2(tile_w(), (PHONE_BANNER_H if UITheme.phone_pages else BANNER_H) if big else TILE_H)
 	grid.add_child(b)
+	if id == RANDOM and big and UITheme.phone_pages:   # the slim phone banner: one line, so the "?" is not cut off
+		_centre_label(b, "?  RANDOM DECK", 18, UITheme.GOLD, 0.5).add_theme_constant_override("outline_size", 0)
+		return b
 	if id == RANDOM:
 		var q = _centre_label(b, "?", 30, UITheme.GOLD, 0.30)
 		var rl = _centre_label(b, "RANDOM DECK", 15, UITheme.GOLD, 0.62)

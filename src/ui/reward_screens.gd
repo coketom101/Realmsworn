@@ -607,7 +607,7 @@ func _support_row(list, row_name, base_id, card_id, copies, with, detail, w, rew
 # ---------- draft ----------
 func show_draft():
 	var d = host.run().state["draft"]
-	var parts = host._layout("Draft")
+	var parts = host._layout("Draft", true)   # the run panel in its drawer: the cards take the room (UI pass 18)
 	var main = parts[0]
 	var head = ui._add_label(main, "Pick a card for your deck.  %d pick%s left." % [int(d["left"]), "" if int(d["left"]) == 1 else "s"], 18, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -616,7 +616,12 @@ func show_draft():
 	main.add_child(gap)
 	var upright = Host.UITheme.upright and Host.UITheme.phone_pages
 	var sep = 12 if upright else 34
-	var fit = draft_fit(d["options"].size(), reward_room(), Vector2(164, 230) if Host.UITheme.phone else Vector2(204, 286), sep, upright)
+	var room = reward_room()
+	var side_phone = Host.UITheme.phone_pages and not upright
+	if side_phone:
+		gap.custom_minimum_size.y = 12
+		room.y += DRAFT_REST   # reward_room already leaves out the title, prompt and footer, and the reroll sits in the footer
+	var fit = draft_fit(d["options"].size(), room, Vector2(164, 230) if Host.UITheme.phone else Vector2(204, 286), sep, upright)
 	var card_size = fit[0]
 	var row
 	if fit[1]:
@@ -646,9 +651,14 @@ func show_draft():
 		_two_wide(row, sep, true)
 	var foot = HBoxContainer.new()
 	foot.alignment = BoxContainer.ALIGNMENT_CENTER
-	main.add_child(foot)
+	if side_phone:
+		foot = host.page_footer()   # beside the champion chip: the cards keep the button's height
+	else:
+		main.add_child(foot)
 	var rr = ui._add_button(foot, "Reroll the offer (%d left)" % int(host.run().state.get("rerolls", 0)), _on_draft_reroll)
 	rr.disabled = int(host.run().state.get("rerolls", 0)) <= 0
+	if side_phone:
+		rr.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
 	ui.render_count += 1
 
 # The draft's card size and layout for n choices in `room` (UI pass 16: the cards were a fixed 164 px on every

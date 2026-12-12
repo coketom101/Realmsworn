@@ -4862,6 +4862,16 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   spell lights gold on the spot (battle_board._echo_pick) instead of after the hold. Drags that start inside the hold
   are still ignored (their widget is about to be replaced). tools/touch_check.gd crashes (signal 11) at its first
   screenshot under xvfb on main too.
+- Round 15 (drags while the board finishes): dragging a second unit straight after dropping the first into the lane
+  (or a hand card straight after a picking tap) did nothing for up to REFRESH_HOLD. Now, once the pointer moves
+  UNIT_DRAG_START from a press made during the hold, the held redraw is drawn at once, the old widget lets go
+  (disabled + hidden, so no click) and the press is handed to the same unit or card on the new board
+  (battle_board._hand_press_over); main._input feeds it the pointer until the release (battle_board.feed_handed),
+  since the GUI cannot move a held press to another control. Also fixed a touch regression from round 14: the release
+  that ended a unit drop reached the card's button as a click, which now acts during a hold, so a unit dropped into
+  the lane toggled straight back out (drag_check touch failed its Challenger checks on main); a click in the same
+  frame as a drop is ignored (battle_board._drop_click). Check: `tools/hold_drag_check.gd -- [mouse|touch] [WxH] [phone]`
+  (0 failures PC, phone sideways and upright); drag_check and hand_drag_check 0 failures; tests/suites/held_drags.gd.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

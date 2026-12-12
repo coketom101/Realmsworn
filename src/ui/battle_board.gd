@@ -151,7 +151,8 @@ func _tile_info(info, side, u = null, lane = false):
 
 func _on_unit_input(event, uid, side, w):
 	if ui.refresh_held:
-		return   # the board redraws in a moment (main.tap_refresh); the old widgets take no more taps or drags
+		_held_input(event, "unit", uid, w)   # the board redraws in a moment (main.tap_refresh)
+		return
 	if ui.watching or ui.game == null or ui.game.priority != ui.ME or ui.game.phase in ["mulligan", "over"] or ui.selected_hand != -1:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -159,6 +160,7 @@ func _on_unit_input(event, uid, side, w):
 			ui.unit_drag = {"uid": uid, "side": side, "w": w, "at": event.global_position, "dragging": false}
 		elif ui.unit_drag.get("dragging", false) and ui.unit_drag.get("uid") == uid:
 			w.accept_event()   # a drop is not also a click
+			_note_drop()
 			var at = event.global_position
 			ui.unit_drag = {}
 			_drop_unit(uid, at)
@@ -177,6 +179,97 @@ func _on_unit_input(event, uid, side, w):
 			w.scale = Vector2(1.05, 1.05)
 			_show_drop_zone(uid)
 		w.global_position = pos - ui.unit_drag["grab"]
+
+# A press while the battle holds a redraw (main.tap_refresh: after a drop or a picking tap, while the board finishes
+# animating, up to REFRESH_HOLD). A tap still reaches the old widget's button, which flushes the hold and acts (round
+# 14). A drag used to be ignored for that moment, so dragging a second unit straight after dropping the first into
+# the lane did nothing (game feel round 15). Now, once the pointer moves far enough to be a drag, the held redraw
+# happens at once and the press is handed to the same unit or card on the new board, which carries the drag on.
+var _held_press = {}
+
+# The release that ends a drag can still reach the card's button as a click: with touch, a unit dropped into the lane
+# was toggled straight back out (round 14 lets clicks act during a held redraw; before it they were dropped). A
+# click in the same frame as a drop is that release.
+var _drop_frame = -1
+
+func _note_drop():
+	if ui.is_inside_tree():
+		_drop_frame = Engine.get_process_frames()
+
+func _drop_click() -> bool:
+	return _drop_frame >= 0 and _drop_frame == Engine.get_process_frames()
+
+func _held_input(event, kind, key, w):
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_held_press = {"kind": kind, "key": key, "at": event.global_position} if event.pressed else {}
+	elif event is InputEventMouseMotion and _held_press.get("kind", "") == kind and _held_press.get("key") == key:
+		if event.global_position.distance_to(_held_press["at"]) >= Main.UNIT_DRAG_START:
+			var press = _held_press
+			press["now"] = event.global_position
+			_held_press = {}
+			if is_instance_valid(w):
+				w.accept_event()
+				# the old page stays up for a frame under the new one (battle_screen._drop_stale): let go of the old
+				# widget now, without a click
+				w.disabled = true
+				w.hide()
+			ui.flush_held_refresh()
+			_hand_press_over(press)
+
+# The press goes to the same unit or card on the new board, and main._input feeds it the pointer until it is let go
+# (the GUI has no way to move a held press to another control).
+var _handed = {}
+
+func _hand_press_over(press):
+	if not ui.is_inside_tree():
+		return
+	await ui.get_tree().process_frame   # the new board lays out first
+	if ui.game == null or ui.screen != "combat" or not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		return   # let go already: too short to be a drag
+	var w = null
+	if press["kind"] == "unit":
+		w = ui.unit_widgets.get(press["key"])
+	elif int(press["key"]) < ui.hand_widgets.size():
+		w = ui.hand_widgets[int(press["key"])]
+	if w == null or not is_instance_valid(w) or not w.is_visible_in_tree():
+		return
+	var rect = w.get_global_rect()
+	var at = press["at"] if rect.has_point(press["at"]) else rect.get_center()
+	_handed = {"kind": press["kind"], "key": press["key"], "w": w}
+	var down = InputEventMouseButton.new()
+	down.button_index = MOUSE_BUTTON_LEFT
+	down.pressed = true
+	down.button_mask = MOUSE_BUTTON_MASK_LEFT
+	down.position = at
+	down.global_position = at
+	feed_handed(down)
+	var on = InputEventMouseMotion.new()
+	on.button_mask = MOUSE_BUTTON_MASK_LEFT
+	on.position = press["now"]
+	on.global_position = press["now"]
+	on.relative = press["now"] - at
+	feed_handed(on)
+
+# main._input: true when the event went to a handed-over press (the GUI must not also get it).
+func feed_handed(event) -> bool:
+	if _handed.is_empty() or not (event is InputEventMouse):
+		return false
+	var w = _handed["w"]
+	var current = ui.unit_widgets.get(_handed["key"]) if _handed["kind"] == "unit" else \
+		(ui.hand_widgets[int(_handed["key"])] if int(_handed["key"]) < ui.hand_widgets.size() else null)
+	if not is_instance_valid(w) or not is_same(current, w) or ui.screen != "combat":
+		_handed = {}   # the board was drawn again since: that widget is going
+		return false
+	if event is InputEventMouseButton and event.button_index != MOUSE_BUTTON_LEFT:
+		return false
+	var done = event is InputEventMouseButton and not event.pressed
+	if _handed["kind"] == "unit":
+		_on_unit_input(event, _handed["key"], ui.ME, w)
+	else:
+		_on_hand_input(event, int(_handed["key"]), w)
+	if done:
+		_handed = {}
+	return true
 
 func _unit_draggable(uid):
 	if ui._defending():
@@ -879,6 +972,7 @@ func _offer_challenge(uid):
 # ---------- drag to play and the targeting arrow (aim_layer.gd) ----------
 func _on_hand_input(event, i, w):
 	if ui.refresh_held:
+		_held_input(event, "hand", i, w)
 		return
 	if ui.aim == null or ui.watching or ui.game == null or ui.game.phase == "mulligan" or ui.game.priority != ui.ME or ui._my_choice():
 		return
@@ -887,6 +981,7 @@ func _on_hand_input(event, i, w):
 			ui.aim.press(i, w, event.global_position)
 		elif ui.aim.dragging:
 			w.accept_event()   # a drop is not also a click
+			_note_drop()
 			var act = ui.aim.release(event.global_position)
 			if not act.is_empty() and act.has("target") and ui.game.target_specs(ui.game.card(ui.game.players[ui.ME]["hand"][i])).size() > 1:
 				# a card with more picks: the drop makes the first one, the rest are clicked
@@ -970,6 +1065,8 @@ func _on_inspect(text):
 		ui.inspect_label.text = text
 
 func _on_hand(i):
+	if _drop_click():
+		return
 	if hand_tap_shows_card():
 		open_hand_card(i)
 		return
@@ -1061,6 +1158,8 @@ func refuse_card(i, sound = true):
 	RefuseFx.play(ui.hand_widgets[i], text, ui.mana_widgets[ui.ME] if short else null, ui.screen_root)
 
 func _on_unit(uid, side):
+	if _drop_click():
+		return
 	ui.flush_held_refresh()
 	if ui.game.phase == "over" or ui.game.phase == "mulligan" or ui.game.priority != ui.ME:
 		return

@@ -75,6 +75,7 @@ const SettingsModel = preload("res://src/ui/settings_model.gd")
 const HandPeek = preload("res://src/ui/hand_peek.gd")
 const DeckStack = preload("res://src/ui/deck_stack.gd")
 const BattleSounds = preload("res://src/ui/battle_sounds.gd")
+const PressFeel = preload("res://src/ui/press_feel.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const EnemyIntent = preload("res://src/ui/enemy_intent.gd")
@@ -2397,12 +2398,17 @@ func _battle_stings() -> Array:
 	return out
 
 # Sounds for what the last moves changed: Nexus damage, hurt units, deaths, level-ups and the result.
+# The sounds of the latest battle redraw (_sounds_from_changes): battle_screen._plan_fx plays each one with the blow
+# or change it belongs to (BattleSounds.timed), or at once when nothing is animated.
+var redraw_sounds = []
+
 func _sounds_from_changes():
 	if sound == null or game == null:
 		return
+	redraw_sounds = []   # played by battle_screen._plan_fx when their blows land (BattleSounds.timed)
 	for p in range(2):
 		if last_nexus[p] >= 0 and game.players[p]["nexus"] < last_nexus[p]:
-			sound.play("nexus")
+			redraw_sounds.append("nexus")
 			break
 	var alive = {}
 	var hurt = false
@@ -2412,17 +2418,17 @@ func _sounds_from_changes():
 			if last_health.has(u["uid"]) and game.health_of(u) < last_health[u["uid"]]:
 				hurt = true
 	if hurt:
-		sound.play("hit")
+		redraw_sounds.append("hit")
 	for uid in last_health:
 		if not alive.has(uid):
-			sound.play("death")
+			redraw_sounds.append("death")
 			break
 	if log_seen < 0 or log_seen > game.log_lines.size():
 		log_seen = game.log_lines.size()
 		over_sounded = game.phase == "over"
 	for i in range(log_seen, game.log_lines.size()):
 		if str(game.log_lines[i]).begins_with("Level up"):
-			sound.play("level_up")
+			redraw_sounds.append("level_up")
 			break
 	log_seen = game.log_lines.size()
 	if is_same(fx_game, game):
@@ -2430,22 +2436,55 @@ func _sounds_from_changes():
 		for e in game.fx.slice(fx_seen):
 			# the champion's own level-up sting over the shared level-up sound
 			if e is Dictionary and str(e.get("t", "")) == "level_up" and str(e.get("card", "")) != "":
-				sound.play("champ_up:" + str(CardDB.base_of(e["card"])))
+				redraw_sounds.append("champ_up:" + str(CardDB.base_of(e["card"])))
 				break
 		for name in BattleSounds.moments(fx_before, snap, last_stack, game.stack.size(), game.fx.slice(fx_seen)):
 			if name == "keyword":
 				# a keyword gained sounds like that keyword
 				var kw = BattleSounds.gained_keyword(fx_before, snap)
 				name = "kw:" + kw if kw != "" else name
-			sound.play(name)
+			redraw_sounds.append(name)
 	if game.phase == "over" and not over_sounded:
 		over_sounded = true
 		# with music loaded, the victory and defeat stingers are the sound of the result
 		if music_lib == null or not music_lib.has_music():
 			sound.play("victory" if game.winner == ME else "defeat")
 
-func _do(action):
+# A move made while the board still animates the last one waits for it (2026-12-12, game feel: at 1x about half of
+# your moves cut the animations short, because every move redraws the battle). Meanwhile the board fast-forwards
+# (HURRY x game time, BattleFx.set_hurry), so the wait is short: at most HOLD_MAX real seconds (shorter at a higher
+# battle speed). The press answers at once (its click; a dropped card stays where it fell). Further moves during
+# the wait are ignored. Outside the scene tree (tests) fx_left() is 0, so nothing waits.
+const HOLD_MAX = 0.6
+const HURRY = 3.0
+var held_move = {}
+
+func _hold_move(action) -> bool:
+	if not held_move.is_empty():
+		return true   # one move at a time: the first one is still waiting for the board
+	var left = fx_left()
+	if left <= 0.05 or game == null or game.phase == "over":
+		return false
+	held_move = {"action": action, "game": game, "step": game.history.size()}
+	if str(action.get("type", "")) != "play":
+		sfx("click")   # a played card answers by staying where it was dropped; buttons click
+	BattleFx.set_hurry(HURRY)
+	get_tree().create_timer(min(left / HURRY, HOLD_MAX / battle_speed()), true, false, true).timeout.connect(_play_held_move)
+	return true
+
+func _play_held_move():
+	BattleFx.set_hurry(1.0)
+	var h = held_move
+	held_move = {}
+	if h.is_empty() or not is_same(h["game"], game) or game.history.size() != int(h["step"]) or screen != "combat" or watching:
+		return   # the battle moved on (Skip, undo, left the battle)
+	fx_end_ms = min(fx_end_ms, Time.get_ticks_msec())   # the fast-forwarded animations are over
+	_do(h["action"], true)
+
+func _do(action, held = false):
 	if watching:
+		return
+	if not held and _hold_move(action):
 		return
 	if surge_off and action.get("type", "") == "play" and int(action.get("player", -1)) == ME:
 		action = action.duplicate()
@@ -2721,6 +2760,8 @@ func _click(what = ""):
 
 # Switches and drop-down lists sound wherever they are made (main._ready hooks every new node here).
 func _sound_control(node):
+	if node is BaseButton:
+		PressFeel.hook(node, self)   # every button dips when pressed and clicks if it made no sound of its own
 	if node is CheckButton or node is CheckBox:
 		if not node.toggled.is_connected(_on_switch_sound):
 			node.toggled.connect(_on_switch_sound)
@@ -3565,6 +3606,9 @@ func hand_action(i) -> Dictionary:
 
 func use_hand_card(i):
 	return _board_part().use_hand_card(i)
+
+func refuse_card(i):
+	return _board_part().refuse_card(i)
 
 func _on_unit(uid, side):
 	return _board_part()._on_unit(uid, side)

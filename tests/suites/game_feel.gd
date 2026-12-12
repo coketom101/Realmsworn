@@ -1,0 +1,131 @@
+extends "res://tests/suite.gd"
+# Game feel round 1 (2026-12-12, thread "Raise game feel to a 10"): redraw sounds wait for their blows
+# (BattleSounds.timed), a move waits for the board instead of cutting its animations (main._hold_move), a card you
+# can't play says no (refuse_fx.gd) and every button answers a press (press_feel.gd). Timings live in
+# tools/feel_probe.gd, which plays real battles in the scene tree.
+const BattleSounds = preload("res://src/ui/battle_sounds.gd")
+const RefuseFx = preload("res://src/ui/refuse_fx.gd")
+const PressFeel = preload("res://src/ui/press_feel.gd")
+
+func _at(out, name) -> float:
+	for o in out:
+		if o[1] == name:
+			return float(o[0])
+	return -1.0
+
+func test_redraw_sounds_wait_for_their_blows():
+	var steps = [{"anim": "lunge", "at": 0.0}, {"anim": "hit", "at": 0.12}, {"anim": "hit", "at": 0.6},
+		{"anim": "death", "at": 0.7}, {"anim": "nexus_hit", "at": 0.15}, {"anim": "nexus_hit", "at": 0.9},
+		{"anim": "clash", "at": 0.3}, {"anim": "keyword", "at": 0.45}, {"anim": "level_up", "at": 1.1}]
+	var out = BattleSounds.timed(["hit", "death", "nexus", "clash", "kw:barrier", "champ_up:base:veyra", "explode", "token"], steps)
+	check(is_equal_approx(_at(out, "hit"), 0.12), "the first hit sounds when it lands, not at the redraw")
+	check(_at(out, "death") < 0.0, "a death from 0.2 s is left to the blow sounds (never twice)")
+	check(is_equal_approx(_at(out, "nexus"), 0.15), "the Nexus boom waits for its first blow")
+	check(is_equal_approx(_at(out, "clash"), 0.3), "the clash waits for the two fighters to meet")
+	check(is_equal_approx(_at(out, "kw:barrier"), 0.45), "a keyword gained sounds when its pop shows")
+	check(is_equal_approx(_at(out, "champ_up:base:veyra"), 1.1), "a champion's level-up sting waits for the flip")
+	check(is_equal_approx(_at(out, "explode"), 0.9), "a Nexus destroyed sounds on the last blow")
+	check(_at(out, "token") == 0.0, "a sound with nothing to wait for plays at once")
+	check(BattleSounds.timed(["hit", "death"], []) == [[0.0, "hit"], [0.0, "death"]], "nothing animated: all at once")
+	completed = true
+
+func test_redraw_sounds_still_play_outside_animations():
+	# outside the scene tree (and with effects off) nothing is animated, so the redraw's sounds play at once
+	var ui = make_ui(31)
+	ui._on_confirm_mulligan()
+	var bot = AIPlayer.new("midrange")
+	var heard_hit = false
+	for i in range(400):
+		if ui.game.phase == "over":
+			break
+		ui.sound.played.clear()
+		ui._do(bot.choose(ui.game, 0))
+		if ui.sound.played.has("hit") or ui.sound.played.has("nexus") or ui.sound.played.has("death"):
+			heard_hit = true
+			break
+	check(heard_hit, "blows are still heard in a battle with no animations")
+	check(ui.redraw_sounds.is_empty(), "no redraw sound is left waiting")
+	ui.free()
+	completed = true
+
+func test_moves_wait_for_the_board_only_in_the_running_game():
+	var ui = make_ui(32)
+	ui._on_confirm_mulligan()
+	ui.fx_end_ms = Time.get_ticks_msec() + 5000
+	check(ui.fx_left() == 0.0, "tests never wait for animations (outside the scene tree)")
+	check(not ui._hold_move({"type": "pass", "player": 0}), "so a move is never held")
+	var before = ui.game.history.size()
+	ui._do({"type": "pass", "player": 0})
+	check(ui.game.history.size() > before and ui.held_move.is_empty(), "the move runs at once")
+	# a held move that finds the battle moved on is dropped
+	ui.held_move = {"action": {"type": "pass", "player": 0}, "game": ui.game, "step": -1}
+	var n = ui.game.history.size()
+	ui._play_held_move()
+	check(ui.game.history.size() == n and ui.held_move.is_empty(), "a stale held move does nothing")
+	ui.free()
+	completed = true
+
+func test_a_card_you_cant_play_says_no():
+	check(RefuseFx.words("Not enough mana: Troll costs 5.", true) == "NOT ENOUGH MANA", "mana")
+	check(RefuseFx.words("Only spells can be played during combat or while a spell is waiting.", false) == "NOT DURING A FIGHT", "fight")
+	check(RefuseFx.words("Your board is full: choose an ally to replace.", false) == "BOARD FULL", "full board")
+	check(RefuseFx.words("There is no valid target for Bolt.", false) == "NO TARGET", "no target")
+	check(RefuseFx.words("Veyra is already on your board.", false) == "ALREADY IN PLAY", "champion out")
+	check(RefuseFx.words("", false) == "CAN'T PLAY THAT NOW", "no reason")
+	var ui = make_ui(33)
+	ui._on_confirm_mulligan()
+	var g = ui.game
+	g.players[0]["hand"] = ["base:troll"]
+	g.players[0]["mana"] = 0
+	g.players[0]["spell_mana"] = 0
+	g.phase = "main"
+	g.priority = 0
+	ui._refresh()
+	ui.sound.played.clear()
+	ui.use_hand_card(0)
+	check(ui.sound.played.has("deny"), "a tap on a card you can't afford buzzes")
+	check(ui.message.begins_with("Not enough mana"), "and the prompt says why")
+	ui.sound.played.clear()
+	ui.refuse_card(0)
+	check(ui.sound.played == ["deny"], "a drag of it says no the same way (aim_layer calls refuse_card)")
+	ui.free()
+	completed = true
+
+class FakeHost:
+	var sound = null
+	static func click_sound(text = "") -> String:
+		return "back" if str(text).begins_with("BACK") else "click"
+
+func test_every_button_answers_a_press():
+	var ui = make_ui(34)
+	var host = FakeHost.new()
+	host.sound = ui.sound
+	var b = Button.new()
+	b.text = "BACK"
+	PressFeel.hook(b, host)
+	PressFeel.hook(b, host)   # hooked once only
+	check(b.button_down.get_connections().size() == 1, "one hook per button")
+	ui.sound.played.clear()
+	b.button_down.emit()
+	b.pressed.emit()
+	b.button_up.emit()
+	check(ui.sound.played == ["back"], "a press that made no sound clicks (its label picks the sound)")
+	var loud = Button.new()
+	loud.pressed.connect(func(): ui.sound.play("confirm"))
+	PressFeel.hook(loud, host)
+	ui.sound.played.clear()
+	loud.button_down.emit()
+	loud.pressed.emit()
+	check(ui.sound.played == ["confirm"], "a button with its own sound is not doubled")
+	ui.sound.played.clear()
+	b.pressed.emit()
+	check(ui.sound.played.is_empty(), "pressed by code (no press): no extra sound")
+	check(b.scale == Vector2.ONE, "outside the tree the button keeps its size")
+	var box = CheckBox.new()
+	PressFeel.hook(box, host)
+	check(not box.has_meta("press_feel"), "switches keep their own toggle sound")
+	b.free()
+	loud.free()
+	box.free()
+	ui.free()
+	completed = true

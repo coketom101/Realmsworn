@@ -38,6 +38,7 @@ const Sigils = preload("res://src/ui/keyword_sigils.gd")
 const BuffFx = preload("res://src/ui/buff_fx.gd")
 const FlowFx = preload("res://src/ui/flow_fx.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
+const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const FxTheme = preload("res://src/ui/ui_theme.gd")
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")   # painted layers and shaders over these animations
 
@@ -571,6 +572,18 @@ static func hold(steps, widgets, orbs, more = {}):
 			orbs[s["side"]].value = s["from"]
 			orbs[s["side"]].queue_redraw()
 
+# The redraw's own sounds (main._sounds_from_changes), each with the blow it belongs to (BattleSounds.timed).
+static func _redraw_sounds(steps, layer, sfx, names):
+	if not sfx.is_valid():
+		return
+	for st in BattleSounds.timed(names, steps):
+		if float(st[0]) <= 0.0:
+			sfx.call(st[1])
+			continue
+		var t = Juice._tw(layer)
+		t.tween_interval(float(st[0]))
+		t.tween_callback(sfx.bind(st[1]))
+
 # host: a node in the tree to own the tweens; layer: a full-screen Control for ghosts and bursts;
 # widgets: uid -> CardWidget now on the board; old_rects: uid -> global Rect2 from the previous render;
 # orbs: [your Nexus orb, enemy Nexus orb]; make_card: Callable(card_id, size) -> a CardWidget for ghosts.
@@ -583,6 +596,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	if center == Vector2.ZERO:
 		center = layer.get_viewport_rect().size / 2
 	Juice.schedule_sounds(steps, layer, more.get("sfx", Callable()))
+	_redraw_sounds(steps, layer, more.get("sfx", Callable()), more.get("redraw_sounds", []))
 	Moments.speed = speed
 	Moments.flashes = flashes
 	Sigils.speed = speed
@@ -1867,8 +1881,18 @@ static func shift_page(c, key, by):
 		c.set_meta("page_shifts", s)
 
 # Hit-stop: time nearly freezes for a moment as a big hit lands. Overlapping stops share one restore.
+# Game time is hurry x the hit-stop's slow-down: main._hold_move fast-forwards the board (hurry) while your move
+# waits for it, and the two never undo each other (2026-12-12).
 static var _stops = 0
-static var _base_scale = 1.0
+static var _stop_scale = 1.0
+static var hurry = 1.0
+
+static func _apply_time():
+	Engine.time_scale = hurry * (_stop_scale if _stops > 0 else 1.0)
+
+static func set_hurry(k: float):
+	hurry = k
+	_apply_time()
 
 static func _hit_stop(node, at, scale = HIT_STOP_SCALE, seconds = HIT_STOP):
 	if not node.is_inside_tree():
@@ -1877,14 +1901,12 @@ static func _hit_stop(node, at, scale = HIT_STOP_SCALE, seconds = HIT_STOP):
 	var t = _tween(node)
 	t.tween_interval(at)
 	t.tween_callback(func():
-		if _stops == 0:
-			_base_scale = Engine.time_scale
 		_stops += 1
-		Engine.time_scale = _base_scale * scale
+		_stop_scale = scale
+		_apply_time()
 		tree.create_timer(seconds, true, false, true).timeout.connect(func():
 			_stops = max(0, _stops - 1)
-			if _stops == 0:
-				Engine.time_scale = _base_scale))
+			_apply_time()))
 
 # "ROUND 5" across the middle of the table, with whose attack it is.
 static func _round_banner(layer, round_num, side, at, slide, center):

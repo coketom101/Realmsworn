@@ -52,6 +52,7 @@ var music_volume = 40
 var pad_enabled = false     # main.gd turns the generated pad on only when there are no music tracks
 var enabled = false         # set in _ready: only in the running game (not headless, not outside the scene tree)
 var played = []             # names of effects asked for, newest last (tests read it)
+var heard = 0               # how many effects were asked for so far (press_feel.gd: did a press make a sound?)
 var _cache = {}
 var _files = null           # name -> [file names] from sfx.json (loaded on first use)
 var _ai_files = null        # name -> [file names] from ai/ai_sfx.json: the ElevenLabs sounds (2026-12-07)
@@ -85,6 +86,7 @@ static func _db(v):
 	return -80.0 if v <= 0 else linear_to_db(float(v) / 100.0)
 
 func play(name):
+	heard += 1
 	played.append(name)
 	if played.size() > 50:
 		played.pop_front()

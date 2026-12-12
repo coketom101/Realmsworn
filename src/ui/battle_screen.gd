@@ -2054,8 +2054,12 @@ func _plan_fx(old_rects, stale = null):
 	var events = ui.game.fx.slice(ui.fx_seen)
 	ui.fx_seen = ui.game.fx.size()
 	ui.last_fx_plan = Main.BattleFx.plan(ui.fx_before, Main.BattleFx.snapshot(ui.game), events, ui.effects_level())
-	ui.fx_end_ms = Time.get_ticks_msec() + int(Main.BattleFx.duration(ui.last_fx_plan) / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0) if not ui.last_fx_plan.is_empty() else 0
+	# a redraw with nothing new to animate (a selection, a hover) keeps the wait of the animations before it, so the
+	# enemy's next move never comes early (it did: fx_end_ms went to 0 on every such redraw)
+	if not ui.last_fx_plan.is_empty():
+		ui.fx_end_ms = Time.get_ticks_msec() + int(Main.BattleFx.duration(ui.last_fx_plan) / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0)
 	if ui.last_fx_plan.is_empty() or not ui.is_inside_tree():
+		_redraw_sounds_now()
 		if stale != null:
 			stale.queue_free()
 		ui.screen_root.modulate.a = 1.0
@@ -2068,7 +2072,9 @@ func _plan_fx(old_rects, stale = null):
 			lands[uid] = ui.target_widgets[uid]
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
-		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "foe_hand_node": ui.enemy_hand_strip}
+		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
+		"redraw_sounds": ui.redraw_sounds.duplicate()}
+	ui.redraw_sounds = []
 	ui._mulligan_out = []
 	Main.BattleFx.hold(ui.last_fx_plan, ui.unit_widgets, ui.nexus_widgets, more)
 	var layer = Control.new()
@@ -2077,6 +2083,13 @@ func _plan_fx(old_rects, stale = null):
 	ui.screen_root.add_child(layer)
 	_run_fx.call_deferred(ui.last_fx_plan, layer, ui.unit_widgets.duplicate(), old_rects, ui.nexus_widgets.duplicate(), ui.play_origin, stale, more)
 	ui.play_origin = {}
+
+# The redraw's sounds with nothing animated to wait for: they play at once.
+func _redraw_sounds_now():
+	if ui.sound != null:
+		for name in ui.redraw_sounds:
+			ui.sound.play(name)
+	ui.redraw_sounds = []
 
 func _region_of_card(id) -> String:
 	if ui.game == null or str(id) == "":

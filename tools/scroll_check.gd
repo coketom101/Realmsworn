@@ -268,6 +268,9 @@ func _text_checks(nodes, vr):
 		if r.size.x <= 0 or r.size.y <= 0 or not vr.intersects(r) or n.get_global_transform().get_scale().x < 0.95:
 			continue
 		var shown = _visible_rect(n)
+		if n is Label and n.autowrap_mode != TextServer.AUTOWRAP_OFF and shown.size.y >= 2 and n.size.x < 12 and n.text.strip_edges().length() > 3:
+			_tell("TEXT", n, "\"%s\" is squeezed to %d px wide" % [n.text.left(40), n.size.x])   # one letter a line (UI pass 48)
+			continue
 		if shown.size.x < 2 or shown.size.y < 2:
 			continue   # scrolled out of its list
 		if n is Label and n.text.strip_edges() != "":

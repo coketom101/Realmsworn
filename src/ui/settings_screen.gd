@@ -637,9 +637,11 @@ func _sound(v):
 	music_row.add_theme_constant_override("separation", 8)
 	v.add_child(music_row)
 	var tracks = ui.music_lib.credits().size() if ui.music_lib != null else 0
-	ui._add_label(music_row, ("%d music tracks, made for the game or free to use (see Credits)." % tracks) if tracks > 0
+	var words = ui._add_label(music_row, ("%d music tracks, made for the game or free to use (see Credits)." % tracks) if tracks > 0
 		else "No music files found, so the game plays its own generated music.", 12, UITheme.DIM)
-	ui._add_button(music_row, "Credits", menus.show_credits)
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # (with no width it wrapped one letter a line, UI pass 48)
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ui._add_button(music_row, "Credits", menus.show_credits).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 func _accessibility(v):
 	_section(v, "TEXT")

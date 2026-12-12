@@ -325,6 +325,9 @@ class XpFill extends Control:
 	var level_sound = "reward"   # the sound of each level reached (the run's champion's own level-up sting)
 	var value = 0.0
 	var level = 1
+	var badge_offset = 0   # the badge shows level + this (Mastery ranks start at 0)
+	var up_word = "LEVEL UP!"
+	var tint = UITheme.GOLD
 	var _seg = 0
 	var _t = 0.0
 	var _flash = 0.0
@@ -422,7 +425,7 @@ class XpFill extends Control:
 		var w = inner.size.x * clamp(fill(), 0.0, 1.0)
 		if w > 1.0:
 			var full = StyleBoxFlat.new()
-			full.bg_color = UITheme.GOLD
+			full.bg_color = tint
 			full.set_corner_radius_all(5)
 			draw_style_box(full, Rect2(inner.position, Vector2(w, inner.size.y)))
 			draw_rect(Rect2(inner.position + Vector2(3, 1), Vector2(max(0.0, w - 6), inner.size.y * 0.35)), Color(1, 0.95, 0.75, 0.45))
@@ -443,16 +446,16 @@ class XpFill extends Control:
 		var r = badge_r * (1.0 + 0.25 * sin(_pop * PI))
 		draw_circle(bc, r + 3, Color(UITheme.GOLD_BRIGHT, 0.25 + 0.5 * _pop))
 		draw_circle(bc, r, Color("#0b1330"))
-		draw_arc(bc, r, 0, TAU, 48, UITheme.GOLD, 2.5, true)
+		draw_arc(bc, r, 0, TAU, 48, tint, 2.5, true)
 		var font = UITheme.display(800, 1)
 		if font == null:
 			font = get_theme_default_font()
 		var fs = int(r * 0.95)
-		var txt = str(level)
+		var txt = str(level + badge_offset)
 		var ts = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 		draw_string(font, bc + Vector2(-ts.x / 2, fs * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UITheme.GOLD_BRIGHT)
 		if _pop > 0.0:
-			var up = "LEVEL UP!"
+			var up = up_word
 			var ufs = 18
 			var us = font.get_string_size(up, HORIZONTAL_ALIGNMENT_LEFT, -1, ufs)
 			var at = Vector2(bar.position.x + bar.size.x * clamp(fill(), 0.1, 0.9) - us.x / 2, bar.position.y - 6 - (1.0 - _pop) * 14)

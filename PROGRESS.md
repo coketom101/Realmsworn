@@ -4710,3 +4710,11 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Champion roster: portraits grow (up to 1.25x, MenuScreens.roster_tile from page_w) so each row ends at the panel's
   edge instead of leaving a strip on the right (upright phones had ~80 px empty). scroll_check champion_list/
   roster/champions/roster2 0 problems in 4 layouts; TEST_FILTER roster 0 failures.
+
+## UI pass toward 10, part 47 (2026-12-12)
+- Mastery ranks (engagement round 10, PR 387) on screen: the Champion Level section of a champion past the last level
+  shows a violet `MasteryTile` above the level tiles (rank badge, `MasteryBar` of XP into the next rank, `MasteryPays`
+  "Rank n pays ..."), instead of only a line in the heading. The experience page's XP bar fills Mastery ranks there
+  (`XpResults.mastery_bar`: only the XP the run put past the cap moves it; RewardFeel.XpFill `badge_offset`, `up_word`
+  "RANK UP!", `tint`), the count reads "MASTERY n - x / 2000" and "MASTERY n REACHED" shows under it. Was "MAX LEVEL" on
+  a full gold bar. Tests tests/suites/mastery_ui.gd; scroll_check 0 problems at 1280x800, 1920x1080, sideways, upright.

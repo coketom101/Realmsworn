@@ -1045,7 +1045,7 @@ func _roster(parent, keep = 0):
 	var grid = HFlowContainer.new()
 	grid.name = "RosterGrid"
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("h_separation", int(ROSTER_GAP))
 	grid.add_theme_constant_override("v_separation", 12)
 	var count = _champion_filter_bar(v, db().champions.keys(), _fill_roster.bind(grid), UITheme.phone_pages)
 	v.add_child(scroll)
@@ -1062,6 +1062,18 @@ var roster_grid = null    # the roster's portrait grid (tests read it)
 var roster_count = null   # "N of M champions" under the filters
 
 const ROSTER_TILE = Vector2(132, 184)
+const ROSTER_GAP = 14.0
+const ROSTER_FRAME = 48.0   # the panel's margins and the scroll bar
+
+# The roster's portrait size (UI pass 46): as many 132 px columns as fit, then each grown (up to 1.25x) so the row
+# ends at the panel's edge instead of leaving a strip on the right.
+func roster_tile() -> Vector2:
+	var room = page_w() - ROSTER_FRAME
+	if room <= ROSTER_TILE.x:
+		return ROSTER_TILE
+	var n = max(1, int(floor((room + ROSTER_GAP) / (ROSTER_TILE.x + ROSTER_GAP))))
+	var w = clamp(floor((room - ROSTER_GAP * (n - 1)) / n), ROSTER_TILE.x, ROSTER_TILE.x * 1.25)
+	return Vector2(w, round(w * ROSTER_TILE.y / ROSTER_TILE.x))
 
 func _fill_roster(grid):
 	if not is_instance_valid(grid):
@@ -1073,14 +1085,15 @@ func _fill_roster(grid):
 	all.sort_custom(func(a, b): return [0 if prog().is_unlocked(a) else 1, str(db().champions[a]["name"])] < [0 if prog().is_unlocked(b) else 1, str(db().champions[b]["name"])])
 	var ids = shown_champions(all)
 	_count_line(roster_count, ids.size(), db().champions.size())
+	var tile = roster_tile()
 	for id in ids:
-		LazyList.slot(grid, ROSTER_TILE + Vector2(0, 22), _roster_card.bind(id))
+		LazyList.slot(grid, tile + Vector2(0, 22), _roster_card.bind(id, tile))
 	if ids.is_empty():
 		ui._add_label(grid, "No champion matches.", 13, UITheme.DIM)
 
 # One roster entry (built when it scrolls into view, see LazyList): the champion's portrait with its level, stars,
 # region crest, prestige and win seal.
-func _roster_card(slot, id):
+func _roster_card(slot, id, tile = ROSTER_TILE):
 	var c = db().champions[id]
 	var why = prog().why_locked(id)
 	var holder = VBoxContainer.new()
@@ -1093,6 +1106,7 @@ func _roster_card(slot, id):
 	w.set_meta("zoom_card", c["card"])
 	w.tooltip_text = c["name"] + ("" if why == "" else "\n" + why) + "\n" + champion_summary(id)
 	w.pressed.connect(pick_champion.bind(id))
+	w.custom_minimum_size = tile
 	holder.add_child(w)
 	var lv = ui._add_label(holder, "LV %d%s" % [prog().level(id), "" if why == "" else "  -  LOCKED"], 11)
 	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)

@@ -12,6 +12,7 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const RewardFeel = preload("res://src/ui/reward_feel.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
+const StatIcon = preload("res://src/ui/stat_icon.gd")
 
 # True when a finished run ends on this page: it paid champion XP (and the old summary was not reached already).
 static func wanted(run) -> bool:
@@ -158,13 +159,22 @@ static func show(ui):
 	# what the run paid, in a list of its own that scrolls when long (2.6 playtest, Thomas: two victory pages at
 	# the end, the new one and the old one; this page is now the only one, so the rewards moved here)
 	var lines = reward_lines(ui, run, won)
+	var tiles = currency_tiles(run.state.get("result", {}).get("currencies", {}))
+	if not tiles.is_empty():   # (UI passes 42, 44, 45): what the run paid as big tiles, not a line of words
+		if phone and not upright:   # sideways phones: under the XP in the left column, where there is room
+			ui._spacer(left, 8)
+			_tile_row(ui, left, tiles, true, true)
+		else:
+			ui._spacer(right, 10 if not upright else 4)
+			_tile_row(ui, right, tiles, upright)
+		lines = lines.filter(func(l): return l[0] != "REWARDS")
 	if not lines.is_empty():
 		ui._spacer(right, 10 if not phone else 2)
 		var scroll = ScrollContainer.new()
 		scroll.name = "XpRewards"
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		scroll.custom_minimum_size = Vector2(0, 170 if not phone else 110)
-		scroll.custom_minimum_size.y = list_height(lines, ui.size, 2 if upright else (1 if phone else 0))
+		scroll.custom_minimum_size.y = list_height(lines, ui.size, 2 if upright else (1 if phone else 0), (TILE_ROW if not upright else TILE_ROW_UPRIGHT) if not tiles.is_empty() and not (phone and not upright) else 0.0)
 		right.add_child(scroll)
 		var list = VBoxContainer.new()
 		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -238,15 +248,77 @@ const LIST_ABOVE = [360.0, 262.0, 560.0]  # what sits above the list (verdict, n
 const LIST_FRAME = [140.0, 96.0, 158.0]   # the page's top and bottom offsets (the buttons)
 const LIST_MIN = [170.0, 110.0, 110.0]
 const LIST_CHAR = 7.2                     # a rough width of one 14 px letter, to count wrapped lines
-static func list_height(lines: Array, page: Vector2, k := 0) -> float:
+static func list_height(lines: Array, page: Vector2, k := 0, above := 0.0) -> float:
 	if page.y <= 0.0 or page.x <= 0.0:
 		return LIST_MIN[k]
 	var text_w = [(page.x - 120.0) / 1.8 - 162.0, (page.x - 50.0) / 1.8 - 154.0, page.x - 240.0][k]
 	var want = 0.0
 	for l in lines:
 		want += LIST_ROW[k] * max(1.0, ceil(str(l[1]).length() * LIST_CHAR / max(160.0, text_w)))
-	var room = page.y - LIST_FRAME[k] - LIST_ABOVE[k]
+	var room = page.y - LIST_FRAME[k] - LIST_ABOVE[k] - above
 	return clamp(want + (LIST_ROW[k] if k == 2 else 4.0), LIST_MIN[k], max(LIST_MIN[k], room))
+
+# The currencies a run paid as tiles: [[icon kind, amount, name]] in a fixed order, the rest after.
+const TILE_ROW = 92.0   # the tile row and its gap, taken from the list's room
+const TILE_ROW_UPRIGHT = 84.0
+const FLOW_TILE_W = 118.0   # a sideways phone's tiles, three a row in the left column
+const TILE_KINDS = {"fragments": ["shard", "Fragments"], "wild_fragments": ["shard", "Wild fragments"],
+	"star_crystals": ["star", "Star crystals"], "nova_crystals": ["spark", "Nova crystals"], "gemstones": ["gem", "Gemstones"],
+	"stardust": ["star", "Stardust"], "pet_treats": ["heart", "Pet treats"], "free_level": ["level", "Free levels"]}
+
+static func currency_tiles(bundle: Dictionary) -> Array:
+	var out = []
+	var keys = TILE_KINDS.keys().filter(func(k): return bundle.has(k))
+	for k in bundle:
+		if not TILE_KINDS.has(k) and typeof(bundle[k]) in [TYPE_INT, TYPE_FLOAT]:
+			keys.append(k)
+	for k in keys:
+		if int(bundle[k]) <= 0:
+			continue
+		var kind = TILE_KINDS.get(k, ["coin", str(k).replace("_", " ").capitalize()])
+		out.append([kind[0], int(bundle[k]), kind[1]])
+	return out
+
+static func _tile_row(ui, parent, tiles, small := false, flow := false):
+	var row = HBoxContainer.new() if not flow else HFlowContainer.new()
+	row.name = "XpRewardTiles"
+	if flow:   # rows of three, centred
+		row.alignment = FlowContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("h_separation", 6)
+		row.add_theme_constant_override("v_separation", 6)
+	row.add_theme_constant_override("separation", 10 if not small else 6)
+	var big = 24 if not small else 18
+	parent.add_child(row)
+	for t in tiles:
+		var p = PanelContainer.new()
+		p.name = "XpRewardTile"
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL if not flow else Control.SIZE_FILL
+		if flow:
+			p.custom_minimum_size.x = FLOW_TILE_W
+		var sb = StyleBoxFlat.new()
+		sb.bg_color = Color(0.03, 0.03, 0.06, 0.72)
+		sb.border_color = Color(StatIcon.COLOURS.get(t[0], UITheme.GOLD), 0.6)
+		sb.set_border_width_all(1)
+		sb.set_corner_radius_all(10)
+		sb.set_content_margin_all(8 if not small else 4)
+		p.add_theme_stylebox_override("panel", sb)
+		p.tooltip_text = "%d %s" % [t[1], t[2].to_lower()]
+		row.add_child(p)
+		var col = VBoxContainer.new()
+		col.add_theme_constant_override("separation", 2)
+		col.alignment = BoxContainer.ALIGNMENT_CENTER
+		p.add_child(col)
+		var top = HBoxContainer.new()
+		top.alignment = BoxContainer.ALIGNMENT_CENTER
+		top.add_theme_constant_override("separation", 6)
+		col.add_child(top)
+		top.add_child(StatIcon.make(t[0], big))
+		var n = ui._add_label(top, "+%d" % t[1], big)
+		UITheme.heading(n, big, UITheme.GOLD_BRIGHT, 1, 800)
+		var cap = ui._add_label(col, t[2].to_upper(), 10 if not small else 9)
+		UITheme.heading(cap, 10 if not small else 9, UITheme.DIM, 2 if not small else 1, 700)
+		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cap.autowrap_mode = TextServer.AUTOWRAP_OFF if not small else TextServer.AUTOWRAP_WORD_SMART
 
 # [[tag, text, colour]] for what the run paid: level rewards, currencies, relics found, treasure, first wins,
 # Journey legs and the rest (AdventureScreens.result_lines, the old summary page's list).

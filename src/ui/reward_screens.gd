@@ -4,6 +4,8 @@ extends RefCounted
 # here. `host` is the AdventureScreens, `ui` the running main.gd; AdventureScreens' constants and inner classes are
 # read as Host.<NAME>.
 const Host = preload("res://src/ui/adventure_screens.gd")
+const CardDB = preload("res://src/engine/card_db.gd")
+const ManaCurve = preload("res://src/ui/mana_curve.gd")
 
 var ui
 var host:
@@ -661,7 +663,42 @@ func show_draft():
 	rr.disabled = int(host.run().state.get("rerolls", 0)) <= 0
 	if side_phone:
 		rr.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+	if not Host.UITheme.phone_pages and ui.is_inside_tree() and ui.size.y - DRAFT_TOP - card_size.y - DRAFT_REST >= DRAFT_CURVE_ROOM:
+		_draft_curve(main)
 	ui.render_count += 1
+
+# PC (UI pass 43): under the draft's cards, the deck so far as a mana curve, so a pick can fill a gap (the lower
+# half of the page was empty).
+const DRAFT_CURVE_ROOM = 250.0
+const DRAFT_TOP = 190.0   # the title bar, the prompt and the gap over the cards
+const DRAFT_CURVE_W = 760.0
+
+func _draft_curve(main):
+	var deck = host.run().state.get("deck", [])
+	var cards = []
+	for cid in deck:
+		var base = CardDB.base_of(str(cid))
+		if host.db().cards.has(base):
+			cards.append([int(host.db().cards[base].get("cost", 0)), Host.CardView.kind_of(host.db().cards[base]) in ["unit", "champion"]])
+	ui._spacer(main, 18)
+	var mid = CenterContainer.new()
+	main.add_child(mid)
+	var panel = PanelContainer.new()
+	panel.name = "DraftDeckCurve"
+	panel.custom_minimum_size.x = DRAFT_CURVE_W
+	panel.add_theme_stylebox_override("panel", Host.UITheme.glass(false, 10))
+	mid.add_child(panel)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 4)
+	panel.add_child(col)
+	var head = ui._add_label(col, "YOUR DECK SO FAR  -  %s" % Host.UITheme.counted(cards.size(), "cards").to_upper(), 13)
+	Host.UITheme.heading(head, 13, Host.UITheme.GOLD, 2, 700)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var curve = ManaCurve.new()
+	curve.name = "ManaCurve"
+	col.add_child(curve)
+	curve.setup(cards)
+	curve.custom_minimum_size.y = 160
 
 # The draft's card size and layout for n choices in `room` (UI pass 16: the cards were a fixed 164 px on every
 # screen, a strip at the top of an upright phone with two thirds of the page empty): one row, or upright two a row,

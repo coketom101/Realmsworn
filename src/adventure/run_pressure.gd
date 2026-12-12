@@ -37,7 +37,7 @@ const ROAD_ENCOUNTER = {"from": 3, "gems": 1}
 # fights) and their bosses carry a small extra Power bias. Round 5's power 0.5 / nexus 0.6 / boss_bias 1.25 dropped the
 # whole roster's max-star Nightmare Ashen Road from 76% to 67% of runs won (every 16th champion had said 78%); these
 # numbers give 72% with boss fights 5.7 rounds long.
-const NIGHTMARE_OVER = {"stats": 0.1, "power": 0.25, "effects": 0.1, "nexus": 0.45, "max": 1.5, "hard_boss": 0.6, "boss_bias": 1.1}
+const NIGHTMARE_OVER = {"stats": 0.1, "power": 0.25, "effects": 0.1, "nexus": 0.45, "max": 1.5, "hard_boss": 0.6, "boss_bias": 1.25}
 
 static func applies(run) -> bool:
 	return run.enemy_tuning() >= PRESSURE_TUNING and run.prestige_tier() <= 0 and not run.state.has("guided") and boosted(run)
@@ -88,6 +88,11 @@ const BOSS_GEMS = 1
 # Engagement round 17: bosses on the 2-star road still left you at 84% of your Nexus (target 80 or less) and the road
 # won every probe run (a Power bias of 1.15 on top moved neither); its final and mid bosses start with one more gem.
 const TWO_STAR_BOSS_GEMS = 1
+# Engagement round 18: Nightmare bosses left max-star runs at 76% of their Nexus (target 70 or less) with only 19% of
+# boss fights going under half; once the Nightmare's opening ramp is over they start with one more gem, and
+# NIGHTMARE_OVER boss_bias goes 1.1 -> 1.25. Probe boss low 76 -> 72%, under half 19 -> 24%; whole roster (287) 72.5%
+# of Nightmare Ashen Road runs won (71.8% before).
+const NIGHTMARE_BOSS_GEMS = 1
 const BOSS_GEMS_BELOW = 0.5
 # ... from 2-star roads on: on the 1-star road (a new player's first) the extra gem dropped runs won from 88% to 79%.
 const BOSS_GEMS_FROM = 2
@@ -119,6 +124,8 @@ static func encounter_gems(run, node_type: String, x: float) -> int:
 	if node_type == "boss":
 		var hard_road = float(run.adventure().get("difficulty", 1)) >= BOSS_GEMS_FROM
 		var two_star = int(run.adventure().get("difficulty", 1)) == 2 and not run.adventure().get("nightmare", false)
+		if run.adventure().get("nightmare", false) and not ramping(run):
+			return NIGHTMARE_BOSS_GEMS
 		return (BOSS_GEMS + (TWO_STAR_BOSS_GEMS if two_star else 0)) if hard_road and x < BOSS_GEMS_BELOW else 0
 	if node_type != "encounter" or int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER or first_road(run):
 		return 0

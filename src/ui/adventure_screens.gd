@@ -185,16 +185,9 @@ func _layout(title, drawer = false):
 		if not bar_pills or with_chip or upright:
 			continue   # (upright: a finished run's page lists its numbers itself)   # the map and every page of a run in progress show these in the champion chip instead
 		pills.append(_pill(top, pill[0], pill[1], pill[2]))
-	if drawer_mode:
-		var tog = UITheme.primary(ui._add_button(top, "DECK", toggle_drawer))
-		tog.name = "RunPanelToggle"
-		# sized for the wider of its two texts: the bar is fitted once, and toggle_drawer only swaps the text (2.2
-		# sweep: a bar fitted with HIDE DECK grew 61 px past a 1280-wide window when the drawer closed)
-		var closed_text = "DECK" if UITheme.phone else "DECK & POWERS"
-		tog.text = "HIDE DECK" if drawer_open else closed_text
-		tog.custom_minimum_size.x = max(120.0 if UITheme.phone else 150.0, button_text_w(tog, closed_text), button_text_w(tog, "HIDE DECK"))
-		tog.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		tog.tooltip_text = "Your deck, powers and relics, and the details of whatever you hover."
+	# a finished run's PC page (UI pass 67) keeps its six number chips in the bar: its DECK button goes in the footer
+	if drawer_mode and not drawer_in_footer():
+		drawer_toggle(top)
 	_fit_title_bar(strip, top, [bar_name, bar_title], pills)
 	var columns = HBoxContainer.new() if not upright else VBoxContainer.new()   # (upright guided runs: the guide above)
 	columns.add_theme_constant_override("separation", 14 if not upright else 8)
@@ -296,6 +289,26 @@ static func button_text_w(b, text) -> float:
 	if font == null:
 		return 0.0
 	return ceil(font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x + b.get_theme_stylebox("normal").get_minimum_size().x)
+
+# The DECK & POWERS button that opens the run panel's drawer, added to `parent` (the title bar, or a finished run's
+# footer on PC).
+func drawer_toggle(parent, gold := true) -> Button:
+	var tog = ui._add_button(parent, "DECK", toggle_drawer)
+	if gold:
+		UITheme.primary(tog)
+	tog.name = "RunPanelToggle"
+	# sized for the wider of its two texts: the bar is fitted once, and toggle_drawer only swaps the text (2.2
+	# sweep: a bar fitted with HIDE DECK grew 61 px past a 1280-wide window when the drawer closed)
+	var closed_text = "DECK" if UITheme.phone else "DECK & POWERS"
+	tog.text = "HIDE DECK" if drawer_open else closed_text
+	tog.custom_minimum_size.x = max(120.0 if UITheme.phone else 150.0, button_text_w(tog, closed_text), button_text_w(tog, "HIDE DECK"))
+	tog.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tog.tooltip_text = "Your deck, powers and relics, and the details of whatever you hover."
+	return tog
+
+# A finished run on PC: the title bar holds all six number chips, so the drawer button sits in the page footer.
+func drawer_in_footer() -> bool:
+	return run().is_over() and not UITheme.phone_pages
 
 # The DECK button: opens or closes the run panel's drawer without redrawing the page.
 func toggle_drawer():
@@ -1934,6 +1947,9 @@ func show_end():
 	foot.alignment = BoxContainer.ALIGNMENT_END
 	page_footer().add_child(foot)
 	foot.add_theme_constant_override("separation", 12)
+	if drawer_mode and drawer_in_footer():
+		var tog = drawer_toggle(foot, false)   # a plain button beside the end buttons: Start a new adventure stays the gold one
+		tog.custom_minimum_size.y = 46
 	# Starting a new adventure goes to the adventure list (Thomas, 2026-12-06: it used to end at the main menu);
 	# Play again opens the setup page of this adventure and champion, where relics and stars can change first.
 	var home = ui._add_button(foot, "Main menu", ui.end_run)

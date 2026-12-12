@@ -4660,3 +4660,14 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 ## UI pass toward 10, parts 35-36 (2026-12-12)
 - Champion page Relics: the signature and three slot boxes run across the whole section in one row when they fit (they ended ~190 px short at 1080p), and two a row otherwise (a sideways phone and a 1280x800 window had three and a lone fourth). RelicsTab.SLOT_ROOM_PAD/_PC. scroll_check champion_relics/relic_picker at 1280x800, 1920x1080, sideways and upright and relic_pick_check 1280x800 and touch phone: 0 problems/failures.
 - Champion page Marks (pass 36): on a section 900+ wide (PC 1080p) each mark slot stands on its own panel, side by side, with its mark as a 230 px medallion over centred words and a centred button (two thin rows left three quarters of the page bare). Upright, long mark names wrap: the 6-star one widened the page to 658 (also on main). scroll_check champion_marks at 1280x800, 1920x1080, sideways and upright: 0 problems.
+
+## UI pass toward 10, part 37 (2026-12-12)
+- Champion page > Champion Level: rewards of one level share a tile with a big level badge (LevelTile<n> in grid
+  LevelRewards), two tiles a row when the section is at least 760 wide on PC (MenuScreens.LEVEL_TWO_COLUMNS_W),
+  one on phones; the first level not reached is lit and marked NEXT; a gold bar counts reward levels reached
+  (LevelRewardsBar). Tests tests/suites/level_reward_tiles.gd; scroll_check level_rewards 0 problems in 4 layouts.
+
+## UI pass toward 10, part 38 (2026-12-12)
+- Battles > History on PC: the shown battles' record as six big number tiles under the filters (HistoryTiles:
+  games, wins, losses, draws, average rounds, longest battle; HistoryScreen.show_tiles, the bar's summary line
+  only on phones), battle pictures 80 px on PC windows 1000+ tall. scroll_check history 0 problems in 4 layouts.

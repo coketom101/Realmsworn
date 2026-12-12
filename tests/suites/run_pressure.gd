@@ -103,6 +103,9 @@ func test_plain_fights_come_out_faster_after_the_first_wins():
 	var two = _run("base:adv_frostmere")
 	check(RunPressure.encounter_gems(two, "boss", 0.0) == RunPressure.BOSS_GEMS + RunPressure.TWO_STAR_BOSS_GEMS, "2-star road bosses get one more (round 17)")
 	check(RunPressure.encounter_gems(two, "boss", 1.0) == 0, "but none past the threat top")
+	var nm = _run("base:adv_nightmare_ashen_road")
+	nm.state["stats"]["wins"] = 20
+	check(not RunPressure.ramping(nm) and RunPressure.encounter_gems(nm, "boss", 1.0) == RunPressure.NIGHTMARE_BOSS_GEMS, "Nightmare bosses get one more once the ramp is over (round 18)")
 	check(RunPressure.encounter_gems(run, "encounter", 1.0) == RunPressure.ENCOUNTER_GEMS + 1, "one more past the threat top")
 	completed = true
 

@@ -396,3 +396,13 @@ The results page now also lists up to two quests or achievements the run moved t
 
 A Power bias of 1.15 on these bosses was tried first and moved nothing, the same as in earlier rounds: an extra mana
 gem brings the boss's threats out a round sooner, which is what makes it bite. The 1-star road is left alone.
+
+## Round 18: Nightmare bosses bite
+
+| Nightmare Ashen Road, max stars | Boss low point | Boss under half | Won |
+|---|---|---|---|
+| Before | 76% | 19% | 79.2% probe / 71.8% whole roster |
+| After (+1 boss gem after the ramp, boss bias 1.25) | 72% | 24% | 81.9% probe / 72.5% whole roster |
+
+The extra gem alone moved the low point two points; with the bigger bias the boss fights are where Nightmare runs are
+decided again, without fewer runs won. The 5-star road was re-checked over the whole roster (94.8% won): no change.

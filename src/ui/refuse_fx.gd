@@ -36,7 +36,7 @@ static func prompt(game, p: int, i: int) -> String:
 		return str(game.why_not_playable(p, i))
 	var have = int(game.players[p]["mana"])
 	var spell = int(game.players[p]["spell_mana"]) if c["type"] in game.SPELL_MANA_TYPES else 0
-	return "%s costs %d. You have %d%s." % [c["name"], int(game.play_cost(p, c)), have + spell, " with spell mana" if spell > 0 else ""]
+	return "%s costs %d mana. You have %d%s." % [c["name"], int(game.play_cost(p, c)), have + spell, " with spell mana" if spell > 0 else ""]
 
 # Plays the refusal on hand card `card` (a CardWidget in the tree). mana: your mana widget to flash, or null.
 # layer: a full-screen Control to float the words on (the battle page).

@@ -2516,19 +2516,26 @@ func _sounds_from_changes():
 # the wait are ignored. Outside the scene tree (tests) fx_left() is 0, so nothing waits.
 const HOLD_MAX = 0.6
 const HURRY = 3.0
+# Your own move or pick fast-forwards harder (game feel round 16: at 3x a held move waited a median 0.37 s at 1x,
+# 17 of 28 moves in the probe; at 4.5x about 0.24 s). A second press while a move waits plays the waiting move at
+# once (it used to be ignored until the wait ended); the second press itself was aimed at the old board and is dropped.
+const MOVE_HURRY = 4.5
+var _move_serial = 0
 var held_move = {}
 
 func _hold_move(action) -> bool:
 	if not held_move.is_empty():
-		return true   # one move at a time: the first one is still waiting for the board
+		_play_held_move()   # impatient: the waiting move goes now (this press was aimed at the old board)
+		return true
 	var left = fx_left()
 	if left <= 0.05 or game == null or game.phase == "over":
 		return false
-	held_move = {"action": action, "game": game, "step": game.history.size()}
+	_move_serial += 1
+	held_move = {"action": action, "game": game, "step": game.history.size(), "serial": _move_serial}
 	if str(action.get("type", "")) != "play":
 		sfx("click")   # a played card answers by staying where it was dropped; buttons click
-	BattleFx.set_hurry(HURRY)
-	get_tree().create_timer(min(left / HURRY, HOLD_MAX / battle_speed()), true, false, true).timeout.connect(_play_held_move)
+	BattleFx.set_hurry(MOVE_HURRY)
+	get_tree().create_timer(min(left / MOVE_HURRY, HOLD_MAX / battle_speed()), true, false, true).timeout.connect(_play_held_move.bind(_move_serial))
 	return true
 
 # A tap that only changes what is picked (an attacker, a target, a card to aim) redraws the battle, and a redraw used
@@ -2550,8 +2557,8 @@ func tap_refresh(then = Callable(), sound = "click"):
 	if left > 0.05 and game != null and game.phase != "over":
 		refresh_held = true
 		_hold_serial += 1
-		BattleFx.set_hurry(HURRY)
-		get_tree().create_timer(min(left / HURRY, REFRESH_HOLD / battle_speed()), true, false, true).timeout.connect(_held_refresh.bind(game, _hold_serial))
+		BattleFx.set_hurry(MOVE_HURRY)
+		get_tree().create_timer(min(left / MOVE_HURRY, REFRESH_HOLD / battle_speed()), true, false, true).timeout.connect(_held_refresh.bind(game, _hold_serial))
 		return
 	_refresh()
 	_run_refresh_then()
@@ -2594,7 +2601,9 @@ func _ai_hurry_done(token):
 	_fx_cut()
 	_ai_step(token)
 
-func _play_held_move():
+func _play_held_move(serial = -1):
+	if serial != -1 and serial != int(held_move.get("serial", -1)):
+		return   # that move already went (a second press played it)
 	BattleFx.set_hurry(1.0)
 	var h = held_move
 	held_move = {}

@@ -284,7 +284,7 @@ func _process(_delta):
 func _move(now):
 	var g = ui.game
 	var left = ui.fx_left()
-	var cap = ui.HOLD_MAX / ui.battle_speed() * ui.HURRY   # game seconds the fast-forward covers
+	var cap = ui.HOLD_MAX / ui.battle_speed() * ui.MOVE_HURRY   # game seconds the fast-forward covers
 	if left > 0.1 + cap:
 		stats["cut"] += 1
 		stats["cut_s"].append(left - cap)

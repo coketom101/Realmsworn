@@ -4872,6 +4872,13 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   the lane toggled straight back out (drag_check touch failed its Challenger checks on main); a click in the same
   frame as a drop is ignored (battle_board._drop_click). Check: `tools/hold_drag_check.gd -- [mouse|touch] [WxH] [phone]`
   (0 failures PC, phone sideways and upright); drag_check and hand_drag_check 0 failures; tests/suites/held_drags.gd.
+- Round 16 (the wait after you act): rebuilding the hand cards on every redraw costs nothing measurable (next
+  frame with 6 cards 55 ms vs 58 ms with none, xvfb), so the hand stays rebuilt. The feel probe showed 16 of 28 of
+  your moves waiting for the board (median 1.1 s of animation left; at HURRY 3 about 0.37 s real). Your own moves
+  and picks now fast-forward at MOVE_HURRY 4.5 (about 0.24 s; the enemy's tails keep HURRY 3), and a second press
+  while a move waits plays the waiting move at once (it was ignored; the second press itself is dropped, it was aimed
+  at the old board). Held moves carry a serial so their timer finds nothing left. Probe 1x: cut 2 -> 0 of 28,
+  frame times level with main.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

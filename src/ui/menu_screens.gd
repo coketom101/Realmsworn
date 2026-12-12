@@ -1296,7 +1296,7 @@ func _champion_page_upright(page, id, keep_detail):
 		var on = champion_tab == t[0] or (t[0] == "gameplan" and champion_tab in ["journey", "record"])
 		var b = SideNav.row(ui, tabs, t[1], on, _on_champion_tab.bind(id, t[0]), false)
 		b.name = "ChampionSection_" + t[0]
-		SideNav.strip_button(b)
+		SideNav.strip_tab(b, on)   # an even bar of tabs, the open one underlined (UI pass 69)
 	var scroll = ScrollContainer.new()
 	scroll.name = "ChampionTabScroll"
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL

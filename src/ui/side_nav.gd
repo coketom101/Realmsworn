@@ -91,7 +91,7 @@ static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
 		var on = str(e["id"]) == str(active)
 		var b = row(ui, list, str(e["title"]) + ("  (%d new)" % int(e["badge"]) if int(e.get("badge", 0)) > 0 else ""), on, e["call"], false)
 		b.name = str(e.get("name", "Section_" + str(e["id"])))
-		strip_button(b)
+		strip_tab(b, on)
 		if e.has("tip"):
 			b.tooltip_text = str(e["tip"])
 		if on:
@@ -101,7 +101,7 @@ static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
 		for k in kids:
 			var kb = row(ui, kid_list, str(k["title"]), str(k["id"]) == str(active_kid), k["call"], true)
 			kb.name = str(k.get("name", "SectionKid_" + str(k["id"])))
-			strip_button(kb)
+			strip_tab(kb, str(k["id"]) == str(active_kid), true)
 			if k.has("tip"):
 				kb.tooltip_text = str(k["tip"])
 	var foot = HFlowContainer.new()
@@ -126,6 +126,27 @@ static func _strip_row(col, scroll_name, list_name) -> Container:
 	list.add_theme_constant_override("v_separation", 2)
 	scroll.add_child(list)
 	return list
+
+# UI pass 69: a row of an upright strip is a tab: its words centred, letters closed up a step (a fifth tab of the
+# adventure options fitted the first line), the open one marked by a gold line under it instead of the column's
+# bar on its left, and the tabs of each line share its width, so a wrapped strip reads as an even bar of tabs
+# rather than words from the left with a ragged end.
+static func strip_tab(b, on, kid = false):
+	strip_button(b)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var f = UITheme.display(700 if on else 500, 1)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	for name in ["normal", "pressed", "focus", "disabled", "hover", "hover_pressed"]:
+		var st = b.get_theme_stylebox(name)
+		if st is StyleBoxFlat:
+			st = st.duplicate()
+			st.border_width_left = 0
+			st.border_width_bottom = 2 if on else (1 if name.begins_with("hover") else 0)
+			st.content_margin_left = 8
+			st.content_margin_right = 8
+			b.add_theme_stylebox_override(name, st)
 
 # A strip's buttons are as wide as their words (a row in a sideways strip never trims them).
 static func strip_button(b):

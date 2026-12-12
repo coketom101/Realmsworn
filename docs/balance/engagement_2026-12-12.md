@@ -279,3 +279,16 @@ A new player's first road lost most of its runs in plain fights: a level-1 champ
 never helps. On roads under 2 stars (RunPressure.first_road, not Nightmares) plain fights now keep the player's AI
 level and get no extra gems; their Power bias and the boss's AI floor stay. Its encounter low point is back to 95%
 (the new-player target now allows up to 96% there, and bosses under half from 8%), the boss still takes you to 79%.
+
+## Round 9: battle variety
+
+`simulate_adventure.gd variety` counts, per stop type, the battles against an enemy (foe or enemy deck) already met
+earlier in the same run, and the enemy personalities met. On the 3-star road (every 8th champion) 11 of 118 boss
+fights (9%) were a repeat: Undercity's extra mid-boss (the Valve Master) plays the final boss's own deck, Rift Below's
+Rift Herald the same, and the mid-boss pools (src/adventure/run_pacing.gd) could bring the secret boss's deck.
+Encounters repeated in about 3% of fights and personalities were well mixed (aggressive, control, midrange, combo,
+defensive, equipment, landmark), so only bosses needed a change.
+
+RunPacing.cast now keeps every mid-boss off the enemies of the run's final and secret bosses and of the mid-bosses
+before it (RunPacing.enemy_of), choosing from the pool's other bosses. Boss repeats: 11/118 -> 0/119. Runs won and
+the probe numbers are unchanged within noise (3-star road 94.4%).

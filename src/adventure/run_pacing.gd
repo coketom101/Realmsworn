@@ -118,16 +118,28 @@ static func cast(db, adv: Dictionary, nodes: Array, seed_text: String) -> int:
 		return 0
 	var mine = midbosses(adv)
 	var changed = 0
+	# Variety (engagement round 9): a mid-boss never brings the enemy the run's final or secret boss (or an earlier
+	# mid-boss) plays; Undercity's Valve Master and Rift Below's Rift Herald used to play their final boss's deck first.
+	var used = {}
+	for n in nodes:
+		if typeof(n) == TYPE_DICTIONARY and n.get("type", "") == "boss" and not is_midboss(n):   # final and secret bosses
+			used[enemy_of(n)] = true
 	for slot in range(mine.size()):
 		var own = mine[slot]
 		if own.get("enemy", {}).get("fixed", false):
+			used[enemy_of(own)] = true
 			continue
 		var pick = choices(db, adv, slot)
-		if pick.size() < 2:
+		var fresh = pick.filter(func(b): return not used.has(enemy_of(b)))
+		if not fresh.is_empty():
+			pick = fresh
+		if pick.size() < 2 and (pick.is_empty() or pick[0] == own):
+			used[enemy_of(own)] = true
 			continue
 		var r = Rng.new(hash("%s|%s|boss_pool" % [seed_text, str(own["id"])]) & 0x7fffffff | 1)
 		r.next_int(7)
 		var other = pick[r.next_int(pick.size())]
+		used[enemy_of(other)] = true
 		if other == own:
 			continue
 		for n in nodes:
@@ -136,6 +148,15 @@ static func cast(db, adv: Dictionary, nodes: Array, seed_text: String) -> int:
 				changed += 1
 				break
 	return changed
+
+# Who a boss stop fights: its foe, else its enemy deck, else its inline list (by its first cards).
+static func enemy_of(n: Dictionary) -> String:
+	var e = n.get("enemy", {})
+	if e.has("foe"):
+		return "foe:" + str(e["foe"])
+	if e.has("deck"):
+		return "deck:" + str(e["deck"])
+	return "list:" + JSON.stringify(e.get("cards", [])).left(120)
 
 # The stop takes the other boss's name, words and enemy, keeping its own Nexus, reward, place and links.
 static func _take(n: Dictionary, other: Dictionary):

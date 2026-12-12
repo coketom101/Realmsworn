@@ -165,6 +165,12 @@ func test_a_finished_run_is_recapped_and_listed():
 	rs.toggle(int(rs.shown[0]["time"]))
 	var labels = ui.screen_root.find_children("*", "Label", true, false).map(func(l): return l.text)
 	check(labels.has("BATTLES"), "the open recap lists the battles")
+	# UI pass 31: each battle has a WON/LOST tag, the powers sit on picture plates, the row shows its adventure
+	check(labels.has("WON") or labels.has("LOST"), "a battle line carries its result tag")
+	var plates = ui.screen_root.find_children("*", "PanelContainer", true, false).filter(func(c): return c.has_meta("ref_source"))
+	check(plates.size() >= rs.shown[0].get("powers", []).size(), "powers and relics show as plates (%d)" % plates.size())
+	check(ui.screen_root.find_child("RunRecap", true, false) != null, "the recap is laid out")
+	check(ui.screen_root.find_child("RunRowArt", true, false) != null, "the row shows its adventure's picture")
 	ui.free()
 	completed = true
 

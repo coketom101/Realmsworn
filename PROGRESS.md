@@ -4799,3 +4799,15 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   Tests tests/suites/ui_pass_50.gd; scroll_check 0 problems in 4 layouts for cosmetics and support pages.
 - Part 51: the Pets page's tiles fill the row the same way (PetsScreen.fit_tile; the parts inside a tile keep to its
   padding), and an upright phone's relic slot boxes (one a row) take the section's width instead of half of it.
+
+## UI pass toward 10, part 52 (2026-12-12)
+- Weekly Cache (Collection > Weekly Cache, src/ui/cache_screen.gd): was a progress bar and "[x] Tier n (p embers): ..."
+  text lines. Now a "this week" panel (big ember count, time until it seals, CacheTrack: a bar with a numbered stop per
+  tier, lit when reached), tier tiles in a grid (CacheTier<i>, tier_columns: 3 a row on PC, 2 upright; reward lines
+  with StatIcons, REACHED / NEXT marks, the next tier rimmed in ember orange), sealed caches as panels above it with
+  icon counts and Open (Open<i> as before), and how embers are earned as chips. Singular "1 star crystal".
+- Treasure Vault (Collection > Treasures, TreasureUI.show_vault): was one thin row per treasure with the middle of the
+  page empty. Now a LazyList.grid of treasure tiles (Treasure_<id>, TreasureUI.vault_cell fills the row): the card,
+  ten level pips (LevelPips), region and playstyle, and the Level up button (UpgradeTreasure_<id> as before).
+- New screenshot scenarios treasure_vault and weekly_cache. Tests tests/suites/ui_pass_52.gd; scroll_check 0
+  problems in 4 layouts for both pages.

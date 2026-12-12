@@ -1113,6 +1113,17 @@ func screenshot_setup(scenario):
 			else:
 				ui.saves.delete_run(ui.PROFILE)
 				ui.start_mode("base:mode_quick" if scenario == "quick_map" else "base:mode_weekly", "base:champ_veyra", 5)
+		"treasure_vault":   # Collection > Treasures with a few won (UI pass 52)
+			for id in ui.progression.all_treasures().slice(0, 6):
+				ui.progression.add_to_treasury(id)
+			ui.menus.show_treasures()
+		"weekly_cache":   # part way up the tiers, with last week's cache sealed and waiting
+			var v = ui.vault()
+			v.refresh(ui.local_now())
+			v.state()["points"] = 150
+			v.state()["sealed"] = [{"week": "w2969", "points": 230, "tier": 4}]
+			ui.save_profile()
+			ui.menus.show_cache()
 		"cosmetics", "cosmetics_battle", "cosmetics_pets":
 			ui.profile["goals"]["achievements"] = ["base:q_a_first", "base:q_a_ten", "base:q_a_strikes250", "base:q_a_b100", "base:q_a_nm1"]
 			ui.goals = Main.Goals.new(ui.db, ui.profile, ui.progression)

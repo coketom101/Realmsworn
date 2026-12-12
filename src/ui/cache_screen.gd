@@ -2,6 +2,13 @@ extends RefCounted
 # The Weekly Cache screen (main menu > CACHE): this week's embers and tiers, the caches sealed at the end of past
 # weeks waiting to be opened, and relic picks from opened caches. The rules live in src/progression/vault.gd.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const StatIcon = preload("res://src/ui/stat_icon.gd")
+const XpResults = preload("res://src/ui/xp_results.gd")
+const TILE_GAP = 12
+const TILE_MIN_W = 300.0   # a tier tile; fewer columns below it (two at least, so six tiers make three rows)
+const EMBER = Color("#ff9a4a")
+const EMBER_WORDS = {"battles_won": "Battle won", "elites_won": "Elite beaten", "bosses_won": "Boss beaten",
+	"adventures_won": "Adventure won", "nightmares_won": "Nightmare won", "modes_won": "Mode won"}
 
 var ui
 var menus
@@ -32,49 +39,176 @@ func show():
 	for i in range(min(1, v.pending().size())):
 		_relic_pick(box, v, v.pending()[0])
 	if not last_opened.is_empty():
-		ui._add_label(box, "Opened: " + _bundle(last_opened.get("currencies", {})) + ".", 16, UITheme.GOLD_BRIGHT)
-	# sealed caches
-	box.add_child(UITheme.SectionTitle.new("Sealed caches", str(v.sealed().size())))
-	if v.sealed().is_empty():
-		ui._add_label(box, "Nothing waiting. This week's cache is sealed in %s." % menus._duration(v.seconds_left(now)), 14, UITheme.FAINT)
-	for i in range(v.sealed().size()):
-		var e = v.sealed()[i]
-		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 14)
-		box.add_child(row)
-		ui._add_label(row, "%s  -  tier %d  (%d embers)" % [v.week_label(e["week"]).capitalize(), int(e["tier"]), int(e["points"])], 15)
-		var c = v.contents(int(e["tier"]))
-		var what = _bundle(c["currencies"])
-		if not c["relic_choices"].is_empty():
-			what += ", %d relic pick%s" % [c["relic_choices"].size(), "" if c["relic_choices"].size() == 1 else "s"]
-		var l = ui._add_label(row, what, 13, UITheme.DIM)
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var b = ui._add_button(row, "Open", _on_open.bind(i))
-		b.name = "Open%d" % i
-		UITheme.primary(b)
-	# this week
-	box.add_child(UITheme.SectionTitle.new("This week", "%d embers" % v.points()))
+		var got = ui._add_label(box, "OPENED", 13)
+		UITheme.heading(got, 13, UITheme.GOLD_BRIGHT, 3, 800)
+		XpResults._tile_row(ui, box, XpResults.currency_tiles(last_opened.get("currencies", {})), UITheme.upright, UITheme.upright)
+	# sealed caches waiting to be opened come before this week's
+	if not v.sealed().is_empty():
+		box.add_child(UITheme.SectionTitle.new("Sealed caches", str(v.sealed().size())))
+		for i in range(v.sealed().size()):
+			_sealed_tile(box, v, i)
+		box.add_child(UITheme.SectionTitle.new("This week"))
+	# this week: the embers, the track of tiers and the time left (UI pass 52: was a bar and text lines)
 	var tiers = rules["tiers"]
-	var bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(0, 18)
-	bar.show_percentage = false
-	bar.max_value = max(1, int(tiers[-1]["points"])) if not tiers.is_empty() else 1
-	bar.value = v.points()
-	box.add_child(bar)
-	var next = v.to_next()
-	ui._add_label(box, ("%d embers to tier %d." % [next, v.tier() + 1]) if next > 0 else "Every tier reached this week!", 14, UITheme.GOLD)
+	_week_panel(box, v, tiers, now)
+	var grid = GridContainer.new()
+	grid.name = "CacheTiers"
+	grid.columns = tier_columns(menus.page_w())
+	grid.add_theme_constant_override("h_separation", TILE_GAP)
+	grid.add_theme_constant_override("v_separation", TILE_GAP)
+	box.add_child(grid)
 	for i in range(tiers.size()):
-		var t = tiers[i]
-		var reached = v.points() >= int(t["points"])
-		var line = "Tier %d  (%d embers):  %s" % [i + 1, int(t["points"]), _bundle(t.get("rewards", {}))]
-		if typeof(t.get("relic_choice")) == TYPE_DICTIONARY:
-			line += ", choose 1 of %d %s+ relics" % [int(t["relic_choice"].get("count", 3)), str(t["relic_choice"].get("min_rarity", "common"))]
-		ui._add_label(box, ("[x] " if reached else "[  ] ") + line, 14, UITheme.TEXT if reached else UITheme.DIM)
-	var how = []
+		_tier_tile(grid, i, tiers[i], v)
+	# how embers are earned, as chips
+	var how = HFlowContainer.new()
+	how.name = "CacheEmbersHow"
+	how.add_theme_constant_override("h_separation", 8)
+	how.add_theme_constant_override("v_separation", 6)
+	box.add_child(how)
+	var cap = ui._add_label(how, "EMBERS FOR", 11)
+	UITheme.heading(cap, 11, UITheme.CAPTION, 2, 700)
+	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	for k in rules["points"]:
-		how.append("%s %d" % [str(k).replace("_", " ").replace(" won", " won:"), int(rules["points"][k])])
-	ui._add_label(box, "Embers: " + ", ".join(PackedStringArray(how)) + ".", 13, UITheme.FAINT)
+		_chip(how, "%s  +%d" % [EMBER_WORDS.get(k, str(k).replace("_", " ").capitalize()), int(rules["points"][k])])
 	ui.render_count += 1
+
+# Tier tiles a row for a page this wide.
+static func tier_columns(page_w: float) -> int:
+	return clampi(int(floor((page_w - 20.0 + TILE_GAP) / (TILE_MIN_W + TILE_GAP))), 2, 3)
+
+func _week_panel(box, v, tiers, now):
+	var panel = PanelContainer.new()
+	panel.name = "CacheWeek"
+	panel.add_theme_stylebox_override("panel", UITheme.glass(true, 12))
+	box.add_child(panel)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	panel.add_child(col)
+	var top = HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
+	col.add_child(top)
+	top.add_child(StatIcon.make("spark", 30, EMBER))
+	var n = ui._add_label(top, str(v.points()), 30)
+	UITheme.heading(n, 30, UITheme.GOLD_BRIGHT, 1, 800)
+	n.name = "CacheEmbers"
+	var word = ui._add_label(top, "EMBERS THIS WEEK", 12)
+	UITheme.heading(word, 12, UITheme.CAPTION, 2, 700)
+	word.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	word.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var left = ui._add_label(top, "SEALS IN " + menus._duration(v.seconds_left(now)).to_upper(), 12)
+	UITheme.heading(left, 12, UITheme.DIM, 2, 700)
+	left.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var track = TierTrack.new()
+	track.name = "CacheTrack"
+	track.points = v.points()
+	for t in tiers:
+		track.marks.append(int(t["points"]))
+	track.custom_minimum_size = Vector2(0, 34 if UITheme.phone_pages else 40)
+	col.add_child(track)
+	var next = v.to_next()
+	var line = ui._add_label(col, ("%d embers to tier %d." % [next, v.tier() + 1]) if next > 0 else "Every tier reached this week!", 14, UITheme.GOLD)
+	line.name = "CacheNext"
+
+func _tier_tile(grid, i, t, v):
+	var reached = v.points() >= int(t["points"])
+	var next = not reached and v.tier() == i
+	var p = PanelContainer.new()
+	p.name = "CacheTier%d" % i
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var sb = UITheme.glass(reached, 10)
+	if next:
+		sb.border_color = Color(EMBER, 0.85)
+		sb.set_border_width_all(2)
+	elif not reached:
+		sb.bg_color = Color(0.04, 0.05, 0.12, 0.8)
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	p.add_theme_stylebox_override("panel", sb)
+	grid.add_child(p)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 5)
+	p.add_child(col)
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	col.add_child(head)
+	var name_l = ui._add_label(head, "TIER %d" % (i + 1), 17)
+	UITheme.heading(name_l, 17, UITheme.GOLD_BRIGHT if reached else (UITheme.TEXT if next else UITheme.DIM), 3, 800)
+	var narrow = UITheme.upright and UITheme.phone_pages   # two tiles a row on 600: the embers go on a line of their own
+	var need = ui._add_label(head if not narrow else col, "%d embers" % int(t["points"]), 12)
+	need.add_theme_color_override("font_color", UITheme.FAINT)
+	need.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var gap = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(gap)
+	var state = ui._add_label(head, "REACHED" if reached else ("NEXT" if next else ""), 11)
+	UITheme.heading(state, 11, UITheme.READY if reached else EMBER, 2, 800)
+	state.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for tile in XpResults.currency_tiles(t.get("rewards", {})):
+		_reward_line(col, tile[0], UITheme.counted(tile[1], str(tile[2]).to_lower()), reached or next)
+	if typeof(t.get("relic_choice")) == TYPE_DICTIONARY:
+		var rc = t["relic_choice"]
+		_reward_line(col, "relic", "Choose 1 of %d %s+ relics" % [int(rc.get("count", 3)), str(rc.get("min_rarity", "common"))], reached or next)
+
+func _reward_line(col, kind, text, lit):
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	col.add_child(row)
+	var icon = StatIcon.make(kind, 18 if UITheme.phone_pages else 20)
+	icon.modulate.a = 1.0 if lit else 0.55
+	row.add_child(icon)
+	var l = ui._add_label(row, text, 14 if UITheme.phone_pages else 15, UITheme.TEXT if lit else UITheme.DIM)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+func _sealed_tile(box, v, i):
+	var e = v.sealed()[i]
+	var p = PanelContainer.new()
+	p.name = "CacheSealed%d" % i
+	p.add_theme_stylebox_override("panel", UITheme.glass(true, 10))
+	box.add_child(p)
+	var row = HBoxContainer.new() if not UITheme.upright else VBoxContainer.new()
+	row.add_theme_constant_override("separation", 14 if not UITheme.upright else 8)
+	p.add_child(row)
+	var words = VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.add_theme_constant_override("separation", 4)
+	row.add_child(words)
+	var title = ui._add_label(words, "%s  -  TIER %d" % [v.week_label(e["week"]).to_upper(), int(e["tier"])], 15)
+	UITheme.heading(title, 15, UITheme.GOLD_BRIGHT, 2, 800)
+	var c = v.contents(int(e["tier"]))
+	var flow = HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 14)
+	flow.add_theme_constant_override("v_separation", 4)
+	words.add_child(flow)
+	ui._add_label(flow, UITheme.counted(int(e["points"]), "embers"), 14, UITheme.FAINT)
+	for tile in XpResults.currency_tiles(c["currencies"]):
+		_icon_count(flow, tile[0], UITheme.counted(tile[1], str(tile[2]).to_lower()))
+	if not c["relic_choices"].is_empty():
+		_icon_count(flow, "relic", UITheme.counted(c["relic_choices"].size(), "relic picks"))
+	var b = ui._add_button(row, "Open", _on_open.bind(i))
+	b.name = "Open%d" % i
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	UITheme.primary(b)
+
+func _icon_count(parent, kind, text):
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 5)
+	parent.add_child(row)
+	row.add_child(StatIcon.make(kind, 16))
+	ui._add_label(row, text, 14, UITheme.TEXT)
+
+func _chip(parent, text):
+	var p = PanelContainer.new()
+	var sb = UITheme.box(Color(0.04, 0.05, 0.12, 0.75), Color(EMBER, 0.35), 1, 8)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 3
+	sb.content_margin_bottom = 3
+	p.add_theme_stylebox_override("panel", sb)
+	parent.add_child(p)
+	ui._add_label(p, text, 12, UITheme.TEXT).autowrap_mode = TextServer.AUTOWRAP_OFF
 
 func _relic_pick(box, v, options):
 	box.add_child(UITheme.SectionTitle.new("Choose a relic", "%d waiting" % v.pending().size()))
@@ -108,3 +242,32 @@ static func _bundle(b):
 	for k in b:
 		parts.append("%d %s%s" % [int(b[k]), str(k).replace("_", " "), "s" if k == "free_level" and int(b[k]) > 1 else ""])
 	return ", ".join(PackedStringArray(parts)) if not parts.is_empty() else "nothing"
+
+# The week's ember track: a bar with a numbered stop for each tier (lit once reached).
+class TierTrack extends Control:
+	var points = 0
+	var marks = []
+	func _draw():
+		if marks.is_empty():
+			return
+		var Theme_ = preload("res://src/ui/ui_theme.gd")
+		var r = min(13.0, size.y / 2.0 - 1.0)
+		var top = float(marks[-1])
+		var x0 = r + 1.0
+		var x1 = size.x - r - 1.0
+		var y = size.y / 2.0
+		draw_rect(Rect2(x0, y - 4, x1 - x0, 8), Color(0.03, 0.04, 0.10, 0.9))
+		var fill = clamp(float(points) / max(1.0, top), 0.0, 1.0)
+		draw_rect(Rect2(x0, y - 4, (x1 - x0) * fill, 8), Color("#ff9a4a"))
+		draw_rect(Rect2(x0, y - 4, (x1 - x0) * fill, 3), Color(1, 0.85, 0.6, 0.6))
+		var f = Theme_.display(800, 0)
+		if f == null:
+			f = ThemeDB.fallback_font
+		for i in range(marks.size()):
+			var x = x0 + (x1 - x0) * float(marks[i]) / max(1.0, top)
+			var lit = points >= int(marks[i])
+			draw_circle(Vector2(x, y), r, Theme_.GOLD if lit else Color(0.06, 0.08, 0.18))
+			draw_arc(Vector2(x, y), r, 0, TAU, 32, Theme_.GOLD_BRIGHT if lit else Theme_.BOX_RIM, 1.5, true)
+			var fsz = int(r * 1.1)
+			draw_string(f, Vector2(x - r, y + fsz * 0.36), str(i + 1), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, fsz,
+				Color("#1a1208") if lit else Theme_.DIM)

@@ -260,6 +260,8 @@ static func reward_lines(ui, run, won) -> Array:
 		for e in ui.progression.rewards_at(champ, int(lvl)):
 			texts.append(str(e.get("text", "")))
 		out.append(["LEVEL %d" % int(lvl), ", ".join(PackedStringArray(texts)) if not texts.is_empty() else "Level up!", UITheme.GOLD_BRIGHT])
+	for rank in result.get("mastery", []):   # past the last level (Progression MASTERY)
+		out.append(["MASTERY %d" % int(rank), ui.progression.mastery_text(int(rank)), UITheme.GOLD_BRIGHT])
 	for rid in run.state.get("relics_found", []):
 		if db.relics.has(rid):
 			out.append(["RELIC", "%s - %s" % [db.relics[rid]["name"], db.relics[rid]["text"]], Color("#d8a8ff")])

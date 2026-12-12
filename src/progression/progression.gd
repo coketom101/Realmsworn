@@ -84,6 +84,7 @@ func xp_progress(champ_id):
 func add_xp(champ_id, amount):
 	var before = level(champ_id)
 	_overflow_xp(champ_id, max(0, int(amount)))
+	_mastery_xp(champ_id, max(0, int(amount)))
 	record(champ_id)["xp"] += max(0, int(amount))
 	var after = level(champ_id)
 	var reached = []
@@ -92,6 +93,111 @@ func add_xp(champ_id, amount):
 		for entry in rewards_at(champ_id, lvl):
 			for relic_id in entry["reward"].get("relics", []):
 				grant_relic(relic_id)
+			_pay_level_currencies(champ_id, entry["reward"])
+	if not reached.is_empty():   # paid by play: pay_missed_level_currencies must not pay these levels again
+		var paid = profile.get("level_currencies", {})
+		if typeof(paid) != TYPE_DICTIONARY:
+			paid = {}
+		paid[champ_id] = max(int(paid.get(champ_id, 1)), after)
+		profile["level_currencies"] = paid
+	return reached
+
+# Level rewards may pay currencies once, when the level is reached (2026-12-12 engagement round 10: every level of
+# the default track gives something; the levels with no run bonus pay gemstones, stardust, wild fragments...).
+func _pay_level_currencies(champ_id, reward):
+	var cur = reward.get("currencies", {})
+	if typeof(cur) != TYPE_DICTIONARY:
+		return
+	for name in cur:
+		if int(cur[name]) > 0:
+			gain(champ_id, str(name), int(cur[name]))
+
+# Old saves: champions already past a level whose reward now pays currencies get them once (marker
+# profile["level_currencies"] holds the levels paid per champion). Returns the total paid.
+func pay_missed_level_currencies() -> Dictionary:
+	var total = {}
+	if profile.get("sandbox", false):
+		return total
+	var paid = profile.get("level_currencies", {})
+	if typeof(paid) != TYPE_DICTIONARY:
+		paid = {}
+	for champ_id in profile.get("champions", {}).keys():
+		if not db.champions.has(champ_id):
+			continue
+		var lvl = level(champ_id)
+		var done = int(paid.get(champ_id, 1))
+		if lvl <= done:
+			continue
+		for e in all_rewards(champ_id):
+			var l = int(e["level"])
+			if l <= done or l > lvl:
+				continue
+			var cur = e.get("reward", {}).get("currencies", {})
+			if typeof(cur) == TYPE_DICTIONARY:
+				for name in cur:
+					total[name] = int(total.get(name, 0)) + int(cur[name])
+			_pay_level_currencies(champ_id, e.get("reward", {}))
+		paid[champ_id] = lvl
+	profile["level_currencies"] = paid
+	return total
+
+# ---------- Mastery (past the last level) ----------
+# A champion at the last level keeps a goal: every `xp` more XP is a Mastery rank that pays `rewards`, and every
+# `nova_every`-th rank a nova crystal too (economy "mastery" overrides these numbers). record()["mastery"] = rank.
+const MASTERY = {"xp": 2000, "rewards": {"gemstones": 40, "stardust": 40, "wild_fragments": 4}, "nova_every": 5}
+
+func mastery_rules() -> Dictionary:
+	var out = MASTERY.duplicate(true)
+	var own = economy().get("mastery", {})
+	if typeof(own) == TYPE_DICTIONARY:
+		for k in own:
+			if out.has(k) and typeof(own[k]) == typeof(out[k]):
+				out[k] = own[k]
+	return out
+
+# "+40 gemstones, +40 stardust, +4 wild fragments" (and the nova crystal on every nova_every-th rank).
+func mastery_text(rank: int) -> String:
+	var rules = mastery_rules()
+	var parts = []
+	for name in rules["rewards"]:
+		parts.append("+%d %s" % [int(rules["rewards"][name]), str(name).replace("_", " ")])
+	var every = int(rules.get("nova_every", 0))
+	if every > 0 and rank % every == 0:
+		parts.append("+1 nova crystal")
+	return ", ".join(PackedStringArray(parts))
+
+func mastery(champ_id) -> int:
+	return int(record(champ_id).get("mastery", 0))
+
+# [XP into the next Mastery rank, XP the rank needs]; [0, 0] below the last level.
+func mastery_progress(champ_id) -> Array:
+	if level(champ_id) < max_level(champ_id):
+		return [0, 0]
+	return [int(record(champ_id).get("mastery_xp", 0)), int(mastery_rules()["xp"])]
+
+# Called before the XP is added: the part past the last level fills Mastery ranks. Returns the ranks reached.
+func _mastery_xp(champ_id, amount) -> Array:
+	if amount <= 0 or not db.champions.has(champ_id):
+		return []
+	var r = record(champ_id)
+	var cap = total_xp_for_level(champ_id, max_level(champ_id))
+	var over = max(0, int(r["xp"]) + amount - max(cap, int(r["xp"])))
+	var rules = mastery_rules()
+	var per = int(rules["xp"])
+	if over <= 0 or per <= 0:
+		return []
+	var pool = int(r.get("mastery_xp", 0)) + over
+	var reached = []
+	while pool >= per:
+		pool -= per
+		r["mastery"] = int(r.get("mastery", 0)) + 1
+		reached.append(int(r["mastery"]))
+		for name in rules["rewards"]:
+			gain(champ_id, str(name), int(rules["rewards"][name]))
+		var every = int(rules.get("nova_every", 0))
+		if every > 0 and int(r["mastery"]) % every == 0:
+			add_currency("nova_crystals", 1)
+	r["mastery_xp"] = pool
 	return reached
 
 # Template rewards plus the champion's own; both are content data.
@@ -1062,7 +1168,10 @@ func apply_run(run_state):
 		result["currencies"][Pets.TREATS] = int(result["currencies"].get(Pets.TREATS, 0)) + treats
 	if champ != "" and db.champions.has(champ):
 		var wild_before = currency("wild_fragments")
+		var mastery_before = mastery(champ)
 		result["levels"] = add_xp(champ, result["xp"])
+		if mastery(champ) > mastery_before:   # Mastery ranks past the last level (the experience page lists them)
+			result["mastery"] = range(mastery_before + 1, mastery(champ) + 1)
 		if currency("wild_fragments") > wild_before:
 			result["converted"]["wild_fragments"] = int(result["converted"].get("wild_fragments", 0)) + currency("wild_fragments") - wild_before
 		var hist = record(champ)["adventures"]

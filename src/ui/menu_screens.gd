@@ -1670,7 +1670,11 @@ const LEVEL_TWO_COLUMNS_W = 760.0
 func _level_section(body, id):
 	var lvl = prog().level(id)
 	var xp = prog().xp_progress(id)
-	var head = ui._add_label(body, ("LEVEL %d OF %d" % [lvl, prog().max_level(id)]) + ("" if xp[1] == 0 else "  -  %d / %d XP to the next level" % [xp[0], xp[1]]), 13)
+	var more = "" if xp[1] == 0 else "  -  %d / %d XP to the next level" % [xp[0], xp[1]]
+	var mp = prog().mastery_progress(id)
+	if mp[1] > 0:   # past the last level: Mastery ranks (Progression.MASTERY)
+		more = "  -  MASTERY %d  -  %d / %d XP to the next rank" % [prog().mastery(id), mp[0], mp[1]]
+	var head = ui._add_label(body, ("LEVEL %d OF %d" % [lvl, prog().max_level(id)]) + more, 13)
 	UITheme.upright_wrap(UITheme.heading(head, 13, UITheme.GOLD, 2, 700))
 	var groups = []
 	for e in prog().all_rewards(id):
@@ -2278,7 +2282,7 @@ func _reward_icon(parent, reward, side = 34):
 			return w
 	var kind = "star"
 	for pair in [["max_nexus", "heart"], ["start_gold", "coin"], ["heal_bonus", "heal"], ["relic_slots", "gem"], ["rerolls", "reroll"],
-			["revives", "revive"], ["powers", "power"], ["items", "item"], ["cards", "card"], ["relics", "relic"]]:
+			["revives", "revive"], ["powers", "power"], ["items", "item"], ["cards", "card"], ["relics", "relic"], ["currencies", "shard"]]:
 		if reward.has(pair[0]):
 			kind = pair[1]
 			break

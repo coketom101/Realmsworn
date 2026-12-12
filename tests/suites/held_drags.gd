@@ -81,3 +81,25 @@ func test_the_release_that_ends_a_drop_is_not_also_a_tap():
 	check(not ui.attack_group.has(uid) or ui.selected_unit == uid, "a real tap later still acts")
 	ui.free()
 	completed = true
+
+func test_a_second_press_plays_the_waiting_move_at_once():
+	var ui = _battle(54)
+	var steps = ui.game.history.size()
+	ui._move_serial = 9
+	ui.held_move = {"action": {"type": "pass", "player": ui.ME}, "game": ui.game, "step": steps, "serial": 9}
+	ui._do({"type": "pass", "player": ui.ME})
+	check(ui.held_move.is_empty(), "the waiting move went")
+	check(_mine(ui, steps) == 1, "only that one: the second press was aimed at the old board (%d)" % _mine(ui, steps))
+	var after = ui.game.history.size()
+	ui._play_held_move(9)
+	check(ui.game.history.size() == after, "the wait's own timer then finds nothing to play")
+	ui.free()
+	completed = true
+
+func _mine(ui, from):
+	var n = 0
+	for i in range(from, ui.game.history.size()):
+		var a = ui.game.history[i]
+		if a is Dictionary and int(a.get("player", -1)) == ui.ME:
+			n += 1
+	return n

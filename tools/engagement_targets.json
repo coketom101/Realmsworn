@@ -1,0 +1,16 @@
+{
+  "about": "Engagement targets for the game's default settings (Power Fantasy dials, easy enemy AI). tools/engagement_check.py plays each scenario and checks its numbers. Power fantasy (Thomas): you should win nearly every normal run, but enemies must hit back so a boss takes a real bite out of your Nexus and healers, Regen and route choices matter. Ranges are [low, high], inclusive. low = your Nexus low point in a battle as % of the start; under50/under25 = % of battles that took you below half/a quarter; hit = gross Nexus damage taken as % of the start; round = average round battles ended.",
+  "common_args": ["enemy_ai=easy", "dials=power_fantasy", "bonds", "treasure=fit", "spread"],
+  "scenarios": [
+    {"id": "new", "name": "New player, 1-star road", "adventure": "base:adv_ashen_road", "args": ["level=1"], "sample": 4,
+     "targets": {"all": {"win_rate": [85, 98], "round": [5, 8]}, "boss": {"low": [45, 80], "under50": [10, 45], "under25": [0, 12]}, "encounter": {"low": [65, 92]}}},
+    {"id": "early", "name": "Early, 2-star road", "adventure": "base:adv_frostmere", "args": ["level=8", "stars=1"], "sample": 4,
+     "targets": {"all": {"win_rate": [85, 98], "round": [5, 8]}, "boss": {"low": [45, 80], "under50": [10, 45], "under25": [0, 12]}, "encounter": {"low": [65, 92]}}},
+    {"id": "mid", "name": "Mid, 3-star road", "adventure": "base:adv_undercity", "args": ["level=15", "stars=3"], "sample": 4,
+     "targets": {"all": {"win_rate": [85, 98], "round": [5, 8]}, "boss": {"low": [45, 80], "under50": [10, 45], "under25": [0, 12]}, "encounter": {"low": [65, 92]}}},
+    {"id": "late", "name": "Late, 5-star road, max stars", "adventure": "base:adv_crown_of_ash", "args": ["level=30", "stars"], "sample": 4,
+     "targets": {"all": {"win_rate": [80, 97], "round": [5, 8]}, "boss": {"low": [40, 78], "under50": [12, 50], "under25": [0, 15]}, "encounter": {"low": [65, 92]}}},
+    {"id": "nightmare", "name": "Nightmare, max stars", "adventure": "base:adv_nightmare_ashen_road", "args": ["level=30", "stars"], "sample": 4,
+     "targets": {"all": {"win_rate": [65, 90], "round": [5, 9]}, "boss": {"low": [30, 70], "under50": [20, 60], "under25": [3, 25]}, "encounter": {"low": [55, 88]}}}
+  ]
+}

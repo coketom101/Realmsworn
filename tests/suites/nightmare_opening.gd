@@ -44,7 +44,10 @@ func test_the_first_battle_is_smaller_but_still_a_nightmare():
 	var cfg_old = old.encounter_config()
 	check(int(cfg_now["enemy"]["nexus"]) < int(cfg_old["enemy"]["nexus"]), "first battle enemy Nexus %d (was %d)" % [int(cfg_now["enemy"]["nexus"]), int(cfg_old["enemy"]["nexus"])])
 	check(int(cfg_now["enemy"]["nexus"]) > now.enemy_base_nexus(now.node("a1")), "it still grows with your strength")
-	check(cfg_now["enemy"].get("power_mult", {}) == cfg_old["enemy"].get("power_mult", {}), "enemy stats and effects unchanged")
+	# The ramp changes only the Nexus: stats, gems and powers are as under rules 7 (rules 8 enemy pressure,
+	# src/adventure/run_pressure.gd, adds its own stats on top; tests/suites/run_pressure.gd).
+	var cfg_7 = _battle(ADV, "a1", 7).encounter_config()
+	check(cfg_7["enemy"].get("power_mult", {}) == cfg_old["enemy"].get("power_mult", {}), "enemy stats and effects unchanged")
 	check(cfg_now["enemy"].get("gems", 1) == cfg_old["enemy"].get("gems", 1), "enemy mana gems unchanged")
 	check(cfg_now["enemy"]["powers"] == cfg_old["enemy"]["powers"], "enemy powers unchanged")
 	completed = true

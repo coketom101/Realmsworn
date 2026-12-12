@@ -1,0 +1,133 @@
+extends RefCounted
+# Enemy pressure (enemy rules 8, 2026-12-12, Thomas: "go through the gameplay, rate its engagement out of 10 and keep
+# working till it reaches that rating"). Measured with tools/engagement_check.py on the game's default settings, your
+# Nexus low point in a battle was 89-97% of where you started it at every stage of the game, a boss took you under
+# half in 0-4% of fights and max-star runs won 100%: the enemy never bit back, so healers, Regen, revives and route
+# choices did not matter. Power fantasy stays (you still win nearly every normal run); enemies grow with you and
+# fight smarter, never by weakening your side.
+#   ai floor  - elites and bosses play at least Normal AI (they block, trade and push lethal); a boss meeting a run
+#               that has outgrown the threat curve plays Hard. The player's own setting still wins when higher, and
+#               an enemy with its own ai_level keeps it.
+#   overflow  - AdventureRun's threat (enemy stats from the powers you hold) stops growing at its "max". A run past
+#               that point (max stars, a long road of powers) used to stomp every fight by round 3. The part of the
+#               threat beyond its max (counted on the powers you started with plus an expected share per win, never
+#               on the rewards you took) now keeps raising enemy unit/champion stats, effect numbers and Nexus, up to
+#               OVER["max"] (Nightmares: NIGHTMARE_OVER; no extra Nexus while a Nightmare's opening ramp holds).
+# Nothing here applies to prestige runs (their own enemy table), guided runs, battles saved before rules 8 or the
+# Balanced setting (boosted()).
+
+const PRESSURE_TUNING = 8
+const AI_ORDER = ["easy", "normal", "hard"]
+const ENCOUNTER_AFTER = 2
+# overflow x = clamp((powers held - start) / per - max, 0, OVER.max) with the run's threat block; at x the enemy gets
+# stats x (1 + stats * x), effects x (1 + effects * x), Nexus x (1 + nexus * x).
+const OVER = {"stats": 0.4, "power": 0.7, "effects": 0.3, "nexus": 0.6, "max": 1.5, "hard_boss": 0.8}
+# Power bias by stop type, for every run under rules 8 (after the road's first ENCOUNTER_AFTER wins for encounters):
+# enemy units hit harder without lasting longer (Health is untouched), so fights stay short but enemies bite back.
+const BIAS = {"encounter": 1.2, "elite": 1.2, "boss": 1.2}
+const NIGHTMARE_OVER = {"stats": 0.1, "power": 0.25, "effects": 0.1, "nexus": 0.3, "max": 1.5, "hard_boss": 0.6}
+
+static func applies(run) -> bool:
+	return run.enemy_tuning() >= PRESSURE_TUNING and run.prestige_tier() <= 0 and not run.state.has("guided") and boosted(run)
+
+# Pressure answers the player's boosted power (Power Fantasy and above). The Balanced setting (and any custom choice
+# whose Champions dial is below Power Fantasy, or the classic Normal level) is tuned for close fights on its own
+# (tools/balance_loop.py), so it is left as it is: under it, pressure dropped max-star normal runs from 83% to 10%.
+const BOOSTED_STEPS = ["power_fantasy", "heroic", "mythic"]
+static func boosted(run) -> bool:
+	var cmb = run.state.get("combat", {})
+	var dials = cmb.get("power_dials", {} if cmb.has("power_fantasy") else run.state.get("power_dials", {}))
+	if typeof(dials) == TYPE_DICTIONARY and not dials.is_empty():
+		return str(dials.get("steps", {}).get("base:dial_champions", "")) in BOOSTED_STEPS
+	var level = str(cmb.get("power_fantasy", run.state.get("power_fantasy", "")))
+	return level != "" and level != "base:power_normal"
+
+static func table(run) -> Dictionary:
+	return NIGHTMARE_OVER if run.adventure().get("nightmare", false) else OVER
+
+# How far the run is past the top of the threat curve (0 = not past it).
+static func overflow(run) -> float:
+	var sfp = run.enemy_scaling().get("stats_from_powers", null)
+	if sfp == null or float(sfp["per"]) <= 0.0:
+		return 0.0
+	var raw = (counted_powers(run) - float(sfp["start"])) / float(sfp["per"])
+	return clamp(raw - max(0.0, float(sfp["max"])), 0.0, float(table(run)["max"]))
+
+# The powers the enemy grows on: the ones the run started with plus every power reward offered since, taken or
+# skipped (stats "power_offers"; shop powers never count). With the powers really held, every reward taken grew the
+# enemy: under rules 8 max-star runs that skipped every reward won 100% and runs that took them 92% (engagement
+# round 2). AdventureRun's own threat and Nexus growth count the same way while pressure applies; otherwise (Balanced,
+# old saves without start_powers) the powers held, as before.
+static func counted_powers(run) -> float:
+	if not applies(run) or not run.state.has("start_powers"):
+		return float(run.state.get("powers", []).size())
+	return float(run.state["start_powers"]) + float(run.state.get("stats", {}).get("power_offers", 0))
+
+# Plain fights (engagement round 3): with harder-hitting units alone they still cost you about 5-8% of your Nexus
+# (even enemy Power x3 moved them only a few points): the enemy came out too slowly to threaten. After the road's
+# first ENCOUNTER_AFTER wins an encounter's enemy starts with ENCOUNTER_GEMS more mana gems, one more again for a run
+# past the threat top (overflow ENCOUNTER_GEMS_OVER and up), so damage carries along the road and healers, Regen and
+# the safer route are worth something.
+const ENCOUNTER_GEMS = 1
+const ENCOUNTER_GEMS_OVER = 0.5
+static func encounter_gems(run, node_type: String, x: float) -> int:
+	if node_type != "encounter" or int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER:
+		return 0
+	return ENCOUNTER_GEMS + (1 if x >= ENCOUNTER_GEMS_OVER else 0)
+
+# The lowest AI level an enemy at a stop of this type plays at ("" = no floor).
+static func ai_floor(run, node_type: String) -> String:
+	if node_type == "boss":
+		return "hard" if overflow(run) >= float(table(run)["hard_boss"]) else "normal"
+	if node_type == "elite":
+		return "normal"
+	# encounters: Normal once you have won ENCOUNTER_AFTER battles (the road's first fights stay gentle)
+	return "normal" if int(run.state.get("stats", {}).get("wins", 0)) >= ENCOUNTER_AFTER else ""
+
+# Adds the pressure to an enemy block built by AdventureRun.encounter_config (node_type: the stop's type; an event's
+# own fight counts as an encounter).
+static func apply(run, enemy: Dictionary, node_type: String):
+	if not applies(run):
+		return
+	var floor_level = ai_floor(run, node_type)
+	if floor_level != "" and not enemy.has("ai_level"):
+		enemy["ai_floor"] = floor_level
+	var x = overflow(run)
+	var gems = encounter_gems(run, node_type, x)
+	if gems > 0:
+		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + gems)
+	var bias = float(BIAS.get(node_type, 1.0))
+	if node_type == "encounter" and int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER:
+		bias = 1.0
+	if x <= 0.0 and bias == 1.0:
+		return
+	var t = table(run)
+	var pm = enemy.get("power_mult", {"unit_stats": 1.0, "champion_stats": 1.0, "effects": 1.0}).duplicate()
+	pm["unit_power"] = float(pm.get("unit_power", 1.0)) * bias
+	if x <= 0.0:
+		enemy["power_mult"] = pm
+		return
+	var st = 1.0 + float(t["stats"]) * x
+	pm["unit_stats"] = float(pm.get("unit_stats", 1.0)) * st
+	pm["champion_stats"] = float(pm.get("champion_stats", 1.0)) * st
+	pm["effects"] = float(pm.get("effects", 1.0)) * (1.0 + float(t["effects"]) * x)
+	pm["unit_power"] = float(pm.get("unit_power", 1.0)) * (1.0 + float(t["power"]) * x)
+	enemy["power_mult"] = pm
+	if not ramping(run):
+		enemy["nexus"] = max(1, int(round(float(enemy["nexus"]) * (1.0 + float(t["nexus"]) * x))))
+
+# A Nightmare's opening ramp (enemy rules 5) still holds back the enemy Nexus growth: the first battles are fought with
+# the bare starting deck, so the overflow adds no Nexus there either (stats and Power still apply).
+static func ramping(run) -> bool:
+	var sc = run.enemy_scaling()
+	if not sc.has("ramp_start"):
+		return false
+	var wins = int(run.state.get("stats", {}).get("wins", 0))
+	return float(sc["ramp_start"]) + float(sc.get("ramp_per_win", 0)) * wins < float(sc["max"])
+
+# The AI level to play an enemy at: its own ai_level, else the player's level raised to the stop's floor.
+static func level_with_floor(level: String, enemy_cfg) -> String:
+	if typeof(enemy_cfg) != TYPE_DICTIONARY or enemy_cfg.has("ai_level") or not enemy_cfg.has("ai_floor"):
+		return level
+	var f = str(enemy_cfg["ai_floor"])
+	return f if AI_ORDER.find(f) > AI_ORDER.find(level) else level

@@ -25,7 +25,11 @@ extends SceneTree
 # "bonds" turns Deck Bonds on (the game's default setting); with "rounds" it prints the bond tiers runs ended with
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
+# rewards=skip skips every reward choice and rewards=last takes the last option offered (how much rewards matter).
 # player_ai=passive: your side never plays, attacks or blocks (enemies must still win; tools/balance_loop.py).
+# "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
+# took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
+# two or more different cards to play); tools/engagement_check.py reads these lines.
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -160,6 +164,7 @@ func _initialize():
 		if a.begins_with("enemy_ai="):
 			enemy_ai = a.substr(9)
 	var round_stats = {}
+	var engage = {}   # "engage": stop type -> {n, low, under50, under25, hit, choices, steps}
 	# "rounds": battles each champion won by round 3, and how many of those left the enemy Nexus standing (a win
 	# condition or deck-out rather than Nexus damage)
 	var fast_wins = {}
@@ -281,24 +286,62 @@ func _initialize():
 						var cfg = run.encounter_config()
 						g.setup(cfg)
 						var start_nexus = int(g.players[0]["nexus"])
+						var entry_share = float(run.state["nexus"]) / float(max(1, int(run.state["max_nexus"])))
 						var foe_level = cfg["enemy"].get("ai_level", "normal" if enemy_ai == "" else enemy_ai)
 						# the Enemies power dial's lowest AI level, as in the game (main.ai_level)
 						var foe_floor = g.dial_rule(1, "ai_level") if not cfg["enemy"].has("ai_level") else null
 						if foe_floor != null and ["easy", "normal", "hard"].find(str(foe_floor)) > ["easy", "normal", "hard"].find(str(foe_level)):
 							foe_level = str(foe_floor)
+						foe_level = load("res://src/adventure/run_pressure.gd").level_with_floor(str(foe_level), cfg["enemy"])
 						var bots = [AIPlayer.new("midrange", player_level), AIPlayer.new(cfg["enemy"]["personality"], foe_level)]
 						# player_ai=passive: your side only keeps its hand, answers choices and passes (it never plays, attacks or
 						# blocks), to check that enemies still win against a player who does nothing.
 						var passive = args.has("player_ai=passive")
 						var steps = 0
+						var low_nexus = start_nexus
+						var hit_taken = 0
+						var last_nexus = start_nexus
+						var choice_steps = 0
+						var my_steps = 0
 						while g.phase != "over" and g.error == "" and steps < 3000:
 							steps += 1
 							var p = g.priority
 							if g.phase == "mulligan":
 								p = 0 if not g.players[0]["mulligan_done"] else 1
+							if args.has("engage"):
+								var now_nexus = int(g.players[0]["nexus"])
+								hit_taken += max(0, last_nexus - now_nexus)
+								last_nexus = now_nexus
+								low_nexus = min(low_nexus, now_nexus)
+								if p == 0 and g.phase != "mulligan" and g.choices.is_empty():
+									my_steps += 1
+									var cards_seen = {}
+									for la in g.legal_actions(0):
+										if la["type"] == "play":
+											cards_seen[la["index"]] = true
+									choice_steps += 1 if cards_seen.size() >= 2 else 0
 							var act = _passive_action(g, p) if passive and p == 0 else bots[p].choose(g, p)
 							if not g.apply(act):
 								break
+						if args.has("engage"):
+							var now_end = int(g.players[0]["nexus"])
+							hit_taken += max(0, last_nexus - now_end)
+							low_nexus = min(low_nexus, now_end)
+							var ek = str(run.current_node().get("type", "?"))
+							var es = engage.get(ek, {"n": 0, "low": 0.0, "under50": 0, "under25": 0, "hit": 0, "choices": 0, "steps": 0, "rounds": 0})
+							var low_share = float(max(0, low_nexus)) / float(max(1, start_nexus))
+							es["n"] += 1
+							es["low"] += low_share
+							es["under50"] += 1 if low_share < 0.5 else 0
+							es["under25"] += 1 if low_share < 0.25 else 0
+							es["hit"] += float(hit_taken) / float(max(1, start_nexus))
+							es["choices"] += choice_steps
+							es["steps"] += my_steps
+							es["rounds"] += g.round_num
+							es["over"] = float(es.get("over", 0.0)) + load("res://src/adventure/run_pressure.gd").overflow(run)
+							es["powers"] = int(es.get("powers", 0)) + run.state["powers"].size()
+							es["entry"] = float(es.get("entry", 0.0)) + entry_share
+							engage[ek] = es
 						if g.phase != "over":
 							printerr("Battle stalled: seed %d %s" % [seed_value, g.error])
 							run.finish_combat(1, 0)
@@ -359,7 +402,13 @@ func _initialize():
 					"reward":
 						# Oaths are optional: sims skip them unless `oaths` is given (keeps balance baselines).
 						var oath_offer = str(run.state["offer"].get("pool", "")) == "oaths"
-						run.choose_reward(-1 if oath_offer and not args.has("oaths") else 0)
+						# rewards=skip skips every reward, rewards=last takes the last option (how much reward choices matter)
+						var pick_at = 0
+						if args.has("rewards=skip"):
+							pick_at = -1
+						elif args.has("rewards=last"):
+							pick_at = max(0, run.state["offer"].get("options", []).size() - 1)
+						run.choose_reward(-1 if oath_offer and not args.has("oaths") else pick_at)
 					"defeated":
 						run.use_revive()
 					"draft":
@@ -405,6 +454,10 @@ func _initialize():
 			print("lost stop %s %d" % [k, lost_stops[k]])
 		for k in bond_tiers:
 			print("bond tier %s %d" % [k, bond_tiers[k]])
+	if args.has("engage"):
+		for k in engage:
+			var es = engage[k]
+			print("engage %s %d %.3f %d %d %.3f %d %d %d %.3f %d %.3f" % [k, es["n"], es["low"], es["under50"], es["under25"], es["hit"], es["choices"], es["steps"], es["rounds"], es.get("over", 0.0), es.get("powers", 0), es.get("entry", 0.0)])
 	quit()
 
 

@@ -958,8 +958,7 @@ func hand_action(i) -> Dictionary:
 			use_hand_card(i)}
 
 func use_hand_card(i):
-	if ui.refresh_held:
-		return
+	ui.flush_held_refresh()   # a tap while the last one's redraw waits acts now (main.flush_held_refresh)
 	ui.message = ""
 	if ui.game.phase == "mulligan":
 		if ui.mulligan_pick.has(i):
@@ -975,6 +974,7 @@ func use_hand_card(i):
 			ui.selected_hand = i
 			ui.selected_unit = -1
 			ui.picked_targets = []
+			_echo_pick(i)
 		else:
 			ui._do({"type": "play", "player": ui.ME, "index": i})
 			return
@@ -991,6 +991,12 @@ func use_hand_card(i):
 		ui.tap_refresh(refuse_card.bind(i, false), "")
 		return
 	ui.tap_refresh()
+
+# A picked card lights gold at once, also while the redraw that lifts it waits for the board (main.tap_refresh).
+func _echo_pick(i):
+	if i < ui.hand_widgets.size() and is_instance_valid(ui.hand_widgets[i]):
+		ui.hand_widgets[i].mark = "selected"
+		ui.hand_widgets[i].queue_redraw()
 
 # A hand card you can't play now says no at once: a low buzz, the card shakes its head, the reason rises over it and
 # a mana shortfall flashes your mana (src/ui/refuse_fx.gd; 2026-12-12, game feel: a drag did nothing at all).
@@ -1009,8 +1015,7 @@ func refuse_card(i, sound = true):
 	RefuseFx.play(ui.hand_widgets[i], text, ui.mana_widgets[ui.ME] if short else null, ui.screen_root)
 
 func _on_unit(uid, side):
-	if ui.refresh_held:
-		return
+	ui.flush_held_refresh()
 	if ui.game.phase == "over" or ui.game.phase == "mulligan" or ui.game.priority != ui.ME:
 		return
 	ui.message = ""
@@ -1024,8 +1029,7 @@ func _on_unit(uid, side):
 	ui.tap_refresh()
 
 func _on_landmark(uid):
-	if ui.refresh_held:
-		return
+	ui.flush_held_refresh()
 	if ui.game.phase == "over" or ui.game.priority != ui.ME or ui.selected_hand == -1:
 		return
 	ui.message = ""

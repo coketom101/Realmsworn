@@ -116,3 +116,46 @@ func test_the_deck_glow_and_the_line_light_move_without_drawing():
 	check(off.beam == null, "with the light off there is no light layer")
 	off.free()
 	completed = true
+
+# Round 14: a tap while the last tap's redraw waits for the board (main.tap_refresh holds it up to REFRESH_HOLD while
+# animations hurry) used to be dropped. It now draws the waiting redraw at once and then acts.
+func test_a_second_tap_during_a_held_redraw_acts_at_once():
+	var ui = make_ui(42)
+	ui._on_confirm_mulligan()
+	var g2 = ui.game
+	g2.phase = "main"
+	g2.priority = ui.ME
+	g2.players[ui.ME]["hand"] = ["base:bolt", "base:bolt"]
+	g2.players[ui.ME]["mana"] = 10
+	g2.players[ui.ME]["spell_mana"] = 3
+	g2.summon(ui.FOE, "base:recruit")   # something to aim at
+	ui._refresh()
+	ui.refresh_held = true   # as tap_refresh leaves it in the running game while the board finishes
+	ui._hold_serial = 7
+	var renders = ui.render_count
+	ui.use_hand_card(0)
+	check(not ui.refresh_held, "the waiting redraw was drawn")
+	check(ui.render_count >= renders + 1, "the board was drawn again at once")
+	check(ui.selected_hand == 0, "and the tap picked the card (a bolt needs a target)")
+	ui._held_refresh(ui.game, 7)
+	check(ui.render_count == renders + 2, "the hold's own timer finds nothing left to draw (only the tap's own redraw came)")
+	check(ui.hand_widgets[0].mark == "selected", "the picked card wears the gold mark")
+	ui.free()
+	completed = true
+
+func test_a_picked_card_lights_before_its_redraw():
+	var ui = make_ui(43)
+	ui._on_confirm_mulligan()
+	var g3 = ui.game
+	g3.phase = "main"
+	g3.priority = ui.ME
+	g3.players[ui.ME]["hand"] = ["base:bolt"]
+	g3.players[ui.ME]["mana"] = 10
+	g3.players[ui.ME]["spell_mana"] = 3
+	g3.summon(ui.FOE, "base:recruit")   # something to aim at
+	ui._refresh()
+	var w = ui.hand_widgets[0]
+	ui._board_part()._echo_pick(0)
+	check(w.mark == "selected", "the tapped widget itself turns gold, before any redraw")
+	ui.free()
+	completed = true

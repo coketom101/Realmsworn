@@ -754,3 +754,52 @@ for _champ, (_names, _out, _one) in _VW_DECKS.items():
 for _champ, (_names, _out, _one) in _VW_DECKS.items():
     if _out:
         add(VW + "champ_" + _champ, "reward_cards", VW + _out)
+
+
+# Engagement round 4 (2026-12-12): under enemy rules 8 (src/adventure/run_pressure.gd) these three won 3-4 of 8 runs
+# on the 3-star road with second wind (the roster 96%); all were among the slowest fighters (48% of boss fights 8+
+# rounds). They level fine, so the buffs are sturdier champions and bodies and an earlier level-up.
+# Ulla Barrowmother: her own Frostbite turns her units' Power off, so they need the Health to wait.
+stats('expansion1:ulla', (2, 5), (3, 5))
+stats('expansion1:ulla_2', (3, 6), (4, 7))
+stats('expansion1:ulla_3', (5, 8), (6, 9))
+level('expansion1:ulla', 5, 4)
+level('expansion1:ulla_2', 12, 9)
+stats('expansion1:barrow_cub', (1, 2), (1, 3))
+stats('expansion1:den_mother', (3, 4), (3, 5))
+stats('expansion1:frost_bear', (5, 5), (5, 6))
+stats('expansion1:cave_bear', (4, 5), (5, 5))
+# Calliope: enemy lists use her deck's units, so only her forms and her own spells change.
+stats('beyond:calliope', (2, 4), (3, 4))
+stats('beyond:calliope_2', (3, 5), (4, 6))
+stats('beyond:calliope_3', (5, 6), (6, 7))
+level('beyond:calliope', 4, 3)
+level('beyond:calliope_2', 10, 8)
+cost('beyond:last_lullaby', 5, 4)
+stats('beyond:hall_of_puppets', (6, 8), (7, 8))
+# Sorrel Blackthorn: Bane units die to anything; a point of Health each lets them land their kill.
+stats('expansion1:sorrel', (4, 4), (4, 5))
+stats('expansion1:sorrel_2', (5, 5), (5, 6))
+stats('expansion1:sorrel_3', (6, 7), (7, 8))
+level('expansion1:sorrel', 3, 2)
+level('expansion1:sorrel_2', 6, 5)
+stats('expansion1:toxic_toad', (3, 2), (3, 3))
+stats('expansion1:rot_moth', (4, 2), (4, 3))
+stats('expansion1:fen_viper', (3, 4), (3, 5))
+# Ulla still won 3 of 8: Health alone left her no way to finish a boss. Her Round Start now also grows the ally it
+# puts to sleep from level 1 (+1|+2; the old level-2 growth gains the +1 Power too).
+add('expansion1:ulla', 'abilities.0.effects', buff('weakest_other_ally', 1, 2))
+text('expansion1:ulla', 'Frostbite your weakest other ally.', 'Frostbite your weakest other ally and grant it +1|+2.')
+val('expansion1:ulla_2', 'abilities.0.effects.1.power', 0, 1)
+text('expansion1:ulla_2', 'grant it +0|+2', 'grant it +1|+2')
+# Calliope's first form did nothing by itself: she now puts a random enemy to Sleep when summoned (the old text is
+# kept whole inside the new one, so the patch is written out by hand rather than with text()).
+add('beyond:calliope', 'abilities', {"trigger": "on_summon", "conditions": [{"type": "compare", "left": {"count": "enemies"}, "op": ">=", "right": 1}],
+                                     "effects": [{"op": "grant_keyword", "target": "random_enemy", "keyword": "beyond:asleep", "duration": "permanent"},
+                                                 {"op": "stun", "target": "random_enemy"}, {"op": "add_counter", "counter": "lulled", "amount": 1}]})
+PATCHES.append(('beyond:calliope', 'text', "Level up: You've put 3 enemies to Sleep.",
+                "When summoned: Put a random enemy to Sleep. Level up: You've put 3 enemies to Sleep."))
+# ... and her Round Start often froze Snow Hare or Barrow Keeper, the two units in her deck without Slumber, for
+# nothing: both now Slumber too.
+add('expansion1:snow_hare', 'keywords', 'expansion1:slumber')
+add('expansion1:barrow_keeper', 'keywords', 'expansion1:slumber')

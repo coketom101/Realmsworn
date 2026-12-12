@@ -149,3 +149,24 @@ func test_prestige_and_guided_runs_are_left_alone():
 	run.state["guided"] = true
 	check(not RunPressure.applies(run), "guided runs keep their lessons as written")
 	completed = true
+
+func test_a_revive_retry_gets_a_second_wind():
+	var run = _run()
+	var boss = _first(run, "boss")
+	_enter(run, boss)
+	var first = run.encounter_config()["enemy"]
+	check(first.has("ai_floor") and float(first.get("power_mult", {}).get("unit_power", 1.0)) > 1.0, "the first try is pressured")
+	run.state["status"] = "defeated"
+	run.state["revives"] = 1
+	run.state["nexus"] = 3
+	check(run.use_revive(), "a revive retries the boss")
+	check(RunPressure.second_wind(run), "the retry has a second wind")
+	var retry = run.encounter_config()["enemy"]
+	check(not retry.has("ai_floor"), "no AI floor on the retry")
+	check(float(retry.get("power_mult", {}).get("unit_power", 1.0)) == 1.0, "no Power bias on the retry")
+	check(int(run.state["nexus"]) >= int(ceil(float(run.state["max_nexus"]) * RunPressure.SECOND_WIND_NEXUS)), "the retry starts from at least half the Nexus")
+	var elite = _first(run, "elite")
+	_enter(run, elite)
+	check(not RunPressure.second_wind(run), "the next stop is pressured again")
+	check(run.encounter_config()["enemy"].has("ai_floor"), "with its AI floor")
+	completed = true

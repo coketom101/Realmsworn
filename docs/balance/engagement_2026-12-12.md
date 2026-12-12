@@ -149,3 +149,42 @@ max-star encounters from 94% to 85%, with wins still 83-99% on normal roads.
 | Nightmare, max stars | elite | 100 |  | 5.5 | 67 | 26 | 20 | 42 | 10.1 |
 | Nightmare, max stars | encounter | 420 |  | 4.4 | 77 | 16 | 10 | 26 | 8.2 |
 | Nightmare, max stars | all | 763 | 79.2 | 4.8 | 75 | 18 | 12 | 29 | 8.9 |
+
+## Round 4: no champion left behind
+
+Under rules 8 the whole roster won 90.1% of runs on the 3-star road (Undercity, level 15, 3 stars, 2 runs each), but the
+spread widened: the ten weakest (Calliope, Ulla, Kethra, Haru, Aldwin, Juno, Kyo, Hulda, Merrit, Sorrel) won 37/80 runs
+(46%) against 76/80 (95%) before rules 8, nearly all lost at the final boss.
+
+- **Second wind** (src/adventure/run_pressure.gd `second_wind`): a battle retried with a revive is fought without the
+  pressure (no AI floor, Power bias, overflow or extra gems) and from at least half your Nexus (SECOND_WIND_NEXUS).
+  The first try keeps its bite and the loss still costs the revive. The ten: 46% -> 74%. Whole roster: 95.6% (549/574).
+- **Buffs** (tools/champion_buffs_list.py, buffs only): Ulla (sturdier forms and bears, level-ups 4/9, her Round Start
+  also grants +1|+2 from level 1, Snow Hare and Barrow Keeper Slumber), Calliope (forms +1, level-ups 3/8, puts a random
+  enemy to Sleep when summoned, Last Lullaby costs 4, Hall of Puppets 7|8), Sorrel (forms and three units +1 Health,
+  level-ups 2/5). 16 runs each: Ulla 10/16 (12/16 before rules 8), Calliope 11/16 (14/16), Sorrel 15/16.
+
+After round 4 (every 16th champion, tools/engagement_check.py):
+
+| Scenario | Stop | Battles | Won % | Round | Low % | <50 % | <25 % | Hit % | Choices |
+|---|---|---|---|---|---|---|---|---|---|
+| New player, 1-star road | boss | 138 |  | 7.6 | 81 | 9 | 4 | 22 | 10.2 |
+| New player, 1-star road | elite | 33 |  | 8.9 | 93 | 0 | 0 | 10 | 10.0 |
+| New player, 1-star road | encounter | 299 |  | 6.7 | 86 | 7 | 3 | 15 | 8.1 |
+| New player, 1-star road | all | 470 | 87.5 | 7.1 | 85 | 7 | 3 | 17 | 8.8 |
+| Early, 2-star road | boss | 145 |  | 8.7 | 90 | 2 | 1 | 12 | 12.3 |
+| Early, 2-star road | elite | 82 |  | 6.6 | 82 | 9 | 6 | 20 | 8.1 |
+| Early, 2-star road | encounter | 305 |  | 5.7 | 91 | 3 | 2 | 10 | 7.0 |
+| Early, 2-star road | all | 532 | 100.0 | 6.7 | 89 | 3 | 2 | 12 | 8.6 |
+| Mid, 3-star road | boss | 229 |  | 6.3 | 77 | 15 | 8 | 26 | 10.8 |
+| Mid, 3-star road | elite | 106 |  | 5.6 | 91 | 5 | 3 | 10 | 9.4 |
+| Mid, 3-star road | encounter | 259 |  | 4.9 | 93 | 4 | 1 | 7 | 8.0 |
+| Mid, 3-star road | all | 594 | 98.6 | 5.5 | 87 | 8 | 4 | 15 | 9.3 |
+| Late, 5-star road, max stars | boss | 318 |  | 5.2 | 77 | 17 | 12 | 26 | 9.7 |
+| Late, 5-star road, max stars | elite | 93 |  | 5.6 | 79 | 19 | 9 | 25 | 11.1 |
+| Late, 5-star road, max stars | encounter | 224 |  | 4.5 | 86 | 9 | 5 | 15 | 8.3 |
+| Late, 5-star road, max stars | all | 635 | 97.2 | 5.0 | 81 | 15 | 9 | 22 | 9.4 |
+| Nightmare, max stars | boss | 258 |  | 5.3 | 78 | 15 | 10 | 25 | 9.9 |
+| Nightmare, max stars | elite | 109 |  | 5.7 | 70 | 21 | 14 | 39 | 10.3 |
+| Nightmare, max stars | encounter | 437 |  | 4.5 | 78 | 15 | 9 | 25 | 8.3 |
+| Nightmare, max stars | all | 804 | 84.7 | 4.9 | 77 | 16 | 10 | 27 | 9.1 |

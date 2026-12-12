@@ -7,7 +7,7 @@
       "type": "unit",
       "cost": 3,
       "power": 4,
-      "health": 4,
+      "health": 5,
       "champion": true,
       "keywords": [
         "expansion1:bane",
@@ -26,10 +26,10 @@
           ]
         }
       ],
-      "text": "When summoned: Grant your weakest other ally Bane. Level up: Bane has killed 3 units.",
+      "text": "When summoned: Grant your weakest other ally Bane. Level up: Bane has killed 2 units.",
       "level_up": {
         "counter": "bane_kills",
-        "at_least": 3,
+        "at_least": 2,
         "into": "expansion1:sorrel_2"
       },
       "subtypes": [
@@ -47,7 +47,7 @@
       "type": "unit",
       "cost": 3,
       "power": 5,
-      "health": 5,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -67,10 +67,10 @@
           ]
         }
       ],
-      "text": "Round Start: Grant your weakest ally Bane. Level up: Bane has killed 6 units.",
+      "text": "Round Start: Grant your weakest ally Bane. Level up: Bane has killed 5 units.",
       "level_up": {
         "counter": "bane_kills",
-        "at_least": 6,
+        "at_least": 5,
         "into": "expansion1:sorrel_3"
       },
       "subtypes": [
@@ -87,8 +87,8 @@
       "name": "Sorrel, Queen of Poisons",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 7,
+      "power": 7,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -143,7 +143,7 @@
       "type": "unit",
       "cost": 1,
       "power": 3,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "expansion1:bane"
       ],
@@ -302,7 +302,7 @@
       "type": "unit",
       "cost": 2,
       "power": 4,
-      "health": 2,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_death",
@@ -422,7 +422,7 @@
       "type": "unit",
       "cost": 2,
       "power": 3,
-      "health": 4,
+      "health": 5,
       "keywords": [
         "expansion1:bane"
       ],

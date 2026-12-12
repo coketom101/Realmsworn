@@ -5432,16 +5432,16 @@
       "name": "Calliope",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 4,
       "champion": true,
       "keywords": [
         "beyond:lullaby"
       ],
-      "text": "Level up: You've put 4 enemies to Sleep.",
+      "text": "When summoned: Put a random enemy to Sleep. Level up: You've put 3 enemies to Sleep.",
       "level_up": {
         "counter": "lulled",
-        "at_least": 4,
+        "at_least": 3,
         "into": "beyond:calliope_2"
       },
       "subtypes": [
@@ -5450,15 +5450,47 @@
       "art": {
         "motif": "moon",
         "hue": 300
-      }
+      },
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ],
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "beyond:asleep",
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "random_enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "lulled",
+              "amount": 1
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beyond:calliope_2",
       "name": "Calliope, Voice of the Organ",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -5496,10 +5528,10 @@
           ]
         }
       ],
-      "text": "Round Start: Put a random enemy to Sleep. Level up: You've put 10 enemies to Sleep.",
+      "text": "Round Start: Put a random enemy to Sleep. Level up: You've put 8 enemies to Sleep.",
       "level_up": {
         "counter": "lulled",
-        "at_least": 10,
+        "at_least": 8,
         "into": "beyond:calliope_3"
       },
       "subtypes": [
@@ -5515,8 +5547,8 @@
       "name": "Calliope, the Last Verse",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -5853,7 +5885,7 @@
       "id": "beyond:last_lullaby",
       "name": "Last Lullaby",
       "type": "spell",
-      "cost": 5,
+      "cost": 4,
       "speed": "slow",
       "effects": [
         {

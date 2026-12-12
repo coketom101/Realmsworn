@@ -2237,7 +2237,7 @@
       "name": "Ulla Barrowmother",
       "type": "unit",
       "cost": 3,
-      "power": 2,
+      "power": 3,
       "health": 5,
       "champion": true,
       "keywords": [
@@ -2250,14 +2250,21 @@
             {
               "op": "frostbite",
               "target": "weakest_other_ally"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_other_ally",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
       ],
-      "text": "Round Start: Frostbite your weakest other ally. Level up: 5 Slumbers.",
+      "text": "Round Start: Frostbite your weakest other ally and grant it +1|+2. Level up: 4 Slumbers.",
       "level_up": {
         "counter": "slumbers",
-        "at_least": 5,
+        "at_least": 4,
         "into": "expansion1:ulla_2"
       },
       "subtypes": [
@@ -2274,8 +2281,8 @@
       "name": "Ulla, Keeper of the Barrows",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 6,
+      "power": 4,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2292,17 +2299,17 @@
             {
               "op": "buff",
               "target": "weakest_other_ally",
-              "power": 0,
+              "power": 1,
               "health": 2,
               "duration": "permanent"
             }
           ]
         }
       ],
-      "text": "Round Start: Frostbite your weakest other ally and grant it +0|+2. Level up: 12 Slumbers.",
+      "text": "Round Start: Frostbite your weakest other ally and grant it +1|+2. Level up: 9 Slumbers.",
       "level_up": {
         "counter": "slumbers",
-        "at_least": 12,
+        "at_least": 9,
         "into": "expansion1:ulla_3"
       },
       "subtypes": [
@@ -2319,8 +2326,8 @@
       "name": "Ulla, Mother of Bears",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 8,
+      "power": 6,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2373,7 +2380,7 @@
       "type": "unit",
       "cost": 1,
       "power": 1,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "expansion1:slumber"
       ],
@@ -2404,7 +2411,7 @@
       "name": "Cave Bear",
       "type": "unit",
       "cost": 4,
-      "power": 4,
+      "power": 5,
       "health": 5,
       "keywords": [
         "expansion1:slumber"
@@ -2425,7 +2432,7 @@
       "type": "unit",
       "cost": 5,
       "power": 5,
-      "health": 5,
+      "health": 6,
       "keywords": [
         "expansion1:slumber",
         "tough"
@@ -2540,7 +2547,10 @@
       "art": {
         "motif": "claw",
         "hue": 200
-      }
+      },
+      "keywords": [
+        "expansion1:slumber"
+      ]
     },
     {
       "id": "expansion1:lullaby_of_frost",
@@ -2669,7 +2679,10 @@
       "art": {
         "motif": "claw",
         "hue": 200
-      }
+      },
+      "keywords": [
+        "expansion1:slumber"
+      ]
     },
     {
       "id": "expansion1:warm_furs",
@@ -2710,7 +2723,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 4,
+      "health": 5,
       "keywords": [
         "expansion1:slumber"
       ],

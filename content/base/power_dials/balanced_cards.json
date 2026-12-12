@@ -4459,8 +4459,8 @@
     },
     "beyond:hall_of_puppets": {
      "power": 5,
-     "health": 5,
-     "effects": 0.74
+     "health": 6,
+     "effects": 0.71
     },
     "beyond:hall_of_riddles": {
      "effects": 0.61
@@ -4754,7 +4754,7 @@
      "effects": 0.64
     },
     "beyond:last_lullaby": {
-     "effects": 0.67
+     "effects": 0.6
     },
     "beyond:last_rites": {
      "effects": 0.82
@@ -6707,6 +6707,13 @@
      "health": 3
     },
     "expansion1:barrow_cub": {
+     "power": 1,
+     "health": 2,
+     "effects": 0.7
+    },
+    "expansion1:barrow_keeper": {
+     "power": 2,
+     "health": 2,
      "effects": 0.7
     },
     "expansion1:barrowmothers_song": {
@@ -7131,9 +7138,9 @@
      "effects": 0.84
     },
     "expansion1:den_mother": {
-     "power": 2,
+     "power": 3,
      "health": 3,
-     "effects": 0.9
+     "effects": 0.82
     },
     "expansion1:den_of_pairs": {
      "effects": 0.6
@@ -7280,7 +7287,7 @@
      "effects": 0.6
     },
     "expansion1:fen_viper": {
-     "power": 2,
+     "power": 3,
      "health": 3
     },
     "expansion1:fens_satchel": {
@@ -7362,9 +7369,9 @@
      "effects": 0.6
     },
     "expansion1:frost_bear": {
-     "power": 3,
+     "power": 4,
      "health": 4,
-     "effects": 0.96
+     "effects": 0.9
     },
     "expansion1:frost_charge": {
      "effects": 0.61
@@ -8348,8 +8355,8 @@
      "effects": 0.6
     },
     "expansion1:rot_moth": {
-     "power": 3,
-     "health": 2,
+     "power": 2,
+     "health": 3,
      "effects": 0.7
     },
     "expansion1:rotting_log": {
@@ -8625,6 +8632,9 @@
      "health": 3
     },
     "expansion1:snow_feast": {
+     "effects": 0.7
+    },
+    "expansion1:snow_hare": {
      "effects": 0.7
     },
     "expansion1:snow_hare_scout": {
@@ -8910,7 +8920,7 @@
     },
     "expansion1:toxic_toad": {
      "power": 2,
-     "health": 2
+     "health": 3
     },
     "expansion1:trebuchet": {
      "power": 4,

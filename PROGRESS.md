@@ -4830,3 +4830,14 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   upright).
   Tests tests/suites/ui_pass_54.gd; scroll_check 0 problems sideways and upright (history, run_history, tournament
   bracket and round robin, replay).
+
+## UI pass toward 10, part 55 (2026-12-12, from the game feel and engagement threads' reviews)
+- Stop preview: a "StopStakes" row of chips under the stop's name says what is at stake before you pick a route:
+  TOUGHER FIGHT for elites, BOSS FIGHT for bosses, then each thing a win pays from the stop's reward chain (gold,
+  Power (rare+), Relic, Card, Item, Support champion) and an Oath where one may be sworn (AdventureFeel.stakes, pure).
+  The preview's plain "Reward: ..." line is left out (node_details drawn).
+- Champion page level line (MenuScreens._level_line, both the page and its side column): past the last level the bar
+  fills toward the next Mastery rank in violet with "MASTERY n" under it (was a full gold "Max level" bar).
+- A tap on a card you can't afford: the prompt says "Troll costs 5. You have 2." (RefuseFx.prompt) instead of
+  repeating the NOT ENOUGH MANA plate. tests/suites/game_feel.gd's check follows the new words.
+- New scenario map_preview_elite. Tests tests/suites/ui_pass_55.gd; scroll_check 0 problems in 4 layouts.

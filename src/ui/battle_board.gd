@@ -985,7 +985,7 @@ func use_hand_card(i):
 		ui.message = "Your board is full: choose an ally or landmark to replace."
 	else:
 		ui.selected_hand = -1
-		ui.message = ui.game.why_not_playable(ui.ME, i)
+		ui.message = RefuseFx.prompt(ui.game, ui.ME, i)
 		ui.sfx("deny")   # at once, even while the board finishes its animations
 		ui.tap_refresh(refuse_card.bind(i, false), "")
 		return

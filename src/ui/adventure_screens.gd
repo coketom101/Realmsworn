@@ -1098,7 +1098,7 @@ func node_details(n, drawn = false):
 		elif step.get("choose", "") != "":
 			bits.append("choose a " + step["choose"])
 		step = step.get("then")
-	if not bits.is_empty():
+	if not bits.is_empty() and not drawn:   # (the stop preview draws what a win pays as chips, UI pass 55)
 		lines.append("Reward: " + ", ".join(PackedStringArray(bits)))
 	return CardView.join_lines(lines)
 

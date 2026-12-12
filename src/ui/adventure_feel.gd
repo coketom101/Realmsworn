@@ -7,6 +7,9 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Foes = preload("res://src/adventure/foes.gd")
+const Oaths = preload("res://src/adventure/oaths.gd")
+const RunPressure = preload("res://src/adventure/run_pressure.gd")
+const StatIcon = preload("res://src/ui/stat_icon.gd")
 
 const BATTLE_TYPES = ["encounter", "elite", "boss"]
 
@@ -229,6 +232,17 @@ static func stop_preview(screens, n, can_go) -> Control:
 	UITheme.heading(title, 26, UITheme.GOLD_BRIGHT, 2, 800)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	inside.add_child(title)
+	# the stakes at a glance (UI pass 55, from the engagement thread: a route choice must read before you pick it):
+	# how hard this fight is against a plain one, and what a win pays
+	var st = stakes(screens.run(), n)
+	if not st.is_empty():
+		var srow = HFlowContainer.new()
+		srow.name = "StopStakes"
+		srow.add_theme_constant_override("h_separation", 6)
+		srow.add_theme_constant_override("v_separation", 6)
+		inside.add_child(srow)
+		for k in range(st.size()):
+			_stake_chip(srow, st[k], "Stake%d" % k)
 	# what the enemy plays: its style and deck at a glance (gap list #6, 2026-12-06), its style line as a quote
 	var brief = enemy_brief(screens.run(), screens.db(), n)
 	if brief["style_name"] != "" or brief["deck"]["total"] > 0:
@@ -483,6 +497,77 @@ static func _chip(row, text, colour, chip_name):
 	l.add_theme_font_size_override("font_size", UITheme.fs(13))
 	l.add_theme_color_override("font_color", colour.lerp(Color.WHITE, 0.25))
 	p.add_child(l)
+
+# What a battle stop puts at stake, as [icon kind, words, colour]: first the risk (elites and bosses fight harder
+# than a plain battle), then each thing a win pays from the stop's reward chain (gold, powers, relics, cards...),
+# and an Oath when one may be sworn after it. Pure (tests/suites/ui_pass_55.gd).
+const RISK = Color("#e88a6a")
+const PAYS = Color("#9fd89a")
+static func stakes(run, n) -> Array:
+	var out = []
+	var t = str(n.get("type", ""))
+	if t == "elite":
+		# 3-star roads and harder (RunPressure.hard_elite, boosted power settings): the elite opens with extra gems
+		var hard = run != null and RunPressure.applies(run) and RunPressure.hard_elite(run)
+		out.append(["sword", ("TOUGHER: +%d MANA" % RunPressure.ELITE_GEMS) if hard else "TOUGHER FIGHT", RISK])
+	elif t == "boss":
+		out.append(["sword", "BOSS FIGHT", RISK])
+	var r = n.get("reward", {})
+	if typeof(r) == TYPE_DICTIONARY and r.has("gold"):
+		out.append(["coin", "%d gold" % int(r["gold"]), PAYS])
+	var step = r
+	var guard = 0
+	while typeof(step) == TYPE_DICTIONARY and guard < 12:
+		guard += 1
+		var what = str(step.get("choose", ""))
+		var rar = str(step.get("min_rarity", ""))
+		var tag = (" (%s+)" % rar) if rar != "" and rar != "common" else ""
+		match what:
+			"power":
+				out.append(["power", "Power" + tag, PAYS])
+			"relic":
+				out.append(["relic", "Relic" + tag, PAYS])
+			"card":
+				out.append(["card", "Card" + tag, PAYS])
+			"item":
+				out.append(["item", "Item" + tag, PAYS])
+			"champion":
+				out.append(["unit", "Support champion", PAYS])
+			"":
+				pass
+			_:
+				out.append(["spark", what.capitalize() + tag, PAYS])
+		step = step.get("then")
+	if run != null and Oaths.offer_here(run, n):
+		out.append(["star", "Oath", PAYS])
+	return out
+
+static func _stake_chip(row, st, chip_name):
+	var p = PanelContainer.new()
+	p.name = chip_name
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.02, 0.04, 0.12, 0.8)
+	sb.border_color = Color(st[2], 0.7)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(10)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 10
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(p)
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 5)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(h)
+	h.add_child(StatIcon.make(st[0], 15, st[2]))
+	var l = Label.new()
+	l.text = st[1]
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_font_size_override("font_size", UITheme.fs(13))
+	l.add_theme_color_override("font_color", st[2].lerp(Color.WHITE, 0.35))
+	h.add_child(l)
 
 # One enemy power: its round picture, name and full words (phones have no hover, so the words are always shown).
 static func power_row(p) -> Control:

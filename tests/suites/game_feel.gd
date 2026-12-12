@@ -84,7 +84,7 @@ func test_a_card_you_cant_play_says_no():
 	ui.sound.played.clear()
 	ui.use_hand_card(0)
 	check(ui.sound.played.has("deny"), "a tap on a card you can't afford buzzes")
-	check(ui.message.begins_with("Not enough mana"), "and the prompt says why")
+	check(ui.message.contains("costs") and ui.message.contains("You have 0"), "and the prompt says what it costs and what you have (UI pass 55: the plate says NOT ENOUGH MANA)")
 	ui.sound.played.clear()
 	ui.refuse_card(0)
 	check(ui.sound.played == ["deny"], "a drag of it says no the same way (aim_layer calls refuse_card)")

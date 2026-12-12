@@ -253,14 +253,16 @@ static func heavy_cast(fx, layer, card, t, at, sfx = Callable()):
 	if int(t) >= 3:
 		var t0 = fx._tween(card)
 		t0.tween_interval(at + 0.22)
+		var cast_on = weakref(layer)   # (a redraw may free the layer first: a weak hold, UI pass 75)
 		t0.tween_callback(func():
-			if not is_instance_valid(card) or not is_instance_valid(layer):
+			var on = cast_on.get_ref()
+			if not is_instance_valid(card) or on == null:
 				return
 			var rc = card.get_global_rect().get_center()
 			if fx.flashes:
-				fx._rays(layer, rc, card.size.x * 2.6, 0.0, 0.6)
-				_wave(fx, layer, rc, card.size.x * 2.2, Color(0.8, 0.85, 1.0))
-			fx._quake(layer.get_parent(), 6.0, 0.0)
+				fx._rays(on, rc, card.size.x * 2.6, 0.0, 0.6)
+				_wave(fx, on, rc, card.size.x * 2.2, Color(0.8, 0.85, 1.0))
+			fx._quake(on.get_parent(), 6.0, 0.0)
 			if sfx.is_valid():
 				sfx.call("vs_impact"))
 

@@ -17,7 +17,8 @@ const KIND_COLOURS = {"burst": Color("#ffb54a"), "fast": Color("#b88cff"), "slow
 var info = {}
 var room = 0.0   # width of the card not covered by the next card in the hand (the whole card for the last one)
 var spine = false   # the name runs up the uncovered strip instead (a crowded upright hand that shows whole cards)
-const SPINE_BELOW = 0.6   # a hand step under this share of the card width gets spines
+const SPINE_BELOW = 0.85   # a hand step under this share of the card width gets spines (the name is centred: a card
+                           # mostly under the next shows only its first letters)
 const SPINE_W = 22.0
 const SPINE_TOP = 0.30    # the spine runs from here (under the cost gem and the picture's top) ...
 const SPINE_END = 0.94    # ... to here, as shares of the card's height

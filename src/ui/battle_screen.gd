@@ -743,14 +743,27 @@ func _danger_edges():
 func _my_choice():
 	return ui.game != null and not ui.game.choices.is_empty() and ui.game.choices[0]["player"] == ui.ME and ui.game.phase != "over"
 
+const PHONE_CHOICE_K = 0.9
+const PHONE_CHOICE_MID_Y = 282.0
 func choice_layout(n: int, room: float) -> Dictionary:
 	var size = Main.CHOICE_CARD
+	var mid = Main.CHOICE_MID_Y
+	if not Main.UITheme.phone_battle and ui.HAND_CARD.x > 134.0:
+		# a grown PC table (a window taller than 800) grows the cards to pick from with it and keeps them on its
+		# centre line (UI pass 27: 200 px cards looked small on a 1080p table)
+		size = (size * (ui.HAND_CARD.x / 134.0)).floor()
+		var t = Main.PC_TABLE
+		mid += ui.CENTRE_Y - (t["enemy_hand"] + t["back"] + t["gap"] + t["lane"] + 1)
+	elif Main.UITheme.phone_battle and not Main.UITheme.upright:
+		# the sideways phone page is 600 tall: a little smaller and higher, so the cards end above the hand
+		# (UI pass 27: at the PC's 382 they covered the top of the hand)
+		size = (size * PHONE_CHOICE_K).floor()
+		mid = PHONE_CHOICE_MID_Y
 	var need = n * size.x + max(0, n - 1) * Main.CHOICE_GAP
 	if need > room - 40.0:
 		var k = max(0.55, (room - 40.0 - max(0, n - 1) * Main.CHOICE_GAP) / (n * size.x))
 		size = (size * k).floor()
 		need = n * size.x + max(0, n - 1) * Main.CHOICE_GAP
-	var mid = Main.CHOICE_MID_Y
 	if Main.UITheme.upright:
 		mid = (ui.size.y if ui.is_inside_tree() and ui.size.y > 0 else 1067.0) * 0.45   # (upright: the middle of the screen)
 	return {"card": size, "width": need, "left": (room - need) / 2.0, "top": mid - size.y / 2.0}

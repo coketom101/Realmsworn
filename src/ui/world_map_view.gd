@@ -125,11 +125,31 @@ class Pin extends Button:
 			draw_string(font, Vector2((size.x - lw) / 2.0, plate.position.y + 3 + line_h * i + fs), rows[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
 				UITheme.GOLD_BRIGHT if hot else UITheme.TEXT)
 		if progress_text != "":
+			# UI pass 71: the progress as a small pill under the name, its fill showing how far along this place is
+			# (a bare "0/10" in thin gold was hard to read over the painting)
 			var pf = UITheme.fs(12)
 			var pw = font.get_string_size(progress_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pf).x
-			var at = Vector2((size.x - pw) / 2.0, plate.end.y + pf + 2)
-			draw_string_outline(font, at, progress_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pf, 4, Color(0, 0, 0, 0.85))
-			draw_string(font, at, progress_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pf, UITheme.GOLD)
+			var pill = Rect2(Vector2((size.x - max(pw + 18, 52.0)) / 2.0, plate.end.y + 3), Vector2(max(pw + 18, 52.0), pf + 8))
+			var pb = StyleBoxFlat.new()
+			pb.bg_color = Color(0.02, 0.03, 0.09, 0.82)
+			pb.set_corner_radius_all(int(pill.size.y / 2.0))
+			draw_style_box(pb, pill)
+			var part = progress_part(progress_text)
+			if part > 0.0:
+				var fill = StyleBoxFlat.new()
+				fill.bg_color = Color(UITheme.GOLD, 0.38)
+				fill.set_corner_radius_all(int(pill.size.y / 2.0))
+				draw_style_box(fill, Rect2(pill.position, Vector2(max(pill.size.y, pill.size.x * part), pill.size.y)))
+			var at = Vector2((size.x - pw) / 2.0, pill.position.y + pf + 2)
+			draw_string(font, at, progress_text, HORIZONTAL_ALIGNMENT_LEFT, -1, pf, UITheme.GOLD_BRIGHT if part >= 1.0 else Color(0.92, 0.9, 0.84))
+
+	# How far "a/b" is (0..1); 0 for any other text.
+	static func progress_part(t: String) -> float:
+		var bits = t.split("/")
+		if bits.size() != 2 or not bits[0].strip_edges().is_valid_int() or not bits[1].strip_edges().is_valid_int():
+			return 0.0
+		var whole = int(bits[1])
+		return clamp(float(int(bits[0])) / whole, 0.0, 1.0) if whole > 0 else 0.0
 
 	# The name in capitals on one line, or two (split at the space nearest the middle) when one is wider than `room`.
 	func label_lines(font, fs, room) -> Array:

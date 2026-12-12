@@ -1249,10 +1249,9 @@ func _draw_back_lattice(kind, inner, s, gold):
 				var a2 = inner.position + Vector2(off + inner.size.y, 0)
 				var b2 = a2 + Vector2(-inner.size.y, inner.size.y)
 				for seg in [[a, b], [a2, b2]]:
-					var p0 = _clip_point(seg[0], seg[1], inner)
-					var p1 = _clip_point(seg[1], seg[0], inner)
-					if p0 != null and p1 != null:
-						draw_line(p0, p1, Color(gold, 0.07), 1.0)
+					var part = clip_segment(seg[0], seg[1], inner)
+					if not part.is_empty():
+						draw_line(part[0], part[1], Color(gold, 0.07), 1.0)
 				off += step
 
 # A circle drawn only where it is inside `r` (short arcs, so rings stay inside the card).
@@ -1348,14 +1347,27 @@ static func draw_back_sigil(canvas, kind, c, r, gold, dark, lw):
 			canvas.draw_colored_polygon(star, Color(gold, 0.9))
 			canvas.draw_circle(c, r * 0.12, Color("#fff3c4"))
 
-# Moves `p` along the segment towards `q` until it is inside `r` (null if the segment misses `r`).
-func _clip_point(p, q, r) -> Variant:
-	for i in range(33):
-		var t = float(i) / 32.0
-		var x = p.lerp(q, t)
-		if r.has_point(x):
-			return x
-	return null
+# The part of the segment p -> q inside `r` as [start, end], or [] when it misses `r` (Liang-Barsky clipping:
+# worked out, not stepped along the line; the card back's lattice called a 33-step search ~900 times a redraw).
+static func clip_segment(p: Vector2, q: Vector2, r: Rect2) -> Array:
+	var d = q - p
+	var t0 = 0.0
+	var t1 = 1.0
+	for e in [[-d.x, p.x - r.position.x], [d.x, r.end.x - p.x], [-d.y, p.y - r.position.y], [d.y, r.end.y - p.y]]:
+		var pk = float(e[0])
+		var qk = float(e[1])
+		if is_zero_approx(pk):
+			if qk < 0.0:
+				return []
+			continue
+		var t = qk / pk
+		if pk < 0.0:
+			t0 = max(t0, t)
+		else:
+			t1 = min(t1, t)
+		if t0 > t1:
+			return []
+	return [p + d * t0, p + d * t1]
 
 # ---------- procedural art ----------
 # A small painted scene per card, seeded by its id: sky, a glowing moon, stars, layered ridges and a

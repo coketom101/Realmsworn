@@ -4837,6 +4837,15 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   tap_refresh for the same reason. Whatever a redraw still cuts no longer vanishes: battle_screen._drop_stale moves
   the old page's effects layer over the new page and fades it out (FX_FADE 0.15 s). Probe at 1x: wait median about
   0.1 s longer, cuts unchanged.
+- Round 12 (redraw cost): every move redraws the battle page, and the frame after the redraw ran ~30 ms longer than
+  an idle frame under xvfb (OpenGL). Cause: main._clear_screen called UITheme.trim_font_cache on every redraw, and a
+  battle uses more letter sizes than its limit, so each move threw away every letter sheet and drew them all again
+  (outlined numbers most of all). A battle now trims once, on its first draw (main.font_trim_due, keyed by
+  battle_serial); other screens trim as before. Card backs clip their lattice lines exactly (CardWidget.clip_segment)
+  instead of a 33-step search per line end, and Cosmetics keeps each slot's ids and default (every card asks for the
+  card back's look). Redraw loop (combat scenario, 1920x1080, 2 runs each against main): refresh 18.4 -> 16.2 ms, the
+  next frame 82 -> 65 ms against an idle 51 ms, so a move's hitch went from ~49 ms to ~30 ms. Most of what is left is
+  building the hand's card widgets (~1 ms each, mostly engine node set-up). Tests tests/suites/redraw_cost.gd.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

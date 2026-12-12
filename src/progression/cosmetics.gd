@@ -85,10 +85,21 @@ static func check(list, all_quests = null) -> Array:
 			out.append("no default %s" % slot)
 	return out
 
+# The list is fixed once loaded, so each slot's ids and default are worked out once: every card drawn in a battle asks
+# for the card back (game feel round 12: ~4 ms of each battle redraw went on filtering the whole list again).
+var _in_slot = {}
+var _defaults = {}
 func in_slot(slot) -> Array:
-	return order.filter(func(id): return items[id]["slot"] == slot)
+	if not _in_slot.has(slot) or _in_slot[slot][0] != order.size():
+		_in_slot[slot] = [order.size(), order.filter(func(id): return items[id]["slot"] == slot)]
+	return _in_slot[slot][1]
 
 func default_of(slot) -> String:
+	if not _defaults.has(slot) or _defaults[slot][0] != order.size():
+		_defaults[slot] = [order.size(), _find_default(slot)]
+	return _defaults[slot][1]
+
+func _find_default(slot) -> String:
 	for id in in_slot(slot):
 		if items[id].get("starts_worn", false):
 			return id

@@ -13,6 +13,12 @@ func setup(cards: int, card_size: Vector2 = Vector2(48, 66), tilt_deg: float = -
 	custom_minimum_size = card_size + Vector2(16, 18)
 	size = custom_minimum_size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if cards > 0:
+		glow = Glow.new()
+		glow.name = "Glow"
+		glow.position = custom_minimum_size / 2
+		glow.radius = max(custom_minimum_size.x, custom_minimum_size.y) * 0.55
+		add_child(glow)   # under the stack
 	holder = Control.new()
 	holder.name = "Stack"
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -47,13 +53,17 @@ func _process(_delta):
 	var t = Time.get_ticks_msec() / 1000.0
 	if holder != null:
 		holder.position.y = 9.0 + bob_at(t)
-	queue_redraw()
+	if glow != null:
+		var g = glow_at(t)
+		glow.scale = Vector2.ONE * g.x
+		glow.modulate.a = g.y
 
-func _draw():
-	if count <= 0:
-		return
-	var g = glow_at(Time.get_ticks_msec() / 1000.0)
-	var c = size / 2
-	var r = max(size.x, size.y) * 0.55 * g.x
-	for i in range(6):
-		draw_circle(c, r * (1.0 - i * 0.13), Color(0.42, 0.55, 1.0, g.y * 0.05 * (i + 1)))
+# The soft glow under the stack, drawn once at full size and strength: each frame only scales and fades it (game
+# feel round 13: both piles drew it again every frame).
+class Glow extends Node2D:
+	var radius = 40.0
+	func _draw():
+		for i in range(6):
+			draw_circle(Vector2.ZERO, radius * (1.0 - i * 0.13), Color(0.42, 0.55, 1.0, 0.05 * (i + 1)))
+
+var glow = null

@@ -1457,6 +1457,66 @@ func _top_bar(box):
 	if Main.UITheme.phone_battle and ui.ai_enabled and ui.game.phase != "over":
 		bar.add_child(_auto_pass_toggle())   # the phone board: the right column has no room left for it
 	Main.BattleMenu.bar_right(ui, bar)
+	_fold_info_chips(bar, rest_box, rest)
+
+# UI pass 19: on a narrow bar (an upright phone) the info chips ran past the clipped box and showed cut off ("ENEMY"
+# of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
+# the chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
+const FOE_PLATE_LEAST = 190.0
+const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "DinChip", "SnareChip"]
+func _fold_info_chips(bar, rest_box, rest):
+	var info = []
+	var need = 0.0
+	for c in rest.get_children():
+		if c is Button:
+			need += c.get_combined_minimum_size().x + 8.0
+			if INFO_CHIPS.has(str(c.name)):
+				info.append(c)
+	if info.is_empty():
+		return
+	var others = 0.0
+	for c in bar.get_children():
+		if c != rest_box:
+			others += c.get_combined_minimum_size().x + 8.0
+	var room = ui._content_w() - others - 8.0
+	var plate = bar.get_node_or_null("SidePlate%d" % ui.FOE)
+	if need > room and plate != null and plate.custom_minimum_size.x > FOE_PLATE_LEAST:
+		var give = min(need - room, plate.custom_minimum_size.x - FOE_PLATE_LEAST)   # the enemy's plate gives room first
+		plate.custom_minimum_size.x -= give
+		room += give
+	if need <= room:
+		return
+	var keep = need
+	for c in info:
+		keep -= c.get_combined_minimum_size().x + 8.0
+	var chip
+	if info.size() == 1:
+		chip = info[0]
+	else:
+		var texts = []
+		for c in info:
+			texts.append(c.tooltip_text)
+			rest.remove_child(c)
+			c.queue_free()
+		chip = Button.new()
+		chip.name = "InfoChips"
+		chip.text = "\u26a0 ENEMY INFO (%d)" % info.size()
+		chip.focus_mode = Control.FOCUS_NONE
+		Main.UITheme.chip(chip, false)
+		chip.add_theme_color_override("font_color", Color(1.0, 0.72, 0.35))
+		var f = Main.UITheme.symbols()
+		if f != null:
+			chip.add_theme_font_override("font", f)
+		var text = "\n\n".join(PackedStringArray(texts))
+		chip.tooltip_text = text
+		chip.mouse_entered.connect(ui._on_inspect.bind(text))
+		chip.pressed.connect(ui._on_inspect.bind(text))
+		rest.add_child(chip)
+	var natural = chip.get_combined_minimum_size().x
+	if natural <= room - keep - 8.0:
+		return   # the folded chip fits as it is
+	chip.text = "\u26a0 INFO" if info.size() == 1 else "\u26a0 INFO %d" % info.size()   # too narrow for words: a short tap target
+	chip.add_theme_color_override("font_color", Color(1.0, 0.72, 0.35))
 
 # Din (Wenna): once the Wyrm has stirred, the shared meter shows in the top bar; red when one more card could wake it.
 func _din_chip(bar) -> Variant:

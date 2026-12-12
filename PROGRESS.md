@@ -4595,3 +4595,4 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Upgrade choices on phones drop the "Choose one version" line (the page prompt says it); heavy_upgrade no longer runs 4 px past a sideways phone (it did on main too).
 - Play local on phones: the chosen RANDOM banner shows one line "?  RANDOM DECK" (the big "?" was cut by the 66 px banner).
 - Checks: scroll_check 0 problems upright, sideways and PC on draft/upgrade/removal/reward/end pages and local_message; TEST_FILTER local, draft, reward_, end, xp 0 failures.
+- Battle bar (UI pass 19): info chips (enemy effect, intent, trial, Din, Snares) that don't fit the bar fold into one "INFO n" chip whose tap/hover lists every text, after the enemy's name plate gives up to 90 px (BattleScreen._fold_info_chips, FOE_PLATE_LEAST). On an upright phone "ENEMY EFFECT: ..." showed as a cut-off "ENEMY". Sideways and PC bars are unchanged. Tests tests/suites/bar_chip_fold.gd.

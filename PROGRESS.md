@@ -4821,6 +4821,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   That redraw is skipped once the battle is over. The page crossfade no longer warns when a full-screen part moves
   into the leaving veil. tools/feel_probe.gd `adv [foe=n] [after=s]` plays an adventure battle (real crossfades on)
   and records on through the result to the reward page.
+- The VS intro's halves swept in over the map fading out and the battle's opening hand, which showed in the gap
+  between them for a third of a second. A dark veil now fades in behind them first (VsIntro.veil, VEIL_IN 0.15 s) and
+  leaves with them.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

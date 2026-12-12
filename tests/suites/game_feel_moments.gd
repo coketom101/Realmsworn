@@ -81,6 +81,7 @@ func test_a_ranked_foe_gets_a_stamp_on_the_vs_intro():
 	v.size = Vector2(1280, 800)
 	v.setup(ui, info, 0)
 	check(v.stamp != null and v.stamp.text == "ELITE", "an elite's half carries the ELITE stamp")
+	check(v.veil != null and v.veil.get_index() == 0, "a dark veil sits behind the halves, so the gap between them never shows the pages")
 	check(v.stamp.get_global_rect().position.y >= 0.0 and v.stamp.get_parent() == v.halves[1], "the stamp sits on the elite's half, on the screen")
 	v.free()
 	completed = true

@@ -34,6 +34,11 @@ var _leaving = false
 var stamp = null          # the ELITE / BOSS stamp on a ranked foe's half (null for a plain battle)
 var _shake = null
 var _ui = null            # the game (main.gd), for its sounds
+# A dark veil behind the halves (2026-12-12, game feel): while they swept in, the gap between them showed the map
+# fading out over the battle's opening hand. It darkens first and goes with the halves.
+var veil = null
+const VEIL_ALPHA = 0.9
+const VEIL_IN = 0.15
 
 # What each side shows. info = {"names": [a, b], "decks": [id, id]} as Play local sets main.intro, or
 # {"sides": [{name, label, cards | deck, picture}, ...]} for adventure battles (main._run_intro): champions and
@@ -93,6 +98,12 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var w = max(size.x, 1.0)
 	var h = max(size.y, 1.0)
+	veil = ColorRect.new()
+	veil.name = "Veil"
+	veil.color = Color(0.02, 0.02, 0.04, VEIL_ALPHA)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	veil.size = Vector2(w, h)
+	add_child(veil)
 	for s in range(2):
 		var half = Control.new()
 		half.name = "Half%d" % s
@@ -208,6 +219,8 @@ func play():
 		return
 	var w = size.x
 	var t = create_tween().set_parallel(true)
+	veil.modulate.a = 0.0
+	t.tween_property(veil, "modulate:a", 1.0, VEIL_IN)
 	Motion.prop(t, halves[0], "position", Vector2(-w / 2.0, 0), Vector2.ZERO, 0.6, Motion.SLIDE_IN)
 	Motion.prop(t, halves[1], "position", Vector2(w, 0), Vector2(w / 2.0, 0), 0.6, Motion.SLIDE_IN)
 	for p in pictures:
@@ -283,6 +296,8 @@ func leave(hurry: bool):
 	Motion.prop(t, halves[1], "position", halves[1].position, Vector2(w, 0), d, Motion.SLIDE_OUT)
 	t.tween_property(diamond, "modulate:a", 0.0, d * 0.6)
 	t.tween_property(seam, "modulate:a", 0.0, d * 0.6)
+	if veil != null:
+		t.tween_property(veil, "modulate:a", 0.0, d * 0.8)
 	t.chain().tween_callback(queue_free)
 
 # A side's region picture, covering its half, dark toward the bottom and the seam.

@@ -4889,3 +4889,10 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   champions, bosses, relics, powers; keywords/regions keep their icons). A row asks for its picture
   (CardWidget.texture_for, 224 tier) only once it is inside the list's scroll view; the scroll bar redraws the rows.
   screen_sweep codex open time level with main. Tests tests/suites/ui_pass_58.gd.
+
+## UI pass toward 10, part 59 (2026-12-12, with engagement round 12's unlock ladder)
+- Champions in Progression.new_champions() wear a gold NEW ribbon top left on their portrait (ChampionPortrait.is_new,
+  set by menus.prestige_portrait, so every roster and picker shows it) and count on the home rail's Champions badge;
+  opening the champion page clears it (MenuScreens.show_champions -> seen_champion).
+- XpResults.TAG_ICONS gains ALMOST (engagement round 15). New scenario champion_list_new. Tests
+  tests/suites/ui_pass_59.gd; scroll_check champion_list_new/menu 0 problems in 4 layouts.

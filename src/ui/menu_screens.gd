@@ -434,7 +434,7 @@ func _home_rail(page, rail_w, go, tiles):
 	var entries = [
 		{"name": "Menu_home", "icon": "home", "text": "HOME", "go": go_home, "chosen": menu_group == ""},
 		{"name": "Menu_play", "icon": "play", "text": "PLAY", "go": go[tiles[0]["go"]], "tip": tiles[0]["lines"][0]},
-		{"name": "HomeTileChampions", "icon": "champions", "text": "CHAMPIONS", "go": go["champions"], "tip": tiles[1]["lines"][0]},
+		{"name": "HomeTileChampions", "icon": "champions", "text": "CHAMPIONS", "go": go["champions"], "tip": tiles[1]["lines"][0], "badge": prog().new_champions().size()},
 		{"name": "HomeTileQuests", "icon": "quests", "text": "QUESTS", "go": go["quests"], "tip": tiles[2]["lines"][0], "badge": ready}]
 	for e in menu_plan():
 		if e["key"] in ["tutorial", "exit"]:
@@ -1022,6 +1022,7 @@ func show_champions(champ_id = ""):
 		selected_champion = db().champions.keys()[0]
 	ui.screen = "champion"
 	var id = selected_champion
+	prog().seen_champion(id)   # its NEW ribbon goes once its page has been opened (UI pass 59)
 	var c = db().champions[id]
 	var page = _header(c["name"], true, champion_back if champion_back != null else show_roster)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL

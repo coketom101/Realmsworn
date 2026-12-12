@@ -386,3 +386,13 @@ threat top.
 The results page now also lists up to two quests or achievements the run moved that are at least half done (ALMOST,
 "Win 5 battles: 4 / 5"), next to the quests it finished. With the UNLOCKED/NEXT rows (round 12) and Mastery
 (round 10), every run ends naming something the next run gets you.
+
+## Round 17: 2-star bosses bite
+
+| Frostmere (2 stars, level 8) | Boss low point | Boss under half | Won |
+|---|---|---|---|
+| Before | 84% | 9% | 100% (probe), 97.9% (whole roster) |
+| After (+1 boss gem) | 78% | 16% | 97.2% (probe), 97.6% (whole roster) |
+
+A Power bias of 1.15 on these bosses was tried first and moved nothing, the same as in earlier rounds: an extra mana
+gem brings the boss's threats out a round sooner, which is what makes it bite. The 1-star road is left alone.

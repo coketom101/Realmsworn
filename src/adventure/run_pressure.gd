@@ -85,6 +85,9 @@ const ENCOUNTER_GEMS = 1
 # your Nexus never fell below 90%: the boss came out too slowly to threaten (Power bias alone moved it little). They
 # start with BOSS_GEMS more mana gems; runs past the top get Hard AI and overflow instead.
 const BOSS_GEMS = 1
+# Engagement round 17: bosses on the 2-star road still left you at 84% of your Nexus (target 80 or less) and the road
+# won every probe run (a Power bias of 1.15 on top moved neither); its final and mid bosses start with one more gem.
+const TWO_STAR_BOSS_GEMS = 1
 const BOSS_GEMS_BELOW = 0.5
 # ... from 2-star roads on: on the 1-star road (a new player's first) the extra gem dropped runs won from 88% to 79%.
 const BOSS_GEMS_FROM = 2
@@ -115,7 +118,8 @@ static func encounter_gems(run, node_type: String, x: float) -> int:
 		return ELITE_GEMS if hard_elite(run) else 0
 	if node_type == "boss":
 		var hard_road = float(run.adventure().get("difficulty", 1)) >= BOSS_GEMS_FROM
-		return BOSS_GEMS if hard_road and x < BOSS_GEMS_BELOW else 0
+		var two_star = int(run.adventure().get("difficulty", 1)) == 2 and not run.adventure().get("nightmare", false)
+		return (BOSS_GEMS + (TWO_STAR_BOSS_GEMS if two_star else 0)) if hard_road and x < BOSS_GEMS_BELOW else 0
 	if node_type != "encounter" or int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER or first_road(run):
 		return 0
 	return ENCOUNTER_GEMS + (1 if x >= ENCOUNTER_GEMS_OVER else 0)

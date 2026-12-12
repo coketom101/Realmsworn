@@ -4973,3 +4973,11 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   (AdventureFeel.key_cards: champions first, then most copies, then the costlier; StopEnemyCards, each opens full size).
   The panel's lower half was empty glass on PC. Tests tests/suites/ui_pass_66.gd; scroll_check map_preview_elite 0
   problems in 4 layouts.
+
+## UI pass toward 10, part 67 (2026-12-12)
+- Run results page (AdventureScreens.show_end: the guided tutorial's last page and a finished run reloaded): the run
+  panel goes in its drawer on PC too, the stat tiles share even rows (ResultsStatGrid, stat_columns: up to six in one
+  row, two rows past that, upright three) with an icon beside each number (STAT_ICONS), and reward/best-play/power
+  chips fill their lines (_results_flow; upright one chip a row). On PC the tiles were 138 px boxes from the left
+  and the page ran in a narrow column beside the run panel. Tests tests/suites/ui_pass_67.gd; scroll_check
+  adventure_end + heavy_won/lost 0 problems in 4 layouts; tutorial_check 1920x1080 0 failures.

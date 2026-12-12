@@ -1805,7 +1805,8 @@ var trader_pick = -1   # the service waiting for a card or power choice (-1 = no
 # ---------- end of run ----------
 func show_end():
 	var won = run().state["status"] == "won"
-	var parts = _layout("Victory!" if won else "Defeat", UITheme.phone_pages and not UITheme.upright)   # sideways phones: run panel in its drawer (UI pass 18)
+	# the run panel in its drawer on every layout (UI pass 18 sideways phones, pass 67 PC): the page is the results
+	var parts = _layout("Victory!" if won else "Defeat", true)
 	var main = parts[0]
 	var st = run().state["stats"]
 	var result = run().state.get("result", {})
@@ -1889,17 +1890,21 @@ func show_end():
 				_result_chip(chips, "LEVEL %d" % int(lvl), ", ".join(PackedStringArray(texts)) if not texts.is_empty() else "Level up!", UITheme.GOLD_BRIGHT)
 	# the run in numbers
 	var stats_panel = _results_panel(body, "ResultsStats", "The run")
-	var grid = HFlowContainer.new()
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
-	stats_panel.add_child(grid)
-	for t in result_stats(st):
-		_stat_tile(grid, t[0], t[1])
+	var tiles = result_stats(st)
 	# the recap: damage dealt over the run, best plays and the powers picked (src/progression/run_recap.gd)
 	var tot = ui.RunRecap.totals(run().state)
 	if tot["battles"] > 0:
-		for t in recap_stats(tot):
-			_stat_tile(grid, t[0], t[1])
+		tiles += recap_stats(tot)
+	# UI pass 67: the tiles share the panel's width in even rows (they were 138 px boxes from the left, the rest of the
+	# row empty)
+	var grid = GridContainer.new()
+	grid.name = "ResultsStatGrid"
+	grid.columns = stat_columns(tiles.size(), UITheme.upright and phone)
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	stats_panel.add_child(grid)
+	for t in tiles:
+		_stat_tile(grid, t[0], t[1])
 	# Rewards: currencies, relics, the cache, legend, quests, worlds and modes. They come before the best plays and
 	# the powers picked: after a long run that list fills more than a page, and what the run paid was far below
 	# it (Thomas, 0.37: "there have been times where I can not see details such as rewards").
@@ -1907,10 +1912,7 @@ func show_end():
 	var relics = run().state.get("relics_found", []).filter(func(r): return db().relics.has(r))
 	if not lines.is_empty() or not relics.is_empty():
 		var rewards = _results_panel(body, "ResultsRewards", "Rewards")
-		var flow = HFlowContainer.new()
-		flow.add_theme_constant_override("h_separation", 8)
-		flow.add_theme_constant_override("v_separation", 8)
-		rewards.add_child(flow)
+		var flow = _results_flow(rewards)
 		for rid in relics:
 			_result_chip(flow, "RELIC", "%s - %s" % [db().relics[rid]["name"], db().relics[rid]["text"]], Color("#d8a8ff"))
 		for l in lines:
@@ -1918,19 +1920,13 @@ func show_end():
 	var best = ui.RunRecap.highlights(run().state, db())
 	if not best.is_empty():
 		var hp = _results_panel(body, "ResultsHighlights", "Best plays")
-		var hflow = HFlowContainer.new()
-		hflow.add_theme_constant_override("h_separation", 8)
-		hflow.add_theme_constant_override("v_separation", 8)
-		hp.add_child(hflow)
+		var hflow = _results_flow(hp)
 		for h in best:
 			_result_chip(hflow, h["title"], h["text"], UITheme.GOLD_BRIGHT)
 	var picked = ui.RunRecap.powers_picked(run().state, db())
 	if not picked.is_empty():
 		var pp = _results_panel(body, "ResultsPowers", "Powers picked (%d)" % picked.size())
-		var pflow = HFlowContainer.new()
-		pflow.add_theme_constant_override("h_separation", 8)
-		pflow.add_theme_constant_override("v_separation", 8)
-		pp.add_child(pflow)
+		var pflow = _results_flow(pp)
 		for pw in picked:
 			var chip_tag = pw["rarity"].to_upper() if pw["rarity"] != "" else "POWER"
 			_result_chip(pflow, chip_tag, "%s - %s" % [pw["name"], pw["text"]] if pw["text"] != "" else pw["name"], RECAP_RARITY.get(pw["rarity"], Color("#9fc6ff")))
@@ -1976,6 +1972,28 @@ static func xp_bar_plan(gained, levels, level_now, progress) -> Dictionary:
 
 # Colours of the power rarities on the results screen.
 const RECAP_RARITY = {"common": Color("#b8c4d8"), "rare": Color("#6fb6ff"), "epic": Color("#d08cff"), "legendary": Color("#ffc65a")}
+
+# Columns of the results page's stat tiles (UI pass 67): one row of up to six, two even rows past that; upright
+# (600 wide) three a row.
+static func stat_columns(n: int, upright: bool) -> int:
+	if upright:
+		return min(3, max(n, 1))
+	return max(n, 1) if n <= 6 else int(ceil(n / 2.0))
+
+# The rows of reward, best-play and power chips on the results page (UI pass 67): upright one chip a row across the
+# page; wider, a flow whose chips stretch to fill each line, so no row ends in a ragged gap.
+func _results_flow(parent) -> Container:
+	var flow
+	if UITheme.upright and UITheme.phone_pages:
+		flow = VBoxContainer.new()
+		flow.add_theme_constant_override("separation", 6)
+	else:
+		flow = HFlowContainer.new()
+		flow.add_theme_constant_override("h_separation", 8)
+		flow.add_theme_constant_override("v_separation", 8)
+	flow.name = "ResultsFlow"
+	parent.add_child(flow)
+	return flow
 
 # [[number text, caption]] for the recap tiles (run_recap.totals).
 static func recap_stats(tot) -> Array:
@@ -2124,24 +2142,39 @@ func _results_panel(parent, panel_name, title):
 	v.add_child(UITheme.SectionTitle.new(title))
 	return v
 
+# The icon beside each results number (captions of result_stats and recap_stats).
+const STAT_ICONS = {"Battles won": "sword", "Gold earned": "coin", "Cards added": "card", "Cards removed": "card",
+	"Powers gained": "power", "Nexus damage taken": "heart", "Nexus damage dealt": "spark", "Biggest hit": "sword",
+	"Cards played": "spell", "Enemies destroyed": "unit"}
+
 func _stat_tile(parent, number, caption):
 	var tile = PanelContainer.new()
 	tile.name = "StatTile_" + caption.replace(" ", "_")
 	tile.add_theme_stylebox_override("panel", UITheme.glass(false, 8))
-	tile.custom_minimum_size = Vector2(138, 0)
+	tile.custom_minimum_size = Vector2(138 if not (UITheme.upright and UITheme.phone_pages) else 0, 0)
+	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # tiles share their row (UI pass 67)
 	parent.add_child(tile)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", -2)
 	tile.add_child(v)
-	var n = ui._add_label(v, number, 30)
-	UITheme.heading(n, 30, Color.WHITE, 1, 800)
+	# UI pass 67: each number wears its icon (a sword for battles, a coin for gold ...), bigger on PC
+	var big = not UITheme.phone_pages
+	var line = HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	line.add_theme_constant_override("separation", 8)
+	v.add_child(line)
+	if STAT_ICONS.has(caption):
+		line.add_child(StatIcon.make(STAT_ICONS[caption], 24 if big else 18))
+	var n = ui._add_label(line, number, 36 if big else 30)
+	UITheme.heading(n, 36 if big else 30, Color.WHITE, 1, 800)
 	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var c = ui._add_label(v, caption, 12, UITheme.DIM)
+	var c = ui._add_label(v, caption, 13 if big else 12, UITheme.DIM)
 	c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 func _result_chip(parent, tag, text, colour):
 	var chip = PanelContainer.new()
 	chip.name = "ResultChip"
+	chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # fills its line of the results flow (UI pass 67)
 	var sb = UITheme.glass(false, 14)
 	sb.border_color = Color(colour, 0.6)
 	sb.content_margin_top = 6
@@ -2155,6 +2188,7 @@ func _result_chip(parent, tag, text, colour):
 	UITheme.heading(t, 11, colour, 2, 800)
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var l = ui._add_label(h, text, 13)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var upright = UITheme.upright and UITheme.phone_pages
 	if text.length() > (70 if not upright else 40):
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

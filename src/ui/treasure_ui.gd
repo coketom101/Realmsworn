@@ -16,6 +16,12 @@ var picker_panel = null   # the open picker (scrolled into view when it opens)
 var region_filter = ""    # "" = every region and set
 var style_filter = ""     # "" = every playstyle
 var vault_owned_only = false
+const VAULT_TILE_W = 196.0     # the Vault's treasure tiles (widened to fill each row)
+const VAULT_GAP = 12.0
+const VAULT_SCROLL_BAR = 20.0
+const VAULT_CARD_MAX = 176.0
+const VAULT_TILE_EXTRA = 112.0   # pips, region line and button under the card (the card shows the name)
+const VAULT_TILE_EXTRA_PHONE = 142.0
 
 func _init(main_ui, menu_screens):
 	ui = main_ui
@@ -338,34 +344,93 @@ func show_vault():
 		return order_of(a) < order_of(b))
 	if list.is_empty():
 		ui._add_label(box, "No treasure matches these filters.", 13, UITheme.FAINT)
+		return
+	# a grid of treasure tiles that fills each row (UI pass 52: was one thin row per treasure, the middle empty)
+	var cell = vault_cell(menus.page_w() - VAULT_SCROLL_BAR, UITheme.phone_pages)
+	var builds = []
 	for id in list:
-		LazyList.slot(box, Vector2(0, 150), _vault_row.bind(id), true)
+		builds.append(_vault_tile.bind(id, cell))
+	LazyList.grid(box, cell, builds, Vector2(VAULT_GAP, VAULT_GAP))
 
-func _vault_row(parent, id):
+# One tile's size for a list this wide: as many VAULT_TILE_W columns as fit, widened to fill the row.
+static func vault_cell(room: float, phone := false) -> Vector2:
+	var n = max(1, int(floor((room + VAULT_GAP) / (VAULT_TILE_W + VAULT_GAP))))
+	var w = max(VAULT_TILE_W, floor((room - VAULT_GAP * (n - 1)) / n))
+	var card_w = min(w - 24.0, VAULT_CARD_MAX)
+	return Vector2(w, card_w * 1.4 + (VAULT_TILE_EXTRA_PHONE if phone else VAULT_TILE_EXTRA))
+
+func _vault_tile(parent, id, cell: Vector2):
 	var have = prog().owns_treasure(id)
 	var shown = prog().levelled_treasure(id) if have else id
-	var row = HBoxContainer.new()
-	row.name = "Treasure_" + str(id).replace(":", "_")
-	row.add_theme_constant_override("separation", 12)
-	row.set_meta("zoom_card", shown)
-	parent.add_child(row)
+	var lv = prog().treasure_level(id) if have else 0
+	var top = prog().max_treasure_level()
+	var p = PanelContainer.new()
+	p.name = "Treasure_" + str(id).replace(":", "_")
+	p.set_meta("zoom_card", shown)
+	p.tooltip_text = str(db().cards[shown].get("text", ""))
+	p.custom_minimum_size = cell
+	var sb = UITheme.glass(have and lv >= 5, 10)
+	if not have:
+		sb.bg_color = Color(0.03, 0.04, 0.10, 0.7)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	p.add_theme_stylebox_override("panel", sb)
+	parent.add_child(p)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 4)
+	p.add_child(col)
+	var card_w = min(cell.x - 24.0, VAULT_CARD_MAX)
 	var w = ui.CardWidget.new()
-	w.custom_minimum_size = Vector2(100, 140)
+	w.custom_minimum_size = Vector2(card_w, card_w * 1.4)
+	w.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	w.setup(ui._card_info(shown))
 	w.set_meta("zoom_card", shown)
 	if not have:
 		w.modulate = Color(0.45, 0.45, 0.5, 0.8)
-	row.add_child(w)
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 2)
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(col)
-	var n = ui._add_label(col, str(db().cards[shown]["name"]), 15)
-	UITheme.heading(n, 15, UITheme.GOLD_BRIGHT if have else UITheme.DIM, 1, 700)
+	col.add_child(w)
+	var pips = LevelPips.new()
+	pips.name = "TreasurePips"
+	pips.level = lv
+	pips.top = top
+	pips.custom_minimum_size = Vector2(0, 12)
+	pips.tooltip_text = ("Level %d of %d" % [lv, top]) if have else "Not won yet"
+	col.add_child(pips)
 	var where = "%s  -  %s" % [region_of(id) if region_of(id) != "" else "Any region", style_name(style_of(id))]
-	ui._add_label(col, (("Level %d of %d  -  " % [prog().treasure_level(id), prog().max_treasure_level()]) if have else "Not won yet  -  ") + where, 12, UITheme.DIM)
-	var t = ui._add_label(col, str(db().cards[shown].get("text", "")), 12, UITheme.TEXT if have else UITheme.FAINT)
-	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	t.max_lines_visible = 4
+	var wl = ui._add_label(col, where, 11, UITheme.DIM)
+	wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	wl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	wl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	wl.clip_text = true
+	var spacer = Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(spacer)
 	if have:
-		_upgrade_button(row, id, "")
+		var b = _upgrade_button(col, id, "")
+		if b != null:
+			b.size_flags_horizontal = Control.SIZE_FILL
+	else:
+		var nw = ui._add_label(col, "NOT WON YET", 11)
+		UITheme.heading(nw, 11, UITheme.FAINT, 2, 700)
+		nw.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+# Ten small diamonds for a treasure's level, lit up to it (gold, bright from level 5).
+class LevelPips extends Control:
+	var level = 0
+	var top = 10
+	func _draw():
+		var Theme_ = preload("res://src/ui/ui_theme.gd")
+		var n = max(1, int(top))
+		var step = min(16.0, size.x / n)
+		var r = min(size.y / 2.0, step * 0.36)
+		var x0 = (size.x - step * n) / 2.0 + step / 2.0
+		var y = size.y / 2.0
+		for i in range(n):
+			var c = Vector2(x0 + i * step, y)
+			var pts = PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)])
+			if i < level:
+				draw_colored_polygon(pts, Theme_.GOLD_BRIGHT if level >= 5 else Theme_.GOLD)
+			else:
+				pts.append(pts[0])
+				draw_polyline(pts, Theme_.BOX_RIM, 1.2, true)

@@ -31,7 +31,11 @@ const BIAS = {"encounter": 1.2, "elite": 1.2, "boss": 1.2}
 # A Power bias of 1.1 and 20% more enemy Nexus were tried first: fights ran 0.2 rounds longer and bit no harder.
 # Not in Nightmares (their own growth): there the gem only made fights shorter (4.9 -> 4.6 rounds).
 const ROAD_ENCOUNTER = {"from": 3, "gems": 1}
-const NIGHTMARE_OVER = {"stats": 0.1, "power": 0.5, "effects": 0.1, "nexus": 0.6, "max": 1.5, "hard_boss": 0.6, "boss_bias": 1.25}
+# Nightmares (engagement rounds 5 and 7): past the threat top their enemies grow more Nexus than before (longer
+# fights) and their bosses carry a small extra Power bias. Round 5's power 0.5 / nexus 0.6 / boss_bias 1.25 dropped the
+# whole roster's max-star Nightmare Ashen Road from 76% to 67% of runs won (every 16th champion had said 78%); these
+# numbers give 72% with boss fights 5.7 rounds long.
+const NIGHTMARE_OVER = {"stats": 0.1, "power": 0.25, "effects": 0.1, "nexus": 0.45, "max": 1.5, "hard_boss": 0.6, "boss_bias": 1.1}
 
 static func applies(run) -> bool:
 	return run.enemy_tuning() >= PRESSURE_TUNING and run.prestige_tier() <= 0 and not run.state.has("guided") and boosted(run)

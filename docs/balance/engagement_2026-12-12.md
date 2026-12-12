@@ -250,3 +250,19 @@ and an easier boss, the safe road arrives fresh and meets a harder boss. The cho
 **Plain fights on 3-star and 5-star roads** (RunPressure.ROAD_ENCOUNTER): after the road's first wins their enemies
 start with one more mana gem (not on 1-2 star roads or in Nightmares). 3-star encounter low point 93% -> 92%, 5-star
 86% -> 83%. A Power bias of 1.1 and 20% more enemy Nexus were tried first and changed nothing but fight length.
+
+## Round 7: Nightmares checked over the whole roster
+
+Round 5 was tuned on every 16th champion (Nightmare Ashen Road at max stars: 78% of runs won). Over all 287 champions
+(one run each) it was 66.6%, against 76.3% before round 5: the losses moved to the mid-boss. Whole-roster sweeps of
+NIGHTMARE_OVER (power / nexus / boss_bias):
+
+| Setting | Runs won |
+|---|---|
+| Before round 5: 0.25 / 0.3 / none | 76.3% |
+| Round 5: 0.5 / 0.6 / 1.25 | 66.6% |
+| 0.35 / 0.6 / 1.1 | 68.6% |
+| 0.35 / 0.3 / 1.25 | 70.7% |
+| **Kept: 0.25 / 0.45 / 1.1** | **71.8%** (boss fights 5.7 rounds) |
+
+Lesson: sample=16 probes favour strong champions on the hardest road; check Nightmare changes over the whole roster.

@@ -40,12 +40,13 @@ const NORMAL_HAND = 4
 # Difficulty -> [[battles won before this one is below, opening cards], ...]; past the list the normal four.
 const OPENINGS = {1: [[1, 2], [3, 3]], 2: [[2, 3]]}
 
-# Elites and bosses open with a round-1 play too (enemy rules 10, engagement round 20): on the 2-star road an elite
-# played nothing in round 1 in about half its fights, so the hard fight of the stretch opened with an empty table.
-# Same swap as yours (Combat._playable_opening); plain fights keep their gentle openings.
+# Enemies open with a round-1 play too (enemy rules 10, engagement round 20): on the 2-star road an elite played
+# nothing in round 1 in about half its fights, and on the 1-star road half the plain fights opened with the enemy
+# doing nothing. Same swap as yours (Combat._playable_opening); gentle openings keep their smaller hands, and an
+# enemy whose deck has no one-mana play still has none (1-star plain fights idle 48% -> 25%, runs won unchanged).
 const ENEMY_OPEN_TUNING = 10
 static func enemy_open_play(run, node_type: String) -> bool:
-	return node_type in ["elite", "boss"] and run.enemy_tuning() >= ENEMY_OPEN_TUNING and not run.state.has("guided") \
+	return node_type in ["elite", "boss", "encounter"] and run.enemy_tuning() >= ENEMY_OPEN_TUNING and not run.state.has("guided") \
 		and RunPressure.boosted(run)
 
 static func opening_cards(adv: Dictionary, node_type: String, wins: int) -> int:

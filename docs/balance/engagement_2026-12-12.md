@@ -437,3 +437,7 @@ with one more gem in place of their 1.2 Power bias (with both, the probe lost 7 
 played in round 1 in 99% of fights; plain fights keep their gentle openings. Undercity (3 stars, level 15), whole
 roster: 94.8% -> 94.4% won.
 
+Plain fights get the swap too (their smaller gentle hands stay): the enemy did nothing in round 1 of 48% of the 1-star
+road's plain fights, now 25% (the rest have no one-mana play in their deck), 2-star 25% -> 17%, 1-star bosses 37% -> 11%.
+Ashen Road at level 1, whole roster: 90.6% of runs won, the same as before.
+

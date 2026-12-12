@@ -46,7 +46,7 @@ func test_adventure_battles_turn_it_on_under_power_fantasy():
 	check(not run.encounter_config()["player"].get("open_play", false), "a battle saved under enemy rules 8 keeps its old deal")
 	completed = true
 
-# Round 20 (enemy rules 10): elites and bosses get the same round-1 play; plain fights keep their gentle openings.
+# Round 20 (enemy rules 10): every enemy gets the same round-1 play (plain fights keep their smaller gentle hands).
 func test_elites_and_bosses_open_with_a_play():
 	var g = Combat.new(db)
 	g.setup({"seed": 3, "player": {"cards": _deck(), "no_shuffle": true}, "enemy": {"cards": _deck(), "no_shuffle": true, "open_play": true}})
@@ -64,7 +64,7 @@ func test_elites_and_bosses_open_with_a_play():
 		run.state["status"] = "combat"
 		run.state["combat"] = {"seed": 5, "history": []}
 		var on = run.encounter_config()["enemy"].get("open_play", false)
-		check(on == (kind != "encounter"), "%s: enemy round-1 play %s" % [kind, str(on)])
+		check(on, "%s: enemy round-1 play %s" % [kind, str(on)])
 	run.state["combat"]["enemy_tuning"] = 9
 	check(not run.encounter_config()["enemy"].get("open_play", false), "a battle saved under enemy rules 9 keeps its old deal")
 	completed = true

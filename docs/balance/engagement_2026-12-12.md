@@ -358,3 +358,16 @@ never said a win had opened anything. Now:
 Opening rounds (full engagement check, every battle): your side had nothing it could play in round 1 in 3-7% of
 battles and in round 2 in none, so early rounds that feel slow are pacing (banners, passes), not empty hands; that is
 the game feel thread's area.
+
+## Round 13: a play in round 1
+
+| Road | Nothing to play in round 1 (before) | After |
+|---|---|---|
+| New player, 1 star | 34% | 3% |
+| Early, 2 stars | 35% | 4% |
+| 3 stars and up | 0-4% | 1-3% |
+
+Low-star champions have one mana in round 1 and their 20-card starting decks hold 3-6 one-cost cards, so a third of
+openings had nothing to do (the 2-star power's extra gem is why higher stars did not). Under the boosted presets your
+opening hand now swaps its costliest card for the first one-mana unit, landmark or untargeted spell from the top of
+the deck when it has none (enemy rules 9; Balanced untouched). Win rates and Nexus numbers moved within sample noise.

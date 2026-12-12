@@ -197,7 +197,38 @@ func setup(config):
 			# "open_cards": a smaller opening hand (AdventureRun gentle openings on low-star roads, RunPacing)
 			for i in range(max(0, clamp(int(s.get("open_cards", 4)), 1, 4) - pl["hand"].size())):
 				draw_card(p, true)
+			if s.get("open_play", false):
+				_playable_opening(p, max(1, int(s.get("gems", 1))))
 	events = []   # a starting board does not trigger Summon abilities
+
+# Side config "open_play" (AdventureRun, RunPacing.playable_open, engagement round 13): an opening hand with nothing
+# that costs the round-1 mana or less swaps its costliest card for the first such card from the top of the deck, so
+# round 1 always has a play (a third of low-star battles opened with none). No random draw is used; the mulligan
+# still follows.
+func _playable_opening(p, mana) -> void:
+	var pl = players[p]
+	# A card round 1 can surely use: a unit or landmark, or a spell that needs no target (the board is empty then).
+	var playable = func(id):
+		var c = card(id)
+		var t = str(c.get("type", ""))
+		return play_cost(p, c) <= mana and (t in ["unit", "landmark"] or (t == "spell" and target_spec(c) == ""))
+	if pl["hand"].is_empty() or pl["hand"].any(playable):
+		return
+	var at = -1
+	for i in range(pl["deck"].size()):
+		if playable.call(pl["deck"][i]):
+			at = i
+			break
+	if at == -1:
+		return
+	var worst = 0
+	for i in range(pl["hand"].size()):
+		if int(card(pl["hand"][i])["cost"]) > int(card(pl["hand"][worst])["cost"]):
+			worst = i
+	var out = pl["hand"][worst]
+	pl["hand"][worst] = pl["deck"][at]
+	pl["deck"][at] = out
+	_log("P%d: the opening hand trades %s for a card it can play in round 1" % [p, card(out).get("name", out)])
 
 # Encounter card items: [{card, item}] puts the item on every copy of that card in the deck.
 func _with_items(deck, list):

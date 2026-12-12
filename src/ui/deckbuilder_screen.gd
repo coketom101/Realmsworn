@@ -334,13 +334,17 @@ func _tile(grid, id):
 
 # ---------- editor ----------
 func _editor(page):
-	var body = HBoxContainer.new()
+	# upright (600 wide, UI pass 17): the card pool over the deck; side by side they made the page 674 wide
+	var upright = ui.menus.upright_pages()
+	var body = HBoxContainer.new() if not upright else VBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 14)
+	body.add_theme_constant_override("separation", 14 if not upright else 10)
 	page.add_child(body)
 	_pool(body)
 	_deck_holder = PanelContainer.new()
-	_deck_holder.custom_minimum_size = Vector2(380, 0)
+	_deck_holder.custom_minimum_size = Vector2(380, 0) if not upright else Vector2(0, 0)
+	if upright:
+		_deck_holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_deck_holder.add_theme_stylebox_override("panel", UITheme.panel_box())
 	body.add_child(_deck_holder)
 	_deck_panel()
@@ -348,6 +352,9 @@ func _editor(page):
 func _pool(body):
 	var left = VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if ui.menus.upright_pages():
+		left.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		left.size_flags_stretch_ratio = 1.3
 	left.add_theme_constant_override("separation", 6)
 	body.add_child(left)
 	bar.filters = filters

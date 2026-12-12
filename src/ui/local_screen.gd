@@ -31,8 +31,9 @@ func show(page):
 	var col = VBoxContainer.new()
 	col.name = "LocalColumn"
 	col.add_theme_constant_override("separation", 14)
-	col.custom_minimum_size.x = clamp(ui.menus.page_w() - 20.0, 600.0, 1240.0)
+	col.custom_minimum_size.x = column_w()
 	centre.add_child(col)
+	var upright = ui.menus.upright_pages()
 	page = col
 	# Phone layout (600 px tall pages): no MODE/STYLE captions, the toggles in a second row of the top panel and
 	# Start in the first, smaller deck banners, so the two deck lists keep room on a phone.
@@ -41,8 +42,13 @@ func show(page):
 		col.add_theme_constant_override("separation", 8)
 	var top = PanelContainer.new()
 	page.add_child(top)
-	var row = HBoxContainer.new()
+	# upright (600 wide, UI pass 17): the choices wrap onto two lines and the two players' lists stand one over
+	# the other; side by side they made the page 914 wide, drawn at two thirds size
+	var row = HBoxContainer.new() if not upright else HFlowContainer.new()
 	row.add_theme_constant_override("separation", 14)
+	if upright:
+		row.add_theme_constant_override("h_separation", 10)
+		row.add_theme_constant_override("v_separation", 8)
 	var row2 = row
 	if phone:
 		var rows = VBoxContainer.new()
@@ -124,9 +130,10 @@ func show(page):
 		var note = ui._add_label(row, "You play both sides. The screen turns to whoever has to act.", 13, UITheme.DIM)
 		note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		note.size_flags_vertical = Control.SIZE_SHRINK_END
-	var spacer = Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(spacer)
+	if not upright:
+		var spacer = Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(spacer)
 	var all = CheckButton.new()
 	all.text = "Show all decks"
 	all.button_pressed = show_all
@@ -134,7 +141,7 @@ func show(page):
 	all.toggled.connect(func(on): show_all = on; ui.menus.show_battles())
 	all.size_flags_vertical = Control.SIZE_SHRINK_END
 	row2.add_child(all)
-	var sides = HBoxContainer.new()
+	var sides = HBoxContainer.new() if not upright else VBoxContainer.new()
 	sides.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sides.add_theme_constant_override("separation", 12 if phone else 20)
 	var brow = row2
@@ -185,6 +192,8 @@ func _small_caps(l):
 func _side_panel(parent, side):
 	var panel = PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if parent is VBoxContainer:
+		panel.size_flags_vertical = Control.SIZE_EXPAND_FILL   # upright: the two lists share the page's height
 	parent.add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6 if UITheme.phone_pages else 12)
@@ -240,8 +249,15 @@ func _side_panel(parent, side):
 const TILE_H = 100
 
 # Deck tile width: two tiles a side fit in each player panel beside the Battles section list (230 on wide screens).
+func column_w() -> float:
+	if ui.menus.upright_pages():
+		return max(300.0, ui.menus.page_w() - 8.0)
+	return clamp(ui.menus.page_w() - 20.0, 600.0, 1240.0)
+
 func tile_w() -> float:
-	var col = clamp(ui.menus.page_w() - 20.0, 600.0, 1240.0)
+	var col = column_w()
+	if ui.menus.upright_pages():   # one player's list across the page, two tiles a row
+		return clamp(floor((col - 32.0 - 10.0 - 12.0) / 2.0), 150.0, 270.0)
 	return clamp(floor(((col - 14.0) / 2.0 - 32.0 - 10.0 - 12.0) / 2.0), 170.0, 230.0)
 const LIST_MIN_H = 100
 const BANNER_H = 124

@@ -61,9 +61,13 @@ func auto_map_zoom(extent, dir) -> float:
 	if dir == "up" or extent.y <= 0.0:
 		return 1.0
 	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 400 else 800.0
-	return clamp((page_h - MAP_PAGE_REST) * 0.78 / extent.y, 1.0, 1.45)
+	# PC (UI pass 65): the road takes more of the page's height (at 0.78 a 1080p map left its lower third empty and
+	# drew stop names at 9 px); phones keep 0.78, their canvas is already filled
+	var share = MAP_SHARE_PC if not UITheme.phone_pages else 0.78
+	return clamp((page_h - MAP_PAGE_REST) * share / extent.y, 1.0, 1.45)
 
 const MAP_PAGE_REST = 220.0   # title bar, the hint lines and the footer above and below the map
+const MAP_SHARE_PC = 0.95
 
 func map_dir() -> String:
 	if UITheme.upright and UITheme.phone_pages:

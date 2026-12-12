@@ -4952,3 +4952,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Part 64: phones get the same price chips / LIT seal under the star's name and the words without the repeated
   "Power: <name> -" or Cost line (the panel ended in a lone UNLOCKED); the Unlock button stays. scroll_check
   constellation/astra_stars 0 problems at 2400x1080, 1080x2400 phone and 1280x800.
+
+## UI pass toward 10, part 65 (2026-12-12)
+- PC adventure map: AdventureScreens.auto_map_zoom gives the road MAP_SHARE_PC (0.95, was 0.78) of the room between
+  the bars, so a 1080p map opens ~22% bigger (the lower third was empty and stop names drew at 9 px); phones keep 0.78.
+  A zoom the player chose still wins (main.map_zoom). Checks: stop_popup_check 1920x1080/1280x800, tutorial_check and
+  adventure_start_check 1920x1080 0 failures; scroll_check map scenarios 0 problems; tests/suites/ui_pass_65.gd.

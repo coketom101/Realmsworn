@@ -37,7 +37,10 @@ func test_elites_and_bosses_play_at_least_normal():
 	_enter(run, enc)
 	check(not run.encounter_config()["enemy"].has("ai_floor"), "the road's first encounters keep the player's AI level")
 	run.state["stats"]["wins"] = RunPressure.ENCOUNTER_AFTER
-	check(str(run.encounter_config()["enemy"].get("ai_floor", "")) == "normal", "later encounters play at least Normal")
+	check(str(run.encounter_config()["enemy"].get("ai_floor", "")) == "hard", "later encounters on a 3-star road play Hard (round 19)")
+	run.state["start_powers"] = 18
+	check(RunPressure.overflow(run) >= RunPressure.ENCOUNTER_HARD_BELOW, "started with 18 powers: past the threat top")
+	check(str(run.encounter_config()["enemy"].get("ai_floor", "")) == "normal", "past the threat top they play Normal (overflow grows them)")
 	completed = true
 
 func test_saved_battles_keep_their_old_rules():

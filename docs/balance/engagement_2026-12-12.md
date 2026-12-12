@@ -406,3 +406,18 @@ gem brings the boss's threats out a round sooner, which is what makes it bite. T
 
 The extra gem alone moved the low point two points; with the bigger bias the boss fights are where Nightmare runs are
 decided again, without fewer runs won. The 5-star road was re-checked over the whole roster (94.8% won): no change.
+
+## Round 19: smarter plain fights
+
+| Undercity (3 stars, level 15) | Encounter rounds | Low point | Choices | Won by round 3 | Runs won |
+|---|---|---|---|---|---|
+| Before (Normal AI) | 4.9 probe / 4.7 whole roster | 93% | 8.1 | 36% | 95.1% whole roster |
+| After (Hard AI) | 5.2 probe / 5.0 whole roster | 91% | 8.8 | 33% | 94.8% whole roster |
+
+Plain fights on 3-star roads were the softest part of a run: more Nexus, Power or gems had only made them a little
+longer or shorter (rounds 6 and 14). An enemy that plays well does both: it blocks and trades, so fights last longer
+and ask more of your turns, and it hits harder without a stat change. Encounters after a road's first two wins now
+play Hard AI on 3-star roads and harder, until the run is past the threat top (5-star road at max stars), where
+overflow already grows them; Hard there took 5 more of 72 probe runs and made fights no longer. Nightmares and the
+1- and 2-star roads are unchanged.
+

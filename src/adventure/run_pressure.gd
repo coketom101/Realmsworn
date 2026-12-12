@@ -139,6 +139,12 @@ const FIRST_ROAD_BELOW = 2
 static func first_road(run) -> bool:
 	return float(run.adventure().get("difficulty", 1)) < FIRST_ROAD_BELOW and not run.adventure().get("nightmare", false)
 
+# Plain fights on 3-star roads and harder (engagement round 19): until the run is past the threat top (where
+# overflow already grows them), encounters after the road's first wins play Hard AI. Undercity at level 15, 3 stars:
+# fights 4.9 -> 5.2 rounds, your low point 93% -> 91%, 8.1 -> 8.8 choices a battle. More Nexus, Power or gems had
+# only made these fights longer or shorter without biting (rounds 6 and 14). Past the threat top (5-star road, max
+# stars) Hard encounters took 5 more probe runs of 72 and fights no longer, so they stay Normal there.
+const ENCOUNTER_HARD_BELOW = 0.5
 static func ai_floor(run, node_type: String) -> String:
 	if node_type == "boss":
 		return "hard" if overflow(run) >= float(table(run)["hard_boss"]) else "normal"
@@ -147,7 +153,9 @@ static func ai_floor(run, node_type: String) -> String:
 	# encounters: Normal once you have won ENCOUNTER_AFTER battles (the road's first fights stay gentle)
 	if first_road(run):
 		return ""
-	return "normal" if int(run.state.get("stats", {}).get("wins", 0)) >= ENCOUNTER_AFTER else ""
+	if int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER:
+		return ""
+	return "hard" if hard_elite(run) and overflow(run) < ENCOUNTER_HARD_BELOW else "normal"
 
 # Adds the pressure to an enemy block built by AdventureRun.encounter_config (node_type: the stop's type; an event's
 # own fight counts as an encounter).

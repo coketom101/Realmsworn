@@ -36,3 +36,21 @@ func test_xp_currency_tiles():
 	check(t.map(func(x): return x[2]) == ["Fragments", "Stardust", "Embers"], "order and names (%s)" % str(t))
 	check(t[0][1] == 22 and t[0][0] == "shard", "amount and icon")
 	completed = true
+
+func test_draft_deck_curve_counts_the_deck():
+	# UI pass 43: the PC draft page shows the deck so far as a mana curve (built here directly: outside the tree
+	# the page has no height, so show_draft leaves it out)
+	var ui = make_ui(9)
+	ui.start_mode("base:mode_draft", "base:champ_mirela", 9)
+	for i in range(4):
+		ui.run.draft_pick(i % 3)
+	var box = VBoxContainer.new()
+	ui.adventure_ui._rewards_part()._draft_curve(box)
+	var curve = box.find_child("ManaCurve", true, false)
+	check(curve != null, "a mana curve")
+	if curve != null:
+		var n = curve.totals().reduce(func(a, b): return a + b, 0)
+		check(n == ui.run.state["deck"].size() and n > 0, "one count a card in the deck (%d of %d)" % [n, ui.run.state["deck"].size()])
+	box.free()
+	ui.free()
+	completed = true

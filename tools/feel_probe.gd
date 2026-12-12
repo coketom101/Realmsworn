@@ -207,6 +207,8 @@ func _process(_delta):
 		stats["hitch"].append(frame_ms)
 		if frame_ms > 50:
 			stats["slow_frames"] += 1
+			if verbose and frame_ms > 100 and ui.game != null:
+				print("  very slow: history %d (last %s), sounds %s, screen %s" % [ui.game.history.size(), str(ui.game.history.slice(-2)), str(ui.sound.played), ui.screen])
 			if verbose:
 				print("slow frame %.0f ms: %d frames after the last redraw, battle %d, round %d, plan %s, nodes %d, time scale %.2f, phase %s" % [frame_ms, Engine.get_process_frames() - last_render_frame, seed_i, ui.game.round_num if ui.game != null else -1, str(ui.last_fx_plan.map(func(x): return x["anim"]).slice(0, 12)), Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Engine.time_scale, ui.game.phase if ui.game != null else "-"])
 	var g = ui.game

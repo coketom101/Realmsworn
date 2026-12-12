@@ -708,7 +708,7 @@ func _controls(v):
 		("this device has one" if device else "none found on this device"))
 	_choices(v, "Long-press time", "long_press", SettingsModel.CHOICES["long_press"])
 	_hint(v, "How long to hold a finger on a card or button to see its details instead of playing it.")
-	_toggle(v, "vibrate", "Vibrate", "A short buzz when a long-press opens card details (phones only).")
+	_toggle(v, "vibrate", "Vibrate", "A short buzz when a long-press opens card details, and on big hits in battle (phones only).")
 	_choices(v, "Tapping a card in your hand", "hand_tap", SettingsModel.CHOICES["hand_tap"])
 	_hint(v, "With the touch layout: Show the full card opens it big with every keyword explained and a Play button (drag a card onto the table to play it at once). Play the card plays or picks it straight away, as a mouse click does.")
 

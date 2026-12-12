@@ -4889,6 +4889,13 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   0.1 s after every redraw so chosen passes went early too; that put the AI's cost (115 ms on a battle's first choice)
   in the middle of the animations, so it was dropped. The probe's verbose enemy-gap line now names the round and the
   moves before it.
+- Round 18 (phone haptics): the phone only buzzed when a long-press opened card details. Now every battle screen
+  shake (heavy landings, big blows, Nexus hits, level-ups, the finishing blow) also buzzes, 10-55 ms and stronger for
+  a bigger shake (src/ui/haptics.gd, called from BattleFx._quake, so it also works with Screen shake off). It is under
+  the existing Settings > Controls "Vibrate"; never on PC; buzzes closer than 90 ms merge and none play while the
+  board fast-forwards. Also checked 2x/3x with the probe after rounds 14-17: no cut animations (waits median 1.05 s /
+  0.74 s). A spell cast costs about 50 ms more than a plain redraw on the software renderer (every cast, not a one-off);
+  left alone. The probe's verbose mode names the moves behind frames over 100 ms.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

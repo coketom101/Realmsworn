@@ -1329,6 +1329,7 @@ func apply_settings():
 	BattleFx.speed = SettingsModel.anim_speed(settings) * SettingsModel.battle_speed(settings)
 	BattleFx.readable = SettingsModel.battle_speed(settings) <= 1.0   # 1x: longer holds so each play can be read
 	BattleFx.shake = SettingsModel.value(settings, "screen_shake") and not UITheme.reduced_motion
+	BattleFx.Haptics.on = bool(SettingsModel.value(settings, "vibrate")) and OS.has_feature("mobile")
 	BattleFx.flashes = SettingsModel.value(settings, "flashes")
 	KeywordFx.level = effects_level()
 	CardWidget.lane_text = SettingsModel.value(settings, "lane_text")

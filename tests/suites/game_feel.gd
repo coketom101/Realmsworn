@@ -196,3 +196,12 @@ func test_screens_crossfade_only_in_the_running_game():
 	check(node.get_node_or_null("LeavingPage") == null, "no fading copy of it")
 	ui.free()
 	completed = true
+
+func test_the_round_banner_is_read_before_it_has_faded():
+	const BattleFx = preload("res://src/ui/battle_fx.gd")
+	var plan = [{"anim": "round", "at": 0.0}, {"anim": "mana", "at": 0.2}]
+	check(BattleFx.duration(plan) >= BattleFx.ROUND_BANNER, "the banner plays in full")
+	check(is_equal_approx(BattleFx.core_duration(plan), BattleFx.ROUND_READ), "the enemy waits only until it has been read")
+	var with_cast = plan + [{"anim": "cast", "at": 0.5}]
+	check(BattleFx.core_duration(with_cast) == BattleFx.duration([with_cast[2]]), "a longer main action still counts in full")
+	completed = true

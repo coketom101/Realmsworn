@@ -12,6 +12,11 @@ const DeckBanner = preload("res://src/ui/deck_banner.gd")
 const RegionArt = preload("res://src/content/region_art.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 
+# A ranked foe's half gets a stamp over its name that slams down after the diamond (game feel round 7, from the
+# engagement thread: elites got tougher and their arrival looked like any battle's).
+const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")]}
+const STAMP_AT = 1.0      # seconds into the intro the stamp lands (the cards have risen by then)
+const STAMP_FALL = 0.2
 const HOLD = 5.0          # astralab starts leaving after about five seconds
 const LEAVE = 0.75
 
@@ -26,6 +31,8 @@ var first_pill = null
 var seam = null
 var diamond = null
 var _leaving = false
+var stamp = null          # the ELITE / BOSS stamp on a ranked foe's half (null for a plain battle)
+var _shake = null
 var _ui = null            # the game (main.gd), for its sounds
 
 # What each side shows. info = {"names": [a, b], "decks": [id, id]} as Play local sets main.intro, or
@@ -71,8 +78,10 @@ static func plan(db, info: Dictionary, first_side: int) -> Array:
 		if picture == "" and not champs.is_empty():
 			picture = db.art_file(champs[0])
 		var nm = str(given.get("name", info.get("names", ["Player 1", "Player 2"])[side]))
+		var rank = str(given.get("kind", ""))
 		out.append({"name": nm, "deck": str(given.get("label", deck.get("name", deck_id))),
-			"champions": champs, "regions": regions, "picture": picture, "first": side == first_side})
+			"champions": champs, "regions": regions, "picture": picture, "first": side == first_side,
+			"rank": rank if RANKS.has(rank) else ""})
 	return out
 
 func setup(ui, info: Dictionary, first_side: int) -> Control:
@@ -157,6 +166,17 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 			cn.position = Vector2((ch_w - name_w) / 2.0, ch_h + 6)
 			side_cards.append(holder)
 		cards.append(side_cards)
+		if sides[s]["rank"] != "":
+			var r = RANKS[sides[s]["rank"]]
+			stamp = Stamp.new()
+			stamp.name = "RankStamp"
+			stamp.text = r[0]
+			stamp.colour = r[1]
+			stamp.size = Vector2(220, 46)
+			stamp.pivot_offset = stamp.size / 2.0
+			stamp.position = Vector2(cx - 110, max(8.0, h * 0.20 - 58))
+			stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			half.add_child(stamp)
 		if sides[s]["first"]:
 			first_pill = Pill.new()
 			first_pill.name = "GoesFirst"
@@ -213,11 +233,29 @@ func play():
 		first_pill.modulate.a = 0.0
 		t.tween_property(first_pill, "modulate:a", 1.0, 0.2).set_delay(1.5)
 		Motion.prop(t, first_pill, "scale", Vector2(0.6, 0.6), Vector2.ONE, 0.45, Motion.OVERSHOOT, 1.5)
+	var cues = [[0.0, "vs_whoosh"], [0.45, "vs_impact"], [0.8, "rise"], [1.5, "kw_pop"]]
+	if stamp != null:
+		# the rank stamp falls from big onto the half, which jolts under it, with the heaviest thud
+		stamp.modulate.a = 0.0
+		t.tween_property(stamp, "modulate:a", 1.0, STAMP_FALL * 0.5).set_delay(STAMP_AT - STAMP_FALL)
+		t.tween_property(stamp, "scale", Vector2.ONE, STAMP_FALL).from(Vector2.ONE * 2.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).set_delay(STAMP_AT - STAMP_FALL)
+		t.tween_callback(_jolt.bind(stamp.get_parent())).set_delay(STAMP_AT)
+		cues.append([STAMP_AT, "land_3"])
 	# sounds: the halves sweep in, the diamond lands, the cards rise, GOES FIRST pops
-	for cue in [[0.0, "vs_whoosh"], [0.45, "vs_impact"], [0.8, "rise"], [1.5, "kw_pop"]]:
+	for cue in cues:
 		t.tween_callback(_sfx.bind(cue[1])).set_delay(cue[0])
 	# its own timer: the 7 s picture zoom in the tween above must not hold the exit back
 	create_tween().tween_callback(leave.bind(false)).set_delay(HOLD)
+
+# The stamped half shakes a few pixels and settles back where it was.
+func _jolt(half):
+	if not is_instance_valid(half) or _leaving:
+		return
+	var home = half.position
+	_shake = create_tween()
+	for k in [Vector2(9, 5), Vector2(-7, -3), Vector2(4, 2), Vector2(-2, -1)]:
+		_shake.tween_property(half, "position", home + k, 0.045)
+	_shake.tween_property(half, "position", home, 0.06)
 
 # How wide a picture's name may be: alone it may reach well past its picture, in a row it stops short of the
 # next name.
@@ -235,6 +273,8 @@ func leave(hurry: bool):
 			queue_free()
 		return
 	_leaving = true
+	if _shake != null and _shake.is_valid():
+		_shake.kill()
 	_sfx("vs_whoosh")
 	var w = size.x
 	var d = 0.3 if hurry else LEAVE
@@ -341,3 +381,24 @@ class Pill extends Control:
 		var fs = 12
 		var tw = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		draw_string(f, Vector2((size.x - tw) / 2.0, size.y / 2.0 + fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f0d58a"))
+
+# ELITE / BOSS: a dark plate edged and lettered in the rank's colour, a glow behind it, between two short rules.
+class Stamp extends Control:
+	var text = ""
+	var colour = Color.WHITE
+	func _draw():
+		var box = StyleBoxFlat.new()
+		box.bg_color = Color(0.05, 0.03, 0.06, 0.88)
+		box.border_color = colour
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(4)
+		box.shadow_color = Color(colour, 0.45)
+		box.shadow_size = 14
+		draw_style_box(box, Rect2(Vector2.ZERO, size))
+		var y = size.y / 2.0
+		draw_line(Vector2(10, y), Vector2(34, y), Color(colour, 0.7), 2.0)
+		draw_line(Vector2(size.x - 34, y), Vector2(size.x - 10, y), Color(colour, 0.7), 2.0)
+		var f = UITheme.display(700, 6)
+		var fs = 26
+		var tw = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(f, Vector2((size.x - tw) / 2.0, y + fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, colour.lightened(0.2))

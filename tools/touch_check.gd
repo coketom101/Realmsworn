@@ -75,8 +75,14 @@ func shot(name):
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	root.get_texture().get_image().save_png(out_dir.path_join(name))
 
+var ring_fill = -1.0   # most of the long-press ring seen filled while the finger is held (step 2's wait)
+
 func _process(_delta):
 	frame += 1
+	if step == 2 and ui.touch_input.ring != null and is_instance_valid(ui.touch_input.ring):
+		if ring_fill < 0.6 and ui.touch_input.ring.progress >= 0.6:
+			shot("touch_ring.png")
+		ring_fill = max(ring_fill, ui.touch_input.ring.progress)
 	if frame < wait_until:
 		return false
 	match step:
@@ -107,6 +113,8 @@ func _process(_delta):
 			wait_until = frame + 45   # ~0.75 s at 60 fps: past LONG_PRESS
 		2:
 			check(is_instance_valid(ui.inspect_panel) and ui.inspect_panel.visible, "a long-press shows the enlarged card")
+			check(ring_fill > 0.3, "a ring fills round the held finger before the long-press opens (filled %.2f)" % ring_fill)
+			check(ui.touch_input.ring == null, "the ring is gone once the long-press has opened")
 			shot("touch_battle.png")
 			touch(card.get_global_rect().get_center(), false)
 			wait_until = frame + 3

@@ -26,6 +26,7 @@ var seed_i = 0
 var started = 0.0
 var my_since = -1.0      # when the battle last became yours (input open), -1 while it is not
 var my_moved_at = -1.0   # when you last moved
+var since_move = []      # (verbose) what each redraw since your last move animated
 var last_hist = 0
 var last_render = 0
 var last_render_frame = 0
@@ -163,6 +164,8 @@ func _process(_delta):
 			last_enemy_at = -1.0
 			if my_moved_at > 0.0:
 				stats["wait"].append(now - my_moved_at)
+				if verbose and now - my_moved_at > 3.0:
+					print("long wait %.2f s, round %d: %s" % [now - my_moved_at, g.round_num, " | ".join(since_move)])
 		if now - my_since >= think:
 			_move(now)
 	else:
@@ -178,6 +181,7 @@ func _move(now):
 		stats["cut_s"].append(left - cap)
 	stats["moves"] += 1
 	my_moved_at = now
+	since_move.clear()
 	my_since = -1.0
 	after_move = now
 	if g.phase == "mulligan":
@@ -203,6 +207,8 @@ func _check_render():
 			if BattleFx.duration([st]) >= total - 0.01:
 				ender = str(st["anim"])
 		stats["enders"][ender] = stats["enders"].get(ender, 0) + 1
+		if verbose and my_moved_at > 0.0:
+			since_move.append("%.1f: %.2fs %s" % [_now() - my_moved_at, total, ",".join(plan.map(func(st): return str(st["anim"])).slice(0, 6))])
 		stats["lengths"].append(total)
 		# the tail: how much of the plan is only small after-touches (mana gems, keyword pops, units sliding home)
 		var core = BattleFx.core_duration(plan)

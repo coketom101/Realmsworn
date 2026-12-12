@@ -156,6 +156,37 @@ class RoundPortrait extends Button:
 
 # ---------- stop preview ----------
 
+# Opening motion for the map's stop cards (game feel round 6: they popped in with no easing). `kind` "slide"
+# brings a side panel in from the right, "sheet" an upright sheet up from below, "pop" grows a small card from its
+# foot (the stop under it); the veil fades in under all three. Skipped outside the tree, with reduced motion and
+# with effects off. The panel's own offsets end where its layout put them.
+const OPEN_TIME = 0.2
+const SLIDE_BY = 48.0
+static func ease_in(ui, veil, panel, kind):
+	if not is_instance_valid(veil) or not veil.is_inside_tree() or UITheme.reduced_motion:
+		return
+	if ui != null and ui.has_method("effects_level") and ui.effects_level() == "off":
+		return
+	var t = veil.create_tween().set_parallel(true)
+	veil.modulate.a = 0.0
+	t.tween_property(veil, "modulate:a", 1.0, OPEN_TIME * 0.7)
+	if not is_instance_valid(panel):
+		return
+	match kind:
+		"slide", "sheet":
+			var a = "offset_left" if kind == "slide" else "offset_top"
+			var b = "offset_right" if kind == "slide" else "offset_bottom"
+			var a0 = float(panel.get(a))
+			var b0 = float(panel.get(b))
+			panel.set(a, a0 + SLIDE_BY)
+			panel.set(b, b0 + SLIDE_BY)
+			t.tween_property(panel, a, a0, OPEN_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			t.tween_property(panel, b, b0, OPEN_TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_:
+			panel.pivot_offset = Vector2(panel.size.x * 0.5, panel.size.y)
+			panel.scale = Vector2.ONE * 0.88
+			t.tween_property(panel, "scale", Vector2.ONE, OPEN_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
 # A panel in the middle of the map saying what waits at a battle stop, with its go button (when you can go there)
 # and Close. screens: the AdventureScreens; n: the stop; can_go: it is open.
 # The enemy panel (Thomas, 2026-12-08, PoC's flow): a tall panel down the right of the map with the enemy's painting

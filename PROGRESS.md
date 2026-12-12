@@ -4779,6 +4779,30 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   tools/drag_check.gd waits for a held redraw before its checks; drag_check mouse/touch/phone, hand_drag_check and
   touch_check all 0 failures.
 
+## Game feel toward 10, rounds 5-7 (2026-12-12)
+- Round turnovers: BattleFx.core_duration counts a "round" banner only until it has been read (ROUND_READ 1.1 s of
+  its 1.7 s); the enemy moves READ_BEAT after that and the banner's fade is fast-forwarded with the board's tail.
+  Probe at 1x (3 seeds): longest wait 5.7 -> 4.7 s, 90th 4.1 -> 4.0 s. tools/feel_probe.gd verbose lists waits over 3 s
+  with every redraw since your move.
+- Ideas from the UI thread: a long-press on a phone showed nothing until the hover card opened. A ring now fills round
+  the finger (src/ui/press_ring.gd; TouchInput shows it after RING_DELAY 0.12 s on anything a long-press opens, fills
+  it over the press time, pops it when the press fires and fades it when the finger moves, lifts or a second finger
+  lands). tools/touch_check.gd checks it with a real finger and saves touch_ring.png.
+- A first tap on a reward eases the others down and flashes the chosen one (RewardFeel.mark_pick, 0.16 s; it was an
+  instant recolour). The map's stop cards ease in (AdventureFeel.ease_in: the enemy panel slides from the right, the
+  upright sheet rises, the TRAVEL card grows from its foot, the veil fades in). A hub section that keeps its screen
+  (Settings tabs, Battles sections) fades its content in beside the section list (MenuScreens.hub_key, HUB_FADE),
+  as moves to another screen already crossfade. All skip reduced motion, effects off and tests (outside the tree).
+  stop_popup_check (PC, phone), reward_tap_check and touch_check: 0 failures. Tests tests/suites/game_feel_moments.gd.
+- Round 7, ideas from the engagement thread: a ranked foe's half of the VS intro gets an ELITE or BOSS stamp that
+  slams down after the diamond (VsIntro.RANKS/Stamp, plan "rank" from the side's kind; the half jolts, land_3 thud).
+  A boss turning into its second phase now sounds (BattleJuice.sound_times "phase": land_3 slam, vs_impact gong as the
+  banner lands) and the music dips under it and swells back (MusicPlayer.duck on its own MusicDuck bus, so the
+  crossfade tweens are untouched; battle_screen._duck_for_phase). A win by round 3 adds a SWIFT VICTORY feat
+  ("Won in round n", BattleJuice.SWIFT_ROUND) to the result screen after FLAWLESS. The experience page's level line
+  counts up with the bar (it showed the new level before the fill reached it), pops on each level crossed
+  (XpFill.on_level), and the LEVEL/MASTERY REACHED lines land when the bar is full (XpFill.on_done).
+
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >
   Sound's credits line and the Tutorial page's "Start over" note. They now take the row's width.

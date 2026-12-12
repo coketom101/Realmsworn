@@ -530,8 +530,18 @@ static func focus_steps(steps, struck_by_blows = {}) -> Array:
 # doesn't wait for them at full speed (main._ai_step fast-forwards what is left; game feel, 2026-12-12).
 const TAIL_ANIMS = ["settle", "mana", "kw", "gem", "token", "refill"]
 
+# The round banner reads in ROUND_READ; its last part (fading away) is an after-touch too (game feel round 5: two
+# round banners back to back, each waited out in full, made the longest waits for your turn, up to 5.7 s at 1x).
+const ROUND_READ = 1.1
+
 static func core_duration(steps):
-	return duration(steps.filter(func(st): return not TAIL_ANIMS.has(str(st["anim"]))))
+	var end = 0.0
+	for st in steps:
+		var anim = str(st["anim"])
+		if TAIL_ANIMS.has(anim):
+			continue
+		end = max(end, float(st["at"]) + min(ROUND_READ, ROUND_BANNER) if anim == "round" else duration([st]))
+	return end
 
 static func duration(steps):
 	var end = 0.0
@@ -967,6 +977,13 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				else:
 					Juice.callout(layer, "FLAWLESS", center + Vector2(0, 110), at, Color(0.75, 1.0, 0.95), 40, s.get("punch", false),
 						str(more.get("flawless_reward", "Your Nexus took no damage")), 1.6)
+			"swift":
+				var sub = "Won in round %d" % int(s.get("round", 0))
+				var rs = more.get("banner")
+				if is_instance_valid(rs) and rs.has_method("add_feat"):
+					rs.add_feat("SWIFT VICTORY", sub)
+				else:
+					Juice.callout(layer, "SWIFT VICTORY", center + Vector2(0, 170), at, Color(1.0, 0.85, 0.45), 36, s.get("punch", false), sub, 1.4)
 			"reveal":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))

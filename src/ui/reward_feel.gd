@@ -30,6 +30,33 @@ static func grow(kind, count, room: Vector2, base: Vector2) -> float:
 const TAKE_POP = 0.14
 const TAKE_FLY = 0.48
 
+# A first tap chooses a reward (game feel round 6: it used to snap): the others sink to DIM over PICK_TIME and the
+# chosen one flashes bright and settles, so the choice reads as a move rather than a recolour.
+const PICK_TIME = 0.16
+const DIM = Color(0.55, 0.57, 0.68)
+const PICK_FLASH = Color(1.35, 1.3, 1.1)
+
+static func mark_pick(faces, i):
+	for j in range(faces.size()):
+		var f = faces[j]
+		if not is_instance_valid(f):
+			continue
+		var goal = Color.WHITE if j == i else DIM
+		if not f.is_inside_tree() or UITheme.reduced_motion:
+			f.modulate = goal
+			continue
+		if f.has_meta("pick_tween"):
+			var old = f.get_meta("pick_tween")
+			if old is Tween and old.is_valid():
+				old.kill()
+		var t = f.create_tween()
+		if j == i:
+			t.tween_property(f, "modulate", PICK_FLASH, PICK_TIME * 0.4).set_ease(Tween.EASE_OUT)
+			t.tween_property(f, "modulate", goal, PICK_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		else:
+			t.tween_property(f, "modulate", goal, PICK_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		f.set_meta("pick_tween", t)
+
 static func take_away(ui, w) -> Variant:
 	if not is_instance_valid(w) or not w.is_inside_tree() or not is_instance_valid(ui) or not ui.is_inside_tree():
 		return null
@@ -39,6 +66,8 @@ static func take_away(ui, w) -> Variant:
 		return null
 	if ui.has_method("_hide_inspect"):
 		ui._hide_inspect()
+	if w.has_meta("pick_tween") and w.get_meta("pick_tween") is Tween and w.get_meta("pick_tween").is_valid():
+		w.get_meta("pick_tween").kill()   # a quick second tap: the pick flash must not fight the flight's light
 	if w.has_method("stop_lift"):
 		w.stop_lift()   # a hand-style hover lift would tween it back to its old place on the page
 	if "lift_home" in w:
@@ -328,6 +357,8 @@ class XpFill extends Control:
 	var badge_offset = 0   # the badge shows level + this (Mastery ranks start at 0)
 	var up_word = "LEVEL UP!"
 	var tint = UITheme.GOLD
+	var on_level = Callable()   # called with the new level each time the fill crosses one (the page's name line follows)
+	var on_done = Callable()    # called once when the fill ends (the page shows what was reached)
 	var _seg = 0
 	var _t = 0.0
 	var _flash = 0.0
@@ -397,6 +428,8 @@ class XpFill extends Control:
 				level = int(s["level"]) + 1
 				if sound.is_valid():
 					sound.call(level_sound)
+				if on_level.is_valid():
+					on_level.call(level)
 			_seg += 1
 			if _seg >= segments.size():
 				_done = true
@@ -404,6 +437,8 @@ class XpFill extends Control:
 				value = float(last["to"]) * 1000.0
 				if count_label != null:
 					count_label.text = "+%d XP" % gained
+				if on_done.is_valid():
+					on_done.call()
 			else:
 				value = float(segments[_seg]["from"]) * 1000.0
 		queue_redraw()

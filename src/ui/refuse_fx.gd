@@ -28,6 +28,16 @@ static func words(reason: String, short_of_mana: bool) -> String:
 		return "ALREADY IN PLAY"
 	return r.trim_suffix(".").to_upper()
 
+# The prompt line beside the plate: for a mana shortfall it adds what the plate can't say (what you have), instead
+# of repeating "Not enough mana" (UI pass 55, from the game feel thread); other reasons keep their sentence.
+static func prompt(game, p: int, i: int) -> String:
+	var c = game.card(game.players[p]["hand"][i])
+	if game.can_afford(p, c):
+		return str(game.why_not_playable(p, i))
+	var have = int(game.players[p]["mana"])
+	var spell = int(game.players[p]["spell_mana"]) if c["type"] in game.SPELL_MANA_TYPES else 0
+	return "%s costs %d. You have %d%s." % [c["name"], int(game.play_cost(p, c)), have + spell, " with spell mana" if spell > 0 else ""]
+
 # Plays the refusal on hand card `card` (a CardWidget in the tree). mana: your mana widget to flash, or null.
 # layer: a full-screen Control to float the words on (the battle page).
 static func play(card: Control, text: String, mana, layer: Control):

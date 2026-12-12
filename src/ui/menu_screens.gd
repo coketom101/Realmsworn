@@ -1136,19 +1136,7 @@ func _champion_nav(cols, id):
 	info.add_theme_constant_override("separation", 2)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(info)
-	var lvl = prog().level(id)
-	var xp = prog().xp_progress(id)
-	var lv_label = ui._add_label(info, "LEVEL %d" % lvl, 18)
-	UITheme.heading(lv_label, 18, Color.WHITE, 2, 800).name = "ChampionLevel"
-	lv_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	var bar = ProgressBar.new()
-	bar.name = "XpBar"
-	bar.max_value = max(1, xp[1])
-	bar.value = xp[0] if xp[1] > 0 else 1
-	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 8)
-	bar.tooltip_text = "Max level" if xp[1] == 0 else "%d / %d XP to the next level" % [xp[0], xp[1]]
-	info.add_child(bar)
+	_level_line(info, id)
 	var srow = HBoxContainer.new()
 	srow.add_theme_constant_override("separation", 6)
 	info.add_child(srow)
@@ -1221,19 +1209,7 @@ func _champion_page_upright(page, id, keep_detail):
 	info.add_theme_constant_override("separation", 4)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(info)
-	var lvl = prog().level(id)
-	var xp = prog().xp_progress(id)
-	var lv_label = ui._add_label(info, "LEVEL %d" % lvl, 18)
-	UITheme.heading(lv_label, 18, Color.WHITE, 2, 800).name = "ChampionLevel"
-	lv_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	var bar = ProgressBar.new()
-	bar.name = "XpBar"
-	bar.max_value = max(1, xp[1])
-	bar.value = xp[0] if xp[1] > 0 else 1
-	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 8)
-	bar.tooltip_text = "Max level" if xp[1] == 0 else "%d / %d XP to the next level" % [xp[0], xp[1]]
-	info.add_child(bar)
+	_level_line(info, id)
 	var srow = HBoxContainer.new()
 	srow.add_theme_constant_override("separation", 6)
 	info.add_child(srow)
@@ -2628,6 +2604,39 @@ func tournament():
 	return tournament_screen
 
 # astralab keeps its list pages in one centred column (about two thirds of a wide screen).
+# The champion's level and XP bar beside its portrait (champion page and its side column). Past the last level the
+# bar fills toward the next Mastery rank in violet, with "MASTERY n" under it (UI pass 55, from the engagement
+# thread: a full gold "Max level" bar said nothing while Mastery XP was being earned).
+func _level_line(info, id):
+	var xp = prog().xp_progress(id)
+	var lv_label = ui._add_label(info, "LEVEL %d" % prog().level(id), 18)
+	UITheme.heading(lv_label, 18, Color.WHITE, 2, 800).name = "ChampionLevel"
+	lv_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var mp = prog().mastery_progress(id)
+	var bar = ProgressBar.new()
+	bar.name = "XpBar"
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 8)
+	if int(xp[1]) == 0 and int(mp[1]) > 0:
+		bar.max_value = int(mp[1])
+		bar.value = int(mp[0])
+		var fill = StyleBoxFlat.new()
+		fill.bg_color = MASTERY_TONE
+		fill.set_corner_radius_all(3)
+		bar.add_theme_stylebox_override("fill", fill)
+		var rank = int(prog().mastery(id))
+		bar.tooltip_text = "Mastery %d: %d / %d XP to the next rank" % [rank, int(mp[0]), int(mp[1])]
+		info.add_child(bar)
+		var ml = ui._add_label(info, "MASTERY %d" % rank, 11)
+		ml.name = "ChampionMastery"
+		ml.autowrap_mode = TextServer.AUTOWRAP_OFF
+		UITheme.heading(ml, 11, MASTERY_TONE, 2, 800)
+		return
+	bar.max_value = max(1, xp[1])
+	bar.value = xp[0] if xp[1] > 0 else 1
+	bar.tooltip_text = "Max level" if xp[1] == 0 else "%d / %d XP to the next level" % [xp[0], xp[1]]
+	info.add_child(bar)
+
 func centred_column(page, most = 1240.0) -> VBoxContainer:
 	var centre = HBoxContainer.new()
 	centre.size_flags_vertical = Control.SIZE_EXPAND_FILL

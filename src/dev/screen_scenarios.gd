@@ -533,11 +533,13 @@ func screenshot_setup(scenario):
 			var first = ui.run.available_nodes()
 			if not first.is_empty() and ui.is_inside_tree():
 				ui.get_tree().create_timer(0.3).timeout.connect(ui.adventure_ui.open_stop_popup.bind(first[0]))
-		"map_preview", "map_drawer":
-			# the map with a battle's preview open, or with the run panel's drawer open
+		"map_preview", "map_preview_elite", "map_drawer":
+			# the map with a battle's preview open (an elite's for map_preview_elite, UI pass 55), or with the run
+			# panel's drawer open
 			screenshot_setup("map")
-			if scenario == "map_preview":
-				var battles = ui.run.adventure()["nodes"].filter(func(n): return n["type"] in ["encounter", "elite", "boss"] and not ui.run.is_hidden(n))
+			if scenario != "map_drawer":
+				var kinds = ["elite"] if scenario == "map_preview_elite" else ["encounter", "elite", "boss"]
+				var battles = ui.run.adventure()["nodes"].filter(func(n): return n["type"] in kinds and not ui.run.is_hidden(n))
 				if not battles.is_empty():
 					ui.adventure_ui.open_stop_preview(battles[0]["id"])
 			else:

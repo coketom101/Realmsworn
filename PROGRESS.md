@@ -5005,3 +5005,10 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   ghost_count: up to ZONE_PLACES 6 with the cards; the first shows a +, gold while the zone is being filled; a click
   aims the picker there) instead of a box saying "Empty". Tests tests/suites/ui_pass_68.gd; scroll_check
   sandbox_setup 0 problems in 4 layouts.
+
+## UI pass toward 10, part 69 (2026-12-12)
+- Upright phone section strips (SideNav._strip for hubs and the adventure options, the upright champion page's
+  ChampionNav) are even tab bars: SideNav.strip_tab centres the words, closes their letters up a step, lets the tabs
+  of each line share its width and marks the open one with a gold line under it instead of the column's left bar.
+  The adventure options' five tabs now fit one line (Options sat alone on a second). Tests
+  tests/suites/ui_pass_69.gd; upright scroll_check of 31 hub/champion/settings pages 0 problems.

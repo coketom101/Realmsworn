@@ -77,6 +77,9 @@ func show(page):
 		sum_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not h.runs.is_empty():
 		var cb = ui._add_button(row, "Sure? Clear all" if confirm_clear else "Clear", clear)
+		UITheme.chip(cb, false)   # (a small chip like the filters: a full button sat alone on its own line, UI pass 54)
+		cb.custom_minimum_size = Vector2(0, 28)
+		cb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		cb.add_theme_font_override("font", ThemeDB.fallback_font)
 		cb.add_theme_font_size_override("font_size", 12)
 		if confirm_clear:

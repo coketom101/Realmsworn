@@ -199,12 +199,30 @@ static func show(ui):
 		for l in lines:
 			var row = HBoxContainer.new()
 			row.add_theme_constant_override("separation", 12)
-			list.add_child(row)
-			var tag = ui._add_label(row, l[0], 12)
-			UITheme.heading(tag, 12, l[2], 2, 800)
-			tag.custom_minimum_size.x = 156
-			tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-			var text = ui._add_label(row, l[1], 14, UITheme.TEXT)
+			var holder = row
+			if moment(str(l[0])):   # an unlock is a moment: the row sits on a gold plate (UI pass 56)
+				holder = PanelContainer.new()
+				holder.name = "XpMoment"
+				var mb = StyleBoxFlat.new()
+				mb.bg_color = Color(0.16, 0.12, 0.04, 0.7)
+				mb.border_color = Color(UITheme.GOLD, 0.7)
+				mb.set_border_width_all(1)
+				mb.set_corner_radius_all(6)
+				mb.set_content_margin_all(5)
+				holder.add_theme_stylebox_override("panel", mb)
+				holder.add_child(row)
+			list.add_child(holder)
+			var tagbox = HBoxContainer.new()
+			tagbox.add_theme_constant_override("separation", 6)
+			tagbox.custom_minimum_size.x = 176 if not upright else 168
+			tagbox.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+			row.add_child(tagbox)
+			var kind = tag_icon(str(l[0]))
+			if kind != "":
+				tagbox.add_child(StatIcon.make(kind, 15, l[2]))
+			var tag = ui._add_label(tagbox, l[0], 12)
+			UITheme.heading(tag, 12 if not upright else 11, l[2], 2 if not upright else 1, 800)
+			var text = ui._add_label(row, l[1], 14, UITheme.GOLD_BRIGHT if moment(str(l[0])) else UITheme.TEXT)
 			text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# the ways on, bottom centre: the same three the old summary page had
@@ -354,6 +372,22 @@ static func _tile_row(ui, parent, tiles, small := false, flow := false):
 		UITheme.heading(cap, 10 if not small else 9, UITheme.DIM, 2 if not small else 1, 700)
 		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cap.autowrap_mode = TextServer.AUTOWRAP_OFF if not small else TextServer.AUTOWRAP_WORD_SMART
+
+# A small icon for each kind of row on the results list ("" = none), matched on the tag's first word(s).
+const TAG_ICONS = [["WEEKLY CACHE", "spark"], ["LEVEL", "level"], ["MASTERY", "star"], ["RELIC", "relic"],
+	["REWARD SLOT", "relic"], ["REWARDS", "coin"], ["CONVERTED", "shard"], ["RECORDS", "sword"], ["SCORE", "sword"],
+	["LEGEND", "star"], ["UNLOCKED", "lock"], ["NEXT", "level"], ["JOURNEY", "card"], ["WORLD", "gem"],
+	["POWER", "power"], ["TREASURE", "item"], ["FIRST", "coin"], ["ASCENT", "level"], ["CURSES", "skill"],
+	["DUO", "unit"], ["SECRET", "star"], ["MODE", "card"]]
+static func tag_icon(tag: String) -> String:
+	for t in TAG_ICONS:
+		if tag.begins_with(t[0]):
+			return t[1]
+	return ""
+
+# Rows that are moments (a new unlock) get a gold plate.
+static func moment(tag: String) -> bool:
+	return tag.begins_with("UNLOCKED")
 
 # [[tag, text, colour]] for what the run paid: level rewards, currencies, relics found, treasure, first wins,
 # Journey legs and the rest (AdventureScreens.result_lines, the old summary page's list).

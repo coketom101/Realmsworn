@@ -4845,3 +4845,15 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - A tap on a card you can't afford: the prompt says "Troll costs 5. You have 2." (RefuseFx.prompt) instead of
   repeating the NOT ENOUGH MANA plate. tests/suites/game_feel.gd's check follows the new words.
 - New scenario map_preview_elite. Tests tests/suites/ui_pass_55.gd; scroll_check 0 problems in 4 layouts.
+
+## UI pass toward 10, parts 56-57 (2026-12-12, from the engagement thread's review)
+- Results page (XpResults.show): each reward row has an icon by its tag (XpResults.TAG_ICONS / tag_icon) and an
+  UNLOCKED row sits on a gold "XpMoment" plate (XpResults.moment). The WEEKLY CACHE line says ", N more to tier T"
+  when the run reached no new tier (AdventureScreens.result_lines).
+- Home NEXT UP panel (src/ui/next_goals.gd; plan() pure, draw()): quest rewards ready to claim, the quest nearest done
+  (daily/weekly), the champion's XP to the next level or Mastery rank (NextGoals.champion_of: the saved run's
+  champion, else last_champion) and the Weekly Cache's next tier; rows are buttons (NextGoal_<key>) to Quests, the
+  champion page and the cache. Bottom right of the picture panel on PC (4 rows from 900 px high, else 3) and sideways
+  phones (first row only, under the card fan), top of the panel upright (3 rows); it waits while a corner notice
+  (update, art/music offer, tutorial offer) shows (MenuScreens._next_goals).
+- Tests tests/suites/ui_pass_56.gd; scroll_check menu/menu_fresh/xp_results/adventure_end 0 problems in 4 layouts.

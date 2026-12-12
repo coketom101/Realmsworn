@@ -2069,6 +2069,10 @@ func result_lines(result, state, won) -> Array:
 		var vline = "+%d embers" % int(vault["points"])
 		if not vault.get("tiers", []).is_empty():
 			vline += ", tier %d reached!" % int(vault["tiers"][-1])
+		elif ui.has_method("vault"):   # how far to the next tier (UI pass 56: ties the run to the cache page)
+			var v = ui.vault()
+			if v.to_next() > 0:
+				vline += ", %d more to tier %d" % [v.to_next(), v.tier() + 1]
 		out.append(["WEEKLY CACHE", vline, UITheme.GOLD])
 	var mode = result.get("mode", {})
 	if not mode.is_empty():

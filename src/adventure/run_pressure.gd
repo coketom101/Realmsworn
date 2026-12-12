@@ -25,6 +25,12 @@ const OVER = {"stats": 0.4, "power": 0.7, "effects": 0.3, "nexus": 0.6, "max": 1
 # Power bias by stop type, for every run under rules 8 (after the road's first ENCOUNTER_AFTER wins for encounters):
 # enemy units hit harder without lasting longer (Health is untouched), so fights stay short but enemies bite back.
 const BIAS = {"encounter": 1.2, "elite": 1.2, "boss": 1.2}
+# Plain fights on 3-star roads and harder (engagement round 6): a mid-level run met them with six or more powers and
+# won in 4.9 rounds with its Nexus at 93% or better, so the road's many encounters asked little. After the road's
+# first wins their enemies start with one more mana gem again (3-star road low point 93% -> 92%, 5-star 86% -> 83%).
+# A Power bias of 1.1 and 20% more enemy Nexus were tried first: fights ran 0.2 rounds longer and bit no harder.
+# Not in Nightmares (their own growth): there the gem only made fights shorter (4.9 -> 4.6 rounds).
+const ROAD_ENCOUNTER = {"from": 3, "gems": 1}
 const NIGHTMARE_OVER = {"stats": 0.1, "power": 0.5, "effects": 0.1, "nexus": 0.6, "max": 1.5, "hard_boss": 0.6, "boss_bias": 1.25}
 
 static func applies(run) -> bool:
@@ -111,6 +117,9 @@ static func apply(run, enemy: Dictionary, node_type: String):
 		bias *= float(table(run).get("boss_bias", 1.0))
 	if node_type == "encounter" and int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER:
 		bias = 1.0
+	elif node_type == "encounter" and float(run.adventure().get("difficulty", 1)) >= ROAD_ENCOUNTER["from"] \
+			and not run.adventure().get("nightmare", false):
+		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(ROAD_ENCOUNTER["gems"]))
 	if x <= 0.0 and bias == 1.0:
 		return
 	var t = table(run)

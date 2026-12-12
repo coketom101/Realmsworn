@@ -7,7 +7,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 
 const MEDALLION = Vector2(232, 300)   # a power or relic medallion at size 1
-const GROW_MAX = 1.45                 # how much bigger than size 1 the choices may be drawn on a roomy page
+const GROW_MAX = 1.75                 # how much bigger than size 1 the choices may be drawn on a roomy page (1.45 until UI pass 29: a 1080p page had a third of its height to spare)
 const GAP = 34
 const RARITY_COLORS = {"common": Color(0.78, 0.82, 0.9), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 

@@ -584,18 +584,19 @@ func _scene_side_panel(main, title, text, kind, picture):
 	col.add_theme_constant_override("separation", 8 if Host.UITheme.phone_pages else 10)
 	panel.add_child(col)
 	var aw = panel.custom_minimum_size.x - 36
-	if not Host.UITheme.phone_pages:   # phones: the scene behind is the picture (a 600 px page has no height for both)
-		var art = ui.CardWidget.new()
-		art.name = "SceneArt"
-		art.custom_minimum_size = Vector2(aw, round(aw * 0.46))
-		art.size = art.custom_minimum_size
-		art.setup({"art_only": true, "id": title, "kind": kind, "art_file": picture})
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		col.add_child(art)
+	# The scene behind is the picture on every layout (UI pass 29: PC repeated the same painting inside the panel;
+	# the backdrop shows brighter instead, SceneBackdrop.DIM).
 	var h = ui._add_label(col, title.to_upper(), 24)
 	Host.UITheme.heading(h, 24, Host.UITheme.GOLD, 4, 700)
 	h.name = "SceneTitle"
 	h.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var rule = ColorRect.new()   # a thin gold line under the stop's name
+	rule.name = "SceneRule"
+	rule.color = Color(Host.UITheme.GOLD, 0.35)
+	rule.custom_minimum_size = Vector2(min(aw, 220), 1)
+	rule.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(rule)
 	var t = ui._add_label(col, text, 15)
 	t.name = "SceneText"
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

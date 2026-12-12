@@ -189,7 +189,7 @@ func hub_sections(hub) -> Array:
 				{"id": "cards", "title": "Cards", "call": func(): _open_cards("library"), "tip": "Every card with filters, and the deckbuilder",
 					"kids": [{"id": "library", "title": "Library", "call": func(): _open_cards("library")},
 						{"id": "decks", "title": "Deckbuilder", "call": func(): _open_cards("decks")}]},
-				{"id": "cosmetics", "title": "Cosmetics" + ("  (%d new)" % new_looks if new_looks > 0 else ""), "call": show_cosmetics, "name": "CosmeticsButton",
+				{"id": "cosmetics", "title": "Cosmetics", "badge": new_looks, "call": show_cosmetics, "name": "CosmeticsButton",
 					"tip": "Card backs, board themes and Nexus styles your achievements unlock"},
 				{"id": "pets", "title": "Pets", "call": func(): show_pets(), "name": "PetsButton", "tip": "Wear a pet, pet it, and adopt new ones with Pet Treats"},
 				{"id": "treasures", "title": "Treasures", "call": show_treasures, "tip": "Every treasure you won from bosses, and where they level up"},

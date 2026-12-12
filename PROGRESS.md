@@ -4615,3 +4615,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - PC hand: held cards lie side by side with a 6 px gap while the table has the room (battle_board.HAND_PC_GAP); the fixed 116 px step hid half of every name once the 1080p hand grew to ~170 px cards. Phone hands keep their overlap. battle_fit_check 1280x800 and 1920x1080, drag_check and hand_drag_check: 0 failures.
 - End-of-run page (xp_results): the PC rewards list is as tall as its lines up to the room left (XpResults.list_height); a fixed 170 px box cut the last line under a scroll bar above an empty third of the page.
 - Settings: every section (LAYOUT, WINDOW, PERFORMANCE ...) sits on its own framed panel (SettingsScreen._section marks the heading, _group_sections moves the rows that follow into SettingsGroup_<name>); Gameplay splits BATTLES and ADVENTURES. scroll_check of every settings scenario on PC, sideways and upright: 0 problems.
+
+## UI pass toward 10, part 24 (2026-12-12)
+- End-of-run page on phones: the rewards list is as tall as its lines there too (XpResults.list_height takes the layout: PC, sideways, upright, where both columns stack above it); the tag column is 156 px so WEEKLY CACHE no longer pushes its text out of line. scroll_check xp_results PC, sideways and upright: 0 problems.
+- Side lists (SideNav): an entry may carry `badge` (a count): drawn as a small gold disc at the row's right end (SideNav.Badge); the upright strips keep "(n new)" in the words. Collection's Cosmetics uses it ("COSMETICS (11 N..." was cut on phones).
+- Battles > Runs says "1 power", not "1 powers".

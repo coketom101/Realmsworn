@@ -122,7 +122,7 @@ func _row(list, r):
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two lines when the row beside the section list is narrow
 	var tot = r.get("totals", {})
 	var facts = ["%d battle%s won" % [int(r.get("stats", {}).get("wins", 0)), "" if int(r.get("stats", {}).get("wins", 0)) == 1 else "s"],
-		"%d Nexus damage dealt" % int(tot.get("dealt", 0)), "%d powers" % r.get("powers", []).size()]
+		"%d Nexus damage dealt" % int(tot.get("dealt", 0)), "%d power%s" % [r.get("powers", []).size(), "" if r.get("powers", []).size() == 1 else "s"]]
 	if int(r.get("heat", 0)) > 0:
 		facts.append("heat %d" % int(r["heat"]))
 	if typeof(r.get("power")) == TYPE_ARRAY and not r["power"].is_empty():

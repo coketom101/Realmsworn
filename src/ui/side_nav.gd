@@ -48,6 +48,10 @@ static func build(ui, parent, entries, active, active_kid = "") -> Dictionary:
 		var on = str(e["id"]) == str(active)
 		var b = row(ui, list, str(e["title"]), on, e["call"], false)
 		b.name = str(e.get("name", "Section_" + str(e["id"])))
+		if int(e.get("badge", 0)) > 0:
+			b.add_child(Badge.new().setup(int(e["badge"])))
+			for st in ["normal", "hover"]:
+				b.get_theme_stylebox(st).content_margin_right = Badge.ROOM
 		if e.has("tip"):
 			b.tooltip_text = str(e["tip"])
 		if on:
@@ -85,7 +89,7 @@ static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
 	var list = _strip_row(col, "SideNavScroll", "SideNavList")
 	for e in entries:
 		var on = str(e["id"]) == str(active)
-		var b = row(ui, list, str(e["title"]), on, e["call"], false)
+		var b = row(ui, list, str(e["title"]) + ("  (%d new)" % int(e["badge"]) if int(e.get("badge", 0)) > 0 else ""), on, e["call"], false)
 		b.name = str(e.get("name", "Section_" + str(e["id"])))
 		strip_button(b)
 		if e.has("tip"):
@@ -167,3 +171,36 @@ static func row(ui, parent, text, on, callback, kid = false) -> Button:
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("hover_pressed", hover)
 	return b
+
+# A count of new things on a list row (UI pass 24: "COSMETICS (11 NEW)" ran into "..." on a phone): a small gold
+# disc with the number at the row's right end; the strips of an upright phone keep the words in the title instead.
+class Badge extends Control:
+	const ROOM = 34.0   # the row's right margin while it carries one
+	var count = 0
+	func setup(n: int) -> Control:
+		name = "NewBadge"
+		count = n
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		anchor_left = 1.0
+		anchor_right = 1.0
+		anchor_top = 0.5
+		anchor_bottom = 0.5
+		offset_left = -30.0
+		offset_right = -6.0
+		offset_top = -11.0
+		offset_bottom = 11.0
+		tooltip_text = "%d new" % n
+		return self
+	func _draw():
+		var r = Rect2(Vector2.ZERO, size)
+		var sb = StyleBoxFlat.new()
+		sb.bg_color = UITheme.GOLD
+		sb.set_corner_radius_all(int(size.y / 2.0))
+		draw_style_box(sb, r)
+		var f = UITheme.display(800, 0)
+		if f == null:
+			f = ThemeDB.fallback_font
+		var fs = 12
+		var t = str(count) if count < 100 else "99+"
+		var w = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(f, Vector2((size.x - w) / 2.0, size.y / 2.0 + fs * 0.36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#1a1206"))

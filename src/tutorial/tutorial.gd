@@ -25,9 +25,12 @@ static func lessons():
 	return _data().get("lessons", [])
 
 # The words a step (or a guided tip) shows: its "touch" text on a touch screen when it has one, else its "text".
-static func text_of(s, touch = false) -> String:
+static func text_of(s, touch = false, upright = false) -> String:
 	if typeof(s) != TYPE_DICTIONARY:
 		return str(s)
+	# "upright": the words for a phone held upright, whose pages are laid out differently (UI pass 13)
+	if upright and str(s.get("upright", "")) != "" and typeof(s.get("upright")) == TYPE_STRING:
+		return str(s["upright"])
 	if touch and str(s.get("touch", "")) != "":
 		return str(s["touch"])
 	return str(s.get("text", ""))

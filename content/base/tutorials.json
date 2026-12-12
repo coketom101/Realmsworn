@@ -74,6 +74,7 @@
       "steps": [
         {
           "text": "Welcome to the table! Your Nexus is the gold orb on the left and the enemy's is the green one above it: bring theirs to 0 to win. Your mana is the row beside the round ring, under it: one gem in round 1, one more each round, up to 10.",
+          "upright": "Welcome to the table! Your Nexus is the gold orb at the bottom left and the enemy's is the one at the top right: bring theirs to 0 to win. Your mana is the row of gems beside your Nexus: one gem in round 1, one more each round, up to 10.",
           "wait": "continue",
           "point": "mana"
         },
@@ -918,6 +919,7 @@
       "map:start": {
         "text": "This is the adventure map. Your champion walks the road from left to right, and the glowing stops are open. Hover over a stop to see what waits there. Your first stop is a battle: click Training Yard.",
         "touch": "This is the adventure map. Your champion walks the road from left to right, and the glowing stops are open. Hold a finger on a stop to see what waits there. Your first stop is a battle: tap Training Yard.",
+        "upright": "This is the adventure map. Your champion walks the road from the bottom up, and the glowing stops are open. Hold a finger on a stop to see what waits there. Your first stop is a battle: tap Training Yard.",
         "point": "stop:g1"
       },
       "map:g1": {

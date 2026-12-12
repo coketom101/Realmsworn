@@ -1535,8 +1535,10 @@ func _on_give_up():
 # An item offer: the card as it would look with the item, with the item's name and text above it.
 # `beside` (sideways phone rewards, UI pass 10): the item's picture and words stand beside the card instead of
 # above it, so the three cards keep the page's height and line up at the top whatever the words' length.
-func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable", icon_side = 72, beside = false):
+func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable", icon_side = 72, beside = false, words_room = 0.0):
 	var it = db().items[item_id]
+	if beside and words_room > 0.0:
+		return _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, words_room)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
 	var pair = null
@@ -1594,6 +1596,93 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER   # the card keeps its shape when the text above it is wider
 	_hover(b, detail)
 	return b
+
+# Upright phones (UI pass 72): one choice a row, the card on the left and the item on a plate filling the rest of
+# the row (its words had a 200 px column beside the card and a third of the row stood empty). The whole plate takes
+# the tap, like the card.
+const ITEM_PLATE_MAX = 340.0
+const ITEM_PLATE_ICON = 64
+
+func _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, words_room):
+	var pair = HBoxContainer.new()
+	pair.name = "ItemOfferPair"
+	pair.add_theme_constant_override("separation", 10)
+	parent.add_child(pair)
+	var shown = db().with_item(card_id, item_id)
+	shown = shown if shown != "" else card_id
+	var detail = "%s (%s item)\n%s\n\nOn:\n%s" % [it["name"], it.get("rarity", "common"), it["text"], CardView.card_info(db(), shown)]
+	var cb = ui._card_widget(pair, ui._card_info(shown), mark, card_size, false, on_press, detail)
+	cb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_hover(cb, detail)
+	var rarity = str(it.get("rarity", "common"))
+	var tone = RARITY_COLORS.get(rarity, UITheme.GOLD)
+	var plate = PanelContainer.new()
+	plate.name = "ItemOfferPlate"
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.035, 0.045, 0.11, 0.82)
+	sb.border_color = Color(tone, 0.45)
+	sb.set_border_width_all(1)
+	sb.border_width_left = 3
+	sb.set_corner_radius_all(8)
+	sb.set_content_margin_all(12)
+	sb.content_margin_left = 14
+	sb.shadow_color = Color(0, 0, 0, 0.35)
+	sb.shadow_size = 6
+	sb.anti_aliasing = true
+	plate.add_theme_stylebox_override("panel", sb)
+	var w = round(min(words_room, ITEM_PLATE_MAX))
+	plate.custom_minimum_size.x = w
+	plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	plate.mouse_filter = Control.MOUSE_FILTER_PASS
+	pair.add_child(plate)
+	var inner = w - 26.0
+	var body = VBoxContainer.new()
+	body.add_theme_constant_override("separation", 8)
+	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_child(body)
+	var top = HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(top)
+	var icon = item_icon(top, item_id, ITEM_PLATE_ICON)
+	if icon != null:
+		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var names = VBoxContainer.new()
+	names.add_theme_constant_override("separation", 2)
+	names.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(names)
+	var kind = ui._add_label(names, "%s ITEM" % rarity.to_upper(), 11, Color(tone, 0.85))
+	UITheme.heading(kind, 11, Color(tone, 0.85), 2, 600)
+	var title = ui._add_label(names, str(it["name"]).to_upper(), 16)
+	UITheme.heading(title, 16, tone, 1, 800)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.max_lines_visible = 2
+	title.custom_minimum_size.x = max(100.0, inner - ITEM_PLATE_ICON - 10.0)
+	var rule = ColorRect.new()
+	rule.color = Color(tone, 0.25)
+	rule.custom_minimum_size = Vector2(inner, 1)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(rule)
+	var sub = ui._add_label(body, it["text"], 14, UITheme.TEXT)
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sub.custom_minimum_size.x = inner
+	sub.max_lines_visible = 7
+	sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	for l in [kind, title, sub]:
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# a see-through button over the plate: a tap on the words chooses like a tap on the card
+	var tap = Button.new()
+	tap.name = "ItemPlateTap"
+	tap.flat = true
+	tap.focus_mode = Control.FOCUS_NONE
+	tap.mouse_filter = Control.MOUSE_FILTER_PASS
+	tap.tooltip_text = "%s: %s" % [it["name"], it["text"]]
+	tap.pressed.connect(on_press)
+	tap.set_meta("ref_source", item_id)
+	plate.add_child(tap)
+	_hover(tap, detail)
+	return cb
 
 # The item's picture (art/items/<id>), centred, when there is one. Returns the TextureRect or null.
 func item_icon(parent, item_id, side) -> Variant:

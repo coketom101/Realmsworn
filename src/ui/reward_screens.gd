@@ -181,6 +181,8 @@ func _items_beside() -> bool:
 		return reward_room().x >= 3.0 * ITEM_PAIR_MIN
 	return true
 
+const WIDE_MEDALLION_W = 560.0              # an upright power/relic row at its widest
+const WIDE_MEDALLION_H = Vector2(150, 210)   # and its height: at least, at most
 const ITEM_PAIR_MIN = 380.0   # a sideways phone's item reward: card, gap and words beside it, at the least
 
 const SIDEWAYS_PHONE_REST = 252.0   # title bar 84, the title and prompt 66, footer 76, gaps
@@ -192,6 +194,8 @@ const SIDEWAYS_TITLE_ROOM = 30.0   # a sideways phone's reward page names the ch
 func _reward_grid(offer) -> int:
 	if not (Host.UITheme.upright and Host.UITheme.phone_pages):
 		return 0
+	if Host.RewardFeel.uses_medallion(offer["kind"]) and offer["options"].size() >= 2:
+		return 1   # powers and relics: one wide medallion a row, its words beside the disc (UI pass 73)
 	if offer["kind"] in ["champion", "upgrade", "item"] and offer["options"].size() >= 2:
 		return 1   # (support champions and upgrades with their versions are wide: one a row)
 	return 2 if offer["options"].size() >= 3 else 0
@@ -238,9 +242,14 @@ func _build_reward_row(parent, offer, scale, wrap):
 	var name_room = clamp((reward_room().x - n_opts * card.x - (n_opts - 1) * gap) / n_opts, 0.0, 100.0)
 	if Host.RewardFeel.uses_medallion(offer["kind"]):
 		var box = (Host.RewardFeel.MEDALLION * scale * host.reward_grow).round()
+		var wide = _reward_grid(offer) == 1
+		if wide:   # upright: a row as wide as the page, a share of the height
+			var room = reward_room()
+			var n = offer["options"].size()
+			box = Vector2(min(room.x - 8.0, WIDE_MEDALLION_W), clamp((room.y - 12.0 * (n - 1)) / n, WIDE_MEDALLION_H.x, WIDE_MEDALLION_H.y) * min(scale, 1.0)).round()
 		for i in range(offer["options"].size()):
 			var id = offer["options"][i]
-			var m = Host.RewardFeel.PowerMedallion.new().setup(host.power_info(id), reward_rarity(offer["kind"], id), box)
+			var m = Host.RewardFeel.PowerMedallion.new().setup(host.power_info(id), reward_rarity(offer["kind"], id), box, wide)
 			m.name = "Medallion%d" % i
 			m.pressed.connect(host._press_reward.bind(i))
 			m.set_meta("ref_source", id)
@@ -256,7 +265,9 @@ func _build_reward_row(parent, offer, scale, wrap):
 			faces.append(host._upgrade_offer(row, id, i, Callable(), (Host.UPGRADE_CARD * scale).round(), true, icon, card))
 			continue
 		if offer["kind"] == "item":
-			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, "playable", icon, _items_beside()))
+			# upright (one a row): the item's plate takes the rest of the row (UI pass 72)
+			var plate_room = reward_room().x - card.x - 10.0 if _reward_grid(offer) == 1 else 0.0
+			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, "playable", icon, _items_beside(), plate_room))
 			continue
 		if offer["kind"] == "champion":
 			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), host._press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale, true))

@@ -128,8 +128,10 @@ class PowerMedallion extends Button:
 	var face_down = false
 	var _tex = null   # held here: the shared picture cache may drop it while this medallion still draws it
 	var _words = null
+	var wide = false   # upright phones (UI pass 73): one a row, the disc on the left and the words beside it
 
-	func setup(info: Dictionary, rarity_name, box: Vector2) -> Button:
+	func setup(info: Dictionary, rarity_name, box: Vector2, wide_row = false) -> Button:
+		wide = wide_row
 		title = str(info.get("name", ""))
 		subtitle = str(info.get("subtitle", ""))
 		body = str(info.get("text", ""))
@@ -143,11 +145,58 @@ class PowerMedallion extends Button:
 		name = "Medallion"
 		mouse_entered.connect(queue_redraw)
 		mouse_exited.connect(queue_redraw)
-		_build_words(box)
+		if wide:
+			_build_wide_words(box)
+		else:
+			_build_words(box)
 		return self
 
 	func ring_colour() -> Color:
 		return RARITY_COLORS[rarity]
+
+	# A wide medallion's disc: at the left, as tall as the row allows.
+	static func wide_disc(box: Vector2) -> Array:
+		var r = min(box.y * 0.40, box.x * 0.2)
+		return [Vector2(r + 14.0, box.y / 2.0), r]
+
+	func _disc() -> Array:
+		return wide_disc(size) if wide else disc(size)
+
+	# The words of a wide medallion, left-aligned in the plate beside the disc, as big as they fit.
+	const WIDE_TEXT = 16
+	func _build_wide_words(box):
+		var d = wide_disc(box)
+		var left = d[0].x + d[1] + 18.0
+		var col = VBoxContainer.new()
+		col.name = "MedallionWords"
+		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_theme_constant_override("separation", 3)
+		col.position = Vector2(left, 12.0)
+		col.size = Vector2(box.x - left - 14.0, box.y - 24.0)
+		col.clip_contents = true
+		add_child(col)
+		var sub = _label(col, subtitle.to_upper(), 12)
+		sub.name = "MedallionRarity"
+		sub.add_theme_color_override("font_color", ring_colour().lerp(Color.WHITE, 0.15))
+		var n = _label(col, title.to_upper(), 18)
+		UITheme.heading(n, 18, UITheme.GOLD_BRIGHT, 1, 700)
+		n.name = "MedallionName"
+		var w = _label(col, body, WIDE_TEXT)
+		w.name = "MedallionText"
+		w.add_theme_color_override("font_color", UITheme.TEXT)
+		w.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		w.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		for l in [sub, n, w]:
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var size_now = fit_words(col, [sub, n], w)
+		# the words sit in the middle of the row: the column is only as tall as they are
+		var width = col.size.x
+		var tall = text_height(sub, width) + text_height(n, width) + text_height(w, width, size_now) + 6.0
+		var top = clamp((box.y - tall) / 2.0, 12.0, box.y / 2.0)
+		col.position.y = top
+		col.size.y = box.y - 2.0 * top
+		_words = col
 
 	# The disc: centre and radius inside a box of `box` size.
 	static func disc(box: Vector2) -> Array:
@@ -242,13 +291,24 @@ class PowerMedallion extends Button:
 	func _draw():
 		var box = size
 		var s = box.x / MEDALLION.x
-		var d = disc(box)
+		var d = _disc()
 		var c: Vector2 = d[0]
 		var r: float = d[1]
 		var rc = ring_colour()
 		var hot = is_hovered() and not face_down
-		# the plate under the words
-		if not face_down:
+		if wide:
+			s = box.y / (MEDALLION.x * 0.85)
+		# the plate under the words (wide: from the disc's middle to the right edge)
+		if wide and not face_down:
+			var wp = StyleBoxFlat.new()
+			wp.bg_color = Color(0.03, 0.04, 0.10, 0.92)
+			wp.border_color = Color(rc, 0.75 if hot else 0.45)
+			wp.set_border_width_all(2)
+			wp.set_corner_radius_all(12)
+			wp.shadow_color = Color(0, 0, 0, 0.55)
+			wp.shadow_size = 10
+			draw_style_box(wp, Rect2(Vector2(c.x, 4.0), Vector2(box.x - c.x - 4.0, box.y - 8.0)))
+		elif not face_down:
 			var plate = StyleBoxFlat.new()
 			plate.bg_color = Color(0.03, 0.04, 0.10, 0.92)
 			plate.border_color = Color(rc, 0.75 if hot else 0.45)

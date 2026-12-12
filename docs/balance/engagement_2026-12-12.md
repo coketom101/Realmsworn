@@ -326,3 +326,20 @@ Changes: the 22 empty levels pay currencies once (gemstones and stardust 20 / 30
 already passed, and XP past level 50 fills Mastery ranks (every 2000 XP: 40 gemstones, 40 stardust, 4 wild
 fragments, a nova crystal every fifth rank), about one per won late-road run. No battle power changes: currencies feed
 relic levels, treasures, Marks, bonus stars and prestige prices.
+
+## Round 11: route choices
+
+Undercity (3-star road), level 15, 3 stars, every 8th champion, `route=safe|greedy|smart`:
+
+| | Elite route won | Safe route won | Elite fight costs | Boss costs (elite / safe) |
+|---|---|---|---|---|
+| Before | 93.8% | 100% | 2.2 Nexus | 4.1 / 7.1 |
+| After | 95.8% | 97.9% | 3.2 Nexus (5 elite battles lost) | 3.8 / 7.8 (7 / 20 boss battles lost) |
+
+Before, elites were no harder than plain fights (plain fights get gems after the road's second win, elites got none)
+and each elite's power offer grew the enemy for the rest of the road, so taking elites was a trap. Now an elite on a
+3-star road or harder starts with 2 more gems and Power bias 1.35, its power offer counts half toward the enemy's
+growth, and normal-road bosses carry a small extra bias (1.12) so the safe route meets the hardest boss. On the
+5-star road (max stars) the elite route now wins more than the safe one (92.7% vs 89.6%). The 2-star road was left
+alone: its elites already cost a level-8 champion 6.4 Nexus, and the extras made it 9.1 with twice the elite losses.
+Nightmares are unchanged. The full engagement check is level with main (same targets off by a point as before).

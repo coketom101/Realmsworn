@@ -1745,6 +1745,9 @@ func use_revive():
 		return false
 	state["revives"] = int(state["revives"]) - 1
 	state["stats"]["revives_used"] = int(state["stats"].get("revives_used", 0)) + 1
+	state["second_wind"] = str(state.get("node", ""))   # the retry is fought without rules 8's pressure (RunPressure.second_wind)
+	if RunPressure.applies(self):   # ... and from at least half your Nexus
+		state["nexus"] = max(int(state["nexus"]), int(ceil(float(state["max_nexus"]) * RunPressure.SECOND_WIND_NEXUS)))
 	# Reward profile "revive_full_health" (main copies it into the run): the retry starts at full Nexus health.
 	if state.get("revive_full", false):
 		state["nexus"] = state["max_nexus"]

@@ -87,7 +87,7 @@ static func ai_floor(run, node_type: String) -> String:
 # Adds the pressure to an enemy block built by AdventureRun.encounter_config (node_type: the stop's type; an event's
 # own fight counts as an encounter).
 static func apply(run, enemy: Dictionary, node_type: String):
-	if not applies(run):
+	if not applies(run) or second_wind(run):
 		return
 	var floor_level = ai_floor(run, node_type)
 	if floor_level != "" and not enemy.has("ai_level"):
@@ -115,6 +115,17 @@ static func apply(run, enemy: Dictionary, node_type: String):
 	enemy["power_mult"] = pm
 	if not ramping(run):
 		enemy["nexus"] = max(1, int(round(float(enemy["nexus"]) * (1.0 + float(t["nexus"]) * x))))
+
+# Second wind (engagement round 4): a battle you lost and retry with a revive is fought without this pressure (no AI
+# floor, Power bias, overflow or extra gems; the road's own threat and Nexus growth stay). Pressure bit the weaker
+# champions hardest: on the 3-star road the ten weakest won 46% of runs under it (95% before), nearly all lost at the
+# final boss. The first try keeps the bite, a loss still costs the revive, but it no longer ends the run.
+# The retry also starts from at least this share of your Nexus (a revive used to keep the Nexus you lost with, which
+# after a pressured road often left too little for the retry to matter).
+const SECOND_WIND_NEXUS = 0.5
+static func second_wind(run) -> bool:
+	var at = str(run.state.get("node", ""))
+	return at != "" and str(run.state.get("second_wind", "")) == at
 
 # A Nightmare's opening ramp (enemy rules 5) still holds back the enemy Nexus growth: the first battles are fought with
 # the bare starting deck, so the overflow adds no Nexus there either (stats and Power still apply).

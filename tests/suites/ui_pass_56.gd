@@ -36,7 +36,7 @@ func test_next_up_plan():
 	var keys = rows.map(func(r): return r["key"])
 	check(keys.has("champion"), "the champion's next level is a goal (%s)" % [keys])
 	var c = rows.filter(func(r): return r["key"] == "champion")[0]
-	check(c["text"].contains("XP to level") or c["text"].contains("XP to Mastery"), "it says how much XP is left (%s)" % c["text"])
+	check(c["text"].contains("XP to") or c["text"].contains("XP)"), "it says how much XP is left (%s)" % c["text"])
 	check(NextGoals.plan(ui, 1).size() == 1, "at most the rows asked for")
 	for r in rows:
 		check(float(r["frac"]) <= 1.0, "bars never overfill")

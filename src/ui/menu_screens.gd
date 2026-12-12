@@ -1663,28 +1663,93 @@ func _bonus_tiles(parent, id, b):
 		word.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		word.autowrap_mode = TextServer.AUTOWRAP_OFF
 
-# Champion level: every level reward, the ones reached lit.
+# Champion level: every level reward, the ones reached lit. Rewards of one level share a tile with a level badge;
+# a wide PC section shows the tiles two a row (UI pass 37: one thin row per reward left most of the section empty).
+const LEVEL_TWO_COLUMNS_W = 760.0
+
 func _level_section(body, id):
 	var lvl = prog().level(id)
 	var xp = prog().xp_progress(id)
 	var head = ui._add_label(body, ("LEVEL %d OF %d" % [lvl, prog().max_level(id)]) + ("" if xp[1] == 0 else "  -  %d / %d XP to the next level" % [xp[0], xp[1]]), 13)
 	UITheme.upright_wrap(UITheme.heading(head, 13, UITheme.GOLD, 2, 700))
+	var groups = []
 	for e in prog().all_rewards(id):
-		var got = int(e["level"]) <= lvl
+		if groups.is_empty() or int(groups[-1][0]) != int(e["level"]):
+			groups.append([int(e["level"]), []])
+		groups[-1][1].append(e)
+	var earned = groups.filter(func(gr): return gr[0] <= lvl).size()
+	var line = ui._add_label(body, "%d of %d reward levels reached" % [earned, groups.size()], 12, UITheme.DIM)
+	line.name = "LevelRewardsCount"
+	var bar = ProgressBar.new()
+	bar.name = "LevelRewardsBar"
+	bar.show_percentage = false
+	bar.max_value = max(1, groups.size())
+	bar.value = earned
+	bar.custom_minimum_size = Vector2(0, 8)
+	var fill = StyleBoxFlat.new()
+	fill.bg_color = UITheme.GOLD
+	fill.set_corner_radius_all(4)
+	var back = StyleBoxFlat.new()
+	back.bg_color = Color(1, 1, 1, 0.08)
+	back.set_corner_radius_all(4)
+	bar.add_theme_stylebox_override("fill", fill)
+	bar.add_theme_stylebox_override("background", back)
+	body.add_child(bar)
+	var grid = GridContainer.new()
+	grid.name = "LevelRewards"
+	grid.columns = 2 if not UITheme.phone_pages and champion_section_w() >= LEVEL_TWO_COLUMNS_W else 1
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 8)
+	body.add_child(grid)
+	var next_shown = false
+	for grp in groups:
+		var got = grp[0] <= lvl
+		var next = not got and not next_shown
+		if next:
+			next_shown = true
+		var tile = PanelContainer.new()
+		tile.name = "LevelTile%d" % grp[0]
+		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var st = UITheme.glass(next, 8)
+		st.set_content_margin_all(8)
+		st.content_margin_left = 10
+		if not got and not next:
+			st.bg_color = Color(st.bg_color, 0.5)
+		tile.add_theme_stylebox_override("panel", st)
+		grid.add_child(tile)
 		var r = HBoxContainer.new()
 		r.add_theme_constant_override("separation", 12)
-		body.add_child(r)
-		var lab = ui._add_label(r, "LV %d" % int(e["level"]), 13)
-		UITheme.heading(lab, 13, UITheme.GOLD if got else UITheme.FAINT, 1, 800)
-		lab.custom_minimum_size.x = 56
-		lab.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var ic = _reward_icon(r, e.get("reward", {}))
-		ic.modulate = Color.WHITE if got else Color(1, 1, 1, 0.45)
-		var t = ui._add_label(r, prog().reward_text(id, e), 13, UITheme.TEXT if got else UITheme.DIM)
-		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tile.add_child(r)
+		var badge = VBoxContainer.new()
+		badge.custom_minimum_size.x = 46
+		badge.alignment = BoxContainer.ALIGNMENT_CENTER
+		badge.add_theme_constant_override("separation", -4)
+		r.add_child(badge)
+		for part in [["LV", 10], [str(grp[0]), 22]]:
+			var lab = ui._add_label(badge, part[0], part[1])
+			UITheme.heading(lab, part[1], UITheme.GOLD if got or next else UITheme.FAINT, 1, 800)
+			lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var list = VBoxContainer.new()
+		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		list.alignment = BoxContainer.ALIGNMENT_CENTER
+		list.add_theme_constant_override("separation", 6)
+		r.add_child(list)
+		for e in grp[1]:
+			var row = HBoxContainer.new()
+			row.add_theme_constant_override("separation", 10)
+			list.add_child(row)
+			var ic = _reward_icon(row, e.get("reward", {}))
+			ic.modulate = Color.WHITE if got else Color(1, 1, 1, 0.45)
+			var t = ui._add_label(row, prog().reward_text(id, e), 13, UITheme.TEXT if got else UITheme.DIM)
+			t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if got:
 			ui._add_label(r, "✓", 16, Color("#7fd08a")).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		elif next:
+			var nl = ui._add_label(r, "NEXT", 11)
+			UITheme.heading(nl, 11, UITheme.GOLD, 1, 800)
+			nl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 # A champion's starting deck as cards (the champion page's Starting deck section): a count line,
 # then every card once with how many copies, cheapest first. Cards gained from stars and levels are counted in.

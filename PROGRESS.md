@@ -4596,3 +4596,7 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Play local on phones: the chosen RANDOM banner shows one line "?  RANDOM DECK" (the big "?" was cut by the 66 px banner).
 - Checks: scroll_check 0 problems upright, sideways and PC on draft/upgrade/removal/reward/end pages and local_message; TEST_FILTER local, draft, reward_, end, xp 0 failures.
 - Battle bar (UI pass 19): info chips (enemy effect, intent, trial, Din, Snares) that don't fit the bar fold into one "INFO n" chip whose tap/hover lists every text, after the enemy's name plate gives up to 90 px (BattleScreen._fold_info_chips, FOE_PLATE_LEAST). On an upright phone "ENEMY EFFECT: ..." showed as a cut-off "ENEMY". Sideways and PC bars are unchanged. Tests tests/suites/bar_chip_fold.gd.
+
+## UI pass toward 10, part 20 (2026-12-12)
+- Full scroll_check sweeps of every scenario: upright (1080x2400) and sideways (2400x1080) phones print 0 problems; the only WIDENED pages left upright are the studio, Packs and sandbox, which turn the phone sideways (main.SIDEWAYS_TOOLS).
+- Tournament on an upright phone: the set-up rows wrap (HFlow, TournamentScreen._setup_row), entrants are one picker a row across the page, the hint and summary wrap (the page was 806 wide); the WINNER line sits on its own wrapping line over the buttons (725 wide). PC and sideways are unchanged.

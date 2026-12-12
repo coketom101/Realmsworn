@@ -174,6 +174,7 @@ func show(page):
 
 func _setup(page):
 	_fill_picks()
+	var upright = ui.menus.upright_pages()
 	var panel = PanelContainer.new()
 	if UITheme.phone_pages:
 		# Phone layout: the set-up scrolls above a fixed Start row (eight or ten entrants do not fit 600 px).
@@ -189,9 +190,7 @@ func _setup(page):
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	v.add_child(row)
+	var row = _setup_row(v)
 	ui._add_label(row, "Format", 13, UITheme.DIM)
 	for f in [["bracket", "Bracket"], ["round_robin", "Round robin"]]:
 		_chip(row, f[1], format == f[0], func(): format = f[0]; size = 4 if f[0] == "bracket" else 5; refresh())
@@ -220,9 +219,7 @@ func _setup(page):
 		gp.value = games
 		gp.value_changed.connect(func(x): games = int(x))
 		row.add_child(gp)
-	var row2 = HBoxContainer.new()
-	row2.add_theme_constant_override("separation", 8)
-	v.add_child(row2)
+	var row2 = _setup_row(v)
 	ui._add_label(row2, "Bot level", 13, UITheme.DIM)
 	for l in LEVELS:
 		_chip(row2, l[1], level == l[0], func(): level = l[0]; refresh())
@@ -235,27 +232,28 @@ func _setup(page):
 	row2.add_child(sb)
 	var ids = deck_ids()
 	if format == "bracket":
-		var row3 = HBoxContainer.new()
-		row3.add_theme_constant_override("separation", 8)
-		v.add_child(row3)
+		var row3 = _setup_row(v)
 		ui._add_label(row3, "Your deck", 13, UITheme.DIM)
 		var yp = _deck_picker(["(watch: bots only)"] , ids, yours)
 		yp.item_selected.connect(func(i): yours = "" if i == 0 else ids[i - 1]; refresh())
 		row3.add_child(yp)
-		ui._add_label(row3, "You play your own matches; bots play the rest.", 12, UITheme.FAINT)
+		var hint = ui._add_label(row3 if not upright else v, "You play your own matches; bots play the rest.", 12, UITheme.FAINT)
+		if upright:
+			hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var head = ui._add_label(v, "ENTRANTS", 13)
 	UITheme.caption(head)
 	var grid = GridContainer.new()
-	grid.columns = 2
+	grid.columns = 1 if upright else 2   # (upright 600 wide: two 300 px pickers made the page 806 wide, UI pass 20)
+	var pick_w = ui.menus.page_w() - 60.0 if upright else 300.0
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 6)
 	v.add_child(grid)
 	if format == "bracket" and yours != "":
 		var you = ui._add_label(grid, "You: " + _name(yours), 14, UITheme.GOLD)
-		you.custom_minimum_size = Vector2(300, 32)
+		you.custom_minimum_size = Vector2(pick_w, 32)
 	for k in range(picks.size()):
 		var p = _deck_picker([], ids, picks[k])
-		p.custom_minimum_size = Vector2(300, 32)
+		p.custom_minimum_size = Vector2(pick_w, 32)
 		p.item_selected.connect(func(i): picks[k] = ids[i]; refresh())
 		grid.add_child(p)
 	var bottom = HBoxContainer.new()
@@ -264,9 +262,23 @@ func _setup(page):
 	var why = Tournament.why_not(format, entrants())
 	var note = ui._add_label(bottom, why if why != "" else _summary(), 13, UITheme.BAD if why != "" else UITheme.DIM)
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if upright:
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.custom_minimum_size.x = 200
 	var go = UITheme.primary(ui._add_button(bottom, "Start tournament", start))
 	go.custom_minimum_size.x = 200
 	go.disabled = why != ""
+
+# A row of set-up choices: on an upright phone it wraps onto more lines (HFlow) instead of running off the page.
+func _setup_row(v):
+	var row = HFlowContainer.new() if ui.menus.upright_pages() else HBoxContainer.new()
+	if row is HFlowContainer:
+		row.add_theme_constant_override("h_separation", 8)
+		row.add_theme_constant_override("v_separation", 6)
+	else:
+		row.add_theme_constant_override("separation", 8)
+	v.add_child(row)
+	return row
 
 func _summary():
 	if format == "round_robin":
@@ -297,9 +309,12 @@ func _view(page):
 		lines.add_child(row)
 	if t.is_over():
 		var w = t.winner()
-		var champ = ui._add_label(row, "WINNER: " + (st["entrants"][w]["name"] if w >= 0 else "-"), 15)
+		var champ = ui._add_label(lines, "WINNER: " + (st["entrants"][w]["name"] if w >= 0 else "-"), 15)
 		UITheme.heading(champ, 15, UITheme.GOLD, 2, 700)
 		champ.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		if lines != row:   # upright: its own wrapping line over the buttons (a long deck name made the page 725 wide)
+			champ.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			lines.move_child(champ, row.get_index())
 	elif t.waiting_for_you():
 		UITheme.primary(ui._add_button(row, "Play your match", play_yours)).custom_minimum_size.x = 190
 	elif running:

@@ -4821,3 +4821,11 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   champion's art; "EVERY DECK" for All decks), redrawn when the deck changes.
 - New screenshot scenario tournament_setup8; scroll_check SCENARIOS gained treasure_vault, weekly_cache and it.
   Tests tests/suites/ui_pass_53.gd; scroll_check 0 problems in 4 layouts.
+
+## UI pass toward 10, part 54 (2026-12-12)
+- Phones: MenuScreens.centred_column (Battles > History, Runs, a tournament's bracket) takes the whole page width
+  instead of a 68% column (sideways History rows wrapped to four lines with empty margins both sides).
+- History and Runs: Clear is a small chip beside the filter chips (a full-size button sat alone on its own line
+  upright).
+  Tests tests/suites/ui_pass_54.gd; scroll_check 0 problems sideways and upright (history, run_history, tournament
+  bracket and round robin, replay).

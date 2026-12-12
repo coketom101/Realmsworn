@@ -2637,6 +2637,9 @@ func centred_column(page, most = 1240.0) -> VBoxContainer:
 	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var room = page_w()
 	col.custom_minimum_size = Vector2(min(room, max(most * 0.62, min(most, room * 0.68))), 0)
+	if UITheme.phone_pages:   # (a phone has no width to spare: a 68% column wrapped History rows to four lines, UI pass 54)
+		col.custom_minimum_size.x = room
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 10)
 	centre.add_child(col)
 	return col

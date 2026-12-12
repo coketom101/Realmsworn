@@ -91,17 +91,26 @@ static func encounter_gems(run, node_type: String, x: float) -> int:
 	if node_type == "boss":
 		var hard_road = float(run.adventure().get("difficulty", 1)) >= BOSS_GEMS_FROM
 		return BOSS_GEMS if hard_road and x < BOSS_GEMS_BELOW else 0
-	if node_type != "encounter" or int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER:
+	if node_type != "encounter" or int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER or first_road(run):
 		return 0
 	return ENCOUNTER_GEMS + (1 if x >= ENCOUNTER_GEMS_OVER else 0)
 
 # The lowest AI level an enemy at a stop of this type plays at ("" = no floor).
+# A new player's first roads (difficulty under FIRST_ROAD_BELOW, engagement round 8): plain fights there keep the
+# player's AI level and get no extra gems (the Power bias stays). A level-1 champion has no revive, so second wind
+# never helps: over the whole roster the 1-star road fell from 99% of runs won to 77%, nearly all lost in plain fights.
+const FIRST_ROAD_BELOW = 2
+static func first_road(run) -> bool:
+	return float(run.adventure().get("difficulty", 1)) < FIRST_ROAD_BELOW and not run.adventure().get("nightmare", false)
+
 static func ai_floor(run, node_type: String) -> String:
 	if node_type == "boss":
 		return "hard" if overflow(run) >= float(table(run)["hard_boss"]) else "normal"
 	if node_type == "elite":
 		return "normal"
 	# encounters: Normal once you have won ENCOUNTER_AFTER battles (the road's first fights stay gentle)
+	if first_road(run):
+		return ""
 	return "normal" if int(run.state.get("stats", {}).get("wins", 0)) >= ENCOUNTER_AFTER else ""
 
 # Adds the pressure to an enemy block built by AdventureRun.encounter_config (node_type: the stop's type; an event's

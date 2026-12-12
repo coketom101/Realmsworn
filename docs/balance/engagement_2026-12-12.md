@@ -266,3 +266,16 @@ NIGHTMARE_OVER (power / nexus / boss_bias):
 | **Kept: 0.25 / 0.45 / 1.1** | **71.8%** (boss fights 5.7 rounds) |
 
 Lesson: sample=16 probes favour strong champions on the hardest road; check Nightmare changes over the whole roster.
+
+## Round 8: whole-roster checks of the other roads
+
+| Road (default settings) | Before rules 8 | Now |
+|---|---|---|
+| 5-star road, max stars (Crown of Ash, level 30) | | 96.5% of runs won |
+| 1-star road, level 1 (Ashen Road), before this round | 99.0% | 77.4% |
+| 1-star road, level 1, after this round | 99.0% | **90.6%** |
+
+A new player's first road lost most of its runs in plain fights: a level-1 champion has no revive, so second wind
+never helps. On roads under 2 stars (RunPressure.first_road, not Nightmares) plain fights now keep the player's AI
+level and get no extra gems; their Power bias and the boss's AI floor stay. Its encounter low point is back to 95%
+(the new-player target now allows up to 96% there, and bosses under half from 8%), the boss still takes you to 79%.

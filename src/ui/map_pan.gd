@@ -222,7 +222,17 @@ func owns_drag(global_pos) -> bool:
 	return is_visible_in_tree() and get_global_rect().has_point(global_pos)
 
 func _inside(global_pos) -> bool:
-	return view_override != null or (is_visible_in_tree() and get_global_rect().has_point(global_pos))
+	return view_override != null or (is_visible_in_tree() and get_global_rect().has_point(global_pos) and not _covered(global_pos))
+
+# A panel over the map (the run viewer, the full card view) takes the press: the map under it must not pan or zoom
+# (UI pass 26: dragging the run viewer's cards on a sideways phone moved the map behind it and the list never
+# scrolled). The control on top is the map's own, one of its pages behind it, or nothing at all, else it covers.
+const TouchInput = preload("res://src/ui/touch_input.gd")
+func _covered(global_pos) -> bool:
+	if not is_inside_tree():
+		return false
+	var top = TouchInput.control_at(get_tree().root, global_pos)
+	return top != null and top != self and not is_ancestor_of(top) and not top.is_ancestor_of(self)
 
 func _local(global_pos) -> Vector2:
 	return global_pos - (global_position if view_override == null else Vector2.ZERO)

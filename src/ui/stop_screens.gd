@@ -4,6 +4,7 @@ extends RefCounted
 # here. `host` is the AdventureScreens, `ui` the running main.gd; AdventureScreens' constants and inner classes are
 # read as Host.<NAME>.
 const Host = preload("res://src/ui/adventure_screens.gd")
+const OptionIcons = preload("res://src/ui/option_icons.gd")
 
 var ui
 var host:
@@ -640,6 +641,7 @@ func show_event():
 		# Realmsworn 2.0: astralab's choice box, the choice over a smaller line of what it does
 		var said = Host.UITheme.split_option(options[i]["label"])
 		Host.UITheme.option_box(b, said[0], said[1] if why == "" else why, Host.UITheme.GOLD if why == "" else Host.UITheme.BAD)
+		OptionIcons.add(b, said[1], 24.0 if Host.UITheme.phone_pages else 20.0)   # what it pays and costs, as icons (pass 62)
 		# Chance outcomes show their odds under the option (src/adventure/wayfarers.gd).
 		var chances = Host.Wayfarers.odds(options[i])
 		if not chances.is_empty():
@@ -676,6 +678,7 @@ func show_trader():
 		var said = Host.UITheme.split_option(label)
 		var line = price.substr(0, 1).to_upper() + price.substr(1) + ("" if said[1] == "" else "  -  " + said[1])
 		Host.UITheme.option_box(b, said[0], line if why == "" else "%s  -  %s" % [line, why], Host.UITheme.GOLD if why == "" else Host.UITheme.BAD)
+		OptionIcons.add(b, said[0] + ", " + line, 24.0 if Host.UITheme.phone_pages else 20.0)
 		if sv["service"] == "burden_ware":
 			host._hover(b, Host.CardView.card_info(host.db(), sv["card"]))
 	if host.trader_pick >= 0 and host.trader_pick < list.size():

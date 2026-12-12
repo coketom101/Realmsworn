@@ -4924,3 +4924,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   0 problems at 2400x1080, 1920x1080 and 1080x2400 phone.
 - Settings > Gameplay: "Enemy turns" gets a hint; "Sandbox replay pace" is now "Replay speed" with a hint naming the
   Sandbox's Replay button.
+
+## UI pass toward 10, part 62 (2026-12-12)
+- Story event and trader choices show what they pay and cost as small icons at their right end (src/ui/option_icons.gd:
+  kinds_for reads the outcome words, heart/heal/coin/power/relic/item/sword/unit/card/reroll/revive/shard/gem/star,
+  at most three; OptionIcons.add keeps the option's words clear of them). Tests tests/suites/ui_pass_62.gd;
+  scroll_check event/trader/healer 0 problems in 4 layouts.

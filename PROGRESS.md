@@ -4765,3 +4765,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   keep "Enemy: ", your own seat "You"), not the raw log line "Enemy: P1: passed".
 - Shop on PC: every ware column stands at the bottom of the shelf (ALIGNMENT_END), so the prices sit on one line;
   plain cards hung at the top while item and upgrade wares sat lower. Tests tests/suites/ui_pass_48.gd.
+
+## UI pass toward 10, part 49 (2026-12-12)
+- PC reward cards: the item a unit arrives with sits on a dark plate edged in its rarity colour (`RewardItemPlate`),
+  12 px under the card, so its words read over any painted background and no longer touch the card's stat gems.
+  Phones keep the plain name line. scroll_check of every reward page 0 problems at 1280x800 and 1920x1080.

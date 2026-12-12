@@ -105,6 +105,11 @@ const ENCOUNTER_GEMS_OVER = 0.5
 const ELITE_GEMS = 2
 const ELITE_BIAS = 1.35
 const ELITE_FROM = 3
+# 2-star road elites (engagement round 20): a third of their decks hold no card round 1's single mana can play, so
+# about half of them did nothing in round 1 and the hard fight of the stretch opened on an empty table. One more gem
+# (two mana in round 1), with the round-1 play swap (RunPacing.enemy_open_play), gives them an opening move.
+const TWO_STAR_ELITE_GEMS = 1
+const TWO_STAR_ELITE_BIAS = 1.0
 # How much an elite's power offer counts toward the enemy's growth (1.0 = like any other offer). Not counting it at all
 # softened every road's bosses (the usual route takes some elites: boss low point mid 72% -> 77%, late 77% -> 78%);
 # half keeps the elite route's easier boss with less of that, and normal-road bosses carry OVER boss_bias 1.12 (the
@@ -120,7 +125,10 @@ static func hard_elite(run) -> bool:
 
 static func encounter_gems(run, node_type: String, x: float) -> int:
 	if node_type == "elite":
-		return ELITE_GEMS if hard_elite(run) else 0
+		if hard_elite(run):
+			return ELITE_GEMS
+		var two_star_elite = int(run.adventure().get("difficulty", 1)) == 2 and not run.adventure().get("nightmare", false)
+		return TWO_STAR_ELITE_GEMS if two_star_elite else 0
 	if node_type == "boss":
 		var hard_road = float(run.adventure().get("difficulty", 1)) >= BOSS_GEMS_FROM
 		var two_star = int(run.adventure().get("difficulty", 1)) == 2 and not run.adventure().get("nightmare", false)
@@ -175,6 +183,8 @@ static func apply(run, enemy: Dictionary, node_type: String):
 	var bias = float(BIAS.get(node_type, 1.0))
 	if node_type == "elite" and hard_elite(run):
 		bias = ELITE_BIAS
+	elif node_type == "elite" and encounter_gems(run, node_type, x) > 0:
+		bias = TWO_STAR_ELITE_BIAS
 	if node_type == "boss":
 		bias *= float(table(run).get("boss_bias", 1.0))
 	if node_type == "encounter" and int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER:

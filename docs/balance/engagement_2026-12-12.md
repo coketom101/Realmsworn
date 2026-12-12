@@ -423,3 +423,17 @@ play Hard AI on 2-star roads and harder, until the run is past the threat top (5
 overflow already grows them; Hard there took 5 more of 72 probe runs and made fights no longer. Nightmares and the
 1-star road are unchanged.
 
+## Round 20: elites open with a move
+
+| Frostmere (2 stars, level 8) elites | Enemy did nothing in round 1 | Low point (probe) | Rounds (whole roster) | Nexus lost (whole roster) | Runs won (whole roster) |
+|---|---|---|---|---|---|
+| Before | 52% | 83% | 6.9 | 4.7 | 96.5% |
+| Round-1 play swap only | 37% | 83% | | | |
+| Swap + 1 gem, no Power bias | 6% | 79% | 7.1 | 5.6 | 95.1% |
+
+A third of 2-star elite decks hold no card one mana can play, so the hard fight of the stretch often opened on an
+empty table. Elites and bosses now get the same round-1 play swap as you (enemy rules 10), and 2-star elites start
+with one more gem in place of their 1.2 Power bias (with both, the probe lost 7 more runs of 72). Bosses already
+played in round 1 in 99% of fights; plain fights keep their gentle openings. Undercity (3 stars, level 15), whole
+roster: 94.8% -> 94.4% won.
+

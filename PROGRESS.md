@@ -4897,6 +4897,13 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - XpResults.TAG_ICONS gains ALMOST (engagement round 15). New scenario champion_list_new. Tests
   tests/suites/ui_pass_59.gd; scroll_check champion_list_new/menu 0 problems in 4 layouts.
 
+## UI pass toward 10, part 60 (2026-12-12, with engagement round 16)
+- NEXT UP on home reads Progression.next_goals(champ) (engagement PR 405): claimable rewards first, then your
+  champion's next star or prestige step (gold, opens the constellation), its level line ("Veyra  -  400 XP to
+  Mastery 9"), quests, then the next unlock (opens the world map) and the Weekly Cache. The champion is the run's,
+  else the saved run's, else the last played (NextGoals.champion_of). Tests in tests/suites/ui_pass_59.gd;
+  scroll_check menu/menu_fresh 0 problems in 4 layouts.
+
 ## UI pass toward 10, part 61 (2026-12-12)
 - Sideways phone rewards: the title bar names the choice ("Choose a card", RewardTitle stays but hides) and the gold
   sits on the prompt's line (RewardPromptRow, only when both fit one line), so the cards get the 30-56 px back

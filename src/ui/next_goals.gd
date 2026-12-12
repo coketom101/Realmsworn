@@ -10,13 +10,15 @@ const QuestsScreen = preload("res://src/ui/quests_screen.gd")
 const MOST = 3   # rows on phones (PC shows one more)
 
 # [{key, icon, text, frac (0-1, -1 = no bar), tone}] for the home panel, at most MOST rows.
-static func plan(ui, most := MOST) -> Array:
-	var out = []
+static func plan(ui, most := MOST, champ := "") -> Array:
+	var now = []         # ready now: quest rewards to claim, a star to light, a prestige
+	var quest_rows = []
+	var champ_rows = []
 	var g = ui.goals
 	if g != null:
 		var ready = g.claimable_count()
 		if ready > 0:
-			out.append({"key": "claim", "icon": "coin", "text": "%d quest reward%s ready to claim" % [ready, "" if ready == 1 else "s"],
+			now.append({"key": "claim", "icon": "coin", "text": "%d quest reward%s ready to claim" % [ready, "" if ready == 1 else "s"],
 				"frac": -1.0, "tone": UITheme.GOLD_BRIGHT})
 		var best = ""
 		var best_frac = -1.0
@@ -31,41 +33,72 @@ static func plan(ui, most := MOST) -> Array:
 					best_frac = frac
 		if best != "":
 			var q = g.quest(best)
-			out.append({"key": "quest", "icon": "card", "text": "%s  %d / %d" % [QuestsScreen.short_name(str(q.get("name", ""))),
+			quest_rows.append({"key": "quest", "icon": "card", "text": "%s  %d / %d" % [QuestsScreen.short_name(str(q.get("name", ""))),
 				int(g.progress(best)), int(q.get("target", 1))], "frac": best_frac, "tone": UITheme.TEXT})
-	var champ = champion_of(ui)
+	if champ == "":
+		champ = champion_of(ui)
+	var later = []   # rows that come after the quest row: the next unlock
 	if ui.db.champions.has(champ) and ui.progression != null:
 		var p = ui.progression
 		var name = str(ui.db.champions[champ].get("name", champ)).split(",")[0]
-		var xp = p.xp_progress(champ)
-		if int(xp[1]) > 0:
-			out.append({"key": "champion", "icon": "level", "text": "%s: %d XP to level %d" % [name, int(xp[1]) - int(xp[0]), p.level(champ) + 1],
-				"frac": float(xp[0]) / max(1, int(xp[1])), "tone": UITheme.TEXT})
-		else:
-			var mp = p.mastery_progress(champ)
-			if int(mp[1]) > 0:
-				out.append({"key": "champion", "icon": "star", "text": "%s: %d XP to Mastery %d" % [name, int(mp[1]) - int(mp[0]), p.mastery(champ) + 1],
-					"frac": float(mp[0]) / max(1, int(mp[1])), "tone": UITheme.TEXT})
+		var goals = p.next_goals(champ, 4) if p.has_method("next_goals") else []   # (engagement round 16)
+		var level_row = {}
+		for e in goals:
+			match str(e.get("kind", "")):
+				"star":   # something to do right now goes first, in gold
+					now.append({"key": "star", "icon": "star", "text": _plain(e["text"]), "frac": -1.0, "tone": UITheme.GOLD_BRIGHT})
+				"prestige":
+					now.append({"key": "prestige", "icon": "star", "text": _plain(e["text"]), "frac": -1.0, "tone": UITheme.GOLD_BRIGHT})
+				"level":
+					var xp = e.get("xp", [0, 1])
+					level_row = {"key": "champion", "icon": "level", "text": "%s  -  %s" % [name, _plain(e["text"])],
+						"frac": float(xp[0]) / max(1, int(xp[1])), "tone": UITheme.TEXT}
+				"unlock":
+					later.append({"key": "unlock", "icon": "lock", "text": _plain(e["text"]), "frac": -1.0, "tone": UITheme.TEXT})
+		if level_row.is_empty():
+			var xp = p.xp_progress(champ)
+			if int(xp[1]) > 0:
+				level_row = {"key": "champion", "icon": "level", "text": "%s: %d XP to level %d" % [name, int(xp[1]) - int(xp[0]), p.level(champ) + 1],
+					"frac": float(xp[0]) / max(1, int(xp[1])), "tone": UITheme.TEXT}
+			else:
+				var mp = p.mastery_progress(champ)
+				if int(mp[1]) > 0:
+					level_row = {"key": "champion", "icon": "star", "text": "%s: %d XP to Mastery %d" % [name, int(mp[1]) - int(mp[0]), p.mastery(champ) + 1],
+						"frac": float(mp[0]) / max(1, int(mp[1])), "tone": UITheme.TEXT}
+		if not level_row.is_empty():
+			champ_rows.append(level_row)
 	if ui.has_method("vault"):
 		var v = ui.vault()
 		if v.to_next() > 0:
 			var need = v.to_next()
-			out.append({"key": "cache", "icon": "spark", "text": "Weekly Cache: %d ember%s to tier %d" % [need, "" if need == 1 else "s", v.tier() + 1],
+			later.append({"key": "cache", "icon": "spark", "text": "Weekly Cache: %d ember%s to tier %d" % [need, "" if need == 1 else "s", v.tier() + 1],
 				"frac": float(v.points()) / max(1, v.points() + need), "tone": UITheme.TEXT})
-	return out.slice(0, most)
+	return (now + champ_rows + quest_rows + later).slice(0, most)
 
-# The champion NEXT UP talks about: the one on the saved run, else the last one played.
-static func champion_of(ui) -> String:
+# A goal sentence for a one-line row: no closing full stop.
+static func _plain(text) -> String:
+	var t = str(text).strip_edges()
+	return t.substr(0, t.length() - 1) if t.ends_with(".") else t
+
+# The champion NEXT UP talks about: the one on the run (or the saved run's state), else the last one played.
+static func champion_of(ui, saved = null) -> String:
 	if ui.run != null and ui.db.champions.has(str(ui.run.state.get("champion_id", ""))):
 		return str(ui.run.state["champion_id"])
+	if typeof(saved) == TYPE_DICTIONARY:
+		if ui.db.champions.has(str(saved.get("champion_id", ""))):
+			return str(saved["champion_id"])
+		var card = ui.db.base_of(str(saved.get("champion", "")))   # (older runs keep only the champion's card)
+		for id in ui.db.champions:
+			if str(ui.db.champions[id].get("card", "")) == card:
+				return id
 	return str(ui.profile.get("last_champion", ""))
 
 # The panel; go = {key: Callable} (claim/quest -> Quests, champion -> the champion page, cache -> Weekly Cache).
-static func draw(ui, parent: Control, go: Dictionary, width: float) -> Variant:
+static func draw(ui, parent: Control, go: Dictionary, champ: String, width: float) -> Variant:
 	var upright = UITheme.upright and UITheme.phone_pages
 	var tight = UITheme.phone_pages and not upright   # sideways phones: under the card fan, the first row only
 	var pc_rows = MOST + 1 if ui.size.y >= 900 else MOST   # (a 1280x800 window: a fourth row reached the card fan)
-	var rows = plan(ui, pc_rows if not UITheme.phone_pages else (1 if tight else MOST))
+	var rows = plan(ui, pc_rows if not UITheme.phone_pages else (1 if tight else MOST), champ)
 	if rows.is_empty():
 		return null
 	var phone = UITheme.phone_pages

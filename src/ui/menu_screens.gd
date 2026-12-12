@@ -384,7 +384,7 @@ func show_menu():
 			corner.custom_minimum_size.x = 430
 			corner.offset_top = -(250 + 2 * HomeParts.UPRIGHT_BAR_ROW + 2)   # (the tab bar is under the panel)
 			corner.offset_bottom = corner.offset_top
-	_next_goals(hero, upright, corner == null or corner.get_child_count() == 0)
+	_next_goals(hero, upright, corner == null or corner.get_child_count() == 0, saved)
 	ui.render_count += 1
 	# Every visit to the main menu asks quietly whether a newer version is out (when one is due): a phone keeps
 	# the game open for days, so asking only at start-up would miss releases.
@@ -491,15 +491,18 @@ func _home_pills(row, go):
 
 # NEXT UP (src/ui/next_goals.gd, UI pass 57): bottom right of the picture panel (top on upright phones), where the
 # corner notices sit too, so it waits while one is showing.
-func _next_goals(hero, upright, corner_free):
+func _next_goals(hero, upright, corner_free, saved = null):
 	if not upright and not corner_free:
 		return
 	var NextGoals = load("res://src/ui/next_goals.gd")
-	var champ = NextGoals.champion_of(ui)
+	var champ = NextGoals.champion_of(ui, saved)
 	var go = {"claim": show_quests, "quest": show_quests, "cache": show_cache,
-		"champion": show_champions.bind(champ) if db().champions.has(champ) else show_champions}
+		"champion": show_champions.bind(champ) if db().champions.has(champ) else show_champions, "unlock": world_map}
+	if db().champions.has(champ):
+		go["star"] = show_constellation.bind(champ)
+		go["prestige"] = show_constellation.bind(champ)
 	var phone = UITheme.phone_pages
-	var box = NextGoals.draw(ui, hero, go, 0.0 if upright else (360.0 if phone else 420.0))
+	var box = NextGoals.draw(ui, hero, go, champ, 0.0 if upright else (360.0 if phone else 420.0))
 	if box == null:
 		return
 	if upright:

@@ -31,6 +31,8 @@ var _wants_open = false     # open_on was called before this control had its siz
 var _open_from = null
 var _glide = null
 var _above = null           # [map point, room] while show_above holds the view
+var foot_cover = 0.0        # the view's foot covered by the map's own HUD (upright: the champion chip); home centres above it
+var _at_home = false        # the view sits where focus_on(home) put it: a resize (the page settling) re-centres it
 var tail = 0.0              # extra room to move the map up, for a sheet covering the view's foot (upright stop preview)
 
 func _init():
@@ -54,6 +56,8 @@ func _notification(what):
 			_open()
 		elif _above != null:
 			show_above(_above[0], _above[1])
+		elif _at_home and _glide == null:
+			focus_on(home)   # the page was still settling when the map opened (upright guided runs opened on the old size)
 		else:
 			_place()
 
@@ -98,6 +102,7 @@ func _place():
 # Moves the map by `delta` pixels (a drag to the right shows what is further left). Returns how far it moved.
 func pan_by(delta) -> Vector2:
 	_stop_glide()
+	_at_home = false
 	var before = offset
 	offset = _clamped(offset + delta)
 	_place()
@@ -109,6 +114,7 @@ func zoom_at(point, factor):
 	if is_equal_approx(z, zoom):
 		return
 	_stop_glide()
+	_at_home = false
 	var on_map = (point - offset - lead()) / zoom
 	zoom = z
 	offset = point - lead() - on_map * zoom
@@ -119,8 +125,14 @@ func zoom_at(point, factor):
 # Centres the view on a map point (at zoom 1 coordinates), as far as the map's edges allow.
 func focus_on(map_point):
 	_stop_glide()
-	offset = view_size() / 2 - map_point * zoom
+	_at_home = home != null and map_point == home
+	offset = _centre(map_point)
 	_place()
+
+# The offset that puts a map point in the middle of the uncovered part of the view.
+func _centre(map_point) -> Vector2:
+	var v = view_size()
+	return Vector2(v.x / 2.0, max(v.y - foot_cover, v.y * 0.5) / 2.0) - map_point * zoom
 
 # Shows a map point in the middle of the part of the view above `cover_top` (a screen y where a sheet starts); the
 # map may move up past its foot by the covered height until clear_tail().
@@ -129,6 +141,7 @@ func show_above(map_point, cover_top):
 	if view_size().y <= 0:
 		return   # not laid out yet: _open() does it
 	_stop_glide()
+	_at_home = false
 	var room = clamp(cover_top - get_global_rect().position.y, 80.0, view_size().y)
 	tail = view_size().y - room
 	offset = Vector2(view_size().x / 2.0, room / 2.0) - lead() - map_point * zoom
@@ -164,7 +177,7 @@ func _open():
 
 # Where the map sits when it is centred on home.
 func home_offset() -> Vector2:
-	return _clamped(view_size() / 2 - home * zoom) if home != null else offset
+	return _clamped(_centre(home)) if home != null else offset
 
 # True when the player has moved the map away from where they are.
 func is_away() -> bool:
@@ -186,6 +199,7 @@ func go_home():
 
 func _glide_done():
 	_glide = null
+	_at_home = true
 	_place()
 
 func _glide_step(at):

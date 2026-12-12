@@ -25,7 +25,13 @@ func steps() -> Array:
 	return data.get("steps", [])
 
 func current() -> Dictionary:
-	return steps()[step] if active and step < steps().size() else {}
+	var s = steps()[step] if active and step < steps().size() else {}
+	# a step may carry an "upright" part (other words or target) for a phone held upright, whose one-column pages
+	# leave out side panels such as the Adventure page's champion column (UI pass 13)
+	if typeof(s.get("upright")) == TYPE_DICTIONARY and UITheme.upright and UITheme.phone_pages:
+		s = s.duplicate()
+		s.merge(s["upright"], true)
+	return s
 
 # Starts tour `tour_id` at its first step. With `open` the tour opens its page itself (Settings, Tutorial page).
 func start(tour_id, open = false) -> bool:

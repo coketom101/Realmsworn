@@ -88,7 +88,12 @@ func show_reward():
 		host.reward_grow = Host.RewardFeel.grow(offer["kind"], offer["options"].size(), room, base)
 	if offer["kind"] == "item" and _items_beside():   # the card grows like a card reward, its words keep their room
 		var n = offer["options"].size()
-		host.reward_grow = Host.RewardFeel.grow("card", n, Vector2(room.x - n * (Host.ITEM_WORDS_W * (1.0 if Host.UITheme.phone_pages else 1.25) + 10.0), room.y), base)
+		var rows = 1
+		if _reward_grid(offer) > 0:   # upright: one card and its words a row
+			n = _reward_grid(offer)
+			rows = ceili(offer["options"].size() / float(n))
+		var words = Host.ITEM_WORDS_W * (1.0 if Host.UITheme.phone_pages else 1.25) + 10.0
+		host.reward_grow = Host.RewardFeel.grow("card", n, Vector2(room.x - n * words, (room.y - 12.0 * (rows - 1)) / rows), base)
 	# the phone canvas draws everything a third bigger, so a reward may shrink further there and still read as well
 	var fit = host._fit_row(func(scale, wrap): return _build_reward_row(main, offer, scale, wrap), room, Host.REWARD_SCALE_MIN * (0.8 if Host.UITheme.phone else 1.0))
 	host.reward_scale = fit[1]
@@ -147,10 +152,10 @@ func reward_room() -> Vector2:
 		h = page_h - m[1] - m[3] - SIDEWAYS_PHONE_REST - (36 if ui.message != "" else 0)
 	return Vector2(max(w, 200.0), max(h, 200.0))
 
-# An item reward's words stand beside its card (AdventureScreens._item_offer beside) on PC and sideways phones;
-# the upright phone page (600 wide) keeps them above.
+# An item reward's words stand beside its card (AdventureScreens._item_offer beside); upright phones show one
+# card and its words a row (_reward_grid).
 func _items_beside() -> bool:
-	return not (Host.UITheme.upright and Host.UITheme.phone_pages)
+	return true
 
 const SIDEWAYS_PHONE_REST = 252.0   # title bar 84, the title and prompt 66, footer 76, gaps
 
@@ -160,7 +165,7 @@ const SIDEWAYS_PHONE_REST = 252.0   # title bar 84, the title and prompt 66, foo
 func _reward_grid(offer) -> int:
 	if not (Host.UITheme.upright and Host.UITheme.phone_pages):
 		return 0
-	if offer["kind"] in ["champion", "upgrade"] and offer["options"].size() >= 2:
+	if offer["kind"] in ["champion", "upgrade", "item"] and offer["options"].size() >= 2:
 		return 1   # (support champions and upgrades with their versions are wide: one a row)
 	return 2 if offer["options"].size() >= 3 else 0
 

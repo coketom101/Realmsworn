@@ -458,6 +458,9 @@ func _open_slot(size, text):
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	Main.UITheme.heading(label, 11, Color(Main.UITheme.FAINT, 0.55), 3, 600)
+	# words wrap inside the slot: on one line "BLOCK HERE" was wider than a narrow lane slot and five of them pushed
+	# the upright table 90 px past the 600 px page, with the dial off the screen (UI pass 13)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	slot.add_child(label)
 	return slot
 

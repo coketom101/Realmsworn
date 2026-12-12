@@ -251,12 +251,14 @@ func show_menu():
 		"sandbox": ui.show_sandbox, "packs": ui.show_packs, "tutorial": show_tutorials, "settings": show_settings, "credits": show_credits,
 		"exit": open_exit_confirm, "adventures": show_champion_first, "continue": ui.resume_adventure, "champions": show_champions, "quests": show_quests}
 	var tiles = home_tiles_plan()
+	var upright = UITheme.upright and phone
 	var rail_w = HomeParts.PHONE_RAIL_W if phone else HomeParts.RAIL_W
 	_home_rail(page, rail_w, go, tiles)
+	if upright:
+		rail_w = 0   # (the rail is a tab bar along the foot)
 	var left = rail_w + (20 if phone else 28)
 	var right = 20 if phone else 28
 	# the top row: the wordmark, then the pills
-	var upright = UITheme.upright and phone
 	var column = null   # upright: the wordmark, the pills (wrapping) and the picture panel in one column
 	if upright:
 		column = VBoxContainer.new()
@@ -265,10 +267,10 @@ func show_menu():
 		page.add_child(column)
 		column.anchor_right = 1.0
 		column.anchor_bottom = 1.0
-		column.offset_left = left - 6
+		column.offset_left = 12
 		column.offset_right = -12
 		column.offset_top = 8
-		column.offset_bottom = -14
+		column.offset_bottom = -(2 * HomeParts.UPRIGHT_BAR_ROW + 16)
 	var top = HBoxContainer.new() if not upright else VBoxContainer.new()
 	top.name = "HomeTop"
 	top.add_theme_constant_override("separation", 20 if not upright else 6)
@@ -327,6 +329,10 @@ func show_menu():
 	if fan != null:
 		fan.centre_y = 0.40 if phone else 0.44
 		fan.tall = 0.62 if phone else 0.66
+		if upright:   # the full-width panel (UI pass 13): a bigger fan in the middle, above the words
+			fan.centre_x = 0.5
+			fan.wide = 0.30
+			fan.centre_y = 0.36
 		fan.lay_out()
 	_hero_words(hero, tiles[0], saved, go)
 	if saved == null and wants_tutorial_offer():
@@ -347,8 +353,8 @@ func show_menu():
 			corner.custom_minimum_size.x = 480
 		if upright:   # above PLAY and its words, inside the picture panel
 			corner.custom_minimum_size.x = 430
-			corner.offset_top = -250
-			corner.offset_bottom = -250
+			corner.offset_top = -(250 + 2 * HomeParts.UPRIGHT_BAR_ROW + 2)   # (the tab bar is under the panel)
+			corner.offset_bottom = corner.offset_top
 	ui.render_count += 1
 	# Every visit to the main menu asks quietly whether a newer version is out (when one is due): a phone keeps
 	# the game open for days, so asking only at start-up would miss releases.
@@ -359,15 +365,29 @@ func show_menu():
 # version at the bottom. Play, Champions and Quests keep the old tile names (HomeTile*) for tools and tests.
 func _home_rail(page, rail_w, go, tiles):
 	var phone = UITheme.phone_pages
+	# upright phones (UI pass 13): a tab bar of two rows along the foot instead of a rail that took a fifth of
+	# the 600 px width from the picture panel
+	var bar = phone and UITheme.upright
 	var rail = HomeParts.Rail.new()
 	rail.name = "HomeRail"
+	rail.bottom = bar
 	page.add_child(rail)
 	rail.anchor_bottom = 1.0
 	rail.offset_left = 0
 	rail.offset_right = rail_w
 	rail.offset_top = 0
 	rail.offset_bottom = 0
+	if bar:
+		rail.anchor_top = 1.0
+		rail.anchor_right = 1.0
+		rail.offset_right = 0
+		rail.offset_top = -(2 * HomeParts.UPRIGHT_BAR_ROW + 8)
 	var col = VBoxContainer.new()
+	if bar:
+		col = GridContainer.new()
+		col.columns = 5
+		col.add_theme_constant_override("h_separation", 0)
+		col.add_theme_constant_override("v_separation", 0)
 	col.name = "HomeRailList"
 	col.add_theme_constant_override("separation", 0)
 	rail.add_child(col)
@@ -375,7 +395,11 @@ func _home_rail(page, rail_w, go, tiles):
 	col.anchor_bottom = 1.0
 	col.offset_top = 2 if phone else 14
 	col.offset_bottom = -(2 if phone else 10)
-	var h = 62 if phone else 70
+	if bar:
+		col.offset_top = 6
+		col.offset_left = 4
+		col.offset_right = -4
+	var h = HomeParts.UPRIGHT_BAR_ROW if bar else (62 if phone else 70)
 	var ready = ui.goals.claimable_count() if ui.goals != null else 0
 	var entries = [
 		{"name": "Menu_home", "icon": "home", "text": "HOME", "go": go_home, "chosen": menu_group == ""},
@@ -388,12 +412,17 @@ func _home_rail(page, rail_w, go, tiles):
 		entries.append({"name": "Menu_" + e["key"], "icon": e["key"], "text": e["title"], "tip": e.get("tip", ""),
 			"go": toggle_menu_group.bind(e["key"]) if e.has("kids") else go[e["key"]], "chosen": menu_group == e["key"]})
 	for e in entries:
-		_rail_button(col, e, h)
-	var gap = Control.new()
-	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	gap.custom_minimum_size.y = 0
-	col.add_child(gap)
+		var b = _rail_button(col, e, h)
+		if bar:
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if not bar:
+		var gap = Control.new()
+		gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		gap.custom_minimum_size.y = 0
+		col.add_child(gap)
 	var ex = _rail_button(col, {"name": "Menu_exit", "icon": "exit", "text": "EXIT", "go": go["exit"], "tip": "Close the game (your progress and your run are saved as you play)"}, h)
+	if bar:
+		ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ex.set_meta("back", true)   # the Android back gesture on the home screen asks to leave the game
 
 func go_home():
@@ -687,6 +716,8 @@ class CardFan extends Control:
 	var drift = false
 	var centre_y = 0.50   # the fan's middle, as a share of its height (the phone home lifts it above the notices)
 	var tall = 0.46       # card height as a share of the fan's height
+	var centre_x = 0.68   # ...and its middle across (the words stand at the left)
+	var wide = 0.20       # a card's width as a share of the fan's width at most
 	var _t = 0.0
 	func _ready():
 		resized.connect(lay_out)
@@ -696,9 +727,9 @@ class CardFan extends Control:
 		var n = cards.size()
 		if n == 0 or size.y <= 0:
 			return
-		var h = min(size.y * tall, size.x * 0.20 * 1.4)
+		var h = min(size.y * tall, size.x * wide * 1.4)
 		var w = h / 1.4
-		var centre = Vector2(size.x * 0.68, size.y * centre_y)
+		var centre = Vector2(size.x * centre_x, size.y * centre_y)
 		for i in range(n):
 			var c = cards[i]
 			var side = float(c.get_meta("fan_slot", 0.0))

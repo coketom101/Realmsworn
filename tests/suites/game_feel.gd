@@ -164,3 +164,22 @@ func test_the_enemy_waits_for_the_main_action_not_the_after_touches():
 	check(ui.fx_end_ms > Time.get_ticks_msec(), "a stale fast-forward changes nothing")
 	ui.free()
 	completed = true
+
+func test_a_tap_that_only_picks_never_cuts_the_board():
+	var ui = make_ui(32)
+	ui._on_confirm_mulligan()
+	var renders = ui.render_count
+	var ran = []
+	ui.sound.played.clear()
+	ui.tap_refresh(func(): ran.append(ui.render_count))
+	check(ui.render_count > renders, "outside the running game the redraw comes at once")
+	check(ran.size() == 1 and ran[0] == ui.render_count, "and what comes after it runs after that redraw")
+	check(ui.sound.played == ["click"], "the tap clicks")
+	ui.sound.played.clear()
+	ui.tap_refresh(Callable(), "")
+	check(ui.sound.played.is_empty(), "a quiet tap (the refusal buzzes itself)")
+	check(not ui.refresh_held, "nothing waits")
+	ui._held_refresh(null)
+	check(not ui.refresh_held, "a stale held redraw is dropped")
+	ui.free()
+	completed = true

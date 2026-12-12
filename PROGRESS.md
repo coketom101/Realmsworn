@@ -4754,6 +4754,15 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   BattleFx.core_duration, which leaves out TAIL_ANIMS: mana, keyword pops, settle...); what is left of those then
   plays fast before its move (main._ai_step, ai_hurried, BattleFx.set_hurry). Wait for your turn at 1x: median
   2.18 -> 1.99 s, 90th 4.49 -> 4.14 s. Probe prints the tail (median 0.2 s, 90th 0.5 s).
+
+## Game feel toward 10, round 3 (2026-12-12)
+- Taps that only pick (an attacker or blocker, a spell's target, a card to aim, a challenger, Select all, Clear) go
+  through main.tap_refresh: they click at once (cards and units made no sound before) and, while the board still
+  animates, it fast-forwards for at most REFRESH_HOLD (0.3 s real) before the redraw, which used to cut the
+  animations. Unit drags still redraw at once (the dropped unit must not snap back). A refused card buzzes at once
+  and its plate shows after the redraw (refuse_card(i, sound)).
+- tools/refuse_shot.gd takes `phone` (sideways 2400x1080 and upright 1080x2400 checked: the plate sits over the card).
+
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >
   Sound's credits line and the Tutorial page's "Start over" note. They now take the row's width.

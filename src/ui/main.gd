@@ -2502,6 +2502,47 @@ func _hold_move(action) -> bool:
 	get_tree().create_timer(min(left / HURRY, HOLD_MAX / battle_speed()), true, false, true).timeout.connect(_play_held_move)
 	return true
 
+# A tap that only changes what is picked (an attacker, a target, a card to aim) redraws the battle, and a redraw used
+# to cut whatever was still animating. Now the board fast-forwards for a moment first (at most REFRESH_HOLD real
+# seconds, shorter at a higher speed), then redraws; `then` runs after that redraw. Outside the tree: at once. The tap
+# clicks at once (taps on cards and units made no sound before).
+const REFRESH_HOLD = 0.3
+var refresh_held = false
+var _refresh_then = []
+
+func tap_refresh(then = Callable(), sound = "click"):
+	if sound != "":
+		sfx(sound)   # the tap answers at once, also while the redraw waits
+	if then.is_valid():
+		_refresh_then.append(then)
+	if refresh_held or not held_move.is_empty():
+		return   # a redraw is already on its way (a held move redraws too)
+	var left = fx_left()
+	if left > 0.05 and game != null and game.phase != "over":
+		refresh_held = true
+		BattleFx.set_hurry(HURRY)
+		get_tree().create_timer(min(left / HURRY, REFRESH_HOLD / battle_speed()), true, false, true).timeout.connect(_held_refresh.bind(game))
+		return
+	_refresh()
+	_run_refresh_then()
+
+func _held_refresh(for_game):
+	BattleFx.set_hurry(1.0)
+	refresh_held = false
+	if not is_same(for_game, game) or screen != "combat":
+		_refresh_then.clear()
+		return
+	fx_end_ms = min(fx_end_ms, Time.get_ticks_msec())   # what was left is fast-forwarded or cut by this redraw
+	_refresh()
+	_run_refresh_then()
+
+func _run_refresh_then():
+	var calls = _refresh_then
+	_refresh_then = []
+	for c in calls:
+		if c.is_valid():
+			c.call()
+
 func _ai_hurry_done(token):
 	BattleFx.set_hurry(1.0)
 	if token != ai_token:
@@ -2517,6 +2558,7 @@ func _play_held_move():
 		return   # the battle moved on (Skip, undo, left the battle)
 	fx_end_ms = min(fx_end_ms, Time.get_ticks_msec())   # the fast-forwarded animations are over
 	_do(h["action"], true)
+	_run_refresh_then()
 
 func _do(action, held = false):
 	if watching:
@@ -3644,8 +3686,8 @@ func hand_action(i) -> Dictionary:
 func use_hand_card(i):
 	return _board_part().use_hand_card(i)
 
-func refuse_card(i):
-	return _board_part().refuse_card(i)
+func refuse_card(i, sound = true):
+	return _board_part().refuse_card(i, sound)
 
 func _on_unit(uid, side):
 	return _board_part()._on_unit(uid, side)

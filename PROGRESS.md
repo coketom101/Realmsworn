@@ -4846,6 +4846,13 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   card back's look). Redraw loop (combat scenario, 1920x1080, 2 runs each against main): refresh 18.4 -> 16.2 ms, the
   next frame 82 -> 65 ms against an idle 51 ms, so a move's hitch went from ~49 ms to ~30 ms. Most of what is left is
   building the hand's card widgets (~1 ms each, mostly engine node set-up). Tests tests/suites/redraw_cost.gd.
+- Round 13 (idle frame): the round dial (pass_ring.gd), both deck piles (deck_stack.gd) and the centre line
+  (centre_line.gd) drew themselves whole every frame for slow motions. Each now draws once in layers (PassRing.Layer:
+  glow, rim, disc with orbit/cap/spin inside it, top; DeckStack.Glow; CentreLine.Beam in a clipping BeamBox) and
+  each frame only scales, turns or fades them; a layer draws again on hover, resize or a new caption. The dial's
+  caption is fitted to the disc's middle size, so its letters no longer change size as the disc breathes.
+  tools/frame_check.gd (lavapipe Mobile renderer, 2400x1080 phone, combat): redraw/frame 4 -> 0, idle frame
+  71.3 -> 63.2 ms. Screenshots match main.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

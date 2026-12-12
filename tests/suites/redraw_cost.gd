@@ -6,7 +6,14 @@ extends "res://tests/suite.gd"
 # lattice lines exactly (CardWidget.clip_segment) instead of stepping 33 times along each, and the cosmetics list
 # keeps each slot's ids and default (every card asks for the card back). Measure with a redraw loop under xvfb
 # (refresh + the next frame against an idle frame) on this branch and on main.
+# Round 13: an idle battle frame. The round dial, both deck piles and the centre line drew themselves whole every
+# frame for slow motions (breathing, turning, a glow, a light running along the line). Each now draws once in
+# layers and only moves them (scale, rotation, fade). tools/frame_check.gd (lavapipe, 2400x1080 phone, combat):
+# redraw/frame 4 -> 0, idle frame 71 -> 63 ms.
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const PassRing = preload("res://src/ui/pass_ring.gd")
+const DeckStack = preload("res://src/ui/deck_stack.gd")
+const CentreLine = preload("res://src/ui/centre_line.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
 
 func test_a_battle_trims_the_letter_sheets_once():
@@ -63,4 +70,49 @@ func test_cosmetics_slot_lists_are_kept():
 	cos.items["d"] = {"id": "d", "slot": "card_back", "look": {}, "unlock": {"default": true}}
 	cos.order.append("d")
 	check(cos.in_slot("card_back") == ["a", "b", "d"], "a longer list is worked out again")
+	completed = true
+
+func test_the_dial_moves_its_layers_instead_of_drawing_again():
+	var ring = PassRing.new()
+	ring.setup("PASS", true, false, 1)
+	ring.size = Vector2(132, 132)
+	ring._repaint()   # (resized fires in the tree)
+	for key in ["glow", "rim", "disc", "top", "orbit", "cap", "spin"]:
+		check(ring.layers.has(key), "the dial has its %s layer" % key)
+	check(ring.layers["orbit"].get_parent() == ring.layers["disc"], "the orbit turns inside the breathing disc")
+	check(ring.layers["disc"].position == Vector2(66, 66), "the disc layer sits at the dial's centre")
+	ring.clock = 1.6
+	ring.pulse = 0.5
+	ring._move_layers()
+	check(is_equal_approx(ring.layers["disc"].scale.x, PassRing.breathe_at(1.6) / 1.05), "the disc breathes by its scale")
+	check(is_equal_approx(ring.layers["spin"].rotation, 0.5 * PI), "the bright arcs turn with the pulse")
+	check(is_equal_approx(ring.layers["orbit"].rotation, TAU * 1.6 / PassRing.ORBIT_INNER), "the orbit turns with the clock")
+	check(is_equal_approx(ring.layers["glow"].modulate.a, 0.7 + 0.3 * (0.5 + 0.5 * sin(0.5 * PI))), "the glow's strength follows the pulse")
+	ring.setup("ATTACK 2", true, true, 1)
+	check(ring.layers.size() == 7 and ring.get_child_count() == 4, "a new caption repaints the same layers")
+	ring.free()
+	completed = true
+
+func test_the_deck_glow_and_the_line_light_move_without_drawing():
+	var pile = DeckStack.new().setup(20)
+	check(pile.glow != null and pile.glow.get_index() < pile.holder.get_index(), "a deck has a glow under its stack")
+	pile._process(0.0)
+	var now_glow = DeckStack.glow_at(Time.get_ticks_msec() / 1000.0)
+	check(abs(pile.glow.scale.x - now_glow.x) < 0.02 and abs(pile.glow.modulate.a - now_glow.y) < 0.02, "the glow swells and fades by scale and fade")
+	pile.free()
+	var empty = DeckStack.new().setup(0)
+	check(empty.glow == null, "an empty deck has no glow")
+	empty.free()
+	var line = CentreLine.new().setup(3, false)
+	line.size = Vector2(800, 2)
+	line._process(0.0)
+	check(line.beam != null and line._beam_box.clip_contents, "the running light is its own layer in a clipping box")
+	var b = CentreLine.beam_at(Time.get_ticks_msec() / 1000.0)
+	check(abs(line.beam.position.x - 800 * b.x) < 20.0, "it slides along the line")
+	line.free()
+	var off = CentreLine.new().setup(3, false)
+	off.beam_on = false
+	off._process(0.0)
+	check(off.beam == null, "with the light off there is no light layer")
+	off.free()
 	completed = true

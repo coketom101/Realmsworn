@@ -18,6 +18,7 @@ const HIT_STOP_SCALE = 0.06 # how slow time runs during the freeze
 const OVERKILL_BY = 3      # a strike leaving its target this far below 0 Health is an overkill (the unit is thrown)
 const THROWN_TIME = 0.6    # an overkilled unit spinning off the table
 const ROUND_BANNER = 1.7    # seconds the round banner stays up (astralab's 1.7 s)
+const BANNER_FADE = 0.3     # the last part of it, fading out
 const DRAW_FLIGHT = 0.52   # a drawn card flying from the deck to the hand (astralab's 0.52 s)
 const ZAP_FLIGHT = 0.2      # a bolt of ability damage flying from its source to its target (2x and 3x)
 const READ_ZAP_FLIGHT = 0.3 # the same at 1x, slow enough to follow with the eye
@@ -1959,6 +1960,11 @@ static func _hit_stop(node, at, scale = HIT_STOP_SCALE, seconds = HIT_STOP):
 			_apply_time()))
 
 # "ROUND 5" across the middle of the table, with whose attack it is.
+# How long the round banner holds between its arrival (ROUND_BANNER x 0.7) and its fade, so it is gone by
+# ROUND_BANNER.
+static func banner_hold() -> float:
+	return max(0.0, ROUND_BANNER - ROUND_BANNER * 0.7 - BANNER_FADE)
+
 static func _round_banner(layer, round_num, side, at, slide, center):
 	var b = Banner.new()
 	b.title = "ROUND %d" % round_num
@@ -1980,15 +1986,17 @@ static func _round_banner(layer, round_num, side, at, slide, center):
 	t.tween_interval(at)
 	t.set_parallel(true)
 	# astralab's round title: the letters close up (wide spacing to tight) while the banner grows from 0.85
-	t.tween_property(b, "modulate:a", 1.0, 0.18)
+	t.chain().tween_property(b, "modulate:a", 1.0, 0.18)   # chain: after the wait, not beside it
 	t.tween_property(b, "position", home, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	t.tween_property(b, "sweep", 1.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_property(b, "spread", 1.0, ROUND_BANNER * 0.7).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 	b.scale = Vector2(0.85, 0.85)
 	b.spread = 0.0
 	t.tween_property(b, "scale", Vector2.ONE, ROUND_BANNER * 0.5).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
-	t.chain().tween_interval(ROUND_BANNER - 0.6)
-	t.chain().tween_property(b, "modulate:a", 0.0, 0.3)
+	# gone by ROUND_BANNER, as duration() counts it: it stayed up to 2.6 s, and a move made after the 1.7 s the plan
+	# counted (yours, or the enemy's after ROUND_READ) cut it off at full strength (2026-12-12, game feel)
+	t.chain().tween_interval(banner_hold())
+	t.chain().tween_property(b, "modulate:a", 0.0, BANNER_FADE)
 	t.chain().tween_callback(b.queue_free)
 
 # Boss phases (2026-12-10): the round banner's look in crimson, held a little longer so the new rule can be read.

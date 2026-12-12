@@ -4828,6 +4828,15 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   the opening hand down to their places in the hand, a little apart (FlowFx._keep_into_hand, KEEP_GLIDE 0.34 s; main
   _mulligan_keep recorded by battle_board._on_confirm_mulligan beside the swapped cards' _mulligan_out). The feel
   probe waits for the VS intro to leave before it plays (a player's tap can't reach the opening hand under it).
+- Round 11: the ROUND banner stayed up 2.6 s while the battle counted 1.7 s for it (ROUND_BANNER), so a move made
+  after that cut it off at full strength. It now holds BattleFx.banner_hold() and fades by ROUND_BANNER (its fade-in
+  also waits for its `at` now). The feel probe reports `overrun`: effects still showing strongly after the plan's
+  end (about a quarter of redraws, median 0.3 s: Nexus hit bursts and numbers, stat numbers, marks). main.fx_left
+  reports LINGER (0.3 s) while the newest effects layer still shows something (main._fx_layer_busy, at most
+  LINGER_MAX past the plan), so held moves and the enemy fast-forward it first; the fight lane's return goes through
+  tap_refresh for the same reason. Whatever a redraw still cuts no longer vanishes: battle_screen._drop_stale moves
+  the old page's effects layer over the new page and fades it out (FX_FADE 0.15 s). Probe at 1x: wait median about
+  0.1 s longer, cuts unchanged.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

@@ -200,3 +200,12 @@ func test_kept_opening_cards_glide_into_the_hand():
 	check(ui._mulligan_keep.map(func(k): return k["index"]) == range(kept.size()), "with its place at the front of the new hand")
 	check(ui.game.players[ui.ME]["hand"].slice(0, kept.size()) == kept, "where the engine put them")
 	completed = true
+
+func test_the_round_banner_is_gone_when_the_wait_ends():
+	var fx = load("res://src/ui/battle_fx.gd")
+	check(is_equal_approx(fx.ROUND_BANNER * 0.7 + fx.banner_hold() + fx.BANNER_FADE, fx.ROUND_BANNER), "arrival, hold and fade add up to the time the battle counts for it")
+	var plan = [{"anim": "round", "at": 0.0, "round": 2, "side": 0}]
+	check(is_equal_approx(fx.duration(plan), fx.ROUND_BANNER), "which is what the battle waits for")
+	var ui = make_ui(5)
+	check(ui.LINGER > 0.0 and ui.LINGER <= ui.LINGER_MAX and not ui._fx_layer_busy(), "an effect that outlives its plan is finished fast; no layer, nothing to wait for")
+	completed = true

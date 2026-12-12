@@ -198,6 +198,10 @@ func test_xp_bar_fills_through_levels():
 	var xp = _newest(ui, "XpBar")
 	check(xp is RewardFeel.XpFill, "the results screen has the filling XP bar")
 	var champ = ui.run.state.get("champion_id", "")
-	check(xp != null and champ != "" and xp.level == ui.progression.level(champ), "it ends on the level reached")
-	check(xp != null and ui.run.state["result"].get("levels", []).size() == xp.segments.filter(func(g): return g["up"]).size(), "one LEVEL UP for each level gained")
+	# past the last level (saved test profiles get there) the bar fills Mastery ranks instead (UI pass 47)
+	var ranks = ui.progression.mastery_progress(champ)[1] > 0
+	var shown = ui.progression.mastery(champ) if ranks else ui.progression.level(champ)
+	check(xp != null and champ != "" and xp.level + xp.badge_offset == shown, "it ends on the level or rank reached")
+	var ups = ui.run.state["result"].get("mastery" if ranks else "levels", [])
+	check(xp != null and ups.size() == xp.segments.filter(func(g): return g["up"]).size(), "one LEVEL UP for each level gained")
 	completed = true

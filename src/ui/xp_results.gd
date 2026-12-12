@@ -130,7 +130,11 @@ static func show(ui):
 	UITheme.heading(name_line, 20 if not phone else 16, Color.WHITE, 2, 800)
 	name_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var into = prog.xp_progress(champ)
-	var count = ui._add_label(right, ("%d / %d" % [int(into[0]), int(into[1])]) if int(into[1]) > 0 else "MAX LEVEL", 22)
+	var mastery = mastery_bar(prog, champ, gained)   # past the last level the bar fills Mastery ranks (UI pass 47)
+	var count_text = ("%d / %d" % [int(into[0]), int(into[1])]) if int(into[1]) > 0 else "MAX LEVEL"
+	if not mastery.is_empty():
+		count_text = "MASTERY %d  -  %d / %d" % [int(mastery["rank"]), int(mastery["into"]), int(mastery["per"])]
+	var count = ui._add_label(right, count_text, 22)
 	count.name = "XpCount"
 	UITheme.heading(count, 22 if not phone else 17, UITheme.GOLD_BRIGHT, 1, 700)
 	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -143,7 +147,13 @@ static func show(ui):
 	bar.sound = ui.sfx
 	if db.champions.has(champ) and str(db.champions[champ].get("card", "")) != "":
 		bar.level_sound = "champ_up:" + str(db.champions[champ]["card"])
-	bar.setup(RewardFeel.xp_segments(now_xp - gained, now_xp, totals), gained, animate)
+	if mastery.is_empty():
+		bar.setup(RewardFeel.xp_segments(now_xp - gained, now_xp, totals), gained, animate)
+	else:
+		bar.badge_offset = -1
+		bar.up_word = "RANK UP!"
+		bar.tint = MASTERY_TONE
+		bar.setup(RewardFeel.xp_segments(mastery["before"], mastery["now"], mastery["totals"]), gained, animate)
 	bar.custom_minimum_size = Vector2(0, 46)
 	right.add_child(bar)
 	var levels = result.get("levels", [])
@@ -152,6 +162,12 @@ static func show(ui):
 		up.name = "XpLevelsReached"
 		UITheme.heading(up, 16, UITheme.GOLD_BRIGHT, 2, 700)
 		up.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var ranks = result.get("mastery", [])
+	if not ranks.is_empty():
+		var mr = ui._add_label(right, "MASTERY %d REACHED" % int(ranks[-1]) if ranks.size() == 1 else "MASTERY %d TO %d REACHED" % [int(ranks[0]), int(ranks[-1])], 16)
+		mr.name = "XpMasteryReached"
+		UITheme.heading(mr, 16, MASTERY_TONE, 2, 700)
+		mr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var partner = result.get("partner", {})
 	if typeof(partner) == TYPE_DICTIONARY and db.champions.has(str(partner.get("champion", ""))):
 		var pl = ui._add_label(right, "%s also earned %d XP" % [db.champions[partner["champion"]]["name"], int(partner.get("xp", 0))], 14, UITheme.DIM)
@@ -248,6 +264,25 @@ const LIST_ABOVE = [360.0, 262.0, 560.0]  # what sits above the list (verdict, n
 const LIST_FRAME = [140.0, 96.0, 158.0]   # the page's top and bottom offsets (the buttons)
 const LIST_MIN = [170.0, 110.0, 110.0]
 const LIST_CHAR = 7.2                     # a rough width of one 14 px letter, to count wrapped lines
+const MASTERY_TONE = Color("#c38bff")
+
+# The Mastery bar past the last level: {rank, into, per, before, now, totals} for RewardFeel.xp_segments (level L of
+# those totals is rank L - 1), or {} below the last level. Only the XP this run put past the cap moves it.
+static func mastery_bar(prog, champ, gained) -> Dictionary:
+	var mp = prog.mastery_progress(champ)
+	if int(mp[1]) <= 0:
+		return {}
+	var per = int(mp[1])
+	var rank = int(prog.mastery(champ))
+	var now_m = rank * per + int(mp[0])
+	var xp = int(prog.record(champ)["xp"])
+	var cap = int(prog.total_xp_for_level(champ, prog.max_level(champ)))
+	var past = clamp(xp - max(cap, xp - int(gained)), 0, int(gained))
+	var totals = []
+	for k in range(rank + 2):
+		totals.append(k * per)
+	return {"rank": rank, "into": int(mp[0]), "per": per, "before": max(0, now_m - past), "now": now_m, "totals": totals}
+
 static func list_height(lines: Array, page: Vector2, k := 0, above := 0.0) -> float:
 	if page.y <= 0.0 or page.x <= 0.0:
 		return LIST_MIN[k]
@@ -333,7 +368,7 @@ static func reward_lines(ui, run, won) -> Array:
 			texts.append(str(e.get("text", "")))
 		out.append(["LEVEL %d" % int(lvl), ", ".join(PackedStringArray(texts)) if not texts.is_empty() else "Level up!", UITheme.GOLD_BRIGHT])
 	for rank in result.get("mastery", []):   # past the last level (Progression MASTERY)
-		out.append(["MASTERY %d" % int(rank), ui.progression.mastery_text(int(rank)), UITheme.GOLD_BRIGHT])
+		out.append(["MASTERY %d" % int(rank), ui.progression.mastery_text(int(rank)), MASTERY_TONE])
 	for rid in run.state.get("relics_found", []):
 		if db.relics.has(rid):
 			out.append(["RELIC", "%s - %s" % [db.relics[rid]["name"], db.relics[rid]["text"]], Color("#d8a8ff")])

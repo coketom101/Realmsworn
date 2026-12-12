@@ -1680,14 +1680,68 @@ func _bonus_tiles(parent, id, b):
 # Champion level: every level reward, the ones reached lit. Rewards of one level share a tile with a level badge;
 # a wide PC section shows the tiles two a row (UI pass 37: one thin row per reward left most of the section empty).
 const LEVEL_TWO_COLUMNS_W = 760.0
+const MASTERY_TONE = Color("#c38bff")
+
+# Past the last level (UI pass 47): the Mastery rank as a lit tile above the level tiles, with its own bar and what
+# the next rank pays, so a maxed champion's page shows the goal still ahead instead of a wall of ticks.
+func _mastery_tile(body, id, mp: Array):
+	var tile = PanelContainer.new()
+	tile.name = "MasteryTile"
+	var st = UITheme.glass(true, 8)
+	st.set_content_margin_all(10)
+	st.content_margin_left = 12
+	st.border_color = Color(MASTERY_TONE, 0.85)
+	tile.add_theme_stylebox_override("panel", st)
+	body.add_child(tile)
+	var r = HBoxContainer.new()
+	r.add_theme_constant_override("separation", 14)
+	tile.add_child(r)
+	var badge = VBoxContainer.new()
+	badge.custom_minimum_size.x = 76
+	badge.alignment = BoxContainer.ALIGNMENT_CENTER
+	badge.add_theme_constant_override("separation", -4)
+	r.add_child(badge)
+	var rank = prog().mastery(id)
+	for part in [["MASTERY", 10], [str(rank), 28]]:
+		var lab = ui._add_label(badge, part[0], part[1])
+		UITheme.heading(lab, part[1], MASTERY_TONE, 1, 800)
+		lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var col = VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_theme_constant_override("separation", 6)
+	r.add_child(col)
+	var top = HBoxContainer.new()
+	col.add_child(top)
+	var title = ui._add_label(top, "NEXT RANK", 12)
+	UITheme.heading(title, 12, UITheme.GOLD_BRIGHT, 2, 800)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var count = ui._add_label(top, "%d / %d XP" % [int(mp[0]), int(mp[1])], 12, UITheme.DIM)
+	count.name = "MasteryCount"
+	var bar = ProgressBar.new()
+	bar.name = "MasteryBar"
+	bar.show_percentage = false
+	bar.max_value = max(1, int(mp[1]))
+	bar.value = int(mp[0])
+	bar.custom_minimum_size = Vector2(0, 10)
+	var fill = StyleBoxFlat.new()
+	fill.bg_color = MASTERY_TONE
+	fill.set_corner_radius_all(5)
+	var back = StyleBoxFlat.new()
+	back.bg_color = Color(1, 1, 1, 0.08)
+	back.set_corner_radius_all(5)
+	bar.add_theme_stylebox_override("fill", fill)
+	bar.add_theme_stylebox_override("background", back)
+	col.add_child(bar)
+	var pays = ui._add_label(col, "Rank %d pays %s" % [rank + 1, prog().mastery_text(rank + 1)], 13, UITheme.TEXT)
+	pays.name = "MasteryPays"
+	pays.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _level_section(body, id):
 	var lvl = prog().level(id)
 	var xp = prog().xp_progress(id)
 	var more = "" if xp[1] == 0 else "  -  %d / %d XP to the next level" % [xp[0], xp[1]]
-	var mp = prog().mastery_progress(id)
-	if mp[1] > 0:   # past the last level: Mastery ranks (Progression.MASTERY)
-		more = "  -  MASTERY %d  -  %d / %d XP to the next rank" % [prog().mastery(id), mp[0], mp[1]]
+	var mp = prog().mastery_progress(id)   # past the last level: Mastery ranks (Progression.MASTERY), a tile of their own
 	var head = ui._add_label(body, ("LEVEL %d OF %d" % [lvl, prog().max_level(id)]) + more, 13)
 	UITheme.upright_wrap(UITheme.heading(head, 13, UITheme.GOLD, 2, 700))
 	var groups = []
@@ -1713,6 +1767,8 @@ func _level_section(body, id):
 	bar.add_theme_stylebox_override("fill", fill)
 	bar.add_theme_stylebox_override("background", back)
 	body.add_child(bar)
+	if mp[1] > 0:
+		_mastery_tile(body, id, mp)
 	var grid = GridContainer.new()
 	grid.name = "LevelRewards"
 	grid.columns = 2 if not UITheme.phone_pages and champion_section_w() >= LEVEL_TWO_COLUMNS_W else 1

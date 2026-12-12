@@ -159,10 +159,10 @@ static func show(ui):
 	# what the run paid, in a list of its own that scrolls when long (2.6 playtest, Thomas: two victory pages at
 	# the end, the new one and the old one; this page is now the only one, so the rewards moved here)
 	var lines = reward_lines(ui, run, won)
-	var tiles = currency_tiles(run.state.get("result", {}).get("currencies", {})) if not phone else []
-	if not tiles.is_empty():   # PC (UI pass 42): what the run paid as big tiles, not a line of words
-		ui._spacer(right, 10)
-		_tile_row(ui, right, tiles)
+	var tiles = currency_tiles(run.state.get("result", {}).get("currencies", {})) if (not phone or upright) else []
+	if not tiles.is_empty():   # PC and upright phones (UI passes 42, 44): what the run paid as big tiles, not a line of words
+		ui._spacer(right, 10 if not upright else 4)
+		_tile_row(ui, right, tiles, upright)
 		lines = lines.filter(func(l): return l[0] != "REWARDS")
 	if not lines.is_empty():
 		ui._spacer(right, 10 if not phone else 2)
@@ -170,7 +170,7 @@ static func show(ui):
 		scroll.name = "XpRewards"
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		scroll.custom_minimum_size = Vector2(0, 170 if not phone else 110)
-		scroll.custom_minimum_size.y = list_height(lines, ui.size, 2 if upright else (1 if phone else 0), TILE_ROW if not tiles.is_empty() else 0.0)
+		scroll.custom_minimum_size.y = list_height(lines, ui.size, 2 if upright else (1 if phone else 0), (TILE_ROW if not upright else TILE_ROW_UPRIGHT) if not tiles.is_empty() else 0.0)
 		right.add_child(scroll)
 		var list = VBoxContainer.new()
 		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -256,6 +256,7 @@ static func list_height(lines: Array, page: Vector2, k := 0, above := 0.0) -> fl
 
 # The currencies a run paid as tiles: [[icon kind, amount, name]] in a fixed order, the rest after.
 const TILE_ROW = 92.0   # the tile row and its gap, taken from the list's room
+const TILE_ROW_UPRIGHT = 84.0
 const TILE_KINDS = {"fragments": ["shard", "Fragments"], "wild_fragments": ["shard", "Wild fragments"],
 	"star_crystals": ["star", "Star crystals"], "nova_crystals": ["spark", "Nova crystals"], "gemstones": ["gem", "Gemstones"],
 	"stardust": ["star", "Stardust"], "pet_treats": ["heart", "Pet treats"], "free_level": ["level", "Free levels"]}
@@ -273,10 +274,11 @@ static func currency_tiles(bundle: Dictionary) -> Array:
 		out.append([kind[0], int(bundle[k]), kind[1]])
 	return out
 
-static func _tile_row(ui, parent, tiles):
+static func _tile_row(ui, parent, tiles, small := false):
 	var row = HBoxContainer.new()
 	row.name = "XpRewardTiles"
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 10 if not small else 6)
+	var big = 24 if not small else 18
 	parent.add_child(row)
 	for t in tiles:
 		var p = PanelContainer.new()
@@ -287,7 +289,7 @@ static func _tile_row(ui, parent, tiles):
 		sb.border_color = Color(StatIcon.COLOURS.get(t[0], UITheme.GOLD), 0.6)
 		sb.set_border_width_all(1)
 		sb.set_corner_radius_all(10)
-		sb.set_content_margin_all(8)
+		sb.set_content_margin_all(8 if not small else 4)
 		p.add_theme_stylebox_override("panel", sb)
 		p.tooltip_text = "%d %s" % [t[1], t[2].to_lower()]
 		row.add_child(p)
@@ -299,13 +301,13 @@ static func _tile_row(ui, parent, tiles):
 		top.alignment = BoxContainer.ALIGNMENT_CENTER
 		top.add_theme_constant_override("separation", 6)
 		col.add_child(top)
-		top.add_child(StatIcon.make(t[0], 24))
-		var n = ui._add_label(top, "+%d" % t[1], 24)
-		UITheme.heading(n, 24, UITheme.GOLD_BRIGHT, 1, 800)
-		var cap = ui._add_label(col, t[2].to_upper(), 10)
-		UITheme.heading(cap, 10, UITheme.DIM, 2, 700)
+		top.add_child(StatIcon.make(t[0], big))
+		var n = ui._add_label(top, "+%d" % t[1], big)
+		UITheme.heading(n, big, UITheme.GOLD_BRIGHT, 1, 800)
+		var cap = ui._add_label(col, t[2].to_upper(), 10 if not small else 9)
+		UITheme.heading(cap, 10 if not small else 9, UITheme.DIM, 2 if not small else 1, 700)
 		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		cap.autowrap_mode = TextServer.AUTOWRAP_OFF
+		cap.autowrap_mode = TextServer.AUTOWRAP_OFF if not small else TextServer.AUTOWRAP_WORD_SMART
 
 # [[tag, text, colour]] for what the run paid: level rewards, currencies, relics found, treasure, first wins,
 # Journey legs and the rest (AdventureScreens.result_lines, the old summary page's list).

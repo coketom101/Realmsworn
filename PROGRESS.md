@@ -4703,3 +4703,5 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Draft on PC: when the page has room under the cards (RewardScreens.DRAFT_CURVE_ROOM from the page height), the
   deck so far shows as a mana curve in a panel (DraftDeckCurve, the ManaCurve of pass 33), so a pick can fill a
   gap. scroll_check draft 0 problems in 4 layouts; tests in tests/suites/ui_passes_41_43.gd.
+- Part 44: upright phones get the currency tiles too (smaller, TILE_ROW_UPRIGHT); sideways phones keep the line
+  (no height to spare).

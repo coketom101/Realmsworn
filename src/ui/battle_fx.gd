@@ -31,6 +31,7 @@ const TURN_WORDS = {"seize": ["SEIZED", [1.0, 0.5, 0.85]], "cross": ["CROSSES OV
 	"home": ["GOES HOME", [0.75, 0.9, 1.0]], "invert": ["INVERTED", [0.8, 0.6, 1.0]],
 	"distort": ["DISTORTED", [0.55, 0.95, 0.75]]}
 const ZAP_MAX = 12          # at most this many such bolts in one move (a board-wide burn shows a dozen, not fifty)
+const Haptics = preload("res://src/ui/haptics.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const Juice = preload("res://src/ui/battle_juice.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
@@ -1864,12 +1865,15 @@ static func _row_of(w, widgets) -> Array:
 
 # Shakes the whole battle screen. A new shake replaces one still running, and the screen always ends where it started.
 static func _quake(target, strength, at):
-	if not shake or not is_instance_valid(target):
+	if not (shake or Haptics.on) or not is_instance_valid(target):
 		return
 	var t0 = _tween(target)
 	t0.tween_interval(at)
 	t0.tween_callback(func():
 		if not is_instance_valid(target):
+			return
+		Haptics.thump(strength, hurry)   # the phone feels the blow too (haptics.gd)
+		if not shake:
 			return
 		var old = target.get_meta("quake_tween") if target.has_meta("quake_tween") else null
 		if old != null and old.is_valid():

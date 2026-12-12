@@ -2502,6 +2502,47 @@ func _hold_move(action) -> bool:
 	get_tree().create_timer(min(left / HURRY, HOLD_MAX / battle_speed()), true, false, true).timeout.connect(_play_held_move)
 	return true
 
+# A tap that only changes what is picked (an attacker, a target, a card to aim) redraws the battle, and a redraw used
+# to cut whatever was still animating. Now the board fast-forwards for a moment first (at most REFRESH_HOLD real
+# seconds, shorter at a higher speed), then redraws; `then` runs after that redraw. Outside the tree: at once. The tap
+# clicks at once (taps on cards and units made no sound before).
+const REFRESH_HOLD = 0.3
+var refresh_held = false
+var _refresh_then = []
+
+func tap_refresh(then = Callable(), sound = "click"):
+	if sound != "":
+		sfx(sound)   # the tap answers at once, also while the redraw waits
+	if then.is_valid():
+		_refresh_then.append(then)
+	if refresh_held or not held_move.is_empty():
+		return   # a redraw is already on its way (a held move redraws too)
+	var left = fx_left()
+	if left > 0.05 and game != null and game.phase != "over":
+		refresh_held = true
+		BattleFx.set_hurry(HURRY)
+		get_tree().create_timer(min(left / HURRY, REFRESH_HOLD / battle_speed()), true, false, true).timeout.connect(_held_refresh.bind(game))
+		return
+	_refresh()
+	_run_refresh_then()
+
+func _held_refresh(for_game):
+	BattleFx.set_hurry(1.0)
+	refresh_held = false
+	if not is_same(for_game, game) or screen != "combat":
+		_refresh_then.clear()
+		return
+	fx_end_ms = min(fx_end_ms, Time.get_ticks_msec())   # what was left is fast-forwarded or cut by this redraw
+	_refresh()
+	_run_refresh_then()
+
+func _run_refresh_then():
+	var calls = _refresh_then
+	_refresh_then = []
+	for c in calls:
+		if c.is_valid():
+			c.call()
+
 func _ai_hurry_done(token):
 	BattleFx.set_hurry(1.0)
 	if token != ai_token:
@@ -2517,6 +2558,7 @@ func _play_held_move():
 		return   # the battle moved on (Skip, undo, left the battle)
 	fx_end_ms = min(fx_end_ms, Time.get_ticks_msec())   # the fast-forwarded animations are over
 	_do(h["action"], true)
+	_run_refresh_then()
 
 func _do(action, held = false):
 	if watching:
@@ -2694,9 +2736,18 @@ func _clear_screen():
 	_queue_music()
 	_queue_backdrop()
 	screen_root.modulate.a = 1.0
+	var leaving = []
+	var fade_old = screen != _faded_screen and _crossfades()
 	for child in screen_root.get_children():
-		child.hide()
-		child.queue_free()
+		if child.is_queued_for_deletion():
+			continue
+		if fade_old:
+			leaving.append(child)
+		else:
+			child.hide()
+			child.queue_free()
+	if not leaving.is_empty():
+		_fade_out_page(leaving)
 	UITheme.trim_font_cache()   # letter sheets of sizes the old screens used (memory, ui_theme.gd)
 	_fade_in.call_deferred()
 	if upright_widen != 0 and screen != _widen_screen:
@@ -2725,6 +2776,16 @@ func _widen_upright(serial):
 # A new screen fades in over a fifth of a second. Battle refreshes (same screen) and Reduce motion do not fade.
 var _faded_screen = ""
 const SLIDE_IN = 44.0   # pixels a new screen slides in from
+# On a move to another screen the old page fades out over the arriving one (game feel, 2026-12-12: it vanished at
+# once and the new page rose from black); a redraw of the same screen (every battle move) frees it at once, as
+# before. Only in the running game (crossfade_live: null = owns_window()), so tests and tools see what they did.
+const LEAVE_TIME = 0.18
+var crossfade_live = null
+
+func _crossfades() -> bool:
+	var live = owns_window() if crossfade_live == null else bool(crossfade_live)
+	return live and is_inside_tree() and not UITheme.reduced_motion and effects_level() != "off"
+
 func _fade_in():
 	if screen == _faded_screen:
 		return
@@ -2746,6 +2807,27 @@ func _fade_in():
 	t.parallel().tween_method(func(v): BattleFx.shift_page(root, "slide", Vector2(v, 0)), SLIDE_IN, 0.0, 0.28 / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if screen != "combat":
 		MenuFx.page_arrives(self, 0.28)   # a soft band of light crosses the arriving page (menu_fx.gd)
+
+func _fade_out_page(old):
+	var veil = Control.new()
+	veil.name = "LeavingPage"
+	veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	veil.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED   # no taps or clicks reach the old page
+	veil.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+	veil.process_mode = Node.PROCESS_MODE_DISABLED   # no timers or animations: a picture of the old page
+	add_child(veil)
+	move_child(veil, screen_root.get_index() + 1)
+	for n in old:
+		var at = n.global_position if n is Control else Vector2.ZERO
+		var sz = n.size if n is Control else Vector2.ZERO
+		n.reparent(veil, false)
+		if n is Control:
+			n.global_position = at
+			n.size = sz
+	var t = create_tween()   # main's: the veil itself doesn't process
+	t.tween_property(veil, "modulate:a", 0.0, LEAVE_TIME / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_callback(veil.queue_free)
 
 func _add_label(parent, text, font_size = 15, color = TEXT_COLOR):
 	var l = Label.new()
@@ -3644,8 +3726,8 @@ func hand_action(i) -> Dictionary:
 func use_hand_card(i):
 	return _board_part().use_hand_card(i)
 
-func refuse_card(i):
-	return _board_part().refuse_card(i)
+func refuse_card(i, sound = true):
+	return _board_part().refuse_card(i, sound)
 
 func _on_unit(uid, side):
 	return _board_part()._on_unit(uid, side)

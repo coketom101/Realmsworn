@@ -150,6 +150,8 @@ func _tile_info(info, side, u = null, lane = false):
 	return info
 
 func _on_unit_input(event, uid, side, w):
+	if ui.refresh_held:
+		return   # the board redraws in a moment (main.tap_refresh); the old widgets take no more taps or drags
 	if ui.watching or ui.game == null or ui.game.priority != ui.ME or ui.game.phase in ["mulligan", "over"] or ui.selected_hand != -1:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -285,7 +287,8 @@ func drop_unit_on(uid, into_lanes, foe, attacker):
 		elif not into_lanes and ui.attack_group.has(uid):
 			ui.attack_group.erase(uid)
 			changed = true
-	ui._refresh()
+	# while the board still animates, the dropped unit waits where it fell and the board fast-forwards first
+	ui.tap_refresh(Callable(), "")
 	return changed
 
 # The enemy unit whose card is under the point, or -1.
@@ -440,7 +443,7 @@ func pick_challenger(attacker_uid):
 	ui.selected_hand = -1
 	ui.selected_unit = attacker_uid
 	ui.message = Main.CHALLENGE_HINT
-	ui._refresh()
+	ui.tap_refresh()
 	return true
 
 # An empty place across from an attacker: nobody blocks it (yet).
@@ -828,6 +831,8 @@ func _offer_challenge(uid):
 
 # ---------- drag to play and the targeting arrow (aim_layer.gd) ----------
 func _on_hand_input(event, i, w):
+	if ui.refresh_held:
+		return
 	if ui.aim == null or ui.watching or ui.game == null or ui.game.phase == "mulligan" or ui.game.priority != ui.ME or ui._my_choice():
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -952,6 +957,8 @@ func hand_action(i) -> Dictionary:
 			use_hand_card(i)}
 
 func use_hand_card(i):
+	if ui.refresh_held:
+		return
 	ui.message = ""
 	if ui.game.phase == "mulligan":
 		if ui.mulligan_pick.has(i):
@@ -979,17 +986,18 @@ func use_hand_card(i):
 	else:
 		ui.selected_hand = -1
 		ui.message = ui.game.why_not_playable(ui.ME, i)
-		ui._refresh()
-		refuse_card(i)
+		ui.sfx("deny")   # at once, even while the board finishes its animations
+		ui.tap_refresh(refuse_card.bind(i, false), "")
 		return
-	ui._refresh()
+	ui.tap_refresh()
 
 # A hand card you can't play now says no at once: a low buzz, the card shakes its head, the reason rises over it and
 # a mana shortfall flashes your mana (src/ui/refuse_fx.gd; 2026-12-12, game feel: a drag did nothing at all).
-func refuse_card(i):
+func refuse_card(i, sound = true):
 	if ui.game == null or i < 0 or i >= ui.game.players[ui.ME]["hand"].size():
 		return
-	ui.sfx("deny")
+	if sound:
+		ui.sfx("deny")
 	if not ui.is_inside_tree():
 		return
 	await ui.get_tree().process_frame   # a fresh redraw lays the hand out first
@@ -1000,6 +1008,8 @@ func refuse_card(i):
 	RefuseFx.play(ui.hand_widgets[i], text, ui.mana_widgets[ui.ME] if short else null, ui.screen_root)
 
 func _on_unit(uid, side):
+	if ui.refresh_held:
+		return
 	if ui.game.phase == "over" or ui.game.phase == "mulligan" or ui.game.priority != ui.ME:
 		return
 	ui.message = ""
@@ -1010,9 +1020,11 @@ func _on_unit(uid, side):
 		_click_blocking(uid, side)
 	elif ui.game.can_attack(ui.ME):
 		_click_attacking(uid, side)
-	ui._refresh()
+	ui.tap_refresh()
 
 func _on_landmark(uid):
+	if ui.refresh_held:
+		return
 	if ui.game.phase == "over" or ui.game.priority != ui.ME or ui.selected_hand == -1:
 		return
 	ui.message = ""
@@ -1031,7 +1043,7 @@ func _pick_target(uid):
 		else:
 			ui._do({"type": "play", "player": ui.ME, "index": ui.selected_hand, "replace": uid})
 			return
-		ui._refresh()
+		ui.tap_refresh()
 	elif _is_target(uid):
 		var picks = ui.game.target_specs(ui.game.card(ui.game.players[ui.ME]["hand"][ui.selected_hand])).size()
 		var act = {"type": "play", "player": ui.ME, "index": ui.selected_hand, "target": uid}
@@ -1047,10 +1059,10 @@ func _pick_target(uid):
 			act["targets"] = all
 			ui._do(act)
 		else:
-			ui._refresh()
+			ui.tap_refresh()
 	else:
 		ui.message = "That is not a valid target."
-		ui._refresh()
+		ui.tap_refresh()
 
 func _click_blocking(uid, side):
 	if side == ui.ME:
@@ -1121,7 +1133,7 @@ func _on_select_all():
 		if ui.game.can_be_attacker(u) and not ui.attack_group.has(u["uid"]):
 			ui.attack_group[u["uid"]] = -1
 	ui.message = ""
-	ui._refresh()
+	ui.tap_refresh()
 
 func _on_clear():
 	ui.selected_hand = -1
@@ -1130,7 +1142,7 @@ func _on_clear():
 	ui.attack_group = {}
 	ui.blocks = {}
 	ui.message = ""
-	ui._refresh()
+	ui.tap_refresh()
 
 func _on_attack():
 	var list = []

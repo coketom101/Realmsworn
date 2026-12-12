@@ -164,3 +164,35 @@ func test_the_enemy_waits_for_the_main_action_not_the_after_touches():
 	check(ui.fx_end_ms > Time.get_ticks_msec(), "a stale fast-forward changes nothing")
 	ui.free()
 	completed = true
+
+func test_a_tap_that_only_picks_never_cuts_the_board():
+	var ui = make_ui(32)
+	ui._on_confirm_mulligan()
+	var renders = ui.render_count
+	var ran = []
+	ui.sound.played.clear()
+	ui.tap_refresh(func(): ran.append(ui.render_count))
+	check(ui.render_count > renders, "outside the running game the redraw comes at once")
+	check(ran.size() == 1 and ran[0] == ui.render_count, "and what comes after it runs after that redraw")
+	check(ui.sound.played == ["click"], "the tap clicks")
+	ui.sound.played.clear()
+	ui.tap_refresh(Callable(), "")
+	check(ui.sound.played.is_empty(), "a quiet tap (the refusal buzzes itself)")
+	check(not ui.refresh_held, "nothing waits")
+	ui._held_refresh(null)
+	check(not ui.refresh_held, "a stale held redraw is dropped")
+	ui.free()
+	completed = true
+
+func test_screens_crossfade_only_in_the_running_game():
+	var ui = make_ui(32)
+	check(not ui._crossfades(), "tests and tools keep the old page handling")
+	ui.crossfade_live = true
+	check(not ui._crossfades(), "outside the scene tree there is nothing to fade")
+	var old = ui.screen_root.get_children()
+	ui.menus.show_champions()
+	check(old.all(func(n): return n.is_queued_for_deletion()), "the old page is freed as before")
+	var node: Node = ui   # (tests/test_content.py reads ui.<name> as main.gd members)
+	check(node.get_node_or_null("LeavingPage") == null, "no fading copy of it")
+	ui.free()
+	completed = true

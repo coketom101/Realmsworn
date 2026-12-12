@@ -12,6 +12,9 @@ var host:
 func _init(screens):
 	ui = screens.ui
 
+const SLOT_ROOM_PAD = 26.0      # the section panel's padding and scroll bar around the slot boxes (phones)
+const SLOT_ROOM_PAD_PC = 64.0   # the same on PC, where the panel pads more and its scroll bar is wider
+
 func _relic_tab(body, id):
 	var slots = host.prog().loadout(id)
 	if host.relic_pick_slot >= slots.size():
@@ -57,6 +60,13 @@ func _relic_tab(body, id):
 	var widest = 240.0
 	for c in slot_row.get_children():
 		widest = max(widest, c.get_combined_minimum_size().x)
+	# four boxes that don't fit one row go two a row across the whole section (UI pass 35: three and a lone fourth)
+	var room = host.champion_section_w() - (SLOT_ROOM_PAD if Host.UITheme.phone_pages else SLOT_ROOM_PAD_PC)
+	var count = slot_row.get_child_count()
+	if count * widest + 12.0 * (count - 1) > room and 2.0 * widest + 12.0 <= room:
+		widest = floor((room - 12.0) / 2.0)
+	elif count * widest + 12.0 * (count - 1) <= room:   # one row: across the whole section (it ended short of it)
+		widest = max(widest, floor((room - 12.0 * (count - 1)) / count))
 	for c in slot_row.get_children():
 		c.custom_minimum_size.x = widest
 	if host.relic_pick_slot >= 0:

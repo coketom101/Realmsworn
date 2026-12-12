@@ -1893,14 +1893,37 @@ func open_leg(id, index):
 # once and bound once the slot opens. Shared marks bought before 2026-12-05 are listed under it.
 func _marks_tab(body, id):
 	var m = Marks.new(db(), prog())
+	# a wide PC section (UI pass 36): each slot on a panel of its own, side by side, its mark a big medallion over its
+	# words (two thin rows left three quarters of the page bare)
+	var wide = not UITheme.phone_pages and champion_section_w() >= MARK_COLUMNS_W
+	var cols = null
+	if wide:
+		cols = HBoxContainer.new()
+		cols.name = "MarkColumns"
+		cols.add_theme_constant_override("separation", 16)
+		body.add_child(cols)
 	for slot in Marks.SLOTS:
 		# the 6-star slot shows once the champion has a 6-star mark of its own (overhaul content adds them)
 		if slot == 6 and m.own_mark(id, 6) == "":
 			continue
-		_mark_slot(body, id, m, slot)
+		if not wide:
+			_mark_slot(body, id, m, slot)
+			continue
+		var panel = PanelContainer.new()
+		panel.name = "MarkPanel%d" % slot
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		panel.add_theme_stylebox_override("panel", UITheme.glass(false, 10))
+		cols.add_child(panel)
+		var inner = VBoxContainer.new()
+		inner.add_theme_constant_override("separation", 8)
+		panel.add_child(inner)
+		_mark_slot(inner, id, m, slot, true)
+
+const MARK_COLUMNS_W = 900.0   # the section width from which the mark slots stand side by side
+const MARK_BIG = 230           # a mark's medallion there
 
 # One mark slot (3-star or 6-star): its heading, then each mark that fits it.
-func _mark_slot(body, id, m, slot):
+func _mark_slot(body, id, m, slot, big = false):
 	var Medallion = preload("res://src/ui/mark_medallion.gd")
 	var cur = m.bound(id, slot)
 	var need = m.slot_stars(id, slot)
@@ -1920,16 +1943,19 @@ func _mark_slot(body, id, m, slot):
 		if m.is_shared(mid) and not shared_shown:
 			shared_shown = true
 			UITheme.heading(ui._add_label(body, "SHARED MARKS YOU OWN", 13), 13, UITheme.GOLD_DIM, 1, 700)
-		var row = HBoxContainer.new()
+		var own = not m.is_shared(mid)
+		var tall = big and own   # big: the medallion over the words, centred
+		var row = HBoxContainer.new() if not tall else VBoxContainer.new()
 		row.name = "Mark_" + mid.replace(":", "_")
 		row.set_meta("ref_source", mid)
-		row.add_theme_constant_override("separation", 16)
+		row.add_theme_constant_override("separation", 16 if not tall else 10)
 		body.add_child(row)
-		var own = not m.is_shared(mid)
 		var pic = db().art_file(db().champions[id]["card"]) if own else ""
-		var medal = Medallion.new().setup(pic, m.owned(mid) and prog().stars(id) >= int(mk.get("stars", 3)), 92 if own else 64)
+		var medal = Medallion.new().setup(pic, m.owned(mid) and prog().stars(id) >= int(mk.get("stars", 3)), (MARK_BIG if tall else 92) if own else 64)
 		medal.name = "MarkIcon"
 		medal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		if tall:
+			medal.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		row.add_child(medal)
 		var col = VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1943,6 +1969,16 @@ func _mark_slot(body, id, m, slot):
 			ui._add_label(col, "\"%s\"" % str(mk["text"]), 12, UITheme.FAINT)
 		var state = "Bound to this champion." if mid == cur else ("Owned." if m.owned(mid) else "Costs " + _bundle_cost_text(mk.get("cost", {})) + ".")
 		ui._add_label(col, state, 11, UITheme.GOLD_DIM)
+		if upright_pages():   # 600 wide: long mark names wrap (the 6-star one widened the upright page to 658)
+			for l in col.get_children():
+				if l is Label:
+					l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if tall:   # the words centred under the big medallion, a size up
+			for l in col.get_children():
+				if l is Label:
+					l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+					l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+					l.add_theme_font_size_override("font_size", l.get_theme_font_size("font_size") + 2)
 		if not m.owned(mid):
 			var why = m.why_cannot_buy(mid)
 			var b = ui._add_button(row, "Buy: " + _bundle_cost_text(mk.get("cost", {})), _on_buy_mark.bind(id, mid))
@@ -1957,6 +1993,12 @@ func _mark_slot(body, id, m, slot):
 			b.disabled = why != ""
 			b.tooltip_text = why
 			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		if tall and row.get_child(-1) is Button:   # its button centred under the words, not a bar across the panel
+			var act = row.get_child(-1)
+			act.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			act.custom_minimum_size = Vector2(240, 44)
+			if not act.disabled:
+				UITheme.primary(act)
 
 func _bundle_cost_text(cost) -> String:
 	var bits = []

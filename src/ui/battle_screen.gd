@@ -2070,6 +2070,7 @@ func _plan_fx(old_rects, stale = null):
 		if ui.is_inside_tree():
 			_restore_hover.call_deferred()
 		return
+	_duck_for_phase(ui.last_fx_plan)
 	var lands = {}
 	for uid in ui.target_widgets:
 		if not ui.unit_widgets.has(uid):
@@ -2087,6 +2088,19 @@ func _plan_fx(old_rects, stale = null):
 	ui.screen_root.add_child(layer)
 	_run_fx.call_deferred(ui.last_fx_plan, layer, ui.unit_widgets.duplicate(), old_rects, ui.nexus_widgets.duplicate(), ui.play_origin, stale, more)
 	ui.play_origin = {}
+
+# A boss crossing into its next phase: the music dips under the slam and swells back (MusicPlayer.duck).
+func _duck_for_phase(plan):
+	if ui.music == null:
+		return
+	for st in plan:
+		if str(st.get("anim", "")) == "phase":
+			var at = float(st.get("at", 0.0)) / clamp(Main.BattleFx.speed, 0.25, 8.0)
+			if at <= 0.0:
+				ui.music.duck()
+			else:
+				ui.get_tree().create_timer(at).timeout.connect(ui.music.duck)
+			return
 
 # The redraw's sounds with nothing animated to wait for: they play at once.
 func _redraw_sounds_now():

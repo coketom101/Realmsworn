@@ -977,6 +977,13 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				else:
 					Juice.callout(layer, "FLAWLESS", center + Vector2(0, 110), at, Color(0.75, 1.0, 0.95), 40, s.get("punch", false),
 						str(more.get("flawless_reward", "Your Nexus took no damage")), 1.6)
+			"swift":
+				var sub = "Won in round %d" % int(s.get("round", 0))
+				var rs = more.get("banner")
+				if is_instance_valid(rs) and rs.has_method("add_feat"):
+					rs.add_feat("SWIFT VICTORY", sub)
+				else:
+					Juice.callout(layer, "SWIFT VICTORY", center + Vector2(0, 170), at, Color(1.0, 0.85, 0.45), 36, s.get("punch", false), sub, 1.4)
 			"reveal":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))

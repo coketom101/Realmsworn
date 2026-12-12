@@ -357,6 +357,8 @@ class XpFill extends Control:
 	var badge_offset = 0   # the badge shows level + this (Mastery ranks start at 0)
 	var up_word = "LEVEL UP!"
 	var tint = UITheme.GOLD
+	var on_level = Callable()   # called with the new level each time the fill crosses one (the page's name line follows)
+	var on_done = Callable()    # called once when the fill ends (the page shows what was reached)
 	var _seg = 0
 	var _t = 0.0
 	var _flash = 0.0
@@ -426,6 +428,8 @@ class XpFill extends Control:
 				level = int(s["level"]) + 1
 				if sound.is_valid():
 					sound.call(level_sound)
+				if on_level.is_valid():
+					on_level.call(level)
 			_seg += 1
 			if _seg >= segments.size():
 				_done = true
@@ -433,6 +437,8 @@ class XpFill extends Control:
 				value = float(last["to"]) * 1000.0
 				if count_label != null:
 					count_label.text = "+%d XP" % gained
+				if on_done.is_valid():
+					on_done.call()
 			else:
 				value = float(segments[_seg]["from"]) * 1000.0
 		queue_redraw()

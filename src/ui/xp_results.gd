@@ -156,18 +156,23 @@ static func show(ui):
 		bar.setup(RewardFeel.xp_segments(mastery["before"], mastery["now"], mastery["totals"]), gained, animate)
 	bar.custom_minimum_size = Vector2(0, 46)
 	right.add_child(bar)
+	var reached = []
 	var levels = result.get("levels", [])
 	if not levels.is_empty():
 		var up = ui._add_label(right, "LEVEL %d REACHED" % int(levels[-1]) if levels.size() == 1 else "LEVELS %d TO %d REACHED" % [int(levels[0]), int(levels[-1])], 16)
 		up.name = "XpLevelsReached"
 		UITheme.heading(up, 16, UITheme.GOLD_BRIGHT, 2, 700)
 		up.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		reached.append(up)
 	var ranks = result.get("mastery", [])
 	if not ranks.is_empty():
 		var mr = ui._add_label(right, "MASTERY %d REACHED" % int(ranks[-1]) if ranks.size() == 1 else "MASTERY %d TO %d REACHED" % [int(ranks[0]), int(ranks[-1])], 16)
 		mr.name = "XpMasteryReached"
 		UITheme.heading(mr, 16, MASTERY_TONE, 2, 700)
 		mr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		reached.append(mr)
+	if animate and not bar._done:
+		_follow_fill(ui, bar, name_line, reached, str(db.champions.get(champ, {}).get("name", "")).to_upper(), mastery.is_empty())
 	var partner = result.get("partner", {})
 	if typeof(partner) == TYPE_DICTIONARY and db.champions.has(str(partner.get("champion", ""))):
 		var pl = ui._add_label(right, "%s also earned %d XP" % [db.champions[partner["champion"]]["name"], int(partner.get("xp", 0))], 14, UITheme.DIM)
@@ -273,6 +278,34 @@ static func show(ui):
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ui.render_count += 1
 	return page
+
+# Game feel round 7 (from the engagement thread): the level line counts up with the bar instead of showing the
+# new level before the fill has reached it, each level crossed pops it, and the REACHED lines land once the bar
+# is full (they waited on the page from the start).
+const REACHED_POP = 0.32
+static func _follow_fill(ui, bar, name_line, reached, champ_name, levels_move):
+	if levels_move:
+		name_line.text = "%s  -  LEVEL %d" % [champ_name, bar.level]
+		bar.on_level = func(lvl):
+			if not is_instance_valid(name_line):
+				return
+			name_line.text = "%s  -  LEVEL %d" % [champ_name, lvl]
+			_pop(name_line, 1.18)
+	for r in reached:
+		r.modulate.a = 0.0
+	bar.on_done = func():
+		for r in reached:
+			if not is_instance_valid(r):
+				continue
+			_pop(r, 1.6)
+			r.create_tween().tween_property(r, "modulate:a", 1.0, REACHED_POP * 0.5)
+		if not reached.is_empty() and ui != null and is_instance_valid(ui):
+			ui.sfx("rise")
+
+static func _pop(label, from):
+	label.pivot_offset = label.size / 2.0
+	label.scale = Vector2.ONE * from
+	label.create_tween().tween_property(label, "scale", Vector2.ONE, REACHED_POP).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 # The PC rewards list is as tall as its lines (UI pass 23: a fixed 170 px box cut the last line under a scroll bar
 # while a third of the page below it stayed empty), up to the room the column has left under the bar.

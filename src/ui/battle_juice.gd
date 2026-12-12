@@ -11,6 +11,7 @@ extends RefCounted
 
 const KILL_WORDS = {2: "DOUBLE KILL", 3: "TRIPLE KILL"}   # 4 or more: RAMPAGE
 const DANGER_AT = 5         # your Nexus at or below this (or a quarter of its maximum, if more) beats red
+const SWIFT_ROUND = 3       # a win by this round is a SWIFT VICTORY feat
 const COMBO_MIN = 2         # cards played in a round before the combo counter shows
 const SLOW_SCALE = 0.3      # how slow time runs during the finishing blow
 const SLOW_SECONDS = 0.7    # for this long (real seconds)
@@ -135,6 +136,10 @@ static func extra(before, after, events, full, out, timing):
 		out.append({"anim": "finisher", "at": at, "loser": loser, "win": winner == 0, "slow": full, "flawless": flawless})
 		if flawless:
 			out.append({"anim": "flawless", "at": at + 0.9, "punch": full})
+		# a stomp won early gets its own feat (game feel round 7, from the engagement thread: many late plain fights
+		# end by round 3 and the quick win had no payoff of its own)
+		if winner == 0 and int(after.get("round", 99)) <= SWIFT_ROUND:
+			out.append({"anim": "swift", "at": at + (1.3 if flawless else 0.9), "round": int(after["round"]), "punch": full})
 
 # What a spell did to its target, for the bolt's colour.
 static func bolt_kind(steps, uid) -> String:
@@ -156,7 +161,7 @@ static func bolt_kind(steps, uid) -> String:
 	return kind
 
 static func duration_of(anim) -> float:
-	return {"finisher": 1.7, "flawless": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
+	return {"finisher": 1.7, "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
 		"lift": 0.95, "hand_buff": 1.1, "everywhere": 1.3}.get(anim, 0.5)
 
 # ---------- play side ----------
@@ -863,7 +868,7 @@ class Danger extends Control:
 # later ones play when they land. Returns [[at, name], ...] (at most 8, the same sound never twice within 0.08 s).
 static func sound_times(steps) -> Array:
 	var out = []
-	var names = {"hit": "hit", "nexus_hit": "nexus", "death": "death", "clash": "block", "finisher": "nexus", "flawless": "reward",
+	var names = {"hit": "hit", "nexus_hit": "nexus", "death": "death", "clash": "block", "finisher": "nexus", "flawless": "reward", "swift": "kw_pop",
 		"round": "round", "draw": "flip"}
 	for st in steps:
 		var name = names.get(st["anim"], "")
@@ -872,10 +877,15 @@ static func sound_times(steps) -> Array:
 			# a played unit's thud when it hits the table: deeper the dearer the card (card_weight.gd)
 			out.append([at + Weight.impact_time(st.get("weight", 0)), Weight.sound_of(st.get("weight", 0))])
 			continue
+		if st["anim"] == "phase":
+			# a boss turning: the slam under its painted cracks, the gong as SECOND PHASE lands (game feel round 7)
+			out.append([at + 0.1, "land_3"])
+			out.append([at + 0.35, "vs_impact"])
+			continue
 		if st["anim"] == "death" and st.get("fall", false) and not st.get("thrown", false) and not st.has("how") and Weight.heavy_death(st.get("weight", 0)):
 			# a dear unit's crash as it slumps onto the table (its death cry plays as usual)
 			out.append([at + Weight.collapse_hit(st.get("weight", 0)), Weight.collapse_sound(st.get("weight", 0))])
-		if name == "" or (at < 0.2 and not st["anim"] in ["finisher", "flawless", "round", "draw"]):
+		if name == "" or (at < 0.2 and not st["anim"] in ["finisher", "flawless", "swift", "round", "draw"]):
 			continue
 		var dup = false
 		for o in out:

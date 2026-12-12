@@ -34,6 +34,12 @@ var _tweens = [null, null]
 var _active = 0
 var _loop_at = -1.0       # playback position where the active track loops (-1: it does not)
 var _loop_to = 0.0        # where the loop starts again
+var ducks = 0             # how many times the music ducked under a big moment (tests read it)
+var _duck_tween = null
+
+# The music dips under a big battle moment and swells back (game feel round 7: a boss's SECOND PHASE slam sat on
+# top of full-volume music). Its own bus, so the crossfade tweens on the players are left alone.
+const DUCK_BUS = "MusicDuck"
 
 func _ready():
 	enabled = DisplayServer.get_name() != "headless"
@@ -44,6 +50,27 @@ func _ready():
 		add_child(p)
 		p.finished.connect(_on_player_finished.bind(i))
 		_players.append(p)
+	if enabled:
+		if AudioServer.get_bus_index(DUCK_BUS) < 0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, DUCK_BUS)
+			AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
+		for p in _players:
+			p.bus = DUCK_BUS
+
+# Dips the music by `depth` dB in `down` seconds, holds it `hold` seconds and brings it back over `up`.
+func duck(depth = -14.0, down = 0.08, hold = 0.5, up = 1.6):
+	ducks += 1
+	var bus = AudioServer.get_bus_index(DUCK_BUS)
+	if not _can_play() or bus < 0:
+		return
+	if _duck_tween != null and _duck_tween.is_valid():
+		_duck_tween.kill()
+	var set_db = func(v): AudioServer.set_bus_volume_db(bus, v)
+	_duck_tween = create_tween().set_ignore_time_scale(true)   # hit-stop and hurry must not stretch it
+	_duck_tween.tween_method(set_db, AudioServer.get_bus_volume_db(bus), depth, down)
+	_duck_tween.tween_interval(hold)
+	_duck_tween.tween_method(set_db, depth, 0.0, up).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 static func _db(v):
 	return -80.0 if v <= 0 else linear_to_db(float(v) / 100.0)

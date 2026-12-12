@@ -67,3 +67,82 @@ func test_hub_sections_remember_the_last_one_drawn():
 	ui.menus.hub_page("Battles", "battles", "runs")
 	check(ui.menus.hub_key == "battles/runs/", "a new section replaces it")
 	completed = true
+
+func test_a_ranked_foe_gets_a_stamp_on_the_vs_intro():
+	var VsIntro = load("res://src/ui/vs_intro.gd")
+	var ui = make_ui(7)
+	var info = {"sides": [{"name": "You", "cards": []}, {"name": "The Ash Tyrant", "cards": [], "kind": "boss"}]}
+	var sides = VsIntro.plan(ui.db, info, 0)
+	check(sides[1]["rank"] == "boss" and sides[0]["rank"] == "", "the boss's side is ranked, yours is not")
+	info["sides"][1]["kind"] = "encounter"
+	check(VsIntro.plan(ui.db, info, 0)[1]["rank"] == "", "a plain battle has no rank")
+	info["sides"][1]["kind"] = "elite"
+	var v = VsIntro.new()
+	v.size = Vector2(1280, 800)
+	v.setup(ui, info, 0)
+	check(v.stamp != null and v.stamp.text == "ELITE", "an elite's half carries the ELITE stamp")
+	check(v.stamp.get_global_rect().position.y >= 0.0 and v.stamp.get_parent() == v.halves[1], "the stamp sits on the elite's half, on the screen")
+	v.free()
+	completed = true
+
+func test_a_boss_phase_slams_and_ducks_the_music():
+	var Juice = load("res://src/ui/battle_juice.gd")
+	var out = Juice.sound_times([{"anim": "nexus_hit", "at": 0.4, "side": 1}, {"anim": "phase", "at": 0.6, "side": 1}])
+	var names = out.map(func(o): return o[1])
+	check(names.has("land_3") and names.has("vs_impact"), "the phase has its slam and its gong: %s" % str(names))
+	for o in out:
+		if o[1] == "vs_impact":
+			check(is_equal_approx(o[0], 0.95), "the gong lands with the SECOND PHASE banner")
+	var MusicPlayer = load("res://src/ui/music_player.gd")
+	var m = MusicPlayer.new()
+	m.duck()
+	check(m.ducks == 1, "a duck outside the running game is counted and changes nothing")
+	m.free()
+	var ui = make_ui(9)
+	var before = ui.music.ducks
+	ui._screen_part()._duck_for_phase([{"anim": "phase", "at": 0.0, "side": 1}])
+	check(ui.music.ducks == before + 1, "a phase step at once ducks the music at once")
+	ui._screen_part()._duck_for_phase([{"anim": "nexus_hit", "at": 0.0, "side": 1}])
+	check(ui.music.ducks == before + 1, "no phase, no duck")
+	completed = true
+
+func _win_plan(round_num) -> Array:
+	var BattleFx = load("res://src/ui/battle_fx.gd")
+	var g = make_game()
+	g.round_num = round_num
+	var a = runner.put(g, 0, "base:recruit")
+	g.players[1]["nexus"] = 1
+	var before = BattleFx.snapshot(g)
+	var start = g.fx.size()
+	runner.fight(g, a)
+	check(g.phase == "over" and g.winner == 0, "the strike wins in round %d" % round_num)
+	return BattleFx.plan(before, BattleFx.snapshot(g), g.fx.slice(start), "full")
+
+func test_an_early_win_is_a_swift_victory():
+	var steps = _win_plan(2)
+	var swift = null
+	var fin = null
+	for st in steps:
+		if st["anim"] == "swift":
+			swift = st
+		if st["anim"] == "finisher":
+			fin = st
+	check(swift != null and swift["round"] == 2, "a win in round 2 is a SWIFT VICTORY")
+	check(fin != null and swift["at"] > fin["at"], "it comes after the finishing blow (and after FLAWLESS when both)")
+	var late = _win_plan(6)
+	check(late.filter(func(st): return st["anim"] == "swift").is_empty(), "a win in round 6 is not")
+	completed = true
+
+func test_the_xp_bar_tells_the_page_each_level_it_crosses():
+	var bar = RewardFeel.XpFill.new()
+	bar.setup([{"level": 4, "from": 0.5, "to": 1.0, "up": true}, {"level": 5, "from": 0.0, "to": 1.0, "up": true}, {"level": 6, "from": 0.0, "to": 0.3, "up": false}], 300, true)
+	var seen = []
+	var done = [0]
+	bar.on_level = func(l): seen.append(l)
+	bar.on_done = func(): done[0] += 1
+	for i in range(200):
+		bar._process(0.05)
+	check(seen == [5, 6], "the page hears each level as the bar crosses it: %s" % str(seen))
+	check(done[0] == 1 and bar.level == 6, "and once when the fill ends")
+	bar.free()
+	completed = true

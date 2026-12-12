@@ -625,9 +625,15 @@ func _ids_to_watch():
 		out += active(period)
 	return out + achievements()
 
-func _snapshot():
+# Which watched quests are done now. With `stats`, only the quests those stats can move (game feel, 2026-12-12: a
+# battle's end checked every achievement of every champion twice, about 80 ms in the frame of the finishing blow).
+func _snapshot(stats = null):
 	var before = {}
 	for id in _ids_to_watch():
+		if stats != null:
+			var stat = str(all_quests().get(id, {}).get("stat", ""))
+			if STATE_STATS.has(stat) or int(stats.get(stat, 0)) <= 0:
+				continue
 		before[id] = is_done(id)
 	return before
 
@@ -681,7 +687,7 @@ static func _matches(q, champ, adv_id, region, mode_id):
 func record_run(run_state, levels_gained, now):
 	refresh(now)
 	var stats = run_stats(run_state, levels_gained)
-	var before = _snapshot()
+	var before = _snapshot(stats)
 	_add(stats, run_state.get("champion_id", ""), run_state.get("adventure", ""), run_state.get("mode_id", ""))
 	var done = _newly_done(before)
 	var xp_table = legend().get("xp", {})
@@ -698,13 +704,13 @@ func record_battle(counters, won, champ, adv_id, mode_id, now):
 		stats[stat] = int(counters.get(BATTLE_STATS[stat], 0))
 	if won and adv_id == "":
 		stats["single_battles_won"] = 1
-	var before = _snapshot()
+	var before = _snapshot(stats)
 	_add(stats, champ, adv_id, mode_id)
 	return _newly_done(before)
 
 # Counts any other stat (for example {"tournaments_won": 1}). Returns the ids of quests it just completed.
 func record_event(stats, now, champ = "", adv_id = "", mode_id = ""):
 	refresh(now)
-	var before = _snapshot()
+	var before = _snapshot(stats)
 	_add(stats, champ, adv_id, mode_id)
 	return _newly_done(before)

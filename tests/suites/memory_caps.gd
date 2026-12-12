@@ -63,12 +63,22 @@ func test_effect_paintings_stay_under_the_memory_budget():
 	var keep = PaintedFx.cache_mb
 	PaintedFx._tex.clear()
 	PaintedFx._tex_bytes = 0
-	PaintedFx.cache_mb = 0.2   # a built-in stand-in is 128x128 = 64 KB
+	PaintedFx.cache_mb = 2.5   # a 512 px painting is 1 MB
+	var ids = ["impact_burst", "orb_shatter", "flame_wisp", "smoke_puff"]
+	for id in ids:
+		check(PaintedFx.painted(id), "%s is a painting" % id)
+		check(PaintedFx.texture(id) != null, "%s draws" % id)
+	check(PaintedFx.cache_used_mb() <= 2.5, "cache holds %.2f MB" % PaintedFx.cache_used_mb())
+	check(PaintedFx._tex.has(ids[-1]), "the newest painting stays")
+	check(not PaintedFx._tex.has(ids[0]), "the oldest painting was let go")
+	# the code-made stand-ins are kept apart, made once and never let go (game feel: remaking one cost 70 ms mid-fight)
+	PaintedFx.cache_mb = 0.0
 	for id in PaintedFx.BUILTINS:
 		check(PaintedFx.texture(id) != null, "%s draws" % id)
-	check(PaintedFx.cache_used_mb() <= 0.2, "cache holds %.2f MB" % PaintedFx.cache_used_mb())
-	check(PaintedFx._tex.has(PaintedFx.BUILTINS[-1]), "the newest painting stays")
-	check(not PaintedFx._tex.has(PaintedFx.BUILTINS[0]), "the oldest painting was let go")
+		check(not PaintedFx._tex.has(id), "%s stays out of the paintings' cache" % id)
+		check(is_same(PaintedFx.texture(id), PaintedFx.texture(id)), "%s is made once" % id)
+	PaintedFx._tex.clear()
+	PaintedFx._tex_bytes = 0
 	PaintedFx.cache_mb = keep
 	completed = true
 

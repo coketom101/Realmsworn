@@ -1869,6 +1869,7 @@ var ai_token = 0
 # battle screen, and that cut every animation still playing short (Thomas, 2.2: a full board's attack stopped half
 # way, and plays went by too fast to follow at 1x). fx_end_ms: when the last planned animations end (ticks msec).
 var fx_end_ms = 0
+var fx_core_end_ms = 0   # when the move's main action ends (without its after-touches, BattleFx.TAIL_ANIMS)
 const READ_BEAT = 0.35     # seconds after the animations before the enemy moves again (shorter at a higher battle speed)
 const FX_WAIT_MAX = 6.0    # never wait longer than this for one move's animations
 
@@ -1879,16 +1880,31 @@ func fx_left() -> float:
 	return min(FX_WAIT_MAX, max(0.0, (fx_end_ms - Time.get_ticks_msec()) / 1000.0))
 
 # How long before the enemy's (or a replay's) next move: its pace, or the animations still playing and a beat.
+# The enemy reads the main action (core) and a beat; what is left of the after-touches then plays fast (_ai_step).
 func enemy_wait() -> float:
 	var left = fx_left()
-	return max(playback_delay(), left + READ_BEAT / battle_speed()) if left > 0.0 else playback_delay()
+	if left <= 0.0:
+		return playback_delay()
+	var core = min(left, max(0.0, (fx_core_end_ms - Time.get_ticks_msec()) / 1000.0))
+	return max(playback_delay(), core + READ_BEAT / battle_speed())
 
 func _paced():
 	return is_inside_tree() and ai_enabled and not skip_pending and ENEMY_PACES.get(profile.get("settings", {}).get("enemy_pace", "normal"), 0.6) > 0.0
 
+var ai_hurried = -1   # the token whose wait already fast-forwarded the board's after-touches
+
 func _ai_step(token):
 	ai_busy = false
 	if token != ai_token or game == null or screen != "combat" or not _ai_must_act():
+		return
+	var left = fx_left()
+	if left > 0.05 and ai_hurried != token and not watching:
+		# the last move's after-touches (mana, keyword pops, units sliding home) are still playing: they play out fast
+		# first, so the enemy's move never cuts them (game feel, 2026-12-12)
+		ai_hurried = token
+		ai_busy = true
+		BattleFx.set_hurry(HURRY)
+		get_tree().create_timer(min(left / HURRY, HOLD_MAX / battle_speed()), true, false, true).timeout.connect(_ai_hurry_done.bind(token))
 		return
 	var action = ai.choose(game, FOE)
 	if not _apply_with_sound(action):
@@ -2471,6 +2487,13 @@ func _hold_move(action) -> bool:
 	BattleFx.set_hurry(HURRY)
 	get_tree().create_timer(min(left / HURRY, HOLD_MAX / battle_speed()), true, false, true).timeout.connect(_play_held_move)
 	return true
+
+func _ai_hurry_done(token):
+	BattleFx.set_hurry(1.0)
+	if token != ai_token:
+		return   # a Skip or a new battle took over
+	fx_end_ms = min(fx_end_ms, Time.get_ticks_msec())
+	_ai_step(token)
 
 func _play_held_move():
 	BattleFx.set_hurry(1.0)

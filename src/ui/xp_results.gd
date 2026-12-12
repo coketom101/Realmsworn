@@ -164,8 +164,7 @@ static func show(ui):
 		scroll.name = "XpRewards"
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		scroll.custom_minimum_size = Vector2(0, 170 if not phone else 110)
-		if not phone:
-			scroll.custom_minimum_size.y = list_height(lines, ui.size)
+		scroll.custom_minimum_size.y = list_height(lines, ui.size, 2 if upright else (1 if phone else 0))
 		right.add_child(scroll)
 		var list = VBoxContainer.new()
 		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -177,7 +176,7 @@ static func show(ui):
 			list.add_child(row)
 			var tag = ui._add_label(row, l[0], 12)
 			UITheme.heading(tag, 12, l[2], 2, 800)
-			tag.custom_minimum_size.x = 150 if not phone else 120
+			tag.custom_minimum_size.x = 156
 			tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 			var text = ui._add_label(row, l[1], 14, UITheme.TEXT)
 			text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -233,18 +232,21 @@ static func show(ui):
 
 # The PC rewards list is as tall as its lines (UI pass 23: a fixed 170 px box cut the last line under a scroll bar
 # while a third of the page below it stayed empty), up to the room the column has left under the bar.
-const LIST_ROW = 26.0      # one line of 14 px text and its gap
-const LIST_ABOVE = 360.0   # the verdict, names, count, bar and their gaps above the list
-const LIST_CHAR = 7.2      # a rough width of one 14 px letter, to count wrapped lines
-static func list_height(lines: Array, page: Vector2) -> float:
+# Numbers per layout: [PC, sideways phone, upright phone]. Upright stacks both columns above the list.
+const LIST_ROW = [26.0, 27.0, 27.0]       # one line of 14 px text and its gap
+const LIST_ABOVE = [360.0, 262.0, 560.0]  # what sits above the list (verdict, names, count, bar; upright: the XP column too)
+const LIST_FRAME = [140.0, 96.0, 158.0]   # the page's top and bottom offsets (the buttons)
+const LIST_MIN = [170.0, 110.0, 110.0]
+const LIST_CHAR = 7.2                     # a rough width of one 14 px letter, to count wrapped lines
+static func list_height(lines: Array, page: Vector2, k := 0) -> float:
 	if page.y <= 0.0 or page.x <= 0.0:
-		return 170.0
-	var text_w = max(200.0, (page.x - 120.0) / 1.8 - 162.0)
+		return LIST_MIN[k]
+	var text_w = [(page.x - 120.0) / 1.8 - 162.0, (page.x - 50.0) / 1.8 - 154.0, page.x - 240.0][k]
 	var want = 0.0
 	for l in lines:
-		want += LIST_ROW * max(1.0, ceil(str(l[1]).length() * LIST_CHAR / text_w))
-	var room = page.y - 140.0 - LIST_ABOVE
-	return clamp(want + 4.0, 170.0, max(170.0, room))
+		want += LIST_ROW[k] * max(1.0, ceil(str(l[1]).length() * LIST_CHAR / max(160.0, text_w)))
+	var room = page.y - LIST_FRAME[k] - LIST_ABOVE[k]
+	return clamp(want + (LIST_ROW[k] if k == 2 else 4.0), LIST_MIN[k], max(LIST_MIN[k], room))
 
 # [[tag, text, colour]] for what the run paid: level rewards, currencies, relics found, treasure, first wins,
 # Journey legs and the rest (AdventureScreens.result_lines, the old summary page's list).

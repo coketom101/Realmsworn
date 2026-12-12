@@ -4880,6 +4880,14 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   while a move waits plays the waiting move at once (it was ignored; the second press itself is dropped, it was aimed
   at the old board). Held moves carry a serial so their timer finds nothing left. Probe 1x: cut 2 -> 0 of 28,
   frame times level with main.
+- Round 17 (enemy passes, after the engagement thread's note on slow early rounds): when the enemy can do nothing
+  but pass (main.enemy_can_only_pass: no card it can play, no attack, no Signature Move, no choice), the pass no
+  longer waits the READ_BEAT after the last move's main action nor for the after-touches to fast-forward
+  (main._ai_early_pass / _ai_pass; the AI still chooses when it moves). Probe 1x, those passes: 0.98 -> 0.65 s,
+  2.19 -> 1.84 s at a round start (the banner is still read), 1.62 -> 1.28 s. Tried first: making the AI's choice
+  0.1 s after every redraw so chosen passes went early too; that put the AI's cost (115 ms on a battle's first choice)
+  in the middle of the animations, so it was dropped. The probe's verbose enemy-gap line now names the round and the
+  moves before it.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

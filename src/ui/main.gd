@@ -1923,11 +1923,13 @@ func _paced():
 var ai_hurried = -1   # the token whose wait already fast-forwarded the board's after-touches
 
 func _ai_step(token):
+	if _ai_acted == token:
+		return   # this move was already made (an early pass, _ai_pass); a newer step may be waiting: leave ai_busy
 	ai_busy = false
 	if token != ai_token or game == null or screen != "combat" or not _ai_must_act():
 		return
 	var left = fx_left()
-	if left > 0.05 and ai_hurried != token and not watching:
+	if left > 0.05 and ai_hurried != token and not watching and _ai_pass_token != token:
 		# the last move's after-touches (mana, keyword pops, units sliding home) are still playing: they play out fast
 		# first, so the enemy's move never cuts them (game feel, 2026-12-12)
 		ai_hurried = token
@@ -1936,11 +1938,42 @@ func _ai_step(token):
 		get_tree().create_timer(min(left / HURRY, HOLD_MAX / battle_speed()), true, false, true).timeout.connect(_ai_hurry_done.bind(token))
 		return
 	var action = ai.choose(game, FOE)
+	_ai_acted = token
 	if not _apply_with_sound(action):
 		message = "AI produced an illegal action: " + str(action)
 	elif not game.log_lines.is_empty():
 		message = enemy_said(game.log_lines, FOE)
 	_advance()
+
+# When the enemy can do nothing but pass (no card it can play, no attack, no Signature Move, no choice to make), the
+# pass shows nothing on the board, so it no longer waits the READ_BEAT after the last move's main action nor for the
+# after-touches to play out fast (game feel round 17): at a round start where the enemy only passes, your turn came
+# about 2.2 s after the banner at 1x, mid-round 1-1.5 s after its last move. It comes once the main action has been
+# read (at least the enemy's pace). The AI still makes its choice when it moves, as before (choosing early moved its
+# cost into the middle of the animations: a 115 ms frame on the first choice of a battle).
+var _ai_pass_token = -1   # the token whose step is an early pass
+var _ai_acted = -1        # the token whose move was made (its other timers find nothing to do)
+
+func enemy_can_only_pass() -> bool:
+	if game == null or game.priority != FOE or not game.choices.is_empty() or game.phase != "main":
+		return false
+	for i in range(game.players[FOE]["hand"].size()):
+		if game.can_play(FOE, i) or game.needs_replace(FOE, i):
+			return false
+	return not game.can_attack(FOE) and not game.can_move(FOE)
+
+func _ai_early_pass(token):
+	if not enemy_can_only_pass():
+		return
+	_ai_pass_token = token
+	var core = max(0.0, (fx_core_end_ms + BattleFx.lost_ms - Time.get_ticks_msec()) / 1000.0)
+	get_tree().create_timer(max(playback_delay(), core)).timeout.connect(_ai_pass.bind(token))
+
+func _ai_pass(token):
+	if token != ai_token or _ai_acted == token or ai_hurried == token:
+		return
+	_fx_cut()   # the after-touches left fade with the old page (battle_screen._drop_stale)
+	_ai_step(token)
 
 # The prompt's line after an enemy move: its last log line that tells something (round banners such as
 # "--- Round 1 ---" read as a broken message under the dial; UI pass 2026-12-11).
@@ -2029,6 +2062,7 @@ func _advance():
 	_refresh()
 	if ai_due:
 		get_tree().create_timer(enemy_wait()).timeout.connect(_ai_step.bind(ai_token))
+		_ai_early_pass(ai_token)
 	if block_due:
 		get_tree().create_timer(max(BLOCK_PAUSE / battle_speed(), fx_left())).timeout.connect(_after_block_pause.bind(game, block_pause_step))
 	if answer_due:

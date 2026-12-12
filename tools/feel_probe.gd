@@ -27,6 +27,7 @@ var think = 0.6
 var enc = "base:enc_hours"
 var max_rounds = 6
 var verbose = false
+var last_render_at = 0.0
 var bot = null
 var seed_i = 0
 var started = 0.0
@@ -230,7 +231,7 @@ func _process(_delta):
 			if last_enemy_at > 0.0 and my_since < 0.0:
 				stats["gap"].append(now - last_enemy_at)
 				if verbose:
-					print("enemy gap %.2f s before %s (plan %.2f s)" % [now - last_enemy_at, str(act.get("type", "")), BattleFx.duration(ui.last_fx_plan)])
+					print("enemy gap %.2f s before %s (plan %.2f s, last redraw %.2f s ago, round %d, before it %s)" % [now - last_enemy_at, str(act.get("type", "")), BattleFx.duration(ui.last_fx_plan), now - last_render_at, g.round_num, str(g.history.slice(max(0, last_hist - 4), last_hist - 1).map(func(h): return "%s:%s" % [h.get("player", "-"), h.get("type", "")]))])
 			last_enemy_at = now
 			pending_moves.append(["enemy", str(act.get("type", ""))])
 			if frame_ms < 5000:
@@ -239,6 +240,7 @@ func _process(_delta):
 	if ui.render_count != last_render:
 		last_render = ui.render_count
 		last_render_frame = Engine.get_process_frames()
+		last_render_at = now
 		stats["renders"] += 1
 		_check_render()
 	ui.sound.played.clear()

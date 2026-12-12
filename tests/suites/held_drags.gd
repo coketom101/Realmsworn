@@ -103,3 +103,23 @@ func _mine(ui, from):
 		if a is Dictionary and int(a.get("player", -1)) == ui.ME:
 			n += 1
 	return n
+
+func test_the_enemy_passes_early_only_when_it_can_do_nothing_else():
+	var ui = _battle(55)
+	var gm = ui.game
+	gm.priority = ui.FOE
+	gm.players[ui.FOE]["hand"] = []
+	gm.players[ui.FOE]["attack_token"] = false
+	check(ui.enemy_can_only_pass(), "an empty hand and no attack: only a pass")
+	gm.players[ui.FOE]["hand"] = ["base:recruit"]
+	gm.players[ui.FOE]["mana"] = 10
+	check(not ui.enemy_can_only_pass(), "a card it can play: it thinks as before")
+	gm.players[ui.FOE]["mana"] = 0
+	gm.players[ui.FOE]["spell_mana"] = 0
+	check(ui.enemy_can_only_pass(), "a card it can't pay for: only a pass")
+	gm.players[ui.FOE]["attack_token"] = true
+	check(not ui.enemy_can_only_pass(), "a unit that can attack: it thinks as before")
+	gm.priority = ui.ME
+	check(not ui.enemy_can_only_pass(), "not its move: nothing to pass")
+	ui.free()
+	completed = true

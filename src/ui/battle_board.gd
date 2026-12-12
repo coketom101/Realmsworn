@@ -364,7 +364,8 @@ func _end_fight_lane(for_game, step):
 	if is_same(ui.game, for_game) and ui.fight_lane_step == step:
 		ui.fight_lane = []
 		ui.fight_lane_step = -1
-		if ui.screen == "combat" and ui.game.history.size() == step:
+		# once the battle is over the result screen covers the board: a redraw under it replayed the result's fade-in
+		if ui.screen == "combat" and ui.game.history.size() == step and ui.game.phase != "over":
 			ui._refresh()
 
 # Size of one lane card for n pairs: full width while they fit across the table. With more pairs the cards get

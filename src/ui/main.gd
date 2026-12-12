@@ -2837,7 +2837,8 @@ func _fade_out_page(old):
 		n.reparent(veil, false)
 		if n is Control:
 			n.global_position = at
-			n.size = sz
+			if n.anchor_left == n.anchor_right and n.anchor_top == n.anchor_bottom:
+				n.size = sz   # a full-rect part keeps its size from its anchors (setting it warned)
 	var t = create_tween()   # main's: the veil itself doesn't process
 	t.tween_property(veil, "modulate:a", 0.0, LEAVE_TIME / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	t.tween_callback(veil.queue_free)

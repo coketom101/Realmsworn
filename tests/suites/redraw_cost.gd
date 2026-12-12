@@ -9,7 +9,7 @@ extends "res://tests/suite.gd"
 # Round 13: an idle battle frame. The round dial, both deck piles and the centre line drew themselves whole every
 # frame for slow motions (breathing, turning, a glow, a light running along the line). Each now draws once in
 # layers and only moves them (scale, rotation, fade). tools/frame_check.gd (lavapipe, 2400x1080 phone, combat):
-# redraw/frame 4 -> 0, idle frame 71 -> 63 ms.
+# redraw/frame 4 -> 0 (the frame time there is level within noise; the dial's drawing was ~0.4 ms a frame).
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
 const DeckStack = preload("res://src/ui/deck_stack.gd")

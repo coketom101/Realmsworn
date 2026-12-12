@@ -4851,8 +4851,10 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   glow, rim, disc with orbit/cap/spin inside it, top; DeckStack.Glow; CentreLine.Beam in a clipping BeamBox) and
   each frame only scales, turns or fades them; a layer draws again on hover, resize or a new caption. The dial's
   caption is fitted to the disc's middle size, so its letters no longer change size as the disc breathes.
-  tools/frame_check.gd (lavapipe Mobile renderer, 2400x1080 phone, combat): redraw/frame 4 -> 0, idle frame
-  71.3 -> 63.2 ms. Screenshots match main.
+  tools/frame_check.gd (lavapipe Mobile renderer, 2400x1080 phone, combat): redraw/frame 4 -> 0; the frame time
+  itself is level within noise there (a single run first showed 71 -> 63 ms; repeated pairs 71/70 vs 75/70 ms): the
+  saving is the dial's script drawing, ~0.4 ms a frame in the profiler. Screenshots match main. Lavapipe frame
+  times swing several ms between runs: compare alternating pairs, never one run each.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

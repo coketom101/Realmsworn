@@ -1673,8 +1673,9 @@ func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.custom_minimum_size.x = card_size.x * 2   # a long card name wraps between words, not wider than its versions
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD
-	var sub = ui._add_label(col, "Choose one version", 12, UITheme.DIM)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if not UITheme.phone_pages:   # (on phones the page's prompt already says it: the versions get the height)
+		var sub = ui._add_label(col, "Choose one version", 12, UITheme.DIM)
+		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	col.add_child(row)
@@ -1791,7 +1792,7 @@ var trader_pick = -1   # the service waiting for a card or power choice (-1 = no
 # ---------- end of run ----------
 func show_end():
 	var won = run().state["status"] == "won"
-	var parts = _layout("Victory!" if won else "Defeat")
+	var parts = _layout("Victory!" if won else "Defeat", UITheme.phone_pages and not UITheme.upright)   # sideways phones: run panel in its drawer (UI pass 18)
 	var main = parts[0]
 	var st = run().state["stats"]
 	var result = run().state.get("result", {})

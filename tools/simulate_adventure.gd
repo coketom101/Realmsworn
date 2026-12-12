@@ -326,6 +326,7 @@ func _initialize():
 						var my_steps = 0
 						var could_play = {}   # round -> you had a card you could play (engage: idle opening rounds)
 						var did_play = {}
+						var foe_play = {}   # round -> the enemy played a card (a round where neither side played is dead)
 						while g.phase != "over" and g.error == "" and steps < 3000:
 							steps += 1
 							var p = g.priority
@@ -346,8 +347,11 @@ func _initialize():
 									if not cards_seen.is_empty():
 										could_play[g.round_num] = true
 							var act = _passive_action(g, p) if passive and p == 0 else bots[p].choose(g, p)
-							if args.has("engage") and p == 0 and typeof(act) == TYPE_DICTIONARY and str(act.get("type", "")) == "play":
-								did_play[g.round_num] = true
+							if args.has("engage") and typeof(act) == TYPE_DICTIONARY and str(act.get("type", "")) == "play":
+								if p == 0:
+									did_play[g.round_num] = true
+								else:
+									foe_play[g.round_num] = true
 							if not g.apply(act):
 								break
 						if args.has("engage"):
@@ -368,6 +372,8 @@ func _initialize():
 									es["open%d" % r] = int(es.get("open%d" % r, 0)) + 1
 									es["idle%d" % r] = int(es.get("idle%d" % r, 0)) + (0 if could_play.has(r) else 1)
 									es["pass%d" % r] = int(es.get("pass%d" % r, 0)) + (0 if did_play.has(r) else 1)
+									es["foe%d" % r] = int(es.get("foe%d" % r, 0)) + (0 if foe_play.has(r) else 1)
+									es["dead%d" % r] = int(es.get("dead%d" % r, 0)) + (0 if did_play.has(r) or foe_play.has(r) else 1)
 							es["steps"] += my_steps
 							es["rounds"] += g.round_num
 							es["over"] = float(es.get("over", 0.0)) + load("res://src/adventure/run_pressure.gd").overflow(run)
@@ -491,8 +497,9 @@ func _initialize():
 	if args.has("engage"):
 		for k in engage:
 			var es = engage[k]
-			print("engage %s %d %.3f %d %d %.3f %d %d %d %.3f %d %.3f %d %d %d %d %d %d" % [k, es["n"], es["low"], es["under50"], es["under25"], es["hit"], es["choices"], es["steps"], es["rounds"], es.get("over", 0.0), es.get("powers", 0), es.get("entry", 0.0),
-				es.get("open1", 0), es.get("idle1", 0), es.get("pass1", 0), es.get("open2", 0), es.get("idle2", 0), es.get("pass2", 0)])
+			print("engage %s %d %.3f %d %d %.3f %d %d %d %.3f %d %.3f %d %d %d %d %d %d %d %d %d %d" % [k, es["n"], es["low"], es["under50"], es["under25"], es["hit"], es["choices"], es["steps"], es["rounds"], es.get("over", 0.0), es.get("powers", 0), es.get("entry", 0.0),
+				es.get("open1", 0), es.get("idle1", 0), es.get("pass1", 0), es.get("open2", 0), es.get("idle2", 0), es.get("pass2", 0),
+				es.get("foe1", 0), es.get("dead1", 0), es.get("foe2", 0), es.get("dead2", 0)])
 	quit()
 
 

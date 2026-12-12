@@ -198,6 +198,8 @@ func _label(b):
 	var t = b.text if "text" in b else ""
 	if t == "" and b.tooltip_text != "":
 		t = "(" + b.tooltip_text.left(40) + ")"
+	if t == "":
+		t = "<%s in %s>" % [b.name, b.get_parent().name if b.get_parent() != null else "?"]
 	return "'%s'" % t.left(50).replace("\n", " ")
 
 func _buttons():

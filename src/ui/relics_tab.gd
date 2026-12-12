@@ -447,8 +447,8 @@ func _builds_section(body, id):
 				names.append(host.db().relics.get(rid, {}).get("name", "(missing relic)"))
 		var l = ui._add_label(line, "%s:  %s" % [b["name"], ", ".join(PackedStringArray(names)) if not names.is_empty() else "(no relics)"], 13)
 		l.custom_minimum_size.x = 420
-		if host.upright_pages():   # 600 wide: the names wrap beside the two buttons
-			l.custom_minimum_size.x = 0
+		if host.upright_pages() or Host.UITheme.phone_pages:   # phones: the names wrap beside the two buttons
+			l.custom_minimum_size.x = 0 if host.upright_pages() else 240
 			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ui._add_button(line, "Equip", _on_apply_build.bind(id, i))

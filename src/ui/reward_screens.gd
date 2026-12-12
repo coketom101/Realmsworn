@@ -76,7 +76,7 @@ func show_reward():
 		# phones: the item lines under unit cards wrap, and a fit measures wrapped words short (sideways phones have
 		# the width for one-line names, which pass 9 measured at 30 px)
 		var roomy = _reward_grid(offer) == 2 and not host.run().state.has("guided")   # (upright two a row: names fit one line)
-		room.y -= 30 if not Host.UITheme.upright or roomy else 60
+		room.y -= (30 if roomy else 60) if Host.UITheme.upright else (8 if Host.UITheme.phone_pages and is_card else 30)   # (sideways cards: one-line names, below)
 	var font = head.get_theme_font("font")
 	if font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
 		room.y -= 28   # the prompt takes a second line
@@ -156,7 +156,13 @@ func reward_room() -> Vector2:
 # An item reward's words stand beside its card (AdventureScreens._item_offer beside); upright phones show one
 # card and its words a row (_reward_grid).
 func _items_beside() -> bool:
+	if Host.UITheme.phone_pages and not Host.UITheme.upright:
+		# a 16:9 phone held sideways (1067 wide) has no room for three cards with their words beside them: there
+		# the words go under the card (scroll_check midboss_reward was 158 px too wide, UI pass 15)
+		return reward_room().x >= 3.0 * ITEM_PAIR_MIN
 	return true
+
+const ITEM_PAIR_MIN = 380.0   # a sideways phone's item reward: card, gap and words beside it, at the least
 
 const SIDEWAYS_PHONE_REST = 252.0   # title bar 84, the title and prompt 66, footer 76, gaps
 
@@ -206,6 +212,10 @@ func _build_reward_row(parent, offer, scale, wrap):
 	var icon = int(round(72 * scale))
 	var faces = []
 	host.last_support_panels = []
+	# sideways phones: up to 100 px more for an item line's name, as far as the page's width allows (a guided run's
+	# page shares the width with its guide)
+	var n_opts = max(1, offer["options"].size())
+	var name_room = clamp((reward_room().x - n_opts * card.x - (n_opts - 1) * gap) / n_opts, 0.0, 100.0)
 	if Host.RewardFeel.uses_medallion(offer["kind"]):
 		var box = (Host.RewardFeel.MEDALLION * scale * host.reward_grow).round()
 		for i in range(offer["options"].size()):
@@ -254,7 +264,11 @@ func _build_reward_row(parent, offer, scale, wrap):
 		var b = ui._card_widget(holder, info, "playable", card, false, host._press_reward.bind(i), detail)
 		host._hover(b, detail)
 		if holder != row:
-			_item_line(holder, unit_item, card.x, scale)
+			b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER   # (its item line may be wider than the card)
+			# sideways phones have width to spare and little height: the name takes one line a little wider than
+			# its card (UI pass 15)
+			var sideways = Host.UITheme.phone_pages and not Host.UITheme.upright
+			_item_line(holder, unit_item, card.x + (name_room if sideways else 0.0), scale)
 		if fits != "":
 			_synergy_badge(b, scale)
 		if is_card and host.bond_tier_up(id, copies_now):
@@ -265,7 +279,6 @@ func _build_reward_row(parent, offer, scale, wrap):
 	_two_wide(row, gap, centre_last)
 	return row
 
-# Under a reward card: the item it arrives with as a small picture, its name in its rarity's colour and its words.
 # The centred two-a-row flow (centre_last above): exactly two of its widest choices wide, so the odd one wraps alone
 # and sits in the middle.
 static func _two_wide(row, gap, centre_last):
@@ -277,6 +290,7 @@ static func _two_wide(row, gap, centre_last):
 			widest = max(widest, c.get_combined_minimum_size().x)
 	row.custom_minimum_size.x = 2.0 * widest + gap
 
+# Under a reward card: the item it arrives with as a small picture, its name in its rarity's colour and its words.
 func _item_line(parent, item_id, width, scale):
 	var it = host.db().items[item_id]
 	var line = HBoxContainer.new()

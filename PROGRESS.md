@@ -4568,3 +4568,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 ## UI pass toward 10, part 14 (2026-12-12)
 - Tutorial words for upright phones: steps and guided tips take an "upright" string (Tutorial.text_of(s, touch, upright); battles pass UITheme.upright, pages upright and phone_pages). The map tip says the road runs from the bottom up, the first battle step names the Nexus places of the upright board.
 - Upright card rewards: three choices are two a row with the third centred (an HFlow exactly two of its widest choices wide, RewardScreens._two_wide), and the cards are bigger (two a row only take the 30 px item-line allowance, guided runs keep 60).
+
+## UI pass toward 10, part 15 (2026-12-12)
+- 16:9 phones held sideways: the phone canvas keeps the 1280 page width (TouchInput.layout_size: min width BASE_SIZE.x when the canvas is under 800 tall, so 1920x1080 gives 1280x720 and a 4:3 tablet 1280x960). At 1067 wide about thirty pages ran past the right edge (scroll_check 1920 1080 touch phone, main too); now none but the known local_message clip. BattleScreen._content_w takes the window width on sideways phone pages.
+- Tutorial page: lesson and tour panels share the page's width (were 600 each, 140 px past a 20:9 phone too); sandbox Game row wraps (too wide at 1280 on PC too); adventure tab tools row wraps; relic build names 240 px on phones; the phone champion page's button says Play.
+- Sideways card rewards: item names may take up to 100 px more than their card (one line), the card fit allows for one line, cards about 13% bigger; item rewards put the words under the card when three cards with words beside them don't fit (16:9).

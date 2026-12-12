@@ -1372,6 +1372,8 @@ func _content_w():
 	var least = 960.0 if Main.UITheme.phone_battle else 1280.0   # the phone board is laid out 600 tall (at least 960 wide)
 	if Main.UITheme.upright:
 		least = float(Main.SettingsModel.PHONE_HEIGHT)   # the upright layout: 600 wide
+	if Main.UITheme.phone_pages and not Main.UITheme.upright and ui.is_inside_tree() and ui.size.x >= 600.0:
+		least = ui.size.x   # a sideways phone page is 600 tall and as wide as its shape: 1067 at 16:9 (the 1280 floor ran pages 165 px off it)
 	var w = ui.size.x if ui.is_inside_tree() and ui.size.x >= least else least
 	return w - ui.edge_margins[0] - ui.edge_margins[2]
 

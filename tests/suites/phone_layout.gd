@@ -40,7 +40,8 @@ func test_the_layout_setting():
 func test_the_phone_canvas_is_smaller_so_everything_shows_bigger():
 	check(TouchInput.layout_size(Vector2i(2400, 1080)) == Vector2i(1778, 800), "the PC layout on a 20:9 phone")
 	check(TouchInput.layout_size(Vector2i(2400, 1080), SettingsModel.PHONE_HEIGHT) == Vector2i(1333, 600), "the phone canvas on the same phone")
-	check(TouchInput.layout_size(Vector2i(1600, 1200), SettingsModel.PHONE_HEIGHT) == Vector2i(960, 720), "a 4:3 tablet keeps the canvas at least 960 wide")
+	check(TouchInput.layout_size(Vector2i(1600, 1200), SettingsModel.PHONE_HEIGHT) == Vector2i(1280, 960), "a 4:3 tablet keeps the page width (1280)")
+	check(TouchInput.layout_size(Vector2i(1920, 1080), SettingsModel.PHONE_HEIGHT) == Vector2i(1280, 720), "a 16:9 phone keeps the page width (1280), a taller canvas")
 	completed = true
 
 func test_phone_letters_are_bigger_and_small_print_is_lifted():

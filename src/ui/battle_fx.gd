@@ -526,6 +526,13 @@ static func focus_steps(steps, struck_by_blows = {}) -> Array:
 	return out
 
 # How long a plan takes to finish, in seconds.
+# The small after-touches of a move (mana gems filling, keyword pops, units sliding home): the enemy's next move
+# doesn't wait for them at full speed (main._ai_step fast-forwards what is left; game feel, 2026-12-12).
+const TAIL_ANIMS = ["settle", "mana", "kw", "gem", "token", "refill"]
+
+static func core_duration(steps):
+	return duration(steps.filter(func(st): return not TAIL_ANIMS.has(str(st["anim"]))))
+
 static func duration(steps):
 	var end = 0.0
 	for s in steps:

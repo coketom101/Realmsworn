@@ -28,12 +28,13 @@ var my_since = -1.0      # when the battle last became yours (input open), -1 wh
 var my_moved_at = -1.0   # when you last moved
 var last_hist = 0
 var last_render = 0
+var last_render_frame = 0
 var last_enemy_at = -1.0
 var last_frame = 0
 var after_move = 0.0     # time of the last move, for the frame hitch window
 var stats = {"wait": [], "gap": [], "cut": 0, "cut_s": [], "moves": 0, "enemy": 0, "early": 0, "early_s": [],
 	"silent": 0, "still": 0, "hitch": [], "slow_frames": 0, "battle": [], "rounds": [], "renders": 0,
-	"do_ms": [], "ai_ms": [], "held": 0, "held_s": [], "enders": {}, "lengths": []}
+	"do_ms": [], "ai_ms": [], "held": 0, "held_s": [], "enders": {}, "lengths": [], "tails": []}
 var pending_moves = []   # moves since the last redraw: [who, type]
 var sound_checks = []    # moves waiting to be heard: [time, who, type]
 var last_sound_at = -1.0
@@ -98,6 +99,8 @@ func _process(_delta):
 		stats["hitch"].append(frame_ms)
 		if frame_ms > 50:
 			stats["slow_frames"] += 1
+			if verbose:
+				print("slow frame %.0f ms: %d frames after the last redraw, battle %d, round %d, plan %s, nodes %d, time scale %.2f, phase %s" % [frame_ms, Engine.get_process_frames() - last_render_frame, seed_i, ui.game.round_num if ui.game != null else -1, str(ui.last_fx_plan.map(func(x): return x["anim"]).slice(0, 12)), Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Engine.time_scale, ui.game.phase if ui.game != null else "-"])
 	var g = ui.game
 	var heard_now = ui.sound.played.duplicate()
 	if not heard_now.is_empty():
@@ -119,6 +122,8 @@ func _process(_delta):
 			stats["enemy"] += 1
 			if last_enemy_at > 0.0 and my_since < 0.0:
 				stats["gap"].append(now - last_enemy_at)
+				if verbose:
+					print("enemy gap %.2f s before %s (plan %.2f s)" % [now - last_enemy_at, str(act.get("type", "")), BattleFx.duration(ui.last_fx_plan)])
 			last_enemy_at = now
 			pending_moves.append(["enemy", str(act.get("type", ""))])
 			if frame_ms < 5000:
@@ -126,6 +131,7 @@ func _process(_delta):
 			after_move = now
 	if ui.render_count != last_render:
 		last_render = ui.render_count
+		last_render_frame = Engine.get_process_frames()
 		stats["renders"] += 1
 		_check_render()
 	ui.sound.played.clear()
@@ -198,6 +204,9 @@ func _check_render():
 				ender = str(st["anim"])
 		stats["enders"][ender] = stats["enders"].get(ender, 0) + 1
 		stats["lengths"].append(total)
+		# the tail: how much of the plan is only small after-touches (mana gems, keyword pops, units sliding home)
+		var core = BattleFx.core_duration(plan)
+		stats["tails"].append(max(0.0, total - core))
 	var first = {}
 	for st in plan:
 		var key = {"hit": "hit", "nexus_hit": "nexus", "death": "death"}.get(st["anim"], "")
@@ -252,6 +261,7 @@ func _report():
 	print("  silent    %d moves   still %d moves" % [s["silent"], s["still"]])
 	print("  cost      your move (_do) median %.1f ms max %.1f   enemy move frame median %.1f ms max %.1f" % [_med(s["do_ms"]), _max(s["do_ms"]), _med(s["ai_ms"]), _max(s["ai_ms"])])
 	print("  plans     median %.2f s  90th %.2f s  longest %.2f s  last to end: %s" % [_med(s["lengths"]), _p90(s["lengths"]), _max(s["lengths"]), str(s["enders"])])
+	print("  tail      median %.2f s  90th %.2f s  (mana, keyword pops, units sliding home after the main action)" % [_med(s["tails"]), _p90(s["tails"])])
 	print("  hitch     longest frame %.1f ms  frames over 50 ms %d" % [_max(s["hitch"]), s["slow_frames"]])
 	var per_round = []
 	for i in range(s["battle"].size()):

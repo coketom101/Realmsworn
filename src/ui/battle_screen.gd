@@ -2051,13 +2051,17 @@ func _plan_fx(old_rects, stale = null):
 		ui.fx_before = {}
 		if ui.sound != null:
 			ui.sound.warm(ui._battle_stings())
+		if ui.is_inside_tree():
+			Main.BattleFx.Painted.warm()   # the first blows' pictures, off the main thread
 	var events = ui.game.fx.slice(ui.fx_seen)
 	ui.fx_seen = ui.game.fx.size()
 	ui.last_fx_plan = Main.BattleFx.plan(ui.fx_before, Main.BattleFx.snapshot(ui.game), events, ui.effects_level())
 	# a redraw with nothing new to animate (a selection, a hover) keeps the wait of the animations before it, so the
 	# enemy's next move never comes early (it did: fx_end_ms went to 0 on every such redraw)
 	if not ui.last_fx_plan.is_empty():
-		ui.fx_end_ms = Time.get_ticks_msec() + int(Main.BattleFx.duration(ui.last_fx_plan) / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0)
+		var sp = clamp(Main.BattleFx.speed, 0.25, 8.0)
+		ui.fx_end_ms = Time.get_ticks_msec() + int(Main.BattleFx.duration(ui.last_fx_plan) / sp * 1000.0)
+		ui.fx_core_end_ms = Time.get_ticks_msec() + int(Main.BattleFx.core_duration(ui.last_fx_plan) / sp * 1000.0)
 	if ui.last_fx_plan.is_empty() or not ui.is_inside_tree():
 		_redraw_sounds_now()
 		if stale != null:

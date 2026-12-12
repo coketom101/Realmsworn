@@ -4740,3 +4740,17 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - tools/ai_think_time.gd: the enemy AI thinks 0.2 ms a move at the default level (hard: 4 ms median, 46 ms worst),
   so enemy-move frames are the redraw, not the AI.
 - Tests tests/suites/game_feel.gd.
+
+## Game feel toward 10, round 2 (2026-12-12)
+- Stutters (tools/feel_probe.gd verbose prints each frame over 50 ms with what was playing): the longest frame at 3x
+  went 186 ms -> 78 ms, frames over 50 ms 11 -> 6.
+- PaintedFx's code-made stand-ins (BUILTINS, drawn pixel by pixel: the splinters of every Nexus hit took 70 ms) are
+  made once into their own cache (PaintedFx.built, never evicted, out of the paintings' budget) and on a worker thread
+  when a battle starts (PaintedFx.warm from battle_screen._plan_fx), which also starts threaded loads of the everyday
+  blows' paintings (WARM_EFFECTS, up to half the cache budget).
+- Goals._snapshot(stats) only checks the quests the added stats can move: a battle's end checked every achievement of
+  every champion twice (about 80 ms in the frame of the finishing blow).
+- 1x pacing: the enemy waits for the move's main action plus READ_BEAT (main.fx_core_end_ms from
+  BattleFx.core_duration, which leaves out TAIL_ANIMS: mana, keyword pops, settle...); what is left of those then
+  plays fast before its move (main._ai_step, ai_hurried, BattleFx.set_hurry). Wait for your turn at 1x: median
+  2.18 -> 1.99 s, 90th 4.49 -> 4.14 s. Probe prints the tail (median 0.2 s, 90th 0.5 s).

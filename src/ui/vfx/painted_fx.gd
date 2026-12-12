@@ -161,6 +161,8 @@ static var _tex_bytes = 0
 
 static func texture(id) -> Texture2D:
 	id = str(id)
+	if BUILTINS.has(id):
+		return built(id)
 	if _tex.has(id) and is_instance_valid(_tex[id]):
 		var hit = _tex[id]
 		_tex.erase(id)   # most recently used last
@@ -168,10 +170,14 @@ static func texture(id) -> Texture2D:
 		return hit
 	var t = null
 	if painted(id):
-		t = load(element_path(id))
+		var path = element_path(id)
+		if _loading.has(path):
+			_loading.erase(path)
+			t = ResourceLoader.load_threaded_get(path)   # warm() started it; waits only if it isn't done yet
+		if t == null:
+			t = load(path)
 	if t == null:
-		var fb = id if BUILTINS.has(id) else str(library().get("elements", {}).get(id, {}).get("fallback", "soft"))
-		t = _builtin(fb)
+		return built(str(library().get("elements", {}).get(id, {}).get("fallback", "soft")))
 	if _tex.has(id):
 		_tex_bytes -= _bytes(_tex[id])
 	_tex[id] = t
@@ -192,8 +198,73 @@ static func _bytes(t) -> int:
 static func cache_used_mb() -> float:
 	return _tex_bytes / 1048576.0
 
+# Game feel (2026-12-12): the code-made stand-ins are drawn pixel by pixel (the splinters 70 ms, on the main thread),
+# and they sat in the paintings' cache, so every Nexus hit after an eviction drew them again in the middle of the
+# fight: the frame after the hit hitched. Now each is made once, kept for good (7 x 85 kB) and made on a worker
+# thread when a battle starts (warm), and the paintings of the everyday blows start loading on threads then too.
+static var _built = {}          # kind -> ImageTexture, never dropped
+static var _built_img = {}      # kind -> Image made by a worker, waiting for its texture
+static var _built_tasks = {}    # kind -> WorkerThreadPool task id
+static var _built_lock = Mutex.new()
+static var _loading = {}        # painting path -> true while ResourceLoader loads it on a thread
+
+static func built(kind) -> Texture2D:
+	kind = str(kind) if BUILTINS.has(str(kind)) else "soft"
+	if _built.has(kind):
+		return _built[kind]
+	if _built_tasks.has(kind):
+		WorkerThreadPool.wait_for_task_completion(_built_tasks[kind])
+		_built_tasks.erase(kind)
+	_built_lock.lock()
+	var img = _built_img.get(kind)
+	_built_img.erase(kind)
+	_built_lock.unlock()
+	if img == null:
+		img = _builtin_image(kind)
+	var t = ImageTexture.create_from_image(img)
+	_built[kind] = t
+	return t
+
+# The everyday battle blows: their paintings load on threads at battle start (warm).
+const WARM_EFFECTS = ["impact", "nexus_hit", "death", "clash", "spell_resolve", "bolt_hurt"]
+
+# Starts making what a battle's first blows draw, off the main thread. Paintings only up to half the cache budget
+# (phones have half the budget), so warming never pushes out a painting that is in use.
+static func warm(effects = WARM_EFFECTS):
+	if quality == "off":
+		return
+	var want = []
+	var room = int(cache_mb * 1048576.0 * 0.5) - _tex_bytes
+	for name in effects:
+		for l in library().get("effects", {}).get(name, {}).get("layers", []):
+			var el = str(l.get("el", "soft"))
+			if not want.has(el):
+				want.append(el)
+	for el in want:
+		if BUILTINS.has(el) or not painted(el):
+			var kind = el if BUILTINS.has(el) else str(library().get("elements", {}).get(el, {}).get("fallback", "soft"))
+			if not _built.has(kind) and not _built_tasks.has(kind):
+				_built_tasks[kind] = WorkerThreadPool.add_task(_make_built.bind(kind), false, "painted fx stand-in")
+			continue
+		var path = element_path(el)
+		if (_tex.has(el) and is_instance_valid(_tex[el])) or _loading.has(path):
+			continue
+		var fr = library().get("elements", {}).get(el, {}).get("frames", [1, 1])
+		var cost = (4194304 if int(fr[0]) * int(fr[1]) > 1 else 1048576)   # sheets are 1024 px, single pictures 512
+		if cost > room:
+			continue
+		if ResourceLoader.load_threaded_request(path, "", false) == OK:
+			_loading[path] = true
+			room -= cost
+
+static func _make_built(kind):
+	var img = _builtin_image(kind)
+	_built_lock.lock()
+	_built_img[kind] = img
+	_built_lock.unlock()
+
 # Code-made stand-ins, white light on black (the shaders tint them).
-static func _builtin(kind) -> Texture2D:
+static func _builtin_image(kind) -> Image:
 	var n = 128
 	var img = Image.create(n, n, false, Image.FORMAT_RGBA8)
 	var rng = RandomNumberGenerator.new()
@@ -230,7 +301,7 @@ static func _builtin(kind) -> Texture2D:
 			v = clamp(v, 0.0, 1.0)
 			img.set_pixel(x, y, Color(v, v, v, 1.0))
 	img.generate_mipmaps()
-	return ImageTexture.create_from_image(img)
+	return img
 
 # ---------- 2D board ----------
 

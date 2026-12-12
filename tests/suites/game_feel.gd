@@ -129,3 +129,38 @@ func test_every_button_answers_a_press():
 	box.free()
 	ui.free()
 	completed = true
+
+func test_battle_start_warms_the_first_blows():
+	const PaintedFx = preload("res://src/ui/vfx/painted_fx.gd")
+	var keep_q = PaintedFx.quality
+	PaintedFx.quality = "full"
+	PaintedFx._built.clear()
+	PaintedFx.warm()
+	check(not PaintedFx._built_tasks.is_empty() or not PaintedFx._loading.is_empty(), "warming starts work on threads")
+	for el in ["impact_burst", "orb_shatter"]:
+		check(PaintedFx.texture(el) != null, "%s is ready after warming" % el)
+	for kind in PaintedFx.BUILTINS:
+		check(PaintedFx.texture(kind) != null, "%s draws" % kind)
+	check(PaintedFx._built_tasks.is_empty(), "no worker left waiting once each stand-in was used")
+	PaintedFx.quality = "off"
+	var before = PaintedFx._loading.size()
+	PaintedFx.warm()
+	check(PaintedFx._loading.size() == before, "nothing warms with painted effects off")
+	PaintedFx.quality = keep_q
+	completed = true
+
+func test_the_enemy_waits_for_the_main_action_not_the_after_touches():
+	const BattleFx = preload("res://src/ui/battle_fx.gd")
+	var plan = [{"anim": "lunge", "at": 0.0}, {"anim": "hit", "at": 0.3}, {"anim": "settle", "at": 0.9}, {"anim": "mana", "at": 1.0}]
+	check(BattleFx.core_duration(plan) < BattleFx.duration(plan), "the after-touches make the plan longer")
+	check(is_equal_approx(BattleFx.core_duration(plan), BattleFx.duration(plan.slice(0, 2))), "the core is the plan without them")
+	check(BattleFx.core_duration([{"anim": "settle", "at": 0.0}]) == 0.0, "a plan of only after-touches has no core")
+	var ui = make_ui(32)
+	ui.fx_end_ms = Time.get_ticks_msec() + 5000
+	ui.fx_core_end_ms = Time.get_ticks_msec() + 1000
+	check(ui.enemy_wait() == ui.playback_delay(), "outside the running game the enemy never waits for animations")
+	check(ui.ai_hurried == -1, "nothing was fast-forwarded")
+	ui._ai_hurry_done(ui.ai_token + 5)
+	check(ui.fx_end_ms > Time.get_ticks_msec(), "a stale fast-forward changes nothing")
+	ui.free()
+	completed = true

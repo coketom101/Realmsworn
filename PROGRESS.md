@@ -4760,4 +4760,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - tools/scroll_check.gd reports such a label (wrapping, under 12 px wide, on screen) as "squeezed"; before, a 1 px
   wide label counted as scrolled out of its list and was skipped.
 - Tutorial page: the lessons sit three a row when the page has room (LESSON_W_MIN 480), the guided adventure panel
-  spans the same width. Tests tests/suites/ui_pass_48.gd.
+  spans the same width.
+- Battle prompt: the enemy's last move reads as words (main.said_line: "Enemy passed", "Enemy played X"; other lines
+  keep "Enemy: ", your own seat "You"), not the raw log line "Enemy: P1: passed".
+- Shop on PC: every ware column stands at the bottom of the shelf (ALIGNMENT_END), so the prices sit on one line;
+  plain cards hung at the top while item and upgrade wares sat lower. Tests tests/suites/ui_pass_48.gd.

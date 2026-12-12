@@ -26,3 +26,13 @@ func test_wrapped_words_beside_buttons_have_room():
 		_labels_have_room(again[-1], "Tutorial")
 	ui.free()
 	completed = true
+
+func test_enemy_moves_read_as_words():
+	const Main = preload("res://src/ui/main.gd")
+	check(Main.enemy_said(["--- Round 2 ---", "P1: passed"]) == "Enemy passed", "a pass reads Enemy passed")
+	check(Main.enemy_said(["P1: played Cinder Bolt"]) == "Enemy played Cinder Bolt", "a play reads as a sentence")
+	check(Main.enemy_said(["P1: hand full; Spark is lost"]) == "Enemy: hand full; Spark is lost", "other lines keep the colon")
+	check(Main.enemy_said(["P0: passed"]) == "You passed", "your own line says You")
+	check(Main.enemy_said(["P0: passed"], 0) == "Enemy passed", "the other seat is the enemy when it plays first")
+	check(Main.enemy_said(["Frostbite on Grunt"]) == "Enemy: Frostbite on Grunt", "plain lines as before")
+	completed = true

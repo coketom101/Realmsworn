@@ -1910,17 +1910,31 @@ func _ai_step(token):
 	if not _apply_with_sound(action):
 		message = "AI produced an illegal action: " + str(action)
 	elif not game.log_lines.is_empty():
-		message = enemy_said(game.log_lines)
+		message = enemy_said(game.log_lines, FOE)
 	_advance()
 
 # The prompt's line after an enemy move: its last log line that tells something (round banners such as
 # "--- Round 1 ---" read as a broken message under the dial; UI pass 2026-12-11).
-static func enemy_said(lines) -> String:
+static func enemy_said(lines, foe := 1) -> String:
 	for i in range(lines.size() - 1, max(-1, lines.size() - 6), -1):
 		var t = str(lines[i]).strip_edges()
 		if t != "" and not t.begins_with("---") and not t.begins_with("Power:"):
-			return "Enemy: " + t
+			return said_line(t, foe)
 	return ""
+
+# A log line in words for the prompt: "P1: passed" reads "Enemy passed", "P1: played X" "Enemy played X" (UI pass 48:
+# the prompt showed the raw "Enemy: P1: passed"); other lines keep "Enemy: " in front, the player's own "You: ".
+const SAID_VERBS = ["passed", "played", "attacked", "declared", "discarded", "equipped", "chose", "casts", "makes", "ties",
+	"takes", "tossed", "stole", "seized", "recruited", "put", "won"]
+
+static func said_line(t: String, foe := 1) -> String:
+	if t.length() > 4 and t[0] == "P" and t[2] == ":" and (t[1] == "0" or t[1] == "1"):
+		var rest = t.substr(4).strip_edges()
+		var who = "Enemy" if int(t[1]) == foe else "You"
+		if SAID_VERBS.has(rest.get_slice(" ", 0)):
+			return "%s %s" % [who, rest]
+		return "%s: %s" % [who, rest]
+	return "Enemy: " + t
 
 func _advance():
 	var guard = 0

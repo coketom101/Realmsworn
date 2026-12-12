@@ -599,11 +599,11 @@ func _fill_hand(box):
 	# held cards overlap a little and fan out from the bottom edge (a deeper arc the more cards you hold);
 	# the card under the pointer comes to the front, so overlapping hides nothing you need
 	# the opening hand lies side by side; held cards on the PC table too while there is room (UI pass 23: a 116 px step
-	# hid half of every name on a grown 1080p hand), the phone hands keep their overlap
+	# hid half of every name on a grown 1080p hand) and on an upright phone, the sideways phone hand keeps its overlap
 	var max_step = 116.0
 	if ui.game.phase == "mulligan":
 		max_step = card_size.x + 22.0
-	elif not Main.UITheme.phone_battle:
+	elif not Main.UITheme.phone_battle or Main.UITheme.upright:   # (upright too: three or four cards fit whole)
 		max_step = card_size.x + HAND_PC_GAP
 	var step = max_step if n <= 1 else min(max_step, (avail - card_size.x - 20) / float(n - 1))
 	var total = card_size.x + step * max(0, n - 1)

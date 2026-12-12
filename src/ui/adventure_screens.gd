@@ -51,8 +51,13 @@ var map_direction = "across"   # "across" (left to right) or "up" (bottom to top
 # the road (UI review 2026-12-11: sideways it filled a third of the screen with three stops).
 # The zoom a map opens at before the player zooms it: a road across a tall page is drawn bigger, so its stops and
 # their names fill about three quarters of the page's height (UI pass 2026-12-11: at zoom 1 the road used a third
-# of a PC page). Never below 1; upright roads (bottom to top) keep 1.
+# of a PC page). Never below 1; upright roads (bottom to top) fill the page's width instead.
 func auto_map_zoom(extent, dir) -> float:
+	if dir == "up" and extent.x > 0.0:
+		# upright (UI pass 22): the road is drawn as wide as the page allows, so its stops and their names read bigger
+		# (at zoom 1 three columns of stops used about two thirds of the width); it pans up and down as before
+		var page_w = ui.size.x if ui.is_inside_tree() and ui.size.x >= 300 else 600.0
+		return clamp((page_w - 40.0) / extent.x, 1.0, 1.35)
 	if dir == "up" or extent.y <= 0.0:
 		return 1.0
 	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 400 else 800.0
@@ -928,6 +933,13 @@ func _map_hud(pan):
 	side.grow_vertical = Control.GROW_DIRECTION_BOTH
 	side.offset_right = -14
 	side.add_theme_constant_override("separation", 8)
+	if UITheme.upright and UITheme.phone_pages:
+		# upright (UI pass 22): bottom right, beside the champion chip, so the wider road's names stay clear of them
+		side.anchor_top = 1.0
+		side.anchor_bottom = 1.0
+		side.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		side.offset_top = -12 - lift
+		side.offset_bottom = -12 - lift
 	layer.add_child(side)
 	for z in [["+", 1.2, "Zoom in"], ["-", 1.0 / 1.2, "Zoom out"]]:
 		var b = ui._add_button(side, z[0], func(): pan.zoom_at(pan.size / 2.0, z[1]))

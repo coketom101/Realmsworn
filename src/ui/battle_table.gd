@@ -11,6 +11,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 var parts = {}      # "foe_back", "foe_lane", "my_lane", "my_back", "line": the table's controls (main._build_table)
 var phone = false
 var turn_glow = 0.0   # 0..1: your back row glows while it is your move
+var slot = Vector2.ZERO   # a back-row tile's size (main.BOARD_CARD), for the empty rows' card places
 
 const BRONZE = Color("#7a5a2c")
 const BRONZE_DARK = Color("#2a1d0d")
@@ -95,6 +96,8 @@ func _shelf(r: Rect2, mine: bool):
 		var y = far_y + dir * (3 + i * 2)
 		draw_line(Vector2(r.position.x + 6, y), Vector2(r.end.x - 6, y), Color(0, 0, 0, 0.12 - i * 0.012), 2.0)
 	draw_rect(r.grow(-4), Color(GOLD, 0.16), false, 1.0)
+	if _row_empty(own):
+		_ghost_slots(r)
 	if mine and turn_glow > 0.0:
 		var glow = StyleBoxFlat.new()
 		glow.bg_color = Color(0.3, 0.55, 1.0, 0.07 * turn_glow)
@@ -102,6 +105,39 @@ func _shelf(r: Rect2, mine: bool):
 		glow.border_color = Color(0.45, 0.7, 1.0, 0.55 * turn_glow)
 		glow.set_border_width_all(2)
 		draw_style_box(glow, r.grow(-3))
+
+# True when a back row shows no card at all (its units' row inside the band is empty).
+func _row_empty(band) -> bool:
+	if band == null or not is_instance_valid(band):
+		return false
+	for c in band.get_children():
+		if c is BoxContainer:
+			return c.get_child_count() == 0
+	return false
+
+# UI pass 22: an empty back row showed as a bare dark pane (a third of the upright table at the start of a battle).
+# It now shows faint card places where units will stand, a row of rounded outlines as wide as the board's tiles,
+# so the empty table reads as a board waiting for units. Up to six style boxes: no texture, no shader.
+const GHOST_TILE = 165.0 / 121.0   # a back-row tile's width over its height (main.BOARD_CARD)
+func _ghost_slots(r: Rect2):
+	var h = min(floor(r.size.y * 0.74), slot.y) if slot.y > 0 else floor(r.size.y * 0.74)
+	var w = floor(h * (slot.x / slot.y if slot.y > 0 else GHOST_TILE))
+	var gap = 10.0
+	var n = clampi(int(floor((r.size.x - 24.0 + gap) / (w + gap))), 1, 6)
+	if n < 3:   # a narrow row (upright) shows three smaller places, as the row shrinks its tiles for three units
+		n = 3
+		var k = ((r.size.x - 24.0 - 2.0 * gap) / 3.0) / w
+		w = floor(w * k)
+		h = floor(h * k)
+	var x0 = r.position.x + (r.size.x - (n * w + (n - 1) * gap)) / 2.0
+	var y0 = r.position.y + (r.size.y - h) / 2.0
+	var box = StyleBoxFlat.new()
+	box.draw_center = false   # outlines only: a filled place costs fill on a phone's GPU for little look
+	box.border_color = Color(GOLD, 0.16)
+	box.set_border_width_all(1)
+	box.set_corner_radius_all(6)
+	for i in range(n):
+		draw_style_box(box, Rect2(x0 + i * (w + gap), y0, w, h))
 
 # The field (both attack lanes): dark glass that lets the painting show, darkest at the frame and lifting towards
 # the centre line, where each side's lane takes a faint glow of its colour (the enemy's ember, your blue). Drawn as

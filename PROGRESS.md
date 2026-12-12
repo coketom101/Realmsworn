@@ -5067,3 +5067,12 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   WIDE_MEDALLION_W/H). Two small medallions a row had 11-13 px words under each disc. Reveal and pick marks are
   unchanged; sideways phones and PC keep the round medallions. Tests tests/suites/ui_pass_73.gd; scroll_check
   power/relic/card rewards heavy upright 0 problems; tutorial_check 1080x2400 touch phone 0 failures.
+
+## UI pass toward 10, part 74 (2026-12-12)
+- A 16:9 phone held upright (1080x1920; a whole-game scroll_check there found three pages). Home: the card fan sits in
+  the band between NEXT UP and the words under it (MenuScreens.CardFan.keep_clear, measured after layout; NEXT UP
+  covered the top of the fan). Card rewards two a row count each row's item line (RewardScreens.UPRIGHT_ITEM_LINE:
+  the grid's size is unknown before layout, so the fit could not see it; 35 px past the page). Upgrades with two
+  versions are one panel per card: the card at the left and a tappable plate per version beside it
+  (AdventureScreens._upgrade_rows, compact _item_plate; three choices ran 112 px past the page as stamp-sized cards).
+  Tests tests/suites/ui_pass_74.gd; scroll_check heavy + rewards + menu at 1080x1920 and 1080x2400: 0 problems.

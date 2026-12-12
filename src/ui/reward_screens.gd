@@ -103,7 +103,10 @@ func show_reward():
 	if _reward_grid(offer) > 0:   # upright: two (or one) a row, each with its share of the width and height
 		var per_row = _reward_grid(offer)
 		var rows = ceili(offer["options"].size() / float(per_row))
-		host.reward_grow = Host.RewardFeel.grow(offer["kind"], per_row, Vector2(room.x, (room.y - 12.0 * (rows - 1)) / rows), base)
+		# each row's cards carry their item line under them (a grid's size is not known before layout, so the fit
+		# below cannot see it: a 16:9 upright phone's two rows ran 35 px past the page, UI pass 74)
+		var line = UPRIGHT_ITEM_LINE if is_card and rows > 1 and offer["options"].any(func(o): return host.run().offer_unit_item(o) != "") else 0.0
+		host.reward_grow = Host.RewardFeel.grow(offer["kind"], per_row, Vector2(room.x, (room.y - 12.0 * (rows - 1)) / rows - line), base)
 	else:
 		host.reward_grow = Host.RewardFeel.grow(offer["kind"], offer["options"].size(), room, base)
 	if offer["kind"] == "item" and _items_beside():   # the card grows like a card reward, its words keep their room
@@ -181,6 +184,7 @@ func _items_beside() -> bool:
 		return reward_room().x >= 3.0 * ITEM_PAIR_MIN
 	return true
 
+const UPRIGHT_ITEM_LINE = 24.0   # an upright reward card's item line, beyond what the page's rest already counts
 const WIDE_MEDALLION_W = 560.0              # an upright power/relic row at its widest
 const WIDE_MEDALLION_H = Vector2(150, 210)   # and its height: at least, at most
 const ITEM_PAIR_MIN = 380.0   # a sideways phone's item reward: card, gap and words beside it, at the least

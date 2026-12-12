@@ -1602,6 +1602,7 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 # the tap, like the card.
 const ITEM_PLATE_MAX = 340.0
 const ITEM_PLATE_ICON = 64
+const ITEM_PLATE_ICON_SMALL = 40
 
 func _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, words_room):
 	var pair = HBoxContainer.new()
@@ -1614,6 +1615,11 @@ func _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, 
 	var cb = ui._card_widget(pair, ui._card_info(shown), mark, card_size, false, on_press, detail)
 	cb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_hover(cb, detail)
+	_item_plate(pair, it, item_id, on_press, detail, words_room)
+	return cb
+
+# The item plate itself (picture, rarity, name, words; a tap anywhere on it calls `on_press`), `room` wide at most.
+func _item_plate(pair, it, item_id, on_press, detail, words_room, compact = false) -> PanelContainer:
 	var rarity = str(it.get("rarity", "common"))
 	var tone = RARITY_COLORS.get(rarity, UITheme.GOLD)
 	var plate = PanelContainer.new()
@@ -1624,8 +1630,8 @@ func _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, 
 	sb.set_border_width_all(1)
 	sb.border_width_left = 3
 	sb.set_corner_radius_all(8)
-	sb.set_content_margin_all(12)
-	sb.content_margin_left = 14
+	sb.set_content_margin_all(8 if compact else 12)
+	sb.content_margin_left = 12 if compact else 14
 	sb.shadow_color = Color(0, 0, 0, 0.35)
 	sb.shadow_size = 6
 	sb.anti_aliasing = true
@@ -1637,14 +1643,15 @@ func _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, 
 	pair.add_child(plate)
 	var inner = w - 26.0
 	var body = VBoxContainer.new()
-	body.add_theme_constant_override("separation", 8)
+	body.add_theme_constant_override("separation", 4 if compact else 8)
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	plate.add_child(body)
+	var icon_side = ITEM_PLATE_ICON_SMALL if compact else ITEM_PLATE_ICON
 	var top = HBoxContainer.new()
 	top.add_theme_constant_override("separation", 10)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(top)
-	var icon = item_icon(top, item_id, ITEM_PLATE_ICON)
+	var icon = item_icon(top, item_id, icon_side)
 	if icon != null:
 		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var names = VBoxContainer.new()
@@ -1658,7 +1665,7 @@ func _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, 
 	UITheme.heading(title, 16, tone, 1, 800)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.max_lines_visible = 2
-	title.custom_minimum_size.x = max(100.0, inner - ITEM_PLATE_ICON - 10.0)
+	title.custom_minimum_size.x = max(100.0, inner - icon_side - 10.0)
 	var rule = ColorRect.new()
 	rule.color = Color(tone, 0.25)
 	rule.custom_minimum_size = Vector2(inner, 1)
@@ -1667,8 +1674,11 @@ func _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, 
 	var sub = ui._add_label(body, it["text"], 14, UITheme.TEXT)
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub.custom_minimum_size.x = inner
-	sub.max_lines_visible = 7
+	sub.max_lines_visible = 3 if compact else 7
 	sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if compact:   # (an upgrade's versions: the name and its words, no rarity line or rule)
+		kind.visible = false
+		rule.visible = false
 	for l in [kind, title, sub]:
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# a see-through button over the plate: a tap on the words chooses like a tap on the card
@@ -1682,7 +1692,7 @@ func _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, 
 	tap.set_meta("ref_source", item_id)
 	plate.add_child(tap)
 	_hover(tap, detail)
-	return cb
+	return plate
 
 # The item's picture (art/items/<id>), centred, when there is one. Returns the TextureRect or null.
 func item_icon(parent, item_id, side) -> Variant:
@@ -1776,6 +1786,8 @@ func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE
 	if versions.size() <= 1:
 		var press = on_pick.bind(0) if on_pick.is_valid() else _on_reward.bind(i)
 		return _item_offer(parent, versions[0], option["card"], press, card_size if on_pick.is_valid() else single_size, "playable" if can else "none", icon_side)
+	if UITheme.upright and UITheme.phone_pages and not on_pick.is_valid():
+		return _upgrade_rows(parent, option, versions, i, single_size)
 	var panel = PanelContainer.new()
 	panel.name = "UpgradeChoice"
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
@@ -1804,6 +1816,44 @@ func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE
 		if first == null:
 			first = b
 	return first
+
+# Upright phones (UI pass 74): a card with two or more upgraded versions is one panel, the card on the left and a
+# plate for each version beside it (two versions side by side under a name came out as stamp-sized cards between
+# lines of words, and three such choices ran past a 16:9 phone's page). A tap on a plate takes that version.
+const UPGRADE_ROW_CARD = Vector2(118, 165)
+func _upgrade_rows(parent, option, versions, i, room_card):
+	var panel = PanelContainer.new()
+	panel.name = "UpgradeChoice"
+	var sb = UITheme.glass()
+	sb.set_content_margin_all(10)
+	panel.add_theme_stylebox_override("panel", sb)
+	parent.add_child(panel)
+	var row = HBoxContainer.new()
+	row.name = "UpgradeRow"
+	row.add_theme_constant_override("separation", 10)
+	panel.add_child(row)
+	var card_id = str(option["card"])
+	var card_size = UPGRADE_ROW_CARD
+	var info = ui._card_info(card_id)
+	var cb = ui._card_widget(row, info, "none", card_size, false, func(): ui.open_card_zoom(info), CardView.card_info(db(), card_id))
+	cb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var plates = VBoxContainer.new()
+	plates.add_theme_constant_override("separation", 6)
+	plates.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(plates)
+	var room = UPGRADE_ROWS_W - card_size.x - 10.0 - 20.0
+	for v in range(versions.size()):
+		var item_id = str(versions[v])
+		if not db().items.has(item_id):
+			continue
+		var it = db().items[item_id]
+		var shown = db().with_item(card_id, item_id)
+		shown = shown if shown != "" else card_id
+		var detail = "%s (%s item)\n%s\n\nOn:\n%s" % [it["name"], it.get("rarity", "common"), it["text"], CardView.card_info(db(), shown)]
+		var plate = _item_plate(plates, it, item_id, _on_upgrade.bind(i, v), detail, room, true)
+		plate.name = "Version%d" % v
+	return cb
+const UPGRADE_ROWS_W = 540.0   # an upright upgrade panel's width
 
 func _on_upgrade(i, v):
 	ui.sfx("reward")

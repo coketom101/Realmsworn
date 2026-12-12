@@ -360,7 +360,7 @@ func screenshot_setup(scenario):
 					return
 		return
 	match scenario:
-		"tournament_setup", "tournament_bracket", "tournament_rr", "sandbox_setup":
+		"tournament_setup", "tournament_setup8", "tournament_bracket", "tournament_rr", "sandbox_setup":
 			if scenario == "sandbox_setup":
 				ui.show_sandbox()
 				ui.sandbox_ui.set_first("random")
@@ -370,7 +370,11 @@ func screenshot_setup(scenario):
 			var tt = ui.menus.tournament()
 			tt.t = null
 			ui.menus.battles_tab = "tournament"
-			if scenario != "tournament_setup":
+			if scenario == "tournament_setup8":   # eight decks with yours among them (UI pass 53)
+				tt.format = "bracket"
+				tt.size = 8
+				tt.yours = "base:starter_brisa"
+			elif scenario != "tournament_setup":
 				tt.format = "bracket" if scenario == "tournament_bracket" else "round_robin"
 				tt.size = 8 if scenario == "tournament_bracket" else 6
 				tt.games = 2

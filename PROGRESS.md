@@ -4811,3 +4811,13 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   ten level pips (LevelPips), region and playstyle, and the Level up button (UpgradeTreasure_<id> as before).
 - New screenshot scenarios treasure_vault and weekly_cache. Tests tests/suites/ui_pass_52.gd; scroll_check 0
   problems in 4 layouts for both pages.
+
+## UI pass toward 10, part 53 (2026-12-12)
+- Battles > Tournament set-up: the entrants are deck tiles (TournamentEntrants grid, Entrant<k> / EntrantYou: the
+  deck's champion picture on a DeckBanner strip with "#n" or "YOU" and the deck name, the drop-down under it), as many
+  a row as fit (TournamentScreen.entrant_columns: eight decks four a row on PC, two upright). The set-up uses the whole
+  page (the bracket view stays in the centred column) and scrolls above the Start row on PC too.
+- Battles > Simulation: each side opens with its deck's picture strip (SimSide<s>: "SIDE n" and the deck name on the
+  champion's art; "EVERY DECK" for All decks), redrawn when the deck changes.
+- New screenshot scenario tournament_setup8; scroll_check SCENARIOS gained treasure_vault, weekly_cache and it.
+  Tests tests/suites/ui_pass_53.gd; scroll_check 0 problems in 4 layouts.

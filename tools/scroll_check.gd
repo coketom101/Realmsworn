@@ -17,12 +17,12 @@ extends SceneTree
 # before each screen. shots=<dir> saves a picture of every screen checked.
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const SCENARIOS = ["menu", "champions", "champion_gameplan", "champion_record", "relic_picker", "level_rewards", "roster", "roster2", "roster3",
-	"roster_stars", "astra_roster", "astra_stars", "constellation", "quests", "cosmetics", "cosmetics_pets", "adventures", "adventures2",
+	"roster_stars", "astra_roster", "astra_stars", "constellation", "quests", "cosmetics", "cosmetics_pets", "treasure_vault", "weekly_cache", "adventures", "adventures2",
 	"modes", "adventure_pick", "adventure_setup", "setup_journey", "setup_champion", "setup_adventure_tab", "setup_options", "setup_adventures", "setup_nightmares", "journey_pick", "setup_champion_first", "cards", "cards2", "cards3", "cards_items", "library", "library_detail", "deckbuilder",
 	"deckbuilder_edit", "tutorials", "history", "run_history", "run_recap", "local", "local_message", "codex", "codex_keyword",
 	"codex_boss", "codex_beyond", "settings", "settings_display", "settings_accessibility", "settings_controls",
 	"settings_gameplay", "settings_sound", "settings_saves", "packs", "studio_overview", "studio_overview_pick", "studio", "studio_rules", "studio_stars", "studio_map",
-	"studio_rewards", "studio_items", "studio_champion", "simulation", "simulation_all", "tournament_setup", "tournament_bracket",
+	"studio_rewards", "studio_items", "studio_champion", "simulation", "simulation_all", "tournament_setup", "tournament_setup8", "tournament_bracket",
 	"tournament_rr", "sandbox_setup", "relic_builds", "map", "map_crown", "random_map", "reward", "item_reward",
 	"support_reward", "midboss_reward", "shop", "event", "support_pick", "revive", "draft", "double_pick",
 	"adventure_end", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",

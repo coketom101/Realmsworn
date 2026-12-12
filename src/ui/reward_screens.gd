@@ -18,7 +18,12 @@ func _init(screens):
 func show_reward():
 	var offer = host.run().state["offer"]
 	host.reward_pick = -1
-	var parts = host._layout("Reward", true)
+	var kinds = {"card": "Choose a card", "power": "Choose a power", "item": "Choose an item", "upgrade": "Choose an upgrade", "relic": "Choose a relic",
+		"champion": "Choose a support champion", "loot": "Boss loot"}
+	# sideways phones (pass 61): the page is short, so what to do goes in the title bar and the gold sits on the
+	# prompt's line; the big title and the gold line were 56 px the cards had to give up
+	var side_phone = Host.UITheme.phone_pages and not Host.UITheme.upright
+	var parts = host._layout(kinds.get(offer["kind"], "Reward") if side_phone else "Reward", true)
 	var main = parts[0]
 	var is_card = offer["kind"] in ["card", "loot"]
 	var prompts = {"card": "Choose a card: %d copies join your deck. Units come with an item." % Host.AdventureRunScript.CARD_COPIES, "power": "Choose a power for the rest of this adventure.",
@@ -45,8 +50,6 @@ func show_reward():
 	box.add_theme_constant_override("separation", 6)
 	panel.add_child(box)
 	main = box
-	var kinds = {"card": "Choose a card", "power": "Choose a power", "item": "Choose an item", "upgrade": "Choose an upgrade", "relic": "Choose a relic",
-		"champion": "Choose a support champion", "loot": "Boss loot"}
 	var title_size = 22 if Host.UITheme.phone else 30   # phones: the choices need the height more than the title
 	var big = ui._add_label(box, kinds.get(offer["kind"], "Choose a reward").to_upper(), title_size)
 	big.name = "RewardTitle"
@@ -54,11 +57,28 @@ func show_reward():
 	big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if Host.UITheme.upright:   # 600 wide: a long title takes two lines
 		big.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	big.visible = not side_phone   # (the title bar says it there)
+	if offer["kind"] == "upgrade" and offer["options"].any(func(o): return Host.AdventureRunScript.upgrade_versions(o).size() > 1):
+		prompts["upgrade"] = "Choose a card and one of its upgraded versions. It stays on that card for the rest of this adventure."
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 14 if Host.UITheme.phone else 17, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var room = reward_room()
+	var font = head.get_theme_font("font")
+	var gold_text = "You also receive +%d gold" % int(offer.get("gold_won", 0))
+	var prompt_row = main
+	if side_phone and int(offer.get("gold_won", 0)) > 0 and font != null:
+		var fsize = head.get_theme_font_size("font_size")
+		if font.get_string_size(head.text + gold_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x + 14.0 <= room.x:
+			prompt_row = HBoxContainer.new()   # one line: the prompt, then the gold
+			prompt_row.name = "RewardPromptRow"
+			prompt_row.alignment = BoxContainer.ALIGNMENT_CENTER
+			prompt_row.add_theme_constant_override("separation", 14)
+			main.add_child(prompt_row)
+			head.reparent(prompt_row, false)
+			head.autowrap_mode = TextServer.AUTOWRAP_OFF
 	if int(offer.get("gold_won", 0)) > 0:
 		# PoC: the battle's gold is named on its reward page
-		var gl = ui._add_label(main, "You also receive +%d gold" % int(offer["gold_won"]), 14 if Host.UITheme.phone else 16, Host.UITheme.GOLD_BRIGHT)
+		var gl = ui._add_label(prompt_row, gold_text, 14 if Host.UITheme.phone else 16, Host.UITheme.GOLD_BRIGHT)
 		gl.name = "RewardGoldLine"
 		gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var gap = Control.new()
@@ -66,21 +86,18 @@ func show_reward():
 	main.add_child(gap)
 	if offer["kind"] == "champion":
 		gap.custom_minimum_size.y = 6
-	if offer["kind"] == "upgrade" and offer["options"].any(func(o): return Host.AdventureRunScript.upgrade_versions(o).size() > 1):
-		prompts["upgrade"] = "Choose a card and one of its upgraded versions. It stays on that card for the rest of this adventure."
-		head.text = prompts["upgrade"]
 	# The choices are drawn as large as the page allows (0.37: three support champions, or three upgrades with two
 	# versions each, were taller or wider than a phone's page and took Reroll and Skip off the screen with them).
-	var room = reward_room()
-	if int(offer.get("gold_won", 0)) > 0:
+	if side_phone:
+		room.y += SIDEWAYS_TITLE_ROOM   # the big title is in the bar
+	if int(offer.get("gold_won", 0)) > 0 and prompt_row == main:
 		room.y -= 26   # the gold line
 	if Host.UITheme.phone and ((offer["kind"] == "item" and not _items_beside()) or (is_card and offer["options"].any(func(o): return host.run().offer_unit_item(o) != ""))):
 		# phones: the item lines under unit cards wrap, and a fit measures wrapped words short (sideways phones have
 		# the width for one-line names, which pass 9 measured at 30 px)
 		var roomy = _reward_grid(offer) == 2 and not host.run().state.has("guided")   # (upright two a row: names fit one line)
 		room.y -= (30 if roomy else 60) if Host.UITheme.upright else (8 if Host.UITheme.phone_pages and is_card else 30)   # (sideways cards: one-line names, below)
-	var font = head.get_theme_font("font")
-	if font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
+	if prompt_row == main and font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
 		room.y -= 28   # the prompt takes a second line
 	var base = Host.RewardFeel.MEDALLION if Host.RewardFeel.uses_medallion(offer["kind"]) else Host.REWARD_CARD
 	if _reward_grid(offer) > 0:   # upright: two (or one) a row, each with its share of the width and height
@@ -167,6 +184,7 @@ func _items_beside() -> bool:
 const ITEM_PAIR_MIN = 380.0   # a sideways phone's item reward: card, gap and words beside it, at the least
 
 const SIDEWAYS_PHONE_REST = 252.0   # title bar 84, the title and prompt 66, footer 76, gaps
+const SIDEWAYS_TITLE_ROOM = 30.0   # a sideways phone's reward page names the choice in its title bar, not over the cards
 
 # The row of choices of a reward at `scale`; the cards that the reveal flips are left in _reward_faces.
 # Upright (600 wide): three or four choices sit two a row in a grid (a row of four was a strip of tiny

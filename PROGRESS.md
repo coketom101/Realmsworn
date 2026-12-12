@@ -4896,3 +4896,11 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   opening the champion page clears it (MenuScreens.show_champions -> seen_champion).
 - XpResults.TAG_ICONS gains ALMOST (engagement round 15). New scenario champion_list_new. Tests
   tests/suites/ui_pass_59.gd; scroll_check champion_list_new/menu 0 problems in 4 layouts.
+
+## UI pass toward 10, part 61 (2026-12-12)
+- Sideways phone rewards: the title bar names the choice ("Choose a card", RewardTitle stays but hides) and the gold
+  sits on the prompt's line (RewardPromptRow, only when both fit one line), so the cards get the 30-56 px back
+  (RewardScreens.SIDEWAYS_TITLE_ROOM): card rewards ~25% bigger. scroll_check every reward scenario (plain and heavy)
+  0 problems at 2400x1080, 1920x1080 and 1080x2400 phone.
+- Settings > Gameplay: "Enemy turns" gets a hint; "Sandbox replay pace" is now "Replay speed" with a hint naming the
+  Sandbox's Replay button.

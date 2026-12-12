@@ -2547,13 +2547,23 @@ func tap_refresh(then = Callable(), sound = "click"):
 	var left = fx_left()
 	if left > 0.05 and game != null and game.phase != "over":
 		refresh_held = true
+		_hold_serial += 1
 		BattleFx.set_hurry(HURRY)
-		get_tree().create_timer(min(left / HURRY, REFRESH_HOLD / battle_speed()), true, false, true).timeout.connect(_held_refresh.bind(game))
+		get_tree().create_timer(min(left / HURRY, REFRESH_HOLD / battle_speed()), true, false, true).timeout.connect(_held_refresh.bind(game, _hold_serial))
 		return
 	_refresh()
 	_run_refresh_then()
 
-func _held_refresh(for_game):
+# A second tap while a redraw waits for the board (game feel round 14: it was ignored for up to REFRESH_HOLD): the
+# waiting redraw happens now, cutting what is left of the hurried animations, and the tap then acts on the fresh board.
+var _hold_serial = 0
+func flush_held_refresh():
+	if refresh_held:
+		_held_refresh(game, _hold_serial)
+
+func _held_refresh(for_game, serial = -1):
+	if not refresh_held or (serial != -1 and serial != _hold_serial):
+		return   # already drawn by a second tap (flush_held_refresh)
 	BattleFx.set_hurry(1.0)
 	refresh_held = false
 	if not is_same(for_game, game) or screen != "combat":

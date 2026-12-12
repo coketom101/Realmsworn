@@ -4851,8 +4851,17 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   glow, rim, disc with orbit/cap/spin inside it, top; DeckStack.Glow; CentreLine.Beam in a clipping BeamBox) and
   each frame only scales, turns or fades them; a layer draws again on hover, resize or a new caption. The dial's
   caption is fitted to the disc's middle size, so its letters no longer change size as the disc breathes.
-  tools/frame_check.gd (lavapipe Mobile renderer, 2400x1080 phone, combat): redraw/frame 4 -> 0, idle frame
-  71.3 -> 63.2 ms. Screenshots match main.
+  tools/frame_check.gd (lavapipe Mobile renderer, 2400x1080 phone, combat): redraw/frame 4 -> 0; the frame time
+  itself is level within noise there (a single run first showed 71 -> 63 ms; repeated pairs 71/70 vs 75/70 ms): the
+  saving is the dial's script drawing, ~0.4 ms a frame in the profiler. Screenshots match main. Lavapipe frame
+  times swing several ms between runs: compare alternating pairs, never one run each.
+- Round 14 (taps while the board finishes): a tap that only picks (a spell to aim, an attacker, a blocker) holds its
+  redraw up to REFRESH_HOLD while the animations hurry (round 3), and every tap or drag in that time was dropped, so a
+  quick second tap did nothing. Now a second tap draws the waiting redraw at once (main.flush_held_refresh, held
+  redraws carry a serial so the hold's own timer then finds nothing to do) and acts on the fresh board; a picked
+  spell lights gold on the spot (battle_board._echo_pick) instead of after the hold. Drags that start inside the hold
+  are still ignored (their widget is about to be replaced). tools/touch_check.gd crashes (signal 11) at its first
+  screenshot under xvfb on main too.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

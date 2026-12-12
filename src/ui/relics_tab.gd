@@ -67,6 +67,8 @@ func _relic_tab(body, id):
 		widest = floor((room - 12.0) / 2.0)
 	elif count * widest + 12.0 * (count - 1) <= room:   # one row: across the whole section (it ended short of it)
 		widest = max(widest, floor((room - 12.0 * (count - 1)) / count))
+	elif widest < room:   # one a row (upright phones): the section's width, not half of it (UI pass 51)
+		widest = floor(room)
 	for c in slot_row.get_children():
 		c.custom_minimum_size.x = widest
 	if host.relic_pick_slot >= 0:

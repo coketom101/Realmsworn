@@ -108,9 +108,17 @@ func show(page):
 		flow.add_theme_constant_override("h_separation", 10)
 		flow.add_theme_constant_override("v_separation", 10)
 		body.add_child(flow)
-		var size = TILE_PHONE if UITheme.phone_pages else TILE
+		var size = fit_tile(TILE_PHONE if UITheme.phone_pages else TILE, ui.menus.page_w() - SCROLL_BAR)
 		for id in ids:
 			LazyList.slot(flow, size, func(slot): _tile(slot, id, size))
+
+const SCROLL_BAR = 20.0
+const TILE_GAP = 10.0
+
+# A tile as many to the row as fit, then widened so the row is filled (UI pass 51: upright phones left a third empty).
+static func fit_tile(size: Vector2, room: float) -> Vector2:
+	var n = max(1, int(floor((room + TILE_GAP) / (size.x + TILE_GAP))))
+	return Vector2(max(size.x, floor((room - TILE_GAP * (n - 1)) / n)), size.y)
 
 func set_filter(f):
 	filter = str(f)
@@ -167,11 +175,12 @@ func _tile(parent, id, size):
 	sb.set_border_width_all(2)
 	panel.add_theme_stylebox_override("panel", sb)
 	parent.add_child(panel)
+	var inner = size.x - sb.get_minimum_size().x   # the parts stay inside the tile's own padding (UI pass 51)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 3)
 	panel.add_child(v)
 	var holder = CenterContainer.new()
-	holder.custom_minimum_size = Vector2(size.x - 16, 112)
+	holder.custom_minimum_size = Vector2(inner, 112)
 	v.add_child(holder)
 	holder.add_child(_pet(kind, 108.0, TILE_FPS))
 	if not owned:
@@ -184,13 +193,13 @@ func _tile(parent, id, size):
 	var perk = Pets.perk_line(ui.db, str(item.get("look", {}).get("perk", "")))
 	var pl = ui._add_label(v, perk, 12, UITheme.GOLD)
 	pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	pl.custom_minimum_size.x = size.x - 20
+	pl.custom_minimum_size.x = inner
 	pl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var how = "" if owned else c.unlock_text(id)
 	if how != "" and c.price(id) == 0:
 		var u = ui._add_label(v, how, 11, UITheme.FAINT)
 		u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		u.custom_minimum_size.x = size.x - 20
+		u.custom_minimum_size.x = inner
 	var b = ui._add_button(v, _button_text(id), _press.bind(id))
 	b.name = "PetButton_" + id
 	b.clip_text = true

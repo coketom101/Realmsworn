@@ -2681,8 +2681,11 @@ func choose_reward(index):
 	if index >= offer["options"].size():
 		return false
 	# Power offers met, taken or not (enemy rules 8 grows enemies on these, never on the rewards you took).
+	# An elite's spoils count less (engagement round 11: RunPressure.elite_offer_count).
 	if offer.get("kind", "") == "power" and str(offer.get("pool", "")) != Oaths.POOL:
-		state["stats"]["power_offers"] = int(state["stats"].get("power_offers", 0)) + 1
+		var elite = current_node() != null and str(current_node().get("type", "")) == "elite"
+		var add = RunPressure.elite_offer_count(self) if elite else 1.0
+		state["stats"]["power_offers"] = float(state["stats"].get("power_offers", 0)) + add
 	if index >= 0:
 		var id = offer["options"][index]
 		if offer["kind"] == "card":

@@ -21,7 +21,7 @@ const AI_ORDER = ["easy", "normal", "hard"]
 const ENCOUNTER_AFTER = 2
 # overflow x = clamp((powers held - start) / per - max, 0, OVER.max) with the run's threat block; at x the enemy gets
 # stats x (1 + stats * x), effects x (1 + effects * x), Nexus x (1 + nexus * x).
-const OVER = {"stats": 0.4, "power": 0.7, "effects": 0.3, "nexus": 0.6, "max": 1.5, "hard_boss": 0.8}
+const OVER = {"stats": 0.4, "power": 0.7, "effects": 0.3, "nexus": 0.6, "max": 1.5, "hard_boss": 0.8, "boss_bias": 1.12}
 # Power bias by stop type, for every run under rules 8 (after the road's first ENCOUNTER_AFTER wins for encounters):
 # enemy units hit harder without lasting longer (Health is untouched), so fights stay short but enemies bite back.
 const BIAS = {"encounter": 1.2, "elite": 1.2, "boss": 1.2}
@@ -87,7 +87,30 @@ const BOSS_GEMS_BELOW = 0.5
 # ... from 2-star roads on: on the 1-star road (a new player's first) the extra gem dropped runs won from 88% to 79%.
 const BOSS_GEMS_FROM = 2
 const ENCOUNTER_GEMS_OVER = 0.5
+# Elites (engagement round 11, route choices): a 3-star mid run that took every elite lost 2.2 Nexus there, the same
+# as a plain fight (which gets gems from its second win, elites got none), and each elite's power offer grew the enemy
+# for the rest of the road, so the elite route won fewer runs (94%) than the safe one (100%) for no bite. Now an elite
+# on a 3-star road or harder starts with ELITE_GEMS more gems and hits harder (ELITE_BIAS) and its power offer is the spoils of that
+# fight: it counts half toward the enemy's growth (AdventureRun.choose_reward, elite_offer_count).
+const ELITE_GEMS = 2
+const ELITE_BIAS = 1.35
+const ELITE_FROM = 3
+# How much an elite's power offer counts toward the enemy's growth (1.0 = like any other offer). Not counting it at all
+# softened every road's bosses (the usual route takes some elites: boss low point mid 72% -> 77%, late 77% -> 78%);
+# half keeps the elite route's easier boss with less of that, and normal-road bosses carry OVER boss_bias 1.12 (the
+# safe route meets a harder boss: route choices cost something both ways). Nightmares count it fully (tuned over the whole roster).
+const ELITE_SPOILS_COUNT = 0.5
+static func elite_offer_count(run) -> float:
+	return ELITE_SPOILS_COUNT if applies(run) and not run.adventure().get("nightmare", false) else 1.0
+
+# Elites on 3-star roads and harder (not Nightmares, which grow on their own) get ELITE_GEMS and ELITE_BIAS. On the
+# 2-star road elites already cost a level-8 champion 6.4 Nexus (9.1 with the extras, and twice the elite losses).
+static func hard_elite(run) -> bool:
+	return float(run.adventure().get("difficulty", 1)) >= ELITE_FROM and not run.adventure().get("nightmare", false)
+
 static func encounter_gems(run, node_type: String, x: float) -> int:
+	if node_type == "elite":
+		return ELITE_GEMS if hard_elite(run) else 0
 	if node_type == "boss":
 		var hard_road = float(run.adventure().get("difficulty", 1)) >= BOSS_GEMS_FROM
 		return BOSS_GEMS if hard_road and x < BOSS_GEMS_BELOW else 0
@@ -126,6 +149,8 @@ static func apply(run, enemy: Dictionary, node_type: String):
 	if gems > 0:
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + gems)
 	var bias = float(BIAS.get(node_type, 1.0))
+	if node_type == "elite" and hard_elite(run):
+		bias = ELITE_BIAS
 	if node_type == "boss":
 		bias *= float(table(run).get("boss_bias", 1.0))
 	if node_type == "encounter" and int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER:

@@ -61,7 +61,7 @@ func test_enemy_units_hit_harder_but_last_no_longer():
 	var boss = _first(run, "boss")
 	_enter(run, boss)
 	var cfg = run.encounter_config()
-	check(absf(float(cfg["enemy"]["power_mult"]["unit_power"]) - RunPressure.BIAS["boss"]) < 0.001, "a boss's Power bias")
+	check(absf(float(cfg["enemy"]["power_mult"]["unit_power"]) - RunPressure.BIAS["boss"] * RunPressure.OVER["boss_bias"]) < 0.001, "a boss's Power bias")
 	var g = Combat.new(db, 3)
 	g.setup({"player": {"cards": ["base:brute"]}, "enemy": {"cards": ["base:brute"], "power_mult": {"unit_power": 1.5}}})
 	check(g.base_stat(1, "base:brute", "power") == 6 and g.base_stat(1, "base:brute", "health") == 4, "enemy 4|4 becomes 6|4 (%d|%d)" % [g.base_stat(1, "base:brute", "power"), g.base_stat(1, "base:brute", "health")])
@@ -184,7 +184,7 @@ func test_nightmare_bosses_hit_harder():
 	check(is_equal_approx(bias, want), "a Nightmare boss hits harder than a normal road's (%.2f, want %.2f)" % [bias, want])
 	var normal = _run()
 	_enter(normal, _first(normal, "boss"))
-	check(is_equal_approx(float(normal.encounter_config()["enemy"]["power_mult"]["unit_power"]), float(RunPressure.BIAS["boss"])), "a normal road's boss keeps the plain bias")
+	check(is_equal_approx(float(normal.encounter_config()["enemy"]["power_mult"]["unit_power"]), float(RunPressure.BIAS["boss"]) * float(RunPressure.OVER["boss_bias"])), "a normal road's boss keeps its own bias")
 	completed = true
 
 func test_plain_fights_on_harder_roads_start_with_another_gem():
@@ -203,4 +203,32 @@ func test_plain_fights_on_harder_roads_start_with_another_gem():
 	check(str(first.encounter_config()["enemy"].get("ai_floor", "")) == "normal", "a first road's boss still plays at least Normal")
 	var mid = _run()
 	check(not RunPressure.first_road(mid), "a 3-star road is not")
+	completed = true
+
+# Engagement round 11 (route choices): elites on 3-star roads and harder start with more gems and hit harder, and
+# their power offer counts half toward the enemy's growth; 1- and 2-star roads and Nightmares keep elites as they were.
+func test_elites_on_harder_roads_bite_and_pay_their_spoils():
+	var run = _run()
+	var elite = _first(run, "elite")
+	_enter(run, elite)
+	var e = run.encounter_config()["enemy"]
+	var enc = _first(run, "encounter")
+	check(RunPressure.hard_elite(run), "a 3-star road's elites are hard elites")
+	check(is_equal_approx(float(e["power_mult"]["unit_power"]), RunPressure.ELITE_BIAS), "elite Power bias %.2f" % float(e["power_mult"]["unit_power"]))
+	check(int(e.get("gems", 1)) >= 1 + RunPressure.ELITE_GEMS, "elite starts with more gems (%d)" % int(e.get("gems", 1)))
+	run.state["status"] = "reward"
+	run.state["offer"] = {"kind": "power", "options": [], "pool": ""}
+	run.choose_reward(-1)
+	check(is_equal_approx(float(run.state["stats"]["power_offers"]), RunPressure.ELITE_SPOILS_COUNT), "an elite's power offer counts half (%s)" % str(run.state["stats"]["power_offers"]))
+	run.state["node"] = enc["id"]
+	run.state["status"] = "reward"
+	run.state["offer"] = {"kind": "power", "options": [], "pool": ""}
+	run.choose_reward(-1)
+	check(is_equal_approx(float(run.state["stats"]["power_offers"]), RunPressure.ELITE_SPOILS_COUNT + 1.0), "any other power offer counts whole")
+	var easy = _run("base:adv_frostmere")
+	check(not RunPressure.hard_elite(easy), "a 2-star road's elites stay as they were")
+	_enter(easy, _first(easy, "elite"))
+	check(is_equal_approx(float(easy.encounter_config()["enemy"]["power_mult"]["unit_power"]), RunPressure.BIAS["elite"]), "plain elite bias there")
+	var nm = _run("base:adv_nightmare_ashen_road")
+	check(not RunPressure.hard_elite(nm) and RunPressure.elite_offer_count(nm) == 1.0, "Nightmare elites and their offers as before")
 	completed = true

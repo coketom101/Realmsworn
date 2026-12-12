@@ -1565,7 +1565,8 @@ func _overview_section(body, id):
 		v.add_theme_constant_override("separation", 2)
 		p.add_child(v)
 		var big = ui._add_label(v, str(b[0]).to_upper(), 20)
-		UITheme.heading(big, 14 if UITheme.upright else (17 if UITheme.phone_pages else 20), b[2], 1 if UITheme.phone_pages else 3, 700)
+		var up_fs = 14 if str(b[0]).length() <= 10 else 12   # upright: "INTERMEDIATE" needed 139 px of 132 (UI pass 17)
+		UITheme.heading(big, up_fs if UITheme.upright else (17 if UITheme.phone_pages else 20), b[2], 1 if UITheme.phone_pages else 3, 700)
 		big.clip_text = true   # a long word ("INTERMEDIATE") may not widen the page
 		big.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

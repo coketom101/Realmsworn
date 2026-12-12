@@ -280,11 +280,21 @@ func _view(page):
 	page.add_child(bar)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	bar.add_child(row)
-	var title = ui._add_label(row, ("Round robin" if st["format"] == "round_robin" else "Bracket") + "  -  %d games played" % t.games_played(), 15)
+	var lines = row
+	if ui.menus.upright_pages():
+		# upright (600 wide, UI pass 17): the title over the buttons; on one line the page was 817 wide
+		lines = VBoxContainer.new()
+		lines.add_theme_constant_override("separation", 8)
+		bar.add_child(lines)
+	else:
+		bar.add_child(row)
+	var title = ui._add_label(lines, ("Round robin" if st["format"] == "round_robin" else "Bracket") + "  -  %d games played" % t.games_played(), 15)
 	UITheme.heading(title, 15, UITheme.TEXT, 1, 700)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if lines != row:
+		lines.add_child(row)
 	if t.is_over():
 		var w = t.winner()
 		var champ = ui._add_label(row, "WINNER: " + (st["entrants"][w]["name"] if w >= 0 else "-"), 15)

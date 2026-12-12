@@ -75,6 +75,8 @@ func show(page):
 		page.add_child(centre)
 	var col = VBoxContainer.new()
 	col.custom_minimum_size = Vector2(clamp(ui.menus.page_w() * 0.62, min(ui.menus.page_w(), 760.0), 1180.0), 0)
+	if ui.menus.upright_pages():
+		col.custom_minimum_size.x = max(300.0, ui.menus.page_w() - 24.0)   # (inside SimScroll, beside its bar: page_w ran 12 px over)
 	col.add_theme_constant_override("separation", 12)
 	centre.add_child(col)
 	var top = PanelContainer.new()
@@ -88,23 +90,32 @@ func show(page):
 	tv.add_child(vrow)
 	for t in [["matchup", "Matchup"], ["all", "All decks"]]:
 		UITheme.tab(ui._add_button(vrow, t[1], set_view.bind(t[0])), view == t[0]).custom_minimum_size = Vector2(0, 32)
-	var sides_row = HBoxContainer.new()
-	sides_row.add_theme_constant_override("separation", 18)
+	# upright (600 wide, UI pass 17): the two sides one over the other and the numbers wrap; side by side the page
+	# was 783 wide, drawn at three quarters size
+	var upright = ui.menus.upright_pages()
+	var sides_row = HBoxContainer.new() if not upright else VBoxContainer.new()
+	sides_row.add_theme_constant_override("separation", 18 if not upright else 8)
 	tv.add_child(sides_row)
 	_side_panel(sides_row, 0)
 	var vs = ui._add_label(sides_row, "VS", 22, UITheme.GOLD)
 	UITheme.heading(vs, 22, UITheme.GOLD, 2, 700)
 	vs.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if upright:
+		vs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_side_panel(sides_row, 1)
-	var row = HBoxContainer.new()
+	var row = HBoxContainer.new() if not upright else HFlowContainer.new()
 	row.add_theme_constant_override("separation", 14)
+	if upright:
+		row.add_theme_constant_override("h_separation", 12)
+		row.add_theme_constant_override("v_separation", 8)
 	tv.add_child(row)
 	_number(row, "GAMES", games, 1, 1000, func(v): games = int(v))
 	_number(row, "FIRST SEED", first_seed, 1, 2147483647, func(v): first_seed = int(v))
 	_number(row, "NEXUS", nexus, 1, 99, func(v): nexus = int(v))
-	var spacer = Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(spacer)
+	if not upright:
+		var spacer = Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(spacer)
 	_progress = ui._add_label(row, progress_text(), 13, UITheme.DIM)
 	_progress.size_flags_vertical = Control.SIZE_SHRINK_END
 	var go = ui._add_button(row, "Stop" if running else "Run", stop if running else run)
@@ -201,14 +212,19 @@ func _results_panel(body):
 	if sim == null or sim.games_done() == 0:
 		ui._add_label(v, "The first results appear when a game finishes." if running else "Pick two bots and decks, then Run. Results appear here as the games finish.", 14, UITheme.DIM)
 		return
-	var scroll = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(scroll)
 	var list = VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 6)
-	scroll.add_child(list)
+	if ui.menus.upright_pages():
+		# upright: the results sit in the page's own scroll (a box that scrolled by itself under the finger kept
+		# the page from scrolling, UI pass 17)
+		v.add_child(list)
+	else:
+		var scroll = ScrollContainer.new()
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		v.add_child(scroll)
+		scroll.add_child(list)
 	if results_tab == "cards":
 		_card_table(list)
 	elif sim.matchups.size() == 1:
@@ -246,7 +262,9 @@ func _matchup_summary(list, index):
 	list.add_child(grid)
 	for l in lines:
 		UITheme.caption(ui._add_label(grid, str(l[0]).to_upper(), 12))
-		ui._add_label(grid, l[1], 15)
+		var val = ui._add_label(grid, l[1], 15)
+		val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		val.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # ("30 of 30, seeds 1 to 30" ran an upright page 12 px wide)
 
 func _win_tile(parent, title, rate, color):
 	var panel = PanelContainer.new()
@@ -257,6 +275,7 @@ func _win_tile(parent, title, rate, color):
 	panel.add_child(v)
 	var t = ui._add_label(v, title.to_upper(), 13)
 	UITheme.heading(t, 13, color, 2, 700)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # (a long deck name kept two tiles 703 wide on an upright phone)
 	var big = ui._add_label(v, "%d%%" % round(rate * 100), 40)
 	UITheme.heading(big, 40, UITheme.TEXT, 1, 700)
 	UITheme.caption(ui._add_label(v, "WINS", 11))
@@ -284,13 +303,17 @@ func _all_decks_table(list):
 	ui._add_label(list, "Overall: %d%% wins over %d games, %.1f rounds on average" % [round(total["win_rate"][0] * 100), total["games"], total["avg_rounds"]], 14, UITheme.DIM)
 	var grid = GridContainer.new()
 	grid.columns = 5
-	grid.add_theme_constant_override("h_separation", 18)
+	var upright = ui.menus.upright_pages()
+	grid.add_theme_constant_override("h_separation", 18 if not upright else 10)
 	grid.add_theme_constant_override("v_separation", 4)
 	list.add_child(grid)
 	for h in ["OPPONENT", "GAMES", "WIN %", "ROUNDS", "DAMAGE"]:
 		UITheme.caption(ui._add_label(grid, h, 12))
 	for row in matchup_rows():
-		ui._add_label(grid, row["name"], 14)
+		var nm = ui._add_label(grid, row["name"], 14)
+		if upright:   # (long deck names made the table 662 wide on an upright phone, UI pass 17)
+			nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			nm.custom_minimum_size.x = 160
 		ui._add_label(grid, str(row["games"]), 14, UITheme.DIM)
 		ui._add_label(grid, "%d%%" % round(row["win_rate"] * 100), 14, UITheme.GOOD if row["win_rate"] >= 0.5 else UITheme.BAD)
 		ui._add_label(grid, "%.1f" % row["avg_rounds"], 14, UITheme.DIM)

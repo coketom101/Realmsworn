@@ -45,3 +45,26 @@ func test_adventure_battles_turn_it_on_under_power_fantasy():
 	run.state["combat"]["enemy_tuning"] = 8
 	check(not run.encounter_config()["player"].get("open_play", false), "a battle saved under enemy rules 8 keeps its old deal")
 	completed = true
+
+# Round 20 (enemy rules 10): every enemy gets the same round-1 play (plain fights keep their smaller gentle hands).
+func test_elites_and_bosses_open_with_a_play():
+	var g = Combat.new(db)
+	g.setup({"seed": 3, "player": {"cards": _deck(), "no_shuffle": true}, "enemy": {"cards": _deck(), "no_shuffle": true, "open_play": true}})
+	check(g.players[1]["hand"].has("base:recruit"), "the enemy side swaps too (%s)" % str(g.players[1]["hand"]))
+	var run = AdventureRun.new(db)
+	run.start("base:adv_frostmere", "base:champ_veyra", 11)
+	run.state["power_dials"] = {"preset": "base:preset_power_fantasy", "steps": {"base:dial_champions": "power_fantasy"}}
+	for kind in ["elite", "boss", "encounter"]:
+		var n = null
+		for node in run.adventure()["nodes"]:
+			if node["type"] == kind and not node.has("secret") and not node.get("enemy", {}).has("hand"):
+				n = node
+				break
+		run.state["node"] = n["id"]
+		run.state["status"] = "combat"
+		run.state["combat"] = {"seed": 5, "history": []}
+		var on = run.encounter_config()["enemy"].get("open_play", false)
+		check(on, "%s: enemy round-1 play %s" % [kind, str(on)])
+	run.state["combat"]["enemy_tuning"] = 9
+	check(not run.encounter_config()["enemy"].get("open_play", false), "a battle saved under enemy rules 9 keeps its old deal")
+	completed = true

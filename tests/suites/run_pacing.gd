@@ -195,3 +195,25 @@ func test_sight_comes_from_levels():
 	run.start("base:adv_frostmere", "base:champ_veyra", 3, {"vision": 2})
 	check(MapFog.sight(run.state) == MapFog.BASE_SIGHT + 2, "a run sees further with it")
 	completed = true
+
+func test_mid_bosses_never_bring_the_final_boss_enemy():
+	const RunPacing = preload("res://src/adventure/run_pacing.gd")
+	const AdventureRun = preload("res://src/adventure/adventure_run.gd")
+	for adv_id in ["base:adv_undercity", "base:adv_rift_below"]:
+		for s in range(12):
+			var run = AdventureRun.new(db)
+			run.start(adv_id, "base:champ_veyra", 100 + s)
+			var nodes = run.adventure()["nodes"]
+			var final_enemy = ""
+			for n in nodes:
+				if n["type"] == "boss" and n.get("next", []).is_empty() and not n.has("secret") and not n.get("secret_boss", false):
+					final_enemy = RunPacing.enemy_of(n)
+			check(final_enemy != "", "%s has a final boss" % adv_id)
+			var seen = {}
+			for n in nodes:
+				if RunPacing.is_midboss(n):
+					var who = RunPacing.enemy_of(n)
+					check(who != final_enemy, "%s seed %d: mid-boss %s does not bring the final boss's enemy (%s)" % [adv_id, s, n["id"], who])
+					check(not seen.has(who), "%s seed %d: no two mid-bosses bring the same enemy (%s)" % [adv_id, s, who])
+					seen[who] = true
+	completed = true

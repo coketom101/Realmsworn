@@ -26,6 +26,8 @@ extends SceneTree
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
 # route=safe|greedy|smart walks the map by stop type instead of at random (does the route matter?).
+# "variety" prints per stop type how many battles were against an enemy (foe or enemy deck) already met earlier in the
+# same run, and the enemy personalities met ("variety <type> battles N repeats R personalities {...}").
 # rewards=skip skips every reward choice and rewards=last takes the last option offered (how much rewards matter).
 # player_ai=passive: your side never plays, attacks or blocks (enemies must still win; tools/balance_loop.py).
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
@@ -160,6 +162,7 @@ func _initialize():
 				block[pair.get_slice(":", 0)] = float(pair.get_slice(":", 1))
 			sc[key] = block
 			db.adventures[adv_id]["enemy_scaling"] = sc
+	var variety = {}   # "variety": stop type -> [battles, battles against an enemy already met this run, {personality: n}]
 	var enemy_ai = ""
 	var route = ""   # route=safe|greedy|smart: how the bot walks the map (default: a random open stop)
 	for a in args:
@@ -261,6 +264,7 @@ func _initialize():
 			if adv_tier > 0:
 				gen_opts["prestige"] = adv_tier
 			run.start(target, deck, run_seed, bonuses, relics, kind, gen_opts)
+			var seen_foes = {}   # "variety": enemies met this run (foe id or enemy deck)
 			if args.has("stories"):
 				run.set_stories(true)   # story events and road moments (src/adventure/stories.gd)
 			if args.has("noloot"):
@@ -290,6 +294,17 @@ func _initialize():
 						if args.has("bonds"):
 							run.state["combat"]["bonds"] = true
 						var cfg = run.encounter_config()
+						if args.has("variety") and typeof(run.state.get("fight")) != TYPE_DICTIONARY:
+							var who = str(run.current_node().get("enemy", {}).get("foe", cfg["enemy"].get("deck", "list")))
+							var kind_v = str(run.current_node().get("type", "encounter"))
+							var vk = "variety " + kind_v
+							variety[vk] = variety.get(vk, [0, 0, {}])
+							variety[vk][0] += 1
+							if seen_foes.has(who) and seen_foes[who] != run.state["node"]:
+								variety[vk][1] += 1
+							seen_foes[who] = run.state["node"]
+							var pers = str(cfg["enemy"].get("personality", "midrange"))
+							variety[vk][2][pers] = int(variety[vk][2].get(pers, 0)) + 1
 						g.setup(cfg)
 						var start_nexus = int(g.players[0]["nexus"])
 						var entry_share = float(run.state["nexus"]) / float(max(1, int(run.state["max_nexus"])))
@@ -445,6 +460,8 @@ func _initialize():
 		if args.has("forms"):
 			print("  %s level-ups: first in %d of %d battles, second in %d" % [deck, first_battles, battles, second_battles])
 		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
+	for vk in variety:
+		print("%s battles %d repeats %d personalities %s" % [vk, variety[vk][0], variety[vk][1], JSON.stringify(variety[vk][2])])
 	if args.has("rounds"):
 		print("battles lost %d, by running out of cards %d" % [lost_battles, decked_losses])
 		for stop in decked_at:

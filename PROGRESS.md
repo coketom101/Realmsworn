@@ -4595,6 +4595,7 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Round 6: tools/simulate_adventure.gd `route=safe|greedy|smart` (does the route matter? yes: elite roads end with ~3 more powers and an easier boss, safe roads arrive fresher; both win ~95%). Plain fights on 3-star+ normal roads start with one more enemy gem after the first wins (RunPressure.ROAD_ENCOUNTER).
 - Round 7: NIGHTMARE_OVER eased to power 0.25 / nexus 0.45 / boss_bias 1.1 after a whole-roster sweep (round 5 gave 66.6% of runs won on max-star Nightmare Ashen Road, now 71.8%; before round 5 76.3%). Check Nightmare changes over the whole roster, not sample=16.
 - Round 8: whole roster on the 5-star road at max stars 96.5% won; on the 1-star road at level 1 it had fallen 99% -> 77% (no revives at level 1), so plain fights on roads under 2 stars keep the player's AI level and get no extra gems (RunPressure.first_road): 90.6%.
+- Round 9, variety: simulate_adventure.gd `variety` (repeat enemies per run, personalities). Mid-bosses never bring the enemy of the run's final or secret boss or of an earlier mid-boss (RunPacing.cast, enemy_of): boss repeats on the 3-star road 9% -> 0%.
 
 ## UI pass toward 10, part 18 (2026-12-12)
 - Sideways phones: the draft page keeps the run panel in its drawer and the reroll button sits in the footer beside the champion chip, so the draft cards are about 30% bigger (RewardScreens.show_draft). Card removal and the run end summary (show_end) also keep the run panel in the drawer there.

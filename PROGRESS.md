@@ -4705,3 +4705,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   gap. scroll_check draft 0 problems in 4 layouts; tests in tests/suites/ui_passes_41_43.gd.
 - Part 44: upright phones get the currency tiles too (smaller, TILE_ROW_UPRIGHT). Part 45: sideways phones show
   them three a row under the XP in the left column (FLOW_TILE_W), so the rewards list there no longer scrolls.
+
+## UI pass toward 10, part 46 (2026-12-12)
+- Champion roster: portraits grow (up to 1.25x, MenuScreens.roster_tile from page_w) so each row ends at the panel's
+  edge instead of leaving a strip on the right (upright phones had ~80 px empty). scroll_check champion_list/
+  roster/champions/roster2 0 problems in 4 layouts; TEST_FILTER roster 0 failures.

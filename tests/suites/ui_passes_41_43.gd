@@ -54,3 +54,11 @@ func test_draft_deck_curve_counts_the_deck():
 	box.free()
 	ui.free()
 	completed = true
+
+func test_roster_tile_fills_the_row():
+	# UI pass 46: the roster portraits never shrink below 132 px and grow at most 1.25x
+	var ui = make_ui(5)
+	var t = ui.menus.roster_tile()
+	check(t.x >= 132.0 and t.x <= 165.0 and absf(t.y / t.x - 184.0 / 132.0) < 0.02, "tile %s" % str(t))
+	ui.free()
+	completed = true

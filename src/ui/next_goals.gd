@@ -61,7 +61,7 @@ static func champion_of(ui) -> String:
 	return str(ui.profile.get("last_champion", ""))
 
 # The panel; go = {key: Callable} (claim/quest -> Quests, champion -> the champion page, cache -> Weekly Cache).
-static func draw(ui, parent: Control, go: Dictionary, width: float) -> Control:
+static func draw(ui, parent: Control, go: Dictionary, width: float) -> Variant:
 	var upright = UITheme.upright and UITheme.phone_pages
 	var tight = UITheme.phone_pages and not upright   # sideways phones: under the card fan, the first row only
 	var pc_rows = MOST + 1 if ui.size.y >= 900 else MOST   # (a 1280x800 window: a fourth row reached the card fan)

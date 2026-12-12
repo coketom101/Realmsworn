@@ -364,7 +364,8 @@ func _end_fight_lane(for_game, step):
 	if is_same(ui.game, for_game) and ui.fight_lane_step == step:
 		ui.fight_lane = []
 		ui.fight_lane_step = -1
-		if ui.screen == "combat" and ui.game.history.size() == step:
+		# once the battle is over the result screen covers the board: a redraw under it replayed the result's fade-in
+		if ui.screen == "combat" and ui.game.history.size() == step and ui.game.phase != "over":
 			ui._refresh()
 
 # Size of one lane card for n pairs: full width while they fit across the table. With more pairs the cards get
@@ -1120,6 +1121,12 @@ func _on_confirm_mulligan():
 	for i in ui.mulligan_pick:
 		if i < ui.hand_widgets.size() and i < hand.size() and is_instance_valid(ui.hand_widgets[i]):
 			ui._mulligan_out.append({"card": hand[i], "rect": ui.hand_widgets[i].get_global_rect()})
+	# the cards you keep glide from the opening hand down into your hand (they jumped there); the engine keeps them
+	# in order at the front of the hand
+	ui._mulligan_keep = []
+	for i in range(hand.size()):
+		if not ui.mulligan_pick.has(i) and i < ui.hand_widgets.size() and is_instance_valid(ui.hand_widgets[i]):
+			ui._mulligan_keep.append({"card": hand[i], "index": ui._mulligan_keep.size(), "rect": ui.hand_widgets[i].get_global_rect()})
 	ui._do({"type": "mulligan", "player": ui.ME, "indices": ui.mulligan_pick})
 
 func _on_confirm_blocks():

@@ -81,6 +81,7 @@ func test_a_ranked_foe_gets_a_stamp_on_the_vs_intro():
 	v.size = Vector2(1280, 800)
 	v.setup(ui, info, 0)
 	check(v.stamp != null and v.stamp.text == "ELITE", "an elite's half carries the ELITE stamp")
+	check(v.veil != null and v.veil.get_index() == 0, "a dark veil sits behind the halves, so the gap between them never shows the pages")
 	check(v.stamp.get_global_rect().position.y >= 0.0 and v.stamp.get_parent() == v.halves[1], "the stamp sits on the elite's half, on the screen")
 	v.free()
 	completed = true
@@ -185,4 +186,17 @@ func test_frozen_frames_count_toward_the_wait():
 	ui.fx_end_ms = Time.get_ticks_msec() + 1000
 	ui._fx_cut()
 	check(fx.lost_ms == 0.0 and ui.fx_end_ms <= Time.get_ticks_msec(), "a cut ends the wait, held-back time included")
+	completed = true
+
+func test_kept_opening_cards_glide_into_the_hand():
+	var ui = make_ui(12)
+	var hand = ui.game.players[ui.ME]["hand"].duplicate()
+	check(ui.game.phase == "mulligan" and hand.size() >= 3, "a battle at its opening hand")
+	check(ui.hand_widgets.size() == hand.size(), "the opening hand is drawn")
+	ui.mulligan_pick = [1]
+	var kept = [hand[0]] + hand.slice(2)
+	ui._board_part()._on_confirm_mulligan()
+	check(ui._mulligan_keep.map(func(k): return k["card"]) == kept, "every card you keep is recorded, in order")
+	check(ui._mulligan_keep.map(func(k): return k["index"]) == range(kept.size()), "with its place at the front of the new hand")
+	check(ui.game.players[ui.ME]["hand"].slice(0, kept.size()) == kept, "where the engine put them")
 	completed = true

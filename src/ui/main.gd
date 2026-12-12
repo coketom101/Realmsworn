@@ -2837,7 +2837,8 @@ func _fade_out_page(old):
 		n.reparent(veil, false)
 		if n is Control:
 			n.global_position = at
-			n.size = sz
+			if n.anchor_left == n.anchor_right and n.anchor_top == n.anchor_bottom:
+				n.size = sz   # a full-rect part keeps its size from its anchors (setting it warned)
 	var t = create_tween()   # main's: the veil itself doesn't process
 	t.tween_property(veil, "modulate:a", 0.0, LEAVE_TIME / max(0.25, BattleFx.speed)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	t.tween_callback(veil.queue_free)
@@ -2939,6 +2940,7 @@ var hand_holder = null
 var target_widgets = {} # uid -> widget for every unit and landmark (arrow snapping, drops)
 var _land_rects = {}     # uid -> where each landmark was drawn before the last redraw (flow_fx.gd)
 var _mulligan_out = []   # [{card, rect}] the opening cards you swapped, for their flight back to the deck
+var _mulligan_keep = []  # [{card, index, rect}] the opening cards you kept, for their glide into the hand
 var enemy_hand_strip = null   # the enemy's fanned card backs (its draws fly there)
 var play_origin = {}    # {"card", "rect"} of the card you just played, so it flies from your hand
 var restored_hover = null  # a hand card lifted by _restore_hover after a rebuild

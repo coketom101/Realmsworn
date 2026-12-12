@@ -170,6 +170,7 @@ static func play_step(layer, s, widgets, orbs, more, make_card = Callable()):
 			_coin(layer, _centre(a), _centre(b), at, int(s["to"]))
 			Painted.play(layer, "token_land", _centre(b), at + TOKEN_FLIGHT, {"seed": 11 + int(s["to"]), "scale": 0.8})
 		"mulligan":
+			_keep_into_hand(layer, more.get("mulligan_keep", []), more.get("hand", []), make_card, at)
 			var gone = more.get("mulligan_out", [])
 			var decks = more.get("deck", [])
 			var pile = decks[0] if decks.size() > 0 and decks[0] is Rect2 else Rect2()
@@ -319,6 +320,47 @@ static func _back_to_deck(layer, card, rect, pile, at):
 	t.tween_property(card, "rotation_degrees", -18.0, MULLIGAN_AWAY)
 	t.tween_property(card, "modulate:a", 0.0, 0.12).set_delay(MULLIGAN_AWAY - 0.1)
 	t.chain().tween_callback(card.queue_free)
+
+# The opening cards you kept glide from the opening hand down to their places in your hand, a little apart; each
+# hand card shows again as its ghost arrives (2026-12-12, game feel: the opening hand vanished and the cards were
+# simply there).
+const KEEP_GLIDE = 0.34
+const KEEP_STAGGER = 0.04
+
+static func _keep_into_hand(layer, kept, hand, make_card, at):
+	if not make_card.is_valid() or not layer.is_inside_tree():
+		return
+	var k = 0
+	for g in kept:
+		var i = int(g.get("index", -1))
+		var from = g.get("rect", Rect2())
+		if i < 0 or i >= hand.size() or not is_instance_valid(hand[i]) or from.size == Vector2.ZERO:
+			continue
+		var w = hand[i]
+		var to = w.get_global_rect()
+		if to.size == Vector2.ZERO:
+			continue
+		var c = make_card.call(str(g.get("card", "")), to.size)
+		if c == null:
+			continue
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(c)
+		c.pivot_offset = Vector2.ZERO
+		var grow = from.size.x / max(1.0, to.size.x)
+		c.scale = Vector2(grow, grow)
+		c.position = _local(layer, from.position)
+		w.modulate.a = 0.0
+		var when = at + k * KEEP_STAGGER
+		var t = _tw(c)
+		t.tween_interval(when)
+		t.set_parallel(true)
+		t.tween_property(c, "position", _local(layer, to.position), KEEP_GLIDE).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		t.tween_property(c, "scale", Vector2.ONE, KEEP_GLIDE).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		t.chain().tween_callback(func():
+			if is_instance_valid(w):
+				w.modulate.a = 1.0
+			c.queue_free())
+		k += 1
 
 # A deck pile jolting as a card leaves or joins it.
 static func _kick(pile, at):

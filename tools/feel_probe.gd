@@ -4,6 +4,8 @@ extends SceneTree
 #       [enc=base:enc_hours] [rounds=6] [verbose] [frames=<dir>] [phone]
 # frames=<dir> (under xvfb, not --headless; add --fixed-fps 30) saves every frame as a small JPEG and the moments of
 # each redraw in <dir>/redraws.txt, so jumps can be found frame to frame (tools/frame_jumps.py). phone: 2400x1080 touch.
+# adv: an adventure battle (the Ashen Road's first stop) instead of enc, and the frames go on for `after` seconds
+# (default 8) once it is over, through the result and the pages after it; foe=<n> starts the enemy Nexus at n.
 # Runs the real game (main.tscn, in the scene tree, real time, default settings) and plays your side with the normal
 # AI through main._do, as a player who looks for `think` seconds once the battle hands the move back. The enemy moves
 # at its own pace. Prints, per battle speed:
@@ -44,6 +46,10 @@ var last_sound_at = -1.0
 var done = false
 var frames_dir = ""
 var frame_no = 0
+var adv = false
+var foe_nexus = 0
+var after_s = 8.0
+var over_at = -1.0
 
 func _initialize():
 	for a in OS.get_cmdline_user_args():
@@ -57,6 +63,12 @@ func _initialize():
 			enc = a.get_slice("=", 1)
 		elif a.begins_with("rounds="):
 			max_rounds = int(a.get_slice("=", 1))
+		elif a == "adv":
+			adv = true
+		elif a.begins_with("foe="):
+			foe_nexus = int(a.get_slice("=", 1))
+		elif a.begins_with("after="):
+			after_s = float(a.get_slice("=", 1))
 		elif a == "verbose":
 			verbose = true
 		elif a.begins_with("frames="):
@@ -83,7 +95,18 @@ func _start():
 	ui.profile["settings"]["effects"] = "full"
 	ui.profile["settings"]["auto_pass"] = true
 	ui.apply_settings()
-	ui.start_game(enc, 100 + seed_i)
+	if adv:
+		ui.crossfade_live = true   # the pages after the battle change as in the real game
+		ui.saves.delete_run(ui.PROFILE)
+		ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 100 + seed_i)
+		ui.run.enter("boon0")
+		ui.run.choose_reward(0)
+		ui.run.enter("a1")
+		ui.show_run()
+	else:
+		ui.start_game(enc, 100 + seed_i)
+	if foe_nexus > 0 and ui.game != null:
+		ui.game.players[ui.FOE]["nexus"] = foe_nexus
 	bot = AIPlayer.new("midrange", "normal", {})
 	started = _now()
 	my_since = -1.0
@@ -97,12 +120,14 @@ func _mine() -> bool:
 	var g = ui.game
 	if g == null or g.phase == "over" or ui.ai_busy or ui._ai_must_act() or not ui.held_move.is_empty():
 		return false
+	if ui.intro_node != null and is_instance_valid(ui.intro_node) and ui.intro_node.is_inside_tree():
+		return false   # the VS intro covers the table (a player's tap can't reach the opening hand under it)
 	if g.phase == "mulligan":
 		return true
 	return g.priority == ui.ME or ui._my_choice()
 
 func _save_frame():
-	if frames_dir == "" or ui.game == null or ui.screen != "combat":
+	if frames_dir == "" or ((ui.game == null or ui.screen != "combat") and over_at < 0.0):
 		return
 	var img = root.get_texture().get_image()
 	img.resize(800, int(800.0 * img.get_height() / img.get_width()), Image.INTERPOLATE_BILINEAR)
@@ -111,7 +136,7 @@ func _save_frame():
 		_saved_render = ui.render_count
 		var f = FileAccess.open(frames_dir.path_join("redraws.txt"), FileAccess.READ_WRITE if FileAccess.file_exists(frames_dir.path_join("redraws.txt")) else FileAccess.WRITE)
 		f.seek_end()
-		f.store_line("%d %s" % [frame_no, str(ui.last_fx_plan.map(func(x): return x["anim"]).slice(0, 10))])
+		f.store_line("%d %s" % [frame_no, str(ui.last_fx_plan.map(func(x): return x["anim"]).slice(0, 10)) if ui.screen == "combat" else "screen " + str(ui.screen)])
 		f.close()
 	frame_no += 1
 var _saved_render = -1
@@ -123,6 +148,12 @@ func _process(_delta):
 	last_frame = Time.get_ticks_usec()
 	if done:
 		return true
+	if over_at >= 0.0:
+		if _now() - over_at > after_s:
+			_report()
+			done = true
+			quit()
+		return false
 	if ui.game == null or ui.screen != "combat":
 		if seed_i < seeds and ui.game == null:
 			_start()
@@ -170,6 +201,9 @@ func _process(_delta):
 	if g.phase == "over":
 		stats["battle"].append(now - started)
 		stats["rounds"].append(g.round_num)
+		if adv:
+			over_at = now   # the result and what comes after it play on by themselves
+			return false
 		seed_i += 1
 		ui.game = null
 		ui.screen = "menu"

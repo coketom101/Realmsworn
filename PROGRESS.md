@@ -4816,6 +4816,18 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   first frame; the real time held back by it and by hit-stops (BattleFx.lost_ms) is added to main.fx_left and
   enemy_wait, so held moves and the enemy still wait for the real end (main._fx_cut clears both). Probe at 1x
   unchanged (wait median 2.01 s, cut 2 of 43), longest frame 78 -> 52 ms.
+- Round 10: about a second after VICTORY opened, the units of the last fight were sent home by a full battle redraw
+  (battle_board._end_fight_lane), which rebuilt the page under the result screen and made it fade out and back in.
+  That redraw is skipped once the battle is over. The page crossfade no longer warns when a full-screen part moves
+  into the leaving veil. tools/feel_probe.gd `adv [foe=n] [after=s]` plays an adventure battle (real crossfades on)
+  and records on through the result to the reward page.
+- The VS intro's halves swept in over the map fading out and the battle's opening hand, which showed in the gap
+  between them for a third of a second. A dark veil now fades in behind them first (VsIntro.veil, VEIL_IN 0.15 s) and
+  leaves with them.
+- Keeping the opening hand made its panel vanish with the cards already in the hand. The kept cards now glide from
+  the opening hand down to their places in the hand, a little apart (FlowFx._keep_into_hand, KEEP_GLIDE 0.34 s; main
+  _mulligan_keep recorded by battle_board._on_confirm_mulligan beside the swapped cards' _mulligan_out). The feel
+  probe waits for the VS intro to leave before it plays (a player's tap can't reach the opening hand under it).
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

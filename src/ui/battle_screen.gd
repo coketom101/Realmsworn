@@ -2087,10 +2087,11 @@ func _plan_fx(old_rects, stale = null):
 			lands[uid] = ui.target_widgets[uid]
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
-		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
+		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
 		"redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view}
 	ui.redraw_sounds = []
 	ui._mulligan_out = []
+	ui._mulligan_keep = []
 	Main.BattleFx.hold(ui.last_fx_plan, ui.unit_widgets, ui.nexus_widgets, more)
 	var layer = Control.new()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE

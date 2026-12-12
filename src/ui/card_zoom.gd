@@ -115,6 +115,12 @@ func close():
 func view_size() -> Vector2:
 	return get_viewport_rect().size if is_inside_tree() else BASE
 
+# A screen taller than wide (a phone held upright, 600 wide): the title over the buttons and the card over its
+# details, as one column (side by side ran PLAY off the right edge).
+func tall() -> bool:
+	var v = view_size()
+	return v.y > v.x * 1.2
+
 func _show_top():
 	for c in get_children():
 		remove_child(c)
@@ -169,7 +175,7 @@ func _build():
 	_fill(margin, view)
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for e in ["margin_left", "margin_right"]:
-		margin.add_theme_constant_override(e, 28)
+		margin.add_theme_constant_override(e, 28 if not tall() else 16)
 	for e in ["margin_top", "margin_bottom"]:
 		margin.add_theme_constant_override(e, 16)
 	add_child(margin)
@@ -186,7 +192,17 @@ func _build():
 	title.text = str(db.cards[forms[0]["id"]].get("name", "")) if not forms.is_empty() else str(live.get("name", ""))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITheme.heading(title, 24, UITheme.GOLD_BRIGHT, 3, 700)
-	bar.add_child(title)
+	if tall():   # the name on its own line, the buttons under it at the right
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col.add_child(title)
+		col.move_child(title, 0)
+		var push = Control.new()
+		push.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		push.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.add_child(push)
+		bar.add_theme_constant_override("separation", 12)
+	else:
+		bar.add_child(title)
 	if forms.size() > 1:
 		var sub = Label.new()
 		sub.text = "%d FORMS" % forms.size()
@@ -219,14 +235,14 @@ func _build():
 # One card: big on the left, everything about it on the right.
 func _build_single(col):
 	var view = view_size()
-	var row = HBoxContainer.new()
+	var row = HBoxContainer.new() if not tall() else VBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 36)
+	row.add_theme_constant_override("separation", 36 if not tall() else 14)
 	col.add_child(row)
 	var card_size = SINGLE_CARD
-	var room = view.y - 130
+	var room = view.y - 130 if not tall() else view.y * 0.5
 	if card_size.y > room:
 		card_size = card_size * (room / card_size.y)
 	var holder = CenterContainer.new()
@@ -240,6 +256,10 @@ func _build_single(col):
 	scroll.size_flags_horizontal = Control.SIZE_FILL
 	scroll.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	scroll.custom_minimum_size = Vector2(clamp(view.x - card_size.x - 140, 320, 620), card_size.y)
+	if tall():   # under the card, as wide as the page, taking the rest of the height
+		scroll.custom_minimum_size = Vector2(view.x - 32, 0)
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	row.add_child(scroll)
 	_fill_details()
 

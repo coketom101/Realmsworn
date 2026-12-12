@@ -771,6 +771,7 @@ func show_map():
 		extent = extent.max(centers[id] + NODE_SIZE / 2 + MAP_PAD)
 	if dir == "up":
 		extent.y += 150.0   # the road starts at the bottom: room to scroll its first stops above the champion chip
+		pan.foot_cover = 130.0   # ...and "you are here" opens in the middle of the part above it
 	pan.zoom = clamp(ui.map_zoom if ui.map_zoom > 0.0 else auto_map_zoom(extent, dir), MapPan.ZOOM_MIN, MapPan.ZOOM_MAX)
 	pan.set_content(view, extent)
 	pan.zoom_changed = func(z): ui.map_zoom = z

@@ -1107,7 +1107,11 @@
         {
           "text": "This is the Adventure page, where every adventure starts. On the left: the champion you play and the adventure you set out on. Choose another champion in the Champion section.",
           "tab": "champion",
-          "target": "SetupChampion"
+          "target": "SetupChampion",
+          "upright": {
+            "text": "This is the Adventure page, where every adventure starts. The Champion section lists who you can play: tap one to choose it. Adventure, Relics and Options hold the rest.",
+            "target": "SetupBody"
+          }
         },
         {
           "text": "Each champion has a Journey: a road of adventures from easy to hard, with a story. Its next leg is chosen for you here; you can also pick any adventure you have opened.",

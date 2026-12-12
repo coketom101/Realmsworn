@@ -128,6 +128,8 @@ func _process(_delta):
 		return false
 	if _run_path():
 		return false
+	if ui.refresh_held:
+		return false   # a tap or drop while the board animates redraws a moment later (main.tap_refresh)
 	match step:
 		0:
 			ui.profile["settings"]["enemy_pace"] = "instant"

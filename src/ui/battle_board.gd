@@ -150,6 +150,8 @@ func _tile_info(info, side, u = null, lane = false):
 	return info
 
 func _on_unit_input(event, uid, side, w):
+	if ui.refresh_held:
+		return   # the board redraws in a moment (main.tap_refresh); the old widgets take no more taps or drags
 	if ui.watching or ui.game == null or ui.game.priority != ui.ME or ui.game.phase in ["mulligan", "over"] or ui.selected_hand != -1:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -285,7 +287,8 @@ func drop_unit_on(uid, into_lanes, foe, attacker):
 		elif not into_lanes and ui.attack_group.has(uid):
 			ui.attack_group.erase(uid)
 			changed = true
-	ui._refresh()
+	# while the board still animates, the dropped unit waits where it fell and the board fast-forwards first
+	ui.tap_refresh(Callable(), "")
 	return changed
 
 # The enemy unit whose card is under the point, or -1.
@@ -828,6 +831,8 @@ func _offer_challenge(uid):
 
 # ---------- drag to play and the targeting arrow (aim_layer.gd) ----------
 func _on_hand_input(event, i, w):
+	if ui.refresh_held:
+		return
 	if ui.aim == null or ui.watching or ui.game == null or ui.game.phase == "mulligan" or ui.game.priority != ui.ME or ui._my_choice():
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -952,6 +957,8 @@ func hand_action(i) -> Dictionary:
 			use_hand_card(i)}
 
 func use_hand_card(i):
+	if ui.refresh_held:
+		return
 	ui.message = ""
 	if ui.game.phase == "mulligan":
 		if ui.mulligan_pick.has(i):
@@ -1001,6 +1008,8 @@ func refuse_card(i, sound = true):
 	RefuseFx.play(ui.hand_widgets[i], text, ui.mana_widgets[ui.ME] if short else null, ui.screen_root)
 
 func _on_unit(uid, side):
+	if ui.refresh_held:
+		return
 	if ui.game.phase == "over" or ui.game.phase == "mulligan" or ui.game.priority != ui.ME:
 		return
 	ui.message = ""
@@ -1014,6 +1023,8 @@ func _on_unit(uid, side):
 	ui.tap_refresh()
 
 func _on_landmark(uid):
+	if ui.refresh_held:
+		return
 	if ui.game.phase == "over" or ui.game.priority != ui.ME or ui.selected_hand == -1:
 		return
 	ui.message = ""

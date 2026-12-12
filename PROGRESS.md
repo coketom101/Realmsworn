@@ -4759,7 +4759,7 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Taps that only pick (an attacker or blocker, a spell's target, a card to aim, a challenger, Select all, Clear) go
   through main.tap_refresh: they click at once (cards and units made no sound before) and, while the board still
   animates, it fast-forwards for at most REFRESH_HOLD (0.3 s real) before the redraw, which used to cut the
-  animations. Unit drags still redraw at once (the dropped unit must not snap back). A refused card buzzes at once
+  animations (unit drops too, see below). A refused card buzzes at once
   and its plate shows after the redraw (refuse_card(i, sound)).
 - tools/refuse_shot.gd takes `phone` (sideways 2400x1080 and upright 1080x2400 checked: the plate sits over the card).
 - Screens crossfade: on a move to another screen the old page fades out over the arriving one (main._fade_out_page,
@@ -4768,6 +4768,11 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   free the page at once as before. Only in the running game (main.crossfade_live, null = owns_window()), so tests
   and tools see the old behaviour; tools/monkey.gd skips nodes that can't process. Monkey 3 x 600 steps with it
   forced on: 0 errors.
+- Unit drops (attack, block, back home) also go through tap_refresh: the unit waits where it fell while the board
+  fast-forwards. While a tap redraw is held, the old widgets take no taps or drags (battle_board checks
+  ui.refresh_held): a touch release on a dropped Challenger used to reach the still-living widget as a second tap.
+  tools/drag_check.gd waits for a held redraw before its checks; drag_check mouse/touch/phone, hand_drag_check and
+  touch_check all 0 failures.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

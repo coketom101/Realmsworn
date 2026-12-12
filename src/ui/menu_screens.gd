@@ -28,6 +28,7 @@ const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
 const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
 const CardView = preload("res://src/ui/card_view.gd")
+const ManaCurve = preload("res://src/ui/mana_curve.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const StarChart = preload("res://src/ui/star_chart.gd")
@@ -1747,6 +1748,15 @@ func starting_deck_view(body, id, card_size = null):
 		var n = ui._add_label(holder, "x%d" % counts[cid], 13)
 		UITheme.heading(n, 13, UITheme.GOLD, 1, 800)
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# the deck's mana curve under the cards (UI pass 33)
+	var curve_head = ui._add_label(body, "MANA CURVE", 13)
+	UITheme.heading(curve_head, 13, UITheme.GOLD, 2, 700)
+	ui._add_label(body, "Units gold, spells and other cards blue.", 12, UITheme.DIM)
+	var curve = ManaCurve.new()
+	curve.name = "ManaCurve"
+	body.add_child(curve)
+	curve.setup(cards.filter(func(x): return db().cards.has(x)).map(func(x): return [int(db().cards[x].get("cost", 0)),
+		CardView.kind_of(db().cards[x]) in ["unit", "champion"]]))
 
 # A champion's record (src/progression/champion_stats.gd): wins, best adventure, Nightmare clears, recent runs.
 func champion_stats(id) -> Dictionary:

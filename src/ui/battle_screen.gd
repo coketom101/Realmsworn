@@ -1220,6 +1220,7 @@ func _refresh():
 		_build_columns(layout)
 	# the framed table under it all (PoC layout): shelves, the slate field in its frame, the gold centre bar
 	var bt = Main.BattleTable.new().setup(ui.table_parts, Main.UITheme.phone_battle, plate_acting(ui.ME))
+	bt.slot = ui.BOARD_CARD
 	ui.screen_root.add_child(bt)
 	ui.screen_root.move_child(bt, 0)
 	_build_overlays()

@@ -5021,3 +5021,10 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   of each line share its width and marks the open one with a gold line under it instead of the column's left bar.
   The adventure options' five tabs now fit one line (Options sat alone on a second). Tests
   tests/suites/ui_pass_69.gd; upright scroll_check of 31 hub/champion/settings pages 0 problems.
+
+## UI pass toward 10, part 70 (2026-12-12)
+- Upright phone opening hand (BattleBoard._fill_hand): four or more cards lie two a row inside the table
+  (mulligan_grid; upright_grid_card sizes them to the table's height, UPRIGHT_MULLIGAN_CARD 164x230 at most), the
+  heading inside the table's top edge, SWAP under each card and "You attack first" just under the table. Four side
+  by side overlapped at 140 px and cut each card's right edge. Tests tests/suites/ui_pass_70.gd; battle_fit_check
+  upright/sideways/PC and tutorial_check 1080x2400 touch phone 0 failures.

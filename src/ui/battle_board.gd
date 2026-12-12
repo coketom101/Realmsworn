@@ -557,6 +557,36 @@ func _extra_edge_height() -> int:
 	var plain = Main.SettingsModel.edge_margins({"edge_margin": "auto"}, Rect2i(), Vector2i.ZERO, 1.0, Main.UITheme.touch)
 	return max(0, ui.edge_margins[1] + ui.edge_margins[3] - plain[1] - plain[3])
 
+# The upright opening hand as a grid (UI pass 70): from this many cards, two a row at this size.
+const UPRIGHT_GRID_MIN = 4
+const UPRIGHT_MULLIGAN_CARD = Vector2(164, 230)
+const MULLIGAN_SWAP_H = 36.0
+const MULLIGAN_GRID_GAP = Vector2(28, 14)
+const MULLIGAN_GRID_HEAD = 82.0   # the heading's room at the table's top edge
+
+# The card size of an opening hand laid two a row in `room` px of height (UPRIGHT_MULLIGAN_CARD at most, its shape kept).
+static func upright_grid_card(n: int, room: float, button_h: float) -> Vector2:
+	var rows = int(ceil(n / 2.0))
+	var h = min(UPRIGHT_MULLIGAN_CARD.y, (room + MULLIGAN_GRID_GAP.y) / max(rows, 1) - (10.0 + button_h + MULLIGAN_GRID_GAP.y))
+	h = max(h, 120.0)
+	return Vector2(floor(h * UPRIGHT_MULLIGAN_CARD.x / UPRIGHT_MULLIGAN_CARD.y), floor(h))
+
+# Where the cards of an opening hand laid two a row go, from `top` down, centred across `avail`: {cards: [Vector2
+# top left], top, bottom}. Each row holds a card and its SWAP button under it; an odd last card sits in the middle.
+static func mulligan_grid(n: int, avail: float, card: Vector2, button_h: float, top: float) -> Dictionary:
+	var rows = int(ceil(n / 2.0))
+	var row_h = card.y + 10.0 + button_h + MULLIGAN_GRID_GAP.y
+	var total = rows * row_h - MULLIGAN_GRID_GAP.y
+	var left = (avail - (2.0 * card.x + MULLIGAN_GRID_GAP.x)) / 2.0
+	var out = []
+	for i in range(n):
+		var row = i / 2
+		var x = left + (i % 2) * (card.x + MULLIGAN_GRID_GAP.x)
+		if n % 2 == 1 and i == n - 1:
+			x = (avail - card.x) / 2.0
+		out.append(Vector2(floor(x), floor(top + row * row_h)))
+	return {"cards": out, "top": top, "bottom": top + total}
+
 const HAND_PC_GAP = 6.0   # the gap between held cards on the PC table when the hand has the room
 
 # The hand is fanned: cards overlap and tilt away from the centre.
@@ -588,6 +618,15 @@ func _fill_hand(box):
 	var card_size = ui.HAND_CARD if ui.game.phase != "mulligan" else (ui.HAND_CARD * 1.24).round()
 	if Main.UITheme.phone_battle:
 		card_size = phone_hand_card() if ui.game.phase != "mulligan" else Main.PHONE_MULLIGAN_CARD   # phones: bigger cards to read and tap
+	# UI pass 70: an upright phone's opening hand of four or more lies two a row on the empty table, bigger (four
+	# side by side overlapped at 140 px and cut each card's right edge)
+	var grid = ui.game.phase == "mulligan" and Main.UITheme.upright and hand.size() >= UPRIGHT_GRID_MIN
+	var gplan = {}
+	if grid:
+		# the heading inside the table's top edge, the cards under it, all within the table (the table is empty and
+		# dimmed while you choose); who attacks first goes just under the table
+		card_size = upright_grid_card(hand.size(), ui.TABLE_H - MULLIGAN_GRID_HEAD - 8.0, MULLIGAN_SWAP_H)
+		gplan = mulligan_grid(hand.size(), ui._table_w(), card_size, MULLIGAN_SWAP_H, -ui.TABLE_H + MULLIGAN_GRID_HEAD)
 	# astralab: with the pointer on the hand the whole hand rises to show the cards in full (the hovered one also
 	# lifts and grows); it sinks back once the pointer leaves
 	ui.hand_peek_px = max(0.0, card_size.y - (holder.custom_minimum_size.y - Main.HAND_REST_Y) - Main.HAND_PEEK_GAP)
@@ -636,6 +675,8 @@ func _fill_hand(box):
 		var arc_drop = 0.0
 		var arc_turn = 0.0
 		w.position = Vector2(left + step * i, rest_y + t * t * arc_drop - (18 if mark == "selected" else 0))
+		if grid:
+			w.position = gplan["cards"][i]
 		w.rotation_degrees = t * arc_turn
 		w.pivot_offset = Vector2(card_size.x / 2, card_size.y)   # turn about the bottom middle, like a held fan
 		w.lift_home = w.position
@@ -689,22 +730,27 @@ func _fill_hand(box):
 		# PoC layout: a big heading over the opening hand, a SWAP button under each card and who attacks first
 		var head = Main.TableMoments.mulligan_heading(ui.mulligan_pick.size())
 		var head_h = 80.0 if not Main.UITheme.phone_battle else 62.0
-		head.position = Vector2(0, ui.CENTRE_Y - card_size.y / 2 - ui.TABLE_H - head_h - (22 if Main.UITheme.phone_battle else 40))   # clear of a card lifted by the pointer
-		head.size = Vector2(avail, head_h)
-		holder.add_child(head)
 		var card_top = ui.CENTRE_Y - card_size.y / 2 - ui.TABLE_H
 		var bh = 36.0 if Main.UITheme.phone_battle else 40.0
+		var plan = gplan
+		head.position = Vector2(0, card_top - head_h - (22 if Main.UITheme.phone_battle else 40))   # clear of a card lifted by the pointer
+		if grid:
+			head.position.y = -ui.TABLE_H + 16.0
+		head.size = Vector2(avail, head_h)
+		holder.add_child(head)
 		for i in range(n):
 			var b = Main.TableMoments.swap_button(ui.mulligan_pick.has(i))
 			b.name = "Swap%d" % i
 			b.position = Vector2(left + step * i + 6, card_top + card_size.y + 10)
+			if grid:
+				b.position = plan["cards"][i] + Vector2(6, card_size.y + 10)
 			b.size = Vector2(card_size.x - 12, bh)
 			b.pressed.connect(func():
 				ui.sfx("click")
 				use_hand_card(i))
 			holder.add_child(b)
 		var first = Main.TableMoments.first_line(ui.game.first_attacker == ui.ME)
-		first.position = Vector2(0, card_top + card_size.y + bh + 18)
+		first.position = Vector2(0, 6.0 if grid else card_top + card_size.y + bh + 18)
 		first.size = Vector2(avail, 30)
 		holder.add_child(first)
 

@@ -2069,6 +2069,9 @@ func _plan_fx(old_rects, stale = null):
 		var sp = clamp(Main.BattleFx.speed, 0.25, 8.0)
 		ui.fx_end_ms = Time.get_ticks_msec() + int(Main.BattleFx.duration(ui.last_fx_plan) / sp * 1000.0)
 		ui.fx_core_end_ms = Time.get_ticks_msec() + int(Main.BattleFx.core_duration(ui.last_fx_plan) / sp * 1000.0)
+		Main.BattleFx.lost_ms = 0.0
+		if ui.is_inside_tree() and ui.effects_level() != "off":
+			Main.BattleFx.absorb_hitch(ui.get_tree())
 	if ui.last_fx_plan.is_empty() or not ui.is_inside_tree():
 		_redraw_sounds_now()
 		if stale != null:

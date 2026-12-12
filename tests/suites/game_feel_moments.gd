@@ -170,3 +170,19 @@ func test_a_spell_put_on_the_stack_arrives():
 	ui._screen_part()._build_overlays()
 	check(ui.stack_view.arrive.is_empty(), "a redraw with the same stack: nothing new arrives")
 	completed = true
+
+func test_frozen_frames_count_toward_the_wait():
+	var ui = make_ui(31)
+	var fx = load("res://src/ui/battle_fx.gd")
+	fx.lost_ms = 0.0
+	fx._hitch = true
+	fx._apply_time()
+	check(is_equal_approx(Engine.time_scale, fx.HITCH_SCALE), "the frame after a redraw runs nearly frozen")
+	fx._hitch = false
+	fx._apply_time()
+	check(is_equal_approx(Engine.time_scale, 1.0), "and time runs again after it")
+	fx.lost_ms = 250.0
+	ui.fx_end_ms = Time.get_ticks_msec() + 1000
+	ui._fx_cut()
+	check(fx.lost_ms == 0.0 and ui.fx_end_ms <= Time.get_ticks_msec(), "a cut ends the wait, held-back time included")
+	completed = true

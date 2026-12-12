@@ -4,6 +4,7 @@ extends RefCounted
 # it on first use and forwards its calls here. `ui` is the running main.gd (its vars and state stay there); main's
 # constants and preloads are read as Main.<NAME>.
 const Main = preload("res://src/ui/main.gd")
+const RefuseFx = preload("res://src/ui/refuse_fx.gd")
 
 var ui
 
@@ -978,7 +979,25 @@ func use_hand_card(i):
 	else:
 		ui.selected_hand = -1
 		ui.message = ui.game.why_not_playable(ui.ME, i)
+		ui._refresh()
+		refuse_card(i)
+		return
 	ui._refresh()
+
+# A hand card you can't play now says no at once: a low buzz, the card shakes its head, the reason rises over it and
+# a mana shortfall flashes your mana (src/ui/refuse_fx.gd; 2026-12-12, game feel: a drag did nothing at all).
+func refuse_card(i):
+	if ui.game == null or i < 0 or i >= ui.game.players[ui.ME]["hand"].size():
+		return
+	ui.sfx("deny")
+	if not ui.is_inside_tree():
+		return
+	await ui.get_tree().process_frame   # a fresh redraw lays the hand out first
+	if ui.game == null or i >= ui.hand_widgets.size() or not is_instance_valid(ui.hand_widgets[i]):
+		return
+	var short = not ui.game.can_afford(ui.ME, ui.game.card(ui.game.players[ui.ME]["hand"][i]))
+	var text = RefuseFx.words(str(ui.game.why_not_playable(ui.ME, i)), short)
+	RefuseFx.play(ui.hand_widgets[i], text, ui.mana_widgets[ui.ME] if short else null, ui.screen_root)
 
 func _on_unit(uid, side):
 	if ui.game.phase == "over" or ui.game.phase == "mulligan" or ui.game.priority != ui.ME:

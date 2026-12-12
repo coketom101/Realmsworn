@@ -59,6 +59,8 @@ func motion(pos):
 		var plan = host.drag_plan(drag_i) if host != null else {}
 		if plan.is_empty():
 			pressing = false
+			if host != null and host.has_method("refuse_card"):
+				host.refuse_card(drag_i)   # a card that can't be played says no instead of doing nothing
 			return
 		dragging = true
 		_tier = CardWeight.tier_of_info(drag_w.info) if "info" in drag_w else 0

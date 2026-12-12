@@ -89,3 +89,42 @@ static func gained_keyword(before, after) -> String:
 			if not had.has(kw):
 				return str(kw)
 	return ""
+
+# When each sound of a redraw plays (2026-12-12, game feel): with the blow or change it belongs to on the screen,
+# not the moment the screen is redrawn (a hit, death or Nexus boom sounded up to 0.7 s before the blade landed).
+# names: the sounds main._sounds_from_changes asked for; steps: the redraw's BattleFx plan. Returns [[at, name], ...]
+# in plan seconds; a sound with nothing to wait for plays at 0. A blow that BattleJuice.sound_times already sounds
+# when it lands (blows from 0.2 s) is left out here, so it never plays twice.
+const WAIT_FOR = {"hit": ["hit"], "nexus": ["nexus_hit"], "death": ["death"], "level_up": ["level_up"],
+	"overkill": ["death", "hit"], "explode": ["finisher", "nexus_hit"], "clash": ["clash", "hit"], "sweat": ["hit"],
+	"flex": ["buff", "lift", "everywhere", "hand_buff"], "buff": ["buff", "lift", "everywhere", "hand_buff"],
+	"debuff": ["buff", "status", "lift"], "keyword": ["keyword", "kw", "status", "lift"], "resolve": ["zap", "bolt", "lift", "buff", "hit", "heal"]}
+const SOUNDED_LATER = {"hit": "hit", "nexus": "nexus_hit", "death": "death"}   # sound -> the blow sound_times plays it on
+const LATE_FROM = 0.2   # BattleJuice.sound_times sounds these blows itself from this time on
+
+static func timed(names, steps) -> Array:
+	var out = []
+	for name in names:
+		var key = str(name)
+		if key.begins_with("champ_up:"):
+			key = "level_up"
+		elif key.begins_with("kw:"):
+			key = "keyword"
+		var at = -1.0
+		var last = key == "explode"
+		for anim in WAIT_FOR.get(key, []):   # in order of preference: the first kind of step the plan has
+			for st in steps:
+				if str(st.get("anim", "")) != anim:
+					continue
+				var t = float(st.get("at", 0.0))
+				if at < 0.0 or (t > at if last else t < at):
+					at = t
+			if at >= 0.0:
+				break
+		if at < 0.0:
+			out.append([0.0, name])
+			continue
+		if SOUNDED_LATER.has(str(name)) and at >= LATE_FROM:
+			continue   # BattleJuice.sound_times plays it when the blow lands
+		out.append([at, name])
+	return out

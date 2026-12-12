@@ -1,0 +1,259 @@
+extends SceneTree
+# Dev tool: how a real battle feels in time (2026-12-12, thread "Raise game feel to a 10").
+#   godot --headless --path . --audio-driver Dummy -s tools/feel_probe.gd -- [speed=1x|2x|3x] [seeds=3] [think=0.6]
+#       [enc=base:enc_hours] [rounds=6] [verbose]
+# Runs the real game (main.tscn, in the scene tree, real time, default settings) and plays your side with the normal
+# AI through main._do, as a player who looks for `think` seconds once the battle hands the move back. The enemy moves
+# at its own pace. Prints, per battle speed:
+#   wait      seconds from your move until the battle is yours again (enemy moves, animations, pauses)
+#   enemy gap seconds between two enemy moves in a row
+#   cut       your moves made while your last move's animations were still playing (the redraw cuts them)
+#   early     redraws whose first hit/death/Nexus sound plays before its blow lands on the screen (and by how much)
+#   silent    moves (yours or the enemy's) that made no sound; still = moves that drew no animation at all
+#   hitch     the longest frame after a move (CPU, headless) and frames over 50 ms
+#   battle    seconds per battle and per round
+const AIPlayer = preload("res://src/ai/ai_player.gd")
+const BattleFx = preload("res://src/ui/battle_fx.gd")
+var ui
+var speed = "1x"
+var seeds = 3
+var think = 0.6
+var enc = "base:enc_hours"
+var max_rounds = 6
+var verbose = false
+var bot = null
+var seed_i = 0
+var started = 0.0
+var my_since = -1.0      # when the battle last became yours (input open), -1 while it is not
+var my_moved_at = -1.0   # when you last moved
+var last_hist = 0
+var last_render = 0
+var last_enemy_at = -1.0
+var last_frame = 0
+var after_move = 0.0     # time of the last move, for the frame hitch window
+var stats = {"wait": [], "gap": [], "cut": 0, "cut_s": [], "moves": 0, "enemy": 0, "early": 0, "early_s": [],
+	"silent": 0, "still": 0, "hitch": [], "slow_frames": 0, "battle": [], "rounds": [], "renders": 0,
+	"do_ms": [], "ai_ms": [], "held": 0, "held_s": [], "enders": {}, "lengths": []}
+var pending_moves = []   # moves since the last redraw: [who, type]
+var sound_checks = []    # moves waiting to be heard: [time, who, type]
+var last_sound_at = -1.0
+var done = false
+
+func _initialize():
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("speed="):
+			speed = a.get_slice("=", 1)
+		elif a.begins_with("seeds="):
+			seeds = int(a.get_slice("=", 1))
+		elif a.begins_with("think="):
+			think = float(a.get_slice("=", 1))
+		elif a.begins_with("enc="):
+			enc = a.get_slice("=", 1)
+		elif a.begins_with("rounds="):
+			max_rounds = int(a.get_slice("=", 1))
+		elif a == "verbose":
+			verbose = true
+	ui = load("res://src/ui/main.tscn").instantiate()
+	ui.save_root = "user://feel_probe_profiles"
+	root.add_child(ui)
+
+func _now() -> float:
+	return Time.get_ticks_usec() / 1000000.0
+
+func _start():
+	ui.profile["settings"]["battle_speed"] = speed
+	ui.profile["settings"]["enemy_pace"] = "normal"
+	ui.profile["settings"]["effects"] = "full"
+	ui.profile["settings"]["auto_pass"] = true
+	ui.apply_settings()
+	ui.start_game(enc, 100 + seed_i)
+	bot = AIPlayer.new("midrange", "normal", {})
+	started = _now()
+	my_since = -1.0
+	my_moved_at = -1.0
+	last_hist = ui.game.history.size()
+	last_render = ui.render_count
+	last_enemy_at = -1.0
+	ui.sound.played.clear()
+
+func _mine() -> bool:
+	var g = ui.game
+	if g == null or g.phase == "over" or ui.ai_busy or ui._ai_must_act() or not ui.held_move.is_empty():
+		return false
+	if g.phase == "mulligan":
+		return true
+	return g.priority == ui.ME or ui._my_choice()
+
+func _process(_delta):
+	var now = _now()
+	var frame_ms = (Time.get_ticks_usec() - last_frame) / 1000.0
+	last_frame = Time.get_ticks_usec()
+	if done:
+		return true
+	if ui.game == null or ui.screen != "combat":
+		if seed_i < seeds and ui.game == null:
+			_start()
+		return false
+	if after_move > 0.0 and now - after_move < 0.6 and frame_ms < 5000:
+		stats["hitch"].append(frame_ms)
+		if frame_ms > 50:
+			stats["slow_frames"] += 1
+	var g = ui.game
+	var heard_now = ui.sound.played.duplicate()
+	if not heard_now.is_empty():
+		last_sound_at = now
+	for c in sound_checks.duplicate():
+		if last_sound_at >= c[0]:
+			sound_checks.erase(c)
+		elif now - c[0] > 1.5:
+			sound_checks.erase(c)
+			stats["silent"] += 1
+			if verbose:
+				print("silent move: %s %s" % [c[1], c[2]])
+	# moves made since the last frame (enemy moves and auto passes come through main._advance)
+	while last_hist < g.history.size():
+		var act = g.history[last_hist]
+		last_hist += 1
+		var who = int(act.get("player", -1))
+		if who == ui.FOE:
+			stats["enemy"] += 1
+			if last_enemy_at > 0.0 and my_since < 0.0:
+				stats["gap"].append(now - last_enemy_at)
+			last_enemy_at = now
+			pending_moves.append(["enemy", str(act.get("type", ""))])
+			if frame_ms < 5000:
+				stats["ai_ms"].append(frame_ms)
+			after_move = now
+	if ui.render_count != last_render:
+		last_render = ui.render_count
+		stats["renders"] += 1
+		_check_render()
+	ui.sound.played.clear()
+	if g.phase == "over":
+		stats["battle"].append(now - started)
+		stats["rounds"].append(g.round_num)
+		seed_i += 1
+		ui.game = null
+		ui.screen = "menu"
+		if seed_i >= seeds:
+			_report()
+			done = true
+			quit()
+		return false
+	if g.round_num > max_rounds:
+		stats["battle"].append(now - started)
+		stats["rounds"].append(g.round_num)
+		seed_i += 1
+		ui.game = null
+		ui.screen = "menu"
+		if seed_i >= seeds:
+			_report()
+			done = true
+			quit()
+		return false
+	if _mine():
+		if my_since < 0.0:
+			my_since = now
+			last_enemy_at = -1.0
+			if my_moved_at > 0.0:
+				stats["wait"].append(now - my_moved_at)
+		if now - my_since >= think:
+			_move(now)
+	else:
+		my_since = -1.0
+	return false
+
+func _move(now):
+	var g = ui.game
+	var left = ui.fx_left()
+	var cap = ui.HOLD_MAX / ui.battle_speed() * ui.HURRY   # game seconds the fast-forward covers
+	if left > 0.1 + cap:
+		stats["cut"] += 1
+		stats["cut_s"].append(left - cap)
+	stats["moves"] += 1
+	my_moved_at = now
+	my_since = -1.0
+	after_move = now
+	if g.phase == "mulligan":
+		ui._on_confirm_mulligan()
+		return
+	var act = bot.choose(g, ui.ME)
+	pending_moves.append(["you", str(act.get("type", ""))])
+	var t0 = Time.get_ticks_usec()
+	ui._do(act)
+	stats["do_ms"].append((Time.get_ticks_usec() - t0) / 1000.0)
+	if not ui.held_move.is_empty():
+		stats["held"] += 1
+		stats["held_s"].append(left)
+
+# One redraw: does its first blow sound before it lands, and did the moves behind it make a sound and a motion?
+func _check_render():
+	var plan = ui.last_fx_plan
+	var heard = ui.sound.played.duplicate()
+	if not plan.is_empty():
+		var total = BattleFx.duration(plan)
+		var ender = ""
+		for st in plan:
+			if BattleFx.duration([st]) >= total - 0.01:
+				ender = str(st["anim"])
+		stats["enders"][ender] = stats["enders"].get(ender, 0) + 1
+		stats["lengths"].append(total)
+	var first = {}
+	for st in plan:
+		var key = {"hit": "hit", "nexus_hit": "nexus", "death": "death"}.get(st["anim"], "")
+		if key != "" and (not first.has(key) or float(st["at"]) < first[key]):
+			first[key] = float(st["at"])
+	for key in first:
+		if heard.has(key) and first[key] > 0.12:
+			stats["early"] += 1
+			stats["early_s"].append(first[key])
+			if verbose:
+				print("early %s sound: blow lands at %.2f s" % [key, first[key]])
+	for m in pending_moves:
+		if m[1] == "pass" and m[0] == "you":
+			continue
+		if heard.is_empty():
+			sound_checks.append([_now(), m[0], m[1]])
+		if plan.is_empty():
+			stats["still"] += 1
+			if verbose:
+				print("still move: %s %s" % m)
+	pending_moves.clear()
+
+static func _med(a: Array) -> float:
+	if a.is_empty():
+		return 0.0
+	var s = a.duplicate()
+	s.sort()
+	return s[s.size() / 2]
+
+static func _p90(a: Array) -> float:
+	if a.is_empty():
+		return 0.0
+	var s = a.duplicate()
+	s.sort()
+	return s[min(s.size() - 1, int(s.size() * 0.9))]
+
+static func _max(a: Array) -> float:
+	var m = 0.0
+	for x in a:
+		m = max(m, x)
+	return m
+
+func _report():
+	var s = stats
+	print("FEEL PROBE speed=%s seeds=%d think=%.2f enc=%s" % [speed, seeds, think, enc])
+	print("  moves you %d enemy %d redraws %d" % [s["moves"], s["enemy"], s["renders"]])
+	print("  wait      median %.2f s  90th %.2f s  max %.2f s" % [_med(s["wait"]), _p90(s["wait"]), _max(s["wait"])])
+	print("  enemy gap median %.2f s  90th %.2f s  max %.2f s" % [_med(s["gap"]), _p90(s["gap"]), _max(s["gap"])])
+	print("  cut       %d of %d moves (median %.2f s of animation left)" % [s["cut"], s["moves"], _med(s["cut_s"])])
+	print("  held      %d moves waited for the board (median %.2f s)" % [s["held"], _med(s["held_s"])])
+	print("  early     %d redraws (median blow at %.2f s)" % [s["early"], _med(s["early_s"])])
+	print("  silent    %d moves   still %d moves" % [s["silent"], s["still"]])
+	print("  cost      your move (_do) median %.1f ms max %.1f   enemy move frame median %.1f ms max %.1f" % [_med(s["do_ms"]), _max(s["do_ms"]), _med(s["ai_ms"]), _max(s["ai_ms"])])
+	print("  plans     median %.2f s  90th %.2f s  longest %.2f s  last to end: %s" % [_med(s["lengths"]), _p90(s["lengths"]), _max(s["lengths"]), str(s["enders"])])
+	print("  hitch     longest frame %.1f ms  frames over 50 ms %d" % [_max(s["hitch"]), s["slow_frames"]])
+	var per_round = []
+	for i in range(s["battle"].size()):
+		per_round.append(s["battle"][i] / max(1, s["rounds"][i]))
+	print("  battle    median %.1f s  per round %.1f s  rounds %s" % [_med(s["battle"]), _med(per_round), str(s["rounds"])])

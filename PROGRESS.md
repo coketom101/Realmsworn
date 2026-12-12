@@ -4718,3 +4718,25 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   (`XpResults.mastery_bar`: only the XP the run put past the cap moves it; RewardFeel.XpFill `badge_offset`, `up_word`
   "RANK UP!", `tint`), the count reads "MASTERY n - x / 2000" and "MASTERY n REACHED" shows under it. Was "MAX LEVEL" on
   a full gold bar. Tests tests/suites/mastery_ui.gd; scroll_check 0 problems at 1280x800, 1920x1080, sideways, upright.
+  tests/suites/star_details_big.gd.
+
+## Game feel toward 10, round 1 (2026-12-12)
+- Measured with tools/feel_probe.gd (the real game in the scene tree, a bot plays your side at a set thinking time;
+  waits, enemy gaps, moves that cut the animations, sounds that come before their blow, silent/still moves,
+  frame cost). Baseline at 1x: 16-26 of ~42 moves cut the board's animations, 16 of 111 redraws sounded their first
+  hit/death/Nexus blow 0.13-0.7 s early.
+- Sounds land with their blows: main._sounds_from_changes collects the redraw's sounds (main.redraw_sounds) and
+  BattleFx.play schedules each on the step it belongs to (BattleSounds.timed); with nothing animated they play at
+  once (tests, effects off).
+- A move made while the board still animates waits for it: main._hold_move holds it (one at a time), the board
+  fast-forwards (BattleFx.set_hurry, Engine.time_scale x HURRY, shared with the hit-stop) for at most HOLD_MAX real
+  seconds, then the move runs. A redraw with nothing new to animate keeps fx_end_ms (the enemy no longer moves
+  early after a selection redraw). After: 1x cut 2 of 43 moves.
+- A card you can't play says no: dragging it (aim_layer) or tapping it buzzes, shakes the card, floats the reason
+  over it and flashes your mana when it is short (src/ui/refuse_fx.gd, battle_board.refuse_card). Look:
+  tools/refuse_shot.gd.
+- Every button answers a press: src/ui/press_feel.gd (hooked from main._sound_control) dips it to 0.95 and springs
+  it back, and clicks when its press made no sound of its own (Sound.heard counter; meta "quiet" opts out).
+- tools/ai_think_time.gd: the enemy AI thinks 0.2 ms a move at the default level (hard: 4 ms median, 46 ms worst),
+  so enemy-move frames are the redraw, not the AI.
+- Tests tests/suites/game_feel.gd.

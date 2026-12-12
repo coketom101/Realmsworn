@@ -128,15 +128,23 @@ func _shop_rest(main, offer):
 			if shown.has(deck[i]):
 				continue
 			shown[deck[i]] = true
-			Host.LazyList.slot(flow, Host.SceneBackdrop.REMOVE_CARD, _removal_card.bind(deck[i], deck.count(deck[i]), i, host.run().why_cannot_remove(i), price))
+			Host.LazyList.slot(flow, remove_card_size(), _removal_card.bind(deck[i], deck.count(deck[i]), i, host.run().why_cannot_remove(i), price))
 	ui.render_count += 1
+
+# A card of the removal tray: a quarter bigger on a PC window 1000+ tall (UI pass 30: at 1080p the tray's cards were
+# thumbnails over a bare strip of page).
+func remove_card_size() -> Vector2:
+	var tall = not Host.UITheme.phone_pages and ui.is_inside_tree() and ui.size.y >= 1000.0
+	return (Host.SceneBackdrop.REMOVE_CARD * (REMOVE_GROW if tall else 1.0)).round()
+
+const REMOVE_GROW = 1.25
 
 # One card of the shop's removal tray (built inside its LazyList slot).
 func _removal_card(parent, id, copies, i, why, price):
 	var info = ui._card_info(id)
 	if copies > 1:
 		info["status"] = ["x%d in deck" % copies]
-	var b = ui._card_widget(parent, info, "none" if why != "" else "playable", Host.SceneBackdrop.REMOVE_CARD, true, _on_remove.bind(i),
+	var b = ui._card_widget(parent, info, "none" if why != "" else "playable", remove_card_size(), true, _on_remove.bind(i),
 		Host.CardView.card_info(host.db(), id) + ("" if why == "" else "\n\n" + why))
 	b.name = "RemoveCard"
 	b.set_meta("remove_card", id)   # (in the tests the cards share one parent, so only the first keeps the name)
@@ -152,6 +160,7 @@ func ware_room(with_panel, bar = 0.0) -> Vector2:
 	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
 	var w = ui._content_w() - Host.UITheme.glass().get_minimum_size().x - (host.run_panel_room() if with_panel else 0.0) - bar
 	var h = page_h - m[1] - m[3] - Host.WARE_PAGE_REST - (Host.PHONE_PAGE_REST if Host.UITheme.phone else 0) - Host.ShopStallAwning - (26 if ui.message != "" else 0)
+	h -= remove_card_size().y - Host.SceneBackdrop.REMOVE_CARD.y   # (a tall PC page's bigger removal cards)
 	return Vector2(max(w, 200.0), max(h, 200.0))
 
 func _drop_wares(row):

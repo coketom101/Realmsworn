@@ -5052,3 +5052,10 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   button over the plate (ItemPlateTap) chooses like a tap on the card. Sideways phones and PC are unchanged. Tests
   tests/suites/ui_pass_72.gd; scroll_check item_reward/midboss_reward heavy 0 problems in 4 layouts; reward_tap_check
   upright 0 failures.
+
+## UI pass toward 10, part 73 (2026-12-12)
+- Upright power and relic rewards (RewardFeel.PowerMedallion `wide`): one wide medallion a row, the picture disc at
+  the left and the rarity, name and words beside it (words 16, fitted down to 9 as before; RewardScreens
+  WIDE_MEDALLION_W/H). Two small medallions a row had 11-13 px words under each disc. Reveal and pick marks are
+  unchanged; sideways phones and PC keep the round medallions. Tests tests/suites/ui_pass_73.gd; scroll_check
+  power/relic/card rewards heavy upright 0 problems; tutorial_check 1080x2400 touch phone 0 failures.

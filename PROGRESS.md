@@ -4857,3 +4857,10 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   phones (first row only, under the card fan), top of the panel upright (3 rows); it waits while a corner notice
   (update, art/music offer, tutorial offer) shows (MenuScreens._next_goals).
 - Tests tests/suites/ui_pass_56.gd; scroll_check menu/menu_fresh/xp_results/adventure_end 0 problems in 4 layouts.
+
+## UI pass toward 10, part 58 (2026-12-12)
+- Codex list rows (CodexScreen._fill_list): the entry's picture fades in over the right 46% of its row (inner class
+  CodexScreen.RowArt, vertex alphas so it sits on any row colour; CodexScreen.row_art_file per kind: cards,
+  champions, bosses, relics, powers; keywords/regions keep their icons). A row asks for its picture
+  (CardWidget.texture_for, 224 tier) only once it is inside the list's scroll view; the scroll bar redraws the rows.
+  screen_sweep codex open time level with main. Tests tests/suites/ui_pass_58.gd.

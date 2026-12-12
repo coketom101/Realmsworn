@@ -291,7 +291,7 @@ func _reward_line(col, done, target, r, champ):
 		var word = Host.REWARD_NAMES.get(k, k) if k != "legend_xp" else "XP"
 		if k == "relics":
 			word = "relic" if r[k].size() == 1 else "relics"
-		host.ui._add_label(pair, "%s %s" % [amount, word], 12, Host.UITheme.TEXT)
+		host.ui._add_label(pair, Host.UITheme.counted(int(amount), word), 12, Host.UITheme.TEXT)
 
 func _reward_text(r, champ):
 	var parts = []
@@ -303,7 +303,7 @@ func _reward_text(r, champ):
 			var label = Host.REWARD_NAMES.get(k, k)
 			if k == "fragments" and champ != "":
 				label = host.ui.goals.short_name(host.db().champions.get(champ, {}).get("name", "")) + " fragments"
-			parts.append("%d %s" % [int(r[k]), label])
+			parts.append(Host.UITheme.counted(int(r[k]), label))
 	return ", ".join(PackedStringArray(parts))
 
 func _on_quest_filter(f):

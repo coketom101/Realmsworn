@@ -5028,3 +5028,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   heading inside the table's top edge, SWAP under each card and "You attack first" just under the table. Four side
   by side overlapped at 140 px and cut each card's right edge. Tests tests/suites/ui_pass_70.gd; battle_fit_check
   upright/sideways/PC and tutorial_check 1080x2400 touch phone 0 failures.
+
+## UI pass toward 10, part 71 (2026-12-12)
+- World map places (WorldMapView.Pin): the progress under a place's name is a small dark pill filled in gold as far
+  as the place is done (Pin.progress_part), light text, gold when complete. A bare "0/10" in thin gold was hard to
+  read over the painting. Tests tests/suites/ui_pass_71.gd; scroll_check world_map/adventures 0 problems in 4
+  layouts; world_map_start_check 1920x1080 0 failures.

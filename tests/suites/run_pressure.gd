@@ -100,6 +100,9 @@ func test_plain_fights_come_out_faster_after_the_first_wins():
 	var first = _run("base:adv_ashen_road")
 	_enter(first, _first(first, "boss"))
 	check(RunPressure.encounter_gems(first, "boss", 0.0) == 0, "the 1-star road's boss gets none (a new player's first road)")
+	var two = _run("base:adv_frostmere")
+	check(RunPressure.encounter_gems(two, "boss", 0.0) == RunPressure.BOSS_GEMS + RunPressure.TWO_STAR_BOSS_GEMS, "2-star road bosses get one more (round 17)")
+	check(RunPressure.encounter_gems(two, "boss", 1.0) == 0, "but none past the threat top")
 	check(RunPressure.encounter_gems(run, "encounter", 1.0) == RunPressure.ENCOUNTER_GEMS + 1, "one more past the threat top")
 	completed = true
 

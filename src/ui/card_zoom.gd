@@ -166,7 +166,7 @@ func _build():
 	var view = view_size()
 	var shade = ColorRect.new()
 	shade.name = "Shade"
-	shade.color = Color(0.0, 0.01, 0.04, 0.86)
+	shade.color = Color(0.0, 0.01, 0.04, 0.94)   # (0.86 let bright card art behind show through the words, UI pass 16)
 	_fill(shade, view)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	shade.gui_input.connect(_on_shade_input)

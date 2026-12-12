@@ -208,6 +208,58 @@ func _upright_map(area):
 			view.custom_minimum_size = ext
 			view.size = ext
 			pan.focus_on(_upright_focus(ext)))
+	_edge_arrows(area, pan)
+
+# Upright: round arrows on the map's left and right edges while more of it lies that way (UI pass 16: the map
+# showed four of twelve places with nothing to say the rest were a drag away). A tap glides the map most of a view.
+func _edge_arrows(area, pan):
+	var arrows = []
+	for dir in [-1, 1]:
+		var b = Button.new()
+		b.name = "WorldMapMore" + ("Left" if dir < 0 else "Right")
+		b.text = "\u2039" if dir < 0 else "\u203a"
+		b.add_theme_font_override("font", UITheme.symbols())
+		b.add_theme_font_size_override("font_size", 34)
+		b.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT)
+		var box = UITheme.glass(false, 26)
+		b.add_theme_stylebox_override("normal", box)
+		b.add_theme_stylebox_override("hover", box)
+		b.add_theme_stylebox_override("pressed", box)
+		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		b.custom_minimum_size = Vector2(52, 52)
+		b.size = Vector2(52, 52)
+		b.tooltip_text = "More of the map this way (or drag it)"
+		b.set_anchors_preset(Control.PRESET_CENTER_LEFT if dir < 0 else Control.PRESET_CENTER_RIGHT)
+		var y = (UPRIGHT_TILE_H + 20.0 - UPRIGHT_MAP_FOOT) / 2.0
+		b.offset_top = y - 26
+		b.offset_bottom = y + 26
+		b.offset_left = 8 if dir < 0 else -60
+		b.offset_right = 60 if dir < 0 else -8
+		b.pressed.connect(func(): _glide_by(pan, -dir * pan.view_size().x * 0.6))
+		area.add_child(b)
+		arrows.append(b)
+	var show = func(at):
+		var r = pan.room()
+		arrows[0].visible = at.x < -2.0
+		arrows[1].visible = at.x > -r.x + 2.0
+	var before = pan.moved
+	pan.moved = func(at):
+		if before.is_valid():
+			before.call(at)
+		show.call(at)
+	show.call(pan.offset)
+
+func _glide_by(pan, dx):
+	var last = {"v": 0.0}
+	var step = func(v):
+		pan.pan_by(Vector2(v - last["v"], 0))
+		last["v"] = v
+	if not pan.is_inside_tree() or UITheme.reduced_motion:
+		step.call(dx)
+		return
+	ui.sfx("click")
+	var t = pan.create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_method(step, 0.0, dx, 0.35)
 
 # The map's size at a height: the picture's 3:2 at that height, plus the pads.
 static func upright_extent(h) -> Vector2:

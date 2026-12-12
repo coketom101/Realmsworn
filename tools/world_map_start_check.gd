@@ -71,6 +71,11 @@ func tap(name) -> bool:
 		return false
 	var p = c.get_global_rect().get_center()
 	var screen = ui.get_viewport().get_visible_rect()
+	var pan = find("WorldMapPan")
+	if pan != null and str(name).begins_with("Pin_") and pan.content != null and not pan.get_global_rect().has_point(p):
+		# upright: the map is wider than the screen; bring the pin into view first, as a player's drag would
+		pan.focus_on(pan.content.get_global_transform().affine_inverse() * p)
+		p = c.get_global_rect().get_center()
 	check(screen.has_point(p), "%s is inside the screen" % name)
 	var cp = root.get_final_transform() * (ui.get_viewport().get_canvas_transform() * p)
 	if touch:

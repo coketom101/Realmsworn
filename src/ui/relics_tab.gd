@@ -53,6 +53,12 @@ func _relic_tab(body, id):
 		if slots[i] != "":
 			var rm = ui._add_button(brow, "Remove", _on_relic_set.bind(id, i, ""))
 			rm.name = "RemoveRelic%d" % i
+	# every slot box as wide as the widest (UI pass 16: each box took its own words' width, so the rows were ragged)
+	var widest = 240.0
+	for c in slot_row.get_children():
+		widest = max(widest, c.get_combined_minimum_size().x)
+	for c in slot_row.get_children():
+		c.custom_minimum_size.x = widest
 	if host.relic_pick_slot >= 0:
 		_relic_picker(body, id, host.relic_pick_slot)
 	host.treasures().slot_section(body, id)
@@ -79,6 +85,7 @@ func _relic_tab(body, id):
 		var colour = Host.RARITY_COLORS.get(r.get("rarity", "common"), Host.UITheme.TEXT)
 		var title = ui._add_label(col, "%s  -  %s" % [(r["name"] if rank > 1 else r["name"] + " " + Host.RelicRanks.numeral(1)), str(r.get("rarity", "common")).capitalize()], 13)
 		Host.UITheme.heading(title, 13, colour, 1, 700)
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # (a long name and its rarity widened the upright page to 707)
 		var l = ui._add_label(col, r["text"], 12, Host.UITheme.TEXT)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if rank < host.prog().max_relic_rank():
@@ -446,11 +453,10 @@ func _builds_section(body, id):
 			if str(rid) != "":
 				names.append(host.db().relics.get(rid, {}).get("name", "(missing relic)"))
 		var l = ui._add_label(line, "%s:  %s" % [b["name"], ", ".join(PackedStringArray(names)) if not names.is_empty() else "(no relics)"], 13)
-		l.custom_minimum_size.x = 420
-		if host.upright_pages() or Host.UITheme.phone_pages:   # phones: the names wrap beside the two buttons
-			l.custom_minimum_size.x = 0 if host.upright_pages() else 240
-			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		# the names wrap beside the two buttons (a fixed 420 ran the adventure options page 98 px past a 1280 window)
+		l.custom_minimum_size.x = 0 if host.upright_pages() else 240
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ui._add_button(line, "Equip", _on_apply_build.bind(id, i))
 		ui._add_button(line, "Delete", _on_delete_build.bind(id, i))
 

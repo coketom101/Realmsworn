@@ -614,9 +614,21 @@ func show_draft():
 	var gap = Control.new()
 	gap.custom_minimum_size.y = 30
 	main.add_child(gap)
-	var row = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 34 if not (Host.UITheme.upright and Host.UITheme.phone_pages) else 12)
+	var upright = Host.UITheme.upright and Host.UITheme.phone_pages
+	var sep = 12 if upright else 34
+	var fit = draft_fit(d["options"].size(), reward_room(), Vector2(164, 230) if Host.UITheme.phone else Vector2(204, 286), sep, upright)
+	var card_size = fit[0]
+	var row
+	if fit[1]:
+		row = HFlowContainer.new()   # two a row, the odd card centred under them
+		row.alignment = FlowContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("h_separation", sep)
+		row.add_theme_constant_override("v_separation", 8)
+		row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	else:
+		row = HBoxContainer.new()
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", sep)
 	main.add_child(row)
 	var hint = host.run().draft_suggest()
 	for i in range(d["options"].size()):
@@ -625,17 +637,37 @@ func show_draft():
 		var holder = VBoxContainer.new()
 		holder.add_theme_constant_override("separation", 6)
 		row.add_child(holder)
-		var b = ui._card_widget(holder, ui._card_info(id), "playable", Vector2(164, 230) if Host.UITheme.phone else Vector2(204, 286), false, _on_draft.bind(i), detail)
+		var b = ui._card_widget(holder, ui._card_info(id), "playable", card_size, false, _on_draft.bind(i), detail)
 		host._hover(b, detail)
 		var note = ui._add_label(holder, "SUGGESTED" if i == hint else " ", 11)
 		Host.UITheme.heading(note, 11, Host.UITheme.GOLD_DIM, 2, 700)
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if fit[1]:
+		_two_wide(row, sep, true)
 	var foot = HBoxContainer.new()
 	foot.alignment = BoxContainer.ALIGNMENT_CENTER
 	main.add_child(foot)
 	var rr = ui._add_button(foot, "Reroll the offer (%d left)" % int(host.run().state.get("rerolls", 0)), _on_draft_reroll)
 	rr.disabled = int(host.run().state.get("rerolls", 0)) <= 0
 	ui.render_count += 1
+
+# The draft's card size and layout for n choices in `room` (UI pass 16: the cards were a fixed 164 px on every
+# screen, a strip at the top of an upright phone with two thirds of the page empty): one row, or upright two a row,
+# whichever draws the cards bigger; never smaller than `base` (the page scrolls then, as before) and at most 1.6x it.
+# Returns [size, two_a_row].
+static func draft_fit(n: int, room: Vector2, base: Vector2, sep: float, upright: bool) -> Array:
+	var ratio = base.y / base.x
+	var h = room.y - DRAFT_REST   # the "SUGGESTED" line, the gap above the cards and the reroll button
+	var one = min((room.x - 20.0 - (n - 1) * sep) / float(max(n, 1)), (h - 20.0) / ratio)
+	var two = 0.0
+	if upright and n >= 3:
+		var rows = ceil(n / 2.0)
+		two = min((room.x - 20.0 - sep) / 2.0, (h - rows * 28.0) / rows / ratio)
+	var w = max(one, two)
+	w = clamp(w, base.x, base.x * 1.6)
+	return [Vector2(floor(w), floor(w * ratio)), two > one and w > base.x]
+
+const DRAFT_REST = 120.0
 
 func _on_draft_reroll():
 	if host.run().draft_reroll():

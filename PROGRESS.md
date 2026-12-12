@@ -4610,3 +4610,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 ## UI pass toward 10, part 22 (2026-12-12)
 - Empty back rows show faint card places (BattleTable._ghost_slots: outlines only, the size of main.BOARD_CARD, at least three on a narrow row), so a fresh battle reads as a board waiting for units instead of bare dark panes. Idle frame and table redraw measured level with main (battle_board_perf 1920x1080, two alternating pairs). Tests tests/suites/table_places.gd.
 - Upright map: the road opens as wide as the page allows (auto_map_zoom up to 1.35 for "up" roads), and the zoom buttons sit bottom right beside the champion chip instead of over the road's names. tutorial_check, stop_popup_check, world_map_start_check and scroll_check upright: 0 failures/problems.
+
+## UI pass toward 10, part 23 (2026-12-12)
+- PC hand: held cards lie side by side with a 6 px gap while the table has the room (battle_board.HAND_PC_GAP); the fixed 116 px step hid half of every name once the 1080p hand grew to ~170 px cards. Phone hands keep their overlap. battle_fit_check 1280x800 and 1920x1080, drag_check and hand_drag_check: 0 failures.
+- End-of-run page (xp_results): the PC rewards list is as tall as its lines up to the room left (XpResults.list_height); a fixed 170 px box cut the last line under a scroll bar above an empty third of the page.
+- Settings: every section (LAYOUT, WINDOW, PERFORMANCE ...) sits on its own framed panel (SettingsScreen._section marks the heading, _group_sections moves the rows that follow into SettingsGroup_<name>); Gameplay splits BATTLES and ADVENTURES. scroll_check of every settings scenario on PC, sideways and upright: 0 problems.

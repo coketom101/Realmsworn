@@ -64,7 +64,7 @@ func show():
 	_restore_scroll.call_deferred(weakref(scroll), keep)
 	var v = VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", 10)
+	v.add_theme_constant_override("separation", 12)
 	scroll.add_child(v)
 	match tab:
 		"display":
@@ -83,6 +83,7 @@ func show():
 			_power_tab(v)
 		_:
 			_gameplay(v)
+	_group_sections(v)
 	if tab != "saves" and reset_at_end:
 		var foot = HBoxContainer.new()
 		foot.alignment = BoxContainer.ALIGNMENT_END
@@ -96,9 +97,42 @@ func _reset_button(parent):
 	reset.set_meta("chip", true)
 	reset.tooltip_text = "Put this section's settings back to how the game starts"
 
-# Columns of the 360 px choice cards (reward profiles) that fit beside the section list.
+# Columns of the 360 px choice cards (reward profiles) that fit beside the section list (inside a section panel).
 func card_columns() -> int:
-	return clamp(int((menus.page_w() - 24.0 + 12.0) / (360.0 + 12.0)), 1, 3)
+	return clamp(int((menus.page_w() - 24.0 - 2.0 * _panel_pad() + 12.0) / (360.0 + 12.0)), 1, 3)
+
+# A section heading (LAYOUT, WINDOW ...): the rows after it, up to the next one, sit in a panel of their own.
+func _section(v, text):
+	var l = UITheme.caption(ui._add_label(v, text, 13))
+	l.set_meta("settings_section", true)
+	return l
+
+static func _panel_pad() -> float:
+	return 10.0 if _upright() else 18.0
+
+# UI pass 23: each section's rows go on a soft framed panel (the tabs read as one long grey list before), so the
+# eye finds LAYOUT, WINDOW, PERFORMANCE ... as blocks. Rows keep their names and order; only their parent changes.
+func _group_sections(v):
+	var box = null
+	for c in v.get_children():
+		if c.has_meta("settings_section"):
+			var panel = PanelContainer.new()
+			panel.name = "SettingsGroup_" + str(c.text).validate_node_name().replace(" ", "")
+			var sb = StyleBoxFlat.new()
+			sb.bg_color = Color(0.04, 0.05, 0.11, 0.62)
+			sb.border_color = Color(UITheme.GOLD, 0.16)
+			sb.set_border_width_all(1)
+			sb.set_corner_radius_all(8)
+			sb.set_content_margin_all(_panel_pad())
+			sb.content_margin_top = _panel_pad() - 4.0
+			panel.add_theme_stylebox_override("panel", sb)
+			v.add_child(panel)
+			v.move_child(panel, c.get_index())
+			box = VBoxContainer.new()
+			box.add_theme_constant_override("separation", 10)
+			panel.add_child(box)
+		if box != null:
+			c.reparent(box, false)
 
 static func _restore_scroll(ref, y):
 	var s = ref.get_ref()
@@ -257,7 +291,7 @@ func _slider(v, key, label, test_sound = ""):
 func _power_section(v):
 	var st = settings()
 	var now = PowerDials.choice(ui.db, st)
-	UITheme.caption(ui._add_label(v, "POWER", 13))
+	_section(v, "POWER")
 	_hint(v, "How strong each part of the game is. Balanced: fair fights that last several rounds, so you have to attack and plan to win (pays 25% more XP and gold). Power Fantasy: the game as it has always played. Change it any time; it applies from the next battle.")
 	var grid = GridContainer.new()
 	grid.name = "PowerPresets"
@@ -417,10 +451,10 @@ func _save_power():
 # one long page): how strong each part of the game is, how power offers lean and how adventures pay.
 func _power_tab(v):
 	_power_section(v)
-	UITheme.caption(ui._add_label(v, "POWER OFFERS", 13))
+	_section(v, "POWER OFFERS")
 	_hint(v, "How often adventure power offers lean towards your champion. Balanced: the first power fits your champion's own plan half the time, the second fits its style half the time, the third is anyone's. More focused leans most of the time; More random rarely.")
 	_choices(v, "Power offers", "power_offers", SettingsModel.CHOICES["power_offers"])
-	UITheme.caption(ui._add_label(v, "REWARD PROFILE", 13))
+	_section(v, "REWARD PROFILE")
 	_hint(v, "How much adventures pay out in fragments, crystals, gemstones and stardust. Make your own in the studio's Rewards tab.")
 	var grid = GridContainer.new()
 	grid.columns = card_columns()
@@ -445,7 +479,7 @@ func _power_tab(v):
 
 func _gameplay(v):
 	var st = settings()
-	UITheme.caption(ui._add_label(v, "BATTLES", 13))
+	_section(v, "BATTLES")
 	_choices(v, "Enemy AI", "ai_difficulty", AI_LEVELS, st.get("ai_difficulty", PowerFantasy.DEFAULT_AI))
 	_hint(v, "Easy sometimes misses plays and blocks. Hard tries its best moves ahead before it acts. Some battles set their own level.")
 	_choices(v, "Enemy turns", "enemy_pace", PACES, st.get("enemy_pace", "normal"))
@@ -466,13 +500,15 @@ func _gameplay(v):
 			["deck_bonds", "Deck Bonds", "Build an adventure deck around one keyword (Elusive, Tough...) or one kind of unit (Beasts, Drakes...) and it earns small bonuses as the count grows (4, 8 and 12 cards of a keyword; 12, 18 and 24 of one kind). The run panel shows your bonds; reward cards say which bond they add to. Off: battles play without them."],
 			["take_back", "Take back in adventures", "One-step Take back of your last move in adventure battles, before the enemy answers it and only if it revealed nothing (no draws or random results)."],
 			["undo_in_runs", "Full undo in adventures", "Allow unlimited Undo and Redo in adventure battles too, like free battles. Replaces Take back."]]:
+		if opt[0] == "stop_preview":
+			_section(v, "ADVENTURES")   # (UI pass 23: the map and run options get a panel of their own)
 		var row = _row(v, opt[1])
 		var cb = CheckBox.new()
 		cb.button_pressed = bool(SettingsModel.value(st, opt[0])) if SettingsModel.DEFAULTS.has(opt[0]) else st.get(opt[0], false)
 		cb.toggled.connect(func(on): menus.set_setting(opt[0], on))
 		row.add_child(cb)
 		_hint(row, opt[2])
-	UITheme.caption(ui._add_label(v, "GIRLFRIEND MODE ♥", 13))
+	_section(v, "GIRLFRIEND MODE ♥")
 	_toggle(v, "girlfriend_mode", "Girlfriend mode", "A cosy way to play. Posy cheers you on in battle and gives hints when you are stuck (tap her any time). Your Nexus survives one killing blow per adventure battle, shops are half price, battles pay double gold, healers heal more, runs pay double XP, playable cards glow pink, beaten enemies pop into hearts and battles play softer music. Silly achievements included.").name = "GirlfriendMode"
 
 # Start over (on the Tutorial page since the UI review, 2026-12-11; the Gameplay tab held a second set of tutorial
@@ -484,7 +520,7 @@ func _on_reset_tutorial():
 	ui.message = ""
 
 func _display(v):
-	UITheme.caption(ui._add_label(v, "LAYOUT", 13))
+	_section(v, "LAYOUT")
 	_choices(v, "Layout", "ui_layout", SettingsModel.CHOICES["ui_layout"])
 	_hint(v, "Phone draws menus and adventure pages bigger, with larger letters and buttons made for fingers; PC fits more on a big screen. Automatic picks Phone on phones and tablets (%s)." %
 		("this is one" if ui.TouchInput.is_phone() else "this is not one"))
@@ -495,7 +531,7 @@ func _display(v):
 			_hint(v, "Upright holds the phone tall for one hand: the battle stacks the enemy above your side and your hand sits under your thumb. Sideways is the wide table. Turn with the phone follows how you hold it. The Studio, Sandbox and Packs always turn sideways.")
 		else:
 			_hint(v, "On phones: upright (tall) or sideways (wide). On a PC the window's shape decides: a window taller than wide shows the upright layout.")
-	UITheme.caption(ui._add_label(v, "WINDOW", 13))
+	_section(v, "WINDOW")
 	if OS.has_feature("mobile"):
 		_hint(v, "On phones and tablets the game always fills the screen. Text sizes are under Accessibility and touch options under Controls.")
 	else:
@@ -511,12 +547,12 @@ func _display(v):
 		_hint(v, "Everything scales with the window, so a bigger window shows the same table, larger. Drag the window's edge for any other size.")
 	_choices(v, "Screen edge space", "edge_margin", SettingsModel.CHOICES["edge_margin"])
 	_hint(v, "Keeps health, mana and card counts clear of camera holes and rounded screen corners. Automatic avoids the camera hole and adds a little space on touch screens; pick a larger size if anything at the edge is still hidden.")
-	UITheme.caption(ui._add_label(v, "PERFORMANCE", 13))
+	_section(v, "PERFORMANCE")
 	_toggle(v, "vsync", "Vertical sync", "Matches frames to the screen, so moving cards do not tear.")
 	_choices(v, "Frame rate limit", "max_fps", SettingsModel.CHOICES["max_fps"])
 	_hint(v, "A lower limit saves battery and keeps laptops and phones cooler. Automatic draws at most 60 frames a second on phones and follows vertical sync on a PC.")
 	_graphics_engine(v)
-	UITheme.caption(ui._add_label(v, "ART", 13))
+	_section(v, "ART")
 	var counts = ArtFolder.count()
 	var total = 0
 	for k in counts:
@@ -537,7 +573,7 @@ func _display(v):
 	_toggle(v, "painted_pets", "Painted pets", "Hand-painted animated frames for Epic and Legendary pets and for Posy. Off draws them in the simpler code style.")
 
 func _sound(v):
-	UITheme.caption(ui._add_label(v, "VOLUME", 13))
+	_section(v, "VOLUME")
 	_toggle(v, "muted", "Sound on", "", true)
 	_slider(v, "master_volume", "Master volume", "summon")
 	_slider(v, "sfx_volume", "Effects volume", "summon")
@@ -546,7 +582,7 @@ func _sound(v):
 	_choices(v, "Sound effects", "sound_style", SettingsModel.CHOICES["sound_style"])
 	_hint(v, "New: recorded-quality sound effects for cards, keywords, regions and champions. Classic: the game's earlier sounds.")
 	_toggle(v, "pet_sounds", "Pet sounds", "Your pet's own little call when you pet it, and its happy, sad, sleepy and trick sounds.")
-	UITheme.caption(ui._add_label(v, "CREDITS", 13))
+	_section(v, "CREDITS")
 	var music_row = HBoxContainer.new()
 	music_row.add_theme_constant_override("separation", 8)
 	v.add_child(music_row)
@@ -556,11 +592,11 @@ func _sound(v):
 	ui._add_button(music_row, "Credits", menus.show_credits)
 
 func _accessibility(v):
-	UITheme.caption(ui._add_label(v, "TEXT", 13))
+	_section(v, "TEXT")
 	_choices(v, "Card text size", "text_size", SettingsModel.CHOICES["text_size"])
 	_choices(v, "Menu text size", "ui_text_size", SettingsModel.CHOICES["ui_text_size"])
 	_hint(v, "Card text size changes the rules text on cards. Menu text size changes labels, buttons and panels everywhere else.")
-	UITheme.caption(ui._add_label(v, "COLOURS", 13))
+	_section(v, "COLOURS")
 	_choices(v, "Colour palette", "colour_mode", SettingsModel.CHOICES["colour_mode"])
 	var mode = val("colour_mode")
 	var row = _row(v, "Preview")
@@ -579,7 +615,7 @@ func _accessibility(v):
 		var l = ui._add_label(chip, "  %s  " % sample[0], 14, sample[1])
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_hint(v, COLOUR_HINTS.get(mode, "") + " Spell speeds also have their own symbols in every palette.")
-	UITheme.caption(ui._add_label(v, "MOTION", 13))
+	_section(v, "MOTION")
 	_toggle(v, "reduced_motion", "Reduce motion", "No card lunges, fly-ins, shakes, hover zooms or screen fades. Flashes and fades in battle stay so you can follow it.")
 	_toggle(v, "screen_shake", "Screen shake", "The table and cards shake on big hits.")
 	_toggle(v, "flashes", "Bright flashes", "Units flash white-hot and burst with light when hit or levelled up. Turn off if flashing light bothers you.")
@@ -587,7 +623,7 @@ func _accessibility(v):
 	_hint(v, "How fast battle animations play. Enemy turns (Gameplay tab) sets the pause between enemy moves.")
 
 func _controls(v):
-	UITheme.caption(ui._add_label(v, "KEYBOARD", 13))
+	_section(v, "KEYBOARD")
 	_hint(v, "Keyboard shortcuts in battle. Click a key to change it, then press the new key (Escape keeps the old one). A key already in use swaps with this one.")
 	var grid = GridContainer.new()
 	grid.columns = 4 if not _upright() else 2
@@ -611,7 +647,7 @@ func _controls(v):
 		grid.add_child(b)
 	var reset = ui._add_button(v, "Reset keys", menus.reset_keys)
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	UITheme.caption(ui._add_label(v, "TOUCH", 13))
+	_section(v, "TOUCH")
 	var device = ui.TouchInput.is_touch()
 	_choices(v, "Touch layout", "touch_layout", SettingsModel.CHOICES["touch_layout"])
 	_hint(v, "Bigger buttons, tabs and chips, drag-to-scroll lists and long-press for card details. Automatic turns it on for touch screens (%s)." %

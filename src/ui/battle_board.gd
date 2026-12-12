@@ -552,6 +552,8 @@ func _extra_edge_height() -> int:
 	var plain = Main.SettingsModel.edge_margins({"edge_margin": "auto"}, Rect2i(), Vector2i.ZERO, 1.0, Main.UITheme.touch)
 	return max(0, ui.edge_margins[1] + ui.edge_margins[3] - plain[1] - plain[3])
 
+const HAND_PC_GAP = 6.0   # the gap between held cards on the PC table when the hand has the room
+
 # The hand is fanned: cards overlap and tilt away from the centre.
 func _fill_hand(box):
 	var hand = ui.game.players[ui.ME]["hand"]
@@ -596,7 +598,13 @@ func _fill_hand(box):
 	var n = hand.size()
 	# held cards overlap a little and fan out from the bottom edge (a deeper arc the more cards you hold);
 	# the card under the pointer comes to the front, so overlapping hides nothing you need
-	var max_step = card_size.x + 22.0 if ui.game.phase == "mulligan" else 116.0   # the opening hand lies side by side
+	# the opening hand lies side by side; held cards on the PC table too while there is room (UI pass 23: a 116 px step
+	# hid half of every name on a grown 1080p hand), the phone hands keep their overlap
+	var max_step = 116.0
+	if ui.game.phase == "mulligan":
+		max_step = card_size.x + 22.0
+	elif not Main.UITheme.phone_battle:
+		max_step = card_size.x + HAND_PC_GAP
 	var step = max_step if n <= 1 else min(max_step, (avail - card_size.x - 20) / float(n - 1))
 	var total = card_size.x + step * max(0, n - 1)
 	var left = max(0.0, (avail - total) / 2.0)

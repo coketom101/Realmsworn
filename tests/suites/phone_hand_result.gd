@@ -33,8 +33,9 @@ func test_hand_cards_say_what_they_are():
 		peeks.append(w.get_node_or_null("HandPeek"))
 	check(peeks.all(func(p): return p != null), "every hand card names itself on the part that shows")
 	check(peeks[1] != null and HandPeek.kind_of(peeks[1].info) == "burst", "the spell is marked as a Burst spell (%s)" % [peeks[1].info.get("subtitle", "") if peeks[1] != null else ""])
-	check(peeks[0] != null and peeks[0].room < ui.hand_widgets[0].size.x and is_equal_approx(peeks[2].room, ui.hand_widgets[2].size.x),
-		"the name fits the part not covered by the next card (the last card has all of it)")
+	var step = ui.hand_widgets[1].position.x - ui.hand_widgets[0].position.x
+	check(peeks[0] != null and is_equal_approx(peeks[0].room, min(step + 4.0, ui.hand_widgets[0].size.x)) and is_equal_approx(peeks[2].room, ui.hand_widgets[2].size.x),
+		"the name fits the part not covered by the next card (a card with room, and the last, have all of it)")
 	var font = ThemeDB.fallback_font
 	var fitted = HandPeek.fit_name(font, "A Very Long Card Name Indeed That Runs On", 60.0)
 	check(fitted[1] >= HandPeek.MIN_SIZE and font.get_string_size(fitted[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fitted[1]).x <= 60.0, "a long name shrinks, then is cut: %s" % [fitted])

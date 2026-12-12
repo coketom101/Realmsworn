@@ -30,7 +30,7 @@ func show(page):
 	bar.add_child(row)
 	var cp = OptionButton.new()
 	cp.add_theme_font_override("font", ThemeDB.fallback_font)
-	cp.custom_minimum_size = Vector2(220, 34)
+	cp.custom_minimum_size = Vector2(220 if not (UITheme.upright and UITheme.phone_pages) else 150, 34)
 	cp.fit_to_longest_item = false
 	cp.add_item("All champions")
 	var seen = h.champions_seen()
@@ -50,6 +50,20 @@ func show(page):
 	var spacer = Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
+	if UITheme.upright and UITheme.phone_pages:
+		# 600 wide (UI pass 34): the totals and Clear take a line of their own under the filters, where the flow
+		# left "Abandoned" and "Clear" alone on two more lines
+		row.remove_child(spacer)
+		spacer.free()
+		var box = VBoxContainer.new()
+		box.add_theme_constant_override("separation", 6)
+		bar.remove_child(row)
+		bar.add_child(box)
+		box.add_child(row)
+		row = HBoxContainer.new()
+		row.name = "RunTotals"
+		row.add_theme_constant_override("separation", 8)
+		box.add_child(row)
 	shown = h.filtered(champion, result)
 	var st = RunHistory.stats(shown)
 	var summary = "%d run%s" % [st["runs"], "" if st["runs"] == 1 else "s"]
@@ -57,7 +71,10 @@ func show(page):
 		summary += "  -  %d won, %d lost" % [st["won"], st["lost"]]
 	if st["best_hit"] > 0:
 		summary += "  -  best hit %d" % st["best_hit"]
-	ui._add_label(row, summary, 13, UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var sum_l = ui._add_label(row, summary, 13, UITheme.DIM)
+	sum_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if row.name == "RunTotals":
+		sum_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not h.runs.is_empty():
 		var cb = ui._add_button(row, "Sure? Clear all" if confirm_clear else "Clear", clear)
 		cb.add_theme_font_override("font", ThemeDB.fallback_font)

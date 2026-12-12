@@ -27,6 +27,10 @@ func test_champion_page_shows_the_starting_deck():
 		check(flow.get_child_count() == expected.size(), "every different card once (%d of %d)" % [flow.get_child_count(), expected.size()])
 	var head = _find(ui.screen_root, "StartingDeckCount")
 	check(head != null and head.text.contains("CARDS"), "with a card count")
+	# UI pass 33: the deck's mana curve under the cards, one count a copy
+	var curve = _find(ui.screen_root, "ManaCurve")
+	var copies = ui.db.deck_list(c["starter_deck"]).size() + ui.menus.prog().start_bonuses(CHAMP).get("cards", []).size()
+	check(curve != null and curve.totals().reduce(func(a, b): return a + b, 0) == copies, "the mana curve counts every copy")
 	ui.free()
 	completed = true
 
@@ -36,4 +40,12 @@ func test_champion_page_deck_tab_uses_the_same_view():
 	ui.menus.show_champions(CHAMP)
 	check(_find(ui.screen_root, "StartingDeck") != null, "the champion page's Starting deck tab shows the cards")
 	ui.free()
+	completed = true
+
+func test_mana_curve_buckets():
+	var ManaCurve = load("res://src/ui/mana_curve.gd")
+	var m = ManaCurve.new().setup([[0, true], [2, false], [2, true], [9, true], [7, false]])
+	check(m.totals() == [1, 0, 2, 0, 0, 0, 0, 2], "costs fall in their buckets, 7 and up together")
+	check(m.units[2] == 1 and m.others[2] == 1, "units and other cards are counted apart")
+	m.free()
 	completed = true

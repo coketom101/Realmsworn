@@ -4679,3 +4679,16 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   Phones list the rounds one under the other, two matches a row (BracketList), so the final is no longer off
   to the side. scroll_check tournament_* 0 problems in 4 layouts; tests
   tests/suites/tournament_bracket_view.gd.
+
+## UI pass toward 10, part 40 (2026-12-12)
+- Settings > Power: preset buttons get a face (SettingsScreen._preset_face: coloured edge PRESET_TONES, the name as a
+  heading, CHOSEN on the one in use, the description under it; PRESET_H 104). Upright phones stack each dial's name,
+  words and steps at full width instead of a 140 px column beside the steps. scroll_check power_settings/settings
+  0 problems in 4 layouts; tests tests/suites/power_preset_faces.gd.
+
+## UI pass toward 10, part 41 (2026-12-12)
+- Constellation on PC: the star details panel (380 wide on 1500+ pages) shows the star's picture big and centred
+  (224 px thumbnail), its place ("1 STAR") over its name as a heading, a rule, the words at 15 px, and the cards the
+  star brings as small cards to click open (CardRefs.cards; StarCards). Phones keep the compact panel.
+  scroll_check constellation/astra_stars/champion_stars/champion_prestige 0 problems in 4 layouts; tests
+  tests/suites/star_details_big.gd.

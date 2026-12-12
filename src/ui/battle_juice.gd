@@ -573,7 +573,12 @@ static func _tag(layer, w, text, icon, color, at, punch, slot = 0, fs = 14, hold
 # Power diamond and Health hexagon of the board badges with what each gained, framed in that region's colour. The
 # badges that changed swell and glow with a ring in that colour as their new number shows.
 const STAT_Z = 9
-const STAT_HOLD = 0.9
+const STAT_HOLD = 0.6
+# How long a stat plate reads at full strength after its step starts (BattleFx stat_burst at +0.18, 0.6 to land and
+# shine, then STAT_HOLD). The plan counts it (game feel round 19: plans counted 0.5 s, so the plate was still up at
+# full strength when the next move redrew, and that redraw cut it in 8 of 70 redraws, 0.6 s past the plan).
+const STAT_LEAD = 0.18
+const STAT_SHOWN = STAT_LEAD + 0.6 + STAT_HOLD
 const STAT_DOWN = Color(0.85, 0.55, 1.0)
 static func stat_burst(layer, w, dp, dh, at, up, region = ""):
 	var accent = RegionIcon.colour(region) if region != "" else UITheme.GOLD

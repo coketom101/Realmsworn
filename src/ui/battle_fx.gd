@@ -542,6 +542,9 @@ static func core_duration(steps):
 		var anim = str(st["anim"])
 		if TAIL_ANIMS.has(anim):
 			continue
+		if anim in ["buff", "debuff", "nexus_hit", "nexus_heal"]:
+			end = max(end, float(st["at"]) + Juice.duration_of(anim))   # read as it lands: the rest of its number is an after-touch
+			continue
 		end = max(end, float(st["at"]) + min(ROUND_READ, ROUND_BANNER) if anim == "round" else duration([st]))
 	return end
 
@@ -549,6 +552,10 @@ static func duration(steps):
 	var end = 0.0
 	for s in steps:
 		end = max(end, float(s["at"]) + ((0.22 + cast_hold() + RELEASE if s.get("full", false) else cast_hold() + 0.5) if s["anim"] == "cast" else (float(s.get("hold", 0.9)) + 0.2 if s["anim"] == "focus" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_lead(s.get("weight", 0)) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"]))))))))
+		if s["anim"] in ["buff", "debuff"]:
+			end = max(end, float(s["at"]) + Juice.STAT_SHOWN)   # the plate's new numbers (Juice.stat_burst)
+		elif s["anim"] in ["nexus_hit", "nexus_heal"]:
+			end = max(end, float(s["at"]) + NEXUS_READ)
 		if s["anim"] == "death" and _collapses(s):
 			end = max(end, float(s["at"]) + Weight.collapse_time(s.get("weight", 0)) + 0.3)   # the dust settling
 		if FlowFx.DURATION.has(s["anim"]):
@@ -902,7 +909,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var col = Color(1.0, 0.84, 0.3) if a == "buff" else Color(0.8, 0.5, 1.0)
 					# the new numbers come after the light and sit above it (Juice.stat_burst), not under it
 					var region = _stat_region(s, w, widgets, more)
-					Juice.stat_burst(layer, w, int(s.get("power", 0)), int(s.get("health", 0)), at + 0.18, a == "buff", region)
+					Juice.stat_burst(layer, w, int(s.get("power", 0)), int(s.get("health", 0)), at + Juice.STAT_LEAD, a == "buff", region)
 					if s.get("rise", false):
 						Juice.rise(w, col, at, a == "buff")
 						if a == "buff":
@@ -1148,6 +1155,9 @@ static func nexus_number_spot(planet, fsize, rising, room) -> Vector2:
 	pos.y = clamp(pos.y, 6.0 + fsize.y * 1.3, max(6.0 + fsize.y * 1.3, room.y - fsize.y - 6.0))
 	return pos
 
+# A Nexus number reads at full strength this long (HudWidgets.FLOAT_STEPS: it fades from 0.7 s) and its burst burns
+# 0.76 s (vfx.json nexus_hit). Plans counted 0.5 s, and the next move cut them in a third of Nexus hits (round 19).
+const NEXUS_READ = 0.8
 const NEXUS_FLARE = 0.6     # the planet's swell and flare as a hit lands (astralab 0.6 s)
 const NEXUS_BUMP = 0.75     # its nudge up and back
 const NEXUS_TAG_HOLD = 1.1  # how long the "-3" tag stays beside the number

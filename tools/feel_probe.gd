@@ -153,6 +153,8 @@ static func _script_name(c) -> String:
 	if sc.resource_path != "":
 		return sc.resource_path.get_file()
 	for p in sc.get_script_property_list():
+		if int(p.get("usage", 0)) & (PROPERTY_USAGE_CATEGORY | PROPERTY_USAGE_GROUP | PROPERTY_USAGE_SUBGROUP):
+			continue
 		if not str(p["name"]).ends_with(".gd"):
 			return "." + str(p["name"])
 	return "inner"

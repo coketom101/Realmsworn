@@ -4896,6 +4896,13 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   board fast-forwards. Also checked 2x/3x with the probe after rounds 14-17: no cut animations (waits median 1.05 s /
   0.74 s). A spell cast costs about 50 ms more than a plain redraw on the software renderer (every cast, not a one-off);
   left alone. The probe's verbose mode names the moves behind frames over 100 ms.
+- Round 19 (numbers that finish): a buff's stat plate (Juice.stat_burst) read for 1.85 s but the plan counted a
+  buff as 0.5 s, and a Nexus hit's number and burst (~0.8 s) as 0.5 s, so the next move's redraw cut them at full
+  strength (1x probe: 9 of 70 redraws cut, up to 0.63 s past the plan). The plan now counts the plate until it starts
+  to fade (Juice.STAT_SHOWN; STAT_HOLD 0.9 -> 0.6) and a Nexus number for BattleFx.NEXUS_READ 0.8; core_duration keeps
+  the old counts, so the enemy moves just as soon and the rest fast-forwards as an after-touch. After: 3 cuts, longest
+  0.12 s; waits and battle length unchanged (median 2.11 s, 42.9 s); 3x clean. The probe now names inner classes by
+  their first real variable (it printed "Built-in script"). Tests tests/suites/feel_reads.gd.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

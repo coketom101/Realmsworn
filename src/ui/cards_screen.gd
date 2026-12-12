@@ -136,9 +136,11 @@ func refresh_results():
 	_fill_results(_right)
 	ui.render_count += 1
 
+const GROUP_NAME_MAX = 300.0
 func _fill_results(right):
-	# phones: the bar wraps (with the details panel open it was wider than the page)
-	var bar = HFlowContainer.new() if UITheme.phone_pages else HBoxContainer.new()
+	# the bar wraps (phones: with the details panel open it was wider than the page; UI pass 21: a 1280x800 PC
+	# window too, 128 px, 511 with the details open)
+	var bar = HFlowContainer.new()
 	bar.add_theme_constant_override("separation", 6)
 	bar.add_theme_constant_override("h_separation", 6)
 	bar.add_theme_constant_override("v_separation", 4)
@@ -198,6 +200,13 @@ func _fill_results(right):
 		var t = ui._add_label(head, str(grp[0]).to_upper(), 20)
 		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		UITheme.heading(t, 20, UITheme.GOLD, 3, 700)
+		var natural = t.get_minimum_size().x
+		if opened != "" and natural > GROUP_NAME_MAX:   # with the details open, a long pack name ends in "..." (UI pass 21: 1280x800)
+			t.clip_text = true
+			t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			t.custom_minimum_size.x = GROUP_NAME_MAX
+			t.tooltip_text = str(grp[0])
+			t.mouse_filter = Control.MOUSE_FILTER_PASS
 		var cnt = ui._add_label(head, "  %d" % grp[1].size(), 15, UITheme.DIM)
 		cnt.size_flags_vertical = Control.SIZE_SHRINK_END
 		# one LazyList grid per group: no node for a card until it comes near the screen
@@ -253,7 +262,8 @@ func _card(slot, id, card_size):
 func _details_panel(body):
 	var panel = PanelContainer.new()
 	panel.name = "CardDetails"
-	panel.custom_minimum_size = Vector2(min(560.0, ui.menus.page_w() * 0.36), 0)
+	# (a 1280x800 window: at 0.36 a long group name beside the card column made the page 39 px too wide, UI pass 21)
+	panel.custom_minimum_size = Vector2(min(560.0, ui.menus.page_w() * (0.36 if ui.menus.page_w() >= 1100.0 else 0.31)), 0)
 	body.add_child(panel)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)

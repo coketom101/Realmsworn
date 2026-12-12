@@ -4603,3 +4603,6 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 ## UI pass toward 10, part 20 (2026-12-12)
 - Full scroll_check sweeps of every scenario: upright (1080x2400) and sideways (2400x1080) phones print 0 problems; the only WIDENED pages left upright are the studio, Packs and sandbox, which turn the phone sideways (main.SIDEWAYS_TOOLS).
 - Tournament on an upright phone: the set-up rows wrap (HFlow, TournamentScreen._setup_row), entrants are one picker a row across the page, the hint and summary wrap (the page was 806 wide); the WINNER line sits on its own wrapping line over the buttons (725 wide). PC and sideways are unchanged.
+
+## UI pass toward 10, part 21 (2026-12-12)
+- Full PC sweep at a 1280x800 window: only Collection > Cards ran past it (128 px; 511 with the card details open, also on main). The results bar wraps on every layout now (HFlow), the details panel takes 31% of a page under 1100 px (36% above), and with the details open a group name longer than CardsScreen.GROUP_NAME_MAX (300 px) ends in "..." with the full name on hover. scroll_check 1280x800, sideways and upright phone: 0 problems; the upright and sideways sweeps of every scenario stay clean.

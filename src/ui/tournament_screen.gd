@@ -7,6 +7,11 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const Tournament = preload("res://src/sim/tournament.gd")
 const SimScreen = preload("res://src/ui/sim_screen.gd")
 const CardView = preload("res://src/ui/card_view.gd")
+const DeckBanner = preload("res://src/ui/deck_banner.gd")
+const LocalScreen = preload("res://src/ui/local_screen.gd")
+const ENTRANT_MIN_W = 230.0
+const ENTRANT_ART = 92.0
+const ENTRANT_ART_PHONE = 72.0
 
 const LEVELS = [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]]
 const FRAME_MS = 12
@@ -177,17 +182,14 @@ func _setup(page):
 	_fill_picks()
 	var upright = ui.menus.upright_pages()
 	var panel = PanelContainer.new()
-	if UITheme.phone_pages:
-		# Phone layout: the set-up scrolls above a fixed Start row (eight or ten entrants do not fit 600 px).
-		var ps = ScrollContainer.new()
-		ps.name = "TournamentScroll"
-		ps.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		ps.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		page.add_child(ps)
-		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		ps.add_child(panel)
-	else:
-		page.add_child(panel)
+	# The set-up scrolls above a fixed Start row (eight or ten entrant tiles do not fit 600 px, nor 1280x800).
+	var ps = ScrollContainer.new()
+	ps.name = "TournamentScroll"
+	ps.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	ps.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(ps)
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ps.add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
@@ -243,20 +245,18 @@ func _setup(page):
 			hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var head = ui._add_label(v, "ENTRANTS", 13)
 	UITheme.caption(head)
+	# entrants as deck tiles with their champion's picture (UI pass 53: was a column of plain drop-downs)
 	var grid = GridContainer.new()
-	grid.columns = 1 if upright else 2   # (upright 600 wide: two 300 px pickers made the page 806 wide, UI pass 20)
-	var pick_w = ui.menus.page_w() - 60.0 if upright else 300.0
-	grid.add_theme_constant_override("h_separation", 14)
-	grid.add_theme_constant_override("v_separation", 6)
+	grid.name = "TournamentEntrants"
+	var n_tiles = picks.size() + (1 if format == "bracket" and yours != "" else 0)
+	grid.columns = entrant_columns(ui.menus.page_w(), n_tiles)
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
 	v.add_child(grid)
 	if format == "bracket" and yours != "":
-		var you = ui._add_label(grid, "You: " + _name(yours), 14, UITheme.GOLD)
-		you.custom_minimum_size = Vector2(pick_w, 32)
+		_entrant_tile(grid, -1, yours, ids)
 	for k in range(picks.size()):
-		var p = _deck_picker([], ids, picks[k])
-		p.custom_minimum_size = Vector2(pick_w, 32)
-		p.item_selected.connect(func(i): picks[k] = ids[i]; refresh())
-		grid.add_child(p)
+		_entrant_tile(grid, k, picks[k], ids)
 	var bottom = HBoxContainer.new()
 	bottom.add_theme_constant_override("separation", 12)
 	page.add_child(bottom)
@@ -269,6 +269,72 @@ func _setup(page):
 	var go = UITheme.primary(ui._add_button(bottom, "Start tournament", start))
 	go.custom_minimum_size.x = 200
 	go.disabled = why != ""
+
+# Entrant tiles a row: as many 230 px tiles as fit (eight decks: four a row at most), two on an upright phone.
+static func entrant_columns(page_w: float, count: int) -> int:
+	var n = clampi(int(floor((page_w + 12.0) / (ENTRANT_MIN_W + 12.0))), 1, 5)
+	if count == 8:
+		n = min(n, 4)   # (eight decks: four and four)
+	return max(1, min(n, count))
+
+func _entrant_tile(grid, k, deck_id, ids):
+	var mine = k < 0
+	var panel = PanelContainer.new()
+	panel.name = "Entrant%s" % ("You" if mine else str(k))
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var sb = UITheme.glass(mine, 8)
+	sb.content_margin_left = 0
+	sb.content_margin_right = 0
+	sb.content_margin_top = 0
+	sb.content_margin_bottom = 8
+	panel.add_theme_stylebox_override("panel", sb)
+	grid.add_child(panel)
+	var col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	panel.add_child(col)
+	var art = Control.new()
+	art.custom_minimum_size = Vector2(0, ENTRANT_ART_PHONE if UITheme.phone_pages else ENTRANT_ART)
+	art.clip_contents = true
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(art)
+	var champ = deck_champion(deck_id)
+	var paths = [ui.db.art_file(champ)] if champ != "" and ui.db.art_file(champ) != "" else []
+	var strip = DeckBanner.new().setup(paths)
+	strip.set_anchors_preset(Control.PRESET_FULL_RECT)
+	art.add_child(strip)
+	var tag = ui._add_label(art, "YOU" if mine else "#%d" % (k + 1), 12)
+	UITheme.heading(tag, 12, UITheme.GOLD_BRIGHT if mine else UITheme.TEXT, 2, 800)
+	tag.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	tag.add_theme_constant_override("outline_size", 4)
+	tag.position = Vector2(10, 6)
+	var name = ui._add_label(art, LocalScreen.display_name(ui.db.decks.get(deck_id, {}), deck_id), 14)
+	UITheme.heading(name, 14, Color("#f4ecd8"), 1, 700)
+	name.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	name.add_theme_constant_override("outline_size", 4)
+	name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	name.clip_text = true
+	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name.anchor_right = 1
+	name.anchor_top = 1
+	name.anchor_bottom = 1
+	name.offset_left = 10
+	name.offset_right = -8
+	name.offset_top = -28
+	name.offset_bottom = -6
+	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pad = MarginContainer.new()
+	pad.add_theme_constant_override("margin_left", 8)
+	pad.add_theme_constant_override("margin_right", 8)
+	col.add_child(pad)
+	if mine:   # (your deck is chosen in the row above)
+		var l = ui._add_label(pad, "You play this deck's matches.", 12, UITheme.GOLD)
+		l.custom_minimum_size.y = 32
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		return
+	var p = _deck_picker([], ids, deck_id)
+	p.custom_minimum_size.x = 0
+	p.item_selected.connect(func(i): picks[k] = ids[i]; refresh())
+	pad.add_child(p)
 
 # A row of set-up choices: on an upright phone it wraps onto more lines (HFlow) instead of running off the page.
 func _setup_row(v):

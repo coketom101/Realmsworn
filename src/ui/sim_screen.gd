@@ -6,6 +6,9 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
 const BatchSim = preload("res://src/sim/batch_sim.gd")
+const DeckBanner = preload("res://src/ui/deck_banner.gd")
+const BANNER_H = 84.0
+const BANNER_H_PHONE = 60.0
 
 const LEVELS = [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]]
 const FRAME_MS = 12
@@ -161,8 +164,7 @@ func _side_panel(parent, s):
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 8)
 	parent.add_child(v)
-	var t = ui._add_label(v, "SIDE %d" % (s + 1), 17)
-	UITheme.heading(t, 17, UITheme.GOLD if s == 0 else Color(0.62, 0.78, 1.0), 3, 700)
+	_side_banner(v, s)
 	var pair = HBoxContainer.new()
 	pair.add_theme_constant_override("separation", 10)
 	v.add_child(pair)
@@ -194,8 +196,62 @@ func _side_panel(parent, s):
 		pick.add_item(_deck_name(ids[i]))
 		if ids[i] == sides[s]["deck"]:
 			pick.select(i)
-	pick.item_selected.connect(func(i): sides[s]["deck"] = ids[i])
+	pick.item_selected.connect(func(i): sides[s]["deck"] = ids[i]; refresh())   # (the banner shows the new deck)
 	deck_field.add_child(pick)
+
+# The side's deck as a picture strip (its champion's art) with "SIDE n" and the deck's name on it (UI pass 53: the
+# set-up was a column of drop-downs).
+func _side_banner(v, s):
+	var art = Control.new()
+	art.name = "SimSide%d" % s
+	art.custom_minimum_size = Vector2(0, BANNER_H_PHONE if UITheme.phone_pages else BANNER_H)
+	art.clip_contents = true
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(art)
+	var every = s == 1 and view == "all"
+	var deck_id = str(sides[s]["deck"]) if not every else ""
+	if deck_id == "" and not every and not deck_ids().is_empty():
+		deck_id = deck_ids()[0]
+	var champ = ""
+	for cid in ui.db.deck_list(deck_id) if ui.db.decks.has(deck_id) else []:
+		if ui.db.cards.has(cid) and ui.db.cards[cid].get("champion", false):
+			champ = cid
+			break
+	var strip = DeckBanner.new().setup([ui.db.art_file(champ)] if champ != "" else [])
+	strip.set_anchors_preset(Control.PRESET_FULL_RECT)
+	art.add_child(strip)
+	var rim = Panel.new()
+	rim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tone = UITheme.GOLD if s == 0 else Color(0.62, 0.78, 1.0)
+	var sb = StyleBoxFlat.new()
+	sb.draw_center = false
+	sb.border_color = Color(tone, 0.7)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(6)
+	rim.add_theme_stylebox_override("panel", sb)
+	art.add_child(rim)
+	var t = ui._add_label(art, "SIDE %d" % (s + 1), 15)
+	UITheme.heading(t, 15, tone, 3, 800)
+	t.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	t.add_theme_constant_override("outline_size", 4)
+	t.position = Vector2(10, 6)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var name = ui._add_label(art, "EVERY DECK" if every else _deck_name(deck_id), 14)
+	UITheme.heading(name, 14, Color("#f4ecd8"), 1, 700)
+	name.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	name.add_theme_constant_override("outline_size", 4)
+	name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	name.clip_text = true
+	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name.anchor_right = 1
+	name.anchor_top = 1
+	name.anchor_bottom = 1
+	name.offset_left = 10
+	name.offset_right = -8
+	name.offset_top = -28
+	name.offset_bottom = -6
+	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func _results_panel(body):
 	var panel = PanelContainer.new()

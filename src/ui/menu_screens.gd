@@ -2669,7 +2669,8 @@ func show_battles():
 		ui.render_count += 1
 		return
 	if battles_tab == "tournament":
-		tournament().show(centred_column(page))
+		var tt = tournament()   # (the set-up's entrant tiles use the whole width, UI pass 53; the bracket stays centred)
+		tt.show(page if tt.t == null else centred_column(page))
 		ui.render_count += 1
 		return
 	if battles_tab == "sim":

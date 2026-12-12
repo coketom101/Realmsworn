@@ -1,0 +1,151 @@
+# Gameplay engagement, round 1: enemies that bite back (2026-12-12)
+
+Thomas asked for an engagement rating of the gameplay out of 10, then to keep improving it until it reaches that
+rating. Baseline score 6/10 (battle tension 3, difficulty curve 3.5, route and risk choices 5, battle length 6,
+rewards 7.5, battle decisions 7.5, long-term goals 7.5, onboarding 7, meta progression 8, run variety 8.5).
+
+Measured with `python tools/engagement_check.py` (new): the game's default settings (Power Fantasy dials, easy enemy
+AI, Deck Bonds, a carried treasure, every champion its own seeds), five stages of a player's journey, every 16th
+champion. Low % = your Nexus low point in a battle as a share of where you started it; <50/<25 = battles that took
+you below half/a quarter; Hit % = gross Nexus damage taken; Choices = priority steps with two or more different
+cards to play. Targets live in tools/engagement_targets.json.
+
+## Before (main 44ccb863)
+| Scenario | Stop | Battles | Won % | Round | Low % | <50 % | <25 % | Hit % | Choices |
+|---|---|---|---|---|---|---|---|---|---|
+| New player, 1-star road | boss | 144 |  | 7.1 | 93 | 1 | 1 | 8 | 9.4 |
+| New player, 1-star road | elite | 37 |  | 8.3 | 96 | 0 | 0 | 4 | 8.8 |
+| New player, 1-star road | encounter | 303 |  | 6.3 | 95 | 1 | 0 | 5 | 7.4 |
+| New player, 1-star road | all | 484 | 97.2 | 6.7 | 95 | 1 | 1 | 6 | 8.1 |
+| Early, 2-star road | boss | 144 |  | 7.9 | 94 | 1 | 0 | 6 | 10.9 |
+| Early, 2-star road | elite | 81 |  | 6.3 | 90 | 5 | 2 | 12 | 7.3 |
+| Early, 2-star road | encounter | 304 |  | 5.3 | 97 | 0 | 0 | 3 | 6.3 |
+| Early, 2-star road | all | 529 | 100.0 | 6.2 | 95 | 1 | 0 | 5 | 7.7 |
+| Mid, 3-star road | boss | 217 |  | 5.7 | 89 | 4 | 0 | 12 | 9.7 |
+| Mid, 3-star road | elite | 104 |  | 5.6 | 96 | 0 | 0 | 4 | 9.3 |
+| Mid, 3-star road | encounter | 258 |  | 4.6 | 97 | 1 | 0 | 4 | 7.2 |
+| Mid, 3-star road | all | 579 | 100.0 | 5.2 | 94 | 2 | 0 | 7 | 8.5 |
+| Late, 5-star road, max stars | boss | 288 |  | 4.2 | 95 | 0 | 0 | 5 | 7.4 |
+| Late, 5-star road, max stars | elite | 92 |  | 3.9 | 96 | 0 | 0 | 4 | 6.3 |
+| Late, 5-star road, max stars | encounter | 210 |  | 3.5 | 98 | 0 | 0 | 2 | 6.2 |
+| Late, 5-star road, max stars | all | 590 | 100.0 | 3.9 | 97 | 0 | 0 | 4 | 6.8 |
+| Nightmare, max stars | boss | 252 |  | 4.5 | 91 | 4 | 1 | 10 | 8.3 |
+| Nightmare, max stars | elite | 94 |  | 5.0 | 83 | 12 | 4 | 19 | 8.8 |
+| Nightmare, max stars | encounter | 433 |  | 4.1 | 92 | 3 | 2 | 9 | 7.3 |
+| Nightmare, max stars | all | 779 | 95.8 | 4.3 | 91 | 4 | 2 | 11 | 7.8 |
+
+## After (enemy rules 8, src/adventure/run_pressure.gd)
+| Scenario | Stop | Battles | Won % | Round | Low % | <50 % | <25 % | Hit % | Choices |
+|---|---|---|---|---|---|---|---|---|---|
+| New player, 1-star road | boss | 143 |  | 7.6 | 80 | 9 | 5 | 22 | 10.2 |
+| New player, 1-star road | elite | 37 |  | 9.0 | 92 | 3 | 3 | 11 | 9.9 |
+| New player, 1-star road | encounter | 302 |  | 6.7 | 92 | 3 | 2 | 9 | 8.1 |
+| New player, 1-star road | all | 482 | 90.3 | 7.1 | 88 | 5 | 3 | 13 | 8.8 |
+| Early, 2-star road | boss | 144 |  | 8.8 | 89 | 3 | 1 | 13 | 12.3 |
+| Early, 2-star road | elite | 82 |  | 6.7 | 81 | 11 | 6 | 21 | 8.3 |
+| Early, 2-star road | encounter | 304 |  | 5.5 | 93 | 2 | 2 | 7 | 6.6 |
+| Early, 2-star road | all | 530 | 98.6 | 6.6 | 90 | 4 | 2 | 10 | 8.4 |
+| Mid, 3-star road | boss | 229 |  | 6.3 | 73 | 20 | 12 | 30 | 11.0 |
+| Mid, 3-star road | elite | 107 |  | 5.8 | 90 | 6 | 4 | 11 | 10.1 |
+| Mid, 3-star road | encounter | 258 |  | 4.9 | 95 | 2 | 1 | 6 | 8.0 |
+| Mid, 3-star road | all | 594 | 90.3 | 5.6 | 85 | 10 | 6 | 16 | 9.5 |
+| Late, 5-star road, max stars | boss | 306 |  | 5.4 | 76 | 17 | 13 | 27 | 10.3 |
+| Late, 5-star road, max stars | elite | 93 |  | 5.5 | 79 | 16 | 11 | 24 | 10.1 |
+| Late, 5-star road, max stars | encounter | 213 |  | 4.3 | 92 | 5 | 3 | 9 | 7.8 |
+| Late, 5-star road, max stars | all | 612 | 91.7 | 5.0 | 82 | 13 | 9 | 20 | 9.4 |
+| Nightmare, max stars | boss | 244 |  | 5.3 | 75 | 19 | 14 | 30 | 10.0 |
+| Nightmare, max stars | elite | 96 |  | 5.9 | 69 | 23 | 15 | 40 | 10.8 |
+| Nightmare, max stars | encounter | 421 |  | 4.5 | 80 | 15 | 10 | 23 | 8.4 |
+| Nightmare, max stars | all | 761 | 76.4 | 4.9 | 77 | 17 | 12 | 27 | 9.2 |
+
+## What changed
+- Elites and bosses play at least Normal AI; encounters too once the road's first two battles are won. A boss meeting a
+  run that has outgrown the threat curve (overflow 0.6+) plays Hard. The player's own higher setting still wins.
+- Enemy units hit harder without lasting longer: Power x1.2 in every adventure battle (Combat side `power_mult`
+  `unit_power` -> pf `power_bias`, read by Combat.base_stat for Power only).
+- Past the top of AdventureRun's threat curve (8 powers held on normal roads) the enemy keeps growing: stats +30%,
+  Power +50%, effects +30%, Nexus +50% per step of overflow (one step = 5 more powers), up to 1.5 steps. Nightmares
+  have a softer table and add no Nexus while their opening ramp holds.
+- Only when the player's side is boosted (Power Fantasy, Heroic, Mythic, or the classic levels above Normal). The
+  Balanced setting is tuned for close fights by tools/balance_loop.py; with pressure its max-star normal runs fell
+  from 83% to 10%, so it is left alone. Prestige runs, guided runs and battles saved before rules 8 are unchanged.
+
+## Result
+Bosses now take a real bite at every stage (low point 73-80% instead of 89-95%; under half in 9-20% of boss fights
+instead of 0-4%), max-star fights last about 5 rounds instead of under 4, and normal roads are still won 90-99% of
+the time. Max-star Nightmare Ashen Road went from 96% to 76%. Encounters stay light (low point 92-95%): the next round
+looks at what makes plain fights matter without inflating them.
+
+# Round 2: rewards always help (2026-12-12)
+
+`simulate_adventure.gd rewards=skip` skips every reward. With round 1 in, max-star runs on the 5-star road won 100%
+skipping every reward and 92% taking them: AdventureRun grew enemies on every power you held (Nexus 18% per power,
+stats through the threat curve, and round 1's overflow), so at max stars each reward made the enemy stronger than it
+made you. Now, while pressure applies, enemies grow on `RunPressure.counted_powers`: the powers the run started with
+(state `start_powers`) plus every power reward offered since, taken or skipped (stats `power_offers`; shop powers and
+Oath offers never count). Taking a reward can no longer make a fight harder. Balanced and old saves count as before.
+
+| Stage | Taking rewards | Skipping every reward |
+|---|---|---|
+| New player, 1-star (36 runs) | 92% | 67% |
+| 3-star, level 15 (144 runs) | 92% | 81% (round 1 alone: 92% vs 100%) |
+| 5-star, max stars (36 runs) | 94% | 75% (round 1 alone: 92% vs 100%) |
+
+OVER became stats 0.4, Power 0.7, effects 0.3, Nexus 0.6, Hard bosses from overflow 0.8.
+
+## After round 2 (every 16th champion)
+| Scenario | Stop | Battles | Won % | Round | Low % | <50 % | <25 % | Hit % | Choices |
+|---|---|---|---|---|---|---|---|---|---|
+| New player, 1-star road | boss | 143 |  | 7.6 | 80 | 9 | 5 | 22 | 10.2 |
+| New player, 1-star road | elite | 37 |  | 9.0 | 92 | 3 | 3 | 11 | 9.9 |
+| New player, 1-star road | encounter | 302 |  | 6.7 | 92 | 3 | 2 | 9 | 8.1 |
+| New player, 1-star road | all | 482 | 90.3 | 7.1 | 88 | 5 | 3 | 13 | 8.8 |
+| Early, 2-star road | boss | 144 |  | 8.7 | 90 | 3 | 1 | 12 | 12.2 |
+| Early, 2-star road | elite | 82 |  | 6.7 | 81 | 11 | 6 | 21 | 8.3 |
+| Early, 2-star road | encounter | 304 |  | 5.5 | 93 | 2 | 2 | 7 | 6.6 |
+| Early, 2-star road | all | 530 | 98.6 | 6.5 | 91 | 4 | 2 | 10 | 8.4 |
+| Mid, 3-star road | boss | 229 |  | 6.2 | 74 | 18 | 11 | 29 | 10.6 |
+| Mid, 3-star road | elite | 107 |  | 5.6 | 91 | 5 | 2 | 10 | 9.4 |
+| Mid, 3-star road | encounter | 258 |  | 4.9 | 94 | 3 | 1 | 6 | 8.0 |
+| Mid, 3-star road | all | 594 | 88.9 | 5.5 | 86 | 9 | 5 | 16 | 9.2 |
+| Late, 5-star road, max stars | boss | 317 |  | 5.4 | 72 | 24 | 16 | 32 | 10.2 |
+| Late, 5-star road, max stars | elite | 99 |  | 5.6 | 71 | 26 | 18 | 33 | 11.2 |
+| Late, 5-star road, max stars | encounter | 213 |  | 4.3 | 92 | 5 | 2 | 9 | 7.9 |
+| Late, 5-star road, max stars | all | 629 | 86.1 | 5.0 | 78 | 18 | 12 | 24 | 9.6 |
+| Nightmare, max stars | boss | 241 |  | 5.3 | 76 | 18 | 12 | 27 | 9.9 |
+| Nightmare, max stars | elite | 100 |  | 6.0 | 68 | 24 | 18 | 40 | 11.9 |
+| Nightmare, max stars | encounter | 417 |  | 4.5 | 81 | 13 | 9 | 22 | 8.3 |
+| Nightmare, max stars | all | 758 | 76.4 | 4.9 | 78 | 16 | 11 | 26 | 9.3 |
+
+# Round 3: plain fights come out faster (2026-12-12)
+
+The probe now also prints `entry`: the run's Nexus when a battle starts, as a share of its maximum. After rounds 1-2 you
+started 91-99% of battles at nearly full health, and plain encounters cost about 5-8% of your Nexus. Harder-hitting
+units barely touched them (encounter Power x3 moved the low point only from 93% to 90% on two champions): the enemy
+simply came out too slowly to threaten. One extra starting mana gem in encounters after the road's first two wins
+(two past the threat top, RunPressure.ENCOUNTER_GEMS) moved the new player's encounters from 92% to 86% low point and
+max-star encounters from 94% to 85%, with wins still 83-99% on normal roads.
+
+## After round 3 (every 16th champion)
+| Scenario | Stop | Battles | Won % | Round | Low % | <50 % | <25 % | Hit % | Choices |
+|---|---|---|---|---|---|---|---|---|---|
+| New player, 1-star road | boss | 138 |  | 7.6 | 81 | 9 | 4 | 22 | 10.2 |
+| New player, 1-star road | elite | 33 |  | 8.9 | 93 | 0 | 0 | 10 | 10.0 |
+| New player, 1-star road | encounter | 299 |  | 6.7 | 86 | 7 | 3 | 15 | 8.1 |
+| New player, 1-star road | all | 470 | 87.5 | 7.1 | 85 | 7 | 3 | 17 | 8.8 |
+| Early, 2-star road | boss | 145 |  | 8.7 | 89 | 3 | 2 | 12 | 12.2 |
+| Early, 2-star road | elite | 82 |  | 6.7 | 81 | 11 | 6 | 21 | 8.3 |
+| Early, 2-star road | encounter | 305 |  | 5.7 | 91 | 3 | 2 | 10 | 7.0 |
+| Early, 2-star road | all | 532 | 98.6 | 6.7 | 89 | 4 | 3 | 12 | 8.6 |
+| Mid, 3-star road | boss | 229 |  | 6.2 | 74 | 18 | 11 | 29 | 10.6 |
+| Mid, 3-star road | elite | 106 |  | 5.5 | 91 | 5 | 3 | 10 | 9.4 |
+| Mid, 3-star road | encounter | 259 |  | 4.9 | 93 | 4 | 1 | 7 | 8.0 |
+| Mid, 3-star road | all | 594 | 90.3 | 5.5 | 86 | 10 | 5 | 16 | 9.2 |
+| Late, 5-star road, max stars | boss | 311 |  | 5.3 | 72 | 23 | 15 | 31 | 9.9 |
+| Late, 5-star road, max stars | elite | 95 |  | 5.7 | 76 | 22 | 14 | 28 | 11.2 |
+| Late, 5-star road, max stars | encounter | 219 |  | 4.5 | 85 | 11 | 7 | 16 | 8.1 |
+| Late, 5-star road, max stars | all | 625 | 83.3 | 5.1 | 77 | 19 | 12 | 25 | 9.5 |
+| Nightmare, max stars | boss | 243 |  | 5.3 | 76 | 17 | 12 | 27 | 9.8 |
+| Nightmare, max stars | elite | 100 |  | 5.5 | 67 | 26 | 20 | 42 | 10.1 |
+| Nightmare, max stars | encounter | 420 |  | 4.4 | 77 | 16 | 10 | 26 | 8.2 |
+| Nightmare, max stars | all | 763 | 79.2 | 4.8 | 75 | 18 | 12 | 29 | 8.9 |

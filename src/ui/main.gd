@@ -1853,7 +1853,8 @@ func ai_level(enemy_cfg):
 	var order = ["easy", "normal", "hard"]
 	if floor_level != null and order.find(str(floor_level)) > order.find(str(level)):
 		level = str(floor_level)
-	return level
+	# Enemy pressure (enemy rules 8): elites and bosses play at least their stop's floor (src/adventure/run_pressure.gd).
+	return load("res://src/adventure/run_pressure.gd").level_with_floor(str(level), enemy_cfg)
 
 # Watching enemy turns: in the running game the AI makes one move at a time with a pause between moves.
 # Tests and the headless tools are not in the scene tree, so the AI acts at once there.

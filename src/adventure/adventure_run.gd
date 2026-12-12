@@ -18,6 +18,7 @@ const Synergies = preload("res://src/content/synergies.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
+const RunPressure = preload("res://src/adventure/run_pressure.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const GuestStars = preload("res://src/adventure/guest_stars.gd")
@@ -156,6 +157,7 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		"revives": max(0, int(begin.get("revives", 0)) + int(bonuses.get("revives", 0))),
 		"rerolls": max(0, int(begin.get("rerolls", 0)) + int(bonuses.get("rerolls", 0))), "supports": [],
 		"regen": max(0, int(begin.get("regen", 0)) + int(bonuses.get("regen", 0))), "start_relics": relics.size(),
+		"start_powers": powers.size(),
 		"vision": max(0, int(begin.get("vision", 0)) + int(bonuses.get("vision", 0))),
 		"position": "", "completed": [], "status": "map", "node": "", "offer": {}, "combat": {},
 		"log": [], "stats": {"wins": 0, "gold_earned": 0, "cards_added": 0, "cards_removed": 0,
@@ -991,6 +993,8 @@ func encounter_config():
 		for k in ["unit_stats", "champion_stats", "effects"]:
 			pm2[k] = float(pm2.get(k, 1.0)) * (1.0 + power_pct / 100.0)
 		enemy["power_mult"] = pm2
+	# Enemy pressure (src/adventure/run_pressure.gd, enemy rules 8): smarter elites/bosses, growth past the threat top.
+	RunPressure.apply(self, enemy, "encounter" if is_fight else str(n.get("type", "encounter")))
 	var player_powers = state["powers"] + state.get("relics", [])
 	# Relic sets (src/content/relic_sets.gd): matching relics turn on their set bonuses.
 	for pw in RelicSets.bonus_powers(db, state.get("relics", [])):
@@ -1220,7 +1224,9 @@ func is_midboss(n):
 # held, and enemy strength from powers held (THREAT) in every adventure, a harder one (NIGHTMARE_THREAT) in
 # Nightmares. Battles that started before it (saved mid-battle) keep version 1: state combat "enemy_tuning".
 # Version 7 (2026-12-11, run pacing): gentle enemy openings on 1- and 2-star roads (RunPacing.OPENINGS).
-const ENEMY_TUNING = 7
+# Version 8 (2026-12-12, engagement): enemy pressure (src/adventure/run_pressure.gd: AI floors for elites/bosses,
+# threat growth past its top).
+const ENEMY_TUNING = 8
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the
@@ -1316,7 +1322,7 @@ func enemy_power_growth() -> float:
 	var sfp = enemy_scaling().get("stats_from_powers", null)
 	if sfp == null or float(sfp["per"]) <= 0.0:
 		return 0.0
-	var held = float(state.get("powers", []).size())
+	var held = RunPressure.counted_powers(self)   # rules 8 (boosted power): powers met, not powers taken
 	return clamp((held - float(sfp["start"])) / float(sfp["per"]), 0.0, max(0.0, float(sfp["max"])))
 
 func enemy_power_mult(growth) -> Dictionary:
@@ -1336,7 +1342,7 @@ func run_items():
 
 func enemy_scaling_percent():
 	var sc = enemy_scaling()
-	var pct = float(sc["per_power"]) * state.get("powers", []).size() + float(sc["per_support"]) * state.get("supports", []).size() \
+	var pct = float(sc["per_power"]) * RunPressure.counted_powers(self) + float(sc["per_support"]) * state.get("supports", []).size() \
 		+ float(sc["per_item"]) * run_items()
 	var top = max(0.0, float(sc["max"]))
 	if sc.has("ramp_start"):   # Nightmares from enemy rules 5: the growth comes in over your first wins
@@ -2671,6 +2677,9 @@ func choose_reward(index):
 	var offer = state["offer"]
 	if index >= offer["options"].size():
 		return false
+	# Power offers met, taken or not (enemy rules 8 grows enemies on these, never on the rewards you took).
+	if offer.get("kind", "") == "power" and str(offer.get("pool", "")) != Oaths.POOL:
+		state["stats"]["power_offers"] = int(state["stats"].get("power_offers", 0)) + 1
 	if index >= 0:
 		var id = offer["options"][index]
 		if offer["kind"] == "card":

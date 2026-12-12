@@ -134,6 +134,10 @@ func setup(config):
 			if side == "enemy":   # config "enemy_strength": 0.85 = enemy stats and effects at 85% (power_fantasy.gd)
 				mult = PowerFantasy.with_strength(mult, float(config.get("enemy_strength", 1.0)))
 			pf = PowerFantasy.side(db, config.get("power_fantasy", ""), side, s.get("power", {}), mult)
+		var bias = s.get("power_mult", {})
+		if typeof(bias) == TYPE_DICTIONARY and float(bias.get("unit_power", 1.0)) != 1.0:
+			pf = pf.duplicate()
+			pf["power_bias"] = float(bias["unit_power"])
 		players.append({"nexus": PowerFantasy.scale(int(s.get("nexus", 20)), pf["nexus"]),
 			"max_nexus": PowerFantasy.scale(int(s.get("max_nexus", s.get("nexus", 20))), pf["nexus"]), "pf": pf,
 			"deck": deck, "hand": [], "board": [], "landmarks": [], "gems": 0, "mana": 0, "spell_mana": 0,
@@ -3640,6 +3644,8 @@ func _restat(u, from_id, into):
 func base_stat(p, card_id, key, extra = 0) -> int:
 	var c = card(card_id)
 	var mult = stat_mult(p, card_id)
+	if key == "power" and pf(p).has("power_bias"):   # enemy pressure (run_pressure.gd): Power grows more than Health
+		mult *= float(pf(p)["power_bias"])
 	var n = int(c.get(key, 0)) + int(extra) + sheet_stat(p, card_id, key)
 	var sb = pf(p).get("stats_by")
 	var parts = c.get("item_stats", {})

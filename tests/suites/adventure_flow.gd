@@ -336,8 +336,11 @@ func test_ui_shows_effects_midbosses_and_armed_supports():
 	check(a.node_label(run.node("mid1")) == "Mid-boss" and a.node_label(run.node("b1")) == "Champion item", "map captions")
 	check(a.node_details(run.node("mid1")).contains("choose an item for a champion, choose a power"), "mid-boss reward listed: " + a.node_details(run.node("mid1")))
 	run.state["powers"] = ["base:power_red_harvest", "base:power_thick_hide", "base:power_ember"]
+	var had = run.state.get("start_powers", 0)
+	run.state["start_powers"] = 3   # enemy rules 8: the enemy grows on the powers a run started with and was offered
 	check(a.node_details(run.node("a1")).contains("for your strength"), "grown Nexus shown: " + a.node_details(run.node("a1")))
 	run.state["powers"] = []
+	run.state["start_powers"] = had
 	a.show_map()
 	var marks = []
 	for b in _all(ui):
@@ -490,6 +493,7 @@ func test_nightmare_enemy_stats_grow_with_powers():
 	ui.start_adventure(ADV, "base:champ_veyra", 83)   # a fresh profile has the Nightmare locked
 	ui.run.state["adventure"] = NM
 	ui.run.state["powers"] = run.state["powers"].duplicate()
+	ui.run.state["start_powers"] = ui.run.state["powers"].size()   # enemy rules 8 counts powers started with and offered
 	var text = ui.adventure_ui.node_details(ui.run.node("a1"))
 	var gx = ui.run.enemy_power_growth()
 	var want = "Enemy grows with your powers: stats +%d%%" % int(round(N["stats"] * gx * 100))

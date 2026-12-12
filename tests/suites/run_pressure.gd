@@ -1,0 +1,151 @@
+extends "res://tests/suite.gd"
+# Enemy pressure (enemy rules 8, 2026-12-12, src/adventure/run_pressure.gd): elites and bosses play at least Normal AI
+# (bosses Hard once your run has outgrown the threat curve), encounters after the road's first wins too; enemy units
+# hit harder (Power only) by stop type; past the threat curve's top the enemy keeps growing.
+const AdventureRun = preload("res://src/adventure/adventure_run.gd")
+const RunPressure = preload("res://src/adventure/run_pressure.gd")
+
+func _run(adv_id = "base:adv_undercity", seed_value = 11):
+	var run = AdventureRun.new(db)
+	run.start(adv_id, "base:champ_veyra", seed_value)
+	run.state["power_fantasy"] = "base:power_story"   # the classic Power Fantasy level (the game sets its dials)
+	return run
+
+func _enter(run, n, tuning = -1):
+	run.state["node"] = n["id"]
+	run.state["status"] = "combat"
+	run.state["combat"] = {"seed": 5, "history": []}
+	if tuning > 0:
+		run.state["combat"]["enemy_tuning"] = tuning
+
+func _first(run, kind) -> Variant:
+	for n in run.adventure()["nodes"]:
+		if n["type"] == kind and not n.has("secret") and not n.get("enemy", {}).has("ai_level"):
+			return n
+	return null
+
+func test_elites_and_bosses_play_at_least_normal():
+	check(AdventureRun.ENEMY_TUNING >= RunPressure.PRESSURE_TUNING, "enemy rules 8 is in use")
+	var run = _run()
+	for kind in ["elite", "boss"]:
+		var n = _first(run, kind)
+		check(n != null, "Undercity has a %s" % kind)
+		_enter(run, n)
+		var cfg = run.encounter_config()
+		check(str(cfg["enemy"].get("ai_floor", "")) in ["normal", "hard"], "%s: AI floor %s" % [kind, str(cfg["enemy"].get("ai_floor", ""))])
+	var enc = _first(run, "encounter")
+	_enter(run, enc)
+	check(not run.encounter_config()["enemy"].has("ai_floor"), "the road's first encounters keep the player's AI level")
+	run.state["stats"]["wins"] = RunPressure.ENCOUNTER_AFTER
+	check(str(run.encounter_config()["enemy"].get("ai_floor", "")) == "normal", "later encounters play at least Normal")
+	completed = true
+
+func test_saved_battles_keep_their_old_rules():
+	var run = _run()
+	var boss = _first(run, "boss")
+	_enter(run, boss, 7)
+	var cfg = run.encounter_config()
+	check(not cfg["enemy"].has("ai_floor"), "a battle saved under rules 7 has no AI floor")
+	check(float(cfg["enemy"].get("power_mult", {}).get("unit_power", 1.0)) == 1.0, "and no Power bias")
+	completed = true
+
+func test_the_floor_only_raises_the_level():
+	check(RunPressure.level_with_floor("easy", {"ai_floor": "normal"}) == "normal", "easy rises to the floor")
+	check(RunPressure.level_with_floor("hard", {"ai_floor": "normal"}) == "hard", "a harder setting stays")
+	check(RunPressure.level_with_floor("easy", {"ai_floor": "hard", "ai_level": "easy"}) == "easy", "an enemy's own level wins")
+	check(RunPressure.level_with_floor("easy", {}) == "easy", "no floor, no change")
+	completed = true
+
+func test_enemy_units_hit_harder_but_last_no_longer():
+	var run = _run()
+	var boss = _first(run, "boss")
+	_enter(run, boss)
+	var cfg = run.encounter_config()
+	check(absf(float(cfg["enemy"]["power_mult"]["unit_power"]) - RunPressure.BIAS["boss"]) < 0.001, "a boss's Power bias")
+	var g = Combat.new(db, 3)
+	g.setup({"player": {"cards": ["base:brute"]}, "enemy": {"cards": ["base:brute"], "power_mult": {"unit_power": 1.5}}})
+	check(g.base_stat(1, "base:brute", "power") == 6 and g.base_stat(1, "base:brute", "health") == 4, "enemy 4|4 becomes 6|4 (%d|%d)" % [g.base_stat(1, "base:brute", "power"), g.base_stat(1, "base:brute", "health")])
+	check(g.base_stat(0, "base:brute", "power") == 4, "your side is untouched")
+	var c = g.clone()
+	check(c.base_stat(1, "base:brute", "power") == 6, "AI look-ahead copies keep it")
+	completed = true
+
+func test_runs_past_the_threat_top_keep_growing():
+	var run = _run()
+	var boss = _first(run, "boss")
+	_enter(run, boss)
+	var before = run.encounter_config()["enemy"]
+	check(RunPressure.overflow(run) == 0.0, "a fresh run is under the threat top")
+	run.state["start_powers"] = 18
+	var x = RunPressure.overflow(run)
+	check(x > 0.0 and x <= float(RunPressure.OVER["max"]), "started with 18 powers: past the top (%.2f)" % x)
+	var after = run.encounter_config()["enemy"]
+	check(int(after["nexus"]) > int(before["nexus"]), "the enemy Nexus keeps growing (%d -> %d)" % [before["nexus"], after["nexus"]])
+	check(float(after["power_mult"]["unit_stats"]) > float(before.get("power_mult", {}).get("unit_stats", 1.0)), "and its stats")
+	check(RunPressure.ai_floor(run, "boss") == "hard", "the boss plays Hard")
+	completed = true
+
+func test_plain_fights_come_out_faster_after_the_first_wins():
+	var run = _run()
+	var enc = _first(run, "encounter")
+	_enter(run, enc)
+	var early = int(run.encounter_config()["enemy"].get("gems", 1))
+	run.state["stats"]["wins"] = RunPressure.ENCOUNTER_AFTER
+	var later = int(run.encounter_config()["enemy"].get("gems", 1))
+	check(later == early + RunPressure.ENCOUNTER_GEMS, "an encounter after the first wins starts with more mana gems (%d -> %d)" % [early, later])
+	var boss = _first(run, "boss")
+	_enter(run, boss)
+	check(RunPressure.encounter_gems(run, "boss", 0.0) == 0, "bosses get no extra gems from this")
+	check(RunPressure.encounter_gems(run, "encounter", 1.0) == RunPressure.ENCOUNTER_GEMS + 1, "one more past the threat top")
+	completed = true
+
+func test_a_power_offer_counts_when_skipped():
+	var run = _run()
+	run.state["node"] = _first(run, "encounter")["id"]
+	run.state["status"] = "reward"
+	run.state["offer"] = {"kind": "power", "options": [], "pool": ""}
+	run.choose_reward(-1)
+	check(int(run.state["stats"].get("power_offers", 0)) == 1, "a skipped power offer still counts")
+	completed = true
+
+func test_balanced_is_left_alone():
+	var run = _run()
+	var boss = _first(run, "boss")
+	_enter(run, boss)
+	check(RunPressure.applies(run), "Power Fantasy (classic level): pressure on")
+	run.state["power_dials"] = {"preset": "base:preset_balanced", "steps": {"base:dial_champions": "balanced"}}
+	check(not RunPressure.applies(run), "Balanced dials: off")
+	check(not run.encounter_config()["enemy"].has("ai_floor"), "no AI floor under Balanced")
+	run.state["power_dials"] = {"preset": "base:preset_power_fantasy", "steps": {"base:dial_champions": "power_fantasy"}}
+	check(RunPressure.applies(run), "Power Fantasy dials: on")
+	run.state.erase("power_dials")
+	run.state["power_fantasy"] = "base:power_normal"
+	check(not RunPressure.applies(run), "classic Normal level: off")
+	completed = true
+
+func test_rewards_taken_never_grow_the_pressure():
+	var run = _run()
+	run.state["start_powers"] = 9
+	var x = RunPressure.overflow(run)
+	var many = run.state["powers"].duplicate()
+	for id in db.powers:
+		if many.size() >= 30:
+			break
+		if not str(id).contains("^") and db.powers[id].get("universal", false) and not many.has(id):
+			many.append(id)
+	run.state["powers"] = many
+	check(is_equal_approx(RunPressure.overflow(run), x), "taking powers leaves the overflow as it was (%.2f)" % x)
+	run.state["stats"]["power_offers"] = 4
+	check(RunPressure.overflow(run) > x, "power offers met move it on, taken or not (%.2f)" % RunPressure.overflow(run))
+	check(is_equal_approx(run.enemy_scaling_percent(), min(float(run.enemy_scaling()["max"]), float(run.enemy_scaling()["per_power"]) * 13.0)), "and so does the enemy's Nexus growth (9 + 4 powers)")
+	var old = _run()
+	old.state.erase("start_powers")
+	old.state["powers"] = many
+	check(RunPressure.overflow(old) > 0.0, "a run saved before start_powers counts the powers it holds")
+	completed = true
+
+func test_prestige_and_guided_runs_are_left_alone():
+	var run = _run()
+	run.state["guided"] = true
+	check(not RunPressure.applies(run), "guided runs keep their lessons as written")
+	completed = true

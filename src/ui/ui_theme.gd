@@ -659,3 +659,11 @@ static func _check_icon(checked, enabled = true) -> ImageTexture:
 						if abs(dx) + abs(dy) <= 1:
 							img.set_pixel(clamp(int(round(p.x)) + dx, 0, n - 1), clamp(int(round(p.y)) + dy, 0, n - 1), tick)
 	return ImageTexture.create_from_image(img)
+
+# "1 star crystal", "2 star crystals": a counted word in the singular for one (UI pass 28: quest and end-of-run
+# rewards said "1 Nova crystals"). Words that don't count (stardust, XP) and words not ending in "s" stay as they are.
+static func counted(n: int, word: String) -> String:
+	var w = word
+	if n == 1 and w.ends_with("s") and not w.to_lower().ends_with("xp") and not w.ends_with("ss"):
+		w = w.substr(0, w.length() - 1)
+	return "%d %s" % [n, w]

@@ -1498,7 +1498,8 @@ func _bundle_text(bundle):
 		if k == "relics":
 			parts.append("%d relic%s" % [bundle[k].size(), "" if bundle[k].size() == 1 else "s"])
 		else:
-			parts.append("%d %s%s" % [int(bundle[k]), str(k).replace("_", " "), "s" if k == "free_level" and int(bundle[k]) > 1 else ""])
+			var word = str(k).replace("_", " ") + ("s" if k == "free_level" else "")
+			parts.append(UITheme.counted(int(bundle[k]), word))
 	return ", ".join(PackedStringArray(parts))
 
 func _on_next_chapter():

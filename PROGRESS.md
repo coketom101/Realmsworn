@@ -4635,3 +4635,6 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Battle choices (Conjure, Foresee, level-up paths, Gambit) on a grown PC table: the cards grow by the table's factor (HAND_CARD.x / 134) and sit on its centre line (choice_layout moves CHOICE_MID_Y by the grown CENTRE_Y); at 1080p they were 200 px cards on a table made for 1.35x. battle_fit_check 1920x1080 and scroll_check choice/combat: 0 failures/problems.
 - Sideways phone choices sit a little higher and smaller (BattleScreen.PHONE_CHOICE_MID_Y 282, PHONE_CHOICE_K 0.9): at the PC's 382 they covered the top of the hand.
 - Upright hand: three or four cards lie side by side like the PC hand (step card + HAND_PC_GAP while there is room); fuller hands get the name spines from HandPeek.SPINE_BELOW 0.85 (the name is centred, so a card two thirds visible already showed only its first letters). battle_fit_check, drag_check and hand_drag_check sideways and upright, scroll_check choice/combat/mulligan: 0 failures/problems.
+
+## UI pass toward 10, part 28 (2026-12-12)
+- One of a counted reward reads in the singular ("1 Nova crystal", "1 star crystal"): UITheme.counted, used by the quest reward lines and tooltips and the end-of-run REWARDS line (AdventureScreens._bundle_text). Tests tests/suites/counted_words.gd.

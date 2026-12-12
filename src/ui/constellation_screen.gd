@@ -146,12 +146,13 @@ func _fill_star_details(box, champ_id, const_id, n, chosen):
 		_star_state(box, const_id, n)   # (by the title: what it costs, or LIT)
 	else:
 		_star_head(box, n)
+		_star_state(box, const_id, n)   # phones too (pass 64): the price as chips, LIT once bought
 	var scroll = ScrollContainer.new()
 	scroll.name = "StarText"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(scroll)
-	var words = _star_text(const_id, n, not chosen and not big_details(), big_details()).trim_prefix(str(n["name"])).strip_edges()
+	var words = _star_text(const_id, n, false, true).trim_prefix(str(n["name"])).strip_edges()
 	var text = ui._add_label(scroll, words, 15 if big_details() else 14)
 	text.name = "StarWords"
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -224,7 +225,7 @@ const CURRENCY_ICONS = {"fragments": "shard", "wild_fragments": "shard", "star_c
 func _star_state(box, const_id, n):
 	var row = HFlowContainer.new()
 	row.name = "StarPrice"
-	row.alignment = FlowContainer.ALIGNMENT_CENTER
+	row.alignment = FlowContainer.ALIGNMENT_CENTER if big_details() else FlowContainer.ALIGNMENT_BEGIN
 	row.add_theme_constant_override("h_separation", 8)
 	row.add_theme_constant_override("v_separation", 6)
 	box.add_child(row)
@@ -305,16 +306,14 @@ func _star_action(box, champ_id, const_id, n, chosen):
 		return
 	var why = host.prog().why_cannot_unlock(const_id, n["id"])
 	if host.prog().node_unlocked(const_id, n["id"]):
-		if not big_details():   # (PC shows its LIT seal with the price chips)
-			ui._add_label(box, "UNLOCKED", 14, Host.UITheme.GOLD)
-	else:
-		if why != "":
-			ui._add_label(box, why, 13, Host.UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var go = Host.UITheme.primary(ui._add_button(box, "Unlock", _unlock_star.bind(champ_id, const_id, n["id"])))
-		go.name = "UnlockStar"
-		go.custom_minimum_size = Vector2(0, 48 if Host.UITheme.touch else 40)
-		go.disabled = why != ""
-		go.tooltip_text = why
+		return   # (its LIT seal shows with the price chips)
+	if why != "":
+		ui._add_label(box, why, 13, Host.UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var go = Host.UITheme.primary(ui._add_button(box, "Unlock", _unlock_star.bind(champ_id, const_id, n["id"])))
+	go.name = "UnlockStar"
+	go.custom_minimum_size = Vector2(0, 48 if Host.UITheme.touch else 40)
+	go.disabled = why != ""
+	go.tooltip_text = why
 
 # The picture of a star's power (the first power it gives that has one), or null: the map and the Stars tab show it.
 func star_picture(n, px = 100) -> Variant:

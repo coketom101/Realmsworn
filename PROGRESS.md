@@ -4937,3 +4937,6 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   lines (_star_text `chips`), and on windows 900+ tall the champion's six stars sit as a short ladder at the foot
   (StarLadder, the one shown picked out). Phones keep the old words. Tests tests/suites/ui_pass_63.gd; scroll_check
   constellation/astra_stars 0 problems in 4 layouts.
+- Part 64: phones get the same price chips / LIT seal under the star's name and the words without the repeated
+  "Power: <name> -" or Cost line (the panel ended in a lone UNLOCKED); the Unlock button stays. scroll_check
+  constellation/astra_stars 0 problems at 2400x1080, 1080x2400 phone and 1280x800.

@@ -371,3 +371,12 @@ Low-star champions have one mana in round 1 and their 20-card starting decks hol
 openings had nothing to do (the 2-star power's extra gem is why higher stars did not). Under the boosted presets your
 opening hand now swaps its costliest card for the first one-mana unit, landmark or untargeted spell from the top of
 the deck when it has none (enemy rules 9; Balanced untouched). Win rates and Nexus numbers moved within sample noise.
+
+## Round 14: late fights a little longer
+
+Max-star runs on the 5-star road ended fights in 4.8 rounds on average (target 5-8) and won every probe run. Past the
+threat top their enemies now grow Nexus a bit faster (RunPressure.OVER nexus 0.6 -> 1.0). Crown of Ash, every 4th
+champion: 5.1 rounds, 95.8% won, 9.7 choices a battle (was 9.0). Whole roster (287 champions, one run each): 94.8% won,
+boss fights 5.8 rounds, elites 6.0, encounters 4.9. More enemy Power was tried in earlier rounds and only made fights
+shorter; Nexus alone adds about a third of a round without sponge fights because the overflow only starts past the
+threat top.

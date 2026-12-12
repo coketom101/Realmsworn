@@ -21,7 +21,9 @@ const AI_ORDER = ["easy", "normal", "hard"]
 const ENCOUNTER_AFTER = 2
 # overflow x = clamp((powers held - start) / per - max, 0, OVER.max) with the run's threat block; at x the enemy gets
 # stats x (1 + stats * x), effects x (1 + effects * x), Nexus x (1 + nexus * x).
-const OVER = {"stats": 0.4, "power": 0.7, "effects": 0.3, "nexus": 0.6, "max": 1.5, "hard_boss": 0.8, "boss_bias": 1.12}
+# Round 14 (2026-12-12): nexus 0.6 -> 1.0, so max-star runs on 5-star roads no longer end most fights by round 4
+# (Crown of Ash, every 4th champion: 4.8 -> 5.1 rounds, more choices a battle; whole roster 94.8% won).
+const OVER = {"stats": 0.4, "power": 0.7, "effects": 0.3, "nexus": 1.0, "max": 1.5, "hard_boss": 0.8, "boss_bias": 1.12}
 # Power bias by stop type, for every run under rules 8 (after the road's first ENCOUNTER_AFTER wins for encounters):
 # enemy units hit harder without lasting longer (Health is untouched), so fights stay short but enemies bite back.
 const BIAS = {"encounter": 1.2, "elite": 1.2, "boss": 1.2}

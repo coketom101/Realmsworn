@@ -4693,3 +4693,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   star brings as small cards to click open (CardRefs.cards; StarCards). Phones keep the compact panel.
   scroll_check constellation/astra_stars/champion_stars/champion_prestige 0 problems in 4 layouts; tests
   tests/suites/star_details_big.gd.
+
+## UI pass toward 10, part 42 (2026-12-12)
+- Experience page on PC: what the run paid shows as a row of currency tiles under the XP bar (XpResults.currency_tiles,
+  _tile_row, XpRewardTiles: icon, +amount, name), and the REWARDS line leaves the list; list_height takes the
+  tiles' room (TILE_ROW). Phones keep the line. scroll_check xp_results/adventure_end 0 problems in 4 layouts.

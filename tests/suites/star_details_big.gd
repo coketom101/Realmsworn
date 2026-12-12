@@ -28,3 +28,11 @@ func test_star_details_show_picture_title_and_cards():
 		check(cards != null and cards.get_child_count() > 0, "the cards it brings as cards")
 	ui.free()
 	completed = true
+
+func test_xp_currency_tiles():
+	# UI pass 42: the experience page shows what the run paid as tiles (PC), fixed order, nothing for zero
+	const XpResults = preload("res://src/ui/xp_results.gd")
+	var t = XpResults.currency_tiles({"stardust": 50, "fragments": 22, "gemstones": 0, "embers": 3})
+	check(t.map(func(x): return x[2]) == ["Fragments", "Stardust", "Embers"], "order and names (%s)" % str(t))
+	check(t[0][1] == 22 and t[0][0] == "shard", "amount and icon")
+	completed = true

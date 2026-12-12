@@ -33,7 +33,7 @@ static func kinds_for(text) -> Array:
 	return out
 
 # Puts the icons at the right end of a choice made by UITheme.option_box (and keeps its words clear of them).
-static func add(b: Control, text, side := 20.0) -> Control:
+static func add(b: Control, text, side := 20.0) -> Variant:
 	var kinds = kinds_for(text)
 	if kinds.is_empty():
 		return null

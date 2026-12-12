@@ -4992,3 +4992,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   On PC the tiles were 138 px boxes from the left
   and the page ran in a narrow column beside the run panel. Tests tests/suites/ui_pass_67.gd; scroll_check
   adventure_end + heavy_won/lost 0 problems in 4 layouts; tutorial_check 1920x1080 0 failures.
+
+## UI pass toward 10, part 68 (2026-12-12)
+- Sandbox Battle lab: the board and hand zones show their free places as faint card outlines (SandboxScreen.ZoneSlot,
+  ghost_count: up to ZONE_PLACES 6 with the cards; the first shows a +, gold while the zone is being filled; a click
+  aims the picker there) instead of a box saying "Empty". Tests tests/suites/ui_pass_68.gd; scroll_check
+  sandbox_setup 0 problems in 4 layouts.

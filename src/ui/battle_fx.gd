@@ -1701,11 +1701,15 @@ static func _show_reveal(layer, card, at, center, goal = null, weight = 0, sfx =
 					sfx.call("land_2"))
 	else:
 		t.tween_interval(hold)
+	# a weak hold on the goal: it lives on the page, which a redraw may free while the card is still shown, and a
+	# lambda capturing a freed node logs an engine error
+	var goal_ref = weakref(goal) if goal is Object and is_instance_valid(goal) else null
 	t.tween_callback(func():
 		var to = home + Vector2(0, -120)
 		var k = 0.5
-		if goal != null and is_instance_valid(goal):
-			var r = goal.get_global_rect()
+		var aim = goal_ref.get_ref() if goal_ref != null else null
+		if aim != null and is_instance_valid(aim):
+			var r = aim.get_global_rect()
 			to = r.get_center() - layer.global_position - card.size / 2
 			k = clamp(r.size.x / card.size.x, 0.3, 1.0)
 		var f = _tween(card)

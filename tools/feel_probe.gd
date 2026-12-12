@@ -1,7 +1,9 @@
 extends SceneTree
 # Dev tool: how a real battle feels in time (2026-12-12, thread "Raise game feel to a 10").
 #   godot --headless --path . --audio-driver Dummy -s tools/feel_probe.gd -- [speed=1x|2x|3x] [seeds=3] [think=0.6]
-#       [enc=base:enc_hours] [rounds=6] [verbose]
+#       [enc=base:enc_hours] [rounds=6] [verbose] [frames=<dir>] [phone]
+# frames=<dir> (under xvfb, not --headless; add --fixed-fps 30) saves every frame as a small JPEG and the moments of
+# each redraw in <dir>/redraws.txt, so jumps can be found frame to frame (tools/frame_jumps.py). phone: 2400x1080 touch.
 # Runs the real game (main.tscn, in the scene tree, real time, default settings) and plays your side with the normal
 # AI through main._do, as a player who looks for `think` seconds once the battle hands the move back. The enemy moves
 # at its own pace. Prints, per battle speed:
@@ -40,6 +42,8 @@ var pending_moves = []   # moves since the last redraw: [who, type]
 var sound_checks = []    # moves waiting to be heard: [time, who, type]
 var last_sound_at = -1.0
 var done = false
+var frames_dir = ""
+var frame_no = 0
 
 func _initialize():
 	for a in OS.get_cmdline_user_args():
@@ -55,6 +59,17 @@ func _initialize():
 			max_rounds = int(a.get_slice("=", 1))
 		elif a == "verbose":
 			verbose = true
+		elif a.begins_with("frames="):
+			frames_dir = a.get_slice("=", 1)
+			DirAccess.make_dir_recursive_absolute(frames_dir)
+		elif a == "phone":
+			var TouchInput = load("res://src/ui/touch_input.gd")
+			TouchInput.force = true
+			TouchInput.force_phone = true
+			DisplayServer.window_set_size(Vector2i(2400, 1080))
+			root.size = Vector2i(2400, 1080)
+			root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+			root.content_scale_size = TouchInput.layout_size(Vector2i(2400, 1080))
 	ui = load("res://src/ui/main.tscn").instantiate()
 	ui.save_root = "user://feel_probe_profiles"
 	root.add_child(ui)
@@ -86,7 +101,23 @@ func _mine() -> bool:
 		return true
 	return g.priority == ui.ME or ui._my_choice()
 
+func _save_frame():
+	if frames_dir == "" or ui.game == null or ui.screen != "combat":
+		return
+	var img = root.get_texture().get_image()
+	img.resize(800, int(800.0 * img.get_height() / img.get_width()), Image.INTERPOLATE_BILINEAR)
+	img.save_jpg(frames_dir.path_join("f%05d.jpg" % frame_no), 0.7)
+	if ui.render_count != _saved_render:
+		_saved_render = ui.render_count
+		var f = FileAccess.open(frames_dir.path_join("redraws.txt"), FileAccess.READ_WRITE if FileAccess.file_exists(frames_dir.path_join("redraws.txt")) else FileAccess.WRITE)
+		f.seek_end()
+		f.store_line("%d %s" % [frame_no, str(ui.last_fx_plan.map(func(x): return x["anim"]).slice(0, 10))])
+		f.close()
+	frame_no += 1
+var _saved_render = -1
+
 func _process(_delta):
+	_save_frame()
 	var now = _now()
 	var frame_ms = (Time.get_ticks_usec() - last_frame) / 1000.0
 	last_frame = Time.get_ticks_usec()

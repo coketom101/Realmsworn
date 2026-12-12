@@ -1885,7 +1885,7 @@ const FX_WAIT_MAX = 6.0    # never wait longer than this for one move's animatio
 func fx_left() -> float:
 	if not is_inside_tree() or fx_end_ms <= 0 or effects_level() == "off":
 		return 0.0
-	return min(FX_WAIT_MAX, max(0.0, (fx_end_ms - Time.get_ticks_msec()) / 1000.0))
+	return min(FX_WAIT_MAX, max(0.0, (fx_end_ms + BattleFx.lost_ms - Time.get_ticks_msec()) / 1000.0))
 
 # How long before the enemy's (or a replay's) next move: its pace, or the animations still playing and a beat.
 # The enemy reads the main action (core) and a beat; what is left of the after-touches then plays fast (_ai_step).
@@ -1893,7 +1893,7 @@ func enemy_wait() -> float:
 	var left = fx_left()
 	if left <= 0.0:
 		return playback_delay()
-	var core = min(left, max(0.0, (fx_core_end_ms - Time.get_ticks_msec()) / 1000.0))
+	var core = min(left, max(0.0, (fx_core_end_ms + BattleFx.lost_ms - Time.get_ticks_msec()) / 1000.0))
 	return max(playback_delay(), core + READ_BEAT / battle_speed())
 
 func _paced():
@@ -2540,9 +2540,14 @@ func _held_refresh(for_game):
 	if not is_same(for_game, game) or screen != "combat":
 		_refresh_then.clear()
 		return
-	fx_end_ms = min(fx_end_ms, Time.get_ticks_msec())   # what was left is fast-forwarded or cut by this redraw
+	_fx_cut()   # what was left is fast-forwarded or cut by this redraw
 	_refresh()
 	_run_refresh_then()
+
+# What was still to play is over now (fast-forwarded, or cut by a redraw), frozen frames included.
+func _fx_cut():
+	fx_end_ms = min(fx_end_ms, Time.get_ticks_msec())
+	BattleFx.lost_ms = 0.0
 
 func _run_refresh_then():
 	var calls = _refresh_then
@@ -2555,7 +2560,7 @@ func _ai_hurry_done(token):
 	BattleFx.set_hurry(1.0)
 	if token != ai_token:
 		return   # a Skip or a new battle took over
-	fx_end_ms = min(fx_end_ms, Time.get_ticks_msec())
+	_fx_cut()
 	_ai_step(token)
 
 func _play_held_move():
@@ -2564,7 +2569,7 @@ func _play_held_move():
 	held_move = {}
 	if h.is_empty() or not is_same(h["game"], game) or game.history.size() != int(h["step"]) or screen != "combat" or watching:
 		return   # the battle moved on (Skip, undo, left the battle)
-	fx_end_ms = min(fx_end_ms, Time.get_ticks_msec())   # the fast-forwarded animations are over
+	_fx_cut()   # the fast-forwarded animations are over
 	_do(h["action"], true)
 	_run_refresh_then()
 
@@ -2994,6 +2999,7 @@ const UPRIGHT_ORB_W = 150
 # name and its rule chips in the middle, Skip and the battle speed on the right.
 var battle_menu_open = false
 var stack_view = null   # StackView while spells wait to resolve
+var stack_seen = 0       # spells on the stack at the last redraw (a new one flies in: StackView.arrive)
 var battle_menu_game = null   # the battle the open menu belongs to (a new battle starts with it closed)
 
 # ---------- puzzles (src/content/puzzles.gd) ----------

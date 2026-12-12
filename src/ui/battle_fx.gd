@@ -993,6 +993,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 							if st["anim"] == "summon" and st.get("card", "") == s["card"] and int(st.get("side", 0)) == 1 and is_instance_valid(widgets.get(st["uid"])):
 								goal = widgets[st["uid"]]
 								break
+						if goal == null and is_instance_valid(more.get("stack")):
+							goal = more["stack"].card_for(s["card"])   # a spell: the reveal lands on its stack card
 						_show_reveal(layer, c, at, center, goal, int(s.get("weight", 0)), more.get("sfx", Callable()))
 			"cast":
 				if make_card.is_valid():
@@ -1912,7 +1914,30 @@ static var _stop_scale = 1.0
 static var hurry = 1.0
 
 static func _apply_time():
-	Engine.time_scale = hurry * (_stop_scale if _stops > 0 else 1.0)
+	Engine.time_scale = hurry * (_stop_scale if _stops > 0 else 1.0) * (HITCH_SCALE if _hitch else 1.0)
+
+# A battle redraw rebuilds the whole page, which takes a while on a phone, and the frame after it carries that time
+# as one long step: every animation the redraw starts jumped ahead by it on its first frame (2026-12-12, game feel:
+# a stutter at the start of every move). That one frame now runs nearly frozen, so the animations start from their
+# first frame. lost_ms is the real time held back this way (and by hit-stops) since the plan began: main.fx_left adds
+# it, so the enemy and held moves still wait for the animations' real end.
+const HITCH_SCALE = 0.02
+static var _hitch = false
+static var lost_ms = 0.0
+
+static func absorb_hitch(tree):
+	if _hitch or tree == null:
+		return
+	_hitch = true
+	_apply_time()
+	var from = Time.get_ticks_usec()
+	var frame = Engine.get_process_frames()
+	# the frame whose step carries the redraw is the next one: its step is worked out (frozen) before process_frame
+	while Engine.get_process_frames() <= frame:
+		await tree.process_frame
+	_hitch = false
+	_apply_time()
+	lost_ms += (Time.get_ticks_usec() - from) / 1000.0 * (1.0 - HITCH_SCALE)
 
 static func set_hurry(k: float):
 	hurry = k
@@ -1930,6 +1955,7 @@ static func _hit_stop(node, at, scale = HIT_STOP_SCALE, seconds = HIT_STOP):
 		_apply_time()
 		tree.create_timer(seconds, true, false, true).timeout.connect(func():
 			_stops = max(0, _stops - 1)
+			lost_ms += seconds * 1000.0 * (1.0 - scale)
 			_apply_time()))
 
 # "ROUND 5" across the middle of the table, with whose attack it is.

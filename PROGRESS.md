@@ -4803,6 +4803,18 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   ("Won in round n", BattleJuice.SWIFT_ROUND) to the result screen after FLAWLESS. The experience page's level line
   counts up with the bar (it showed the new level before the fill reached it), pops on each level crossed
   (XpFill.on_level), and the LEVEL/MASTERY REACHED lines land when the bar is full (XpFill.on_done).
+- Round 8: a spell you play no longer pops onto the stack. It flies from where it left your hand to its stack place
+  and grows to size (StackView.arrive set by battle_screen._build_overlays when the stack grows, StackView._fly_in,
+  FLY 0.24 s, scaled by battle speed); an enemy spell stays hidden until its reveal has flown to it (BattleFx "reveal"
+  now aims at StackView.card_for when there is no summoned unit), else it pops in. Found with the new frame recorder:
+  `tools/feel_probe.gd -- frames=<dir> [phone]` saves a small picture of every battle frame and the redraws, and
+  `python tools/frame_jumps.py <dir>` lists the redraws whose picture changed most (moments with no motion).
+- Round 9: a battle redraw rebuilds the page, and the frame after it carried that time as one long step, so every
+  animation the redraw started jumped ahead by it on its first frame (a stutter at the start of each move on slower
+  phones). That frame now runs nearly frozen (BattleFx.absorb_hitch, HITCH_SCALE), so animations start from their
+  first frame; the real time held back by it and by hit-stops (BattleFx.lost_ms) is added to main.fx_left and
+  enemy_wait, so held moves and the enemy still wait for the real end (main._fx_cut clears both). Probe at 1x
+  unchanged (wait median 2.01 s, cut 2 of 43), longest frame 78 -> 52 ms.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

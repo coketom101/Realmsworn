@@ -109,6 +109,25 @@ func _header(title, back = true, back_to = null):
 		t.tooltip_text = title
 		t.mouse_filter = Control.MOUSE_FILTER_PASS
 		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var cut = title.find("  -  ")
+		if cut > 0:
+			# "<name>  -  <part>" (a champion's Constellation, an adventure's Get ready): the name as a small line
+			# over the part, as the adventure pages do, so neither ends in "..." on 600 px (UI pass 16)
+			var titles = VBoxContainer.new()
+			titles.name = "TitleLines"
+			titles.add_theme_constant_override("separation", 0)
+			titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			titles.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			top.add_child(titles)
+			top.move_child(titles, t.get_index())
+			var kicker = UITheme.caption(ui._add_label(titles, title.substr(0, cut).to_upper(), 12))
+			kicker.clip_text = true
+			kicker.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			kicker.custom_minimum_size.x = 60
+			t.get_parent().remove_child(t)
+			titles.add_child(t)
+			t.text = title.substr(cut + 5).to_upper()
+			t = titles
 	if ui.message != "":
 		if UITheme.phone_pages:
 			# Phone layout: the message sits in the title bar beside the title (up to three lines), so it takes

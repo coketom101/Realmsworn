@@ -29,7 +29,7 @@ func show_constellation(champ_id, back_to = null):
 	var const_id = host.prog().active_constellation(champ_id)
 	var pick = OptionButton.new()
 	pick.name = "ConstellationVariant"
-	pick.custom_minimum_size.x = 240
+	pick.custom_minimum_size.x = 240 if ui._content_w() >= 1300 else 200   # (a 1280 window: 240 and the six named chips ran 4 px past it)
 	pick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var ids = host.prog().constellations_for(champ_id)
 	for i in range(ids.size()):

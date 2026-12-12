@@ -75,7 +75,8 @@ func show_reward():
 	if Host.UITheme.phone and ((offer["kind"] == "item" and not _items_beside()) or (is_card and offer["options"].any(func(o): return host.run().offer_unit_item(o) != ""))):
 		# phones: the item lines under unit cards wrap, and a fit measures wrapped words short (sideways phones have
 		# the width for one-line names, which pass 9 measured at 30 px)
-		room.y -= 30 if not Host.UITheme.upright else 60
+		var roomy = _reward_grid(offer) == 2 and not host.run().state.has("guided")   # (upright two a row: names fit one line)
+		room.y -= 30 if not Host.UITheme.upright or roomy else 60
 	var font = head.get_theme_font("font")
 	if font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
 		room.y -= 28   # the prompt takes a second line
@@ -171,11 +172,20 @@ func _reward_grid(offer) -> int:
 
 func _build_reward_row(parent, offer, scale, wrap):
 	var row = HFlowContainer.new() if wrap else HBoxContainer.new()
+	var centre_last = false
 	if _reward_grid(offer) > 0:
 		row = GridContainer.new()
 		row.columns = _reward_grid(offer)
 		row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		wrap = true   # (the h_ and v_separation below)
+		if row.columns == 2 and offer["options"].size() % 2 == 1:
+			# an odd one out sits in the middle of its row, not under the left card (UI pass 14): a flow two
+			# choices wide, centred
+			row.free()
+			row = HFlowContainer.new()
+			row.alignment = FlowContainer.ALIGNMENT_CENTER
+			row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			centre_last = true
 	else:
 		row.alignment = FlowContainer.ALIGNMENT_CENTER if wrap else BoxContainer.ALIGNMENT_CENTER
 	row.name = "RewardRow"
@@ -208,6 +218,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 			host._hover(m, host.power_face(id))
 			faces.append(m)
 		host._reward_faces = faces
+		_two_wide(row, gap, centre_last)
 		return row
 	for i in range(offer["options"].size()):
 		var id = offer["options"][i]
@@ -251,9 +262,21 @@ func _build_reward_row(parent, offer, scale, wrap):
 		faces.append(b)
 	host._reward_faces = faces
 	host._settle_labels(row)
+	_two_wide(row, gap, centre_last)
 	return row
 
 # Under a reward card: the item it arrives with as a small picture, its name in its rarity's colour and its words.
+# The centred two-a-row flow (centre_last above): exactly two of its widest choices wide, so the odd one wraps alone
+# and sits in the middle.
+static func _two_wide(row, gap, centre_last):
+	if not centre_last:
+		return
+	var widest = 0.0
+	for c in row.get_children():
+		if c is Control:
+			widest = max(widest, c.get_combined_minimum_size().x)
+	row.custom_minimum_size.x = 2.0 * widest + gap
+
 func _item_line(parent, item_id, width, scale):
 	var it = host.db().items[item_id]
 	var line = HBoxContainer.new()

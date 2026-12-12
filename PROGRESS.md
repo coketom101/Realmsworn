@@ -4647,3 +4647,7 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 ## UI pass toward 10, parts 30-31 (2026-12-12)
 - Shop on a PC window 1000+ tall: the removal tray's cards are a quarter bigger (StopScreens.remove_card_size, REMOVE_GROW 1.25; the wares' room gives up the difference), so the tray no longer holds thumbnails over a bare strip of page. scroll_check shop heavy at 1280x800 and 1920x1080 and shop_check: 0 problems/failures.
 - Battles > Runs: a run's open recap sits in two columns on a wide page (best plays with gold titles and every battle with a WON/LOST tag on the left; powers and relics as picture plates with their words on hover on the right; stacked on phones), and each row shows its adventure's picture fading in behind its right half (RunHistoryScreen.RowArt). scroll_check run_history at 1280x800, 1920x1080, sideways and upright: 0 problems.
+
+## UI pass toward 10, part 32 (2026-12-12)
+- Upright Quests: the Legend bar runs the panel's whole width under the level and Claim all (it was a 120 px stub beside five lines of wrapped words).
+- Codex "See also": related cards, champions and bosses show as their cards (CodexScreen._related_card; 120x168, x1.25 on a wide PC page, 96x134 on phones; up to 8), and a tap opens that entry. Keywords, regions and powers stay as chips under them. Before, the detail page's lower third was a single row of name chips. scroll_check codex scenarios at 1280x800, 1920x1080, sideways and upright: 0 problems.

@@ -258,12 +258,49 @@ func _fill_detail():
 		flow.add_theme_constant_override("h_separation", 6)
 		flow.add_theme_constant_override("v_separation", 6)
 		_detail.add_child(flow)
+		var cards = HFlowContainer.new()   # related cards, champions and bosses as their cards (UI pass 32: a row of name chips)
+		cards.name = "CodexRelatedCards"
+		cards.add_theme_constant_override("h_separation", 10)
+		cards.add_theme_constant_override("v_separation", 10)
 		for r in d["related"]:
 			if codex.entry(r[0], r[1]).is_empty():
+				continue
+			var info = _related_card(r[0], r[1])
+			if not info.is_empty() and cards.get_child_count() < RELATED_CARDS_MAX:
+				var size = RELATED_CARD_PHONE if UITheme.phone_pages else (RELATED_CARD * (1.25 if ui._content_w() >= 1500.0 else 1.0)).round()
+				var w = ui._card_widget(cards, info, "", size, false, follow.bind(r[0], r[1]), str(r[2]))
+				w.name = "CodexRelatedCard"
+				w.set_meta("zoom_card", str(info.get("id", "")))
+				w.tooltip_text = "%s: %s" % [Codex.KIND_NAMES.get(r[0], ""), str(r[2])]
 				continue
 			var b = ui._add_button(flow, str(r[2]), follow.bind(r[0], r[1]))
 			UITheme.chip(b, false)
 			b.tooltip_text = Codex.KIND_NAMES.get(r[0], "")
+		if cards.get_child_count() > 0:
+			_detail.add_child(cards)
+			_detail.move_child(cards, flow.get_index())   # the cards first, the chips of keywords and regions under them
+		else:
+			cards.free()
+		if flow.get_child_count() == 0:
+			flow.queue_free()
+
+const RELATED_CARD = Vector2(120, 168)
+const RELATED_CARD_PHONE = Vector2(96, 134)
+const RELATED_CARDS_MAX = 8
+
+# The card to draw for a "See also" entry of `k` (cards, champions, bosses), or {} for kinds shown as chips.
+func _related_card(k, id) -> Dictionary:
+	var card = ""
+	match k:
+		"cards":
+			card = str(id)
+		"champions":
+			card = str(ui.db.champions.get(id, {}).get("card", ""))
+		"bosses":
+			card = codex.boss_art_card(id)
+	if card == "" or not ui.db.cards.has(card):
+		return {}
+	return ui._card_info(card)
 
 func _section(title):
 	var gap = Control.new()

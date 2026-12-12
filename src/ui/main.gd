@@ -2760,6 +2760,13 @@ func _music_moment() -> Dictionary:
 	return {"key": "menu", "ctx": {"slot": "menu"}, "wait": true}
 
 # ---------- widgets ----------
+var _trimmed_for = ""   # the battle whose first draw trimmed the letter sheets (_clear_screen)
+func font_trim_due() -> bool:
+	var key = "combat:%d" % battle_serial if screen == "combat" else ""
+	var due = key == "" or key != _trimmed_for
+	_trimmed_for = key
+	return due
+
 func _clear_screen():
 	close_run_viewer()
 	if profile != null:
@@ -2780,7 +2787,11 @@ func _clear_screen():
 			child.queue_free()
 	if not leaving.is_empty():
 		_fade_out_page(leaving)
-	UITheme.trim_font_cache()   # letter sheets of sizes the old screens used (memory, ui_theme.gd)
+	# Letter sheets of sizes the old screens used (memory, ui_theme.gd). Not on a battle's own redraws: the battle
+	# uses more sizes than the limit, so every move threw away every letter and the next frame drew them all again
+	# (about 30 ms on a PC, the biggest part of each redraw's hitch; 2026-12-12 game feel round 12).
+	if font_trim_due():
+		UITheme.trim_font_cache()
 	_fade_in.call_deferred()
 	if upright_widen != 0 and screen != _widen_screen:
 		upright_widen = 0   # a new screen starts on the upright canvas again

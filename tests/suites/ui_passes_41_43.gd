@@ -41,7 +41,19 @@ func test_draft_deck_curve_counts_the_deck():
 	# UI pass 43: the PC draft page shows the deck so far as a mana curve (built here directly: outside the tree
 	# the page has no height, so show_draft leaves it out)
 	var ui = make_ui(9)
+	ui.saves.delete_run(ui.PROFILE)   # test profiles are shared: a run another test left would stop this one
+	ui.run = null
+	var adv = ui.profile.get("adventures", {})   # the draft opens after one won adventure (profiles differ by test order)
+	var won_before = int(adv.get("won", 0))
+	adv["won"] = max(1, won_before)
+	ui.profile["adventures"] = adv
 	ui.start_mode("base:mode_draft", "base:champ_mirela", 9)
+	check(ui.run != null, "the draft starts: " + str(ui.message))
+	if ui.run == null:
+		adv["won"] = won_before
+		ui.free()
+		completed = true
+		return
 	for i in range(4):
 		ui.run.draft_pick(i % 3)
 	var box = VBoxContainer.new()
@@ -52,6 +64,9 @@ func test_draft_deck_curve_counts_the_deck():
 		var n = curve.totals().reduce(func(a, b): return a + b, 0)
 		check(n == ui.run.state["deck"].size() and n > 0, "one count a card in the deck (%d of %d)" % [n, ui.run.state["deck"].size()])
 	box.free()
+	ui.saves.delete_run(ui.PROFILE)
+	adv["won"] = won_before
+	ui.save_profile()
 	ui.free()
 	completed = true
 

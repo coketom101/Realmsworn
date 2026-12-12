@@ -2817,6 +2817,8 @@ const CORNER_BOTTOM = 44
 # each time the menu opens never redraws it under the player's finger unless it found something.
 var _update_sig = []
 
+const LESSON_W_MIN = 480.0
+
 func show_tutorials():
 	ui.screen = "tutorials"
 	var page = hub_page("Settings", "settings", "tutorial")
@@ -2824,11 +2826,14 @@ func show_tutorials():
 	var done = ui.profile.get("tutorials", {})
 	var all = ui.Tutorial.lessons()
 	var g = ui.Tutorial.guided()
+	# lessons two a row, three on a wide PC page (UI pass 48: two capped at 600 left a third of a 1080p page empty)
+	var lesson_cols = 1 if upright_pages() else clampi(int(floor((page_w() - 16.0 + 14.0) / (LESSON_W_MIN + 14.0))), 2, 3)
+	var lesson_w = clamp(floor((page_w() - 16.0 - 14.0 * (lesson_cols - 1)) / max(1, lesson_cols)), 300.0, 600.0)
 	if not g.is_empty():
 		var gp = PanelContainer.new()
 		gp.name = "GuidedAdventure"
 		gp.add_theme_stylebox_override("panel", UITheme.glass(true))
-		gp.custom_minimum_size = Vector2(min(1214.0, page_w() - 16.0), 0) if not upright_pages() else Vector2.ZERO   # (the two lesson columns below)
+		gp.custom_minimum_size = Vector2(lesson_w * lesson_cols + 14.0 * (lesson_cols - 1), 0) if not upright_pages() else Vector2.ZERO   # (the lesson columns below)
 		page.add_child(gp)
 		var grow = HBoxContainer.new()
 		grow.add_theme_constant_override("separation", 14)
@@ -2849,9 +2854,8 @@ func show_tutorials():
 		gb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		UITheme.caption(ui._add_label(page, "LESSONS", 12))
 	var grid = GridContainer.new()
-	grid.columns = 2 if not upright_pages() else 1   # (upright, 600 wide: one lesson a row)
-	# two a row in the page's width (a fixed 600 each ran the page 140 px past a sideways phone, UI pass 15)
-	var lesson_w = clamp(floor((page_w() - 14.0 - 16.0) / 2.0), 300.0, 600.0)
+	grid.columns = lesson_cols   # (upright, 600 wide: one lesson a row; sized to the page's width, a fixed 600 each
+	# ran the page 140 px past a sideways phone, UI pass 15)
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 14)
 	# the lessons and the page tours scroll under the guided adventure (seven lessons do not fit a page)
@@ -2923,7 +2927,9 @@ func show_tutorials():
 	reset.name = "ResetTutorial"
 	reset.tooltip_text = "Forget which lessons and tours you have seen: the main menu offers the tutorial again and the tours play by themselves."
 	reset.custom_minimum_size = Vector2(160, 44 if UITheme.touch else 36)
-	ui._add_label(again, "Shows the first-time offer and the page tours again.", 12, UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var why = ui._add_label(again, "Shows the first-time offer and the page tours again.", 12, UITheme.DIM)
+	why.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	why.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # (with no width it wrapped one letter a line, UI pass 48)
 	ui.render_count += 1
 
 # ---------- constellation ----------

@@ -261,7 +261,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 			# PoC (2026-12-08): the item a unit arrives with sits under its card, picture and words
 			holder = VBoxContainer.new()
 			holder.name = "RewardChoice%d" % i
-			holder.add_theme_constant_override("separation", 6)
+			holder.add_theme_constant_override("separation", 6 if Host.UITheme.phone_pages else 12)   # (PC: clear of the stat gems)
 			row.add_child(holder)
 		var b = ui._card_widget(holder, info, "playable", card, false, host._press_reward.bind(i), detail)
 		host._hover(b, detail)
@@ -301,7 +301,24 @@ func _item_line(parent, item_id, width, scale):
 	line.custom_minimum_size.x = width
 	line.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	line.set_meta("ref_source", item_id)
-	parent.add_child(line)
+	if Host.UITheme.phone_pages:
+		parent.add_child(line)
+	else:   # PC (UI pass 49): the words sit on a dark plate, so they read over any painted background
+		var plate = PanelContainer.new()
+		plate.name = "RewardItemPlate"
+		var sb = StyleBoxFlat.new()
+		sb.bg_color = Color(0.03, 0.04, 0.09, 0.72)
+		sb.border_color = Color(Host.RARITY_COLORS.get(it.get("rarity", "common"), Host.UITheme.GOLD), 0.35)
+		sb.set_border_width_all(1)
+		sb.set_corner_radius_all(6)
+		sb.set_content_margin_all(5)
+		sb.content_margin_right = 8
+		plate.add_theme_stylebox_override("panel", sb)
+		plate.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		plate.mouse_filter = Control.MOUSE_FILTER_PASS
+		parent.add_child(plate)
+		line.custom_minimum_size.x = max(0.0, width - 13.0)
+		plate.add_child(line)
 	# PC: the line grows with its card on a roomy page (UI pass 29: 12 px words under 1.75x cards)
 	var f = 1.0 if Host.UITheme.phone_pages else clamp(host.reward_grow, 1.0, 1.35)
 	host.item_icon(line, item_id, int(round(36 * clamp(scale, 0.7, 1.0) * f)))

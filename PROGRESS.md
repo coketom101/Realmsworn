@@ -4754,3 +4754,19 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   BattleFx.core_duration, which leaves out TAIL_ANIMS: mana, keyword pops, settle...); what is left of those then
   plays fast before its move (main._ai_step, ai_hurried, BattleFx.set_hurry). Wait for your turn at 1x: median
   2.18 -> 1.99 s, 90th 4.49 -> 4.14 s. Probe prints the tail (median 0.2 s, 90th 0.5 s).
+## UI pass toward 10, part 48 (2026-12-12)
+- Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >
+  Sound's credits line and the Tutorial page's "Start over" note. They now take the row's width.
+- tools/scroll_check.gd reports such a label (wrapping, under 12 px wide, on screen) as "squeezed"; before, a 1 px
+  wide label counted as scrolled out of its list and was skipped.
+- Tutorial page: the lessons sit three a row when the page has room (LESSON_W_MIN 480), the guided adventure panel
+  spans the same width.
+- Battle prompt: the enemy's last move reads as words (main.said_line: "Enemy passed", "Enemy played X"; other lines
+  keep "Enemy: ", your own seat "You"), not the raw log line "Enemy: P1: passed".
+- Shop on PC: every ware column stands at the bottom of the shelf (ALIGNMENT_END), so the prices sit on one line;
+  plain cards hung at the top while item and upgrade wares sat lower. Tests tests/suites/ui_pass_48.gd.
+
+## UI pass toward 10, part 49 (2026-12-12)
+- PC reward cards: the item a unit arrives with sits on a dark plate edged in its rarity colour (`RewardItemPlate`),
+  12 px under the card, so its words read over any painted background and no longer touch the card's stat gems.
+  Phones keep the plain name line. scroll_check of every reward page 0 problems at 1280x800 and 1920x1080.

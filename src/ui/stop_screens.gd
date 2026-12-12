@@ -232,6 +232,8 @@ func _build_wares(parent, offer, scale, wrap):
 		var is_card = item["kind"] == "card"
 		var col = VBoxContainer.new()
 		col.name = "Ware%d" % i
+		if not wrap:   # every ware stands on the shelf: prices on one line (UI pass 48: plain cards hung high)
+			col.alignment = BoxContainer.ALIGNMENT_END
 		row.add_child(col)
 		var b
 		if item["kind"] == "upgrade":

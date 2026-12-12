@@ -195,7 +195,8 @@ func _int_opt(form, label, d, key, lo, hi):
 
 func _links_label(form, label, ids, hint):
 	var row = host._row(form, label)
-	ui._add_label(row, (", ".join(PackedStringArray(ids)) if not ids.is_empty() else "(none)") + "   " + hint, 12, Host.UITheme.DIM)
+	var l = ui._add_label(row, (", ".join(PackedStringArray(ids)) if not ids.is_empty() else "(none)") + "   " + hint, 12, Host.UITheme.DIM)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # (it wrapped one letter a line on a narrow page, UI pass 48)
 
 # ---------- constellation editor ----------
 func _constellation_form(form):

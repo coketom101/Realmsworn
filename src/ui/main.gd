@@ -1621,7 +1621,9 @@ func toggle_fullscreen():
 		menus.show_settings()
 
 func _input(event):
-	if key_capture == "" and is_fullscreen_key(event):
+	if _board != null and _board.feed_handed(event):
+		get_viewport().set_input_as_handled()   # a drag carried over from a held redraw (battle_board._hand_press_over)
+	elif key_capture == "" and is_fullscreen_key(event):
 		toggle_fullscreen()
 		if is_inside_tree():
 			get_viewport().set_input_as_handled()

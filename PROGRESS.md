@@ -4666,3 +4666,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   LevelRewards), two tiles a row when the section is at least 760 wide on PC (MenuScreens.LEVEL_TWO_COLUMNS_W),
   one on phones; the first level not reached is lit and marked NEXT; a gold bar counts reward levels reached
   (LevelRewardsBar). Tests tests/suites/level_reward_tiles.gd; scroll_check level_rewards 0 problems in 4 layouts.
+
+## UI pass toward 10, part 38 (2026-12-12)
+- Battles > History on PC: the shown battles' record as six big number tiles under the filters (HistoryTiles:
+  games, wins, losses, draws, average rounds, longest battle; HistoryScreen.show_tiles, the bar's summary line
+  only on phones), battle pictures 80 px on PC windows 1000+ tall. scroll_check history 0 problems in 4 layouts.

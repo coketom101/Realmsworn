@@ -63,13 +63,16 @@ func show(page):
 	var summary = "%d game%s" % [st["games"], "" if st["games"] == 1 else "s"]
 	if decided > 0:
 		summary += "  -  %d won, %d lost (%d%%)" % [st["win"], st["loss"], round(100.0 * st["win"] / decided)]
-	ui._add_label(row, summary, 13, UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if not show_tiles():   # the tiles under the bar say the same
+		ui._add_label(row, summary, 13, UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if not h.matches.is_empty():
 		var cb = ui._add_button(row, "Sure? Clear all" if confirm_clear else "Clear", clear)
 		cb.add_theme_font_override("font", ThemeDB.fallback_font)
 		cb.add_theme_font_size_override("font_size", 12)
 		if confirm_clear:
 			cb.add_theme_color_override("font_color", UITheme.BAD)
+	if show_tiles():
+		_tiles(page, st)
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -84,6 +87,30 @@ func show(page):
 		ui._add_label(list, "No battles match these filters.", 15, UITheme.DIM)
 	for m in shown:
 		_row(list, m)
+
+# The shown battles' record as big number tiles over the list (UI pass 38: a few rows under the filters left the
+# page looking empty): games, wins, losses, draws, average and longest battle in rounds.
+# PC only: phones keep the one summary line so the battles start higher up.
+func show_tiles() -> bool:
+	return not shown.is_empty() and not UITheme.phone_pages
+
+func _tiles(page, st):
+	var tiles = HBoxContainer.new()
+	tiles.name = "HistoryTiles"
+	tiles.add_theme_constant_override("separation", 10)
+	page.add_child(tiles)
+	var longest = 0
+	for m in shown:
+		longest = max(longest, int(m.get("rounds", 0)))
+	for t in [[str(st["games"]), "GAMES", UITheme.GOLD], [str(st["win"]), "WINS", UITheme.GOOD], [str(st["loss"]), "LOSSES", UITheme.BAD],
+			[str(st["draw"]), "DRAWS", UITheme.TEXT], ["%.1f" % st["rounds"], "AVERAGE ROUNDS", UITheme.GOLD], [str(longest), "LONGEST BATTLE", UITheme.GOLD]]:
+		ui.menus._record_tile(tiles, t[0], t[1], t[2])
+		tiles.get_child(-1).custom_minimum_size.x = 0
+		tiles.get_child(-1).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+# Battle pictures grow a little on tall PC windows.
+func art_side() -> float:
+	return 80.0 if not UITheme.phone_pages and ui.is_inside_tree() and ui.size.y >= 1000 else 64.0
 
 func _row(list, m):
 	var r = MatchHistory.result_of(m)
@@ -129,7 +156,7 @@ func _row(list, m):
 
 func _champ_art(side):
 	var box = Control.new()
-	box.custom_minimum_size = Vector2(64, 64)
+	box.custom_minimum_size = Vector2(art_side(), art_side())
 	box.clip_contents = true
 	var champs = side.get("champions", [])
 	if champs.is_empty() or not ui.db.cards.has(champs[0]):

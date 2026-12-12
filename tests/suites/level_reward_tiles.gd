@@ -39,3 +39,20 @@ func test_level_rewards_are_tiles_per_level():
 		check(words.has("NEXT"), "the next reward level is marked NEXT")
 	ui.free()
 	completed = true
+
+func test_history_shows_record_tiles_on_pc():
+	# UI pass 38: Battles > History gets number tiles on PC
+	var ui = make_ui(5)
+	ui.history.matches = [{"kind": "local", "rounds": 7, "winner": 0, "sides": [{"name": "A"}, {"name": "B"}], "seed": 1, "time": 0},
+		{"kind": "local", "rounds": 12, "winner": 1, "sides": [{"name": "A"}, {"name": "B"}], "seed": 2, "time": 0}]
+	ui.menus.battles_tab = "history"
+	ui.menus.show_battles()
+	var tiles = _find(ui.screen_root, "HistoryTiles")
+	check(tiles != null and tiles.get_child_count() == 6, "six record tiles over the battles")
+	if tiles != null:
+		var words = []
+		for lab in tiles.find_children("*", "Label", true, false):
+			words.append(lab.text)
+		check(words.has("2") and words.has("9.5") and words.has("12"), "games, average and longest rounds (%s)" % ", ".join(PackedStringArray(words)))
+	ui.free()
+	completed = true

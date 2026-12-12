@@ -120,6 +120,8 @@ func _mine() -> bool:
 	var g = ui.game
 	if g == null or g.phase == "over" or ui.ai_busy or ui._ai_must_act() or not ui.held_move.is_empty():
 		return false
+	if ui.intro_node != null and is_instance_valid(ui.intro_node) and ui.intro_node.is_inside_tree():
+		return false   # the VS intro covers the table (a player's tap can't reach the opening hand under it)
 	if g.phase == "mulligan":
 		return true
 	return g.priority == ui.ME or ui._my_choice()

@@ -2940,6 +2940,7 @@ var hand_holder = null
 var target_widgets = {} # uid -> widget for every unit and landmark (arrow snapping, drops)
 var _land_rects = {}     # uid -> where each landmark was drawn before the last redraw (flow_fx.gd)
 var _mulligan_out = []   # [{card, rect}] the opening cards you swapped, for their flight back to the deck
+var _mulligan_keep = []  # [{card, index, rect}] the opening cards you kept, for their glide into the hand
 var enemy_hand_strip = null   # the enemy's fanned card backs (its draws fly there)
 var play_origin = {}    # {"card", "rect"} of the card you just played, so it flies from your hand
 var restored_hover = null  # a hand card lifted by _restore_hover after a rebuild

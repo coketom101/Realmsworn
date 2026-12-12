@@ -154,7 +154,9 @@ func _header(title, back = true, back_to = null):
 var quests_section = "quests"   # the open section of Quests: "quests" or "achievements"
 var hub_room = 0.0    # width the open hub's section list takes from the page (0 on other pages); pages size by page_w()
 var hub_foot = null   # the section list's foot (a page puts its own buttons there, e.g. Settings' Restore defaults)
+var hub_key = ""      # "<hub>/<section>/<kid>" of the hub page drawn last (a new section's content fades in)
 
+const HUB_FADE = 0.16
 func hub_page(title, hub, section, kid = "", back_to = null) -> VBoxContainer:
 	var page = _header(title, true, back_to)
 	hub_room = hub_nav_room()
@@ -172,6 +174,13 @@ func hub_page(title, hub, section, kid = "", back_to = null) -> VBoxContainer:
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 12)
 	cols.add_child(content)
+	# game feel round 6: a section that keeps its screen (Settings tabs, Battles sections) swapped in at once while
+	# a move to another screen crossfades; its content now fades in beside the section list, which stays put
+	var key = "%s/%s/%s" % [hub, section, kid]
+	if key != hub_key and hub_key.get_slice("/", 0) == str(hub) and ui.screen == ui._faded_screen and ui._crossfades() and content.is_inside_tree():
+		content.modulate.a = 0.0
+		content.create_tween().tween_property(content, "modulate:a", 1.0, HUB_FADE).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	hub_key = key
 	return content
 
 # The sections of each hub, in the order the list shows them. The open section's kids are its own parts.

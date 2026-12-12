@@ -530,8 +530,18 @@ static func focus_steps(steps, struck_by_blows = {}) -> Array:
 # doesn't wait for them at full speed (main._ai_step fast-forwards what is left; game feel, 2026-12-12).
 const TAIL_ANIMS = ["settle", "mana", "kw", "gem", "token", "refill"]
 
+# The round banner reads in ROUND_READ; its last part (fading away) is an after-touch too (game feel round 5: two
+# round banners back to back, each waited out in full, made the longest waits for your turn, up to 5.7 s at 1x).
+const ROUND_READ = 1.1
+
 static func core_duration(steps):
-	return duration(steps.filter(func(st): return not TAIL_ANIMS.has(str(st["anim"]))))
+	var end = 0.0
+	for st in steps:
+		var anim = str(st["anim"])
+		if TAIL_ANIMS.has(anim):
+			continue
+		end = max(end, float(st["at"]) + min(ROUND_READ, ROUND_BANNER) if anim == "round" else duration([st]))
+	return end
 
 static func duration(steps):
 	var end = 0.0

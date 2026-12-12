@@ -19,6 +19,8 @@ extends Node
 #  - Window fit: the view fills the whole screen (no black bars). The screens are laid out for 1280x800 (some
 #    footers sit at fixed spots), so the layout keeps at least that size and only grows along the screen's long side.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const PressRing = preload("res://src/ui/press_ring.gd")
+const RING_DELAY = 0.12      # seconds before the long-press ring shows (a plain tap never flashes it)
 const LONG_PRESS = 0.45      # seconds a finger must stay down
 const MOVE_SLOP = 16.0       # pixels a finger may drift before the press counts as a drag
 const BASE_SIZE = Vector2i(1280, 800)   # the layout size the screens are designed for
@@ -56,6 +58,8 @@ var card_view_at = Callable()
 var tap_up = Callable()   # called when a finger lifts after a plain tap (no long-press)   # main.zoom_at: letting go of a long-press on a card opens the full card view
 var ref_peek = Callable()       # main.ref_peek.long_press: the cards and keywords a held power or relic names
 var _armed = false           # a long-press fired and the finger has not moved away since
+var ring = null              # the PressRing filling round the finger (null when none)
+var _ring_checked = false    # this press already asked whether a long-press would open anything
 var _blocked = ""            # "h" or "v": the control under the finger drags along that axis itself (sliders, text boxes)
 
 # The device is a phone or tablet (Android): Settings > Display "Layout" Automatic picks the phone layout here.
@@ -85,6 +89,7 @@ func configure(on, press_time = LONG_PRESS, buzz = true):
 	enabled = bool(on)
 	if not enabled:
 		hide_tip()
+		drop_ring()
 		_down = false
 		set_process(false)
 		if get_tree().node_added.is_connected(adapt):
@@ -193,13 +198,16 @@ func _input(event):
 	if event is InputEventScreenTouch and event.index == 0:
 		if event.pressed:
 			hide_tip()
+			drop_ring()
 			_down = true
 			_armed = false
+			_ring_checked = false
 			_start = event.position
 			_held = 0.0
 			set_process(true)
 		else:
 			_down = false
+			drop_ring()
 			set_process(false)
 			if _armed:
 				release_long_press(event.position)
@@ -209,10 +217,12 @@ func _input(event):
 		if event.position.distance_to(_start) > MOVE_SLOP:
 			_down = false
 			_armed = false   # held, then dragged (a unit to the lane): no card view
+			drop_ring()
 			set_process(false)
 	elif event is InputEventScreenTouch and event.index > 0:
 		_down = false   # a second finger: a gesture, not a long-press
 		_armed = false
+		drop_ring()
 		set_process(false)
 
 func _process(delta):
@@ -229,8 +239,34 @@ func _process(delta):
 		var c = get_viewport().gui_get_hovered_control()
 		if c == null:
 			c = control_at(get_tree().root, _start)
-		long_press(c, _start)
+		if long_press(c, _start) != null and ring != null:
+			ring.pop()
+			ring = null
+		drop_ring()
 		_armed = true
+	elif _held >= RING_DELAY:
+		_grow_ring()
+
+# The ring round a finger held still on something a long-press opens: shown after RING_DELAY, full at the
+# press time (game feel round 6).
+func _grow_ring():
+	if not _ring_checked:
+		_ring_checked = true
+		var c = get_viewport().gui_get_hovered_control()
+		if c == null:
+			c = control_at(get_tree().root, _start)
+		if hover_target(c) == null or _layer == null:
+			return
+		ring = PressRing.new()
+		_layer.add_child(ring)
+		ring.centre_on(_start)
+	if ring != null and is_instance_valid(ring):
+		ring.set_progress(PressRing.fill(_held, long_press_time, RING_DELAY))
+
+func drop_ring():
+	if ring != null and is_instance_valid(ring):
+		ring.drop()
+	ring = null
 
 # The finger comes up after a long-press without having moved: a card under it opens in the full card view (the
 # hover preview the long-press showed stays a quick look while the finger is down). Returns true when one opened.
@@ -283,6 +319,7 @@ func touch_scroll(event) -> bool:
 		_scrolling = true
 		_down = false     # a scroll, not a long-press
 		hide_tip()
+		drop_ring()
 		scroll_list.propagate_notification(Control.NOTIFICATION_SCROLL_BEGIN)   # cancels the press under the finger
 		_scroll_from = Vector2(scroll_list.scroll_horizontal, scroll_list.scroll_vertical)
 	if not is_instance_valid(scroll_list):

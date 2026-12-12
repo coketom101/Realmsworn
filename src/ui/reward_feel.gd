@@ -30,6 +30,33 @@ static func grow(kind, count, room: Vector2, base: Vector2) -> float:
 const TAKE_POP = 0.14
 const TAKE_FLY = 0.48
 
+# A first tap chooses a reward (game feel round 6: it used to snap): the others sink to DIM over PICK_TIME and the
+# chosen one flashes bright and settles, so the choice reads as a move rather than a recolour.
+const PICK_TIME = 0.16
+const DIM = Color(0.55, 0.57, 0.68)
+const PICK_FLASH = Color(1.35, 1.3, 1.1)
+
+static func mark_pick(faces, i):
+	for j in range(faces.size()):
+		var f = faces[j]
+		if not is_instance_valid(f):
+			continue
+		var goal = Color.WHITE if j == i else DIM
+		if not f.is_inside_tree() or UITheme.reduced_motion:
+			f.modulate = goal
+			continue
+		if f.has_meta("pick_tween"):
+			var old = f.get_meta("pick_tween")
+			if old is Tween and old.is_valid():
+				old.kill()
+		var t = f.create_tween()
+		if j == i:
+			t.tween_property(f, "modulate", PICK_FLASH, PICK_TIME * 0.4).set_ease(Tween.EASE_OUT)
+			t.tween_property(f, "modulate", goal, PICK_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		else:
+			t.tween_property(f, "modulate", goal, PICK_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		f.set_meta("pick_tween", t)
+
 static func take_away(ui, w) -> Variant:
 	if not is_instance_valid(w) or not w.is_inside_tree() or not is_instance_valid(ui) or not ui.is_inside_tree():
 		return null
@@ -39,6 +66,8 @@ static func take_away(ui, w) -> Variant:
 		return null
 	if ui.has_method("_hide_inspect"):
 		ui._hide_inspect()
+	if w.has_meta("pick_tween") and w.get_meta("pick_tween") is Tween and w.get_meta("pick_tween").is_valid():
+		w.get_meta("pick_tween").kill()   # a quick second tap: the pick flash must not fight the flight's light
 	if w.has_method("stop_lift"):
 		w.stop_lift()   # a hand-style hover lift would tween it back to its old place on the page
 	if "lift_home" in w:

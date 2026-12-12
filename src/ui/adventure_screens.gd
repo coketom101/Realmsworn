@@ -1205,6 +1205,7 @@ func open_stop_popup(id):
 	# this first placement, and that moved the card down and right past the screen's edge on a sideways phone.
 	veil.item_rect_changed.connect(place)
 	place.call()
+	AdventureFeel.ease_in(ui, veil, panel, "pop")
 	ui.sfx("click")
 
 # Where a stop's TRAVEL card goes (global top-left corner): above the stop `at` when it fits, else below, else to
@@ -1283,6 +1284,7 @@ func open_stop_preview(id):
 		return
 	stop_preview = AdventureFeel.stop_preview(self, n, run().available_nodes().has(id))
 	ui.screen_root.add_child(stop_preview)
+	AdventureFeel.ease_in(ui, stop_preview, stop_preview.find_child("StopPreviewPanel", false, false), "sheet" if UITheme.upright and UITheme.phone_pages else "slide")
 	_show_stop_above_sheet(id)
 
 # Upright phones: the stop preview is a sheet over the lower part of the page, so the map moves the chosen stop into
@@ -1640,14 +1642,8 @@ func _press_reward(i):
 		return
 	reward_pick = i
 	ui.sfx("click")
-	for j in range(_reward_faces.size()):
-		var f = _reward_faces[j]
-		if is_instance_valid(f):
-			f.modulate = Color.WHITE if j == i else Color(0.55, 0.57, 0.68)
-	for j in range(last_support_panels.size()):
-		var sp = last_support_panels[j]
-		if is_instance_valid(sp):
-			sp.modulate = Color.WHITE if j == i else Color(0.55, 0.57, 0.68)
+	RewardFeel.mark_pick(_reward_faces, i)
+	RewardFeel.mark_pick(last_support_panels, i)
 	if is_instance_valid(reward_select):
 		reward_select.disabled = false
 

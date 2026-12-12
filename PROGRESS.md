@@ -4958,3 +4958,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   the bars, so a 1080p map opens ~22% bigger (the lower third was empty and stop names drew at 9 px); phones keep 0.78.
   A zoom the player chose still wins (main.map_zoom). Checks: stop_popup_check 1920x1080/1280x800, tutorial_check and
   adventure_start_check 1920x1080 0 failures; scroll_check map scenarios 0 problems; tests/suites/ui_pass_65.gd.
+
+## UI pass toward 10, part 66 (2026-12-12)
+- Battle stop panel (AdventureFeel.stop_preview): "CARDS THEY PLAY" shows four of the enemy's cards under the details
+  (AdventureFeel.key_cards: champions first, then most copies, then the costlier; StopEnemyCards, each opens full size).
+  The panel's lower half was empty glass on PC. Tests tests/suites/ui_pass_66.gd; scroll_check map_preview_elite 0
+  problems in 4 layouts.

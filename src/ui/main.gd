@@ -297,6 +297,8 @@ func _ready():
 	progression.convert_old_duplicates()   # old saves kept extra relic copies
 	progression.move_signatures_to_slot()   # the signature relic has its own slot now
 	progression.pay_missed_level_currencies()   # levels that pay currencies now (engagement round 10, old saves)
+	if (owns_window() if ladder_live == null else bool(ladder_live)):
+		progression.start_ladder()   # new profiles open regions and sets win by win (engagement round 12)
 	goals = Goals.new(db, profile, progression)
 	goals.refresh(local_now())
 	modes = Modes.new(db, profile)
@@ -1111,6 +1113,8 @@ func use_profile(name):
 	progression.convert_old_duplicates()
 	progression.move_signatures_to_slot()
 	progression.pay_missed_level_currencies()
+	if (owns_window() if ladder_live == null else bool(ladder_live)):
+		progression.start_ladder()   # new profiles open regions and sets win by win (engagement round 12)
 	# Quests and modes keep their own reference to the profile: rebuild them too, or they would keep
 	# recording into the profile that was left (and read a stale content database).
 	goals = Goals.new(db, profile, progression)
@@ -1199,6 +1203,9 @@ var stories_live = null
 # Map fog (src/adventure/map_fog.gd, setting map_fog): only the real game (or a test/tool that sets fog_live) draws
 # it, so tools that press stops by name keep seeing the whole road.
 var fog_live = null
+# The unlock ladder (Progression.start_ladder) is decided at load only in the real game, or when a test/tool sets
+# ladder_live, so test profiles keep the old unlock rules.
+var ladder_live = null
 func map_fog_on() -> bool:
 	if not (owns_window() if fog_live == null else bool(fog_live)):
 		return false

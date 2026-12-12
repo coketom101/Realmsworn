@@ -343,3 +343,18 @@ growth, and normal-road bosses carry a small extra bias (1.12) so the safe route
 5-star road (max stars) the elite route now wins more than the safe one (92.7% vs 89.6%). The 2-star road was left
 alone: its elites already cost a level-8 champion 6.4 Nexus, and the extras made it 9.1 with twice the elite losses.
 Nightmares are unchanged. The full engagement check is level with main (same targets off by a point as before).
+
+## Round 12: unlocks that are felt
+
+Before, a new profile opened 19 base champions at the start, 9 more at one win, then about 380 at its second win (every
+Expansion 1, Worlds Beyond, Astralab, Hellbreak, Forgotten and Void War champion) and nothing after; the results page
+never said a win had opened anything. Now:
+
+- The results page names what the run unlocked (UNLOCKED) and what the next wins open (NEXT, "Win 1 more adventure to
+  unlock ...").
+- Thomas chose to spread the packs over the first ~15 wins: from win 3 to win 16 every win opens one region or set
+  (assets/unlocks/unlock_ladder.json). Profiles that had already won 2 adventures keep everything.
+
+Opening rounds (full engagement check, every battle): your side had nothing it could play in round 1 in 3-7% of
+battles and in round 2 in none, so early rounds that feel slow are pacing (banners, passes), not empty hands; that is
+the game feel thread's area.

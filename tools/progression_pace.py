@@ -18,7 +18,8 @@ no dry spell longer than `max_dry` runs on the first champion's road to level 50
 
   python tools/progression_pace.py [runs=120] [players=200] [focus=1|3] [per_week=12] [old] [verbose] [json]
 
-`old` plays the track as it was before engagement round 10 (no currency-only levels, no Mastery ranks).
+`old` plays the track as it was before engagement round 10 (no currency-only levels, no Mastery ranks);
+`no_ladder` opens every pack champion at 2 wins, as before the unlock ladder of round 12.
 """
 import glob
 import json
@@ -57,7 +58,7 @@ def load(kind, pack="base"):
 
 
 class Content:
-    def __init__(self, old=False):
+    def __init__(self, old=False, ladder=True):
         self.old = old   # the track before round 10: no currency-only levels, no Mastery
         self.track = {p["id"]: p for p in load("progression")}["base:default_levels"]
         self.steps = [int(x) for x in self.track["xp_to_next"]]
@@ -69,6 +70,21 @@ class Content:
         self.advs = {a["id"]: a for a in load("adventures") if a.get("nodes")}
         self.eco = load("economy")[0]
         self.champs = load("champions")
+        # Bundled pack champions open by wins too: all at 2 wins before round 12, one region or set a win on the
+        # unlock ladder (assets/unlocks/unlock_ladder.json, Progression.unlock_wins).
+        lad = json.load(open(os.path.join(ROOT, "assets", "unlocks", "unlock_ladder.json")))["ladder"] if ladder else {}
+        for pack_dir in sorted(glob.glob(os.path.join(ROOT, "content", "packs", "*"))):
+            for ch in load("champions", os.path.join("packs", os.path.basename(pack_dir))):
+                self.champs.append(ch)
+        for ch in self.champs:
+            req = ch.get("unlock") or {}
+            wins = int(req.get("adventures_won", 0))
+            if list(req) == ["adventures_won"] and ":" in ch["id"]:
+                pack = ch["id"].split(":")[0]
+                step = lad.get("%s|%s" % (pack, ch.get("region", "")), lad.get(pack + "|*", -1))
+                if step >= 0:
+                    wins = max(wins, step)
+            ch["_wins"] = wins
         consts = load("constellations")
         self.const = next(c for c in consts if c.get("champion") == "base:champ_veyra")
         self.journey = next(j for j in load("journeys") if j.get("default"))
@@ -154,7 +170,7 @@ class Player:
         return out
 
     def unlocked_champs(self):
-        return [ch["id"] for ch in self.c.champs if self.won >= int((ch.get("unlock") or {}).get("adventures_won", 0))]
+        return [ch["id"] for ch in self.c.champs if not (ch.get("unlock") or {}).get("champion_level") and self.won >= ch["_wins"]]
 
     # ---- road choice ----
     def pick_road(self, champ):
@@ -326,8 +342,8 @@ class Player:
             self.add(k, -v)
 
 
-def simulate(runs=120, players=200, focus=1, per_week=12, seed=7, old=False):
-    c = Content(old)
+def simulate(runs=120, players=200, focus=1, per_week=12, seed=7, old=False, ladder=True):
+    c = Content(old, ladder)
     out = []
     for i in range(players):
         p = Player(c, random.Random(seed * 1000 + i), focus, per_week)
@@ -388,7 +404,7 @@ def main(argv):
     runs = int(args.get("runs", 120))
     players = int(args.get("players", 200))
     focus = int(args.get("focus", 1))
-    c, games = simulate(runs, players, focus, int(args.get("per_week", 12)), old="old" in args)
+    c, games = simulate(runs, players, focus, int(args.get("per_week", 12)), old="old" in args, ladder="no_ladder" not in args)
     lines, data = report(c, games, focus)
     if "verbose" in args:
         for r in games[0]:

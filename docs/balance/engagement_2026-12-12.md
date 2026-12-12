@@ -380,3 +380,9 @@ champion: 5.1 rounds, 95.8% won, 9.7 choices a battle (was 9.0). Whole roster (2
 boss fights 5.8 rounds, elites 6.0, encounters 4.9. More enemy Power was tried in earlier rounds and only made fights
 shorter; Nexus alone adds about a third of a round without sponge fights because the overflow only starts past the
 threat top.
+
+## Round 15: goals within reach
+
+The results page now also lists up to two quests or achievements the run moved that are at least half done (ALMOST,
+"Win 5 battles: 4 / 5"), next to the quests it finished. With the UNLOCKED/NEXT rows (round 12) and Mastery
+(round 10), every run ends naming something the next run gets you.

@@ -2104,6 +2104,9 @@ func result_lines(result, state, won) -> Array:
 		if ui.goals != null and ui.goals.has_quest(qid):
 			var kind = "ACHIEVEMENT" if ui.goals.quest(qid).get("period", "") == "achievement" else "QUEST"
 			out.append([kind, "%s complete (claim it on the Quests screen)" % ui.goals.quest(qid)["name"], UITheme.GOLD_BRIGHT])
+	for near in result.get("quests_near", []):   # goals one more run may finish (Goals.near_done)
+		if ui.goals != null and ui.goals.has_quest(near[0]):
+			out.append(["ALMOST", "%s: %d / %d" % [ui.goals.quest(near[0])["name"], int(near[1]), int(near[2])], UITheme.GOLD])
 	return out
 
 func _results_panel(parent, panel_name, title):

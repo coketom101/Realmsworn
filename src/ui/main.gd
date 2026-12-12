@@ -964,6 +964,7 @@ func _apply_run_result():
 	run.state["result"] = progression.apply_run(run.state)
 	var g = goals.record_run(run.state, run.state["result"].get("levels", []).size(), local_now())
 	run.state["result"]["quests_done"] = g["quests_done"]
+	run.state["result"]["quests_near"] = g["quests_near"]
 	run.state["result"]["legend_levels"] = g["legend_levels"]
 	run.state["result"]["legend_xp"] = g["legend_xp"]
 	run.state["result"]["vault"] = vault().record(goals.run_stats(run.state, run.state["result"].get("levels", []).size()), local_now())

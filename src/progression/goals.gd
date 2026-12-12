@@ -688,12 +688,28 @@ func record_run(run_state, levels_gained, now):
 	refresh(now)
 	var stats = run_stats(run_state, levels_gained)
 	var before = _snapshot(stats)
+	var moved = {}
+	for id in before:
+		moved[id] = progress(id)
 	_add(stats, run_state.get("champion_id", ""), run_state.get("adventure", ""), run_state.get("mode_id", ""))
 	var done = _newly_done(before)
 	var xp_table = legend().get("xp", {})
 	var xp = int(xp_table.get("adventure_won" if run_state.get("status", "") == "won" else "adventure_lost", 0))
 	xp += int(xp_table.get("per_battle_win", 0)) * int(stats["battles_won"])
-	return {"quests_done": done, "legend_levels": add_legend_xp(xp), "legend_xp": xp}
+	return {"quests_done": done, "legend_levels": add_legend_xp(xp), "legend_xp": xp, "quests_near": near_done(moved)}
+
+# Quests and achievements a run moved that are now at least half done but not finished, closest first, at most
+# NEAR_MAX: [[id, have, target]] (engagement round 15: the results page names the goal one more run would finish).
+const NEAR_MAX = 2
+func near_done(before: Dictionary) -> Array:
+	var out = []
+	for id in before:
+		var have = progress(id)
+		var target = int(quest(id).get("target", 1))
+		if have > int(before[id]) and have < target and have * 2 >= target and not is_claimed(id) and is_visible(id):
+			out.append([id, have, target])
+	out.sort_custom(func(a, b): return float(a[1]) / a[2] > float(b[1]) / b[2])
+	return out.slice(0, NEAR_MAX)
 
 # Counts one finished battle against the AI: the player's battle counters (cards played, spells cast...), and
 # single_battles_won for a won battle outside an adventure. Returns the ids of quests it just completed.

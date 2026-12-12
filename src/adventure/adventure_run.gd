@@ -1027,6 +1027,7 @@ func encounter_config():
 			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),
 			"heart_shield": GirlfriendMode.HEART_SHIELDS if cmb.get("girlfriend", false) else 0,
 			"spare_deck": SPARE_DECK if rules_now >= CombatRules.SPARE_RULES else 0,
+			"open_play": RunPacing.playable_open(self),
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
 
@@ -1226,7 +1227,7 @@ func is_midboss(n):
 # Version 7 (2026-12-11, run pacing): gentle enemy openings on 1- and 2-star roads (RunPacing.OPENINGS).
 # Version 8 (2026-12-12, engagement): enemy pressure (src/adventure/run_pressure.gd: AI floors for elites/bosses,
 # threat growth past its top).
-const ENEMY_TUNING = 8
+const ENEMY_TUNING = 9
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the

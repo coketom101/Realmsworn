@@ -1989,6 +1989,19 @@ static func result_stats(st) -> Array:
 		[str(int(st.get("powers_gained", 0))), "Powers gained"], [str(int(st.get("damage_taken", 0))), "Nexus damage taken"]]
 
 # [[tag, text, colour]] for every reward line of a finished run (relics found are shown apart).
+# "The Starfall and Moonward Isles" for a list of champion ids (their regions, most first, at most three).
+func _regions_of(champs: Array) -> String:
+	var count = {}
+	for id in champs:
+		var r = str(db().champions.get(id, {}).get("region", ""))
+		if r != "":
+			count[r] = int(count.get(r, 0)) + 1
+	var regions = count.keys()
+	regions.sort_custom(func(a, b): return count[a] > count[b])
+	if regions.size() > 3:
+		return "%s and more" % ", ".join(PackedStringArray(regions.slice(0, 3)))
+	return " and ".join(PackedStringArray(regions)) if not regions.is_empty() else "new lands"
+
 func result_lines(result, state, won) -> Array:
 	var out = []
 	if not result.get("currencies", {}).is_empty():
@@ -2001,6 +2014,28 @@ func result_lines(result, state, won) -> Array:
 	if not result.get("treasure_levels", []).is_empty():
 		var names = result["treasure_levels"].map(func(id): return db().cards.get(id, {}).get("name", id))
 		out.append(["TREASURE LEVELS", "Won again, so it gained a free level: %s." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
+	var opened = result.get("unlocked", {})   # champions and adventures this run opened (Progression.apply_run)
+	if typeof(opened) == TYPE_DICTIONARY and not opened.is_empty():
+		var names = []
+		var champs = opened.get("champions", [])
+		if champs.size() > 4:   # a ladder step: "10 champions of The Starfall"
+			names.append("%d champions of %s" % [champs.size(), _regions_of(champs)])
+		else:
+			for id in champs:
+				names.append(db().champions.get(id, {}).get("name", id))
+		for id in opened.get("adventures", []):
+			names.append("the adventure " + str(db().adventures.get(id, {}).get("name", id)))
+		out.append(["UNLOCKED", "New: %s." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
+	var next = result.get("next_unlock", {})
+	if typeof(next) == TYPE_DICTIONARY and not next.is_empty():
+		var parts = []
+		var champs = next.get("champions", [])
+		if not champs.is_empty():
+			parts.append(("%d champions of %s" % [champs.size(), _regions_of(champs)]) if champs.size() > 2 else ", ".join(PackedStringArray(champs.map(func(id): return db().champions.get(id, {}).get("name", id)))))
+		for id in next.get("adventures", []):
+			parts.append(str(db().adventures.get(id, {}).get("name", id)))
+		if not parts.is_empty():
+			out.append(["NEXT", "Win %d more adventure%s to unlock %s." % [int(next["wins"]), "" if int(next["wins"]) == 1 else "s", " and ".join(PackedStringArray(parts))], UITheme.GOLD])
 	if not result.get("first_win", {}).is_empty():
 		out.append(["FIRST VICTORY", "First victory here with this champion: " + _bundle_text(result["first_win"]), UITheme.GOLD_BRIGHT])
 	if not result.get("ascent", {}).is_empty():   # the Ascent (src/adventure/ascent.gd)

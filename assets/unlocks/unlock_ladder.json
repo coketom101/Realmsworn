@@ -1,0 +1,31 @@
+{
+  "about": "New profiles open the bundled packs' champions one region or set per adventure win (engagement round 12, 2026-12-12, Thomas chose 'Spread over first ~15 wins'). Keys are '<pack>|<region>' or '<pack>|*' (the rest of that pack); the value is the adventures won that open them, in place of the champion's own adventures_won. Base champions keep their own unlock (wins 0-3). Read by src/progression/unlock_ladder.gd; profiles that had won 2+ adventures before the ladder keep the old rules (profile unlock_ladder 'old').",
+  "ladder": {
+    "astra_elight|*": 3,
+    "expansion1|Crimson Reach": 4,
+    "expansion1|Iron Dominion": 4,
+    "beyond|The Starfall": 5,
+    "beyond|The Moonward Isles": 5,
+    "expansion1|Frostmere": 6,
+    "expansion1|Gearhaven": 6,
+    "beyond|Hikari Academy": 7,
+    "beyond|The Ashfall Frontier": 7,
+    "astra_rev|*": 8,
+    "expansion1|Cinderholt": 8,
+    "beyond|The Gaslit Veil": 9,
+    "beyond|The Gilded Necropolis": 9,
+    "expansion1|Hollowfen": 10,
+    "expansion1|Saltspire": 10,
+    "hellbreak|*": 11,
+    "expansion1|*": 11,
+    "beyond|The Hollow Carnival": 12,
+    "expansion1|Starweald": 13,
+    "expansion1|Thornwild": 13,
+    "beyond|The Drake Clans": 14,
+    "astra_torment|*": 14,
+    "forgotten|*": 15,
+    "beyond|Neon Verge": 15,
+    "voidwar|*": 16,
+    "beyond|The Worldspine": 16
+  }
+}

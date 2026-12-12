@@ -54,6 +54,9 @@ def run(adv, runs, extra, jobs, sample):
                     k["powers"] += int(f[11])
                 if len(f) > 12:
                     k["entry"] = k.get("entry", 0.0) + float(f[12])
+                if len(f) > 18:   # opening rounds: battles reaching round 1/2, with nothing playable, with nothing played
+                    for i, name in enumerate(["open1", "idle1", "pass1", "open2", "idle2", "pass2"]):
+                        k[name] = k.get(name, 0) + int(f[13 + i])
     return won, played, kinds
 
 
@@ -61,11 +64,14 @@ def numbers(k):
     n = max(1, k["n"])
     return {"battles": k["n"], "round": k["rounds"] / n, "low": 100.0 * k["low"] / n, "under50": 100.0 * k["u50"] / n,
             "under25": 100.0 * k["u25"] / n, "hit": 100.0 * k["hit"] / n, "choices": k["choices"] / n,
-            "over": k.get("over", 0.0) / n, "powers": k.get("powers", 0) / n, "entry": 100.0 * k.get("entry", 0.0) / n}
+            "over": k.get("over", 0.0) / n, "powers": k.get("powers", 0) / n, "entry": 100.0 * k.get("entry", 0.0) / n,
+            "idle1": 100.0 * k.get("idle1", 0) / max(1, k.get("open1", 0)), "pass1": 100.0 * k.get("pass1", 0) / max(1, k.get("open1", 0)),
+            "idle2": 100.0 * k.get("idle2", 0) / max(1, k.get("open2", 0)), "pass2": 100.0 * k.get("pass2", 0) / max(1, k.get("open2", 0))}
 
 
 def total(kinds):
-    t = {"n": 0, "low": 0.0, "u50": 0, "u25": 0, "hit": 0.0, "choices": 0, "steps": 0, "rounds": 0, "over": 0.0, "powers": 0, "entry": 0.0}
+    t = {"n": 0, "low": 0.0, "u50": 0, "u25": 0, "hit": 0.0, "choices": 0, "steps": 0, "rounds": 0, "over": 0.0, "powers": 0, "entry": 0.0,
+         "open1": 0, "idle1": 0, "pass1": 0, "open2": 0, "idle2": 0, "pass2": 0}
     for k in kinds.values():
         for f in t:
             t[f] += k.get(f, 0)
@@ -105,6 +111,8 @@ def main():
             v = numbers(k)
             print("  %-9s %4d battles: round %.1f, low %.0f%%, under half %.0f%%, under a quarter %.0f%%, hit %.0f%%, choices %.1f, powers %.1f, overflow %.2f, entry %.0f%%"
                   % (name, v["battles"], v["round"], v["low"], v["under50"], v["under25"], v["hit"], v["choices"], v["powers"], v["over"], v["entry"]))
+            print("  %-9s opening rounds: nothing to play R1 %.0f%% R2 %.0f%%, nothing played R1 %.0f%% R2 %.0f%%"
+                  % ("", v["idle1"], v["idle2"], v["pass1"], v["pass2"]))
             lines.append("| %s | %s | %d | %s | %.1f | %.0f | %.0f | %.0f | %.0f | %.1f |" % (
                 sc["name"], name, v["battles"], ("%.1f" % rate) if name == "all" else "", v["round"], v["low"], v["under50"],
                 v["under25"], v["hit"], v["choices"]))

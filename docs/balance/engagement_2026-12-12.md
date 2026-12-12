@@ -343,3 +343,40 @@ growth, and normal-road bosses carry a small extra bias (1.12) so the safe route
 5-star road (max stars) the elite route now wins more than the safe one (92.7% vs 89.6%). The 2-star road was left
 alone: its elites already cost a level-8 champion 6.4 Nexus, and the extras made it 9.1 with twice the elite losses.
 Nightmares are unchanged. The full engagement check is level with main (same targets off by a point as before).
+
+## Round 12: unlocks that are felt
+
+Before, a new profile opened 19 base champions at the start, 9 more at one win, then about 380 at its second win (every
+Expansion 1, Worlds Beyond, Astralab, Hellbreak, Forgotten and Void War champion) and nothing after; the results page
+never said a win had opened anything. Now:
+
+- The results page names what the run unlocked (UNLOCKED) and what the next wins open (NEXT, "Win 1 more adventure to
+  unlock ...").
+- Thomas chose to spread the packs over the first ~15 wins: from win 3 to win 16 every win opens one region or set
+  (assets/unlocks/unlock_ladder.json). Profiles that had already won 2 adventures keep everything.
+
+Opening rounds (full engagement check, every battle): your side had nothing it could play in round 1 in 3-7% of
+battles and in round 2 in none, so early rounds that feel slow are pacing (banners, passes), not empty hands; that is
+the game feel thread's area.
+
+## Round 13: a play in round 1
+
+| Road | Nothing to play in round 1 (before) | After |
+|---|---|---|
+| New player, 1 star | 34% | 3% |
+| Early, 2 stars | 35% | 4% |
+| 3 stars and up | 0-4% | 1-3% |
+
+Low-star champions have one mana in round 1 and their 20-card starting decks hold 3-6 one-cost cards, so a third of
+openings had nothing to do (the 2-star power's extra gem is why higher stars did not). Under the boosted presets your
+opening hand now swaps its costliest card for the first one-mana unit, landmark or untargeted spell from the top of
+the deck when it has none (enemy rules 9; Balanced untouched). Win rates and Nexus numbers moved within sample noise.
+
+## Round 14: late fights a little longer
+
+Max-star runs on the 5-star road ended fights in 4.8 rounds on average (target 5-8) and won every probe run. Past the
+threat top their enemies now grow Nexus a bit faster (RunPressure.OVER nexus 0.6 -> 1.0). Crown of Ash, every 4th
+champion: 5.1 rounds, 95.8% won, 9.7 choices a battle (was 9.0). Whole roster (287 champions, one run each): 94.8% won,
+boss fights 5.8 rounds, elites 6.0, encounters 4.9. More enemy Power was tried in earlier rounds and only made fights
+shorter; Nexus alone adds about a third of a round without sponge fights because the overflow only starts past the
+threat top.

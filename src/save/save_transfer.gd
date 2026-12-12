@@ -28,7 +28,7 @@ const PROFILE_DICTS = ["adventures", "champions", "relics", "loadouts", "relic_b
 	"constellations", "active_constellation", "duplicates", "heat", "journeys", "modes", "relic_ranks", "secrets",
 	"signature_off", "tournament", "tutorials", "goals", "marks", "cosmetics", "vault", "prestige", "treasure_levels", "treasure_pick",
 	"level_currencies"]
-const PROFILE_LISTS = ["treasury"]
+const PROFILE_LISTS = ["treasury", "new_champions", "unlock_kept"]
 
 # ---------- export ----------
 # Everything saved for one profile, ready for to_text()/to_code(). Returns {} when the profile has no save.

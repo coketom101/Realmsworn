@@ -15,6 +15,7 @@ const Prestige = preload("res://src/progression/prestige.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const Pets = preload("res://src/progression/pets.gd")
 const TestBench = preload("res://src/progression/test_bench.gd")
+const UnlockLadder = preload("res://src/progression/unlock_ladder.gd")
 var db
 var profile
 
@@ -565,8 +566,9 @@ func why_locked(champ_id):
 	if req.is_empty() or profile.get("sandbox", false):
 		return ""
 	var adv = profile["adventures"]
-	if adv["won"] < int(req.get("adventures_won", 0)):
-		return "Win %d adventure(s) to unlock." % int(req["adventures_won"])
+	var need = unlock_wins(champ_id)
+	if adv["won"] < need and not profile.get("unlock_kept", []).has(champ_id):
+		return "Win %d adventure(s) to unlock." % need
 	for champ in req.get("champion_level", {}):
 		if level(champ) < int(req["champion_level"][champ]):
 			return "Reach level %d with %s to unlock." % [int(req["champion_level"][champ]), db.champions[champ]["name"]]
@@ -574,6 +576,52 @@ func why_locked(champ_id):
 
 func is_unlocked(champ_id):
 	return why_locked(champ_id) == ""
+
+# Adventures won that open a champion: its own "adventures_won", or under the unlock ladder (engagement round 12,
+# src/progression/unlock_ladder.gd) its region or set's step when its own unlock asks for wins only.
+func unlock_wins(champ_id) -> int:
+	var champ = db.champions.get(champ_id, {})
+	var req = champ.get("unlock", {})
+	if typeof(req) != TYPE_DICTIONARY:
+		return 0
+	var own = int(req.get("adventures_won", 0))
+	if not ladder_on() or req.keys() != ["adventures_won"]:
+		return own
+	var step = UnlockLadder.wins_for(champ)
+	return own if step < 0 else max(own, step)
+
+func ladder_on() -> bool:
+	return str(profile.get("unlock_ladder", "")) == "on" and not profile.get("sandbox", false)
+
+# Called once at load: profiles that have won 2 or more adventures keep the old rules (everything already open);
+# newer ones climb the ladder, and champions they could already pick stay open (profile "unlock_kept").
+func start_ladder() -> void:
+	if profile.has("unlock_ladder") or profile.get("sandbox", false):
+		return
+	var won = int(profile.get("adventures", {}).get("won", 0))
+	if won >= 2:
+		profile["unlock_ladder"] = "old"
+		return
+	var kept = []
+	if won > 0:
+		for id in db.champions:
+			if is_unlocked(id):
+				kept.append(id)
+	profile["unlock_ladder"] = "on"
+	var own = kept.filter(func(id): return unlock_wins(id) > won)
+	if not own.is_empty():
+		profile["unlock_kept"] = own
+
+# Champions opened by wins that the player has not looked at yet (the NEW mark); seen_champion clears one.
+func new_champions() -> Array:
+	var list = profile.get("new_champions", [])
+	return list if typeof(list) == TYPE_ARRAY else []
+
+func seen_champion(champ_id) -> void:
+	var list = new_champions()
+	if list.has(champ_id):
+		list.erase(champ_id)
+		profile["new_champions"] = list
 
 # Adventures can need wins or finished adventures: "unlock": {"adventures_won": n, "completed": [adventure ids]}.
 func why_adventure_locked(adv_id):
@@ -1092,6 +1140,7 @@ func equipped_relics(champ_id):
 func apply_run(run_state):
 	var champ = run_state.get("champion_id", "")
 	var won = run_state["status"] == "won"
+	var open_before = unlocked_now()
 	var adv = profile["adventures"]
 	if won:
 		adv["won"] += 1
@@ -1228,7 +1277,67 @@ func apply_run(run_state):
 				paid[name] = amount
 		rr["rewards"] = paid
 		result["records"] = rr
+	# What this run opened (champions and adventures that need wins), and the next thing more wins open (engagement
+	# round 12: unlocks used to happen with no word on the results page).
+	var open_after = unlocked_now()
+	var opened = {}
+	for kind in open_after:
+		var fresh = open_after[kind].filter(func(id): return not open_before[kind].has(id))
+		if not fresh.is_empty():
+			opened[kind] = fresh
+	if not opened.is_empty():
+		result["unlocked"] = opened
+		var fresh_list = new_champions()
+		for id in opened.get("champions", []):
+			if not fresh_list.has(id):
+				fresh_list.append(id)
+		profile["new_champions"] = fresh_list
+	var next = next_unlock()
+	if not next.is_empty():
+		result["next_unlock"] = next
 	return result
+
+# Champions and adventures open now: {"champions": [ids], "adventures": [ids]} (sandbox profiles: everything).
+func unlocked_now() -> Dictionary:
+	var out = {"champions": [], "adventures": []}
+	for id in db.champions:
+		if is_unlocked(id):
+			out["champions"].append(id)
+	for id in db.adventures:
+		if why_adventure_locked(id) == "":
+			out["adventures"].append(id)
+	return out
+
+# The next step of the win ladder: {"wins": adventures still to win, "champions": [ids], "adventures": [ids]} opened
+# by the smallest adventures_won requirement above what the profile has won ({} when nothing is left to open that
+# way). Adventures that also need another one finished count only when that one is done.
+func next_unlock() -> Dictionary:
+	if profile.get("sandbox", false):
+		return {}
+	var won = int(profile["adventures"]["won"])
+	var best = -1
+	var found = {"champions": [], "adventures": []}
+	for kind in ["champions", "adventures"]:
+		var table = db.champions if kind == "champions" else db.adventures
+		for id in table:
+			var req = table[id].get("unlock", {})
+			if typeof(req) != TYPE_DICTIONARY:
+				continue
+			var need = unlock_wins(id) if kind == "champions" else int(req.get("adventures_won", 0))
+			if kind == "champions" and profile.get("unlock_kept", []).has(id):
+				continue
+			if need <= won or not req.get("champion_level", {}).is_empty():
+				continue
+			if kind == "adventures" and req.get("completed", []).any(func(o): return int(profile["adventures"]["completed"].get(o, 0)) <= 0):
+				continue
+			if best == -1 or need < best:
+				best = need
+				found = {"champions": [], "adventures": []}
+			if need == best:
+				found[kind].append(id)
+	if best == -1:
+		return {}
+	return {"wins": best - won, "champions": found["champions"], "adventures": found["adventures"]}
 
 # Records secret bosses beaten (profile "secrets") and the highest curse heat won per adventure or mode (profile "heat").
 func _record_extras(run_state, won):

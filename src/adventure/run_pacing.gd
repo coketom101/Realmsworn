@@ -30,6 +30,12 @@ static func recovery_amount(adv: Dictionary, nexus: int, max_nexus: int) -> int:
 
 # ---------- openings ----------
 const OPENING_TUNING = 7
+# Playable openings (enemy rules 9, engagement round 13): your opening hand in adventures always holds a card you can
+# play in round 1 (Combat side config "open_play"). Boosted presets only (Balanced is tuned on its own), not guided
+# runs, which deal fixed hands.
+const PLAYABLE_OPEN_TUNING = 9
+static func playable_open(run) -> bool:
+	return run.enemy_tuning() >= PLAYABLE_OPEN_TUNING and not run.state.has("guided") and RunPressure.boosted(run)
 const NORMAL_HAND = 4
 # Difficulty -> [[battles won before this one is below, opening cards], ...]; past the list the normal four.
 const OPENINGS = {1: [[1, 2], [3, 3]], 2: [[2, 3]]}
@@ -171,3 +177,4 @@ static func _take(n: Dictionary, other: Dictionary):
 	n["pooled"] = true
 
 const Rng = preload("res://src/engine/rng.gd")
+const RunPressure = preload("res://src/adventure/run_pressure.gd")

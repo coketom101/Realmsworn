@@ -310,6 +310,23 @@ static func stop_preview(screens, n, can_go) -> Control:
 	details.add_theme_font_size_override("font_size", UITheme.fs(14))
 	details.add_theme_color_override("font_color", UITheme.DIM)
 	inside.add_child(details)
+	# a few of the cards they play (UI pass 66: the panel's lower half was empty glass), to open full size
+	var foe = screens.run().foes().playable(n.get("enemy", {})) if previews(n) and screens.run() != null else {}
+	var picks = key_cards(screens.db(), enemy_cards(screens.db(), foe))
+	if not picks.is_empty():
+		var cap2 = Label.new()
+		cap2.text = "CARDS THEY PLAY"
+		UITheme.caption(cap2)
+		inside.add_child(cap2)
+		var crow = HBoxContainer.new()
+		crow.name = "StopEnemyCards"
+		crow.add_theme_constant_override("separation", 8)
+		inside.add_child(crow)
+		var cw = floor((w - 28.0 - 8.0 * (KEY_CARDS - 1)) / KEY_CARDS)
+		for cid in picks:
+			var info = screens.ui._card_info(cid)
+			var c = screens.ui._card_widget(crow, info, "none", Vector2(cw, round(cw * 1.4)), true, func(): screens.ui.open_card_zoom(info), "")
+			c.set_meta("zoom_card", cid)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
@@ -443,6 +460,27 @@ static func toggle_trial(screens, id):
 		run.take_trial(id)
 	screens.ui.save_run()
 	screens.open_stop_preview(id)
+
+# The cards that stand for an enemy's deck in its stop panel: champions first, then the ones it holds most copies
+# of, the costlier first; each once, at most `most`.
+const KEY_CARDS = 4
+static func key_cards(db, ids, most := KEY_CARDS) -> Array:
+	var count = {}
+	for id in ids:
+		if db.cards.has(id):
+			count[id] = int(count.get(id, 0)) + 1
+	var keys = count.keys()
+	keys.sort_custom(func(a, b):
+		var ca = 1 if db.cards[a].get("champion", false) else 0
+		var cb = 1 if db.cards[b].get("champion", false) else 0
+		if ca != cb:
+			return ca > cb
+		if count[a] != count[b]:
+			return count[a] > count[b]
+		if int(db.cards[a].get("cost", 0)) != int(db.cards[b].get("cost", 0)):
+			return int(db.cards[a].get("cost", 0)) > int(db.cards[b].get("cost", 0))
+		return str(a) < str(b))
+	return keys.slice(0, most)
 
 # The card ids of an enemy's deck (inline list, counts, or a named deck), repeats included.
 static func enemy_cards(db, foe) -> Array:

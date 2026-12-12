@@ -190,9 +190,17 @@ func test_nightmare_bosses_hit_harder():
 func test_plain_fights_on_harder_roads_start_with_another_gem():
 	var first = _run("base:adv_ashen_road")
 	check(float(first.adventure().get("difficulty", 1)) < RunPressure.ROAD_ENCOUNTER["from"], "the 1-star road is below the line")
+	check(RunPressure.first_road(first), "the 1-star road is a first road")
 	_enter(first, _first(first, "encounter"))
-	var early = int(first.encounter_config()["enemy"].get("gems", 1))
-	first.state["stats"]["wins"] = RunPressure.ENCOUNTER_AFTER
-	var later = int(first.encounter_config()["enemy"].get("gems", 1))
-	check(later == early + RunPressure.ENCOUNTER_GEMS, "a 1-star road's later encounters get only the plain extra gem (%d -> %d)" % [early, later])
+	var early = first.encounter_config()["enemy"]
+	first.state["stats"]["wins"] = RunPressure.ENCOUNTER_AFTER + 3
+	var later = first.encounter_config()["enemy"]
+	check(int(later.get("gems", 1)) == int(early.get("gems", 1)), "a first road's later encounters get no extra gems (%d -> %d)" % [int(early.get("gems", 1)), int(later.get("gems", 1))])
+	check(not later.has("ai_floor"), "and keep the player's AI level")
+	check(float(later.get("power_mult", {}).get("unit_power", 1.0)) > 1.0, "but still hit a little harder")
+	var boss = _first(first, "boss")
+	_enter(first, boss)
+	check(str(first.encounter_config()["enemy"].get("ai_floor", "")) == "normal", "a first road's boss still plays at least Normal")
+	var mid = _run()
+	check(not RunPressure.first_road(mid), "a 3-star road is not")
 	completed = true

@@ -3,7 +3,8 @@
   "common_args": ["enemy_ai=easy", "dials=power_fantasy", "bonds", "treasure=fit", "spread"],
   "scenarios": [
     {"id": "new", "name": "New player, 1-star road", "adventure": "base:adv_ashen_road", "args": ["level=1"], "sample": 4,
-     "targets": {"all": {"win_rate": [85, 98], "round": [5, 8]}, "boss": {"low": [45, 80], "under50": [10, 45], "under25": [0, 12]}, "encounter": {"low": [65, 92]}}},
+     "note": "A new player's first road: plain fights stay gentle (RunPressure.first_road, engagement round 8: level 1 has no revive), so its encounter low point may sit up to 96%.",
+     "targets": {"all": {"win_rate": [85, 98], "round": [5, 8]}, "boss": {"low": [45, 80], "under50": [8, 45], "under25": [0, 12]}, "encounter": {"low": [65, 96]}}},
     {"id": "early", "name": "Early, 2-star road", "adventure": "base:adv_frostmere", "args": ["level=8", "stars=1"], "sample": 4,
      "targets": {"all": {"win_rate": [85, 98], "round": [5, 8]}, "boss": {"low": [45, 80], "under50": [10, 45], "under25": [0, 12]}, "encounter": {"low": [65, 92]}}},
     {"id": "mid", "name": "Mid, 3-star road", "adventure": "base:adv_undercity", "args": ["level=15", "stars=3"], "sample": 4,

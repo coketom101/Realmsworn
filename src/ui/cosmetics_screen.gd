@@ -12,6 +12,15 @@ const Pets = preload("res://src/progression/pets.gd")
 var ui
 var fresh = []     # cosmetics unlocked since you last opened the screen (shown as NEW; tests read it)
 var tiles = {}     # id -> its Wear button (tests press them)
+var tile_w = TILE_W   # tiles share out the row (UI pass 50: fixed 196 px tiles left a third of an upright row empty)
+const TILE_W = 196.0
+const TILE_GAP = 12.0
+const SCROLL_BAR = 20.0
+
+# The width of each tile so a whole number of them fills `room` (never under TILE_W).
+static func fit_tile(room: float) -> float:
+	var n = max(1, int(floor((room + TILE_GAP) / (TILE_W + TILE_GAP))))
+	return max(TILE_W, floor((room - TILE_GAP * (n - 1)) / n))
 
 func _init(main_ui):
 	ui = main_ui
@@ -22,6 +31,7 @@ func show(page):
 	cos.mark_seen()
 	ui.save_profile()
 	tiles = {}
+	tile_w = fit_tile(ui.menus.page_w() - SCROLL_BAR)
 	var counts = cos.owned_count()
 	ui._add_label(page, "%d of %d unlocked. Achievements unlock new looks; they show in every battle against the AI." % [counts[0], counts[1]], 13, UITheme.DIM)
 	var scroll = ScrollContainer.new()
@@ -38,8 +48,8 @@ func show(page):
 			_pets_row(body, cos)
 			continue
 		var flow = HFlowContainer.new()
-		flow.add_theme_constant_override("h_separation", 12)
-		flow.add_theme_constant_override("v_separation", 12)
+		flow.add_theme_constant_override("h_separation", int(TILE_GAP))
+		flow.add_theme_constant_override("v_separation", int(TILE_GAP))
 		body.add_child(flow)
 		for id in cos.in_slot(slot):
 			_tile(flow, cos, id)
@@ -72,13 +82,14 @@ func _tile(flow, cos, id):
 	if worn:
 		sb.border_color = UITheme.GOLD_BRIGHT
 	panel.add_theme_stylebox_override("panel", sb)
-	panel.custom_minimum_size = Vector2(196, 0)
+	panel.custom_minimum_size = Vector2(tile_w, 0)
+	var inner = tile_w - sb.get_minimum_size().x   # the parts inside stay within the tile's own padding
 	flow.add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	panel.add_child(v)
 	var holder = CenterContainer.new()
-	holder.custom_minimum_size = Vector2(180, 132)
+	holder.custom_minimum_size = Vector2(inner, 132)
 	v.add_child(holder)
 	holder.add_child(preview(item))
 	if not owned:
@@ -92,15 +103,15 @@ func _tile(flow, cos, id):
 		UITheme.heading(ui._add_label(head, "NEW", 11), 11, UITheme.GOLD_BRIGHT, 2, 800)
 	var t = ui._add_label(v, str(item.get("text", "")), 12, UITheme.DIM)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	t.custom_minimum_size.x = 180
+	t.custom_minimum_size.x = inner
 	var perk = Pets.perk_line(ui.db, str(item.get("look", {}).get("perk", ""))) if item["slot"] == "pet" else ""
 	if perk != "":   # a pet's small adventure perk
 		var pl = ui._add_label(v, "In adventures: " + perk, 12, UITheme.GOLD)
 		pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		pl.custom_minimum_size.x = 180
+		pl.custom_minimum_size.x = inner
 	var u = ui._add_label(v, cos.unlock_text(id), 11, UITheme.GOOD if owned else UITheme.FAINT)
 	u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	u.custom_minimum_size.x = 180
+	u.custom_minimum_size.x = inner
 	var b = ui._add_button(v, "Wearing" if worn else ("Wear" if owned else "Locked"), wear.bind(id))
 	b.disabled = worn or not owned
 	if owned and not worn:

@@ -4790,3 +4790,10 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - PC reward cards: the item a unit arrives with sits on a dark plate edged in its rarity colour (`RewardItemPlate`),
   12 px under the card, so its words read over any painted background and no longer touch the card's stat gems.
   Phones keep the plain name line. scroll_check of every reward page 0 problems at 1280x800 and 1920x1080.
+
+## UI pass toward 10, part 50 (2026-12-12)
+- Cosmetics: tiles share out the row (CosmeticsScreen.fit_tile: as many 196 px tiles as fit, then widened to fill);
+  upright phones showed two 196 px tiles and a third of the row empty, PC a part-empty last column.
+- Upright support champion reward: the columns (one a row) take the page's width instead of 330 px in the middle.
+- Tried: sideways reward cards bigger by trimming SIDEWAYS_PHONE_REST; scroll_check showed ~17 px OVER, reverted.
+  Tests tests/suites/ui_pass_50.gd; scroll_check 0 problems in 4 layouts for cosmetics and support pages.

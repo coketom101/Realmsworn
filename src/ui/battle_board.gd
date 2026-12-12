@@ -650,7 +650,13 @@ func _fill_hand(box):
 			w.add_child(Main.TableMoments.SwapMark.new())   # a clear mark on each card going back
 		if edge_marks and (i == 0 or i == n - 1):
 			w.add_child(ui._edge_mark(card_size, i == 0))   # Edgeplay: these two are the edges of your hand
-		if ui.game.phase != "mulligan" and not (Main.UITheme.upright and step >= card_size.x * 0.8) and not ui.lanes_folded:
+		var spines = Main.UITheme.upright and ui.game.phase != "mulligan" and step < card_size.x * Main.HandPeek.SPINE_BELOW
+		if spines:
+			# a crowded upright hand shows whole cards, but each one's name is under the next: the name runs up the
+			# strip that shows, like a book's spine (UI pass 25; the last card shows its own name)
+			if i < n - 1:
+				w.add_child(Main.HandPeek.new().setup(info, card_size, step + 4.0, true))
+		elif ui.game.phase != "mulligan" and not (Main.UITheme.upright and step >= card_size.x * 0.8) and not ui.lanes_folded:
 			# the part above the screen's edge names the card (hidden while it is lifted and shows whole); the
 			# upright hand shows whole, so only a crowded one (cards mostly under the next) gets the name ribbons, and
 			# the sideways phone hand shows whole while the lanes are folded (UI pass 9)

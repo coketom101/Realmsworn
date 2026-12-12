@@ -16,10 +16,16 @@ const KIND_COLOURS = {"burst": Color("#ffb54a"), "fast": Color("#b88cff"), "slow
 
 var info = {}
 var room = 0.0   # width of the card not covered by the next card in the hand (the whole card for the last one)
+var spine = false   # the name runs up the uncovered strip instead (a crowded upright hand that shows whole cards)
+const SPINE_BELOW = 0.6   # a hand step under this share of the card width gets spines
+const SPINE_W = 22.0
+const SPINE_TOP = 0.30    # the spine runs from here (under the cost gem and the picture's top) ...
+const SPINE_END = 0.94    # ... to here, as shares of the card's height
 
-func setup(card_info: Dictionary, card_size: Vector2, open_w = -1.0):
+func setup(card_info: Dictionary, card_size: Vector2, open_w = -1.0, as_spine = false):
 	name = "HandPeek"
 	info = card_info
+	spine = as_spine
 	room = card_size.x if open_w <= 0.0 else min(card_size.x, float(open_w))
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	position = Vector2.ZERO
@@ -51,12 +57,18 @@ func own_name_shows() -> bool:
 	var bottom = card.get_global_transform() * Vector2(card.size.x / 2.0, float(astral["name_y"]) + card.size.y * 0.04)
 	return bottom.y < get_viewport_rect().size.y - 2.0
 
+func spine_rect() -> Rect2:
+	return Rect2(room - 4.0 - SPINE_W, size.y * SPINE_TOP, SPINE_W, size.y * (SPINE_END - SPINE_TOP))
+
 func _draw():
-	if own_name_shows():
-		return
 	var font = UITheme.display(700, 0)
 	if font == null:
 		font = get_theme_default_font()
+	if spine:
+		_draw_spine(font)
+		return
+	if own_name_shows():
+		return
 	var r = ribbon_rect()
 	var kind = kind_of(info)
 	var tint = KIND_COLOURS.get(kind, Color())
@@ -104,6 +116,31 @@ func _draw():
 		draw_string(font, Vector2(x, y), p, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, pcol)
 		draw_line(Vector2(x + pw + gap / 2, pill.position.y + 5), Vector2(x + pw + gap / 2, pill.end.y - 5), Color(1, 1, 1, 0.35), 1.0)
 		draw_string(font, Vector2(x + pw + gap, y), h, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, hcol)
+
+# The spine: a dark band down the right of the strip that shows, in the card kind's colour, with the name reading
+# upwards (shrunk to fit the band's length, else cut with "…").
+func _draw_spine(font: Font):
+	var r = spine_rect()
+	if r.size.x <= 4.0 or r.size.y <= 20.0:
+		return
+	var kind = kind_of(info)
+	var tint = UITheme.GOLD if kind == "unit" else KIND_COLOURS.get(kind, UITheme.GOLD)
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.02, 0.03, 0.08, 0.86) if kind == "unit" else Color(tint.darkened(0.66), 0.92)
+	sb.border_color = Color(tint, 0.7)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(4)
+	draw_style_box(sb, r)
+	var fitted = fit_name(font, str(info.get("name", "")).to_upper(), r.size.y - 12.0)
+	var fs = int(fitted[1])
+	var tw = font.get_string_size(fitted[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	# turn the canvas a quarter left about the band's centre and write along it
+	var c = r.get_center()
+	draw_set_transform(c, -PI / 2.0, Vector2.ONE)
+	var at = Vector2(-tw / 2.0, font.get_ascent(fs) * 0.36)
+	draw_string_outline(font, at, fitted[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0, 0, 0, 0.9))
+	draw_string(font, at, fitted[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.99, 0.96, 0.88))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 # What the card is, for the ribbon: "unit" (units and champions), "burst"/"fast"/"slow"/"focus" (spells),
 # "equipment" or "landmark".

@@ -4621,3 +4621,6 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - End-of-run page on phones: the rewards list is as tall as its lines there too (XpResults.list_height takes the layout: PC, sideways, upright, where both columns stack above it); the tag column is 156 px so WEEKLY CACHE no longer pushes its text out of line. scroll_check xp_results PC, sideways and upright: 0 problems.
 - Side lists (SideNav): an entry may carry `badge` (a count): drawn as a small gold disc at the row's right end (SideNav.Badge); the upright strips keep "(n new)" in the words. Collection's Cosmetics uses it ("COSMETICS (11 N..." was cut on phones).
 - Battles > Runs says "1 power", not "1 powers".
+
+## UI pass toward 10, part 25 (2026-12-12)
+- Crowded upright hand: with seven cards on a 600 px page each card's name lay under the next ("CINI", "OATHB"). When the step is under HandPeek.SPINE_BELOW of a card's width, every card but the last carries a spine: a band down the right of the strip that shows, in its kind's colour, with the name reading upwards (HandPeek spine mode, battle_board._fill_hand). Tests tests/suites/hand_spines.gd; battle_fit_check and hand_drag_check upright: 0 failures.

@@ -183,3 +183,15 @@ func test_a_tap_that_only_picks_never_cuts_the_board():
 	check(not ui.refresh_held, "a stale held redraw is dropped")
 	ui.free()
 	completed = true
+
+func test_screens_crossfade_only_in_the_running_game():
+	var ui = make_ui(32)
+	check(not ui._crossfades(), "tests and tools keep the old page handling")
+	ui.crossfade_live = true
+	check(not ui._crossfades(), "outside the scene tree there is nothing to fade")
+	var old = ui.screen_root.get_children()
+	ui.menus.show_champions()
+	check(old.all(func(n): return n.is_queued_for_deletion()), "the old page is freed as before")
+	check(not ui.has_node("LeavingPage"), "no fading copy of it")
+	ui.free()
+	completed = true

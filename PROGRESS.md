@@ -4762,6 +4762,12 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   animations. Unit drags still redraw at once (the dropped unit must not snap back). A refused card buzzes at once
   and its plate shows after the redraw (refuse_card(i, sound)).
 - tools/refuse_shot.gd takes `phone` (sideways 2400x1080 and upright 1080x2400 checked: the plate sits over the card).
+- Screens crossfade: on a move to another screen the old page fades out over the arriving one (main._fade_out_page,
+  LEAVE_TIME 0.18 s; a LeavingPage veil above screen_root with mouse/focus_behavior_recursive DISABLED and
+  PROCESS_MODE_DISABLED) instead of vanishing while the new page rose from black. Same-screen redraws (battle moves)
+  free the page at once as before. Only in the running game (main.crossfade_live, null = owns_window()), so tests
+  and tools see the old behaviour; tools/monkey.gd skips nodes that can't process. Monkey 3 x 600 steps with it
+  forced on: 0 errors.
 
 ## UI pass toward 10, part 48 (2026-12-12)
 - Two lines of words beside a button wrapped one letter a line down the page (no width in their HBox): Settings >

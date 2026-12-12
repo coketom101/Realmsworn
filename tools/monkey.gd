@@ -208,8 +208,8 @@ func _buttons():
 func _walk(n, out):
 	if n is CanvasItem and not n.visible:
 		return
-	if n is Window:
-		return
+	if n is Window or (n is Node and not n.can_process()):
+		return   # (a page fading out after a screen change: main._fade_out_page)
 	if n is BaseButton and not n.disabled and n.is_visible_in_tree():
 		var t = (n.text if "text" in n else "").to_lower()
 		var skip = false

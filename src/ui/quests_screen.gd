@@ -92,6 +92,15 @@ func show_quests():
 # Under the quests: the account achievements closest to done (ready to claim first), so the page shows what to go
 # for next instead of empty space (UI review 2026-12-11), with a way to the full list.
 const NEAR_COUNT = 6
+# How many to show in `columns` columns: whole rows only (UI pass 29: 6 in 4 columns left half a row empty), and a
+# third row on a PC window 1000+ tall (`page_h`), where two rows left a quarter of the page bare.
+static func near_count(columns: int, page_h: float, phone: bool) -> int:
+	var cols = max(1, columns)
+	var rows = int(ceil(float(NEAR_COUNT) / cols))
+	if not phone and page_h >= 1000.0:
+		rows = max(rows, 3)
+	return cols * rows
+
 func _near_achievements(page, g, now):
 	var list = g.achievements("account").filter(func(id): return not g.is_claimed(id))
 	if list.is_empty():
@@ -122,7 +131,7 @@ func _near_achievements(page, g, now):
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 10)
 	box.add_child(grid)
-	for id in list.slice(0, NEAR_COUNT):
+	for id in list.slice(0, near_count(grid.columns, host.ui.size.y if host.ui.is_inside_tree() else 0.0, Host.UITheme.phone_pages)):
 		var cell = host._panel(grid, Vector2(390, 0))
 		cell.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_quest_row(cell, id, now)

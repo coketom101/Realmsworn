@@ -4638,3 +4638,8 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 
 ## UI pass toward 10, part 28 (2026-12-12)
 - One of a counted reward reads in the singular ("1 Nova crystal", "1 star crystal"): UITheme.counted, used by the quest reward lines and tooltips and the end-of-run REWARDS line (AdventureScreens._bundle_text). Tests tests/suites/counted_words.gd.
+
+## UI pass toward 10, part 29 (2026-12-12)
+- Event, healer and trader scenes: the story panel no longer repeats the painting that already fills the page behind it (PC drew the same scene twice); the backdrop shows brighter (SceneBackdrop.DIM 0.5 -> 0.72) with a soft shade towards the right where the panel stands on wide pages, and a thin gold line sits under the stop's name.
+- Quests: "close to done" fills whole rows (QuestsScreen.near_count; 6 in 4 columns left half a row empty) and takes a third row on a PC window 1000+ tall (a quarter of a 1080p page was bare). scroll_check event/healer_stop/quests on PC, sideways and upright: 0 problems. Tests tests/suites/near_achievements.gd.
+- Reward choices on a big PC page: cards, powers and relics may grow to 1.75x (RewardFeel.GROW_MAX, was 1.45; at 1080p a third of the height was spare) and a unit's item line grows with its card (up to 1.35x, PC only). scroll_check reward/power_reward/relic_reward/item_reward/midboss_reward at 1280x800, 1920x1080, sideways and upright: 0 problems; reward_tap_check touch phone 0 failures.

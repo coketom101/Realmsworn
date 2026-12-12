@@ -6,7 +6,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 
-const DIM = 0.5          # how bright the scene shows behind the page
+const DIM = 0.72         # how bright the scene shows behind the page (0.5 until UI pass 29, when the panel still repeated it)
 const DRIFT = 0.06       # how much closer it drifts over DRIFT_TIME with full effects
 const DRIFT_TIME = 24.0
 
@@ -68,6 +68,15 @@ class SceneBackdrop extends Control:
 		# shade to the top (under the title bar) and the bottom, so the page's words stay readable
 		_shade(Rect2(r.position, Vector2(r.size.x, r.size.y * 0.2)), Color(0, 0, 0, 0.45), Color(0, 0, 0, 0))
 		_shade(Rect2(Vector2(r.position.x, r.end.y - r.size.y * 0.45), Vector2(r.size.x, r.size.y * 0.45)), Color(0, 0, 0.02, 0), Color(0, 0, 0.02, 0.6))
+		# a soft shade towards the right edge, where the story panel stands on wide pages
+		if r.size.x > r.size.y:
+			var w = r.size.x * 0.4
+			_shade_side(Rect2(Vector2(r.end.x - w, r.position.y), Vector2(w, r.size.y)), Color(0, 0, 0.02, 0), Color(0, 0, 0.02, 0.5))
+
+	# A rectangle shaded from `left` colour to `right` colour.
+	func _shade_side(rect: Rect2, left: Color, right: Color):
+		var pts = PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)])
+		draw_polygon(pts, PackedColorArray([left, right, right, left]))
 
 	# A rectangle shaded from `top` colour to `bottom` colour.
 	func _shade(rect: Rect2, top: Color, bottom: Color):

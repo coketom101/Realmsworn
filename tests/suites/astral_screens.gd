@@ -99,8 +99,13 @@ func test_event_healer_and_defeat_scene_art():
 	ui.show_run()
 	ui.adventure_ui._on_node(ev["id"])
 	check(ui.run.state["status"] == "event", "the event opens")
-	var art = ui.screen_root.find_child("SceneArt", true, false)
-	check(art != null and str(art.info.get("art_file", "")).ends_with("scenes/wayside_shrine.jpg"), "the event shows its painted scene")
+	# the scene fills the page behind the story panel (UI pass 29: the panel no longer repeats it)
+	var art = null
+	for c in ui.screen_root.get_children():
+		if c.get("art_file") != null:
+			art = c
+	check(art != null and str(art.art_file).ends_with("scenes/wayside_shrine.jpg"), "the event shows its painted scene")
+	check(ui.screen_root.find_child("SceneArt", true, false) == null, "the story panel does not repeat the scene")
 	completed = true
 
 func test_champion_page_hero_banner():

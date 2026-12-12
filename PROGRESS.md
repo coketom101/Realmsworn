@@ -4655,3 +4655,4 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 
 ## UI pass toward 10, part 33 (2026-12-12)
 - Champion page Starting Deck: the deck's mana curve under the cards (src/ui/mana_curve.gd: one bar a cost 0 to 7+, units gold and other cards blue, counts above, the cost in a mana gem; 200 px tall on PC, 130 on phones). Two rows of cards left the lower half of a big page bare. scroll_check champion_deck at 1280x800, 1920x1080, sideways and upright: 0 problems. Tests in tests/suites/starting_deck_view.gd.
+- Upright Battles > Runs (pass 34): the run totals and Clear sit on a line of their own under the filters, and the champion picker is 150 wide there (the flow left "Abandoned" and "Clear" alone on two more lines).

@@ -4,6 +4,7 @@ extends RefCounted
 # MenuScreens loads it on first use and forwards its public calls here. `host` is the MenuScreens, `ui` the running
 # main.gd; MenuScreens' constants and inner classes are read as Host.<NAME>.
 const Host = preload("res://src/ui/menu_screens.gd")
+const CardRefs = preload("res://src/ui/card_refs.gd")
 
 var ui
 var host:
@@ -79,7 +80,7 @@ func show_constellation(champ_id, back_to = null):
 	# the star details: picture, words, cost and the unlock button
 	var detail_panel = PanelContainer.new()
 	detail_panel.name = "StarDetails"
-	detail_panel.custom_minimum_size = Vector2(330, 0) if not upright else Vector2(0, 330)
+	detail_panel.custom_minimum_size = Vector2(DETAIL_W_WIDE if big_details() and ui._content_w() >= 1500 else 330, 0) if not upright else Vector2(0, 330)
 	detail_panel.add_theme_stylebox_override("panel", Host.UITheme.glass())
 	detail_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL if not upright else Control.SIZE_FILL
 	var side = VBoxContainer.new()   # the Prestige button (when there is one) sits over the star details
@@ -139,6 +140,76 @@ func _fill_star_details(box, champ_id, const_id, n, chosen):
 	if n.is_empty():
 		ui._add_label(box, "Choose a star to see what it does.", 14, Host.UITheme.DIM)
 		return
+	if big_details():
+		_big_star_details(box, const_id, n, chosen)
+	else:
+		_star_head(box, n)
+	var scroll = ScrollContainer.new()
+	scroll.name = "StarText"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var text = ui._add_label(scroll, _star_text(const_id, n, not chosen).trim_prefix(str(n["name"])).strip_edges(), 15 if big_details() else 14)
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if big_details():
+		_star_cards(box, n)
+	_star_action(box, champ_id, const_id, n, chosen)
+
+# PC (UI pass 41): the star details as a side panel of their own, the star's picture big and centred, its place
+# ("1 STAR") over its name, and the cards it makes as small cards under the words (the panel was mostly empty).
+const DETAIL_W_WIDE = 380
+const BIG_PICTURE = 168.0
+const STAR_CARD = Vector2(84, 118)
+
+func big_details() -> bool:
+	return not Host.UITheme.phone_pages
+
+func _big_star_details(box, const_id, n, chosen):
+	var pic = star_picture(n, 224)
+	if pic != null:
+		var mid = CenterContainer.new()
+		box.add_child(mid)
+		var tr = TextureRect.new()
+		tr.name = "StarPicture"
+		tr.texture = pic
+		tr.custom_minimum_size = Vector2(BIG_PICTURE, BIG_PICTURE)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		mid.add_child(tr)
+	var parts = str(n["name"]).split(": ", true, 1)
+	if parts.size() > 1:
+		var place = ui._add_label(box, parts[0].to_upper(), 12)
+		Host.UITheme.heading(place, 12, Host.UITheme.GOLD, 3, 700)
+		place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var title = ui._add_label(box, parts[-1], 20)
+	title.name = "StarTitle"
+	Host.UITheme.heading(title, 20, Host.UITheme.GOLD_BRIGHT, 1, 700)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var rule = ColorRect.new()
+	rule.color = Color(Host.UITheme.GOLD, 0.35)
+	rule.custom_minimum_size = Vector2(0, 1)
+	box.add_child(rule)
+
+# The cards a star makes, summons or names (CardRefs), as small cards to click open.
+func _star_cards(box, n):
+	var ids = CardRefs.cards(host.db(), n).filter(func(x): return host.db().cards.has(x)).slice(0, 4)
+	if ids.is_empty():
+		return
+	Host.UITheme.caption(ui._add_label(box, "CARDS IT BRINGS", 12))
+	var flow = HFlowContainer.new()
+	flow.name = "StarCards"
+	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("v_separation", 8)
+	box.add_child(flow)
+	for cid in ids:
+		var info = ui._card_info(cid)
+		var w = ui._card_widget(flow, info, "none", STAR_CARD, true, func(): ui.open_card_zoom(info), "")
+		w.set_meta("zoom_card", cid)
+		w.tooltip_text = Host.CardView.card_info(host.db(), cid)
+
+func _star_head(box, n):
 	var head = HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
 	box.add_child(head)
@@ -154,14 +225,8 @@ func _fill_star_details(box, champ_id, const_id, n, chosen):
 	var title = ui._add_label(head, str(n["name"]), 17, Host.UITheme.GOLD_BRIGHT)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var scroll = ScrollContainer.new()
-	scroll.name = "StarText"
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
-	var text = ui._add_label(scroll, _star_text(const_id, n, not chosen).trim_prefix(str(n["name"])).strip_edges(), 14)
-	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+func _star_action(box, champ_id, const_id, n, chosen):
 	if not chosen:
 		return
 	var why = host.prog().why_cannot_unlock(const_id, n["id"])
@@ -177,13 +242,13 @@ func _fill_star_details(box, champ_id, const_id, n, chosen):
 		go.tooltip_text = why
 
 # The picture of a star's power (the first power it gives that has one), or null: the map and the Stars tab show it.
-func star_picture(n) -> Variant:
+func star_picture(n, px = 100) -> Variant:
 	for src in Host.StarEffects.picture_source(n.get("effect", {})):
 		var path = Host.ArtFolder.find(src[0], src[1])
 		if path != "":
 			# a thumbnail (star pictures show at 100 px or less): decoded once, then read from user://art_thumbs, so a
 			# constellation of 11+ stars no longer decodes every full-size picture each time it opens
-			var tex = ui.CardWidget.card_texture(path, 100)
+			var tex = ui.CardWidget.card_texture(path, px)
 			if tex != null:
 				return tex
 	return null

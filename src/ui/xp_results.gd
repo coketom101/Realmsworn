@@ -159,10 +159,14 @@ static func show(ui):
 	# what the run paid, in a list of its own that scrolls when long (2.6 playtest, Thomas: two victory pages at
 	# the end, the new one and the old one; this page is now the only one, so the rewards moved here)
 	var lines = reward_lines(ui, run, won)
-	var tiles = currency_tiles(run.state.get("result", {}).get("currencies", {})) if (not phone or upright) else []
-	if not tiles.is_empty():   # PC and upright phones (UI passes 42, 44): what the run paid as big tiles, not a line of words
-		ui._spacer(right, 10 if not upright else 4)
-		_tile_row(ui, right, tiles, upright)
+	var tiles = currency_tiles(run.state.get("result", {}).get("currencies", {}))
+	if not tiles.is_empty():   # (UI passes 42, 44, 45): what the run paid as big tiles, not a line of words
+		if phone and not upright:   # sideways phones: under the XP in the left column, where there is room
+			ui._spacer(left, 8)
+			_tile_row(ui, left, tiles, true, true)
+		else:
+			ui._spacer(right, 10 if not upright else 4)
+			_tile_row(ui, right, tiles, upright)
 		lines = lines.filter(func(l): return l[0] != "REWARDS")
 	if not lines.is_empty():
 		ui._spacer(right, 10 if not phone else 2)
@@ -170,7 +174,7 @@ static func show(ui):
 		scroll.name = "XpRewards"
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		scroll.custom_minimum_size = Vector2(0, 170 if not phone else 110)
-		scroll.custom_minimum_size.y = list_height(lines, ui.size, 2 if upright else (1 if phone else 0), (TILE_ROW if not upright else TILE_ROW_UPRIGHT) if not tiles.is_empty() else 0.0)
+		scroll.custom_minimum_size.y = list_height(lines, ui.size, 2 if upright else (1 if phone else 0), (TILE_ROW if not upright else TILE_ROW_UPRIGHT) if not tiles.is_empty() and not (phone and not upright) else 0.0)
 		right.add_child(scroll)
 		var list = VBoxContainer.new()
 		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -257,6 +261,7 @@ static func list_height(lines: Array, page: Vector2, k := 0, above := 0.0) -> fl
 # The currencies a run paid as tiles: [[icon kind, amount, name]] in a fixed order, the rest after.
 const TILE_ROW = 92.0   # the tile row and its gap, taken from the list's room
 const TILE_ROW_UPRIGHT = 84.0
+const FLOW_TILE_W = 118.0   # a sideways phone's tiles, three a row in the left column
 const TILE_KINDS = {"fragments": ["shard", "Fragments"], "wild_fragments": ["shard", "Wild fragments"],
 	"star_crystals": ["star", "Star crystals"], "nova_crystals": ["spark", "Nova crystals"], "gemstones": ["gem", "Gemstones"],
 	"stardust": ["star", "Stardust"], "pet_treats": ["heart", "Pet treats"], "free_level": ["level", "Free levels"]}
@@ -274,16 +279,22 @@ static func currency_tiles(bundle: Dictionary) -> Array:
 		out.append([kind[0], int(bundle[k]), kind[1]])
 	return out
 
-static func _tile_row(ui, parent, tiles, small := false):
-	var row = HBoxContainer.new()
+static func _tile_row(ui, parent, tiles, small := false, flow := false):
+	var row = HBoxContainer.new() if not flow else HFlowContainer.new()
 	row.name = "XpRewardTiles"
+	if flow:   # rows of three, centred
+		row.alignment = FlowContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("h_separation", 6)
+		row.add_theme_constant_override("v_separation", 6)
 	row.add_theme_constant_override("separation", 10 if not small else 6)
 	var big = 24 if not small else 18
 	parent.add_child(row)
 	for t in tiles:
 		var p = PanelContainer.new()
 		p.name = "XpRewardTile"
-		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL if not flow else Control.SIZE_FILL
+		if flow:
+			p.custom_minimum_size.x = FLOW_TILE_W
 		var sb = StyleBoxFlat.new()
 		sb.bg_color = Color(0.03, 0.03, 0.06, 0.72)
 		sb.border_color = Color(StatIcon.COLOURS.get(t[0], UITheme.GOLD), 0.6)

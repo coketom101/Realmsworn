@@ -1339,6 +1339,39 @@ func next_unlock() -> Dictionary:
 		return {}
 	return {"wins": best - won, "champions": found["champions"], "adventures": found["adventures"]}
 
+# What a champion can do next, most pressing first (engagement round 16, for the home page and champion page):
+# [{kind, text, ...}] with kinds "star" (a star or bonus star the player can light now, "node"), "prestige" (ready to
+# rise a tier), "level" (the next level reward, "xp" [have, need]) and "unlock" (next_unlock: "wins"). At most `limit`.
+func next_goals(champ_id, limit = 3) -> Array:
+	var out = []
+	if not db.champions.has(champ_id) or profile.get("sandbox", false):
+		return out
+	var const_id = active_constellation(champ_id)
+	if const_id != "":
+		for n in db.constellations[const_id]["nodes"]:
+			if str(n.get("kind", "")) in ["star", "bonus"] and why_cannot_unlock(const_id, n["id"]) == "":
+				out.append({"kind": "star", "node": n["id"], "text": "You can light %s now." % str(n.get("name", "a star"))})
+				break
+	if why_cannot_prestige(champ_id) == "":
+		out.append({"kind": "prestige", "text": "Every star is lit: %s can rise to %s." % [_short_name(champ_id), Prestige.tier_name(prestige_tier(champ_id) + 1)]})
+	var lvl = level(champ_id)
+	if lvl < max_level(champ_id):
+		for e in all_rewards(champ_id):
+			if int(e["level"]) == lvl + 1 and str(e.get("text", "")) != "":
+				var xp = xp_progress(champ_id)
+				out.append({"kind": "level", "level": lvl + 1, "xp": xp, "text": "Level %d: %s (%d XP to go)." % [lvl + 1, e["text"], int(xp[1]) - int(xp[0])]})
+				break
+	var next = next_unlock()
+	if not next.is_empty():
+		var champs = next.get("champions", []).size()
+		var what = ("%d new champions" % champs) if champs > 0 else "a new adventure"
+		out.append({"kind": "unlock", "wins": int(next["wins"]), "text": "Win %d more adventure%s to unlock %s." % [int(next["wins"]), "" if int(next["wins"]) == 1 else "s", what]})
+	return out.slice(0, limit)
+
+func _short_name(champ_id) -> String:
+	var full = str(db.champions.get(champ_id, {}).get("name", champ_id))
+	return full.split(",")[0].split(" the ")[0]
+
 # Records secret bosses beaten (profile "secrets") and the highest curse heat won per adventure or mode (profile "heat").
 func _record_extras(run_state, won):
 	var key = str(run_state.get("mode_id", run_state.get("adventure", "")))

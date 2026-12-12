@@ -385,6 +385,8 @@ func show_menu():
 			corner.offset_top = -(250 + 2 * HomeParts.UPRIGHT_BAR_ROW + 2)   # (the tab bar is under the panel)
 			corner.offset_bottom = corner.offset_top
 	_next_goals(hero, upright, corner == null or corner.get_child_count() == 0, saved)
+	if upright and fan != null:   # (a 16:9 phone: NEXT UP covered the top of the fan, UI pass 74)
+		fan.keep_clear(hero.get_node_or_null("NextGoals"), hero.get_node_or_null("HeroText"))
 	ui.render_count += 1
 	# Every visit to the main menu asks quietly whether a newer version is out (when one is due): a phone keeps
 	# the game open for days, so asking only at start-up would miss releases.
@@ -779,7 +781,26 @@ class CardFan extends Control:
 	var tall = 0.46       # card height as a share of the fan's height
 	var centre_x = 0.68   # ...and its middle across (the words stand at the left)
 	var wide = 0.20       # a card's width as a share of the fan's width at most
+	var above = null   # upright (UI pass 74): the fan stays between the NEXT UP box above and the words below
+	var below = null
 	var _t = 0.0
+	func keep_clear(top_node, bottom_node):
+		above = top_node
+		below = bottom_node
+		for n in [above, below]:
+			if n != null:
+				n.resized.connect(lay_out)
+		lay_out()
+		lay_out.call_deferred()
+	# The free band between `above` and `below` once they are laid out: [top, bottom] in the fan's own pixels.
+	func _band() -> Array:
+		var top = 0.0
+		var bottom = size.y
+		if is_instance_valid(above) and above.size.y > 0.0:
+			top = above.position.y + above.size.y + 10.0
+		if is_instance_valid(below) and below.size.y > 0.0:
+			bottom = below.position.y - 8.0
+		return [top, bottom]
 	func _ready():
 		resized.connect(lay_out)
 		set_process(drift)
@@ -789,8 +810,13 @@ class CardFan extends Control:
 		if n == 0 or size.y <= 0:
 			return
 		var h = min(size.y * tall, size.x * wide * 1.4)
-		var w = h / 1.4
 		var centre = Vector2(size.x * centre_x, size.y * centre_y)
+		if above != null or below != null:
+			var band = _band()
+			var free = max(80.0, band[1] - band[0])
+			h = min(h, free * 0.92)
+			centre.y = band[0] + free / 2.0
+		var w = h / 1.4
 		for i in range(n):
 			var c = cards[i]
 			var side = float(c.get_meta("fan_slot", 0.0))

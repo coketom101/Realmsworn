@@ -6,6 +6,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Tournament = preload("res://src/sim/tournament.gd")
 const SimScreen = preload("res://src/ui/sim_screen.gd")
+const CardView = preload("res://src/ui/card_view.gd")
 
 const LEVELS = [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]]
 const FRAME_MS = 12
@@ -364,55 +365,175 @@ func _table(scroll):
 			"" if done else "  (%d/%d)" % [m["games"].size(), t.state["games"]]], 13, UITheme.TEXT if done else UITheme.FAINT)
 		line.autowrap_mode = TextServer.AUTOWRAP_OFF
 
+# The bracket (UI pass 39): on PC the rounds share the page width and every round's matches spread over the same
+# height, so a semi-final sits level between the two matches that feed it; each deck shows its champion's picture.
+func spread() -> bool:
+	return not UITheme.phone_pages
+
 func _bracket(scroll):
 	var cols = HBoxContainer.new()
+	cols.name = "Bracket"
 	cols.add_theme_constant_override("separation", 28)
-	scroll.add_child(cols)
+	var lines = null
+	if spread():
+		var stack = MarginContainer.new()   # the joining lines under the columns, both the same size
+		stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		stack.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		scroll.add_child(stack)
+		lines = BracketLines.new()
+		lines.name = "BracketLines"
+		lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stack.add_child(lines)
+		stack.add_child(cols)
+	else:
+		scroll.add_child(cols)
 	var total = t.rounds_total()
 	var slots = t.state["entrants"].size() / 2
+	var first = slots
 	for rnd in range(1, total + 1):
 		var col = VBoxContainer.new()
 		col.add_theme_constant_override("separation", 10)
 		col.custom_minimum_size.x = 280
-		col.alignment = BoxContainer.ALIGNMENT_CENTER
 		col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		if spread():
+			col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		else:
+			col.alignment = BoxContainer.ALIGNMENT_CENTER
 		cols.add_child(col)
 		var names = {1: "Round 1", total: "Final"}
 		if total == 3 and rnd == 2:
 			names[2] = "Semi-finals"
 		elif total == 2 and rnd == 1:
 			names[1] = "Semi-finals"
-		UITheme.caption(ui._add_label(col, str(names.get(rnd, "Round %d" % rnd)).to_upper(), 12))
+		var cap = ui._add_label(col, str(names.get(rnd, "Round %d" % rnd)).to_upper(), 13 if spread() else 12)
+		UITheme.heading(cap, 13 if spread() else 12, UITheme.GOLD, 2, 700)
 		var ms = t.round_matches(rnd)
+		var holder = col
+		if spread():
+			holder = VBoxContainer.new()
+			holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			holder.add_theme_constant_override("separation", 0)
+			holder.custom_minimum_size.y = first * 108.0
+			col.add_child(holder)
+			holder.sort_children.connect(lines.queue_redraw)   # redraw the lines once the boxes have their places
 		for k in range(slots):
-			_match_box(col, ms[k] if k < ms.size() else -1)
+			var at = holder
+			if spread():   # one equal share of the column's height each, the box centred in it
+				at = VBoxContainer.new()
+				at.size_flags_vertical = Control.SIZE_EXPAND_FILL
+				at.alignment = BoxContainer.ALIGNMENT_CENTER
+				holder.add_child(at)
+			var box = _match_box(at, ms[k] if k < ms.size() else -1)
+			if lines != null:
+				if lines.rounds.size() < rnd:
+					lines.rounds.append([])
+				lines.rounds[rnd - 1].append(box)
 		slots = max(1, slots / 2)
+
+# The champion picture of an entrant's deck (its first champion card), or nothing.
+func deck_champion(deck_id) -> String:
+	if not ui.db.decks.has(str(deck_id)):
+		return ""
+	for cid in ui.db.deck_list(deck_id):
+		if ui.db.cards.has(cid) and CardView.kind_of(ui.db.cards[cid]) == "champion":
+			return cid
+	return ""
+
+# PC only: on phones a card picture is a button with the 56 px touch minimum, too big for a bracket line.
+func _entrant_art(line, deck_id, faded):
+	if not spread():
+		return
+	var side = 34.0
+	var box = Control.new()
+	box.custom_minimum_size = Vector2(side, side)
+	box.clip_contents = true
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(box)
+	var cid = deck_champion(deck_id)
+	if cid == "" or ui.db.art_file(cid) == "":
+		var c = ColorRect.new()
+		c.color = Color(0.08, 0.08, 0.16)
+		c.set_anchors_preset(Control.PRESET_FULL_RECT)
+		box.add_child(c)
+		return
+	var art = ui.CardWidget.new()
+	var info = ui._card_info(cid)
+	info["art_only"] = true
+	art.setup(info)
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.set_anchors_preset(Control.PRESET_FULL_RECT)
+	if faded:
+		art.modulate = Color(1, 1, 1, 0.45)
+	box.add_child(art)
 
 func _match_box(col, i):
 	var panel = PanelContainer.new()
+	panel.name = "BracketMatch"
 	var you = i >= 0 and t.state["matches"][i]["you"]
 	var next = i >= 0 and t.next_match() == i
-	panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.03, 0.05, 0.14, 0.95), UITheme.GOLD if next and you else Color(UITheme.LINE_BRIGHT, 0.5), 1, 8))
+	var sb = UITheme.box(Color(0.03, 0.05, 0.14, 0.95), UITheme.GOLD if next and you else Color(UITheme.LINE_BRIGHT, 0.5), 1, 8)
+	sb.set_content_margin_all(8 if spread() else 6)
+	panel.add_theme_stylebox_override("panel", sb)
 	col.add_child(panel)
 	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 2)
+	v.add_theme_constant_override("separation", 6 if spread() else 2)
 	panel.add_child(v)
+	var size = 15 if spread() else 14
 	if i < 0:
-		ui._add_label(v, "to be decided", 13, UITheme.FAINT)
-		ui._add_label(v, " ", 13)
-		return
+		_empty_match(v, size)
+		return panel
+	_match_lines(v, i, size)
+	return panel
+
+func _empty_match(v, size):
+	for s in range(2):
+		var empty = HBoxContainer.new()
+		empty.add_theme_constant_override("separation", 10)
+		v.add_child(empty)
+		_entrant_art(empty, "", true)
+		var tbd = ui._add_label(empty, "to be decided", size, UITheme.FAINT)
+		tbd.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+func _match_lines(v, i, size):
 	var m = t.state["matches"][i]
 	var es = t.state["entrants"]
 	for s in range(2):
 		var e = m["a"] if s == 0 else m["b"]
 		var line = HBoxContainer.new()
+		line.add_theme_constant_override("separation", 10)
 		v.add_child(line)
 		var won = m["winner"] == e
 		var lost = m["winner"] >= 0 and not won
-		var n = ui._add_label(line, es[e]["name"], 14, UITheme.GOLD if won else (UITheme.FAINT if lost else UITheme.TEXT))
+		_entrant_art(line, es[e].get("deck", ""), lost)
+		var n = ui._add_label(line, es[e]["name"], size, UITheme.GOLD if won else (UITheme.FAINT if lost else UITheme.TEXT))
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		n.clip_text = true
-		ui._add_label(line, str(m["wins"][s]), 14, UITheme.GOLD if won else UITheme.DIM)
+		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		if spread():   # a long deck name goes over two lines rather than losing its end
+			n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		else:
+			n.clip_text = true
+		var sc = ui._add_label(line, str(m["wins"][s]), size + 2, UITheme.GOLD if won else UITheme.DIM)
+		sc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+# Lines joining each match to the one its winner goes on to (drawn under the bracket's columns).
+class BracketLines extends Control:
+	var rounds = []   # per round, its match panels in order
+
+	func _draw():
+		var colour = Color(0.85, 0.7, 0.35, 0.45)
+		for r in range(1, rounds.size()):
+			for k in range(rounds[r].size()):
+				var to = rounds[r][k]
+				if not is_instance_valid(to):
+					continue
+				var end = to.global_position - global_position + Vector2(0, to.size.y / 2)
+				for j in [2 * k, 2 * k + 1]:
+					if j >= rounds[r - 1].size() or not is_instance_valid(rounds[r - 1][j]):
+						continue
+					var from = rounds[r - 1][j]
+					var start = from.global_position - global_position + Vector2(from.size.x, from.size.y / 2)
+					var mid = (start.x + end.x) / 2.0
+					draw_polyline(PackedVector2Array([start, Vector2(mid, start.y), Vector2(mid, end.y), end]), colour, 2.0, true)
 
 func _chip(row, text, active, cb):
 	var b = ui._add_button(row, text, cb)

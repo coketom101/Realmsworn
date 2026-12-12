@@ -4671,3 +4671,10 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Battles > History on PC: the shown battles' record as six big number tiles under the filters (HistoryTiles:
   games, wins, losses, draws, average rounds, longest battle; HistoryScreen.show_tiles, the bar's summary line
   only on phones), battle pictures 80 px on PC windows 1000+ tall. scroll_check history 0 problems in 4 layouts.
+
+## UI pass toward 10, part 39 (2026-12-12)
+- Battles > Tournament bracket on PC: the rounds share the page width, each round's matches spread over the same
+  height so a match sits level between the two that feed it, gold lines join them (TournamentScreen.BracketLines,
+  redrawn when the columns sort), every deck shows its champion's picture (deck_champion) and long names wrap.
+  Phones keep the compact bracket. scroll_check tournament_* 0 problems in 4 layouts; tests
+  tests/suites/tournament_bracket_view.gd.

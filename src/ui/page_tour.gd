@@ -156,7 +156,7 @@ func draw():
 	UITheme.heading(t, 13, UITheme.GOLD, 3, 700)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ui._add_label(head, "%d/%d" % [step + 1, steps().size()], 12, UITheme.DIM)
-	var text = ui._add_label(v, Tutorial.text_of(s, UITheme.touch), 14)
+	var text = ui._add_label(v, Tutorial.text_of(s, UITheme.touch, UITheme.upright and UITheme.phone_pages), 14)
 	text.name = "PageTourText"
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.custom_minimum_size.x = w - 24

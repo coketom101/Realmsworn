@@ -305,7 +305,7 @@ func _guide_box(side):
 	if not run().state.has("guided"):
 		return
 	var entry = Tutorial.guided_entry(Tutorial.guided(), run().state["status"], run().state.get("node", ""))
-	var tip = Tutorial.text_of(entry, UITheme.touch)
+	var tip = Tutorial.text_of(entry, UITheme.touch, UITheme.upright and UITheme.phone_pages)
 	if tip == "":
 		return
 	var box = PanelContainer.new()

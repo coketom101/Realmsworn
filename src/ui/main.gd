@@ -3197,7 +3197,7 @@ func _tutorial_panel():
 		UITheme.primary(_bar_button(row2, "Try again", start_tutorial.bind(tutorial.lesson["id"])))
 		_bar_button(row2, "Lessons", menus.show_tutorials)
 		return
-	var tip = _add_label(v, Tutorial.text_of(tutorial.current(), UITheme.touch), 14)
+	var tip = _add_label(v, Tutorial.text_of(tutorial.current(), UITheme.touch, UITheme.upright), 14)
 	tip.name = "CoachText"
 	tip.custom_minimum_size.x = 306
 	var aim = coach_target(Tutorial.point_of(tutorial.current()))

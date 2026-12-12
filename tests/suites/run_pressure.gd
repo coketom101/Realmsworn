@@ -92,7 +92,7 @@ func test_plain_fights_come_out_faster_after_the_first_wins():
 	var early = int(run.encounter_config()["enemy"].get("gems", 1))
 	run.state["stats"]["wins"] = RunPressure.ENCOUNTER_AFTER
 	var later = int(run.encounter_config()["enemy"].get("gems", 1))
-	check(later == early + RunPressure.ENCOUNTER_GEMS, "an encounter after the first wins starts with more mana gems (%d -> %d)" % [early, later])
+	check(later == early + RunPressure.ENCOUNTER_GEMS + int(RunPressure.ROAD_ENCOUNTER["gems"]), "an encounter after the first wins starts with more mana gems, one more on a 3-star road (%d -> %d)" % [early, later])
 	var boss = _first(run, "boss")
 	_enter(run, boss)
 	check(RunPressure.encounter_gems(run, "boss", 0.0) == RunPressure.BOSS_GEMS, "a 3-star road's boss under the threat top gets its own extra gem")
@@ -185,4 +185,14 @@ func test_nightmare_bosses_hit_harder():
 	var normal = _run()
 	_enter(normal, _first(normal, "boss"))
 	check(is_equal_approx(float(normal.encounter_config()["enemy"]["power_mult"]["unit_power"]), float(RunPressure.BIAS["boss"])), "a normal road's boss keeps the plain bias")
+	completed = true
+
+func test_plain_fights_on_harder_roads_start_with_another_gem():
+	var first = _run("base:adv_ashen_road")
+	check(float(first.adventure().get("difficulty", 1)) < RunPressure.ROAD_ENCOUNTER["from"], "the 1-star road is below the line")
+	_enter(first, _first(first, "encounter"))
+	var early = int(first.encounter_config()["enemy"].get("gems", 1))
+	first.state["stats"]["wins"] = RunPressure.ENCOUNTER_AFTER
+	var later = int(first.encounter_config()["enemy"].get("gems", 1))
+	check(later == early + RunPressure.ENCOUNTER_GEMS, "a 1-star road's later encounters get only the plain extra gem (%d -> %d)" % [early, later])
 	completed = true

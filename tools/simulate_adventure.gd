@@ -25,6 +25,7 @@ extends SceneTree
 # "bonds" turns Deck Bonds on (the game's default setting); with "rounds" it prints the bond tiers runs ended with
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
+# route=safe|greedy|smart walks the map by stop type instead of at random (does the route matter?).
 # rewards=skip skips every reward choice and rewards=last takes the last option offered (how much rewards matter).
 # player_ai=passive: your side never plays, attacks or blocks (enemies must still win; tools/balance_loop.py).
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
@@ -160,9 +161,12 @@ func _initialize():
 			sc[key] = block
 			db.adventures[adv_id]["enemy_scaling"] = sc
 	var enemy_ai = ""
+	var route = ""   # route=safe|greedy|smart: how the bot walks the map (default: a random open stop)
 	for a in args:
 		if a.begins_with("enemy_ai="):
 			enemy_ai = a.substr(9)
+		if a.begins_with("route="):
+			route = a.substr(6)
 	var round_stats = {}
 	var engage = {}   # "engage": stop type -> {n, low, under50, under25, hit, choices, steps}
 	# "rounds": battles each champion won by round 3, and how many of those left the enemy Nexus standing (a win
@@ -276,6 +280,8 @@ func _initialize():
 						var hidden = opts.filter(func(id): return run.node(id).has("secret"))
 						if args.has("secrets") and not hidden.is_empty():
 							run.enter(hidden[0])
+						elif route != "":
+							run.enter(_route_pick(run, opts, route))
 						else:
 							run.enter(opts[run.rng.next_int(opts.size())])
 					"combat":
@@ -463,6 +469,27 @@ func _initialize():
 
 # The treasure a champion would carry in a sim: a given id, or ("fit") one of its region that fits its playstyle,
 # else one of its playstyle, else one of its region.
+# route= policies, to measure whether map choices matter. safe: healers/shops first, elites last. greedy: elites,
+# treasure and power stops first, healers last. smart: a healer when under 60% Nexus, else greedy.
+const ROUTE_SCORES = {
+	"safe": {"healer": 5, "shop": 4, "trader": 4, "event": 3, "power": 3, "item": 3, "relic": 3, "gold": 3, "champion": 3,
+		"treasure": 2, "upgrade": 3, "removal": 3, "encounter": 1, "elite": -5},
+	"greedy": {"elite": 6, "treasure": 5, "power": 4, "relic": 4, "item": 3, "champion": 3, "event": 2, "shop": 2,
+		"trader": 2, "gold": 2, "upgrade": 2, "removal": 1, "encounter": 1, "healer": -3},
+}
+func _route_pick(run, opts: Array, route: String) -> String:
+	var table = ROUTE_SCORES.get(route, ROUTE_SCORES["greedy"])
+	if route == "smart" and float(run.state["nexus"]) < 0.6 * float(run.state["max_nexus"]):
+		table = ROUTE_SCORES["safe"]
+	var best = ""
+	var best_score = -999.0
+	for id in opts:
+		var sc = float(table.get(str(run.node(id).get("type", "")), 0)) + float(run.rng.next_int(100)) / 200.0
+		if sc > best_score:
+			best_score = sc
+			best = id
+	return best
+
 func _sim_treasure(db, champ, want) -> String:
 	if want != "fit":
 		return want if want.contains(":") else "base:loot_" + want

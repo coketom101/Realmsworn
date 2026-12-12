@@ -230,3 +230,23 @@ The 1-star and 5-star roads are unchanged. Full probe after round 5:
 | Nightmare, max stars | elite | 101 |  | 5.7 | 66 | 27 | 19 | 43 | 10.6 |
 | Nightmare, max stars | encounter | 442 |  | 4.7 | 75 | 19 | 12 | 30 | 8.7 |
 | Nightmare, max stars | all | 808 | 77.8 | 5.1 | 72 | 23 | 15 | 33 | 9.4 |
+
+## Round 6: route choices and plain fights on harder roads
+
+**Do routes matter?** `simulate_adventure.gd route=safe|greedy|smart` walks the map by stop type instead of at random
+(safe: healers and shops first, elites last; greedy: elites, treasure and powers first, healers last). Every 4th
+champion, default settings:
+
+| Road | Route | Runs won | Powers at the boss | Boss low point | Boss fights under half | Entry Nexus |
+|---|---|---|---|---|---|---|
+| 3-star | safe | 95.8% | 6.6 | 66% | 27% | 98% |
+| 3-star | greedy | 94.4% | 9.3 | 73% | 20% | 92% |
+| 5-star | safe | 97.2% | 13.0 | 75% | 20% | 97% |
+| 5-star | greedy | 97.2% | 15.9 | 81% | 16% | 91% |
+
+Both routes win about as often, but they play differently: the elite road arrives tired with about three more powers
+and an easier boss, the safe road arrives fresh and meets a harder boss. The choice is a real trade-off; no change.
+
+**Plain fights on 3-star and 5-star roads** (RunPressure.ROAD_ENCOUNTER): after the road's first wins their enemies
+start with one more mana gem (not on 1-2 star roads or in Nightmares). 3-star encounter low point 93% -> 92%, 5-star
+86% -> 83%. A Power bias of 1.1 and 20% more enemy Nexus were tried first and changed nothing but fight length.

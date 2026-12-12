@@ -22,6 +22,7 @@ var region = ""   # the champion's region: its crest sits top right and its colo
 var prestige_tier = 0   # after a prestige: pips in the tier's colours, a tier frame and the region-crest badge
 var win_best = {}   # the hardest adventure won (WinMarks.champion_best): a seal with its difficulty, bottom right
 var win_text = ""   # added under the tooltip
+var is_new = false   # unlocked since you last opened its page (Progression.new_champions): a NEW ribbon, top left
 var bare = false   # the picture and frame only, for a place that shows the name, level and stars beside it
 var _tex = null   # held here: the shared picture cache may drop it while this portrait still draws it
 
@@ -139,6 +140,21 @@ func _draw():
 		WinSeal.draw(self, Vector2(inner.end.x - 17, inner.end.y - 46), 14.0, int(win_best.get("tier", 1)),
 			str(win_best.get("difficulty", "")), bool(win_best.get("nightmare", false)))
 	_frame(r, hot)
+	if is_new and not locked:
+		_new_ribbon(inner)
+
+# NEW in a gold ribbon over the top left corner (UI pass 59: a champion the unlock ladder just opened).
+func _new_ribbon(inner):
+	var font = UITheme.display(800, 1)
+	if font == null:
+		font = get_theme_default_font()
+	var fs = 11
+	var tw = font.get_string_size("NEW", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var box = Rect2(inner.position + Vector2(0, 20), Vector2(tw + 16, 17))
+	draw_rect(box, UITheme.GOLD_BRIGHT)
+	draw_colored_polygon(PackedVector2Array([Vector2(box.end.x, box.position.y), Vector2(box.end.x + 7, box.position.y),
+		Vector2(box.end.x, box.end.y)]), UITheme.GOLD_BRIGHT)
+	draw_string(font, Vector2(box.position.x + 8, box.position.y + 13), "NEW", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#1a1004"))
 
 func _frame(r, hot):
 	if prestige_tier > 0 and not hot:   # the tier's colour round the frame, with its glow

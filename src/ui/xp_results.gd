@@ -411,7 +411,7 @@ const TAG_ICONS = [["WEEKLY CACHE", "spark"], ["LEVEL", "level"], ["MASTERY", "s
 	["REWARD SLOT", "relic"], ["REWARDS", "coin"], ["CONVERTED", "shard"], ["RECORDS", "sword"], ["SCORE", "sword"],
 	["LEGEND", "star"], ["UNLOCKED", "lock"], ["NEXT", "level"], ["JOURNEY", "card"], ["WORLD", "gem"],
 	["POWER", "power"], ["TREASURE", "item"], ["FIRST", "coin"], ["ASCENT", "level"], ["CURSES", "skill"],
-	["DUO", "unit"], ["SECRET", "star"], ["MODE", "card"]]
+	["DUO", "unit"], ["SECRET", "star"], ["MODE", "card"], ["ALMOST", "card"]]
 static func tag_icon(tag: String) -> String:
 	for t in TAG_ICONS:
 		if tag.begins_with(t[0]):

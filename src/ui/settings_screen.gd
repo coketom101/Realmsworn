@@ -533,10 +533,12 @@ func _gameplay(v):
 	_choices(v, "Enemy AI", "ai_difficulty", AI_LEVELS, st.get("ai_difficulty", PowerFantasy.DEFAULT_AI))
 	_hint(v, "Easy sometimes misses plays and blocks. Hard tries its best moves ahead before it acts. Some battles set their own level.")
 	_choices(v, "Enemy turns", "enemy_pace", PACES, st.get("enemy_pace", "normal"))
+	_hint(v, "How long each enemy move stays on screen before the next one. Instant shows them with no pause.")
 	_choices(v, "Battle speed", "battle_speed", SettingsModel.CHOICES["battle_speed"], SettingsModel.value(st, "battle_speed"))
 	_hint(v, "Speeds up every battle animation and the pause between enemy moves (also on the 1x button in battle). Reduce motion and Battle effects still decide what plays.")
 	_choices(v, "Battle effects", "effects", [["full", "Full"], ["reduced", "Reduced"], ["off", "Off"]], st.get("effects", "full"))
-	_choices(v, "Sandbox replay pace", "speed", SPEEDS, st.get("speed", "normal"))
+	_choices(v, "Replay speed", "speed", SPEEDS, st.get("speed", "normal"))
+	_hint(v, "How fast the Sandbox's Replay button plays a battle's moves back.")
 	_choices(v, "Answer window", "answer_window", SettingsModel.CHOICES["answer_window"], SettingsModel.value(st, "answer_window"))
 	_hint(v, "When the enemy casts a spell, attacks or blocks, the battle waits for your answer. When I can answer: it waits while you hold a card that can answer, and otherwise shows the enemy's spell for a moment before it lands. Always wait for me: it waits every time, until you press the dial. Don't wait: Auto pass lets spells you can't answer land at once.")
 	for opt in [["auto_pass", "Auto pass", "Pass for me when I can't play a card or attack (blocking is always mine to choose)."],

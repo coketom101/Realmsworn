@@ -655,7 +655,11 @@ func screenshot_setup(scenario):
 			ui.progression.equip_relic("base:champ_veyra", 0, "base:relic_crimson_vial")
 			ui.progression.equip_relic("base:champ_veyra", 1, "base:relic_old_tome")
 			ui.menus.show_champions("base:champ_veyra")
-		"champion_list":
+		"champion_list", "champion_list_new":
+			if scenario == "champion_list_new":   # champions the unlock ladder just opened wear NEW (UI pass 59)
+				var ids = ui.db.champions.keys()
+				ids.sort_custom(func(a, b): return str(ui.db.champions[a]["name"]) < str(ui.db.champions[b]["name"]))
+				ui.profile["new_champions"] = [ids[1], ids[3], ids[4], ids[9]]
 			ui.menus.show_champions()
 		"champion_relics", "champion_prestige", "champion_stars":
 			# the champion page with prestige, a signature relic and a carried treasure (Thomas, 2026-12-08)

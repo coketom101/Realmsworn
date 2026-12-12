@@ -384,7 +384,7 @@ func show_menu():
 			corner.custom_minimum_size.x = 430
 			corner.offset_top = -(250 + 2 * HomeParts.UPRIGHT_BAR_ROW + 2)   # (the tab bar is under the panel)
 			corner.offset_bottom = corner.offset_top
-	_next_goals(hero, upright, corner == null or corner.get_child_count() == 0)
+	_next_goals(hero, upright, corner == null or corner.get_child_count() == 0, saved)
 	ui.render_count += 1
 	# Every visit to the main menu asks quietly whether a newer version is out (when one is due): a phone keeps
 	# the game open for days, so asking only at start-up would miss releases.
@@ -434,7 +434,7 @@ func _home_rail(page, rail_w, go, tiles):
 	var entries = [
 		{"name": "Menu_home", "icon": "home", "text": "HOME", "go": go_home, "chosen": menu_group == ""},
 		{"name": "Menu_play", "icon": "play", "text": "PLAY", "go": go[tiles[0]["go"]], "tip": tiles[0]["lines"][0]},
-		{"name": "HomeTileChampions", "icon": "champions", "text": "CHAMPIONS", "go": go["champions"], "tip": tiles[1]["lines"][0]},
+		{"name": "HomeTileChampions", "icon": "champions", "text": "CHAMPIONS", "go": go["champions"], "tip": tiles[1]["lines"][0], "badge": prog().new_champions().size()},
 		{"name": "HomeTileQuests", "icon": "quests", "text": "QUESTS", "go": go["quests"], "tip": tiles[2]["lines"][0], "badge": ready}]
 	for e in menu_plan():
 		if e["key"] in ["tutorial", "exit"]:
@@ -491,15 +491,18 @@ func _home_pills(row, go):
 
 # NEXT UP (src/ui/next_goals.gd, UI pass 57): bottom right of the picture panel (top on upright phones), where the
 # corner notices sit too, so it waits while one is showing.
-func _next_goals(hero, upright, corner_free):
+func _next_goals(hero, upright, corner_free, saved = null):
 	if not upright and not corner_free:
 		return
 	var NextGoals = load("res://src/ui/next_goals.gd")
-	var champ = NextGoals.champion_of(ui)
+	var champ = NextGoals.champion_of(ui, saved)
 	var go = {"claim": show_quests, "quest": show_quests, "cache": show_cache,
-		"champion": show_champions.bind(champ) if db().champions.has(champ) else show_champions}
+		"champion": show_champions.bind(champ) if db().champions.has(champ) else show_champions, "unlock": world_map}
+	if db().champions.has(champ):
+		go["star"] = show_constellation.bind(champ)
+		go["prestige"] = show_constellation.bind(champ)
 	var phone = UITheme.phone_pages
-	var box = NextGoals.draw(ui, hero, go, 0.0 if upright else (360.0 if phone else 420.0))
+	var box = NextGoals.draw(ui, hero, go, champ, 0.0 if upright else (360.0 if phone else 420.0))
 	if box == null:
 		return
 	if upright:
@@ -1022,6 +1025,7 @@ func show_champions(champ_id = ""):
 		selected_champion = db().champions.keys()[0]
 	ui.screen = "champion"
 	var id = selected_champion
+	prog().seen_champion(id)   # its NEW ribbon goes once its page has been opened (UI pass 59)
 	var c = db().champions[id]
 	var page = _header(c["name"], true, champion_back if champion_back != null else show_roster)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL

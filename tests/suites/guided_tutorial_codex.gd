@@ -225,6 +225,13 @@ func test_codex_screen_search_open_and_follow():
 	check(cs.shown.has("base:kael"), "search finds Kael: %s" % [cs.shown.slice(0, 5)])
 	cs.open("cards", "base:kael")
 	check(cs.selected["cards"] == "base:kael" and _find(ui.screen_root, "CodexRelated") != null, "Kael opens with links")
+	# UI pass 32: his other forms show as cards, and a tap on one opens it
+	var form = _find(ui.screen_root, "CodexRelatedCard")
+	check(form != null, "related cards show as cards")
+	if form != null:
+		form.pressed.emit()
+		check(cs.selected["cards"] != "base:kael" and _find(ui.screen_root, "CodexBack") != null, "a related card opens its own entry")
+		cs.go_back()
 	cs.follow("keywords", "challenger")
 	check(cs.kind == "keywords" and cs.selected["keywords"] == "challenger", "a link jumps to the keyword")
 	check(_find(ui.screen_root, "CodexBack") != null, "and offers a way back")

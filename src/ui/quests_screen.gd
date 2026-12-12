@@ -46,9 +46,17 @@ func show_quests():
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
+	if host.upright_pages():
+		# 600 wide (UI pass 32): the bar runs the panel's whole width under the level and Claim all; beside them it
+		# was a 120 px stub over five lines of wrapped words
+		row.remove_child(col)
+		legend_box.add_child(col)
+		var push = Control.new()
+		push.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(push)
 	var pr = g.legend_progress()
 	var bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(300 if not host.upright_pages() else 120, 12)
+	bar.custom_minimum_size = Vector2(300 if not host.upright_pages() else 0, 12)
 	bar.show_percentage = false
 	bar.max_value = max(1, pr[1])
 	bar.value = pr[0] if pr[1] > 0 else 1

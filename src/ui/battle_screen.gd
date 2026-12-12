@@ -2075,7 +2075,7 @@ func _plan_fx(old_rects, stale = null):
 	if ui.last_fx_plan.is_empty() or not ui.is_inside_tree():
 		_redraw_sounds_now()
 		if stale != null:
-			stale.queue_free()
+			_drop_stale(stale)
 		ui.screen_root.modulate.a = 1.0
 		if ui.is_inside_tree():
 			_restore_hover.call_deferred()
@@ -2096,7 +2096,9 @@ func _plan_fx(old_rects, stale = null):
 	var layer = Control.new()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.z_index = 15
+	layer.set_meta("fx_layer", true)
 	ui.screen_root.add_child(layer)
+	ui.fx_layer = layer
 	_run_fx.call_deferred(ui.last_fx_plan, layer, ui.unit_widgets.duplicate(), old_rects, ui.nexus_widgets.duplicate(), ui.play_origin, stale, more)
 	ui.play_origin = {}
 
@@ -2127,15 +2129,33 @@ func _region_of_card(id) -> String:
 	var c = cards.get(str(id), cards.get(ui.db.base_of(str(id)), {}))
 	return str(c.get("region", "")) if typeof(c) == TYPE_DICTIONARY else ""
 
+# The old page goes once the new one is laid out. Effects still showing on its layer (a stat number, a burst, a
+# banner) used to vanish with it at full strength; they now fade out over the new page instead, where they were.
+const FX_FADE = 0.15
+
+func _drop_stale(stale):
+	if not is_instance_valid(stale):
+		return
+	if ui.is_inside_tree() and ui.effects_level() != "off":
+		for c in stale.get_children():
+			if c is Control and c.has_meta("fx_layer") and c.get_child_count() > 0:
+				c.reparent(ui, true)
+				ui.move_child(c, ui.screen_root.get_index() + 1)
+				c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				var t = c.create_tween()
+				t.tween_property(c, "modulate:a", 0.0, FX_FADE / clamp(Main.BattleFx.speed, 0.25, 8.0))
+				t.tween_callback(c.queue_free)
+	stale.queue_free()
+
 func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null, more = {}):
 	if not is_instance_valid(layer):
 		if is_instance_valid(stale):
-			stale.queue_free()
+			_drop_stale(stale)
 		ui.screen_root.modulate.a = 1.0
 		return
 	await ui.get_tree().process_frame   # let the new screen lay out first
 	if is_instance_valid(stale):
-		stale.queue_free()
+		_drop_stale(stale)
 	ui.screen_root.modulate.a = 1.0
 	_restore_hover()
 	if is_instance_valid(layer):

@@ -366,7 +366,7 @@ func _end_fight_lane(for_game, step):
 		ui.fight_lane_step = -1
 		# once the battle is over the result screen covers the board: a redraw under it replayed the result's fade-in
 		if ui.screen == "combat" and ui.game.history.size() == step and ui.game.phase != "over":
-			ui._refresh()
+			ui.tap_refresh(Callable(), "")   # what still shows (a Nexus hit's burst and number) plays out fast first
 
 # Size of one lane card for n pairs: full width while they fit across the table. With more pairs the cards get
 # narrower but keep their height (the picture is cut narrower, the stats and icons stay as big).

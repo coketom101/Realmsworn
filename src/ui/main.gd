@@ -1885,7 +1885,26 @@ const FX_WAIT_MAX = 6.0    # never wait longer than this for one move's animatio
 func fx_left() -> float:
 	if not is_inside_tree() or fx_end_ms <= 0 or effects_level() == "off":
 		return 0.0
-	return min(FX_WAIT_MAX, max(0.0, (fx_end_ms + BattleFx.lost_ms - Time.get_ticks_msec()) / 1000.0))
+	var left = (fx_end_ms + BattleFx.lost_ms - Time.get_ticks_msec()) / 1000.0
+	if left <= 0.05 and left > -LINGER_MAX and _fx_layer_busy():
+		return LINGER   # a burst, number or mark outlives the plan's count: finish it fast rather than cut it
+	return min(FX_WAIT_MAX, max(0.0, left))
+
+# Effects still showing strongly after the plan's own end (2026-12-12, game feel: a Nexus hit's burst and number,
+# buff and focus marks stayed 0.2-0.4 s past it in about a quarter of redraws (median 0.3 s), and the next move cut them at full
+# strength). fx_left then reports LINGER, so a held move or the enemy fast-forwards them first (at most LINGER_MAX
+# past the plan).
+const LINGER = 0.3
+const LINGER_MAX = 0.6
+var fx_layer = null   # the newest battle effects layer (battle_screen._plan_fx)
+
+func _fx_layer_busy() -> bool:
+	if fx_layer == null or not is_instance_valid(fx_layer) or not fx_layer.is_inside_tree():
+		return false
+	for c in fx_layer.get_children():
+		if c is CanvasItem and c.visible and c.modulate.a > 0.6 and not (c is CPUParticles2D and not c.emitting):
+			return true
+	return false
 
 # How long before the enemy's (or a replay's) next move: its pace, or the animations still playing and a beat.
 # The enemy reads the main action (core) and a beat; what is left of the after-touches then plays fast (_ai_step).

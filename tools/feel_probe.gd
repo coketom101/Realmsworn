@@ -15,6 +15,8 @@ extends SceneTree
 #   early     redraws whose first hit/death/Nexus sound plays before its blow lands on the screen (and by how much)
 #   silent    moves (yours or the enemy's) that made no sound; still = moves that drew no animation at all
 #   hitch     the longest frame after a move (CPU, headless) and frames over 50 ms
+#   overrun   redraws whose effects layer still had something on it after the plan's duration (the game stops
+#             waiting then, so a move made in that gap cuts it at full strength); verbose names what was left
 #   battle    seconds per battle and per round
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const BattleFx = preload("res://src/ui/battle_fx.gd")
@@ -39,7 +41,7 @@ var last_frame = 0
 var after_move = 0.0     # time of the last move, for the frame hitch window
 var stats = {"wait": [], "gap": [], "cut": 0, "cut_s": [], "moves": 0, "enemy": 0, "early": 0, "early_s": [],
 	"silent": 0, "still": 0, "hitch": [], "slow_frames": 0, "battle": [], "rounds": [], "renders": 0,
-	"do_ms": [], "ai_ms": [], "held": 0, "held_s": [], "enders": {}, "lengths": [], "tails": []}
+	"do_ms": [], "ai_ms": [], "held": 0, "held_s": [], "enders": {}, "lengths": [], "tails": [], "overrun": [], "overrun_kinds": {}}
 var pending_moves = []   # moves since the last redraw: [who, type]
 var sound_checks = []    # moves waiting to be heard: [time, who, type]
 var last_sound_at = -1.0
@@ -47,6 +49,7 @@ var done = false
 var frames_dir = ""
 var frame_no = 0
 var adv = false
+var watched = []         # [{t0, dur, anims, layer, leftover}] effects layers of recent redraws
 var foe_nexus = 0
 var after_s = 8.0
 var over_at = -1.0
@@ -141,8 +144,49 @@ func _save_frame():
 	frame_no += 1
 var _saved_render = -1
 
+# A node's script file, or for an inner class its first own variable (inner classes have no file).
+static func _script_name(c) -> String:
+	var sc = c.get_script()
+	if sc == null:
+		return ""
+	if sc.resource_path != "":
+		return sc.resource_path.get_file()
+	for p in sc.get_script_property_list():
+		if not str(p["name"]).ends_with(".gd"):
+			return "." + str(p["name"])
+	return "inner"
+
+func _watch_layers():
+	var now = _now()
+	for w in watched.duplicate():
+		if not is_instance_valid(w["layer"]):
+			watched.erase(w)   # a later redraw freed it: after the plan's end with something still on it = cut off
+			if not w["leftover"].is_empty():
+				stats["overrun"].append(w.get("late", 0.0))
+				for k in w["leftover"]:
+					stats["overrun_kinds"][k] = stats["overrun_kinds"].get(k, 0) + 1
+				if verbose:
+					print("overrun cut %.2f s past %.2f s plan %s: left %s" % [w.get("late", 0.0), w["dur"], str(w["anims"].slice(0, 10)), str(w["leftover"].slice(0, 8))])
+			continue
+		var left = w["layer"].get_child_count()
+		var late = now - w["t0"] - w["dur"]
+		w["late"] = late
+		if late > 0.05 and left > 0:
+			# only what still shows strongly: fading tails and spent particles are not worth a wait
+			var strong = w["layer"].get_children().filter(func(c): return c is CanvasItem and c.visible and c.modulate.a > 0.6 and not (c is CPUParticles2D and not c.emitting))
+			w["leftover"] = strong.map(func(c): return (c.name if not c.name.begins_with("@") else c.get_class()) + ":" + _script_name(c))
+		if left == 0 or late > 3.0:
+			watched.erase(w)
+			if late > 0.1:
+				stats["overrun"].append(late)
+				for k in w["leftover"]:
+					stats["overrun_kinds"][k] = stats["overrun_kinds"].get(k, 0) + 1
+				if verbose:
+					print("overrun %.2f s past %.2f s plan %s: left %s" % [late, w["dur"], str(w["anims"].slice(0, 10)), str(w["leftover"].slice(0, 8))])
+
 func _process(_delta):
 	_save_frame()
+	_watch_layers()
 	var now = _now()
 	var frame_ms = (Time.get_ticks_usec() - last_frame) / 1000.0
 	last_frame = Time.get_ticks_usec()
@@ -264,6 +308,13 @@ func _move(now):
 # One redraw: does its first blow sound before it lands, and did the moves behind it make a sound and a motion?
 func _check_render():
 	var plan = ui.last_fx_plan
+	if not plan.is_empty() and is_instance_valid(ui.screen_root):
+		var layer = null
+		for c in ui.screen_root.get_children():
+			if c is Control and c.z_index == 15 and c.get_class() == "Control" and c.mouse_filter == Control.MOUSE_FILTER_IGNORE:
+				layer = c   # the newest effects layer (battle_screen._plan_fx adds it last)
+		if layer != null:
+			watched.append({"t0": _now(), "dur": BattleFx.duration(plan) / clamp(BattleFx.speed, 0.25, 8.0), "anims": plan.map(func(x): return x["anim"]), "layer": layer, "leftover": []})
 	var heard = ui.sound.played.duplicate()
 	if not plan.is_empty():
 		var total = BattleFx.duration(plan)
@@ -327,6 +378,7 @@ func _report():
 	print("  wait      median %.2f s  90th %.2f s  max %.2f s" % [_med(s["wait"]), _p90(s["wait"]), _max(s["wait"])])
 	print("  enemy gap median %.2f s  90th %.2f s  max %.2f s" % [_med(s["gap"]), _p90(s["gap"]), _max(s["gap"])])
 	print("  cut       %d of %d moves (median %.2f s of animation left)" % [s["cut"], s["moves"], _med(s["cut_s"])])
+	print("  overrun   %d redraws (median %.2f s, max %.2f s) left on the layer: %s" % [s["overrun"].size(), _med(s["overrun"]), _max(s["overrun"]), str(s["overrun_kinds"])])
 	print("  held      %d moves waited for the board (median %.2f s)" % [s["held"], _med(s["held_s"])])
 	print("  early     %d redraws (median blow at %.2f s)" % [s["early"], _med(s["early_s"])])
 	print("  silent    %d moves   still %d moves" % [s["silent"], s["still"]])

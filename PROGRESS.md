@@ -5044,3 +5044,11 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   as the place is done (Pin.progress_part), light text, gold when complete. A bare "0/10" in thin gold was hard to
   read over the painting. Tests tests/suites/ui_pass_71.gd; scroll_check world_map/adventures 0 problems in 4
   layouts; world_map_start_check 1920x1080 0 failures.
+
+## UI pass toward 10, part 72 (2026-12-12)
+- Upright item rewards (AdventureScreens._item_offer_plate): each choice is a row with its card on the left and the
+  item on a plate filling the rest of the row (picture, "RARE ITEM", name in its rarity's colour, words in full
+  colour; rarity rim on the left). The words had a 200 px column and a third of the row stood empty. A see-through
+  button over the plate (ItemPlateTap) chooses like a tap on the card. Sideways phones and PC are unchanged. Tests
+  tests/suites/ui_pass_72.gd; scroll_check item_reward/midboss_reward heavy 0 problems in 4 layouts; reward_tap_check
+  upright 0 failures.

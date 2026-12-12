@@ -256,7 +256,9 @@ func _build_reward_row(parent, offer, scale, wrap):
 			faces.append(host._upgrade_offer(row, id, i, Callable(), (Host.UPGRADE_CARD * scale).round(), true, icon, card))
 			continue
 		if offer["kind"] == "item":
-			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, "playable", icon, _items_beside()))
+			# upright (one a row): the item's plate takes the rest of the row (UI pass 72)
+			var plate_room = reward_room().x - card.x - 10.0 if _reward_grid(offer) == 1 else 0.0
+			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, "playable", icon, _items_beside(), plate_room))
 			continue
 		if offer["kind"] == "champion":
 			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), host._press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale, true))

@@ -188,3 +188,45 @@ After round 4 (every 16th champion, tools/engagement_check.py):
 | Nightmare, max stars | elite | 109 |  | 5.7 | 70 | 21 | 14 | 39 | 10.3 |
 | Nightmare, max stars | encounter | 437 |  | 4.5 | 78 | 15 | 9 | 25 | 8.3 |
 | Nightmare, max stars | all | 804 | 84.7 | 4.9 | 77 | 16 | 10 | 27 | 9.1 |
+
+## Round 5: bosses on the early roads and in Nightmares
+
+After round 4 the 2-star road's boss fights ran 8.7 rounds and your Nexus never fell below 90% (the boss came out too
+slowly; the Power bias barely reached you), and Nightmare fights ended in 4.9 rounds with the boss taking you under
+half in only 15% of fights.
+
+- **Boss gems** (RunPressure.BOSS_GEMS): a boss on a 2-star road or harder, in a run still under the threat top,
+  starts with one more mana gem. Not on the 1-star road: there it dropped a new player's runs won from 88% to 79%.
+- **Nightmares** (NIGHTMARE_OVER): overflow Power 0.25 -> 0.5 and Nexus 0.3 -> 0.6 (longer fights), and a boss Power
+  bias of 1.25 on top of the normal 1.2 (`boss_bias`; 1.35 moved the low point no further and lost more runs).
+
+| Stage | Boss low point before -> after | Boss fights under half | Runs won |
+|---|---|---|---|
+| 2-star road | 90% -> 81% | 2% -> 13% | 100% -> 98.6% |
+| 3-star road | 77% -> 72% | 15% -> 19% | 98.6% -> 95.8% |
+| Nightmare, max stars | 78% -> 70% | 15% -> 26% | 84.7% -> 77.8% (fights 4.9 -> 5.1 rounds) |
+
+The 1-star and 5-star roads are unchanged. Full probe after round 5:
+
+| Scenario | Stop | Battles | Won % | Round | Low % | <50 % | <25 % | Hit % | Choices |
+|---|---|---|---|---|---|---|---|---|---|
+| New player, 1-star road | boss | 138 |  | 7.6 | 81 | 9 | 4 | 22 | 10.2 |
+| New player, 1-star road | elite | 33 |  | 8.9 | 93 | 0 | 0 | 10 | 10.0 |
+| New player, 1-star road | encounter | 299 |  | 6.7 | 86 | 7 | 3 | 15 | 8.1 |
+| New player, 1-star road | all | 470 | 87.5 | 7.1 | 85 | 7 | 3 | 17 | 8.8 |
+| Early, 2-star road | boss | 147 |  | 8.8 | 81 | 13 | 3 | 21 | 12.0 |
+| Early, 2-star road | elite | 83 |  | 6.5 | 81 | 10 | 7 | 21 | 8.1 |
+| Early, 2-star road | encounter | 303 |  | 5.7 | 91 | 3 | 2 | 10 | 7.0 |
+| Early, 2-star road | all | 533 | 98.6 | 6.7 | 87 | 7 | 3 | 15 | 8.5 |
+| Mid, 3-star road | boss | 232 |  | 6.3 | 72 | 19 | 13 | 32 | 11.2 |
+| Mid, 3-star road | elite | 106 |  | 5.5 | 92 | 3 | 1 | 8 | 9.3 |
+| Mid, 3-star road | encounter | 259 |  | 4.9 | 93 | 4 | 2 | 7 | 8.0 |
+| Mid, 3-star road | all | 597 | 95.8 | 5.6 | 85 | 9 | 6 | 17 | 9.5 |
+| Late, 5-star road, max stars | boss | 318 |  | 5.2 | 77 | 17 | 12 | 26 | 9.7 |
+| Late, 5-star road, max stars | elite | 93 |  | 5.6 | 79 | 19 | 9 | 25 | 11.1 |
+| Late, 5-star road, max stars | encounter | 224 |  | 4.5 | 86 | 9 | 5 | 15 | 8.3 |
+| Late, 5-star road, max stars | all | 635 | 97.2 | 5.0 | 81 | 15 | 9 | 22 | 9.4 |
+| Nightmare, max stars | boss | 265 |  | 5.5 | 70 | 26 | 17 | 35 | 10.2 |
+| Nightmare, max stars | elite | 101 |  | 5.7 | 66 | 27 | 19 | 43 | 10.6 |
+| Nightmare, max stars | encounter | 442 |  | 4.7 | 75 | 19 | 12 | 30 | 8.7 |
+| Nightmare, max stars | all | 808 | 77.8 | 5.1 | 72 | 23 | 15 | 33 | 9.4 |

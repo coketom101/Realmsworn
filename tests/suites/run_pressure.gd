@@ -95,7 +95,11 @@ func test_plain_fights_come_out_faster_after_the_first_wins():
 	check(later == early + RunPressure.ENCOUNTER_GEMS, "an encounter after the first wins starts with more mana gems (%d -> %d)" % [early, later])
 	var boss = _first(run, "boss")
 	_enter(run, boss)
-	check(RunPressure.encounter_gems(run, "boss", 0.0) == 0, "bosses get no extra gems from this")
+	check(RunPressure.encounter_gems(run, "boss", 0.0) == RunPressure.BOSS_GEMS, "a 3-star road's boss under the threat top gets its own extra gem")
+	check(RunPressure.encounter_gems(run, "boss", 1.0) == 0, "a boss past the threat top gets none (Hard AI and overflow instead)")
+	var first = _run("base:adv_ashen_road")
+	_enter(first, _first(first, "boss"))
+	check(RunPressure.encounter_gems(first, "boss", 0.0) == 0, "the 1-star road's boss gets none (a new player's first road)")
 	check(RunPressure.encounter_gems(run, "encounter", 1.0) == RunPressure.ENCOUNTER_GEMS + 1, "one more past the threat top")
 	completed = true
 
@@ -169,4 +173,16 @@ func test_a_revive_retry_gets_a_second_wind():
 	_enter(run, elite)
 	check(not RunPressure.second_wind(run), "the next stop is pressured again")
 	check(run.encounter_config()["enemy"].has("ai_floor"), "with its AI floor")
+	completed = true
+
+func test_nightmare_bosses_hit_harder():
+	var run = _run("base:adv_nightmare_ashen_road")
+	var boss = _first(run, "boss")
+	_enter(run, boss)
+	var bias = float(run.encounter_config()["enemy"].get("power_mult", {}).get("unit_power", 1.0))
+	var want = float(RunPressure.BIAS["boss"]) * float(RunPressure.NIGHTMARE_OVER["boss_bias"])
+	check(is_equal_approx(bias, want), "a Nightmare boss hits harder than a normal road's (%.2f, want %.2f)" % [bias, want])
+	var normal = _run()
+	_enter(normal, _first(normal, "boss"))
+	check(is_equal_approx(float(normal.encounter_config()["enemy"]["power_mult"]["unit_power"]), float(RunPressure.BIAS["boss"])), "a normal road's boss keeps the plain bias")
 	completed = true

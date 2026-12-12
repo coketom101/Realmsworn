@@ -4924,3 +4924,19 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   0 problems at 2400x1080, 1920x1080 and 1080x2400 phone.
 - Settings > Gameplay: "Enemy turns" gets a hint; "Sandbox replay pace" is now "Replay speed" with a hint naming the
   Sandbox's Replay button.
+
+## UI pass toward 10, part 62 (2026-12-12)
+- Story event and trader choices show what they pay and cost as small icons at their right end (src/ui/option_icons.gd:
+  kinds_for reads the outcome words, heart/heal/coin/power/relic/item/sword/unit/card/reroll/revive/shard/gem/star,
+  at most three; OptionIcons.add keeps the option's words clear of them). Tests tests/suites/ui_pass_62.gd;
+  scroll_check event/trader/healer 0 problems in 4 layouts.
+
+## UI pass toward 10, part 63 (2026-12-12)
+- PC star details (ConstellationScreen big_details): the price shows as currency chips by the title (StarPrice;
+  CURRENCY_ICONS) or a gold LIT seal once bought, the words drop the repeated "Power: <name> -" and the Cost/state
+  lines (_star_text `chips`), and on windows 900+ tall the champion's six stars sit as a short ladder at the foot
+  (StarLadder, the one shown picked out). Phones keep the old words. Tests tests/suites/ui_pass_63.gd; scroll_check
+  constellation/astra_stars 0 problems in 4 layouts.
+- Part 64: phones get the same price chips / LIT seal under the star's name and the words without the repeated
+  "Power: <name> -" or Cost line (the panel ended in a lone UNLOCKED); the Unlock button stays. scroll_check
+  constellation/astra_stars 0 problems at 2400x1080, 1080x2400 phone and 1280x800.

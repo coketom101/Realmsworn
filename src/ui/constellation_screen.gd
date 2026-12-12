@@ -5,6 +5,7 @@ extends RefCounted
 # main.gd; MenuScreens' constants and inner classes are read as Host.<NAME>.
 const Host = preload("res://src/ui/menu_screens.gd")
 const CardRefs = preload("res://src/ui/card_refs.gd")
+const StatIcon = preload("res://src/ui/stat_icon.gd")
 
 var ui
 var host:
@@ -142,18 +143,24 @@ func _fill_star_details(box, champ_id, const_id, n, chosen):
 		return
 	if big_details():
 		_big_star_details(box, const_id, n, chosen)
+		_star_state(box, const_id, n)   # (by the title: what it costs, or LIT)
 	else:
 		_star_head(box, n)
+		_star_state(box, const_id, n)   # phones too (pass 64): the price as chips, LIT once bought
 	var scroll = ScrollContainer.new()
 	scroll.name = "StarText"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	box.add_child(scroll)
-	var text = ui._add_label(scroll, _star_text(const_id, n, not chosen).trim_prefix(str(n["name"])).strip_edges(), 15 if big_details() else 14)
+	var words = _star_text(const_id, n, false, true).trim_prefix(str(n["name"])).strip_edges()
+	var text = ui._add_label(scroll, words, 15 if big_details() else 14)
+	text.name = "StarWords"
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if big_details():
 		_star_cards(box, n)
+		if ui.size.y >= LADDER_MIN_H or not ui.is_inside_tree():
+			_star_ladder(box, const_id, n)
 	_star_action(box, champ_id, const_id, n, chosen)
 
 # PC (UI pass 41): the star details as a side panel of their own, the star's picture big and centred, its place
@@ -209,6 +216,74 @@ func _star_cards(box, n):
 		w.set_meta("zoom_card", cid)
 		w.tooltip_text = Host.CardView.card_info(host.db(), cid)
 
+# PC (UI pass 63): the price as currency chips (or a LIT seal once bought) instead of a "Cost:" line in the words,
+# and on tall windows the champion's six stars as a short ladder under them, the one shown picked out.
+const LADDER_MIN_H = 900
+const CURRENCY_ICONS = {"fragments": "shard", "wild_fragments": "shard", "star_crystals": "star", "nova_crystals": "spark",
+	"gemstones": "gem", "stardust": "star", "pet_treats": "heart"}
+
+func _star_state(box, const_id, n):
+	var row = HFlowContainer.new()
+	row.name = "StarPrice"
+	row.alignment = FlowContainer.ALIGNMENT_CENTER if big_details() else FlowContainer.ALIGNMENT_BEGIN
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 6)
+	box.add_child(row)
+	if host.prog().node_unlocked(const_id, n["id"]):
+		row.add_child(_chip("star", "LIT", Host.UITheme.GOLD_BRIGHT, true))
+		return
+	var price = host.prog().node_cost(const_id, n["id"])
+	if price.is_empty():
+		row.add_child(_chip("star", "Free", Host.UITheme.GOLD_BRIGHT))
+	for k in price:
+		row.add_child(_chip(CURRENCY_ICONS.get(k, "coin"), "%d %s" % [int(price[k]), Host.CURRENCY_NAMES.get(k, k).to_lower()], Color("#e8e4f4")))
+
+func _chip(icon, words, colour, lit = false) -> Control:
+	var chip = PanelContainer.new()
+	var st = Host.UITheme.box(Color(0.05, 0.07, 0.16, 0.95) if not lit else Color(0.22, 0.16, 0.04, 0.95), Color(Host.UITheme.GOLD, 0.55 if lit else 0.3), 1, 12)
+	st.content_margin_left = 10
+	st.content_margin_right = 12
+	st.content_margin_top = 4
+	st.content_margin_bottom = 4
+	chip.add_theme_stylebox_override("panel", st)
+	var h = HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	chip.add_child(h)
+	h.add_child(StatIcon.make(icon, 16))
+	var l = ui._add_label(h, words, 13, colour)
+	if lit:
+		Host.UITheme.heading(l, 13, colour, 3, 700)
+	return chip
+
+func _star_ladder(box, const_id, n):
+	var stars = host.db().constellations[const_id]["nodes"].filter(func(x): return x.get("kind", "") == "star")
+	if stars.size() < 2:
+		return
+	stars.sort_custom(func(a, b): return int(a.get("star", 0)) < int(b.get("star", 0)))
+	Host.UITheme.caption(ui._add_label(box, "THE STARS", 12))
+	var list = VBoxContainer.new()
+	list.name = "StarLadder"
+	list.add_theme_constant_override("separation", 3)
+	box.add_child(list)
+	for st in stars:
+		var lit = host.prog().node_unlocked(const_id, st["id"])
+		var here = st["id"] == n.get("id", "")
+		var row = HBoxContainer.new()
+		row.name = "StarStep_" + str(st["id"])
+		row.add_theme_constant_override("separation", 8)
+		list.add_child(row)
+		var ic = StatIcon.make("star", 14, Host.UITheme.GOLD_BRIGHT if lit else Color("#59607c"))
+		row.add_child(ic)
+		var parts = str(st["name"]).split(": ", true, 1)
+		var l = ui._add_label(row, "%s  %s" % [str(int(st.get("star", 0))), parts[-1]], 13,
+			Host.UITheme.GOLD_BRIGHT if here else (Color("#e8e4f4") if lit else Host.UITheme.DIM))
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.clip_text = true
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if here:
+			Host.UITheme.heading(l, 13, Host.UITheme.GOLD_BRIGHT, 1, 700)
+
 func _star_head(box, n):
 	var head = HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
@@ -231,15 +306,14 @@ func _star_action(box, champ_id, const_id, n, chosen):
 		return
 	var why = host.prog().why_cannot_unlock(const_id, n["id"])
 	if host.prog().node_unlocked(const_id, n["id"]):
-		ui._add_label(box, "UNLOCKED", 14, Host.UITheme.GOLD)
-	else:
-		if why != "":
-			ui._add_label(box, why, 13, Host.UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var go = Host.UITheme.primary(ui._add_button(box, "Unlock", _unlock_star.bind(champ_id, const_id, n["id"])))
-		go.name = "UnlockStar"
-		go.custom_minimum_size = Vector2(0, 48 if Host.UITheme.touch else 40)
-		go.disabled = why != ""
-		go.tooltip_text = why
+		return   # (its LIT seal shows with the price chips)
+	if why != "":
+		ui._add_label(box, why, 13, Host.UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var go = Host.UITheme.primary(ui._add_button(box, "Unlock", _unlock_star.bind(champ_id, const_id, n["id"])))
+	go.name = "UnlockStar"
+	go.custom_minimum_size = Vector2(0, 48 if Host.UITheme.touch else 40)
+	go.disabled = why != ""
+	go.tooltip_text = why
 
 # The picture of a star's power (the first power it gives that has one), or null: the map and the Stars tab show it.
 func star_picture(n, px = 100) -> Variant:
@@ -378,7 +452,7 @@ func _do_prestige(champ_id):
 		host.star_selected.erase(champ_id)
 	show_constellation(champ_id)
 
-func _star_text(const_id, n, with_state = true):
+func _star_text(const_id, n, with_state = true, chips = false):
 	var lines = [n["name"]]
 	if str(n.get("text", "")) != "":
 		lines.append(str(n["text"]))
@@ -393,9 +467,15 @@ func _star_text(const_id, n, with_state = true):
 			lines.append("Below: its %s version. Until you light it again at %s, it plays at %s." % [Host.Prestige.tier_name(ptier), Host.Prestige.tier_name(ptier), Host.Prestige.tier_name(now)])
 		else:
 			lines.append("Lit at %s." % Host.Prestige.tier_name(ptier))
-	lines.append_array(Host.StarEffects.describe(host.db(), effect))
+	var said = Host.StarEffects.describe(host.db(), effect)
+	if chips:   # the title already names it: "Power: Red Oath - Game Start: ..." reads "Game Start: ..."
+		var title = str(n["name"]).split(": ", true, 1)[-1]
+		said = said.map(func(line): return str(line).trim_prefix("Power: %s - " % title))
+	lines.append_array(said)
 	if n.has("replaces"):
 		lines.append("Replaces the power of %s." % host.prog().const_node(const_id, n["replaces"])["name"])
+	if chips:   # the price and LIT seal are chips under the words
+		return Host.CardView.join_lines(lines, "\n\n")
 	var cost = []
 	var price = host.prog().node_cost(const_id, n["id"])
 	for k in price:

@@ -149,6 +149,7 @@ func _left(body):
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
+	scroll.get_v_scroll_bar().value_changed.connect(func(_v): RowArt.redraw_all(_list))   # rows draw their picture once on screen
 	_list = VBoxContainer.new()
 	_list.name = "CodexRows"
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -184,8 +185,30 @@ func _fill_list():
 		b.pressed.connect(open.bind(kind, e["id"]))
 		b.set_meta("entry", e["id"])
 		_list.add_child(b)
+		var art = row_art_file(e["id"])
+		if art != "":   # the entry's picture fades in at the right of its row (UI pass 58: 150 rows of plain words)
+			var back = RowArt.new()
+			back.name = "CodexRowArt"
+			back.art_file = art
+			back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(back)
 	if found.size() > MAX_ROWS:
 		ui._add_label(_list, "Showing the first %d. Search or filter to see the rest." % MAX_ROWS, 12, UITheme.DIM)
+
+# The picture behind an entry's list row ("" for keywords and regions, which show their icon).
+func row_art_file(id) -> String:
+	match kind:
+		"cards":
+			return str(ui.db.art_file(id))
+		"champions":
+			return str(ui.db.art_file(str(ui.db.champions.get(id, {}).get("card", ""))))
+		"bosses":
+			var card = codex.boss_art_card(id)
+			return str(ui.db.art_file(card)) if card != "" else ""
+		"relics", "powers":
+			return ArtFolder.find(kind, id)
+	return ""
 
 func _row_style(b, on):
 	var s = UITheme.box(Color(UITheme.GOLD, 0.14) if on else Color(0.03, 0.05, 0.14, 0.55), UITheme.GOLD if on else Color(0.2, 0.25, 0.45, 0.5), 1, 6)
@@ -433,3 +456,44 @@ func go_back():
 	if not codex.filtered(kind, filters).any(func(e): return e["id"] == last[1]):
 		filters = {"text": "", "sets": [], "regions": [], "rarities": [], "keywords": []}
 	show()
+
+# A list row's picture: the entry's art on the right part of the row, fading in from the words (vertex alphas, so it
+# sits on any row colour). It asks for the picture only once its row is inside the list's scroll view, so 150 rows
+# don't decode 150 pictures when the page opens.
+class RowArt extends Control:
+	const CardWidget = preload("res://src/ui/card_widget.gd")
+	const SHARE = 0.46   # how much of the row's width it covers
+	const ALPHA = 0.62
+	var art_file = ""
+
+	static func redraw_all(list):
+		if list == null or not is_instance_valid(list):
+			return
+		for row in list.get_children():
+			var a = row.get_node_or_null("CodexRowArt")
+			if a != null:
+				a.queue_redraw()
+
+	func _on_screen() -> bool:
+		var p = get_parent()
+		while p != null and not (p is ScrollContainer):
+			p = p.get_parent()
+		return p == null or p.get_global_rect().intersects(get_global_rect())
+
+	func _draw():
+		if art_file == "" or size.x < 40 or not _on_screen():
+			return
+		var tex = CardWidget.texture_for(self, art_file, 224)
+		if tex == null:
+			return
+		var w = size.x * SHARE
+		var r = Rect2(Vector2(size.x - w - 2, 2), Vector2(w, size.y - 4))
+		var ts = tex.get_size()
+		var h = ts.x * r.size.y / max(1.0, r.size.x)   # a band across the picture, a little above its middle
+		var v0 = clamp((ts.y - h) * 0.4 / ts.y, 0.0, 1.0)
+		var v1 = clamp(v0 + h / ts.y, 0.0, 1.0)
+		var pts = PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
+		var uvs = PackedVector2Array([Vector2(0, v0), Vector2(1, v0), Vector2(1, v1), Vector2(0, v1)])
+		var clear = Color(1, 1, 1, 0.0)
+		var lit = Color(1, 1, 1, ALPHA)
+		draw_polygon(pts, PackedColorArray([clear, lit, lit, clear]), uvs, tex)

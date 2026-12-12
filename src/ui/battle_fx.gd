@@ -1701,27 +1701,31 @@ static func _show_reveal(layer, card, at, center, goal = null, weight = 0, sfx =
 		if weight >= 3:
 			var q = _tween(card)
 			q.tween_interval(at + 0.18)
+			var wave_on = weakref(layer)
 			q.tween_callback(func():
-				if not is_instance_valid(card) or not is_instance_valid(layer):
+				var on = wave_on.get_ref()
+				if not is_instance_valid(card) or on == null:
 					return
 				var rc = card.get_global_rect().get_center()
 				if flashes:
-					Weight._wave(load("res://src/ui/battle_fx.gd"), layer, rc, card.size.x * 2.0, Color(1.0, 0.72, 0.6))
-				_quake(layer.get_parent(), 5.0, 0.0)
+					Weight._wave(load("res://src/ui/battle_fx.gd"), on, rc, card.size.x * 2.0, Color(1.0, 0.72, 0.6))
+				_quake(on.get_parent(), 5.0, 0.0)
 				if sfx.is_valid():
 					sfx.call("land_2"))
 	else:
 		t.tween_interval(hold)
-	# a weak hold on the goal: it lives on the page, which a redraw may free while the card is still shown, and a
-	# lambda capturing a freed node logs an engine error
-	var goal_ref = weakref(goal) if goal is Object and is_instance_valid(goal) else null
+	# the goal (a unit's widget) may be freed by a redraw before the card flies: hold it weakly, or the callback
+	# meets a freed capture (monkey upright, UI pass 75)
+	var goal_ref = weakref(goal) if goal != null and is_instance_valid(goal) else null
+	var layer_ref = weakref(layer)
 	t.tween_callback(func():
 		var to = home + Vector2(0, -120)
 		var k = 0.5
 		var aim = goal_ref.get_ref() if goal_ref != null else null
-		if aim != null and is_instance_valid(aim):
+		var on = layer_ref.get_ref()
+		if aim != null and is_instance_valid(aim) and on != null:
 			var r = aim.get_global_rect()
-			to = r.get_center() - layer.global_position - card.size / 2
+			to = r.get_center() - on.global_position - card.size / 2
 			k = clamp(r.size.x / card.size.x, 0.3, 1.0)
 		var f = _tween(card)
 		f.tween_property(card, "position", to, REVEAL_FLY).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)

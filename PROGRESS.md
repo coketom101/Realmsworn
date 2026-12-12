@@ -5100,3 +5100,15 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   versions are one panel per card: the card at the left and a tappable plate per version beside it
   (AdventureScreens._upgrade_rows, compact _item_plate; three choices ran 112 px past the page as stamp-sized cards).
   Tests tests/suites/ui_pass_74.gd; scroll_check heavy + rewards + menu at 1080x1920 and 1080x2400: 0 problems.
+
+## UI pass toward 10, part 75, and the end of the UI rounds (2026-12-12)
+- tools/monkey.gd takes `upright` (800x1778, touch, phone layout held upright). Upright seeds found "Lambda capture
+  at index 1 was freed" in battles: the card reveal's fly-home callback (BattleFx._show_reveal) and the heavy-card
+  waves (BattleFx reveal, CardWeight.heavy_cast) captured the unit widget / fx layer, which a redraw (Skip, Undo, a
+  quick answer) can free first. They hold them through weakref now. Seeds 11, 12, 16 upright: 0 errors (12 and 16 had
+  1-14 before).
+- 12 Dec 22:59 UTC Thomas set the goal to 9.5 in every area and called the UI work done after it. Scores at the end:
+  PC 9.5/9.5, phone sideways 9.5/9.5, phone upright 9.5/9.5 (usability/style; from 7/8, 6.5/7.5, 5/6.5 on 11 Dec).
+  75 passes, PRs 349-427. Fit sweeps (scroll_check heavy) are clean at 1920x1080, 1280x800, 1366x768, 2560x1080,
+  2400x1080 and 1920x1080 phone, 1080x2400 and 1080x1920 upright, 2000x1200 tablet. Ideas not done: lane unfold
+  animation, PC empty-lane hints, studio/packs/sandbox stay PC-sized tools (phones turn sideways there).

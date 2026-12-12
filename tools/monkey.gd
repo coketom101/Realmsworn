@@ -1,8 +1,9 @@
 extends SceneTree
 # Bug hunter: runs the real game and presses random buttons (and, in battles, mostly plays sensible moves through
 # the AI) for a number of steps, and reports every engine or script error with the steps that led to it.
-#   godot --headless --path . --audio-driver Dummy -s tools/monkey.gd -- [steps=3000] [seed=1] [phone] [-v]
-# "phone" lays the game out at 1778x800 with touch input, as on a 20:9 phone. Saves and packs go to user://monkey_profiles/s<seed>
+#   godot --headless --path . --audio-driver Dummy -s tools/monkey.gd -- [steps=3000] [seed=1] [phone] [upright] [-v]
+# "phone" lays the game out at 1778x800 with touch input, as on a 20:9 phone; "upright" the same phone held upright
+# (800x1778). Saves and packs go to user://monkey_profiles/s<seed>
 # (wiped first, so different seeds can run side by side). Prints "MONKEY ERROR ..." blocks and ends with "monkey: N errors (M distinct) in S steps";
 # the exit code is the number of distinct errors. Also reports a screen that stays without buttons ("stuck") and a
 # page that is taller than the window ("MONKEY LAYOUT": its bottom buttons are off the screen).
@@ -42,6 +43,7 @@ var trace = null   # every step is also written (and flushed) here, so a hard cr
 func _initialize():
 	var seed_value = 1
 	var phone = false
+	var upright = false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("steps="):
 			steps = int(a.substr(6))
@@ -49,6 +51,9 @@ func _initialize():
 			seed_value = int(a.substr(5))
 		elif a == "phone":
 			phone = true
+		elif a == "upright":
+			phone = true
+			upright = true
 		elif a == "-v":
 			verbose = true
 	rng.seed = seed_value
@@ -56,6 +61,8 @@ func _initialize():
 	_wipe("user://monkey_profiles/s%d" % seed_value)
 	_wipe("user://monkey_profiles/s%d_packs" % seed_value)
 	var view = Vector2i(1778, 800) if phone else Vector2i(1280, 800)
+	if upright:
+		view = Vector2i(800, 1778)
 	if phone:
 		TouchInput.force = true
 	DisplayServer.window_set_size(view)

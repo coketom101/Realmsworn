@@ -4930,3 +4930,10 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   kinds_for reads the outcome words, heart/heal/coin/power/relic/item/sword/unit/card/reroll/revive/shard/gem/star,
   at most three; OptionIcons.add keeps the option's words clear of them). Tests tests/suites/ui_pass_62.gd;
   scroll_check event/trader/healer 0 problems in 4 layouts.
+
+## UI pass toward 10, part 63 (2026-12-12)
+- PC star details (ConstellationScreen big_details): the price shows as currency chips by the title (StarPrice;
+  CURRENCY_ICONS) or a gold LIT seal once bought, the words drop the repeated "Power: <name> -" and the Cost/state
+  lines (_star_text `chips`), and on windows 900+ tall the champion's six stars sit as a short ladder at the foot
+  (StarLadder, the one shown picked out). Phones keep the old words. Tests tests/suites/ui_pass_63.gd; scroll_check
+  constellation/astra_stars 0 problems in 4 layouts.

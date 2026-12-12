@@ -287,6 +287,49 @@ func _slider(v, key, label, test_sound = ""):
 		slider.drag_ended.connect(func(_c): ui.sound.play(test_sound))
 	return slider
 
+# A preset button's face (UI pass 40): a coloured edge, the name as a heading and CHOSEN on the one in use, the
+# description under it (the plain two-line button text read like a form field).
+const PRESET_H = 104.0
+const PRESET_TONES = [Color("#6fa8ff"), Color("#e8c26a"), Color("#ff9a4d"), Color("#c38bff")]
+
+func _preset_face(pb, pre, on, index):
+	var face = MarginContainer.new()
+	face.name = "PresetFace"
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	face.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]:
+		face.add_theme_constant_override("margin_" + side, 16 if side == "left" else 10)
+	pb.add_child(face)
+	var edge = ColorRect.new()
+	edge.name = "PresetEdge"
+	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	edge.color = Color(PRESET_TONES[index % PRESET_TONES.size()], 1.0 if on else 0.55)
+	edge.anchor_bottom = 1.0
+	edge.offset_left = 2
+	edge.offset_right = 6
+	edge.offset_top = 10
+	edge.offset_bottom = -10
+	pb.add_child(edge)
+	var col = VBoxContainer.new()
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_theme_constant_override("separation", 4)
+	face.add_child(col)
+	var top = HBoxContainer.new()
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(top)
+	var name = ui._add_label(top, str(pre.get("name", pre["id"])).to_upper(), 15)
+	UITheme.heading(name, 15, UITheme.GOLD if on else UITheme.TEXT, 2, 700)
+	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if on:
+		var tag = ui._add_label(top, "✓ CHOSEN", 11)
+		UITheme.heading(tag, 11, UITheme.GOLD, 1, 800)
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var words = ui._add_label(col, str(pre.get("description", "")), 13, UITheme.TEXT if on else UITheme.DIM)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
 # Power dials (src/engine/power_dials.gd): presets, then one row per dial. A battle in progress keeps its numbers.
 func _power_section(v):
 	var st = settings()
@@ -305,12 +348,11 @@ func _power_section(v):
 		pb.name = "Preset_" + str(pre["id"]).get_slice(":", 1)
 		pb.toggle_mode = true
 		pb.button_pressed = on
-		pb.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		pb.text = "%s\n%s" % [pre.get("name", pre["id"]), pre.get("description", "")]
-		pb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		UITheme.chip(pb, on)
-		pb.custom_minimum_size = Vector2(360, 96) if not _upright() else Vector2(0, 96)
+		pb.tooltip_text = "%s: %s" % [pre.get("name", pre["id"]), pre.get("description", "")]
+		pb.custom_minimum_size = Vector2(360, PRESET_H) if not _upright() else Vector2(0, PRESET_H)
 		pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_preset_face(pb, pre, on, grid.get_child_count())
 		pb.pressed.connect(func():
 			PowerDials.set_preset(settings(), pre["id"])
 			_save_power())
@@ -341,7 +383,15 @@ func _power_section(v):
 		flow.add_theme_constant_override("h_separation", 6)
 		flow.add_theme_constant_override("v_separation", 6)
 		flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(flow)
+		if _upright():   # 600 wide: name, words and steps one under the other, each the full width (UI pass 40)
+			lcol.custom_minimum_size.x = 0
+			lcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			lcol.add_theme_constant_override("separation", 4)
+			label.custom_minimum_size.x = 0
+			what.custom_minimum_size.x = 0
+			lcol.add_child(flow)
+		else:
+			row.add_child(flow)
 		var picked = str(now["steps"].get(d["id"], ""))
 		for stp in PowerDials.steps(d):
 			var b = ui._add_button(flow, str(stp.get("name", stp["id"])), func():

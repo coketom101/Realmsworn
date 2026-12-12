@@ -4679,3 +4679,9 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   Phones list the rounds one under the other, two matches a row (BracketList), so the final is no longer off
   to the side. scroll_check tournament_* 0 problems in 4 layouts; tests
   tests/suites/tournament_bracket_view.gd.
+
+## UI pass toward 10, part 40 (2026-12-12)
+- Settings > Power: preset buttons get a face (SettingsScreen._preset_face: coloured edge PRESET_TONES, the name as a
+  heading, CHOSEN on the one in use, the description under it; PRESET_H 104). Upright phones stack each dial's name,
+  words and steps at full width instead of a 140 px column beside the steps. scroll_check power_settings/settings
+  0 problems in 4 layouts; tests tests/suites/power_preset_faces.gd.

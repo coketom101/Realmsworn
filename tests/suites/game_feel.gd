@@ -192,6 +192,7 @@ func test_screens_crossfade_only_in_the_running_game():
 	var old = ui.screen_root.get_children()
 	ui.menus.show_champions()
 	check(old.all(func(n): return n.is_queued_for_deletion()), "the old page is freed as before")
-	check(not ui.has_node("LeavingPage"), "no fading copy of it")
+	var node: Node = ui   # (tests/test_content.py reads ui.<name> as main.gd members)
+	check(node.get_node_or_null("LeavingPage") == null, "no fading copy of it")
 	ui.free()
 	completed = true

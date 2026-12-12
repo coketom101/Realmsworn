@@ -164,6 +164,8 @@ static func show(ui):
 		scroll.name = "XpRewards"
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		scroll.custom_minimum_size = Vector2(0, 170 if not phone else 110)
+		if not phone:
+			scroll.custom_minimum_size.y = list_height(lines, ui.size)
 		right.add_child(scroll)
 		var list = VBoxContainer.new()
 		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -228,6 +230,21 @@ static func show(ui):
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ui.render_count += 1
 	return page
+
+# The PC rewards list is as tall as its lines (UI pass 23: a fixed 170 px box cut the last line under a scroll bar
+# while a third of the page below it stayed empty), up to the room the column has left under the bar.
+const LIST_ROW = 26.0      # one line of 14 px text and its gap
+const LIST_ABOVE = 360.0   # the verdict, names, count, bar and their gaps above the list
+const LIST_CHAR = 7.2      # a rough width of one 14 px letter, to count wrapped lines
+static func list_height(lines: Array, page: Vector2) -> float:
+	if page.y <= 0.0 or page.x <= 0.0:
+		return 170.0
+	var text_w = max(200.0, (page.x - 120.0) / 1.8 - 162.0)
+	var want = 0.0
+	for l in lines:
+		want += LIST_ROW * max(1.0, ceil(str(l[1]).length() * LIST_CHAR / text_w))
+	var room = page.y - 140.0 - LIST_ABOVE
+	return clamp(want + 4.0, 170.0, max(170.0, room))
 
 # [[tag, text, colour]] for what the run paid: level rewards, currencies, relics found, treasure, first wins,
 # Journey legs and the rest (AdventureScreens.result_lines, the old summary page's list).

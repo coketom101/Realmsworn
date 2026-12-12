@@ -6,6 +6,7 @@ const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
+const LEVEL_CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust", "pet_treats"]
 const MAX_DEPTH = 8
 
 var db
@@ -931,7 +932,18 @@ func _champion(c, extra):
 		# Level 1 is the champion's own engine, held from the start (Celandine's Chimes); others start at 2.
 		if not _int_range(r.get("level", 0), 1, 50):
 			_err(w + ": level must be 1 to 50")
-		_star_effect(r["reward"], w, extra)
+		var effect = r["reward"]
+		if effect.has("currencies"):   # paid once when the level is reached (Progression._pay_level_currencies)
+			var cur = effect["currencies"]
+			if typeof(cur) != TYPE_DICTIONARY:
+				_err(w + ": currencies must be an object")
+			else:
+				for k in cur:
+					if not LEVEL_CURRENCIES.has(k) or not _is_int(cur[k]) or int(cur[k]) <= 0:
+						_err("%s: unknown or bad currency %s" % [w, str(k)])
+			effect = effect.duplicate()
+			effect.erase("currencies")
+		_star_effect(effect, w, extra)
 
 func _is_power(id, extra):
 	return _has(null, id, extra, "powers") or _has(null, id, extra, "relics")

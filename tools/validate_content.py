@@ -264,7 +264,7 @@ def check_power_rules(p, power_ids):
 
 
 LEVEL_REWARD_KEYS = {"max_nexus", "start_gold", "heal_bonus", "regen", "vision", "relic_slots", "revives", "rerolls", "powers", "cards", "relics", "items",
-                     "acquire_items", "support_items", "perks"}
+                     "acquire_items", "support_items", "perks", "currencies"}
 # Bonus-star run perks (src/progression/star_effects.gd PERKS): name -> max
 STAR_PERKS = {"card_options": 3, "power_options": 3, "item_options": 3, "support_options": 3, "support_item_bonus": 3, "shop_discount": 50}
 
@@ -277,6 +277,10 @@ def check_level_reward(e, where, cards, power_ids, relic_ids):
     errs += [f"{where}: unknown card {x}" for x in r.get("cards", []) if x not in cards]
     errs += [f"{where}: unknown power {x}" for x in r.get("powers", []) if x not in power_ids]
     errs += [f"{where}: unknown relic {x}" for x in r.get("relics", []) if x not in relic_ids]
+    # currencies paid once when the level is reached (Progression._pay_level_currencies)
+    cur = r.get("currencies", {})
+    if not isinstance(cur, dict) or any(k not in CURRENCIES or not isinstance(v, int) or v <= 0 for k, v in cur.items()):
+        errs.append(f"{where}: currencies must map {sorted(CURRENCIES)} to positive whole numbers")
     for k, v in r.get("perks", {}).items():
         if k not in STAR_PERKS or not isinstance(v, int) or not 0 <= v <= STAR_PERKS[k]:
             errs.append(f"{where}: perk {k} must be one of {sorted(STAR_PERKS)} from 0 to its maximum")

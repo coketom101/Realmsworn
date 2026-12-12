@@ -122,11 +122,32 @@
           "text": "Third relic slot"
         },
         {
+          "level": 11,
+          "reward": {
+            "currencies": {
+              "gemstones": 20,
+              "stardust": 20
+            }
+          },
+          "text": "+20 gemstones, +20 stardust"
+        },
+        {
           "level": 12,
           "reward": {
             "heal_bonus": 2
           },
           "text": "Healers restore 2 more"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "currencies": {
+              "gemstones": 20,
+              "stardust": 20,
+              "pet_treats": 1
+            }
+          },
+          "text": "+20 gemstones, +20 stardust, +1 Pet Treat"
         },
         {
           "level": 14,
@@ -159,11 +180,31 @@
           "text": "Map sight +1: see one more stop ahead"
         },
         {
+          "level": 17,
+          "reward": {
+            "currencies": {
+              "gemstones": 20,
+              "stardust": 20
+            }
+          },
+          "text": "+20 gemstones, +20 stardust"
+        },
+        {
           "level": 18,
           "reward": {
             "start_gold": 15
           },
           "text": "+15 starting gold"
+        },
+        {
+          "level": 19,
+          "reward": {
+            "currencies": {
+              "gemstones": 20,
+              "stardust": 20
+            }
+          },
+          "text": "+20 gemstones, +20 stardust"
         },
         {
           "level": 20,
@@ -178,6 +219,27 @@
             "max_nexus": 3
           },
           "text": "+3 starting Nexus health"
+        },
+        {
+          "level": 22,
+          "reward": {
+            "currencies": {
+              "gemstones": 20,
+              "stardust": 20
+            }
+          },
+          "text": "+20 gemstones, +20 stardust"
+        },
+        {
+          "level": 23,
+          "reward": {
+            "currencies": {
+              "gemstones": 20,
+              "stardust": 20,
+              "pet_treats": 1
+            }
+          },
+          "text": "+20 gemstones, +20 stardust, +1 Pet Treat"
         },
         {
           "level": 24,
@@ -196,11 +258,64 @@
           "text": "Start adventures with Quick Study"
         },
         {
+          "level": 26,
+          "reward": {
+            "currencies": {
+              "gemstones": 30,
+              "stardust": 30,
+              "wild_fragments": 2
+            }
+          },
+          "text": "+30 gemstones, +30 stardust, +2 wild fragments"
+        },
+        {
+          "level": 27,
+          "reward": {
+            "currencies": {
+              "gemstones": 30,
+              "stardust": 30,
+              "wild_fragments": 2
+            }
+          },
+          "text": "+30 gemstones, +30 stardust, +2 wild fragments"
+        },
+        {
+          "level": 28,
+          "reward": {
+            "currencies": {
+              "gemstones": 30,
+              "stardust": 30,
+              "wild_fragments": 2
+            }
+          },
+          "text": "+30 gemstones, +30 stardust, +2 wild fragments"
+        },
+        {
+          "level": 29,
+          "reward": {
+            "currencies": {
+              "nova_crystals": 1
+            }
+          },
+          "text": "+1 Nova Crystal"
+        },
+        {
           "level": 30,
           "reward": {
             "start_gold": 20
           },
           "text": "+20 starting gold"
+        },
+        {
+          "level": 31,
+          "reward": {
+            "currencies": {
+              "gemstones": 30,
+              "stardust": 30,
+              "wild_fragments": 2
+            }
+          },
+          "text": "+30 gemstones, +30 stardust, +2 wild fragments"
         },
         {
           "level": 32,
@@ -217,11 +332,44 @@
           "text": "+1 reroll"
         },
         {
+          "level": 34,
+          "reward": {
+            "currencies": {
+              "gemstones": 30,
+              "stardust": 30,
+              "wild_fragments": 2
+            }
+          },
+          "text": "+30 gemstones, +30 stardust, +2 wild fragments"
+        },
+        {
           "level": 35,
           "reward": {
             "max_nexus": 4
           },
           "text": "+4 starting Nexus health"
+        },
+        {
+          "level": 36,
+          "reward": {
+            "currencies": {
+              "gemstones": 30,
+              "stardust": 30,
+              "wild_fragments": 2
+            }
+          },
+          "text": "+30 gemstones, +30 stardust, +2 wild fragments"
+        },
+        {
+          "level": 37,
+          "reward": {
+            "currencies": {
+              "gemstones": 30,
+              "stardust": 30,
+              "wild_fragments": 2
+            }
+          },
+          "text": "+30 gemstones, +30 stardust, +2 wild fragments"
         },
         {
           "level": 38,
@@ -231,11 +379,53 @@
           "text": "Map sight +1: see one more stop ahead"
         },
         {
+          "level": 39,
+          "reward": {
+            "currencies": {
+              "nova_crystals": 1
+            }
+          },
+          "text": "+1 Nova Crystal"
+        },
+        {
           "level": 40,
           "reward": {
             "heal_bonus": 3
           },
           "text": "Healers restore 3 more"
+        },
+        {
+          "level": 41,
+          "reward": {
+            "currencies": {
+              "gemstones": 40,
+              "stardust": 40,
+              "wild_fragments": 3
+            }
+          },
+          "text": "+40 gemstones, +40 stardust, +3 wild fragments"
+        },
+        {
+          "level": 42,
+          "reward": {
+            "currencies": {
+              "gemstones": 40,
+              "stardust": 40,
+              "wild_fragments": 3
+            }
+          },
+          "text": "+40 gemstones, +40 stardust, +3 wild fragments"
+        },
+        {
+          "level": 43,
+          "reward": {
+            "currencies": {
+              "gemstones": 40,
+              "stardust": 40,
+              "wild_fragments": 3
+            }
+          },
+          "text": "+40 gemstones, +40 stardust, +3 wild fragments"
         },
         {
           "level": 44,
@@ -250,6 +440,48 @@
             "max_nexus": 5
           },
           "text": "+5 starting Nexus health"
+        },
+        {
+          "level": 46,
+          "reward": {
+            "currencies": {
+              "gemstones": 40,
+              "stardust": 40,
+              "wild_fragments": 3
+            }
+          },
+          "text": "+40 gemstones, +40 stardust, +3 wild fragments"
+        },
+        {
+          "level": 47,
+          "reward": {
+            "currencies": {
+              "gemstones": 40,
+              "stardust": 40,
+              "wild_fragments": 3
+            }
+          },
+          "text": "+40 gemstones, +40 stardust, +3 wild fragments"
+        },
+        {
+          "level": 48,
+          "reward": {
+            "currencies": {
+              "gemstones": 40,
+              "stardust": 40,
+              "wild_fragments": 3
+            }
+          },
+          "text": "+40 gemstones, +40 stardust, +3 wild fragments"
+        },
+        {
+          "level": 49,
+          "reward": {
+            "currencies": {
+              "nova_crystals": 1
+            }
+          },
+          "text": "+1 Nova Crystal"
         },
         {
           "level": 50,

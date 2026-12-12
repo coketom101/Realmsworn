@@ -295,6 +295,7 @@ func _ready():
 	progression = Progression.new(db, profile)
 	progression.convert_old_duplicates()   # old saves kept extra relic copies
 	progression.move_signatures_to_slot()   # the signature relic has its own slot now
+	progression.pay_missed_level_currencies()   # levels that pay currencies now (engagement round 10, old saves)
 	goals = Goals.new(db, profile, progression)
 	goals.refresh(local_now())
 	modes = Modes.new(db, profile)
@@ -1108,6 +1109,7 @@ func use_profile(name):
 	progression = Progression.new(db, profile)
 	progression.convert_old_duplicates()
 	progression.move_signatures_to_slot()
+	progression.pay_missed_level_currencies()
 	# Quests and modes keep their own reference to the profile: rebuild them too, or they would keep
 	# recording into the profile that was left (and read a stale content database).
 	goals = Goals.new(db, profile, progression)

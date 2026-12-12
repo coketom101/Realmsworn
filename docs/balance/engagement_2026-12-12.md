@@ -292,3 +292,37 @@ defensive, equipment, landmark), so only bosses needed a change.
 RunPacing.cast now keeps every mid-boss off the enemies of the run's final and secret bosses and of the mid-bosses
 before it (RunPacing.enemy_of), choosing from the pool's other bosses. Boss repeats: 11/118 -> 0/119. Runs won and
 the probe numbers are unchanged within noise (3-star road 94.4%).
+
+## Round 10: long-term goals
+
+`python tools/progression_pace.py [runs=150] [players=200] [focus=1|3] [old]` plays fresh profiles through the real
+content (level track, star prices, run rewards and first wins, Journey legs, Ascent first clears, Weekly Cache,
+prestige tiers) with a simple player (hardest road its stars allow, Nightmares at 6 stars and level 30, win chances
+from the whole-roster sweeps) and tags each run with the new things it brought.
+
+Runs to each goal, one champion played (median of 200 players):
+
+| Goal | Run |
+|---|---|
+| Stars 1 / 3 / 6 | 1 / 2 / 7 |
+| Level 10 / 20 / 30 / 40 / 50 | 3 / 8 / 14 / 23 / 34 |
+| Journey legs 1-4 | 1, 2, 3, 6 |
+| Ascent 5 / 10 / 20 | 6 / 12 / 44 |
+| Prestige Bronze / Silver / Gold / Diamond | 7 / 15 / 24 / 35 |
+
+The road is quick to the stars and then long through prestige. The holes were the level track (22 of 49 levels gave
+nothing: 11, 13, 17, 19, 22-23, 26-29, 31, 34, 36-37, 39, 41-43, 46-49) and a champion at level 50 with Diamond,
+which had nothing left at all.
+
+Longest dry spell (runs in a row with nothing new):
+
+| | One champion | Three in turn |
+|---|---|---|
+| Before | median 4, worst 18 | median 7, worst 15 |
+| After | median 2, worst 4 | median 2, worst 5 |
+
+Changes: the 22 empty levels pay currencies once (gemstones and stardust 20 / 30 / 40 by band, wild fragments
+2-3 from level 26, a nova crystal at 29, 39 and 49, a Pet Treat at 13 and 23), old saves are paid once for levels
+already passed, and XP past level 50 fills Mastery ranks (every 2000 XP: 40 gemstones, 40 stardust, 4 wild
+fragments, a nova crystal every fifth rank), about one per won late-road run. No battle power changes: currencies feed
+relic levels, treasures, Marks, bonus stars and prestige prices.

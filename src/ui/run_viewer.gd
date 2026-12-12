@@ -123,8 +123,22 @@ func open(main_ui, first_tab = "deck"):
 	tab = first_tab if TABS.has(first_tab) else "deck"
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var veil = ColorRect.new()
-	veil.color = Color(0.015, 0.02, 0.05, 1.0)   # opaque: at 0.97 the map, its chip and zoom buttons ghosted through (UI review 2026-12-11)
+	# opaque: at 0.97 the map, its chip and zoom buttons ghosted through (UI review 2026-12-11); a deep blue that
+	# falls to near black (UI pass 26: the flat black read as an empty screen behind the cards)
+	var veil = TextureRect.new()
+	veil.name = "RunViewerVeil"
+	var g = Gradient.new()
+	g.set_color(0, Color(0.055, 0.07, 0.15, 1.0))
+	g.set_color(1, Color(0.012, 0.016, 0.04, 1.0))
+	var gt = GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 4
+	gt.height = 64
+	gt.fill_from = Vector2(0.5, 0.0)
+	gt.fill_to = Vector2(0.5, 1.0)
+	veil.texture = gt
+	veil.stretch_mode = TextureRect.STRETCH_SCALE
+	veil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(veil)
@@ -268,6 +282,7 @@ func _flow() -> HFlowContainer:
 	var f = HFlowContainer.new()
 	f.name = "RunViewerFlow"
 	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	f.alignment = FlowContainer.ALIGNMENT_CENTER   # (UI pass 26: the cards hugged the left edge of a wide page)
 	f.add_theme_constant_override("h_separation", 12)
 	f.add_theme_constant_override("v_separation", 12)
 	body.add_child(f)

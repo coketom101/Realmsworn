@@ -4624,3 +4624,7 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 
 ## UI pass toward 10, part 25 (2026-12-12)
 - Crowded upright hand: with seven cards on a 600 px page each card's name lay under the next ("CINI", "OATHB"). When the step is under HandPeek.SPINE_BELOW of a card's width, every card but the last carries a spine: a band down the right of the strip that shows, in its kind's colour, with the name reading upwards (HandPeek spine mode, battle_board._fill_hand). Tests tests/suites/hand_spines.gd; battle_fit_check and hand_drag_check upright: 0 failures.
+
+## UI pass toward 10, part 26 (2026-12-12)
+- Run viewer: the cards sit centred (FlowContainer alignment) on a deep-blue backdrop that falls to near black (RunViewerVeil, a 4x64 gradient texture), not flat black with every card against the left edge.
+- Map under a panel: MapPan took presses and wheel turns anywhere inside its rect, also under the run viewer or another panel on a higher layer, so on a sideways phone a finger drag on the viewer's cards panned the map behind it and the deck never scrolled (also on main; scroll_check DRAG run_viewer). MapPan._inside now also asks `_covered`: the control on top must be the map's own, a page behind it or nothing. scroll_check run_viewer/map/map_crown on PC, sideways and upright, stop_popup_check, world_map_start_check, touch_check phone and tutorial_check upright: 0 problems/failures.

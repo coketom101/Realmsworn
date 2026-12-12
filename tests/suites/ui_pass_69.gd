@@ -6,7 +6,7 @@ const SideNav = preload("res://src/ui/side_nav.gd")
 func test_strip_tab_look():
 	var ui = make_ui(69)
 	var flow = HFlowContainer.new()
-	ui.add_child(flow)
+
 	var on = SideNav.row(ui, flow, "Options", true, func(): pass, false)
 	SideNav.strip_tab(on, true)
 	var off = SideNav.row(ui, flow, "Relics", false, func(): pass, false)
@@ -17,5 +17,6 @@ func test_strip_tab_look():
 	check(st.border_width_left == 0 and st.border_width_bottom == 2, "the open tab is underlined, not barred on its left")
 	check(off.get_theme_stylebox("normal").border_width_bottom == 0, "a closed tab has no line")
 	check(on.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING, "a tab never trims its words")
+	flow.free()
 	ui.free()
 	completed = true

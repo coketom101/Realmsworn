@@ -993,6 +993,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 							if st["anim"] == "summon" and st.get("card", "") == s["card"] and int(st.get("side", 0)) == 1 and is_instance_valid(widgets.get(st["uid"])):
 								goal = widgets[st["uid"]]
 								break
+						if goal == null and is_instance_valid(more.get("stack")):
+							goal = more["stack"].card_for(s["card"])   # a spell: the reveal lands on its stack card
 						_show_reveal(layer, c, at, center, goal, int(s.get("weight", 0)), more.get("sfx", Callable()))
 			"cast":
 				if make_card.is_valid():

@@ -12,6 +12,12 @@ var host = null          # main.gd: _fx_card, target_widgets, lane_rows
 var entries = []
 var cards = []           # CardWidgets, bottom first
 var pulse = 0.0
+# Game feel round 8: the spell just put on the stack arrives instead of appearing there. {"index", "mine", "card",
+# "from": Rect2 (your hand card's place)}; empty for none. Yours flies from your hand; the enemy's waits for its
+# reveal in the middle of the table to fly here (BattleFx sends the reveal to card_for), or pops in.
+var arrive = {}
+const FLY = 0.24
+const POP = 0.18
 
 static func entries_of(game, me) -> Array:
 	var out = []
@@ -60,6 +66,51 @@ func _place():
 	var right = max(a.end.x, b.end.x)
 	var centre_y = (min(a.position.y, b.position.y) + max(a.end.y, b.end.y)) / 2.0
 	global_position = Vector2(right - size.x - 6, centre_y - size.y / 2)
+	_fly_in()
+
+# The card of the newest spell when it is `card_id` (the enemy's reveal flies to it), else null.
+func card_for(card_id) -> Variant:
+	if cards.is_empty() or entries.is_empty() or str(entries[-1]["card"]) != str(card_id):
+		return null
+	return cards[-1] if is_instance_valid(cards[-1]) else null
+
+func _fly_in():
+	if arrive.is_empty() or host == null or not is_inside_tree():
+		return
+	var i = int(arrive.get("index", -1))
+	if i < 0 or i >= cards.size() or not is_instance_valid(cards[i]):
+		return
+	if host.effects_level() == "off" or UITheme.reduced_motion:
+		return
+	var w = cards[i]
+	var home = w.position
+	var sp = clamp(float(host.BattleFx.speed), 0.25, 8.0)
+	w.pivot_offset = Vector2.ZERO
+	var from = arrive.get("from", Rect2())
+	if arrive.get("mine", false) and from is Rect2 and from.size.x > 0:
+		# from where your card left the hand, shrinking to its stack size
+		w.global_position = from.position
+		w.scale = Vector2.ONE * clamp(from.size.x / max(1.0, w.size.x), 0.5, 2.0)
+		var t = w.create_tween().set_parallel(true).set_speed_scale(sp)
+		t.tween_property(w, "position", home, FLY).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		t.tween_property(w, "scale", Vector2.ONE, FLY).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		return
+	# the enemy's: hidden while its reveal shows in the middle, there when the reveal lands on it
+	var wait = 0.0
+	for st in host.last_fx_plan:
+		if str(st.get("anim", "")) == "reveal" and str(st.get("card", "")) == str(arrive.get("card", "")):
+			wait = float(st["at"]) + host.BattleFx.reveal_lead(int(st.get("weight", 0))) + host.BattleFx.REVEAL_FLY
+	w.modulate.a = 0.0
+	w.pivot_offset = w.size / 2.0
+	var p = w.create_tween().set_speed_scale(sp)
+	if wait > 0.0:
+		p.tween_interval(wait - 0.04)
+		p.tween_property(w, "modulate:a", 1.0, 0.04)
+		return
+	w.scale = Vector2.ONE * 1.25
+	p.set_parallel(true)
+	p.tween_property(w, "modulate:a", 1.0, POP * 0.6)
+	p.tween_property(w, "scale", Vector2.ONE, POP).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _process(delta):
 	pulse = fmod(pulse + delta, 2.0)
@@ -73,7 +124,9 @@ func _draw():
 			continue
 		var e = entries[i]
 		var col = Color(0.45, 0.75, 1.0) if e["mine"] else Color(1.0, 0.45, 0.4)
-		var r = Rect2(w.position, w.size)
+		if w.modulate.a < 0.5:
+			continue   # still waiting for its reveal to land
+		var r = Rect2(w.position, w.size * w.scale)   # (a card still flying in is drawn smaller or larger)
 		var glow = 0.5 + 0.5 * sin(pulse * PI) if e["top"] else 0.35
 		for k in range(4):
 			var g = r.grow(3 + k * 3)

@@ -2994,6 +2994,7 @@ const UPRIGHT_ORB_W = 150
 # name and its rule chips in the middle, Skip and the battle speed on the right.
 var battle_menu_open = false
 var stack_view = null   # StackView while spells wait to resolve
+var stack_seen = 0       # spells on the stack at the last redraw (a new one flies in: StackView.arrive)
 var battle_menu_game = null   # the battle the open menu belongs to (a new battle starts with it closed)
 
 # ---------- puzzles (src/content/puzzles.gd) ----------

@@ -546,7 +546,14 @@ func _build_overlays():
 	ui.stack_view = null
 	if not ui.game.stack.is_empty():
 		ui.stack_view = Main.StackView.new().setup(ui, ui.game, ui.ME)   # spells waiting, as cards (the aim layer draws their arrows)
+		var n = ui.game.stack.size()
+		if n > ui.stack_seen and is_same(ui.fx_game, ui.game):
+			var top = ui.game.stack[n - 1]
+			var mine = int(top["player"]) == ui.ME
+			ui.stack_view.arrive = {"index": n - 1, "mine": mine, "card": str(top["card"]),
+				"from": ui.play_origin.get("rect", Rect2()) if mine and ui.play_origin.get("card", "") == str(top["card"]) else Rect2()}
 		overlay.add_child(ui.stack_view)
+	ui.stack_seen = ui.game.stack.size()
 	# the answer window: what the enemy is doing and whether you hold an answer (answer_window.gd)
 	var answer = Main.AnswerWindow.state(ui.game, ui.ME) if not ui.watching and ui.tutorial == null else {}
 	if not answer.is_empty():
@@ -2078,7 +2085,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"redraw_sounds": ui.redraw_sounds.duplicate()}
+		"redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view}
 	ui.redraw_sounds = []
 	ui._mulligan_out = []
 	Main.BattleFx.hold(ui.last_fx_plan, ui.unit_widgets, ui.nexus_widgets, more)

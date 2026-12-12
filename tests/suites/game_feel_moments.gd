@@ -146,3 +146,27 @@ func test_the_xp_bar_tells_the_page_each_level_it_crosses():
 	check(done[0] == 1 and bar.level == 6, "and once when the fill ends")
 	bar.free()
 	completed = true
+
+func test_a_spell_put_on_the_stack_arrives():
+	var ui = make_ui(11)
+	ui._on_confirm_mulligan()
+	var g = ui.game
+	var spell = ""
+	for id in ui.db.cards:
+		var c = ui.db.cards[id]
+		if str(c.get("type", "")) == "spell" and str(c.get("speed", "")) in ["fast", "slow"] and int(c.get("cost", 9)) <= 3 and str(c.get("target", "none")) in ["none", ""]:
+			spell = id
+			break
+	check(spell != "", "a cheap untargeted spell to test with")
+	g.stack.append({"card": spell, "player": ui.ME})
+	ui.fx_game = g
+	ui.stack_seen = 0
+	ui.play_origin = {"card": spell, "rect": Rect2(100, 600, 134, 188)}
+	ui._screen_part()._build_overlays()
+	check(ui.stack_view != null and ui.stack_view.arrive.get("mine", false), "a new spell of yours arrives from your hand")
+	check(ui.stack_view.arrive.get("from", Rect2()) == Rect2(100, 600, 134, 188), "from where its card left the hand")
+	check(ui.stack_seen == 1, "the stack is counted for the next redraw")
+	check(ui.stack_view.card_for(spell) != null and ui.stack_view.card_for("base:nothing") == null, "an enemy reveal finds the spell's stack card")
+	ui._screen_part()._build_overlays()
+	check(ui.stack_view.arrive.is_empty(), "a redraw with the same stack: nothing new arrives")
+	completed = true

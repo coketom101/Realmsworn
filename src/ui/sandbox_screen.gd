@@ -376,10 +376,8 @@ func _zone(v, side, zone):
 	flow.add_theme_constant_override("v_separation", 6)
 	flow.custom_minimum_size.y = ZONE_CARD.y
 	inner.add_child(flow)
-	if list.is_empty():
-		var empty = ui._add_label(flow, "Empty" if zone == "board" else "Drawn at the start", 12, UITheme.FAINT)
-		empty.custom_minimum_size.y = ZONE_CARD.y
-		empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if zone == "hand":
+		head.tooltip_text = "The hand is drawn at the start of the battle."
 	for i in range(list.size()):
 		var w = ui.CardWidget.new()
 		w.custom_minimum_size = ZONE_CARD
@@ -389,6 +387,44 @@ func _zone(v, side, zone):
 		w.set_meta("zoom_card", list[i])
 		w.pressed.connect(take_out.bind(side, zone, i))
 		flow.add_child(w)
+	# UI pass 68: the free places show as faint card outlines (the first with a +), so an empty zone reads as a board
+	# or a hand waiting for cards instead of a box saying "Empty"; a click on one aims the picker here.
+	for i in range(ghost_count(list.size())):
+		var g = ZoneSlot.new()
+		g.name = "ZoneSlot_%s_%s_%d" % [side, zone, i]
+		g.plus = i == 0
+		g.lit = on
+		g.custom_minimum_size = ZONE_CARD
+		g.tooltip_text = ("Click to add cards to the %s here" % ZONE_WORDS[zone].to_lower()) + (" (drawn at the start)" if zone == "hand" else "")
+		g.pressed.connect(set_target.bind(side, zone))
+		flow.add_child(g)
+
+# Free places drawn in a zone: up to ZONE_PLACES together with its cards (one row beside the cards; the count in the
+# heading says the real limit).
+const ZONE_PLACES = 6
+static func ghost_count(cards: int) -> int:
+	return max(0, ZONE_PLACES - cards)
+
+# A free card place: a faint rounded outline, gold while its zone is the one being filled; the first shows a +.
+class ZoneSlot extends Button:
+	var plus = false
+	var lit = false
+	func _init():
+		flat = true
+		focus_mode = Control.FOCUS_NONE
+		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	func _draw():
+		var box = StyleBoxFlat.new()
+		box.bg_color = Color(1, 1, 1, 0.03)
+		box.border_color = Color("#f0d58a", 0.45) if lit else Color(0.75, 0.8, 0.95, 0.22)
+		box.set_border_width_all(1)
+		box.set_corner_radius_all(6)
+		draw_style_box(box, Rect2(Vector2.ZERO, size).grow(-1))
+		if plus:
+			var c = size / 2.0
+			var col = Color("#f0d58a", 0.8) if lit else Color(0.75, 0.8, 0.95, 0.45)
+			draw_line(c - Vector2(9, 0), c + Vector2(9, 0), col, 2.0)
+			draw_line(c - Vector2(0, 9), c + Vector2(0, 9), col, 2.0)
 
 # The card picker: search, cost chips and the matching cards (PICK_MAX at most). A click adds to the target zone.
 func _picker(body):

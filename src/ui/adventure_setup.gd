@@ -706,7 +706,7 @@ const LEG_TILE = Vector2(220, 250)
 const ADV_TILE = Vector2(300, 170)
 
 func _adventure_tab(body, champ):
-	var tools_row = HBoxContainer.new() if not menus.upright_pages() else HFlowContainer.new()
+	var tools_row = HFlowContainer.new()   # (wraps: a row was 14 px too wide on a 1280 phone page, UI pass 15)
 	tools_row.add_theme_constant_override("separation", 10)
 	tools_row.add_theme_constant_override("h_separation", 8)
 	tools_row.add_theme_constant_override("v_separation", 6)

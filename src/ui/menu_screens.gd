@@ -1282,6 +1282,8 @@ func _champion_card_column(cols, id):
 	var go = UITheme.primary(ui._add_button(right, "Play adventure", play_champion.bind(id)))
 	go.name = "ChampionAdventure"
 	go.custom_minimum_size = Vector2(size.x, 56 if UITheme.phone_pages else 50)
+	if UITheme.phone_pages:
+		go.text = "Play"   # ("Play adventure" ran 12 px past the column on phone pages; the button is under the champion)
 	go.disabled = why != ""
 	go.tooltip_text = why if why != "" else "Set out with this champion"
 	if UITheme.phone_pages:
@@ -2615,7 +2617,7 @@ func show_tutorials():
 		var gp = PanelContainer.new()
 		gp.name = "GuidedAdventure"
 		gp.add_theme_stylebox_override("panel", UITheme.glass(true))
-		gp.custom_minimum_size = Vector2(1214, 0) if not upright_pages() else Vector2.ZERO
+		gp.custom_minimum_size = Vector2(min(1214.0, page_w() - 16.0), 0) if not upright_pages() else Vector2.ZERO   # (the two lesson columns below)
 		page.add_child(gp)
 		var grow = HBoxContainer.new()
 		grow.add_theme_constant_override("separation", 14)
@@ -2637,6 +2639,8 @@ func show_tutorials():
 		UITheme.caption(ui._add_label(page, "LESSONS", 12))
 	var grid = GridContainer.new()
 	grid.columns = 2 if not upright_pages() else 1   # (upright, 600 wide: one lesson a row)
+	# two a row in the page's width (a fixed 600 each ran the page 140 px past a sideways phone, UI pass 15)
+	var lesson_w = clamp(floor((page_w() - 14.0 - 16.0) / 2.0), 300.0, 600.0)
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 14)
 	# the lessons and the page tours scroll under the guided adventure (seven lessons do not fit a page)
@@ -2652,7 +2656,7 @@ func show_tutorials():
 	for i in range(all.size()):
 		var l = all[i]
 		var panel = PanelContainer.new()
-		panel.custom_minimum_size = Vector2(600, 96) if not upright_pages() else Vector2(0, 96)
+		panel.custom_minimum_size = Vector2(lesson_w, 96) if not upright_pages() else Vector2(0, 96)
 		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(panel)
 		var row = HBoxContainer.new()
@@ -2682,7 +2686,7 @@ func show_tutorials():
 		for tr in tours:
 			var tp = PanelContainer.new()
 			tp.name = "TourPanel_" + str(tr["id"])
-			tp.custom_minimum_size = Vector2(600, 80) if not upright_pages() else Vector2(0, 80)
+			tp.custom_minimum_size = Vector2(lesson_w, 80) if not upright_pages() else Vector2(0, 80)
 			tp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if not upright_pages() else Control.SIZE_FILL
 			lcol.add_child(tp)
 			var trow = HBoxContainer.new()

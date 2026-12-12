@@ -111,6 +111,10 @@ static func layout_size(screen, tall = -1) -> Vector2i:
 		# size, so letters and buttons show as big as on the phone held sideways, and the page grows downwards
 		return Vector2i(height, int(round(height * float(h) / w)))
 	var min_w = int(round(height * float(BASE_SIZE.x) / BASE_SIZE.y))
+	if height < BASE_SIZE.y:
+		# the phone canvas (600 tall) keeps the PC page width: on a 16:9 phone it was 1067 wide and about thirty pages
+		# ran past its right edge (scroll_check 1920x1080 phone, UI pass 15); such phones get a taller canvas instead
+		min_w = max(min_w, BASE_SIZE.x)
 	var width = int(round(height * float(w) / h))
 	if width < min_w:
 		width = min_w

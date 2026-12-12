@@ -16,7 +16,44 @@ static func beam_at(t: float) -> Vector2:
 
 func _process(_delta):
 	if beam_on:
-		queue_redraw()
+		_move_beam()
+
+# The running light is its own layer, drawn once and slid along the line (game feel round 13: the whole line was
+# drawn again every frame); a clipping box the line's size keeps it from running past the ends.
+class Beam extends Node2D:
+	var half = 40.0
+	func _draw():
+		for i in range(8):
+			var f = float(i) / 8.0
+			draw_line(Vector2(-half * (1.0 - f), 0), Vector2(half * (1.0 - f) * 0.35, 0), Color(1.0, 0.92, 0.7, 0.14), 1.0 + 2.5 * (1.0 - f))
+
+var beam = null
+var _beam_box = null
+func _move_beam():
+	if not beam_on:
+		return
+	if beam == null:
+		_beam_box = Control.new()
+		_beam_box.name = "BeamBox"
+		_beam_box.clip_contents = true
+		_beam_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_beam_box)
+		beam = Beam.new()
+		_beam_box.add_child(beam)
+		resized.connect(_fit_beam)
+		_fit_beam()
+	var b = beam_at(Time.get_ticks_msec() / 1000.0)
+	beam.position.x = size.x * b.x
+	beam.modulate.a = b.y
+
+func _fit_beam():
+	if beam == null:
+		return
+	_beam_box.position = Vector2(0, size.y / 2 - 6)
+	_beam_box.size = Vector2(size.x, 12)
+	beam.position.y = 6
+	beam.half = size.x * 0.06
+	beam.queue_redraw()
 
 func setup(round_value, fight_on):
 	round_num = round_value
@@ -39,15 +76,6 @@ func _draw():
 	draw_line(Vector2(0, y - t * 0.3), Vector2(w, y - t * 0.3), Color(1.0, 0.89, 0.65, 0.55), 1.0)
 	if lit:
 		draw_line(Vector2(0, y), Vector2(w, y), Color(UITheme.GOLD_BRIGHT, 0.18), 12.0)
-	if beam_on:
-		var b = beam_at(Time.get_ticks_msec() / 1000.0)
-		var cx = w * b.x
-		var half = w * 0.06
-		for i in range(8):
-			var f = float(i) / 8.0
-			var x0 = cx - half * (1.0 - f)
-			var x1 = cx + half * (1.0 - f) * 0.35
-			draw_line(Vector2(max(0.0, x0), y), Vector2(min(w, x1), y), Color(1.0, 0.92, 0.7, 0.14 * b.y), 1.0 + 2.5 * (1.0 - f))
 	var font = UITheme.display(700, 4)
 	if font == null:
 		font = get_theme_default_font()

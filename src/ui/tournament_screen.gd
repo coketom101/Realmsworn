@@ -371,22 +371,21 @@ func spread() -> bool:
 	return not UITheme.phone_pages
 
 func _bracket(scroll):
+	if not spread():   # phones: the rounds one under the other, two matches a row, nothing off to the side
+		_bracket_list(scroll, t.rounds_total(), t.state["entrants"].size() / 2)
+		return
+	var stack = MarginContainer.new()   # the joining lines under the columns, both the same size
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stack.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(stack)
+	var lines = BracketLines.new()
+	lines.name = "BracketLines"
+	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stack.add_child(lines)
 	var cols = HBoxContainer.new()
 	cols.name = "Bracket"
 	cols.add_theme_constant_override("separation", 28)
-	var lines = null
-	if spread():
-		var stack = MarginContainer.new()   # the joining lines under the columns, both the same size
-		stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		stack.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		scroll.add_child(stack)
-		lines = BracketLines.new()
-		lines.name = "BracketLines"
-		lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		stack.add_child(lines)
-		stack.add_child(cols)
-	else:
-		scroll.add_child(cols)
+	stack.add_child(cols)
 	var total = t.rounds_total()
 	var slots = t.state["entrants"].size() / 2
 	var first = slots
@@ -395,39 +394,51 @@ func _bracket(scroll):
 		col.add_theme_constant_override("separation", 10)
 		col.custom_minimum_size.x = 280
 		col.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		if spread():
-			col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		else:
-			col.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cols.add_child(col)
-		var names = {1: "Round 1", total: "Final"}
-		if total == 3 and rnd == 2:
-			names[2] = "Semi-finals"
-		elif total == 2 and rnd == 1:
-			names[1] = "Semi-finals"
-		var cap = ui._add_label(col, str(names.get(rnd, "Round %d" % rnd)).to_upper(), 13 if spread() else 12)
-		UITheme.heading(cap, 13 if spread() else 12, UITheme.GOLD, 2, 700)
+		var cap = ui._add_label(col, _round_name(rnd, total).to_upper(), 13)
+		UITheme.heading(cap, 13, UITheme.GOLD, 2, 700)
 		var ms = t.round_matches(rnd)
-		var holder = col
-		if spread():
-			holder = VBoxContainer.new()
-			holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
-			holder.add_theme_constant_override("separation", 0)
-			holder.custom_minimum_size.y = first * 108.0
-			col.add_child(holder)
-			holder.sort_children.connect(lines.queue_redraw)   # redraw the lines once the boxes have their places
+		var holder = VBoxContainer.new()
+		holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		holder.add_theme_constant_override("separation", 0)
+		holder.custom_minimum_size.y = first * 108.0
+		col.add_child(holder)
+		holder.sort_children.connect(lines.queue_redraw)   # redraw the lines once the boxes have their places
+		lines.rounds.append([])
 		for k in range(slots):
-			var at = holder
-			if spread():   # one equal share of the column's height each, the box centred in it
-				at = VBoxContainer.new()
-				at.size_flags_vertical = Control.SIZE_EXPAND_FILL
-				at.alignment = BoxContainer.ALIGNMENT_CENTER
-				holder.add_child(at)
-			var box = _match_box(at, ms[k] if k < ms.size() else -1)
-			if lines != null:
-				if lines.rounds.size() < rnd:
-					lines.rounds.append([])
-				lines.rounds[rnd - 1].append(box)
+			var at = VBoxContainer.new()   # one equal share of the column's height each, the box centred in it
+			at.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			at.alignment = BoxContainer.ALIGNMENT_CENTER
+			holder.add_child(at)
+			lines.rounds[-1].append(_match_box(at, ms[k] if k < ms.size() else -1))
+		slots = max(1, slots / 2)
+
+func _round_name(rnd, total) -> String:
+	if rnd == total:
+		return "Final"
+	if rnd == total - 1 and total >= 2:
+		return "Semi-finals"
+	return "Round %d" % rnd
+
+func _bracket_list(scroll, total, slots):
+	var list = VBoxContainer.new()
+	list.name = "BracketList"
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 8)
+	scroll.add_child(list)
+	for rnd in range(1, total + 1):
+		var cap = ui._add_label(list, _round_name(rnd, total).to_upper(), 12)
+		UITheme.heading(cap, 12, UITheme.GOLD, 2, 700)
+		var grid = GridContainer.new()
+		grid.columns = 2
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_theme_constant_override("h_separation", 10)
+		grid.add_theme_constant_override("v_separation", 8)
+		list.add_child(grid)
+		var ms = t.round_matches(rnd)
+		for k in range(slots):
+			_match_box(grid, ms[k] if k < ms.size() else -1).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		slots = max(1, slots / 2)
 
 # The champion picture of an entrant's deck (its first champion card), or nothing.

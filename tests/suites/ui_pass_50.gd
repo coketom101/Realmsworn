@@ -9,3 +9,11 @@ func test_cosmetic_tiles_fill_the_row():
 	var n = int(floor((1680.0 + Cos.TILE_GAP) / (w + Cos.TILE_GAP)))
 	check(w >= Cos.TILE_W and n * w + (n - 1) * Cos.TILE_GAP <= 1680.0 and 1680.0 - (n * w + (n - 1) * Cos.TILE_GAP) < n, "a PC row is filled to the pixel (%d of %s)" % [n, w])
 	completed = true
+
+func test_pet_tiles_fill_the_row():
+	# UI pass 51: the Pets page's tiles widen the same way
+	const PetsScreen = preload("res://src/ui/pets_screen.gd")
+	var t = PetsScreen.fit_tile(PetsScreen.TILE_PHONE, 532.0)
+	check(t.x == 261.0 and t.y == PetsScreen.TILE_PHONE.y, "two pet tiles fill an upright row (%s)" % t)
+	check(PetsScreen.fit_tile(PetsScreen.TILE, 100.0).x == PetsScreen.TILE.x, "never under the old size")
+	completed = true

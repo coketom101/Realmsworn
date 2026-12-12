@@ -4797,3 +4797,5 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 - Upright support champion reward: the columns (one a row) take the page's width instead of 330 px in the middle.
 - Tried: sideways reward cards bigger by trimming SIDEWAYS_PHONE_REST; scroll_check showed ~17 px OVER, reverted.
   Tests tests/suites/ui_pass_50.gd; scroll_check 0 problems in 4 layouts for cosmetics and support pages.
+- Part 51: the Pets page's tiles fill the row the same way (PetsScreen.fit_tile; the parts inside a tile keep to its
+  padding), and an upright phone's relic slot boxes (one a row) take the section's width instead of half of it.

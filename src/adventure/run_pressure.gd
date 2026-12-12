@@ -25,7 +25,7 @@ const OVER = {"stats": 0.4, "power": 0.7, "effects": 0.3, "nexus": 0.6, "max": 1
 # Power bias by stop type, for every run under rules 8 (after the road's first ENCOUNTER_AFTER wins for encounters):
 # enemy units hit harder without lasting longer (Health is untouched), so fights stay short but enemies bite back.
 const BIAS = {"encounter": 1.2, "elite": 1.2, "boss": 1.2}
-const NIGHTMARE_OVER = {"stats": 0.1, "power": 0.25, "effects": 0.1, "nexus": 0.3, "max": 1.5, "hard_boss": 0.6}
+const NIGHTMARE_OVER = {"stats": 0.1, "power": 0.5, "effects": 0.1, "nexus": 0.6, "max": 1.5, "hard_boss": 0.6, "boss_bias": 1.25}
 
 static func applies(run) -> bool:
 	return run.enemy_tuning() >= PRESSURE_TUNING and run.prestige_tier() <= 0 and not run.state.has("guided") and boosted(run)
@@ -69,8 +69,18 @@ static func counted_powers(run) -> float:
 # past the threat top (overflow ENCOUNTER_GEMS_OVER and up), so damage carries along the road and healers, Regen and
 # the safer route are worth something.
 const ENCOUNTER_GEMS = 1
+# Bosses of runs still under the threat top (engagement round 5): the 2-star road's boss fights ran 8.7 rounds and
+# your Nexus never fell below 90%: the boss came out too slowly to threaten (Power bias alone moved it little). They
+# start with BOSS_GEMS more mana gems; runs past the top get Hard AI and overflow instead.
+const BOSS_GEMS = 1
+const BOSS_GEMS_BELOW = 0.5
+# ... from 2-star roads on: on the 1-star road (a new player's first) the extra gem dropped runs won from 88% to 79%.
+const BOSS_GEMS_FROM = 2
 const ENCOUNTER_GEMS_OVER = 0.5
 static func encounter_gems(run, node_type: String, x: float) -> int:
+	if node_type == "boss":
+		var hard_road = float(run.adventure().get("difficulty", 1)) >= BOSS_GEMS_FROM
+		return BOSS_GEMS if hard_road and x < BOSS_GEMS_BELOW else 0
 	if node_type != "encounter" or int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER:
 		return 0
 	return ENCOUNTER_GEMS + (1 if x >= ENCOUNTER_GEMS_OVER else 0)
@@ -97,6 +107,8 @@ static func apply(run, enemy: Dictionary, node_type: String):
 	if gems > 0:
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + gems)
 	var bias = float(BIAS.get(node_type, 1.0))
+	if node_type == "boss":
+		bias *= float(table(run).get("boss_bias", 1.0))
 	if node_type == "encounter" and int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER:
 		bias = 1.0
 	if x <= 0.0 and bias == 1.0:

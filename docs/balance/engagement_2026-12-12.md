@@ -441,3 +441,16 @@ Plain fights get the swap too (their smaller gentle hands stay): the enemy did n
 road's plain fights, now 25% (the rest have no one-mana play in their deck), 2-star 25% -> 17%, 1-star bosses 37% -> 11%.
 Ashen Road at level 1, whole roster: 90.6% of runs won, the same as before.
 
+## Round 21: battle trials carry risk
+
+| Probe (every 4th champion) | No trials | Every trial (before) | Every trial (after) |
+|---|---|---|---|
+| Frostmere (2 stars) runs won | 93.1% | 94.4% | 88.9% |
+| Undercity (3 stars) runs won | 90.3% | 93.1% | 90.3% |
+| Undercity elites under half | 6% | | 12% |
+
+A battle trial (an optional harder fight for 30/50 gold) added one enemy power. Taking every trial won as many runs as
+taking none, or more, because the gold bought power, so the risk choice cost nothing. A trial's enemy now also starts
+with one more gem and 15% more Power (enemy rules 11). Taking them is now a real trade: Nexus and some runs for gold.
+Runs that skip trials are unchanged. The sim takes every trial with `trials`.
+

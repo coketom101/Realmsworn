@@ -248,3 +248,21 @@ func test_elites_on_harder_roads_bite_and_pay_their_spoils():
 	var nm = _run("base:adv_nightmare_ashen_road")
 	check(not RunPressure.hard_elite(nm) and RunPressure.elite_offer_count(nm) == 1.0, "Nightmare elites and their offers as before")
 	completed = true
+
+# Round 21 (enemy rules 11): a battle trial's enemy starts with one more gem and a little more Power.
+func test_battle_trials_bite():
+	var run = _run("base:adv_frostmere")
+	var enc = _first(run, "encounter")
+	run.state["stats"]["wins"] = RunPressure.ENCOUNTER_AFTER
+	_enter(run, enc)
+	var plain = run.encounter_config()["enemy"]
+	run.state["trial"] = {"node": str(enc["id"]), "power": "base:fx_ambushers", "gold": 30}
+	check(run.trial_taken(enc) and RunPressure.trial_bites(run), "the trial is taken and bites")
+	var tried = run.encounter_config()["enemy"]
+	check(int(tried.get("gems", 1)) == int(plain.get("gems", 1)) + int(RunPressure.TRIAL["gems"]), "one more gem (%s -> %s)" % [str(plain.get("gems", 1)), str(tried.get("gems", 1))])
+	var p0 = float(plain.get("power_mult", {}).get("unit_power", 1.0))
+	var p1 = float(tried.get("power_mult", {}).get("unit_power", 1.0))
+	check(is_equal_approx(p1, p0 * float(RunPressure.TRIAL["bias"])), "and more Power (%.2f -> %.2f)" % [p0, p1])
+	run.state["combat"]["enemy_tuning"] = 10
+	check(not RunPressure.trial_bites(run), "a battle saved under enemy rules 10 keeps its old trial")
+	completed = true

@@ -19,6 +19,7 @@ const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
 const RunPressure = preload("res://src/adventure/run_pressure.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const GuestStars = preload("res://src/adventure/guest_stars.gd")
@@ -1182,6 +1183,8 @@ const TRIAL_CHANCE = 40   # percent of encounter and elite stops that offer one
 
 func trial_for(n) -> String:
 	if n == null or not TRIAL_GOLD.has(str(n.get("type", ""))) or state.has("guided") or not adventure().get("trials", true):
+		return ""
+	if not IntroFeatures.open_in(state, "trials"):   # a new player meets trials after a few wins (src/progression/intro_features.gd)
 		return ""
 	if n.get("enemy", {}).has("trial"):   # a stop can name its own trial power, or "none"
 		var named = str(n["enemy"]["trial"])

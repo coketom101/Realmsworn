@@ -7,6 +7,7 @@ extends RefCounted
 #
 # state["oaths"] = {oath id: {"wins": n, "state": "sworn" | "kept" | "broken"}} (JSON-safe). One Oath is sworn at a
 # time, and an Oath sworn once in a run (kept or broken) is not offered again.
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const POOL = "oaths"   # reward pool name ({"choose": "power", "pool": "oaths"})
 const OFFER = 2        # Oaths on one offer (you may always skip)
 
@@ -23,7 +24,7 @@ static func all_oaths(db) -> Array:
 	return out
 
 static func enabled(run) -> bool:
-	return run.adventure().get("oaths", true) and not run.state.has("guided")
+	return run.adventure().get("oaths", true) and not run.state.has("guided") and IntroFeatures.open_in(run.state, "oaths")
 
 # The Oath you are working on ("" when none is sworn).
 static func active(run) -> String:

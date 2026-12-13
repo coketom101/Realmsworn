@@ -511,6 +511,8 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who), who), progression.equipped_relics(who), "", extras)
 		if pending_code.is_empty():
 			run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
+			if progression.intro_wins() >= 0:
+				run.state["intro_wins"] = progression.intro_wins()   # road features one at a time (src/progression/intro_features.gd)
 			if season_on():
 				Seasons.apply(run, Seasons.current(db, local_now()))   # the two-week rule season (src/adventure/seasons.gd)
 		else:

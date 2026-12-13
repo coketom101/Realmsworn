@@ -3,6 +3,7 @@ extends RefCounted
 # all numbers come from content (progression.json, champions.json), never from code.
 const WinMarks = preload("res://src/progression/win_marks.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const World = preload("res://src/adventure/world.gd")
@@ -1142,6 +1143,7 @@ func apply_run(run_state):
 	var won = run_state["status"] == "won"
 	var open_before = unlocked_now()
 	var adv = profile["adventures"]
+	var won_before = int(adv["won"])
 	if won:
 		adv["won"] += 1
 		adv["completed"][run_state["adventure"]] = int(adv["completed"].get(run_state["adventure"], 0)) + 1
@@ -1295,7 +1297,18 @@ func apply_run(run_state):
 	var next = next_unlock()
 	if not next.is_empty():
 		result["next_unlock"] = next
+	if intro_wins() >= 0:   # road features a new player meets one at a time (src/progression/intro_features.gd)
+		var features = IntroFeatures.opened(won_before, int(adv["won"]))
+		if not features.is_empty():
+			result["features"] = features
 	return result
+
+# A new player's adventures won for IntroFeatures (run state "intro_wins"), or -1 when the profile has every road
+# feature (older profiles that were past the new-player ladder, sandbox).
+func intro_wins() -> int:
+	if str(profile.get("unlock_ladder", "")) != "on" or profile.get("sandbox", false):
+		return -1
+	return int(profile.get("adventures", {}).get("won", 0))
 
 # Champions and adventures open now: {"champions": [ids], "adventures": [ids]} (sandbox profiles: everything).
 func unlocked_now() -> Dictionary:

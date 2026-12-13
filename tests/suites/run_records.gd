@@ -61,3 +61,22 @@ func test_a_run_notes_its_starting_relics():
 	run.start("base:adv_frostmere", "base:champ_veyra", 5)
 	check(int(run.state["start_relics"]) == 0, "no relics")
 	completed = true
+
+# Engagement round 33: feats for the risky road and the live list on the run panel.
+func test_risky_road_feats_and_the_live_list():
+	var st = _won()
+	st["stats"]["elites_won"] = 3
+	st["stats"]["trials_won"] = 2
+	var got = RunRecords.feats_of(st)
+	check(got.has("elite_hunter") and got.has("daredevil"), "3 elites and 2 trials earn both (%s)" % str(got))
+	st["stats"]["elites_won"] = 2
+	check(not RunRecords.feats_of(st).has("elite_hunter"), "2 elites are not enough")
+	var run = {"status": "map", "adventure": "base:adv_frostmere", "start_relics": 0,
+		"stats": {"powers_gained": 4, "revives_used": 0, "elites_won": 1}}
+	var live = RunRecords.live(run)
+	var ids = live.map(func(f): return f["id"])
+	check(ids == ["bare_handed", "unbroken", "elite_hunter", "daredevil"], "Light Pack is out of reach after 4 powers (%s)" % str(ids))
+	check(live[2]["progress"] == "1/3 elites", "elite progress (%s)" % live[2]["progress"])
+	run["generated"] = {"id": "x"}
+	check(RunRecords.live(run).is_empty(), "generated maps keep no feats")
+	completed = true

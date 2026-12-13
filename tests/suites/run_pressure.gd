@@ -298,3 +298,16 @@ func test_nightmare_enemies_hit_harder_after_the_ramp():
 	var old = float(nm.encounter_config()["enemy"].get("power_mult", {}).get("unit_power", 1.0))
 	check(not RunPressure.nightmare_lead(nm) and now > old, "a battle saved under enemy rules 12 keeps its old Power (%.2f vs %.2f)" % [old, now])
 	completed = true
+
+# Enemy rules 14 (engagement round 26): past the threat top the enemy Nexus grows faster (longer max-star fights).
+func test_longer_fights_past_the_threat_top():
+	var run = _run("base:adv_crown_of_ash")
+	var t = RunPressure.table(run)
+	check(is_equal_approx(RunPressure.over_nexus(run, t), float(RunPressure.LONGER_NEXUS["normal"])), "rules 14 grows the Nexus faster")
+	check(RunPressure.lead_road(run), "5-star roads get the harder-hitting fights from rules 14")
+	var boss = _first(run, "boss")
+	_enter(run, boss, 13)
+	check(is_equal_approx(RunPressure.over_nexus(run, t), float(t["nexus"])) and not RunPressure.lead_road(run), "a battle saved under enemy rules 13 keeps the old growth and Power")
+	var nm = _run("base:adv_nightmare_ashen_road")
+	check(is_equal_approx(RunPressure.over_nexus(nm, RunPressure.table(nm)), float(RunPressure.LONGER_NEXUS["nightmare"])), "Nightmares have their own")
+	completed = true

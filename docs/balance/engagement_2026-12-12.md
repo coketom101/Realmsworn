@@ -589,3 +589,18 @@ the rest; the enemy grows by half a power offer (`SHOWPIECE_COUNTS` 0.5; a full 
 | Nightmare, max stars | | | 80.6% |
 
 Late shops where you can buy everything: 25% -> 10% (8.3 wares a shop). Every probe target is still in range.
+
+## Round 30: event choices and where late runs end (checks, no rule change)
+
+New sim flags `event=first` and `event=random` take the first or a random event option the run can pick, instead of
+the last (always the free "walk on"). With story events on (`stories`, as in the real game), every 4th champion:
+
+| Road | walk on (last) | first option (usually paid) | random option |
+|---|---|---|---|
+| 3-star, level 15 | 93.1% | 93.1% | 93.1% |
+| 5-star, max stars | 90.3% | 93.1% | 88.9% |
+
+All within two runs of 72: paid options are worth about their cost and none is a trap, so events stay as they are.
+
+Where 5-star max-star runs lose battles (revives included, 72 runs): the final boss 25, other bosses 10, elites 23
+(two late elites 21 of them), plain fights 11. The final boss is the wall and the elite route stings: no change.

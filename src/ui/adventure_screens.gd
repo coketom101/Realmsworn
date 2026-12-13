@@ -508,6 +508,17 @@ func _build_sidebar(side):
 		for id in s["curses"]:
 			texts.append("%s: %s" % [db().curses.get(id, {}).get("name", id), db().curses.get(id, {}).get("text", "")])
 		_hover(cl, "\n".join(PackedStringArray(texts)))
+	var feats = RunRecords.live(s)   # feats still in reach, with progress (engagement round 33)
+	if not feats.is_empty() and not s.get("status", "") in ["won", "lost"]:
+		var words = []
+		var texts = []
+		for f in feats:
+			words.append(f["name"] + ("" if f["progress"] == "" else " " + f["progress"]))
+			texts.append("%s: %s" % [f["name"], f["text"]])
+		var fl = ui._add_label(side, "Feats in reach: " + ", ".join(PackedStringArray(words)), 12, UITheme.GOLD)
+		fl.name = "RunFeats"
+		fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_hover(fl, "Win under these limits to earn a feat (paid once per adventure):\n" + "\n".join(PackedStringArray(texts)))
 	if str(s.get("share_code", "")) != "":   # the run's shareable code (src/adventure/run_code.gd)
 		RunCodePanel.code_row(ui, side, s["share_code"])
 	var owned = s["powers"] + s.get("relics", [])

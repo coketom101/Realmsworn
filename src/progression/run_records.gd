@@ -16,9 +16,15 @@ const FEATS = {
 	"bare_handed": {"name": "Bare-Handed", "text": "Won with no relics equipped"},
 	"light_pack": {"name": "Light Pack", "text": "Won taking 3 or fewer powers"},
 	"unbroken": {"name": "Unbroken", "text": "Won without using a revive"},
+	"elite_hunter": {"name": "Elite Hunter", "text": "Won after beating 3 or more elites"},
+	"daredevil": {"name": "Daredevil", "text": "Won after winning 2 or more battle trials"},
 }
-const FEAT_ORDER = ["bare_handed", "light_pack", "unbroken"]
+const FEAT_ORDER = ["bare_handed", "light_pack", "unbroken", "elite_hunter", "daredevil"]
 const LIGHT_PACK_POWERS = 3
+# Engagement round 33: two feats for the risky road (elites, battle trials), and the run panel shows the feats still in
+# reach with their progress (live), so a run has goals of its own you can steer by while you play.
+const ELITE_HUNTER_ELITES = 3
+const DAREDEVIL_TRIALS = 2
 const FEAT_REWARD = {"gemstones": 5}
 
 # Adds the time since the last save to a run (pure: returns the seconds added).
@@ -47,6 +53,39 @@ static func feats_of(state: Dictionary) -> Array:
 		out.append("light_pack")
 	if int(state.get("stats", {}).get("revives_used", 0)) == 0:
 		out.append("unbroken")
+	if int(state.get("stats", {}).get("elites_won", 0)) >= ELITE_HUNTER_ELITES:
+		out.append("elite_hunter")
+	if int(state.get("stats", {}).get("trials_won", 0)) >= DAREDEVIL_TRIALS:
+		out.append("daredevil")
+	return out
+
+# The feats a run in progress can still earn, in FEAT_ORDER: [{"id", "name", "text", "progress"}] ("progress" is
+# "" for a limit you have kept so far, else "<done>/<needed>"; a feat that needs more is listed while it is unfinished
+# too). Empty when the run keeps no records (generated maps, modes, the guided adventure).
+static func live(state: Dictionary) -> Array:
+	if not counts(state):
+		return []
+	var st = state.get("stats", {})
+	var out = []
+	for f in FEAT_ORDER:
+		var progress = ""
+		match f:
+			"bare_handed":
+				if not state.has("start_relics") or int(state["start_relics"]) != 0:
+					continue
+			"light_pack":
+				var got = int(st.get("powers_gained", 0))
+				if got > LIGHT_PACK_POWERS:
+					continue
+				progress = "%d/%d powers" % [got, LIGHT_PACK_POWERS]
+			"unbroken":
+				if int(st.get("revives_used", 0)) > 0:
+					continue
+			"elite_hunter":
+				progress = "%d/%d elites" % [min(int(st.get("elites_won", 0)), ELITE_HUNTER_ELITES), ELITE_HUNTER_ELITES]
+			"daredevil":
+				progress = "%d/%d trials" % [min(int(st.get("trials_won", 0)), DAREDEVIL_TRIALS), DAREDEVIL_TRIALS]
+		out.append({"id": f, "name": FEATS[f]["name"], "text": FEATS[f]["text"], "progress": progress})
 	return out
 
 static func total_rounds(state: Dictionary) -> int:

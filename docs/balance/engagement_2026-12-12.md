@@ -632,3 +632,11 @@ The sim trains when resting would give back under half the healer's amount (`hea
 Training at every healer loses runs late, while reading your Nexus wins more: a real choice. Full probe after:
 1-star 91.7%, 2-star 95.8%, 3-star 93.1%, 5-star 93.1%, Nightmare 79.2% of runs won; the only misses are the two
 known ones (1-star boss low point 81.0 vs 80, 2-star encounter low point 92.1 vs 92).
+
+## Round 33: feats you can steer by
+
+Feats (wins under a self-set limit, paid once per adventure: 5 gemstones per star) were only seen after a run.
+Two new ones reward the risky road: **Elite Hunter** (won after beating 3 or more elites) and **Daredevil** (won
+after winning 2 or more battle trials). The run panel now lists the feats still in reach with their progress
+(`RunRecords.live`: "Feats in reach: Unbroken, Elite Hunter 1/3 elites, Daredevil 0/2 trials"), so a run has goals of
+its own that pull on route choices. No battle or reward numbers change.

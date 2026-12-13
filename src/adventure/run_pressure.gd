@@ -75,6 +75,28 @@ static func counted_powers(run) -> float:
 		return float(run.state.get("powers", []).size())
 	return float(run.state["start_powers"]) + float(run.state.get("stats", {}).get("power_offers", 0))
 
+# Engagement round 24 (enemy rules 12): the enemy Nexus used to grow by 6% for every support champion you held and
+# 2% for every card item in your deck, so taking a support, an item or a card that came with items made the rest of
+# the road harder, and a sim that skipped every reward won more runs (2-star road 98.6% vs 93.1%). Now the growth
+# from those comes with your wins instead, at the pace a run that takes them gathers them (supports and items gained
+# per win, measured over 72 runs per road), plus what you started with. Taking a reward never raises the enemy.
+const HELD_TUNING = 12
+const SUPPORTS_PER_WIN = 0.16
+const ITEMS_PER_WIN = [2.4, 2.4, 2.5, 2.6, 3.5, 4.5]   # by road difficulty (1-5, more = 5)
+const NIGHTMARE_ITEMS_PER_WIN = 3.8
+
+# The enemy Nexus growth (percent) from support champions and card items, or -1 for the old count of those held.
+static func held_percent(run, sc) -> float:
+	if run.enemy_tuning() < HELD_TUNING or not applies(run) or not run.state.has("start_items"):
+		return -1.0
+	var wins = float(run.state.get("stats", {}).get("wins", 0))
+	var adv = run.adventure()
+	var per_win = NIGHTMARE_ITEMS_PER_WIN if adv.get("nightmare", false) \
+		else float(ITEMS_PER_WIN[clamp(int(adv.get("difficulty", 1)), 0, ITEMS_PER_WIN.size() - 1)])
+	var supports = float(run.state.get("start_supports", 0)) + SUPPORTS_PER_WIN * wins
+	var items = float(run.state["start_items"]) + per_win * wins
+	return float(sc["per_support"]) * supports + float(sc["per_item"]) * items
+
 # Plain fights (engagement round 3): with harder-hitting units alone they still cost you about 5-8% of your Nexus
 # (even enemy Power x3 moved them only a few points): the enemy came out too slowly to threaten. After the road's
 # first ENCOUNTER_AFTER wins an encounter's enemy starts with ENCOUNTER_GEMS more mana gems, one more again for a run

@@ -266,3 +266,21 @@ func test_battle_trials_bite():
 	run.state["combat"]["enemy_tuning"] = 10
 	check(not RunPressure.trial_bites(run), "a battle saved under enemy rules 10 keeps its old trial")
 	completed = true
+
+# Enemy rules 12 (engagement round 24): supports and card items you take no longer grow the enemy Nexus; wins do.
+func test_taking_rewards_never_grows_the_enemy():
+	var run = _run("base:adv_frostmere")
+	check(run.state.has("start_items") and run.state.has("start_supports"), "the run keeps what it started with")
+	var before = run.enemy_scaling_percent()
+	run.state["supports"].append("base:champ_veyra")
+	var card = str(run.state["deck"][0])
+	run.state["deck"].append(card + "@base:item_whetstone")
+	run.state["deck"].append(card + "@base:item_whetstone")
+	check(is_equal_approx(run.enemy_scaling_percent(), before), "a support and two items change nothing (%.1f)" % before)
+	run.state["stats"]["wins"] = 3
+	var grown = run.enemy_scaling_percent()
+	check(grown > before, "three wins grow the enemy (%.1f -> %.1f)" % [before, grown])
+	var enc = _first(run, "encounter")
+	_enter(run, enc, 11)
+	check(RunPressure.held_percent(run, run.enemy_scaling()) < 0.0, "a battle saved under enemy rules 11 counts what is held")
+	completed = true

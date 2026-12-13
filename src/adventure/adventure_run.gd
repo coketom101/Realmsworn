@@ -205,6 +205,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["status"] = "draft"
 		state["draft"] = {"left": int(mode_opts.get("picks", 20)), "options": [], "picked": 0}
 		_roll_draft()
+	state["start_items"] = run_items()   # what you started with (RunPressure.held_percent)
+	state["start_supports"] = state["supports"].size()
 	_sync_rng()
 	_log("Adventure started: %s with %s" % [adv["name"], db.decks[deck_id]["name"]])
 	if state.has("world"):
@@ -1025,7 +1027,7 @@ func encounter_config():
 	var rules_now = int(cmb.get("rules", 1 if not cmb.get("history", []).is_empty() else CombatRules.RULES))
 	return {"rules": rules_now, "enemy_strength": strength, "power_dials": dials if typeof(dials) == TYPE_DICTIONARY else {}, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "trial": trial, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
-		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"],
+		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"], "lead": lead_cards(),
 			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),
 			"heart_shield": GirlfriendMode.HEART_SHIELDS if cmb.get("girlfriend", false) else 0,
 			"spare_deck": SPARE_DECK if rules_now >= CombatRules.SPARE_RULES else 0,
@@ -1230,7 +1232,8 @@ func is_midboss(n):
 # Version 8 (2026-12-12, engagement): enemy pressure (src/adventure/run_pressure.gd: AI floors for elites/bosses,
 # threat growth past its top). Version 9: your opening hand always has a round-1 play (RunPacing.playable_open).
 # Version 10: so does the enemy's (RunPacing.enemy_open_play). Version 11: battle trials bite (RunPressure.TRIAL).
-const ENEMY_TUNING = 11
+# Version 12: enemy Nexus grows with wins, not with the supports and items you take (RunPressure.held_percent).
+const ENEMY_TUNING = 12
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the
@@ -1338,6 +1341,17 @@ func enemy_extra_gems(growth) -> int:
 	var sfp = enemy_scaling().get("stats_from_powers", STATS_FROM_POWERS)
 	return int(round(float(sfp["gems"]) * min(growth, 1.0)))
 
+# The champions your deck is built around (Combat "lead"): from enemy rules 12 (engagement round 24) draws of "a
+# champion" pick these before support champions. Empty for battles saved under older rules (they replay as before).
+func lead_cards() -> Array:
+	if enemy_tuning() < RunPressure.HELD_TUNING:
+		return []
+	var out = []
+	for cid in [state.get("champion_id", ""), state.get("second_champion", "")]:
+		if db.champions.has(cid):
+			out.append(str(db.champions[cid]["card"]))
+	return out
+
 func run_items():
 	var n = 0
 	for id in state.get("deck", []):
@@ -1346,8 +1360,10 @@ func run_items():
 
 func enemy_scaling_percent():
 	var sc = enemy_scaling()
-	var pct = float(sc["per_power"]) * RunPressure.counted_powers(self) + float(sc["per_support"]) * state.get("supports", []).size() \
-		+ float(sc["per_item"]) * run_items()
+	var held = RunPressure.held_percent(self, sc)   # enemy rules 12: grows with wins, not with what you take
+	if held < 0.0:
+		held = float(sc["per_support"]) * state.get("supports", []).size() + float(sc["per_item"]) * run_items()
+	var pct = float(sc["per_power"]) * RunPressure.counted_powers(self) + held
 	var top = max(0.0, float(sc["max"]))
 	if sc.has("ramp_start"):   # Nightmares from enemy rules 5: the growth comes in over your first wins
 		top = min(top, max(0.0, float(sc["ramp_start"]) + float(sc.get("ramp_per_win", 0)) * int(state.get("stats", {}).get("wins", 0))))

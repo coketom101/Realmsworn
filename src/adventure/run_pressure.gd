@@ -204,6 +204,12 @@ static func encounter_gems(run, node_type: String, x: float) -> int:
 # player's AI level and get no extra gems (the Power bias stays). A level-1 champion has no revive, so second wind
 # never helps: over the whole roster the 1-star road fell from 99% of runs won to 77%, nearly all lost in plain fights.
 const FIRST_ROAD_BELOW = 2
+# Engagement round 28 (enemy rules 15, onboarding): on a new player's first road a level-1 deck needed 7.5 rounds for
+# a boss and 8.8 for an elite (37% / 49% of them 8+ rounds), so the first hour dragged. Their enemies there have less
+# Nexus (FIRST_ROAD_NEXUS) and hit a little harder (FIRST_ROAD_BIAS), so the danger stays.
+const QUICK_TUNING = 15
+const FIRST_ROAD_NEXUS = {"boss": 0.8, "elite": 0.8}
+const FIRST_ROAD_BIAS = {"boss": 1.1, "elite": 1.25}
 static func first_road(run) -> bool:
 	return float(run.adventure().get("difficulty", 1)) < FIRST_ROAD_BELOW and not run.adventure().get("nightmare", false)
 
@@ -233,6 +239,8 @@ static func ai_floor(run, node_type: String) -> String:
 static func apply(run, enemy: Dictionary, node_type: String):
 	if not applies(run) or second_wind(run):
 		return
+	if run.enemy_tuning() >= QUICK_TUNING and first_road(run) and FIRST_ROAD_NEXUS.has(node_type):
+		enemy["nexus"] = max(1, int(round(float(enemy["nexus"]) * float(FIRST_ROAD_NEXUS[node_type]))))
 	var floor_level = ai_floor(run, node_type)
 	if floor_level != "" and not enemy.has("ai_level"):
 		enemy["ai_floor"] = floor_level
@@ -252,6 +260,8 @@ static func apply(run, enemy: Dictionary, node_type: String):
 	elif node_type == "encounter" and float(run.adventure().get("difficulty", 1)) >= ROAD_ENCOUNTER["from"] \
 			and not run.adventure().get("nightmare", false):
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(ROAD_ENCOUNTER["gems"]))
+	if run.enemy_tuning() >= QUICK_TUNING and first_road(run) and FIRST_ROAD_BIAS.has(node_type):
+		bias *= float(FIRST_ROAD_BIAS[node_type])
 	if node_type in ["encounter", "elite"] and bias > 1.0 and lead_road(run):
 		bias *= LEAD_BIAS
 	elif node_type in ["encounter", "elite", "boss"] and nightmare_lead(run):

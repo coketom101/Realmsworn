@@ -5,6 +5,7 @@ const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const CardView = preload("res://src/ui/card_view.gd")
@@ -2210,6 +2211,10 @@ func result_lines(result, state, won) -> Array:
 		for id in opened.get("adventures", []):
 			names.append("the adventure " + str(db().adventures.get(id, {}).get("name", id)))
 		out.append(["UNLOCKED", "New: %s." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
+	for f in result.get("features", []):   # a road feature this win opened for a new player (src/progression/intro_features.gd)
+		var info = IntroFeatures.FEATURES.get(str(f), {})
+		if not info.is_empty():
+			out.append(["NEW ON THE ROAD", "%s: %s." % [info["name"], info["text"]], UITheme.GOLD_BRIGHT])
 	var next = result.get("next_unlock", {})
 	if typeof(next) == TYPE_DICTIONARY and not next.is_empty():
 		var parts = []

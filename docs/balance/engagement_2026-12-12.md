@@ -640,3 +640,12 @@ Two new ones reward the risky road: **Elite Hunter** (won after beating 3 or mor
 after winning 2 or more battle trials). The run panel now lists the feats still in reach with their progress
 (`RunRecords.live`: "Feats in reach: Unbroken, Elite Hunter 1/3 elites, Daredevil 0/2 trials"), so a run has goals of
 its own that pull on route choices. No battle or reward numbers change.
+
+## Round 34: one road feature at a time
+
+A brand-new player met every road system in the first run: battle trials on the map, Oaths after elites, on top of
+powers, relics, items, supports, shops, healers and events. A profile on the new-player unlock ladder (the champion
+ladder Thomas chose, `unlock_ladder` "on") now meets them one at a time (`src/progression/intro_features.gd`):
+battle trials from the 2nd adventure won, Oaths from the 3rd. The run carries `intro_wins`; older profiles, the
+sandbox, shared run codes, tests and sims carry none and have everything as before. The win that opens a feature
+shows a NEW ON THE ROAD line on the results page. No numbers change.

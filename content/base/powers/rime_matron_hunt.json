@@ -1,0 +1,8 @@
+{"schema_version": 1, "powers": [
+  {"id": "base:boss_rime_hunt", "name": "Matron's Hunt", "rarity": "epic",
+   "text": "Boss power. From Round 3, summon a Rime Thrall each Round Start. At half health, summon 2 more.",
+   "abilities": [
+     {"trigger": "round_start", "conditions": [{"type": "round_at_least", "value": 3}], "effects": [{"op": "summon", "card": "base:rime_thrall"}]},
+     {"trigger": "nexus_half", "effects": [{"op": "summon", "card": "base:rime_thrall", "count": 2}]}
+   ]}
+]}

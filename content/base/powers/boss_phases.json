@@ -68,6 +68,37 @@
       ]
     },
     {
+      "id": "base:phase_winter_hunt",
+      "name": "The Winter Hunt",
+      "rarity": "epic",
+      "text": "Second phase. Now: Summon a Rime Thrall. Round Start: My strongest ally gets +1|+0.",
+      "phase": 2,
+      "weight": 0,
+      "abilities": [
+        {
+          "trigger": "nexus_half",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:rime_thrall"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "base:phase_overtime_shift",
       "name": "Overtime Shift",
       "rarity": "epic",

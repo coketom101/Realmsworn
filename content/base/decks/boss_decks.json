@@ -1,0 +1,5 @@
+{"schema_version": 1, "decks": [
+  {"id": "base:foe_rime_matron", "name": "The Rime Matron's Hunt (enemy)", "champion": "base:ysolde", "format": "enemy",
+   "cards": {"base:ysolde": 2, "base:hailstone_slinger": 3, "base:blizzard_phantom": 3, "base:rime_stalker": 3,
+             "base:icebound_warder": 3, "base:whiteout_stalker": 2, "base:frozen_grasp": 2, "base:sleetcaller": 2}}
+]}

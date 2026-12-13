@@ -80,6 +80,13 @@ PHASES = [
      "Second phase. Now: Summon a Rime Thrall. Round Start: Frostbite the strongest enemy.",
      [now(summon("base:rime_thrall")), on("round_start", op("frostbite", target="strongest_enemy"))],
      "a crown of frozen spikes over a blizzard that never ends"),
+    # Engagement round 39: the Rime Matron's hunt (Frostmere's final boss from enemy rules 17; the stop names it with
+    # enemy "phase", so bosses is None: no stop name picks it and it never joins the pool). Her frost wall made every
+    # fight 11-15 rounds; this phase pushes forward instead of freezing your strongest unit each round.
+    ("base", "winter_hunt", "The Winter Hunt", None, "epic",
+     "Second phase. Now: Summon a Rime Thrall. Round Start: My strongest ally gets +1|+0.",
+     [now(summon("base:rime_thrall")), on("round_start", buff("strongest_ally", 1, 0))],
+     "a pack of frost wolves running beneath a pale winter moon"),
     ("base", "overtime_shift", "Overtime Shift", ["The Brass Foreman"], "epic",
      "Second phase. Now: Your champions get +1|+1 and Tough. Round Start: Summon a Gear Sprite.",
      [now(buff("ally_champions", 1, 1), kw("ally_champions", "tough")), on("round_start", summon("base:gear_sprite"))],
@@ -283,7 +290,7 @@ def build():
         entry = {"id": pid, "name": name, "rarity": rarity, "text": text, "phase": 2, "weight": 0}
         if bosses:
             entry["phase_bosses"] = bosses
-        else:
+        elif bosses is not None:   # None: only a stop that names it (enemy "phase") gets it
             entry["phase_pool"] = True
         entry["abilities"] = abilities
         files.setdefault(pack, []).append(entry)
@@ -321,7 +328,7 @@ def final_bosses():
 def problems():
     named = {}
     for pack, slug, name, bosses, *_ in PHASES:
-        for b in bosses:
+        for b in bosses or []:
             named[b] = "%s:phase_%s" % (pack, slug)
     out = []
     for adv, name, secret in final_bosses():

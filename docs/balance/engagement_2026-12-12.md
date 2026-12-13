@@ -454,3 +454,16 @@ taking none, or more, because the gold bought power, so the risk choice cost not
 with one more gem and 15% more Power (enemy rules 11). Taking them is now a real trade: Nexus and some runs for gold.
 Runs that skip trials are unchanged. The sim takes every trial with `trials`.
 
+## Round 23: gold that matters to the end
+
+| Probe | Shops: wares affordable | Gold entering the final boss (median) | Runs won without / with blessings |
+|---|---|---|---|
+| Frostmere (2 stars) | 3.4 of 7.0 | | 93.1% / 95.8% |
+| Undercity (3 stars) | 4.2 of 7.3 | 85 | 90.3% / 93.1% |
+| Crown of Ash (5 stars) | 4.4 of 7.4 | 82 | 98.6% / 97.2% |
+
+Shops are a real choice (about half of what they show is affordable), but gold earned after the last shop had no use,
+and the stop before most final bosses is a healer. A healer now also sells one blessing: 4 more max Nexus, healed at
+once, for 40 + 10 gold per star of the road. Gold kept to the end still buys something, and a healer mid-road weighs
+a shop's wares against a sturdier Nexus.
+

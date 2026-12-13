@@ -3048,6 +3048,29 @@ func heal_nexus(amount):
 	state["nexus"] = min(state["max_nexus"], state["nexus"] + max(0, amount))
 	return state["nexus"] - before
 
+# Healer blessing (engagement round 23): runs reached the final boss holding about 85 gold with nothing left to buy,
+# and the stop before most final bosses is a healer. A healer also sells one blessing: BLESSING_MAX more max Nexus
+# health (healed at once) for blessing_price() gold, so gold kept past the last shop still matters, and a healer
+# mid-road weighs a shop's wares against a sturdier Nexus. Not in guided runs.
+const BLESSING_MAX = 4
+func blessing_price() -> int:
+	return 40 + 10 * int(adventure().get("difficulty", 1))
+
+func can_bless() -> bool:
+	return state.get("status", "") == "healer" and not state.has("guided") and str(state.get("blessed", "")) != str(state.get("node", "")) \
+		and int(state.get("gold", 0)) >= blessing_price()
+
+func buy_blessing() -> bool:
+	if not can_bless():
+		return false
+	var price = blessing_price()
+	state["gold"] = int(state["gold"]) - price
+	state["max_nexus"] = int(state["max_nexus"]) + BLESSING_MAX
+	state["nexus"] = int(state["nexus"]) + BLESSING_MAX
+	state["blessed"] = str(state.get("node", ""))
+	_log("Blessing: +%d max Nexus for %d gold" % [BLESSING_MAX, price])
+	return true
+
 func use_healer():
 	if state["status"] != "healer":
 		return false

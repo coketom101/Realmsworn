@@ -462,6 +462,8 @@ func _initialize():
 							run.buy(i)
 						run.leave()
 					"healer":
+						if args.has("bless"):   # buy the healer's blessing when the gold is there (AdventureRun.buy_blessing)
+							run.buy_blessing()
 						run.use_healer()
 					"removal", "trader":
 						run.leave()

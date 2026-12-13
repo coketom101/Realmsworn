@@ -415,6 +415,17 @@ func show_healer():
 	var rest = Host.UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount if after > now_hp else "Rest and move on", _on_heal))
 	rest.name = "HealButton"
 	rest.custom_minimum_size = Vector2(260, 52 if Host.UITheme.phone_pages else 46)
+	# the healer's blessing: more max Nexus for gold, once per healer (AdventureRun.buy_blessing)
+	var run = host.run()
+	if not run.state.has("guided"):
+		var used = str(run.state.get("blessed", "")) == str(run.state.get("node", ""))
+		var price = run.blessing_price()
+		var label = "Blessed: +%d max Nexus" % run.BLESSING_MAX if used else "Blessing: +%d max Nexus (%d gold)" % [run.BLESSING_MAX, price]
+		var bless = ui._add_button(box, label, _on_bless)
+		bless.name = "HealBlessing"
+		bless.disabled = not run.can_bless()
+		bless.tooltip_text = "" if used or run.can_bless() else "Costs %d gold. You have %d." % [price, int(run.state.get("gold", 0))]
+		bless.custom_minimum_size = Vector2(260, 48 if Host.UITheme.phone_pages else 40)
 	ui.render_count += 1
 
 # The healer's Nexus bar: red to your health now, green to where resting takes it, dark for the rest.
@@ -614,6 +625,12 @@ func _scene_side_panel(main, title, text, kind, picture):
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.custom_minimum_size.x = aw
 	return col
+
+func _on_bless():
+	if host.run().buy_blessing():
+		ui.sfx("heal")
+		ui.save_run()
+		ui.show_run()
 
 func _on_heal():
 	ui.sfx("heal")

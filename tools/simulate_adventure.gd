@@ -474,7 +474,11 @@ func _initialize():
 					"removal", "trader":
 						run.leave()
 					"event":
-						run.pick_event(run.event_options().size() - 1)
+						# the last option the run can take (a locked one, e.g. "needs a road chosen before", would stall the run)
+						var pick = run.event_options().size() - 1
+						while pick > 0 and run.why_cannot_pick(pick) != "":
+							pick -= 1
+						run.pick_event(pick)
 			floors += int(run.state.get("floor", 1))
 			if args.has("bonds"):
 				for e in DeckBonds.progress(db, run.state["deck"]):

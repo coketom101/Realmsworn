@@ -524,3 +524,24 @@ Nightmare 0.45 -> 1.3), and Nightmare encounter/elite Power bias eases from x1.3
 The 5-star road's whole roster had risen to 97.2% of runs won (94.8% before round 24, bosses costing 4.7 Nexus), so
 from rules 14 roads of 5 stars and more also give encounter and elite enemies the 3-star road's harder hits
 (LEAD_BIAS, elites one more gem): probe Crown of Ash 91.7% won with every late target in band, whole roster 92.0%.
+
+## Round 27: the Ascent climb, and a sim fix
+
+The sim picked the last option of every event, and a wayfarer event on the 7-star Blood Pits road ("a second
+reading") locks its last option behind a flag: the run stalled there, so Blood Pits read 50% won. The sim now takes
+the last option it can pick; Blood Pits at level 50 with max stars wins 91.7% (every 4th champion).
+
+The Ascent climb (every 4th champion, max stars, each level on the road where it counts):
+
+| Level | Road | Level 30 | Level 50 |
+|---|---|---|---|
+| A0 | Nightmare Ashen Road | 70.7% (whole roster) | 86% |
+| A5 | Undercity (3 stars) | 94% | |
+| A10 | Crown of Ash (5 stars) | 69% | 83% |
+| A15 | Blood Pits (7 stars) | | 67% |
+| A16 | Nightmare Ashen Road | | 33% |
+| A20 | Nightmare Ashen Road | 8% | 17% |
+
+Under Power Fantasy the climb used to be near 100% on its 3- and 5-star roads (December 11 balance pass); with the
+engagement rounds every stretch now has teeth. The step at A16 is where Nightmares start to count (Thomas's chosen
+roads), so it stays.

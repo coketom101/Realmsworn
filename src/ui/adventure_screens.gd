@@ -45,6 +45,7 @@ const ROW_GAP = 124
 const MapLayout = preload("res://src/adventure/map_layout.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
+const StopGuide = preload("res://src/progression/stop_guide.gd")
 const MAP_PAD = Vector2(24, 34)
 var map_direction = "across"   # "across" (left to right) or "up" (bottom to top)
 
@@ -1198,7 +1199,12 @@ func open_stop_popup(id):
 	pic.art_file = scene_file(scene_id(n), "")
 	if pic.art_file == "":
 		pic.art_file = ArtFolder.find("adventures", str(run().state.get("adventure", "")))
-	pic.custom_minimum_size = Vector2(w - 24, 110 if UITheme.phone_pages else 120)
+	# a sideways phone has little height: with the stop's sentence the picture gets shorter, so the card still fits
+	# above or below a stop at the map's closest zoom (tools/stop_popup_check.gd)
+	var pic_h = 110 if UITheme.phone_pages else 120
+	if StopGuide.purpose(run(), n) != "" and UITheme.phone_pages and not UITheme.upright:
+		pic_h = 64
+	pic.custom_minimum_size = Vector2(w - 24, pic_h)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(pic)
 	var kind = ui._add_label(box, node_label(n).to_upper(), 22, UITheme.GOLD)
@@ -1209,6 +1215,20 @@ func open_stop_popup(id):
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		nm.custom_minimum_size.x = w - 24   # its wrap width from the start, so the card knows its real height
+	# What the stop does (engagement round 36: on a phone there are no hover details), with NEW on a kind of stop a
+	# new player has never entered (src/progression/stop_guide.gd).
+	var what = StopGuide.purpose(run(), n)
+	if what != "":
+		if StopGuide.is_new(ui.progression, str(n.get("type", ""))):
+			var fresh = ui._add_label(box, "NEW TO YOU", 12, UITheme.GOLD)
+			UITheme.heading(fresh, 12, UITheme.GOLD, 3, 700)
+			fresh.name = "StopPopupNew"
+			fresh.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var wl = ui._add_label(box, what, 13, UITheme.DIM)
+		wl.name = "StopPopupWhat"
+		wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		wl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		wl.custom_minimum_size.x = w - 24
 	var go = UITheme.primary(ui._add_button(box, "TRAVEL", go_from_preview.bind(str(id))))
 	go.name = "StopTravel"
 	go.custom_minimum_size.y = 54 if UITheme.phone_pages else 46
@@ -1359,6 +1379,10 @@ func _enter_node(id, sound = true):
 	ui.message = ""
 	if sound:
 		ui.sfx("map_move")
+	var n = run().node(id)
+	if n != null and ui.progression != null:
+		if StopGuide.saw(ui.progression, str(n.get("type", ""))):
+			ui.save_profile()
 	run().enter(id)
 	ui.save_run()
 	ui.show_run()

@@ -410,8 +410,9 @@ func _initialize():
 										print("    | " + str(line))
 							if g.winner == 0:
 								var kind_key = str(run.current_node().get("type", "?"))
-								var rs = round_stats.get(kind_key, {"n": 0, "rounds": 0, "nexus": 0, "max": 0, "short": 0, "long": 0, "lost": 0})
+								var rs = round_stats.get(kind_key, {"n": 0, "rounds": 0, "nexus": 0, "max": 0, "short": 0, "long": 0, "lost": 0, "drag": 0})
 								rs["n"] += 1
+								rs["drag"] = int(rs.get("drag", 0)) + (1 if g.round_num >= 11 else 0)
 								rs["short"] += 1 if g.round_num <= 3 else 0
 								rs["long"] += 1 if g.round_num >= 8 else 0
 								rs["lost"] += max(0, start_nexus - int(g.players[0]["nexus"]))
@@ -419,6 +420,10 @@ func _initialize():
 								rs["nexus"] += int(g.players[1]["max_nexus"])
 								rs["max"] = max(rs["max"], g.round_num)
 								round_stats[kind_key] = rs
+								if args.has("draglog") and g.round_num >= 11:   # draglog: a won battle of 11+ rounds, whole log
+									print("DRAG %s %s %s round %d enemy %s Nexus %d (grown %s, overflow %.2f, powers %d)" % [deck, run.state["node"], kind_key, g.round_num, str(run.current_node()["enemy"].get("foe", cfg["enemy"].get("deck", "list"))), int(g.players[1]["max_nexus"]), str(cfg.get("enemy_nexus_bonus", "?")), load("res://src/adventure/run_pressure.gd").overflow(run), run.state["powers"].size()])
+									for line in g.log_lines:
+										print("    | " + str(line))
 								if g.round_num <= 3:
 									var fw = fast_wins.get(deck, [0, 0])
 									fw[0] += 1
@@ -545,7 +550,7 @@ func _initialize():
 			print("decked at %s %d" % [stop, decked_at[stop]])
 		for k in round_stats:
 			var rs = round_stats[k]
-			print("rounds %-9s won %4d battles: average round %.1f (longest %d), enemy Nexus at start %.1f, by round 3 %d, round 8+ %d, Nexus lost %d" % [k, rs["n"], float(rs["rounds"]) / max(1, rs["n"]), rs["max"], float(rs["nexus"]) / max(1, rs["n"]), rs.get("short", 0), rs.get("long", 0), rs.get("lost", 0)])
+			print("rounds %-9s won %4d battles: average round %.1f (longest %d), enemy Nexus at start %.1f, by round 3 %d, round 8+ %d, Nexus lost %d, round 11+ %d" % [k, rs["n"], float(rs["rounds"]) / max(1, rs["n"]), rs["max"], float(rs["nexus"]) / max(1, rs["n"]), rs.get("short", 0), rs.get("long", 0), rs.get("lost", 0), rs.get("drag", 0)])
 		for c in fast_wins:
 			print("fast wins %s %d %d" % [c, fast_wins[c][0], fast_wins[c][1]])
 		for k in lost_kinds:

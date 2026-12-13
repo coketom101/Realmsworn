@@ -649,3 +649,30 @@ ladder Thomas chose, `unlock_ladder` "on") now meets them one at a time (`src/pr
 battle trials from the 2nd adventure won, Oaths from the 3rd. The run carries `intro_wins`; older profiles, the
 sandbox, shared run codes, tests and sims carry none and have everything as before. The win that opens a feature
 shows a NEW ON THE ROAD line on the results page. No numbers change.
+
+## Round 36: fights that drag (no change)
+
+`simulate_adventure.gd ... rounds` now also counts won battles of 11+ rounds, and `draglog` prints each one's log.
+Every 4th champion, Frostmere (2 stars, level 8): bosses 8.4 rounds, 24% of them 11+; elites 13%; encounters 3%.
+Saltspire, the other 2-star road: bosses 6.3 rounds, 4% 11+. Nearly every long fight was Frostmere's final boss, the
+Rime Matron (Ysolde's control deck, Frostbite spells, a Rime Thrall every round, about 40 Nexus): attacks were blocked
+or chilled round after round. Tried on 8 champions x 2 runs (bosses 6 of 32 at 11+ before):
+
+| Try | Boss 11+ |
+|---|---|
+| Both sides +1/+0 for all allies every Round Start from Round 9 | 6 of 32 |
+| Both sides +2/+0 from Round 8 | 8 of 32 |
+| Her base Nexus 14 -> 11 (40 -> 31) | 5 of 32 |
+| Her Rime Thralls only on her attack rounds | 7 of 32 |
+
+None broke the stall, so nothing changed. She is the road's wall to break, and a person may do it faster than the
+sim's player; this needs a playtest.
+
+## Round 37: what a stop does, on the stop
+
+The map's TRAVEL card (a tap on an open non-battle stop) showed only the stop's kind and name; the details were in
+the hover box, which phones don't have. The card now says what the stop does in one sentence
+(`src/progression/stop_guide.gd`: shop, healer with its heal and train, event, trader, power, relic, item, support,
+removal with its count, upgrade, treasure, gold). On the new-player unlock ladder a kind of stop the player has never
+entered is marked NEW TO YOU (profile `seen_stops`). No numbers change.
+

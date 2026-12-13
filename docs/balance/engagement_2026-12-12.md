@@ -520,3 +520,7 @@ Nightmare 0.45 -> 1.3), and Nightmare encounter/elite Power bias eases from x1.3
 | Probe Nightmare rounds / boss low | 4.6 / 71% | 5.1 / 70% |
 | Whole roster Nightmare runs won | 70.7% | 70.7% |
 | Whole roster Nightmare rounds (boss / encounter) | 5.4 / 4.8 | 6.1 / 5.2 |
+
+The 5-star road's whole roster had risen to 97.2% of runs won (94.8% before round 24, bosses costing 4.7 Nexus), so
+from rules 14 roads of 5 stars and more also give encounter and elite enemies the 3-star road's harder hits
+(LEAD_BIAS, elites one more gem): probe Crown of Ash 91.7% won with every late target in band, whole roster 92.0%.

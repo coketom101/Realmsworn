@@ -110,9 +110,13 @@ const NIGHTMARE_LEAD_BIAS_V14 = {"encounter": 1.2, "elite": 1.2, "boss": 1.15}
 static func nightmare_lead(run) -> bool:
 	return run.enemy_tuning() >= NIGHTMARE_LEAD_TUNING and run.adventure().get("nightmare", false) and not ramping(run)
 
+# From enemy rules 14 (round 26) 5-star roads and harder too: the whole roster won 97.2% of max-star Crown of Ash
+# runs (94.8% before round 24) with bosses costing 4.7 Nexus.
 static func lead_road(run) -> bool:
-	return run.enemy_tuning() >= HELD_TUNING and int(run.adventure().get("difficulty", 1)) in [3, 4] \
-		and not run.adventure().get("nightmare", false)
+	if run.adventure().get("nightmare", false) or run.enemy_tuning() < HELD_TUNING:
+		return false
+	var d = int(run.adventure().get("difficulty", 1))
+	return d in [3, 4] or (d >= 5 and run.enemy_tuning() >= LONG_TUNING)
 const SUPPORTS_PER_WIN = 0.16
 const ITEMS_PER_WIN = [2.4, 2.4, 2.5, 2.6, 3.5, 4.5]   # by road difficulty (1-5, more = 5)
 const NIGHTMARE_ITEMS_PER_WIN = 3.8

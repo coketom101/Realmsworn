@@ -99,7 +99,7 @@ func test_plain_fights_come_out_faster_after_the_first_wins():
 	check(later == early + RunPressure.ENCOUNTER_GEMS + int(RunPressure.ROAD_ENCOUNTER["gems"]), "an encounter after the first wins starts with more mana gems, one more on a 3-star road (%d -> %d)" % [early, later])
 	var boss = _first(run, "boss")
 	_enter(run, boss)
-	check(RunPressure.encounter_gems(run, "boss", 0.0) == RunPressure.BOSS_GEMS, "a 3-star road's boss under the threat top gets its own extra gem")
+	check(RunPressure.encounter_gems(run, "boss", 0.0) == RunPressure.BOSS_GEMS + RunPressure.TWO_STAR_BOSS_GEMS, "a 3-star road's boss under the threat top gets its own extra gem, and the 2-star road's one (round 24)")
 	check(RunPressure.encounter_gems(run, "boss", 1.0) == 0, "a boss past the threat top gets none (Hard AI and overflow instead)")
 	var first = _run("base:adv_ashen_road")
 	_enter(first, _first(first, "boss"))
@@ -115,7 +115,7 @@ func test_plain_fights_come_out_faster_after_the_first_wins():
 	check(is_equal_approx(float(pm.get("unit_power", 1.0)), RunPressure.TWO_STAR_ELITE_BIAS), "without the extra Power bias (%s)" % str(pm))
 	var nm = _run("base:adv_nightmare_ashen_road")
 	nm.state["stats"]["wins"] = 20
-	check(not RunPressure.ramping(nm) and RunPressure.encounter_gems(nm, "boss", 1.0) == RunPressure.NIGHTMARE_BOSS_GEMS, "Nightmare bosses get one more once the ramp is over (round 18)")
+	check(not RunPressure.ramping(nm) and RunPressure.encounter_gems(nm, "boss", 1.0) == RunPressure.NIGHTMARE_BOSS_GEMS + RunPressure.LEAD_NIGHTMARE_BOSS_GEMS, "Nightmare bosses get more once the ramp is over (rounds 18 and 24)")
 	check(RunPressure.encounter_gems(run, "encounter", 1.0) == RunPressure.ENCOUNTER_GEMS + 1, "one more past the threat top")
 	completed = true
 
@@ -230,8 +230,8 @@ func test_elites_on_harder_roads_bite_and_pay_their_spoils():
 	var e = run.encounter_config()["enemy"]
 	var enc = _first(run, "encounter")
 	check(RunPressure.hard_elite(run), "a 3-star road's elites are hard elites")
-	check(is_equal_approx(float(e["power_mult"]["unit_power"]), RunPressure.ELITE_BIAS), "elite Power bias %.2f" % float(e["power_mult"]["unit_power"]))
-	check(int(e.get("gems", 1)) >= 1 + RunPressure.ELITE_GEMS, "elite starts with more gems (%d)" % int(e.get("gems", 1)))
+	check(RunPressure.lead_road(run) and is_equal_approx(float(e["power_mult"]["unit_power"]), RunPressure.ELITE_BIAS * RunPressure.LEAD_BIAS), "elite Power bias %.2f (round 24 adds LEAD_BIAS on 3-star roads)" % float(e["power_mult"]["unit_power"]))
+	check(int(e.get("gems", 1)) >= 1 + RunPressure.ELITE_GEMS + RunPressure.LEAD_ELITE_GEMS, "elite starts with more gems (%d)" % int(e.get("gems", 1)))
 	run.state["status"] = "reward"
 	run.state["offer"] = {"kind": "power", "options": [], "pool": ""}
 	run.choose_reward(-1)

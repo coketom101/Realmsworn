@@ -219,6 +219,16 @@ static func first_road(run) -> bool:
 # rounds, 97.6 -> 96.5% won; probe choices a battle 8.1 -> 8.8 and 6.5 -> 6.9. More Nexus, Power or gems had only made
 # these fights longer or shorter without biting (rounds 6 and 14). Past the threat top (5-star road, max stars) Hard
 # encounters took 5 more probe runs of 72 and fights no longer, so they stay Normal there; Nightmares grow their own way.
+# Engagement round 29 (decisions): late shops held about 7 wares and a 5-star run walked in with ~146 gold, so it
+# bought everything in 1 shop of 4 (3-star roads 1 in 9) and the shop asked nothing. On 3-star roads and harder each
+# shop also shows a SHOWPIECE: an epic-or-better power at SHOWPIECE_PRICE x the road's epic price. Buy it and you
+# skip most of the rest; the enemy grows as for a power reward (SHOWPIECE_COUNTS), so it is a choice, not free power.
+const SHOWPIECE_FROM = 3
+const SHOWPIECE_PRICE = 1.5
+const SHOWPIECE_COUNTS = 0.5
+static func showpiece(run) -> bool:
+	return applies(run) and float(run.adventure().get("difficulty", 1)) >= SHOWPIECE_FROM
+
 const ENCOUNTER_HARD_BELOW = 0.5
 const ENCOUNTER_HARD_FROM = 2
 static func ai_floor(run, node_type: String) -> String:

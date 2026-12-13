@@ -2960,6 +2960,11 @@ func _make_shop(cfg, mult = 1.0):
 	for id in _roll_choices("power", int(cfg.get("powers", 1)), cfg.get("power_pool", "")):
 		var rarity = power_rarity(id)
 		items.append({"kind": "power", "id": id, "price": int(prices.get("power_" + rarity, 40)), "sold": false})
+	if RunPressure.showpiece(self):   # engagement round 29: one big-ticket epic-or-better power (RunPressure.SHOWPIECE_*)
+		var shown = items.filter(func(w): return w["kind"] == "power").map(func(w): return w["id"])
+		for id in _roll_choices("power", 1, cfg.get("power_pool", ""), shown, "epic"):
+			var base = int(prices.get("power_" + power_rarity(id), prices.get("power_epic", 60)))
+			items.append({"kind": "power", "id": id, "price": int(round(base * RunPressure.SHOWPIECE_PRICE)), "sold": false, "showpiece": true})
 	for offer in _roll_item_offers(int(cfg.get("items", 1)), cfg.get("item_pool", "")):
 		var r = _rarity("item", offer["item"])
 		items.append({"kind": "item", "id": offer["item"], "index": offer["index"], "card": offer["card"],
@@ -3007,6 +3012,8 @@ func buy(index, version = 0):
 		_apply_item(int(item["index"]), item["id"], item["card"])
 	else:
 		_add_power(item["id"])
+		if item.get("showpiece", false):   # the enemy grows as for a power reward (RunPressure.SHOWPIECE_COUNTS)
+			state["stats"]["power_offers"] = float(state["stats"].get("power_offers", 0)) + RunPressure.SHOWPIECE_COUNTS
 	return true
 
 # Removes one card from the deck for gold, once per shop. The champion cannot be removed.

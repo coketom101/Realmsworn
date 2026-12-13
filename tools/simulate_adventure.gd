@@ -458,14 +458,31 @@ func _initialize():
 						for a in args:
 							if str(a).begins_with("skipkind=") and str(run.state["offer"].get("kind", "")) in str(a).substr(9).split(","):
 								pick_at = -1
+						if args.has("offerlog"):   # every reward offer: OFFER <champion> <seed> <kind> <option ids> (variety between runs)
+							var ids = []
+							for o in run.state["offer"].get("options", []):
+								ids.append((str(o.get("item", "")) + ">" + db.base_of(str(o.get("card", "")))) if typeof(o) == TYPE_DICTIONARY else str(o))
+							print("OFFER %s %d %s %s" % [deck, seed_value, str(run.state["offer"].get("kind", "")), ",".join(ids)])
 						run.choose_reward(-1 if oath_offer and not args.has("oaths") else pick_at)
 					"defeated":
 						run.use_revive()
 					"draft":
 						run.draft_pick(0 if args.has("pick=first") else run.draft_suggest())
 					"shop":
+						var wares = run.state["offer"]["items"].size()
+						var gold_in = int(run.state.get("gold", 0))
+						var bought = 0
 						for i in range(run.state["offer"]["items"].size()):
-							run.buy(i)
+							if args.has("noshow") and run.state["offer"]["items"][i].get("showpiece", false):
+								continue   # noshow: never buy a shop's showpiece (what it is worth)
+							if args.has("showfirst") and i == 0:   # showfirst: buy the showpiece before anything else
+								for j in range(run.state["offer"]["items"].size()):
+									if run.state["offer"]["items"][j].get("showpiece", false):
+										run.buy(j)
+							if run.buy(i):
+								bought += 1
+						if args.has("offerlog"):   # SHOP <champion> <seed> <wares> <bought> <gold in> <gold left>
+							print("SHOP %s %d %d %d %d %d" % [deck, seed_value, wares, bought, gold_in, int(run.state.get("gold", 0))])
 						run.leave()
 					"healer":
 						if args.has("bless"):   # buy the healer's blessing when the gold is there (AdventureRun.buy_blessing)

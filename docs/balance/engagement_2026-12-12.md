@@ -569,3 +569,23 @@ Round 24's your-champion-first draws also reached the Balanced preset, which is 
 its hardest Nightmare went from 55.1% to 64.1% of runs won (target 50-60). From enemy rules 16 the lead applies only
 to boosted player power (Power Fantasy and up, RunPressure.applies). Balanced hardest Nightmare: 55.1% again, every
 other Balanced target as before.
+
+## Round 29: shops that ask something
+
+New sim flag `offerlog` prints every reward offer and shop visit. Reward offers vary well from run to run (two runs of
+the same champion share 11% of their power options, 6% of cards, 2% of relics and supports). Shops did not ask much
+late in a run: a 5-star run at max stars came in with ~146 gold, bought 68% of about 7 wares and could buy everything
+in 25% of shops (3-star road 11%, 2-star and 1-star roads never).
+
+On 3-star roads and harder (boosted power only, `RunPressure.showpiece`) every shop now also shows a SHOWPIECE: an
+epic-or-better power at 1.5x the road's price for its rarity (90 gold for an epic). Buying it means skipping most of
+the rest; the enemy grows by half a power offer (`SHOWPIECE_COUNTS` 0.5; a full offer made buying it a slight trap,
+5-star 88.9% won vs 90.3% never buying).
+
+| Road (every 4th champion) | never buy it (`noshow`) | buy it first (`showfirst`) | default (buy in order) |
+|---|---|---|---|
+| 3-star, level 15 | 93.1% | 91.7% | 93.1% |
+| 5-star, max stars | 90.3% | 90.3% | 90.3% |
+| Nightmare, max stars | | | 80.6% |
+
+Late shops where you can buy everything: 25% -> 10% (8.3 wares a shop). Every probe target is still in range.

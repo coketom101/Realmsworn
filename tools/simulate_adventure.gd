@@ -28,7 +28,8 @@ extends SceneTree
 # route=safe|greedy|smart walks the map by stop type instead of at random (does the route matter?).
 # "variety" prints per stop type how many battles were against an enemy (foe or enemy deck) already met earlier in the
 # same run, and the enemy personalities met ("variety <type> battles N repeats R personalities {...}").
-# rewards=skip skips every reward choice and rewards=last takes the last option offered (how much rewards matter).
+# rewards=skip skips every reward choice and rewards=last takes the last option offered (how much rewards matter);
+# skipkind=card,champion,item,upgrade,power,relic,loot skips only those kinds.
 # player_ai=passive: your side never plays, attacks or blocks (enemies must still win; tools/balance_loop.py).
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
@@ -265,6 +266,7 @@ func _initialize():
 			if adv_tier > 0:
 				gen_opts["prestige"] = adv_tier
 			run.start(target, deck, run_seed, bonuses, relics, kind, gen_opts)
+			var items_at_start = run.run_items()
 			var seen_foes = {}   # "variety": enemies met this run (foe id or enemy deck)
 			if args.has("stories"):
 				run.set_stories(true)   # story events and road moments (src/adventure/stories.gd)
@@ -452,6 +454,10 @@ func _initialize():
 							pick_at = -1
 						elif args.has("rewards=last"):
 							pick_at = max(0, run.state["offer"].get("options", []).size() - 1)
+						# skipkind=card,power,... skips only those reward kinds (which rewards help, which hurt)
+						for a in args:
+							if str(a).begins_with("skipkind=") and str(run.state["offer"].get("kind", "")) in str(a).substr(9).split(","):
+								pick_at = -1
 						run.choose_reward(-1 if oath_offer and not args.has("oaths") else pick_at)
 					"defeated":
 						run.use_revive()
@@ -476,6 +482,8 @@ func _initialize():
 						var bk = "%s %d" % [str(e.get("bond", "?")), int(e.get("tier", 0))]
 						bond_tiers[bk] = int(bond_tiers.get(bk, 0)) + 1
 			secret_wins += run.state.get("secret_bosses", []).size()
+			if args.has("growthlog"):   # what the run gathered that grows the enemy (supports, items) per win
+				print("GROWTH pct %d wins %d supports %d items %d start_items %d power_offers %d" % [int(run.enemy_scaling_percent()), int(run.state.get("stats", {}).get("wins", 0)), run.state.get("supports", []).size(), run.run_items(), items_at_start, int(run.state.get("stats", {}).get("power_offers", 0))])
 			if run.state["status"] == "won":
 				won += 1
 				nexus_total += run.state["nexus"]

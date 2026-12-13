@@ -75,6 +75,41 @@ static func counted_powers(run) -> float:
 		return float(run.state.get("powers", []).size())
 	return float(run.state["start_powers"]) + float(run.state.get("stats", {}).get("power_offers", 0))
 
+# Engagement round 24 (enemy rules 12): the enemy Nexus used to grow by 6% for every support champion you held and
+# 2% for every card item in your deck, so taking a support, an item or a card that came with items made the rest of
+# the road harder, and a sim that skipped every reward won more runs (2-star road 98.6% vs 93.1%). Now the growth
+# from those comes with your wins instead, at the pace a run that takes them gathers them (supports and items gained
+# per win, measured over 72 runs per road), plus what you started with. Taking a reward never raises the enemy.
+const HELD_TUNING = 12
+# ... and in the same round "draw a champion" effects (Champion's Call at level 15) pick your own champion before a
+# support (Combat "lead"): runs that took a support drew theirs more often, so 3-star road bosses left you at 77% of
+# your Nexus (71% before) and Nightmare bosses at 76.5% (72%). To keep that bite, bosses on 3- and 4-star roads take
+# the 2-star road's extra gem (LEAD_BOSS_ROADS) and Nightmare bosses one more (LEAD_NIGHTMARE_BOSS_GEMS).
+const LEAD_BOSS_ROADS = [2, 3, 4]
+const LEAD_NIGHTMARE_BOSS_GEMS = 1
+# Plain fights and elites on 3- and 4-star roads cost you 1.6 / 3.0 Nexus (2.6 / 4.8 before) with the same enemy Nexus:
+# their enemy units hit harder (LEAD_BIAS on top of the stop's Power bias; Health untouched, so fights stay short).
+const LEAD_BIAS = 1.6
+const LEAD_ELITE_GEMS = 1
+static func lead_road(run) -> bool:
+	return run.enemy_tuning() >= HELD_TUNING and int(run.adventure().get("difficulty", 1)) in [3, 4] \
+		and not run.adventure().get("nightmare", false)
+const SUPPORTS_PER_WIN = 0.16
+const ITEMS_PER_WIN = [2.4, 2.4, 2.5, 2.6, 3.5, 4.5]   # by road difficulty (1-5, more = 5)
+const NIGHTMARE_ITEMS_PER_WIN = 3.8
+
+# The enemy Nexus growth (percent) from support champions and card items, or -1 for the old count of those held.
+static func held_percent(run, sc) -> float:
+	if run.enemy_tuning() < HELD_TUNING or not applies(run) or not run.state.has("start_items"):
+		return -1.0
+	var wins = float(run.state.get("stats", {}).get("wins", 0))
+	var adv = run.adventure()
+	var per_win = NIGHTMARE_ITEMS_PER_WIN if adv.get("nightmare", false) \
+		else float(ITEMS_PER_WIN[clamp(int(adv.get("difficulty", 1)), 0, ITEMS_PER_WIN.size() - 1)])
+	var supports = float(run.state.get("start_supports", 0)) + SUPPORTS_PER_WIN * wins
+	var items = float(run.state["start_items"]) + per_win * wins
+	return float(sc["per_support"]) * supports + float(sc["per_item"]) * items
+
 # Plain fights (engagement round 3): with harder-hitting units alone they still cost you about 5-8% of your Nexus
 # (even enemy Power x3 moved them only a few points): the enemy came out too slowly to threaten. After the road's
 # first ENCOUNTER_AFTER wins an encounter's enemy starts with ENCOUNTER_GEMS more mana gems, one more again for a run
@@ -126,14 +161,16 @@ static func hard_elite(run) -> bool:
 static func encounter_gems(run, node_type: String, x: float) -> int:
 	if node_type == "elite":
 		if hard_elite(run):
-			return ELITE_GEMS
+			return ELITE_GEMS + (LEAD_ELITE_GEMS if lead_road(run) else 0)
 		var two_star_elite = int(run.adventure().get("difficulty", 1)) == 2 and not run.adventure().get("nightmare", false)
 		return TWO_STAR_ELITE_GEMS if two_star_elite else 0
 	if node_type == "boss":
 		var hard_road = float(run.adventure().get("difficulty", 1)) >= BOSS_GEMS_FROM
 		var two_star = int(run.adventure().get("difficulty", 1)) == 2 and not run.adventure().get("nightmare", false)
+		if run.enemy_tuning() >= HELD_TUNING and not run.adventure().get("nightmare", false):   # round 24: 3- and 4-star roads too
+			two_star = int(run.adventure().get("difficulty", 1)) in LEAD_BOSS_ROADS
 		if run.adventure().get("nightmare", false) and not ramping(run):
-			return NIGHTMARE_BOSS_GEMS
+			return NIGHTMARE_BOSS_GEMS + (LEAD_NIGHTMARE_BOSS_GEMS if run.enemy_tuning() >= HELD_TUNING else 0)
 		return (BOSS_GEMS + (TWO_STAR_BOSS_GEMS if two_star else 0)) if hard_road and x < BOSS_GEMS_BELOW else 0
 	if node_type != "encounter" or int(run.state.get("stats", {}).get("wins", 0)) < ENCOUNTER_AFTER or first_road(run):
 		return 0
@@ -192,6 +229,8 @@ static func apply(run, enemy: Dictionary, node_type: String):
 	elif node_type == "encounter" and float(run.adventure().get("difficulty", 1)) >= ROAD_ENCOUNTER["from"] \
 			and not run.adventure().get("nightmare", false):
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(ROAD_ENCOUNTER["gems"]))
+	if node_type in ["encounter", "elite"] and bias > 1.0 and lead_road(run):
+		bias *= LEAD_BIAS
 	if trial_bites(run):
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(TRIAL["gems"]))
 		bias *= float(TRIAL["bias"])

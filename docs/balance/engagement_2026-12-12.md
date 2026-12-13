@@ -467,3 +467,36 @@ and the stop before most final bosses is a healer. A healer now also sells one b
 once, for 40 + 10 gold per star of the road. Gold kept to the end still buys something, and a healer mid-road weighs
 a shop's wares against a sturdier Nexus.
 
+
+## Round 24: every reward helps
+
+A sim that skipped every reward won more runs than one that took them (Frostmere 98.6% vs 93.1%). Skipping one reward
+kind at a time (sim flag `skipkind=`, 72-144 runs per probe) found two causes:
+
+| Probe, runs won | Take all | Skip all | Skip cards | Skip supports | Skip items | Skip powers |
+|---|---|---|---|---|---|---|
+| Frostmere (2 stars), before | 93.1% | 98.6% | 95.8% | 95.8% (with items) | | 95.8% |
+| Undercity (3 stars), before | 90.3% | 91.7% | 94.4% | 98.6% | 91.7% | 84.7% |
+
+1. The enemy Nexus grew 6% for every support champion held and 2% for every card item in the deck. A run gains 16-38
+   items (card rewards bring two copies with an item each), so taking them grew the enemy 30-75% on roads below the cap.
+   Now (enemy rules 12, boosted presets) that growth comes with wins, at the pace a run that takes them gathers them
+   (RunPressure.SUPPORTS_PER_WIN, ITEMS_PER_WIN by road), plus what the run started with.
+2. Champion's Call (level 15) and the other "draw a champion" effects took the first champion card in the deck, and a
+   support champion in hand stopped the draw: a support crowded your own champion out. Adventure battles now name the
+   run's champion (and duo partner) as the side's lead, and those draws pick it first (Combat "lead", is_lead).
+
+Fix 2 made every 3-star road fight easier with the same enemy Nexus (Nexus lost: encounters 2.6 -> 1.6, elites
+4.8 -> 3.0), so 3- and 4-star roads give the enemy back that bite: bosses take the 2-star road's extra gem, encounter
+and elite enemies hit 60% harder (LEAD_BIAS; Health untouched) and elites start with one more gem; Nightmare bosses
+one more gem after the ramp.
+
+| Probe, after | Take all | Skip all | Main (take all) |
+|---|---|---|---|
+| Frostmere (2 stars) | 94.4% | 91.0% | 93.1% |
+| Undercity (3 stars) | 93.1% | 83.3% | 90.3% |
+| Crown of Ash (5 stars) | 97.2% | | 98.6% |
+| Nightmare Ashen Road | 83.3% | | 81.9% |
+
+Taking rewards now wins clearly more runs than skipping them, and the roads keep main's tension (Undercity lowest
+Nexus over all fights 84% vs 82%, Nightmare bosses 74% vs 72%).

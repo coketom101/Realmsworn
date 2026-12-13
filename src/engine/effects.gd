@@ -611,7 +611,9 @@ static func _run(c, effect, ctx, depth = 0):
 			var who = 1 - p if effect.get("side", "own") == "enemy" else p
 			# unless_in_hand: nothing is drawn when a champion card is already in that hand (the level reward
 			# "start with your champion in hand" must not add a second copy to a 5-star power's draw).
-			if effect.get("unless_in_hand", false) and c.players[who]["hand"].any(func(id): return c.card(id).get("champion", false)):
+			# With a lead (Combat "lead": your adventure's champion) only a lead champion in hand counts.
+			var led = not c.players[who].get("lead", []).is_empty()
+			if effect.get("unless_in_hand", false) and c.players[who]["hand"].any(func(id): return c.card(id).get("champion", false) and (not led or c.is_lead(who, id))):
 				amount = 0
 			# Power dials (star_cards_round): star powers draw or create only so many cards a round on the lower steps.
 			var star_cap = c.star_cards_left(p) if who == p and c.effect_source(ctx) == "star" else -1
@@ -633,8 +635,12 @@ static func _run(c, effect, ctx, depth = 0):
 				# champion: true draws the first champion card in the deck (nothing if there is none).
 				if effect.get("champion", false):
 					wanted = ""
+					for id in c.players[who]["deck"]:   # a lead champion first (support champions after)
+						if led and c.card(id).get("champion", false) and c.is_lead(who, id):
+							wanted = c.db.base_of(id)
+							break
 					for id in c.players[who]["deck"]:
-						if c.card(id).get("champion", false):
+						if wanted == "" and c.card(id).get("champion", false):
 							wanted = c.db.base_of(id)
 							break
 					if wanted == "":

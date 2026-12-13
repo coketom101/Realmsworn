@@ -93,6 +93,23 @@ func _init(card_db, seed_value = 1):
 	db = card_db
 	rng = Rng.new(seed_value)
 
+# A side config "lead": [champion card ids] names the champions the deck is built around (an adventure's champion and
+# its duo partner, AdventureRun.lead_cards). Effects that draw "a champion" draw one of those first, so support
+# champions in the deck never crowd yours out (engagement round 24). Kinds, so every form counts.
+func _lead_kinds(ids) -> Array:
+	var out = []
+	if typeof(ids) != TYPE_ARRAY:
+		return out
+	for id in ids:
+		var k = db.champion_kind(str(id))
+		if k != "" and not out.has(k):
+			out.append(k)
+	return out
+
+func is_lead(p, id) -> bool:
+	var lead = players[p].get("lead", [])
+	return not lead.is_empty() and lead.has(db.champion_kind(str(id)))
+
 func rules_at_least(n) -> bool:
 	return rules >= n
 
@@ -144,7 +161,8 @@ func setup(config):
 			"attack_token": false, "scout_used": false, "powers": s.get("powers", []).duplicate(),
 			"counters": {}, "uses": {}, "equip_locked": {}, "mulligan_done": false, "decked": false, "dead": [], "grave": [], "paths": [],
 			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")), "everywhere": [],
-			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0)))})
+			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0))),
+			"lead": _lead_kinds(s.get("lead", []))})
 	sandbox = config.get("sandbox", false)
 	round_limit = max(0, int(config.get("round_limit", 0)))
 	for p in range(2):

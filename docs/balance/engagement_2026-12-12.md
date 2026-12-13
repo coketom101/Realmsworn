@@ -676,3 +676,14 @@ the hover box, which phones don't have. The card now says what the stop does in 
 removal with its count, upgrade, treasure, gold). On the new-player unlock ladder a kind of stop the player has never
 entered is marked NEW TO YOU (profile `seen_stops`). No numbers change.
 
+## Round 38: are the long fights dull? (no change)
+
+`draglog` now also prints each long fight's Nexus trail (yours/the enemy's at each round start), and the sim passes the
+enemy's `ai_weights` to its AI as the game does. The Rime Matron's fights are not stalls: in the 13 fights of 11+
+rounds (8 champions x 2 runs on Frostmere) only 14 of 194 rounds had no card played and no attack, and 152 had an
+attack. They are attrition fights against a frostbite control deck: attacks are blocked or frozen, boards trade, and
+the end often comes in one burst once your board outgrows hers. Three more tries left them as long and were reverted:
+her phase power growing her allies instead of freezing (11-15 rounds), a deck with half the frostbite (11-13), and an
+enemy that presses harder after 3 rounds with no Nexus change (no change). Battle length on every road is in its
+target range; this one boss is the long climax of the 2-star road.
+

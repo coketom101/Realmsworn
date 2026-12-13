@@ -324,7 +324,7 @@ func _initialize():
 						if foe_floor != null and ["easy", "normal", "hard"].find(str(foe_floor)) > ["easy", "normal", "hard"].find(str(foe_level)):
 							foe_level = str(foe_floor)
 						foe_level = load("res://src/adventure/run_pressure.gd").level_with_floor(str(foe_level), cfg["enemy"])
-						var bots = [AIPlayer.new("midrange", player_level), AIPlayer.new(cfg["enemy"]["personality"], foe_level)]
+						var bots = [AIPlayer.new("midrange", player_level), AIPlayer.new(cfg["enemy"]["personality"], foe_level, cfg["enemy"].get("ai_weights", {}))]
 						# player_ai=passive: your side only keeps its hand, answers choices and passes (it never plays, attacks or
 						# blocks), to check that enemies still win against a player who does nothing.
 						var passive = args.has("player_ai=passive")
@@ -337,8 +337,11 @@ func _initialize():
 						var could_play = {}   # round -> you had a card you could play (engage: idle opening rounds)
 						var did_play = {}
 						var foe_play = {}   # round -> the enemy played a card (a round where neither side played is dead)
+						var trail = []   # draglog: [your Nexus, enemy Nexus] at each round's start
 						while g.phase != "over" and g.error == "" and steps < 3000:
 							steps += 1
+							if args.has("draglog") and trail.size() < g.round_num:
+								trail.append("%d/%d" % [int(g.players[0]["nexus"]), int(g.players[1]["nexus"])])
 							var p = g.priority
 							if g.phase == "mulligan":
 								p = 0 if not g.players[0]["mulligan_done"] else 1
@@ -422,6 +425,7 @@ func _initialize():
 								round_stats[kind_key] = rs
 								if args.has("draglog") and g.round_num >= 11:   # draglog: a won battle of 11+ rounds, whole log
 									print("DRAG %s %s %s round %d enemy %s Nexus %d (grown %s, overflow %.2f, powers %d)" % [deck, run.state["node"], kind_key, g.round_num, str(run.current_node()["enemy"].get("foe", cfg["enemy"].get("deck", "list"))), int(g.players[1]["max_nexus"]), str(cfg.get("enemy_nexus_bonus", "?")), load("res://src/adventure/run_pressure.gd").overflow(run), run.state["powers"].size()])
+									print("  trail " + " ".join(PackedStringArray(trail)))
 									for line in g.log_lines:
 										print("    | " + str(line))
 								if g.round_num <= 3:

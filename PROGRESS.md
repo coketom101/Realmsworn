@@ -5129,3 +5129,6 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
   75 passes, PRs 349-427. Fit sweeps (scroll_check heavy) are clean at 1920x1080, 1280x800, 1366x768, 2560x1080,
   2400x1080 and 1920x1080 phone, 1080x2400 and 1080x1920 upright, 2000x1200 tablet. Ideas not done: lane unfold
   animation, PC empty-lane hints, studio/packs/sandbox stay PC-sized tools (phones turn sideways there).
+
+## Release 2.6.7 (2026-12-13)
+- main.VERSION and project.godot config/version 2.6.7, notes in docs/releases/2.6.7.md (with the SYSTEM_REQUIREMENTS.md "For release notes" block). Holds PRs 349-449: UI passes 1-75 (PC, sideways and upright phones, scored 9.5 everywhere), gameplay engagement rounds 1-39 (enemy rules 8-16, unlock ladder, healer blessing/Train, shop showpiece, feats in reach, stop guide, Rime Matron rework) and game feel rounds 1-19. Thomas approved it on 12 Dec 22:59 UTC, to ship once engagement reached 9.5.

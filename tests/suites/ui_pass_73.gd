@@ -43,6 +43,7 @@ func test_upright_power_reward_rows():
 	check(not faces.is_empty() and faces.all(func(f): return not f.wide), "sideways: round medallions as before")
 	ui.profile["settings"].erase("ui_layout")
 	ui.apply_settings()
+	ui.save_profile()   # (the run saved the profile with the phone layout: later tests read it)
 	TouchInput.base_height = 800
 	TouchInput.upright_ok = false
 	ui.free()

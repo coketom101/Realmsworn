@@ -8,6 +8,9 @@ const AdventureScreens = preload("res://src/ui/adventure_screens.gd")
 func _run(gold) -> Variant:
 	SaveSystem.new("user://test_adv_profiles").delete_run("default")
 	var ui = runner.make_adventure_ui()
+	if ui.profile["settings"].has("ui_layout"):   # the PC layout, whatever an earlier test left in the shared profile
+		ui.profile["settings"].erase("ui_layout")
+		ui.apply_settings()
 	ui.start_adventure("base:adv_ashen_road", "base:starter_orla", 318)
 	ui.run.state["gold"] = gold
 	ui.run.state["status"] = "map"

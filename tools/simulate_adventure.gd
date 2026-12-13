@@ -495,6 +495,15 @@ func _initialize():
 						var pick = run.event_options().size() - 1
 						while pick > 0 and run.why_cannot_pick(pick) != "":
 							pick -= 1
+						# event=first / event=random: take the first (or a random) option the run can pick instead of the
+						# last (the last is always the free one): are the paid options worth their cost?
+						var ev_open = range(run.event_options().size()).filter(func(i): return run.why_cannot_pick(i) == "")
+						if args.has("event=first") and not ev_open.is_empty():
+							pick = ev_open[0]
+						elif args.has("event=random") and not ev_open.is_empty():
+							pick = ev_open[(seed_value * 7 + int(run.state.get("stats", {}).get("wins", 0)) * 3) % ev_open.size()]
+						if args.has("offerlog"):
+							print("EVENT %s %d %s pick %d of %d" % [deck, seed_value, str(run.current_event().get("id", "?")), pick, run.event_options().size()])
 						run.pick_event(pick)
 			floors += int(run.state.get("floor", 1))
 			if args.has("bonds"):

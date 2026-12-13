@@ -45,6 +45,6 @@ func test_the_healer_page_shows_the_blessing():
 	run.state["gold"] = run.blessing_price()
 	ui.run = run
 	ui.show_run()
-	var b = ui.find_child("HealBlessing", true, false)
+	var b = ui.screen_root.find_child("HealBlessing", true, false)
 	check(b != null and not b.disabled, "a blessing button on the healer page")
 	completed = true

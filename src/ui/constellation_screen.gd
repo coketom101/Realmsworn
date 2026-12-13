@@ -33,6 +33,9 @@ func show_constellation(champ_id, back_to = null):
 	pick.name = "ConstellationVariant"
 	pick.custom_minimum_size.x = 240 if ui._content_w() >= 1300 else 200   # (a 1280 window: 240 and the six named chips ran 4 px past it)
 	pick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if not upright:   # a long variant name ends in "..." instead of pushing the currency chips past the edge (2.6.7 check)
+		pick.fit_to_longest_item = false
+		pick.clip_text = true
 	var ids = host.prog().constellations_for(champ_id)
 	for i in range(ids.size()):
 		pick.add_item(host.db().constellations[ids[i]]["name"])
@@ -167,6 +170,10 @@ func _fill_star_details(box, champ_id, const_id, n, chosen):
 # ("1 STAR") over its name, and the cards it makes as small cards under the words (the panel was mostly empty).
 const DETAIL_W_WIDE = 380
 const BIG_PICTURE = 168.0
+# A short PC window (under LADDER_MIN_H, the 800 layout of 1280x800 and 1920x1080): a smaller picture for a star you
+# can't unlock yet, so its wrapped price chips, its reason and the Unlock button still fit (2.6.7 check: the page ran
+# 10 px below the window and the words were cut to two lines).
+const SHORT_PICTURE = 120.0
 const STAR_CARD = Vector2(84, 118)
 
 func big_details() -> bool:
@@ -180,7 +187,11 @@ func _big_star_details(box, const_id, n, chosen):
 		var tr = TextureRect.new()
 		tr.name = "StarPicture"
 		tr.texture = pic
-		tr.custom_minimum_size = Vector2(BIG_PICTURE, BIG_PICTURE)
+		var px = BIG_PICTURE
+		if chosen and ui.size.y < LADDER_MIN_H and not host.prog().node_unlocked(const_id, n["id"]) \
+				and host.prog().why_cannot_unlock(const_id, n["id"]) != "":
+			px = SHORT_PICTURE   # (the reason line and the wrapped price need the room)
+		tr.custom_minimum_size = Vector2(px, px)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		mid.add_child(tr)

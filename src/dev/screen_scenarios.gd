@@ -1075,6 +1075,15 @@ func screenshot_setup(scenario):
 			for n in ["s1", "s2", "s3", "b_blessing"]:
 				ui.progression.unlock_node("base:const_veyra", n)
 			ui.menus.show_constellation("base:champ_veyra")
+		"constellation_locked":   # a champion not yet unlocked, a later star picked: the price wraps and the reason shows
+			ui.saves.delete_run(ui.PROFILE)
+			ui.profile["sandbox"] = false
+			ui.profile.get("settings", {})["all_stars"] = false
+			ui.profile.get("constellations", {}).erase(ui.progression.active_constellation("expansion1:champ_annis"))
+			for k in ["stardust", "gemstones", "wild_fragments", "star_crystals", "nova_crystals", "fragments:expansion1:champ_annis"]:
+				ui.progression.add_currency(k, 1234 - ui.progression.currency(k))
+			ui.menus.star_selected["expansion1:champ_annis"] = "s4"
+			ui.menus.show_constellation("expansion1:champ_annis")
 		"map_crown", "boss_phase", "boss_phase_late":
 			ui.saves.delete_run(ui.PROFILE)
 			ui.profile["sandbox"] = true

@@ -91,6 +91,13 @@ const LEAD_NIGHTMARE_BOSS_GEMS = 1
 # their enemy units hit harder (LEAD_BIAS on top of the stop's Power bias; Health untouched, so fights stay short).
 const LEAD_BIAS = 1.6
 const LEAD_ELITE_GEMS = 1
+# Engagement round 25 (enemy rules 13): with your champion drawn first, the whole roster won 80.8% of max-star
+# Nightmare Ashen Road runs (72.5% before round 24). Once the Nightmare's opening ramp is over its enemies hit harder.
+const NIGHTMARE_LEAD_TUNING = 13
+const NIGHTMARE_LEAD_BIAS = {"encounter": 1.3, "elite": 1.3, "boss": 1.15}
+static func nightmare_lead(run) -> bool:
+	return run.enemy_tuning() >= NIGHTMARE_LEAD_TUNING and run.adventure().get("nightmare", false) and not ramping(run)
+
 static func lead_road(run) -> bool:
 	return run.enemy_tuning() >= HELD_TUNING and int(run.adventure().get("difficulty", 1)) in [3, 4] \
 		and not run.adventure().get("nightmare", false)
@@ -231,6 +238,8 @@ static func apply(run, enemy: Dictionary, node_type: String):
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(ROAD_ENCOUNTER["gems"]))
 	if node_type in ["encounter", "elite"] and bias > 1.0 and lead_road(run):
 		bias *= LEAD_BIAS
+	elif node_type in ["encounter", "elite", "boss"] and nightmare_lead(run):
+		bias *= float(NIGHTMARE_LEAD_BIAS[node_type])
 	if trial_bites(run):
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(TRIAL["gems"]))
 		bias *= float(TRIAL["bias"])

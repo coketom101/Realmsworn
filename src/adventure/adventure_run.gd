@@ -1233,7 +1233,8 @@ func is_midboss(n):
 # threat growth past its top). Version 9: your opening hand always has a round-1 play (RunPacing.playable_open).
 # Version 10: so does the enemy's (RunPacing.enemy_open_play). Version 11: battle trials bite (RunPressure.TRIAL).
 # Version 12: enemy Nexus grows with wins, not with the supports and items you take (RunPressure.held_percent).
-const ENEMY_TUNING = 12
+# Version 13: Nightmare enemies hit harder after the ramp (RunPressure.NIGHTMARE_LEAD_BIAS).
+const ENEMY_TUNING = 13
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the

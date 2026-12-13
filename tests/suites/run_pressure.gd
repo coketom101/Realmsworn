@@ -284,3 +284,17 @@ func test_taking_rewards_never_grows_the_enemy():
 	_enter(run, enc, 11)
 	check(RunPressure.held_percent(run, run.enemy_scaling()) < 0.0, "a battle saved under enemy rules 11 counts what is held")
 	completed = true
+
+# Enemy rules 13 (engagement round 25): Nightmare enemies hit harder once the opening ramp is over.
+func test_nightmare_enemies_hit_harder_after_the_ramp():
+	var nm = _run("base:adv_nightmare_ashen_road")
+	var enc = _first(nm, "encounter")
+	check(RunPressure.ramping(nm) and not RunPressure.nightmare_lead(nm), "during the ramp: no extra Power")
+	nm.state["stats"]["wins"] = 20
+	_enter(nm, enc)
+	check(RunPressure.nightmare_lead(nm), "after the ramp it bites")
+	var now = float(nm.encounter_config()["enemy"].get("power_mult", {}).get("unit_power", 1.0))
+	_enter(nm, enc, 12)
+	var old = float(nm.encounter_config()["enemy"].get("power_mult", {}).get("unit_power", 1.0))
+	check(not RunPressure.nightmare_lead(nm) and now > old, "a battle saved under enemy rules 12 keeps its old Power (%.2f vs %.2f)" % [old, now])
+	completed = true

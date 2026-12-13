@@ -500,3 +500,10 @@ one more gem after the ramp.
 
 Taking rewards now wins clearly more runs than skipping them, and the roads keep main's tension (Undercity lowest
 Nexus over all fights 84% vs 82%, Nightmare bosses 74% vs 72%).
+
+## Round 25: Nightmares keep their bite
+
+Round 24's fix (your champion drawn before a support) lifted the whole roster's max-star Nightmare Ashen Road from
+72.5% to 80.8% of runs won. Once a Nightmare's opening ramp is over, its enemies now hit harder (enemy rules 13,
+RunPressure.NIGHTMARE_LEAD_BIAS: encounter and elite Power x1.3, bosses x1.15; Health untouched).
+Whole roster (287 champions, one run each): 70.7% won.

@@ -176,6 +176,8 @@ func _initialize():
 	# condition or deck-out rather than Nexus damage)
 	var fast_wins = {}
 	var lost_battles = 0
+	var trials_taken = 0
+	var trial_gold = 0
 	var lost_kinds = {}   # stop type -> battles lost there
 	var lost_stops = {}   # "<type>/<stop id>" -> battles lost there
 	var bond_tiers = {}   # "<bond id> <tier>" -> runs that ended with that Deck Bond tier on ("bonds")
@@ -282,12 +284,17 @@ func _initialize():
 					"map":
 						var opts = run.available_nodes()
 						var hidden = opts.filter(func(id): return run.node(id).has("secret"))
+						var pick = opts[0] if opts.size() == 1 else ""
 						if args.has("secrets") and not hidden.is_empty():
-							run.enter(hidden[0])
+							pick = hidden[0]
 						elif route != "":
-							run.enter(_route_pick(run, opts, route))
+							pick = _route_pick(run, opts, route)
 						else:
-							run.enter(opts[run.rng.next_int(opts.size())])
+							pick = opts[run.rng.next_int(opts.size())]
+						# "trials": take every battle trial offered (harder fight for gold, AdventureRun.take_trial)
+						if args.has("trials") and run.take_trial(pick):
+							trials_taken += 1
+						run.enter(pick)
 					"combat":
 						var g = Combat.new(db, run.state["combat"]["seed"])
 						# "bonds": Deck Bonds on, as the game's default setting does (main.start_run_battle freezes it per battle)
@@ -481,6 +488,8 @@ func _initialize():
 		print("%s battles %d repeats %d personalities %s" % [vk, variety[vk][0], variety[vk][1], JSON.stringify(variety[vk][2])])
 	if args.has("rounds"):
 		print("battles lost %d, by running out of cards %d" % [lost_battles, decked_losses])
+	if args.has("trials"):
+		print("trials taken %d" % trials_taken)
 		for stop in decked_at:
 			print("decked at %s %d" % [stop, decked_at[stop]])
 		for k in round_stats:

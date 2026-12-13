@@ -192,6 +192,9 @@ static func apply(run, enemy: Dictionary, node_type: String):
 	elif node_type == "encounter" and float(run.adventure().get("difficulty", 1)) >= ROAD_ENCOUNTER["from"] \
 			and not run.adventure().get("nightmare", false):
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(ROAD_ENCOUNTER["gems"]))
+	if trial_bites(run):
+		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(TRIAL["gems"]))
+		bias *= float(TRIAL["bias"])
 	if x <= 0.0 and bias == 1.0:
 		return
 	var t = table(run)
@@ -208,6 +211,15 @@ static func apply(run, enemy: Dictionary, node_type: String):
 	enemy["power_mult"] = pm
 	if not ramping(run):
 		enemy["nexus"] = max(1, int(round(float(enemy["nexus"]) * (1.0 + float(t["nexus"]) * x))))
+
+# Battle trials (engagement round 21, enemy rules 11): a trial added one enemy power for its gold, and taking every
+# trial won as many runs as taking none or more (the gold bought power), so the choice cost nothing. A trial's enemy
+# now also starts with TRIAL gems and Power bias.
+const TRIAL = {"gems": 1, "bias": 1.15}
+const TRIAL_TUNING = 11
+static func trial_bites(run) -> bool:
+	return run.enemy_tuning() >= TRIAL_TUNING and run.trial_taken(run.current_node()) \
+		and typeof(run.state.get("fight")) != TYPE_DICTIONARY
 
 # Second wind (engagement round 4): a battle you lost and retry with a revive is fought without this pressure (no AI
 # floor, Power bias, overflow or extra gems; the road's own threat and Nexus growth stay). Pressure bit the weaker

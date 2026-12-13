@@ -1236,7 +1236,9 @@ func is_midboss(n):
 # Version 13: Nightmare enemies hit harder after the ramp (RunPressure.NIGHTMARE_LEAD_BIAS).
 # Version 14: longer max-star fights past the threat top (RunPressure.LONGER_NEXUS).
 # Version 15: shorter boss and elite fights on a new player's first road (RunPressure.FIRST_ROAD_NEXUS).
-const ENEMY_TUNING = 15
+# Version 16: your-champion-first draws (lead_cards) only for boosted player power, not Balanced.
+const ENEMY_TUNING = 16
+const BALANCED_LEAD_OFF = 16
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the
@@ -1348,6 +1350,10 @@ func enemy_extra_gems(growth) -> int:
 # champion" pick these before support champions. Empty for battles saved under older rules (they replay as before).
 func lead_cards() -> Array:
 	if enemy_tuning() < RunPressure.HELD_TUNING:
+		return []
+	# From enemy rules 16 only for boosted player power (Power Fantasy and up): under Balanced it lifted the hardest
+	# Nightmare from 55.1% to 64.1% of runs won (target 50-60), and Balanced is tuned on its own (tools/balance_loop.py).
+	if enemy_tuning() >= BALANCED_LEAD_OFF and not RunPressure.applies(self):
 		return []
 	var out = []
 	for cid in [state.get("champion_id", ""), state.get("second_champion", "")]:

@@ -3103,6 +3103,22 @@ func buy_blessing() -> bool:
 	_log("Blessing: +%d max Nexus for %d gold" % [BLESSING_MAX, price])
 	return true
 
+# Train (engagement round 32): with boosted player power you healed most damage back inside the battle (Lifesteal
+# and heals), so you reached a healer already at full Nexus 57-86% of the time and the stop asked nothing. A healer
+# also lets you TRAIN instead of resting: choose one of TRAIN_OPTIONS card upgrades (like an upgrade stop) and leave
+# your Nexus as it is. Hurt, resting and training weigh against each other; full, training is the pick.
+const TRAIN_OPTIONS = 2
+func can_train() -> bool:
+	return state.get("status", "") == "healer" and not state.has("guided") and RunPressure.healer_train(self)
+
+func train() -> bool:
+	if not can_train():
+		return false
+	_log("Trained instead of resting")
+	state["stats"]["trained"] = int(state["stats"].get("trained", 0)) + 1
+	_grant({"choose": "upgrade", "count": TRAIN_OPTIONS})
+	return true
+
 func use_healer():
 	if state["status"] != "healer":
 		return false

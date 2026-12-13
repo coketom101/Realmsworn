@@ -604,3 +604,31 @@ All within two runs of 72: paid options are worth about their cost and none is a
 
 Where 5-star max-star runs lose battles (revives included, 72 runs): the final boss 25, other bosses 10, elites 23
 (two late elites 21 of them), plain fights 11. The final boss is the wall and the elite route stings: no change.
+
+## Round 32: healers that train
+
+Sim `offerlog` now also prints HEAL lines (Nexus in and after) and FOE lines (the enemy at each battle stop).
+
+Enemies vary well between runs (two runs of the same champion share 13% of their enemies; the same enemy at the same
+stop 27% of the time, mostly the fixed final boss). Healers did not: with boosted power you heal most damage back
+inside the battle (Lifesteal, heals), so you reached a healer already at full Nexus most of the time:
+
+| Road | healer visits | Nexus coming in | already full |
+|---|---|---|---|
+| 1-star, level 1 | 27 | 97% | 85% |
+| 2-star, level 8 | 46 | 89% | 57% |
+| 3-star, level 15 | 33 | 93% | 64% |
+| 5-star, max stars | 94 | 97% | 86% |
+
+A healer now also lets you TRAIN instead of resting (`AdventureRun.train`, boosted power only via
+`RunPressure.healer_train`, not in the guided adventure): choose one of two card upgrades and keep your Nexus as it is.
+The sim trains when resting would give back under half the healer's amount (`healer=heal` / `healer=train` force one).
+
+| Road (every 4th champion) | always rest (before) | always train | train when nearly full (default) |
+|---|---|---|---|
+| 2-star, level 8 | 93.1% | 95.8% | 95.8% |
+| 5-star, max stars | 90.3% | 87.5% | 93.1% |
+
+Training at every healer loses runs late, while reading your Nexus wins more: a real choice. Full probe after:
+1-star 91.7%, 2-star 95.8%, 3-star 93.1%, 5-star 93.1%, Nightmare 79.2% of runs won; the only misses are the two
+known ones (1-star boss low point 81.0 vs 80, 2-star encounter low point 92.1 vs 92).

@@ -415,6 +415,14 @@ func show_healer():
 	var rest = Host.UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount if after > now_hp else "Rest and move on", _on_heal))
 	rest.name = "HealButton"
 	rest.custom_minimum_size = Vector2(260, 52 if Host.UITheme.phone_pages else 46)
+	# Train instead of resting: a card upgrade, Nexus left as it is (AdventureRun.train, boosted power only)
+	if host.run().can_train():
+		var train = ui._add_button(box, "Train instead (upgrade a card)", _on_train)
+		train.name = "HealTrain"
+		train.tooltip_text = "Skip the rest and choose one of %d card upgrades." % host.run().TRAIN_OPTIONS
+		train.custom_minimum_size = Vector2(260, 48 if Host.UITheme.phone_pages else 40)
+		if after <= now_hp:
+			Host.UITheme.primary(train)   # nothing to heal: training is the pick
 	# the healer's blessing: more max Nexus for gold, once per healer (AdventureRun.buy_blessing)
 	var run = host.run()
 	if not run.state.has("guided"):
@@ -631,6 +639,12 @@ func _on_bless():
 		ui.sfx("heal")
 		ui.save_run()
 		ui.show_run()
+
+func _on_train():
+	ui.sfx("click")
+	host.run().train()
+	ui.save_run()
+	ui.show_run()
 
 func _on_heal():
 	ui.sfx("heal")

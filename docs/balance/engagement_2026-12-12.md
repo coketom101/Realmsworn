@@ -507,3 +507,16 @@ Round 24's fix (your champion drawn before a support) lifted the whole roster's 
 72.5% to 80.8% of runs won. Once a Nightmare's opening ramp is over, its enemies now hit harder (enemy rules 13,
 RunPressure.NIGHTMARE_LEAD_BIAS: encounter and elite Power x1.3, bosses x1.15; Health untouched).
 Whole roster (287 champions, one run each): 70.7% won.
+
+## Round 26: longer fights at the top
+
+Past the threat top, max-star fights ended in 5.0 rounds on the 5-star road and 4.6 in Nightmares (target 5-8). Under
+enemy rules 14 the enemy Nexus there grows faster with overflow (RunPressure.LONGER_NEXUS: normal 1.0 -> 1.5,
+Nightmare 0.45 -> 1.3), and Nightmare encounter/elite Power bias eases from x1.3 to x1.2.
+
+| | Before | After |
+|---|---|---|
+| Probe Crown of Ash rounds / runs won | 5.0 / 97.2% | 5.3 / 97.2% |
+| Probe Nightmare rounds / boss low | 4.6 / 71% | 5.1 / 70% |
+| Whole roster Nightmare runs won | 70.7% | 70.7% |
+| Whole roster Nightmare rounds (boss / encounter) | 5.4 / 4.8 | 6.1 / 5.2 |

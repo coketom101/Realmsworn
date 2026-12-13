@@ -39,6 +39,17 @@ const ROAD_ENCOUNTER = {"from": 3, "gems": 1}
 # numbers give 72% with boss fights 5.7 rounds long.
 const NIGHTMARE_OVER = {"stats": 0.1, "power": 0.25, "effects": 0.1, "nexus": 0.45, "max": 1.5, "hard_boss": 0.6, "boss_bias": 1.25}
 
+# Engagement round 26 (enemy rules 14): past the threat top, max-star fights ended in 5.0 rounds on the 5-star road
+# and 4.6 in Nightmares (target 5-8): the enemy Nexus there grows faster with overflow (LONGER_NEXUS replaces the
+# table's "nexus"), and Nightmare encounter/elite Power bias eases a little (NIGHTMARE_LEAD_BIAS_V14) so longer fights
+# don't simply cost more runs.
+const LONG_TUNING = 14
+const LONGER_NEXUS = {"normal": 1.5, "nightmare": 1.3}
+static func over_nexus(run, t) -> float:
+	if run.enemy_tuning() < LONG_TUNING:
+		return float(t["nexus"])
+	return float(LONGER_NEXUS["nightmare" if run.adventure().get("nightmare", false) else "normal"])
+
 static func applies(run) -> bool:
 	return run.enemy_tuning() >= PRESSURE_TUNING and run.prestige_tier() <= 0 and not run.state.has("guided") and boosted(run)
 
@@ -95,6 +106,7 @@ const LEAD_ELITE_GEMS = 1
 # Nightmare Ashen Road runs (72.5% before round 24). Once the Nightmare's opening ramp is over its enemies hit harder.
 const NIGHTMARE_LEAD_TUNING = 13
 const NIGHTMARE_LEAD_BIAS = {"encounter": 1.3, "elite": 1.3, "boss": 1.15}
+const NIGHTMARE_LEAD_BIAS_V14 = {"encounter": 1.2, "elite": 1.2, "boss": 1.15}
 static func nightmare_lead(run) -> bool:
 	return run.enemy_tuning() >= NIGHTMARE_LEAD_TUNING and run.adventure().get("nightmare", false) and not ramping(run)
 
@@ -239,7 +251,7 @@ static func apply(run, enemy: Dictionary, node_type: String):
 	if node_type in ["encounter", "elite"] and bias > 1.0 and lead_road(run):
 		bias *= LEAD_BIAS
 	elif node_type in ["encounter", "elite", "boss"] and nightmare_lead(run):
-		bias *= float(NIGHTMARE_LEAD_BIAS[node_type])
+		bias *= float((NIGHTMARE_LEAD_BIAS_V14 if run.enemy_tuning() >= LONG_TUNING else NIGHTMARE_LEAD_BIAS)[node_type])
 	if trial_bites(run):
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(TRIAL["gems"]))
 		bias *= float(TRIAL["bias"])
@@ -258,7 +270,7 @@ static func apply(run, enemy: Dictionary, node_type: String):
 	pm["unit_power"] = float(pm.get("unit_power", 1.0)) * (1.0 + float(t["power"]) * x)
 	enemy["power_mult"] = pm
 	if not ramping(run):
-		enemy["nexus"] = max(1, int(round(float(enemy["nexus"]) * (1.0 + float(t["nexus"]) * x))))
+		enemy["nexus"] = max(1, int(round(float(enemy["nexus"]) * (1.0 + over_nexus(run, t) * x))))
 
 # Battle trials (engagement round 21, enemy rules 11): a trial added one enemy power for its gold, and taking every
 # trial won as many runs as taking none or more (the gold bought power), so the choice cost nothing. A trial's enemy

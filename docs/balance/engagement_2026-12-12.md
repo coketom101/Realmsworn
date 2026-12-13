@@ -545,3 +545,20 @@ The Ascent climb (every 4th champion, max stars, each level on the road where it
 Under Power Fantasy the climb used to be near 100% on its 3- and 5-star roads (December 11 balance pass); with the
 engagement rounds every stretch now has teeth. The step at A16 is where Nightmares start to count (Thomas's chosen
 roads), so it stays.
+
+## Round 28: a quicker first road
+
+On a new player's first road (level 1, the 1-star Ashen Road) a level-1 deck needed 7.5 rounds for a boss and 8.8 for
+an elite, with 37% / 49% of those fights going 8+ rounds: the first hour dragged. Under enemy rules 15 their enemies
+have a fifth less Nexus (RunPressure.FIRST_ROAD_NEXUS) and hit a little harder (FIRST_ROAD_BIAS boss x1.1, elite
+x1.25), so the danger stays. A boss Power bias of 1.25 cost the whole roster 3 points of runs won, so it is 1.1.
+
+| Whole roster, level 1 | Before | After |
+|---|---|---|
+| Runs won | 91.3% | 90.9% |
+| Boss fights: rounds / 8+ rounds | 7.5 / 37% | 7.1 / 31% |
+| Elite fights: rounds / 8+ rounds | 8.8 / 49% | 8.2 / 36% |
+| Probe boss low point | 80.1% | 81.1% |
+
+Half the road's losses come at the optional hidden boss (the secret branch that replaces the final boss; its preview
+shows the enemy, and it pays an epic relic and a legendary power). It stays a real risk.

@@ -311,3 +311,19 @@ func test_longer_fights_past_the_threat_top():
 	var nm = _run("base:adv_nightmare_ashen_road")
 	check(is_equal_approx(RunPressure.over_nexus(nm, RunPressure.table(nm)), float(RunPressure.LONGER_NEXUS["nightmare"])), "Nightmares have their own")
 	completed = true
+
+# Enemy rules 15 (engagement round 28): a new player's first road has shorter boss and elite fights, same bite.
+func test_first_road_bosses_are_quicker():
+	var run = _run("base:adv_ashen_road")
+	var boss = _first(run, "boss")
+	_enter(run, boss)
+	var quick = run.encounter_config()["enemy"]
+	_enter(run, boss, 14)
+	var old = run.encounter_config()["enemy"]
+	check(int(quick["nexus"]) < int(old["nexus"]), "less Nexus (%d -> %d)" % [int(old["nexus"]), int(quick["nexus"])])
+	var p0 = float(old.get("power_mult", {}).get("unit_power", 1.0))
+	var p1 = float(quick.get("power_mult", {}).get("unit_power", 1.0))
+	check(p1 > p0, "and harder hits (%.2f -> %.2f)" % [p0, p1])
+	var mid = _run("base:adv_undercity")
+	check(not RunPressure.first_road(mid), "only on the first road")
+	completed = true

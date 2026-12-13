@@ -1235,7 +1235,8 @@ func is_midboss(n):
 # Version 12: enemy Nexus grows with wins, not with the supports and items you take (RunPressure.held_percent).
 # Version 13: Nightmare enemies hit harder after the ramp (RunPressure.NIGHTMARE_LEAD_BIAS).
 # Version 14: longer max-star fights past the threat top (RunPressure.LONGER_NEXUS).
-const ENEMY_TUNING = 14
+# Version 15: shorter boss and elite fights on a new player's first road (RunPressure.FIRST_ROAD_NEXUS).
+const ENEMY_TUNING = 15
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
 # Version 3 (Phase 3 balance pass, 2026-12-06, docs/balance/balance_pass_2026-12-06.md): outside the Nightmares the

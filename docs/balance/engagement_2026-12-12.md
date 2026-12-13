@@ -562,3 +562,10 @@ x1.25), so the danger stays. A boss Power bias of 1.25 cost the whole roster 3 p
 
 Half the road's losses come at the optional hidden boss (the secret branch that replaces the final boss; its preview
 shows the enemy, and it pays an epic relic and a legendary power). It stays a real risk.
+
+## Balanced stays untouched (enemy rules 16)
+
+Round 24's your-champion-first draws also reached the Balanced preset, which is tuned on its own (tools/balance_loop.py):
+its hardest Nightmare went from 55.1% to 64.1% of runs won (target 50-60). From enemy rules 16 the lead applies only
+to boosted player power (Power Fantasy and up, RunPressure.applies). Balanced hardest Nightmare: 55.1% again, every
+other Balanced target as before.

@@ -45,6 +45,7 @@ func test_champions_call_draws_your_champion_before_a_support():
 func test_adventure_battles_name_the_lead():
 	var run = AdventureRun.new(db)
 	run.start("base:adv_frostmere", "base:champ_veyra", 7)
+	run.state["power_fantasy"] = "base:power_story"   # boosted player power (rules 16: Balanced has no lead)
 	check(run.lead_cards() == [str(db.champions["base:champ_veyra"]["card"])], "the run's champion leads: %s" % [run.lead_cards()])
 	for n in run.adventure()["nodes"]:
 		if n["type"] == "encounter":
@@ -53,4 +54,14 @@ func test_adventure_battles_name_the_lead():
 			run.state["combat"] = {"seed": 5, "history": [], "enemy_tuning": 11}
 			check(run.lead_cards().is_empty(), "a battle saved under enemy rules 11 has no lead (replays as before)")
 			break
+	completed = true
+
+# Enemy rules 16: Balanced (not boosted) keeps its own tuning, so it has no lead; Power Fantasy and up do.
+func test_balanced_has_no_lead():
+	var run = AdventureRun.new(db)
+	run.start("base:adv_frostmere", "base:champ_veyra", 7)
+	run.state["power_fantasy"] = "base:power_story"
+	check(not run.lead_cards().is_empty(), "boosted power: your champion leads")
+	run.state["power_fantasy"] = "base:power_normal"
+	check(run.lead_cards().is_empty(), "plain power: no lead")
 	completed = true

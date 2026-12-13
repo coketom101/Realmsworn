@@ -313,6 +313,8 @@ func _initialize():
 							seen_foes[who] = run.state["node"]
 							var pers = str(cfg["enemy"].get("personality", "midrange"))
 							variety[vk][2][pers] = int(variety[vk][2].get(pers, 0)) + 1
+						if args.has("offerlog") and typeof(run.state.get("fight")) != TYPE_DICTIONARY:   # FOE <champion> <seed> <stop> <type> <foe or deck>
+							print("FOE %s %d %s %s %s" % [deck, seed_value, str(run.state["node"]), str(run.current_node().get("type", "")), str(run.current_node().get("enemy", {}).get("foe", cfg["enemy"].get("deck", "list")))])
 						g.setup(cfg)
 						var start_nexus = int(g.players[0]["nexus"])
 						var entry_share = float(run.state["nexus"]) / float(max(1, int(run.state["max_nexus"])))
@@ -487,7 +489,17 @@ func _initialize():
 					"healer":
 						if args.has("bless"):   # buy the healer's blessing when the gold is there (AdventureRun.buy_blessing)
 							run.buy_blessing()
-						run.use_healer()
+						var heal_in = int(run.state["nexus"])
+						# Train instead of resting (AdventureRun.train, engagement round 32): healer=heal always rests,
+						# healer=train always trains, default trains when resting would give back under half its amount.
+						var missing = int(run.state["max_nexus"]) - heal_in
+						var train = run.can_train() and not args.has("healer=heal") and (args.has("healer=train") or missing * 2 < run.heal_amount())
+						if train:
+							run.train()
+						else:
+							run.use_healer()
+						if args.has("offerlog"):   # HEAL <champion> <seed> <Nexus in> <Nexus after> <max Nexus>
+							print("HEAL %s %d %d %d %d %s" % [deck, seed_value, heal_in, int(run.state["nexus"]), int(run.state["max_nexus"]), "train" if train else "rest"])
 					"removal", "trader":
 						run.leave()
 					"event":

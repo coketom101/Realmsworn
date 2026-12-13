@@ -2369,12 +2369,13 @@
           "y": 1,
           "next": [],
           "enemy": {
-            "deck": "base:foe_starter_ysolde",
-            "nexus": 14,
+            "deck": "base:foe_rime_matron",
+            "nexus": 11,
             "powers": [
-              "base:boss_rime_matron"
+              "base:boss_rime_hunt"
             ],
-            "personality": "control",
+            "phase": "base:phase_winter_hunt",
+            "personality": "aggressive",
             "items": [
               {
                 "card": "base:rime_thrall",
@@ -2386,7 +2387,7 @@
             "gold": 50,
             "choose": "relic"
           },
-          "description": "Boss: summons a Rime Thrall every round. At half health she freezes your board and calls a Colossus."
+          "description": "Boss: she hunts with frost beasts and summons a Rime Thrall every round. At half health two more join her."
         },
         {
           "id": "s1",

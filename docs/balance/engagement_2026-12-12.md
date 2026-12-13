@@ -687,3 +687,25 @@ her phase power growing her allies instead of freezing (11-15 rounds), a deck wi
 enemy that presses harder after 3 rounds with no Nexus change (no change). Battle length on every road is in its
 target range; this one boss is the long climax of the 2-star road.
 
+
+## Round 39: the Rime Matron hunts (Frostmere final boss)
+
+Rounds 36 and 38 found that the 2-star road's long fights were nearly all one boss, the Rime Matron, and that her
+deck (Ysolde's frostbite control starter) was the cause: Nerra's deck at the same Nexus and powers took 6.7 rounds.
+She now hunts instead of walling: her own enemy deck `base:foe_rime_matron` (content/base/decks/boss_decks.json:
+frost beasts, two Ysolde, two Frozen Grasp; under the card curve line), boss power "Matron's Hunt" (from Round 3 a Rime
+Thrall each Round Start, two more at half health), second phase "The Winter Hunt" (summon a Thrall, Round Start: her
+strongest ally +1|+0), aggressive, Nexus 14 -> 11. New content ids only: saved runs keep their own map copy with the
+old deck and powers, and the Pale Sovereign keeps the old ones. Pictures reuse the old icons. Balanced Frostmere sees
+the same boss (Frostmere is not in the Balanced targets).
+
+| Frostmere, level 8, 1 star, whole roster (287) | before | after |
+|---|---|---|
+| runs won | 94.8% | 94.8% |
+| boss fights: round | 8.3 | 6.9 |
+| boss fights of 8+ rounds | 49% | 27% |
+| boss fights: your Nexus lost | 4.5 | 6.9 |
+| battles lost at the Rime Matron | 8 | 18 (revives carry the runs) |
+
+Probe (early road): boss round 6.9, low 69%, under half 26%, under a quarter 12%, all in target. Her fights of 11+
+rounds (quarter roster) fell from 31 to 12.

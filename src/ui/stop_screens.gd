@@ -245,9 +245,9 @@ func _build_wares(parent, offer, scale, wrap):
 			# Same header height as an item offer, so every card in the row lines up.
 			var fits = host.synergy_names(item["id"]) if is_card else ""
 			var copies = host.run().card_copies(item["id"]) if is_card else 1
-			var head = ui._add_label(col, ("SYNERGY" if fits != "" else ("CARD" if is_card else "POWER")) + (" x%d" % copies if copies > 1 else ""), 14)
+			var head = ui._add_label(col, ("SYNERGY" if fits != "" else ("CARD" if is_card else ("SHOWPIECE" if item.get("showpiece", false) else "POWER"))) + (" x%d" % copies if copies > 1 else ""), 14)
 			head.name = "WareHead"
-			Host.UITheme.heading(head, 14, Host.UITheme.GOLD if fits != "" else Host.UITheme.FAINT, 2, 800)
+			Host.UITheme.heading(head, 14, Host.UITheme.GOLD if fits != "" or item.get("showpiece", false) else Host.UITheme.FAINT, 2, 800)
 			head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			if scale >= 0.9:
 				ui._add_label(col, " ", 12)
